@@ -22,22 +22,47 @@ description: Research, author, maintain, and internally review one strategic roa
   for authority, lifecycle route, declaration, stops, and footer.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
-- Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. For authoring, the advisor
-  develops the objective, alternatives, sequence, and dependencies, then may
-  detail a conditional roadmap, item, and support blueprint. The [Roadmaps
-  standard](../../../.openspec-kit/standards/roadmaps.md) owns strategy content.
-  Protected-strategy confirmation still precedes roadmap writes. For roadmap
-  review, the advisor performs eligible Stage 1 challenge and supported
-  correction detail under [Review & Response](../../../.openspec-kit/standards/review-and-response.md); local Preflight and Stage 2 retain
-  disposition and stability.
-  Before reporting returned advice incorporated, record whether a later agent
-  can continue without the Issue. Keep accepted strategy in `roadmap.md`, review
-  findings and disposition in `review.md` and its existing history, and detailed
-  rationale in existing roadmap-owned support only when needed. Retain
-  attribution and material reasons for rejection or narrowing. A link alone does
-  not establish local continuation. Roadmap Develop retains writes, validation,
-  checkpointing, and lifecycle authority.
 
+## External Advisory
+
+### External advisor task
+
+For **Authoring**, perform read-only `## Authoring procedure` steps 1–4 and
+develop the recommended protected strategy that step 5 would present; do not
+confirm it. Apply materially triggered Roadmaps, Research & Decisions, Planning
+& Exploration, and Documentation methods. Develop roadmap content, item
+structure, sequence, dependencies, boundaries, next usable states,
+support/evidence, proposal disposition, and significant drafts. For **Review**,
+perform only `### Stage 1 — inspect and challenge` and triggered read-only
+methods. Local Preflight, Stage 2, confirmation, writes, checkpoint, and effects
+remain local.
+
+### Outbound assignment
+
+Specify Authoring or Review, exact roadmap/objective or proposed target,
+repository-context or complete review checkpoint as appropriate, known
+dependencies, and owner decisions. Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment),
+without copying strategy or review procedure.
+
+### Receiving returned advice
+
+For Authoring, receive the recommendation before step 5, verify applicability
+and host facts, then present protected strategy for confirmation. For Review,
+local Preflight admits applicable Stage 1 findings to `### Stage 2 — assess,
+decide, and route`; Stage 2 accepts, narrows, rejects, or routes them. It
+carries an accepted correction itself into Authoring, not only a finding label.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Preserve objective, sequence rationale, dependencies, boundaries, next usable
+states, architecture, and item meaning in `roadmap.md` or roadmap-owned support
+so Change Initiate need not rediscover them. For Review corrections preserve
+affected and unchanged meaning, replacement structure, sequence/dependency
+edits, document drafts, evidence effects, narrowed or rejected portions, and
+host checks in `review.md` and appropriate roadmap-owned support.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -179,6 +204,8 @@ with exact values:
 
 ## Review procedure
 
+### Preflight
+
 1. Run Preflight in the presiding context and record whether entry is
    `automatic` from the frozen Authoring handoff or `human` from qualified
    Feedback, Direction, comments, or direct invocation. Missing or conflicting
@@ -199,6 +226,13 @@ with exact values:
    procedure. If the mapped mechanism is unavailable, stop with the frozen
    manual packet and later validate its returned identity and output contract.
    The reviewer remains read-only and one-shot.
+
+### Stage 1 — inspect and challenge
+
+Apply the shared Review & Response Stage 1 inspection and the materially
+triggered roadmap, evidence, and documentation methods read-only. Challenge
+the protected strategy and develop specific correction realization for Stage 2.
+
 4. When documentation is material, apply the shared
    [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
    Review whether roadmap-developed reasoning belongs in `roadmap.md` or
@@ -212,6 +246,9 @@ with exact values:
    material documentation or readability defect returns to Authoring through
    the existing correction route; style preference or necessary terminology
    understandable in context is not a finding.
+
+### Stage 2 — assess, decide, and route
+
 5. Stage 2 receives eligible supplied human input directly, dispositions every
    item, writes the dedicated review record, routes an exact authorized local
    correction to Authoring, and performs bounded rechecks of Authoring's

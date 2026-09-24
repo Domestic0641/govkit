@@ -1,394 +1,116 @@
 # External advisory work
 
-Use an external advisory agent when separate, potentially more capable or more
-expensive reasoning can materially improve investigation, planning, or review
-while the governed agent retains repository access, current-host validation,
-writes, and lifecycle authority.
+External Advisory lets an owner use an external agent with access to the repository to provide independent, read-only reasoning during an eligible OSGK lifecycle workflow.
 
-The advisor applies the owning workflow's materially triggered investigation,
-research, evidence, alternatives, minimum-sufficiency, architecture, and review
-methods. Its distinct contribution is to carry supportable reasoning further
-into conditional, read-only prospective realization: a specific blueprint for
-work the governed agent may perform only after its normal gate. Preserve that
-work through later steps so the receiving agent can use it without redesigning
-settled meaning. Advice remains advisory until normal validation,
-protected-meaning, Stage 2, or authority gates adopt it. Codex can perform the
-complete workflow natively; an external advisor is optional.
+It is particularly useful when a more capable or higher-reasoning model can materially improve research, exploration, planning, architecture, review, or significant documentation work.
 
-Use the owning skill and the canonical [research and decisions](research-and-decisions.md),
-[planning and exploration](planning-and-exploration.md),
-[architecture and design](architecture-and-design.md),
-[change boundaries](change-boundaries.md), and
-[testing and evidence](testing-and-evidence.md) rules when their triggers
-apply. This advisory procedure does not replace those methods.
+The external advisor does not take over the governed workflow. The governed agent retains lifecycle admission, current-host validation, protected decisions, Stage 2, writes, acceptance, and external effects.
 
-The external advisory agent:
+External Advisory is optional. The governed agent can perform every supported lifecycle workflow without it.
 
-1. understands the assignment;
-2. performs the supportable investigation and reasoning;
-3. develops workflow-native realization where useful;
-4. identifies host validations it cannot perform; and
-5. returns the advisory work.
+## When to use external advisory work
 
-The receiving governed agent:
+External Advisory is available for:
 
-1. verifies that the advice applies;
-2. performs material host validation;
-3. applies minimum-sufficiency, safety, authority, evidence, and governing
-   checks;
-4. obtains protected-meaning confirmation or Stage 2 disposition where
-   required;
-5. adopts the applicable result;
-6. faithfully materializes it; and
-7. preserves substantial source reasoning when normal records would lose it.
+- [Improvement Capture](../../.agents/skills/osgk-improvement-capture/SKILL.md#external-advisory);
+- [Roadmap Develop authoring and review](../../.agents/skills/osgk-roadmap-develop/SKILL.md#external-advisory);
+- [Change Initiate](../../.agents/skills/osgk-change-initiate/SKILL.md#external-advisory);
+- [Plan Review Stage 1](../../.agents/skills/osgk-plan-review/SKILL.md#external-advisory); and
+- [Change Review Stage 1](../../.agents/skills/osgk-change-review/SKILL.md#external-advisory).
 
-## Why use external advisory work
+For Plan Review and Change Review, use an exact remotely accessible Git checkpoint containing the complete review target. For Improvement Capture, Roadmap Develop authoring, or Change Initiate, the target may not yet exist; use the exact project-context checkpoint and identify the proposed target or objective. An external advisor may be any capable chatbot or agent. A local checkout path, Paseo worktree, or unpublished branch is not a remotely inspectable source.
 
-The eligible workflows are Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review Stage 1, and Change Review Stage 1. The named workflow
-skill remains the workflow owner. The external advisory agent performs only
-eligible read-only work and gains no write, Stage 2, acceptance, publication,
-or lifecycle authority.
+## Understand the composition
 
-This map identifies the two jobs and the gate for each eligible use. The owning
-skill and accepted requirements control the details; the map grants no new
-authority.
+**Lifecycle work** is eligible read-only work already owned by the selected lifecycle skill. The external advisor follows that skill's `External Advisory` section and its materially triggered canonical methods rather than a copied advisory version of the lifecycle.
 
-| Eligible use | Read-only lifecycle work | Conditional advisory realization | Local gate |
-| --- | --- | --- | --- |
-| Improvement Capture | Investigate evidence, alternatives, and the candidate recommendation | Proposal substance, support, and revisit conditions | Privacy and fidelity checks, capture approval, then writes |
-| Roadmap authoring | Develop objective, alternatives, sequence, and dependencies | Roadmap items and support blueprint | Protected-strategy confirmation before writes |
-| Roadmap review | Challenge the roadmap in eligible Stage 1 | Supported strategic corrections | Preflight and Stage 2 disposition |
-| Change Initiate | Develop the read-only first plan | Proposal, design, requirements, scenarios, tasks, evidence, documentation, and support | Admission and protected-meaning confirmation before canonical writes |
-| Plan Review Stage 1 | Challenge the complete plan | Affected and preserved corrections, proof effects, and host checks | Preflight and Stage 2 disposition |
-| Change Review Stage 1 | Challenge delivered work and proof | Affected and preserved remediation, proof effects, and host checks | Preflight, Stage 2, and acceptance |
+**Additional advisory realization** is detailed prospective work developed from that lifecycle work when evidence supports it. It may include artifact-ready planning substance, roadmap realization, correction or remediation, task decomposition, proof obligations, or a substantial document draft.
+
+**Local boundary** is the part of the lifecycle that remains with the governed workflow or owner, including required confirmation, current-host qualification, Preflight, Stage 2, Human Acceptance, mutation, or other lifecycle authority. External reasoning grants none of these powers.
 
 ## Start external advisory work
 
-### Governed agent starts the advisory work
+There are two entry routes: the governed agent prepares the assignment, or the owner starts directly with the external advisor. Both establish the same assignment before substantive work begins. If the request and supplied materials clearly identify outbound assignment or inbound continuation, proceed without asking the owner to repeat the direction. Ask only when routing ambiguity remains material.
 
-The owner asks the governed agent to engage an external advisory agent.
-Qualify enough current state to prepare an accurate assignment, including:
+### Governed agent starts
 
-- the workflow and target;
-- the repository and exact remotely accessible checkpoint;
-- eligible external read-only work and authority limits;
-- the required sources and complete packet return.
+1. Identify lifecycle workflow and phase, target or proposed target, repository, and exact checkpoint. Read the owning skill's `External Advisory` section for lifecycle-specific assignment facts.
+2. Make required state remotely inspectable when needed. A clear, qualified owner Direction to prepare this governed-agent-first external assignment authorizes one safe ordinary non-force publication attempt when the exact checkpoint is not already remotely reachable; it does not authorize force, merge, retry, or another effect. Use [Operations' exact-state handoff](operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments) for destination, reachable history, ancestry, publication, and independent exact remote-ref verification. If transfer is unsafe, fails, or cannot be verified, report the blocker without an external handoff.
+3. Establish the advisory assignment below.
+4. Return the qualified External Governed Advisory Handoff as the whole final response. Preserve its existing start/end-delimited Passio Mobile transport contract. Do not put the handoff in a code fence or add introduction, trailing commentary, or a Governance footer. Runtime-required progress may precede the final response but is not part of it.
 
-The brief handoff names the exact remotely accessible Git checkpoint, the
-lifecycle work or stage, its owning `osgk-*` skill, the applicable shared
-lifecycle procedure, and this External Advisory standard. Use [Improvement
-Proposals](improvement-proposals.md) for Improvement Capture,
-[Roadmaps](roadmaps.md) for Roadmap Develop authoring, and [Review &
-Response](review-and-response.md) as well when roadmap review is assigned. Use
-[Planning & Exploration](planning-and-exploration.md) for Change Initiate and
-Review & Response for Plan Review Stage 1 or Change Review Stage 1. Direct the
-advisor to complete the eligible read-only work of that lifecycle phase,
-including methods and references materially triggered by its owning skill.
-Then direct it to apply this standard's additional cognitive extension and
-develop conditional prospective realization. The packet is complete only when
-both jobs are done. Point to the canonical procedures without copying their
-rules or the workflow skill into the handoff.
+The handoff begins `# External Governed Advisory Handoff`, states that it grants read-only advisory work and no lifecycle, mutation, acceptance, or publication authority, gives the brief assignment and required packet return, and ends `— End of External Governed Advisory Handoff —`. The handoff is transient: do not write, version, publish, lock, or clean it up as a repository artifact. Its referenced committed checkpoint and remote ref are the inspectable sources. No outbound Issue is required.
 
-For external inspection, a local Paseo worktree, filesystem path, or unpublished
-branch is not an inspectable source. If the exact required checkpoint is not
-already remotely reachable, a clear, qualified owner Direction to produce this
-governed-agent-first outbound assignment supplies the separate authority for
-one safe ordinary non-force publication attempt. Do not ask for a second push
-confirmation. Apply Operations' [exact-state handoff
-procedure](operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments)
-for destination, history, ancestry, publication, and independent verification
-that the remote ref equals the exact checkpoint. Construct and return the
-external assignment only after that verification succeeds. If transfer is
-unsafe, fails, or cannot be verified, report the blocker to the owner without
-an external handoff or a local-only substitute. External Advisory
-supplies this outbound authority rule; Operations owns Git mechanics.
+### Advisor starts
 
-For an outbound assignment, return this whole-response envelope:
+1. Identify the repository and exact remotely inspectable checkpoint actually used.
+2. Begin at root `AGENTS.md`; discover this standard and the owning `osgk-*` skill's `External Advisory` section.
+3. Establish the assignment from owner Direction and repository evidence. A prior governed-agent handoff or automatic push is not required.
+4. Ask only for genuine unresolved routing ambiguity. If a formal review target is not remotely inspectable at an exact checkpoint, identify that prerequisite rather than substituting a local path or vague branch state.
 
-```markdown
-# External Governed Advisory Handoff
+### Establish the advisory assignment
 
-This entire response is the assignment for the external advisory agent. It
-permits only read-only advisory work and grants no lifecycle, mutation,
-acceptance, or publication authority.
+Establish the repository and checkpoint; target or objective; lifecycle workflow and phase; owning skill and its `External Advisory` section; lifecycle work; expected additional realization; local boundary; owner decisions or questions; and required [External Governed Work Packet](../docs/templates/external-governed-work-packet.md). Point to canonical methods rather than copying their procedures into the handoff. The packet is complete only when both lifecycle work and supported additional realization are complete.
 
-<brief handoff content>
+## Perform advisory work
 
-— End of External Governed Advisory Handoff —
-```
+1. Verify the assignment, exact checkpoint, target, skill, and triggered shared procedures. A certified frame is input, not new authority; requalify it only for a concrete contradiction.
+2. Perform the read-only lifecycle work named by the skill. Apply [Research & Decisions](research-and-decisions.md), [Planning & Exploration](planning-and-exploration.md), [Architecture & Design](architecture-and-design.md), [Change Boundaries](change-boundaries.md), [Testing & Evidence](testing-and-evidence.md), and [Review & Response](review-and-response.md) only when their triggers apply.
+3. Develop additional advisory realization as far as repository, owner, and available external evidence support. Do not defer supportable investigation, architecture, alternatives, requirements, tasks, document structure, correction, remediation, or proof merely because the governed agent owns writes.
+4. Identify host-only dependencies and the smallest faithful local checks. For each consequential dependency state the unknown fact, why it is unavailable externally, expected result when supportable, dependent conclusion, what remains settled if confirmed, and exactly what reopens if contradicted. Current-host checks are gap checks, not a second cognitive review.
+5. Apply [downstream fidelity](#preserve-advisory-realization-through-downstream-work). Self-check assigned work, evidence, assumptions, limitations, checkpoint identity, local boundary, and absence of unavailable authority claims.
+6. Return the packet.
 
-The successful handoff is the complete final response, without introductory or
-trailing prose. Runtime-required progress messages may precede it but are not
-part of it. The fenced example above represents the structure; the actual
-handoff is not wrapped in a Markdown code fence. The handoff is transient and
-is not written, versioned, published, locked, or cleaned up.
+## Draft significant documents when useful
 
-### Advisor starts the advisory work
+When a significant procedural, technical, architecture, planning, governance, or similar document is materially affected and evidence permits a faithful draft, consider producing the complete replacement document, a coherent replacement section, or detailed draft text. Do not stop at an outline or `reorganize these sections` when a faithful draft can be produced. Follow the [Documentation drafting method](documentation.md#draft-procedural-and-technical-documents-from-the-execution-path). The draft remains advisory and grants no mutation authority.
 
-The owner starts directly with an external advisory agent using an exact
-remotely accessible Git checkpoint. Begin at repository-root `AGENTS.md`,
-follow its External Advisory link, identify the
-eligible workflow named or implied by the owner's request, and read that
-workflow's `osgk-*` skill before performing the assignment. The owner may give
-a short request. Discover the workflow progressively from `AGENTS.md`, this
-standard, the owning skill, and the canonical references triggered by the
-actual assignment. Apply the same method after either entry. If more than one
-eligible workflow remains materially plausible, ask the owner rather than
-inventing a route:
+## Return advisory work
 
-- a defect, improvement, usability issue, or capability opportunity uses
-  `osgk-improvement-capture`;
-- strategy requiring roadmap development or roadmap review uses
-  `osgk-roadmap-develop`;
-- development of the first complete plan for one change outcome uses
-  `osgk-change-initiate`;
-- read-only review of one complete plan uses `osgk-plan-review`; and
-- read-only review of one completed delivery uses `osgk-change-review`.
+1. Create the complete [External Governed Work Packet](../docs/templates/external-governed-work-packet.md), including Receiving Agent Requirements and free-form substantive lifecycle result. Return one requested packet as ordinary Markdown. When an assignment expressly asks for several independent packets, return each complete packet in its own copy-pastable Markdown code block with minimal surrounding text. Do not make multi-packet output the default.
+2. For external Plan Review or Change Review, follow [Review & Response's Executive Summary composition](review-and-response.md) before the complete packet. The owner briefing and publication negotiation stay outside the agent-facing payload.
+3. For a remote Issue return, use [Operations' Issue transport procedure](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue) for permission, destination, return surface, pre-write checks, write, full read-back, ambiguity, receiver handoff, and eligible closure. Before any write, show the owner the complete exact publishable agent-facing payload and repository/destination, then directly ask whether to publish that payload there. A changed payload or destination requires a new preview and Direction. The question, preview, silence, or refusal is not approval. Before ending an eligible remote-return interaction, ensure the destination and direct question follow the complete preview. Disclose whether that exact publication Direction would also authorize later conditional state-only closure; older Issues acquire no retroactive closure authority. No Issue effect occurs before qualified Direction.
 
-For Improvement Capture, Roadmap Develop, or Change Initiate, a proposed
-target may not yet exist. Bind the work to the repository, exact remotely
-accessible project-context checkpoint actually inspected, proposed workflow,
-and proposed target or objective. Do not create a target artifact or publish
-repository state.
+The outbound handoff envelope is not the normal return envelope for the work packet. A verified Issue publication yields Operations' compact receiver handoff; failed or unverified publication yields the actual result or manual packet return, never a success handoff. Native Codex work remains complete without an advisor or Issue.
 
-Formal Plan Review or Change Review requires an exact remotely accessible
-checkpoint containing the review target. Under either entry source, if that
-checkpoint is unavailable, identify the missing prerequisite instead of using
-a local path, vague current-branch state, or an invented checkpoint.
+## Receive returned advisory work
 
-### Ambiguous direction
+1. Qualify current frame, lifecycle position, target, route, authority, and owning workflow admission before treating the packet as prior work. A packet does not enter its named workflow or establish authority. If another workflow owns the current position, preserve reusable advice and route it there.
+2. Check repository, target, workflow, checkpoint, procedure and skill basis, completed and remaining work, evidence, limitations, host dependencies, and authority claims. Reopen only a concrete mismatch or missing material output; do not rerun unchanged externally completed reasoning to test hidden thought.
+3. Perform required current-host checks and governing local decisions. Adapt paths, syntax, and placement mechanically. A material contradiction reopens only dependent conclusions and downstream effects; unaffected realization remains settled. Owner decisions recorded in an applicable packet may satisfy the same decision when Governance accepts their source and scope.
+4. Follow the owning skill's `External Advisory` receiving point. Record accepted, narrowed, rejected, or superseded substance and material reasons. Accepted realization becomes settled input after its gate; rejected material creates no task; narrowed material carries only its accepted portion and changed proof. Make consequential divergence visible.
+5. Apply [downstream fidelity](#preserve-advisory-realization-through-downstream-work) before reporting durable incorporation complete. A session boundary before local incorporation requires the complete applicable packet or an already approved locator verified accessible by the destination; do not presume conversation context transfers.
 
-Ask whether the owner wants outbound assignment or inbound continuation only
-when the request and supplied material support multiple routes. Do not ask the
-owner to repeat a route that is already clear.
+For an authorized return Issue, supply Operations the recorded consumption, local preservation result, and applicable stable terminal-gate evidence before any eligible conditional closure. While resulting work is active or failed, leave the Issue open. Rejected, superseded, and no-mutation outcomes retain the separate closure-authority route. Closure proves neither acceptance nor lifecycle completion.
 
-## Perform and return advisory work
+## Preserve advisory realization through downstream work
 
-### Perform the assigned work
+Applicable External Advisory work is not durably incorporated merely because its recommendation, finding, or disposition has been summarized.
 
-Complete the assigned reasoning as far as available evidence permits. Do not
-leave supportable investigation, architecture, alternatives, requirements,
-task design, evidence design, correction design, remediation, or other
-substantive reasoning for the receiving governed agent merely because that
-agent owns repository writes.
+Before reporting incorporation complete, preserve enough repository-local substance that later governed work can continue without retrieving the external return, Issue, or source conversation.
 
-When useful, provide workflow-native realization: proposed artifact content,
-requirement or scenario meaning, task decomposition, roadmap content,
-correction wording, remediation detail, evidence obligations, or other
-material the receiving workflow can faithfully adopt.
+Preserve where material:
 
-Stop only where the issue genuinely requires current or unavailable host state,
-actual current host behavior, private information unavailable externally,
-owner authority, or an independently local determination required by
-Governance or the owning workflow.
+- accepted or narrowed substantive meaning;
+- detailed realization needed for later planning, correction, implementation, documentation, or proof;
+- material rationale and preserved boundaries;
+- consequential assumptions and host checks;
+- evidence and documentation consequences;
+- rejected or superseded alternatives when their disposition prevents later reintroduction;
+- revisit conditions;
+- attribution; and
+- the advisor-inspected checkpoint.
 
-External advisors inspect an exact remotely accessible Git checkpoint and may
-use only a separately qualified transport return. The advisor may be ChatGPT or
-another capable chatbot or agent; the service does not change the access rule.
-If remote access to the exact checkpoint is unavailable, stop and request a
-qualified remote locator or return the packet manually when the work can be
-completed from already inspected remote sources. A certified assignment frame
-is input, not new authority; requalify only a concrete contradiction. Repository
-credentials and packet access do not grant lifecycle or write authority.
+Use normal lifecycle-owned artifacts and records first. When those would become overloaded or would lose useful realization, use an existing lifecycle-appropriate support location. Do not require verbatim packet archival or create a universal External Advisory store.
 
-An external advisory agent performing Plan Review Stage 1 or Change Review
-Stage 1 follows [Review & Response](review-and-response.md) for review-specific
-composition. That standard owns Preflight, no redispatch, correction-ready or
-remediation-ready findings, Stage 2 fidelity and disposition, owner briefing,
-routing, and acceptance.
+When downstream tasks are created or revised from advisory realization, each task must contain the decision-bearing detail needed for execution or point unambiguously to the exact repository-local artifact, section, draft, review record, or support material that contains it. A remote Issue, source conversation, or advisory packet locator alone is not an adequate execution source.
 
-### Identify host checks
+Instructions such as `implement the recommendation`, `address the finding`, `apply the advisory feedback`, `update the documentation`, or `fix the review comments` are insufficient when a later agent would have to rediscover consequential meaning.
 
-Host-state validation may cover versions, schema paths, current configuration,
-accepted requirement ownership, branch or worktree state, generated or private
-artifacts, and installed capabilities.
+Before handing work downstream, apply a fresh-agent test. An agent with access only to the repository at the governed checkpoint must be able to determine what has already been decided; what it must change; where the complete realization lives; what must remain unchanged; what choices remain mechanical or local; what host checks remain; and how completion is proved.
 
-Host-behavior validation may execute a command, perform a smoke test, load a
-generated artifact, exercise an integration, test runtime compatibility,
-observe a UI or presentation result, exercise failure or recovery, or compare
-actual generated output with the expected result.
+If the agent would need to retrieve the advisory return, reconstruct recommendations, choose again between settled alternatives, redesign an accepted document, infer omitted task edits, or rediscover proof obligations, downstream fidelity has not been preserved.
 
-When a material conclusion depends on a current host fact or behavior the
-external advisory agent cannot establish, identify the smallest faithful local
-validation needed. State:
+## Authority boundary
 
-- what is uncertain;
-- why it cannot be resolved externally;
-- the local validation to perform;
-- the expected result where supportable;
-- the conclusion that depends on it;
-- what remains settled if validation succeeds; and
-- exactly what dependent material reopens if it fails.
-
-Apply Testing & Evidence's [least elaborate faithful
-method](testing-and-evidence.md#select-the-least-elaborate-faithful-method).
-Do not turn every assumption into an integration test.
-
-### Return the complete packet
-
-Return one complete [External Governed Work
-Packet](../docs/templates/external-governed-work-packet.md) as ordinary
-Markdown. The Passio Mobile whole-response envelope applies to the outbound
-assignment, not normally to the returned packet. Do not add final-response-only
-transport, response markers, or code fencing solely for copyability.
-
-When an assignment explicitly requests several independent packets, return
-each complete packet independently in its own copy-pastable Markdown code block
-with only the minimum surrounding text needed to distinguish them. Do not
-combine independent packets into one pseudo-packet, introduce a registry or
-manifest, or make multi-packet output the default. This is transport behavior,
-not a new schema.
-
-Before returning, re-read this standard and the named skill. Correct omitted
-assigned work, excess role or authority claims, unclear completed-versus-local
-work, missing material evidence or limitations, and missing checkpoint or skill
-identity. This is a producer self-check, not another review system.
-
-Substantive external advisory work is read-only. The advisory role grants no
-write authority. A separate, exact owner Direction may authorize the disclosed
-Issue transport effect under [Operations and
-handoffs](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
-The ordinary outbound assignment needs no Issue. When remote return is a
-relevant next step, show the owner the entire exact agent-facing payload in
-publishable Markdown, identify the repository and exact existing Issue or
-proposed creation of one dedicated return Issue, then ask directly whether to
-publish that payload there. For external Plan Review or Change Review, show a
-faithful owner-facing Executive Summary immediately before the complete packet
-preview. Keep the summary and publication negotiation outside the agent-facing
-payload; the Issue receives minimal assignment/provenance framing and the full
-packet. Resolve chat-only formatting before preview. A change to the payload,
-including an editorial change, requires a new preview and Direction. The
-question, preview, silence, or refusal grants no publication authority.
-
-Before ending a remote-return response, check that the complete final preview
-has been followed by the exact destination and a direct question asking the
-owner whether to publish that payload there. If either is missing, finish the
-owner interaction before returning; do not publish or imply approval. Disclose
-with that decision whether exact publication Direction also covers one later
-state-only close of the same Issue. That close is conditional on qualified
-receiver consumption, sufficient repository-local preservation, and the
-applicable stable terminal gate of authorized resulting work. It grants no
-authority to close at publication. A changed payload or destination requires a
-new preview and Direction. Older Issues gain no retroactive closure authority.
-
-After verified publication, automatically return a compact receiving-agent
-handoff with the target, owning workflow, exact Issue locator, and advisor-
-inspected checkpoint. Direct the receiver to root `AGENTS.md`, the owning
-procedure, and qualification of the canonical branch and worktree and, when
-Paseo-bound, actual startup-session placement before mutation. If placement
-fails, use canonical transfer or workspace provisioning before continuation.
-The Issue carries the detailed packet; the handoff only locates it. A failed
-or unverified publication yields its actual result or manual return, never a
-success handoff. Issue transport grants no governed file, branch, review,
-lifecycle, merge, or release authority. Native Codex work remains available
-without an advisor or Issue.
-
-Use this short handoff shape after a verified return, filling in the actual
-values without copying the packet's findings:
-
-> Continue `<workflow>` for `<target>` from the external advisory return at
-> `<Issue URL>`, inspected at `<checkpoint>`. Start at root `AGENTS.md` and the
-> owning `osgk-*` procedure. Treat the Issue as prior advisory work. Before
-> mutation, qualify the canonical branch/worktree and, when Paseo-bound, the
-> actual startup-session placement. If placement fails, follow the canonical
-> transfer or workspace-provisioning procedure.
-
-## Consume returned advisory work
-
-### Qualify inbound continuation
-
-The owner supplies a completed External Governed Work Packet and asks the
-governed agent to continue. First qualify the current governed frame, lifecycle
-position, eligible target, route, authority, and the selected workflow's normal
-admission. Only then check packet applicability and consume its prior work.
-A packet's named workflow or target cannot enter that workflow. If the current
-position belongs to another workflow, preserve reusable advice and route it to
-the qualified owner. An admitted target may reuse applicable advice without
-redispatch or repeated investigation.
-
-When a session boundary occurs before Change Initiate has durably incorporated
-material advisory work, the continuation carries the complete applicable
-packet or one already-approved locator that the destination has verified it
-can access. Never presume that source conversation context transfers. Label
-the packet as prior inbound work; the destination validates and faithfully
-materializes it without redispatch or reconstruction. Missing, truncated,
-inaccessible, or materially inconsistent required input stops first-plan
-writing.
-
-### Validate the returned work
-
-Verify that the returned advice applies to the repository, target, workflow,
-checkpoint, assigned work, and current authority context. Then perform only
-current-host checks that could materially change the result, including
-validations identified by the external advisory agent and any additional
-validation the governing workflow independently requires. Do not repeat
-externally completed reasoning merely because another agent performed it.
-
-For a mechanical difference—such as a path, schema syntax, accepted-spec
-operation or placement, command, file location, or formatting—adapt the
-mechanic and preserve substantive meaning.
-
-When current state or behavior contradicts a material advisory assumption, a
-substantive contradiction reopens only dependent material; unaffected advisory
-work remains settled. Route any new consequential choice through the owning
-workflow. An external recommendation does not establish the authoritative
-lifecycle route.
-
-For each host-only dependency, perform the smallest faithful check named in the
-packet. A matching result settles that dependency. Adapt paths, syntax, and
-placement mechanically. A contrary result reopens the conclusion that depends
-on it and its downstream effects; preserve unaffected conclusions and evidence.
-
-### Adopt validated advice
-
-External advice remains advisory until the receiving workflow completes its
-applicable validation and governing gates.
-
-Advisory substance that survives those checks becomes the default proposed
-meaning for the receiving workflow. The receiving agent does not independently
-redesign it merely while translating it into local artifacts. Where owner
-confirmation or Stage 2 disposition is required, that gate still controls
-adoption. Once the substance is confirmed or accepted, faithfully materialize
-it together with completed host-validation results and any explicit recorded
-divergence.
-
-Minimum-sufficiency, safety, authority, evidence, and protected-meaning checks
-may reject unsupported complexity. They do not authorize silent redesign
-merely because another solution is possible. Make any material divergence
-visible and preserve unaffected reasoning.
-
-Record the effect of each decision. Accepted realization becomes the later
-workflow's settled input once its gate passes. Rejected realization creates no
-write task. Narrowed realization carries only the accepted portion and its
-changed proof obligation. Do not silently restore rejected detail at write
-time or discard accepted detail in a concise confirmation.
-
-### Preserve useful source reasoning
-
-Canonical artifacts remain authoritative and should stay concise.
-
-Before reporting durable incorporation or closure-ready preservation, check
-whether a later governed agent could continue from repository-local lifecycle
-records without retrieving the return Issue. Record the disposition, material
-rationale, detailed work or correction, preserved boundaries, proof,
-assumptions, consequential host checks, and revisit conditions when they matter.
-Retain attribution and the advisor-inspected checkpoint. Material reasons for
-rejection or narrowing also belong locally. If normal owning records carry
-this substance, record that result; no separate packet copy is needed. If they
-do not, place missing useful substance in existing workflow-appropriate local
-support or reference material. The Issue remains historical source evidence,
-not the sole operational memory for later work. A link alone does not
-establish local continuation. Do not require verbatim packet archival.
-
-For a return whose exact publication Direction disclosed conditional closure,
-the receiver supplies Operations its recorded consumption, local-preservation
-result, and applicable stable terminal-gate evidence after authorized resulting
-work. While that work is active or failed, leave the Issue open. Rejected,
-superseded, or no-mutation outcomes have no resulting mutation terminal gate;
-close them only under separately qualified authority. Closure does not prove
-acceptance or lifecycle completion.
-
-Do not create a universal packet store, registry, completeness matrix,
-semantic-diff system, fidelity score, transcript archive, or raw
-chain-of-thought record.
+External Advisory changes who performs eligible reasoning, not who owns the lifecycle. Repository access and transport credentials grant no lifecycle authority. A packet is reusable prior work, not an authority source. Local confirmation, Stage 2, writes, Human Acceptance, publication, and closure remain with their named owners and exact qualified permissions.

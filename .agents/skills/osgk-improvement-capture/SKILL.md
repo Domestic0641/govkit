@@ -11,22 +11,48 @@ owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill
 owns Capture's investigation, same-context review, approval, local write,
 checkpoint, and optional Kit draft-PR route.
 
-Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. The advisor investigates
-evidence, alternatives, and a candidate recommendation, then may develop a
-complete conditional proposal and support detail. The [Improvement Proposals
-standard](../../../.openspec-kit/standards/improvement-proposals.md) owns
-proposal meaning. Capture still checks privacy and fidelity and obtains capture
-approval before writing `improvement.md` or any canonical packet.
 
-Before reporting returned advice incorporated, record whether a later agent can
-continue without the Issue. Keep the recommendation, material reasoning,
-boundaries, and revisit conditions in `improvement.md`; material evidence and
-assumptions in `evidence.md`; and detailed candidate realization in an existing
-`support-brief.md` only when the packet would become overloaded. Retain
-attribution and material reasons for rejection or narrowing. A link alone does
-not establish local continuation. Capture retains its review, checkpoint, and
-external-effect authority.
+## External Advisory
 
+### External advisor task
+
+Perform `## 1. Qualify the request` through `## 6. Review the proposal in
+context` as far as external evidence permits. Apply the materially triggered
+[Improvement
+Proposals](../../../.openspec-kit/standards/improvement-proposals.md), Research
+& Decisions, Documentation, and other shared methods. Develop complete candidate
+proposal substance, evidence, alternatives, recommendation, boundaries,
+ownership, roadmap relationship, support detail, revisit conditions, and
+significant document drafts where supportable. Stop before `## 7. Request exact
+capture approval`; privacy and fidelity checks, approval, writes, checkpoint,
+and effects remain local.
+
+### Outbound assignment
+
+Supply the problem or opportunity, intended audience, proposed owner/target,
+known evidence, exact repository-context checkpoint, and any owner decisions.
+Point the advisor to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the Capture procedure into the handoff.
+
+### Receiving returned advice
+
+Check applicability and host-only dependencies under the [shared
+receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work).
+Feed applicable work into sections 2, 5, and 6 before normal section 7 capture
+approval. Record accepted, narrowed, and rejected substance and reasons. The
+packet grants no capture or publication authority.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Preserve proposal reasoning, important alternatives and rejection reasons,
+evidence, assumptions, boundaries, and revisit conditions in `improvement.md`
+and `evidence.md`; use existing `support-brief.md` when the packet would become
+overloaded. Keep attribution and inspected checkpoint. A later Roadmap Develop
+or Change Initiate must be able to reuse the work without reopening
+investigation.
 ## 1. Qualify the request
 
 - Identify the actual problem, opportunity, desired outcome, and affected

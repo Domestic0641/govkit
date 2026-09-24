@@ -34,67 +34,13 @@ The agent continues through automatic review handoffs. It returns control when
 the requested result is complete, one exact approval or human judgment remains,
 or a concrete blocker prevents safe progress.
 
-### Use an external advisory agent when it helps
+## Use an external advisor for independent reasoning
 
-You can start with the governed agent: “Develop roadmap X using an external
-advisory agent.” It returns a complete outbound assignment for you to send. If
-the exact Git checkpoint is not already remotely reachable, a clear qualified
-outbound request authorizes one safe non-force publication attempt for remote
-inspection. The governed agent uses Operations'
-exact-state transfer mechanics and independently verifies the remote checkpoint
-before returning the assignment. An unsafe or unverifiable transfer returns a
-blocker, not a local worktree path or an external assignment.
+During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent read-only advice through the [External Advisory procedure](../standards/external-advisory.md).
 
-You can also start directly with an external advisory agent: “Inspect this
-repository at remotely accessible Git checkpoint X, follow `AGENTS.md` and its
-External Advisory procedure, and propose the first plan for Y.” It discovers the owning skill
-and the methods the assignment triggers. This route does not require a prior
-governed-agent session or automatic publication.
+This is particularly useful when you want a more capable or higher-reasoning model to do intensive research, exploration, planning, architecture, review, or significant document drafting. The external advisor can develop detailed recommendations or a blueprint for the governed agent to use, but the governed workflow retains local validation, required decisions, writes, acceptance, and lifecycle authority.
 
-For inbound continuation, give the governed agent the completed [External
-Governed Work Packet](templates/external-governed-work-packet.md) and ask it to
-continue. It validates current host facts and governing gates without repeating
-reasoning that still applies. It asks which route you intend only when your
-request and supplied material are genuinely ambiguous.
-
-An external advisor inspects an exact remotely accessible Git checkpoint under
-either starting route. ChatGPT is one possible advisor, not a required service.
-If only a local checkout or unpublished commit is available, the advisor needs
-a qualified remote checkpoint before inspecting repository state. The outbound
-assignment needs no Issue. For remote return, the advisor shows you a faithful
-summary for Plan or Change Review, the entire
-exact agent-facing packet, and the repository and existing Issue or proposed
-creation of one dedicated Issue. It then asks directly whether to publish that
-packet there. Only your exact Direction permits publication; a changed packet
-needs a new preview and Direction. The summary and publication discussion stay
-outside the published agent packet. The advisor also tells you whether that
-publication decision would cover a later conditional state-only close of the
-same Issue. It must finish by showing the destination and asking you directly
-whether to publish the final preview.
-The [Issue return procedure](../standards/operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue)
-checks the destination and complete published text; if it cannot do so safely,
-the advisor returns the packet manually. After verified publication, it
-automatically returns a short receiving-agent handoff with the Issue locator,
-inspected checkpoint, and instructions to check the canonical workspace and
-applicable Paseo session placement before mutation. The complete packet stays
-in the Issue. The receiving Codex agent qualifies its workflow, assesses the
-advice, and records what it used, narrowed, rejected, or superseded in local
-project records. Those records must let a later agent continue without the
-Issue; when the normal records lack useful detail, the agent adds it to existing
-local support. A production Issue stays open while resulting authorized work
-is active. If your exact publication Direction disclosed conditional closure,
-the receiving agent may close that same Issue after local preservation and the
-work's stable terminal gate, with an identity and content check before closure
-and read-back afterward. Rejected advice or a result with no authorized
-mutation needs separate closure authority. Closing an Issue does not accept a
-change. A packet never starts a workflow by itself. You may use
-Codex for the entire workflow without an external advisor or Issue.
-
-See [External advisory work](../standards/external-advisory.md) for the five
-eligible workflows, outbound and return transports, host validation, adoption,
-and source preservation. See [Operations and
-handoffs](../standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments)
-only when an agent or environment needs exact state transferred or published.
+You can ask your governed agent to prepare the advisory assignment, or start directly with the external advisor. External Advisory is optional; the governed agent can perform the complete lifecycle without it.
 
 ## Know what you control
 

@@ -28,24 +28,51 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   footer.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
-- Owner-operated external Stage 1 follows the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) and [Review &
-  Response](../../../.openspec-kit/standards/review-and-response.md). The
-  advisor challenges the complete plan and, where evidence supports it, supplies
-  correction-ready affected and preserved meaning, replacement shape, proof
-  consequences, and host checks. Local Preflight and Stage 2 control findings,
-  narrowing, rejection, correction routing, and stability. An external return
-  follows the shared procedure: the owner sees `# Executive Summary` immediately
-  before the complete `# External Governed Work Packet`, and the interaction
-  remains open until the exact destination and direct publication question are
-  shown.
-  Before reporting returned advice incorporated, record whether a later agent
-  can continue without the Issue. Put material findings, dispositions,
-  correction detail, preserved boundaries, proof effects, and local checks in
-  `plan-review.md`; use existing change-local support only when that record
-  cannot carry needed detail. Retain attribution and material reasons for
-  rejection or narrowing. A link alone does not establish local continuation.
 
+## External Advisory
+
+### External advisor task
+
+Perform substantive `## Stage 1 — inspect and challenge` and its triggered
+read-only methods against the exact remotely inspectable complete-plan
+checkpoint. Develop correction-ready affected and preserved meaning, replacement
+structure, specific proposal/design/requirement/scenario/task edits, document
+drafts, proof consequences, and host checks. Local Preflight and reviewer setup,
+Stage 2, stability, writes, and publication decisions remain with the presiding
+workflow or owner.
+
+### Outbound assignment
+
+Supply the exact plan target/checkpoint, bounded review focus and prior findings
+when relevant, and owner decisions. Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the review checklist. The remote owner briefing, full packet,
+destination, and direct publication question still follow the shared return
+rule.
+
+### Receiving returned advice
+
+After local Preflight, admit applicable findings and correction realization to
+`## Stage 2`. Perform current-host and independent local checks, disposition
+each item, then route accepted protected-plan corrections through Change Update
+and back to Plan Review. Record explicit Stage 2 divergences.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+In `plan-review.md` or existing change-local support, preserve actual
+proposal/design/spec/task edits, draft locators, Documentation Plan and Evidence
+and Acceptance Plan changes, dependency/risk effects, preserved and invalidated
+proof, and host checks. A downstream packet saying only `revise tasks to address
+finding` is insufficient.
+
+Finding coverage is not realization fidelity. Block plan stability when an
+accepted advisory or review finding appears by label but its decision-bearing
+detail is unavailable to Execute: vague tasks, chat- or Issue-only realization,
+missing substantial-draft locators, lost Stage 2 task edits, omitted evidence
+obligations, or consequential redesign left to execution. Check the actual plan,
+local support, and task references with repository-only access.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -144,7 +171,7 @@ with these exact values:
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
-## Preflight and Stage 1
+## Preflight
 
 1. Run Preflight in the presiding context. Invoke Operations to verify the
    bound branch, trusted base, current tip, worktree identity, and cleanliness
@@ -178,6 +205,9 @@ with these exact values:
    mapped mechanism is unavailable, stop with the frozen manual packet and
    later validate its returned identity and output contract. The reviewer
    remains read-only and one-shot.
+
+## Stage 1 — inspect and challenge
+
 4. Apply the shared Stage 1 inspection checklist. Independently challenge the
    producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
    the proposed outcome and complete plan. Reject objective drift, a bare

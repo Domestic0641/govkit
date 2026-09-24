@@ -30,6 +30,12 @@ durable state, establish approval or review, or decide that a result is ready.
 
 ## REWRITE
 
+### Structurally rewrite procedural and technical documents
+
+When the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.
+
+During rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.
+
 For each declared target, make an actual rewrite attempt in this conversation
 and compare the candidate with its source. Use simpler, more direct language,
 lead with the practical point, remove background the reader does not need, and

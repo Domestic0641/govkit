@@ -32,24 +32,55 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   footer.
 - Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
-- Owner-operated external Stage 1 follows the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) and [Review &
-  Response](../../../.openspec-kit/standards/review-and-response.md). The
-  advisor challenges delivery and proof and, where evidence supports it,
-  supplies remediation-ready affected and preserved surfaces, proof
-  consequences, and local checks. Local Preflight and Stage 2 distinguish
-  delivery defects, plan defects, and evidence gaps and retain disposition,
-  correction routing, and acceptance authority. An external return follows the
-  shared procedure: the owner sees `# Executive Summary` immediately before the
-  complete `# External Governed Work Packet`, and the interaction remains open
-  until the exact destination and direct publication question are shown.
-  Before reporting returned advice incorporated, record whether a later agent
-  can continue without the Issue. Put findings, classifications, dispositions,
-  remediation, boundaries, and rationale in `findings.md`; proof status, host
-  checks, and limits in `evidence.md`; use existing change-local support only
-  when needed. Retain attribution and material reasons for rejection or
-  narrowing. A link alone does not establish local continuation.
 
+## External Advisory
+
+### External advisor task
+
+Perform substantive `## Stage 1 — inspect and challenge` and triggered read-only
+methods against the exact remotely inspectable completed-delivery checkpoint.
+Develop remediation-ready affected and preserved surfaces, exact work,
+test/document effects, evidence to retain or repeat, host checks, and completion
+conditions. Local Preflight/reviewer setup, Stage 2, Human Acceptance, writes,
+and publication decisions remain with the presiding workflow or owner.
+
+### Outbound assignment
+
+Supply delivery target/checkpoint, frozen scope packet, applicable plan/evidence
+baseline, and bounded review focus. Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the Change Review procedure. The owner briefing, complete packet,
+destination, and direct publication question still follow the shared return
+rule.
+
+### Receiving returned advice
+
+After local Preflight, admit applicable findings and remediation realization to
+`## Stage 2 and corrections`. Perform current-host and independent review
+checks, disposition each item, and retain acceptance locally.
+Implementation-only remediation uses exact authorized Execute correction;
+protected meaning, task decomposition, requirement meaning, document
+architecture, or evidence strategy changes route through Change Update, Plan
+Review, Execute, and this originating Review.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Keep affected/preserved surfaces, exact remediation, test/document impact,
+evidence to retain/repeat, host checks, and completion conditions in
+`findings.md` and `evidence.md`, with existing change-local support when needed.
+For plan corrections carry specific requirement/scenario and design edits, task
+additions/removals/splits, drafts and locators, Documentation Plan and Evidence
+and Acceptance Plan changes, and proof consequences. Do not route merely `fix
+CR-X`.
+
+For implementation-only correction, the Execute handoff must identify the exact
+remediation, affected and preserved surfaces, test and document impact, evidence
+to retain or repeat, host checks, and completion condition. For a plan
+correction, send Change Update actual design, requirement/scenario, task, draft,
+documentation, evidence-plan, and proof changes; a finding label alone is
+insufficient.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -126,7 +157,7 @@ with these exact values:
 - **Approved scope:** `<review-only findings/evidence paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted delivery checkpoint and current status>`
 
-## Preflight and Stage 1
+## Preflight
 
 1. Run Preflight in the presiding context. Invoke Operations to verify and use
    the same bound branch, worktree, trusted base, and delivered tip before
@@ -147,6 +178,9 @@ with these exact values:
    mapped mechanism is unavailable, stop with the frozen manual packet and
    later validate its returned identity and output contract. The reviewer
    remains read-only and one-shot.
+
+## Stage 1 — inspect and challenge
+
 3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap
    alignment evidence, Automated Evidence results, and reviewer findings with
    stable sources and labels. Send eligible supplied human input directly to

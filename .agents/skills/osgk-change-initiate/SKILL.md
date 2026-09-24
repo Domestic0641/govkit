@@ -23,25 +23,58 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
-- Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. Under [Planning &
-  Exploration](../../../.openspec-kit/standards/planning-and-exploration.md),
-  the advisor develops the read-only first plan and may detail conditional
-  proposal, design, changed requirements and scenarios, tasks, Evidence and
-  Acceptance Plan, Documentation Plan, and justified support. It identifies
-  intended substance and host checks when exact OpenSpec mechanics are
-  unavailable. Change Initiate retains admission, accepted-spec checks, and
-  protected-meaning confirmation before the first canonical plan write.
-  Carry each validated prescription that can be implemented or proved
-  independently into a separate `tasks.md` task or selective subtask. Point to
-  its settled meaning and proof; leave only mechanical paths and syntax to
-  Execute. Before reporting returned advice incorporated, record whether a later
-  agent can continue without the Issue. Keep accepted meaning in proposal,
-  design, and deltas; delivery and proof boundaries in tasks and plans; and
-  substantial rationale in existing change-local support only when needed.
-  Retain attribution and material reasons for rejection or narrowing. A link
-  alone does not establish local continuation. Change Initiate retains writes,
-  validation, checkpointing, and Plan Review handoff.
 
+## External Advisory
+
+### External advisor task
+
+Perform read-only `## Qualify the roadmap relationship` and `## Develop the
+intended planning meaning`. Develop the recommended protected meaning for `##
+Confirm the protected planning meaning` without performing confirmation. Use the
+content requirements of `## Create the OpenSpec plan` to develop proposal,
+design, requirements/scenarios, tasks, Evidence and Acceptance Plan,
+Documentation Plan, support, and significant drafts where evidence permits; do
+not perform workspace, scaffold, mutation, validation, checkpoint, or handoff
+operations. Apply materially triggered Planning & Exploration, Research &
+Decisions, Architecture & Design, Documentation, and Testing & Evidence methods.
+Admission, owner confirmation, host/OpenSpec qualification, and writes remain
+local.
+
+### Outbound assignment
+
+Supply the authorized outcome or proposed target, roadmap relationship if known,
+exact project-context checkpoint, owner decisions, and material constraints.
+Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not duplicate the Initiate procedure.
+
+### Receiving returned advice
+
+Consume applicable prior work in `## Develop the intended planning meaning`;
+perform host checks and present recommended protected meaning through `##
+Confirm the protected planning meaning`. After confirmation and host/OpenSpec
+qualification, use the detailed realization in `## Create the OpenSpec plan`.
+Record accepted, narrowed, rejected, and contradicted substance and its reasons.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Assign each accepted prescription to its owning proposal, design, specification,
+`tasks.md`, Evidence and Acceptance Plan, Documentation Plan, or change-local
+support surface. Preserve substantial drafts locally with exact Documentation
+Plan and implementing-task locators. Tasks contain decision-bearing detail or
+exact local references, boundaries, and proof. Run the repository-only
+fresh-agent test before Plan Review; no executor should rediscover settled
+architecture, document structure, or evidence strategy.
+
+When a substantial accepted document draft exists, preserve it in an existing
+plan or support location before finalizing tasks. Record its exact locator and
+full-document, section, or supporting scope in the Documentation Plan. Each
+implementing task names its target, draft locator and governing portion,
+protected content and boundaries, permitted mechanical or editorial changes,
+return-to-planning conditions, and delivery proof. An Issue or conversation
+locator does not satisfy this requirement.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
