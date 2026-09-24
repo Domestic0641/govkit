@@ -39,8 +39,11 @@ or a concrete blocker prevents safe progress.
 You can start with the governed agent: “Develop roadmap X using an external
 advisory agent.” It returns a complete outbound assignment for you to send. If
 the external advisory agent needs repository state that is not already
-reachable, the governed agent uses Operations' separately authorized
-exact-state transfer and publication mechanics first.
+reachable, a clear qualified outbound request authorizes one safe non-force
+publication attempt for remote inspection. The governed agent uses Operations'
+exact-state transfer mechanics and independently verifies the remote checkpoint
+before returning the assignment. An unsafe or unverifiable transfer returns a
+blocker, not a local worktree path or an external assignment.
 
 You can also start directly with the external advisory agent: “Inspect this
 repository at checkpoint X, follow `AGENTS.md` and its External Advisory

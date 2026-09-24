@@ -143,11 +143,20 @@ Qualify only enough current or local state to identify:
 - required sources; and
 - the required External Governed Work Packet return.
 
-If the receiving agent or environment cannot already inspect the required
-state, use Operations' [exact-state handoff
+For remote inspection, a local Paseo worktree, filesystem path, or unpublished
+branch is not an inspectable source. If the exact required checkpoint is not
+already remotely reachable, a clear, qualified owner Direction to produce this
+governed-agent-first outbound assignment supplies the separate authority for
+one safe ordinary non-force publication attempt. Do not ask for a second push
+confirmation. Apply Operations' [exact-state handoff
 procedure](operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments)
-to make the qualified checkpoint reachable. External Advisory does not own Git
-publication mechanics.
+for destination, history, ancestry, publication, and independent verification
+that the remote ref equals the exact checkpoint. Construct and return the
+external assignment only after that verification succeeds. If transfer is
+unsafe, fails, or cannot be verified, report the blocker to the owner without
+an external handoff or a local-only substitute. For local inspection, use the
+qualified exact local checkpoint without remote publication. External Advisory
+supplies this outbound authority rule; Operations owns Git mechanics.
 
 For the Passio Mobile outbound assignment, return this whole-response envelope:
 

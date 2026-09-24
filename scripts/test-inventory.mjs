@@ -4,6 +4,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/improvement-organization.test.mjs',
   'tests/roadmap-organization.test.mjs',
   'tests/governed-publication-policy.test.mjs',
+  'tests/external-advisory-publication.test.mjs',
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([

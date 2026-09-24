@@ -640,9 +640,12 @@ checkpoint when durable state is needed.
 #### Different machine or environment without access
 
 Only when separately authorized, publish the exact committed checkpoint so the
-receiving environment can inspect it. Publication authority comes from the
-calling workflow or owner. The need for a handoff does not itself authorize
-publication.
+receiving environment can inspect it. "Separately authorized" means authority
+supplied outside this generic transfer procedure, by a qualified calling
+workflow or exact owner Direction. The need for a handoff does not itself
+authorize publication. The calling workflow determines whether its owner's
+Direction supplies that authority; this procedure does not add an approval
+gate or infer authority for generic handoffs.
 
 ### Make a committed checkpoint remotely inspectable
 
