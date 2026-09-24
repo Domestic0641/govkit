@@ -60,7 +60,11 @@ Selecting External Advisory SHALL NOT itself require a GitHub Issue. The ordinar
 
 Separately qualified transport authority MAY cover creation of one dedicated Issue in the named repository, reading it, publishing the authorized return into a designated response section, and verifying the result. The advisory role and credentials SHALL grant no governed-file, branch, lifecycle, Stage 2, acceptance, merge, or release authority. The published substantive return SHALL match the displayed authorized return in full. The advisor SHALL retain manual return when content, destination, capability, authority, single-writer ownership, or verification cannot be established. A body-replacement path SHALL state that pre-write reading, coordinated single-writer ownership, and post-write read-back do not provide atomic concurrent-edit protection; when concurrent body editing is credible, the advisor SHALL stop before replacement.
 
+Authority to create one dedicated return Issue SHALL cover only the disclosed title and initial body. Labels, assignees, milestones, a pull request, and other metadata or GitHub effects SHALL require separate disclosure and authority. An ambiguous or partially successful creation or update SHALL leave its actual object and state visible for inspection and reporting; the advisor SHALL NOT automatically close, delete, replace, or duplicate it as cleanup without authority for that exact effect.
+
 Publication or receipt of an Issue SHALL NOT establish lifecycle entry or adoption. The receiver SHALL apply normal workflow qualification, packet applicability, host validation, and governing decision gates before consuming advice as prior work. A production return Issue SHALL remain open after publication. Later closure SHALL require qualified transport authority and recorded consumption and necessary source preservation. Closure SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
+
+For transport purposes, consumption SHALL require qualified retrieval, applicability and material host checks, the governing assessment or confirmation, the recorded applicable accepted, narrowed, rejected, superseded, or other disposition, and the required source-preservation decision. Download alone SHALL NOT count as consumption. Acceptance or implementation of every recommendation SHALL NOT be required for separately authorized Issue closure.
 
 Receipt, discovery, or accessibility of an External Governed Work Packet SHALL NOT establish lifecycle position, workflow entry, target eligibility, or mutation authority. Before consuming it as applicable prior work, the receiving governed agent SHALL apply the current governed frame, lifecycle position, target, route, authority, and selected wrapper's ordinary entry or admission predicates. If that qualification selects another lifecycle owner, the agent SHALL preserve reusable advisory substance and route it through the qualified workflow. Packet receipt SHALL NOT create a separate admission workflow, a new gate, or duplicate frame reconstruction.
 
@@ -184,6 +188,10 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 - **WHEN** the owner authorizes the displayed return and creation of one dedicated Issue in a named repository
 - **THEN** the advisor may create that Issue, verify its identity and response boundary, publish the authorized return, and verify its full content
 
+#### Scenario: Dedicated Issue creation excludes incidental effects
+- **WHEN** the owner authorizes one dedicated return Issue with a disclosed title and initial body
+- **THEN** the advisor creates that object without optional labels, assignees, milestone, PR, or other effects unless separately authorized
+
 #### Scenario: Designated return Issue is reused
 - **WHEN** the owner authorizes the displayed return to one existing identified Issue
 - **THEN** the advisor verifies that exact Issue and its safe response boundary before publication
@@ -200,6 +208,10 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 - **WHEN** a transport action returns without a reliable result
 - **THEN** the advisor inspects the exact intended object before considering a separately authorized retry and does not blindly create another Issue or overwrite unexpected text
 
+#### Scenario: Partial transport effect remains visible
+- **WHEN** Issue creation or update partly succeeds or leaves an uncertain residual state
+- **THEN** the advisor reports and preserves that object and state without unauthorized closing, deletion, replacement, or duplicate creation
+
 #### Scenario: Concurrent body editing is credible
 - **WHEN** coordinated single-writer ownership cannot be established for whole-body replacement
 - **THEN** the advisor stops before replacement and uses manual return or another separately supported non-overwriting method
@@ -211,6 +223,10 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 #### Scenario: Qualified receiver closes consumed transport
 - **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
 - **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
+
+#### Scenario: Rejected advice completes transport consumption
+- **WHEN** the qualified receiver assesses an applicable packet, records a rejected or superseded result, and completes required source preservation
+- **THEN** the packet can be consumed for transport purposes and the Issue can be separately closed without implying that its advice was accepted
 
 #### Scenario: Missing GitHub capability uses manual return
 - **WHEN** the required Issue operation, permission, safe ownership, or complete read-back is unavailable
