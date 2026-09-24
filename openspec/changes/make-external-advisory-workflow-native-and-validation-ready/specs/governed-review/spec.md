@@ -38,6 +38,8 @@ External Stage 1 SHALL normally extend a supported material finding into proport
 
 When that external review result is considered for remote publication, the owner-visible preview SHALL show a faithful Executive Summary and the entire exact agent-facing packet proposed for publication. The Issue's substantive response SHALL contain the complete packet with minimal assignment and provenance framing, without duplicating the owner briefing or including owner-only publication negotiation and state-dependent preview text. Summary and packet SHALL derive from one finding set. Publication SHALL NOT grant Stage 2 disposition or correction authority; the shared External Advisory and Operations rules own the publication effect.
 
+Review skills SHALL expose a stable substantive `Stage 1 — inspect and challenge` section separate from local Preflight and reviewer setup. The external advisor SHALL perform only that substantive Stage 1 and triggered read-only methods. Stage 2 SHALL preserve the actual accepted or narrowed correction, document draft, task and evidence effects, and explicit divergence before routing downstream.
+
 #### Scenario: Owner returns external Stage 1 work
 - **WHEN** the owner supplies an applicable External Governed Work Packet for Roadmap Develop Review, Plan Review, or Change Review and directs the presiding governed workflow to continue
 - **THEN** Preflight validates its applicability, the presiding governed agent fills material local gaps, and Stage 2 consumes the substantive result without repeating unchanged Stage 1 work

@@ -27,6 +27,8 @@ Applicable external roadmap substance SHALL be completed prior work through the 
 
 Roadmap Develop SHALL preserve protected-strategy confirmation before canonical protected roadmap writes. External advisory MAY develop conditional prospective objective wording, item structure, sequence, dependencies, boundaries, next usable states, success evidence, roadmap and support text, and proposal disposition recommendations before that confirmation. Once strategy is confirmed, Roadmap Develop SHALL validate named assumptions and faithfully materialize applicable realization.
 
+Roadmap Develop SHALL distinguish authoring advice, which performs read-only Authoring steps 1–4 and develops the recommended protected strategy without confirmation, from review advice, which performs substantive Stage 1 only. Its receiving work SHALL preserve objective, sequence rationale, dependencies, boundaries, next usable states, and specific accepted corrections in roadmap-owned records so Change Initiate need not rediscover item meaning.
+
 #### Scenario: External agent develops roadmap strategy
 - **WHEN** an applicable packet contains repository-grounded objective, alternatives, dependencies, sequence, item boundaries, next usable states, candidate protected meaning, and proposed roadmap content
 - **THEN** Roadmap Develop verifies current and local gaps and materializes the governed roadmap result without repeating unaffected strategic analysis

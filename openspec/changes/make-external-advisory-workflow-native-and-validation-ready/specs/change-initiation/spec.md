@@ -27,6 +27,8 @@ Change Initiate SHALL preserve confirmation of protected first-plan meaning befo
 
 When validated external prospective realization identifies delivery work that can be independently implemented or proved, Change Initiate SHALL preserve those boundaries as separate tracked tasks or selective subtasks. Each resulting task SHALL name a concrete delivery responsibility and SHALL contain or point unambiguously to its settled proposal, design, specification, or retained advisory realization and relevant proof. It SHALL NOT compress applicable realization into a generic checkbox that requires Change Execute to choose consequential architecture, requirement meaning, decomposition, documentation ownership, or evidence strategy already settled by the plan. Normal mechanical path or syntax choices MAY remain with Execute.
 
+When external work supplies detailed first-plan realization or a substantial draft, Change Initiate SHALL distribute accepted meaning faithfully among proposal, design, specifications, tasks, Evidence and Acceptance Plan, Documentation Plan, and change-local support. The Documentation Plan and implementing tasks SHALL point to an exact local draft locator. Before Plan Review, the plan SHALL pass the repository-only fresh-agent test without requiring consequential redesign.
+
 #### Scenario: External packet contains a developed first plan
 - **WHEN** an applicable packet contains candidate protected meaning and substantive plan content for one eligible outcome
 - **THEN** Change Initiate checks current local and Governance-owned gaps, preserves applicable owner decisions, and materializes the plan without repeating unaffected planning reasoning

@@ -29,6 +29,8 @@ When inspectable evidence supports it, external Plan Review SHALL precompute cor
 
 An external Plan Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete correction-ready `# External Governed Work Packet`. The summary SHALL cover the overall assessment, each material finding and why it matters, likely correction, valid plan content, material uncertainty and local checks, and the next governed step without claiming Stage 2 authority.
 
+Plan Review SHALL inspect whether accepted advisory or review realization survives at execution fidelity. It SHALL block vague advisory-derived tasks, inaccessible or remote-only realization, missing substantial-draft locators, lost Stage 2 task edits, omitted proof obligations, and execution that requires consequential redesign. Finding-label coverage alone SHALL NOT establish realization fidelity.
+
 #### Scenario: External agent reviews a complete plan
 - **WHEN** the owner returns an applicable packet containing substantive Plan Review Stage 1 work against the qualified plan checkpoint
 - **THEN** Plan Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
