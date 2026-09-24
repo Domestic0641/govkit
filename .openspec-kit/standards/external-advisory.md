@@ -308,17 +308,39 @@ Substantive external advisory work is read-only. The advisory role grants no
 write authority. A separate, exact owner Direction may authorize the disclosed
 Issue transport effect under [Operations and
 handoffs](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
-The ordinary outbound assignment needs no Issue. Before any remote return,
-show the owner the complete publishable Markdown, identify the repository and
-the exact existing Issue or proposed creation of one dedicated return Issue,
-and request Direction for that exact publication. For external Plan Review or
-Change Review, the preview is the Executive Summary immediately followed by
-the complete packet. Resolve chat-only formatting before this preview. A
-change to the text, including an editorial change, requires a new preview and
-Direction. Viewing or drafting the preview is not publication authority.
-Issue transport grants no governed file, branch, review, lifecycle, merge, or
-release authority. Native Codex work remains available without an advisor or
-Issue.
+The ordinary outbound assignment needs no Issue. When remote return is a
+relevant next step, show the owner the entire exact agent-facing payload in
+publishable Markdown, identify the repository and exact existing Issue or
+proposed creation of one dedicated return Issue, then ask directly whether to
+publish that payload there. For external Plan Review or Change Review, show a
+faithful owner-facing Executive Summary immediately before the complete packet
+preview. Keep the summary and publication negotiation outside the agent-facing
+payload; the Issue receives minimal assignment/provenance framing and the full
+packet. Resolve chat-only formatting before preview. A change to the payload,
+including an editorial change, requires a new preview and Direction. The
+question, preview, silence, or refusal grants no publication authority.
+
+After verified publication, automatically return a compact receiving-agent
+handoff with the target, owning workflow, exact Issue locator, and advisor-
+inspected checkpoint. Direct the receiver to root `AGENTS.md`, the owning
+procedure, and qualification of the canonical branch and worktree and, when
+Paseo-bound, actual startup-session placement before mutation. If placement
+fails, use canonical transfer or workspace provisioning before continuation.
+The Issue carries the detailed packet; the handoff only locates it. A failed
+or unverified publication yields its actual result or manual return, never a
+success handoff. Issue transport grants no governed file, branch, review,
+lifecycle, merge, or release authority. Native Codex work remains available
+without an advisor or Issue.
+
+Use this short handoff shape after a verified return, filling in the actual
+values without copying the packet's findings:
+
+> Continue `<workflow>` for `<target>` from the external advisory return at
+> `<Issue URL>`, inspected at `<checkpoint>`. Start at root `AGENTS.md` and the
+> owning `osgk-*` procedure. Treat the Issue as prior advisory work. Before
+> mutation, qualify the canonical branch/worktree and, when Paseo-bound, the
+> actual startup-session placement. If placement fails, follow the canonical
+> transfer or workspace-provisioning procedure.
 
 ## Preserve useful source reasoning
 

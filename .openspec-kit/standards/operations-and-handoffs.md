@@ -329,9 +329,10 @@ Substantive advisory work is read-only; the advisory role grants no write
 authority. An outbound assignment requires no Issue. Issue return is a narrow,
 separately authorized transport effect, not an Improvement Capture packet,
 roadmap decision, change authority, or approval to publish anything else.
-Before a write, disclose the repository, complete final Markdown, and either
-the exact designated Issue or the proposed creation of one dedicated return
-Issue. Obtain owner Direction for that exact publication. A changed preview
+Before a write, disclose the repository, entire exact agent-facing payload,
+and either the exact designated Issue or the proposed creation of one dedicated
+return Issue. Obtain owner Direction for that exact publication. External
+Advisory owns the direct owner question after that preview. A changed preview
 requires renewed Direction. Verify private access and the connector's actual
 read and write operations. Prefer an ordinary Issue comment only when that
 exact operation and independent comment read-back are available; a PR
@@ -340,8 +341,9 @@ conversation comment operation does not establish this capability.
 When the comment path is unavailable, use a designated `## Advisory response`
 section in the Issue body if body replacement and independent read-back are
 supported. The approved response is one complete payload. For external Plan
-Review or Change Review it contains the Executive Summary immediately followed
-by the complete packet. Convert chat-only formatting to portable Markdown
+Review or Change Review it contains the complete packet with minimal assignment
+and provenance framing; the owner-facing Executive Summary and negotiation
+remain outside the Issue response. Convert chat-only formatting to portable Markdown
 before preview; do not shorten the payload or add a newly assigned Issue number
 to approved substantive text. Keep the number in transport framing.
 
@@ -378,7 +380,8 @@ exact action. Do not overwrite a relied-on earlier response: retain its full
 version or a recoverable locator, and obtain a new preview and Direction for a
 revision. A successor Issue or cleanup needs its own exact authority.
 
-After verified publication, return the exact locator and leave a production
+After verified publication, return the compact receiving-agent handoff specified
+by External Advisory and leave a production
 Issue open. The receiver first qualifies its governing workflow, then checks
 packet applicability and material host facts, performs the required local
 confirmation or Stage 2 assessment, records accepted, narrowed, rejected, or

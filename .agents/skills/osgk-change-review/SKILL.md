@@ -45,6 +45,9 @@ description: Verify one completed OpenSpec delivery through context-integrated o
   remedy. In an external return, put `# Executive Summary` immediately before
   the complete `# External Governed Work Packet`; both describe one finding
   set. Stage 2 records narrowing or rejection before remediation reuses it.
+  For remote return, show the owner that summary and the entire exact packet
+  preview; publish the complete packet without owner-only negotiation, as the
+  shared External Advisory procedure requires.
   Change Review retains Preflight, local and runtime evidence, Stage 2,
   acceptance, correction routing, records, and lifecycle authority.
   Before Change Review reports durable incorporation of returned external Stage

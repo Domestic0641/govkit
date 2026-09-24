@@ -38,6 +38,9 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   Name preserved plan surfaces and local checks needed for the correction.
   In an external return, put `# Executive Summary` immediately before the
   complete `# External Governed Work Packet`; both describe one finding set.
+  For remote return, show the owner that summary and the entire exact packet
+  preview; publish the complete packet without owner-only negotiation, as the
+  shared External Advisory procedure requires.
   Stage 2 records narrowing or rejection before Change Update reuses it.
   Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
   stability.

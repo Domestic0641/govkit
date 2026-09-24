@@ -59,12 +59,19 @@ request and supplied material are genuinely ambiguous.
 
 An advisor can inspect an available local checkpoint or an exact remote
 checkpoint. The outbound assignment needs no Issue. For remote return, the
-advisor shows you the complete final Markdown and names the repository and
-existing Issue or proposed creation of one dedicated Issue. Only your exact
-Direction permits that publication. A changed preview needs a new Direction.
+advisor shows you a faithful summary for Plan or Change Review, the entire
+exact agent-facing packet, and the repository and existing Issue or proposed
+creation of one dedicated Issue. It then asks directly whether to publish that
+packet there. Only your exact Direction permits publication; a changed packet
+needs a new preview and Direction. The summary and publication discussion stay
+outside the published agent packet.
 The [Issue return procedure](../standards/operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue)
 checks the destination and complete published text; if it cannot do so safely,
-the advisor returns the packet manually. A production Issue stays open until
+the advisor returns the packet manually. After verified publication, it
+automatically returns a short receiving-agent handoff with the Issue locator,
+inspected checkpoint, and instructions to check the canonical workspace and
+applicable Paseo session placement before mutation. The complete packet stays
+in the Issue. A production Issue stays open until
 the receiving Codex agent qualifies its workflow, assesses the advice, and
 records what it used, narrowed, rejected, or superseded. Closing it requires
 separate authority. A packet never starts a workflow by itself. You may use

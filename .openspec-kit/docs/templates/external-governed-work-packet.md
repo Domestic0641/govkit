@@ -10,6 +10,12 @@ outbound External Governed Advisory Handoff envelope. If the assignment
 explicitly requests several independent packets, each may use a separate
 copy-pastable Markdown code block with minimal surrounding text.
 
+For an external Plan or Change Review remote return, show the owner a faithful
+Executive Summary before previewing this entire exact packet for publication.
+Keep the summary and publication negotiation outside the agent-facing packet.
+After verified publication, the short receiver handoff locates this full
+packet; it does not replace or shorten the packet.
+
 ## Provenance
 
 - **Workflow:**
