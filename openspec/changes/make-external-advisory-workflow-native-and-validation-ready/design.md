@@ -1,6 +1,6 @@
 ## Context
 
-The existing External Advisory standard, Review & Response, Operations, five consumer skills, and seven accepted capability requirements already support reusable detailed advice. The [attributed source](external-advisory.md) supplies the recommended architecture at checkpoint `385af1377c7e314af3d378f122ab2f471277ddf4`. The owner's standalone choice and instruction to proceed confirm this first-plan sequence. The active roadmap owns no item for the change. Current OpenSpec is `1.8.0`, schema `spec-driven`; direct comparison found existing requirement owners for all seven deltas.
+The existing External Advisory standard, Review & Response, Operations, five consumer skills, and accepted capability requirements already support reusable detailed advice. The [attributed source](external-advisory.md) supplies the recommended architecture at checkpoint `385af1377c7e314af3d378f122ab2f471277ddf4`. The owner's standalone choice and instruction to proceed confirm this first-plan sequence. The active roadmap owns no item for the change. Current OpenSpec is `1.8.0`, schema `spec-driven`; direct comparison found existing requirement owners for the six deltas. Improvement Capture's delivered guidance applies its already accepted requirement and needs no delta.
 
 ## Goals / Non-Goals
 
@@ -72,4 +72,4 @@ Research & Decisions, Planning & Exploration, Architecture & Design, Testing & E
 
 ## Migration Plan
 
-This changes documentation and workflow contracts without stored data migration. Delivery updates the standards, consumers, template, guidance, focused checks, and seven spec deltas in one governed execution. If a transport check fails, keep manual return and report the unresolved connector limitation without weakening native operation or authority. Roll back the change as one documentation/spec unit if review finds the proposed gate semantics invalid.
+This changes documentation and workflow contracts without stored data migration. Delivery updates the standards, consumers, template, guidance, focused checks, and six spec deltas in one governed execution. If a transport check fails, keep manual return and report the unresolved connector limitation without weakening native operation or authority. Roll back the change as one documentation/spec unit if review finds the proposed gate semantics invalid.

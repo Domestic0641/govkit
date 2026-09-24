@@ -24,7 +24,6 @@ None.
 - `governed-work`: Clarify normal workflow admission before packet use, one advisory route, progressive discovery, access and return boundaries, conditional prospective realization, and faithful downstream use.
 - `change-initiation`: Permit detailed external first-plan realization before local confirmation while preserving confirmation-before-write and independently completable realization in tasks.
 - `roadmap-development`: Permit detailed external roadmap realization before protected strategy confirmation.
-- `improvement-reporting`: Permit a complete external candidate proposal specification before capture approval.
 - `governed-review`: Strengthen external Stage 1 realization, Stage 2 treatment, and the exact Executive Summary then packet return for external Plan/Change Review.
 - `plan-review`: Require supportable correction detail and the owner-first external review return.
 - `change-review`: Require supportable remediation detail and the owner-first external review return.

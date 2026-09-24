@@ -13,7 +13,7 @@
 - [x] 2.1 Update `osgk-change-initiate` from `specs/change-initiation/spec.md` and retained advisory §8. Preserve confirmation before canonical first-plan writing while external advice may detail candidate proposal, design, deltas, tasks, evidence, documentation, and support earlier. Check the existing local gate and external conditional path (Automated Evidence 2).
 - [x] 2.2 Make Change Initiate preserve independently executable or provable external prescriptions in `tasks.md` under `specs/change-initiation/spec.md` “Detailed realization becomes executable work”. Check task-to-realization and proof links without duplicating full design text (Automated Evidence 4).
 - [x] 2.3 Update `osgk-roadmap-develop` from `specs/roadmap-development/spec.md` and retained advisory §8. Preserve protected-strategy confirmation before writes while permitting a detailed conditional external roadmap blueprint. Check both paths (Automated Evidence 2).
-- [x] 2.4 Update `osgk-improvement-capture` from `specs/improvement-reporting/spec.md` and retained advisory §8. Permit a complete external candidate proposal specification while preserving capture approval before the canonical packet. Check both paths (Automated Evidence 2).
+- [x] 2.4 Update `osgk-improvement-capture` under the accepted `openspec/specs/improvement-reporting/spec.md` requirement and retained advisory §8. Permit a complete external candidate proposal specification while preserving capture approval before the canonical packet. Check both paths (Automated Evidence 2).
 
 ## 3. External review composition
 
@@ -68,3 +68,9 @@ The completed tasks above remain the delivery history at `b293968e`. The followi
 - [x] 8.8 Update Getting Started and only directly affected packet/template or consumer links for the actual Codex assignment → ChatGPT complete preview → authorized Issue return → Codex qualification and consumption journey. Preserve native Codex operation and manual fallback. Close by following both user entry routes from their starting point (Automated Evidence 2, 5).
 - [x] 8.9 Reconcile task 4.1 and 6.1–6.8 individually in `evidence.md` against their original wording, actual inspection or operation, result and limit. Preserve #64 as Execute evidence and #65 as later external-review evidence. For 6.5 compare the original compressed negative specimen and corrected positive ledger at their true checkpoints; do not claim future executor behavior from either inspection. Reopen only unsupported obligations (Automated Evidence 2–4).
 - [x] 8.10 Recheck only changed complete delta scenarios, strict validation, affected documentation/distribution tests, links and `git diff --check`. Preserve unchanged platform and machine evidence. Record whether a separately authorized full real exchange and receiver consumption occurred or remain unobserved; do not manufacture Human Acceptance (Automated Evidence 1–5).
+
+## 9. Approved delta correction
+
+Tasks 1–8 retain their completion results at their recorded checkpoints. The approved correction removes a redundant `improvement-reporting` delta without undoing the delivered Improvement Capture guidance. The earlier seven-delta check in task 7.1 remains historical evidence; the current archive candidate needs the following new check.
+
+- [ ] 9.1 Reconcile the six remaining complete `MODIFIED` deltas with their accepted owners and full scenario sets, inspect parsed operations and strict validation, and record the corrected archive-applicability result under Automated Evidence 1. Confirm the Improvement Capture skill still follows the accepted requirement and no implementation change is needed. Run `git diff --check` and update current evidence without recasting historical seven-delta results.
