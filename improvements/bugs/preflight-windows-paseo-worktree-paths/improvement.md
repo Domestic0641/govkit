@@ -13,10 +13,11 @@ implementation, or other lifecycle authority.
 On Windows, Change Initiate passed its workspace checks and called Paseo. Git
 then failed to check out two tracked files because their paths were too long
 under the managed worktree root. The attempt left no usable workspace and
-stopped initiation. The Kit should identify a predictable path-length risk
-before creation and explain how to recover when it cannot predict the final
-path. An uncertain failed create must still require fresh state verification
-before another attempt.
+stopped initiation. The Kit should require Git's Windows long-path handling
+before worktree creation, identify any remaining predictable path-length risk,
+and explain how to recover when it cannot predict the final path. An uncertain
+failed create must still require fresh state verification before another
+attempt.
 
 ## Current understanding and evidence
 
@@ -46,26 +47,40 @@ Windows tools.
 ## Exploration, ideas, and options
 
 A documentation-only warning is simple but leaves the failure to appear during
-checkout. Requiring `core.longpaths=true` everywhere is broader than the
-observed need and would not cover other Windows programs. Automatically
-changing Git or system configuration would add an unexpected local effect.
+checkout. Requiring effective `core.longpaths=true` for supported Windows Kit
+operations directly addresses Git's disabled-by-default handling without
+administrator access. It does not cover other Windows programs, so it cannot
+replace a bounded path check. Automatically changing Git or system
+configuration would add an unexpected local effect; the Kit should instead
+stop with an explicit user-level remediation.
 
-A bounded admission check can inspect the longest tracked paths, the relevant
-Git configuration, and any worktree-root information available through Paseo's
-public interface. If Paseo cannot reveal the exact root before creation, the
-Kit should report the remaining risk rather than claim an exact prediction.
-Guidance can identify a repository-local Git setting or a shorter managed root
-when applicable. Before another create attempt, the existing branch,
-checkpoint, occupancy, and one-shot reconciliation guards must still pass.
+A layered admission check can first require `core.longpaths` to resolve to
+true and then inspect the longest tracked paths and any
+worktree-root information available through Paseo's public interface. If Paseo
+cannot reveal the exact root before creation, the Kit should report the
+remaining risk rather than claim an exact prediction. Guidance should provide
+`git config --global core.longpaths true` as the zero-admin correction and
+recommend a shorter managed root when applicable. Before another create
+attempt, the existing branch, checkpoint, occupancy, and one-shot
+reconciliation guards must still pass.
 
 ## Recommendation and likely value
 
-Determine what worktree-root information Paseo exposes before creation. Then
-add the smallest reliable Windows path check and failure guidance to the
-existing workspace admission route. Test an over-limit tracked path with
-long-path support disabled, a safe short-path case, and recovery after a failed
-create. This should prevent avoidable failed initiations and make the remaining
-limits clear before a repeated attempt.
+Make `core.longpaths=true` a prerequisite for supported Windows Kit
+operations that create or admit Git worktrees. The existing workspace
+admission route should inspect the effective Git value, accept any valid scope
+that resolves to true, and otherwise stop with this zero-admin remediation:
+
+```powershell
+git config --global core.longpaths true
+```
+
+Then determine what worktree-root information Paseo exposes before creation
+and add the smallest reliable path-budget and failure guidance to the same
+admission route. Test a missing or false setting, an over-limit tracked path
+with Git long-path handling enabled, a safe short-path case, and recovery after
+a failed create. This should prevent avoidable failed initiations while making
+the remaining non-Git and prediction limits clear.
 
 ## Related proposals and roadmap fit
 
@@ -83,8 +98,13 @@ failure remains a separate project outcome.
 
 ## Boundaries and limitations
 
-This packet does not authorize a Git setting change, a Paseo workspace retry,
-implementation, roadmap adoption, publication, or progression of the affected
-ETL change. It does not require administrator privileges or a Windows system
-policy change. Future planning must verify the then-current Paseo interface,
-Kit behavior, Git configuration, and path limits before choosing a guard.
+This packet does not authorize automatic Git configuration changes, a Paseo
+workspace retry, implementation, roadmap adoption, publication, or progression
+of the affected ETL change. The proposed user-level setting requires no
+administrator privileges and does not authorize a Windows registry or Group
+Policy change. A post-checkout admission check cannot guarantee that the
+initial clone succeeds, and Git's setting does not guarantee compatibility in
+Windows Explorer, IDEs, archivers, or other applications. Short worktree roots
+remain defense in depth. Future planning must verify the then-current Paseo
+interface, Kit behavior, Git configuration, and path limits before choosing
+the complete guard.
