@@ -26,7 +26,7 @@ The presiding governed agent SHALL treat applicable substantive work as complete
 
 When incorporating external work into a durable governed result, the presiding governed agent SHALL preserve material conclusions, supporting reasons, credible alternatives and trade-offs, boundaries, deferrals, limitations, applicable owner decisions, and revisit conditions to the extent needed for the current decision and reasonably foreseeable reuse. It MAY simplify or summarize when meaning is preserved. When current evidence, Governance, or an owner decision changes an external conclusion, it SHALL preserve useful unaffected reasoning and make the material divergence visible.
 
-Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide proportionately whether normal owning records preserve the packet's useful source reasoning and SHALL record the selected result in the workflow's existing record or support-material decision. When they do, the recorded result SHALL state that no separate packet retention is needed. When substantial original reasoning would otherwise be expensive to reconstruct, or would overload the canonical artifact if included there, the complete curated packet SHALL be retained as a linked, attributed, checkpoint-bound, noncanonical source in an existing workflow-appropriate support or reference boundary, and the recorded result SHALL include that packet locator. The applicable consumer workflow SHALL NOT report durable incorporation complete until one valid result is recorded. This decision SHALL NOT create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
+Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide and record whether repository-local lifecycle records carry enough useful source reasoning for a later governed agent to continue without the return Issue. The local state SHALL preserve, when material, the disposition, rationale, detailed work or correction, preserved boundaries, proof, assumptions, consequential host checks, and revisit conditions. When normal owning records suffice, no separate packet retention is required. Otherwise the missing useful substance SHALL be placed in an existing workflow-appropriate local support or reference boundary with attribution and inspected checkpoint. The remote Issue MAY remain historical source evidence but SHALL NOT be the sole operational memory for material downstream work after closure. The applicable consumer workflow SHALL NOT report durable incorporation or closure-ready preservation complete until one valid local result is recorded. This decision SHALL NOT require verbatim packet archival or create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
 
 The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree, dirty or untracked state, unpublished commits, installed versions, harness or provider configuration, platform or runtime constraints, dependencies, private or generated artifacts, actual test capability, and project configuration when those facts can change the result. This SHALL remain a gap check rather than a second cognitive review, and SHALL NOT expose private state merely to erase the boundary.
 
@@ -64,7 +64,7 @@ Separately qualified transport authority MAY cover creation of one dedicated Iss
 
 Authority to create one dedicated return Issue SHALL cover only the disclosed title and initial body. Labels, assignees, milestones, a pull request, and other metadata or GitHub effects SHALL require separate disclosure and authority. An ambiguous or partially successful creation or update SHALL leave its actual object and state visible for inspection and reporting; the advisor SHALL NOT automatically close, delete, replace, or duplicate it as cleanup without authority for that exact effect.
 
-After verified publication, the advisor SHALL automatically return a compact receiving-agent handoff naming the target, workflow, exact Issue locator and inspected checkpoint, root `AGENTS.md`, and owning procedure. It SHALL direct the receiver to qualify the canonical branch and worktree and, when Paseo-bound, actual startup-session placement before mutation, with canonical transfer or provisioning when placement fails. It SHALL leave the detailed packet in the Issue and SHALL NOT claim a successful handoff after failed or unverified publication. Publication or receipt of an Issue SHALL NOT establish lifecycle entry or adoption. The receiver SHALL apply normal workflow qualification, packet applicability, host validation, and governing decision gates before consuming advice as prior work. A production return Issue SHALL remain open after publication. Later closure SHALL require qualified transport authority and recorded consumption and necessary source preservation. Closure SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
+After verified publication, the advisor SHALL automatically return a compact receiving-agent handoff naming the target, workflow, exact Issue locator and inspected checkpoint, root `AGENTS.md`, and owning procedure. It SHALL direct the receiver to qualify the canonical branch and worktree and, when Paseo-bound, actual startup-session placement before mutation, with canonical transfer or provisioning when placement fails. It SHALL leave the detailed packet in the Issue and SHALL NOT claim a successful handoff after failed or unverified publication. Publication or receipt of an Issue SHALL NOT establish lifecycle entry or adoption. The receiver SHALL apply normal workflow qualification, packet applicability, host validation, and governing decision gates before consuming advice as prior work. A production return Issue SHALL remain open after publication. Exact publication Direction MAY also cover later state-only closure of that same Issue, disclosed as conditional on recorded consumption, sufficient repository-local source preservation, and the applicable stable terminal gate of authorized resulting governed work. Otherwise later closure SHALL require separate qualified transport authority. The receiver SHALL verify exact Issue identity and retained content before closure and independently read back the closed state and retained content; ambiguous or failed closure SHALL be reported without blind retry. Closure SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
 
 For transport purposes, consumption SHALL require qualified retrieval, applicability and material host checks, the governing assessment or confirmation, the recorded applicable accepted, narrowed, rejected, superseded, or other disposition, and the required source-preservation decision. Download alone SHALL NOT count as consumption. Acceptance or implementation of every recommendation SHALL NOT be required for separately authorized Issue closure.
 
@@ -112,7 +112,7 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 
 #### Scenario: Concise incorporation would lose substantial source reasoning
 - **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
-- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the complete packet as a linked noncanonical source in an existing appropriate reference boundary, records that preservation result and locator, and only then completes durable incorporation
+- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the missing useful reasoning in an existing local support or reference boundary with attribution and checkpoint, records the preservation result and locator, and only then completes durable incorporation
 
 #### Scenario: Normal records fully preserve a simple result
 - **WHEN** the useful content of a routine external result is fully represented in its owning records
@@ -120,7 +120,11 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 
 #### Scenario: Preservation decision is absent
 - **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
-- **THEN** the workflow remains incomplete until it records either that owning records are sufficient or the retained complete packet locator
+- **THEN** the workflow remains incomplete until it records either that repository-local owning records are sufficient or the local support locator that supplies the missing useful reasoning
+
+#### Scenario: Remote Issue is the only source of needed reasoning
+- **WHEN** a receiving workflow plans to close the return Issue but a later agent would need it to recover material rationale, detailed work, or proof
+- **THEN** the workflow preserves that substance locally and withholds closure-ready preservation status until the local record is sufficient
 
 #### Scenario: Current evidence changes one external conclusion
 - **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
@@ -190,6 +194,10 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 - **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
 - **THEN** the advisor asks directly whether to publish the exact displayed payload to that destination, and no GitHub Issue is created or changed without subsequent qualified Direction
 
+#### Scenario: Complete review packet still awaits publication decision
+- **WHEN** an external Plan or Change Review has completed its summary and packet for an eligible remote return but has not surfaced the exact destination and direct publication question
+- **THEN** the owner interaction remains incomplete until the advisor shows that destination and asks the question without publishing before Direction
+
 #### Scenario: Owner briefing stays out of published packet
 - **WHEN** an external Plan or Change Review return is previewed for publication
 - **THEN** the owner sees a faithful Executive Summary and the entire exact packet payload, while the Issue response contains the complete packet and minimal provenance without owner-only negotiation or stale preview-state text
@@ -233,6 +241,18 @@ Receipt, discovery, or accessibility of an External Governed Work Packet SHALL N
 #### Scenario: Qualified receiver closes consumed transport
 - **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
 - **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
+
+#### Scenario: Disclosed conditional close follows stable governed work
+- **WHEN** the exact publication approval disclosed later state-only closure of that Issue and the receiver has recorded consumption, sufficient local preservation, and the applicable stable terminal gate for authorized resulting work
+- **THEN** the receiver verifies the exact Issue and retained content, closes only its state, reads back closed state and content, and records the result without treating closure as acceptance or completion
+
+#### Scenario: No resulting mutation has no automatic close event
+- **WHEN** advice is rejected, superseded, or partly adopted without authorized resulting mutation
+- **THEN** the Issue remains subject to separate qualified closure authority after disposition and sufficient local preservation
+
+#### Scenario: Closure result is ambiguous or fails
+- **WHEN** a state-only close or its read-back cannot verify the exact Issue and retained content
+- **THEN** the receiver reports the actual observed state without a blind retry or a claim of verified closure
 
 #### Scenario: Rejected advice completes transport consumption
 - **WHEN** the qualified receiver assesses an applicable packet, records a rejected or superseded result, and completes required source preservation
