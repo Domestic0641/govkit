@@ -380,8 +380,9 @@ roadmap decision, or change approval. Use the steps below for one exact return.
    markers, wrong identity, unexpected body, or ambiguous update, report the
    residual state and keep manual return available. Read before any retry and
    retry only when the original authority still covers the exact action.
-7. **Hand off verified work.** Return External Advisory's compact receiving-agent
-   locator and leave a production Issue open. The receiver first qualifies its
+7. **Hand off verified work.** After full read-back, use External Advisory's
+   [receiver handoff presentation](external-advisory.md#return-advisory-work) and
+   leave a production Issue open. The receiver first qualifies its
    workflow, then packet applicability and material host facts, performs local
    confirmation or Stage 2, records the accepted, narrowed, rejected, or
    superseded disposition, and preserves useful source reasoning. Retrieval

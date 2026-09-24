@@ -32,6 +32,8 @@ durable state, establish approval or review, or decide that a result is ready.
 
 ### Structurally rewrite procedural and technical documents
 
+Use Documentation's [execution-path drafting method](../../../.openspec-kit/standards/documentation.md#draft-procedural-and-technical-documents-from-the-execution-path) to establish the reader's path and canonical owners. Documentation owns that method; this skill performs the local START / REWRITE / RECONCILE operation on the authorized text.
+
 When the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.
 
 During rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.

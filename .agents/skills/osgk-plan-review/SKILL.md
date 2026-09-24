@@ -69,7 +69,7 @@ finding` is insufficient.
 
 Finding coverage is not realization fidelity. Block plan stability when an
 accepted advisory or review finding appears by label but its decision-bearing
-detail is unavailable to Execute: vague tasks, chat- or Issue-only realization,
+detail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or Issue-only realization,
 missing substantial-draft locators, lost Stage 2 task edits, omitted evidence
 obligations, or consequential redesign left to execution. Check the actual plan,
 local support, and task references with repository-only access.

@@ -321,6 +321,8 @@ execution may still prepare the concrete prompts and evidence that Change
 Review will present. This rule imposes no fixed hierarchy, task size, or task
 count.
 
+### Preserve settled realization in delivery tasks
+
 A task is an execution index into settled meaning, not a replacement for that
 meaning. Every task derived from substantial advisory or review realization
 must name one concrete responsibility and its target, contain decision-bearing

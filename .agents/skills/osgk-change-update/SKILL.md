@@ -30,19 +30,20 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
   complete plan, roadmap trace, records, history,
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
-- When Stage 2 accepts externally supplied correction realization, consume it
-  as prior work under External Advisory and Review & Response. Adapt only current
-  OpenSpec mechanics, confirmed meaning, host results, and explicit Stage 2
-  divergences; do not silently redesign accepted realization. Preserve accepted
-  detailed realization at equal or greater execution fidelity while updating
-  the plan. Reconcile exact requirement/scenario and task edits, remediation,
-  substantial draft locators, Documentation Plan changes, Evidence and
+- When Stage 2 accepts detailed correction realization, preserve it from any
+  qualified source at equal or greater execution fidelity. For external advice,
+  consume it as prior work under External Advisory and Review & Response and
+  apply the [downstream-fidelity rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+  Adapt only current OpenSpec mechanics, confirmed meaning, host results, and
+  explicit Stage 2 divergences; do not silently redesign accepted realization.
+  Reconcile exact requirement/scenario edits, remediation, substantial draft
+  locators, Documentation Plan changes, Evidence and
   Acceptance Plan changes, boundaries, and proof obligations into their owning
   proposal, design, specifications, tasks, plans, or change-local support.
+  Reconcile `tasks.md` under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks).
   Precise review/support references may carry detail; a finding label, remote
-  Issue, or generic correction instruction alone may not. Apply the
-  [downstream-fidelity rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work)
-  and check that a fresh executor can work from repository-local sources.
+  Issue, or generic correction instruction alone may not. Check that a fresh
+  executor can work from repository-local sources.
 
 ## Consult when applicable
 

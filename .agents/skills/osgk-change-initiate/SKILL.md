@@ -62,7 +62,7 @@ Apply the [downstream-fidelity
 rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
 Assign each accepted prescription to its owning proposal, design, specification,
 `tasks.md`, Evidence and Acceptance Plan, Documentation Plan, or change-local
-support surface. Preserve substantial drafts locally with exact Documentation
+support surface. Apply Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when translating prescriptions into tasks. Preserve substantial drafts locally with exact Documentation
 Plan and implementing-task locators. Tasks contain decision-bearing detail or
 exact local references, boundaries, and proof. Run the repository-only
 fresh-agent test before Plan Review; no executor should rediscover settled
@@ -385,6 +385,7 @@ with these exact values:
    schema-reported artifacts from confirmed meaning, validated realization,
    host results, and recorded divergences. Do not reconstruct unaffected
    advisory substance from the shorter confirmation summary.
+   Use Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when authoring `tasks.md` from confirmed meaning and local sources.
    Immediately before the existing owner confirmation, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    decision-bearing protected-meaning preview. After authoring substantial
