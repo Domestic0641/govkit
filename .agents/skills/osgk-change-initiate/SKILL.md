@@ -23,34 +23,24 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
-- Apply the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) when used.
-  **External advisory output:** For a first-plan assignment, realize each
-  applicable native planning artifact rather than returning only a general
-  recommendation: the proposal, design when required, each affected
-  specification requirement and scenario, delivery tasks, Evidence and
-  Acceptance Plan, Documentation Plan, and justified support material. When
-  exact OpenSpec paths, operations, or mechanics depend on the current host,
-  provide the intended substance and required host validation rather than
-  inventing the local mechanic.
-  External advice may detail this candidate plan before local confirmation;
-  the governed agent still confirms protected meaning before the first
-  canonical plan write. Carry each validated prescription that can be
-  implemented or proved independently into a separate `tasks.md` task or
-  selective subtask. Name its responsibility and point unambiguously to the
-  settled proposal, design, specification, or retained advisory meaning and
-  its proof. Leave only mechanical path or syntax choices to Execute; a broad
-  task that makes Execute redesign settled meaning is incomplete.
-  Change Initiate retains OpenSpec admission, accepted-spec applicability,
-  protected-meaning admission, writes, validation, checkpointing, and Plan
-  Review handoff.
-  Before Change Initiate reports durable incorporation of returned external
-  work complete, it must record the source-preservation result required by
-  Operations in its existing plan or support-material decision. Without that
-  result, Change Initiate remains incomplete. Keep material rationale, plan
-  detail, boundaries, proof and revisit conditions in the plan and existing
-  change-local support, including reasons for material rejection or narrowing,
-  so later execution does not depend on the return Issue.
+- Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. Under [Planning &
+  Exploration](../../../.openspec-kit/standards/planning-and-exploration.md),
+  the advisor develops the read-only first plan and may detail conditional
+  proposal, design, changed requirements and scenarios, tasks, Evidence and
+  Acceptance Plan, Documentation Plan, and justified support. It identifies
+  intended substance and host checks when exact OpenSpec mechanics are
+  unavailable. Change Initiate retains admission, accepted-spec checks, and
+  protected-meaning confirmation before the first canonical plan write.
+  Carry each validated prescription that can be implemented or proved
+  independently into a separate `tasks.md` task or selective subtask. Point to
+  its settled meaning and proof; leave only mechanical paths and syntax to
+  Execute. Before reporting returned advice incorporated, record whether a later
+  agent can continue without the Issue. Keep accepted meaning in proposal,
+  design, and deltas; delivery and proof boundaries in tasks and plans; and
+  substantial rationale in existing change-local support only when needed.
+  Retain attribution and material reasons for rejection or narrowing. A link
+  alone does not establish local continuation. Change Initiate retains writes,
+  validation, checkpointing, and Plan Review handoff.
 
 ## Consult when applicable
 

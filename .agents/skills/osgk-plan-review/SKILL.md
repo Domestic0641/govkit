@@ -29,31 +29,22 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
 - Owner-operated external Stage 1 follows the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) and Review's
-  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
-  **External advisory output:** For each supported material Stage 1 finding,
-  follow Review & Response's correction-ready rule: identify the affected
-  planning surface and provide useful correction realization when inspectable
-  evidence supports it, without claiming Stage 2 or mutation authority.
-  Name preserved plan surfaces and local checks needed for the correction.
-  In an external return, put `# Executive Summary` immediately before the
-  complete `# External Governed Work Packet`; both describe one finding set.
-  For remote return, show the owner that summary and the entire exact packet
-  preview; publish the complete packet without owner-only negotiation, as the
-  shared External Advisory procedure requires. Do not end the remote-return
-  interaction before showing the exact destination and asking the direct
-  publication question. Conditional Issue closure waits for sufficient local
-  preservation and the resulting work's stable terminal gate.
-  Stage 2 records narrowing or rejection before Change Update reuses it.
-  Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
-  stability.
-  Before Plan Review reports durable incorporation of returned external Stage
-  1 work complete, it must record the source-preservation result required by
-  Operations in `plan-review.md` or its existing support-material decision.
-  Without that result, Plan Review remains incomplete. Retain material
-  findings, correction detail, preserved boundaries, proof and disposition
-  reasons in `plan-review.md` or existing change-local support so a later agent
-  can continue without the return Issue.
+  standard](../../../.openspec-kit/standards/external-advisory.md) and [Review &
+  Response](../../../.openspec-kit/standards/review-and-response.md). The
+  advisor challenges the complete plan and, where evidence supports it, supplies
+  correction-ready affected and preserved meaning, replacement shape, proof
+  consequences, and host checks. Local Preflight and Stage 2 control findings,
+  narrowing, rejection, correction routing, and stability. An external return
+  follows the shared procedure: the owner sees `# Executive Summary` immediately
+  before the complete `# External Governed Work Packet`, and the interaction
+  remains open until the exact destination and direct publication question are
+  shown.
+  Before reporting returned advice incorporated, record whether a later agent
+  can continue without the Issue. Put material findings, dispositions,
+  correction detail, preserved boundaries, proof effects, and local checks in
+  `plan-review.md`; use existing change-local support only when that record
+  cannot carry needed detail. Retain attribution and material reasons for
+  rejection or narrowing. A link alone does not establish local continuation.
 
 ## Consult when applicable
 

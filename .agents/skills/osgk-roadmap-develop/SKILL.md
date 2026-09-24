@@ -22,25 +22,21 @@ description: Research, author, maintain, and internally review one strategic roa
   for authority, lifecycle route, declaration, stops, and footer.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
-- Apply the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) when used.
-  **External advisory output:** When developing roadmap strategy, provide the
-  applicable objective meaning, proposed item structure, sequence,
-  dependencies, boundaries, next usable states, and justified support or
-  correction content. A conditional roadmap blueprint may be detailed before local
-  protected-strategy confirmation; it authorizes no roadmap write. The
-  governed workflow confirms protected meaning and checks current facts before
-  materializing accepted content. For roadmap review, use Review & Response's
-  external Stage 1 rules rather than inventing a separate roadmap-review packet method.
-  Roadmap Develop retains protected meaning, writes, review, Stage 2,
-  validation, checkpointing, and lifecycle authority.
-  Before Roadmap Develop reports durable incorporation of returned external
-  work complete, it must record the source-preservation result required by
-  Operations in its existing review or support-material decision. Without that
-  result, Roadmap Develop remains incomplete. Use its roadmap review and
-  references to retain material rationale, detailed blueprint, boundaries,
-  proof and revisit conditions locally, including reasons for material
-  rejection or narrowing, so continuation does not depend on the return Issue.
+- Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. For authoring, the advisor
+  develops the objective, alternatives, sequence, and dependencies, then may
+  detail a conditional roadmap, item, and support blueprint. The [Roadmaps
+  standard](../../../.openspec-kit/standards/roadmaps.md) owns strategy content.
+  Protected-strategy confirmation still precedes roadmap writes. For roadmap
+  review, the advisor performs eligible Stage 1 challenge and supported
+  correction detail under [Review & Response](../../../.openspec-kit/standards/review-and-response.md); local Preflight and Stage 2 retain
+  disposition and stability.
+  Before reporting returned advice incorporated, record whether a later agent
+  can continue without the Issue. Keep accepted strategy in `roadmap.md`, review
+  findings and disposition in `review.md` and its existing history, and detailed
+  rationale in existing roadmap-owned support only when needed. Retain
+  attribution and material reasons for rejection or narrowing. A link alone does
+  not establish local continuation. Roadmap Develop retains writes, validation,
+  checkpointing, and lifecycle authority.
 
 ## Consult when applicable
 

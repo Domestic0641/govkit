@@ -11,25 +11,21 @@ owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill
 owns Capture's investigation, same-context review, approval, local write,
 checkpoint, and optional Kit draft-PR route.
 
-Apply the [External Advisory
-standard](../../../.openspec-kit/standards/external-advisory.md) when used.
-**External advisory output:** Develop the candidate proposal substance as
-completely as the evidence warrants: the problem or opportunity, evidence,
-credible alternatives, recommendation, likely value, boundaries, likely
-ownership, roadmap relationship, risks, and revisit conditions. The advisor
-may provide a complete conditional candidate proposal specification, including
-sections and supporting evidence for faithful later materialization. The
-governed agent still qualifies privacy and fidelity and obtains capture
-approval before writing the canonical improvement packet.
-Capture retains privacy, capture approval, writes, validation, checkpointing,
-and external-effect authority.
-Before Capture reports durable incorporation of returned external work
-complete, it must record the source-preservation result required by External Advisory
-in its existing packet or support-material decision. Without that result,
-Capture remains incomplete. Keep the material disposition, rationale, detailed
-proposal, proof and revisit conditions in the packet or existing local support
-so a later agent can continue without the return Issue. Retain attribution and
-material reasons for rejecting or narrowing advice.
+Apply the [External Advisory standard](../../../.openspec-kit/standards/external-advisory.md) when used. The advisor investigates
+evidence, alternatives, and a candidate recommendation, then may develop a
+complete conditional proposal and support detail. The [Improvement Proposals
+standard](../../../.openspec-kit/standards/improvement-proposals.md) owns
+proposal meaning. Capture still checks privacy and fidelity and obtains capture
+approval before writing `improvement.md` or any canonical packet.
+
+Before reporting returned advice incorporated, record whether a later agent can
+continue without the Issue. Keep the recommendation, material reasoning,
+boundaries, and revisit conditions in `improvement.md`; material evidence and
+assumptions in `evidence.md`; and detailed candidate realization in an existing
+`support-brief.md` only when the packet would become overloaded. Retain
+attribution and material reasons for rejection or narrowing. A link alone does
+not establish local continuation. Capture retains its review, checkpoint, and
+external-effect authority.
 
 ## 1. Qualify the request
 
