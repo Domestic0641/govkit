@@ -770,6 +770,12 @@ runtime checks, and the likely Execute, Change Update, or roadmap consequence.
 They SHALL NOT manufacture irrelevant categories or claim final routing
 authority.
 
+When inspectable evidence supports it, external Change Review SHALL precompute remediation for affected implementation, tests, evidence, documentation, or defective plan meaning while preserving defect-class distinctions. It SHALL name valid surfaces, evidence to repeat, exact host checks, and likely downstream route. Stage 2 retains disposition, and accepted remediation realization SHALL remain prior work unless explicitly changed.
+
+An external Change Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete remediation-ready `# External Governed Work Packet`. The summary SHALL cover material findings, defect classes and consequences, likely remediation, preserved delivery, runtime or local checks, and the likely governed route without claiming Stage 2 authority.
+
+Change Review SHALL carry accepted implementation-only remediation with affected and preserved surfaces, exact work, test and document effects, host checks, and completion proof. A correction to protected meaning, task decomposition, document architecture, or evidence strategy SHALL route through Change Update with specific plan edits, draft locators, and proof consequences, rather than a finding label alone.
+
 #### Scenario: External agent reviews completed delivery
 - **WHEN** the owner returns an applicable packet containing substantive Change Review Stage 1 work against the qualified delivery checkpoint
 - **THEN** Change Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
@@ -785,6 +791,14 @@ authority.
 #### Scenario: External finding exposes a plan defect
 - **WHEN** the visible delivery conforms to a stable plan but the plan cannot produce the intended outcome
 - **THEN** the finding identifies the plan defect and likely Change Update consequence instead of inventing an implementation workaround
+
+#### Scenario: Accepted delivery finding carries remediation detail
+- **WHEN** Stage 2 accepts an external finding whose remediation is supportable from inspected evidence
+- **THEN** the downstream workflow receives concrete affected and preserved surfaces, proposed fix, evidence consequences, and remaining checks without inventing the remedy anew
+
+#### Scenario: External Change Review is owner-readable
+- **WHEN** external Change Review Stage 1 completes
+- **THEN** its response presents a faithful Executive Summary first and the complete remediation-ready External Governed Work Packet second
 
 ### Requirement: Change Review verifies documentation conformity and actual surfaces
 

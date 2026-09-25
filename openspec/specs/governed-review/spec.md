@@ -1305,6 +1305,12 @@ rejects, narrows, or supersedes it. Any material divergence and its evidence
 consequences SHALL be recorded for the downstream correction or remediation
 workflow.
 
+External Stage 1 SHALL normally extend a supported material finding into proportionate prospective correction or remediation when inspectable evidence permits useful detail. It SHALL identify affected and preserved surfaces, proposed replacement meaning or mutations, evidence consequences, and exact host checks; it SHALL stop only at genuinely unavailable facts. Stage 2 SHALL assess finding and realization together, and accepted realization SHALL survive downstream unless Stage 2 explicitly rejects, narrows, or supersedes it. For external Plan Review and Change Review Stage 1, the returned response SHALL present `# Executive Summary` immediately before the complete `# External Governed Work Packet`. The summary SHALL faithfully convey the same material findings and practical implications and SHALL NOT be a packet field, second finding set, review stage, Stage 2 disposition, durable canonical record, or authority grant. This presentation rule SHALL NOT add a mandatory preface for Change Initiate, Roadmap Develop authoring, Improvement Capture, or Roadmap Review.
+
+When that external review result is considered for remote publication, the owner-visible preview SHALL show a faithful Executive Summary and the entire exact agent-facing packet proposed for publication. The Issue's substantive response SHALL contain the complete packet with minimal assignment and provenance framing, without duplicating the owner briefing or including owner-only publication negotiation and state-dependent preview text. Summary and packet SHALL derive from one finding set. Publication SHALL NOT grant Stage 2 disposition or correction authority; the shared External Advisory and Operations rules own the publication effect.
+
+Review skills SHALL expose a stable substantive `Stage 1 — inspect and challenge` section separate from local Preflight and reviewer setup. The external advisor SHALL perform only that substantive Stage 1 and triggered read-only methods. Stage 2 SHALL preserve the actual accepted or narrowed correction, document draft, task and evidence effects, and explicit divergence before routing downstream.
+
 #### Scenario: Owner returns external Stage 1 work
 - **WHEN** the owner supplies an applicable External Governed Work Packet for Roadmap Develop Review, Plan Review, or Change Review and directs the presiding governed workflow to continue
 - **THEN** Preflight validates its applicability, the presiding governed agent fills material local gaps, and Stage 2 consumes the substantive result without repeating unchanged Stage 1 work
@@ -1328,6 +1334,26 @@ workflow.
 #### Scenario: Stage 2 accepts finding realization
 - **WHEN** Stage 2 accepts an external finding and its supported correction or remediation realization
 - **THEN** the downstream workflow consumes that realization as prior work together with explicit Stage 2 divergences rather than redesigning it silently
+
+#### Scenario: External reviewer supplies a usable correction
+- **WHEN** inspectable evidence supports both a material finding and concrete correction detail
+- **THEN** Stage 1 supplies the conditional mutation prescription before Stage 2
+
+#### Scenario: Owner summary reflects the full result
+- **WHEN** external Plan Review or Change Review Stage 1 returns a substantial result
+- **THEN** `# Executive Summary` appears immediately before the complete packet and faithfully summarizes every material finding, likely fix, preserved work, and important uncertainty
+
+#### Scenario: Stage 2 narrows one prescription
+- **WHEN** Stage 2 accepts a finding but narrows one proposed correction
+- **THEN** the record states that divergence and downstream work preserves unaffected accepted realization
+
+#### Scenario: Summary and packet agree
+- **WHEN** a material finding appears in the complete external Plan or Change Review packet
+- **THEN** its practical meaning appears in the preceding Executive Summary without changing disposition or evidence
+
+#### Scenario: Roadmap Review keeps its return contract
+- **WHEN** external Roadmap Review returns Stage 1 work
+- **THEN** it follows its existing review composition without inheriting the Plan/Change-specific mandatory Executive Summary envelope
 
 ### Requirement: Shared review applies Documentation by lifecycle target
 

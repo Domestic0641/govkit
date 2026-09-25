@@ -685,6 +685,10 @@ conclusion under the shared concrete-reason rule.
 
 Applicable external roadmap substance SHALL be completed prior work through the host-validation boundary. The external advisory agent MAY develop detailed objective meaning, item structure, sequence, dependencies, boundaries, next usable states, and correction language. Roadmap Develop SHALL adapt only qualified host mechanics, preserve unaffected substantive strategy, and reopen only material dependent on a contradictory current fact. This requirement SHALL NOT redesign roadmap governance or transfer protected-meaning, write, Stage 2, or lifecycle authority.
 
+Roadmap Develop SHALL preserve protected-strategy confirmation before canonical protected roadmap writes. External advisory MAY develop conditional prospective objective wording, item structure, sequence, dependencies, boundaries, next usable states, success evidence, roadmap and support text, and proposal disposition recommendations before that confirmation. Once strategy is confirmed, Roadmap Develop SHALL validate named assumptions and faithfully materialize applicable realization.
+
+Roadmap Develop SHALL distinguish authoring advice, which performs read-only Authoring steps 1–4 and develops the recommended protected strategy without confirmation, from review advice, which performs substantive Stage 1 only. Its receiving work SHALL preserve objective, sequence rationale, dependencies, boundaries, next usable states, and specific accepted corrections in roadmap-owned records so Change Initiate need not rediscover item meaning.
+
 #### Scenario: External agent develops roadmap strategy
 - **WHEN** an applicable packet contains repository-grounded objective, alternatives, dependencies, sequence, item boundaries, next usable states, candidate protected meaning, and proposed roadmap content
 - **THEN** Roadmap Develop verifies current and local gaps and materializes the governed roadmap result without repeating unaffected strategic analysis
@@ -708,6 +712,14 @@ Applicable external roadmap substance SHALL be completed prior work through the 
 #### Scenario: Current roadmap fact affects one conclusion
 - **WHEN** current roadmap or repository evidence contradicts one assumption in otherwise applicable external strategy or review
 - **THEN** Roadmap Develop reopens only the dependent roadmap material and preserves unaffected external substance
+
+#### Scenario: External roadmap blueprint precedes confirmation
+- **WHEN** an advisor recommends a candidate roadmap strategy before protected strategy is confirmed
+- **THEN** it may detail conditional roadmap mutations without making the canonical write
+
+#### Scenario: Confirmed strategy uses the blueprint
+- **WHEN** the owner confirms that strategy and host checks preserve its assumptions
+- **THEN** Roadmap Develop uses applicable detailed realization rather than redesigning it
 
 ### Requirement: Roadmap authoring applies the canonical writing readiness check
 

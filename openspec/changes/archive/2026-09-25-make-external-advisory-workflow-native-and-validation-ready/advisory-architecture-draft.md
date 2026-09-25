@@ -108,7 +108,7 @@ Provide complete substantive lifecycle result, detailed realization, and substan
 
 ### Use an external advisor for independent reasoning
 
-During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent read-only advice through the [External Advisory procedure](../standards/external-advisory.md).
+During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent read-only advice through the [External Advisory procedure](../../../../.openspec-kit/standards/external-advisory.md).
 
 This is particularly useful when you want a more capable or higher-reasoning model to do intensive research, exploration, planning, architecture, review, or significant document drafting. The external advisor can develop detailed recommendations or a blueprint for the governed agent to use, but the governed workflow retains local validation, required decisions, writes, acceptance, and lifecycle authority.
 
