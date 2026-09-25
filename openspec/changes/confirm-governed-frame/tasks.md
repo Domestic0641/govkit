@@ -370,8 +370,8 @@ The prior delivery remains historical evidence only within unchanged claims.
   the newer unrelated placement/advisory rules, existing mutation declarations and
   footers, direct entry, admission, and stops. Remove mandatory QFD entry
   classification and obsolete duplicate frame rules. Verify V4, V8, and V11.
-- [x] 23.8 Apply D7's wrapper-owned checkpoint projection. Prefer the flat
-  versioned v3 frame, preserve historical snapshots, and verify exact Git
+- [x] 23.8 Apply D7's wrapper-owned checkpoint projection. Retain the validated
+  v1 outer snapshot envelope containing the exact versioned v3 frame, preserve historical snapshots, and verify exact Git
   association. Confirmation must not stage, commit, or dirty tracked files.
   Retain generic record mechanics and single-run checkpoint rules. Verify V7.
 - [x] 23.9 Remove mutable-source safety reliance and apply D6–D7's direct

@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Receive the supplied owner-operated External Advisory Change Review Stage 1 packet at delivery b2a6d48b, perform current-host Preflight and Change Review Stage 2, disposition CRB2-01 through CRB2-03, preserve accepted realization in review records, and follow the qualified correction route. A bounded within-plan Execute correction and return to this originating Change Review are authorized only if Stage 2 verifies protected plan meaning and execution gates remain unchanged; otherwise use Change Update and Plan Review. Keep HA1–HA3, real Codex-through-Paseo usability and voluntary-invocation evidence, normal confirmed-frame restoration, completion, archive, and publication pending. The packet grants no authority by itself."
+    grant: "Approve the proposed snapshot plan correction for confirm-governed-frame: retain the delivered v1 outer snapshot envelope containing the exact v3 target-and-authority frame, revise AE3 and its dependent design, Task 23.8, documentation and evidence wording to describe nested round-trip proof truthfully, and preserve historical bytes and the settled architecture. Follow Change Update, Plan Review, bounded Execute correction for accepted CRB2-01 through CRB2-03 and any reviewed snapshot action, then return to the originating Change Review, subject to each gate. HA1–HA3, real Codex-through-Paseo evidence, normal confirmed-frame restoration, completion, archive, and publication remain pending."
     provenance:
-      - "Current owner instruction supplying the complete External Advisory Stage 1 ZIP and exact reviewed checkpoints."
-      - "Stable bounded PR667 corrected Plan Review at 59ae227f44fa443e3891383efec6c0576fee41a2."
-      - "Prior owner Execute direction for Tasks 23.1–23.12, limited by current request."
+      - "Owner approval: Approve, replying to the exact snapshot correction and Change Update to Plan Review to Execute to originating Change Review request."
+      - "Owner-supplied complete CRB2 External Advisory Stage 1 return and Stage 2 instruction."
+      - "Change Review Stage 2 dispositions at d08157acd792b5182e1fdacb1977594fa26fe1db."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

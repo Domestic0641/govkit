@@ -51,7 +51,7 @@ Generate both stage views from their single templated Markdown instruction sourc
 
 ### Automated Evidence 3: The transitional snapshot remains exact and limited
 
-Use existing temporary Git/filesystem cases for flat v3 round-trip, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced. V7 refines this claim.
+Use existing temporary Git/filesystem cases for round-trip of the `osgk-governed-frame-snapshot/v1` outer envelope containing the exact v3 target-and-authority frame, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. Report the outer envelope and inner frame versions separately; nested round-trip does not establish a flat-v3 document. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced. V7 refines this claim.
 
 ### Automated Evidence 4: Semantic projections and visible results are correct
 
