@@ -126,7 +126,7 @@ not load it merely because it is listed.
   [publication policy](../../../.openspec-kit/standards/operations-and-handoffs.md#select-a-repository-publication-policy),
   and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
   changed delta review, selected cadence, remote-base truthfulness, working
-  commit, cross-owner successor, and finalization.
+  commit, qualified cross-owner batch, and finalization.
 - Installed `openspec-verify-change`: Stage 1 delivery verification. Discover
   its context by running status and supported Apply instructions first.
 - The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
@@ -289,9 +289,12 @@ with these exact values:
   through Roadmap Develop -> Change Update -> Plan Review -> Change Execute ->
   the originating Change Review. If execution authority is unavailable, stop
   before Change Execute; never bypass it by returning directly to review.
-- Finish the source workflow checkpoint before another lifecycle workflow
-  mutates. Each correcting workflow returns a factual scope packet; Preflight
-  classifies it and Stage 2 decides stability.
+- Preserve the exact substantively reviewed target. For already-authorized
+  same-context Execute remediation, qualify incoming Review record paths,
+  content provenance, destination paths, overlap, and combined checkpoint
+  scope through Operations; use a durable intermediate checkpoint when exact
+  state must transfer. Each correcting workflow returns a factual scope packet.
+  Preflight classifies it and Stage 2 decides stability.
   Allow one newly introduced/exposed-defect batch, then stop.
 
 ## Evidence and acceptance
@@ -307,6 +310,9 @@ with these exact values:
 - Independently verify every Automated Evidence label and disposition every
   proof gap. Record actual commands, observations, results, sources, paths,
   commits, and limitations in `evidence.md`.
+- If one observation disproves an assumption shared by several accepted
+  obligations, keep the broad claim invalid until replacement proof covers the
+  materially affected set. Identify unaffected evidence that remains usable.
 - Compare delivered observations with frozen claims, conditions, result
   criteria, source roles, applicability, local reproduction, evidence reuse,
   and limits. Record `supported within tested conditions`, `contradicted`,

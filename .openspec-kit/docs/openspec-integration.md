@@ -170,6 +170,15 @@ their behavior or become a Plan Review gate.
 Treat `skip_specs` as a lifecycle policy, not a convenient archive flag. It is
 valid only when the planned change does not alter accepted behavior. Use the
 schema-reported nested artifact paths and CLI-reported nested task progress.
+For a qualified correction to a complete plan, upstream `openspec-update-change`
+still owns revisions of existing artifacts. If the exact correction requires a
+missing child under an already-completed schema glob that upstream Update
+cannot express, `osgk-change-update` may create only that child after checking
+current Status and instructions, exact authority, dependencies, path and glob
+containment, absence, collisions, and `skip_specs` compatibility. It then
+reconciles affected existing artifacts, checks archive applicability, strictly
+validates, and returns to Plan Review. This does not open a new top-level
+artifact or a general file-creation route.
 Do not infer planning completeness from Apply readiness: an optional artifact
 can still block Archive. Retired behavior must use explicit supported delta
 operations and preserve the archive-applicability checks in the operations

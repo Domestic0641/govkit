@@ -7,13 +7,24 @@ that line. The agent or harness normally detects, adopts, resumes, and closes
 the workspace; the owner supplies the change name and lifecycle decisions, not
 routine Git commands.
 
-Meaningful checkpoints are never rewritten. Before anyone substantively
-reviews, publishes, references, accepts, hands off, or depends on a working
-commit, a narrowly safe local correction may amend it. After reliance, the
-commit stays inspectable and each coherent correction or acceptance batch forms
-one linked successor. A local review preserves identity but does not by itself
-mean another machine needs the commit. A later no-fast-forward merge preserves
-all of those commits even after the temporary branch name is deleted.
+Versions actually reviewed, published, accepted, transferred as exact state,
+or used by later work are preserved. Before those boundaries, a narrowly safe
+local correction may amend its working commit. A review can pass its record to
+an already-authorized Update or Execute correction in the same session and
+worktree; the correction can then make one combined successor after the
+reviewed target. When another recipient must recover the intermediate state,
+the record needs its own durable checkpoint first. A stable review or
+acceptance record can also need a separate terminal successor after its exact
+reviewed version. A later no-fast-forward merge preserves all retained commits
+even after the temporary branch name is deleted.
+
+For example, review of commit `P` makes `P` permanent. If Review and Update
+continue together, the Review record and corrected plan can become one `update:`
+successor `C`; later substantive review makes `C` permanent. Its stable result
+may require a further record successor `S`. If the correction moves to a new
+session that needs the Review record first, that intermediate record checkpoint
+is also retained. Publication always prevents amendment, even without a named
+reader.
 
 ## What happens during a change
 

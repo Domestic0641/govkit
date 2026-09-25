@@ -309,6 +309,13 @@ archive effect. Fail closed when the operation, direct comparison, accepted
 owner, scenarios, or strict validator disagree; do not infer applicability
 from titles, filenames, or validator success.
 
+Also work in the other direction: inspect each material behavior the complete
+plan would change and identify the smallest set of accepted requirements and
+scenarios it affects. For each owner, record the applicable delta or explain
+why the accepted wording remains compatible. A correct inventory of the deltas
+already written is incomplete if a changed behavior has an omitted accepted
+owner. Keep this reconciliation in the existing plan and readiness result.
+
 Reconcile every CLI-reported tracked checkbox, including nested tasks, as one
 coherent delivery-only unit. A unit must be completable and provable without
 leaving materially independent work unfinished. Split independent work into

@@ -119,6 +119,18 @@ delivery meaning it assesses.
   remains advisory. Delivery evidence may expose a defect but does not silently
   redefine intent.
 
+When a correction changes protected meaning or a finding disproves an
+assumption shared by several requirements, follow that meaning through the
+smallest materially affected authoritative set before calling the result
+stable. State the changed meaning or failed assumption; identify affected
+requirements, scenarios, decision-bearing claims, and evidence; and resolve
+each as corrected, demonstrably compatible unchanged, historical, or still
+conflicting. Recheck mechanisms retained only for the superseded assumption.
+Preserve unaffected evidence. A broad claim disproved by one counterexample
+stays invalid until suitable replacement proof covers the materially affected
+obligations. Record this judgment in the existing review record; it needs no
+new graph or checklist artifact.
+
 ## Enter the owning review
 
 Human input is a first-class review entry. Eligible roadmap input enters
@@ -529,6 +541,10 @@ authority without briefing the owner again. An incomplete review-origin packet
 returns to its presiding Review Stage 2 or Governance requalification without
 an Update-owned briefing. Only an exact direct Governance route may designate
 Change Update itself as the confirmation presenter.
+For same-context continuation, also identify each incoming Review-owned record
+path and its authorized content provenance, destination mutation paths, overlap
+result, and combined checkpoint scope. Operations qualifies this content for
+the checkpoint; the destination owner does not gain Review write authority.
 
 - Roadmap correction -> Roadmap Develop Authoring -> Roadmap Develop Review.
 - Complete-plan correction -> Change Update -> Plan Review.
@@ -558,11 +574,15 @@ the review scope and selects Stage 1. Stage 2 decides whether the result is
 stable and applies the convergence limit below. Repeat only proof whose
 evidence or assumptions changed.
 
-When correction moves to another lifecycle workflow, finish the current
-workflow checkpoint before the next workflow begins; do not rewrite the
-finished predecessor. Follow the [operations checkpoint
+When correction moves to another lifecycle workflow, preserve the substantively
+reviewed target. A same-context, already-authorized correction may carry the
+Review-owned record into the destination mutation checkpoint after Operations
+qualifies its exact paths, content provenance, overlap, and safety. A recipient
+that must recover intermediate state gets a durable checkpoint first. Follow
+the [operations checkpoint
 procedure](operations-and-handoffs.md#checkpoint-one-governed-workflow-run)
-for the exact Git mechanics.
+for the exact Git mechanics; Review does not grant mutation ownership of its
+record to Update or Execute.
 
 ## Scope proof and acceptance to the target
 
@@ -597,10 +617,11 @@ owning evidence record unless the operation itself is under review.
 
 ## Preserve workflow history
 
-Each lifecycle workflow and the review or same-workflow corrections it owns
-produce one durable commit. When a correction must move to another lifecycle
-workflow, finish the current workflow checkpoint first. The next workflow
-starts from that checkpoint and does not rewrite it. A manual record-only
+Each mutation entering substantive review supplies an exact committed target.
+When a correction moves to another workflow, the reviewed target stays
+immutable; an authorized same-context correction can share its next checkpoint
+with the Review record under Operations' exact-path checks. A durable transfer
+preserves its intermediate checkpoint. A manual record-only
 review may create one `review:` commit.
 
 The [operations standard](operations-and-handoffs.md#checkpoint-one-governed-workflow-run)

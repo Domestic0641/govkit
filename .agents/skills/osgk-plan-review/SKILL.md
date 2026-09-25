@@ -318,7 +318,9 @@ with these exact values:
   items, run scoped validation and the acceptance preview, and return stable.
 - Route an exact authorized plan correction to Change Update. Once substantive
   Plan Review assesses an exact commit as its baseline or result, preserve that
-  commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  commit. Follow changed protected meaning through the smallest materially
+  affected accepted owners, decision claims, and proof before stability. Use
+  Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
   to record review results and authorized corrections. Every
   Update return re-enters Plan Review Preflight. Preflight records `new`,
   `bounded`, `effectively new`, or
@@ -349,7 +351,11 @@ with these exact values:
   handoff, and stop conditions. Shared Stage 2 may add records to the current
   safe commit; isolated Stage 1 cannot.
 - Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  Amend only a commit that no one has relied on and that passes every safety
+  For an already-authorized same-context Update, identify the exact Review
+  record content, provenance, destination paths, overlap, and combined
+  checkpoint scope before routing. Select the qualified continuation or durable
+  transfer action at the Git decision point. Amend only a commit that no one
+  has relied on and that passes every safety
   check. Otherwise follow its authorized successor or stop route. Keep the
   mutation prefix; `review:` is only for a human record-only review outside an
   active run.
