@@ -1,5 +1,13 @@
 # Change Review of delivered checkpoint
 
+## Scan-first summary correction return
+
+**Preflight.** Automatic Execute handoff at `e833856e85eff2b44e55a7c0ce609c99d4706d21`, on the same canonical branch and registered Paseo worktree, with a clean tree and OpenSpec 1.8.0 preflight passing. The prior reviewed delivery is `867f1ac0`; the stable expanded plan target is `a348e8e4`. This return is bounded: the five changed paths are the shared Review & Response rule, two thin review skills, tasks, and evidence. The owner-directed presentation requirement is the only newly delivered behavior. Earlier checkpoint, handoff, completed-glob, and semantic-closure proof keeps its basis; no accepted spec, roadmap, or runtime mechanism changed. Automatic bounded Stage 1 stayed in this context.
+
+**Stage 1 and Stage 2.** Direct comparison with the complete Plan Review and Change Review external-review delta requirements found the overall conclusion first, concise point-form treatment of each material finding, its meaning, importance, remedy, and practical risks, plus a no-findings path. The shared standard owns the full rule; each lifecycle skill links to it and states only its local content. The complete packet, Stage 2 authority, Issue composition, and Roadmap Review remain as planned. The source wording is direct and does not duplicate the packet. No material finding, plan correction, or roadmap effect arose. All 39 Apply tasks are checked. Strict OpenSpec validation, focused links and distribution tests (3/3), and `git diff --check` passed. These results support the written contract and structural links, not future human readability or agent compliance.
+
+The delivered correction is stable within those limits. Automated Evidence 8 has source and structural support; Human Acceptance 1–3 remain pending their specified natural owner-visible journeys. No acceptance, completion, Issue closure, merge, or publication follows from stability. Preserve the substantively reviewed `e833856e` identity and checkpoint this Review-owned record as a linked `execute:` successor. A future natural external Stage 1 must provide the summary usability observation before Human Acceptance 3 can be decided.
+
 ## Receipt and review frame
 
 The reviewed delivery is `2eca53f27c5cb5e05ac23ef66145f3f2c75d5b54`, directly after the stable Plan Review record `00bd255dfcfc1a7c953abc4e95481266ad4262c5` for plan target `d09da191dc2abb9c731ac99136f9bc8830078715`. The canonical branch and registered Paseo worktree were clean at that exact delivery tip. OpenSpec 1.8.0 preflight passed; Status reports complete planning and Apply reports 36 checked tasks.
