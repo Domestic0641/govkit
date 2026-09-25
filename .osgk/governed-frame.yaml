@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "Improve the existing confirm-governed-frame Human Acceptance journey's readability by making long CLI-output boundaries and sections easy to see, and include the agent's actual command invocation, judgment submission, and what it saw after each invocation where observed. Keep generated/script-supplied examples distinct from real Codex-through-Paseo tool observations, and preserve HA1–HA3, restoration, completion, archive, and publication as pending. Treat this as delivered-document feedback entering Change Review Stage 2 and follow only its qualified within-plan correction route."
+    grant: "Assemble and commit an evidence packet containing the full available ordered transcripts and logs for the current and preceding session, including tool calls and outputs, sanitizing secrets while preserving all other available content and marking any unavailable raw records. Prepare a handoff for an external reviewer without sending or publishing it. Keep HA1–HA3, normal confirmed-frame restoration, completion, archive, and publication pending."
     provenance:
-      - "Current owner request: the HA journey is hard to read; show CLI output boundaries and include agent tool calls, submission, and observed responses."
-      - "Stable bounded CRB2 Change Review at 60b9d6f4447afddbbe8da16c33d9e4390f385280."
+      - "Current owner request to commit sanitized full-detail transcripts/logs for this and the previous session and prepare an external-reviewer handoff."
+      - "Existing confirm-governed-frame Change Review and HA evidence at checkpoint 4964511ec688ad27cbfb0733ff886cb274acab17."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

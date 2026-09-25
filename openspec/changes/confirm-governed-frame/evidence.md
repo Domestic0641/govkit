@@ -1,5 +1,9 @@
 # Delivery evidence
 
+## Session-transcript evidence request — 2026-09-25
+
+The owner requested complete ordered tool-call and output evidence for the current and preceding Codex-through-Paseo sessions and a prepared external reviewer handoff. Change Review located the two raw Codex rollout files, verified OpenSpec 1.8.0 health, complete 156/156 Apply status, the clean registered `change/confirm-governed-frame` worktree, and matching startup cwd and `PASEO_AGENT_CWD` at `4964511ec688ad27cbfb0733ff886cb274acab17`. The previous file has 120 matched calls and outputs; the current prefix through the owner's request has nine. A temporary export preserves source ordinals and timestamps and all user/assistant messages and custom call/output records, with private path and UUID substitution; a scan found no residual raw home/runtime paths or matches for bearer, common API-key, GitHub token, OpenAI key, AWS key, private-key, or cookie/authorization patterns. Execute must commit and verify the final packet before this becomes delivery evidence. The export excludes hidden reasoning and system/developer messages, and it cannot recover output truncated by the original tool or impose a total completion order on nested parallel calls.
+
 ## HA journey readability feedback receipt — 2026-09-25
 
 ### Bounded Change Review result
