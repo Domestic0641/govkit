@@ -23,24 +23,60 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
-- Apply the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) when used.
-  **External advisory output:** For a first-plan assignment, realize each
-  applicable native planning artifact rather than returning only a general
-  recommendation: the proposal, design when required, each affected
-  specification requirement and scenario, delivery tasks, Evidence and
-  Acceptance Plan, Documentation Plan, and justified support material. When
-  exact OpenSpec paths, operations, or mechanics depend on the current host,
-  provide the intended substance and required host validation rather than
-  inventing the local mechanic.
-  Change Initiate retains OpenSpec admission, accepted-spec applicability,
-  protected-meaning admission, writes, validation, checkpointing, and Plan
-  Review handoff.
-  Before Change Initiate reports durable incorporation of returned external
-  work complete, it must record the source-preservation result required by
-  Operations in its existing plan or support-material decision. Without that
-  result, Change Initiate remains incomplete.
 
+## External Advisory
+
+### External advisor task
+
+Perform read-only `## Qualify the roadmap relationship` and `## Develop the
+intended planning meaning`. Develop the recommended protected meaning for `##
+Confirm the protected planning meaning` without performing confirmation. Use the
+content requirements of `## Create the OpenSpec plan` to develop proposal,
+design, requirements/scenarios, tasks, Evidence and Acceptance Plan,
+Documentation Plan, support, and significant drafts where evidence permits; do
+not perform workspace, scaffold, mutation, validation, checkpoint, or handoff
+operations. Apply materially triggered Planning & Exploration, Research &
+Decisions, Architecture & Design, Documentation, and Testing & Evidence methods.
+Admission, owner confirmation, host/OpenSpec qualification, and writes remain
+local.
+
+### Outbound assignment
+
+Supply the authorized outcome or proposed target, roadmap relationship if known,
+exact project-context checkpoint, owner decisions, and material constraints.
+Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not duplicate the Initiate procedure.
+
+### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before protected-plan decisions.
+
+Consume applicable prior work in `## Develop the intended planning meaning`;
+perform host checks and present recommended protected meaning through `##
+Confirm the protected planning meaning`. After confirmation and host/OpenSpec
+qualification, use the detailed realization in `## Create the OpenSpec plan`.
+Record accepted, narrowed, rejected, and contradicted substance and its reasons.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Assign each accepted prescription to its owning proposal, design, specification,
+`tasks.md`, Evidence and Acceptance Plan, Documentation Plan, or change-local
+support surface. Apply Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when translating prescriptions into tasks. Preserve substantial drafts locally with exact Documentation
+Plan and implementing-task locators. Tasks contain decision-bearing detail or
+exact local references, boundaries, and proof. Run the repository-only
+fresh-agent test before Plan Review; no executor should rediscover settled
+architecture, document structure, or evidence strategy.
+
+When a substantial accepted document draft exists, preserve it in an existing
+plan or support location before finalizing tasks. Record its exact locator and
+full-document, section, or supporting scope in the Documentation Plan. Each
+implementing task names its target, draft locator and governing portion,
+protected content and boundaries, permitted mechanical or editorial changes,
+return-to-planning conditions, and delivery proof. An Issue or conversation
+locator does not satisfy this requirement.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -351,6 +387,7 @@ with these exact values:
    schema-reported artifacts from confirmed meaning, validated realization,
    host results, and recorded divergences. Do not reconstruct unaffected
    advisory substance from the shorter confirmation summary.
+   Use Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when authoring `tasks.md` from confirmed meaning and local sources.
    Immediately before the existing owner confirmation, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    decision-bearing protected-meaning preview. After authoring substantial

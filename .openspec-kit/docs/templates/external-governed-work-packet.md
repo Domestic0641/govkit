@@ -1,53 +1,52 @@
 # External Governed Work Packet
 
-Use this Markdown packet to return work under the [External Advisory
-standard](../../standards/external-advisory.md).
-Keep the workflow result in its native form; do not turn this packet into a
-generic task, roadmap, plan, or finding schema.
+Use this packet to compose completed work under [External Advisory](../../standards/external-advisory.md). Keep the substantive result in its lifecycle-native form. This packet carries prior work; it does not replace canonical roadmap, planning, review, finding, or evidence records.
 
-Return one requested packet as ordinary Markdown. Do not wrap it in the
-outbound External Governed Advisory Handoff envelope. If the assignment
-explicitly requests several independent packets, each may use a separate
-copy-pastable Markdown code block with minimal surrounding text.
+Compose one requested packet as ordinary Markdown, outside the outbound handoff envelope. If an assignment explicitly requests several independent packets, each complete packet may use its own copy-pastable Markdown code block with minimal surrounding text. For external Plan or Change Review, the finished packet enters [External Advisory's return-completion procedure](../../standards/external-advisory.md#return-advisory-work); packet composition alone is not the terminal owner interaction unless that procedure selects manual return. The owner-facing Executive Summary and publication negotiation remain outside the agent-facing payload.
 
 ## Provenance
 
-- **Workflow:**
+- **Workflow / phase:**
 - **Repository:**
 - **Exact inspected Git checkpoint:**
-- **Target:**
+- **Target / proposed target:**
+- **Entry source:** Governed-agent initiated / advisor initiated
 
 ## Procedure basis
 
-- **External Advisory standard:**
-- **Governed skill:**
-- **Eligible work performed:**
+- **Owning skill:**
+- **External Advisory section:**
+- **Lifecycle procedure performed:**
+- **Primary shared procedures applied:**
+- **Lifecycle work completed:**
+- **Additional advisory realization completed:**
+- **Local boundary:**
 
 ## Responsibility
 
 - **Work completed externally:**
 - **Work remaining locally:**
-- **Local or governed-agent verification required:**
 - **Limitations:**
+
+## Receiving agent requirements
+
+- **Applicability to confirm:**
+- **Current-host/environment checks:**
+- **Required owner confirmation / Stage 2 / Human Acceptance / other local decision:**
+- **Receiving point in the owning lifecycle:**
+- **Material assumptions or conditions:**
+- **If validation fails, reopen:**
+- **If validation succeeds, preserve as settled:**
+- **For an Issue-backed locator, retrieve the complete body and all comments under External Advisory's receiving rule; qualify addenda separately:**
+- **For an authorized external Improvement Capture intake, identify exact packet/branch/commit/draft-PR effects, verification, residual state, and advisory-only authority:**
 
 ## Evidence and decisions
 
-- **Important evidence and assumptions:**
-- **Owner decisions or confirmations:**
+- **Important evidence and sources:**
+- **Material assumptions:**
+- **Owner decisions already supplied:**
 - **Unresolved matters:**
 
 ## Workflow result
 
-Provide the substantive result as free-form Markdown shaped by the named skill
-and the assigned work.
-
-When useful, include free-form receiving-agent realization: identify the native
-artifacts or correction surfaces and provide the settled substance needed to
-materialize them faithfully. Name any host-only checks and their dependent
-consequences proportionately. Do not populate irrelevant artifact categories
-or create a universal field inventory.
-
-Before returning, re-read the shared procedure and the named skill's applicable
-work. Correct omitted assigned work, excess role or authority claims, unclear
-completed-versus-local work, missing material evidence or limitations, and
-missing checkpoint or skill identity.
+Provide the complete substantive lifecycle result, including detailed realization and substantial document drafts where supported. Before returning, verify completeness, host dependencies, local boundaries, checkpoint identity, and absence of unavailable authority claims.

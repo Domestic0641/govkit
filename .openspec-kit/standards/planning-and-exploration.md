@@ -321,6 +321,20 @@ execution may still prepare the concrete prompts and evidence that Change
 Review will present. This rule imposes no fixed hierarchy, task size, or task
 count.
 
+### Preserve settled realization in delivery tasks
+
+A task is an execution index into settled meaning, not a replacement for that
+meaning. Every task derived from substantial advisory or review realization
+must name one concrete responsibility and its target, contain decision-bearing
+detail or point to the exact repository-local source, identify important
+preserved behavior, boundaries and exclusions, and state proof or completion
+conditions. Split materially independent work. Reject a task that would make
+Execute rediscover settled architecture, requirement meaning, documentation
+structure, task decomposition, remediation, evidence strategy, or another
+consequential choice. Apply the repository-only fresh-executor test in
+[External Advisory](external-advisory.md#preserve-advisory-realization-through-downstream-work)
+before execution when advisory realization is involved.
+
 The [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)
 explains how to use Status and schema-reported paths. The [documentation
 standard](documentation.md#record-the-documentation-plan) owns

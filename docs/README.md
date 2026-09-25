@@ -55,6 +55,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
+| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owning workflow skills](../.openspec-kit/README.md#use-the-primary-actions) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |

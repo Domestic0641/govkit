@@ -28,20 +28,56 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   footer.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
-- Owner-operated external Stage 1 follows the [External Advisory
-  standard](../../../.openspec-kit/standards/external-advisory.md) and Review's
-  [external Stage 1 composition](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work).
-  **External advisory output:** For each supported material Stage 1 finding,
-  follow Review & Response's correction-ready rule: identify the affected
-  planning surface and provide useful correction realization when inspectable
-  evidence supports it, without claiming Stage 2 or mutation authority.
-  Plan Review retains Preflight, local evidence, Stage 2, records, routing, and
-  stability.
-  Before Plan Review reports durable incorporation of returned external Stage
-  1 work complete, it must record the source-preservation result required by
-  Operations in `plan-review.md` or its existing support-material decision.
-  Without that result, Plan Review remains incomplete.
 
+## External Advisory
+
+### External advisor task
+
+Perform substantive `## Stage 1 — inspect and challenge` and its triggered
+read-only methods against the exact remotely inspectable complete-plan
+checkpoint. Develop correction-ready affected and preserved meaning, replacement
+structure, specific proposal/design/requirement/scenario/task edits, document
+drafts, proof consequences, and host checks. Local Preflight and reviewer setup,
+Stage 2, stability, writes, and publication decisions remain with the presiding
+workflow or owner.
+
+### Outbound assignment
+
+Supply the exact plan target/checkpoint, bounded review focus and prior findings
+when relevant, and owner decisions. Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the review checklist. The remote owner briefing, full packet,
+destination, and direct publication question still follow the shared return
+rule.
+
+After composing the Executive Summary and complete packet, invoke [External
+Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
+
+### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.
+
+After local Preflight, admit applicable findings and correction realization to
+`## Stage 2`. Perform current-host and independent local checks, disposition
+each item, then route accepted protected-plan corrections through Change Update
+and back to Plan Review. Record explicit Stage 2 divergences.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+In `plan-review.md` or existing change-local support, preserve actual
+proposal/design/spec/task edits, draft locators, Documentation Plan and Evidence
+and Acceptance Plan changes, dependency/risk effects, preserved and invalidated
+proof, and host checks. A downstream packet saying only `revise tasks to address
+finding` is insufficient.
+
+Finding coverage is not realization fidelity. Block plan stability when an
+accepted advisory or review finding appears by label but its decision-bearing
+detail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or Issue-only realization,
+missing substantial-draft locators, lost Stage 2 task edits, omitted evidence
+obligations, or consequential redesign left to execution. Check the actual plan,
+local support, and task references with repository-only access.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -140,7 +176,7 @@ with these exact values:
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
-## Preflight and Stage 1
+## Preflight
 
 1. Run Preflight in the presiding context. Invoke Operations to verify the
    bound branch, trusted base, current tip, worktree identity, and cleanliness
@@ -174,6 +210,9 @@ with these exact values:
    mapped mechanism is unavailable, stop with the frozen manual packet and
    later validate its returned identity and output contract. The reviewer
    remains read-only and one-shot.
+
+## Stage 1 — inspect and challenge
+
 4. Apply the shared Stage 1 inspection checklist. Independently challenge the
    producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
    the proposed outcome and complete plan. Reject objective drift, a bare

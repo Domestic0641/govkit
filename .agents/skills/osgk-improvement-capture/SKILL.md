@@ -11,21 +11,54 @@ owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill
 owns Capture's investigation, same-context review, approval, local write,
 checkpoint, and optional Kit draft-PR route.
 
-Apply the [External Advisory
-standard](../../../.openspec-kit/standards/external-advisory.md) when used.
-**External advisory output:** Develop the candidate proposal substance as
-completely as the evidence warrants: the problem or opportunity, evidence,
-credible alternatives, recommendation, likely value, boundaries, likely
-ownership, roadmap relationship, risks, and revisit conditions. Do not
-reproduce the complete final canonical improvement packet before capture
-approval.
-Capture retains privacy, capture approval, writes, validation, checkpointing,
-and external-effect authority.
-Before Capture reports durable incorporation of returned external work
-complete, it must record the source-preservation result required by External Advisory
-in its existing packet or support-material decision. Without that result,
-Capture remains incomplete.
 
+## External Advisory
+
+### External advisor task
+
+Perform `## 1. Qualify the request` through `## 6. Review the proposal in
+context` as far as external evidence permits. Apply the materially triggered
+[Improvement
+Proposals](../../../.openspec-kit/standards/improvement-proposals.md), Research
+& Decisions, Documentation, and other shared methods. Develop complete candidate
+proposal substance, evidence, alternatives, recommendation, boundaries,
+ownership, roadmap relationship, support detail, revisit conditions, and
+significant document drafts where supportable. The default return stops before
+`## 7. Request exact capture approval`; privacy and fidelity checks, approval,
+writes, checkpoint, and effects remain with the governed receiver. Only when the
+owner explicitly selects the [bounded external intake exception](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture) may this external advisor continue through sections 7–9 and 11 as its access permits. It must qualify the canonical repository, duplicate/new-or-enhancement identity, write placement, privacy, and exact packet effects. Before any write, show the complete proposed packet, path and classification, proposed branch and `improvement:` checkpoint, intended effects, and explicit no-write state; ask for exact capture Direction. A GitHub-only advisor makes no GitHub object, ref, packet, commit, or PR effect at that gate. It then shows the separate exact remote preview and waits for Direction covering the shared standard's Git-object, branch-ref, commit, publication, and draft-PR sequence. The local-checkpoint steps apply to an advisor with a qualified checkout; the GitHub-only advisor follows the shared remote sequence instead. Follow full read-back, failure stops, and advisory-only receipt. No handoff, candidate packet, capture approval, or role alone authorizes a GitHub effect, adoption, or another lifecycle effect.
+
+### Outbound assignment
+
+Supply the problem or opportunity, intended audience, proposed owner/target,
+known evidence, exact repository-context checkpoint, and any owner decisions.
+Point the advisor to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the Capture procedure into the handoff.
+
+### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before packet decisions.
+
+Check applicability and host-only dependencies under the [shared
+receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work).
+Feed applicable work into sections 2, 5, and 6 before normal section 7 capture
+approval. Record accepted, narrowed, and rejected substance and reasons. The
+packet grants no capture or publication authority. If an external advisor has
+already completed a separately authorized intake, verify its exact receipt and
+remote result before any later governed adoption; do not repeat the completed
+capture or infer roadmap/change authority from the draft PR.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Preserve proposal reasoning, important alternatives and rejection reasons,
+evidence, assumptions, boundaries, and revisit conditions in `improvement.md`
+and `evidence.md`; use existing `support-brief.md` when the packet would become
+overloaded. Keep attribution and inspected checkpoint. A later Roadmap Develop
+or Change Initiate must be able to reuse the work without reopening
+investigation.
 ## 1. Qualify the request
 
 - Identify the actual problem, opportunity, desired outcome, and affected
@@ -154,14 +187,18 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 - State whether capture creates or enhances a packet.
 - Name the exact owner, classification, date-free path, intended files, local
   effects, and proposed `improvement: <short description>` commit.
+- For a GitHub-only external advisor, display the complete proposed packet and
+  branch, call the checkpoint proposed, and state that no GitHub write has
+  occurred. Capture confirmation alone causes no GitHub effect.
 - State explicitly that capture grants no roadmap, change, implementation, or
   external authority.
 - Stop for explicit owner approval before writing.
 
 ## 8. Write and verify the approved packet
 
-- After capture approval, faithfully materialize applicable validated advisory
-  substance in the agreed packet.
+- After capture approval, a qualified local actor faithfully writes the agreed
+  packet. A GitHub-only advisor retains the approved proposed content without
+  a GitHub write until the separate remote Direction in step 11.
 - Apply the shared
   [packet content rules](../../../.openspec-kit/standards/improvement-proposals.md#protect-sensitive-information-and-keep-packets-proportional).
 - Before representing the written packet as ready for checkpoint, invoke the
@@ -189,6 +226,8 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 9. Create the local checkpoint
 
+- This local step applies only with a qualified checkout. A GitHub-only advisor
+  uses the shared remote sequence in step 11 after its separate Direction.
 - After fidelity passes, use Operations'
   [shared checkpoint decision and procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run).
 - Stage only the approved packet paths and use the disclosed `improvement:`
@@ -212,9 +251,11 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 11. Use the separate Governance Kit draft-PR gate
 
-Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). After a Governance Kit packet checkpoint, show the exact preview and ask to push the branch, then create or update the draft pull request. One exact approval covers this sequence if the preview does not change. Without approval, make no remote change and return `Approval required`. If the preview changes, stop and ask again. Maintainer edits, merge, packet or lifecycle mutation, misroute repair, and remote cleanup need separate approval. Exact terminal local residue may use Operations' narrow standing hygiene authority only after every producer-aware predicate and the expected-tip recheck pass. If the route or an effect fails, use the shared manual handoff and report what remains.
+Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). After a governed-agent local checkpoint, show the exact preview and ask to push the branch, then create or update the draft pull request. For a GitHub-only external advisor, the separate preview and Direction precede every GitHub effect, including preparatory Git objects and the packet commit; use the shared GitHub-only sequence. One exact approval covers the applicable sequence if the preview does not change. Without approval, make no remote change and return `Approval required`. If the preview changes, stop and ask again. Maintainer edits, merge, packet or lifecycle mutation, misroute repair, and remote cleanup need separate approval. Exact terminal local residue may use Operations' narrow standing hygiene authority only after every producer-aware predicate and the expected-tip recheck pass. If the route or an effect fails, use the shared manual handoff and report what remains.
 
-Never create a GitHub Issue, push to the default branch, merge, assume
-credentials or write access, or activate roadmap/change scope. Proposal
+Never create a GitHub Issue as an improvement effect, push to the default branch,
+merge, assume credentials or write access, or activate roadmap/change scope. A
+separately authorized External Advisory transport Issue is only a return
+channel; it does not count as an improvement packet or capture approval. Proposal
 development and capture do not authorize implementation, acceptance, release,
 publication, or deployment.

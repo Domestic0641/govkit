@@ -34,30 +34,13 @@ The agent continues through automatic review handoffs. It returns control when
 the requested result is complete, one exact approval or human judgment remains,
 or a concrete blocker prevents safe progress.
 
-### Use an external advisory agent for the heavy reading
+## Use an external advisor for independent reasoning
 
-You can start with the governed agent: “Develop roadmap X using an external
-advisory agent.” It returns a complete outbound assignment for you to send. If
-the external advisory agent needs repository state that is not already
-reachable, the governed agent uses Operations' separately authorized
-exact-state transfer and publication mechanics first.
+During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent advice through the [External Advisory procedure](../standards/external-advisory.md). Its reasoning starts read-only. Improvement Capture alone can later use the existing improvement packet and draft-PR route after exact owner approvals.
 
-You can also start directly with the external advisory agent. Ask it to inspect
-the repository at an exact checkpoint and follow the External Advisory link in
-root `AGENTS.md`. This route does not require a prior governed-agent session or
-automatic publication.
+This is particularly useful when you want a more capable or higher-reasoning model to do intensive research, exploration, planning, architecture, review, or significant document drafting. The external advisor can develop detailed recommendations or a blueprint for the governed agent to use, but the governed workflow retains local validation, required decisions, writes, acceptance, and lifecycle authority.
 
-For inbound continuation, give the governed agent the completed [External
-Governed Work Packet](templates/external-governed-work-packet.md) and ask it to
-continue. It validates current host facts and governing gates without repeating
-reasoning that still applies. It asks which route you intend only when your
-request and supplied material are genuinely ambiguous.
-
-See [External advisory work](../standards/external-advisory.md) for the five
-eligible workflows, outbound and return transports, host validation, adoption,
-and source preservation. See [Operations and
-handoffs](../standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments)
-only when an agent or environment needs exact state transferred or published.
+You can ask your governed agent to prepare the advisory assignment, or start directly with the external advisor. External Advisory is optional; the governed agent can perform the complete lifecycle without it.
 
 ## Know what you control
 
