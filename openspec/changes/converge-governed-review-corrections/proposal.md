@@ -83,7 +83,7 @@ The owner’s “Approve” in the preceding source conversation confirmed the s
 
 ## Automated Evidence 6: exact-state handoffs are reachable without unnecessary publication
 
-**Claim and owner:** tasks 6.4 and 8.2 apply the existing publication test only to exact non-force remote transfer and failure to verify, and directly inspect the handoff rule for:
+**Claim and owner:** tasks 6.1 and 8.2 apply the existing publication test only to exact non-force remote transfer and failure to verify, and directly inspect the handoff rule for:
 
 - same-environment/session transfer;
 - shared local workspace transfer;
@@ -101,7 +101,7 @@ The owner’s “Approve” in the preceding source conversation confirmed the s
 
 ## Automated Evidence 7: canonical ownership and distribution remain coherent
 
-**Claim and owner:** tasks 6.5 and 8.3 directly compare canonical owners with thin consumers. `tests/documentation-target-review.test.mjs` and `tests/distribution-boundary.test.mjs` check stable links and distribution structure only. Verify:
+**Claim and owner:** tasks 6.4 and 8.3 directly compare canonical owners with thin consumers. `tests/documentation-target-review.test.mjs` and `tests/distribution-boundary.test.mjs` check stable links and distribution structure only. Verify:
 
 - Operations remains the sole owner of Git checkpoint/action mechanics;
 - Planning owns complete-plan affected-owner readiness;
