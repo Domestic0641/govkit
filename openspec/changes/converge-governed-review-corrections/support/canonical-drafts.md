@@ -12,6 +12,8 @@ Use language materially equivalent to:
 >
 > Review continues to own review-record writes; Update/Execute continues to own plan/delivery mutation. Sharing a correction checkpoint does not transfer artifact authority.
 >
+> Before accepting the continuation, identify the incoming Review-record paths, their authorized content changes and provenance, the destination mutation paths, and the combined checkpoint scope. Check overlap and unexpected dirt. Include only qualified paths; keep each workflow's content authority. A combined batch never bypasses a failed safety check.
+>
 > When another session, environment, agent, or recovery step requires exact intermediate committed state, checkpoint before transfer. That durable handoff is a legitimate boundary.
 >
 > Every corrected plan or delivery is checkpointed before substantive review. Once review uses that checkpoint, it remains immutable.

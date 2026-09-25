@@ -1,5 +1,64 @@
 ## MODIFIED Requirements
 
+### Requirement: Execution-approved initiation boundary
+
+The pending plan SHALL NOT authorize implementation until automatic Plan
+Review has returned a stable result and the owner invokes `change-execute` for
+that current complete unchanged checkpoint or explicitly requests plan-only
+approval. Execution invocation SHALL constitute plan-and-execute approval only
+after the Plan Review and Change Execute gates pass.
+
+After Change Initiate creates one unpublished governed-workflow-run working
+commit and automatically hands off the first complete plan, initiation SHALL
+be terminal for that change. Plan Review Stage 2 MAY fold its review record
+into that commit when Operations' safety checks permit, but SHALL NOT fold plan
+mutation into the Initiation-owned run. Later planning revision SHALL use
+`change-update` and return automatically to Plan Review. Passing control from
+Plan Review to an authorized same-context correction SHALL NOT by itself
+require a new record-only checkpoint. Operations SHALL determine whether
+reliance, transfer, recovery, or another safety boundary instead requires a
+durable checkpoint; every previously relied-upon identity SHALL remain
+immutable. The presiding review owner MAY bounded-review a corrected successor
+without resuming an isolated reviewer when Preflight qualifies that mode.
+
+Any authorization covering a sequence through execution SHALL record action
+permission separately from whether work may continue immediately in the same
+session. A stable plan SHALL stop before execution when continuation is not
+explicitly authorized, even if execution permission will otherwise remain
+available for a later invocation.
+
+#### Scenario: Owner invokes execution
+- **WHEN** the owner invokes execution for a stable Plan-Reviewed, complete, unchanged, dependency-ready plan
+- **THEN** execution records approval and proceeds into Apply without a separate routine approval response
+
+#### Scenario: First plan awaits review
+- **WHEN** an Apply-ready first plan passes Initiation's completeness and validation gate
+- **THEN** Initiation creates the working commit, hands it automatically to Plan Review Preflight, and does not invite execution or implement
+
+#### Scenario: Owner requests plan-only approval
+- **WHEN** the owner approves the current stable plan after Plan Review without execution
+- **THEN** the applicable planning record checkpoints that decision and stops before Apply
+
+#### Scenario: Unfinished initial planning continues
+- **WHEN** artifacts remain incomplete or owner input arrives before the first complete plan exists
+- **THEN** Initiation continues the same planning action without invoking Update or Plan Review
+
+#### Scenario: Completed initiation receives later feedback
+- **WHEN** the first complete plan exists and a planning artifact needs revision
+- **THEN** Initiation refuses re-entry and the applicable review or Update route owns the correction
+
+#### Scenario: Implementation is requested before review stabilizes
+- **WHEN** the owner asks to implement a plan that has not reached a stable Plan Review result
+- **THEN** the request returns to Plan Review instead of bypassing the gate
+
+#### Scenario: Qualified same-context correction follows initiation
+- **WHEN** Plan Review routes an authorized correction in the same qualified context without an identity-bearing transfer
+- **THEN** Initiation remains terminal, Update owns the plan edit, and Operations may combine the identified Review record with the correction checkpoint without a procedural record-only predecessor
+
+#### Scenario: Review state needs a durable transfer
+- **WHEN** another session or environment must recover the exact review state before Update
+- **THEN** Operations preserves the applicable checkpoint and supplies it before transfer without reopening Initiation
+
 ### Requirement: Apply-readiness quality gate
 Before freezing or handing off a first plan, Change Initiate SHALL reconcile
 the actual schema-reported artifacts rather than relying on artifact existence

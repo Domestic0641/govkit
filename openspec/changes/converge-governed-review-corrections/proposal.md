@@ -23,14 +23,15 @@ None.
 
 - `governed-work`: complete plan readiness, checkpoint reliance, and exact state handoffs.
 - `governed-review`: affected authority closure and correction checkpoint behavior.
-- `change-initiation`: first plan affected owner reconciliation.
+- `change-initiation`: first plan affected owner reconciliation and the terminal initiation boundary during later correction.
 - `plan-review`: correction disposition, stability, and lineage.
-- `change-update`: completed glob child bridge and correction lineage.
+- `change-update`: completed glob child bridge, correction lineage, and qualified same-context Review record intake.
 - `change-review`: shared contract replacement proof and remediation lineage.
+- `change-execution`: only the owned-path checkpoint exception for exact incoming Review-owned record content during authorized same-context remediation.
 
 ## Impact
 
-Canonical owners are Operations, Planning, Review & Response, and limited Testing & Evidence wording. Lifecycle skill consumers and owner guidance will align with them. Existing focused Git, plan, review, and OpenSpec integration tests provide the verification base. No new controller, ledger, service, registry, semantic graph, or external reviewer requirement is planned.
+Canonical owners are Operations, Planning, Review & Response, and limited Testing & Evidence wording. Lifecycle skill consumers and owner guidance will align with them. Existing focused tests support their actual mechanical claims; direct semantic inspection and natural workflow observations cover judgments those tests cannot make. No new controller, ledger, service, registry, semantic graph, or external reviewer requirement is planned.
 
 This is a standalone Governance Kit correctness change. It does not activate or mutate the CLI roadmap. Six overlapping improvement packets are adopted intact and archived; other packets remain active. The six exact archive links and dispositions appear in [support/adoption-record.md](support/adoption-record.md).
 
@@ -42,63 +43,33 @@ The owner’s “Approve” in the preceding source conversation confirmed the s
 
 ## Automated Evidence 1: checkpoint convergence preserves every genuine reliance boundary
 
-Use repository-shaped disposable Git fixtures in the existing governed-Git test family.
+**Claim and owner:** task 6.1 checks that ordinary Git can represent the selected checkpoint sequence and exact immutable identities. A bounded disposable Git repository can demonstrate a published or reviewed predecessor, one authorized correction successor, and a separate reviewed correction identity. `tests/external-advisory-publication.test.mjs` checks only its existing exact non-force transfer and failed-verification predicates. Task 8.1 records the before/after commit history and direct source comparison.
 
-Prove:
-
-- pre-reliance safe amendment still works;
-- substantive review freezes its exact target;
-- publication remains amendment-unsafe;
-- Review → authorized same-context correction does not require a record-only durable intermediary;
-- mutation → substantive Review produces an exact durable target;
-- one correction batch produces one correction checkpoint rather than a commit per finding/record;
-- a later independently reviewed version remains a separate immutable checkpoint;
-- ambiguous state fails closed;
-- manual record-only `review:` still works.
-
-Expected result: durable history corresponds to actual reviewed/durability boundaries, not procedural turns.
+**Expected observation:** the bounded Git sequence preserves relied-upon commits, groups a correction batch, and refuses an unsafe amendment or remote transfer under the relevant check. **Limit:** Git mechanics do not prove an agent chooses this route or respects Review and mutation ownership. Observe those choices only in an authorized natural workflow; leave that observation pending if no venue exists during delivery. The manual `review:` exception remains a directly inspected contract.
 
 ## Automated Evidence 2: complete-plan readiness finds omitted affected owners in both directions
 
-Extend the existing first-plan/plan-obligation focused cases.
+**Claim and owner:** tasks 6.2 and 8.2 verify that first-plan readiness includes materially affected accepted owners absent from the proposed delta inventory. Compare the accepted `Apply-readiness quality gate` with the corrected delta and inspect a concrete counterexample: every listed delta is valid but changed behavior affects another accepted owner. Use schema-reported paths and strict validation for mechanical facts.
 
-Construct a plan where:
-
-- every existing delta is individually valid;
-- material planned behavior changes an accepted capability absent from the delta set.
-
-Expected result: readiness fails and identifies the missing authoritative owner before checkpoint/reviewer dispatch.
-
-Retain conforming ADDED/MODIFIED/removal/rename/no-change cases.
+**Expected observation:** the authoritative instruction requires identifying the missing owner before handoff, while the counterexample cannot be called ready under that instruction. Retain conforming ADDED/MODIFIED/removal/rename/no-change cases by direct comparison. **Limit:** source inspection and OpenSpec validation do not observe an agent making that judgment. The next suitable natural first-plan review may supply that behavior observation; otherwise it remains pending.
 
 ## Automated Evidence 3: bounded correction closure follows changed meaning rather than the edited file set
 
-Use focused plan-review fixtures based on the observed false-stability pattern.
+**Claim and owner:** tasks 6.2 and 8.2 inspect whether bounded Plan Review follows changed protected meaning to every materially affected authoritative owner. Use this review's conflicting Initiation and Update requirements as the source-grounded counterexample; also inspect direct evidence contradictions and mechanisms retained only for a superseded assumption. Compare the corrected `governed-review` and `plan-review` deltas with their accepted owners.
 
-Cover:
-
-- changed protected meaning conflicts with an accepted owner not edited by the initial correction;
-- evidence says both “must be tested” and “no test required”;
-- a mechanism remains only to preserve an assumption the correction superseded;
-- a local correction with no outward material effect remains bounded.
-
-Expected result: stability is unavailable for unresolved authoritative conflict or contradiction, while genuinely local corrections remain cheap.
+**Expected observation:** a live conflicting owner or proof contradiction blocks stability, while a truly local correction remains bounded. **Limit:** a text match or hardcoded fixture disposition cannot prove review judgment. Task 7.3 observes that judgment in a suitable authorized Plan Review journey if available; otherwise preserve it as a pending behavioral claim.
 
 ## Automated Evidence 4: disproved shared delivery claims require replacement proof
 
-Use focused Change Review/evidence cases.
+**Claim and owner:** tasks 6.2 and 8.2 inspect the accepted and changed `governed-review` and `change-review` requirements using a counterexample where one repaired case disproves a broader shared assumption. Identify the materially affected adjacent obligations and independent replacement proof rather than declaring the single repair sufficient.
 
-A counterexample invalidates a broad shared-contract assumption. Repair only the named example.
-
-Expected result: broad acceptance-readiness remains blocked until materially affected adjacent obligations and independent replacement proof are identified and reviewed.
-
-Unaffected evidence remains reusable.
+**Expected observation:** the corrected contract withholds broad acceptance-readiness until replacement proof supports that claim, while unrelated evidence remains reusable. **Limit:** static checks cannot certify an agent's assessment. Task 7.3 uses an authorized natural Change Review remediation if one becomes available; otherwise that behavior observation remains pending.
 
 ## Automated Evidence 5: qualified completed-glob corrections can add only the required child
 
-Exercise a completed plan with an existing glob artifact.
+**Claim and owner:** tasks 6.3 and 8.2 check the installed OpenSpec 1.8.0 runtime's schema and artifact instructions for a completed glob, and compare a concrete required child with that glob and the change root. Use bounded temporary projects in `tests/openspec-feature-policy.test.mjs` only for the runtime facts it actually exercises. Direct inspection qualifies authority and absence before any proposed child write.
 
-Cover:
+**Expected observation:** the runtime identifies the completed artifact and supplies its instructions for the required child. The planned procedure admits only that child and refuses:
 
 - authorized missing delta child succeeds;
 - collision refuses;
@@ -108,11 +79,11 @@ Cover:
 - no-spec-change correction creates nothing;
 - authoritative artifact instructions unavailable → fail closed.
 
-Expected result: the correction route no longer needs a workflow-restriction waiver and cannot become general artifact reopening.
+**Limit:** runtime and filesystem checks do not prove the agent's authority judgment. Observe that in a suitable natural correction; no new enforcement layer or general artifact reopening is planned.
 
 ## Automated Evidence 6: exact-state handoffs are reachable without unnecessary publication
 
-Exercise:
+**Claim and owner:** tasks 6.4 and 8.2 apply the existing publication test only to exact non-force remote transfer and failure to verify, and directly inspect the handoff rule for:
 
 - same-environment/session transfer;
 - shared local workspace transfer;
@@ -120,15 +91,17 @@ Exercise:
 - manual policy without publication authority;
 - failed/unverifiable remote transfer.
 
-Expected result:
+**Expected observation:**
 
 - local/shared routes do not push merely because another agent takes over;
 - remote route publishes and verifies the exact checkpoint before a runnable handoff;
 - unavailable authority or verification returns a blocker/pending action rather than an unusable continuation.
 
+**Limit:** the test does not prove an agent selects the right recipient route. Human Acceptance 2 waits for the next natural applicable journey.
+
 ## Automated Evidence 7: canonical ownership and distribution remain coherent
 
-Verify:
+**Claim and owner:** tasks 6.5 and 8.3 directly compare canonical owners with thin consumers. `tests/documentation-target-review.test.mjs` and `tests/distribution-boundary.test.mjs` check stable links and distribution structure only. Verify:
 
 - Operations remains the sole owner of Git checkpoint/action mechanics;
 - Planning owns complete-plan affected-owner readiness;
@@ -137,9 +110,11 @@ Verify:
 - no duplicated checkpoint procedure or semantic matrix appears;
 - source/distribution parity, links, generated integration policy, and Markdown integrity pass.
 
+**Expected observation:** each rule has one owner, consumer references resolve, and distributed surfaces match the source. **Limit:** structural checks do not prove prose quality or semantic closure; Plan Review inspects those directly.
+
 ## Human Acceptance 1: real Plan Review history is meaningfully smaller without losing auditability
 
-During the first suitable real Plan Review correction after delivery, show the owner:
+Delivery prepares the history explanation and observation instructions. The acceptance result remains pending until the first suitable authorized real Plan Review correction after delivery. Then show the owner:
 
 - the exact reviewed baseline(s);
 - the correction checkpoint(s);
@@ -151,7 +126,7 @@ Expected result: the owner can identify the version actually reviewed and the fi
 
 ## Human Acceptance 2: a real external/cross-environment handoff is both exact and usable
 
-Use the next natural applicable journey rather than manufacturing a production effect.
+Delivery prepares the access and verification procedure. The acceptance result remains pending until the next natural authorized applicable journey; do not manufacture a publication or another project's lifecycle transition to finish delivery.
 
 Expected result:
 

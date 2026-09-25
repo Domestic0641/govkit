@@ -104,6 +104,16 @@ The mutation workflow writes only its own authorized plan/implementation surface
 
 The final correction checkpoint includes the already-written review record plus the mutation owner's changes.
 
+Before this continuation, Operations identifies each incoming Review-record
+path, its exact authorized content change and provenance, the destination
+mutation paths, and the combined checkpoint path set. It checks overlap and
+unexpected dirt. Review retains authority over its record content;
+Update/Execute retains authority over its planning or delivery content. The
+combined checkpoint includes no unspecified change and cannot bypass a failed
+placement, authority, ownership, or amendment-safety check. If the record
+cannot be qualified as part of the same-context batch, use the durable-handoff
+or stop route.
+
 #### Durable handoff
 
 If another session, process, agent, machine, workspace reconstruction, or other recipient must recover exact intermediate state, finalize the appropriate checkpoint before the handoff.
@@ -219,7 +229,7 @@ The desired behavior can be expressed through:
 - existing Git;
 - existing lifecycle records;
 - one bounded Change Update compatibility exception;
-- focused fixtures and natural workflow observations.
+- focused mechanical checks, direct semantic inspection, and natural workflow observations when an authorized venue exists.
 
 Reject:
 
@@ -284,7 +294,24 @@ Retain existing evidence principles; add only the minimum shared replacement-pro
 - `osgk-plan-review`: apply affected-owner closure before stability; invoke checkpoint disposition for correction routing.
 - `osgk-change-update`: consume exact correction set; perform existing-artifact Update plus bounded completed-glob bridge; checkpoint corrected review target.
 - `osgk-change-review`: apply shared-assumption replacement proof before acceptance-readiness and checkpoint disposition for remediation routing.
-- `osgk-change-execute`: only thin correction/checkpoint consequence if required by current accepted ownership.
+- `osgk-change-execute`: explicitly receive the qualified Change Review record path and provenance for an already-authorized same-context remediation, without editing review dispositions; preserve its existing delivery-path and checkpoint checks.
+
+The accepted `change-execution` execution-completes scenario says Execute
+checkpoints only its owned paths. The change-local `change-execution` delta
+preserves that initial delivery rule and adds a narrow exception for exact
+incoming Review-owned record content during an authorized same-context
+remediation. Execute never edits Review dispositions. The child is the only
+new completed-glob file authorized for this plan correction.
+
+### Test guidance and executable inventory
+
+The existing `docs/testing.md` guide already describes the relevant OpenSpec,
+publication, documentation, and distribution groups and their limits. Delivery
+updates that guide only if a group's purpose, protected risk, apparatus,
+trigger, or limitation changes. `scripts/test-inventory.mjs` changes only if
+executable membership changes. No absent test suite is an assumed extension
+target. A bounded disposable Git observation is run as evidence without
+promoting a permanent checkpoint engine.
 
 ### Owner-facing guidance
 
