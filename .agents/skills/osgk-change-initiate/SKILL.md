@@ -405,6 +405,9 @@ with these exact values:
 4. Immediately before checkpointing, apply the planning standard's
    [complete-plan readiness result](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
    to the actual schema-reported artifacts and full CLI-tracked task ledger.
+   Reconcile both each delta against its accepted owner and each material
+   behavior change against every relevant accepted owner; record an applicable
+   delta or an unchanged-compatible conclusion for each affected owner.
    Record the shared result in the handoff. Return an incomplete first plan for
    correction when the shared check fails;
    do not checkpoint or hand it to review.

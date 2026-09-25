@@ -730,6 +730,8 @@ SHALL NOT themselves grant authority. Stage 2 SHALL route a stable result,
 bounded correction, exact owner decision, missing authority, or lifecycle
 requalification only after this method is complete.
 
+For a material accepted correction, Stage 2 SHALL trace changed protected meaning through the smallest materially affected authoritative owner set, including accepted scenarios, roadmap constraints, canonical documentation, evidence and acceptance claims, and prior conclusions. Unresolved authoritative contradiction SHALL prevent stable return.
+
 #### Scenario: Human and agent findings concern the same defect
 - **WHEN** Stage 2 receives human Feedback and a Stage 1 finding about the same surface
 - **THEN** the wrapper preserves both sources and may record one evidence-backed disposition without treating either source as mutation authority
@@ -753,6 +755,10 @@ requalification only after this method is complete.
 #### Scenario: Review has no material item
 - **WHEN** Stage 1 returns no material finding and no supplied human item requires disposition or correction
 - **THEN** the review owner skips the Stage 2 item loop, records any supplied nonblocking input, completes scoped validation and applicable evidence or acceptance-readiness checks, and returns the stable result
+
+#### Scenario: Named finding is fixed but an affected owner conflicts
+- **WHEN** the direct finding is fixed while another live authoritative owner retains the superseded rule
+- **THEN** Stage 2 keeps the result unstable and routes the complete affected correction
 
 ### Requirement: Bounded corrections may use existing presiding-workflow authority
 
@@ -804,6 +810,8 @@ bounded recheck without a reviewer. It MAY permit one further batch only for a d
 newly exposed by the first batch. Another blocking cycle SHALL stop for one
 exact owner decision, authority gap, requalification, or new-session review.
 
+The mutation factual return SHALL identify the reconciled affected-authority set and any unresolved authoritative conflict introduced by the correction.
+
 #### Scenario: Preflight classifies a bounded return
 - **WHEN** Update or Execute returns complete facts whose effects remain reliably bounded against the review baseline
 - **THEN** Preflight records `bounded` before limiting Stage 1 to changed and directly affected context
@@ -815,6 +823,10 @@ exact owner decision, authority gap, requalification, or new-session review.
 #### Scenario: Bounded recheck finds another defect
 - **WHEN** the first bounded recheck finds a defect newly introduced or exposed by the consolidated batch
 - **THEN** Stage 2 may route one follow-up batch and SHALL stop if another blocking cycle remains
+
+#### Scenario: Correction return has unresolved authority
+- **WHEN** a correction changes protected meaning and leaves an affected accepted owner unresolved
+- **THEN** the return names the owner and Preflight cannot treat the correction as stable
 
 ### Requirement: One governed workflow run finalizes one durable commit
 
@@ -846,7 +858,7 @@ closed.
 
 When the current working commit is unpublished `HEAD`, no actual dependent
 commit names it as parent, all dirt is run-owned, no substantive review,
-evidence, acceptance, handoff, downstream work, publication, or other
+evidence, acceptance, identity-bearing durable handoff, downstream work, publication, or other
 meaningful reliance has used its identity, and the remaining amendment-safety
 checks pass, every automatic review record and same-run correction SHALL amend
 that commit while preserving its mutation prefix and message. Crossing between
@@ -888,8 +900,8 @@ Fast-forward-only pull guidance may stop rather than merge when later
 synchronization discovers divergence, but it does not replace the
 pre-amendment check.
 
-A substantive review baseline or result, cross-owner mutation handoff,
-qualified stop, publication, evidence/reference dependency, acceptance,
+A substantive review baseline or result, identity-bearing durable handoff,
+qualified stop requiring exact recovery, publication, evidence/reference dependency, acceptance,
 downstream use, actual dependent commit, or other meaningful reliance SHALL
 finalize and preserve the current checkpoint. The current separately
 authorized coherent correction or acceptance-record batch SHALL use one
@@ -927,6 +939,8 @@ The table SHALL identify an immutable package-source commit whose package
 manifest depends on its hash as a concrete genuine-dependency example:
 preserve that source and use one coherent successor for package evidence and
 review, rather than amend the source or create one successor per record.
+
+A procedural cross-owner mutation handoff alone SHALL NOT freeze an intermediate identity. An authorized same-context Review record and correction MAY converge in one destination-mutation checkpoint while each workflow edits only its own paths. A durable transfer SHALL preserve the exact intermediate checkpoint; mutation returning to substantive review SHALL commit the corrected target. Automatic Review SHALL NOT create a standalone review-prefixed commit; the manual record-only exception remains. Published and substantively reviewed checkpoints remain immutable.
 
 #### Scenario: Isolated Stage 1 returns findings
 - **WHEN** isolated Stage 1 returns one labeled advisory packet
@@ -995,6 +1009,10 @@ review, rather than amend the source or create one successor per record.
 #### Scenario: User enables fast-forward-only pull
 - **WHEN** a user applies the documented fast-forward-only Git configuration and local and remote histories diverge
 - **THEN** editor synchronization stops instead of creating an automatic merge, while the governed workflow still performs its own publication checks
+
+#### Scenario: Same-context correction converges
+- **WHEN** Stage 2 authorizes correction in the same governed context and no one requires the record-only SHA
+- **THEN** the Review record and mutation converge in one correction checkpoint before substantive re-review
 
 ### Requirement: Plan and Change Review have lifecycle-specific acceptance responsibilities
 

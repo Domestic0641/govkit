@@ -248,6 +248,8 @@ Change Review findings SHALL NOT directly launch another review context. A
 mutation workflow SHALL check its own work and return facts; Preflight selects
 the review scope and Stage 2 decides stability.
 
+When a finding disproves a shared contract assumption, Stage 2 SHALL identify materially affected adjacent obligations and replacement-proof consequences before defining the remediation batch.
+
 #### Scenario: Owner requests assessment
 - **WHEN** completed delivery receives owner Feedback without correction Direction
 - **THEN** Change Review records and assesses it and recommends no change or one exact correction without treating Feedback as authority
@@ -287,6 +289,10 @@ the review scope and Stage 2 decides stability.
 #### Scenario: Owner responds after a stop
 - **WHEN** the owner supplies a decision, approval, changed direction, decline, or deferral
 - **THEN** the response re-enters Stage 2 assessment or Governance qualification before mutation
+
+#### Scenario: Counterexample affects a shared assumption
+- **WHEN** the named example disproves a claim used by adjacent accepted obligations
+- **THEN** Stage 2 includes those obligations and replacement proof in the correction route
 
 ### Requirement: Change Review owns every completed-delivery mutation gate
 
@@ -650,6 +656,8 @@ basis, applicability assessment, local reproduction, and local observation and
 shall accept a local claim only to the extent supported by the delivered
 project evidence and tested conditions.
 
+A material counterexample to a shared contract assumption SHALL invalidate its affected broad claim. Repairing the named example alone SHALL NOT restore that claim. Review SHALL identify the authoritative expectation, affected obligations, distinguishing replacement proof, and unaffected reusable evidence.
+
 #### Scenario: Delivery satisfies requirements but value evidence is absent
 - **WHEN** implementation and contract checks pass but the predicted practical outcome was not observed
 - **THEN** Change Review may verify delivery while leaving the value claim unresolved and preventing unsupported acceptance language
@@ -665,6 +673,10 @@ project evidence and tested conditions.
 #### Scenario: External evidence remains stronger than local proof
 - **WHEN** authoritative or independently corroborated external evidence supports a general claim but delivery did not establish its applicability or effect in the project
 - **THEN** Change Review preserves the external support while leaving the local claim unresolved
+
+#### Scenario: Named example is repaired but shared claim remains unproved
+- **WHEN** remediation fixes the observed case without replacement proof for the affected shared contract
+- **THEN** Change Review retains the narrow repair evidence and withholds broad acceptance readiness
 
 ### Requirement: Change Review states exactly what an experiment proved
 For a delivered experiment, Change Review SHALL assess these claims separately
@@ -772,7 +784,7 @@ authority.
 
 When inspectable evidence supports it, external Change Review SHALL precompute remediation for affected implementation, tests, evidence, documentation, or defective plan meaning while preserving defect-class distinctions. It SHALL name valid surfaces, evidence to repeat, exact host checks, and likely downstream route. Stage 2 retains disposition, and accepted remediation realization SHALL remain prior work unless explicitly changed.
 
-An external Change Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete remediation-ready `# External Governed Work Packet`. The summary SHALL cover material findings, defect classes and consequences, likely remediation, preserved delivery, runtime or local checks, and the likely governed route without claiming Stage 2 authority.
+An external Change Review Stage 1 response SHALL present a plain-language, scan-first `# Executive Summary` before its complete remediation-ready `# External Governed Work Packet`. It SHALL begin with the overall delivery assessment and then summarize each material finding in concise point form, including the finding, what it means, why it matters, recommended remediation, and risks or practical implications. It SHALL identify defect class, preserved delivery, material runtime or local checks, and the likely governed route succinctly without duplicating the detailed packet or claiming Stage 2 authority.
 
 Change Review SHALL carry accepted implementation-only remediation with affected and preserved surfaces, exact work, test and document effects, host checks, and completion proof. A correction to protected meaning, task decomposition, document architecture, or evidence strategy SHALL route through Change Update with specific plan edits, draft locators, and proof consequences, rather than a finding label alone.
 
@@ -799,6 +811,10 @@ Change Review SHALL carry accepted implementation-only remediation with affected
 #### Scenario: External Change Review is owner-readable
 - **WHEN** external Change Review Stage 1 completes
 - **THEN** its response presents a faithful Executive Summary first and the complete remediation-ready External Governed Work Packet second
+
+#### Scenario: External Change Review summary is scan-first
+- **WHEN** external Change Review Stage 1 returns one or more material findings
+- **THEN** the Executive Summary presents the overall conclusion first and one concise point-form block per finding covering its meaning, importance, remediation, and practical risks before the complete remediation-ready packet
 
 ### Requirement: Change Review verifies documentation conformity and actual surfaces
 
@@ -899,6 +915,8 @@ Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in
 
 Change Review SHALL distinguish immutable checkpoint identity from remote availability and from the lifecycle's need to record a later explicit Human Acceptance result. It SHALL keep a correction successor local while known review or acceptance records remain pending unless a qualified remote consumer requires that exact intermediate tip. When an intermediate successor is already published or otherwise immutable, Change Review SHALL preserve it and create the normal linked record or correction checkpoint required to finish the authorized lifecycle; it SHALL NOT characterize that continuation as an override of checkpoint safety merely because an earlier successor exists.
 
+An authorized same-context Stage 2-to-Execute remediation SHALL NOT require a record-only durable predecessor absent an exact intermediate identity need. Corrected delivery SHALL be committed before substantive re-review. Later stable or Human Acceptance records MAY use legitimate successors.
+
 #### Scenario: Corrected delivery still awaits Human Acceptance
 - **WHEN** bounded re-review passes but a known Human Acceptance result remains outstanding and no remote consumer needs the intermediate corrected tip
 - **THEN** Change Review keeps the successor local, obtains and records the acceptance result, and publishes only the later tip when remote reliance requires it
@@ -910,6 +928,10 @@ Change Review SHALL distinguish immutable checkpoint identity from remote availa
 #### Scenario: Local isolated reviewer inspects the checkpoint
 - **WHEN** an isolated reviewer can read the exact checkpoint in the same repository and no cross-machine dependency exists
 - **THEN** review reliance preserves the checkpoint identity while publication remains unnecessary
+
+#### Scenario: Same-context delivery remediation converges
+- **WHEN** Stage 2 authorizes remediation in the same context without durable intermediate transfer
+- **THEN** Review and Execute preserve path ownership and return one committed correction target to substantive re-review
 
 ### Requirement: Change Review verifies proportionate tests and verification, repository-wide cleanup, and retained protection
 Change Review SHALL verify that the shared rule's proportional guidance threshold was applied and that required project guidance exists.

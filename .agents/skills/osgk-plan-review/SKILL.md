@@ -50,7 +50,10 @@ do not copy the review checklist. The remote owner briefing, full packet,
 destination, and direct publication question still follow the shared return
 rule.
 
-After composing the Executive Summary and complete packet, invoke [External
+Compose the Executive Summary using [Review & Response's shared scan-first
+rule](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work),
+including Plan Review's preserved plan content and likely correction. After
+composing it and the complete packet, invoke [External
 Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
 
 ### Receiving returned advice
@@ -318,7 +321,9 @@ with these exact values:
   items, run scoped validation and the acceptance preview, and return stable.
 - Route an exact authorized plan correction to Change Update. Once substantive
   Plan Review assesses an exact commit as its baseline or result, preserve that
-  commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  commit. Follow changed protected meaning through the smallest materially
+  affected accepted owners, decision claims, and proof before stability. Use
+  Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
   to record review results and authorized corrections. Every
   Update return re-enters Plan Review Preflight. Preflight records `new`,
   `bounded`, `effectively new`, or
@@ -349,7 +354,11 @@ with these exact values:
   handoff, and stop conditions. Shared Stage 2 may add records to the current
   safe commit; isolated Stage 1 cannot.
 - Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
-  Amend only a commit that no one has relied on and that passes every safety
+  For an already-authorized same-context Update, identify the exact Review
+  record content, provenance, destination paths, overlap, and combined
+  checkpoint scope before routing. Select the qualified continuation or durable
+  transfer action at the Git decision point. Amend only a commit that no one
+  has relied on and that passes every safety
   check. Otherwise follow its authorized successor or stop route. Keep the
   mutation prefix; `review:` is only for a human record-only review outside an
   active run.
