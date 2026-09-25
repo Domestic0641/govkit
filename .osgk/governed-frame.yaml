@@ -1,6 +1,6 @@
 frame:
   authority:
-    authorizedEffect: "bounded-mutation"
+    authorizedEffect: "review-record-only"
     authorizedSequence: []
     provenance:
       - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
@@ -8,13 +8,13 @@ frame:
       - "owner approval of Change Update after reviewed roadmap checkpoint e903b01e"
       - "owner approval of PR667-01 and PR667-02 correction and Change Update to Plan Review sequence dated 2026-09-25"
     scope:
-      - "correct the existing confirm-governed-frame proposal, design, tasks, and directly affected delta specs"
-      - "record Change Update evidence and return the corrected plan to independent Plan Review"
-      - "preserve Issue 77 PR667 realization locally and withdraw the redundant governed-review delta"
+      - "record bounded PR667 Plan Review result in plan-review.md"
+      - "do not implement or alter the stable plan without separate authority"
+      - "automatic Plan Review record and checkpoint after the approved PR667 Change Update"
       - "no source implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
-    id: "change-update"
-    status: "active"
+    id: "plan-review"
+    status: "stable"
   schema: "osgk-governed-frame/v2"
   target:
     identity: "confirm-governed-frame"

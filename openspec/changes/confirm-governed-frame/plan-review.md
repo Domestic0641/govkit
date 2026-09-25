@@ -1653,7 +1653,7 @@ Exercise the actual public handler, not a fixture reimplementation of the desire
 
 ## Recommended local response
 
-### Change Update result for PR667
+## Change Update result for PR667 — 2026-09-25
 
 The approved correction withdraws the obsolete `specs/governed-review/spec.md`
 replacement. This supersedes the earlier conclusion that matching scenario
@@ -1684,3 +1684,76 @@ Issue #77 supplied advice; the owner's subsequent “Approve” authorized this
 specific correction and Plan Review return. The next review must assess the
 corrected plan and acceptance preview; this Update declares no plan stability
 or execution authority.
+
+## Bounded PR667 corrected Plan Review — 2026-09-25
+
+Automatic entry followed the owner-authorized Change Update return at
+`219d2aab490ac4e0eef85c896a2240fe9d6aabb0` (tree
+`c3081831b392ac1bfd184a89768c3782a1d3d29c`), whose immutable reviewed
+predecessor is Q `6671ae69ecc009b1d6a7e0f242a5e79d181a5b30`. Preflight
+found the canonical non-primary Paseo worktree, matching actual session cwd and
+`PASEO_AGENT_CWD`, clean branch, OpenSpec 1.8.0, complete `spec-driven`
+artifacts, and passing strict validation. The original Issue body was received
+in full, unchanged at the disposition freshness check, with no comments.
+
+### Stage 1 — bounded affected-plan challenge
+
+Coverage is **bounded** and rigor **Focused**, context-integrated: this
+successor changes only PR667-01/02 surfaces, keeps the approved target,
+roadmap Item 1 outcome, v3 frame semantics, and other realization, and already
+has substantive external Stage 1 against Q. The packet is owner-operated
+external advice, not an internally isolated reviewer result. This pass
+independently checked the current proposal, design, Documentation and Evidence
+and Acceptance Plans, Tasks 23.5/23.7/23.12, two affected requirement blocks,
+parsed delta inventory, accepted checkpoint specification, and the local draft
+locators. Historical D5 and four-delta statements remain explicitly historical;
+the current sections and tasks give the newer PR667 drafts precedence.
+
+PR667-01 is addressed: each current stage has one templated Markdown source
+owning procedure and order. YAML selection, finite anchors, shared presenters,
+private request binding, generic runtime reuse, and first runnable public-path
+proof remain required. PR667-D2/D3 are complete repository-local drafts in
+this record, and Task 23.5 points to them without asking an executor to choose
+an instruction architecture. The current Documentation Plan and Task 23.7
+carry the same consumer and guide treatment. Separate stage layout files are
+excluded from the current plan.
+
+PR667-02 is addressed: `openspec show --json --deltas-only` reports 53
+operations in three capabilities (41 ADDED, 8 REMOVED, 4 MODIFIED), with no
+`governed-review` operation. Git confirms this successor leaves accepted
+`openspec/specs/governed-review/spec.md` and the Operations checkpoint policy
+unchanged. The four retained `governed-work` MODIFIED blocks are byte-unchanged
+from Q. Their accepted scenario titles remain covered, while their planned
+semantic changes and additions remain subject to delivery and archive proof.
+The change-local obsolete replacement is withdrawn, not expressed as a
+REMOVED operation. `skip_specs` remains absent because behavior changes and
+deltas remain. Strict validation passed; no active-change archive was run.
+
+The minimum-sufficiency comparison still favors this correction. A split
+procedure/layout arrangement would leave two owners of instruction order;
+retaining the older checkpoint replacement would put the accepted reliance
+boundary at risk. The selected plan removes those conflicts while retaining
+the generic runtime, permission and recovery safeguards, full documentation,
+and bounded public-path proof needed for Item 1. It adds no later roadmap
+outcome, host hook, lifecycle ledger, or unrelated test apparatus. No new
+finding or consequential redesign surfaced in this bounded pass.
+
+### Stage 2 — disposition, evidence, and return
+
+Both accepted PR667 findings are incorporated at the approved scope. There is
+no further correction or owner choice at this gate. The plan is **stable and
+Apply-ready for Tasks 23.1–23.12**. This is a planning result, not delivered-v3
+proof. AE1–AE5 remain future automated evidence: AE2 and the affected AE5
+instruction/distribution claim use the single-source design and first runnable
+V4/V6 public-path check; V11 checks actual parsed operations and complete
+accepted meaning. Unaffected planned AE1, AE3, AE4, and other V cases remain
+valid obligations. HA1–HA3 remain pending owner inspection after corrected
+delivery; HA2's recovery and platform limitations are unchanged. Actual
+Codex-through-Paseo behavior and voluntary-invocation observations remain
+future work and must report their genuine conditions and omissions.
+
+The approved Update → Plan Review sequence ends here. Change Execute still
+needs separately qualified authority. Corrected delivery returns to the
+originating Change Review, then explicit Human Acceptance. This review grants
+no implementation, restoration of normal confirmed-frame use, acceptance,
+completion, archive, publication, or Issue closure.
