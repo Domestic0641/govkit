@@ -12,7 +12,9 @@ or used by later work are preserved. Before those boundaries, a narrowly safe
 local correction may amend its working commit. A review can pass its record to
 an already-authorized Update or Execute correction in the same session and
 worktree; the correction can then make one combined successor after the
-reviewed target. When another recipient must recover the intermediate state,
+reviewed target. A shared-local handoff verifies that the named worktree and
+branch expose the exact required checkpoint before the continuation is
+presented. When another recipient must recover the intermediate state,
 the record needs its own durable checkpoint first. A stable review or
 acceptance record can also need a separate terminal successor after its exact
 reviewed version. A later no-fast-forward merge preserves all retained commits

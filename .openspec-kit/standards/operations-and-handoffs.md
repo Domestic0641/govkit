@@ -708,9 +708,21 @@ taking over.
 
 #### Shared local repository or workspace
 
-Hand off the exact repository, worktree, branch, checkpoint, cleanliness,
-lifecycle state, and next governed action. Use the calling workflow's required
-checkpoint when durable state is needed.
+Immediately before a runnable handoff, verify the recipient's exact local
+access with read-only Git checks. Confirm that the named repository is the
+qualified repository; the named worktree is registered, accessible, and on the
+named branch; and the exact required checkpoint exists locally. Confirm that
+the shared worktree and current qualified state are at that checkpoint. If
+they have moved, requalify and report the actual checkpoint rather than
+presenting stale state. Refuse a runnable handoff while an active Git
+operation, divergence, occupancy conflict, or other ambiguity makes that
+access unreliable. Apply the ordinary placement and cleanliness guards to
+these facts.
+
+After the checks pass, hand off the exact repository, worktree, branch,
+checkpoint, cleanliness, lifecycle state, and next governed action. Use the
+calling workflow's required checkpoint when durable state is needed. Verified
+shared-local access does not require a remote push or grant lifecycle authority.
 
 #### Different machine or environment without access
 
