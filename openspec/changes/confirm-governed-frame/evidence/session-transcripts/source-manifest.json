@@ -1,0 +1,38 @@
+[
+  {
+    "label": "previous",
+    "raw_prefix_sha256": "94fb0b94644cfb8983485ef6dd14a6f460d3c9832c0196276bb78ee1a6667a80",
+    "raw_prefix_lines": 1018,
+    "cutoff_ordinal": null,
+    "first_included_ordinal": 5,
+    "last_included_ordinal": 1014,
+    "counts": {
+      "message": 38,
+      "custom_tool_call": 120,
+      "custom_tool_call_output": 120
+    },
+    "unpaired_calls": 0,
+    "orphan_outputs": 0,
+    "compressed_bytes": 213400,
+    "compressed_sha256": "ec12ef07b30ca0b0fec1cef304c7216609a2439f60a71d806041ac104fed88cc",
+    "image_count": 0
+  },
+  {
+    "label": "current",
+    "raw_prefix_sha256": "6b367d06bc86dc2dbafd816dd44c8d702553f6efc135db48d7150bc7e1959759",
+    "raw_prefix_lines": 384,
+    "cutoff_ordinal": 383,
+    "first_included_ordinal": 5,
+    "last_included_ordinal": 383,
+    "counts": {
+      "message": 20,
+      "custom_tool_call": 41,
+      "custom_tool_call_output": 41
+    },
+    "unpaired_calls": 0,
+    "orphan_outputs": 0,
+    "compressed_bytes": 99207,
+    "compressed_sha256": "876a22f1217c33418520cb04b3bfaaa05ddca303bcaefaf5a0250f8507a1cf82",
+    "image_count": 1
+  }
+]
