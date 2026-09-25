@@ -146,18 +146,26 @@ The frame and routing standards SHALL own target/authority and entry-route meani
 ### Requirement: Shared instruction authoring has one documentation owner
 
 The documentation standard SHALL own general writing requirements for clear
-agent instructions. Each confirmation stage SHALL use one concise Markdown
-procedure for reasoning and stops and one inert finite template for display
-order. The action definition SHALL select exact facts, rules, procedure, and
-template; runtime code SHALL validate substitution and submission. These
-surfaces SHALL not maintain competing procedure or layout copies. Static
-skills identify required inputs and canonical sources; generated instructions
-supply actual relevant observations and an exact submission example. Other
-wrappers adopt this pattern only during their own CLI migration.
+agent instructions. Each confirmation stage SHALL use one self-contained,
+templated Markdown source with one title and Procedure, Facts, and Rules
+sections. Numbered procedure steps SHALL place decisions, conditions,
+submission, recovery, handoff, and stops where needed. The finite action
+definition SHALL select the source and relevant facts/rules; the generic
+runtime SHALL validate substitution and typed input/output. Neither separate
+layout copies, YAML prose/order controls, nor renderer-authored instructions
+SHALL compete with that source. Static skills identify inputs and authoritative
+sources; generated instructions supply actual observations and an exact
+executable submission. Other wrappers adopt the authoring pattern only during
+their own CLI migration. The reusable template/runtime capability remains in
+scope.
 
 #### Scenario: Author prepares a static or generated instruction
-- **WHEN** a maintainer follows the documentation standard and the selected confirmation template
+- **WHEN** a maintainer follows the documentation standard and the selected confirmation instruction source
 - **THEN** the instruction gives the agent its decision, relevant facts and rules, exact payload and command, next action, and stop without a duplicate procedure or new runtime interpretation layer
+
+#### Scenario: A stage changes its presentation order
+- **WHEN** an authorized revision changes the order within its single declared Markdown instruction source
+- **THEN** the public output follows that source, preserves the required three-section structure and complete submission instructions, and requires no competing YAML or renderer procedure edit
 
 ## MODIFIED Requirements
 

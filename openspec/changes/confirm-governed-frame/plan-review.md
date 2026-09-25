@@ -1332,3 +1332,355 @@ review grants no Change Execute, Human Acceptance, normal confirmed-frame
 restoration, completion, archive, release, deployment, publication or Item 2
 authority. The ultimate delivery route remains Change Execute -> originating
 Change Review -> explicit Human Acceptance.
+
+## PR667 Issue #77 Stage 2 disposition and Change Update authority — 2026-09-25
+
+The owner-operated external Plan Review Stage 1 inspected published checkpoint
+`6671ae69ecc009b1d6a7e0f242a5e79d181a5b30` (Q). Its complete return was
+received from `Domestic0641/openspec-governance-kit` Issue #77. The body SHA-256
+was `fbf4baf0e961e52846299dadcb14346baeceebf3f5ba839dd98f5e984bfd70ed`; the body was unchanged at
+fresh receipt and there were zero comments. Current Paseo placement, clean Q,
+OpenSpec 1.8.0 preflight, structured status, and strict validation passed.
+Strict validation did not settle the two semantic conflicts below.
+
+### PR667-01 — accept; plan correction
+
+The current design, Documentation Plan, Task 23.5, and two delta paragraphs
+would restore separate stage layout files even though Task 22.1 and the
+accepted documentation rule consolidated each stage into one source. This is a
+current delivery-fidelity blocker. Use one self-contained templated Markdown
+source per stage at the existing procedure paths. Preserve the finite generic
+runtime, YAML selection of sources/facts/rules, shared presenters, request
+binding, and private transport. The attached PR667-D1–D4 below settle the
+complete instruction and task realization and supersede only old D5's source
+topology and headings. The simpler alternative of retaining the split files
+would keep a second order owner and fail the accepted one-source result.
+
+### PR667-02 — accept; plan correction
+
+The change-local MODIFIED `governed-review` block contains older requirement
+and scenario wording than the accepted counterpart. Scenario-title counts and
+strict validation cannot establish semantic preservation. The current v3 frame
+projection requires no distinct checkpoint-policy change. Withdraw that
+redundant delta, retain the accepted specification and Operations unchanged,
+and use PR667-D5 below for proposal, design, Task 23.12, and proof reconciliation.
+The simpler alternative of retaining the old block with a new scenario would
+still risk replacing the accepted reliance boundary at archive.
+
+The owner explicitly approved both corrections and the Change Update → Plan
+Review sequence in the conversation following the Stage 2 explanation. This
+approval covers existing planning artifacts, this review record, and one linked
+successor checkpoint. It grants no implementation, Human Acceptance,
+publication, Issue closure, or completion authority. Roadmap Item 1's outcome
+and four-item order remain unchanged. HA1–HA3 remain pending. Prior proof is
+reused only for unaffected claims; AE2/AE5, V4/V6/V11, and corresponding
+instruction, distribution, and delta-applicability claims require the corrected
+checks below. Q remains immutable because substantive external Stage 1 used it.
+
+### Locally preserved advisory realization
+
+The following is the decision-bearing advisory section from Issue #77,
+including complete PR667-D2/D3 stage drafts, exact requirement and task edits,
+proof consequences, and host limitations. It is source text; the Stage 2
+accepted corrections above and current plan control where its advisory wording
+offers a choice. The source's no-publication statement described its frozen
+pre-Issue state.
+
+### Review Finding PR667-01 — The plan has not reconciled the later instruction consolidation with the older D5 draft
+
+**Classification recommended:** Blocking plan/documentation-fidelity correction. Confidence is high for the source conflict; no claim is made that a four-file arrangement is inherently invalid.
+
+**Evidence.** The current receiving disposition explicitly says the later instruction consolidation repaired an ownership defect and instructs downstream work to retain that repair rather than blindly restore duplicate templates. INSTRUCTION-22 records the approved one-source-per-stage structure. Completed Task 22.1 removes separate template copies, YAML prose/order controls, and renderer-authored instruction copies. [S3, S4]
+
+The current Documentation standard requires one title and three main sections—Procedure, Facts, Rules—with numbered actions and decision-adjacent submission, recovery, and handoff. The delivered Stage 1 Markdown source already uses that organization. [S6, S7]
+
+However, the current design and Documentation Plan instruct Execute to restore two separate inert template files alongside two procedure files. Task 23.5 adopts the older D5 without a reconciliation. That D5 renders headings such as Existing frame, Evidence relevant to this request, Changes since confirmation, and Submit your decision rather than the current required three-section organization. The runtime and governed-work deltas also prescribe the split sources. [S2, S3, S5, S8, S9]
+
+**Why this matters.** A repository-only executor must choose between the newer accepted consolidation/current writing rule and the older draft the new plan tells it to apply. Both sources are present, but their precedence and the permitted adaptation are not resolved. Implementation could undo a reviewed simplification or silently choose a different document architecture. That is a plan-fidelity problem, not a request to re-review the settled frame model.
+
+**Smallest recommended correction.** Keep one self-contained, templated Markdown instruction source per confirmation stage at the existing `procedures/` paths. Each source owns its procedure and visible order. Keep finite anchors, action-owned selection, generic substitution, fact presenters, and reusable runtime interfaces. In this design, the stage document is the bounded runtime template; retaining templates does not require restoring a second file containing the stage's layout.
+
+Preserve D5's semantic changes—target/authority, transient route, small payloads, human-message priority—but supersede its split-file topology and headings through an explicit local correction. Do not change the original external source packet. Update the design, Documentation Plan, Task 23.5, the affected delta paragraphs, and D6-derived maintainer wording together. No unrelated wrapper rewrite is required.
+
+#### Draft PR667-D1 — Replacement design paragraph and Documentation Plan row
+
+Replace the current stage-instruction paragraph under Runtime and instruction ownership with:
+
+> Each confirmation stage uses one self-contained, templated Markdown source at its existing `procedures/confirm-frame-stage-1.md` or `confirm-frame-stage-2.md` path. That source owns the title, Procedure/Facts/Rules organization, numbered decisions, submission, recovery, handoff, and visible order. YAML selects the source and applicable facts/rules; the generic runtime validates finite anchors, substitutes values through shared presenters, and validates the action's typed input/output. Preserve the generic template capability without restoring a second layout file or procedural prose in YAML or renderer code. The PR667-D2 and PR667-D3 drafts replace only the conflicting instruction-source realization in the older D5; all unaffected accepted realization remains applicable.
+
+Use this replacement Documentation Plan row:
+
+| Audience and need | Canonical owner, treatment, and affected consumers | Draft source | Delivery proof |
+| --- | --- | --- | --- |
+| Acting models need complete, short instructions | Revise the two existing templated Markdown procedure sources; retain Procedure/Facts/Rules and finite substitution; do not restore separate stage-layout files or competing YAML/renderer instructions | Locally preserved PR667-D2 and PR667-D3, superseding the conflicting source topology and headings in old D5 | Generate both instructions through the public path, submit their printed examples, verify source-owned order and complete values, and inspect actual readability |
+
+Amend D6-derived runtime-maintenance prose to say that each stage's templated Markdown source owns both procedure and layout; definitions select sources/facts/rules and code validates IO/substitution. Apply the same terminology to affected installation/navigation descriptions without changing their scope.
+
+#### Draft PR667-D2 — Complete Stage 1 source replacement
+
+Target: `.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md`.
+
+```markdown
+# Confirm the current request
+
+## Procedure
+
+1. Start with the newest authentic human message. Use the candidate frame and
+   Facts as context, not as a substitute for the request. Preserve assessment-only
+   intent, limits, pauses, revocations, and mixed requests. Facts and generated
+   instructions do not supply owner permission.
+2. Decide whether the target and authority still apply. For governed work,
+   choose `inherit` only when both remain reliable. Select the entry route from
+   the current request and workflow evidence. A different route after ordinary
+   workflow progress does not itself require a different frame.
+3. Choose `requalify` when target or authority changed or cannot be established.
+   Pure accepted operation may use `operate` without changing development state.
+   An ordinary explanation needs no development action. Do not use an
+   operational exit to discard a simultaneous development restriction.
+4. Submit only the applicable JSON object through the displayed command. Use
+   the issued request and exact fields below; do not add lifecycle status,
+   sequence, section decisions, or copied revision/digest metadata.
+
+{{submission}}
+
+5. Follow the actual result. Requalification returns a private Stage 2
+   instruction: read it completely. Successful inheritance returns a short
+   frame header and the exact receiving entry instruction. Place the header
+   before substantive governed content, then enter or continue that workflow
+   under its own gate and address the human's request. An operational result
+   follows its own permission and safety contract.
+6. On a failed or uncertain response, follow its stated recovery instruction.
+   An identical accepted retry is historical, not a current dispatch. Obtain
+   fresh confirmation before present reliance. Do not resume an older broader
+   grant after discovering a restriction or contradiction.
+
+## Facts
+
+Accepted candidate frame, shown exactly once:
+
+{{accepted-frame}}
+
+{{facts}}
+
+## Rules
+
+{{rules}}
+```
+
+#### Draft PR667-D3 — Complete Stage 2 source replacement
+
+Target: `.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md`.
+
+```markdown
+# Establish the current frame
+
+## Procedure
+
+1. Read this complete instruction. Stage 2 has already begun; do not retrieve
+   again merely because a governing rule describes normal entry. Start with
+   the newest authentic human request. Treat the prior frame as a candidate,
+   not continuing permission.
+2. Establish the exact target, then the owner's applicable authority. Preserve
+   material limits, conditions, exclusions, pauses, required returns, and
+   permitted continuation in the grant, with supporting provenance. Assessment
+   is not implementation consent. Apply clear current restrictions immediately.
+3. Choose the current entry route from that meaning and relevant workflow
+   evidence. Routing neither admits a workflow nor determines its exact effects.
+   Do not add currentAction, status, route, sequence, checkpoint, or workflow
+   history to the frame. Use only the facts and rules needed for this decision.
+4. If meaning is unresolved, return the specific reason and ask a question only
+   when an owner decision is genuinely missing. Do not guess consequential
+   permission. A pure accepted operation may return `operate`; a simultaneous
+   development restriction must be handled before relying on an older grant.
+5. Submit the applicable complete-frame, operation, or unresolved result using
+   the exact request, JSON example, and command below. Do not submit section
+   patches or repeat mechanical metadata. If newly necessary evidence or a
+   changed target invalidates this request, obtain a fresh request before
+   submission rather than claiming the old context is still current.
+
+{{submission}}
+
+6. Follow the returned result. Successful qualification updates private session
+   state, not Git, and returns a short header and exact workflow entry instruction.
+   Place the header before substantive governed content, apply the receiving
+   workflow's gate, and address the human request. An unresolved result permits
+   no work relying on the unresolved meaning; an operational result follows
+   the capability's own contract.
+7. Follow the stated recovery instruction after failure or an uncertain
+   response. Replay only an identical payload. Historical recovery does not
+   provide a current route or revive revoked authority.
+
+## Facts
+
+Prior candidate frame, if available, shown exactly once:
+
+{{accepted-frame}}
+
+{{facts}}
+
+## Rules
+
+{{rules}}
+
+{{completion-marker}}
+```
+
+These are advisory replacement texts for the corrected v3 contract, not descriptions of already-delivered commands. Retain the existing completion-marker mechanism; adapt the final anchor mechanically if the runtime appends its marker separately, ensuring exactly one terminal marker and no competing procedure owner.
+
+The `submission` anchor must print the actual issued reference, every applicable branch's complete JSON example and required-field rule, the `decide --decision <private-file>` or `submit --judgment <private-file>` command, and the supported stdin alternative. Its examples must match the accepted unions in the controlling packet §2.3. The agent must not infer those fields from a schema dump. Facts retain meaningful failures, limitations, multiline values, and Git columns; Rules contains each applicable canonical unit once. All selected source identities remain bound into the request.
+
+#### Draft PR667-D4 — Specification and task corrections for this finding
+
+In `specs/agent-action-runtime/spec.md`, replace the split-source selection phrase in Owner-readable YAML definitions drive context assembly with:
+
+> The action SHALL select one self-contained, templated Markdown instruction source for each confirmation stage. Each source SHALL own that stage's procedure and visible order. YAML SHALL select sources, facts, and rules without copying procedural prose or maintaining a competing layout.
+
+Keep the remaining stable action identity, purpose, runtime effects, schemas, references, private transport, and failure contracts. Retain the generic finite reusable action requirement.
+
+Replace the body of Shared instruction authoring has one documentation owner in `specs/governed-work/spec.md` with:
+
+> The documentation standard SHALL own general writing requirements for clear agent instructions. Each confirmation stage SHALL use one self-contained, templated Markdown source with one title and Procedure, Facts, and Rules sections. Numbered procedure steps SHALL place decisions, conditions, submission, recovery, handoff, and stops where needed. The finite action definition SHALL select the source and relevant facts/rules; the generic runtime SHALL validate substitution and typed input/output. Neither separate layout copies, YAML prose/order controls, nor renderer-authored instructions SHALL compete with that source. Static skills identify inputs and authoritative sources; generated instructions supply actual observations and an exact executable submission. Other wrappers adopt the authoring pattern only during their own CLI migration. The reusable template/runtime capability remains in scope.
+
+Preserve its existing scenario and add:
+
+> **Scenario: A stage changes its presentation order**
+> - **WHEN** an authorized revision changes the order within its single declared Markdown instruction source
+> - **THEN** the public output follows that source, preserves the required three-section structure and complete submission instructions, and requires no competing YAML or renderer procedure edit.
+
+Replace Task 23.5 with:
+
+> Revise the two existing stage Markdown instruction sources using locally preserved PR667-D2 and PR667-D3. Preserve the accepted one-title Procedure/Facts/Rules structure, real shared presenters, generic finite substitution, conditional canonical rules, and request binding. Implement v3 semantic examples and exact next instructions without restoring separate stage-layout files or duplicate YAML/renderer prose. Exercise every displayed outcome through the public command and the existing alternate-action fixture. Verify V4 and V6, source-owned order, complete restrictions, and Markdown/structured equivalence. These drafts supersede only the conflicting old D5 topology and headings.
+
+Task 23.7 and the current Documentation Plan must name the local PR667 draft locator for affected consumer/guide text. AE2 and V4/V6 should reference this single-source arrangement. Do not create a separate implementation task merely to recount the old source conflict.
+
+**Completion condition.** The current plan, its accepted local draft precedence, tasks, specifications, and Documentation Plan name one implementable arrangement. The generic runtime and useful templates remain; an executor need not decide which prior instruction architecture to restore.
+
+### Review Finding PR667-02 — The governed-review delta would replace newer accepted checkpoint wording with an older contract
+
+**Classification recommended:** Blocking specification/archive-fidelity correction. Confidence is high from direct source comparison; no archive was executed and no actual rollback is claimed.
+
+**Evidence.** The current Update record says the governed-review replacement preserves all seventeen accepted scenarios plus an existing additional case. That establishes the stated title inventory, not semantic identity of the requirement being replaced. [S5]
+
+The accepted requirement in `openspec/specs/governed-review/spec.md` explicitly requires deciding meaningful reliance before the remaining amendment checks. It states that publication evidence cannot override an already-established reliance boundary. It distinguishes independently authorized coherent successor batches from failures of ordinary safety predicates that do not themselves permit another successor. [S12]
+
+The change-local MODIFIED requirement retains older wording and several older scenario consequences. For example, its provisional-hash scenario directs amendment of the safe working commit, whereas the accepted scenario explicitly requires applying the remaining amendment predicates; its unsafe-working-commit scenario states the older stop behavior rather than the accepted reason-specific successor or fail-closed boundary. Adding the missing later-successor scenario did not reconcile the rest of that replacement. [S11, S12]
+
+**Why this matters.** A MODIFIED delta supplies replacement requirement content. Applying this older block could regress the newer accepted checkpoint rule and recreate ambiguity that a separate change already resolved. Matching titles and a reported strict-validation pass do not establish preservation of the operative body or each scenario's meaning.
+
+**Smallest recommended correction.** Keep the current accepted governed-review requirement and Operations unchanged. Remove the redundant change-local `specs/governed-review/spec.md` delta if Stage 2 confirms that no distinct remaining checkpoint-policy change is required by this correction. Frame projection remains covered by the runtime and governed-work deltas; it does not require replacing the common checkpoint policy.
+
+This means removing an unnecessary proposed replacement, **not adding a REMOVED requirement operation**. Do not delete the accepted specification or retire its requirement. The proposed correction would intentionally leave three active delta capability files rather than four; the count is not a fixed scope requirement.
+
+If a real residual governed-review change remains, identify it explicitly. Use the complete accepted requirement at Q as the baseline, preserve every still-valid paragraph and scenario, and express only the distinct authorized difference. Do not retain the old block merely to keep a fourth delta, and do not rewrite checkpoint policy during Review.
+
+#### Draft PR667-D5 — Proposal/design and evidence reconciliation
+
+Replace the current proposal's four-delta scope sentence with:
+
+> Revise the `agent-action-runtime`, `governance-action-qualification`, and `governed-work` deltas. Preserve the already accepted `governed-review` checkpoint policy unchanged and withdraw the redundant change-local replacement. Wrapper-owned frame projection composes the existing Operations checkpoint procedure; it does not change reliance, amendment, successor, or review-convergence policy. `skip_specs` remains false.
+
+Remove `governed-review` from the list of capabilities being modified by this correction, or identify it explicitly as a preserved dependency with no proposed delta. Update current references to the delta inventory in proposal, design, Documentation Plan, and review/evidence summaries. Leave historical four-delta records historically accurate.
+
+Append this scope clarification to the current design's checkpoint discussion:
+
+> The v3 frame projection changes its representation and input boundary, not the common Git checkpoint policy. Use the current accepted governed-review requirement and canonical Operations procedure unchanged. The stale change-local MODIFIED replacement is withdrawn. An unsafe amendment does not by itself authorize another successor, and neither confirmation nor a frame snapshot supplies checkpoint authority.
+
+Record the correction prospectively in the owning review/evidence entry after Stage 2 disposition:
+
+> PR667-02 supersedes the prior claim that the governed-review delta was fully reconciled by preserving its scenario titles. Direct comparison identified older requirement and scenario wording relative to the accepted checkpoint contract. The correction [withdraws the redundant replacement / identifies and preserves the complete accepted baseline for an explicitly named residual change]. Record the actual selected result, current parsed delta inventory, full semantic comparison, and validation output. This entry does not erase the earlier one-scenario repair or claim any unperformed archive or runtime test.
+
+Choose the actual bracketed result in the local record; do not leave alternatives unresolved in the execution plan.
+
+Amend Task 23.12's specification obligation to:
+
+> Verify the actual remaining delta inventory against current accepted requirements and complete scenario meaning, not titles or counts alone. Confirm that the preserved governed-review specification and Operations checkpoint policy are unchanged. Record intentional withdrawal of the obsolete replacement and reconcile only current affected counts/claims. Run the qualified strict validator after direct comparison. Preserve historical records and all independent review/HA boundaries.
+
+**Completion condition.** The plan can no longer apply the older checkpoint contract over the accepted one. The actual delta operations, accepted body/scenarios, declared effect, and recorded validation agree.
+
+## Preservation and validation
+
+### Preserve as settled
+
+Retain the v3 target/authority model; grant restrictions and provenance; transient route; wrapper-owned admission/effects/status/handoff; normal automatic review entry; argument-free ordinary retrieval; generic runtime, YAML and finite templates; compact observations; exact payload retry/CAS; private storage and actual filesystem protections; wrapper-owned Git projection; immutable-source recovery; and voluntary invocation before any hook project. [S1–S5, S13]
+
+Do not reopen the already repaired R6 as a current defect. Preserve its new route-bearing regression obligation. Do not flag unchanged v2 runtime files as failed v3 delivery while Tasks 23 remain unimplemented.
+
+### Corrected-plan checks
+
+After the owning workflow qualifies correction authority, preserve Q and create the allowed coherent successor rather than amending this published and substantively reviewed checkpoint.
+
+The receiver must rediscover the actual OpenSpec runtime and schema-reported artifacts, inspect the current plan and task references, compare every affected delta with its full accepted counterpart, and run strict validation. A successful validator supplements the direct comparison; it does not replace it. Do not archive the active change to test applicability.
+
+Known command forms in the current evidence plan are:
+
+```sh
+openspec show confirm-governed-frame --json --deltas-only
+openspec validate confirm-governed-frame --strict --no-interactive
+git diff --check
+```
+
+Use them only through the locally qualified runtime. Verify that withdrawing the unnecessary governed-review delta leaves the accepted file and Operations unchanged, and report the actual remaining parsed inventory. For retained MODIFIED blocks, compare scenario meaning as well as presence. This review makes no new strict-validation claim.
+
+### Delivery proof affected by PR667-01
+
+At the first runnable corrected instruction path, after prerequisite permission and filesystem checks, generate actual Stage 1 and Stage 2 instructions and exercise their printed submissions. Do not defer the first followability check until after an otherwise complete broad test campaign.
+
+Reuse V4/V6 and the existing alternate-action fixture. Check exact frame presentation once, meaningful before/after facts, applicable rules once, required instructions, actual request visibility, valid payload examples, source-owned order, and explicit next route. Verify that changing selected source bytes changes request identity. A source that cannot satisfy its finite anchor contract must fail before issuing a usable request.
+
+Exercise the actual public handler, not a fixture reimplementation of the desired logic. Preserve changed-payload retry tests for decision, route, grant, and provenance. Do not infer agent comprehension or voluntary compliance from schema validity or heading matches.
+
+### Evidence reuse and Human Acceptance
+
+| Area | Treatment |
+| --- | --- |
+| AE2 and instruction-related AE5 | Update for the reconciled instruction source and affected distribution/navigation references. Re-run changed presentation/assembly checks after delivery. |
+| V4 and V6 | Use the complete revised drafts and public submission path; preserve generic alternate-action proof. |
+| V11 / delta applicability | Replace the unsupported title-count preservation conclusion with actual requirement/scenario comparison and parsed operations. |
+| AE1, AE3, AE4 and other V cases | Retain their already planned v3 obligations. These two findings do not justify repeating every unrelated historical result. |
+| HA1 and HA3 | Keep pending; the owner must inspect the delivered coherent instructions and ownership, not merely these drafts. |
+| HA2, recovery/privacy, platform limits | Preserve existing obligations and limitations. No new recovery service or platform expansion. |
+| Voluntary invocation | Retain the non-quota observational approach and actual numerator/denominator reporting. No hook implementation or universal reliability claim follows. |
+
+### Remaining local or future checks
+
+| Unavailable fact or future result | Smallest faithful check | Reopen only if contradicted |
+| --- | --- | --- |
+| Current local worktree, runtime, and overlap at receipt | Ordinary presiding Preflight against Q or a precisely compared successor | Applicability, write placement, affected baseline or evidence—not the settled architecture by default |
+| Corrected OpenSpec operations and archive applicability | Structured Show/Status, complete direct accepted-body/scenario comparison, then strict validation | The affected delta, its task/evidence claims, and dependent readiness |
+| Delivered instruction followability | Real generated outputs and exact public submissions before broader optional proof | Instruction source, presenter, handler, or matching examples |
+| Genuine Codex-through-Paseo client behavior | Existing bounded real-use journey with real bindings and observable tool order | The corresponding invocation, placement, response-priority, or supported-client claim |
+| Resume, compaction, Windows/Pi behavior not actually available | Record unavailable conditions; test only when the corresponding environment is genuinely present and authorized | Only the environment-specific support/recovery claim; no simulated success or automatic expansion |
+
+## Recommended local response
+
+### Change Update result for PR667
+
+The approved correction withdraws the obsolete `specs/governed-review/spec.md`
+replacement. This supersedes the earlier conclusion that matching scenario
+titles proved the whole accepted checkpoint contract was preserved. The
+accepted `openspec/specs/governed-review/spec.md` and canonical Operations
+checkpoint procedure are unchanged by this batch. The earlier one-scenario
+repair remains historical evidence; no archive or v3 runtime test occurred.
+
+OpenSpec 1.8.0 parsed 53 current operations across three capabilities:
+`agent-action-runtime`, `governance-action-qualification`, and
+`governed-work` (41 ADDED, 8 REMOVED, 4 MODIFIED). The four retained MODIFIED
+blocks all belong to `governed-work`; their bodies and scenario sets are
+unchanged from reviewed Q. Direct comparison with the accepted counterpart
+found no omitted accepted scenario titles: the retained blocks respectively
+cover 22/22, 17/17, 11/11, and 4/4 accepted titles, with added scenarios
+expressing the intended v3 changes. Earlier semantic applicability evidence
+for those unchanged blocks remains applicable; Plan Review independently
+checks their full meaning before stability. The changed ADDED instruction
+requirements have no accepted counterpart to replace. `skip_specs` was absent
+and remains absent because the corrected plan still changes accepted behavior
+and retains deltas. Strict validation passed after the withdrawal.
+
+The current plan carries PR667-D2/D3 in this record, points Task 23.5 to them,
+and reconciles the proposal, design, Documentation Plan, affected requirements,
+Tasks 23.7/23.12, AE2/AE5, and V4/V6/V11. The original older packet in
+`evidence.md` remains historical. Source and current authority are distinct:
+Issue #77 supplied advice; the owner's subsequent “Approve” authorized this
+specific correction and Plan Review return. The next review must assess the
+corrected plan and acceptance preview; this Update declares no plan stability
+or execution authority.

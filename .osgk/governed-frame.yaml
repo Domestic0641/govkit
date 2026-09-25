@@ -6,9 +6,11 @@ frame:
       - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
       - "owner direction to correct roadmap Item 1 now"
       - "owner approval of Change Update after reviewed roadmap checkpoint e903b01e"
+      - "owner approval of PR667-01 and PR667-02 correction and Change Update to Plan Review sequence dated 2026-09-25"
     scope:
       - "correct the existing confirm-governed-frame proposal, design, tasks, and directly affected delta specs"
       - "record Change Update evidence and return the corrected plan to independent Plan Review"
+      - "preserve Issue 77 PR667 realization locally and withdraw the redundant governed-review delta"
       - "no source implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
     id: "change-update"

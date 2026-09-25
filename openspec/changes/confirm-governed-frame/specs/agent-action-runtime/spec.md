@@ -242,10 +242,14 @@ on every value that can change the decision.
 The kit SHALL define the supported frame-confirmation action, canonical-rule
 catalog, and shared fact catalog in human-readable YAML. The action SHALL have a
 stable action identity, purpose, permitted effects, named fact and canonical
-rule references, selected Markdown procedure and inert template sources, input contract, result contract,
-and failure boundary. Runtime code SHALL assemble the action from that
+rule references, one self-contained templated Markdown instruction source per
+confirmation stage, input contract, result contract, and failure boundary. Runtime code SHALL assemble the action from that
 definition, SHALL reject unknown or unsafe references, and SHALL NOT treat the
 YAML as executable shell or a general expression language.
+
+Each source SHALL own that stage's procedure and visible order. YAML SHALL
+select sources, facts, and rules without copying procedural prose or
+maintaining a competing layout.
 
 #### Scenario: Supported action is assembled
 - **WHEN** the agent requests Stage 1 of the admitted frame-confirmation action

@@ -347,19 +347,27 @@ The prior delivery remains historical evidence only within unchanged claims.
   payload is a conflict, identical retry is historical, and competing writers
   cannot overwrite each other. Remove the obsolete compactDigest field use.
   Verify V5 through the public command, not a desired-behaviour fixture.
-- [ ] 23.5 Apply D5 to the two procedures and templates, with one owner for
-  reasoning, layout, and declarative selection. Print the actual request,
-  exact payload examples, named input option, and next step. Keep required
-  canonical material once; move technical metadata out of normal reading.
-  Exercise real retained presenters. Verify V4 and V6.
+- [ ] 23.5 Revise the two existing stage Markdown instruction sources using
+  `plan-review.md` PR667-D2 and PR667-D3. Preserve one title and
+  Procedure/Facts/Rules, real shared presenters, generic finite substitution,
+  conditional canonical rules, and request binding. Implement v3 semantic
+  examples and exact next instructions without restoring separate stage-layout
+  files or duplicate YAML/renderer prose. Exercise every displayed outcome
+  through the public command and existing alternate-action fixture. Verify V4
+  and V6, source-owned order, complete restrictions, and Markdown/structured
+  equivalence. These drafts supersede only old D5's conflicting topology and
+  headings.
 - [ ] 23.6 Return validated transient routes and exact existing skill entry
   instructions after inheritance/qualification. Permit a changed route with
   an unchanged frame. Preserve canonical automatic review handoffs and
   distinguish routing from admission. Do not create new wrapper CLI actions
   or frame-mutating transition commands. Verify V3 and V8.
 - [ ] 23.7 Apply D1–D4 and D6 to canonical standards, Governance, the managed
-  kernel/template, and affected lifecycle consumers. Preserve the newer
-  unrelated placement/advisory rules, existing mutation declarations and
+  kernel/template, and affected lifecycle consumers. For runtime maintenance
+  and affected consumer/guide text, use `plan-review.md` PR667-D1/D4: each
+  stage's templated Markdown source owns procedure and layout; YAML selects
+  sources/facts/rules and code validates input/output and substitution. Preserve
+  the newer unrelated placement/advisory rules, existing mutation declarations and
   footers, direct entry, admission, and stops. Remove mandatory QFD entry
   classification and obsolete duplicate frame rules. Verify V4, V8, and V11.
 - [ ] 23.8 Apply D7's wrapper-owned checkpoint projection. Prefer the flat
@@ -381,8 +389,13 @@ The prior delivery remains historical evidence only within unchanged claims.
   both operation exits, failure/retry/recovery, and checkpoint boundaries.
   Separate simulated mechanics from real client behavior. Verify V1–V12.
 - [ ] 23.12 Reconcile affected historical AE claims, current findings, drafts,
-  tests, and actual evidence in their owning records. Verify strict OpenSpec
-  and full accepted-scenario applicability, generated drift, and whitespace.
+  tests, and actual evidence in their owning records. Verify the actual three
+  retained deltas against complete accepted requirements and scenario meaning,
+  not titles or counts alone. Confirm the preserved `governed-review`
+  specification and Operations checkpoint policy are unchanged. Record the
+  intentional withdrawal of the obsolete replacement and reconcile only
+  current affected claims. Run strict OpenSpec validation after direct
+  comparison, then check generated drift and whitespace.
   Confirm repository-only task/draft sufficiency. Leave independent review,
   HA1–HA3, restoration, completion, publication, and production claims pending.
 

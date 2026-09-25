@@ -13,7 +13,7 @@ The correction retains the reusable CLI agent-action foundation and clear instru
 - Leave admission, exact effects, scope, current status, records, and handoffs with each workflow.
 - Retrieve the bound target before target-specific facts; ordinary retrieve, decide, and submit need no repeated `--change`.
 - Replace three-section judgments with a complete small frame and exact typed stage outcomes. Preserve request binding, privacy, concurrency, stale refusal, and exact-payload retry safety.
-- Keep finite generic action interfaces, YAML, facts, rules, readable inert templates, private transport, and record mechanics. Remove duplicate semantic state and competing procedure/layout owners.
+- Keep finite generic action interfaces, YAML, facts, rules, one templated Markdown instruction source per stage, private transport, and record mechanics. Remove duplicate semantic state and competing procedure/layout owners.
 - Use the latest authentic human message as primary input. Remove mandatory Question/Feedback/Direction classification while preserving approval, assessment, narrowing, revocation, and mixed-message effects.
 - Keep confirmation's private state updates separate from wrapper-owned Git checkpoints. Preserve historical snapshots without automatic authority migration.
 - Replace mutable-source safety reliance with direct qualified immutable-source recovery while retaining filesystem protections.
@@ -21,7 +21,7 @@ The correction retains the reusable CLI agent-action foundation and clear instru
 
 ### Scope and exclusions
 
-Revise `agent-action-runtime`, `governance-action-qualification`, and `governed-work` delta contracts and reconcile `governed-review` with its current accepted counterpart. `skip_specs` remains false. Preserve the four-item roadmap order, automatic review entry, independent gates, HA1–HA3, prior relied-upon commits, and the generic agent-action architecture.
+Revise the `agent-action-runtime`, `governance-action-qualification`, and `governed-work` deltas. Preserve the already accepted `governed-review` checkpoint policy unchanged and withdraw the redundant change-local replacement. Wrapper-owned frame projection composes the existing Operations checkpoint procedure; it does not change reliance, amendment, successor, or review-convergence policy. `skip_specs` remains false. Preserve the four-item roadmap order, automatic review entry, independent gates, HA1–HA3, prior relied-upon commits, and the generic agent-action architecture.
 
 This correction does not implement hooks, Pi production support, a lifecycle ledger, workflow engine, future wrapper actions, consumer deployment, publication, completion, or Human Acceptance. Earlier Tasks 1–22 and their evidence remain historical; changed claims are reopened, not retroactively erased. The separately repaired changed-payload retry defect remains protected under the new route-bearing payload.
 
@@ -30,7 +30,8 @@ This correction does not implement hooks, Pi production support, a lifecycle led
 - `agent-action-runtime`: replace persistent lifecycle/compatibility state with the target-and-authority frame, transient route, small public judgments, and exact private request/session mechanics; retain finite generic reuse.
 - `governance-action-qualification`: retain selective shared facts, typed failures, generated references, and usable finite presenters while reducing repeated observation metadata.
 - `governed-work`: assign frame and routing meaning to shared standards and admission/status/effects to workflows; preserve current-input permission and operation boundaries.
-- `governed-review`: preserve relied-upon checkpoint and successor rules, including the accepted scenario restored before the Stage 2 checkpoint.
+
+The accepted `governed-review` checkpoint and successor rules remain a dependency, with no proposed delta.
 
 ## Impact
 
@@ -46,7 +47,7 @@ Prove the v3 shape and payload unions through the actual public path. Reject rem
 
 ### Automated Evidence 2: Sources drive instructions and fact presentation
 
-Generate both stage views from the declared procedures/templates and shared fact/rule sources. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. V3, V4, and V6 refine this claim.
+Generate both stage views from their single templated Markdown instruction sources and shared fact/rule sources. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. V3, V4, and V6 refine this claim.
 
 ### Automated Evidence 3: The transitional snapshot remains exact and limited
 
@@ -58,7 +59,7 @@ Prove transient route results without lifecycle-state mutation, short truthful h
 
 ### Automated Evidence 5: Integration and packaging remain compatible
 
-Prove template/procedure/schema distribution, reference generation, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 refine this claim.
+Prove instruction-source/schema distribution, reference generation, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 refine this claim.
 
 ### Minimal concrete validation cases
 
@@ -67,14 +68,14 @@ Prove template/procedure/schema distribution, reference generation, unaffected c
 | **V1 — Shape and authority** | Publicly submit valid target/authority frames, assessment-only grants, limits, and explicit revocation. Reject currentAction/status/sequence/compatibility/status inputs and missing provenance. A valid shape still receives semantic review; no fabricated permission from fact equality. |
 | **V2 — Lookup and migration** | Same bound session retrieves without --change. Different user/worktree/thread/agent cannot inherit. Missing/v2/malformed state reconstructs or stops truthfully; no automatic conversion of old effects to new permission and no old-state destruction on failure. |
 | **V3 — Selection and route** | Verify ordinary target resolution, absent generic objective, explicit wrong hint, changed target during request, and source coalescing. Same frame plus legitimate workflow progress can yield another route. A wrong or arbitrary route is refused; task completion alone never proves admission. |
-| **V4 — Actual instructions** | Generate real no-change Stage 1 and first/requalified Stage 2. Follow each exact example through the public command. Check finite anchors, one rule/procedure owner, actual request visibility, useful formatting, and explicit next action. A grep for headings is insufficient. |
+| **V4 — Actual instructions** | Generate real no-change Stage 1 and first/requalified Stage 2. Follow each exact example through the public command. Check finite anchors, source-owned order, one rule/procedure owner, actual request visibility, complete restrictions, useful formatting, and explicit next action. A grep for headings is insufficient. |
 | **V5 — Retry/currentness** | Identical accepted payload returns the same historical revision; same request with changed decision, route, grant, or provenance conflicts. Tampering, unavailable packet, schema/rule/template identity drift, stale facts, and competing writers preserve accepted state. |
 | **V6 — Reusable foundation** | Reuse the existing disposable alternate-action test with an existing and a new fact. Exercise real loader, selected sources, input/output validation, transport, and presenters. Do not modify confirm-frame internals to make it work or ship the fixture as production. |
 | **V7 — Files and Git** | Preserve symlink/path/type/private-permission checks, ordinary collaborative project modes, exclusive temporary files, and owned cleanup. Assert retrieve/decide/submit do not change index/HEAD/tracked files. Only authorized checkpoint projection creates/updates the tracked frame; verify exact blob and failure truth. |
 | **V8 — Workflow handoffs** | Exercise Initiate→Plan Review and Execute→Change Review using exact predecessor results and existing gate authority, with unchanged frame. Contrast Plan Review→Execute without authority, missing acceptance→Complete, owner prohibition, failed receiving gate, and incorrect target. These must stop correctly without invented sequence/status fields. |
 | **V9 — Fallback** | Change candidate Governance and confirm direct reads use the qualified immutable source and needed linked versions. Missing source gives an exact limitation. Old --safety cannot silently invoke normal work. Recovery cannot restore revoked authority. |
 | **V10 — Distribution** | Use existing clean-target install/update fixtures and bundle checks. New sources arrive, unrelated files stay unchanged, obsolete imports/commands are removed intentionally, and source project state is excluded. No user hook/global harness config changes. |
-| **V11 — Plan/document consistency** | Independently compare complete accepted scenario sets and actual deltas, then strict validation. Check canonical owner/consumer links, current-main overlap, generated drift, and all D1–D10 drafts. Preserve history rather than a repository-wide terminology rewrite. |
+| **V11 — Plan/document consistency** | Inspect the actual three-delta inventory and compare each retained MODIFIED block with complete accepted requirement and scenario meaning, then run strict validation. Confirm the accepted `governed-review` requirement and Operations checkpoint policy are unchanged. Check canonical owner/consumer links, current-main overlap, generated drift, and applicable D1–D10 drafts with PR667-D2/D3 precedence for stage instructions. Preserve history rather than a repository-wide terminology rewrite. |
 | **V12 — Supported client** | Observe actual Codex-through-Paseo retrieval, complete file read, valid submission, visible short header, dispatch, and response to the human. Record unavailable resume/compaction/Windows/Pi cases as unavailable, not simulated successes. |
 
 Run the existing executable inventory, not a guessed `npm test` script. Known focused entry points include:
