@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Execute the stable reviewed Tasks 23.1–23.12 for confirm-governed-frame and enter Change Review Preflight after the delivery checkpoint. Do not treat this direction as Human Acceptance, completion, archive, publication, or restoration of normal confirmed-frame use."
+    grant: "Receive the supplied owner-operated External Advisory Change Review Stage 1 packet at delivery b2a6d48b, perform current-host Preflight and Change Review Stage 2, disposition CRB2-01 through CRB2-03, preserve accepted realization in review records, and follow the qualified correction route. A bounded within-plan Execute correction and return to this originating Change Review are authorized only if Stage 2 verifies protected plan meaning and execution gates remain unchanged; otherwise use Change Update and Plan Review. Keep HA1–HA3, real Codex-through-Paseo usability and voluntary-invocation evidence, normal confirmed-frame restoration, completion, archive, and publication pending. The packet grants no authority by itself."
     provenance:
-      - "Owner request: change/confirm-governed-frame execute."
-      - "Owner continuation: Resume and do not stop again until a governed boundary."
-      - "Stable bounded PR667 corrected Plan Review at 59ae227f."
+      - "Current owner instruction supplying the complete External Advisory Stage 1 ZIP and exact reviewed checkpoints."
+      - "Stable bounded PR667 corrected Plan Review at 59ae227f44fa443e3891383efec6c0576fee41a2."
+      - "Prior owner Execute direction for Tasks 23.1–23.12, limited by current request."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
