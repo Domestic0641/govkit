@@ -1,5 +1,31 @@
 # Delivery evidence
 
+## Scan-first external summary delivery
+
+**Automated Evidence 8 — source supported, future usability pending.** Review &
+Response owns one external summary rule: overall conclusion first; one concise
+point-form block per material finding covering meaning, importance, remedy, and
+practical risks; a plain no-findings result; and detailed reasoning in the
+complete packet. Plan Review and Change Review link to that owner and state
+only their local content needs. Direct comparison with the two complete
+change-local `MODIFIED` external-review requirements and their accepted owners
+found the existing scenarios preserved and the planned scan-first scenario
+added to each. The summary changes no Stage 2 authority, finding content,
+Issue transport, or Roadmap Review composition.
+
+The shared paragraph was rewritten from a candidate that repeated lifecycle
+packet details; the retained version puts reading order and finding content at
+the point of use while leaving lifecycle detail with each consumer. Both skill
+links were compared with the shared rule and shortened to local obligations.
+No meaning change remained unresolved. Focused documentation and distribution
+tests passed 3/3 for links and structure. Strict OpenSpec validation and
+`git diff --check` passed. These checks cannot prove a future summary is
+concise or useful. At the next natural external Plan Review or Change Review
+Stage 1, show the Executive Summary before the packet and observe whether the
+owner can identify the conclusion, every material finding, its significance,
+remedy and risk, and the next governed step without reading the packet. Human
+Acceptance 3 remains pending that observation.
+
 ## Supplemental advisory receipt and plan-correction basis
 
 [Issue #80](https://github.com/Domestic0641/openspec-governance-kit/issues/80) was read with its complete body and all comment pages for the owner's external summary Direction. Its inspected checkpoint is `2eca53f27c5cb5e05ac23ef66145f3f2c75d5b54`; current local `a57b54ccd3e12a4b3b364c7202379d1c73438f63` descends from it. [Issue #79](https://github.com/Domestic0641/openspec-governance-kit/issues/79) was also read in full. Both Issues had zero comments, including the immediate refresh before the first supplemental disposition write. OpenSpec 1.8.0 preflight passed at the registered canonical worktree. The bounded successor did not change the shared external-summary contract or accepted external-review requirements, so Issue #80's realization applies. `findings.md` records the accepted plan correction and preserves Issue #79's closed bounded findings and evidence limits. The advisory packets themselves grant no disposition or lifecycle authority.

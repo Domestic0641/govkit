@@ -77,12 +77,20 @@ prior work rather than redesign it silently.
 
 For an external Plan Review or Change Review response, present
 `# Executive Summary` immediately before the complete
-`# External Governed Work Packet`.
+`# External Governed Work Packet`. Start the summary with `## Overall conclusion`
+and a concise point-form result. For each material finding, give one short
+point-form block stating the finding, what it means, why it matters, the
+recommended correction or remediation, and its main risks or practical
+implications. Include preserved results, material limits or local checks, and
+the next governed step succinctly where applicable. When there are no material
+findings, say so plainly and give the result, material limits, and next step
+without empty finding blocks. Keep detailed evidence, rationale, exact edits,
+host mechanics, and validation in the complete packet. Use as few words as
+fidelity permits; no word-count quota applies.
 Packet composition enters [External Advisory's ordered return procedure](external-advisory.md#return-advisory-work); it does not itself finish an eligible formal-review interaction. That procedure shows the complete summary, exact packet, and destination, asks the direct publication question, selects a concrete manual branch or delegates authorized Issue transport to Operations, and ends verified publication with the receiver handoff. Keep the owner summary and negotiation outside the Issue response. The receiver records sufficient local source
 preservation before treating incorporation as complete; any conditional Issue
 close waits for the authorized work's stable terminal gate.
-The summary gives the owner the material findings, proposed action, and main
-limits from the same finding set. It is presentation only: it adds no finding,
+The summary is presentation only: it adds no finding,
 packet field, Stage 2 decision, or authority. Preserve Roadmap Review's
 existing response composition. A Plan Review finding should identify affected
 and preserved plan surfaces and local checks needed for its correction. A

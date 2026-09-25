@@ -50,7 +50,10 @@ do not copy the review checklist. The remote owner briefing, full packet,
 destination, and direct publication question still follow the shared return
 rule.
 
-After composing the Executive Summary and complete packet, invoke [External
+Compose the Executive Summary using [Review & Response's shared scan-first
+rule](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work),
+including Plan Review's preserved plan content and likely correction. After
+composing it and the complete packet, invoke [External
 Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
 
 ### Receiving returned advice
