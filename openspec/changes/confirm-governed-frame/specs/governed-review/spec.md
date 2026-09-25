@@ -167,6 +167,10 @@ rather than amend the source or create one successor per record.
 - **WHEN** substantive review or another reliance boundary makes the current successor immutable and exact remaining work is separately authorized
 - **THEN** the workflow preserves that successor and places the coherent qualified batch in the next linked successor while retaining all review and convergence gates
 
+#### Scenario: A relied-upon successor receives a later authorized correction
+- **WHEN** a linked correction successor has itself become a substantive review result, publication or reference dependency, accepted result, handoff, downstream dependency, or other meaningful reliance boundary and a later coherent correction batch is independently authorized
+- **THEN** the workflow preserves that successor and places the later batch in the next explicitly linked successor rather than amending the relied-upon identity or stopping solely because a predecessor already had a successor
+
 #### Scenario: User enables fast-forward-only pull
 - **WHEN** a user applies the documented fast-forward-only Git configuration and local and remote histories diverge
 - **THEN** editor synchronization stops instead of creating an automatic merge, while the governed workflow still performs its own publication checks

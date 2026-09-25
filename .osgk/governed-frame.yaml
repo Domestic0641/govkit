@@ -1,15 +1,16 @@
 frame:
   authority:
-    authorizedEffect: "read-only"
+    authorizedEffect: "bounded-mutation"
     authorizedSequence: []
     provenance:
-      - "owner Direction and detailed master handoff dated 2026-09-19"
-      - "HA-SIMPLIFY Change Review Stage 2 disposition"
-      - "automatic stable HA-SIMPLIFY Plan Review"
-      - "owner execution direction and continuation to governed boundary"
+      - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
+      - "owner direction to correct roadmap Item 1 now"
+      - "owner exception authorizing the one accepted governed-review scenario before Review checkpoint"
     scope:
-      - "review the completed Tasks 21.1-21.14 delivery"
-      - "no Human Acceptance, completion, archive, publication, restoration, hooks, Pi production, receipts, or production successor transition"
+      - "record the external Stage 1 package and Stage 2 disposition in confirm-governed-frame findings and evidence"
+      - "copy the one accepted relied-upon-successor scenario into the governed-review delta before Review checkpoint"
+      - "correct CLI agent actions roadmap Item 1 through Roadmap Develop after Review checkpoint"
+      - "no implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
     id: "change-review"
     status: "active"
