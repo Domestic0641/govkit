@@ -20,15 +20,23 @@ external Improvement Capture advisor MAY perform those same capture and intake
 steps directly only after exact owner confirmation of the reviewed packet and a
 separate exact Direction for the unchanged remote preview. For a GitHub-only
 advisor, capture confirmation SHALL make no GitHub repository effect: the
-pre-write preview SHALL identify the exact packet and proposed checkpoint,
-not claim an existing local checkpoint. The separate remote Direction SHALL
-authorize only the disclosed GitHub branch, packet, approved-path commit,
-publication, and draft-PR sequence. The advisor SHALL use the existing
+pre-write preview MAY display the complete proposed packet contents to the owner
+but SHALL NOT write the canonical packet, and SHALL identify a proposed
+checkpoint rather than claim an existing local checkpoint. The separate remote
+Direction SHALL authorize only the disclosed GitHub branch, packet,
+approved-path commit, publication, and draft-PR sequence, including its
+preparatory Git objects. The advisor SHALL use the existing
 improvement-proposal intake identity and result, not a parallel publication
 route: verified canonical repository and default base, unique slug and exact
 packet identity, new or unambiguous exact-one enhancement, dedicated
 `improvement/<slug>` branch, one approved-path `improvement:` commit, non-force
 publication, one draft-pull-request create or update, and full remote read-back.
+Before effect, the advisor SHALL verify that its available GitHub route can
+create the Git tree and commit from the verified default base or exact matching
+intake head, safely create or advance only the dedicated ref by non-force
+fast-forward, and create or update the draft PR. Missing capability, stale head,
+or unsafe concurrent ownership SHALL stop without overwrite. Partial remote
+Git-object, ref, or PR effects SHALL be reported exactly without blind retry.
 Capture confirmation SHALL NOT authorize any remote effect. Changed preview,
 duplicate or ambiguous identity, withheld authority, failed effect, or
 incomplete verification SHALL stop under that procedure with exact residual
@@ -38,7 +46,7 @@ implementation, acceptance, release, deployment, cleanup, or generic external
 write authority. Roadmap Develop, Change Initiate, Plan Review, and Change
 Review external advisors SHALL remain read-only.
 
-External advisory MAY develop a substantively complete candidate proposal specification, including the observation or problem, evidence, alternatives, recommendation, likely value, boundaries, ownership, roadmap relationship, risks, and revisit conditions. It SHALL preserve the existing approval boundary and SHALL NOT reproduce or write the complete proposed final canonical improvement packet before capture approval. After approval, the presiding agent SHALL faithfully realize applicable settled substance under its local route. A GitHub-only external Improvement Capture advisor MAY prepare the approved content privately but SHALL defer every GitHub packet, branch, commit, ref, and PR effect until separate remote Direction, while retaining privacy, fidelity, and host-gap checks.
+External advisory MAY develop a substantively complete candidate proposal specification, including the observation or problem, evidence, alternatives, recommendation, likely value, boundaries, ownership, roadmap relationship, risks, and revisit conditions. It SHALL preserve the existing approval boundary and SHALL NOT write the complete proposed final canonical improvement packet before capture approval; owner-visible preview of proposed contents is not that canonical write. After approval, the presiding agent SHALL faithfully realize applicable settled substance under its local route. A GitHub-only external Improvement Capture advisor MAY prepare the approved content privately but SHALL defer every GitHub packet, branch, commit, ref, and PR effect until separate remote Direction, while retaining privacy, fidelity, and host-gap checks.
 
 #### Scenario: External agent develops a candidate proposal
 - **WHEN** an applicable External Governed Work Packet contains the completed investigation, alternatives, recommendation, and candidate proposal for Improvement Capture
