@@ -5,26 +5,20 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 # Execute a change
 
-## Supported governed-frame integration
+## Governed-frame input
 
-Use the canonical [frame](../../../.openspec-kit/standards/governed-frame.md)
-and [routing](../../../.openspec-kit/standards/governed-routing.md) standards;
-this skill owns only Execute admission, effects, stops, and handoff consequences.
+Use the current confirmed target and authority under the shared
+[frame](../../../.openspec-kit/standards/governed-frame.md) and
+[routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
 
-When invocation-scoped safety applies to this mechanism, bypass
-`governance.confirm-frame` and use the known root or last-reliable Governance,
-this skill, triggered standards, and workflow records directly. An unaffected
-dispatcher may use `--safety` only to point to a qualified Markdown fallback;
-it grants no authority and never falls through to the candidate action. Normal
-integration resumes only after reviewed delivery, applicable Human Acceptance,
-and an explicit scoped owner decision.
-
-On Codex through Paseo, retrieve and semantically confirm the frame at the
-beginning of the response, visibly place its rendered header, and reconfirm
-affected meaning after observed steering or contradictory evidence. Supply the
-confirmed frame to governed checkpointing and render control return from fresh
-observations and the agent's disposition. This does not replace admission or
-direct entry.
+When the confirmation mechanism or its sources are under change, use the known
+reliable source checkpoint directly. Restore normal use only after reviewed
+delivery, applicable Human Acceptance, and an explicit scoped owner decision.
 
 ## Eligibility and inputs
 
@@ -36,10 +30,12 @@ direct entry.
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for execution authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Run status and supported Apply instructions. Read the stable plan, roadmap,
   records, delivery history, overlap, evidence dependencies, and project
   standards. Before the first execution mutation, run Operations' structured

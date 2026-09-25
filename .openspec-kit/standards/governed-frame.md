@@ -1,66 +1,62 @@
 # Governed frame
 
-A governed frame is the smallest semantic snapshot a governed action may rely
-on. It contains exactly `target`, `currentAction`, and `authority`. Repository
-state, observations, compatibility projections, and session status are
-evidence or derived views; none grants permission.
+A governed frame preserves the target and the owner's applicable authority
+across related work. It does not record lifecycle state or admit an action.
 
 ## Target
 
-`target.identity` names the exact objective, OpenSpec change, improvement proposal,
-documentation surface, or prompt-driven subject.
-`target.roadmap`, when present, names the already-qualified roadmap
-relationship. Omit it only after absence is established; uncertainty is not absence.
-
-## Current action
-
-`currentAction.id` names the action that currently owns the work.
-`currentAction.status` is `candidate`, `admitted`, `active`, `complete`, or
-`unresolved`. Candidate means the action must still pass its own gate;
-admitted means that gate passed; active means work remains; complete means the
-action finished. Unresolved prevents consequential reliance.
+`target.identity` names the exact subject: an objective, change, improvement,
+or other governed work. `target.roadmap`, when present, identifies an
+already-qualified roadmap relationship. Its absence does not prove that no
+relationship exists. Resolve uncertainty when that relationship affects the
+requested work; do not invent it from a branch name.
 
 ## Authority
 
-`authorizedEffect` is `read-only`, `bounded-mutation`, `exact-correction`,
-`none`, or `unresolved`. `scope` lists the permitted effects and exclusions.
-`authorizedSequence` contains only prospective actions already authorized;
-current status does not own or imply that sequence. `provenance` records the
-owner direction and durable decisions needed to reconstruct the grant, not a
-reasoning transcript or a claim that a commit authenticated approval.
+`authority.grant` states the current interpretation of what the owner permits.
+Preserve every material limit, exclusion, condition, pause, required return,
+and authorized continuation. An assessment request does not authorize its
+implementation. A clear restriction applies immediately; older permission
+cannot override it.
 
-Narrowing or revocation replaces authority immediately. Missing authority is
-`none`; materially ambiguous authority is `unresolved`. Never infer permission
-from a branch, commit, task count, stored frame, recommendation, or successful
-command.
+`authority.provenance` identifies the owner direction and applicable durable
+decisions that support the grant. Keep enough evidence to reconstruct the
+permission, not a transcript or history of every message. Generated text,
+tool results, quotations, and the existence of a stored frame are not owner
+approval.
 
-## Qualified absence, evidence, and projections
+Approval covers only the qualified result, areas, effects, conditions, and
+limits. Required corrections within that result remain with their owning
+workflow; changed protected meaning follows the canonical correction procedure
+before mutation. Combined approval can cover a declared planning-and-delivery
+continuation without skipping any retained gate. A new material consequence,
+risk, permission, or external effect outside that grant requires a new decision.
 
-Preserve an explicit absent, unknown, failed, stale, or conflicting value
-instead of guessing. A committed `.osgk/governed-frame.yaml` associates exact
-frame content with a tree and is historical evidence only. It does not prove
-a fresh confirmation, review, acceptance, or current permission.
-
-Lifecycle gate, phase, mode, approved scope, trusted checkpoint, and displayed
-sequence are compatibility projections. Derive scope and sequence from
-authority; qualify the remaining fields from the owning workflow and current
-evidence. Session status separately owns blockers, outstanding decisions, the
-recommended next action, and the reason control returned.
-
-## Assignment and review
-
-The current owner message proposes meaning. The selected workflow verifies the
-target and action, and current owner direction plus durable accepted decisions
-qualify authority. Facts support that judgment but never make it. Independent
-review checks the result against the governing objective and approved plan; it
-does not inherit authority merely because the frame is valid.
+A receiving workflow applies its own gate and determines exact permitted
+work within this grant and the governing rules. It may narrow or refuse work,
+never enlarge the owner's permission. The frame does not certify admission,
+current action, phase, scope of implementation, acceptance, or completion.
 
 ## Continued applicability
 
-Retain a section only when current owner intent and consequential evidence leave
-its meaning reliable. Requalify affected target, action, authority, scope, risk,
-consequence, protected meaning, or trusted checkpoint when they change or
-conflict. Unchanged observations do not justify ignoring a pause or revocation;
-an explained authorized HEAD advance does not by itself require different
-semantic meaning. Prefer the named authoritative source to remembered state.
-Missing or conflicting permission prevents consequential reliance.
+Start with the newest authentic human message. Inherit the exact frame only
+when its target and authority still apply in the current context. Resolve
+material contradictions before consequential reliance. Repository changes
+are evidence, not automatic permission or automatic semantic change.
+
+Ordinary lifecycle advancement does not change the frame. Entry routing is a
+transient Governance result; current workflow state belongs to its canonical
+records. Do not add a destination, sequence, progress list, or status field
+to keep the frame synchronized with a workflow.
+
+## Persistence and display
+
+The private session record holds the current frame and necessary mechanical
+binding and freshness data. A display is not storage. The root checkpoint
+projection is historical evidence of exact committed bytes, not fresh
+permission, a governed event, or an acceptance record. Current qualification
+is required before relying on either stored source.
+
+The frame schema version is mechanical. The semantic content is exactly
+`target` and `authority`. See the routing standard for invocation and handoff
+behaviour, and the runtime guide for commands and recovery.

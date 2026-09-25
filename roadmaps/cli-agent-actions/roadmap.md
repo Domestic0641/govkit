@@ -79,7 +79,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The next recommended eligible action is `change-update confirm-governed-frame`
-for the accepted Item 1 plan correction after this roadmap correction passes Roadmap
-Review. Item 1 remains Active. This pointer grants no execution, Human
-Acceptance, completion, publication, or later-item authority.
+The next recommended eligible action is `change-review confirm-governed-frame`
+for the completed Item 1 delivery. Item 1 remains Active. This pointer grants
+no Human Acceptance, completion, publication, or later-item authority.

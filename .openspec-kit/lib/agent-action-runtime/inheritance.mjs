@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { factValueIsFresh } from './facts.mjs';
+import { validateInheritanceInput } from './contracts.mjs';
 import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
 
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
@@ -21,12 +22,10 @@ export function observationSetDigest(observations) {
 export function bindingDigest(binding) { return digest(binding); }
 function sha(value) { return typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value); }
 export function validateInheritanceDecision(value) {
-  const keys = Object.keys(value ?? {}).sort(); const expected = ['decision','rationale','request'].sort();
-  if (JSON.stringify(keys) !== JSON.stringify(expected) || !['inherit','requalify','operate'].includes(value.decision) || !sha(value.request) || typeof value.rationale !== 'string' || !value.rationale) throw Object.assign(new Error('inheritance-decision-invalid'), { code: 'inheritance-decision-invalid' });
-  return value;
+  return validateInheritanceInput(value);
 }
 export function validateInheritanceCheck(value) {
-  if (value?.schema !== 'osgk-frame-inheritance-check/v1' || value.stage !== 1 || !Number.isInteger(value.acceptedRevision) || value.acceptedRevision < 1 || !sha(value.acceptedFrameDigest) || !sha(value.bindingDigest) || !sha(value.qualificationDigest) || !sha(value.observationSetDigest) || !sha(value.unchangedDigest) || !sha(value.compactDigest) || !value.previousFrame || !Array.isArray(value.keyFacts) || !Array.isArray(value.deltas) || !Array.isArray(value.blockers) || !Number.isInteger(value.unchangedCount) || typeof value.inheritanceAvailable !== 'boolean') throw Object.assign(new Error('inheritance-check-invalid'), { code: 'inheritance-check-invalid' });
+  if (value?.schema !== 'osgk-frame-inheritance-check/v1' || value.stage !== 1 || !Number.isInteger(value.acceptedRevision) || value.acceptedRevision < 1 || !sha(value.acceptedFrameDigest) || !sha(value.bindingDigest) || !sha(value.qualificationDigest) || !sha(value.observationSetDigest) || !sha(value.unchangedDigest) || !sha(value.request) || !value.previousFrame || !Array.isArray(value.keyFacts) || !Array.isArray(value.deltas) || !Array.isArray(value.blockers) || !Number.isInteger(value.unchangedCount) || typeof value.inheritanceAvailable !== 'boolean') throw Object.assign(new Error('inheritance-check-invalid'), { code: 'inheritance-check-invalid' });
   return value;
 }
 
@@ -76,15 +75,15 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     blockers,
     decision: { request: null, choices: ['inherit','requalify','operate'], command: 'osgk governance.confirm-frame decide --decision <file-or-stdin>' },
   };
-  check.compactDigest = digest(check);
-  check.decision.request = check.compactDigest;
+  check.request = digest(check);
+  check.decision.request = check.request;
   return validateInheritanceCheck(check);
 }
 
 export function renderInheritanceCheck(check, instructionContract) {
   if (!instructionContract?.procedures?.stage1) throw new Error('instruction-contract-missing');
   return resolveInstructionTemplate(instructionContract.procedures.stage1, {
-    request: check.compactDigest,
+    submission: `Issued request: \`${check.request}\`\n\nSubmit one JSON object with \`osgk governance.confirm-frame decide --decision <private-file>\` or standard input:\n\n${fenced({ request: check.request, decision: 'inherit', route: 'osgk-change-execute' })}\n\nIf target or authority changed, use ${JSON.stringify({ request: check.request, decision: 'requalify', reason: 'The exact changed meaning.' })}. For a pure accepted operation use ${JSON.stringify({ request: check.request, decision: 'operate' })}. Choose an actual qualified route; the example does not select one for you.`,
     'accepted-frame': fenced(check.previousFrame),
     facts: renderFacts(check.keyFacts.map((pair) => pair.current).filter(Boolean), check.keyFacts.map((pair) => pair.previous).filter(Boolean), instructionContract.presentations, check.keyFacts.map((pair) => pair.definition), check.deltas),
     rules: renderRules(instructionContract, { referencesOnly: true }),

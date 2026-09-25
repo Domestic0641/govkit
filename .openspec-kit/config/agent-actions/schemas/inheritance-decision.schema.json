@@ -1,1 +1,67 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"osgk-frame-inheritance-decision/v1","type":"object","required":["request","decision","rationale"],"properties":{"request":{"type":"string","pattern":"^[a-f0-9]{64}$"},"decision":{"enum":["inherit","requalify","operate"]},"rationale":{"type":"string","minLength":1}},"additionalProperties":false}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-frame-inheritance-decision/v2",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "request",
+        "decision",
+        "route"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision": {
+          "const": "inherit"
+        },
+        "route": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "request",
+        "decision",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision": {
+          "const": "requalify"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "request",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision": {
+          "const": "operate"
+        }
+      }
+    }
+  ]
+}

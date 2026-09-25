@@ -1,5 +1,27 @@
 # Delivery findings
 
+## V3 Execute return — pending independent Change Review
+
+Tasks 23.1–23.12 implement the stable target-and-authority correction under
+the owner's exact Execute direction. The delivery replaces the active v2 frame
+and section-patch input with the v3 grant/provenance frame, small public unions,
+transient route, compact single-frame session record, bound target lookup,
+exact retry/CAS, source-owned instructions, wrapper-owned checkpoint projection,
+and direct qualified-source recovery. PR667-01's single stage source and
+PR667-02's withdrawal of the redundant `governed-review` delta remain
+preserved. CR21-01's changed-payload replay refusal is exercised again with
+the route in the payload.
+
+No implementation observation has required a new plan choice. The first broad
+integration run's release-bundle case stopped on its clean-source prerequisite
+while Execute changes were uncommitted; it is scheduled for the delivery
+checkpoint. Current proof and its limits are in `evidence.md`. In particular,
+a generated temporary-binding journey is not an independent real-use result or
+Human Acceptance. Change Review must assess the whole affected v3 contract,
+the retained accepted scenario meaning, checkpoint and release proof, and
+HA1–HA3 readiness. No acceptance, completion, archive, publication, or normal
+confirmation restoration is claimed here.
+
 ## External Stage 1 package — Change Review Stage 2 (2026-09-25)
 
 **Source and baseline.** The owner supplied `OSGK_Confirm_Governed_Frame_Stage1_Review.zip` as a completed owner-operated external Change Review Stage 1 return. Its controlling packet is preserved in full in `evidence.md` under “External Stage 1 controlling packet.” The twelve extracted draft files support, but do not override, that packet. The advisor inspected delivery `1f68c0bd` and procedure basis `b8d1e665`. Current `change/confirm-governed-frame` HEAD `62c13524` contains both commits, with later topic delivery and review through `18e91c4b`; the clean registered Paseo worktree and OpenSpec 1.8.0 preflight pass. This is human-supplied external work, not an internally isolated reviewer result. The later commits affect exact defect status, not the architectural Direction below.

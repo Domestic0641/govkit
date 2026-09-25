@@ -7,7 +7,7 @@ import { validateBinding, validateRecord } from './contracts.mjs';
 import { atomicPrivateWrite, privateDirectory, privateFile } from './safe-files.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
-const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid','compatibility-invalid','session-status-incomplete','session-status-invalid','confirmation-result-invalid','confirmation-context-invalid']);
+const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid']);
 function isUnusableRecordError(error) { return unusableRecordCodes.has(error.code); }
 function digest(value) { return createHash('sha256').update(value).digest('hex'); }
 export function bindingKey(binding) { return digest([binding.user, binding.repository, binding.worktree, binding.codexThread, binding.paseoAgent].join('\0')); }
@@ -57,7 +57,7 @@ export async function compareAndSwapSession({ binding, expectedRevision, record,
       prior = null;
     }
     const actual = prior?.revision ?? 0;
-    const retry = prior && record.revision === prior.revision && JSON.stringify(record.semanticResult) === JSON.stringify(prior.semanticResult) && JSON.stringify(record.compatibility) === JSON.stringify(prior.compatibility) && JSON.stringify(record.sessionStatus) === JSON.stringify(prior.sessionStatus);
+    const retry = prior && record.revision === prior.revision && JSON.stringify(record) === JSON.stringify(prior);
     if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
     if (actual !== expectedRevision) throw coded('stale-session-revision');
     if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');

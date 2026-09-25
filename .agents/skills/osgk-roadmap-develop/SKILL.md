@@ -16,10 +16,12 @@ description: Research, author, maintain, and internally review one strategic roa
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
 

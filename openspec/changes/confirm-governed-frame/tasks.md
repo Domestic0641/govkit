@@ -1,12 +1,12 @@
 ## Current correction status — 2026-09-25
 
 Tasks 1–22 record historical delivery. The accepted external Stage 1 return changes
-protected Item 1 meaning; new Task 23 below is open. The complete local
+protected Item 1 meaning; Task 23 below is delivered and awaiting independent
+Change Review. The complete local
 realization is preserved in `evidence.md` under “External Stage 1 controlling
 packet.” D1–D10, §§2–3, §5, §7, and V1–V12 are exact task sources. The
 roadmap correction passed Review at `e903b01e`. Earlier green checks apply only
-to unchanged claims. Independent Plan Review, corrected delivery review,
-HA1–HA3, and normal-confirmation restoration remain pending.
+to unchanged claims. Corrected delivery review, HA1–HA3, and normal-confirmation restoration remain pending.
 
 ## Current status after XCR-01–XCR-11
 
@@ -326,28 +326,28 @@ preserved in `evidence.md` under “External Stage 1 controlling packet”.
 Every reference below is to that repository-local source, not a remote Issue.
 The prior delivery remains historical evidence only within unchanged claims.
 
-- [ ] 23.1 Replace the frame and public input/output contracts using realization
+- [x] 23.1 Replace the frame and public input/output contracts using realization
   §2.1–§2.3 and the schema dispositions in §3. Remove lifecycle fields,
   compatibility/status inputs, and section-patch decisions. Make the actual
   handler validate every documented union case and reject unknown/removed
   fields. Preserve assessment-only authority, restrictions, and unresolved
   results. Verify V1 and V5.
-- [ ] 23.2 Reduce the private record and observation envelopes under §2.4.
+- [x] 23.2 Reduce the private record and observation envelopes under §2.4.
   Retain the existing binding dimensions, one frame, required definition and
   dependency identities, CAS revision, and bounded latest-result metadata.
   Preserve typed failure/absence distinctions and historical-definition
   uncertainty. Verify V2, V5, and V7; add no lifecycle or transcript store.
-- [ ] 23.3 Resolve bound session and target before selective fact collection.
+- [x] 23.3 Resolve bound session and target before selective fact collection.
   Normal retrieve/decide/submit need no repeated --change. Preserve optional
   bootstrap/retarget hints with explicit conflicts and request binding.
   Coalesce only required sources; do not perform wrapper admission in facts.
   Verify V2 and V3.
-- [ ] 23.4 Correct public retry and stale-request handling across both stages.
+- [x] 23.4 Correct public retry and stale-request handling across both stages.
   Bind the complete semantic payload, including transient route; changed
   payload is a conflict, identical retry is historical, and competing writers
   cannot overwrite each other. Remove the obsolete compactDigest field use.
   Verify V5 through the public command, not a desired-behaviour fixture.
-- [ ] 23.5 Revise the two existing stage Markdown instruction sources using
+- [x] 23.5 Revise the two existing stage Markdown instruction sources using
   `plan-review.md` PR667-D2 and PR667-D3. Preserve one title and
   Procedure/Facts/Rules, real shared presenters, generic finite substitution,
   conditional canonical rules, and request binding. Implement v3 semantic
@@ -357,12 +357,12 @@ The prior delivery remains historical evidence only within unchanged claims.
   and V6, source-owned order, complete restrictions, and Markdown/structured
   equivalence. These drafts supersede only old D5's conflicting topology and
   headings.
-- [ ] 23.6 Return validated transient routes and exact existing skill entry
+- [x] 23.6 Return validated transient routes and exact existing skill entry
   instructions after inheritance/qualification. Permit a changed route with
   an unchanged frame. Preserve canonical automatic review handoffs and
   distinguish routing from admission. Do not create new wrapper CLI actions
   or frame-mutating transition commands. Verify V3 and V8.
-- [ ] 23.7 Apply D1–D4 and D6 to canonical standards, Governance, the managed
+- [x] 23.7 Apply D1–D4 and D6 to canonical standards, Governance, the managed
   kernel/template, and affected lifecycle consumers. For runtime maintenance
   and affected consumer/guide text, use `plan-review.md` PR667-D1/D4: each
   stage's templated Markdown source owns procedure and layout; YAML selects
@@ -370,25 +370,25 @@ The prior delivery remains historical evidence only within unchanged claims.
   the newer unrelated placement/advisory rules, existing mutation declarations and
   footers, direct entry, admission, and stops. Remove mandatory QFD entry
   classification and obsolete duplicate frame rules. Verify V4, V8, and V11.
-- [ ] 23.8 Apply D7's wrapper-owned checkpoint projection. Prefer the flat
+- [x] 23.8 Apply D7's wrapper-owned checkpoint projection. Prefer the flat
   versioned v3 frame, preserve historical snapshots, and verify exact Git
   association. Confirmation must not stage, commit, or dirty tracked files.
   Retain generic record mechanics and single-run checkpoint rules. Verify V7.
-- [ ] 23.9 Remove mutable-source safety reliance and apply D6–D7's direct
+- [x] 23.9 Remove mutable-source safety reliance and apply D6–D7's direct
   qualified-source recovery. Obsolete/unknown flags must fail before normal
   effects. Preserve linked-source identity and current owner restrictions,
   actual safe-files protections, and truthful source-unavailable handling.
   Verify V9; no backup registry, hook, or persistent mode.
-- [ ] 23.10 Reconcile legacy-state migration, generated references, navigation,
+- [x] 23.10 Reconcile legacy-state migration, generated references, navigation,
   distribution, installation, and upgrade using D7 and §3. Never bundle source
   session/snapshot state or change global harness settings. Record supported
   and unavailable platform behavior without claiming Pi production. Verify V10.
-- [ ] 23.11 Run the focused evidence plan in §7 and prepare one actual
+- [x] 23.11 Run the focused evidence plan in §7 and prepare one actual
   chronological journey with exact inputs/results and honest evidence labels.
   Include first establishment, inheritance, changed route, changed authority,
   both operation exits, failure/retry/recovery, and checkpoint boundaries.
   Separate simulated mechanics from real client behavior. Verify V1–V12.
-- [ ] 23.12 Reconcile affected historical AE claims, current findings, drafts,
+- [x] 23.12 Reconcile affected historical AE claims, current findings, drafts,
   tests, and actual evidence in their owning records. Verify the actual three
   retained deltas against complete accepted requirements and scenario meaning,
   not titles or counts alone. Confirm the preserved `governed-review`

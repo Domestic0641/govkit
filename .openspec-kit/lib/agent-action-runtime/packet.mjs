@@ -7,7 +7,7 @@ import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, pri
 import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
 
-export function packetText(context) {
+export function packetText(context, request = 'REQUEST') {
   if (context.action !== 'governance.confirm-frame' || !Array.isArray(context.sections)) return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`;
   const byId = new Map(context.sections.map((section) => [section.id, section.value]));
   const contract = context.instructionContract;
@@ -16,6 +16,7 @@ export function packetText(context) {
   const observations = byId.get('observations') ?? [];
   const deltas = previous.length ? compareObservationBaseline(previous, observations).deltas : [];
   return resolveInstructionTemplate(contract.procedures.stage2, {
+    submission: `Issued request: \`${request}\`\n\nSubmit one JSON object using \`osgk governance.confirm-frame submit --judgment <private-file>\` or standard input:\n\n${fenced({ request, outcome: 'qualified', frame: { schema: 'osgk-governed-frame/v3', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] } }, route: 'osgk-change-review' })}\n\nFor an accepted operation use ${JSON.stringify({ request, outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ request, outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Unknown or branch-specific extra fields are refused.`,
     'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
     facts: renderFacts(observations, previous, contract.presentations, null, deltas),
     rules: renderRules(contract),
@@ -24,11 +25,14 @@ export function packetText(context) {
 }
 
 export async function preservePacket(binding, context, env = process.env) {
-  const body = packetText(context);
   const priorRevision = context.sections?.find((section) => section.id === 'prior-record')?.value?.revision ?? null;
-  const metadata = { schema: context.schema, action: context.action, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision };
+  const metadata = { schema: context.schema, action: context.action, targetSelection: context.targetSelection, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };
+  const canonicalBody = packetText(context);
+  const identity = context.action === FRAME_PACKET_CONTRACT.id
+    ? createHash('sha256').update(canonicalBody).update(JSON.stringify(metadata)).digest('hex')
+    : createHash('sha256').update(canonicalBody).digest('hex');
+  const body = packetText(context, identity);
   const text = context.action === FRAME_PACKET_CONTRACT.id ? `${body}\n<!-- OSGK_PACKET_METADATA_BEGIN -->\n${fenced(metadata)}\n<!-- OSGK_PACKET_METADATA_END -->\n${fenced(context)}\n${context.completionMarker}\n` : body;
-  const identity = createHash('sha256').update(text).digest('hex');
   const directory = join(runtimeRoot(env), 'packets', bindingKey(binding)); await privateDirectory(directory);
   const path = join(directory, `${identity}.packet`);
   try { await lstat(path); await privateFile(path); if (await readFile(path, 'utf8') !== text) throw Object.assign(new Error('packet-content-conflict'), { code: 'packet-content-conflict' }); }
@@ -50,14 +54,19 @@ export async function verifyRequest(request, binding, env = process.env, contrac
   const root = join(runtimeRoot(env), 'packets', bindingKey(binding)); const path = resolve(root, `${request}.packet`);
   try { await existingContainedPrivatePath(root, path); await privateFile(path); }
   catch (error) { if (error.code === 'ENOENT') throw Object.assign(new Error('request-unissued'), { code: 'request-unissued' }); throw error; }
-  const text = await readFile(path, 'utf8'); const sha256 = createHash('sha256').update(text).digest('hex');
-  if (sha256 !== request || !text.endsWith(`${contract.completionMarker}\n`)) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
+  const text = await readFile(path, 'utf8');
+  if (!text.endsWith(`${contract.completionMarker}\n`)) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
   if (!match) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const metadata = JSON.parse(match[1]);
+  const contextStart = text.indexOf('<!-- OSGK_PACKET_METADATA_END -->\n') + '<!-- OSGK_PACKET_METADATA_END -->\n'.length;
+  const contextText = text.slice(contextStart, text.lastIndexOf(`\n${contract.completionMarker}\n`));
+  const contextMatch = /^```json\n([\s\S]*?)\n```$/u.exec(contextText);
+  if (!contextMatch || createHash('sha256').update(JSON.stringify(JSON.parse(contextMatch[1]))).digest('hex') !== metadata.contextHash) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const instructionPath = resolve(root, `${request}.md`);
   await existingContainedPrivatePath(root, instructionPath); await privateFile(instructionPath);
   const body = text.slice(0, text.indexOf('\n<!-- OSGK_PACKET_METADATA_BEGIN -->'));
+  if (createHash('sha256').update(body.replaceAll(request, 'REQUEST')).update(JSON.stringify(metadata)).digest('hex') !== request) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (await readFile(instructionPath, 'utf8') !== body) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (metadata.action !== contract.id || metadata.completionMarker !== contract.completionMarker) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   return { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };

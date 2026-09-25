@@ -1,9 +1,8 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
-safetyFallback: .openspec-kit/GOVERNANCE.md
-inputSchema: osgk-governed-frame-record/v1
-resultSchema: osgk-frame-confirmation-result/v1
+inputSchema: osgk-governed-frame-record/v2
+resultSchema: osgk-frame-confirmation-result/v2
 consumer: frame-confirmation
 facts:
   - repository.identity
@@ -38,11 +37,3 @@ stage1Facts:
   - git.branch
   - git.head
   - session.binding
-frameSections:
-  - target
-  - currentAction
-  - authority
-decisionModes:
-  - retain
-  - replace
-  - unresolved

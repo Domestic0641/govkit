@@ -53,7 +53,13 @@ export function observationText(observation, presentation = {}, previous, change
   if (!presenter) throw new Error('unknown-fact-presenter');
   const valueText = (item) => !item ? '_Absent from selection._' : item.failureResult ? `**${item.failureResult.kind}**\n\n${scalar(item.failureResult.diagnostic)}` : presenter(item.value);
   const same = previous && current && JSON.stringify(previous.value) === JSON.stringify(current.value) && JSON.stringify(previous.failureResult) === JSON.stringify(current.failureResult);
-  const metadata = (item) => item ? `Source: ${item.source} · freshness: \`${item.freshness}\`` : '';
+  const metadata = (item) => {
+    if (!item) return '';
+    const historicalDefinition = item === previous && current && previous.definitionDigest !== current.definitionDigest;
+    return historicalDefinition
+      ? `Historical definition \`${item.definitionDigest}\` differs; source and freshness cannot be assigned from the current catalog.`
+      : `Source: ${presentation.source ?? item.source ?? 'unknown'} · freshness: \`${presentation.freshness ?? item.freshness ?? 'unknown'}\``;
+  };
   let content;
   if (presentation.presenter === 'binding' && previous?.value && current?.value && !previous.failureResult && !current.failureResult && !same) {
     const keys = [...new Set([...Object.keys(previous.value), ...Object.keys(current.value)])].filter((key) => previous.value[key] !== current.value[key]);

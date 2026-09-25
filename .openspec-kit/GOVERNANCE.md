@@ -1,298 +1,57 @@
 # Governance contract
 
-This procedure identifies an owner's request, determines authority, selects an
-eligible action, and returns control safely. Skills own action-specific
-workflows; linked standards own shared quality and operations.
+Governance interprets the owner's request, confirms target and authority,
+and selects an entry route. Skills own exact admission, permitted work,
+workflow state, checkpointing, and handoffs. Standards own shared safeguards.
 
 ## Understand the governed frame
 
-The [governed-frame standard](standards/governed-frame.md) owns the exact
-three-section semantic model, field assignment, evidence boundary, and
-compatibility projections. The [governed-routing standard](standards/governed-routing.md)
-owns contextual input interpretation, same-action continuation, successor
-entry, and full requalification. The rules below retain Governance entry,
-local consequences, stops, and handoffs.
-
-A **governed frame** is the verified snapshot of the work, its current
-position, and the agent's authority. Keep it visible and reconstructable from
-durable records. Do not create hidden session state, a controller, or a
-lifecycle database.
-
-The [frame standard](standards/governed-frame.md) defines the three semantic
-sections—target, current action, and authority—and their assignment, evidence,
-absence, and continued-applicability rules. Authority alone owns permission
-and prospective sequences. Consult that source directly when the confirmation
-mechanism is under development.
-
-The live session record separately owns outstanding owner decisions, current
-blockers, the recommended next action, and the control-return reason. If one of
-those values limits permission, reflect that restriction in authority or its
-canonical durable owner.
-
-Lifecycle position or gate, current phase, operating mode, approved scope,
-trusted checkpoint, and an Authorized sequence shown to current consumers form
-the qualified compatibility projection. The sequence is projected from
-authority; these fields are not another writable authority or status source.
-OpenSpec status, tasks, evidence, review records, checkpoints, the qualified
-target, and roadmap relationships support their qualification. Only the current
-conversation enters a phase, and observed HEAD remains distinct from the trusted
-checkpoint.
-
-Roadmaps, OpenSpec artifacts, support records, owner decisions, and Git
-checkpoints provide evidence for the frame. They never activate a phase,
-approve an action, or authorize mutation by themselves.
-
-Prefer each field's named authoritative source over summaries or remembered
-state. Current owner Direction replaces earlier authority only for its exact
-qualified result. If authoritative sources conflict, mark the field
-conflicting and requalify it through the current lifecycle owner; do not route
-or mutate from that field.
+The [frame standard](standards/governed-frame.md) defines the exact target and
+authority model. The [routing standard](standards/governed-routing.md) defines
+current-input interpretation, transient routing, and workflow-owned handoffs.
+Neither stored bytes nor a rendered declaration grants permission.
 
 ## Establish the frame once and process later messages within it
 
-Complete the procedure below for the first message about a target or when a
-requalification trigger occurs. For a related later message, interpret it in context,
-preserve every reliable frame field, and perform only the qualification,
-authority, action, or stop steps it requires.
+1. Read the newest human message. Interpret its actual request and authority
+   effects without requiring Question/Feedback/Direction labels. Ordinary
+   accepted operations and explanations follow their existing contracts.
+   Mixed restrictions and contract changes must still be handled.
+2. On the supported governed path, invoke `osgk governance.confirm-frame
+   retrieve` before other task operations. Follow its returned stage and exact
+   submission instructions. Normal continuation requires no change argument.
+   Do not run Stage 2 merely because an instruction describes it.
+3. Use the complete prior frame as a candidate, never as automatic authority.
+   Preserve target and authority when applicable; qualify changed meaning
+   against the current human request and the necessary authoritative evidence.
+4. Select the entry route from those meanings and current workflow evidence.
+   Strategy belongs to Roadmap Develop; an absent or incomplete first plan to
+   Change Initiate; a complete plan to Plan Review, Change Update, or authorized
+   Execute as appropriate; unfinished execution to Execute; completed delivery
+   and pending acceptance to Change Review; explicitly accepted delivery to
+   Change Complete. Standalone documentation and permitted direct work retain
+   their existing owners. This map does not perform the selected skill's gate.
+5. Enter the returned owner. It verifies exact artifacts, checkpoint, overlap,
+   prerequisites, authority, evidence, and permitted effects. Reuse settled
+   frame meaning; do not duplicate qualification. A concrete contradiction
+   returns only the affected meaning for reconsideration.
+6. Follow the admitted workflow's continuation and stops. Its normal handoffs
+   do not rewrite the frame or require an extra approval when the canonical
+   automatic route already applies. A new consequential outcome, expanded
+   permission, or missing owner decision still requires the existing gate.
 
-After this contract establishes or requalifies a complete reliable frame, use
-the managed `AGENTS.md` kernel for the related continuation cases it names.
-Do not reread this contract merely to resume already-authorized in-phase work,
-apply an exact recorded owner decision, or route the owner's separate request
-for the exact next lifecycle action recorded by the current gate or authorized
-sequence. Frame reuse preserves qualified facts; by itself it never supplies
-missing approval, invokes a skill, enters a phase, or skips that skill's exact
-gate.
+On successful confirmation, place the short returned frame header before the
+substantive governed response, then address the human's actual request.
+Keep technical verification out of that header. At control return, report
+workflow-qualified state through the existing footer rules; those fields are
+not additions to the stored frame.
 
-When work modifies or migrates a governed task, transition, CLI, or this
-confirmation path, bypass the affected mechanism and consult the known root or
-last-reliable Governance, skill, standard, and workflow records directly. For
-an unaffected installed dispatcher, `--safety` may point to an action-declared
-qualified Markdown fallback without using candidate frame, result, or renderer
-state. The dispatcher validates only containment, ordinary non-link file type,
-and readability; it grants no authority. An unavailable or unqualified
-fallback returns `safety-fallback-unavailable` and never falls through to the
-candidate action. Resume ordinary confirmation only after reviewed delivery,
-applicable Human Acceptance, and an explicit scoped owner decision. This rule
-adds no persistent mode, restoration configuration, controller, or registry.
-
-On the supported Codex-through-Paseo development path, first interpret the
-whole newest input. An ordinary accepted operation or no-action explanation
-continues read-only under its own contract without development-frame retrieval
-or submission. For BUILD/CHANGE, and only when the full-Governance exception
-above does not apply, the agent invokes `osgk governance.confirm-frame
-retrieve` at the beginning of the governed response.
-Stage 1 presents the exact accepted frame, selected prior/current facts, and
-changes, then accepts one opaque request reference with `inherit`, `requalify`,
-or `operate`. Stage 2 returns an opaque request reference and private Markdown
-path; the agent reads that file completely. Submission resolves the issued
-request and verifies its bound stage, action, revision, session, observations,
-rules, procedures, presentation, schemas, and body without asking the agent to
-retranscribe those mechanics. The agent interprets the newest owner message
-already present in the conversation and submits one `retain`, `replace`, or
-`unresolved` decision for every frame section. Retention requires a current applicability reason; replacement supplies
-the complete section; relevant unresolved meaning stops consequential work. The
-agent places the returned text beginning
-`Governed Frame` before substantive response content. If permission is
-materially ambiguous, ask the owner rather than guessing. If the
-agent observes steering, new owner input, or contradictory consequential
-evidence during the response, it reconfirms the affected meaning before
-relying on it. This duty does not claim automatic host-level newest-message
-detection. Missing or unsupported temporary state returns to reconstruction or
-an explicit stop. Recover an accepted revision or replay the identical judgment
-after an uncertain response; do not apply the judgment twice. Persisted state,
-command success, and rendered text never grant authority.
-
-### 1. Identify the message and apparent target
-
-Identify the message's operative meaning, apparent target, and focus before
-comparing it with an existing frame. The target remains provisional until
-relevant evidence or the requested skill verifies it.
-
-Use the [contextual routing rule](standards/governed-routing.md) to interpret
-the request, lifecycle context, and permission effects together. Do not require
-a Question/Feedback/Direction label or a second classification pass. A message
-may combine an explanation request, feedback, direction, and restrictions.
-Questions and feedback grant no new mutation authority; exact prior authority
-may remain applicable after the owning review dispositions a correction.
-Direction authorizes only its qualified result and bypasses no retained gate.
-
-Before looking for or reconstructing a governed frame, the agent classifies
-any requested action as BUILD/CHANGE or OPERATE; the user need only state the
-requested outcome. BUILD/CHANGE requires changing source,
-architecture, governed behavior, defining configuration, specifications, agent
-or workflow definitions, governing operational policy, or deployment contract;
-continue through steps 2–7. OPERATE is ordinary use of an already accepted
-project capability under its project-owned operational contract, even when it
-changes project data or operational state, calls an API, sends an intended
-notification, or produces output. OPERATE creates no Governance Kit frame,
-phase, or development mode. Stop this procedure and use the project's own
-authority, safety, and external-effect rules. The classification grants no
-permission. If the operation cannot complete without changing its contract,
-reclassify it as BUILD/CHANGE before mutation.
-
-A simple explanation can remain read-only in its current context. Eligible
-feedback or direction about a reviewed plan or completed delivery enters the
-owning Review Stage 2 for disposition. Preserve its source and exact authority;
-do not turn feedback into approval or require another approval for an already
-qualified correction. When no action is proposed, do not force a BUILD/CHANGE
-or OPERATE choice.
-
-### 2. Find the current visible frame
-
-Start with the conversation's latest complete declaration or footer. Use
-durable records to verify or reconstruct its facts.
-
-- If no visible reliable frame exists, build one in step 3.
-- If the target or focus differs, reconstruct the frame around the new
-  apparent target before judging the request.
-- For the same unfinished phase, preserve that phase provisionally while
-  checking for a requalification trigger.
-- Otherwise, do not infer a phase from repository status or earlier unrelated
-  work.
-
-### 3. Preserve, reconstruct, or requalify the frame
-
-Preserve the frame only when its target, lifecycle position,
-[protected plan meaning](standards/review-and-response.md#key-terms),
-authority, scope, risk, consequences, and checkpoint remain reliable.
-
-Fully reconstruct or requalify it when:
-
-- no reliable frame exists;
-- the target or focus changes;
-- the lifecycle position or gate changes unexpectedly or outside the recorded
-  next action or authorized sequence;
-- protected approved-plan meaning may change;
-- authority, scope, risk, or consequences expand materially;
-- an outstanding decision is resolved or replaced without a previously
-  qualified exact option and return route; or
-- repository drift makes the trusted checkpoint unreliable.
-
-Use the linked frame and routing standards plus the sources in
-[Understand the governed frame](#understand-the-governed-frame).
-Mark an unknown field as unknown; do not invent it. Read only enough to make
-the frame reliable. The action-specific skill performs later exact checks.
-
-For a related turn with no trigger, keep the verified field values. A related
-Question remains read-only in the current phase; related Feedback is assessed
-there; related Direction still passes steps 4 through 7.
-
-### 4. Determine the mode and current lifecycle owner
-
-For BUILD/CHANGE and related governed read-only handling, use one mode:
-
-- **Prompt-driven:** Work outside a formally entered or continued phase,
-  including questions, inspections, explanations, and small direct edits.
-- **Change-driven:** One qualified standalone OpenSpec change without an
-  approved roadmap relationship.
-- **Roadmap-driven:** Roadmap development or any qualified change durably
-  linked to an approved roadmap item.
-
-Identify the workflow that owns the verified lifecycle position:
-
-- Multi-change objective or strategic correction: Roadmap Develop.
-- No plan or incomplete first plan: Change Initiate, including related input.
-- Complete pre-execution plan: Plan Review for independent assessment, Change
-  Update for correction, or Change Execute for approved delivery.
-- Active unfinished execution: Change Execute. Preserve related input there;
-  send plan-changing input to Plan Review Stage 2 for assessment, then route
-  an authorized correction through Change Update and back to Plan Review.
-  Resume only after the corrected plan is stable.
-- Completed execution awaiting review: Change Review; Change Execute only for
-  an exact authorized within-plan remediation.
-- Passing review with acceptance outstanding: Change Review.
-- Reviewed and explicitly accepted delivery: Change Complete.
-- Standalone documentation assessment or behavior-preserving update: Manage
-  Documentation. Active-change documentation stays with that lifecycle owner.
-- Work outside these governed positions: prompt-driven handling or the
-  separately qualified owner named by the applicable standard.
-
-This map identifies a broad owner. It does not prove that a requested skill's
-exact prerequisites pass.
-
-### 5. Prequalify a requested skill
-
-Run this step when Direction requests a governed skill or lifecycle action,
-after steps 1 through 4 produce a reliable frame. If the current reliable
-frame already records that skill as the exact next lifecycle action and its
-projection below is unchanged, the route is already prequalified; invoke the
-skill for its full gate without repeating this contract. If the projection has
-changed, requalify before invoking it.
-
-Project only these confirmed frame fields:
-
-- target;
-- lifecycle position or gate;
-- current phase;
-- mode;
-- apparent authority; and
-- trusted checkpoint.
-
-Compare that projection with the requested skill's broad purpose and lifecycle
-entry position in step 4. Current phase alone never decides compatibility.
-
-The request is **clearly incompatible** only when the projection proves a
-contradiction, for example:
-
-- the requested skill targets different work and the frame has not yet been
-  requalified around it;
-- the lifecycle position excludes the action, such as active unfinished
-  execution paired with Change Complete;
-- the mode conflicts with the target, such as Roadmap Develop for a bounded
-  implementation correction with no strategic effect;
-- invoking the skill would bypass the current lifecycle owner or a retained
-  gate; or
-- the trusted checkpoint proves that the request refers to a superseded
-  result and requalification has not resolved it.
-
-When a contradiction is proven, reject or redirect before invoking the skill
-and state the conflicting field and eligible owner or missing requalification.
-Otherwise, including when an exact fact remains unknown, invoke the skill as a
-candidate for its full eligibility check. A complete pre-execution plan, for
-example, may be broadly compatible with Change Execute before dependency or
-overlap checks.
-
-Coarse prequalification performs no independent discovery. The requested
-skill owns exact OpenSpec status, artifacts, prerequisites, paths, evidence
-dependencies, overlap, safety, approval, and eligibility. Candidacy enters no
-phase, proves no eligibility, approves nothing, and grants no mutation.
-
-### 6. Determine what authority permits
-
-[Protected meaning](standards/review-and-response.md#key-terms) is settled
-consequential intent and constraints recovered from authoritative roadmaps,
-stable plans, accepted specifications, and recorded owner decisions or
-accepted dispositions. A finding remains advisory until accepted or
-incorporated, and delivery evidence does not silently redefine intent. A
-within-plan correction preserves protected meaning without an important new
-effect. The [review and response standard](standards/review-and-response.md#stage-2--assess-decide-and-route)
-defines the complete impact-reconciliation method.
-
-Apply these authority rules:
-
-- Approval covers only the qualified target, result, paths or areas, effects,
-  and sequence.
-- A skill defines procedure; it does not grant permission.
-- Question and Feedback never authorize mutation by themselves.
-- Direction authorizes only the smallest qualified result it clearly states.
-- Approval for an exact result covers required corrections within the listed
-  files or areas and directly related rules, including coherent planning
-  corrections and evidence invalidated by them.
-- Direct mutation is allowed only when the result is clear, it is a
-  within-plan correction, it adds no material consequence, the current
-  qualified phase owns the affected surface, current approval covers the exact
-  path and effect, and ordinary overlap and safety checks pass.
-- A possible change to settled consequential plan meaning triggers the shared
-  correction procedure before mutation.
-- Request a new owner decision when a correction creates another result,
-  expands beyond approved paths or directly related rules, importantly changes
-  behavior, architecture, permissions, risk, destructive or external effects,
-  or exposes another unresolved consequential choice.
-
-One exact Direction may authorize a declared sequence across qualified
-planning and delivery steps. Do not repeat the approval while no new material
-choice, risk, effect, or scope appears and every retained gate passes.
+When the confirmation mechanism or its governing sources are under change or
+untrusted, read the known reliable source version directly. Do not assume
+working-tree `GOVERNANCE.md` is that version. Preserve the exact source
+checkpoint and relevant linked sources in the current workflow record.
+Candidate diagnostics do not restore normal reliance. Restoration requires the
+applicable reviewed delivery, acceptance, and scoped owner decision.
 
 ### 7. Declare the complete state before mutation
 
@@ -321,11 +80,7 @@ field on its own line; do not collapse the fields into a prose paragraph.
 - **Approved scope:** `<authorized effects and exact paths or areas>`
 - **Checkpoint / commit:** `<trusted starting checkpoint and current status>`
 
-This is the complete required declaration surface; preserve the frame's other
-values in the conversation and durable records. The declaration establishes or
-requalifies the visible frame but does not enter a phase, approve work, qualify
-a skill, or authorize mutation. Owner Direction and the qualifying workflow
-supply those facts.
+This declaration reports the action's qualified lifecycle state, authority evidence, and exact mutation scope. It neither replaces the target/authority frame nor grants permission. The admitted workflow supplies these values from its own gate and current evidence.
 
 Use exactly this point-form Markdown presentation: one bullet per field, bold
 labels, the listed order, and one lifecycle-specific value per line. Do not
@@ -352,11 +107,7 @@ Follow the selected skill and only its qualified scope:
 - [Change Complete](../.agents/skills/osgk-change-complete/SKILL.md)
 - [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
 
-Every selected skill reads root `AGENTS.md`. It reads this complete contract
-when the managed kernel requires it; otherwise it inherits the reliable frame
-and reads its task-specific artifacts, standards, and evidence. If exact skill
-inputs contradict an inherited field, stop frame reuse and return to
-requalification before mutation.
+Every selected skill reads root `AGENTS.md`, uses the current target and authority, and checks its own prerequisites. If exact skill inputs contradict either frame section, return the affected meaning for reconsideration before mutation.
 
 For a qualified prompt-driven direct action, follow repository instructions
 and applicable standards, mutate only the declared scope, and retain

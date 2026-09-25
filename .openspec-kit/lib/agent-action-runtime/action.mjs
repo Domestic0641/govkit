@@ -15,8 +15,8 @@ const RULE_APPLICABILITY = new Set(['always','owner-override-triggered','substan
 const TEMPLATE_ANCHOR = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
 const STAGE_ANCHORS = {
-  stage1: ['request', 'accepted-frame', 'facts', 'rules'],
-  stage2: ['accepted-frame', 'facts', 'rules', 'completion-marker'],
+  stage1: ['submission', 'accepted-frame', 'facts', 'rules'],
+  stage2: ['submission', 'accepted-frame', 'facts', 'rules', 'completion-marker'],
 };
 async function loadProcedures(root, action) {
   if (!action.stage1Procedure && !action.stage2Procedure) return null;
@@ -86,7 +86,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   if (typeof contract.buildSubmission !== 'function' || typeof contract.validateInput !== 'function' || typeof contract.validateResult !== 'function' || !contract.render || Object.values(contract.render).some((renderer) => typeof renderer !== 'function')) throw new Error('action-runtime-contract-incomplete');
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
-  if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute || action.safetyFallback !== contract.safetyFallback) throw new Error('unsupported-action-contract');
+  if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
   const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const rules = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/rules.yaml'), 'utf8'));
@@ -126,7 +126,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   return { action, catalog, canonicalRules, procedures, source: await realpath(path) };
 }
 
-export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], actionId = 'governance.confirm-frame', actionRegistry, factRegistry, ruleApplicability = {} }) {
+export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], targetSelection = null, actionId = 'governance.confirm-frame', actionRegistry, factRegistry, ruleApplicability = {} }) {
   const loaded = await loadAction(root, actionId, { actionRegistry, factRegistry });
   const selectedFacts = [...loaded.action.facts, ...targetFacts];
   if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(selectedFacts)) throw new Error('observation-selection-mismatch');
@@ -155,10 +155,10 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const order = loaded.action.contextOrder ?? ['action','prior-record','observations','canonical-rules','submission'];
   const sections = order.map((id) => ({ id, value: values[id] }));
   const procedureIdentity = Object.fromEntries(Object.entries(loaded.procedures ?? {}).map(([stage, value]) => [stage, { path: value.path, sha256: value.sha256 }]));
-  const presentations = Object.fromEntries(loaded.catalog.facts.map(({ id: fact, label, presenter, limitation }) => [fact, { label: label ?? fact, presenter: presenter ?? 'fields', limitation }]));
+  const presentations = Object.fromEntries(loaded.catalog.facts.map(({ id: fact, label, presenter, limitation, source, freshness }) => [fact, { label: label ?? fact, presenter: presenter ?? 'fields', limitation, source, freshness }]));
   const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, automaticConditions: loaded.action.automaticConditions, stage1Facts: loaded.action.stage1Facts } : null;
   const presentationSource = createHash('sha256').update(await readFile(await containedFile(root, '.openspec-kit/lib/agent-action-runtime/template.mjs'))).digest('hex');
   const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  const digestInput = { ...qualificationInput, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
-  return { schema: contract.contextSchema, action: loaded.action.id, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
+  const digestInput = { ...qualificationInput, targetSelection, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
+  return { schema: contract.contextSchema, action: loaded.action.id, targetSelection, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

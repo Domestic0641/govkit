@@ -109,12 +109,12 @@ setup or repair.
 
 ## Use focused reference material
 
-- [Governance](GOVERNANCE.md) — frame, input classification, authority,
-  lifecycle routing, declarations, stops, and handoffs.
+- [Governance](GOVERNANCE.md) — request interpretation, target and authority
+  confirmation, entry routing, declarations, stops, and handoffs.
 - [Review and response](standards/review-and-response.md) — Preflight, Stage 1,
   Stage 2, review scope, corrections, proof, acceptance, and convergence.
-- [Governed frame](standards/governed-frame.md) — exact semantic frame,
-  assignment, evidence, and projection boundaries.
+- [Governed frame](standards/governed-frame.md) — target and authority meaning,
+  evidence, persistence, and display boundaries.
 - [Governed routing](standards/governed-routing.md) — contextual input,
   continuation, requalification, and receiving-action entry.
 - [Change boundaries](standards/change-boundaries.md) — minimum sufficient

@@ -1,65 +1,27 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-[Governance](.openspec-kit/GOVERNANCE.md) owns authority, scope, routing,
-declarations, stops, and handoffs. Continue only with a reliable governed frame.
-The [frame standard](.openspec-kit/standards/governed-frame.md) owns the exact
-three-section model; the [routing standard](.openspec-kit/standards/governed-routing.md)
-owns contextual continuation, requalification, and receiving-action entry.
+[Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
-- Interpret the whole request in its lifecycle and authority context; no
-  message label is required. Questions and feedback grant no new permission.
-  Eligible reviewed-plan or delivery input enters its owning Review Stage 2;
-  exact prior authority may still cover a correction. Preserve mixed requests,
-  conditions, pauses, and revocations; direction bypasses no retained gate.
-- Classify action before frame discovery.
-  BUILD/CHANGE alters source, architecture, governed behavior, defining
-  configuration, specifications, workflows, policy, or deployment contracts
-  and continues through Governance.
-  OPERATE uses an accepted capability under its contract—even when it
-  changes data, calls an API, or sends an intended notification—and creates no Governance Kit frame,
-  phase, or development mode; project permission and
-  safety apply. Reclassify an
-  operation before changing its contract. Classification grants no permission.
-- Preserve the latest visible governed frame: target (including its optional
-  qualified roadmap relationship), current action, and authority. Authority solely
-  owns permission and prospective sequences. Preserve lifecycle gate, phase, mode,
-  approved scope, trusted checkpoint, and displayed sequence as compatibility
-  projections; preserve decisions, blockers, recommendation, and return reason
-  in session status.
-  Repository state is evidence, not phase or authority.
-- When invocation-scoped safety applies, bypass the affected mechanism and
-  consult the known root or last-reliable Governance, selected skill, standards,
-  and workflow records directly. An unaffected dispatcher may use `--safety`
-  only to point to a qualified Markdown fallback; it grants no authority and
-  fails closed without candidate fallthrough.
-- On the supported Codex-through-Paseo path, when the exception above does not
-  apply, invoke `osgk
-  governance.confirm-frame retrieve` at the beginning of each governed
-  response, read its private packet file, submit an explicit decision for every
-  frame section, and place the rendered header
-  before substantive content. Reconfirm affected meaning after observed
-  steering or contradictory consequential evidence. This is agent-invoked,
-  not automatic host message detection; stored state and rendered output grant
-  no authority.
-- When changing or migrating a governed task, transition, CLI, or frame
-  confirmation, consult the known reliable sources directly and never let the
-  affected mechanism approve itself. Preserve the affected scope, last reliable
-  sources, activation reason, and restoration condition across turns and handoffs.
-  Restore confirmed-frame use only after reviewed delivery, applicable Human
-  Acceptance, and an explicit scoped owner decision.
-- With a reliable frame, handle related read-only input, resume authorized
-  active-phase work, apply a recorded owner decision, or hand off an explicit
-  request for the recorded next action. The skill checks exact
-  eligibility, authority, overlap, safety, evidence, declaration, checkpoint,
-  and stops. Frame reuse grants nothing and skips no gate.
-- Read full Governance before reconstructing or requalifying a missing, stale,
-  changed, or conflicting frame. Read it after material change to target,
-  route, authority, scope, risk,
-  consequences, evidence, or checkpoint. Other triggers are possible protected-meaning change, expanded permission,
-  external or destructive effects, an unrecorded route, retained-gate bypass,
-  owner override, contradictory skill input, or another unqualified
-  consequential decision.
+- Start with the newest human request. For governed BUILD/CHANGE work, run
+  `osgk governance.confirm-frame retrieve` before other task operations and
+  follow its stage instructions and returned entry route. Ordinary accepted
+  operations and explanations remain lightweight; uncertainty or a simultaneous
+  authority restriction must not bypass governed interpretation.
+- BUILD/CHANGE changes source, specifications, policy, workflows, or another
+  accepted capability contract. OPERATE uses an accepted capability under its
+  own permission and safety rules. Classification grants no permission, and a
+  mixed request preserves every development restriction.
+- The frame contains target and authority, not lifecycle status. The selected
+  skill consumes it and owns exact admission, scope, work, checkpoint, and
+  handoff. A route grants no permission. Ordinary authorized handoffs do not
+  rewrite the frame.
+- Place the short returned confirmation header before substantive governed
+  content, then address the human's request. This is voluntary agent invocation,
+  not host enforcement. Use the known reliable source checkpoint when the
+  command or its governing source is unavailable or untrusted; never let the
+  affected mechanism approve itself. Restoration requires reviewed delivery,
+  applicable Human Acceptance, and an explicit scoped owner decision.
 - Route strategy to `osgk-roadmap-develop`, first plans to
   `osgk-change-initiate`, complete-plan corrections to `osgk-change-update`,
   approved delivery to `osgk-change-execute`, delivered work to

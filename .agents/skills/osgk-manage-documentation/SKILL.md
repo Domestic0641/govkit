@@ -22,11 +22,12 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading
-  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
-  contract. If an input below contradicts the inherited frame, stop and read
-  Governance before requalification or mutation.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
   bounded documentation area, or an explicitly named whole-repository

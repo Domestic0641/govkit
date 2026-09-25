@@ -1,22 +1,12 @@
 frame:
   authority:
-    authorizedEffect: "review-record-only"
-    authorizedSequence: []
+    grant: "Execute the stable reviewed Tasks 23.1–23.12 for confirm-governed-frame and enter Change Review Preflight after the delivery checkpoint. Do not treat this direction as Human Acceptance, completion, archive, publication, or restoration of normal confirmed-frame use."
     provenance:
-      - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
-      - "owner direction to correct roadmap Item 1 now"
-      - "owner approval of Change Update after reviewed roadmap checkpoint e903b01e"
-      - "owner approval of PR667-01 and PR667-02 correction and Change Update to Plan Review sequence dated 2026-09-25"
-    scope:
-      - "record bounded PR667 Plan Review result in plan-review.md"
-      - "do not implement or alter the stable plan without separate authority"
-      - "automatic Plan Review record and checkpoint after the approved PR667 Change Update"
-      - "no source implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
-  currentAction:
-    id: "plan-review"
-    status: "stable"
-  schema: "osgk-governed-frame/v2"
+      - "Owner request: change/confirm-governed-frame execute."
+      - "Owner continuation: Resume and do not stop again until a governed boundary."
+      - "Stable bounded PR667 corrected Plan Review at 59ae227f."
+  schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
-    roadmap: "roadmaps/cli-agent-actions#item-1"
+    roadmap: "roadmaps/cli-agent-actions/roadmap.md#item-1"
 schema: "osgk-governed-frame-snapshot/v1"

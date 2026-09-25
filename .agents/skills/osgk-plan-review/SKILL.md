@@ -5,6 +5,21 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 
 # Review a complete change plan
 
+## Governed-frame input
+
+Use the current confirmed target and authority under the shared
+[frame](../../../.openspec-kit/standards/governed-frame.md) and
+[routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
+
+When the confirmation mechanism or its sources are under change, use the known
+reliable source checkpoint directly. Restore normal use only after reviewed
+delivery, applicable Human Acceptance, and an explicit scoped owner decision.
+
 ## Eligibility and inputs
 
 - Use for one complete Apply-ready plan from Change Initiate, Change Update, or
@@ -23,11 +38,12 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for review entry, authority, declaration, correction route, stops, and
-  footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
 

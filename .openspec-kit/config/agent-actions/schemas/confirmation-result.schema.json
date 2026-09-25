@@ -1,1 +1,40 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"osgk-frame-confirmation-result/v1","type":"object","required":["schema","outcome","source","sourceRevision","contextDigest","resultingFrame"],"properties":{"schema":{"const":"osgk-frame-confirmation-result/v1"},"outcome":{"enum":["inherited","requalified","unresolved"]},"source":{"type":"string","minLength":1},"sourceRevision":{"type":"integer","minimum":0},"contextDigest":{"type":"string","pattern":"^[a-f0-9]{64}$"},"resultingFrame":{"$ref":"governed-frame.schema.json"},"contradictions":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-frame-confirmation-result/v2",
+  "type": "object",
+  "required": [
+    "schema",
+    "outcome",
+    "sourceRevision",
+    "contextDigest",
+    "frame",
+    "route"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "osgk-frame-confirmation-result/v2"
+    },
+    "outcome": {
+      "enum": [
+        "inherited",
+        "qualified"
+      ]
+    },
+    "sourceRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "contextDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "frame": {
+      "$ref": "governed-frame.schema.json"
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

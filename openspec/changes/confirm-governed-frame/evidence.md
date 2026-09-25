@@ -1,5 +1,80 @@
 # Delivery evidence
 
+## V3 Execute delivery — 2026-09-25
+
+**Authority and base.** The owner's `change/confirm-governed-frame execute`
+request authorizes the stable Tasks 23.1–23.12 plan at reviewed checkpoint
+`59ae227f`. The exact OpenSpec 1.8.0 preflight passed in the registered,
+non-primary Paseo worktree. The candidate confirmation mechanism remained
+under direct-source safety during its own delivery; its generated output did
+not qualify this run's authority.
+
+**Implemented contract.** The public `retrieve`, `decide`, and `submit` path now
+uses the v3 target/authority frame, closed small decision unions, and one
+transient route. The private record keeps one frame, compact observations,
+binding, qualification identity, CAS revision, and only latest accepted retry
+metadata. Normal submission reuses the target bound to its issued request;
+explicit retargeting enters Stage 2. Stage sources own their complete Markdown
+instructions. The runtime retains fact presenters, selected suppliers, rule
+identities, safe private transport, generic action interfaces, and the
+workflow-owned snapshot writer. Ordinary confirmation does not write tracked
+files or Git state. Unknown and obsolete options fail before normal effects;
+recovery reads the known qualified Git source directly.
+
+**Direct public observations.** In isolated temporary bindings, the CLI
+accepted first qualification, inherited an unchanged frame with a new route,
+accepted changed authority through Stage 2, and returned both OPERATE exits
+without revision. An identical retry returned the same historical revision;
+a changed route on the same request conflicted. Foreign and tampered requests,
+source drift, wrong hints, unsupported bindings, invalid routes, and competing
+CAS writers were refused. The chronological outputs and complete unique stage
+instructions are in [the HA journey](evidence/ha-agent-journey.md). Its
+script-supplied judgments prove mechanics, not correct model judgment or owner
+acceptance.
+
+**Proof map and limits.** V1–V5 use the public-path and contract checks; V6
+uses the disposable alternate action with its own fact, schemas, packet,
+loader, dispatcher, and presenter; V7 uses private-file and exact committed
+snapshot checks; V8 uses the test-only receiving gate plus the unchanged
+canonical automatic review handoff; V9 uses a modified candidate beside an
+unchanged qualified Git source and rejects the obsolete flag; V10 uses the
+installer, distribution, and release checks; V11 compares all four complete
+accepted `governed-work` MODIFIED bodies and scenarios with the actual delta,
+then strict OpenSpec validation; V12 has one diagnostic CLI invocation in this
+Codex-through-Paseo conversation, with no independent observation that the
+agent reliably invokes and follows confirmation in real use. The reviewed
+`governed-review` requirement and Operations checkpoint policy remain
+unchanged. HA1–HA3 and normal confirmation restoration remain pending.
+
+**Delta and archive applicability.** `openspec show --json --deltas-only`
+reports 53 operations in three capabilities, 41 ADDED, 8 REMOVED, and 4
+MODIFIED. The four complete accepted scenario sets remain covered: 22/22,
+17/17, 11/11, and 4/4, with the planned additional scenarios. Direct reading
+of the changed scenario bodies found the intended transfer of lifecycle state
+to workflows, transient routing, preserved declarations and footers, contextual
+owner input, and unchanged operation safety. The redundant change-local
+`governed-review` replacement is absent. `skip_specs` remains false; strict
+validation passes. No archive was run.
+
+**Same-context writing reconciliation.** The two canonical standards and the
+stage instructions use the complete reviewed D1/D2 and PR667-D2/D3 drafts:
+a shortening attempt would remove required limits or submission detail, so
+those passages were substantially retained. Governance and the managed kernel
+were shortened around the new target/authority ownership. The runtime guide
+was rewritten around the user's command path and legacy recovery. The owner
+journey retains complete generated decision material once and summarizes
+repeated exchanges by request and revision. No protected meaning was guessed;
+independent review still checks clarity and fidelity.
+
+**Current verification.** The focused public runtime, fact catalog, and
+documentation-target run passed 27/27 after the final bounded additions. The
+fast repository run passed 17/17. The first broader integration run reported
+133 passed, one skipped, and one release-bundle failure caused by its
+clean-source prerequisite while this authorized delivery was uncommitted;
+that case must rerun after the Execute checkpoint. Generated fact-catalog
+drift, strict OpenSpec validation, and whitespace checks passed. The delivery
+commit and clean-source release check will be recorded by Change Review.
+
 ## Plan Review Preflight documentation correction — 2026-09-25
 
 Automatic Plan Review Preflight of working plan commit `4302bc7a` found that the

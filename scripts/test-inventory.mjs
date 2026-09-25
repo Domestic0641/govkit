@@ -11,7 +11,6 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/agent-action-runtime.test.mjs',
   'tests/governance-fact-catalog.test.mjs',
   'tests/governed-workspace.test.mjs',
-  'tests/governance-qualification.test.mjs',
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
   'tests/openspec-archive-transaction.test.mjs',
