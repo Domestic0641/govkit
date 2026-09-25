@@ -1,5 +1,11 @@
 # Delivery evidence
 
+## Human Acceptance 1 — approved real Plan Review journey
+
+The first suitable post-delivery Plan Review correction used the owner-directed external summary update. The reviewed delivery predecessor was `a57b54ccd3e12a4b3b364c7202379d1c73438f63`. In the same agent, branch, and worktree, Change Review wrote its qualified findings and evidence, and Change Update included those exact Review-owned records with the plan edits in `a348e8e4a262b840f226e105ab7a4f5b2bbd5b89`. There was no intermediate commit solely to move the record from Review to Update. Plan Review then substantively reviewed `a348e8e4`, making that plan identity immutable, and recorded its stable result in the linked terminal `e80c1287e3cb749c132688d3f5659696c5e4a7ab` commit. The resulting ancestry is `a57b54c` → `a348e8e4` → `e80c1287`. The correction commit retains the exact reviewed plan; the terminal commit retains its review decision. The accepted Plan Review and Change Review requirement owners were reconciled in the plan, and strict OpenSpec validation passed, as recorded in `plan-review.md`.
+
+The owner was shown this history and the prior review-record-first route, then replied “Approve ha 1.” Human Acceptance 1 is therefore accepted for this observed journey. This is evidence of one real correction and its auditability, not universal agent behavior. Human Acceptance 2 still needs an applicable handoff observation, and Human Acceptance 3 still needs an owner-visible external summary observation. This owner decision creates no completion, Issue, merge, or publication effect. Entry is a later human acceptance decision on stable reviewed delivery at `14493ec0ba6985277c18d9e35307ce8cb2aa773e`. That checkpoint was already substantively reviewed and is preserved. Only these Review-owned records change, so the selected Git action is one linked `execute:` record successor retaining the prior delivery prefix; amendment is ineligible and no manual `review:` exception is used.
+
 ## Scan-first external summary delivery
 
 **Automated Evidence 8 — source supported, future usability pending.** Review &

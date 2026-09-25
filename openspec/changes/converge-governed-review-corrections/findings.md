@@ -8,6 +8,10 @@
 
 The delivered correction is stable within those limits. Automated Evidence 8 has source and structural support; Human Acceptance 1–3 remain pending their specified natural owner-visible journeys. No acceptance, completion, Issue closure, merge, or publication follows from stability. Preserve the substantively reviewed `e833856e` identity and checkpoint this Review-owned record as a linked `execute:` successor. A future natural external Stage 1 must provide the summary usability observation before Human Acceptance 3 can be decided.
 
+## Human Acceptance 1 owner decision
+
+The owner reviewed the real post-delivery Plan Review correction history and explicitly replied “Approve ha 1.” Human Acceptance 1 is accepted for the planned claim that the history is meaningfully smaller while retaining the exact reviewed plan and final review result. The supporting ancestry and limits are recorded in `evidence.md`. This decision applies only to Human Acceptance 1; Human Acceptance 2 and 3 remain pending. It grants no Change Complete, Issue closure, merge, publication, or other acceptance.
+
 ## Receipt and review frame
 
 The reviewed delivery is `2eca53f27c5cb5e05ac23ef66145f3f2c75d5b54`, directly after the stable Plan Review record `00bd255dfcfc1a7c953abc4e95481266ad4262c5` for plan target `d09da191dc2abb9c731ac99136f9bc8830078715`. The canonical branch and registered Paseo worktree were clean at that exact delivery tip. OpenSpec 1.8.0 preflight passed; Status reports complete planning and Apply reports 36 checked tasks.
