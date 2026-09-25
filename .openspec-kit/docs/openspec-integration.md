@@ -15,7 +15,7 @@ you. The structured mechanics below are maintainer reference detail.
 Installations currently require the globally resolved
 `@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
 `openspec` command. Before a governed workflow mutates OpenSpec artifacts or
-lifecycle records, run a fresh admission check:
+lifecycle records, run a fresh preflight:
 
 ```sh
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name>
@@ -33,9 +33,9 @@ command and structured-output contract recorded in
 On Windows, it follows native executable-suffix lookup and invokes a standard
 npm `openspec.cmd` launcher through `cmd.exe`; operators do not need to change
 PowerShell execution policy or machine configuration.
-Existing-change admission uses Status for the selected root and action context,
+Existing-change preflight uses Status for the selected root and action context,
 and calls Context only when that relationship is missing, ambiguous, or
-inconsistent. Bootstrap admission uses Doctor's root plus read-only List,
+inconsistent. Bootstrap preflight uses Doctor's root plus read-only List,
 Schemas, and Templates contracts; it does not call Status or change-scoped
 Instructions. It rejects a name already in use but leaves name syntax to
 `openspec new change`. A missing,
@@ -43,13 +43,40 @@ different, or contract-incompatible runtime is a stop: report the detected and
 required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
-Bootstrap success permits only creation of the standard upstream scaffold.
-Change Initiate must then run ordinary existing-change admission before writing
-any planning artifact. Every successful preflight admits only the immediately
-following governed mutation boundary. Run it again before a later governed
-OpenSpec mutation, even in the same agent run. Because generated workflows
+Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
+template, and unused-name facts. It does not authorize a scaffold. For a
+Paseo-hosted initiation, Change Initiate next uses the existing workspace
+helper. It creates an absent branch/worktree together from the qualified local
+default, checks out an eligible unoccupied existing branch with a comparison
+warning, or reuses an exact workspace, without switching the primary checkout.
+An occupied foreign checkout is not automatically attached; native Git work
+remains available and Paseo-bound work reports the limitation. The helper then
+returns a terminal whole-response continuation when provisioning succeeds. In the
+fresh owner-started destination session, read-only exact Paseo verification and
+generic Git placement must both pass before creation of the standard upstream scaffold, and
+ordinary existing-change preflight must run immediately afterward before any
+planning artifact is written. Every successful preflight qualifies only its
+stated next boundary. Run it again before a later governed OpenSpec mutation,
+even in the same agent run. Because generated workflows
 intentionally retain the bare command, the check proves identity within
 preflight but does not bind one executable continuously between checks.
+
+Ordinary preflight verifies generic Git placement. Bootstrap reports source
+checkout facts but grants no mutation authority because the canonical branch
+and destination do not exist yet. Change-relative mutation must run in the one
+registered non-primary worktree holding the canonical change branch at its
+required checkpoint. Missing, wrong, duplicate, primary, or active-operation
+placement stops before OpenSpec mutation. Ordinary dirt is neutral here and is
+handled separately by the lifecycle owner. Paseo environment, daemon,
+provider, model, version, and client facts are not preflight inputs, so ordinary
+preflight does not prove actual Paseo session placement. A Paseo-bound agent
+must separately pass Harness Workspaces' startup-cwd and `PASEO_AGENT_CWD`
+check at every mutation boundary. When such an agent starts outside the
+destination workspace, eligible Harness transfer occurs before generic mutation
+placement; an ordinary Git worktree is not a substitute. The first successful
+handoff response includes the workspace action and complete receiving-agent
+continuation. Optional workspace creation and owner handoff belong to
+[Harness workspace provisioning](../standards/harness-workspaces.md#paseo-workspace-provisioning).
 
 The global prerequisite is shared by every repository on the same `PATH`.
 This kit does not yet provide per-project OpenSpec runtimes. If repositories
@@ -86,9 +113,10 @@ Pi compatibility is separate from OpenSpec source-tool selection. Keep
 `selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
 skills into `.pi/skills`. Qualified automatic Pi Stage 1 needs Pi 0.84.4,
 explicit project trust, ready `openai-codex` OAuth, and the
-explicitly user-installed canonical OSGK Git package required by the compatible
-project protocol. The read-only Pi compatibility preflight prints the exact
-current install or upgrade instruction when action is required. Toolkit Sync
+explicitly user-installed canonical OSGK Git package in the project's
+compatibility generation. An extension in that generation keeps working while
+the Kit recommends a newer one. The read-only Pi compatibility preflight prints
+the exact install or upgrade instruction when it recommends one. Toolkit Sync
 installs the project protocol but never installs Pi packages, changes
 credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
 low/medium/high/xhigh reviewer choices and uses the same authenticated Codex

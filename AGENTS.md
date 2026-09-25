@@ -102,17 +102,32 @@ owns contextual continuation, requalification, and receiving-action entry.
   approved delivery to `osgk-change-execute`, delivered work to
   `osgk-change-review`, and reviewed explicitly accepted work to
   `osgk-change-complete`.
-- External agents follow [Operations](.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-  and its five named skills; Operations also owns direction classification and
-  any bounded pre-response publication of an outbound checkpoint.
+- External advisory agents follow [External advisory
+  work](.openspec-kit/standards/external-advisory.md) and its five named skills.
+  Operations owns generic exact-state transfer and publication mechanics.
 - Before governed OpenSpec mutation, run the exact-version preflight in the
   [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md).
   Generated `openspec-*` workflows are project-owned; custom `osgk-*` workflows
   are kit-owned. Install or upgrade only with repository-root `osgk` from a
   qualified canonical checkout.
+- Before change-relative mutation, use ordinary preflight and Operations to
+  verify the exact canonical branch, checkpoint, and registered non-primary
+  worktree. [Harness workspaces](.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+  owns optional Paseo provisioning, naming, and later archive. A Paseo-bound
+  agent must also have actual startup cwd and `PASEO_AGENT_CWD` in that exact
+  workspace; a command cwd is insufficient. Native operation remains Paseo-
+  independent, and the adapter grants no authority or daemon/provider gate.
+  For an out-of-place Paseo-bound lifecycle, Harness transfer precedes generic
+  mutation placement; do not create a generic worktree as a substitute.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.
+- Write responses and authored prose in plain, direct language, including brief
+  messages. Prefer concrete actions and familiar words; explain necessary
+  technical terms. When rewriting, compare the result with its source:
+  preserve clear owner-approved wording when no clearer faithful alternative
+  results, and reject unnecessary added jargon or abstraction. Preserve
+  necessary meaning, technical precision, and required metadata.
 - Before presenting substantial communication, apply Governance's
   [clear communication rule](.openspec-kit/GOVERNANCE.md#clear-communication)
   and invoke the [same-context rewrite](.agents/skills/osgk-same-context-rewrite/SKILL.md).
@@ -120,7 +135,8 @@ owns contextual continuation, requalification, and receiving-action entry.
   to new or materially revised durable documents; required structured metadata
   remains unchanged.
 - Return control only when complete, one exact owner decision remains, or a
-  concrete blocker prevents progress. End responses with a governance footer;
-  preserve reliable fields, omit approved scope, and never treat footer as
+  concrete blocker prevents progress. End responses with a governance footer
+  unless Governance requires a qualified whole-response handoff; preserve
+  reliable fields, omit approved scope, and never treat presentation as
   authority.
 <!-- END OPENSPEC GOVERNANCE KIT -->

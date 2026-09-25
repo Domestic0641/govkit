@@ -1,67 +1,144 @@
-# Harness workspace adapters
+# Harness workspaces
 
-Use this standard only for version-sensitive workspace and session placement
-in Codex, Pi, and Paseo. Operations owns universal Git identity, lineage,
-authority, and safety. Isolated-agent profiles own reviewer role, model,
-packet, tool, and fallback semantics. A harness supplies placement or transfer;
-it never grants lifecycle authority or makes its metadata more authoritative
-than Git.
+This standard owns the optional workspace adapter between governed Git lineage
+and Paseo. Git placement remains authoritative. Paseo supplies a visible
+workspace and owns its managed worktree; it does not decide whether governed
+mutation is allowed.
 
-## Continue from Change Initiate
+## Paseo workspace provisioning
 
-After admission, Change Initiate asks Operations to find or create the exact
-governed branch and workspace. If the current session is already rooted in a
-workspace that can be adopted safely, attach or reuse it and continue. If the
-branch is checked out in another eligible workspace, use a supported transfer.
-When the active harness cannot transfer the session safely, prepare the exact
-workspace and return one fresh-session handoff containing its path, branch,
-trusted checkpoint, next lifecycle action, and unresolved decisions. Never ask
-the owner to reconstruct routine branch or worktree state.
+Keep the repository's primary checkout on its real default branch. Its
+user-visible Paseo title is `default`; the title never changes Git branch
+identity. Each governed change uses the canonical branch
+`change/<change-name>` and the exact workspace title `change/<change-name>`.
 
-## Compose supported harnesses
+Before provisioning, Operations must establish the repository, exact canonical
+branch/checkpoint facts, registered worktrees, and absence of conflicting
+occupancy. Reuse an exact existing workspace without a comparison-base gate.
+When the branch is absent, also require the target path to be absent and the
+qualified local default ref to equal the checkpoint. When the branch exists at
+the checkpoint and is unoccupied, create a checkout-branch workspace without a
+base argument. When it occupies one exact registered non-Paseo checkout without
+a reusable workspace, do not attach or create a second checkout. Preserve its
+history and ownership; continue native Git work or report the exact Paseo-bound
+session limitation. Never delete or recreate it, accept a suffix, or repair
+comparison metadata.
 
-Codex and Pi may operate at the same time on different machines or workspaces.
-Paseo may host either or both; it is a workspace manager, not an alternative
-governance authority. Before cross-machine reliance, apply the selected
-repository publication policy and verify the exact remote tip. Every process
-must independently pass Operations' common Git checks on entry and handoff.
+For an absent branch, invoke Paseo's public interface once:
 
-### Codex
+```sh
+paseo workspace create --json \
+  --path <repository> \
+  --isolation worktree --mode branch-off \
+  --base refs/heads/<qualified-default> \
+  --new-branch change/<change-name> \
+  --worktree-slug <change-name> \
+  --title change/<change-name>
+```
 
-Treat a managed worktree as detached until Git proves otherwise. Attach the
-governed branch only when its exact tip is qualified and it is not checked out
-elsewhere. Use supported Handoff for Worktree/Local transfer. Permanent
-worktrees and `.worktreeinclude` are optional; copy only selected ignored setup
-files and never credentials or broad private machine state.
+For an existing unoccupied branch, use the same repository, slug, and title
+with `--mode checkout-branch --branch change/<change-name>` and no `--base`.
+An already-checked-out foreign branch has no automatic Paseo creation route.
+Existing-branch checkout success requires exact identity and checkpoint, but
+comparison metadata may be inaccurate or unavailable; report that limitation
+and use Git for exact history and diffs.
 
-### Pi
+Resolve a non-empty absolute `PASEO_CLI` first; otherwise resolve `paseo` on
+`PATH`. Invoke Windows `.cmd` launchers through the native command processor
+and Linux executables directly. The helper
+`.openspec-kit/bin/paseo-workspace.mjs` exposes the structured precheck and
+optional one-shot operation.
 
-Start a fresh session in the selected worktree or resume a session already
-rooted there. Do not rely on a shell `cd`, `process.chdir()`, or an extension to
-move a live session unless the installed version is directly shown to rebuild
-commands, Git identity, context files, extensions, autocomplete, and displayed
-branch for the new directory. When that proof is absent, use the exact
-fresh-session handoff rather than implying transparent continuation.
+For a Paseo-hosted new change, Change Initiate invokes that helper as the one
+source transition. The helper verifies that the canonical branch is absent and
+that the qualified local default ref still equals the authorized checkpoint.
+With `--apply`, Paseo creates the branch and managed worktree together from
+that ref; without `--apply`, the helper never creates or moves a ref. Native
+initiation continues through Operations without requiring Paseo. The source
+session never substitutes direct
+`git worktree add`, destination scaffolding, or provider launch for this
+transition. Its provisioning result is terminal and becomes either the exact
+owner continuation, one eligible manual command, or a stop.
 
-### Paseo
+At every lifecycle mutation boundary, transfer precedes mutation placement for
+a Paseo-bound agent outside the canonical workspace. After Operations qualifies
+the exact repository, branch and checkpoint, do not create or adopt a generic
+Git worktree merely to satisfy placement. Provision only an eligible route or
+reuse the exact workspace, return the destination handoff, and stop. For an
+occupied foreign checkout, retain the native route and report the Paseo-bound
+limitation instead. Native non-Paseo entry continues through Operations' generic
+worktree mechanics.
 
-For initial creation, use `branch-off` from an explicitly fetched origin ref.
-For an established change, search existing workspaces first and use
-`checkout-branch` at the qualified published checkpoint. If an unpublished
-checkpoint is unavailable on this machine, stop rather than recreate it from
-the default branch. Before Paseo presents or reviews a branch as bounded, verify
-that its published comparison base contains the qualified local base. Report a
-verified sufficient base as current; when the relationship is insufficient or
-unknown and cannot safely be corrected, report that the view cannot establish a
-bounded diff. Operations owns the policy and Git mechanics for any correction.
-A project may use `paseo.json` for non-secret setup,
-teardown, scripts, or services. Paseo archive or teardown runs only when OSGK's
-integration, cleanup, and recovery guards permit it.
+The owner-started destination invokes the helper with `--verify-session`. Its
+actual startup cwd and canonical `PASEO_AGENT_CWD` must equal the exact governed
+worktree in addition to generic Git placement. A command-specific cwd is
+insufficient. This read-only check makes no Paseo CLI or daemon call. Never
+launch or wait for a replacement agent.
 
-## Configure only what improves the project
+After the one create call, reconcile inventory and registered Git worktrees
+read-only for at most 120 seconds. Success requires one workspace whose
+worktree has the canonical branch and checkpoint. New-branch branch-off also
+requires read-only observation of the qualified default's display name and
+exact local ref in Paseo metadata; existing-branch checkout does not. Malformed, redirected, unsupported, or mismatching required metadata makes
+new-branch creation unsuccessful without repair or cleanup. A failure or timeout may have succeeded
+remotely, so it is `unresolved`, never an instruction to retry.
 
-Ordinary local Git needs no OSGK-specific extension. Codex Handoff,
-`.worktreeinclude`, a Pi extension, Paseo, and `paseo.json` are optional and
-version-qualified. Install or configure them only when they materially improve
-the project's actual workflow. None supplies repository credentials, standing
-publication authority, or a universal promise of seamless session transfer.
+If automation made no create call and a fresh precheck proves absence and
+route-specific eligibility—absent branch/path/workspace with default ref at
+the checkpoint, or existing unoccupied branch at the checkpoint without a
+workspace—return one copyable platform-specific command for one owner-run
+attempt. Bind the launcher, repository, branch, checkpoint, slug, title, JSON
+request, and expected postconditions. After an unresolved automatic or manual
+attempt, return the command only as recovery context and keep it ineligible
+until later facts clear the ambiguity and still prove absence. Never fabricate
+a command when the launcher or supported syntax cannot be established.
+
+The manual command uses the eligible route's exact public syntax and receives
+the same route-specific postcondition verification. Existing-branch checkout
+commands omit base selection; no automatic attachment command is offered.
+Provisioning ends
+after postcondition verification. Tell the owner to open the
+exact workspace and manually start Codex or Pi there. In that same successful
+response, include the complete copyable receiving-agent continuation: lifecycle
+action, repository, change, canonical branch, exact checkpoint, workspace/path
+identity, applicable authority, unresolved evidence, and the requirement to
+requalify generic and actual-session placement before mutation. Do not defer
+the continuation until another owner request. Do not start, resume,
+configure, wait for, or monitor a replacement agent.
+
+## Workspace naming and duplicate primary records
+
+Identify the primary checkout from Git facts, then find Paseo records whose
+cwd is exactly that checkout. Rename the sole record to `default`. When records
+are duplicated, preserve the uniquely canonical or uniquely active/useful
+record and archive only redundant inactive records that Paseo can safely
+release without touching the primary checkout. If multiple records remain
+active or useful, preserve them and request one owner selection. Rename or
+archive failure is presentation debt and does not block unrelated work.
+
+## Completion and later archive
+
+Change Complete leaves the Paseo workspace and managed worktree visible.
+Later archival requires exact owner Direction naming the workspace after
+disclosure that Paseo ends workspace activity, releases its worktree, may run
+configured teardown, and retains agent history. Recheck integration,
+publication, cleanliness, recovery, occupancy, shared-reference, service,
+lock, terminal, and Git-operation guards immediately before:
+
+```sh
+paseo workspace archive --json <workspace-id>
+```
+
+Verify inactive state, worktree release, and retained history. Never delete a
+Paseo-owned directory directly. Only after release may Operations consider
+remaining local branch residue under its producer-aware cleanup rules. Remote
+branch deletion always requires separate authority.
+
+## Supported observations and limits
+
+The reviewed public command surface is Paseo 0.8.0. Installed Windows/Linux
+and Codex/Pi journeys determine compatibility for their exact conditions; a
+version, daemon, provider, model, or mobile client identity is not a global
+governance gate. A concrete incompatible public interface stops provisioning
+and is recorded precisely. The current-process cwd does not prove the startup
+cwd of a historical or replacement agent.

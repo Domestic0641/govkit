@@ -82,6 +82,16 @@ not load it merely because it is listed.
 
 ## Authority gate
 
+An out-of-place Paseo-bound presiding agent first applies Harness Workspaces'
+transfer-before-placement rule. It does not create or adopt a generic Git
+worktree as a substitute; it provisions or reuses the exact workspace, returns
+the complete owner-started handoff, and stops. The destination requires
+Operations' exact generic Git placement plus Harness Workspaces' actual-session
+check. Native operation uses Operations directly.
+Ordinary completion retains the Paseo workspace and worktree. Only later exact
+owner Direction may enter
+the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-later-archive).
+
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or
@@ -152,8 +162,18 @@ with these exact values:
    and link text.
 4. Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Invoke `openspec archive <change> --json --yes` exactly once after all
-   guards pass. Add `--skip-specs` only for an exact authorized
+5. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
+   `openspec archive <change> --json --yes` exactly once after all OpenSpec
+   completion guards pass; do not archive a Paseo workspace as part of ordinary
+   completion. Record its exact identity as retained by default even when
+   workspace archive-safety guards pass. Paseo archival requires later exact
+   owner Direction naming that workspace after disclosure that archival ends
+   workspace activity, releases the backing worktree, and may run configured
+   teardown while retaining agent history. The later route reruns generic Git
+   placement and every archive-safety guard, invokes Paseo archive only after
+   they pass, verifies inactive state, worktree release, and retained history,
+   and then performs only remaining eligible merged-branch cleanup. Add `--skip-specs`
+   only for an exact authorized
    archive-without-spec-update decision. Never add `--no-validate` without an
    exact owner override naming that prerequisite and risk. Valid
    `skip_specs: true` metadata needs no invented delta or extra flag;
@@ -215,7 +235,9 @@ with these exact values:
 
 - Write only the exact accepted-spec sync, selected change archive, precomputed
   archive-link, authorized roadmap, evidence, validation-support, checkpoint,
-  integration, and cleanup paths or effects.
+  integration, and cleanup paths or effects. Retaining a Paseo workspace is the
+  completion default; its later archival is a separately directed operation,
+  not implied cleanup.
 - Do not edit delivered implementation or documentation, revise the plan,
   perform a fallback documentation sweep, infer strategy, abandon or supersede
   an objective, start a successor, install, upgrade, or deploy. Completion may

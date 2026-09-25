@@ -645,27 +645,56 @@ progress state or polling infrastructure, or change the fixed isolated Stage
 
 ### Requirement: Pi compatibility reports the exact user action
 
-The Pi compatibility preflight SHALL classify the installed user-level Pi
-package against the project-owned exact compatibility contract as `install`,
-`upgrade`, `none`, or `indeterminate`. Its normal CLI output SHALL be concise
-human-readable guidance; explicit structured output SHALL represent the same
-result. It SHALL include the exact user-run command only for `install` or
-`upgrade`, and remain read-only.
+The Pi compatibility preflight SHALL distinguish the installed extension's
+compatibility from whether a newer recommended extension is available. The
+project protocol's Pi plugin tag SHALL identify the minimum supported extension
+release for the current compatibility generation. The plugin install
+specification SHALL identify the extension release currently recommended by that
+Kit.
+
+A canonical installed extension at or above the compatibility floor and not
+newer than the recommended release SHALL be considered compatible by version
+classification. If it is older than the recommended release, the preflight
+SHALL report the project ready while recommending the exact user-run upgrade
+command. An extension below the floor SHALL be action-required. An extension
+newer than the Kit's known recommendation SHALL be reported as indeterminate
+without inferring compatibility or recommending a downgrade; the extension's own
+runtime guard remains authoritative when Pi loads it.
+
+The preflight SHALL classify the installed user-level Pi package as `install`,
+`upgrade`, `none`, or `indeterminate` for its recommendation, with a separate
+readiness result. Its normal CLI output SHALL be concise human-readable
+guidance; explicit structured output SHALL represent the same result. It SHALL
+include the exact user-run command only for `install` or `upgrade`. It SHALL
+remain read-only and SHALL NOT install, upgrade, downgrade, remove, configure,
+credential, authenticate, or trust a Pi package.
+
+#### Scenario: Compatible older extension
+- **WHEN** the installed canonical extension is at or above the compatibility floor but older than the recommended extension
+- **THEN** the preflight reports the project ready, recommends upgrade, prints the exact recommended user-run command, and performs no package mutation
+
+#### Scenario: Extension below compatibility floor
+- **WHEN** the installed canonical extension is older than the compatibility floor
+- **THEN** the preflight reports action required, recommends the current supported extension, prints the exact recommended user-run command, and makes no package change
+
+#### Scenario: Extension newer than known recommendation
+- **WHEN** the installed canonical extension is newer than the project's recommended extension
+- **THEN** the preflight does not infer compatibility or recommend a downgrade solely from version ordering and instead reports compatibility as indeterminate
+
+#### Scenario: Another package tag is installed
+- **WHEN** Pi reports the canonical OSGK Pi package at a tag other than the recommended tag
+- **THEN** the preflight classifies the installed tag by compatibility generation: below the floor it reports action required with an upgrade recommendation, at or above the floor but below the recommendation it reports ready with an upgrade recommendation, and above the recommendation it reports indeterminate without inferring compatibility or recommending a downgrade; it prints the exact user-run command only in the action-required and ready-with-upgrade cases
+
+#### Scenario: Exact package is installed
+- **WHEN** the installed canonical extension equals the recommended extension
+- **THEN** the preflight reports ready with no package action required and emits no installation instruction
 
 #### Scenario: Compatible package is absent
 - **WHEN** Pi is available but the canonical OSGK Pi package is not installed
-- **THEN** the normal output recommends installation in human-readable text and prints the exact pinned installation command
-
-#### Scenario: Another package tag is installed
-- **WHEN** Pi reports the canonical OSGK Pi package at a tag other than the project-required tag
-- **THEN** the normal output recommends upgrade in human-readable text and prints the exact pinned replacement command
-
-#### Scenario: Exact package is installed
-- **WHEN** Pi and the canonical OSGK Pi package exactly match the project contract
-- **THEN** the preflight recommends `none`, reports that no action is required, and emits no installation instruction
+- **THEN** the normal output reports action required, recommends installation in human-readable text, and prints the exact pinned installation command
 
 #### Scenario: Compatibility cannot be established
-- **WHEN** Pi state cannot be inspected or interpreted safely
+- **WHEN** Pi state cannot be inspected or interpreted safely, or the installed package state is malformed, duplicated, or ambiguous
 - **THEN** the preflight reports `indeterminate`, claims no readiness, and performs no package mutation
 
 ### Requirement: Pi isolated-review compatibility is Stage 1 only
@@ -687,3 +716,26 @@ termination, cancellation, timeout, cleanup, and manual fallback.
 #### Scenario: Old protocol or package is mixed with the new contract
 - **WHEN** project protocol, package revision, profile set, or version does not match the coordinated Stage 1-only contract
 - **THEN** compatibility fails closed without substituting a role, model, provider, or mechanism
+
+### Requirement: OpenSpec preflight uses generic Git placement
+Ordinary and bootstrap preflight SHALL preserve exact OpenSpec 1.8 runtime, repository-root, schema, name, Status, Instructions, and ordering checks while qualifying change-relative mutation through generic Git placement. Bootstrap SHALL NOT run change Status or emit change-relative Status before a scaffold exists. For a new change, branch and destination placement SHALL be established before scaffolding; ordinary existing-change preflight SHALL run immediately afterward from the verified destination. Ordinary authorized dirt SHALL be neutral unless the lifecycle independently requires cleanliness. Preflight SHALL NOT invoke or depend on the retired Paseo admission/probe executable or its result tokens.
+
+#### Scenario: Correct destination runs ordinary preflight
+- **WHEN** a scaffold exists in the unique canonical worktree at the required checkpoint
+- **THEN** ordinary preflight resolves the canonical repository root and evaluates the change there without Paseo health facts
+
+#### Scenario: Local or wrong placement refuses protected mutation
+- **WHEN** preflight is asked to authorize change-relative mutation from the primary/default checkout or another wrong or ambiguous worktree
+- **THEN** it refuses before mutation with the observed Git placement and expected canonical branch/worktree
+
+#### Scenario: Context follows placement
+- **WHEN** a new change is being scaffolded
+- **THEN** bootstrap validates only bootstrap-safe facts, destination placement is verified, the supported scaffold is created, and only then may ordinary Status and artifact Instructions run
+
+#### Scenario: Pre-scaffold Status is prohibited
+- **WHEN** the proposed change does not yet exist
+- **THEN** bootstrap does not call Status or another change-dependent command for that name
+
+#### Scenario: Root canonicalization survives linked worktrees
+- **WHEN** preflight runs inside a registered linked worktree
+- **THEN** it resolves the intended repository/OpenSpec root without substituting the primary checkout path

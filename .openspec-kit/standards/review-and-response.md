@@ -44,8 +44,8 @@ and invokes the eligible review there; that session does not redispatch Stage 1.
 ### Compose owner-operated external Stage 1 work
 
 For Roadmap Develop Review, Plan Review, or Change Review, a human entry may
-bring applicable Stage 1 work completed through Operations'
-[external-advisory procedure](operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
+bring applicable Stage 1 work completed through the [External Advisory
+standard](external-advisory.md).
 Preflight verifies the packet's workflow, target, repository, checkpoint,
 scope, evidence, limitations, and current applicability, reusing the existing
 frozen and contained read-only inputs where they apply.
@@ -57,6 +57,39 @@ the result an internally isolated OSGK reviewer run. Preflight, coverage and
 rigor, Stage 2, records, corrections, acceptance, checkpointing, and authority
 remain with the owning review. Reopen a packet conclusion only for a concrete
 reason named by the shared procedure and only to the affected extent.
+
+When inspectable evidence supports it, external Stage 1 findings may include
+proportionate correction or remediation realization. A material finding names
+the defect and affected surface. As applicable, it also identifies the intended
+correction or remediation, affected and preserved requirements, scenarios,
+tasks, implementation or documentation surfaces, evidence to repeat or
+preserve, host-validation dependencies, and a useful replacement shape. Do not
+manufacture irrelevant categories. This realization remains advisory: Stage 2
+alone dispositions the finding, determines authority and route, and decides
+whether the result affects implementation, the stable plan, evidence,
+complexity, or roadmap meaning.
+
+Stage 2 assesses supplied realization with its finding. Accepted realization
+remains part of the accepted result unless Stage 2 explicitly rejects, narrows,
+or supersedes it. Record every material divergence and its evidence consequence
+so the correction or remediation workflow can consume accepted realization as
+prior work rather than redesign it silently.
+
+For an external Plan Review or Change Review response, present
+`# Executive Summary` immediately before the complete
+`# External Governed Work Packet`.
+Packet composition enters [External Advisory's ordered return procedure](external-advisory.md#return-advisory-work); it does not itself finish an eligible formal-review interaction. That procedure shows the complete summary, exact packet, and destination, asks the direct publication question, selects a concrete manual branch or delegates authorized Issue transport to Operations, and ends verified publication with the receiver handoff. Keep the owner summary and negotiation outside the Issue response. The receiver records sufficient local source
+preservation before treating incorporation as complete; any conditional Issue
+close waits for the authorized work's stable terminal gate.
+The summary gives the owner the material findings, proposed action, and main
+limits from the same finding set. It is presentation only: it adds no finding,
+packet field, Stage 2 decision, or authority. Preserve Roadmap Review's
+existing response composition. A Plan Review finding should identify affected
+and preserved plan surfaces and local checks needed for its correction. A
+Change Review finding should distinguish a delivery defect from a plan defect
+or evidence gap and identify affected and preserved delivery and proof. Stage 2
+records any accepted, narrowed, rejected, or superseded prescription before
+the next workflow uses it.
 
 The common procedure is:
 
@@ -403,6 +436,20 @@ or change work. Deferral alone creates neither a packet nor active scope.
 
 Stage 2 receives supplied human input directly and the Stage 1 advisory
 packet. For every item:
+
+Keep the source of the review, packet transport details, finding labels, and
+record identifiers in the review record. Present the owner with the practical
+recommendation: what would change, what would remain unchanged, the material
+consequences, and the decision or sequence being requested. Show an internal
+identifier only when it helps traceability or disambiguation; never require the
+owner to interpret or approve it separately.
+
+When the owner unambiguously approves the recommendation and sequence, map that
+decision to the applicable findings and correction packet internally. Do not
+request separate approval of the source finding, external-advisory packet,
+record identifier, or unchanged correction. Ask again only when a new material
+choice, changed scope, stale state, ambiguity, or missing authority requires
+another decision.
 
 Before admitting a finding to current plan scope, classify its parent-relative
 value and express that assessment through the existing disposition and

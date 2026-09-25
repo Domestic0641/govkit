@@ -142,7 +142,7 @@ distribution projections, focused tests, and a project/kit guide under
 `.openspec-kit/docs/` are directly affected.
 
 The active advisory packet
-[`governed-change-git-lineage`](../../../improvements/features/governed-change-git-lineage/improvement.md)
+[`governed-change-git-lineage`](../../../improvements/archive/2026-09-15-governed-change-git-lineage/improvement.md)
 is evidence only and is not adopted wholesale or dispositioned by this
 roadmap-linked initiation. The two retained merged improvement branches and
 GitHub's disabled automatic head-branch deletion setting are current problem

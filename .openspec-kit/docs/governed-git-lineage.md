@@ -17,11 +17,17 @@ all of those commits even after the temporary branch name is deleted.
 
 ## What happens during a change
 
-When you ask to initiate a change, the agent verifies the repository and base,
-then finds, adopts, or creates `change/<change-name>`. If the current session can
-continue safely in that workspace, it does. If the active tool cannot transfer
-there safely, the agent prepares the workspace and returns one exact handoff for
-a fresh session; you do not reconstruct the Git state. Plan Review, Update,
+When you ask to initiate a change natively, the agent verifies the repository
+and base, then finds, adopts, or creates `change/<change-name>`. In a
+Paseo-hosted initiation, the source session instead runs the kit's existing
+workspace helper once: it creates an absent branch/workspace together from the
+qualified local default, checks out an eligible unoccupied existing branch,
+or reuses one exact workspace. It does not automatically attach a workspace
+to a foreign checkout. On success, it stops with one complete owner continuation. You open the named workspace and paste
+the whole continuation into a fresh session. That destination independently
+verifies the exact Paseo workspace and ordinary Git placement before creating
+the OpenSpec scaffold once. You do not reconstruct the Git state or select a
+fragment of the continuation. Plan Review, Update,
 Execute, and Change Review rediscover and reuse that branch rather than trusting
 a copied status label or creating phase-specific branches. Completion creates
 its authorized descendant, verifies incoming links and post-archive consumers
@@ -49,8 +55,88 @@ come from their own fields.
 | GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
-| Paseo | Use the exact established branch for resumption | Fetch the explicit origin base before initial branch-off; use checkout-branch thereafter | Qualified `paseo.json` setup/teardown and archive behavior |
+| Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace | Create a new branch/workspace from the qualified local default; check out an eligible unoccupied existing branch with an explicit inaccurate-diff warning; reuse exact workspaces unchanged; leave occupied foreign checkouts native | Qualified `paseo.json` setup/teardown and archive behavior |
 | OSGK | Preserve the governed lineage, evidence, authority, and recovery stops | Select `balanced` publication policy | `manual` or `always` publication policy |
+
+### When Paseo manages the workspace
+
+OSGK keeps Paseo's Local workspace on the default branch and gives each change
+one managed workspace. When a Paseo-bound lifecycle starts from Local, OSGK
+qualifies the incoming checkpoint and transfers through eligible Paseo
+provision/reuse before generic mutation placement. It does not create an
+ordinary Git worktree first. Native non-Paseo mutation still uses the generic
+Git placement rule directly.
+
+#### What OSGK checks
+
+Before an agent changes a governed change, OSGK checks Git for:
+
+- the repository, branch, checkpoint, and qualified base;
+- the one registered non-primary worktree for that branch and checkpoint; and
+- unsafe states such as missing, wrong, duplicate, detached, divergent, or
+  active-operation placement.
+
+Ordinary authorized dirt is not a placement failure; the active lifecycle
+phase applies its own cleanliness and checkpoint rules. Paseo daemon,
+provider, model, version, capability, and client state are not governance
+gates. A concrete incompatible public provisioning interface stops only the
+provisioning operation.
+
+#### How OSGK places the agent
+
+- For a new change, OSGK verifies the qualified local default and asks Paseo
+  once to create `change/<change-name>` and its workspace together. Paseo
+  records that default as the workspace's comparison base.
+- OSGK verifies the created workspace's exact branch, checkpoint, comparison
+  base, and cleanliness before returning a governed handoff for a fresh
+  provider session.
+- For an existing change, it reuses an exact workspace or creates a worktree
+  workspace for an unoccupied branch. It preserves history, passes no base
+  argument, and warns that Git is authoritative when Paseo's comparison is
+  inaccurate. An occupied foreign checkout stays native; if the action needs
+  a Paseo-bound session, OSGK reports that limitation rather than attach it.
+  An ambiguous create is reconciled read-only and never retried blindly.
+- When automatic invocation is unavailable before a call, the owner receives
+  one exact eligible command. After an unresolved call, the command is
+  ineligible until later facts prove absence again.
+- You start Codex or Pi from that handoff. At every lifecycle mutation, actual
+  startup cwd and `PASEO_AGENT_CWD` must identify the exact workspace. Changing
+  a command's cwd does not count as placement. The successful handoff response
+  includes both the workspace/open action and the complete continuation to
+  paste into that fresh destination session.
+- OpenSpec archival does not archive Paseo. The completed Paseo workspace and
+  backing worktree remain available by default, including when archive-safety
+  checks pass.
+- If you later direct archival of one exact workspace after receiving its
+  worktree, session, and teardown consequences, OSGK freshly qualifies safety,
+  asks Paseo to archive only that workspace, verifies inactive state, worktree
+  release, and retained history, and then performs any still-eligible
+  merged-branch cleanup.
+
+The owner chooses outcomes and lifecycle decisions. The agent handles these
+workspace steps and reports a specific recovery action if one fails. Newly
+created new-branch workspaces compare against the qualified local default, so
+their Changes view can show the complete branch diff and branch-only commits.
+Existing-branch workspaces may omit commits from that view; inspect exact
+history with Git. OSGK does not repair their comparison base.
+
+#### Machine-readable provisioning
+
+Inspect or perform exact provisioning with:
+
+```sh
+node .openspec-kit/bin/paseo-workspace.mjs \
+  --change CHANGE_NAME --checkpoint COMMIT [--apply]
+```
+
+Without `--apply`, the command is read-only and reports exact reuse, absence,
+conflict, the platform launcher, a copyable manual command when constructible,
+and whether that command is currently eligible. With `--apply`, it makes at
+most one route-specific public create call. Every route verifies branch,
+checkpoint, and workspace identity; only new-branch `branch-off` verifies the
+comparison base.
+Ordinary OpenSpec preflight independently reports generic Git placement; it
+does not invoke or inspect Paseo.
 
 Never commit credentials or secrets, copy credentials between worktrees, or
 use `.worktreeinclude`/`paseo.json` to smuggle private machine state into Git.
@@ -166,9 +252,16 @@ exact inputs, commands, result, and recovery owner.
 
 ## Inspect retained state
 
-When cleanup is safe, OSGK uses ordinary worktree removal and then deletes the
-current change's merged local branch. Historical cleanup is a separate,
-explicitly invoked maintenance operation that starts with an exact inventory. A local
+For a completed Paseo workspace, safe cleanup establishes only eligibility:
+OSGK retains the workspace until exact later owner Direction names it for
+archival. That later route discloses that archival ends workspace activity,
+releases its worktree, and may run configured teardown while preserving agent
+history; it then rechecks every safety guard before acting. After verified
+Paseo archival, OSGK may use ordinary worktree and merged-branch cleanup only
+for state Paseo did not release and only when it remains eligible.
+
+Other historical cleanup is a separate, explicitly invoked maintenance
+operation that starts with an exact inventory. A local
 container must be clean, contained, and merged into the selected target; a
 remote ref also needs authority, current inspection, and containment in the
 published default branch. `git worktree prune` only removes inspected stale

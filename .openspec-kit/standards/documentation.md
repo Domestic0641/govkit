@@ -172,6 +172,32 @@ technical diagnostics accessible outside ordinary instruction reading. Do not
 create competing procedure prose or order in YAML or renderer code. Existing
 wrappers adopt this structure when they migrate; this rule requires no general
 wrapper rewrite.
+## Draft procedural and technical documents from the execution path
+
+For a new or materially revised procedural or technical document:
+
+1. Establish the reader, starting condition, intended outcome, authority boundaries, and canonical sources.
+2. Derive the smallest complete execution path before drafting prose.
+3. Organize around that execution path rather than historical source order.
+4. Separate orientation from execution.
+5. Use headings for phases or actors, numbered steps for ordered actions, bullets for criteria or boundaries, and prose for rationale or invariants.
+6. Keep reusable knowledge with one canonical owner and reference it precisely from consumers.
+7. Define shared requirements once when several routes use them.
+8. Keep prerequisites, evidence, authority, stops, and failure consequences with the step they constrain.
+9. Separate actor and lifecycle responsibilities.
+10. When composing only part of another procedure, identify exact start, stop, and remaining owner boundary.
+11. For significant structural problems, rewrite a coherent document or section rather than applying isolated sentence patches.
+12. Use concrete procedural language.
+13. Remove explanatory duplication.
+14. Test the finished procedure from the intended reader's starting point.
+
+The target is the smallest complete document that does not require the reader to reconstruct sequence, ownership, or consequences.
+
+## Preserve substantial drafts through delivery
+
+When planning, review, or advisory work produces an accepted substantial document draft, treat it as decision-bearing realization. Preserve it locally in a canonical planning or review record or existing appropriate support. Record its exact locator in the Documentation Plan and state whether it is a complete replacement, section replacement, or supporting draft. If it exists only in chat or a remote Issue when tasks are finalized, preserve the required draft locally before declaring the plan complete.
+
+Every implementing task must identify the target document, draft locator, governing portion, protected content and boundaries, permitted mechanical or editorial adaptation, conditions requiring a return to planning or review, and delivery proof. Compare the delivered document with the draft and record material divergences. After delivery, the canonical document owns the result.
 
 ## Plan, produce, and rewrite documentation
 
@@ -227,12 +253,14 @@ For every new or materially revised document covered by this contract, the
 producing workflow must identify the material writing targets and invoke
 Governance's [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)
 over the actual authorized text before presenting it as ready. The operation
-must make a genuine rewrite attempt, return the rewritten text, and reconcile
-every target as simplified, substantially retained with a reason, or unresolved.
-It is proportional to the targets, but a small or already-clear passage still
-receives an attempt; it is never reported as a pass or exempted because of its
-size. Required structured metadata, commands, identifiers, quoted evidence,
-and immutable historical records remain unchanged.
+must make a genuine rewrite attempt, compare the candidate with its source,
+return the clearer faithful text, and reconcile every target as simplified,
+substantially retained with a reason, or unresolved. It is proportional to the
+targets, but a small or already-clear passage still receives an attempt and
+source comparison; it is never reported as a pass or exempted because of its
+size. Clear owner-approved wording remains when an attempt produces no clearer
+faithful alternative. Required structured metadata, commands, identifiers,
+quoted evidence, and immutable historical records remain unchanged.
 
 The producer remains responsible for the actual result: correct observable
 factual, structural, navigation, ownership, and comprehension defects, and

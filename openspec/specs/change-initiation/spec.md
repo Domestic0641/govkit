@@ -584,52 +584,6 @@ detail.
 - **WHEN** the roadmap standard and exact authority permit a mechanical item-status or next-action transition during initiation
 - **THEN** Initiation may apply only that roadmap-layer effect without copying change-layer plan detail into the roadmap
 
-### Requirement: New-change initiation uses two-stage runtime admission
-
-Change Initiate MUST run a bootstrap-safe exact-version preflight before
-creating a not-yet-existing change. That admission MUST validate the global
-OpenSpec executable, exact required version, repository health, required
-commands, and selected schema contracts without calling change Status,
-artifact Instructions, or another operation that requires the change to
-exist.
-
-Only after bootstrap admission succeeds MAY Change Initiate create the initial
-change scaffold. It MUST then run the ordinary change-specific exact-version
-preflight immediately, before writing proposal, specs, design, tasks, or other
-planning artifacts. Bootstrap admission MUST NOT replace or weaken the normal
-preflight for an existing change.
-
-#### Scenario: New change does not exist yet
-
-- **WHEN** Change Initiate targets an unused valid change name
-- **THEN** bootstrap admission checks the exact runtime and schema contract
-  without calling Status for that name
-
-#### Scenario: Bootstrap admission succeeds
-
-- **WHEN** all bootstrap checks pass for a not-yet-created change
-- **THEN** Change Initiate may create only the initial scaffold and then runs
-  ordinary change-specific preflight
-
-#### Scenario: Bootstrap admission fails
-
-- **WHEN** the runtime version, repository health, required commands, or schema
-  contract fails bootstrap admission
-- **THEN** Change Initiate stops without creating the change scaffold
-
-#### Scenario: Ordinary preflight fails after scaffolding
-
-- **WHEN** the scaffold exists but ordinary change-specific preflight fails
-- **THEN** Change Initiate stops before planning-artifact mutation and reports
-  the exact failure
-
-#### Scenario: Upstream scaffold rejects the proposed name
-
-- **WHEN** bootstrap admission passes but `openspec new change` rejects the
-  proposed name
-- **THEN** Change Initiate reports the upstream diagnostic and stops without
-  artifact mutation or an unauthorized renamed retry
-
 ### Requirement: Initiation admits durable work against its governing objective and minimizes the plan
 
 Before its authority declaration and before creating or continuing a first
@@ -894,15 +848,15 @@ an automatic prohibition.
 
 ### Requirement: Change Initiate can materialize externally developed planning substance
 
-When the owner selects the shared external-advisory route, Change Initiate
-SHALL permit the external agent to perform eligible read-only understanding of
+When the owner selects the External Advisory route, Change Initiate
+SHALL permit the external advisory agent to perform eligible read-only understanding of
 the authorized outcome; repository and history investigation; relevant
 roadmap and improvement review; research; architecture and alternative
 analysis; an explicit smallest-complete-solution challenge; boundary,
 non-goal, dependency, prerequisite, evidence, and acceptance development;
 owner discussion of consequential choices; candidate protected planning
 meaning; and candidate substantive OpenSpec artifact content. The skill SHALL
-link to the canonical shared handoff procedure rather than repeat it.
+link to the External Advisory standard rather than repeat it.
 
 Change Initiate SHALL retain current local preflight and diagnostics, local
 OpenSpec state and schema-reported path resolution, roadmap and improvement
@@ -910,6 +864,16 @@ disposition effects, protected-meaning and mutation admission, repository
 writes, validation, checkpointing, and lifecycle handoff. It SHALL
 materialize and validate applicable externally developed planning substance
 without rewriting the plan from scratch.
+
+When supportable, external Change Initiate SHALL develop artifact-level realization for the proposal problem, outcome, failure, scope, non-goals, affected capabilities, roadmap or improvement relationship, constraints, authority, and evidence and acceptance intent; design architecture, ownership, interactions, decisions, alternatives, compatibility, failure handling, minimum sufficiency, risks, trade-offs, and documentation ownership; delta ownership, requirement and scenario meaning, operation intent, preserved behavior, and host assumptions; ordered task, documentation, cleanup, validation, and evidence work; and justified support material. It SHALL state when a common artifact is unnecessary rather than leave generic work for the receiving agent.
+
+After current qualification, Change Initiate SHALL faithfully materialize applicable realization. Current OpenSpec mechanics MAY alter schema paths, supported syntax, or ADDED-versus-MODIFIED classification after direct accepted-spec comparison, but SHALL NOT authorize substantive replanning. A contradictory local fact SHALL reopen only dependent planning content.
+
+Change Initiate SHALL preserve confirmation of protected first-plan meaning before canonical plan writing. External Change Initiate SHALL, where useful evidence permits, develop conditional prospective proposal, design, capability deltas, requirements and scenarios, tasks, Evidence and Acceptance Plan, Documentation Plan, and justified support before that confirmation. After confirmation, Change Initiate SHALL validate current assumptions and use applicable realization rather than independently rebuilding the plan from the concise confirmation. A changed owner decision SHALL reopen only dependent content.
+
+When validated external prospective realization identifies delivery work that can be independently implemented or proved, Change Initiate SHALL preserve those boundaries as separate tracked tasks or selective subtasks. Each resulting task SHALL name a concrete delivery responsibility and SHALL contain or point unambiguously to its settled proposal, design, specification, or retained advisory realization and relevant proof. It SHALL NOT compress applicable realization into a generic checkbox that requires Change Execute to choose consequential architecture, requirement meaning, decomposition, documentation ownership, or evidence strategy already settled by the plan. Normal mechanical path or syntax choices MAY remain with Execute.
+
+When external work supplies detailed first-plan realization or a substantial draft, Change Initiate SHALL distribute accepted meaning faithfully among proposal, design, specifications, tasks, Evidence and Acceptance Plan, Documentation Plan, and change-local support. The Documentation Plan and implementing tasks SHALL point to an exact local draft locator. Before Plan Review, the plan SHALL pass the repository-only fresh-agent test without requiring consequential redesign.
 
 #### Scenario: External packet contains a developed first plan
 - **WHEN** an applicable packet contains candidate protected meaning and substantive plan content for one eligible outcome
@@ -920,8 +884,44 @@ without rewriting the plan from scratch.
 - **THEN** Change Initiate corrects only the affected mechanics or conclusion and preserves unaffected external planning work
 
 #### Scenario: External-first initiation begins before a change exists
-- **WHEN** the owner asks an external agent to develop a new change idea with no OpenSpec artifact
+- **WHEN** the owner asks an external advisory agent to develop a new change idea with no OpenSpec artifact
 - **THEN** the packet records the project-context checkpoint, proposed workflow and target, and candidate plan substance for later local routing and admission
+
+#### Scenario: External packet supplies artifact-ready first-plan substance
+- **WHEN** an applicable packet provides detailed proposal, design, specification, task, evidence, documentation, and justified support realization
+- **THEN** Change Initiate materializes that substance into the schema-reported native artifacts without reconstructing settled architecture or decomposition
+
+#### Scenario: OpenSpec mechanics require local adaptation
+- **WHEN** current schema paths, supported syntax, or direct accepted-spec comparison require a mechanical change to the proposed realization
+- **THEN** Change Initiate applies that mechanical change and preserves the packet's unaffected substantive meaning
+
+#### Scenario: Local evidence invalidates one substantive assumption
+- **WHEN** current local evidence contradicts one substantive planning assumption in an otherwise applicable packet
+- **THEN** Change Initiate reopens only the dependent planning content and preserves unaffected external realization
+
+#### Scenario: Detailed first plan precedes confirmation
+- **WHEN** an external advisor has settled a candidate first-plan recommendation and local confirmation remains outstanding
+- **THEN** it may develop detailed conditional artifact realization without scaffolding or claiming confirmed meaning
+
+#### Scenario: Confirmation narrows the plan
+- **WHEN** the owner confirms only part of the recommendation
+- **THEN** Change Initiate uses the applicable realization and reopens only content dependent on the rejected part
+
+#### Scenario: Detailed realization becomes executable work
+- **WHEN** validated external realization identifies several independently executable or provable delivery changes
+- **THEN** Change Initiate preserves them as separate tasks or selective subtasks rather than collapsing them into one generic checkbox
+
+#### Scenario: Task points to settled realization
+- **WHEN** a task depends on detailed meaning already preserved elsewhere in the plan
+- **THEN** it may point unambiguously to that realization and proof without copying it or requiring the executor to rediscover a consequential decision
+
+#### Scenario: Executor would have to redesign
+- **WHEN** completing a proposed task would require Change Execute to select among materially different consequential choices already settled by the plan
+- **THEN** the first plan is not ready and the task is corrected before execution
+
+#### Scenario: Mechanical detail remains executable
+- **WHEN** only current file paths, command syntax, or another normal implementation mechanic remains
+- **THEN** the task may leave that bounded choice to Change Execute
 
 ### Requirement: Documentation responsibility planning
 Initiation SHALL apply the common documentation-plan contract to every scope
@@ -1057,29 +1057,6 @@ the existing protected-planning confirmation route.
 - **WHEN** the schema-reported planning artifacts are complete but contain materially new or revised writing
 - **THEN** initiation rewrites and reconciles those targets before the plan is frozen for automatic Plan Review
 
-### Requirement: Change Initiate binds the governed branch
-
-After bootstrap/scaffold admission and before the first protected plan write,
-Change Initiate SHALL detect existing repository and worktree state through
-Operations and create or explicitly adopt exactly one governed branch from the
-verified current default-branch checkpoint. It SHALL use the deterministic
-human-readable branch name, preserve the binding facts in the proposal and
-handoff, and keep the first plan and Plan Review on that branch. It SHALL NOT
-create a nested worktree, adopt an unrelated tool branch implicitly, publish
-the branch, or authorize implementation.
-
-#### Scenario: New initiation starts from verified default branch
-- **WHEN** a new eligible change has no governed branch or matching workspace and branch creation is within exact initiation authority
-- **THEN** Change Initiate creates `change/<change-name>` from the verified current default-branch checkpoint and binds the plan to it
-
-#### Scenario: Initiation begins in a harness workspace
-- **WHEN** the harness has already placed the session in a worktree
-- **THEN** Change Initiate inspects and either explicitly adopts that workspace for the governed branch or resumes the existing bound workspace without creating a second worktree
-
-#### Scenario: First Plan Review begins
-- **WHEN** Initiate freezes and checkpoints the complete first plan
-- **THEN** the Plan Review handoff names the same governed branch, trusted base, and current tip without creating a review branch
-
 ### Requirement: Change Initiate presents publication choices as owner outcomes
 
 When no valid repository publication policy is recorded, Change Initiate SHALL explain `manual`, `balanced`, and `always` in plain language, recommend `balanced`, ask which policy applies to the current change, and ask separately whether the selection should be remembered for the repository. It SHALL explain that `manual` asks before every OSGK-issued remote action; `balanced` keeps speculative work local, publishes required remote checkpoints, keeps the default branch current after successful completion, and may delete an eligible integrated remote topic branch after verification; and `always` also publishes durable checkpoints routinely and uses the same safe completion cleanup. It SHALL explain separately that repository-configured GitHub automatic PR-head deletion may occur during an authorized merge under any cadence. It SHALL keep remote names, ref mappings, credentials, and branch-tracking mechanics in supporting technical detail unless one unresolved fact changes the owner's decision.
@@ -1147,3 +1124,113 @@ When a plan proposes or retains tests or supporting apparatus—including unit o
 
 - **WHEN** a proposed check belongs to an existing family whose documented purpose and trigger faithfully cover the regression risk
 - **THEN** initiation permits the ordinary lightweight case and requires a guidance update only if the family’s meaning or apparatus changes
+
+### Requirement: New-change initiation qualifies runtime then provisions the canonical branch
+
+Change Initiate SHALL run bootstrap-safe exact-version preflight, establish the unsuffixed `change/<change-name>` ref at the exact qualified governed base without switching the primary checkout, and, when initiation is operating through Paseo, SHALL perform branch preparation and workspace provisioning through the accepted bounded Paseo workspace operation rather than separately creating a Git worktree.
+
+For a Paseo-hosted new change, the existing Paseo workspace helper SHALL be the supported executable preparation boundary. During the explicitly mutating source invocation, `--apply` SHALL be the sole mutation gate and Paseo MAY create the absent canonical branch and workspace together through branch-off at the exact already-qualified `--checkpoint`. Without `--apply`, including during destination verification, the helper SHALL NOT create or move a Git ref. It SHALL NOT switch the primary checkout or create a plain Git worktree directly. For an absent branch it SHALL delegate branch/worktree creation together to public branch-off; for an existing unoccupied branch it MAY use checkout-branch with an explicit Paseo comparison limitation, and it SHALL reuse an exact existing workspace. An occupied foreign checkout without such a workspace SHALL remain native or stop Paseo-bound initiation with the exact limitation; it SHALL NOT be automatically attached. New-branch creation SHALL meet the shared comparison requirement, while existing-branch routes SHALL retain the approved comparison exception. If implementation requires a distinct base input in addition to `--checkpoint`, the helper SHALL require those identities to be equal during source preparation and fail closed on disagreement.
+
+The producing Change Initiate session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the OpenSpec scaffold or begin protected planning from the producing session.
+
+After the owner opens the exact returned workspace and starts Codex or Pi there, the destination continuation SHALL invoke one daemon-independent mode on the existing helper before scaffold. That mode SHALL verify exact ordinary generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the current governed worktree. It SHALL make no Paseo CLI, daemon, provider, model, or version call. Generic Git placement by itself SHALL NOT prove that the Paseo-hosted initiation transition completed, and later Paseo-bound planning or lifecycle mutation SHALL retain the shared actual-session placement check, including `PASEO_AGENT_CWD`.
+
+When those destination checks pass, the destination Change Initiate continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL immediately run ordinary existing-change preflight before any proposal, specification, design, task, or other protected planning write.
+
+When applicable external advisory work materially informs the first plan and the mandatory Paseo handoff occurs before that advisory work has been durably incorporated, the producing Change Initiate session's entire final response SHALL be one self-contained continuation packet. It SHALL contain the exact repository, change, branch, base, checkpoint, verified workspace identity, lifecycle position, destination instructions, and complete applicable External Governed Work Packet, unless one exact receiving-agent-accessible retained packet locator has already been validated.
+
+The whole-response continuation SHALL use the qualified canonical Governance presentation exception for a terminal Paseo-hosted `Governed Change Initiate Continuation`. Its final response SHALL contain no introductory or trailing user-facing material, including the ordinary Governance footer, outside its transfer envelope. The exception SHALL change presentation only: it SHALL NOT omit source qualification, transfer authority, or authorize destination mutation before destination checks, and all nonqualifying Change Initiate responses SHALL retain the ordinary Governance footer. The destination SHALL treat the attached packet as inbound prior advisory work, SHALL NOT redispatch or reconstruct it, and SHALL perform only current-host validation needed to adapt mechanics before faithfully materializing applicable advisory substance into the schema-reported proposal, design, specifications, tasks, Evidence and Acceptance Plan, Documentation Plan, and justified support material.
+
+When Change Initiate knows that material external advisory work governs the first plan but the destination does not possess the complete applicable packet or a validated accessible retained locator, it SHALL stop before first-plan artifact authoring rather than recreate, summarize from memory, redispatch, or silently redesign the missing work.
+
+Immediate whole-response transport SHALL NOT itself decide durable packet retention. After canonical plan material exists, Change Initiate SHALL apply the existing external-advisory source-preservation rule and either record that normal owning artifacts preserve the useful reasoning or retain the complete packet through the existing linked noncanonical support mechanism when required.
+
+A qualified dependency SHALL continue to supply its exact trusted prerequisite ref and checkpoint without implicit publication. The first complete plan and presiding Plan Review SHALL remain on the same canonical branch and worktree.
+
+The transition SHALL reuse the shared provisioning implementation and its one-shot, exact-manual-fallback, and ambiguous-result safeguards. It SHALL NOT impose Paseo daemon-health admission or provider/model qualification, automatic provider launch, persistent transition state, transient worktree handoff files, a workspace or packet registry, automatic conversation transfer, a new lifecycle phase, another Change Initiate CLI system, or a generic workflow controller.
+
+A supported native Codex or Pi initiation that is not using the Paseo-hosted transition SHALL retain its existing adapter and SHALL NOT acquire a Paseo requirement merely because this correction exists.
+
+#### Scenario: Primary checkout stays on default
+- **WHEN** initiation establishes the canonical branch ref from the qualified default or prerequisite base
+- **THEN** the primary checkout remains on its configured default branch and no suffix alias or direct change worktree is created by the source transition
+
+#### Scenario: Paseo-hosted source uses the existing executable boundary
+- **WHEN** a new Change Initiate run begins through Paseo in the primary `default` workspace
+- **THEN** the supported route performs bootstrap qualification, exact canonical branch/checkpoint qualification, and shared Paseo branch/workspace creation or reuse through the existing Paseo workspace helper rather than composing a plain Git worktree manually
+
+#### Scenario: Read-only helper invocation cannot prepare the branch
+- **WHEN** the helper is invoked without `--apply`, including for destination verification, and the canonical ref is absent or disagrees
+- **THEN** it reports the state without creating or moving the ref
+
+#### Scenario: Provisioning stops for manual provider start
+- **WHEN** the exact Paseo workspace has been automatically verified
+- **THEN** initiation returns the complete continuation handoff and terminates the producing session before provider selection, scaffold creation, or planning-artifact mutation
+
+#### Scenario: Initiation returns the exact manual provisioning fallback
+- **WHEN** automatic provisioning is unavailable before a create attempt and the shared provisioning contract returns an eligible exact manual command
+- **THEN** initiation returns that command, its eligibility, expected postconditions, owner action, and continuation requirement and terminates without scaffolding or asking the owner to manipulate Git
+
+#### Scenario: Plain Git worktree does not complete Paseo initiation
+- **WHEN** the source/default hosted session targets a correct canonical change worktree and generic Git placement passes but canonical `PASEO_AGENT_CWD` still identifies the source worktree
+- **THEN** destination Change Initiate refuses scaffold creation without invoking Paseo inventory or another Paseo CLI/daemon operation
+
+#### Scenario: Unresolved provisioning cannot fall through to scaffold
+- **WHEN** automatic or owner-run provisioning remains ambiguous under the shared provisioning contract
+- **THEN** Change Initiate stops with the exact unresolved state and does not scaffold, create another worktree, issue a suffix identity, or treat generic placement as proof that provisioning completed
+
+#### Scenario: Fresh destination session scaffolds
+- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
+- **THEN** destination Change Initiate invokes the supported scaffold exactly once without a Paseo CLI/daemon check, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
+
+#### Scenario: External advisory survives the fresh-session handoff
+- **WHEN** a Paseo-hosted Change Initiate has applicable External Governed Work Packet input and provisioning requires a fresh destination agent before the first OpenSpec plan exists
+- **THEN** the source session's entire final response is one transferable continuation containing the complete applicable packet and exact workflow, repository, change, branch, checkpoint, and workspace state needed for the destination to continue without reconstructing or redispatching the advisory work
+
+#### Scenario: Whole response is the transferable continuation
+- **WHEN** the source session has reached its terminal verified workspace handoff and the owner is expected to continue through Paseo iOS or another client where partial multi-paragraph copying is impractical
+- **THEN** the final response contains only the complete Change Initiate continuation envelope, including any required attached advisory packet, with no introductory or trailing response material that the owner must exclude
+
+#### Scenario: Continuation presentation exception grants no authority
+- **WHEN** the terminal Paseo-hosted Change Initiate response qualifies for the canonical whole-response presentation exception
+- **THEN** the ordinary trailing Governance footer is omitted only from that envelope, all exact lifecycle facts remain present, and the destination gains no mutation authority before its own qualification
+
+#### Scenario: Destination consumes prior advisory work
+- **WHEN** the fresh destination session receives the whole-response continuation and attached External Governed Work Packet
+- **THEN** it validates current-host-dependent mechanics, preserves unaffected advisory substance, and materializes the applicable proposal, design, specifications, tasks, evidence, and documentation content without redispatching External Advisory
+
+#### Scenario: Missing external advisory input blocks plan authoring
+- **WHEN** Change Initiate knows that substantive external advisory work governs the first plan but the destination session does not have the complete packet or an exact accessible retained source
+- **THEN** it stops before planning-artifact authoring rather than reconstructing the packet from memory, requesting a new advisory run, or creating a materially under-informed plan
+
+#### Scenario: Immediate transfer does not force permanent packet retention
+- **WHEN** the complete advisory packet was carried inline solely to preserve fresh-session continuity and the resulting canonical plan artifacts faithfully preserve its useful reasoning
+- **THEN** Change Initiate records the existing source-preservation result and requires no separate permanent packet copy merely because inline transport occurred
+
+#### Scenario: Substantial source reasoning still receives durable preservation
+- **WHEN** the attached advisory packet contains substantial reusable reasoning that canonical plan artifacts cannot preserve without material loss
+- **THEN** Change Initiate applies the existing source-preservation rule and retains the complete packet through an approved linked, attributed, checkpoint-bound noncanonical support boundary
+
+#### Scenario: Scaffold rejection preserves identity
+- **WHEN** the upstream scaffold rejects the proposed name after destination transition verification passes
+- **THEN** initiation preserves the upstream diagnostic and the existing canonical branch/workspace without retrying under another name or writing planning artifacts
+
+#### Scenario: Qualified dependency supplies the base
+- **WHEN** initiation has a qualified dependency on a trusted prerequisite checkpoint not present at the default tip
+- **THEN** it establishes the canonical branch at that exact checkpoint without substituting the default tip or publishing without separate authority
+
+#### Scenario: Plan Review retains the lineage
+- **WHEN** Initiate freezes and checkpoints the complete first plan
+- **THEN** its automatic Plan Review handoff names the same branch, trusted base, current tip, and worktree without creating a review branch or workspace
+
+#### Scenario: Provisioned identity disagrees
+- **WHEN** the returned workspace does not hold the exact canonical branch, checkpoint, path, title, or required worktree identity
+- **THEN** initiation stops before scaffold or protected planning mutation and reports the mismatch without renaming, recreating, or retrying
+
+#### Scenario: Paseo attempts generated identity
+- **WHEN** the installed create path would generate or suffix a branch instead of producing the exact canonical branch under the selected shared creation route
+- **THEN** initiation stops and preserves the observation without changing provider configuration or Paseo internals
+
+#### Scenario: Native route remains independent of Paseo provisioning
+- **WHEN** a supported native Codex or Pi Change Initiate route is qualified without Paseo as the hosting transition
+- **THEN** it retains its existing adapter and is not forced through Paseo merely because the Paseo-specific Change Initiate transition exists

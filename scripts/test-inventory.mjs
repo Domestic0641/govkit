@@ -4,11 +4,14 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/improvement-organization.test.mjs',
   'tests/roadmap-organization.test.mjs',
   'tests/governed-publication-policy.test.mjs',
+  'tests/external-advisory-publication.test.mjs',
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/agent-action-runtime.test.mjs',
   'tests/governance-fact-catalog.test.mjs',
+  'tests/governed-workspace.test.mjs',
+  'tests/governance-qualification.test.mjs',
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
   'tests/openspec-archive-transaction.test.mjs',

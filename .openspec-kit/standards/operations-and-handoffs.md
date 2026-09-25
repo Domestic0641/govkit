@@ -72,7 +72,11 @@ workspace:
    or common directory, missing path, dirty or ambiguous ownership, unresolved
    Git operation, divergent tip, or more than one plausible workspace. Retain
    and report state; never force a second checkout or silently move a ref.
-5. Create a workspace only when none can be adopted. Initial creation starts
+5. Create a workspace only when none can be adopted. A lifecycle-specific
+   harness route may narrow these generic mechanics: whenever a qualified
+   Paseo-bound lifecycle assigns destination placement to Harness Workspaces,
+   transfer precedes mutation placement and the source must not substitute
+   direct `git worktree add`. Initial creation starts
    the default branch at the verified trusted base. First publication and
    resumption are different operations: publication resolves and verifies an
    authorized same-named destination independently of any unsuitable upstream;
@@ -85,28 +89,46 @@ through the [harness workspace adapters](harness-workspaces.md). These tools may
 be nested or concurrent rather than mutually exclusive. Harness convenience
 never overrides the common checks.
 
+For every change-relative mutation, verify from Git that the process is in the
+one registered non-primary worktree for the canonical branch and required
+checkpoint. Missing, wrong, duplicate, detached, or primary-checkout placement
+stops mutation. Ordinary authorized dirt is neutral to placement; each
+lifecycle phase applies its separate cleanliness and checkpoint rules. The
+[Paseo provisioning adapter](harness-workspaces.md#paseo-workspace-provisioning)
+may create or open the exact workspace but never decides placement authority.
+
 ## Preserve relied-upon checkpoints and correct with successors
 
-One lifecycle workflow normally produces one working commit. Amendment remains
-allowed only while the expected working commit is unpublished `HEAD`, has its
-expected parent and tree, has no dependent commit, contains only run-owned
-paths, passes validation, and has not become a substantive review or other
-reliance boundary. Narrating a provisional hash before substantive review is
-not reliance. Substantive review using it as a baseline or result, publication,
-reference, acceptance, handoff, downstream use, or any other dependency makes
-the identity immutable.
+Before amending a commit, check whether a review or another activity has
+relied on that exact commit. Substantive review using it as a baseline or
+result, publication, evidence or reference dependencies, acceptance, handoff,
+downstream use, and dependent commits all count as reliance. Merely mentioning
+a commit hash in commentary or a pre-review packet does not.
 
-After reliance, keep every predecessor reachable and put each coherent,
-qualified correction or explicit acceptance-record batch into one explicitly
-linked successor on the same governed branch. Do not create a commit per
-finding or restart complete review by default. Keep known pending review and
-acceptance records in the current safe tip until a qualified remote consumer
-needs that exact tip. If that tip has itself become relied upon, preserve it
-and use the next normal linked batch; this is ordinary continuation, not an
-override or a lineage-wide successor quota. Record which assumptions and
-checks the batch invalidates and repeat only those checks; preserve unaffected
-evidence. Apply the rule to the combined correction batch and return
-plan-changing effects through the owning review and update route.
+If anyone has relied on the commit, preserve it—even if it remains unpublished
+`HEAD` with no dependent commit. Put authorized follow-up work in a new commit
+linked to it on the same governed branch, keeping every earlier commit
+reachable. Apply the same rule to each later commit. There is no lifetime limit
+of one successor, but each later batch still needs its own authorization and
+must stay within the existing correction limits.
+
+If no one has relied on the commit, amendment is allowed only after every
+existing safety check passes. Those checks require the expected unpublished
+`HEAD`, a reliable parent and tree, no dependent commit, only run-owned paths,
+passing validation, and current publication evidence. Missing or ambiguous
+evidence stops amendment; creating another commit does not bypass that stop.
+
+Group related corrections or explicit acceptance records into one authorized
+batch rather than creating a commit for each finding or record. Keep pending
+review and acceptance records in the current commit while it remains
+provisional and safe, unless a qualified remote consumer needs that exact
+commit. Once someone relies on it, preserve it and use the next authorized
+batch. Permission to create another commit does not authorize more work.
+
+Assess the corrections together. Record which assumptions and checks they
+invalidate, repeat only those checks, and preserve unaffected evidence. Do not
+restart complete review by default. Route changes to the plan through the
+owning review and update workflows.
 
 ## Compose two changes without moving either lineage
 
@@ -154,13 +176,17 @@ declaration follows the same choice; a declined persistent selection remains
 change-scoped. A selection never supplies credentials, permits a pull request,
 repository-setting change, force operation, or an unlisted remote effect.
 
-A remote-aware view or review relies on both the published topic tip and a
-published comparison base that contains the qualified local base. A verified
-sufficient base is current under every policy. Only an insufficient or unknown
-relationship that cannot safely be corrected makes the displayed diff unable to
-establish bounded change contents. `balanced` and `always` publish the exact
-authorized checkpoint needed for that reliance; `manual` needs separate exact
-authority.
+A remote-aware view or review keeps three roles separate: the qualified
+published default or prerequisite ref is the comparison base, the local change
+branch is the governed lineage, and the same-named remote topic branch is the
+publication destination. Tracking configuration, `pushRemote`, and an older
+topic checkpoint never change the first role. Before representing a governed
+branch as bounded to its own change, verify that the consumer's comparison base
+contains the qualified local base. `balanced` and `always` publish the exact
+authorized checkpoint needed to make the view truthful; `manual` performs an
+exact publication only when separately authorized. A verified sufficient
+relationship is current; only an insufficient or unknown relationship that
+cannot be corrected safely is reported as unable to establish a bounded diff.
 
 ### Resolve one publishing destination
 
@@ -223,12 +249,18 @@ boundary. Do not change settings or bypass a rule.
 ### Clean integrated local state
 
 Local cleanup is eligible only when the actual local or remote integration
-identities above pass, the
-worktree is contained in the intended repository and clean including untracked
-files, no operation or ambiguity remains, and no active workspace needs the
-branch. Update the qualified local target to a verified remote merge when
-needed and safe, then use ordinary `git worktree remove <exact-path>` followed
-by ordinary merged local-branch deletion; never force cleanup.
+identities above pass, the worktree is contained in the intended repository
+and clean including untracked files, no operation or ambiguity remains, and no
+active workspace needs the branch. For a Paseo-owned worktree, eligibility
+does not authorize removal: Change Complete retains the workspace by default
+and OpenSpec archival proceeds independently. Only later exact owner Direction
+for the named workspace, after worktree/session/teardown consequence disclosure
+and fresh safety qualification, permits Paseo archival. Verify inactive state,
+worktree release, and retained history before any remaining eligible branch
+cleanup. For other eligible state, update the qualified local target to a
+verified remote merge when needed and safe, then use ordinary
+`git worktree remove <exact-path>` followed by ordinary merged local-branch
+deletion; never force cleanup.
 
 Before an authorized GitHub pull-request merge, inspect
 `delete_branch_on_merge`. If it is enabled and recovery still depends on the
@@ -261,198 +293,140 @@ failed operation, and recovery owner.
 
 Historical cleanup is a separately invoked maintenance operation, not an
 ordinary Change Complete stage, prerequisite, or proof obligation. It begins
-with an exact read-only inventory of worktree paths, branches, tips, occupancy, dirt, merge
-reachability, remote refs, and recovery dependencies. Remove only a clean,
-contained worktree and then its branch when that branch is merged into the
-selected local target. A remote ref additionally needs standing or exact
-authority, current inspection, and containment in the published default branch.
-Dirty, occupied, unmerged, divergent, missing, or ambiguous state is retained
-and reported. `git worktree prune` is reserved for inspected administrative
-records whose directories are already missing: run `git worktree prune --dry-run`
-first and mutate only under exact cleanup authority. Pruning never replaces
-worktree removal or branch deletion.
+with an exact read-only inventory of producer, worktree paths, branches,
+expected tips, occupancy, dirt, divergence, remote refs, integration evidence,
+and dependency or recovery value. Store no cleanup registry.
 
-## Reuse owner-operated external advisory work
+Standing local hygiene applies only to exact terminal OSGK-owned improvement,
+`osgk/upgrade-*`, `osgk/install-*`, or released completed-change residue. The
+producer, expected tip, clean and unoccupied worktree, nondivergent branch,
+unambiguous identity, and absence of dependency or recovery value must all be
+proved and rechecked immediately before mutation. Integration requires either
+exact commit containment or an exact verified merged-pull-request record that
+binds repository, head ref, recorded head SHA, qualified base, merged state,
+and an integration result present in qualified base history. A merely closed
+pull request never qualifies. `.openspec-kit/lib/local-residue.mjs` provides
+the shared pure assessment and race recheck.
 
-An owner may ask an external, owner-operated advisory agent to perform the
-read-only thinking owned by Improvement Capture, Roadmap Develop, Change
-Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow is
-eligible under this procedure. The named skill remains the workflow owner, and
-the presiding governed agent retains its local duties and every authority or
-mutation decision.
+Remove only the exact qualified local worktree and branch, never force, and
+make cleanup failure nonblocking unless that residue conflicts with the
+current operation. A Paseo-owned change remains ineligible until Paseo archive
+has released its worktree. Open, unique, dirty, occupied, divergent,
+ambiguous, dependency-bearing, or recovery-bearing state is retained with its
+reason. Remote deletion, misroute correction, packet or lifecycle mutation,
+and active or unique work always require their own authority. `git worktree
+prune` is reserved for inspected administrative records whose directories are
+already missing: run `git worktree prune --dry-run` first. Pruning never
+replaces worktree removal or branch deletion.
 
-The owner may start with the presiding governed agent or directly with the
-external agent.
+## External advisory work
 
-For governed-agent-first work, the presiding governed agent performs only the
-current or local qualification needed to prepare an accurate assignment. After
-successful publication and verification, its final response is the brief
-handoff, with no introduction, trailing commentary, Governance status, or
-instruction to extract part of the response. Transient progress updates may
-precede that final response only when higher-priority runtime instructions
-require them; they do not become part of the transferable handoff. Use this
-exact outer structure so the external agent can tell what belongs to its
-assignment:
+External advisory semantics are owned by [External advisory work](external-advisory.md). Operations owns the generic checkpoint, publication, exact-state transfer, and recovery mechanics that external advisory and other agent handoffs reuse.
 
-```markdown
-# External Governed Advisory Handoff
+### Return an external advisory packet through an Issue
 
-This entire response is the assignment for the external advisory agent. It
-permits only read-only advisory work and grants no lifecycle, mutation,
-acceptance, or publication authority.
+Substantive advisory reasoning is read-only. The advisory role and transport
+credentials grant no governed-file, branch, review, lifecycle, merge, release,
+or Issue-write authority by themselves. An exact owner-authorized external Improvement Capture intake follows the existing [improvement-proposal procedure](improvement-proposals.md#choose-the-repository-before-capture), not this Issue-return procedure. An outbound assignment requires no Issue. Issue return
+is a separately authorized transport effect, not an Improvement Capture packet,
+roadmap decision, or change approval. Use the steps below for one exact return.
 
-<brief handoff content>
+1. **Qualify the proposed effect.** Show the owner the repository, complete exact
+   agent-facing payload, and designated existing Issue or proposed creation of
+   one dedicated return Issue. Disclose whether the same Direction would also
+   cover later conditional state-only closure of that Issue. Obtain Direction
+   for the exact publication before writing. External Advisory owns the direct
+   owner question after the preview. A changed preview needs renewed Direction.
+   Verify private access and the connector's actual read and write operations.
+2. **Choose a supported return surface.** Prefer an ordinary Issue comment only
+   when that exact operation and independent comment read-back are available; a
+   PR conversation comment does not prove Issue-comment support. Otherwise use
+   a designated `## Advisory response` body section only when whole-body
+   replacement and independent read-back are safe. Otherwise return the
+   complete packet manually and state the limit. The approved response is one
+   complete payload. For external Plan or Change Review, include the full packet
+   with minimal assignment and provenance framing; keep the Executive Summary
+   and owner-only negotiation outside it. Convert chat-only formatting to
+   portable Markdown before preview. Keep a new Issue number in transport
+   framing, not in previously approved substantive text.
+3. **Bind the destination.** For a new Issue, create only the disclosed title and
+   initial body: short assignment and checkpoint provenance followed by one
+   empty final `## Advisory response` section. Verify repository, number, title,
+   assignment, and response boundary. For an existing Issue, bind authority to
+   its exact number and verify the same facts. Labels, assignees, milestones,
+   PRs, other objects, and cleanup need separate disclosure and authority. On
+   ambiguous creation, inspect exact remote state before any retry; do not
+   choose the newest similar Issue or create a duplicate. Preserve and report
+   any visible partial object.
+4. **Check immediately before a body write.** Coordinate single-writer ownership,
+   reread the Issue, and verify repository, number, assignment, expected body,
+   and one unambiguous response boundary. Preserve the request and unrelated
+   body text exactly. The current connector has no conditional-version update
+   argument: pre-read and later read-back cannot prevent an intervening edit.
+   When concurrent editing is credible, stop and use manual return or a
+   separately proven method that cannot overwrite another writer. Do not
+   induce a race to test this rule.
+5. **Publish the exact approved payload.** On a proven comment path, post the
+   authorized comment. On the body path, replace only the authorized response
+   section. Do not shorten the return, add owner-only negotiation, or overwrite
+   unrelated text. A revision needs a new preview and Direction. Preserve a
+   relied-on earlier response in full or at a recoverable locator; a successor
+   Issue needs its own exact authority.
+6. **Read back the whole result.** Independently fetch and compare repository,
+   number, assignment, workflow, target, checkpoint, unrelated text, and the
+   entire extracted response with the approved preview. Define line-ending
+   normalization before comparing; do not silently trim or edit. A substring,
+   token, or write receipt is insufficient. On mismatch, truncation, missing
+   markers, wrong identity, unexpected body, or ambiguous update, report the
+   residual state and keep manual return available. Read before any retry and
+   retry only when the original authority still covers the exact action.
+7. **Hand off verified work.** After full read-back, use External Advisory's
+   [receiver handoff presentation](external-advisory.md#return-advisory-work) and
+   leave a production Issue open. The receiver first qualifies its
+   workflow, then packet applicability and material host facts, performs local
+   confirmation or Stage 2, records the accepted, narrowed, rejected, or
+   superseded disposition, and preserves useful source reasoning. Retrieval
+   alone is not consumption; adopting every recommendation is not required.
+8. **Close only when eligible.** Require separate qualified authority or the
+   exact publication Direction that disclosed conditional closure. For that
+   route, require the caller's recorded disposition, sufficient repository-local
+   preservation, and the stable terminal gate for authorized resulting work.
+   The calling workflow judges semantic preservation. Rejected, superseded, or
+   no-mutation outcomes need separate closure authority; older Issue approvals
+   gain none retroactively. Before closing, verify exact repository, Issue
+   number, assignment, and retained complete response. Close only Issue state,
+   then independently read back identity, closed state, and unchanged content.
+   Changed content, missing evidence, failure, or ambiguity stops without blind
+   retry and leaves the observed residual state visible.
 
-— End of External Governed Advisory Handoff —
-```
+Manual return remains available whenever capability, permission, destination,
+single-writer ownership, or verification is missing. No automatic close,
+deletion, replacement, or duplicate is authorized as cleanup. Closure is
+transport housekeeping, not acceptance or lifecycle completion; failure to
+close does not undo substantive use. A disposable test Issue may be closed only
+within its explicit test authority.
 
-The brief handoff content:
+### Read a complete advisory return Issue
 
-- names the workflow, target, repository, and exact externally inspectable Git
-  checkpoint;
-- tells the external agent to read root `AGENTS.md`, this section, the named
-  `osgk-*` skill, and the sources that skill requires for the assigned work;
-- asks it to perform only the skill's eligible read-only work, discuss needed
-  clarifications or confirmations with the owner, make no repository change or
-  unavailable local effect, and claim no lifecycle or mutation authority; and
-- asks it to return the
-  [External Governed Work Packet](../docs/templates/external-governed-work-packet.md).
+When an advisory receiver has an Issue locator, bind the exact repository and
+Issue number before interpreting content. Retrieve the current Issue body and
+every comment page. Preserve the body as published, and identify each comment
+by ID, author, creation and update timestamps, and returned order. Check the
+pagination to completion using the available next-page signal or exhaustive
+page traversal, and compare a reported comment count when available. A default first page, selected comment, or Issue
+body alone is not complete receipt. Report an unavailable page, failed read,
+identity mismatch, or uncertain order as incomplete rather than silently
+dropping it. Do not claim consumption, disposition, or closure readiness from
+an incomplete source set.
 
-### Classify direction and publish the outbound checkpoint
-
-Before preparing or consuming a packet, determine the direction from the
-owner's request and supplied material:
-
-- An explicit request to send, assign, or hand work to an external agent is
-  outbound.
-- A supplied External Governed Work Packet together with a request to
-  continue is inbound.
-- If the wording or material supports both readings, ask the owner to choose
-  outbound or inbound. Produce or consume neither packet type until the
-  direction is clear.
-
-An explicit route does not need a redundant direction confirmation. For a
-governed-agent-first outbound route, a clear, qualified owner Direction to
-produce the handoff authorizes exactly one safe, non-force publication attempt
-needed to expose the exact checkpoint. The workflow consumes that authority;
-it does not create it. Do not retry after a failed or ambiguous attempt
-without renewed qualification. Inbound continuation does not publish the
-packet or the inbound work.
-
-Immediately before returning an outbound handoff, perform this sequence:
-
-1. Capture the exact committed checkpoint that the handoff will name. A dirty
-   worktree, uncommitted content, or prompt text is never included in the
-   publication.
-2. Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
-   to the attached branch. A detached, conflicting, absent, or ambiguous
-   destination stops before handoff production.
-3. Inspect the committed reachability that the update would expose. Fetch the
-   selected remote when the topology permits it, enumerate commits not yet
-   reachable from its mapped heads, and reject unintended, sensitive, or
-   otherwise unsafe committed history. A clean worktree is not evidence that
-   the proposed reachability is safe.
-4. Require a safe non-force update. If the remote branch exists, verify that
-   its current ref is an ancestor of the exact checkpoint with
-   `git merge-base --is-ancestor`; if it does not exist, treat creation as a
-   new branch and verify the destination remains unambiguous. Do not merge,
-   rewrite history, or use force semantics.
-5. Push the exact checkpoint to the same named remote branch with ordinary
-   `git push` semantics. Authentication failure, push failure, or an unsafe
-   result stops before the handoff is composed.
-6. Verify the remote ref independently with `git ls-remote` and compare its
-   resolved object ID with the exact checkpoint. A missing, changed, or
-   unverifiable result stops before the handoff is returned.
-
-Only after all six steps succeed may the brief handoff identify the externally
-usable repository, remote ref, and exact checkpoint. This bounded authority
-does not authorize a force push, tag, merge, pull request, release, prompt
-publication, unrelated branch update, inbound publication, or any later
-external effect. Deleting a remote ref would be a separate destructive effect
-and cannot retract objects already fetched by another party.
-
-Do not restate the skill in the handoff. The outbound prompt is transport, not
-governed state: do not write, version, publish, lock, or clean it up. When an
-actual review target is not externally visible, use an existing authorized
-repository publication or frozen-snapshot route; this procedure creates no
-special publication route for the prompt.
-
-For external-agent-first work, the owner may begin without a presiding
-governed-agent session.
-The external agent identifies the repository and exact Git checkpoint it
-actually inspects, reads root `AGENTS.md`, follows its link here, and reads the
-named `osgk-*` skill and the sources required for its assigned work. It performs
-only eligible read-only work, discusses needed clarification or confirmation
-with the owner, makes no repository change or unavailable local effect, claims
-no lifecycle or mutation authority, and returns the packet. Improvement
-Capture, Roadmap Develop, and Change Initiate may begin from a proposed target
-that does not yet exist as a repository artifact; the packet binds the result
-to the project-context checkpoint and proposed target for later local routing.
-
-Before returning, the external agent re-reads this section and the named
-skill's applicable work. It corrects omitted assigned work, excess role or
-authority claims, unclear completed-versus-local work, missing material
-evidence or limitations, and missing checkpoint or skill identity. This is a
-producer self-check, not another reviewer or evaluation framework.
-
-When the owner returns the packet and directs continuation, the presiding
-governed agent checks its
-repository, target or proposed target, exact checkpoint, eligible workflow,
-shared procedure and governed-skill basis, eligible work performed,
-workflow-specific result, completed and remaining work, evidence, assumptions,
-decisions, required local checks, authority boundaries, and limitations. Judge
-these observable facts; do not try to prove hidden reasoning or rerun the
-workflow merely to test compliance. The packet is advice, not approval,
-acceptance, lifecycle state, or mutation authority. An owner decision recorded
-in it may be reused only when Governance accepts its source and scope and the
-owner's continuation direction covers the same unchanged decision.
-
-If external-first work proposes the wrong eligible workflow, qualify the
-current route locally, correct only the affected routing or content, and
-preserve reusable analysis. The external recommendation does not establish the
-authoritative lifecycle route.
-
-Check current local facts only where they can materially change the result:
-relevant HEAD, branch or worktree identity, dirt, local commits, tool and
-harness versions, platform or runtime constraints, dependencies, private or
-generated artifacts, test capability, and project configuration. Do not expose
-private state to make the external view complete. If these checks agree, treat
-the applicable external reasoning as completed prior work. Do not repeat it
-merely because another agent performed it.
-
-Reopen only the affected conclusion when there is a concrete mismatch: wrong
-workflow, target, repository, or checkpoint; relevant drift; unavailable
-required evidence; conflicting current evidence; material local or
-environmental evidence; a missing required result; an improper authority
-claim; or a materially incomplete or contradictory packet.
-Preserve the packet's unaffected work. A determination that the governing
-workflow requires to be independent or local remains local.
-
-When external work is incorporated into a durable governed result, preserve
-its material conclusions, reasons, credible alternatives and trade-offs,
-boundaries, deferrals, limitations, applicable owner decisions, and revisit
-conditions to the extent needed for the current decision and reasonably
-foreseeable reuse. Simplify and summarize freely when meaning survives. Do not
-silently change or discard material source reasoning merely because the owning
-artifact should be concise. When current facts, Governance, or an owner
-decision changes an external conclusion, preserve useful unaffected reasoning
-and make the material divergence visible.
-
-Put every current constraint in its normal canonical owner. Separately, before
-finishing durable incorporation, decide proportionately whether those owning
-records preserve the packet's useful source reasoning. If they do, the normal
-records are sufficient and no separate packet needs to be retained. If
-substantial original reasoning would otherwise be expensive to reconstruct,
-or would make the canonical artifact difficult to use if included there,
-preserve the complete curated External Governed Work Packet as a linked,
-attributed, checkpoint-bound, noncanonical source in an existing support or
-reference boundary appropriate to the workflow. Record one of these two
-results in the workflow's existing record or support-material decision, and
-include the packet locator in a retention result. The consuming workflow
-remains incomplete and must not report durable incorporation complete until
-that result is recorded. Do not create a universal packet store, registry,
-completeness matrix, semantic-diff process, fidelity score, transcript archive,
-or raw chain-of-thought record.
+Immediately before the receiver's first disposition write, retrieve the
+comment set again and compare IDs, timestamps, and order with the earlier read.
+Return newly arrived or changed material to the receiver for semantic
+qualification before that write. Record the exact body identity and comment
+set the receiver actually used. [External Advisory](external-advisory.md#receive-returned-advisory-work)
+owns packet-versus-conversation interpretation, owner authority, applicability,
+and lifecycle consequences; this read procedure grants no such authority and
+creates no watcher, polling loop, or transcript store.
 
 ## Use structured OpenSpec diagnostics
 
@@ -527,9 +501,11 @@ completion guard; an upstream pass does not waive that final check.
 A **governed workflow run** begins with an owner invocation or automatic
 handoff, includes one lifecycle workflow's mutation, required review, and
 authorized corrections owned by that same workflow, and ends stable, stopped,
-or handed to another lifecycle workflow. Its initial mutation, review record,
-consolidated correction batch, bounded recheck in the presiding context, and at
-most one newly introduced-defect follow-up finalize as one durable commit.
+or handed to another lifecycle workflow. Before meaningful reliance, its initial
+mutation, review record, consolidated correction batch, bounded recheck in the
+presiding context, and at most one newly introduced-defect follow-up finalize
+as one durable commit while amendment remains safe. Reliance preserves that
+checkpoint; later authorized work follows the linked-batch rule above.
 
 Every governed checkpoint requires the applicable confirmed governed frame as
 input. Before staging, write `.osgk/governed-frame.yaml`, include that exact
@@ -546,20 +522,51 @@ trailer, note, extra ref, receipt, ledger, or commit-per-action mechanism.
 
 ### Choose the checkpoint action
 
-Choose the action below before performing the numbered procedure. A hash
-mentioned in commentary or a review packet is provisional narration, not Git
-dependency evidence.
+First check whether anyone has relied on the exact commit, using the rule
+above. Then choose the action below and follow the numbered Git procedure.
+Mentioning a hash alone does not count as reliance; substantive review of that
+commit does. Passing Git checks cannot make a reviewed commit amendable.
 
-| Observed state | Required action |
-| --- | --- |
-| No working commit exists for this run | Stage only run-owned paths, validate, and create the first mutation-prefixed working commit. |
-| An approved non-lifecycle local write has no checkpoint yet | After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor. |
-| The expected working commit is dependency-free `HEAD`, its base and tree are reliable, all dirt is run-owned, no substantive review or relied-upon checkpoint would be rewritten, and the current-ref publication procedure below passes | Amend it through automatic review and bounded same-run correction; preserve its lifecycle prefix and message and refresh the current frame snapshot truthfully. |
-| Commentary or a review packet names that safe working hash, but no substantive review or reliance is attached and no publishing ref or dependent commit exists | Treat the identity as provisional and amend the same commit. |
-| The working commit is genuinely published, has a dependent commit, is not `HEAD`, contains unrelated paths, or otherwise fails amendment safety | Preserve it and stop that run. Qualified remaining work may create one explicitly linked consolidated successor. A package manifest that embeds the source commit is a genuine dependency: preserve that immutable source and put package evidence plus automatic review into the one successor. |
-| A safe consolidated successor already exists and has not become a reliance boundary | Amend that successor through stability. |
-| The current successor has become published, depended on, reviewed, handed off, or otherwise relied upon | Preserve it. Put any separately qualified remaining correction batch in the next explicitly linked successor. Stop if its scope or attribution is ambiguous. |
-| A human invokes review outside an active mutation/review run and only the review record changes | The manual record-only exception may create one `review:` commit. |
+**No working commit exists for this run**
+
+Stage only run-owned paths, validate, and create the first mutation-prefixed working commit.
+
+**An approved non-lifecycle local write has no checkpoint yet**
+
+After its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor.
+
+**Someone has relied on the working commit**
+
+Preserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review.
+
+**No one has relied on the working commit**
+
+Amend it only if it is the expected dependency-free `HEAD`, its parent and tree
+are reliable, all dirt is run-owned, validation passes, and the current-ref
+publication procedure below passes. Automatic review and bounded same-run
+corrections may amend it while these conditions hold. Preserve its lifecycle
+prefix and message.
+
+**Commentary or a pre-review packet merely names a provisional working hash**
+
+Narration alone does not freeze the identity. Apply every remaining amendment-safety check before amending.
+
+**The current correction commit is still provisional**
+
+Amend it only while no meaningful reliance has used it and every remaining safety check passes.
+
+**Someone has relied on the correction commit too**
+
+Preserve it. A later independently authorized coherent batch may use the next explicitly linked successor; existing lifecycle gates and correction limits still apply.
+
+**The candidate is not `HEAD`, contains unrelated paths, or base, tree, ownership, validation, publication, dependency, overlap, or current-state evidence is unresolved or unreliable**
+
+Preserve state and follow the existing stop or qualification rule. An unsafe fact does not automatically authorize a successor, even after reliance.
+
+**A human invokes review outside an active mutation/review run and only the review record changes**
+
+The manual record-only exception may create one `review:` commit.
+
 
 Automatic review never creates a separate `review:` commit. Immediately before
 every amendment, repeat the safety checks in step 8 below. These instructions
@@ -574,6 +581,9 @@ authority grants no branch, push, merge, publication, or lifecycle effect.
 
 ### Establish current publication evidence before amendment
 
+Run this check only if no one has already relied on the commit. It checks
+current publication; it cannot prove that no review or other activity has
+relied on the commit. A passing result cannot override known reliance.
 Immediately before amendment, capture the predecessor commit and intended tree.
 Apply [Resolve one publishing destination](#resolve-one-publishing-destination)
 to the current branch. A repository with no compatible remote may proceed as
@@ -617,10 +627,14 @@ After selecting the action, use these ordinary, inspectable Git commands:
    when required resolve and dispatch one isolated reviewer. The mutation
    workflow does not choose review mode or a reviewer configuration. Stage 2
    writes records, routes corrections, and decides stability.
-8. Immediately before amendment, run
+8. Immediately before amendment, confirm that no substantive review or other
+   meaningful reliance has used the candidate identity. If reliance exists,
+   preserve it and select the qualified successor or stop action above. Only
+   for a still-provisional candidate, run
    [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment).
    Stop unless that fresh check passes.
 9. Verify all of the following. Missing evidence fails closed:
+   - no substantive review or other meaningful reliance has used the identity;
    - expected working commit is unpublished `HEAD` with expected tree/parent;
    - the immediately preceding publication-evidence procedure passed and no
      dependent commit names it as parent;
@@ -631,16 +645,18 @@ After selecting the action, use these ordinary, inspectable Git commands:
    working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
    final commit only after the last amendment.
-11. A first-plan mutation may be amended only until substantive review or
-    reliance makes that checkpoint durable. After that boundary, preserve it
-    and put Plan Review or Change Update contributions in the one explicitly
-    linked consolidated successor allowed above. Do not rewrite a reviewed or
-    relied-upon predecessor merely to keep a workflow run in one commit.
-    Finalize when the plan becomes stable or the run stops. For other
-    cross-owner handoffs, finalize before the next workflow begins.
-    **Published, depended-on, reviewed, handed-off, or otherwise relied-upon
-    checkpoint -> preserve it; create one explicitly linked successor for the
-    next qualified correction batch; never create one commit per correction.**
+11. A first-plan mutation, its Plan Review record, and successive Change Update
+    corrections share one working commit only before substantive review or
+    another meaningful dependency relies on its identity and while all safety
+    checks pass. A provisional route between Plan Review and Change Update
+    alone does not finalize it. Once review uses that identity as its baseline
+    or result, preserve it and checkpoint the authorized contributions through
+    the applicable linked batch above. Preserve a relied-upon successor too;
+    later independently authorized work may use the next successor. Do not
+    rewrite reviewed history to keep a run in one commit or create a commit
+    per finding. Finalize when stable or stopped; finalize other cross-owner
+    mutation handoffs before the next workflow begins.
+
 12. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 
@@ -651,16 +667,83 @@ include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
 
-## Hand off exact state
+## Hand off exact state between agents or environments
+
+Use the smallest transfer that gives the receiving agent or environment the
+exact governed state it needs. A handoff does not itself authorize publication
+or the next lifecycle action.
+
+### Choose how the receiving agent can access the state
+
+#### Supported same-environment or session transfer
+
+Use [Harness Workspaces](harness-workspaces.md) for supported session or
+workspace transfer. Do not publish remotely merely because another agent is
+taking over.
+
+#### Shared local repository or workspace
+
+Hand off the exact repository, worktree, branch, checkpoint, cleanliness,
+lifecycle state, and next governed action. Use the calling workflow's required
+checkpoint when durable state is needed.
+
+#### Different machine or environment without access
+
+Only when separately authorized, publish the exact committed checkpoint so the
+receiving environment can inspect it. "Separately authorized" means authority
+supplied outside this generic transfer procedure, by a qualified calling
+workflow or exact owner Direction. The need for a handoff does not itself
+authorize publication. The calling workflow determines whether its owner's
+Direction supplies that authority; this procedure does not add an approval
+gate or infer authority for generic handoffs.
+
+### Make a committed checkpoint remotely inspectable
+
+The calling workflow supplies the authority and explains why publication is
+required. This procedure supplies only the mechanics:
+
+1. Identify the exact committed checkpoint. Never publish dirt, uncommitted
+   content, or transient prompt text.
+2. Use [Resolve one publishing destination](#resolve-one-publishing-destination)
+   to select one valid remote and same-named branch.
+3. Inspect all committed history the update would newly make reachable and
+   reject unintended or sensitive history.
+4. Require safe non-force ancestry. If the remote ref exists, verify that it
+   is an ancestor of the checkpoint. If it does not exist, verify that creation
+   remains unambiguous.
+5. Publish the exact checkpoint with explicit ordinary push semantics.
+6. Independently verify the resulting remote object ID and require it to equal
+   the checkpoint.
+
+Stop on an absent or ambiguous destination, unsafe ancestry, unintended
+history, authentication or push failure, or an unverifiable result. Do not
+force, retry automatically, merge, tag, open a pull request, publish a prompt,
+or update another ref unless separately authorized.
+
+### Receive an exact published checkpoint
+
+Before assessing local branch/checkpoint availability or provisioning a
+workspace, fetch the named canonical remote branch. Verify that the referenced
+commit exists and is contained by the fetched same-named branch. A newer remote
+tip may contain the checkpoint but never substitutes for it. Continue from the
+referenced checkpoint only after this verification, preserving ordinary local
+tip, worktree, dirt, occupancy, and non-force guards. Stop on failed fetch,
+missing or wrong commit, divergent local state, or unverifiable ancestry; do
+not reset, force, recreate from default, or choose another branch identity.
+
+### Report the handoff
 
 Report:
 
 - phase, lifecycle gate, target, and roadmap relationship;
 - completed result and project-owned files changed;
 - artifacts and visible support records;
-- validation, real-use evidence, review/acceptance status, and limitations;
-- checkpoint and unrelated dirt; and
+- validation, real-use evidence, review or acceptance status, and limitations;
+- repository, worktree, branch, checkpoint, cleanliness, and unrelated dirt;
+  and
 - exactly one recommended next governed action plus required owner permission.
 
-End with the Governance footer. A handoff reports the current frame; it does
-not activate a gate or authorize the next action.
+End with the Governance footer unless Governance requires the complete final
+response to be a qualified whole-response handoff. A handoff reports the
+current frame; its presentation does not activate a gate or authorize the next
+action.

@@ -296,6 +296,17 @@ choice, risk, effect, or scope appears and every retained gate passes.
 
 ### 7. Declare the complete state before mutation
 
+Before change-relative mutation, verify the canonical branch, checkpoint, and
+registered worktree through Operations' generic Git placement rule. Refuse the
+primary checkout and any missing, wrong, or ambiguous placement. Paseo may
+provision the exact workspace through the
+[harness adapter](standards/harness-workspaces.md#paseo-workspace-provisioning),
+but daemon, provider, model, and client state do not govern mutation. When the
+current agent is Paseo-bound, its actual startup cwd and `PASEO_AGENT_CWD` must
+also identify that workspace; a command-specific cwd is not session placement.
+Provision or reuse the exact workspace and return an owner-started handoff when
+that check fails. Native operation remains independent of Paseo.
+
 After exact skill qualification and before state-changing work, emit this
 declaration. For a prompt-driven direct mutation, emit it after repository
 instructions and applicable standards establish scope, permission, overlap,
@@ -405,16 +416,20 @@ Then add:
 
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
-The sole presentation exception is a qualified governed-agent-first final
-response used wholly as an owner-operated external-agent handoff under
-Operations' shared external-advisory procedure. After Operations successfully
-publishes and verifies the exact outbound checkpoint, that final response
-contains only the prescribed external-handoff heading, read-only authority
-statement, brief handoff, and end marker. Transient progress updates may
-precede it only when higher-priority runtime instructions require them. The
-final response contains no ordinary Governance footer, owner-only commentary,
-or instruction to extract part of the response. This changes presentation
-only; it omits no qualification and grants no authority.
+Two qualified whole-response handoffs omit the ordinary footer:
+
+- a governed-agent-first owner-operated external-agent handoff under the
+  External Advisory standard, after Operations publishes and verifies any
+  required outbound checkpoint; and
+- a terminal Paseo-hosted `Governed Change Initiate Continuation` after the
+  exact source workspace transition has reached its required owner handoff.
+
+Each final response contains only its prescribed envelope. Transient progress
+updates may precede it only when higher-priority runtime instructions require
+them. The final response contains no ordinary Governance footer, owner-only
+commentary, trailing prose, or instruction to extract part of the response.
+This changes presentation only; it omits no qualification, transfers no
+authority, and does not waive the receiving workflow's own admission checks.
 
 On the supported Codex-through-Paseo path, obtain fresh workspace observations,
 supply the qualified frame and control-return disposition to the deterministic
@@ -458,6 +473,7 @@ Read a standard when the action needs its rules:
 - [Review and response](standards/review-and-response.md)
 - [Isolated-agent profiles](standards/isolated-agent-profiles.md)
 - [Operations and handoffs](standards/operations-and-handoffs.md)
+- [External advisory work](standards/external-advisory.md)
 - [Planning and exploration](standards/planning-and-exploration.md)
 - [Research and decisions](standards/research-and-decisions.md)
 - [Roadmaps](standards/roadmaps.md)
@@ -467,6 +483,10 @@ points state only their local trigger, value, or consequence.
 
 ## Clear communication
 
+- Write responses and authored prose in plain, direct language, including brief
+  messages. Prefer concrete actions and familiar words, and explain necessary
+  technical terms. This general duty does not expand the trigger for the formal
+  same-context rewrite below.
 - Before presenting substantial or consequential communication—including
   reasoning, reviews, recommendations, plans, handoffs, or Explore results,
   invoke the [same-context rewrite](../.agents/skills/osgk-same-context-rewrite/SKILL.md)
@@ -493,6 +513,13 @@ points state only their local trigger, value, or consequence.
 - Use familiar words, direct sentences, and short, scannable paragraphs or
   lists. Omit context and routine narration that does not help someone act,
   decide, or verify.
+
+Compare a rewrite with its source before using it. Reject added jargon or
+abstraction that makes the result harder to understand without necessary
+precision. When an actual attempt produces no clearer faithful alternative,
+preserve clear owner-approved wording and state that reason in the separate
+reconciliation. Change for its own sake is not an improvement. Preserve
+necessary meaning, technical precision, and required metadata.
 
 Even when the communication appears clear and complete, make the bounded
 rewrite attempt and return its reconciliation. Do not create a worksheet,

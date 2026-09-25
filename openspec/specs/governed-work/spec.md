@@ -1575,46 +1575,100 @@ When a first plan relies on earlier governed-work evidence, Change Initiate SHAL
 
 ### Requirement: Owner-operated external advisory work is reusable prior work
 
-OSGK SHALL support equal governed-agent-first and external-agent-first entry for eligible read-only cognitive work named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under this requirement. Operations SHALL own one shared procedure; the named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer skills and the managed root `AGENTS.md` block SHALL contain only the local action and a reference to the shared procedure.
+OSGK SHALL support equal governed-agent-first and external-advisory-agent-first entry for eligible read-only cognitive work named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under this requirement. The External Advisory standard SHALL own one shared advisory procedure and use `external advisory agent` as the common actor name. Operations SHALL own the generic checkpoint, publication, exact-state transfer, and recovery mechanics used by that procedure. The named `osgk-*` skill SHALL remain the semantic workflow owner. Consumer skills and the managed root `AGENTS.md` block SHALL contain only the local action and references to the applicable canonical owners.
 
-Before preparing an external handoff or consuming returned external work, the presiding governed agent SHALL determine whether the owner intends an outbound assignment from a governed agent to an external agent or inbound continuation from an external agent to a governed agent. When the request and supplied materials make the direction clear, the agent SHALL continue without another confirmation. When direction remains uncertain, the agent SHALL ask the owner to confirm outbound or inbound and SHALL NOT produce either packet type until confirmed.
+Before preparing an external handoff or consuming returned external work, the presiding governed agent SHALL determine whether the owner intends an outbound assignment from a governed agent to an external advisory agent or inbound continuation from an external advisory agent to a governed agent. When the request and supplied materials make the direction clear, the agent SHALL continue without another confirmation. When direction remains uncertain, the agent SHALL ask the owner to confirm outbound or inbound and SHALL NOT produce either packet type until confirmed.
 
-For governed-agent-first outbound entry, the presiding governed agent SHALL perform only the current or local qualification needed to prepare an accurate assignment. A clear, qualified owner Direction to produce the outbound handoff SHALL authorize exactly one safe non-force publication attempt needed to make its exact checkpoint available at one inspectable remote ref; the workflow and handoff SHALL consume rather than create that authority. Immediately before returning the handoff, the agent SHALL resolve one unambiguous publishing remote and branch, verify that the proposed update preserves remote history and exposes only the intended committed repository history, push the exact checkpoint without force, and verify that the exact remote ref resolves to that checkpoint. It SHALL include the externally usable repository and ref in the assignment. An absent or ambiguous remote or branch, divergent or otherwise unsafe update, sensitive or unintended committed history, failed authentication or push, or unverifiable remote result SHALL stop before the handoff is returned. The Direction SHALL NOT authorize a force push, tag, merge, pull request, release, prompt publication, unrelated branch update, retry after a failed or ambiguous publication attempt, or any later external effect.
+For governed-agent-first outbound entry, the presiding governed agent SHALL perform only the current or local qualification needed to prepare an accurate assignment. When the receiving agent or environment cannot already inspect required repository state, it SHALL use Operations' generic exact-state handoff procedure. A clear, qualified owner Direction to produce the outbound handoff SHALL authorize exactly one safe non-force publication attempt when remote publication is required; the workflow and handoff SHALL consume rather than create that authority. Operations' generic procedure SHALL resolve and verify the publication destination, newly reachable history, safe ancestry, exact checkpoint publication, and resulting remote object ID. An unsafe, failed, ambiguous, or unverifiable transfer SHALL stop before the handoff is returned. The Direction SHALL NOT authorize a force push, tag, merge, pull request, release, prompt publication, unrelated branch update, retry after a failed or ambiguous publication attempt, or any later external effect.
 
-After successful checkpoint publication, the presiding governed agent's final response SHALL be the external-agent handoff, with no introduction, trailing commentary, Governance status, or instruction to extract part of the response. Transient progress updates MAY precede that final response only when higher-priority runtime instructions require them; they SHALL NOT replace, alter, or be included in the transferable final handoff. The brief handoff SHALL identify the workflow, repository, remotely inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the shared route, the external read-only and no-authority boundary, and the required External Governed Work Packet. It SHALL NOT copy the workflow skill.
+After successful checkpoint publication, the presiding governed agent's final response SHALL be the external-agent handoff, with no introduction, trailing commentary, Governance status, or instruction to extract part of the response. Transient progress updates MAY precede that final response only when higher-priority runtime instructions require them; they SHALL NOT replace, alter, or be included in the transferable final handoff. The brief handoff SHALL identify the workflow, repository, applicable inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the read-only cognitive assignment and lack of write authority from the handoff itself, and the required External Governed Work Packet. For Improvement Capture only, it SHALL point to the separate exact owner-authorization gates before any later packet or draft-PR effect.
 
-For external-agent-first entry, the owner MAY start directly with an external owner-operated agent. The external agent SHALL identify the repository, resolve and record the exact Git checkpoint it actually inspects, read root `AGENTS.md`, follow the shared external-advisory route, read the requested `osgk-*` skill and its applicable sources, perform only eligible read-only work, obtain relevant owner clarification or confirmation when the workflow requires it, perform the shared return self-check, and return the packet. A prior governed-agent-created session, handoff, or automatic push SHALL NOT be required.
+For every outbound assignment to an external advisor—Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1—the brief handoff SHALL identify the exact lifecycle work or stage, its owning `osgk-*` skill, the applicable shared lifecycle procedure, and the External Advisory standard. It SHALL direct the advisor to complete the eligible read-only work of the named lifecycle phase, including methods and references materially triggered by its owning skill, and then apply the External Advisory cognitive extension to that work. It SHALL say that the packet is not complete until both jobs are complete. It SHALL point to canonical procedures without copying their rules or the workflow skill.
+
+For external-advisory-agent-first entry, the owner MAY start directly with an external advisory agent. The external advisory agent SHALL identify the repository, resolve and record the exact Git checkpoint it actually inspects, read root `AGENTS.md`, follow the External Advisory standard, read the requested `osgk-*` skill and its applicable sources, perform eligible read-only cognitive work, obtain relevant owner clarification or confirmation when the workflow requires it, and perform the shared return self-check. It SHALL return the packet through the ordinary advisory route unless the owner separately authorizes the bounded Improvement Capture intake and its advisory-only receipt under `improvement-reporting`. A prior governed-agent-created session, handoff, or automatic push SHALL NOT be required.
 
 For external-first Improvement Capture, Roadmap Develop, or Change Initiate, the proposed target MAY be absent from the repository. The packet SHALL record the context checkpoint, proposed workflow, proposed target or objective, and developed result. On receipt, the presiding governed agent SHALL perform normal current workflow and routing qualification. When local facts require a different eligible route, the presiding governed agent SHALL preserve reusable analysis and correct only affected routing or content. An external recommendation SHALL NOT establish the authoritative lifecycle route.
 
-The Markdown packet SHALL record the workflow; repository and exact inspected checkpoint; target or proposed target; work completed externally; work remaining locally; a free-form substantive workflow result; important evidence and assumptions; owner decisions or confirmations; unresolved matters; local verification required; and limitations. Its small procedure basis SHALL name the repository checkpoint, shared external-advisory procedure, governed skill, and eligible work performed. It SHALL NOT become a typed schema, transcript, chain-of-thought record, large source manifest, or generic field model for workflow judgments.
+The Markdown packet SHALL record the workflow; repository and exact inspected checkpoint; target or proposed target; work completed externally; work remaining locally; a free-form substantive workflow result; important evidence and assumptions; owner decisions or confirmations; unresolved matters; local verification required; and limitations. Its small procedure basis SHALL name the repository checkpoint, External Advisory standard, governed skill, and eligible work performed. It SHALL NOT become a typed schema, transcript, chain-of-thought record, large source manifest, or generic field model for workflow judgments.
 
-Before return, the external agent SHALL re-read the shared requirements and the named skill's applicable work and correct observable defects: omitted assigned work; work outside the eligible read-only role; a claim to Stage 2, lifecycle, mutation, acceptance, publication, or other unavailable authority; unclear completed versus remaining work; omitted material evidence, assumptions, limitations, unresolved matters, or local checks; or missing checkpoint and skill identity. This SHALL be a producer self-check, not another reviewer or evaluation system.
+Before return, the external advisory agent SHALL re-read the shared requirements and the named skill's applicable work and correct observable defects: omitted assigned work; work outside the eligible read-only cognitive role or the exact owner-authorized Improvement Capture intake exception; a claim to Stage 2, lifecycle, mutation, acceptance, publication, or other authority not separately granted for that exact effect; unclear completed versus remaining work; omitted material evidence, assumptions, limitations, unresolved matters, or local checks; or missing checkpoint and skill identity. This SHALL be a producer self-check, not another reviewer or evaluation system.
 
-When the owner supplies either packet and directs continuation, the presiding governed agent SHALL check proportionately the repository, target or proposed target, exact checkpoint, eligible workflow, procedure and skill basis, required workflow-specific output, completed and remaining work, evidence, limitations, local verification, and authority claims. These observable facts SHALL be the admissibility surface. The presiding governed agent SHALL NOT attempt to prove hidden reasoning or rerun the workflow merely to test whether the external agent followed it.
+When the owner supplies either packet and directs continuation, the presiding governed agent SHALL check proportionately the repository, target or proposed target, exact checkpoint, eligible workflow, procedure and skill basis, required workflow-specific output, completed and remaining work, evidence, limitations, local verification, and authority claims. These observable facts SHALL be the admissibility surface. The presiding governed agent SHALL NOT attempt to prove hidden reasoning or rerun the workflow merely to test whether the external advisory agent followed it.
 
 The presiding governed agent SHALL treat applicable substantive work as completed prior work and SHALL NOT repeat unchanged investigation, alternatives, architecture, planning, or semantic review solely because another agent performed it. It SHALL reopen only the affected element for a concrete mismatch, including the wrong repository, workflow, target, or checkpoint; relevant drift; unavailable required evidence; conflicting current evidence; material local or environmental evidence; a missing required output; improper authority claim; or a materially incomplete or contradictory packet. A determination required to be independent or local remains local.
 
 When incorporating external work into a durable governed result, the presiding governed agent SHALL preserve material conclusions, supporting reasons, credible alternatives and trade-offs, boundaries, deferrals, limitations, applicable owner decisions, and revisit conditions to the extent needed for the current decision and reasonably foreseeable reuse. It MAY simplify or summarize when meaning is preserved. When current evidence, Governance, or an owner decision changes an external conclusion, it SHALL preserve useful unaffected reasoning and make the material divergence visible.
 
-Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide proportionately whether normal owning records preserve the packet's useful source reasoning and SHALL record the selected result in the workflow's existing record or support-material decision. When they do, the recorded result SHALL state that no separate packet retention is needed. When substantial original reasoning would otherwise be expensive to reconstruct, or would overload the canonical artifact if included there, the complete curated packet SHALL be retained as a linked, attributed, checkpoint-bound, noncanonical source in an existing workflow-appropriate support or reference boundary, and the recorded result SHALL include that packet locator. The applicable consumer workflow SHALL NOT report durable incorporation complete until one valid result is recorded. This decision SHALL NOT create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
+Every current governing constraint SHALL remain in its canonical owning artifact. Separately, before completing durable incorporation, the presiding governed agent SHALL decide and record whether repository-local lifecycle records carry enough useful source reasoning for a later governed agent to continue without the return Issue. The local state SHALL preserve, when material, the disposition, rationale, detailed work or correction, preserved boundaries, proof, assumptions, consequential host checks, and revisit conditions. When normal owning records suffice, no separate packet retention is required. Otherwise the missing useful substance SHALL be placed in an existing workflow-appropriate local support or reference boundary with attribution and inspected checkpoint. The remote Issue MAY remain historical source evidence but SHALL NOT be the sole operational memory for material downstream work after closure. The applicable consumer workflow SHALL NOT report durable incorporation or closure-ready preservation complete until one valid local result is recorded. This decision SHALL NOT require verbatim packet archival or create a universal packet store, registry, completeness matrix, semantic-diff process, fidelity score, transcript archive, or raw chain-of-thought record.
 
 The presiding governed agent SHALL proportionately inspect relevant local HEAD, branch or worktree, dirty or untracked state, unpublished commits, installed versions, harness or provider configuration, platform or runtime constraints, dependencies, private or generated artifacts, actual test capability, and project configuration when those facts can change the result. This SHALL remain a gap check rather than a second cognitive review, and SHALL NOT expose private state merely to erase the boundary.
 
 Owner decisions recorded in an applicable packet MAY satisfy the same decision when the owner supplies the packet, directs continuation, and Governance accepts the decision source and scope. The presiding governed agent SHALL NOT ask the owner to repeat an unchanged decision solely because it occurred externally. The packet SHALL NOT manufacture authority.
 
-The exact repository checkpoint the external agent inspected SHALL remain distinct from the outbound prompt. Formal Plan Review or Change Review reliance SHALL identify an inspectable checkpoint containing the reviewed plan or delivery. New external-first work SHALL identify the checkpoint used for project context. The outbound prompt SHALL require no Git identity, repository write, commit, lock, cleanup, or durable history of its own; only its referenced committed checkpoint and remote ref SHALL be published. This requirement SHALL NOT create a general publication system.
+The exact repository checkpoint the external advisory agent inspected SHALL remain distinct from the outbound prompt. Formal Plan Review or Change Review reliance SHALL identify an inspectable checkpoint containing the reviewed plan or delivery. New external-first work SHALL identify the checkpoint used for project context. The outbound prompt SHALL require no Git identity, repository write, commit, lock, cleanup, or durable history of its own; only its referenced committed checkpoint and remote ref SHALL be published. This requirement SHALL NOT create a general publication system.
+
+The external advisory agent SHALL complete eligible reasoning to the host-validation boundary. When a material conclusion can be established from owner direction, the inspected checkpoint, accepted specifications, OSGK standards, repository-visible evidence, and proportionate available external evidence, the agent SHALL complete that reasoning rather than defer it merely because the presiding agent owns writes. A conclusion MAY remain local only when it genuinely depends on unavailable or current host facts.
+
+For every consequential host-only check, the packet SHALL identify proportionately the unknown fact, why it could not be established externally, the dependent advisory conclusion, the expected result when supportable, what remains settled if confirmed, and exactly what dependent material reopens if contradicted. The presiding agent's local check SHALL remain a gap check rather than a second cognitive review.
+
+After applicability and current/local gap qualification succeeds, applicable artifact-level or correction-level realization SHALL be completed prior substantive work. The presiding agent MAY adapt host-established mechanics such as current schema paths, supported syntax, direct accepted-spec operation classification, code locations, command names, test invocation, and required formatting. It SHALL NOT merely during translation simplify away, broaden, replace, re-decompose, or reinterpret settled substantive design, requirement, task, evidence, or rationale. A substantive host contradiction SHALL reopen only dependent material and preserve unaffected advisory substance; a new consequential choice SHALL return through the owning workflow.
+
+The whole-response start/end-delimited External Governed Advisory Handoff
+SHALL remain an outbound Passio Mobile transport contract and SHALL NOT become
+the normal return envelope for an External Governed Work Packet. One requested
+packet SHALL return as ordinary Markdown. When an assignment explicitly
+requests several independent packets, each MAY be returned in a separate
+copy-pastable Markdown code block with minimal surrounding text.
+
+Validated realization SHALL remain a write-time source alongside confirmed
+protected meaning, host-validation results, and explicit governed divergences.
+A concise owner-facing confirmation or later workflow summary SHALL NOT replace
+the detailed realization. Change Update SHALL consume accepted review
+realization as prior work and adapt only current OpenSpec mechanics, confirmed
+meaning, host results, and explicit Stage 2 divergences.
+
+External Advisory SHALL use the owning workflow's materially triggered cognitive methods as its baseline and, when inspectable evidence permits, continue read-only into conditional prospective realization beyond the local workflow's next authority gate. The result SHALL identify useful artifact, requirement, scenario, task, roadmap, implementation, documentation, evidence, correction, or remediation prescriptions that would apply if the candidate meaning or finding is accepted. It SHALL identify material assumptions and exact host checks. This work SHALL NOT establish protected meaning, approve capture, disposition findings, authorize mutation, or grant acceptance. The receiving governed agent SHALL use confirmed or accepted meaning, applicable realization, host results, and explicit divergences together; rejection discards dependent realization, and narrowing preserves only applicable parts.
+
+The route SHALL have governed-agent-initiated and advisor-initiated entry that converges on one repository-defined procedure. Discovery SHALL proceed from root `AGENTS.md` through External Advisory and the owning skill to materially triggered canonical methods. An external advisor SHALL inspect an exact remotely accessible repository checkpoint and SHALL NOT use direct access to the local checkout as an external advisory pathway. The role MAY be performed by ChatGPT or another chatbot or agent; no particular provider SHALL be required. Remote transport credentials SHALL NOT grant governed repository mutation authority. Native Codex operation SHALL remain complete without an external packet, and Operations' generic local workspace transfer SHALL remain available independently of external advice. Manual packet return SHALL remain a transport fallback, not a local-inspection profile. A certified governed frame SHALL be consumed as assignment input unless a concrete contradiction requires requalification.
+
+Selecting External Advisory SHALL NOT itself require a GitHub Issue. The ordinary outbound assignment SHALL remain a transient qualified handoff, with exact-checkpoint transfer only where separately required and authorized. Before any remote advisory-return effect, the advisor SHALL display the entire exact agent-facing payload proposed for publication and disclose the destination repository and either an existing designated Issue or proposed creation of one dedicated return Issue. For external Plan Review and Change Review, the owner SHALL also see a faithful Executive Summary immediately before that complete packet preview; the summary and owner-only negotiation SHALL stay outside the agent payload. After the complete final preview and destination, the advisor SHALL ask a short direct question requesting Direction for that exact publication. A request to explore, prepare, or review advice, or the question itself, SHALL NOT authorize remote publication. Publication SHALL require qualified owner Direction covering that displayed payload and the exact disclosed Issue effect. Any material or editorial change to the displayed payload SHALL require a new preview and Direction.
+
+Separately qualified transport authority MAY cover creation of one dedicated Issue in the named repository, reading it, publishing the authorized return into a designated response section, and verifying the result. The advisory role and credentials alone SHALL grant no governed-file, branch, lifecycle, Stage 2, acceptance, merge, or release authority. Only an exact owner-authorized Improvement Capture intake MAY use the existing improvement packet and draft-PR route under `improvement-reporting`; for a GitHub-only advisor, packet capture confirmation makes no repository effect and only separate remote Direction permits the disclosed branch, packet, commit, and draft-PR effects. The other four external workflows remain read-only. The published substantive return SHALL match the displayed authorized return in full. The advisor SHALL retain manual return when content, destination, capability, authority, single-writer ownership, or verification cannot be established. A body-replacement path SHALL state that pre-write reading, coordinated single-writer ownership, and post-write read-back do not provide atomic concurrent-edit protection; when concurrent body editing is credible, the advisor SHALL stop before replacement.
+
+Authority to create one dedicated return Issue SHALL cover only the disclosed title and initial body. Labels, assignees, milestones, a pull request, and other metadata or GitHub effects SHALL require separate disclosure and authority. An ambiguous or partially successful creation or update SHALL leave its actual object and state visible for inspection and reporting; the advisor SHALL NOT automatically close, delete, replace, or duplicate it as cleanup without authority for that exact effect.
+
+After verified publication, the advisor SHALL automatically return a compact receiving-agent handoff naming the target, workflow, exact Issue locator and inspected checkpoint, root `AGENTS.md`, and owning procedure. It SHALL direct the receiver to qualify the canonical branch and worktree and, when Paseo-bound, actual startup-session placement before mutation, with canonical transfer or provisioning when placement fails. It SHALL leave the detailed packet in the Issue and SHALL NOT claim a successful handoff after failed or unverified publication. Publication or receipt of an Issue SHALL NOT establish lifecycle entry or adoption. The receiver SHALL apply normal workflow qualification, packet applicability, host validation, and governing decision gates before consuming advice as prior work. A production return Issue SHALL remain open after publication. Exact publication Direction MAY also cover later state-only closure of that same Issue, disclosed as conditional on recorded consumption, sufficient repository-local source preservation, and the applicable stable terminal gate of authorized resulting governed work. Otherwise later closure SHALL require separate qualified transport authority. The receiver SHALL verify exact Issue identity and retained content before closure and independently read back the closed state and retained content; ambiguous or failed closure SHALL be reported without blind retry. Closure SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
+
+For transport purposes, consumption SHALL require qualified retrieval, applicability and material host checks, the governing assessment or confirmation, the recorded applicable accepted, narrowed, rejected, superseded, or other disposition, and the required source-preservation decision. Download alone SHALL NOT count as consumption. Acceptance or implementation of every recommendation SHALL NOT be required for separately authorized Issue closure.
+
+For Issue-backed receipt, Operations SHALL bind the exact Issue and retrieve the current body and every paginated comment with comment identity, author, timestamp, order, and a completeness result. External Advisory SHALL require the receiver to distinguish the original published packet from conversation and to qualify each material addendum by source, authority, applicability, and consequence. A comment SHALL NOT amend the approved packet or supersede a finding solely by recency. Incomplete or uncertain retrieval SHALL block dependent disposition and closure-ready claims. Immediately before the first disposition write, the receiver SHALL recheck the comment set and qualify newly arrived material. The local record SHALL identify the body and comment set actually consumed. The receiver handoff, packet template, and all five eligible skill receiving points SHALL direct the reader to this shared rule without copying Operations' read mechanics.
+
+Receipt, discovery, or accessibility of an External Governed Work Packet SHALL NOT establish lifecycle position, workflow entry, target eligibility, or mutation authority. Before consuming it as applicable prior work, the receiving governed agent SHALL apply the current governed frame, lifecycle position, target, route, authority, and selected wrapper's ordinary entry or admission predicates. If that qualification selects another lifecycle owner, the agent SHALL preserve reusable advisory substance and route it through the qualified workflow. Packet receipt SHALL NOT create a separate admission workflow, a new gate, or duplicate frame reconstruction.
+
+The External Advisory standard SHALL own common advisory composition, both entry routes, assignment, execution, host-only dependencies, significant drafting, packet return, generic receipt, downstream fidelity, and authority boundaries. Each eligible lifecycle skill SHALL own the exact advisor task, outbound lifecycle facts, receiving point, and translation risks in a first-class `## External Advisory` section. Operations alone SHALL own Git and Issue transport mechanics. The packet SHALL state explicit receiving-agent requirements. Applicable realization SHALL be preserved in repository-local lifecycle records, including detailed decisions and substantial drafts needed for later execution; a remote Issue, conversation, or finding label alone SHALL NOT be an execution source. Every advisory-derived task SHALL contain decision-bearing detail or an exact local locator, boundaries, and proof. A fresh agent with repository-only access SHALL be able to continue without reconstructing settled choices.
 
 #### Scenario: Presiding governed agent prepares a transferable handoff
 - **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
-- **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
+- **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external advisory agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
+
+#### Scenario: Every eligible outbound assignment identifies both jobs
+- **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+
+#### Scenario: External advisor has remote access only
+- **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
+- **THEN** it inspects an exact remotely accessible repository checkpoint and receives no direct local-checkout path as its source
+
+#### Scenario: Manual return does not grant local inspection
+- **WHEN** Issue transport is unavailable or unsafe and the external advisor returns the complete packet manually
+- **THEN** the packet may be consumed under normal qualification without treating manual transport as authority to inspect a local checkout
 
 #### Scenario: Outbound checkpoint cannot be published safely
 - **WHEN** the publishing destination is absent or ambiguous, the remote update is unsafe, unintended committed history would be exposed, authentication or push fails, or the exact remote result cannot be verified
 - **THEN** the presiding governed agent returns no external-agent handoff and reports the exact blocking publication condition to the owner
 
 #### Scenario: Advisory direction is unclear
-- **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external agent or inbound to a governed agent
+- **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external advisory agent or inbound to a governed agent
 - **THEN** the presiding governed agent asks the owner to confirm the direction before producing or consuming a packet
 
 #### Scenario: Advisory direction is explicit
@@ -1622,7 +1676,7 @@ The exact repository checkpoint the external agent inspected SHALL remain distin
 - **THEN** the presiding governed agent follows that route without asking the owner to repeat the direction
 
 #### Scenario: Owner starts with the external agent
-- **WHEN** the owner directly asks an external agent to perform one eligible OSGK external-advisory workflow
+- **WHEN** the owner directly asks an external advisory agent to perform one eligible OSGK external-advisory workflow
 - **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session or automatic push
 
 #### Scenario: External-first idea has no target artifact
@@ -1643,7 +1697,7 @@ The exact repository checkpoint the external agent inspected SHALL remain distin
 
 #### Scenario: Concise incorporation would lose substantial source reasoning
 - **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
-- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the complete packet as a linked noncanonical source in an existing appropriate reference boundary, records that preservation result and locator, and only then completes durable incorporation
+- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the missing useful reasoning in an existing local support or reference boundary with attribution and checkpoint, records the preservation result and locator, and only then completes durable incorporation
 
 #### Scenario: Normal records fully preserve a simple result
 - **WHEN** the useful content of a routine external result is fully represented in its owning records
@@ -1651,7 +1705,11 @@ The exact repository checkpoint the external agent inspected SHALL remain distin
 
 #### Scenario: Preservation decision is absent
 - **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
-- **THEN** the workflow remains incomplete until it records either that owning records are sufficient or the retained complete packet locator
+- **THEN** the workflow remains incomplete until it records either that repository-local owning records are sufficient or the local support locator that supplies the missing useful reasoning
+
+#### Scenario: Remote Issue is the only source of needed reasoning
+- **WHEN** a receiving workflow plans to close the return Issue but a later agent would need it to recover material rationale, detailed work, or proof
+- **THEN** the workflow preserves that substance locally and withholds closure-ready preservation status until the local record is sufficient
 
 #### Scenario: Current evidence changes one external conclusion
 - **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
@@ -1662,20 +1720,175 @@ The exact repository checkpoint the external agent inspected SHALL remain distin
 - **THEN** the presiding governed agent rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
 
 #### Scenario: Review target is not externally inspectable
-- **WHEN** formal review requires repository state that the external agent cannot inspect and the qualified checkpoint cannot be published safely to the selected remote ref
+- **WHEN** formal review requires repository state that the external advisory agent cannot inspect and the qualified checkpoint cannot be published safely to the selected remote ref
 - **THEN** the presiding governed agent stops before returning the handoff and reports the publication blocker without versioning or publishing the outbound prompt
 
 #### Scenario: Unlisted workflow is proposed
 - **WHEN** external advisory execution is requested for a workflow outside the five named workflows
 - **THEN** this requirement grants no eligibility
 
+#### Scenario: External work reaches the host-validation boundary
+- **WHEN** repository-visible and proportionate external evidence supports a material conclusion without a current host fact
+- **THEN** the external advisory agent completes that reasoning and its applicable realization rather than delegating it to the receiving agent
+
+#### Scenario: Artifact realization is locally applicable
+- **WHEN** an external packet supplies applicable native-artifact or correction realization and current qualification finds no substantive contradiction
+- **THEN** the receiving agent treats that realization as completed prior work and faithfully materializes it without independently redesigning it
+
+#### Scenario: Mechanical host fact differs
+- **WHEN** a current schema path, supported syntax, accepted-spec operation, file location, command, test invocation, or required formatting differs from the packet's assumption
+- **THEN** the receiving agent adapts that mechanic and preserves unaffected substantive advisory meaning
+
+#### Scenario: Substantive host fact contradicts one advisory assumption
+- **WHEN** a current host fact contradicts one substantive assumption in an otherwise applicable external result
+- **THEN** the receiving agent reopens only the dependent conclusion, preserves unaffected realization, and routes any new consequential choice through the owning workflow
+
+#### Scenario: Consequential host check identifies dependent conclusion
+- **WHEN** an external conclusion depends on a host-only fact whose result could change the realization
+- **THEN** the packet identifies the fact, local check, dependent conclusion, expected result when supportable, preserved meaning, and contradiction consequence in ordinary workflow-native language
+
+#### Scenario: Behavioral compatibility requires host observation
+- **WHEN** a current behavioral or compatibility fact can materially change otherwise applicable realization
+- **THEN** the receiving governed agent performs the least elaborate faithful fact, command, smoke, integration, generated-artifact, runtime, or visual observation and reopens only material affected by its result
+
+#### Scenario: Concise confirmation precedes canonical writing
+- **WHEN** the owner confirms protected meaning through a concise presentation after detailed advisory realization was validated
+- **THEN** the writer materializes from the confirmed meaning, validated realization, host results, and explicit divergences together rather than reconstructing detail from the confirmation alone
+
+#### Scenario: Prospective work precedes a local authority gate
+- **WHEN** the external advisor has enough evidence for detailed realization but the local workflow awaits protected-meaning confirmation, capture approval, or Stage 2
+- **THEN** the advisor may develop conditional prescriptions read-only and the local gate retains all authority
+
+#### Scenario: Accepted realization survives
+- **WHEN** the owner or Stage 2 accepts the underlying result and host checks preserve its assumptions
+- **THEN** the downstream writer consumes applicable realization as prior work rather than redesigning it
+
+#### Scenario: Rejected or narrowed result
+- **WHEN** the authority decision rejects or narrows the candidate result
+- **THEN** dependent realization is not materialized or is limited to the accepted portion
+
+#### Scenario: Remote credential is transport-only
+- **WHEN** an advisor can technically update a GitHub advisory return surface
+- **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
+
+#### Scenario: Issue-backed receiver has later owner comments
+- **WHEN** a governed receiver is given an advisory return Issue locator whose body contains the published packet and whose comment pages contain later owner addenda
+- **THEN** it retrieves the complete body and all comments with identities, authors, timestamps, and order, qualifies addenda separately, and records the exact source set consumed before dependent disposition
+
+#### Scenario: Issue comment retrieval is incomplete
+- **WHEN** one comment page, identity, or retrieval-completeness result is missing or uncertain
+- **THEN** the receiver reports the gap and withholds any dependent disposition or closure-ready claim
+
+#### Scenario: Owner comment arrives before disposition write
+- **WHEN** the pre-write comment-set recheck finds a new material comment
+- **THEN** the receiver qualifies that comment before the first disposition write and records the updated consumed set
+
+#### Scenario: Outbound advisory routing without an Issue
+- **WHEN** the governed agent prepares a qualified outbound assignment and the remote return is not yet ready
+- **THEN** the handoff may proceed through its ordinary exact-state transfer without creating an Issue
+
+#### Scenario: Displayed return awaits publication Direction
+- **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
+- **THEN** the advisor asks directly whether to publish the exact displayed payload to that destination, and no GitHub Issue is created or changed without subsequent qualified Direction
+
+#### Scenario: Complete review packet still awaits publication decision
+- **WHEN** an external Plan or Change Review has completed its summary and packet for an eligible remote return but has not surfaced the exact destination and direct publication question
+- **THEN** the owner interaction remains incomplete until the advisor shows that destination and asks the question without publishing before Direction
+
+#### Scenario: Owner briefing stays out of published packet
+- **WHEN** an external Plan or Change Review return is previewed for publication
+- **THEN** the owner sees a faithful Executive Summary and the entire exact packet payload, while the Issue response contains the complete packet and minimal provenance without owner-only negotiation or stale preview-state text
+
+#### Scenario: Dedicated return Issue is created after preview
+- **WHEN** the owner authorizes the displayed return and creation of one dedicated Issue in a named repository
+- **THEN** the advisor may create that Issue, verify its identity and response boundary, publish the authorized return, and verify its full content
+
+#### Scenario: Dedicated Issue creation excludes incidental effects
+- **WHEN** the owner authorizes one dedicated return Issue with a disclosed title and initial body
+- **THEN** the advisor creates that object without optional labels, assignees, milestone, PR, or other effects unless separately authorized
+
+#### Scenario: Designated return Issue is reused
+- **WHEN** the owner authorizes the displayed return to one existing identified Issue
+- **THEN** the advisor verifies that exact Issue and its safe response boundary before publication
+
+#### Scenario: Changed preview requires renewed direction
+- **WHEN** the substantive return changes after the owner authorized an earlier displayed version
+- **THEN** the changed version is displayed and qualified publication Direction is renewed before any write of that version
+
+#### Scenario: Published response differs from preview
+- **WHEN** post-write read-back is truncated, altered, or fails whole-response comparison with the authorized preview
+- **THEN** the advisor reports the exact observed state, does not claim successful delivery, and retains the complete manual return
+
+#### Scenario: Creation or update result is ambiguous
+- **WHEN** a transport action returns without a reliable result
+- **THEN** the advisor inspects the exact intended object before considering a separately authorized retry and does not blindly create another Issue or overwrite unexpected text
+
+#### Scenario: Partial transport effect remains visible
+- **WHEN** Issue creation or update partly succeeds or leaves an uncertain residual state
+- **THEN** the advisor reports and preserves that object and state without unauthorized closing, deletion, replacement, or duplicate creation
+
+#### Scenario: Concurrent body editing is credible
+- **WHEN** coordinated single-writer ownership cannot be established for whole-body replacement
+- **THEN** the advisor stops before replacement and uses manual return or another separately supported non-overwriting method
+
+#### Scenario: Production return remains open
+- **WHEN** the advisor has published and verified the complete authorized response
+- **THEN** the advisor automatically supplies a compact receiver handoff with the exact locator, inspected checkpoint, owning workflow, and canonical placement direction, while leaving the complete packet in the open production Issue
+
+#### Scenario: Qualified receiver closes consumed transport
+- **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
+- **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
+
+#### Scenario: Disclosed conditional close follows stable governed work
+- **WHEN** the exact publication approval disclosed later state-only closure of that Issue and the receiver has recorded consumption, sufficient local preservation, and the applicable stable terminal gate for authorized resulting work
+- **THEN** the receiver verifies the exact Issue and retained content, closes only its state, reads back closed state and content, and records the result without treating closure as acceptance or completion
+
+#### Scenario: No resulting mutation has no automatic close event
+- **WHEN** advice is rejected, superseded, or partly adopted without authorized resulting mutation
+- **THEN** the Issue remains subject to separate qualified closure authority after disposition and sufficient local preservation
+
+#### Scenario: Closure result is ambiguous or fails
+- **WHEN** a state-only close or its read-back cannot verify the exact Issue and retained content
+- **THEN** the receiver reports the actual observed state without a blind retry or a claim of verified closure
+
+#### Scenario: Rejected advice completes transport consumption
+- **WHEN** the qualified receiver assesses an applicable packet, records a rejected or superseded result, and completes required source preservation
+- **THEN** the packet can be consumed for transport purposes and the Issue can be separately closed without implying that its advice was accepted
+
+#### Scenario: Missing GitHub capability uses manual return
+- **WHEN** the required Issue operation, permission, safe ownership, or complete read-back is unavailable
+- **THEN** the advisor returns the complete packet manually and states that no verified remote publication occurred
+
+#### Scenario: Packet does not create workflow entry
+- **WHEN** an external packet names an OSGK workflow
+- **THEN** the receiving agent applies that workflow's ordinary qualification and admission before consuming the packet as prior work
+
+#### Scenario: Packet names an ineligible review target
+- **WHEN** a packet contains Plan Review advice but the current target is not a complete review-eligible plan
+- **THEN** the agent does not enter Plan Review because of the packet and returns reusable advice to the qualified lifecycle owner
+
+#### Scenario: Qualified wrapper admits the packet
+- **WHEN** normal qualification admits the named workflow and packet applicability succeeds
+- **THEN** the wrapper consumes the external result as prior advisory work without repeating it
+
 ### Requirement: Substantial communication uses the simplest faithful expression
+
+Agents SHALL write responses and authored prose in plain, direct language, including brief messages. This general duty SHALL NOT expand the existing trigger for the formal same-context rewrite operation.
 
 Before first presenting substantial reasoning, a recommendation, decision, review, plan or roadmap preview, handoff, Explore conclusion, or other consequential communication, the producer SHALL ask, “Can this be rewritten in simpler language without losing necessary meaning?” The producer SHALL identify the practical point, action, recommendation, or decision in ordinary language, compare the proposed response with that simpler statement, and revise when the same necessary meaning can be expressed materially more simply.
 
 The check SHALL consider whether avoidable conceptual layers, specialist, technical, project-specific, or internal governance terminology, repeated reasoning history, or background force the reader to translate the producer's mental model before acting. It SHALL ask whether each specialist term is necessary and understandable for the intended audience and whether stating the concrete action, condition, consequence, or decision would be clearer. Simplification SHALL preserve every important condition, distinction, responsibility, consequence, permission, uncertainty, safety rule, authority boundary, and stop. Necessary specialist or technical terminology SHALL remain permitted when precision requires it and it is understandable in context.
 
-Governance SHALL own the complete universal rule. The managed root block SHALL provide only a concise always-loaded pre-presentation trigger and canonical reference so the obligation applies before any plan, task ledger, or lifecycle skill exists. The corrected communication SHALL be the result; the kit SHALL NOT require a worksheet, score, invocation log, hidden draft, controlled vocabulary, banned-word system, fixed response template, or writing lifecycle.
+Governance SHALL own the complete universal rule. The managed root block SHALL provide a direct plain-writing instruction, the concise always-loaded pre-presentation trigger, and a canonical reference so the obligation applies before any plan, task ledger, or lifecycle skill exists. The corrected communication SHALL be the result; the kit SHALL NOT require a worksheet, score, invocation log, hidden draft, controlled vocabulary, banned-word system, fixed response template, or writing lifecycle.
+
+The producer SHALL compare a rewrite with its source before using it. It SHALL
+reject added jargon or abstraction that makes the text harder to understand
+without necessary precision. Clear owner-approved wording SHALL be preserved
+when an actual rewrite attempt produces no clearer faithful alternative;
+change for its own sake SHALL NOT count as improvement. Necessary meaning,
+technical precision, and required metadata SHALL remain intact. Governance
+SHALL retain ownership of this rule and the existing skill SHALL perform the
+bounded rewrite and reconciliation.
 
 #### Scenario: Substantial conversation precedes an artifact
 - **WHEN** an agent is about to present substantial governed reasoning before a plan or task ledger exists
@@ -1704,6 +1917,14 @@ Governance SHALL own the complete universal rule. The managed root block SHALL p
 #### Scenario: Simpler wording may change protected meaning
 - **WHEN** a proposed simplification may alter an important outcome, behavior, responsibility, authority, risk, architecture, permission, safety rule, or other protected meaning
 - **THEN** the producer leaves that change unapplied and uses the existing governed confirmation or correction route
+
+#### Scenario: Brief response needs plain language
+- **WHEN** an agent writes a brief response or ordinary progress message
+- **THEN** it uses plain, direct wording without requiring the formal rewrite operation solely because it is a message
+
+#### Scenario: Rewrite makes clear wording harder to understand
+- **WHEN** a rewrite of clear owner-approved wording adds unnecessary jargon or abstraction
+- **THEN** the producer rejects that candidate and preserves the clearer source wording, with the existing operation's concrete retention reason
 
 ### Requirement: Supporting work remains tied to the objective that requires it
 Supporting work SHALL continue to serve the roadmap objective or standalone owner objective that caused it to exist. It MAY use a separate OpenSpec change when combining it with the rest would create a material authority, safety, permission, rollback, recovery, delivery, risk, or proof problem. The separate change SHALL produce a coherent and safe result that can be implemented, reviewed, and proved honestly on its own, while preserving the original objective, discovery reason, relevant requirements, and stopping conditions.
@@ -1965,7 +2186,7 @@ Operations SHALL own one canonical publishing-destination rule used by outbound 
 
 Integration of a governed change branch SHALL preserve its relied-upon commit identities and create a verified no-fast-forward merge boundary when the qualified integration target permits merge commits. A permitted direct route SHALL create and verify that boundary locally before publication. A required-PR route SHALL require an allowed merge-commit method and SHALL verify the resulting remote merge identity, exact parents, and preserved checkpoints before cleanup. Squash, rebase, an incompatible linear-history rule, or a merge result whose parents cannot be verified SHALL NOT satisfy this checkpoint-preserving integration contract. The workflow SHALL scope the rule to governed change integration and SHALL NOT change repository settings, mandate a pull request, bypass a rule, or impose the method on unrelated branches.
 
-Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the actual local or remote integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. It SHALL then update the qualified local target to the verified integration result when necessary and safe, and use ordinary Git worktree removal and merged local-branch deletion without force. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
+Local cleanup SHALL occur only after verifying the integrated completion tip **C** and preserved accepted checkpoint **A** are present in the actual local or remote integration result; the integration target and parents are exact; the worktree is clean; no untracked recovery artifacts exist; no other active workspace needs the branch; and no unresolved or ambiguous Git operation remains. When the worktree is not an intentionally retained completed Paseo workspace, it SHALL then update the qualified local target to the verified integration result when necessary and safe, and use ordinary Git worktree removal and merged local-branch deletion without force. When the worktree belongs to a completed Paseo workspace retained by default, ordinary completion SHALL preserve that worktree and local branch until exact later owner archive Direction, successful Paseo archive, and verified worktree release make the remaining merged-branch cleanup eligible. Failure or uncertainty SHALL retain the branch and worktree and report exact branch, tip, cleanliness, publication state, failed operation, and recovery owner.
 
 Before integration, the completion tip SHALL contain or descend from every recovery checkpoint whose content remains necessary to the completed result. A recovery checkpoint left outside the proposed integration ancestry SHALL block cleanup until it is incorporated through an authorized descendant or retained through an explicitly qualified continuing branch.
 
@@ -1977,7 +2198,7 @@ The verified merge/default ref and independently verified topic-ref presence or 
 
 Git and OpenSpec SHALL remain the live operational and lifecycle sources. Operations SHALL durably record only the initial binding, relied-upon checkpoints, consequential publication, integration, and cleanup results, and exact facts required to recover from an abnormal stop. It SHALL NOT maintain a parallel disposition state machine in prose.
 
-Historical cleanup SHALL be an explicitly invoked Operations maintenance procedure and SHALL NOT be a prerequisite, stage, proof obligation, or acceptance condition of ordinary Change Complete. It SHALL begin with an exact read-only inventory and remove only a clean worktree contained in the intended repository and a local branch already merged into the selected local target, using ordinary worktree removal followed by merged branch deletion. Remote deletion SHALL additionally require exact or standing authority, current remote inspection, and proof that the remote branch tip is contained in the published default branch. Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be retained and reported. `git worktree prune` SHALL be limited to inspected administrative records for already-missing directories, use a dry-run before mutation, and SHALL NOT substitute for worktree removal or branch deletion.
+Historical cleanup SHALL be an explicitly invoked Operations maintenance procedure and SHALL NOT be a prerequisite, stage, proof obligation, or acceptance condition of ordinary Change Complete. It SHALL begin with an exact read-only inventory and remove only a clean worktree contained in the intended repository and a local branch already merged into the selected local target, using ordinary worktree removal followed by merged branch deletion. A worktree backing an intentionally retained completed Paseo workspace SHALL remain ineligible until exact owner Direction authorizes archive of that workspace and the Paseo archive route verifies worktree release. Remote deletion SHALL additionally require exact or standing authority, current remote inspection, and proof that the remote branch tip is contained in the published default branch. Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be retained and reported. `git worktree prune` SHALL be limited to inspected administrative records for already-missing directories, use a dry-run before mutation, and SHALL NOT substitute for worktree removal or branch deletion.
 
 #### Scenario: Recovery checkpoint is outside the integration tip
 - **WHEN** a recovery checkpoint contains necessary facts or changes but is not an ancestor of proposed completion tip **C**
@@ -1989,11 +2210,11 @@ Historical cleanup SHALL be an explicitly invoked Operations maintenance procedu
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
 
 #### Scenario: Pull-request integration preserves governed checkpoints
 - **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, and only then performs eligible local cleanup
+- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
 
 #### Scenario: Repository merge method is incompatible
 - **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
@@ -2072,3 +2293,226 @@ Change Initiate SHALL invoke the shared rule immediately before its first-plan c
 #### Scenario: Stated specification result contradicts the planning sources
 - **WHEN** a plan states that removing four duplicate scenarios will leave 12 titles but the accepted requirement, complete scenarios, and proposed delta operation show that 14 valid scenarios will remain
 - **THEN** readiness fails with the two omitted titles identified before the plan is checkpointed or dispatched for substantive review
+
+### Requirement: Completed Paseo workspaces are retained until explicitly archived
+
+OpenSpec change archival SHALL remain an ordinary Change Complete responsibility and SHALL be independent of Paseo workspace archival. After successful integration, a Paseo workspace SHALL be retained by default even when every existing archive-safety predicate passes. Passing those predicates SHALL establish only that archival would be safe; it SHALL NOT authorize or select archival. Archival SHALL require later exact owner Direction for the named retained workspace after the owner is told that the operation releases/removes the backing worktree and may terminate the hosted agent session. The later route SHALL freshly requalify every existing archive guard, archive only that exact workspace, verify inactive state, worktree release, and retained history, and then perform any remaining eligible merged-branch cleanup. Ordinary Git cleanup SHALL NOT independently remove the backing worktree of an intentionally retained Paseo workspace.
+
+#### Scenario: Completed workspace is retained by default
+- **WHEN** integration succeeds and every workspace archive-safety predicate passes but no exact owner archive Direction exists
+- **THEN** Change Complete archives the OpenSpec change, retains the Paseo workspace and its backing worktree, and produces no Paseo archive operation
+
+#### Scenario: Archive eligibility does not grant authority
+- **WHEN** the retained workspace is safe to archive
+- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
+
+#### Scenario: Owner sees the archive consequence
+- **WHEN** archival of a retained workspace is proposed
+- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
+
+#### Scenario: Explicit archive direction still requires fresh safety qualification
+- **WHEN** the owner directs archival of the exact retained workspace
+- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
+
+#### Scenario: Retained workspace can be archived later
+- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
+- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
+
+### Requirement: Governed mutation uses generic Git placement
+Governed change mutation SHALL qualify the exact repository, canonical `change/<change-name>` branch, registered worktree in the repository's common Git directory, process cwd, same-branch worktree ambiguity, relevant active Git operation, lifecycle checkpoint, and any independently required cleanliness. Native non-Paseo placement SHALL NOT depend on Paseo installation, launcher, daemon, provider, model, version, inventory, agent identifier, or startup-cwd environment variables. For a Paseo-bound lifecycle entered outside the canonical workspace, exact repository, branch and checkpoint transfer qualification SHALL precede generic mutation placement. The source session SHALL NOT create or adopt a generic Git worktree merely to satisfy placement. When an eligible route exists, OSGK SHALL provision or reuse the Paseo workspace, return the exact workspace action and complete copyable receiving-agent continuation in the same response, and stop. Only the owner-started destination session SHALL apply ordinary Git placement, checkpoint and lifecycle cleanliness checks plus actual session/startup cwd and canonical `PASEO_AGENT_CWD` equality before mutation; changing a command cwd SHALL NOT substitute for actual session placement. An occupied foreign checkout without an exact reusable workspace SHALL NOT be attached automatically; native work remains available, while a Paseo-bound mutation stops with the exact placement limitation. A concrete provisioning incompatibility SHALL stop dependent mutation without imposing a global native gate. Existing workspace comparison metadata SHALL NOT be repaired or used as a new admission condition. Questions and unrelated safe work SHALL remain available when Paseo provisioning, naming, diagnostics, or cleanup fails.
+
+#### Scenario: Correct registered placement proceeds
+- **WHEN** the process cwd is inside the unique registered worktree for the canonical branch at the required checkpoint and no relevant active Git operation conflicts
+- **THEN** native governed mutation may proceed without a Paseo admission decision; a Paseo-bound agent also satisfies actual session placement
+
+#### Scenario: Protected primary checkout refuses mutation
+- **WHEN** change-relative mutation is requested from the primary checkout on the configured default branch
+- **THEN** placement refuses the mutation and identifies the canonical change branch and worktree needed
+
+#### Scenario: Wrong or ambiguous worktree refuses mutation
+- **WHEN** cwd is outside the canonical worktree, the branch is wrong, or more than one plausible same-branch worktree exists
+- **THEN** placement refuses without changing branch or worktree identity
+
+#### Scenario: Ordinary dirt is placement-neutral
+- **WHEN** the unique repository, branch, worktree, cwd, operation, and checkpoint facts agree but the worktree contains ordinary authorized changes
+- **THEN** placement remains valid unless the current lifecycle independently requires cleanliness
+
+#### Scenario: Later lifecycle mutation requires the actual Paseo session
+- **WHEN** a Paseo-bound agent prepares planning, update, execution, review-record or completion mutation
+- **THEN** its actual session/startup cwd and PASEO_AGENT_CWD identify the canonical branch workspace before mutation, in addition to ordinary Git, checkpoint, cleanliness and OpenSpec checks
+
+#### Scenario: Command cwd cannot replace session placement
+- **WHEN** the agent session is outside the canonical Paseo workspace even though a command runs inside it
+- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent
+
+### Requirement: Paseo workspace titles are presentation metadata
+When exactly one active Paseo local-checkout workspace maps to the primary checkout, OSGK SHALL ensure its visible title is `default` without changing the configured Git default branch or creating another primary workspace. A governed change workspace SHALL use the exact canonical branch as its title. Zero matching primary records SHALL be nonblocking. Multiple matching records SHALL remain distinguishable until late bounded reconciliation preserves one uniquely canonical or uniquely active/useful record, normalizes it to `default`, and archives only redundant inactive safely releasable records through Paseo's public workspace lifecycle. Reconciliation SHALL NOT delete or modify the primary Git checkout. If more than one record has simultaneously active or useful state and no safe deterministic canonical choice exists, OSGK SHALL retain them and request one owner selection. Naming or archival failure SHALL remain a presentation limitation rather than a global development blocker.
+
+#### Scenario: Unique primary workspace is normalized
+- **WHEN** exactly one active local-checkout workspace maps to the primary checkout
+- **THEN** its title becomes or remains `default` while its Git branch is unchanged
+
+#### Scenario: Duplicate primary records remain distinguishable until qualified
+- **WHEN** multiple active workspace records map to the primary checkout
+- **THEN** OSGK reports the duplicates and does not rename or archive them until one canonical record and every redundant safely releasable record can be proved
+
+#### Scenario: Safe duplicate primary records converge
+- **WHEN** one primary-checkout record is uniquely canonical or uniquely active/useful and every other matching record is inactive and safely releasable
+- **THEN** OSGK preserves and normalizes that record to `default`, archives the redundant records through the public Paseo lifecycle, and leaves the primary Git checkout unchanged
+
+#### Scenario: Useful duplicate records require owner selection
+- **WHEN** more than one primary-checkout record has simultaneously active or useful state and no safe deterministic canonical choice exists
+- **THEN** OSGK retains every candidate and requests one owner selection without blocking unrelated development
+
+#### Scenario: Change title preserves branch identity
+- **WHEN** a governed workspace title is set to `change/<name>`
+- **THEN** its underlying branch remains the same exact canonical branch
+
+### Requirement: Paseo provisioning creates one exact workspace with a qualified base
+OSGK SHALL expose one bounded Paseo provisioning operation that resolves a validated explicit `PASEO_CLI` before normal platform `PATH`, supports Windows command shims and Linux executables, inspects Git worktrees and public workspace inventory when available, and creates at most one Paseo-owned worktree/workspace for the exact canonical branch. An absent branch SHALL use branch-off with the qualified base; an existing unoccupied branch MAY use checkout-branch without a comparison-accuracy promise. Existing branches SHALL retain their exact checkpoint and history, including commits absent from the default. Only workspaces created with a new branch SHALL satisfy the comparison-base requirement before success. Existing-branch workspaces SHALL disclose inaccurate or unavailable Paseo comparisons and use Git for authoritative history/diffs, without repair or a comparison gate. An existing occupied non-Paseo checkout without a reusable workspace SHALL be preserved and SHALL NOT be automatically attached, duplicated, deleted or recreated; native work remains possible, while Paseo-bound mutation reports the exact limitation. Ambiguous or unexpected occupancy remains a stop. Provisioning SHALL verify the resulting workspace id, title, worktree path, branch, and checkpoint and return those facts with one owner action and a complete copyable receiving-agent continuation in the same successful response. The continuation SHALL identify the lifecycle action, repository, change, canonical branch, exact checkpoint, workspace/path identity, applicable authority, unresolved evidence, and required destination placement requalification. It SHALL NOT defer the continuation until another owner request, decide governance admission, launch a provider, choose a model, wait for an agent, persist a registry, or act as a control plane.
+
+When automatic invocation is unavailable before a create attempt, or when one automatic attempt remains unresolved after bounded read-only reconciliation, provisioning SHALL return an exact platform-appropriate manual command for the same qualified new- or existing-branch creation contract whenever supported public syntax and a usable launcher form have been validated. The command handoff SHALL include the validated launcher/invocation form, repository path, exact canonical branch and checkpoint, deterministic slug, exact title, JSON request, expected postconditions, and current eligibility to execute. The owner MAY run it at most once only after a fresh precheck proves the target workspace absent, the branch unoccupied for worktree creation, no branch occupancy conflicts, no earlier create attempt remains ambiguous, and the applicable branch preconditions hold: an existing branch retains the verified handoff checkpoint; an absent branch is created from the qualified default at the authorized checkpoint. Manual execution SHALL receive the same read-only postcondition verification and SHALL NOT be retried automatically or manually while its result is ambiguous. If no supported public syntax or usable launcher form can be established, provisioning SHALL return that exact incompatibility and SHALL NOT fabricate a command.
+
+#### Scenario: Exact workspace is provisioned
+- **WHEN** the canonical branch exists at the qualified checkpoint and is not checked out in another worktree
+- **THEN** provisioning supports one workspace on that existing branch with deterministic slug and exact title, preserving its checkpoint/history and verifying its identity without requiring correct comparison metadata
+
+#### Scenario: Exact existing workspace is reused
+- **WHEN** Git and public Paseo inventory identify one workspace/worktree already matching the canonical branch, path, and checkpoint
+- **THEN** provisioning returns that workspace without creating another or requiring legacy comparison-base repair
+
+#### Scenario: Unexpected branch occupancy stops before create
+- **WHEN** the canonical branch is already checked out at an unexpected path or has ambiguous workspace ownership
+- **THEN** provisioning stops before create and does not request a suffix branch
+
+#### Scenario: Ambiguous create is reconciled without retry
+- **WHEN** the single create attempt times out, is interrupted, or returns an ambiguous failure
+- **THEN** provisioning makes no second create call, polls only read-only Git and public Paseo facts for at most 120 seconds, returns verified delayed success when the exact worktree appears, and otherwise returns unresolved without a duplicate identity
+
+#### Scenario: Provisioning is unavailable
+- **WHEN** automatic invocation cannot complete but supported public syntax and a usable platform launcher form are established
+- **THEN** the handoff returns the exact manual command, expected postconditions, and execution eligibility without becoming a global governance failure or blocking unrelated safe work
+
+#### Scenario: Exact manual command cannot be constructed
+- **WHEN** no supported public syntax for the applicable creation route or usable platform launcher form can be validated
+- **THEN** provisioning returns the exact incompatibility without fabricating a command, changing Git state, or becoming a governance admission gate
+
+#### Scenario: Manual fallback is the first create attempt
+- **WHEN** automatic invocation became unavailable before any create call and a fresh precheck proves the target workspace absent, branch/worktree occupancy qualified for branch-off or checkout-branch, and the applicable checkpoint conditions satisfied
+- **THEN** the owner may run the qualified returned command once and OSGK verifies only its postconditions before returning the ordinary provider-start handoff
+
+#### Scenario: Unresolved automatic create does not become a blind manual retry
+- **WHEN** one automatic create attempt remains ambiguous after bounded reconciliation
+- **THEN** the returned manual command is marked ineligible until a later fresh precheck proves the earlier attempt is no longer ambiguous and the exact workspace/worktree remains absent
+
+#### Scenario: Manual fallback remains ambiguous
+- **WHEN** the owner-run command times out, is interrupted, or has an ambiguous result
+- **THEN** OSGK performs read-only reconciliation and returns verified success or unresolved without another create call, suffix identity, branch repair, provider launch, registry, or watcher
+
+#### Scenario: Existing branch without a reusable workspace is preserved
+- **WHEN** the canonical branch exists at the verified handoff commit but no workspace can be reused
+- **THEN** an unoccupied branch may use checkout-branch while preserving that branch and its history without requiring its HEAD to equal the default tip; an occupied foreign checkout remains native and is not replaced or automatically attached
+
+#### Scenario: Absent branch is created from the qualified default
+- **WHEN** the canonical branch and target workspace/path are absent and the qualified local default ref equals the authorized checkpoint
+- **THEN** provisioning requests one branch-off workspace creating that exact branch and verifies identity, checkpoint and comparison base
+
+#### Scenario: Existing-branch comparisons need not be accurate
+- **WHEN** a newly created workspace uses an existing branch and its comparison metadata is inaccurate or unavailable
+- **THEN** OSGK may report checkout-branch creation success after identity/checkpoint checks, states that Git is authoritative for the diff, and neither requires a base argument nor repairs metadata
+
+#### Scenario: Qualified existing checkout remains native without reconstruction
+- **WHEN** the existing branch occupies one exact registered non-Paseo checkout at the verified checkpoint and no reusable workspace exists for it
+- **THEN** OSGK preserves that checkout without automatic attachment, another worktree, deletion or reconstruction; native Git work remains eligible and a Paseo-bound mutation returns the exact placement limitation
+
+#### Scenario: Native initiation needs no Paseo
+- **WHEN** OSGK initiates a change outside the optional Paseo workflow
+- **THEN** it creates or adopts the canonical branch and worktree through Git under Operations without requiring Paseo installation, launcher lookup, daemon access or provider selection
+
+#### Scenario: Concurrent creation or base advancement invalidates the result
+- **WHEN** Paseo returns a suffixed branch/path or a created checkpoint differs from the authorized checkpoint
+- **THEN** OSGK reports unresolved creation with observed recovery identities, makes no second create call and performs no automatic cleanup or Git repair
+
+### Requirement: Helper-provisioned Paseo workspaces compare against the qualified default branch
+
+When creating a new branch and workspace together through its optional Paseo
+adapter, OSGK SHALL record the qualified local default as the comparison base
+and verify that exact ref before reporting
+successful creation. Paseo SHALL be able to expose the full branch diff from
+the common ancestor with that ref and individual branch-only commits. No
+manual base selection or metadata repair SHALL be required.
+
+The adapter SHALL observe comparison metadata read-only and SHALL NOT rewrite
+it, move existing Git refs or change existing history, index or working-tree
+contents. Paseo's authorized new branch/worktree and normal metadata creation
+remain permitted. Existing workspaces SHALL retain ordinary exact reuse without repair or a
+comparison gate. Eligible checkout-branch workspaces for existing branches SHALL
+also be exempt from Paseo comparison accuracy and verification; OSGK SHALL state
+that Git is authoritative without repairing metadata. These cases are outside the new-branch
+comparison contract.
+
+For new-branch creation, unqualified default facts, incompatible comparison
+observations or failed verification SHALL yield an explicit unsuccessful result with recovery
+facts, no false success, no second create attempt and no metadata repair.
+This SHALL NOT become a global governance or native Git admission gate.
+
+#### Scenario: New workspace records the qualified local default
+- **WHEN** OSGK successfully creates a new canonical branch and its Paseo workspace together
+- **THEN** the workspace records and verifies the qualified display name and exact local default ref before creation success is reported
+
+#### Scenario: A differently named default branch is respected
+- **WHEN** new-branch creation uses a qualified local default with a name other than main
+- **THEN** creation uses that exact local branch rather than a hard-coded main or remote substitute
+
+#### Scenario: Branch commits remain visible after divergence
+- **WHEN** commits are added after new-branch workspace creation and the default advances independently
+- **THEN** Paseo exposes the merge-base branch diff and expected branch-only commits
+
+#### Scenario: New-branch comparison disagrees with Git
+- **WHEN** Paseo's new-branch comparison base or reported branch delta disagrees with the qualified Git expectation
+- **THEN** OSGK does not claim the accurate-diff outcome, makes no second creation attempt and does not repair Paseo metadata
+
+#### Scenario: Legacy reuse requires no repair
+- **WHEN** the helper finds an exact reusable workspace whose comparison base is incorrect
+- **THEN** ordinary reuse remains available without comparison metadata writes or repair requirements
+
+#### Scenario: Failed comparison observation does not cause another creation
+- **WHEN** a workspace created with a new branch has a comparison base that cannot be verified
+- **THEN** the helper reports unsuccessful setup, retains observed workspace/Git state and never retries creation or manufactures metadata
+
+#### Scenario: Read-only entry points stay independent
+- **WHEN** the helper runs without apply or in session-verification mode
+- **THEN** it writes no refs or metadata and session verification retains its daemon-independent placement contract
+
+### Requirement: Governed handoffs transfer a verified exact checkpoint
+
+Before issuing an outgoing committed-state handoff, OSGK SHALL push the exact
+checkpoint to the qualified canonical remote and same-named branch under the
+applicable publication authority, then independently verify the remote object
+ID equals that checkpoint. Unavailable authority, unsafe ancestry, failed push
+or unverifiable publication SHALL stop the outgoing handoff without force,
+implicit publication of other refs or a false success claim.
+
+On incoming handoff, OSGK SHALL fetch the named branch from the named canonical
+remote and verify the referenced commit exists and belongs to the fetched
+branch before assessing local checkpoint/branch availability or provisioning a
+workspace. A newer remote tip SHALL NOT silently replace the required commit.
+Ordinary local identity, occupancy, divergence and cleanliness guards SHALL
+apply after transfer verification; unavailable or conflicting state SHALL be
+preserved without resetting refs or recreating the change from default.
+
+#### Scenario: Exact outgoing commit is published and independently verified
+- **WHEN** an authorized outgoing checkpoint handoff is prepared
+- **THEN** publication uses the exact commit and same-named remote branch without force, and independent remote observation proves that exact object ID before the handoff is issued
+
+#### Scenario: Incoming checkpoint is absent locally before fetch
+- **WHEN** the named incoming commit is not yet available in the local object database
+- **THEN** OSGK fetches the named branch and verifies the commit before reporting availability or attempting provisioning
+
+#### Scenario: Remote branch has advanced after the handoff
+- **WHEN** the fetched named branch contains a descendant of the referenced checkpoint
+- **THEN** OSGK verifies the referenced commit's ancestry and retains that exact required checkpoint, preserving local conflict guards instead of substituting the remote tip
+
+#### Scenario: Transfer verification fails
+- **WHEN** push verification, incoming fetch, commit existence or named-branch ancestry cannot be established
+- **THEN** OSGK reports the failed transfer and does not issue a successful outgoing handoff or provision from an unverified incoming checkpoint

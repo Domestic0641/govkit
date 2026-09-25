@@ -49,6 +49,20 @@ Direct entry and Plan Review ownership remain unchanged.
   complete plan, roadmap trace, records, history,
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
+- When Stage 2 accepts detailed correction realization, preserve it from any
+  qualified source at equal or greater execution fidelity. For external advice,
+  consume it as prior work under External Advisory and Review & Response and
+  apply the [downstream-fidelity rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+  Adapt only current OpenSpec mechanics, confirmed meaning, host results, and
+  explicit Stage 2 divergences; do not silently redesign accepted realization.
+  Reconcile exact requirement/scenario edits, remediation, substantial draft
+  locators, Documentation Plan changes, Evidence and
+  Acceptance Plan changes, boundaries, and proof obligations into their owning
+  proposal, design, specifications, tasks, plans, or change-local support.
+  Reconcile `tasks.md` under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks).
+  Precise review/support references may carry detail; a finding label, remote
+  Issue, or generic correction instruction alone may not. Check that a fresh
+  executor can work from repository-local sources.
 
 ## Consult when applicable
 
@@ -92,6 +106,15 @@ not load it merely because it is listed.
 
 ## Authority gate and declaration
 
+For a Paseo-bound agent outside the canonical workspace, apply Harness
+Workspaces' transfer-before-placement rule before Operations' generic mutation
+placement. Do not create or adopt a generic Git worktree as a substitute. Use
+canonical [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+once, return its complete owner-started fresh-session handoff, and stop. The
+destination then requires Operations' generic Git placement plus actual startup
+cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
+Operations directly. Never launch a replacement.
+
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected existing
 paths, validation, evidence dependencies, and return route. Return raw Question
@@ -113,9 +136,10 @@ with these exact values:
 
 1. Invoke Operations to detect and resume the exact bound branch and worktree,
    verify the trusted base and current tip, and stop on unavailable,
-   conflicting, occupied, dirty, or ambiguous state. Do not create a branch or
-   workspace for the correction. Then verify the qualified correction packet and that no unresolved strategic
-   choice, independent outcome, path, effect, or risk remains. A review-origin
+   conflicting, Git branch or worktree occupancy, dirty, or ambiguous state.
+   Do not create a branch or workspace for the correction. Then verify the
+   qualified correction packet and that no unresolved strategic choice,
+   independent outcome, path, effect, or risk remains. A review-origin
    packet must contain the complete confirmed changed and preserved protected
    meaning, affected paths and consequences, authority, validation and evidence
    dependencies, and Update-to-Plan-Review sequence. If any part is missing,
@@ -159,10 +183,11 @@ with these exact values:
 6. When the correction changes a delta specification, apply Operations'
    archive-applicability protocol before checkpointing and include its result
    in the Plan Review packet.
-7. Validate every mutation. For successive corrections to the same unpublished
-   plan, amend its existing governed working commit through stability. If it is
-   published, depended on, or otherwise unsafe to amend, preserve it and put
-   all remaining corrections in one explicitly linked consolidated successor.
+7. Validate every mutation, then use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+   with the correction packet and evidence of prior reliance. Preserve commits
+   already used by substantive review, even if unpublished. Record only the
+   authorized corrections; follow Operations if amendment is unsafe or another
+   commit is needed. Existing correction limits still apply.
 8. Return every plan mutation first to Plan Review with:
    - immutable run base and current working commit/tree;
    - prior/current checkpoints and predecessor/successor links;
@@ -187,11 +212,10 @@ with these exact values:
   checks, and `git diff --check`.
 - Follow Operations for one governed plan-correction run. Supply exact paths,
   dependencies, `update:` message, handoff, amendment-safety evidence, and
-  stops. Use its [checkpoint decision
-  table](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action):
-  amend the safe plan-run working commit and create a consolidated successor
-  only after a genuine amendment-safety failure. Do not create one commit per
-  correction.
+  stops. Use its [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  before returning to Plan Review. Preserve every reviewed commit. Each later
+  batch still needs authorization; another commit cannot bypass missing safety
+  evidence or justify a commit per finding.
 
 ## Stop and return
 

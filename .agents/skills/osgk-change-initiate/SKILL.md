@@ -42,24 +42,60 @@ proposal or authoring authority. Direct entry remains available.
   paths. Read the authorized
   outcome, roadmap trace, existing first-plan artifacts, project standards,
   evidence, overlap, and history.
-- The owner may use Operations'
-  [external-advisory procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work).
-  Operations owns direction classification and any one-time safe publication
-  of an outbound checkpoint; this skill does not create that authority or
-  duplicate the publication procedure.
-  The external agent may perform only read-only outcome and repository
-  analysis, architecture and alternative analysis, boundary and dependency
-  development, evidence and acceptance planning, owner-choice development,
-  and candidate protected meaning or artifact content, including work on a
-  new idea with no existing change artifact. The presiding governed agent
-  retains local OpenSpec admission, schema-path resolution, roadmap or
-  improvement effects, protected-meaning and mutation admission, writes,
-  validation, checkpointing, and the Plan Review handoff.
-  Before Change Initiate reports durable incorporation of returned external
-  work complete, it must record the source-preservation result required by
-  Operations in its existing plan or support-material decision. Without that
-  result, Change Initiate remains incomplete.
 
+## External Advisory
+
+### External advisor task
+
+Perform read-only `## Qualify the roadmap relationship` and `## Develop the
+intended planning meaning`. Develop the recommended protected meaning for `##
+Confirm the protected planning meaning` without performing confirmation. Use the
+content requirements of `## Create the OpenSpec plan` to develop proposal,
+design, requirements/scenarios, tasks, Evidence and Acceptance Plan,
+Documentation Plan, support, and significant drafts where evidence permits; do
+not perform workspace, scaffold, mutation, validation, checkpoint, or handoff
+operations. Apply materially triggered Planning & Exploration, Research &
+Decisions, Architecture & Design, Documentation, and Testing & Evidence methods.
+Admission, owner confirmation, host/OpenSpec qualification, and writes remain
+local.
+
+### Outbound assignment
+
+Supply the authorized outcome or proposed target, roadmap relationship if known,
+exact project-context checkpoint, owner decisions, and material constraints.
+Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not duplicate the Initiate procedure.
+
+### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before protected-plan decisions.
+
+Consume applicable prior work in `## Develop the intended planning meaning`;
+perform host checks and present recommended protected meaning through `##
+Confirm the protected planning meaning`. After confirmation and host/OpenSpec
+qualification, use the detailed realization in `## Create the OpenSpec plan`.
+Record accepted, narrowed, rejected, and contradicted substance and its reasons.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+Assign each accepted prescription to its owning proposal, design, specification,
+`tasks.md`, Evidence and Acceptance Plan, Documentation Plan, or change-local
+support surface. Apply Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when translating prescriptions into tasks. Preserve substantial drafts locally with exact Documentation
+Plan and implementing-task locators. Tasks contain decision-bearing detail or
+exact local references, boundaries, and proof. Run the repository-only
+fresh-agent test before Plan Review; no executor should rediscover settled
+architecture, document structure, or evidence strategy.
+
+When a substantial accepted document draft exists, preserve it in an existing
+plan or support location before finalizing tasks. Record its exact locator and
+full-document, section, or supporting scope in the Documentation Plan. Each
+implementing task names its target, draft locator and governing portion,
+protected content and boundaries, permitted mechanical or editorial changes,
+return-to-planning conditions, and delivery proof. An Issue or conversation
+locator does not satisfy this requirement.
 ## Consult when applicable
 
 A listed reference is required when its stated trigger applies; otherwise do
@@ -207,6 +243,22 @@ execution authority or decide roadmap strategy.
 
 ## Authority gate and declaration
 
+When Paseo is the active outer harness, run the existing
+`.openspec-kit/bin/paseo-workspace.mjs` helper with `--apply` as the sole source
+transition after bootstrap qualification. Bind its change, repository,
+canonical branch, checkpoint, title, and worktree slug to the qualified facts.
+For an absent branch the helper verifies that the qualified local default ref
+equals the checkpoint, then asks Paseo once to create the branch and worktree
+together by public branch-off semantics. For an unoccupied existing branch it may preserve the exact ref through
+checkout-branch with an explicit Paseo comparison limitation; an exact workspace
+may be reused. An occupied foreign checkout without one remains native or
+stops Paseo-bound initiation with the exact limitation, never an attachment. Do not
+create a worktree directly, delegate into the destination with `git -C`, create
+the scaffold, launch a provider, or continue this session after any helper
+result. Follow canonical
+[workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
+for exact reuse, eligible manual fallback, unresolved creation, and conflicts.
+
 When an Evidence and Acceptance Plan proposes or retains tests or supporting
 apparatus, apply the testing standard's proportional tests-and-verification
 rule. Before the first plan is frozen, require the complete retention account
@@ -245,18 +297,41 @@ with these exact values:
 1. For a new target, run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap
-   admission permits exactly one mutation: `openspec new change <name>
-   --schema <schema>`. If the upstream scaffold rejects the name, preserve its
-   diagnostic and stop without retrying under a rewritten name. Immediately
-   after scaffolding, run ordinary existing-change preflight before writing any
-   planning artifact. Bootstrap admission never substitutes for that check or
-   for a later mutation admission.
-   After ordinary admission and before the first protected plan write, invoke
-   Operations' governed-lineage procedure. Create `change/<change-name>` at the
-   verified default-branch checkpoint or explicitly adopt the one eligible
-   existing tool workspace; stop on ambiguity, occupancy, dirt, or mismatched
-   identity. Carry the exact repository, worktree, branch, trusted base, and
-   tip into the first plan and Plan Review handoff. Inspect the project-owned
+   preflight qualifies runtime, root, schema, templates, and unused change
+   identity only; it authorizes no change-relative mutation or scaffold.
+   For native initiation, invoke Operations' governed-lineage procedure and
+   create or adopt `change/<change-name>` at the verified default-branch
+   checkpoint. For Paseo-hosted initiation, call the existing helper once with
+   `--apply`; do not separately run branch, worktree, scaffold, or destination
+   commands. Every automatic, reused, manual-eligible, unresolved, or
+   conflicting result terminates the source session with its exact owner
+   action.
+
+   A successful automatic or reused result returns exactly one final response
+   titled `# Governed Change Initiate Continuation`. The whole response must
+   contain the workflow, repository, change, branch, qualified base,
+   checkpoint, exact Paseo workspace identity, lifecycle position, and fresh
+   destination instructions. When material pre-incorporation external advice
+   applies, include the complete External Governed Work Packet and label it as
+   prior inbound work. Use Governance's qualified presentation exception: no
+   introduction, trailing prose, ordinary footer, or instruction to select a
+   fragment. This presentation grants no destination authority. If required
+   input is missing, truncated, inaccessible, or inconsistent, stop instead of
+   reconstructing or summarizing it.
+
+   The fresh destination session resumes this procedure by invoking the same
+   helper with `--verify-session`. That daemon-independent mode requires exact
+   generic Git placement at the bound branch and checkpoint plus canonical
+   `PASEO_AGENT_CWD` equality with the current governed worktree. It makes no
+   Paseo CLI or daemon call. Only after that gate passes invoke
+   `openspec new change <name> --schema <schema>`. If the upstream scaffold
+   rejects the name, preserve its diagnostic and existing branch/workspace and
+   stop without retrying under a rewritten name. Immediately after
+   scaffolding, run ordinary existing-change preflight before writing any
+   planning artifact. Bootstrap preflight never substitutes for destination
+   placement, ordinary preflight, or a later mutation admission. Carry the
+   exact repository, worktree, branch, trusted base, and tip into the first
+   plan and Plan Review handoff. Inspect the project-owned
    portion of root `AGENTS.md` for `Repository publication policy` and its
    `Policy: <value>`. Treat `local-only`, `publish-on-reliance`, and
    `pull-request` as legacy values that require explicit migration. Otherwise,
@@ -327,6 +402,11 @@ with these exact values:
    files. When behavior changes or remains uncertain, omit the marker and
    create the schema-reported delta artifacts. Supply the classification and
    evidence to Plan Review; metadata alone is not proof.
+   When applicable validated advisory realization exists, create the
+   schema-reported artifacts from confirmed meaning, validated realization,
+   host results, and recorded divergences. Do not reconstruct unaffected
+   advisory substance from the shorter confirmation summary.
+   Use Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when authoring `tasks.md` from confirmed meaning and local sources.
    Immediately before the existing owner confirmation, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    decision-bearing protected-meaning preview. After authoring substantial

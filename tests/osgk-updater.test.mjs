@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -8,8 +8,9 @@ import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
-  piCompatibilityRoot, planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runUpgradeCli,
-  requireGitHubCliVersion, sha256, splitManagedBlock, validateArchiveListing, validateInstalledState, validateReleaseManifest,
+  piCompatibilityRoot, planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runTarAttempt,
+  runUpdaterCommand, runUpgradeCli, requireGitHubCliVersion, sha256, splitManagedBlock, updaterFailureResult,
+  validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 const digest = (value) => sha256(Buffer.from(value));
@@ -45,7 +46,7 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   assert.deepEqual(calls, ['/project']);
   assert.equal(value.checkpoint, 'unchanged');
   assert.equal(value.piCompatibility.recommendation, 'upgrade');
-  assert.match(value.piCompatibilityMessage, /upgrade recommended/u);
+  assert.match(value.piCompatibilityMessage, /upgrade required/u);
 });
 
 test('prepared outcomes inspect incoming state while already-current inspects the target', () => {
@@ -57,6 +58,14 @@ async function put(root, path, value, executable = false) {
   await mkdir(dirname(join(root, path)), { recursive: true });
   await writeFile(join(root, path), value);
   if (executable) await chmod(join(root, path), 0o755);
+}
+
+function createArchive(archive, source) {
+  const primary = spawnSync('tar', ['-czf', archive, '-C', source, '.'], { encoding: 'utf8' });
+  if (primary.status === 0) return;
+  if (primary.error) throw primary.error;
+  const portable = (value) => value.replaceAll('\\', '/');
+  execFileSync('tar', ['--force-local', '-czf', portable(archive), '-C', portable(source), '.']);
 }
 
 test('canonical schemas reject unsafe, colliding, and installed source paths', () => {
@@ -88,12 +97,65 @@ test('GitHub CLI minimum is explicit', () => {
   assert.throws(() => requireGitHubCliVersion('gh version 2.98.9 (test)'), /github-cli-unsupported/);
 });
 
+test('command launch failures are unavailable while exits and tolerant callers retain their results', () => {
+  const missing = `osgk-command-that-does-not-exist-${process.pid}`;
+  assert.throws(
+    () => runUpdaterCommand(missing, [], { code: 'caller-specific' }),
+    (error) => error.code === 'tool-unavailable' && error.errorCode === 'ENOENT' && error.cause?.code === 'ENOENT',
+  );
+  assert.throws(() => runUpdaterCommand(process.execPath, ['-e', 'process.exit(7)'], { code: 'caller-specific' }), /caller-specific/u);
+  const tolerated = runUpdaterCommand(missing, [], { code: 'caller-specific', allowFailure: true });
+  assert.equal(tolerated.error?.code, 'ENOENT');
+});
+
+test('CLI failure payload identifies unavailable gh and tar without exposing the raw cause', () => {
+  for (const operation of ['gh', 'tar']) {
+    const cause = Object.assign(new Error('private launch detail'), { code: 'ENOENT' });
+    const payload = updaterFailureResult(Object.assign(new Error('tool-unavailable'), {
+      code: 'tool-unavailable', operation, errorCode: 'ENOENT', cause,
+    }));
+    assert.deepEqual(payload, {
+      status: 'failed', code: 'tool-unavailable', operation, errorCode: 'ENOENT',
+      paths: undefined, drift: undefined, branch: undefined, worktree: undefined,
+      remoteCommit: undefined, stderr: undefined,
+    });
+    assert.equal('cause' in payload, false);
+  }
+});
+
+test('tar attempts preserve the current invocation and use GNU-compatible operands only after failure', () => {
+  const archive = 'C:\\Temp\\bundle.tar.gz';
+  const extracted = 'C:\\Temp\\bundle';
+  const firstCalls = [];
+  const first = runTarAttempt(['-xzf', archive, '-C', extracted], 'bundle-extraction-failed', (args) => {
+    firstCalls.push(args); return { status: 0, stdout: '' };
+  });
+  assert.equal(first.status, 0);
+  assert.deepEqual(firstCalls, [['-xzf', archive, '-C', extracted]]);
+
+  const fallbackCalls = [];
+  const fallback = runTarAttempt(['-xzf', archive, '-C', extracted], 'bundle-extraction-failed', (args) => {
+    fallbackCalls.push(args); return fallbackCalls.length === 1 ? { status: 2, stderr: 'drive rejected' } : { status: 0, stdout: '' };
+  });
+  assert.equal(fallback.status, 0);
+  assert.deepEqual(fallbackCalls[1], ['--force-local', '-xzf', 'C:/Temp/bundle.tar.gz', '-C', 'C:/Temp/bundle']);
+
+  assert.throws(
+    () => runTarAttempt(['-tzf', archive], 'bundle-list-failed', () => ({ status: null, error: Object.assign(new Error('missing'), { code: 'ENOENT' }) })),
+    (error) => error.code === 'tool-unavailable' && error.operation === 'tar' && error.errorCode === 'ENOENT',
+  );
+  assert.throws(
+    () => runTarAttempt(['-tzf', archive], 'bundle-list-failed', () => ({ status: 2, stderr: 'invalid archive' })),
+    (error) => error.code === 'bundle-list-failed' && error.stderr === 'invalid archive',
+  );
+});
+
 test('acquisition freezes one immutable release and requires native release and asset verification', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-acquire-')); const staging = join(root, 'staging'); const destination = join(root, 'download');
   t.after(() => rm(root, { recursive: true, force: true }));
   await put(staging, '.openspec-kit/a.txt', 'new'); await put(staging, '.openspec-kit/templates/agents-block.md', block);
   await put(staging, 'release-manifest.json', `${JSON.stringify(manifest(), null, 2)}\n`);
-  const archive = join(root, 'source.tar.gz'); execFileSync('tar', ['-czf', archive, '-C', staging, '.']);
+  const archive = join(root, 'source.tar.gz'); createArchive(archive, staging);
   const calls = [];
   const gh = (args) => {
     calls.push(args.slice(0, 3).join(' '));
@@ -112,7 +174,7 @@ test('reviewed local candidate requires the complete tuple and never falls back'
   t.after(() => rm(root, { recursive: true, force: true }));
   await put(staging, '.openspec-kit/a.txt', 'new'); await put(staging, '.openspec-kit/templates/agents-block.md', block);
   const manifestBytes = Buffer.from(`${JSON.stringify(manifest(), null, 2)}\n`); await put(staging, 'release-manifest.json', manifestBytes);
-  const archive = join(root, 'candidate.tar.gz'); execFileSync('tar', ['-czf', archive, '-C', staging, '.']);
+  const archive = join(root, 'candidate.tar.gz'); createArchive(archive, staging);
   const tuple = { archive, repository: REPOSITORY, tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: sha256(await readFile(archive)), manifestSha256: sha256(manifestBytes) };
   const acquired = await acquireCandidate(tuple); t.after(() => rm(acquired.root, { recursive: true, force: true }));
   assert.equal(acquired.candidate, true); assert.equal(acquired.manifest.release.sourceCommit, tuple.sourceCommit);

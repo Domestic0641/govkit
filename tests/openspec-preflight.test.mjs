@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { mkdtemp as makeTemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { delimiter, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test, { after } from 'node:test';
 
 const tempRoots = new Set();
+const fixturePrimaries = new Map();
 const mkdtemp = async (...args) => {
   const root = await makeTemp(...args);
   tempRoots.add(root);
@@ -16,6 +17,11 @@ import { resolveExecutable, run, serializeWindowsCommand } from '../.openspec-ki
 
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
 const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
+
+// Keep this suite hermetic: the Paseo placement gate must not depend on the host
+// that happens to run the tests. New Paseo cases supply their evidence explicitly.
+delete process.env.PASEO_AGENT_ID;
+delete process.env.PASEO_AGENT_CWD;
 
 test('Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher', async () => {
   const attempts = [];
@@ -136,12 +142,16 @@ test('exact required version passes after contracts pass', async () => {
 
 test('bootstrap admission accepts an unused change without change-dependent probes', async () => {
   const callLog = join(await mkdtemp(join(tmpdir(), 'osgk-preflight-log-')), 'calls.log');
-  const fixture = await createFixture('1.8.0', { callLog });
+  const fixture = await createFixture('1.8.0', { callLog, primaryOnly: true });
   const result = invokeBootstrap(fixture);
   assert.equal(result.status, 0, result.stderr);
   const admission = JSON.parse(result.stdout);
   assert.equal(admission.admissionMode, 'bootstrap');
   assert.equal(admission.schema.name, 'spec-driven');
+  assert.equal(admission.placement.placement.outcome, 'bootstrap-source-only');
+  assert.equal(admission.placement.placement.mutationAuthorized, false);
+  assert.notEqual(spawnSync('git', ['show-ref', '--verify', '--quiet', 'refs/heads/change/x'], { cwd: fixture }).status, 0);
+  await assert.rejects(readFile(join(fixture, 'scaffold-name')), { code: 'ENOENT' });
   assert.equal(admission.changeDependentChecks.status, 'skipped: target change does not yet exist');
   const calls = await readFile(callLog, 'utf8');
   assert.doesNotMatch(calls, /^status$/m);
@@ -325,30 +335,91 @@ test('executable identity drift during preflight fails with complete facts', asy
   assert.notEqual(failure.before, failure.after);
 });
 
+test('generic Git placement admits the exact change worktree without consulting Paseo', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture);
+  assert.equal(result.status, 0, result.stderr);
+  const admission = JSON.parse(result.stdout);
+  assert.equal(admission.placement.placement.outcome, 'placed-here');
+  assert.equal('paseo' in admission, false);
+});
+
+test('generic Git placement refuses mutation from the primary checkout', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture, { cwd: fixturePrimaries.get(fixture) });
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'wrong-worktree');
+});
+
+test('Paseo environment and launcher failures are neutral to generic Git placement', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture, { env: { PASEO_AGENT_ID: 'stale', PASEO_AGENT_CWD: '/wrong', PASEO_CLI: '/missing' } });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).placement.placement.outcome, 'placed-here');
+});
+
+test('generic Git placement stops when the canonical branch checkpoint moves', async () => {
+  const fixture = await createFixture('1.8.0');
+  gitRun(fixture, ['checkout', '--detach']);
+  const primary = fixturePrimaries.get(fixture);
+  gitRun(primary, ['checkout', 'change/x']);
+  await writeFile(join(primary, 'advanced.txt'), 'advanced\n');
+  gitRun(primary, ['add', 'advanced.txt']);
+  gitRun(primary, ['commit', '-m', 'advance']);
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'primary-checkout-mutation-refused');
+});
+
+test('generic Git placement stops during an active Git operation', async () => {
+  const fixture = await createFixture('1.8.0');
+  const marker = gitRun(fixture, ['rev-parse', '--git-path', 'MERGE_HEAD']);
+  await writeFile(resolve(fixture, marker), `${gitRun(fixture, ['rev-parse', 'HEAD'])}\n`);
+  const result = invoke(fixture);
+  assert.notEqual(result.status, 0);
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.code, 'governed_placement_missing');
+  assert.equal(failure.placement.reason, 'active-git-operation');
+  assert.equal(failure.placement.operation, 'merge');
+});
+
 async function createFixture(version, options = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
+  const primary = await mkdtemp(join(tmpdir(), 'osgk-preflight-primary-'));
+  const root = options.primaryOnly ? primary : `${primary}-wt`;
+  if (!options.primaryOnly) tempRoots.add(root);
+  fixturePrimaries.set(root, primary);
+  spawnSync('git', ['init', '-q'], { cwd: primary });
+  spawnSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: primary });
+  spawnSync('git', ['config', 'user.name', 'Fixture'], { cwd: primary });
+  spawnSync('git', ['commit', '--allow-empty', '-m', 'base'], { cwd: primary });
+  spawnSync('git', ['branch', '-M', 'main'], { cwd: primary });
+  if (!options.primaryOnly) spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
-  spawnSync('git', ['init', '-q'], { cwd: root });
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');
+const fixtureRoot = process.env.OSGK_FIXTURE_ROOT || ${JSON.stringify(root)};
 ${options.callLog ? `if (args[1] !== '--help' && command !== '--version') fs.appendFileSync(${JSON.stringify(options.callLog)}, command + '\\n');` : ''}
 if (args[0] === '--version') { console.log(${JSON.stringify(version)}); process.exit(0); }
 const commands = ${JSON.stringify(realConfig.commands)};
 if (args[1] === '--help') { if (command === ${JSON.stringify(options.missingCommand ?? '')}) { console.log('Usage: openspec'); } else { console.log('Usage: openspec ' + command); } process.exit(0); }
 if (command === 'new' && args[1] === 'change') {
   if (!/^[a-z][a-z0-9-]*$/.test(args[2] ?? '')) { console.error('invalid change name'); process.exit(2); }
-  fs.writeFileSync(${JSON.stringify(join(root, 'scaffold-name'))}, args[2]); console.log('scaffolded'); process.exit(0);
+  fs.writeFileSync(require('node:path').join(fixtureRoot, 'scaffold-name'), args[2]); console.log('scaffolded'); process.exit(0);
 }
 if (command === ${JSON.stringify(options.failingCommand ?? '')}) { console.error('probe failed'); process.exit(2); }
 if (command === ${JSON.stringify(options.invalidJsonCommand ?? '')}) { console.log('{'); process.exit(0); }
 const values = {
- status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:${JSON.stringify(root)},source:'nearest'}`}},
+ status:{changeName:'x',schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{},actionContext:{},artifacts:[],root:${options.incompleteStatusRoot ? "{}" : `{path:fixtureRoot,source:'nearest'}`}},
  instructions:{changeName:'x',schemaName:'spec-driven',contextFiles:{},progress:{},tasks:[],state:'ready',instruction:'x',root:{}},
- show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${JSON.stringify(options.doctorRoot ?? root)},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${options.wrongTypeContract === 'doctor' ? '{}' : JSON.stringify(options.doctorStatus ?? [])}}`},
- context:{root:{path:${JSON.stringify(options.contextRoot ?? root)},role:'openspec_root'},status:[]},
+ show:{id:'x',deltaCount:0,deltas:[]}, doctor:${options.malformedContract === 'doctor' ? "{root:{path:'x'},status:[]}" : `{root:{path:${options.doctorRoot ? JSON.stringify(options.doctorRoot) : 'fixtureRoot'},healthy:${JSON.stringify(options.doctorHealthy ?? true)}},status:${options.wrongTypeContract === 'doctor' ? '{}' : JSON.stringify(options.doctorStatus ?? [])}}`},
+ context:{root:{path:${options.contextRoot ? JSON.stringify(options.contextRoot) : 'fixtureRoot'},role:'openspec_root'},status:[]},
  list:${options.malformedContract === 'list' ? '{}' : options.wrongTypeContract === 'list' ? '{changes:{}}' : `{changes:${JSON.stringify((options.existingChange ? [{ name: options.existingChange }] : []))}}`},
  schemas:${options.wrongTypeContract === 'schemas' ? '{}' : `[{name:'spec-driven',artifacts:${options.wrongTypeContract === 'schema-artifacts' ? '{}' : "['proposal','specs','design','tasks']"},source:${JSON.stringify(options.schemaSource ?? 'package')}}]`},
  templates:{proposal:${options.wrongTypeContract === 'templates' ? '[]' : `{path:'proposal.md',source:${JSON.stringify(options.templateSource ?? 'package')}}`},specs:{path:'spec.md',source:${JSON.stringify(options.templateSource ?? 'package')}},design:{path:'design.md',source:${JSON.stringify(options.templateSource ?? 'package')}},tasks:{path:'tasks.md',source:${JSON.stringify(options.templateSource ?? 'package')}}}
@@ -379,9 +450,11 @@ console.log(JSON.stringify(values[command] ?? values.instructions));
   return root;
 }
 
-function invoke(root) {
+function invoke(fixture, options = {}) {
+  const root = String(fixture);
+  const cwd = options.cwd ?? root;
   const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', executable], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', executable], { encoding: 'utf8', cwd, env: { ...process.env, ...options.env } });
 }
 
 function spawnFixture(root, args) {
@@ -391,9 +464,77 @@ function spawnFixture(root, args) {
 }
 
 function invokeBootstrap(root, options = {}) {
+  root = String(root);
   const schema = options.schema === false ? [] : ['--schema', 'spec-driven'];
   const executable = process.platform === 'win32' ? join(root, 'bin', 'openspec', 'openspec.cmd') : join(root, 'bin', 'openspec');
-  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8' });
+  return spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--bootstrap', ...schema, '--executable', executable], { encoding: 'utf8', cwd: root });
+}
+
+const gitRun = (cwd, args) => {
+  const result = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  return result.stdout.trim();
+};
+
+async function createPaseoFixture({ branch = true, change = 'x', duplicateWorkspaces = false, listBehavior = 'ok', publishedRemote = null } = {}) {
+  const root = await createFixture('1.8.0');
+  gitRun(root, ['config', 'user.email', 'fixture@example.test']);
+  gitRun(root, ['config', 'user.name', 'Fixture']);
+  await writeFile(join(root, 'base.txt'), 'base\n');
+  gitRun(root, ['add', '-A']);
+  gitRun(root, ['commit', '-m', 'base']);
+  gitRun(root, ['branch', '-M', 'main']);
+  let worktree = null;
+  const workspaces = [{ workspaceId: 'wks_local', project: 'fixture', name: 'Local', isolation: 'local', cwd: root }];
+  if (branch) {
+    worktree = `${root}-wt`;
+    tempRoots.add(worktree);
+    gitRun(root, ['worktree', 'add', '-b', `change/${change}`, worktree, 'main']);
+    workspaces.push({ workspaceId: 'wks_change', project: 'fixture', name: 'Change', isolation: 'worktree', cwd: worktree });
+  }
+  if (duplicateWorkspaces) {
+    const second = `${root}-wt2`;
+    tempRoots.add(second);
+    gitRun(root, ['worktree', 'add', '--force', second, `change/${change}`]);
+    workspaces.push({ workspaceId: 'wks_change_2', project: 'fixture', name: 'Change duplicate', isolation: 'worktree', cwd: second });
+  }
+  if (publishedRemote) {
+    const { name = 'upstream' } = publishedRemote;
+    gitRun(root, ['remote', 'add', name, `https://example.invalid/${name}.git`]);
+    gitRun(root, ['update-ref', `refs/remotes/${name}/change/${change}`, gitRun(root, ['rev-parse', 'HEAD'])]);
+  }
+  const listBody = listBehavior === 'fail'
+    ? `process.stderr.write('paseo workspace ls failed\\n'); process.exit(1);`
+    : listBehavior === 'malformed'
+      ? `process.stdout.write('not json'); process.exit(0);`
+      : `process.stdout.write(JSON.stringify(${JSON.stringify(workspaces)})); process.exit(0);`;
+  await writeFile(join(root, 'bin', 'paseo'), `#!/usr/bin/env node
+const rawArgs = process.argv.slice(2);
+const args = rawArgs[0] === '--host' ? rawArgs.slice(2) : rawArgs;
+if (args[0] === 'workspace' && args[1] === 'ls') { ${listBody} }
+if (args[0] === 'project' && args[1] === 'ls') { console.log('[]'); process.exit(0); }
+if (args[0] === 'provider' && args[1] === 'ls') { console.log('[{"provider":"pi","enabled":"Enabled","status":"available"},{"provider":"codex","enabled":"Enabled","status":"available"}]'); process.exit(0); }
+if (args[0] === 'ls') { console.log('[]'); process.exit(0); }
+if (args[0] === '--version') { console.log('0.8.0'); process.exit(0); }
+console.log('{}'); process.exit(0);
+`, { mode: 0o755 });
+  if (process.platform === 'win32') await writeFile(join(root, 'bin', 'paseo.cmd'), `@echo off\r\n"${process.execPath}" "%~dp0paseo" %*\r\n`);
+  return { root, worktree, workspaces, change };
+}
+
+function invokePaseo(fixture, { cwd = fixture.root, change = fixture.change ?? 'x', bootstrap = false, env: overrides = {} } = {}) {
+  const executable = process.platform === 'win32' ? join(fixture.root, 'bin', 'openspec', 'openspec.cmd') : join(fixture.root, 'bin', 'openspec');
+  const args = [script, '--root', cwd, '--change', change, ...(bootstrap ? ['--bootstrap', '--schema', 'spec-driven'] : []), '--executable', executable];
+  const env = {
+    ...process.env,
+    PATH: `${join(fixture.root, 'bin')}${delimiter}${process.env.PATH ?? ''}`,
+    OSGK_FIXTURE_ROOT: cwd,
+    PASEO_AGENT_ID: 'agent-fixture',
+    PASEO_AGENT_CWD: cwd,
+    PASEO_CLI: process.platform === 'win32' ? join(fixture.root, 'bin', 'paseo.cmd') : '',
+    ...overrides,
+  };
+  return spawnSync(process.execPath, args, { encoding: 'utf8', cwd, env });
 }
 
 function assertFailure(result, code, options = {}) {

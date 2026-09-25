@@ -2,8 +2,13 @@
 
 This Pi package registers bounded public `web_search` and result-scoped
 `web_read` for the ordinary main Pi agent, plus one narrow tool for governed
-isolated Stage 1 calls. The contained Stage 1 child receives a separately
-bounded web context. The package uses the exact
+isolated Stage 1 calls. Main-agent web access uses the qualified
+`openai-codex` model and credential, not the model selected for the chat
+session. If no supported Codex model or credential is available, the tools
+fail closed with an explicit error and use no other search provider. The
+contained Stage 1 child receives a
+separately bounded web context and keeps its exact selected Stage 1 model. The
+package uses the exact
 `pi-web-access@0.27.0` current-model OpenAI search implementation through its
 pinned private source export; only the OSGK extension is loaded. OSGK retains
 the bounded tool policy, citation state, and role-specific failure behavior.
@@ -29,8 +34,10 @@ node .openspec-kit/bin/pi-compatibility-preflight.mjs
 ```
 
 Run the exact `pi install` command only when the human-readable result
-recommends it. The compatibility protocol—not this README—owns the required
-immutable tag.
+recommends installation or upgrade. An extension that stays inside the
+project's compatibility generation keeps working; a newer extension is only
+recommended. The compatibility protocol—not this README—owns the compatibility
+generation and the recommended release.
 
 Pi extensions execute with user permissions. Review this package before
 installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.

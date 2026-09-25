@@ -746,8 +746,8 @@ require an evidence-lease subsystem.
 
 ### Requirement: Change Review can consume external substantive delivery review
 
-Under the shared external-advisory route, Change Review SHALL allow the
-selected external agent to inspect the exact repository-visible delivery and
+Under the External Advisory route, Change Review SHALL allow the
+selected external advisory agent to inspect the exact repository-visible delivery and
 perform eligible read-only Stage 1 work, including implementation-versus-plan
 assessment, architecture, defects, unnecessary complexity, outcome
 achievement, repository-visible evidence, documentation and maintainability,
@@ -760,13 +760,45 @@ unavailable externally, Stage 2, acceptance, correction routing, records,
 checkpointing, and all governed effects. It SHALL NOT repeat an applicable
 external Stage 1 merely to reproduce the same findings.
 
+Supported material external findings SHALL be remediation-ready when
+proportionate to the defect and inspectable evidence. They SHALL distinguish
+the applicable defect class and identify the affected remediation surface. As
+applicable, they SHALL identify the violated or unsupported plan or
+requirement, visible implementation surface, intended remediation, affected
+and preserved surfaces, evidence to repeat or preserve, remaining host or
+runtime checks, and the likely Execute, Change Update, or roadmap consequence.
+They SHALL NOT manufacture irrelevant categories or claim final routing
+authority.
+
+When inspectable evidence supports it, external Change Review SHALL precompute remediation for affected implementation, tests, evidence, documentation, or defective plan meaning while preserving defect-class distinctions. It SHALL name valid surfaces, evidence to repeat, exact host checks, and likely downstream route. Stage 2 retains disposition, and accepted remediation realization SHALL remain prior work unless explicitly changed.
+
+An external Change Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete remediation-ready `# External Governed Work Packet`. The summary SHALL cover material findings, defect classes and consequences, likely remediation, preserved delivery, runtime or local checks, and the likely governed route without claiming Stage 2 authority.
+
+Change Review SHALL carry accepted implementation-only remediation with affected and preserved surfaces, exact work, test and document effects, host checks, and completion proof. A correction to protected meaning, task decomposition, document architecture, or evidence strategy SHALL route through Change Update with specific plan edits, draft locators, and proof consequences, rather than a finding label alone.
+
 #### Scenario: External agent reviews completed delivery
 - **WHEN** the owner returns an applicable packet containing substantive Change Review Stage 1 work against the qualified delivery checkpoint
 - **THEN** Change Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
 
 #### Scenario: Owner begins Change Review externally
-- **WHEN** the owner starts directly with an external agent against an exact inspectable completed-delivery checkpoint
+- **WHEN** the owner starts directly with an external advisory agent against an exact inspectable completed-delivery checkpoint
 - **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
+
+#### Scenario: External finding is remediation-ready
+- **WHEN** inspectable evidence supports an implementation defect against an adequate stable plan
+- **THEN** the finding identifies the violated plan, affected and preserved implementation surfaces, remediation meaning, evidence consequences, remaining local checks, and likely Execute route without claiming Stage 2 authority
+
+#### Scenario: External finding exposes a plan defect
+- **WHEN** the visible delivery conforms to a stable plan but the plan cannot produce the intended outcome
+- **THEN** the finding identifies the plan defect and likely Change Update consequence instead of inventing an implementation workaround
+
+#### Scenario: Accepted delivery finding carries remediation detail
+- **WHEN** Stage 2 accepts an external finding whose remediation is supportable from inspected evidence
+- **THEN** the downstream workflow receives concrete affected and preserved surfaces, proposed fix, evidence consequences, and remaining checks without inventing the remedy anew
+
+#### Scenario: External Change Review is owner-readable
+- **WHEN** external Change Review Stage 1 completes
+- **THEN** its response presents a faithful Executive Summary first and the complete remediation-ready External Governed Work Packet second
 
 ### Requirement: Change Review verifies documentation conformity and actual surfaces
 
@@ -833,16 +865,19 @@ operation itself is under review.
 
 ### Requirement: Change Review keeps review and acceptance on the governed branch
 
-Change Review SHALL verify and use the same bound branch, worktree, trusted
-base, and delivered tip. Each reviewed delivery checkpoint and accepted result
-SHALL remain immutable. Remediation SHALL create one coherent successor on the
-same branch and repeat only invalidated checks or Human Acceptance
-observations. Review SHALL NOT create a reviewer branch or silently move the
-change to another workspace.
+Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in the same bound branch and unique registered worktree. A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route and SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When eligible, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop. The owner-started destination then verifies generic Git placement, process cwd, trusted base, delivered tip, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch, automatically attach an occupied foreign checkout, launch a provider or replacement agent, silently move the change, or accept command-specific cwd as session placement. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable local checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access.
 
 #### Scenario: Delivered tip enters review
 - **WHEN** Execute hands off completed delivery on the governed branch
-- **THEN** Change Review preserves that tip as its exact review baseline and records later successors without replacing it
+- **THEN** Change Review preserves that tip as its exact review baseline, records the trusted base, and records later successors without replacing it
+
+#### Scenario: Independent delivery review is isolated
+- **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism consumes the exact frozen contained packet
+- **THEN** the reviewer writes nothing and creates no durable local branch, worktree, or Paseo workspace
+
+#### Scenario: External delivery review requires remote access
+- **WHEN** genuinely cross-machine or owner-operated external review is selected and exact publication and access are separately authorized and verified
+- **THEN** the reviewer reads the exact remote delivery checkpoint and bounded packet without creating a repository resource controlled by the presiding workflow
 
 #### Scenario: Correction preserves unaffected acceptance
 - **WHEN** a successor remediation leaves one prior acceptance claim, behavior, risk, and evidence basis unchanged
@@ -855,6 +890,10 @@ change to another workspace.
 #### Scenario: Dependent candidate receives a successor
 - **WHEN** a correction creates a successor to either exact checkpoint used by required composition evidence
 - **THEN** Change Review invalidates and repeats the affected composition and acceptance checks while preserving unrelated review results and the earlier checkpoint identities
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent
 
 ### Requirement: Change Review completes correction and acceptance records without artificial checkpoint exhaustion
 

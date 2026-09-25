@@ -65,7 +65,7 @@ External primary sources inspected on 2026-09-09:
   required before relying on mid-session movement.
 
 The active
-[`governed-change-git-lineage`](../../../improvements/features/governed-change-git-lineage/improvement.md)
+[`governed-change-git-lineage`](../../../improvements/archive/2026-09-15-governed-change-git-lineage/improvement.md)
 packet supplied the initial Execute-onward recommendation, cleanup risks, and
 updater precedent. This plan keeps that evidence but rejects the recommended
 start boundary because it would leave the first plan/review checkpoint outside

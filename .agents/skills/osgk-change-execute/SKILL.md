@@ -44,6 +44,13 @@ direct entry.
   records, delivery history, overlap, evidence dependencies, and project
   standards. Before the first execution mutation, run Operations' structured
   OpenSpec diagnostics for the selected change.
+- Before implementing an approved task, resolve its exact repository-local
+  proposal, design, specification, review record, draft, evidence, or support
+  source under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks).
+  Treat that source as reviewed task meaning; do not reduce it to checkbox
+  wording or reopen settled consequential choices. If it is missing,
+  inaccessible, materially contradictory, or requires consequential redesign,
+  stop affected work and use Plan Review Stage 2 → Change Update → Plan Review.
 
 ## Consult when applicable
 
@@ -93,6 +100,14 @@ not load it merely because it is listed.
   and ledger mechanics.
 
 ## Authority gate and declaration
+
+Before setup, implementation, generated effects, or validation, an out-of-place
+Paseo-bound agent first applies Harness Workspaces' transfer-before-placement
+rule. Do not create or adopt a generic Git worktree as a substitute. Use its
+qualified provision-or-reuse route, return the complete owner-started handoff,
+and stop. The destination then requires Operations' exact generic Git placement
+plus Harness Workspaces' actual-session check. Native operation uses Operations
+directly. Execute never launches or monitors a replacement agent.
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths

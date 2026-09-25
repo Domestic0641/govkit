@@ -34,35 +34,13 @@ The agent continues through automatic review handoffs. It returns control when
 the requested result is complete, one exact approval or human judgment remains,
 or a concrete blocker prevents safe progress.
 
-### Use an external advisory agent for the heavy reading
+## Use an external advisor for independent reasoning
 
-You can start with the presiding governed agent: “Develop roadmap X using an
-external owner-operated advisory agent.” After any runtime-required progress
-updates, its final response is a short handoff that you send to the external
-agent. For a clear outbound request,
-Operations uses the owner's Direction to make one safe, non-force push of the
-exact committed checkpoint and verifies the remote ref before returning that
-handoff. A dedicated heading, read-only authority statement, and end marker
-show exactly what belongs to the assignment. The prompt remains transient: it
-is not written or published, and the ordinary Governance footer is omitted.
+During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent advice through the [External Advisory procedure](../standards/external-advisory.md). Its reasoning starts read-only. Improvement Capture alone can later use the existing improvement packet and draft-PR route after exact owner approvals.
 
-You can also start directly with the external agent. Ask it to inspect the
-repository at an exact checkpoint and follow the external-advisory route in
-root `AGENTS.md`. This inbound/external-first route does not require a prior
-governed-agent handoff or automatic push. If a request could mean either
-outbound assignment or inbound continuation, the owner is asked to choose
-before either packet operation begins.
+This is particularly useful when you want a more capable or higher-reasoning model to do intensive research, exploration, planning, architecture, review, or significant document drafting. The external advisor can develop detailed recommendations or a blueprint for the governed agent to use, but the governed workflow retains local validation, required decisions, writes, acceptance, and lifecycle authority.
 
-In either route, return the completed
-[External Governed Work Packet](templates/external-governed-work-packet.md).
-The external agent self-checks the packet first. The presiding governed agent
-then checks its observable procedure basis plus current and local gaps and
-continues the governed workflow without repeating reasoning that still applies.
-If the reviewed repository state itself cannot be made reachable through one
-unambiguous safe destination, or push or verification fails, no outbound
-handoff is returned. Other publication or snapshot routes still require their
-own authority. See the [shared procedure](../standards/operations-and-handoffs.md#reuse-owner-operated-external-advisory-work)
-for the five supported workflows and the limits of the external role.
+You can ask your governed agent to prepare the advisory assignment, or start directly with the external advisor. External Advisory is optional; the governed agent can perform the complete lifecycle without it.
 
 ## Know what you control
 

@@ -14,7 +14,7 @@ import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
 const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
-const PLUGIN_TAG = "v1.10.1";
+const PLUGIN_TAG = "v1.12.0";
 const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v2";
 const PROTOCOL_REVISION = "osgk-isolated-review-v2";
 const TIMEOUT_MS = 600_000;
@@ -149,16 +149,16 @@ function registerMainWebTools(pi: ExtensionAPI, dependencies: Dependencies) {
 
   const currentTools = async (signal: AbortSignal | undefined, ctx: any) => {
     assertCompatibleProject(ctx.cwd ?? process.cwd());
-    const selected = ctx.model;
-    if (!selected || selected.provider !== PROVIDER || !STAGE_1_MODELS.includes(selected.id as any)) {
-      throw new Error("main-web-model-unavailable");
-    }
     if (!tools) {
       const modelRuntime = await dependencies.ModelRuntime.create({ signal });
-      const model = modelRuntime.getModel(PROVIDER, selected.id);
-      if (!model) throw new Error("main-web-model-unavailable");
+      const selected = ctx.model;
+      const sessionModel = selected && selected.provider === PROVIDER && STAGE_1_MODELS.includes(selected.id as any)
+        ? modelRuntime.getModel(PROVIDER, selected.id)
+        : undefined;
+      const model = sessionModel ?? STAGE_1_MODELS.map((id) => modelRuntime.getModel(PROVIDER, id)).find(Boolean);
+      if (!model) throw new Error("main-web-model-unavailable: no supported openai-codex model is available");
       const auth = await modelRuntime.checkAuth(PROVIDER, { signal });
-      if (!auth) throw new Error("main-web-auth-unavailable");
+      if (!auth) throw new Error("main-web-auth-unavailable: no openai-codex credential is available");
       tools = webTools(modelRuntime, model, ctx.thinkingLevel ?? "medium", dependencies, signal ?? new AbortController().signal, { failed: false });
     }
     return tools;

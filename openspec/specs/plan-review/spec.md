@@ -149,30 +149,49 @@ returns one labeled advisory packet and SHALL NOT be resumed or followed up.
 The presiding main-agent context SHALL perform every bounded Plan Review
 without dispatching a reviewer.
 
-Before substantive review fixes a checkpoint as its baseline or result, the
-initial complete-plan mutation, Plan Review record, every successive Change
-Update correction, bounded recheck, and permitted follow-up for the same plan
-SHALL share one governed run and one unpublished working commit. Plan Review
-SHALL NOT finalize an intermediate commit merely to route an authorized
-correction to Change Update. While amendment remains safe and no substantive
-review has relied on its identity, Change Update SHALL amend that working
-commit and return it to Plan Review. When substantive review uses the identity
-as its baseline or result, or publication, a dependent commit, or another
-verified safety condition makes amendment unsafe, the workflows SHALL preserve
-the predecessor and consolidate all remaining corrections in one explicitly
-linked successor. Plan Review SHALL record execution permission and same-session continuation policy separately and SHALL NOT infer either from plan stability. When reconciliation finds repeated scenario names, it SHALL compare those blocks and require the final accepted result to retain the reviewed occurrence of each repeated scenario exactly once. It SHALL reject unresolved repeated names even when strict schema validation passes, except when the current OpenSpec runtime demonstrably requires temporary pre-archive multiplicity and the stable plan contains one exact Completion-owned post-synchronization normalization with direct final-inventory proof.
+Before substantive review or another meaningful dependency fixes a checkpoint
+as its baseline or result, the initial complete-plan mutation, Plan Review
+record, every successive Change Update correction, bounded recheck, and
+permitted follow-up for the same plan SHALL share one governed run and one
+unpublished working commit when every amendment-safety predicate passes. Plan
+Review SHALL NOT finalize an intermediate commit merely to route an authorized
+correction to Change Update. Mere narration of a provisional hash SHALL NOT by
+itself create reliance. Once substantive review uses the identity as its
+baseline or result, or another meaningful reliance boundary is crossed, the
+workflows SHALL preserve that checkpoint regardless of whether it remains
+unpublished, dependency-free `HEAD`. The current coherent authorized
+correction batch SHALL use one explicitly linked successor. That successor MAY
+be amended while it remains provisional and every amendment-safety predicate
+passes. If the successor later becomes meaningfully relied upon, the workflows
+SHALL preserve it; a later independently authorized coherent batch MAY use the
+next linked successor. Successor mechanics SHALL NOT grant correction or
+lifecycle authority, create one commit per finding, or turn an unresolved
+non-reliance safety failure into automatic permission for another commit.
+Plan Review SHALL record execution permission and same-session continuation
+policy separately and SHALL NOT infer either from plan stability. When
+reconciliation finds repeated scenario names, it SHALL compare those blocks
+and require the final accepted result to retain the reviewed occurrence of
+each repeated scenario exactly once. It SHALL reject unresolved repeated names
+even when strict schema validation passes, except when the current OpenSpec
+runtime demonstrably requires temporary pre-archive multiplicity and the
+stable plan contains one exact Completion-owned post-synchronization
+normalization with direct final-inventory proof.
 
 #### Scenario: Modified requirement contains duplicate scenario meaning
 - **WHEN** delta reconciliation finds repeated scenario names whose blocks differ
 - **THEN** Plan Review blocks stability until the plan identifies the reviewed occurrence to retain and any runtime-required temporary multiplicity has one exact normalization and final-inventory proof
 
 #### Scenario: Successive plan corrections remain one commit
-- **WHEN** Plan Review routes authorized corrections before substantive review relies on the working identity and every amendment-safety predicate passes
-- **THEN** every Update return and review record amends the same working commit
+- **WHEN** Plan Review routes authorized corrections before substantive review or another meaningful reliance fixes the working identity and every amendment-safety predicate passes
+- **THEN** every Update return and review record in the current coherent batch amends the same working commit
 
 #### Scenario: Published plan checkpoint cannot be amended
-- **WHEN** a correction follows substantive review, publication, dependency, or another reliance on the plan checkpoint
-- **THEN** the checkpoint remains unchanged and all remaining corrections converge in one explicitly linked successor commit
+- **WHEN** a correction follows substantive review, publication, dependency, or another meaningful reliance on the plan checkpoint
+- **THEN** Plan Review preserves that checkpoint and routes the current coherent authorized correction batch through one explicitly linked successor
+
+#### Scenario: A reviewed successor needs a later correction
+- **WHEN** a plan-correction successor has itself become a substantive Plan Review baseline or result and a later correction batch is independently authorized
+- **THEN** Plan Review preserves that relied-upon successor, routes the later batch through the next linked successor, and repeats only checks invalidated by that later batch
 
 #### Scenario: First-plan boundary is incomplete
 - **WHEN** a first plan has a missing, duplicate, misplaced, unreadable, or
@@ -711,27 +730,54 @@ machinery a current prerequisite.
 
 ### Requirement: Plan Review can consume external substantive plan review
 
-Under the shared external-advisory route, Plan Review SHALL allow the selected
-external agent to inspect the exact plan checkpoint and perform eligible
+Under the External Advisory route, Plan Review SHALL allow the selected
+external advisory agent to inspect the exact plan checkpoint and perform eligible
 read-only Stage 1 work, including owner-objective and roadmap alignment,
 completeness, architecture, a credible simpler complete alternative,
 evidence and testing proportionality, outcome preservation, documentation and
 usability, findings, and limitations. The Plan Review skill SHALL state this
 local eligibility and its retained responsibilities, then link to the shared
-handoff rule without copying it.
+standard without copying it.
 
 the presiding governed agent SHALL retain current Preflight applicability, local evidence unavailable
 externally, Stage 2 disposition and routing, review records, checkpointing, and
 plan-stability decisions. It SHALL NOT repeat an applicable external Stage 1
 merely to reproduce the same findings.
 
+Supported material external findings SHALL be correction-ready when
+proportionate to the defect and inspectable evidence. They SHALL identify the
+defect, reason, and affected correction surface. As applicable to the finding,
+they SHALL also identify affected planning artifacts, requirements, scenarios,
+or tasks; intended correction meaning or useful replacement shape; valid
+content to preserve; host-local facts still requiring verification;
+invalidated or preserved evidence; and the likely correction route. They SHALL
+NOT require irrelevant categories or claim Stage 2 authority.
+
+When inspectable evidence supports it, external Plan Review SHALL precompute correction meaning for affected proposal, design, requirement, scenario, task, evidence, and documentation surfaces, naming valid content to preserve and exact local checks. Stage 2 retains disposition, and accepted correction realization SHALL be prior work for Change Update unless explicitly changed.
+
+An external Plan Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete correction-ready `# External Governed Work Packet`. The summary SHALL cover the overall assessment, each material finding and why it matters, likely correction, valid plan content, material uncertainty and local checks, and the next governed step without claiming Stage 2 authority.
+
+Plan Review SHALL inspect whether accepted advisory or review realization survives at execution fidelity. It SHALL block vague advisory-derived tasks, inaccessible or remote-only realization, missing substantial-draft locators, lost Stage 2 task edits, omitted proof obligations, and execution that requires consequential redesign. Finding-label coverage alone SHALL NOT establish realization fidelity.
+
 #### Scenario: External agent reviews a complete plan
 - **WHEN** the owner returns an applicable packet containing substantive Plan Review Stage 1 work against the qualified plan checkpoint
 - **THEN** Plan Review checks current and local gaps and proceeds through presiding Stage 2 without materially repeating the external semantic review
 
 #### Scenario: Owner begins Plan Review externally
-- **WHEN** the owner starts directly with an external agent against an exact inspectable complete-plan checkpoint
+- **WHEN** the owner starts directly with an external advisory agent against an exact inspectable complete-plan checkpoint
 - **THEN** the returned packet may supply eligible Stage 1 work without a prior governed-agent-created review session or handoff
+
+#### Scenario: External finding supplies correction realization
+- **WHEN** an external Plan Review finding is material and inspectable evidence supports a correction shape
+- **THEN** the finding supplies affected plan meaning, proportionate correction realization, preserved content, evidence consequences, and remaining local checks while Stage 2 retains disposition and authority
+
+#### Scenario: Accepted plan finding carries correction detail
+- **WHEN** Stage 2 accepts an external finding with supported prospective correction
+- **THEN** Change Update receives the affected and preserved plan meaning, replacement shape, evidence consequences, and remaining checks without inventing the correction anew
+
+#### Scenario: External Plan Review is owner-readable
+- **WHEN** external Plan Review Stage 1 completes
+- **THEN** its response presents a faithful Executive Summary first and the complete correction-ready External Governed Work Packet second
 
 ### Requirement: Plan Review assesses proposed documentation and actual planning artifacts
 
@@ -789,20 +835,27 @@ plan is stable.
 
 ### Requirement: Plan Review preserves the governed lineage and relied-upon baseline
 
-Plan Review SHALL verify the exact governed branch, trusted base, current tip,
-worktree identity, and cleanliness before review and final handoff. Its review
-baseline and result SHALL become immutable reliance boundaries. Corrections
-SHALL stay on the same branch through Change Update, use a linked successor,
-and repeat only invalidated review checks. Plan Review SHALL NOT create a new
-branch or worktree for a reviewer, phase, correction, or resumed session.
+Presiding Plan Review SHALL retain mutation in the exact plan checkpoint's canonical branch and unique registered worktree. A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route and SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When eligible, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop. The owner-started destination then verifies generic Git placement, process cwd, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence. Its review baseline and result SHALL become immutable reliance boundaries. Corrections SHALL stay on the same branch through Change Update, use a linked successor, and repeat only invalidated review checks. Plan Review SHALL NOT create a reviewer branch or durable reviewer workspace, duplicate the canonical workspace, automatically attach an occupied foreign checkout, launch a provider or replacement agent, or accept command-specific cwd as session placement. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable reviewer checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access.
 
 #### Scenario: Review begins on the bound branch
 - **WHEN** Preflight receives a complete first plan on its governed branch
-- **THEN** Plan Review records that exact tip as the review baseline and keeps every review and correction return on the same branch
+- **THEN** Plan Review records that exact tip as the review baseline and keeps every presiding review and correction return on the same branch and registered worktree
+
+#### Scenario: Automatic isolated Stage 1 is selected
+- **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism can consume the exact frozen contained packet
+- **THEN** the reviewer writes nothing and creates no durable local branch, worktree, or Paseo workspace
+
+#### Scenario: Review checkpoint is unavailable remotely
+- **WHEN** genuinely cross-machine or owner-operated external Stage 1 requires remote access but the exact checkpoint or packet cannot be published and verified under applicable authority
+- **THEN** Plan Review stops that external route with the publication or access blocker and does not create a reviewer checkout as a fallback
 
 #### Scenario: One finding causes a successor correction
 - **WHEN** Stage 2 routes a correction that invalidates only named checks
 - **THEN** the original reviewed checkpoint remains inspectable, Change Update creates one linked successor on the same branch, and bounded recheck repeats only those named checks
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction
 
 ### Requirement: Plan Review challenges proposed and retained tests and verification proportionality
 Plan Review SHALL verify that the shared rule's proportional guidance threshold was applied and, when guidance is required but absent, SHALL require its planned creation or reuse before stability.

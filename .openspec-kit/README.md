@@ -23,6 +23,10 @@ This copy is already installed in the current project.
 This README is an overview. The linked install-or-upgrade guide is the single
 canonical user procedure and owns its commands and recovery paths.
 
+When Paseo manages the workspace, OSGK handles placement and verification; see
+[governed branches and worktrees](docs/governed-git-lineage.md) for the
+owner-facing behavior and recovery rules.
+
 ## How the agent activates the kit
 
 The agent—not the user—classifies each requested action before looking for a
@@ -118,7 +122,11 @@ setup or repair.
 - [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle
   effects, and strategy corrections.
 - [Operations and handoffs](standards/operations-and-handoffs.md) — overlap,
-  checkpoints, governed Git lineage, records, and exact workflow handoffs.
+  checkpoints, governed Git lineage, exact-state transfer, publication,
+  recovery, records, and workflow handoffs.
+- [External advisory work](standards/external-advisory.md) — using an external
+  advisory agent for high-value reasoning, host validation, faithful adoption,
+  and returned advisory work.
 - [Harness workspace adapters](standards/harness-workspaces.md) —
   version-sensitive Codex, Pi, and Paseo placement, transfer, and concurrency.
 - [Improvement proposals](standards/improvement-proposals.md) — shared packet
