@@ -17,14 +17,19 @@ checkpointing, and any separately approved draft-pull-request effect. Retaining
 those duties SHALL NOT require the presiding governed agent to repeat applicable
 external investigation or proposal development. As a bounded exception, an
 external Improvement Capture advisor MAY perform those same capture and intake
-steps directly only after exact owner Direction for the reviewed packet and a
-separate exact Direction for the unchanged remote preview. The advisor SHALL
-use the existing improvement-proposal procedure, not a parallel publication
+steps directly only after exact owner confirmation of the reviewed packet and a
+separate exact Direction for the unchanged remote preview. For a GitHub-only
+advisor, capture confirmation SHALL make no GitHub repository effect: the
+pre-write preview SHALL identify the exact packet and proposed checkpoint,
+not claim an existing local checkpoint. The separate remote Direction SHALL
+authorize only the disclosed GitHub branch, packet, approved-path commit,
+publication, and draft-PR sequence. The advisor SHALL use the existing
+improvement-proposal intake identity and result, not a parallel publication
 route: verified canonical repository and default base, unique slug and exact
 packet identity, new or unambiguous exact-one enhancement, dedicated
 `improvement/<slug>` branch, one approved-path `improvement:` commit, non-force
-push, one draft-pull-request create or update, and full remote read-back. The
-local capture approval SHALL NOT authorize the remote effect. Changed preview,
+publication, one draft-pull-request create or update, and full remote read-back.
+Capture confirmation SHALL NOT authorize any remote effect. Changed preview,
 duplicate or ambiguous identity, withheld authority, failed effect, or
 incomplete verification SHALL stop under that procedure with exact residual
 state and no blind retry. The external receipt SHALL remain advisory only and
@@ -33,7 +38,7 @@ implementation, acceptance, release, deployment, cleanup, or generic external
 write authority. Roadmap Develop, Change Initiate, Plan Review, and Change
 Review external advisors SHALL remain read-only.
 
-External advisory MAY develop a substantively complete candidate proposal specification, including the observation or problem, evidence, alternatives, recommendation, likely value, boundaries, ownership, roadmap relationship, risks, and revisit conditions. It SHALL preserve the existing approval boundary and SHALL NOT reproduce or write the complete proposed final canonical improvement packet before capture approval. After approval, the presiding agent or the exactly authorized external Improvement Capture advisor SHALL faithfully realize applicable settled substance subject to current privacy, fidelity, and host-gap checks.
+External advisory MAY develop a substantively complete candidate proposal specification, including the observation or problem, evidence, alternatives, recommendation, likely value, boundaries, ownership, roadmap relationship, risks, and revisit conditions. It SHALL preserve the existing approval boundary and SHALL NOT reproduce or write the complete proposed final canonical improvement packet before capture approval. After approval, the presiding agent SHALL faithfully realize applicable settled substance under its local route. A GitHub-only external Improvement Capture advisor MAY prepare the approved content privately but SHALL defer every GitHub packet, branch, commit, ref, and PR effect until separate remote Direction, while retaining privacy, fidelity, and host-gap checks.
 
 #### Scenario: External agent develops a candidate proposal
 - **WHEN** an applicable External Governed Work Packet contains the completed investigation, alternatives, recommendation, and candidate proposal for Improvement Capture
@@ -53,15 +58,19 @@ External advisory MAY develop a substantively complete candidate proposal specif
 
 #### Scenario: Approved candidate is faithfully realized
 - **WHEN** the owner approves capture of applicable externally developed proposal substance
-- **THEN** the presiding agent or exactly authorized external Improvement Capture advisor materializes the settled substance without reopening unaffected analysis while retaining privacy, fidelity, write, validation, and checkpoint duties
+- **THEN** the presiding agent follows its approved local write route; a GitHub-only external Improvement Capture advisor prepares the settled substance without reopening unaffected analysis or making a GitHub effect before separate remote Direction, while retaining privacy, fidelity, validation, and checkpoint duties
 
 #### Scenario: External capture has no owner Direction
-- **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner approval for its local write
+- **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner capture confirmation
 - **THEN** the advisor presents the reviewed capture preview and makes no packet, branch, commit, push, or draft-PR effect
 
 #### Scenario: External new intake is approved in two steps
-- **WHEN** the owner approves the exact local packet and separately approves the unchanged remote preview for a unique new packet
-- **THEN** the advisor follows the existing dedicated branch, approved-path commit, non-force push, draft-PR creation, and full verification sequence and returns an advisory-only receipt
+- **WHEN** the owner confirms the exact packet without repository mutation and separately approves the unchanged remote preview for a unique new packet
+- **THEN** a GitHub-only advisor creates the disclosed dedicated branch and approved packet, makes the approved-path commit, publishes non-force, creates the draft PR, fully verifies the result, and returns an advisory-only receipt
+
+#### Scenario: GitHub-only capture confirmation has no remote effect
+- **WHEN** the owner confirms an external advisor's exact packet capture preview but has not given separate remote Direction
+- **THEN** the advisor has no GitHub branch, packet, commit, ref, PR, or other repository-object effect and reports only the approved proposal and proposed checkpoint
 
 #### Scenario: External enhancement has exactly one intake
 - **WHEN** one canonical active packet and one matching open draft pull request identify an approved enhancement
