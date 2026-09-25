@@ -1,12 +1,15 @@
 # Plan Review
 
-## Current correction — 2026-09-22
+## Current correction awaiting Plan Review — 2026-09-25
 
-The approved INSTRUCTION-22 correction supersedes the affected instruction,
-rendering, and proof claims in the historical stable reviews below. Its
-authority and disposition are in `findings.md`; because execution has already
-begun, the current Update evidence and Plan Review result belong in
-`evidence.md`. The earlier records and checkpoint identities remain intact.
+Change Review Stage 2 accepted the owner's target-and-authority direction and
+external Stage 1 realization as a protected Item 1 plan correction. The narrow
+roadmap correction passed Roadmap Review at `e903b01e`. Change Update now
+revises the active proposal, design, tasks, and directly affected deltas; its
+exact scope, scenario comparison, proof effects, and return packet are in
+`evidence.md`. This record does not claim Plan Review has passed. The
+INSTRUCTION-22 correction and earlier stable reviews below remain historical
+source, with only unchanged claims reusable.
 
 ## PR-S1 correction return — 2026-09-19
 

@@ -1,5 +1,89 @@
 # Delivery evidence
 
+## Plan Review Preflight documentation correction — 2026-09-25
+
+Automatic Plan Review Preflight of working plan commit `4302bc7a` found that the
+active design used `### Documentation Plan` and an owner-only summary, while
+the documentation standard requires a `## Documentation Plan` with audience,
+canonical owner, affected consumer treatment, action, and proof. This is an
+internally correctable plan-readiness failure before substantive Stage 1 or
+reviewer selection. Change Update corrected only that heading and table in
+`design.md`, preserving the accepted target/authority meaning and D1–D10.
+Repeat strict validation and complete-plan Preflight before review. The owner
+directed the eligible Stage 1 to an external reviewer, so no internal isolated
+reviewer configuration is needed for this return.
+
+## Target-and-authority Change Update return — 2026-09-25
+
+**Authority and lineage.** The owner accepted the External Stage 1 correction
+route and then approved Change Update after the narrow Item 1 roadmap
+correction passed Roadmap Review. Source Change Review Stage 2 disposition is
+in `findings.md`; its full controlling packet, including D1–D10, §§2–8,
+V1–V12, AE1–AE5, and HA1–HA3, is retained below in this file. Reviewed
+review/roadmap checkpoints `6f09c046`, `9152c160`, and `e903b01e` remain
+immutable. This Update begins from clean `e903b01e` on the canonical
+`change/confirm-governed-frame` Paseo worktree. OpenSpec preflight reports
+healthy exact version 1.8.0. No new strategic choice, implementation effect,
+or acceptance authority is inferred from the plan edit.
+
+**Applied plan meaning.** The active proposal and design now state a v3
+schema with target and authority grant/provenance, a transient entry route,
+workflow-owned admission/status/checkpoints, bound-target lookup before facts,
+small public stage unions, one current private frame record, exact retry/CAS,
+and direct qualified-source recovery. They retain the generic finite action
+runtime, YAML, reusable facts/rules, private transport/records, and readable
+inert templates. The active Documentation Plan adopts D1–D10 by owner and
+proof; the proposal carries one current AE1–AE5 / HA1–HA3 plan with V1–V12.
+Historical v2 chronology is labelled historical rather than silently deleted.
+Tasks 23.1–23.12 point to the exact local packet sections and keep Tasks 1–22
+as historical delivery. The changed-payload replay repair remains accepted
+prior work; the route-bearing new payload must preserve and retest it.
+
+**Delta disposition and archive applicability.** `skip_specs` stays absent:
+target/authority, route, public input, recovery, and workflow behavior change.
+The runtime delta replaces 22 v2 core requirements with the ten coherent
+requirements in packet §5.1; the twelve independent YAML, filesystem,
+transport, output, session, diagnostic, Pi, records, private-boundary, audit,
+and journey requirements remain with terminology adjusted. Old core scenarios
+about currentAction, section patches, structured sequence, successor-frame
+writes, and mutable-file safety are retired or merged into the new frame,
+route, small-judgment, session, checkpoint, and recovery scenarios; their
+permission, failure, and proof consequences remain in those new requirements.
+The fact delta retains catalog, selectivity, typed failure, and generated
+reference requirements while moving repeated static observation metadata to
+its definition and requiring real finite presenters. The governed-work delta
+preserves every scenario of its four MODIFIED accepted requirements: canonical
+surfaces 17/17, phase-first routing 22/22 plus three current cases, owner input
+11/11 plus one current case, and accepted operations 4/4 plus three current
+cases. The governed-review MODIFIED requirement preserves all 17 accepted
+scenarios plus one existing current case; the accepted relied-upon-successor
+scenario was reconciled under the exact owner waiver before this Update. No
+checkpoint model, ledger, or archive operation is added. Direct title/scenario
+comparison and `openspec show ... --deltas-only` support this result; Plan
+Review independently repeats it at its own checkpoint.
+
+**Proof and limits.** Earlier 144 checked tasks and green test counts are
+historical. Reopen AE1–AE5 where frame, route, request, instruction,
+checkpoint, fallback, distribution, or documentation contracts changed;
+retain only unaffected claim-specific evidence. R6's successor repair is
+retained as a regression requirement rather than reopened as an unfixed defect.
+C29 remains inconclusive. Actual Codex-through-Paseo invocation and owner
+usability, native Windows and Pi claims, and HA1–HA3 remain pending. No runtime
+test or supported-client journey has been claimed by this planning work.
+
+**Return scope.** Exact changed plan paths are `proposal.md`, `design.md`,
+`tasks.md`, `specs/agent-action-runtime/spec.md`,
+`specs/governance-action-qualification/spec.md`, and
+`specs/governed-work/spec.md`; `plan-review.md` and this evidence record
+explain the correction. `specs/governed-review/spec.md` was inspected and its
+prior exact accepted-scenario repair preserved. Plan Review receives the
+changed architecture, scenario mapping, D1–D10 implementation/documentation
+locators, Tasks 23.1–23.12, AE1–AE5, V1–V12, HA1–HA3, risks, exclusions, and
+retained historical checkpoints. If stable, Plan Review may return the plan
+toward separately qualified Change Execute; corrected delivery returns to
+the originating Change Review. No Execute, Human Acceptance, completion,
+publication, or normal-confirmation restoration is granted here.
+
 ## External Stage 1 receipt and current-host qualification — 2026-09-25
 
 The owner supplied `OSGK_Confirm_Governed_Frame_Stage1_Review.zip` for external Change Review Stage 1. The master packet's SHA-256 is `d9dcd34ae584f8220b71f4f426ae5bec1f1085cef78befa6523efe7857463898`, matching the ZIP manifest. Its executive summary, README, validation report, and twelve extracted draft files were checked against the master; the master packet controls. The draft checks cover generated text and JSON only. No local runtime, OpenSpec, client, or production result follows from `validation.json`. There is no Issue locator or comment stream in this return.

@@ -109,16 +109,20 @@ universe.
 
 ### Requirement: Observation provenance controls reuse
 
-Every observation SHALL identify its definition, supplier, observed value,
-target bindings, source, limitations, and applicability dependencies. Immutable
-observations MAY be reused only when all declared dependencies match. Volatile
-observations SHALL be refreshed at the consequential boundary declared by their
-consumer. A timestamp or matching field name alone SHALL NOT make an observation
-reusable.
+Every observation SHALL identify its exact fact definition and carry a
+value or typed failure plus the dependency identities needed to judge reuse.
+Supplier description, source role, limitations, freshness and failure policy
+SHALL remain in the matching catalog definition rather than being repeated in
+each observation. Immutable observations MAY be reused only while the exact
+definition and every declared dependency still match. If an older definition
+cannot be resolved, its value SHALL be marked unqualified and recollected; new
+metadata SHALL NOT be attached to old values. Volatile observations SHALL be
+refreshed at their consumer's consequential boundary. A timestamp or matching
+field name alone SHALL NOT make an observation reusable.
 
 #### Scenario: Observation dependencies still match
 - **WHEN** an immutable observation and every declared applicability dependency match the current consumer context
-- **THEN** the runtime may preserve that observation with its original provenance and limitation
+- **THEN** the runtime may preserve that observation with its exact definition and original value/failure identity
 
 #### Scenario: Supplier or dependency is unavailable
 - **WHEN** a required supplier fails or applicability cannot be established
@@ -138,8 +142,8 @@ evidence references.
 - **THEN** validation rejects it and preserves that judgment with its semantic owner
 
 #### Scenario: Action evidence contradicts the frame
-- **WHEN** a selected action observes evidence contradicting a certified target, relationship, routing, authority, or sequence determination
-- **THEN** the action returns the affected determination for Governance requalification rather than silently overriding it
+- **WHEN** a selected action observes evidence contradicting a qualified target or authority determination
+- **THEN** the action returns the affected target or authority meaning for Governance reconsideration rather than silently overriding it; a route or workflow fact goes to its canonical owner
 
 ### Requirement: Catalog projections remain generated and testable
 

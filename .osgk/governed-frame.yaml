@@ -5,15 +5,14 @@ frame:
     provenance:
       - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
       - "owner direction to correct roadmap Item 1 now"
-      - "Change Review checkpoint 6f09c04684c0c17d48e2eabf71c67ddeb286bc7d"
+      - "owner approval of Change Update after reviewed roadmap checkpoint e903b01e"
     scope:
-      - "correct CLI agent actions roadmap Item 1 and directly conflicting shared wording"
-      - "align its architecture brief and record bounded Roadmap Review"
-      - "retain four-item order, item statuses, and later-item outcomes"
-      - "no implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
+      - "correct the existing confirm-governed-frame proposal, design, tasks, and directly affected delta specs"
+      - "record Change Update evidence and return the corrected plan to independent Plan Review"
+      - "no source implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
-    id: "roadmap-develop-review"
-    status: "complete"
+    id: "change-update"
+    status: "active"
   schema: "osgk-governed-frame/v2"
   target:
     identity: "confirm-governed-frame"
