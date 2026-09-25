@@ -1,10 +1,9 @@
 frame:
   authority:
-    grant: "Approve the proposed snapshot plan correction for confirm-governed-frame: retain the delivered v1 outer snapshot envelope containing the exact v3 target-and-authority frame, revise AE3 and its dependent design, Task 23.8, documentation and evidence wording to describe nested round-trip proof truthfully, and preserve historical bytes and the settled architecture. Follow Change Update, Plan Review, bounded Execute correction for accepted CRB2-01 through CRB2-03 and any reviewed snapshot action, then return to the originating Change Review, subject to each gate. HA1–HA3, real Codex-through-Paseo evidence, normal confirmed-frame restoration, completion, archive, and publication remain pending."
+    grant: "Improve the existing confirm-governed-frame Human Acceptance journey's readability by making long CLI-output boundaries and sections easy to see, and include the agent's actual command invocation, judgment submission, and what it saw after each invocation where observed. Keep generated/script-supplied examples distinct from real Codex-through-Paseo tool observations, and preserve HA1–HA3, restoration, completion, archive, and publication as pending. Treat this as delivered-document feedback entering Change Review Stage 2 and follow only its qualified within-plan correction route."
     provenance:
-      - "Owner approval: Approve, replying to the exact snapshot correction and Change Update to Plan Review to Execute to originating Change Review request."
-      - "Owner-supplied complete CRB2 External Advisory Stage 1 return and Stage 2 instruction."
-      - "Change Review Stage 2 dispositions at d08157acd792b5182e1fdacb1977594fa26fe1db."
+      - "Current owner request: the HA journey is hard to read; show CLI output boundaries and include agent tool calls, submission, and observed responses."
+      - "Stable bounded CRB2 Change Review at 60b9d6f4447afddbbe8da16c33d9e4390f385280."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
