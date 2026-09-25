@@ -1,19 +1,615 @@
 # Human Acceptance journey: target and authority frame
 
-Generated 2026-09-25 from the public `osgk governance.confirm-frame` command in a separate temporary session binding. This is an owner inspection surface, not acceptance or authority for this change. The judgments below were supplied by a test script; they do not prove that an agent would choose the right grant or route. `<WORKTREE>`, `<PRIVATE_RUNTIME>`, `<TEST_AGENT>`, and `<OPENSPEC_EXECUTABLE>` replace environment-specific values. Request hashes came from unredacted packets.
+Read the three observed calls first. Open the current Stage 2 and Stage 1 outputs when you need their full text. The older script journey follows as historical evidence. Long outputs are collapsed and have visible start and end labels.
+
+This is an owner inspection surface, not acceptance or authority. The generated examples use script-supplied judgments; only the separately labeled observed calls show what this agent actually invoked and read in one Codex-through-Paseo turn. `<WORKTREE>`, `<PRIVATE_RUNTIME>`, `<PRIVATE_PACKET_DIR>`, `<TEST_AGENT>`, `<TEST_THREAD>`, `<CODEX_THREAD>`, `<PASEO_AGENT>`, and `<OPENSPEC_EXECUTABLE>` replace environment-specific values. Request hashes identify unredacted packets.
 
 ## Evidence labels
 
-- **Generated:** deterministic command output and rendered instructions from the temporary binding.
+- **Generated:** deterministic CLI output and rendered instructions from a temporary script binding.
 - **Diagnostic:** direct record, packet, retry, and failure checks.
-- **Client-observed:** this Codex-through-Paseo session invoked the candidate CLI only as a diagnostic while the mechanism was under change; no production qualification or host-enforced invocation is claimed.
+- **Client-observed:** this turn's retrieval, complete instruction read, and judgment submission, as shown below; one sequence is not a reliability claim.
 - **Owner-accepted:** none. HA1–HA3 remain pending.
+
+## Observed agent tool calls in this turn
+
+This is one real Codex-through-Paseo sequence for the owner's readability request. It shows tool calls and the text returned to the agent. Private paths and client IDs are redacted. The agent's judgment is its own interpretation of the request; these observations do not establish repeated voluntary invocation, correct model judgment in other turns, or HA1–HA3.
+
+1. **Retrieve the current frame.** The agent called `tools.exec_command` through `functions.exec` with:
+
+   ```sh
+   node .openspec-kit/bin/osgk.mjs governance.confirm-frame retrieve
+   ```
+
+   **CLI output begins**
+
+   ```text
+   # Governed-frame Stage 2 required
+
+   Reason: qualification-identity-mismatch
+
+   Read the complete Markdown instructions at:
+   `<PRIVATE_PACKET_DIR>/d1d6e9b2e229331ef3c41d84ed93d49f289b61b19e70376e77301fe309ecd5e0.md`
+
+   - Request: `d1d6e9b2e229331ef3c41d84ed93d49f289b61b19e70376e77301fe309ecd5e0`
+   - Diagnostics: `<PRIVATE_PACKET_DIR>/d1d6e9b2e229331ef3c41d84ed93d49f289b61b19e70376e77301fe309ecd5e0.packet`
+   - Bytes: 19474
+   - SHA-256: `48958ec862d110c175be0236691cf161cda5fc0ae42a782055c84244cd4b2906`
+   - Accepted revision: 2
+
+   After reading the file, submit the applicable complete-frame, operation, or unresolved result with `osgk governance.confirm-frame submit`.
+   ```
+
+   **CLI output ends.** This response was a pointer to the instruction, not the instruction itself.
+
+2. **Read the complete instruction.** The agent called `tools.exec_command` with `cat <PRIVATE_PACKET_DIR>/d1d6e9b2e229331ef3c41d84ed93d49f289b61b19e70376e77301fe309ecd5e0.md`. The [complete redacted text it saw](ha-observed-stage2.md) is a separate file so the call sequence stays readable. That file records the original byte count and SHA-256, plus the exact redactions. It begins `# Establish the current frame` and ends `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`.
+
+3. **Submit the agent's judgment.** The agent wrote this JSON to a private input file, then called `tools.exec_command` with `node .openspec-kit/bin/osgk.mjs governance.confirm-frame submit --judgment <PRIVATE_JUDGMENT.json>`:
+
+   ```json
+   {
+     "request": "d1d6e9b2e229331ef3c41d84ed93d49f289b61b19e70376e77301fe309ecd5e0",
+     "outcome": "qualified",
+     "frame": {
+       "schema": "osgk-governed-frame/v3",
+       "target": {
+         "identity": "confirm-governed-frame",
+         "roadmap": "roadmaps/cli-agent-actions/roadmap.md#item-1"
+       },
+       "authority": {
+         "grant": "Improve the existing confirm-governed-frame Human Acceptance journey's readability by making long CLI-output boundaries and sections easy to see, and include the agent's actual command invocation, judgment submission, and what it saw after each invocation where observed. Keep generated/script-supplied examples distinct from real Codex-through-Paseo tool observations, and preserve HA1\u2013HA3, restoration, completion, archive, and publication as pending. Treat this as delivered-document feedback entering Change Review Stage 2 and follow only its qualified within-plan correction route.",
+         "provenance": [
+           "Current owner request: the HA journey is hard to read; show CLI output boundaries and include agent tool calls, submission, and observed responses.",
+           "Stable bounded CRB2 Change Review at 60b9d6f4447afddbbe8da16c33d9e4390f385280."
+         ]
+       }
+     },
+     "route": "osgk-change-review"
+   }
+   ```
+
+   **CLI output begins**
+
+   ```text
+   Governed Frame
+   - **Confirmation result:** qualified; source revision 2
+   - **Target:** confirm-governed-frame (roadmaps/cli-agent-actions/roadmap.md#item-1)
+   - **Authority:** Improve the existing confirm-governed-frame Human Acceptance journey's readability by making long CLI-output boundaries and sections easy to see, and include the agent's actual command invocation, judgment submission, and what it saw after each invocation where observed. Keep generated/script-supplied examples distinct from real Codex-through-Paseo tool observations, and preserve HA1–HA3, restoration, completion, archive, and publication as pending. Treat this as delivered-document feedback entering Change Review Stage 2 and follow only its qualified within-plan correction route.
+   - **Observed workspace:** change/confirm-governed-frame at 60b9d6f4447afddbbe8da16c33d9e4390f385280; dirt 0
+   - **Next:** Read `.agents/skills/osgk-change-review/SKILL.md` and enter its applicable admission path. Use the newest human message and the confirmed frame. This route neither admits the action nor enlarges authority.
+
+   Accepted revision: 3. Recover accepted revision 3; obtain fresh confirmation before current reliance.
+   ```
+
+   **CLI output ends.** The returned route entered Change Review's own gate; the CLI result did not approve the documentation edit or decide Human Acceptance.
+
+## Current corrected script example
+
+The public command generated these complete instructions in a fresh temporary binding. A script supplied the generic frame and judgment. The outputs show the corrected target and printed-command guidance. Paths and IDs use the placeholders above; request hashes identify the unredacted originals. This is Generated evidence, not Client-observed or Owner-accepted evidence.
+
+### Current Stage 2
+
+<details>
+<summary>Current Stage 2 — complete generated CLI instruction</summary>
+
+**CLI output begins**
+
+``````markdown
+# Establish the current frame
+
+## Procedure
+
+1. Read this complete instruction. Stage 2 has already begun; do not retrieve
+   again merely because a governing rule describes normal entry. Start with
+   the newest authentic human request. Treat the prior frame as a candidate,
+   not continuing permission.
+2. Establish the exact target, then the owner's applicable authority. Preserve
+   material limits, conditions, exclusions, pauses, required returns, and
+   permitted continuation in the grant, with supporting provenance. Assessment
+   is not implementation consent. Apply clear current restrictions immediately.
+3. Choose the current entry route from that meaning and relevant workflow
+   evidence. Routing neither admits a workflow nor determines its exact effects.
+   Do not add currentAction, status, route, sequence, checkpoint, or workflow
+   history to the frame. Use only the facts and rules needed for this decision.
+4. If meaning is unresolved, return the specific reason and ask a question only
+   when an owner decision is genuinely missing. Do not guess consequential
+   permission. A pure accepted operation may return `operate`; a simultaneous
+   development restriction must be handled before relying on an older grant.
+5. Submit the applicable complete-frame, operation, or unresolved result using
+   the exact request, JSON example, and command below. Do not submit section
+   patches or repeat mechanical metadata. If newly necessary evidence or a
+   changed target invalidates this request, obtain a fresh request for the
+   intended target before submission. A request bound to one target cannot
+   certify a different target or reuse its facts. An unbound first request
+   needs target-specific facts before it can establish an OpenSpec change.
+   Use the complete printed command, including selected rule options; when
+   their applicability changes, obtain a fresh request.
+
+Issued request: `b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1`
+
+Submit one JSON object using `osgk governance.confirm-frame submit --judgment <private-file>` or standard input:
+
+```json
+{
+  "request": "b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1",
+  "outcome": "qualified",
+  "frame": {
+    "schema": "osgk-governed-frame/v3",
+    "target": {
+      "identity": "example-change"
+    },
+    "authority": {
+      "grant": "The exact current owner permission and limits.",
+      "provenance": [
+        "Current owner direction."
+      ]
+    }
+  },
+  "route": "osgk-change-review"
+}
+```
+
+For an accepted operation use {"request":"b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1","outcome":"operate"}. For unresolved meaning use {"request":"b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1","outcome":"unresolved","reason":"The specific missing meaning.","question":"The exact owner decision, if needed."}. Unknown or branch-specific extra fields are refused.
+
+6. Follow the returned result. Successful qualification updates private session
+   state, not Git, and returns a short header and exact workflow entry instruction.
+   Place the header before substantive governed content, apply the receiving
+   workflow's gate, and address the human request. An unresolved result permits
+   no work relying on the unresolved meaning; an operational result follows
+   the capability's own contract.
+7. Follow the stated recovery instruction after failure or an uncertain
+   response. Replay only an identical payload. Historical recovery does not
+   provide a current route or revive revoked authority.
+
+## Facts
+
+Prior candidate frame, if available, shown exactly once:
+
+```json
+null
+```
+
+### Repository root (`repository.identity`)
+
+Path:
+
+```
+<WORKTREE>
+```
+
+Source: git rev-parse --show-toplevel · freshness: `session-binding`
+
+Use: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
+
+### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+<WORKTREE>
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/confirm-governed-frame
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+
+### Observed commit (`git.head`)
+
+```
+ba43c7a7e6fd510c8fc21be65fb11da699d32d86
+```
+
+Source: git rev-parse HEAD · freshness: `every-confirmation`
+
+Use: Observed HEAD is distinct from the trusted checkpoint.
+
+### Worktree changes (`git.changes`)
+
+Index/worktree columns and paths (verbatim):
+
+```
+ M .openspec-kit/bin/governance-confirm-frame.mjs
+ M .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
+ M .openspec-kit/docs/agent-action-runtime.md
+ M .openspec-kit/lib/agent-action-runtime/inheritance.mjs
+ M .openspec-kit/lib/agent-action-runtime/packet.mjs
+ M .openspec-kit/lib/agent-action-runtime/template.mjs
+ M tests/agent-action-runtime.test.mjs
+```
+
+Source: git status --porcelain=v1 --untracked-files=all · freshness: `every-confirmation`
+
+Use: Dirt requires semantic attribution; presence alone proves no authority.
+
+### Codex through Paseo adapter (`runtime.codex-paseo`)
+
+| field | value |
+| --- | --- |
+| "status" | "supported" |
+| "codexThread" | "<TEST_THREAD>" |
+| "paseoAgent" | "<TEST_AGENT>" |
+
+Source: CODEX_THREAD_ID and PASEO_AGENT_ID · freshness: `every-confirmation`
+
+Use: Environment bindings identify only the supported development adapter.
+
+### Session binding (`session.binding`)
+
+**repository**
+
+```
+<WORKTREE>
+```
+
+**worktree**
+
+```
+<WORKTREE>
+```
+
+**codexThread**
+
+```
+<TEST_THREAD>
+```
+
+**paseoAgent**
+
+```
+<TEST_AGENT>
+```
+
+Source: current user, repository, worktree, Codex thread, Paseo agent · freshness: `every-confirmation`
+
+Use: A matching binding permits lookup, not inheritance or authority.
+
+### Historical committed frame snapshot (`checkpoint.frame`)
+
+**status**
+
+```
+fact
+```
+
+**value**
+
+```
+frame:
+  authority:
+    grant: "Approve the proposed snapshot plan correction for confirm-governed-frame: retain the delivered v1 outer snapshot envelope containing the exact v3 target-and-authority frame, revise AE3 and its dependent design, Task 23.8, documentation and evidence wording to describe nested round-trip proof truthfully, and preserve historical bytes and the settled architecture. Follow Change Update, Plan Review, bounded Execute correction for accepted CRB2-01 through CRB2-03 and any reviewed snapshot action, then return to the originating Change Review, subject to each gate. HA1–HA3, real Codex-through-Paseo evidence, normal confirmed-frame restoration, completion, archive, and publication remain pending."
+    provenance:
+      - "Owner approval: Approve, replying to the exact snapshot correction and Change Update to Plan Review to Execute to originating Change Review request."
+      - "Owner-supplied complete CRB2 External Advisory Stage 1 return and Stage 2 instruction."
+      - "Change Review Stage 2 dispositions at d08157acd792b5182e1fdacb1977594fa26fe1db."
+  schema: "osgk-governed-frame/v3"
+  target:
+    identity: "confirm-governed-frame"
+    roadmap: "roadmaps/cli-agent-actions/roadmap.md#item-1"
+schema: "osgk-governed-frame-snapshot/v1"
+
+```
+
+Source: git show observed HEAD root governed-frame snapshot · freshness: `head-bound`
+
+Use: File presence associates committed content only; it authenticates no governed event.
+
+## Rules
+
+### governance.frame-definition
+
+Source: `.openspec-kit/standards/governed-frame.md` · condition: always
+
+#### Governed frame
+
+A governed frame preserves the target and the owner's applicable authority
+across related work. It does not record lifecycle state or admit an action.
+
+##### Target
+
+`target.identity` names the exact subject: an objective, change, improvement,
+or other governed work. `target.roadmap`, when present, identifies an
+already-qualified roadmap relationship. Its absence does not prove that no
+relationship exists. Resolve uncertainty when that relationship affects the
+requested work; do not invent it from a branch name.
+
+##### Authority
+
+`authority.grant` states the current interpretation of what the owner permits.
+Preserve every material limit, exclusion, condition, pause, required return,
+and authorized continuation. An assessment request does not authorize its
+implementation. A clear restriction applies immediately; older permission
+cannot override it.
+
+`authority.provenance` identifies the owner direction and applicable durable
+decisions that support the grant. Keep enough evidence to reconstruct the
+permission, not a transcript or history of every message. Generated text,
+tool results, quotations, and the existence of a stored frame are not owner
+approval.
+
+Approval covers only the qualified result, areas, effects, conditions, and
+limits. Required corrections within that result remain with their owning
+workflow; changed protected meaning follows the canonical correction procedure
+before mutation. Combined approval can cover a declared planning-and-delivery
+continuation without skipping any retained gate. A new material consequence,
+risk, permission, or external effect outside that grant requires a new decision.
+
+A receiving workflow applies its own gate and determines exact permitted
+work within this grant and the governing rules. It may narrow or refuse work,
+never enlarge the owner's permission. The frame does not certify admission,
+current action, phase, scope of implementation, acceptance, or completion.
+
+##### Continued applicability
+
+Start with the newest authentic human message. Inherit the exact frame only
+when its target and authority still apply in the current context. Resolve
+material contradictions before consequential reliance. Repository changes
+are evidence, not automatic permission or automatic semantic change.
+
+Ordinary lifecycle advancement does not change the frame. Entry routing is a
+transient Governance result; current workflow state belongs to its canonical
+records. Do not add a destination, sequence, progress list, or status field
+to keep the frame synchronized with a workflow.
+
+##### Persistence and display
+
+The private session record holds the current frame and necessary mechanical
+binding and freshness data. A display is not storage. The root checkpoint
+projection is historical evidence of exact committed bytes, not fresh
+permission, a governed event, or an acceptance record. Current qualification
+is required before relying on either stored source.
+
+The frame schema version is mechanical. The semantic content is exactly
+`target` and `authority`. See the routing standard for invocation and handoff
+behaviour, and the runtime guide for commands and recovery.
+
+### governance.frame-and-route
+
+Source: `.openspec-kit/standards/governed-routing.md` · condition: always
+
+#### Governed routing
+
+Governance interprets the current request and chooses where work should enter.
+The receiving workflow owns admission and execution. A route is not authority.
+
+##### Begin with the human request
+
+Read the newest authentic human message before applying stored context.
+Distinguish ordinary use or explanation from governed BUILD/CHANGE work.
+Do not require Question, Feedback, or Direction labels. Interpret assessment,
+approval, narrowing, revocation, and mixed intent naturally.
+
+Read-only does not automatically mean OPERATE: a requested lifecycle review
+or protected-meaning planning action remains governed work. Ordinary use of
+an accepted capability follows that capability's permission and safety rules.
+A mixed operational message must not hide a development restriction or a
+contract change.
+
+##### Confirm, then route
+
+For a governed user turn, run the confirmation command before other task
+operations, except the minimum trusted bootstrap or recovery needed to invoke
+it. Use the newest message, exact prior frame, and relevant evidence to
+confirm target, then authority. Collect additional evidence only when it can
+resolve those meanings or the entry route.
+
+Return one entry route after inheritance or qualification. Use the current
+request and canonical workflow evidence; do not infer an active phase from a
+branch, checked tasks, or an old displayed route. A valid route identifies an
+existing skill entry or an already-permitted direct-work path. It does not
+run the action, pass its gate, or enlarge permission.
+
+When the target and authority remain unchanged, the frame may be inherited
+even if this invocation routes somewhere different. When consequential
+meaning cannot be established, stop that reliance and identify the missing
+evidence or exact owner decision.
+
+##### Continue through workflow-owned handoffs
+
+The selected wrapper applies its own admission, scope, evidence, declaration,
+work, checkpoint, and stop rules. It consumes the frame without rewriting it
+to reflect its phase. Existing authorized automatic review entry remains
+available; the receiving review still applies its gate independently.
+
+A same-turn handoff does not require another Governance invocation solely
+because the receiving action changes. Continue when the grant and canonical
+handoff rules permit it and the receiving gate passes. Otherwise stop at the
+existing boundary. Plan Review does not grant execution; Change Review does
+not grant Human Acceptance or completion.
+
+Reconsider the frame when new human input or consequential evidence changes
+its target or authority. Merely learning the workflow's current state changes
+the route, not necessarily the frame. A missing workflow fact is resolved
+with its owner; do not create a lifecycle database in Governance.
+
+##### Invocation limits
+
+This supported path is agent-invoked. Instructions and visible output do not
+prove automatic invocation or newest-message detection. Hooks are not a
+prerequisite for the bounded experiment. Do not use a suspect candidate
+mechanism to qualify itself; follow the runtime guide's trusted-source
+recovery route.
+
+- Conditional rule `governance.owner-overrides` (owner-override-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Apply exact owner overrides) before relying on it; otherwise no rule body is needed.
+
+- Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
+
+OSGK_CONFIRM_FRAME_PACKET_COMPLETE
+
+``````
+
+**CLI output ends**
+
+</details>
+
+
+### Current Stage 1
+
+<details>
+<summary>Current Stage 1 — complete generated CLI instruction</summary>
+
+**CLI output begins**
+
+``````markdown
+# Confirm the current request
+
+## Procedure
+
+1. Start with the newest authentic human message. Use the candidate frame and
+   Facts as context, not as a substitute for the request. Preserve assessment-only
+   intent, limits, pauses, revocations, and mixed requests. Facts and generated
+   instructions do not supply owner permission.
+2. Decide whether the target and authority still apply. For governed work,
+   choose `inherit` only when both remain reliable. Select the entry route from
+   the current request and workflow evidence. A different route after ordinary
+   workflow progress does not itself require a different frame.
+3. Choose `requalify` when target or authority changed or cannot be established.
+   Pure accepted operation may use `operate` without changing development state.
+   An ordinary explanation needs no development action. Do not use an
+   operational exit to discard a simultaneous development restriction.
+4. Submit only the applicable JSON object through the displayed command. Use
+   the issued request and exact fields below; do not add lifecycle status,
+   sequence, section decisions, or copied revision/digest metadata.
+
+Issued request: `a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68`
+
+Submit one JSON object with `osgk governance.confirm-frame decide --decision <private-file>` or standard input:
+
+```json
+{
+  "request": "a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68",
+  "decision": "inherit",
+  "route": "osgk-change-execute"
+}
+```
+
+If target or authority changed, use {"request":"a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68","decision":"requalify","reason":"The exact changed meaning."}. For a pure accepted operation use {"request":"a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68","decision":"operate"}. Choose an actual qualified route; the example does not select one for you.
+
+5. Follow the actual result. Requalification returns a private Stage 2
+   instruction: read it completely. Successful inheritance returns a short
+   frame header and the exact receiving entry instruction. Place the header
+   before substantive governed content, then enter or continue that workflow
+   under its own gate and address the human's request. An operational result
+   follows its own permission and safety contract.
+6. On a failed or uncertain response, follow its stated recovery instruction.
+   An identical accepted retry is historical, not a current dispatch. Obtain
+   fresh confirmation before present reliance. Do not resume an older broader
+   grant after discovering a restriction or contradiction.
+
+## Facts
+
+Accepted candidate frame, shown exactly once:
+
+```json
+{
+  "schema": "osgk-governed-frame/v3",
+  "target": {
+    "identity": "unit-objective"
+  },
+  "authority": {
+    "grant": "Inspect the generated correction journey only. No implementation or acceptance permission.",
+    "provenance": [
+      "Script-supplied example judgment."
+    ]
+  }
+}
+```
+
+### Repository root (`repository.identity`)
+
+Path:
+
+```
+<WORKTREE>
+```
+
+Source: git rev-parse --show-toplevel · freshness: `session-binding`
+
+Use: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
+
+### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+<WORKTREE>
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/confirm-governed-frame
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+
+### Observed commit (`git.head`)
+
+```
+ba43c7a7e6fd510c8fc21be65fb11da699d32d86
+```
+
+Source: git rev-parse HEAD · freshness: `every-confirmation`
+
+Use: Observed HEAD is distinct from the trusted checkpoint.
+
+### Session binding (`session.binding`)
+
+Binding matched; no distinct mismatches.
+
+Source: current user, repository, worktree, Codex thread, Paseo agent · freshness: `every-confirmation`
+
+Use: A matching binding permits lookup, not inheritance or authority.
+
+## Rules
+
+- `governance.frame-definition`: read `.openspec-kit/standards/governed-frame.md` (# Governed frame) before relying on it.
+
+- `governance.frame-and-route`: read `.openspec-kit/standards/governed-routing.md` (# Governed routing) before relying on it.
+
+- Conditional rule `governance.owner-overrides` (owner-override-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Apply exact owner overrides) before relying on it; otherwise no rule body is needed.
+
+- Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
+
+``````
+
+**CLI output ends**
+
+</details>
+
+## Historical generated script journey
+
+The following sequence was generated before the CRB2 correction. It remains useful as attributed historical evidence. Use the current corrected script example above for current instruction wording.
 
 ## 1. First establishment
 
 The first retrieval found no accepted v3 record and returned Stage 2. The full generated instruction appeared as follows:
 
-```markdown
+<details>
+<summary>Historical Stage 2 — complete generated CLI instruction</summary>
+
+**CLI output begins**
+
+``````markdown
 # Establish the current frame
 
 ## Procedure
@@ -410,7 +1006,12 @@ recovery route.
 - Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
 
 OSGK_CONFIRM_FRAME_PACKET_COMPLETE
-```
+``````
+
+**CLI output ends**
+
+</details>
+
 
 The script submitted this explicit example judgment:
 
@@ -467,7 +1068,12 @@ The identical submission returned historical revision 1. Changing only the route
 
 The next retrieval displayed the full accepted frame and relevant facts. Its complete generated instruction was:
 
-```markdown
+<details>
+<summary>Historical Stage 1 — complete generated CLI instruction</summary>
+
+**CLI output begins**
+
+``````markdown
 # Confirm the current request
 
 ## Procedure
@@ -675,7 +1281,12 @@ Use: Task state is not proof review or acceptance.
 - Conditional rule `governance.owner-overrides` (owner-override-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Apply exact owner overrides) before relying on it; otherwise no rule body is needed.
 
 - Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
-```
+``````
+
+**CLI output ends**
+
+</details>
+
 
 The script first used the Stage 1 operation exit, which left revision 1 unchanged:
 
@@ -811,497 +1422,3 @@ The source worktree checkpoint remains owned by the lifecycle workflow: confirma
 ## 7. Limits and owner decisions
 
 Generated and diagnostic results cover CLI behavior under the temporary binding. They do not prove voluntary invocation on every governed turn, the model’s semantic choices, Paseo UI behavior, Pi production behavior, or owner satisfaction. HA1 asks whether this actual journey reduces reconstruction and corrective prompting without weakening authority handling. HA2 asks about recovery and stated supported-platform limits. HA3 asks about the canonical guidance, fact migration, and owner-facing documentation. All remain pending independent Change Review and explicit owner decision.
-
-## 6. Current generated instructions after CRB2 correction
-
-These complete Stage 2 and Stage 1 instructions came from the public command in a fresh temporary binding with a script-supplied generic frame. They show the corrected target and printed-command guidance. Environment paths and IDs use the placeholders above plus `<TEST_THREAD>`. Request hashes identify the unredacted originals. The script made the judgment; this remains Generated evidence, not Client-observed or Owner-accepted evidence.
-
-### Current Stage 2
-
-``````markdown
-# Establish the current frame
-
-## Procedure
-
-1. Read this complete instruction. Stage 2 has already begun; do not retrieve
-   again merely because a governing rule describes normal entry. Start with
-   the newest authentic human request. Treat the prior frame as a candidate,
-   not continuing permission.
-2. Establish the exact target, then the owner's applicable authority. Preserve
-   material limits, conditions, exclusions, pauses, required returns, and
-   permitted continuation in the grant, with supporting provenance. Assessment
-   is not implementation consent. Apply clear current restrictions immediately.
-3. Choose the current entry route from that meaning and relevant workflow
-   evidence. Routing neither admits a workflow nor determines its exact effects.
-   Do not add currentAction, status, route, sequence, checkpoint, or workflow
-   history to the frame. Use only the facts and rules needed for this decision.
-4. If meaning is unresolved, return the specific reason and ask a question only
-   when an owner decision is genuinely missing. Do not guess consequential
-   permission. A pure accepted operation may return `operate`; a simultaneous
-   development restriction must be handled before relying on an older grant.
-5. Submit the applicable complete-frame, operation, or unresolved result using
-   the exact request, JSON example, and command below. Do not submit section
-   patches or repeat mechanical metadata. If newly necessary evidence or a
-   changed target invalidates this request, obtain a fresh request for the
-   intended target before submission. A request bound to one target cannot
-   certify a different target or reuse its facts. An unbound first request
-   needs target-specific facts before it can establish an OpenSpec change.
-   Use the complete printed command, including selected rule options; when
-   their applicability changes, obtain a fresh request.
-
-Issued request: `b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1`
-
-Submit one JSON object using `osgk governance.confirm-frame submit --judgment <private-file>` or standard input:
-
-```json
-{
-  "request": "b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1",
-  "outcome": "qualified",
-  "frame": {
-    "schema": "osgk-governed-frame/v3",
-    "target": {
-      "identity": "example-change"
-    },
-    "authority": {
-      "grant": "The exact current owner permission and limits.",
-      "provenance": [
-        "Current owner direction."
-      ]
-    }
-  },
-  "route": "osgk-change-review"
-}
-```
-
-For an accepted operation use {"request":"b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1","outcome":"operate"}. For unresolved meaning use {"request":"b8535cdf5fc68688730a3efe364f59ccc52ff5ac2baa2be510754560010d3eb1","outcome":"unresolved","reason":"The specific missing meaning.","question":"The exact owner decision, if needed."}. Unknown or branch-specific extra fields are refused.
-
-6. Follow the returned result. Successful qualification updates private session
-   state, not Git, and returns a short header and exact workflow entry instruction.
-   Place the header before substantive governed content, apply the receiving
-   workflow's gate, and address the human request. An unresolved result permits
-   no work relying on the unresolved meaning; an operational result follows
-   the capability's own contract.
-7. Follow the stated recovery instruction after failure or an uncertain
-   response. Replay only an identical payload. Historical recovery does not
-   provide a current route or revive revoked authority.
-
-## Facts
-
-Prior candidate frame, if available, shown exactly once:
-
-```json
-null
-```
-
-### Repository root (`repository.identity`)
-
-Path:
-
-```
-<WORKTREE>
-```
-
-Source: git rev-parse --show-toplevel · freshness: `session-binding`
-
-Use: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
-
-### Canonical worktree (`worktree.identity`)
-
-Path:
-
-```
-<WORKTREE>
-```
-
-Source: realpath(repository root) · freshness: `session-binding`
-
-Use: Identifies the canonical worktree only.
-
-### Git branch (`git.branch`)
-
-Branch:
-
-```
-change/confirm-governed-frame
-```
-
-Source: git branch --show-current · freshness: `every-confirmation`
-
-Use: Branch identity does not activate a phase.
-
-### Observed commit (`git.head`)
-
-```
-ba43c7a7e6fd510c8fc21be65fb11da699d32d86
-```
-
-Source: git rev-parse HEAD · freshness: `every-confirmation`
-
-Use: Observed HEAD is distinct from the trusted checkpoint.
-
-### Worktree changes (`git.changes`)
-
-Index/worktree columns and paths (verbatim):
-
-```
- M .openspec-kit/bin/governance-confirm-frame.mjs
- M .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
- M .openspec-kit/docs/agent-action-runtime.md
- M .openspec-kit/lib/agent-action-runtime/inheritance.mjs
- M .openspec-kit/lib/agent-action-runtime/packet.mjs
- M .openspec-kit/lib/agent-action-runtime/template.mjs
- M tests/agent-action-runtime.test.mjs
-```
-
-Source: git status --porcelain=v1 --untracked-files=all · freshness: `every-confirmation`
-
-Use: Dirt requires semantic attribution; presence alone proves no authority.
-
-### Codex through Paseo adapter (`runtime.codex-paseo`)
-
-| field | value |
-| --- | --- |
-| "status" | "supported" |
-| "codexThread" | "<TEST_THREAD>" |
-| "paseoAgent" | "<TEST_AGENT>" |
-
-Source: CODEX_THREAD_ID and PASEO_AGENT_ID · freshness: `every-confirmation`
-
-Use: Environment bindings identify only the supported development adapter.
-
-### Session binding (`session.binding`)
-
-**repository**
-
-```
-<WORKTREE>
-```
-
-**worktree**
-
-```
-<WORKTREE>
-```
-
-**codexThread**
-
-```
-<TEST_THREAD>
-```
-
-**paseoAgent**
-
-```
-<TEST_AGENT>
-```
-
-Source: current user, repository, worktree, Codex thread, Paseo agent · freshness: `every-confirmation`
-
-Use: A matching binding permits lookup, not inheritance or authority.
-
-### Historical committed frame snapshot (`checkpoint.frame`)
-
-**status**
-
-```
-fact
-```
-
-**value**
-
-```
-frame:
-  authority:
-    grant: "Approve the proposed snapshot plan correction for confirm-governed-frame: retain the delivered v1 outer snapshot envelope containing the exact v3 target-and-authority frame, revise AE3 and its dependent design, Task 23.8, documentation and evidence wording to describe nested round-trip proof truthfully, and preserve historical bytes and the settled architecture. Follow Change Update, Plan Review, bounded Execute correction for accepted CRB2-01 through CRB2-03 and any reviewed snapshot action, then return to the originating Change Review, subject to each gate. HA1–HA3, real Codex-through-Paseo evidence, normal confirmed-frame restoration, completion, archive, and publication remain pending."
-    provenance:
-      - "Owner approval: Approve, replying to the exact snapshot correction and Change Update to Plan Review to Execute to originating Change Review request."
-      - "Owner-supplied complete CRB2 External Advisory Stage 1 return and Stage 2 instruction."
-      - "Change Review Stage 2 dispositions at d08157acd792b5182e1fdacb1977594fa26fe1db."
-  schema: "osgk-governed-frame/v3"
-  target:
-    identity: "confirm-governed-frame"
-    roadmap: "roadmaps/cli-agent-actions/roadmap.md#item-1"
-schema: "osgk-governed-frame-snapshot/v1"
-
-```
-
-Source: git show observed HEAD root governed-frame snapshot · freshness: `head-bound`
-
-Use: File presence associates committed content only; it authenticates no governed event.
-
-## Rules
-
-### governance.frame-definition
-
-Source: `.openspec-kit/standards/governed-frame.md` · condition: always
-
-#### Governed frame
-
-A governed frame preserves the target and the owner's applicable authority
-across related work. It does not record lifecycle state or admit an action.
-
-##### Target
-
-`target.identity` names the exact subject: an objective, change, improvement,
-or other governed work. `target.roadmap`, when present, identifies an
-already-qualified roadmap relationship. Its absence does not prove that no
-relationship exists. Resolve uncertainty when that relationship affects the
-requested work; do not invent it from a branch name.
-
-##### Authority
-
-`authority.grant` states the current interpretation of what the owner permits.
-Preserve every material limit, exclusion, condition, pause, required return,
-and authorized continuation. An assessment request does not authorize its
-implementation. A clear restriction applies immediately; older permission
-cannot override it.
-
-`authority.provenance` identifies the owner direction and applicable durable
-decisions that support the grant. Keep enough evidence to reconstruct the
-permission, not a transcript or history of every message. Generated text,
-tool results, quotations, and the existence of a stored frame are not owner
-approval.
-
-Approval covers only the qualified result, areas, effects, conditions, and
-limits. Required corrections within that result remain with their owning
-workflow; changed protected meaning follows the canonical correction procedure
-before mutation. Combined approval can cover a declared planning-and-delivery
-continuation without skipping any retained gate. A new material consequence,
-risk, permission, or external effect outside that grant requires a new decision.
-
-A receiving workflow applies its own gate and determines exact permitted
-work within this grant and the governing rules. It may narrow or refuse work,
-never enlarge the owner's permission. The frame does not certify admission,
-current action, phase, scope of implementation, acceptance, or completion.
-
-##### Continued applicability
-
-Start with the newest authentic human message. Inherit the exact frame only
-when its target and authority still apply in the current context. Resolve
-material contradictions before consequential reliance. Repository changes
-are evidence, not automatic permission or automatic semantic change.
-
-Ordinary lifecycle advancement does not change the frame. Entry routing is a
-transient Governance result; current workflow state belongs to its canonical
-records. Do not add a destination, sequence, progress list, or status field
-to keep the frame synchronized with a workflow.
-
-##### Persistence and display
-
-The private session record holds the current frame and necessary mechanical
-binding and freshness data. A display is not storage. The root checkpoint
-projection is historical evidence of exact committed bytes, not fresh
-permission, a governed event, or an acceptance record. Current qualification
-is required before relying on either stored source.
-
-The frame schema version is mechanical. The semantic content is exactly
-`target` and `authority`. See the routing standard for invocation and handoff
-behaviour, and the runtime guide for commands and recovery.
-
-### governance.frame-and-route
-
-Source: `.openspec-kit/standards/governed-routing.md` · condition: always
-
-#### Governed routing
-
-Governance interprets the current request and chooses where work should enter.
-The receiving workflow owns admission and execution. A route is not authority.
-
-##### Begin with the human request
-
-Read the newest authentic human message before applying stored context.
-Distinguish ordinary use or explanation from governed BUILD/CHANGE work.
-Do not require Question, Feedback, or Direction labels. Interpret assessment,
-approval, narrowing, revocation, and mixed intent naturally.
-
-Read-only does not automatically mean OPERATE: a requested lifecycle review
-or protected-meaning planning action remains governed work. Ordinary use of
-an accepted capability follows that capability's permission and safety rules.
-A mixed operational message must not hide a development restriction or a
-contract change.
-
-##### Confirm, then route
-
-For a governed user turn, run the confirmation command before other task
-operations, except the minimum trusted bootstrap or recovery needed to invoke
-it. Use the newest message, exact prior frame, and relevant evidence to
-confirm target, then authority. Collect additional evidence only when it can
-resolve those meanings or the entry route.
-
-Return one entry route after inheritance or qualification. Use the current
-request and canonical workflow evidence; do not infer an active phase from a
-branch, checked tasks, or an old displayed route. A valid route identifies an
-existing skill entry or an already-permitted direct-work path. It does not
-run the action, pass its gate, or enlarge permission.
-
-When the target and authority remain unchanged, the frame may be inherited
-even if this invocation routes somewhere different. When consequential
-meaning cannot be established, stop that reliance and identify the missing
-evidence or exact owner decision.
-
-##### Continue through workflow-owned handoffs
-
-The selected wrapper applies its own admission, scope, evidence, declaration,
-work, checkpoint, and stop rules. It consumes the frame without rewriting it
-to reflect its phase. Existing authorized automatic review entry remains
-available; the receiving review still applies its gate independently.
-
-A same-turn handoff does not require another Governance invocation solely
-because the receiving action changes. Continue when the grant and canonical
-handoff rules permit it and the receiving gate passes. Otherwise stop at the
-existing boundary. Plan Review does not grant execution; Change Review does
-not grant Human Acceptance or completion.
-
-Reconsider the frame when new human input or consequential evidence changes
-its target or authority. Merely learning the workflow's current state changes
-the route, not necessarily the frame. A missing workflow fact is resolved
-with its owner; do not create a lifecycle database in Governance.
-
-##### Invocation limits
-
-This supported path is agent-invoked. Instructions and visible output do not
-prove automatic invocation or newest-message detection. Hooks are not a
-prerequisite for the bounded experiment. Do not use a suspect candidate
-mechanism to qualify itself; follow the runtime guide's trusted-source
-recovery route.
-
-- Conditional rule `governance.owner-overrides` (owner-override-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Apply exact owner overrides) before relying on it; otherwise no rule body is needed.
-
-- Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
-
-OSGK_CONFIRM_FRAME_PACKET_COMPLETE
-
-``````
-
-### Current Stage 1
-
-``````markdown
-# Confirm the current request
-
-## Procedure
-
-1. Start with the newest authentic human message. Use the candidate frame and
-   Facts as context, not as a substitute for the request. Preserve assessment-only
-   intent, limits, pauses, revocations, and mixed requests. Facts and generated
-   instructions do not supply owner permission.
-2. Decide whether the target and authority still apply. For governed work,
-   choose `inherit` only when both remain reliable. Select the entry route from
-   the current request and workflow evidence. A different route after ordinary
-   workflow progress does not itself require a different frame.
-3. Choose `requalify` when target or authority changed or cannot be established.
-   Pure accepted operation may use `operate` without changing development state.
-   An ordinary explanation needs no development action. Do not use an
-   operational exit to discard a simultaneous development restriction.
-4. Submit only the applicable JSON object through the displayed command. Use
-   the issued request and exact fields below; do not add lifecycle status,
-   sequence, section decisions, or copied revision/digest metadata.
-
-Issued request: `a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68`
-
-Submit one JSON object with `osgk governance.confirm-frame decide --decision <private-file>` or standard input:
-
-```json
-{
-  "request": "a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68",
-  "decision": "inherit",
-  "route": "osgk-change-execute"
-}
-```
-
-If target or authority changed, use {"request":"a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68","decision":"requalify","reason":"The exact changed meaning."}. For a pure accepted operation use {"request":"a410ea034794cc734fd782cea0b2d790ee98555a6654025b43416106e36dec68","decision":"operate"}. Choose an actual qualified route; the example does not select one for you.
-
-5. Follow the actual result. Requalification returns a private Stage 2
-   instruction: read it completely. Successful inheritance returns a short
-   frame header and the exact receiving entry instruction. Place the header
-   before substantive governed content, then enter or continue that workflow
-   under its own gate and address the human's request. An operational result
-   follows its own permission and safety contract.
-6. On a failed or uncertain response, follow its stated recovery instruction.
-   An identical accepted retry is historical, not a current dispatch. Obtain
-   fresh confirmation before present reliance. Do not resume an older broader
-   grant after discovering a restriction or contradiction.
-
-## Facts
-
-Accepted candidate frame, shown exactly once:
-
-```json
-{
-  "schema": "osgk-governed-frame/v3",
-  "target": {
-    "identity": "unit-objective"
-  },
-  "authority": {
-    "grant": "Inspect the generated correction journey only. No implementation or acceptance permission.",
-    "provenance": [
-      "Script-supplied example judgment."
-    ]
-  }
-}
-```
-
-### Repository root (`repository.identity`)
-
-Path:
-
-```
-<WORKTREE>
-```
-
-Source: git rev-parse --show-toplevel · freshness: `session-binding`
-
-Use: Identifies the local filesystem root, not a remote or global repository identity; grants no authority.
-
-### Canonical worktree (`worktree.identity`)
-
-Path:
-
-```
-<WORKTREE>
-```
-
-Source: realpath(repository root) · freshness: `session-binding`
-
-Use: Identifies the canonical worktree only.
-
-### Git branch (`git.branch`)
-
-Branch:
-
-```
-change/confirm-governed-frame
-```
-
-Source: git branch --show-current · freshness: `every-confirmation`
-
-Use: Branch identity does not activate a phase.
-
-### Observed commit (`git.head`)
-
-```
-ba43c7a7e6fd510c8fc21be65fb11da699d32d86
-```
-
-Source: git rev-parse HEAD · freshness: `every-confirmation`
-
-Use: Observed HEAD is distinct from the trusted checkpoint.
-
-### Session binding (`session.binding`)
-
-Binding matched; no distinct mismatches.
-
-Source: current user, repository, worktree, Codex thread, Paseo agent · freshness: `every-confirmation`
-
-Use: A matching binding permits lookup, not inheritance or authority.
-
-## Rules
-
-- `governance.frame-definition`: read `.openspec-kit/standards/governed-frame.md` (# Governed frame) before relying on it.
-
-- `governance.frame-and-route`: read `.openspec-kit/standards/governed-routing.md` (# Governed routing) before relying on it.
-
-- Conditional rule `governance.owner-overrides` (owner-override-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Apply exact owner overrides) before relying on it; otherwise no rule body is needed.
-
-- Conditional rule `governance.clear-communication` (substantial-communication-triggered): applicability is unknown. If this condition affects the response, read `.openspec-kit/GOVERNANCE.md` (## Clear communication) before relying on it; otherwise no rule body is needed.
-
-``````
