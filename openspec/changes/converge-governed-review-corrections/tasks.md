@@ -63,3 +63,11 @@ The accepted outcome and current documentation ownership are in [the design](des
 - [x] 8.5 Preserve limitations: deterministic fixtures do not prove universal agent compliance; natural lifecycle observations remain part of acceptance evidence.
 
 ---
+
+## 9. Make external review Executive Summaries scan-first
+
+- [ ] 9.1 Update Review & Response with one external summary rule, using the [external summary draft](support/canonical-drafts.md#draft-external-review-executive-summary): overall conclusion first, concise point-form material findings covering finding, meaning, importance, remedy, and practical risks. Preserve full packet detail, no-findings behavior, authority boundaries, and Issue return composition.
+- [ ] 9.2 Link Plan Review and Change Review skills to that shared rule without copying it. Check the complete `MODIFIED` external-review requirements against their accepted owners and keep all accepted scenarios while adding scan-first scenarios.
+- [ ] 9.3 Inspect canonical ownership, both lifecycle links, and actual owner-facing wording. Run applicable documentation and distribution checks only for structural claims. Record the next natural external review as the owner-visible usability observation; do not create a prose-scoring test.
+
+---

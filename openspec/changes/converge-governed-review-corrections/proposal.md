@@ -12,6 +12,7 @@ The owner approved one standalone change that joins authoritative relationship c
 - Make exact state handoffs depend on a verified recipient access route; publish only when the route and separate authority require it.
 - Allow Change Update to create an exact authorized child under an existing completed glob when upstream Update cannot express it, with current instruction, path, and validation checks.
 - Keep lifecycle consumers thin, correction cycles finite, and ambiguous states blocked.
+- Make external Plan Review and Change Review Stage 1 Executive Summaries easy to scan: conclusion first, then concise point-form treatment of each material finding's meaning, importance, remedy, and practical risks. Keep the complete advisory packet for detailed reasoning.
 
 ## Capabilities
 
@@ -24,9 +25,9 @@ None.
 - `governed-work`: complete plan readiness, checkpoint reliance, and exact state handoffs.
 - `governed-review`: affected authority closure and correction checkpoint behavior.
 - `change-initiation`: first plan affected owner reconciliation and the terminal initiation boundary during later correction.
-- `plan-review`: correction disposition, stability, and lineage.
+- `plan-review`: correction disposition, stability, lineage, and external summary presentation.
 - `change-update`: completed glob child bridge, correction lineage, and qualified same-context Review record intake.
-- `change-review`: shared contract replacement proof and remediation lineage.
+- `change-review`: shared contract replacement proof, remediation lineage, and external summary presentation.
 - `change-execution`: only the owned-path checkpoint exception for exact incoming Review-owned record content during authorized same-context remediation.
 
 ## Impact
@@ -34,6 +35,8 @@ None.
 Canonical owners are Operations, Planning, Review & Response, and limited Testing & Evidence wording. Lifecycle skill consumers and owner guidance will align with them. Existing focused tests support their actual mechanical claims; direct semantic inspection and natural workflow observations cover judgments those tests cannot make. No new controller, ledger, service, registry, semantic graph, or external reviewer requirement is planned.
 
 This is a standalone Governance Kit correctness change. It does not activate or mutate the CLI roadmap. Six overlapping improvement packets are adopted intact and archived; other packets remain active. The six exact archive links and dispositions appear in [support/adoption-record.md](support/adoption-record.md).
+
+The later owner-directed summary correction adds no word-count quota, second packet, scoring scheme, Stage 1 or Stage 2 authority change, or Issue payload change. Change Review Stage 2 accepted it into this change at `a57b54c`; [findings.md](findings.md#owner-direction-received-during-change-review--external-summary-presentation) records the exact Direction and route.
 
 ## Confirmed planning authority and boundary
 
@@ -112,6 +115,12 @@ The owner’s “Approve” in the preceding source conversation confirmed the s
 
 **Expected observation:** each rule has one owner, consumer references resolve, and distributed surfaces match the source. **Limit:** structural checks do not prove prose quality or semantic closure; Plan Review inspects those directly.
 
+## Automated Evidence 8: external summaries have one canonical presentation owner
+
+**Claim and owner:** task 9.3 compares both complete external-review delta replacements with their accepted owners and directly inspects Review & Response and its two thin lifecycle consumers. Applicable link and distribution checks support structural claims only.
+
+**Expected observation:** the shared rule puts the overall conclusion first and gives each material finding a concise point-form account of its meaning, importance, remedy, and practical risks; the complete packet remains separate and Stage 2 authority and Issue transport stay unchanged. **Limit:** structural inspection cannot prove a future external summary is actually concise or readable.
+
 ## Human Acceptance 1: real Plan Review history is meaningfully smaller without losing auditability
 
 Delivery prepares the history explanation and observation instructions. The acceptance result remains pending until the first suitable authorized real Plan Review correction after delivery. Then show the owner:
@@ -134,5 +143,9 @@ Expected result:
 - a same-environment transfer avoids an unnecessary push;
 - no handoff is presented as runnable without verified access;
 - the owner is not asked to repair ordinary Git placement manually.
+
+## Human Acceptance 3: external review summaries are quickly scannable
+
+At the next natural external Plan Review or Change Review Stage 1 after delivery, show the owner the Executive Summary before the full packet. Without reading the packet, the owner should be able to identify the overall conclusion, every material finding, what each means and why it matters, its recommended remedy and main practical risk, and the likely next governed step. The summary should be concise and point-form while staying faithful to the complete findings. Source inspection alone cannot satisfy this acceptance.
 
 ---

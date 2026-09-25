@@ -21,6 +21,12 @@ Keep authoritative correction closure and Git durability boundaries coherent wit
 
 ## Decisions
 
+### Executive Summary is a scan-first owner briefing
+
+Review & Response owns one shared presentation rule for external Plan Review and Change Review Stage 1. The owner-facing Executive Summary begins with the overall conclusion and then gives each material finding a short point-form block: the finding, what it means, why it matters, the recommended remedy, and risks or practical implications. The lifecycle skills link to that rule and retain their distinct plan-correction and delivery-remediation content. The complete External Governed Work Packet carries detailed evidence, rationale, exact edits, host checks, and limits. The summary changes no finding, disposition, authority, or Issue payload.
+
+The no-findings case says so plainly and gives the result, material limits, and next step without empty finding blocks. A mandatory word count could make a nuanced finding misleading, so the fields stay fixed while wording stays as short as fidelity permits. This also avoids duplicating the detailed packet in the summary.
+
 ### Decision 1: closure follows authoritative relationships
 
 Use one judgment-based affected-authority rule.
@@ -283,6 +289,7 @@ Canonical owner of:
 - contradicted-assumption replacement-proof consequence;
 - correction batching;
 - Review → mutation same-context continuation versus durable handoff consequence.
+- scan-first external Plan Review and Change Review Stage 1 Executive Summary composition, with the complete packet kept separate.
 
 #### `.openspec-kit/standards/testing-and-evidence.md`
 
@@ -291,9 +298,9 @@ Retain existing evidence principles; add only the minimum shared replacement-pro
 ### Thin lifecycle consumers
 
 - `osgk-change-initiate`: invoke complete-plan affected-owner readiness and record result.
-- `osgk-plan-review`: apply affected-owner closure before stability; invoke checkpoint disposition for correction routing.
+- `osgk-plan-review`: apply affected-owner closure before stability; invoke checkpoint disposition for correction routing; link to the shared external summary format.
 - `osgk-change-update`: consume exact correction set; perform existing-artifact Update plus bounded completed-glob bridge; checkpoint corrected review target.
-- `osgk-change-review`: apply shared-assumption replacement proof before acceptance-readiness and checkpoint disposition for remediation routing.
+- `osgk-change-review`: apply shared-assumption replacement proof before acceptance-readiness and checkpoint disposition for remediation routing; link to the shared external summary format.
 - `osgk-change-execute`: explicitly receive the qualified Change Review record path and provenance for an already-authorized same-context remediation, without editing review dispositions; preserve its existing delivery-path and checkpoint checks.
 
 The accepted `change-execution` execution-completes scenario says Execute
