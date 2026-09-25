@@ -1,5 +1,10 @@
 # Delivery evidence
 
+## CRB2 bounded Change Review evidence — 2026-09-25
+
+Review inspected the exact `ba43c7a7..c3a10f5d` change scope and the current production request boundary, template substitution, context verifier, conditional command formatter, stage instruction, guide, public tests, generated journey appendix, and compressed full integration log. Local Preflight verified exact branch/worktree/Paseo placement and OpenSpec 1.8.0 health; Status and Apply remained complete at 156/156. The integrated command and tested tree are recorded below; the one native Windows skip is explicitly outside this Linux host's proof. The public runtime test group passed 26/26, fast inventory 17/17, integration 147 passed/one skipped, strict OpenSpec and catalog check passed, and `git diff --check` found no whitespace error. Source checks support target comparison before CAS, opaque inserted text, matched context framing with hash verification, and complete selected-option commands. These observations support CRB2-01 through CRB2-03 as mechanically resolved under tested conditions; they do not measure autonomous judgment or Human Acceptance. The current generated journey appendix remains a script-supplied representation, with original request hashes referring to unredacted bytes. AE3's nested snapshot claim has plan alignment and existing round-trip/blob proof; older flat-v3 wording is superseded. HA1–HA3, real client voluntary invocation/usability observation, native Windows execution, and normal confirmed-frame restoration remain open or unavailable as stated; none is inferred from this review.
+
+
 ## CRB2 bounded Execute correction — 2026-09-25
 
 ### Clean-source integration result
