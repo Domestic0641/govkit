@@ -16,6 +16,10 @@ Before running the disposable observation, the claim is that OpenSpec 1.8.0 will
 
 The materially revised Operations route and owner-guide sentence were compared with their prior wording and the reviewed delta. The revised text puts verification before the handoff and keeps failure and authority limits explicit. A shorter candidate that merely said “verify the checkpoint” lost the required repository, worktree, branch, and ambiguity checks, so the concrete procedure was retained. No new protected meaning, test apparatus, or Windows-specific implementation was introduced.
 
+## Bounded Change Review checks
+
+Review assessed exact corrected delivery `867f1ac0ecc44ad73c8556e3f4380444381fbbe1` against reviewed plan `d09da191dc2abb9c731ac99136f9bc8830078715` and predecessor `2eca53f27c5cb5e05ac23ef66145f3f2c75d5b54`. The four-path correction contains the two intended product documents and the change-local findings and evidence; it changes no delta, accepted spec, plan, task, or runtime test. Direct `governed-work` → Operations → owner-guide comparison found the shared-local outgoing verification rule and preserved the remote and same-session routes. OpenSpec 1.8.0 Status reported the proposal, seven spec children, design, and tasks done; Apply reported 36/36 checked. `openspec validate converge-governed-review-corrections --strict` passed. `node --test tests/documentation-target-review.test.mjs tests/distribution-boundary.test.mjs` passed 3/3. `git diff --check` passed. The existing remote publication and other focused results were reused because their code basis and assumptions were unchanged. These checks do not prove natural agent route selection or Human Acceptance.
+
 ## Scope and source comparison
 
 The reviewed plan target is `d09da191dc2abb9c731ac99136f9bc8830078715`; its stable review record is at `00bd255dfcfc1a7c953abc4e95481266ad4262c5`. This execution changes the canonical Planning, Review & Response, and Operations standards; the Initiate, Plan Review, Update, Execute, and Change Review consumers; and two owner guides. It leaves accepted `openspec/specs/`, generated OpenSpec skills, roadmap state, and publication untouched.
