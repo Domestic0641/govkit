@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { compareObservationBaseline } from './inheritance.mjs';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
-import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
+import { fenced, renderFacts, renderRules, resolveInstructionTemplate, submissionCommand } from './template.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
 
 export function packetText(context, request = 'REQUEST') {
@@ -16,7 +16,7 @@ export function packetText(context, request = 'REQUEST') {
   const observations = byId.get('observations') ?? [];
   const deltas = previous.length ? compareObservationBaseline(previous, observations).deltas : [];
   return resolveInstructionTemplate(contract.procedures.stage2, {
-    submission: `Issued request: \`${request}\`\n\nSubmit one JSON object using \`osgk governance.confirm-frame submit --judgment <private-file>\` or standard input:\n\n${fenced({ request, outcome: 'qualified', frame: { schema: 'osgk-governed-frame/v3', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] } }, route: 'osgk-change-review' })}\n\nFor an accepted operation use ${JSON.stringify({ request, outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ request, outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Unknown or branch-specific extra fields are refused.`,
+    submission: `Issued request: \`${request}\`\n\nSubmit one JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ request, outcome: 'qualified', frame: { schema: 'osgk-governed-frame/v3', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] } }, route: 'osgk-change-review' })}\n\nFor an accepted operation use ${JSON.stringify({ request, outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ request, outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Unknown or branch-specific extra fields are refused.`,
     'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
     facts: renderFacts(observations, previous, contract.presentations, null, deltas),
     rules: renderRules(contract),
@@ -61,8 +61,8 @@ export async function verifyRequest(request, binding, env = process.env, contrac
   const metadata = JSON.parse(match[1]);
   const contextStart = text.indexOf('<!-- OSGK_PACKET_METADATA_END -->\n') + '<!-- OSGK_PACKET_METADATA_END -->\n'.length;
   const contextText = text.slice(contextStart, text.lastIndexOf(`\n${contract.completionMarker}\n`));
-  const contextMatch = /^```json\n([\s\S]*?)\n```$/u.exec(contextText);
-  if (!contextMatch || createHash('sha256').update(JSON.stringify(JSON.parse(contextMatch[1]))).digest('hex') !== metadata.contextHash) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
+  const contextMatch = /^(`{3,})json\n([\s\S]*?)\n\1$/u.exec(contextText);
+  if (!contextMatch || createHash('sha256').update(JSON.stringify(JSON.parse(contextMatch[2]))).digest('hex') !== metadata.contextHash) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const instructionPath = resolve(root, `${request}.md`);
   await existingContainedPrivatePath(root, instructionPath); await privateFile(instructionPath);
   const body = text.slice(0, text.indexOf('\n<!-- OSGK_PACKET_METADATA_BEGIN -->'));

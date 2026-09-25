@@ -21,8 +21,12 @@
 5. Submit the applicable complete-frame, operation, or unresolved result using
    the exact request, JSON example, and command below. Do not submit section
    patches or repeat mechanical metadata. If newly necessary evidence or a
-   changed target invalidates this request, obtain a fresh request before
-   submission rather than claiming the old context is still current.
+   changed target invalidates this request, obtain a fresh request for the
+   intended target before submission. A request bound to one target cannot
+   certify a different target or reuse its facts. An unbound first request
+   needs target-specific facts before it can establish an OpenSpec change.
+   Use the complete printed command, including selected rule options; when
+   their applicability changes, obtain a fresh request.
 
 {{submission}}
 

@@ -1,5 +1,10 @@
 # Delivery findings
 
+## CRB2 Execute return for bounded Change Review — 2026-09-25
+
+Execute implemented the three accepted local correction packets against the stable reviewed snapshot plan at `ba43c7a7`: CRB2-01 target/request comparison before accepted state changes; CRB2-02 opaque inserted text and matching context delimiter; CRB2-03 complete generated commands for the two existing conditional options. Affected code, procedure, runtime guide, public tests and current generated journey appendix are named in the delivery commit. The focused 26/26 public runtime run and the 17/17 fast run passed, with strict OpenSpec, generated catalog and whitespace checks. The current journey remains script-generated, not real-client or HA evidence. Change Review must independently inspect the delivery, confirm the clean-source integration result and actual test conditions, and decide each finding's resolution. No Execute finding is self-closed here.
+
+
 ## Bounded Plan Review of owner-approved snapshot correction — 2026-09-25
 
 Automatic return from Change Update assessed plan checkpoint `8894bb47855a50cf6140d0a0232476a9f92feb62` against Review checkpoint `d08157acd792b5182e1fdacb1977594fa26fe1db`. Preflight verified the clean registered change worktree and Paseo session, healthy OpenSpec 1.8.0, complete schema-reported proposal/specs/design/tasks, 156/156 nested tasks, and strict validity. Coverage is bounded to the current proposal AE3, design snapshot paragraph and Documentation Plan row, Task 23.8, and dependent evidence; rigor is Verification in this presiding context. No delta specification changed. `skip_specs` remains absent; the original accepted behavior change and three schema-reported deltas still require it. Roadmap Item 1 remains Active with the same objective, dependency order, and change-review pointer.

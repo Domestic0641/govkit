@@ -17,6 +17,7 @@ import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, re
 import { preservePacket, deliverPacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
+import { resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 
 const root = resolve('.');
 const files = new Set();
@@ -103,6 +104,70 @@ async function input(value) { const directory = await temporary('osgk-v3-input-'
   assert.equal(conflicting.status,1); assert.equal(conflicting.value.code,'target-hint-conflicts-with-request');
   const accepted = api.call(['submit','--judgment',await input({ request:retarget.delivery.request,outcome:'qualified',frame:newFrame,route:'direct-work' })]);
   assert.equal(accepted.status,0); assert.equal(api.call(['retrieve']).value.previousFrame.target.identity,'other-objective');
+});
+
+test('public qualification refuses a frame target different from bound evidence', async () => {
+  const api = client();
+  const issued = api.call(['retrieve', '--change', 'unit-objective']).value;
+  const wrong = { request: issued.delivery.request, outcome: 'qualified', frame: { ...frame(), target: { identity: 'other-objective' } }, route: 'direct-work' };
+  const refused = api.call(['submit', '--judgment', await input(wrong)]);
+  assert.equal(refused.status, 1); assert.equal(refused.value.code, 'frame-target-conflicts-with-request');
+  assert.equal(api.call(['retrieve', '--change', 'unit-objective']).value.session.revision, 0);
+  const fresh = api.call(['retrieve', '--change', 'other-objective']).value;
+  assert.equal(api.call(['submit', '--judgment', await input({ ...wrong, request: fresh.delivery.request })]).status, 0);
+  const api2 = client(); const unbound = api2.call(['retrieve']).value;
+  const specific = api2.call(['submit', '--judgment', await input({ request: unbound.delivery.request, outcome: 'qualified', frame: { ...frame(), target: { identity: 'confirm-governed-frame' } }, route: 'direct-work' })]);
+  assert.equal(specific.status, 1); assert.equal(specific.value.code, 'frame-target-requires-fresh-request');
+});
+
+test('public packet and instruction preserve literal anchor and fence text', async () => {
+  const api = client(); const issued = api.call(['retrieve']).value;
+  const literal = frame('Review literal {{submission}} and ```json examples.\nKeep both lines.');
+  const accepted = api.call(['submit', '--judgment', await input({ request: issued.delivery.request, outcome: 'qualified', frame: literal, route: 'direct-work' })]);
+  assert.equal(accepted.status, 0);
+  const inherited = api.call(['retrieve']); assert.equal(inherited.status, 0); assert.equal(inherited.value.stage, 1);
+  assert.match(inherited.value.renderedAgent, /\{\{submission\}\}/);
+  const requalify = api.call(['decide', '--decision', await input({ request: inherited.value.request, decision: 'requalify', reason: 'Check literal transport.' })]);
+  assert.equal(requalify.status, 0);
+  const next = api.call(['submit', '--judgment', await input({ request: requalify.value.delivery.request, outcome: 'qualified', frame: literal, route: 'direct-work' })]);
+  assert.equal(next.status, 0);
+  assert.deepEqual(JSON.parse(await readFile(next.value.update.path, 'utf8')).frame, literal);
+});
+
+test('printed commands retain nondefault conditional rule selections', async () => {
+  const api = client(); const flags = ['--owner-override', 'applicable', '--substantial-communication', 'inapplicable'];
+  const issued = api.call(['retrieve', ...flags]); assert.equal(issued.status, 0);
+  const instruction = await readFile(issued.value.delivery.path, 'utf8');
+  assert.match(instruction, /submit --owner-override applicable --substantial-communication inapplicable --judgment/);
+  const payload = { request: issued.value.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' };
+  const omitted = api.call(['submit', '--judgment', await input(payload)]);
+  assert.equal(omitted.status, 1); assert.equal(omitted.value.code, 'confirmation-context-changed');
+  assert.equal(api.call(['submit', ...flags, '--judgment', await input(payload)]).status, 0);
+  const stage1 = api.call(['retrieve', ...flags]); assert.equal(stage1.status, 0); assert.equal(stage1.value.stage, 1);
+  assert.match(stage1.value.renderedAgent, /decide --owner-override applicable --substantial-communication inapplicable --decision/);
+  assert.match(stage1.value.decision.command, /decide --owner-override applicable --substantial-communication inapplicable --decision/);
+  const decision = { request: stage1.value.request, decision: 'inherit', route: 'direct-work' };
+  assert.equal(api.call(['decide', '--decision', await input(decision)]).status, 1);
+  assert.equal(api.call(['decide', ...flags, '--decision', await input(decision)]).status, 0);
+  const changed = api.call(['retrieve', ...flags]);
+  assert.equal(changed.status, 0);
+  for (const selected of [
+    ['--owner-override', 'inapplicable'],
+    ['--substantial-communication', 'applicable'],
+    ['--owner-override', 'inapplicable', '--substantial-communication', 'applicable'],
+  ]) {
+    const local = client(); const start = local.call(['retrieve', ...selected]); assert.equal(start.status, 0);
+    const command = (await readFile(start.value.delivery.path, 'utf8')).match(/osgk governance\.confirm-frame submit ([^`]+) --judgment <private-file>/u);
+    assert.ok(command); assert.deepEqual(command[1].split(' '), selected);
+    assert.equal(local.call(['submit', ...selected, '--judgment', await input({ request: start.value.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' })]).status, 0);
+  }
+});
+
+test('source anchors stay validated while inserted anchor-looking data stays literal', () => {
+  assert.equal(resolveInstructionTemplate({ text: '{{facts}}', anchors: ['facts'] }, { facts: '{{submission}}' }), '{{submission}}\n');
+  assert.throws(() => resolveInstructionTemplate({ text: '{{facts}} {{facts}}', anchors: ['facts'] }, { facts: 'value' }), /duplicate-template-anchor/);
+  assert.throws(() => resolveInstructionTemplate({ text: '{{unknown}}', anchors: ['facts'] }, { facts: 'value' }), /unknown-template-anchor/);
+  assert.throws(() => resolveInstructionTemplate({ text: '{{facts}}', anchors: ['facts', 'rules'] }, { facts: 'value' }), /missing-template-anchor/);
 });
 
  test('unresolved and stale requests cannot overwrite accepted authority', async () => {

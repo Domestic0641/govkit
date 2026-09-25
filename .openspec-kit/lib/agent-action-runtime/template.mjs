@@ -7,8 +7,16 @@ export function resolveInstructionTemplate(template, values) {
   if (anchors.some((anchor) => !template.anchors.includes(anchor))) throw new Error('unknown-template-anchor');
   if (template.anchors.some((anchor) => !anchors.includes(anchor) || !Object.hasOwn(values, anchor))) throw new Error('missing-template-anchor');
   const rendered = template.text.replace(TOKEN, (_token, anchor) => String(values[anchor]));
-  if (/\{\{[a-z][a-z0-9-]*\}\}/u.test(rendered)) throw new Error('unresolved-template-anchor');
   return rendered.endsWith('\n') ? rendered : `${rendered}\n`;
+}
+
+export function submissionCommand(operation, applicability = {}) {
+  if (!['decide', 'submit'].includes(operation)) throw new Error('submission-operation-invalid');
+  const options = [
+    ['governance.owner-overrides', '--owner-override'],
+    ['governance.clear-communication', '--substantial-communication'],
+  ].flatMap(([rule, option]) => ['applicable', 'inapplicable'].includes(applicability[rule]) ? [`${option} ${applicability[rule]}`] : []);
+  return `osgk governance.confirm-frame ${operation}${options.length ? ` ${options.join(' ')}` : ''} --${operation === 'decide' ? 'decision' : 'judgment'} <private-file>`;
 }
 
 export function fenced(value) { return block(JSON.stringify(value, null, 2), 'json'); }

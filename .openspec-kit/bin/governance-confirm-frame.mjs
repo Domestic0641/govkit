@@ -102,6 +102,11 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
       response.rendered = frameActionContract.render.unresolved({ acceptedRevision: expectedRevision, reason: judgment.reason, question: judgment.question, observations, historicalRecord: session.record });
       return response;
     }
+    if (target && judgment.frame.target.identity !== target) throw coded('frame-target-conflicts-with-request');
+    if (!target) {
+      const selectedPath = /^[a-z0-9][a-z0-9-]*$/u.test(judgment.frame.target.identity) ? join(root, 'openspec', 'changes', judgment.frame.target.identity) : null;
+      if (selectedPath && await lstat(selectedPath).then((info) => info.isDirectory(), () => false)) throw coded('frame-target-requires-fresh-request');
+    }
     const entry = await resolveRoute(root, judgment.route);
     const record = { schema: 'osgk-governed-frame-record/v2', revision: expectedRevision + 1, binding: currentBinding, frame: judgment.frame, observations: compact(observations), qualificationDigest: context.qualificationDigest, lastAccepted: { request: judgment.request, payloadDigest: digest(judgment), outcome: 'qualified', route: judgment.route } };
     const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record });

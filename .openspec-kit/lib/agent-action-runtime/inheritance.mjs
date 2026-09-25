@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { factValueIsFresh } from './facts.mjs';
 import { validateInheritanceInput } from './contracts.mjs';
-import { fenced, renderFacts, renderRules, resolveInstructionTemplate } from './template.mjs';
+import { fenced, renderFacts, renderRules, resolveInstructionTemplate, submissionCommand } from './template.mjs';
 
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 function stableObservation({ observedAt, ...observation }) { return observation; }
@@ -73,7 +73,7 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
     ...comparison,
     inheritanceAvailable: blockers.length === 0,
     blockers,
-    decision: { request: null, choices: ['inherit','requalify','operate'], command: 'osgk governance.confirm-frame decide --decision <file-or-stdin>' },
+    decision: { request: null, choices: ['inherit','requalify','operate'], command: submissionCommand('decide', instructionContract?.applicability) },
   };
   check.request = digest(check);
   check.decision.request = check.request;
@@ -83,7 +83,7 @@ export function buildInheritanceCheck({ priorRecord, observations, binding, sess
 export function renderInheritanceCheck(check, instructionContract) {
   if (!instructionContract?.procedures?.stage1) throw new Error('instruction-contract-missing');
   return resolveInstructionTemplate(instructionContract.procedures.stage1, {
-    submission: `Issued request: \`${check.request}\`\n\nSubmit one JSON object with \`osgk governance.confirm-frame decide --decision <private-file>\` or standard input:\n\n${fenced({ request: check.request, decision: 'inherit', route: 'osgk-change-execute' })}\n\nIf target or authority changed, use ${JSON.stringify({ request: check.request, decision: 'requalify', reason: 'The exact changed meaning.' })}. For a pure accepted operation use ${JSON.stringify({ request: check.request, decision: 'operate' })}. Choose an actual qualified route; the example does not select one for you.`,
+    submission: `Issued request: \`${check.request}\`\n\nSubmit one JSON object with \`${submissionCommand('decide', instructionContract.applicability)}\` or standard input:\n\n${fenced({ request: check.request, decision: 'inherit', route: 'osgk-change-execute' })}\n\nIf target or authority changed, use ${JSON.stringify({ request: check.request, decision: 'requalify', reason: 'The exact changed meaning.' })}. For a pure accepted operation use ${JSON.stringify({ request: check.request, decision: 'operate' })}. Choose an actual qualified route; the example does not select one for you.`,
     'accepted-frame': fenced(check.previousFrame),
     facts: renderFacts(check.keyFacts.map((pair) => pair.current).filter(Boolean), check.keyFacts.map((pair) => pair.previous).filter(Boolean), instructionContract.presentations, check.keyFacts.map((pair) => pair.definition), check.deltas),
     rules: renderRules(instructionContract, { referencesOnly: true }),

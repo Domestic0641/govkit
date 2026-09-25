@@ -1,5 +1,14 @@
 # Delivery evidence
 
+## CRB2 bounded Execute correction — 2026-09-25
+
+Stable Plan Review at `ba43c7a7` returned the owner-approved nested snapshot plan. Execute corrected CRB2-01 at the request-to-record boundary: a non-null request-bound target must equal the submitted frame target before route resolution or CAS; an unbound first request selecting an existing OpenSpec change requires a fresh target-bound request. Generic first use and argument-free continuation remain available. CRB2-02 now validates anchors in the source template before substitution and treats inserted values as opaque; the context reader accepts the writer's actual matching backtick delimiter while retaining context hash and request checks. CRB2-03 derives both printed and structured Stage 1/Stage 2 commands from the existing selected applicability values, retaining `unknown` as the ordinary default and strict mismatch refusal. No frame field, state service, hook, wrapper admission effect, or new production action was added.
+
+The existing public runtime test group gained target A/B refusal and fresh request cases, legal literal anchor and fence text through public qualification, inheritance and requalification, source-anchor negative checks, and applicable/inapplicable command combinations including omitted-option refusal. `node --test tests/agent-action-runtime.test.mjs` passed 26/26. The six fast inventory groups passed 17/17; the documentation and distribution subset passed 4/4 after the revised guide and journey appendix. `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`, strict OpenSpec validation, and `git diff --check` passed. The appendix in `evidence/ha-agent-journey.md` contains complete current generated Stage 2 and Stage 1 instructions from a fresh temporary binding with a script-supplied judgment and explicit redactions. It is Generated evidence only. The earlier journey remains an attributed historical example; the appendix is the current owner inspection surface.
+
+AE1/AE2's named target, text and command paths now have focused mechanical support; final evidence judgment belongs to Change Review. AE3's corrected nested representation is reflected in current plan and existing snapshot test. Unchanged binding/CAS, request tamper, finite action, transient route and wrapper ownership proof remains reusable only within its original conditions. A clean-source integration log, real Codex-through-Paseo voluntary invocation and usability observation, and HA1–HA3 are not established by these tests. Normal confirmed-frame reliance and restoration remain pending.
+
+
 ## CRB2 external advisory receipt and Stage 2 limits — 2026-09-25
 
 ### Owner-approved snapshot plan correction

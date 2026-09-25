@@ -36,6 +36,19 @@ Read the complete private instruction file. Establish target, authority, and
 entry route. Submit the complete small frame, not retain/replace instructions
 for each section. Use only the exact fields and command printed in the packet.
 
+The submitted target must agree with the target to which the request and its
+evidence were bound. If your determination changes the target, obtain a fresh
+request for the intended target before submitting. An unbound first request can
+establish a generic objective; it cannot replace target-specific evidence for
+an OpenSpec change. A mismatch leaves the accepted frame unchanged and grants
+no permission.
+
+Use the complete command printed with the request. It includes selected
+nondefault `--owner-override` and `--substantial-communication` options needed
+to reproduce the same context. Do not drop or change them. If their
+applicability changes, obtain a fresh request. Normal target selection needs
+no repeated argument.
+
 A pure operation returns without changing development state. Unresolved meaning
 returns a specific reason and, when needed, an owner question. Do not rely on
 an earlier broader grant after discovering a restriction or contradiction.
@@ -63,6 +76,8 @@ A governed checkpoint remains owned by its workflow. It projects the exact
 frame into `.osgk/governed-frame.yaml`, stages only authorized paths, creates the
 permitted coherent commit, and verifies the exact committed bytes. An inherited
 snapshot proves content association, not fresh authorization or acceptance.
+The current snapshot uses a v1 outer envelope containing the exact v3 frame;
+round-trip checks of that file do not establish a flat-v3 document.
 
 ## Handle failure and uncertain responses
 
@@ -102,6 +117,11 @@ selected facts/rules, inert templates, private request transport, and reusable
 record mechanics. Each stage’s templated Markdown source owns its procedure and layout;
 definitions select sources, facts, and rules; code validates input, output,
 and substitution.
+Validate insertion anchors in the instruction source before substitution.
+Text inserted from a frame, fact, or quoted source is data even when it contains
+anchor-looking braces or Markdown fences. Preserve it exactly; do not process
+it as a second template. Packet writing and verification must accept the same
+framing while still rejecting altered or malformed requests.
 Do not add executable YAML or a lifecycle engine.
 
 ## Interpret evidence honestly
