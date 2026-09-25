@@ -30,6 +30,16 @@ exact capture approval. The summary names the scope, owner, classification,
 date-free path, complete files, local checkpoint, and what is not authorized.
 Interest, deferral, or agreement to revisit is not capture approval.
 
+You may also ask an external Improvement Capture advisor to carry out this same
+intake. It first develops the proposal without writing. If you want it to
+capture the packet, it shows the exact reviewed files and local checkpoint and
+waits for your capture approval. It then uses the same dedicated improvement
+branch and `improvement:` commit. For a Kit packet, it separately shows the
+push and draft-PR preview and waits for your publication approval. The advisor
+reads back the full result and returns an advisory-only receipt. This option
+does not let the advisor write to the default branch, merge, adopt the proposal
+into a roadmap or change, or skip the ordinary duplicate and privacy checks.
+
 ## What capture creates
 
 An approved packet lives in one location:

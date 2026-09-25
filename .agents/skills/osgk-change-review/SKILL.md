@@ -53,7 +53,12 @@ do not copy the Change Review procedure. The owner briefing, complete packet,
 destination, and direct publication question still follow the shared return
 rule.
 
+After composing the Executive Summary and complete packet, invoke [External
+Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
+
 ### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.
 
 After local Preflight, admit applicable findings and remediation realization to
 `## Stage 2 and corrections`. Perform current-host and independent review

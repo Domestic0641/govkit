@@ -49,6 +49,8 @@ without copying strategy or review procedure.
 
 ### Receiving returned advice
 
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before roadmap decisions.
+
 For Authoring, receive the recommendation before step 5, verify applicability
 and host facts, then present protected strategy for confirmation. For Review,
 local Preflight admits applicable Stage 1 findings to `### Stage 2 — assess,
@@ -109,7 +111,7 @@ not load it merely because it is listed.
   isolated Stage 1 profile selection.
 - The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
-  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):
   records, working commit, finalization, and return.
 - The improvement-proposal standard's [relevance and portfolio](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
   and [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)

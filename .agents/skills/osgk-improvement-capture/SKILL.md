@@ -23,9 +23,10 @@ Proposals](../../../.openspec-kit/standards/improvement-proposals.md), Research
 & Decisions, Documentation, and other shared methods. Develop complete candidate
 proposal substance, evidence, alternatives, recommendation, boundaries,
 ownership, roadmap relationship, support detail, revisit conditions, and
-significant document drafts where supportable. Stop before `## 7. Request exact
-capture approval`; privacy and fidelity checks, approval, writes, checkpoint,
-and effects remain local.
+significant document drafts where supportable. The default return stops before
+`## 7. Request exact capture approval`; privacy and fidelity checks, approval,
+writes, checkpoint, and effects remain with the governed receiver. Only when the
+owner explicitly selects the [bounded external intake exception](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture) may this external advisor continue through sections 7–9 and 11. It must qualify the canonical repository, duplicate/new-or-enhancement identity, actual write placement, privacy, and exact packet effects; present the reviewed packet and local checkpoint for exact owner capture Direction before any write; then present the separate exact push/draft-PR preview and wait for remote Direction. Follow the same shared route, full read-back, failure stops, and advisory-only receipt. No handoff, candidate packet, local capture approval, or role alone authorizes remote publication, adoption, or another lifecycle effect.
 
 ### Outbound assignment
 
@@ -37,11 +38,16 @@ do not copy the Capture procedure into the handoff.
 
 ### Receiving returned advice
 
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before packet decisions.
+
 Check applicability and host-only dependencies under the [shared
 receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work).
 Feed applicable work into sections 2, 5, and 6 before normal section 7 capture
 approval. Record accepted, narrowed, and rejected substance and reasons. The
-packet grants no capture or publication authority.
+packet grants no capture or publication authority. If an external advisor has
+already completed a separately authorized intake, verify its exact receipt and
+remote result before any later governed adoption; do not repeat the completed
+capture or infer roadmap/change authority from the draft PR.
 
 ### Translation focus
 

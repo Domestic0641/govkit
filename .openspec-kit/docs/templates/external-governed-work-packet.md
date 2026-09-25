@@ -1,8 +1,8 @@
 # External Governed Work Packet
 
-Use this packet to return completed work under [External Advisory](../../standards/external-advisory.md). Keep the substantive result in its lifecycle-native form. This packet carries prior work; it does not replace canonical roadmap, planning, review, finding, or evidence records.
+Use this packet to compose completed work under [External Advisory](../../standards/external-advisory.md). Keep the substantive result in its lifecycle-native form. This packet carries prior work; it does not replace canonical roadmap, planning, review, finding, or evidence records.
 
-Return one requested packet as ordinary Markdown, outside the outbound handoff envelope. If an assignment explicitly requests several independent packets, return each complete packet in its own copy-pastable Markdown code block with minimal surrounding text. For external Plan or Change Review remote return, use Review & Response's owner-facing Executive Summary before the complete packet preview. The summary and publication negotiation remain outside the agent-facing payload.
+Compose one requested packet as ordinary Markdown, outside the outbound handoff envelope. If an assignment explicitly requests several independent packets, each complete packet may use its own copy-pastable Markdown code block with minimal surrounding text. For external Plan or Change Review, the finished packet enters [External Advisory's return-completion procedure](../../standards/external-advisory.md#return-advisory-work); packet composition alone is not the terminal owner interaction unless that procedure selects manual return. The owner-facing Executive Summary and publication negotiation remain outside the agent-facing payload.
 
 ## Provenance
 
@@ -37,6 +37,8 @@ Return one requested packet as ordinary Markdown, outside the outbound handoff e
 - **Material assumptions or conditions:**
 - **If validation fails, reopen:**
 - **If validation succeeds, preserve as settled:**
+- **For an Issue-backed locator, retrieve the complete body and all comments under External Advisory's receiving rule; qualify addenda separately:**
+- **For an authorized external Improvement Capture intake, identify exact packet/branch/commit/draft-PR effects, verification, residual state, and advisory-only authority:**
 
 ## Evidence and decisions
 

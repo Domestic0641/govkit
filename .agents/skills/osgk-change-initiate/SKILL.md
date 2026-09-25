@@ -50,6 +50,8 @@ do not duplicate the Initiate procedure.
 
 ### Receiving returned advice
 
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before protected-plan decisions.
+
 Consume applicable prior work in `## Develop the intended planning meaning`;
 perform host checks and present recommended protected meaning through `##
 Confirm the protected planning meaning`. After confirmation and host/OpenSpec

@@ -325,9 +325,9 @@ External advisory semantics are owned by [External advisory work](external-advis
 
 ### Return an external advisory packet through an Issue
 
-Substantive advisory work is read-only. The advisory role and transport
+Substantive advisory reasoning is read-only. The advisory role and transport
 credentials grant no governed-file, branch, review, lifecycle, merge, release,
-or Issue-write authority. An outbound assignment requires no Issue. Issue return
+or Issue-write authority by themselves. An exact owner-authorized external Improvement Capture intake follows the existing [improvement-proposal procedure](improvement-proposals.md#choose-the-repository-before-capture), not this Issue-return procedure. An outbound assignment requires no Issue. Issue return
 is a separately authorized transport effect, not an Improvement Capture packet,
 roadmap decision, or change approval. Use the steps below for one exact return.
 
@@ -405,6 +405,28 @@ deletion, replacement, or duplicate is authorized as cleanup. Closure is
 transport housekeeping, not acceptance or lifecycle completion; failure to
 close does not undo substantive use. A disposable test Issue may be closed only
 within its explicit test authority.
+
+### Read a complete advisory return Issue
+
+When an advisory receiver has an Issue locator, bind the exact repository and
+Issue number before interpreting content. Retrieve the current Issue body and
+every comment page. Preserve the body as published, and identify each comment
+by ID, author, creation and update timestamps, and returned order. Check the
+pagination to completion using the available next-page signal or exhaustive
+page traversal, and compare a reported comment count when available. A default first page, selected comment, or Issue
+body alone is not complete receipt. Report an unavailable page, failed read,
+identity mismatch, or uncertain order as incomplete rather than silently
+dropping it. Do not claim consumption, disposition, or closure readiness from
+an incomplete source set.
+
+Immediately before the receiver's first disposition write, retrieve the
+comment set again and compare IDs, timestamps, and order with the earlier read.
+Return newly arrived or changed material to the receiver for semantic
+qualification before that write. Record the exact body identity and comment
+set the receiver actually used. [External Advisory](external-advisory.md#receive-returned-advisory-work)
+owns packet-versus-conversation interpretation, owner authority, applicability,
+and lifecycle consequences; this read procedure grants no such authority and
+creates no watcher, polling loop, or transcript store.
 
 ## Use structured OpenSpec diagnostics
 

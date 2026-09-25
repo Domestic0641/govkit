@@ -78,14 +78,7 @@ prior work rather than redesign it silently.
 For an external Plan Review or Change Review response, present
 `# Executive Summary` immediately before the complete
 `# External Governed Work Packet`.
-For remote return, show the owner that summary and the entire exact packet
-proposed for publication. Publish the complete packet with minimal assignment
-and provenance framing, leaving the owner summary and publication negotiation
-outside the Issue response, through the separately authorized [Issue return
-procedure](operations-and-handoffs.md#return-an-external-advisory-packet-through-an-issue).
-The remote-return interaction remains open until the advisor shows the exact
-destination and asks the owner directly whether to publish the final preview,
-as External Advisory requires. The receiver records sufficient local source
+Packet composition enters [External Advisory's ordered return procedure](external-advisory.md#return-advisory-work); it does not itself finish an eligible formal-review interaction. That procedure shows the complete summary, exact packet, and destination, asks the direct publication question, selects a concrete manual branch or delegates authorized Issue transport to Operations, and ends verified publication with the receiver handoff. Keep the owner summary and negotiation outside the Issue response. The receiver records sufficient local source
 preservation before treating incorporation as complete; any conditional Issue
 close waits for the authorized work's stable terminal gate.
 The summary gives the owner the material findings, proposed action, and main
