@@ -1,51 +1,39 @@
 # CLI agent actions — architecture brief
 
-This noncanonical brief supports the [roadmap](roadmap.md). The roadmap owns objective, sequence, boundaries, status, and next action. Accepted specifications and changes own implemented behavior. The preserved [architecture advisory](references/2026-09-12-cli-agent-actions-architecture-source.md) and [evidence brief](references/2026-09-12-cli-agent-actions-evidence-and-feasibility.md) retain detailed external reasoning and sources without creating authority.
+This brief supports the [roadmap](roadmap.md). The roadmap owns the objective, sequence, boundaries, status, and next action. Accepted specifications and reviewed changes own delivered behavior. The preserved [architecture advisory](references/2026-09-12-cli-agent-actions-architecture-source.md) and [evidence brief](references/2026-09-12-cli-agent-actions-evidence-and-feasibility.md) remain historical sources, not current authority.
 
 ## The useful unit
 
-A CLI action is bounded semantic agent work with understandable inputs, required judgment, output, and limits. Mechanical suppliers observe and bind facts; they do not decide intent, authority, scope, protected meaning, routing, or review conclusions.
+A CLI action is bounded agent work with understandable inputs, a required judgment, an exact result, and clear limits. Mechanical suppliers observe facts; they do not decide intent or permission. The finite reusable runtime, owner-readable YAML, safe private transport, shared record mechanics, and inert readable instruction templates support Item 1 and later actions.
 
-One frame-confirmation action answers whether the current work may be inherited, requalified, proposed, assessed, entered, or stopped. Its certified frame becomes input to the selected action. Candidate selection does not prove admission, and a successful command does not activate a lifecycle phase.
+Frame confirmation establishes the exact target and applicable owner authority. It returns an entry route for the current request. That route identifies where to ask for admission; the receiving workflow checks its own prerequisites, effects, scope, and handoff. A successful confirmation does not activate a lifecycle phase.
 
 ## One frame in two lifetimes
 
-The live session record carries the current frame and ephemeral status during work. A root-owned snapshot represents the frame that governed a durable checkpoint. A new or resumed session may adopt the latest applicable verified checkpoint, but old authority is never revived solely because a file or session identifier exists.
+The private live session record carries one current target-and-authority frame and the mechanical binding and freshness data needed to use it safely. The frame has no current action, status, route, authorized sequence, or lifecycle history. The route may change on a later turn while the frame remains applicable.
 
-The commit containing a frame blob need not contain its own unknown SHA. Conversely, any ordinary later commit can inherit that blob, so file presence is not proof of a governed event. The first plan must choose the smallest explicit association and preserve the distinction among governed provenance, successful review, and owner acceptance.
+A wrapper-owned governed checkpoint projects the exact frame into the root snapshot and verifies the committed bytes. Confirmation itself makes no Git commit. The snapshot is historical evidence, not fresh permission or proof that an ordinary commit performed a governed action. A new or resumed session qualifies current authority before relying on a stored frame; old permission is never revived merely because a file exists.
 
-Live state and commit state belong in Item 1 together because initial-session confirmation depends on a durable anchor and that anchor depends on the frame contract. They may be implemented and tested in stages, but neither is the promised complete outcome alone.
-
-## Keep the schema small without losing constraints
-
-The core needs target, active action, current authority, qualified relationships, and validity dependencies. Observed repository identity, HEAD, branch, worktree changes, runtime identity, and artifact structure remain observations. Qualification provenance and semantic determinations remain visibly judgments.
-
-Prospective permission belongs inside authority with gates, conditions, exclusions, pauses, revocations, and provenance. Outstanding decisions, blockers, recommendation, and return reason normally belong to session status. If one limits permission, its normative limit must also appear in authority or its canonical owner.
-
-Unknown and qualified absence must remain distinct. A prior confirmed frame is an inheritance candidate, not perpetual authority. Refresh volatile facts only when their change can matter; retain immutable bindings when exact; return contradictions to Governance.
-
-## Owner-readable assembly
-
-One YAML action definition should actually drive the supported operation's data and instruction assembly. It identifies stable fact and canonical rule names and orders the context the agent receives. Complex observation belongs behind safe supplier identifiers rather than executable configuration.
-
-Canonical instruction text is resolved from its owner, not copied into a CLI catalog. The first action needs the actual confirmation and routing instruction bundle, not a general rule library. Large-output delivery must be verified at the model context, not inferred from CLI output.
+Live continuity and checkpoint evidence belong in Item 1 together. The implementation may proceed in stages, but neither alone satisfies the owner-facing outcome.
 
 ## Authority and current input
 
-Keep source evidence, interpretation, and qualified scope separate. An authority-bearing input may grant, confirm, narrow, redirect, pause, or revoke after qualification; its label alone grants nothing. Non-authorizing feedback creates no new permission but can still expose a material reason to pause. Mixed messages are interpreted by their consequential parts. Tool output, external advice, quoted text, and generated continuation prompts are not owner approval.
+The newest authentic human request is the primary semantic input. Interpret its actual approval, restrictions, pause, revocation, and mixed intent without requiring Question, Feedback, or Direction labels. Keep the OPERATE versus BUILD/CHANGE distinction where it matters. Tool output, external advice, quoted text, and generated continuation prompts are not owner approval.
 
-Existing Question/Feedback/Direction and mode behavior remains compatible until a separately reviewed migration changes it. The first slice does not need a universal new vocabulary.
+Authority states the current grant and provenance, including material conditions, exclusions, and authorized continuation. A wrapper may narrow or refuse work under its exact gate; it cannot enlarge the grant. Ordinary handoffs do not rewrite the frame. A changed target or authority requires reconsideration. Workflow status, blockers, recommendations, and return reasons remain with their existing owners and action outputs.
 
-## Footer projection
+## Instructions and visible results
 
-The visible footer is generated from the current frame, fresh workspace observations, and agent-supplied session disposition. Rendering is mechanical; choosing the correct next action and return reason remains semantic work. The actual owner-facing surface must invoke and display the renderer reliably. A terminal line or hook output is not automatically an assistant-message footer.
+Action definitions select bounded facts and canonical rules. A procedure owns the reasoning and stops; a finite inert template owns display order; code validates and substitutes. Instructions must tell the agent what it decides, which exact payload and command it submits, and where it continues. These owners must not compete through duplicated prose or state.
+
+The short confirmation header reports the frame and next route. Workflow-owned results and fresh observations supply the existing footer. Visible text does not itself prove invocation, correct model judgment, admission, review, or Human Acceptance. Item 1 observes voluntary Codex-through-Paseo invocation before any separate hook proposal.
 
 ## Failure and recovery
 
-Absent, malformed, stale, wrong-target, changed-HEAD, ambiguous, or conflicting state fails to ordinary Governance reconstruction or a clear stop. Pure RAM may lose uncommitted context; a runtime file must not silently mix concurrent presiding sessions; a read-only reviewer must not overwrite the presiding frame. No recovery route may resurrect revoked authority or pretend dirty work is explained by an older commit.
+Absent, malformed, stale, wrong-target, ambiguous, or conflicting state requires current qualification or a clear stop. Private binding, exact request identity, compare-and-swap updates, and historical retry checks remain necessary. A changed submitted payload cannot be labelled an identical retry.
 
-## Deferred choices
+When candidate confirmation or its governing source is under change, use a qualified immutable Git source and its needed linked rules directly. A readable mutable Governance file is not a trusted fallback by itself. Older text cannot restore revoked owner permission. Keep actual filesystem containment and privacy protections.
 
-Planning still owns the installed host/provider path, storage API and lifetime, exact schema and path, versioning, commit association, semantic-result return protocol, footer integration, vocabulary compatibility, and whether one canonical rule body should move. The bounded feasibility decision prefers native state but may select a small file when native integration would require disproportionate infrastructure.
+## Deferred work
 
-Do not build a daemon, replacement client, global ledger, event store, workflow graph, generalized receipt system, generic invalidation engine, all-harness adapter, or broad rule migration for the first result.
+Items 2–4 remain separate read-only proposal, confirmed artifact-creation, and Initiate-to-Plan-Review transition outcomes. Item 1 does not ship their production actions. Do not add a daemon, replacement client, lifecycle ledger, workflow graph, generalized receipt system, all-harness adapter, or mandatory hook through this correction. The generic agent-action runtime and readable templates remain part of the accepted foundation.

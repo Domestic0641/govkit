@@ -5,14 +5,14 @@ frame:
     provenance:
       - "owner External Stage 1 receipt and Change Review Stage 2 direction dated 2026-09-25"
       - "owner direction to correct roadmap Item 1 now"
-      - "owner exception authorizing the one accepted governed-review scenario before Review checkpoint"
+      - "Change Review checkpoint 6f09c04684c0c17d48e2eabf71c67ddeb286bc7d"
     scope:
-      - "record the external Stage 1 package and Stage 2 disposition in confirm-governed-frame findings and evidence"
-      - "copy the one accepted relied-upon-successor scenario into the governed-review delta before Review checkpoint"
-      - "correct CLI agent actions roadmap Item 1 through Roadmap Develop after Review checkpoint"
+      - "correct CLI agent actions roadmap Item 1 and directly conflicting shared wording"
+      - "align its architecture brief and record Roadmap Review"
+      - "retain four-item order, item statuses, and later-item outcomes"
       - "no implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
-    id: "change-review"
+    id: "roadmap-develop"
     status: "active"
   schema: "osgk-governed-frame/v2"
   target:

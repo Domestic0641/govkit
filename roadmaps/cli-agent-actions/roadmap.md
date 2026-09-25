@@ -4,8 +4,8 @@
 
 - **Audience:** Governance Kit owners and maintainers who want ordinary governed work to require less repeated context reconstruction and duplicate qualification.
 - **Functional outcome:** Demonstrate that small, owner-readable CLI-mediated semantic agent actions can carry qualified context and exact results across turns and lifecycle boundaries while preserving authority, canonical ownership, independent review, and truthful evidence.
-- **Next usable state:** Plan Item 1 only after explicit owner direction. Its planning includes the bounded session-state feasibility decision; this roadmap does not authorize a probe or implementation.
-- **Terminal truth:** Four accepted, independently useful outcomes establish one supported frame-confirmation path, two bounded Change Initiate actions, and a reconciled Initiate-to-Plan-Review transition. A failed result narrows or stops the affected experiment rather than implying a general runtime.
+- **Next usable state:** Correct the active Item 1 plan through Change Update and independent Plan Review, then seek separately qualified delivery authority. This roadmap correction does not authorize implementation.
+- **Terminal truth:** Four accepted, independently useful outcomes establish one supported frame-confirmation path, two bounded Change Initiate actions, and a reconciled Initiate-to-Plan-Review transition. A failed result narrows or stops the affected experiment rather than implying production support for other actions.
 
 The [architecture brief](architecture-brief.md) explains the current model and the [preserved external sources](references/README.md) retain the substantial advisory reasoning and evidence. This roadmap alone owns active strategy.
 
@@ -22,17 +22,17 @@ The same checkpoint preserves the owner's `balanced` publication-policy selectio
 ### 1. Confirm governed work across sessions and commits
 
 - **Status:** Active.
-- **Outcome:** One supported everyday CLI path can adopt or reconstruct the applicable governed frame at session entry, interpret current input under canonical Governance, retain the qualified frame across ordinary turns without footer parsing, bind a governed checkpoint to the frame that authorized its effects, and render the required owner-visible footer from structured frame, workspace, and session-disposition data.
-- **Why first:** Every later semantic action needs one reliable frame input. Live continuity and durable checkpoint adoption are interdependent: a new session needs a durable anchor, while a checkpoint snapshot needs the confirmed-frame contract it preserves.
-- **Dependencies and boundaries:** Planning must make the bounded feasibility decision among host-owned live state, harness-native session persistence, and a small session-scoped runtime-file fallback using the installed Codex/Pi/Paseo path. Deliver one small YAML action definition, one frame/result contract, a reviewed minimum existing-fact subset, and one canonical confirmation/routing instruction bundle. Distinguish observations from agent determinations, authority evidence from interpreted scope, candidate from admitted action, session record from commit snapshot, canonical rule source from assembled prompt, and footer rendering from actual invocation. Ordinary conversational turns must not dirty tracked files merely to retain state. Do not build all-harness support, a service, general runtime, transcript archive, generic invalidation engine, or broad mode/QFD migration.
-- **Primary real-use proof:** In one supported owner-facing path, an initial or resumed session adopts the latest applicable verified governed checkpoint or safely reconstructs when it cannot; unchanged work inherits without full reconstruction; material new input requalifies the affected frame; non-authorizing input creates no incidental tracked write; a governed commit retains truthful frame provenance; and the expected footer is actually visible.
+- **Outcome:** One supported everyday CLI path establishes or reconstructs the applicable target and owner authority, retains that small frame across related turns, and returns a fresh entry route for the current request. It supplies exact, readable instructions without making Governance own lifecycle status or admission. A wrapper-owned checkpoint associates the exact frame with its commit, and visible results distinguish confirmation from workflow disposition.
+- **Why first:** Every later semantic action needs a reliable target and authority input. Live continuity and durable checkpoint evidence are interdependent: a new session needs an applicable anchor, while a checkpoint needs the confirmed-frame contract it preserves.
+- **Dependencies and boundaries:** Retain the supported session-state adapter and finite reusable agent-action foundation. Actions use owner-readable YAML, selected mechanical facts, bounded canonical rules, typed input/output, inert instruction templates, private request transport, and shared record mechanics. The frame contains target and authority; routing is transient. Wrappers own exact admission, effects, scope, workflow state, checkpointing, and authorized handoffs. Preserve authority restrictions and provenance without a structured sequence or lifecycle history. Ordinary confirmation changes no tracked file. Try voluntary invocation first; do not add hooks, a workflow engine, an all-harness promise, transcript storage, or a generic invalidation system.
+- **Primary real-use proof:** In a supported Codex-through-Paseo owner journey, initial or resumed work establishes the applicable target and authority; related input inherits them when still valid; workflow progress can change the route without rewriting the frame; new owner direction changes authority when needed; ordinary confirmation leaves tracked files alone; and a separately governed checkpoint preserves exact frame bytes. Observe whether the agent invokes confirmation before governed work and returns to the human request. Keep owner acceptance separate from mechanical and client observations.
 
 ### 2. Support Change Initiate proposed meaning
 
 - **Status:** Proposed.
 - **Outcome:** One owner-readable semantic action qualifies the candidate target and roadmap relationship, develops the smallest sufficient protected meaning from relevant evidence and alternatives, and presents it for confirmation without scaffolding or writing change artifacts.
 - **Why next:** It is the first independently useful consumer of the confirmed-frame foundation and has a read-only authority boundary that can be accepted before any automated authoring path.
-- **Dependencies and boundaries:** Depends on Item 1. Reuse the certified frame and add only genuinely action-specific predicates. Suggestions, revisions, mixed input, target changes, pauses, revocations, partial approval, and pre-authorized sequences retain their existing Governance effects. The action definition is YAML and owner-readable. Do not add a second semantic router, duplicate shared qualification, move a corpus of rule bodies, or infer authoring permission from action selection.
+- **Dependencies and boundaries:** Depends on Item 1. Reuse the certified frame and add only genuinely action-specific predicates. Suggestions, revisions, mixed input, target changes, pauses, revocations, partial approval, and authorized continuation retain their existing Governance effects. The action definition is YAML and owner-readable. Do not add a second semantic router, duplicate shared qualification, move a corpus of rule bodies, or infer authoring permission from action selection.
 - **Primary real-use proof:** A genuine candidate proposal reaches an owner-readable recommendation with less repeated reconstruction; feedback and redirection change the result safely; and no artifact is created before exact confirmation.
 
 ### 3. Create exact confirmed Change Initiate artifacts
@@ -48,16 +48,16 @@ The same checkpoint preserves the owner's `balanced` publication-policy selectio
 - **Status:** Proposed.
 - **Outcome:** Update and re-review the preserved `mediate-initiate-review-transition` plan so one supported operation carries the exact completed Initiate result into Plan Review and evaluates the genuinely shared exit/entry qualification once while independent Review remains intact.
 - **Why last:** The existing plan is useful but predates the confirmed-frame and owner-readable action model. It should consume proven results rather than define their foundation.
-- **Dependencies and boundaries:** Depends on Items 1–3. Enter through Change Update and Plan Review, not execution under the predecessor. Reassess the prior JSON input, per-change record, A-to-T successor commit, and rule-materialization choices against accepted evidence. Preserve direct-entry fallback, exact target/checkpoint/dependency binding, precise result retrieval, retry safety, and independent substantive review. Do not implement post-review routing, a review round trip, workflow graph, generic receipts, or a general agent runtime.
+- **Dependencies and boundaries:** Depends on Items 1–3. Enter through Change Update and Plan Review, not execution under the predecessor. Reassess the prior JSON input, per-change record, A-to-T successor commit, and rule-materialization choices against accepted evidence. Preserve direct-entry fallback, exact target/checkpoint/dependency binding, precise result retrieval, retry safety, and independent substantive review. Do not implement post-review routing, a review round trip, workflow graph, generic receipts, or new production actions beyond this item. Retain the finite reusable agent-action foundation from Item 1.
 - **Primary real-use proof:** One genuine authorized installed-consumer transition reuses shared qualification once, rejects stale and wrong-target input, delivers the complete canonical receiving instructions without truncation, remains reconstructable, and still lets independent Plan Review expose a meaningful defect outside supplied facts.
 
 ## Shared architecture and authority boundaries
 
-The certified governed frame is an input to a selected action. An action may add only genuinely action-specific qualification. A contradiction returns the affected determination to Governance requalification rather than silently re-deciding certified target, relationship, routing, or authority semantics.
+The confirmed target-and-authority frame is an input to each selected action. Governance interprets the latest authentic human request and returns an entry route for that invocation. A route does not admit an action. The receiving wrapper reuses settled meaning, checks its own prerequisites, and determines exact permitted work within the owner's grant and governing constraints.
 
-Pre-authorized continuation belongs in authority with its retained gates, exclusions, conditions, and provenance. Evidence dependencies belong with frame validity when they can invalidate reuse. Outstanding decisions, current blockers, the recommended next action, and the control-return reason remain session status unless they normatively limit authority; durable decisions remain with their canonical owner.
+Ordinary authorized lifecycle handoffs do not mutate the frame. Workflow state, completion results, blockers, and control-return reasons remain with existing workflow records and action outputs. A changed target or authority requires reconsideration; a later route or phase does not by itself do so. Authorized continuation and its exclusions, gates, and returns remain in the authority grant and source evidence, without a sequence or history field.
 
-The owner has selected YAML, one active action rather than nested runtime phases, a root-owned commit frame, context-sensitive non-authorizing and authority-bearing effects, no footer parsing, native session state as the preference to test, no duplicate shared qualification, exact result preservation, and clear human organization. Final schemas, storage APIs, commit association, compatibility vocabulary, and rule-body movement remain decisions for the owning plans.
+The owner retains YAML, the finite reusable agent-action foundation, clear bounded instruction templates, exact result transport, no footer parsing, a root checkpoint projection, and independent review. Items 2–4 consume this foundation; Item 1 does not implement their production actions or orchestration. The four-item order, item statuses, and distinct later outcomes remain in force.
 
 ## Minimum-sufficiency decision
 
@@ -79,7 +79,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-The next recommended eligible action is `change-review confirm-governed-frame`
-for Item 1 after its delivery checkpoint and evidence are frozen. Item 1 remains
-Active, and this mechanical pointer grants no review conclusion, Human
-Acceptance, completion, publication, later-item, or roadmap-advancement authority.
+The next recommended eligible action is `change-update confirm-governed-frame`
+for the accepted Item 1 plan correction after this roadmap correction passes Roadmap
+Review. Item 1 remains Active. This pointer grants no execution, Human
+Acceptance, completion, publication, or later-item authority.
