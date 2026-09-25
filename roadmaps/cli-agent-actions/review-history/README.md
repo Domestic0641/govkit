@@ -3,3 +3,4 @@
 Closed Roadmap Review episodes are retained here without semantic rewriting. The current review baseline remains in [`review.md`](../review.md).
 
 - [Initial CLI agent actions roadmap review](2026-09-12-cli-agent-actions-roadmap-review.md) — external owner-operated Focused Stage 1 and presiding Stage 2 for working checkpoint `ae5673a695e7f580589d7ff0ad2d5ad686ec4d18`.
+- [Item 1 target-and-authority correction](2026-09-25-confirm-governed-frame-item-1-correction.md) — bounded Roadmap Review of Authoring checkpoint `9152c160`, preserving the four-item sequence and returning the corrected meaning to Change Update.

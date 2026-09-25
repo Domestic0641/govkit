@@ -8,12 +8,12 @@ frame:
       - "Change Review checkpoint 6f09c04684c0c17d48e2eabf71c67ddeb286bc7d"
     scope:
       - "correct CLI agent actions roadmap Item 1 and directly conflicting shared wording"
-      - "align its architecture brief and record Roadmap Review"
+      - "align its architecture brief and record bounded Roadmap Review"
       - "retain four-item order, item statuses, and later-item outcomes"
       - "no implementation, Human Acceptance, completion, publication, or normal-confirmation restoration"
   currentAction:
-    id: "roadmap-develop"
-    status: "active"
+    id: "roadmap-develop-review"
+    status: "complete"
   schema: "osgk-governed-frame/v2"
   target:
     identity: "confirm-governed-frame"

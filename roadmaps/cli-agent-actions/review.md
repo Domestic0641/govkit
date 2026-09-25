@@ -1,7 +1,5 @@
 # CLI agent actions roadmap review baseline
 
-The initial Roadmap Review is complete and preserved in [review history](review-history/2026-09-12-cli-agent-actions-roadmap-review.md). It reviewed working checkpoint `ae5673a695e7f580589d7ff0ad2d5ad686ec4d18`, accepted two bounded corrections, and found no remaining material defect after recheck.
+The current Item 1 target-and-authority correction passed bounded Roadmap Review after Authoring checkpoint `9152c160`. The [closed correction episode](review-history/2026-09-25-confirm-governed-frame-item-1-correction.md) records scope, findings, validation, limits, and the Change Update handoff. Item 1 remains Active; the four-item sequence and later-item outcomes remain unchanged. The next eligible action is Change Update for `confirm-governed-frame`, followed by independent Plan Review. This review grants no implementation or Human Acceptance.
 
-The stable roadmap has four sequenced items. Item 1 is Ready. Its next eligible action is Change Initiate only after explicit owner authority; this review grants no planning, probe, implementation, policy, consumer, publication, or later-item authority.
-
-Future roadmap feedback or strategy changes enter Roadmap Develop Review through their current qualified source.
+The [initial Roadmap Review](review-history/2026-09-12-cli-agent-actions-roadmap-review.md) remains historical evidence of the original four-item strategy. Future roadmap feedback enters Roadmap Develop Review under its current qualified source.
