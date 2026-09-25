@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "Assemble and commit an evidence packet containing the full available ordered transcripts and logs for the current and preceding session, including tool calls and outputs, sanitizing secrets while preserving all other available content and marking any unavailable raw records. Prepare a handoff for an external reviewer without sending or publishing it. Keep HA1–HA3, normal confirmed-frame restoration, completion, archive, and publication pending."
+    grant: "Verify the already committed sanitized session evidence and prepared external reviewer handoff, push the exact change/confirm-governed-frame branch checkpoint to its qualified remote so the external reviewer can inspect it, and print the handoff. Do not send a message or publish an Issue, merge, accept HA1–HA3, restore normal confirmation, complete, or archive the change."
     provenance:
-      - "Current owner request to commit sanitized full-detail transcripts/logs for this and the previous session and prepare an external-reviewer handoff."
-      - "Existing confirm-governed-frame Change Review and HA evidence at checkpoint 4964511ec688ad27cbfb0733ff886cb274acab17."
+      - "Current owner request: print the handoff and ensure the evidence is committed and pushed for an external agent reviewer."
+      - "Committed evidence packet at 993f7c2b and bounded Change Review return at 078c1511."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
