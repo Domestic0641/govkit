@@ -523,3 +523,7 @@ Structured Status reports every schema artifact complete. Apply reports 98/103 n
 ## Automatic Plan Review readiness — Issue #74 plan
 
 The clean `07fa8d9e` Update return passed exact OpenSpec 1.8.0 preflight, canonical non-primary worktree, Paseo startup placement, complete Status, strict validation, and 98/103 Apply progress with only group 17 open. The shared complete-plan readiness check found stable Automated Evidence 10 ahead of 1–9 in `proposal.md`. PR-74-01 records the exact ordering defect and a paragraph move with no claim or label change. Readiness stops before substantive Stage 1, rigor selection, or acceptance preview. The existing owner approval covers the directly affected proposal Evidence and Acceptance Plan and this necessary bounded coherence repair; the route is Change Update → Plan Review. No delta, source, Issue, or Human Acceptance state changes in this finding.
+
+## Change Update — PR-74-01 label order
+
+From the preserved review-record checkpoint `0cf903b2`, fresh OpenSpec 1.8.0 preflight passed the clean canonical branch/worktree and Paseo session checks. The Update moved the unchanged Automated Evidence 10 paragraph after Automated Evidence 9 in `proposal.md`. Automated Evidence 1–10 and Human Acceptance 1–8 now appear in sequential order. No claim, label, requirement, scenario, design decision, task, or failed Human Acceptance 7 result changed. `skip_specs` remains absent and all six deltas remain unchanged. This exact presentation repair returns to Plan Review Preflight; it grants no delivery or Issue effect.
