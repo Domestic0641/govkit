@@ -2,6 +2,10 @@
 
 ## HA journey readability feedback receipt — 2026-09-25
 
+### Bounded Change Review result
+
+At `addb31cb2d7213e24ebc476e885754eb74343eef`, Change Review rechecked the clean canonical worktree and Paseo placement, healthy OpenSpec 1.8.0, complete 156/156 Apply state, the committed journey and linked observed-output file, rendered Markdown structure, exact generated-body preservation, and redaction-only observed-body fidelity. The documentation target test passed 2/2; strict OpenSpec and whitespace checks passed. Feedback Item 1's requested structure and observed call/response content are delivered. This is an implementation review result, not an owner readability decision, Human Acceptance, or a repeated-client reliability claim.
+
 ### Bounded Execute document correction
 
 The revised [HA journey](evidence/ha-agent-journey.md) now starts with a three-step observed tool-call sequence: retrieve, complete instruction read, and whole-frame submission, with the input JSON and visible CLI responses. The [complete redacted Stage 2 text read by the agent](evidence/ha-observed-stage2.md) is linked at the read step and collapsed in its own file. Current generated Stage 2 and Stage 1 examples follow before the older script journey; their full outputs and the older full outputs have explicit start/end labels and collapsible six-backtick blocks, so nested CLI fences render as content. The historical and current generated instruction bodies were compared byte-for-byte with the pre-edit document after removing only their outer presentation fences; all four matched. This was a structural rewrite of the owner inspection path, not a claim of new runtime behavior or acceptance. The observed sequence is one turn; script-supplied judgments, HA1–HA3, and broader voluntary-invocation evidence remain distinct.
