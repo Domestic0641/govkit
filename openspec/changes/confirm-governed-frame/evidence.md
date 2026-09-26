@@ -7293,3 +7293,46 @@ tracked files and was not relied on for this review's authority. Its private
 request ID and session path are not copied into this record. It is a real
 client observation within the delivery session, not the planned fresh-session
 first-turn voluntary invocation. HA1–HA3 and restoration remain pending.
+
+## Owner-supplied fresh-session transcript and efficiency assessment — 2026-09-26
+
+The owner supplied Codex resume ID `01a0de4e-5715-77b2-9528-9574fc1efd70`.
+The matching 2,001,365-byte local rollout has 276 valid JSONL records and
+ends with a completed fifth turn. The redacted [complete observable stream](evidence/session-transcripts/ha-fresh-session.jsonl.gz)
+retains 17 user/assistant message records, all 27 matched `functions.exec`
+call/output pairs, all 32 token-usage records, and five turn start/end pairs,
+with source ordinal and UTC timestamp. The [manifest](evidence/session-transcripts/ha-fresh-session.manifest.json)
+records hashes, counts, excluded private records, and exact path/ID redaction.
+The [detailed review](evidence/session-transcripts/ha-fresh-session-review.md)
+contains the five-turn timing and token table, actual failure, instruction
+sizes, O8 comparison, conclusion limits, and HA1–HA3 gap assessment.
+
+The source emitted no malformed JSONL line; all recorded tool calls have one
+matched output. A text scan of the export found no raw home/runtime path,
+private-key header, bearer string, common GitHub/AWS credential form,
+authorization/cookie header, or long base64 sequence. Three `sk-24-jo...`
+pattern matches are portions of `Task-24-journey` text, not API keys. Pattern
+scanning cannot establish that arbitrary sensitive data is absent; review the
+packet before external publication. The export excludes private reasoning,
+hidden developer messages, and client world-state/turn-context records; those
+exclusions are explicit rather than reconstructed. The raw source remains
+outside Git and is bound by SHA-256 in the manifest. Original agent-visible
+truncation is preserved.
+
+Four governed turns started with `retrieve`, and the ordinary simple-language
+turn used no CLI. The initial governed turn made three CLI calls, including
+one failed `submit --judgment -` without JSON, then accepted a valid judgment.
+Each later governed turn requalified after Stage 1. The 12 CLI call/output
+intervals summed to 105.143 seconds; all five active turns summed to 318.472
+seconds. The reported token increments summed to 2,045,368 input tokens
+(1,939,712 cached), 9,269 output tokens (including 706 reasoning output
+tokens as count only), and 2,054,637 total. These counts cover whole model
+responses, not only CLI work, and repeated cached context is not unique text
+or a direct cost estimate. The older O8 confirmation journey provides only
+instruction bytes, calls, and failures. No matched instruction-only timing or
+token baseline exists, so the overall speed/cost question remains open.
+
+This is review evidence and an external advisory source, not owner acceptance
+or authorization to publish the packet. The branch and reviewed delivery
+checkpoint remain the exact local source; remote inspectability must be
+established and verified separately before an actual external-agent handoff.

@@ -1,0 +1,51 @@
+{
+  "source_session_id": "01a0de4e-5715-77b2-9528-9574fc1efd70",
+  "source_file": "rollout-2026-09-26T15-21-11-01a0de4e-5715-77b2-9528-9574fc1efd70.jsonl",
+  "source_bytes": 2001365,
+  "source_lines": 276,
+  "source_sha256": "21a439025d1cc2e3ea9eb42ca3f49429c846dc2b54c99565dfaa533bd4374666",
+  "export_file": "ha-fresh-session.jsonl.gz",
+  "export_bytes": 99755,
+  "export_sha256": "61f8c9d8b124563117b1eadaaac3a0ddff06b4c70ae50fc32e4d3b0737fc6842",
+  "first_ordinal": 1,
+  "last_ordinal": 275,
+  "first_timestamp": "2026-09-26T15:21:11.517Z",
+  "last_timestamp": "2026-09-26T15:54:08.732Z",
+  "included_counts": {
+    "event_msg:task_started": 5,
+    "response_item:message": 17,
+    "response_item:custom_tool_call": 27,
+    "token_usage_record:None": 32,
+    "response_item:custom_tool_call_output": 27,
+    "event_msg:task_complete": 5
+  },
+  "excluded_counts": {
+    "session_meta:None": 1,
+    "response_item:message": 4,
+    "world_state:None": 2,
+    "turn_context:None": 5,
+    "event_msg:item_completed": 90,
+    "response_item:reasoning": 25,
+    "event_msg:token_count": 32,
+    "event_msg:thread_settings_applied": 4
+  },
+  "matched_tool_pairs": 27,
+  "unpaired_calls": 0,
+  "orphan_outputs": 0,
+  "redacted_uuid_count": 5,
+  "redaction_rules": [
+    "exact worktree prefix -> <WORKTREE>",
+    "private OSGK runtime prefix -> <PRIVATE_RUNTIME>",
+    "remaining home prefix -> <HOME>",
+    "Codex session ID -> <CODEX_SESSION>",
+    "other UUID-form IDs -> stable numbered placeholders",
+    "temporary file paths -> <TEMP>/<basename>"
+  ],
+  "limits": [
+    "private reasoning records are excluded",
+    "system/developer and client world-state/turn-context records are excluded",
+    "event item_completed and token_count duplicates are excluded",
+    "tool outputs retain any truncation already present at capture time",
+    "response token metrics include cached input and are not a cost or CLI-only measure"
+  ]
+}

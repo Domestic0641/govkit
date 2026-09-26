@@ -3605,3 +3605,46 @@ new session, Stage 1 client use, resume or compaction, Windows, Pi, or native
 Codex. The planned fresh-session HA1 observation and owner HA1–HA3 decisions
 remain open. Normal confirmed-frame reliance, Change Complete, archive,
 push, publication, and Issue closure remain unauthorized.
+
+## Owner-supplied fresh-session evidence review — 2026-09-26
+
+**Source and scope.** The owner identified Codex resume session
+`01a0de4e-5715-77b2-9528-9574fc1efd70` and requested an exhaustive
+observable packet, timing/token and workflow efficiency assessment, and
+external reviewer handoff. The exact local rollout covered five owner turns
+from 15:21:11 to 15:54:08 UTC at reviewed delivery `549d944e`. This is a
+human-entered, context-integrated Change Review Stage 2 evidence assessment.
+The confirmed authority permits review-record and evidence writes and a local
+checkpoint, but grants no Human Acceptance, restoration, completion, archive,
+or external packet publication. The [manifest](evidence/session-transcripts/ha-fresh-session.manifest.json)
+binds the source and redacted export; the [ordered transcript](evidence/session-transcripts/ha-fresh-session.jsonl.gz)
+and [assessment](evidence/session-transcripts/ha-fresh-session-review.md)
+preserve every available agent-visible call/output pair and usage record.
+
+**Finding HA-FRESH-01 — reduced initial instruction, recurring overhead unresolved.**
+All four governed turns invoked `retrieve` first. The initial path read an
+11,313-byte Stage 2 instruction and used three CLI calls with one recoverable
+`missing-judgment` failure. Against the earlier O8 confirmation journey's
+30,484 bytes/eight calls/two failures, that initial path is smaller and has
+fewer calls, but O8 is not a controlled instruction-only comparator. Each of
+three governed follow-ups requalified after Stage 1, read another 12,130–12,301
+bytes of Stage 2, and used three CLI calls. Across five turns, confirmation
+call/output intervals totaled 105.143 seconds of 318.472 active-turn seconds.
+The short inheritance and route-change-without-frame-mutation paths were not
+observed. The source does not establish that the approach is faster or uses
+fewer tokens than prior instruction-only governance. Classification: initial
+CLI improvement **supported within the O8 conditions**; overall efficiency
+**inconclusive**; low recurring burden **not demonstrated**. Independent
+review should challenge whether the owner follow-ups truly changed authority
+or the agent unnecessarily replaced a frame that could have been inherited.
+
+**Human Acceptance disposition.** HA1 is partial: correct target, read-only
+authority, route and user response appeared, and the first valid submission
+succeeded after one failed attempt; no inheritance or full journey was shown.
+HA2 is partial: missing-baseline, `missing-judgment`, and changed-direction
+requalification appeared, while the named recovery and unsupported-client
+cases did not. HA3 has no owner inspection or acceptance in this session.
+No HA label is accepted. No plan, roadmap, code, or documentation correction
+is authorized by this assessment; any proposed change follows its owning
+workflow. External Stage 1 advice remains read-only and cannot decide HA or
+apply a remedy. No normal reliance or lifecycle completion is inferred.
