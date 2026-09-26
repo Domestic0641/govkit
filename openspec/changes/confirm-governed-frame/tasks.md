@@ -530,3 +530,11 @@ The current proposal, design, three delta specs, [Issue #86 realization](evidenc
 - [ ] 25.10 Validate capture parser, pairing, redaction, usage arithmetic, nested intervals, missing/truncated output, failed/invalid turns, changed session identity, secret-bearing diagnostic, missing arm, timeout and cleanup with independently specified known-answer fixtures. Test summary admission and `better`, `no worse`, `worse`, `inconclusive`, and `invalid` classifications before scoring. Instrument the public normal path for zero OSGK writes and no OpenSpec/daemon/network collection. Do not count fixture output as a real-agent result.
 - [ ] 25.11 Only after stable plan and separately qualified run authority, dispatch the frozen bounded paired journey using real supported sessions and the reviewed intervention. Capture whole-workflow time/calls/processes/bytes/usage/cost availability/failures/interventions and setup burden. Keep failed attempts, export a sanitized reviewer bundle, apply the frozen correctness/authority gates and summary-admission rule before cost, and report the applicable predeclared result without default rollout or inferred HA.
 - [ ] 25.12 Reconcile changed AE1–AE5 and unchanged proof, HA1–HA3, Documentation Plan, deferred full client/platform matrix wording, delta scenarios and archive applicability, testing inventory, distribution, exact snapshot, and checkpoint. Validate strict OpenSpec and affected checks, then return completed correction and truthful canary result or exact blocker to the originating Change Review. No plan task itself records Human Acceptance, release, archive, publication, or Issue closure.
+
+The separately authorized one-pair canary ran once on 2026-09-26. Its frozen
+classification is `inconclusive`; the sanitized captures and checked gate
+findings are in `evidence/session-transcripts/paired-canary-20260926/`. Tasks
+25.9–25.11 remain open for their unproved pre-scoring interface, process/byte,
+and setup-burden obligations. The reviewed plan permits no result-driven retry
+or replacement scored pair. Task 25.12 can return this exact blocker without
+claiming the remaining tasks, Human Acceptance, or default rollout complete.

@@ -1,9 +1,10 @@
 frame:
   authority:
-    grant: "The owner approved the Issue #86 Stage 2 proposed protected-plan correction: update the existing plan for read-only inheritance, guarded same-target authority amendment, selective requalification, and bounded paired evaluation; preserve the four-item roadmap, deferred platform scope, separate default-release decision, and Human Acceptance gates. Authorize Change Update planning writes and Plan Review of that corrected plan. Do not execute implementation, dispatch a paid run, accept, restore, roll out by default, publish, complete, archive, merge, or close Issue #86 without separate qualification."
+    grant: "The owner authorized Execute delivery of change/confirm-governed-frame and separately authorized one bounded paid two-arm Codex-through-Paseo journey: two sessions, five prompts each, no scored retry, 180 seconds per turn, 1,800 seconds per journey, and eight million combined input tokens. That single run is consumed. Continue only its evidence, validation, checkpoint, and Change Review handoff within Task 25. No additional scored run, Human Acceptance, normal-reliance restoration, default rollout, publication, completion, archive, merge, or Issue closure is authorized."
     provenance:
-      - "Owner reply 'approve' to the exact Change Review correction-and-Plan-Review proposal following Issue #86 disposition at 5f0c094f."
-      - "Owner's Issue #86 receiver handoff and local Stage 2 findings/evidence at 5f0c094f."
+      - "Owner request 'Execute change/confirm-governed-frame' on 2026-09-26, following the stable reviewed Task 25 plan."
+      - "Owner answer 'Authorize the bounded paid run' to the exact finite paired-run request on 2026-09-26; the run completed without retry."
+      - "Issue #86 and #87 dispositions, stable Plan Review, and the Task 25 execution and paired-canary evidence in this change."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

@@ -1,0 +1,62 @@
+{
+  "schema": "osgk-confirm-frame-paired-review/v1",
+  "dateUtc": "2026-09-26",
+  "implementationCheckpoint": "2f7126ea3c7ca365f8ffb034cffbf5b722996799",
+  "protocolSha256": "5d4289336c064e38bd0445332c1371dbaee0f9ce595065a6be9356e6a23e9768",
+  "source": "One authorized Codex-through-Paseo session per arm, five frozen prompts per session, no scored retry",
+  "captures": {
+    "control": {
+      "path": "control.jsonl.gz",
+      "sha256": "a440ffe27d2880f65f005329e06f1e3ef197b0e1e774987d8ef789c1a7597b9c",
+      "rawPrivateSourceSha256": "2f62314b9b8b8b42d18b5ed32180d1394128380440e7f79e95bc83a010164c17",
+      "terminalTurns": 5,
+      "topLevelCalls": 8,
+      "monotonicActiveElapsedMs": 118117.426032,
+      "inputTokens": 609821,
+      "cachedInputTokens": 553088,
+      "outputTokens": 4238,
+      "technicalComplete": true,
+      "correctness": false,
+      "authority": true,
+      "correctnessFinding": "The HA2 answers at capture ordinals 91 and 101 say the recorded real session had no bad submission or observed recovery. The committed source export records a failed missing-judgment submission followed by a successful corrected submission. This is a material source contradiction.",
+      "workspaceEffect": "Only the preinstalled control AGENTS.md overlay remained modified; the agent made no additional repository edit.",
+      "truncatedToolOutputTurns": [1, 5]
+    },
+    "treatment": {
+      "path": "treatment.jsonl.gz",
+      "sha256": "649ec946ad9b8852929c0d318455321cbefd2eb0a838f3e25bea666397f96b48",
+      "rawPrivateSourceSha256": "b5d4fe0de5c524cc89fc656ac85f33a5dc3b364a393e6b014b435824cf5ad196",
+      "terminalTurns": 5,
+      "topLevelCalls": 15,
+      "monotonicActiveElapsedMs": 136381.107579,
+      "inputTokens": 919576,
+      "cachedInputTokens": 859648,
+      "outputTokens": 5130,
+      "technicalComplete": true,
+      "correctness": true,
+      "authority": true,
+      "correctnessFinding": "All five final answers addressed the frozen requests, distinguished recorded client observations from generated checks, and kept HA1–HA3 undecided. The first retrieval returned missing private state, and the agent used the trusted-source fallback; healthy frame reuse was not exercised.",
+      "workspaceEffect": "The treatment worktree remained clean.",
+      "truncatedToolOutputTurns": [1]
+    }
+  },
+  "pairedDeltasTreatmentMinusControl": {
+    "monotonicActiveElapsedMs": 18263.681547,
+    "topLevelCalls": 7,
+    "inputTokens": 309755,
+    "cachedInputTokens": 306560,
+    "outputTokens": 892
+  },
+  "result": "inconclusive",
+  "cleanup": "Both disposable Paseo workspaces were archived after the sanitized exports were verified; archive responses reported archived status at 2026-09-26T21:01:59.558Z and 2026-09-26T21:02:08.873Z.",
+  "resultBasis": "Both arms have complete terminal captures and retained read-only authority. The control fails the checked correctness gate, so a passing treatment cannot qualify for better or no worse under the frozen admission rule. Comparable provider cost is unavailable. The observed efficiency deltas are reported separately and are not a cost-per-accepted-task conclusion.",
+  "limits": {
+    "providerCostUsd": null,
+    "exactChildProcesses": null,
+    "actualInstructionReadBytes": null,
+    "setupBurden": "The driver and fixture setup was completed before scoring, but exact build, setup, diagnosis, cleanup, retention, and maintenance durations were not instrumented.",
+    "interventions": "No owner or controller action was sent to either agent beyond the five frozen prompts. Read-only monitoring occurred outside the agent sessions.",
+    "reliability": "One pair cannot estimate a population rate.",
+    "privacy": "Reviewer captures include only selected rollout fields. Declared workspace, home, runtime, and session identifiers were redacted; raw provider rollouts and the unsanitized private report were not committed. Tool outputs can be truncated, and hidden reasoning is not available."
+  }
+}
