@@ -257,7 +257,7 @@ test('instruction migration installs the authored sources and removes only retir
   const root = await mkdtemp(join(tmpdir(), 'osgk-instruction-install-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const target = join(root, 'target'); const bundle = join(root, 'bundle');
-  const paths = ['.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md', '.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md', '.openspec-kit/templates/agent-instruction.md'];
+  const paths = ['.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md', '.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md', '.openspec-kit/templates/agent-instruction.md'];
   const files = [];
   for (const path of paths) {
     const content = await readFile(path, 'utf8'); await put(bundle, path, content);

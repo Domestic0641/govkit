@@ -1,8 +1,9 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
-inputSchema: osgk-governed-frame-record/v2
-resultSchema: osgk-frame-confirmation-result/v2
+inputSchema: osgk-governed-frame-record/v3
+resultSchema: osgk-frame-confirmation-result/v3
+contractRevision: 1
 consumer: frame-confirmation
 facts:
   - repository.identity
@@ -29,10 +30,12 @@ mechanicalFacts:
 permittedEffects:
   - session-read
   - session-compare-and-swap
+  - qualification-packet-write
   - checkpoint-projection-write
 operations:
-  retrieve: {"options":["--change"],"effects":["session-read"]}
-  decide: {"options":["--change","--decision"],"effects":["session-read","session-compare-and-swap"]}
+  retrieve: {"options":["--change"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
+  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame","openspec.runtime","openspec.health","openspec.schema","change.identity","plan.artifacts","plan.progress"]}
+  amend-authority: {"options":["--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
   submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"]}
   inspect: {"options":["--request"],"effects":["session-read"]}
   recover: {"options":["--revision"],"effects":["session-read"]}
@@ -44,52 +47,46 @@ obsoleteOptions:
   --substantial-communication: obsolete-rule-option
   --safety: obsolete-confirm-frame-option
 failureFixes:
+  obsolete-confirm-frame-operation: "Use retrieve to read the current frame, amend-authority for a same-target grant change, or requalify for a changed target or uncertainty. No inheritance submission is needed."
+  authority-amendment-requires-requalification: "Run ./osgk governance.confirm-frame requalify and read the full instruction."
+  stale-contract-revision: "Run ./osgk governance.confirm-frame retrieve, then requalify if the installed contract changed."
+  stale-session-revision: "Run ./osgk governance.confirm-frame retrieve and use its current accepted revision."
+  invalid-amendment-json: "Correct the complete authority amendment JSON and retrieve current revisions before retrying."
+  amendment-file-unreadable: "Write readable JSON at the given path, or use --amendment - with JSON on standard input."
+  missing-amendment: "Pass --amendment <file>, or --amendment - with JSON on standard input."
   judgment-schema-invalid: "Submit exactly the fields in the issued instruction's complete-frame, operation, or unresolved example."
-  inheritance-decision-invalid: "Submit exactly the request and decision fields in the Stage 1 example."
   judgment-file-unreadable: "Write readable JSON at the given path, or use --judgment - with JSON on standard input."
-  decision-file-unreadable: "Write readable JSON at the given path, or use --decision - with JSON on standard input."
   missing-judgment: "Pass --judgment <file>, or --judgment - with JSON on standard input."
-  missing-decision: "Pass --decision <file>, or --decision - with JSON on standard input."
   missing-change: "Pass --change <id> with a change identifier."
-  missing-request: "Pass --request <issued-request> from the latest retrieve."
+  missing-request: "Pass --request <issued-request> from the latest requalify packet."
   missing-revision: "Pass --revision <accepted-revision>."
   missing-result: "Pass --result <file> with the confirmation result."
   missing-frame: "Pass --frame <file> with the accepted frame."
   missing-disposition: "Pass --disposition <value> with the control return disposition."
-  request-reference-invalid: "Use the request printed by your latest retrieve in this session."
-  request-unissued: "Use the request printed by your latest retrieve in this session."
-  request-integrity-mismatch: "The issued request changed. Run retrieve again and reread its instruction."
-  stale-inheritance-decision: "The session changed after the request. Run retrieve again and reread."
-  frame-target-requires-fresh-request: "Run retrieve --change <id> for the intended change, then reread its instruction."
-  target-hint-conflicts-with-request: "The request is bound to another target. Run retrieve --change <id> for the intended target."
-  target-hint-conflicts-with-session: "Run retrieve --change <id> to retarget this session."
+  request-reference-invalid: "Use the request printed by your latest requalify packet in this session."
+  request-unissued: "Run requalify and use its issued request."
+  request-integrity-mismatch: "The issued request changed. Run requalify again and reread its protected instruction."
+  frame-target-requires-fresh-request: "Run requalify --change <id> for the intended change, then reread its instruction."
+  target-hint-conflicts-with-request: "The request is bound to another target. Run requalify --change <id> for the intended target."
+  target-hint-conflicts-with-session: "Run requalify --change <id> to retarget this session."
   route-source-invalid: "The route's skill file is missing or invalid. Report this and stop."
-  changed-confirmation-replay: "This request accepted another payload. Run retrieve for a fresh request."
-  changed-inheritance-replay: "This request accepted another payload. Run retrieve for a fresh request."
+  changed-confirmation-replay: "This request accepted another payload. Run requalify for a fresh request."
   accepted-revision-unavailable: "Use recover --revision <retained-revision>."
-  snapshot-frame-unavailable: "Confirm the frame in this session first, then run snapshot."
+  snapshot-frame-unavailable: "Requalify and confirm the frame in this session first, then run snapshot."
   obsolete-confirm-frame-option: "Remove --safety and follow the runtime guide's trusted-source recovery."
   unsupported-session-binding: "Use Governance's direct frame path for this client."
-  accepted-frame-unavailable: "Run ./osgk governance.confirm-frame retrieve first."
-  frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame retrieve --change '<target>' for the intended target."
+  accepted-frame-unavailable: "Run ./osgk governance.confirm-frame requalify and confirm the frame first."
+  frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame requalify --change '<target>' for the intended target."
   route-unsupported: "Choose an entry route from .openspec-kit/GOVERNANCE.md#entry-routes."
   obsolete-rule-option: "Remove the obsolete rule option and run ./osgk governance.confirm-frame retrieve again."
   invalid-judgment-json: "Correct the JSON file or standard input, then submit the same issued request."
-  invalid-decision-json: "Correct the JSON file or standard input, then decide the same issued request."
   unknown-or-invalid-agent-action-option: "Run ./osgk governance.confirm-frame --help and use an option listed for this operation."
   duplicate-agent-action-option: "Remove the repeated option and run the command again."
   unsupported-agent-action-operation: "Run ./osgk governance.confirm-frame --help to see the available operations."
-  confirmation-context-changed: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
-  confirmation-source-revision-mismatch: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
+  confirmation-context-changed: "Run ./osgk governance.confirm-frame requalify for a fresh protected request."
+  confirmation-source-revision-mismatch: "Run ./osgk governance.confirm-frame requalify for a fresh protected request."
   coded-error: "Report this code and stop. Do not retry blindly, delete the session, or loosen file protections."
   internal-error: "Report this failure and stop. Do not retry blindly, delete the session, or loosen file protections."
 failureRoute: governance-requalification
-stage1Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md
 stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
-automaticConditions:
-  - accepted-observation-baseline-unavailable
-  - observation-definition-baseline-unverifiable
-  - accepted-record-unusable
-  - session-binding-mismatch
-  - qualification-identity-mismatch
-  - mechanical-target-identity-conflict
+retrieveProcedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md

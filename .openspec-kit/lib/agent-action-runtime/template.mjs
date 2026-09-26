@@ -11,8 +11,8 @@ export function resolveInstructionTemplate(template, values) {
 }
 
 export function submissionCommand(operation) {
-  if (!['decide', 'submit'].includes(operation)) throw new Error('submission-operation-invalid');
-  return `./osgk governance.confirm-frame ${operation} --${operation === 'decide' ? 'decision' : 'judgment'} <private-file>`;
+  if (operation !== 'submit') throw new Error('submission-operation-invalid');
+  return './osgk governance.confirm-frame submit --judgment <private-file>';
 }
 
 export function fenced(value) { return block(JSON.stringify(value, null, 2), 'json'); }

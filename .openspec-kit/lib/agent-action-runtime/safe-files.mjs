@@ -59,6 +59,13 @@ export async function privateDirectory(path, code = 'unsafe-directory-path') {
   const { absolute } = await ensureDirectory(path, { code, createMode: 0o700, finalPermissions: { owned: true, forbidden: 0o077 }, rejectWritable: false });
   return absolute;
 }
+export async function privateDirectoryIfPresent(path, code = 'unsafe-directory-path') {
+  try {
+    const absolute=await qualifyDirectory(path,code,null,false);
+    await inspectOwned(absolute,'directory');
+    return true;
+  } catch (error) { if (error.code==='ENOENT') return false; throw error; }
+}
 
 export async function projectDirectory(root, path, code = 'unsafe-snapshot-path') {
   const absolute = (await ensureDirectory(path, { code, createMode: 0o755, finalPermissions: null, boundary: root, rejectWritable: false })).absolute;

@@ -4,7 +4,7 @@ import { tmpdir, userInfo } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import process from 'node:process';
 import { validateBinding, validateRecord } from './contracts.mjs';
-import { atomicPrivateWrite, privateDirectory, privateFile } from './safe-files.mjs';
+import { atomicPrivateWrite, privateDirectory, privateDirectoryIfPresent, privateFile } from './safe-files.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
 const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid']);
@@ -26,7 +26,8 @@ async function readExisting(path) {
 
 export async function retrieveSession(binding, env = process.env) {
   if (!binding.user || !binding.repository || !binding.worktree || !binding.codexThread || !binding.paseoAgent) return { status: 'unsupported', diagnostic: 'complete Codex-through-Paseo binding required', record: null };
-  const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory');
+  const path = sessionPath(binding, env);
+  if (!(await privateDirectoryIfPresent(dirname(path), 'unsafe-session-directory'))) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
   let record;
   try { record = await readExisting(path); }
   catch (error) {
@@ -45,7 +46,7 @@ export async function inspectSessionRecord(path, expectedBinding) {
   return { status: 'candidate', record };
 }
 
-export async function compareAndSwapSession({ binding, expectedRevision, record, env = process.env }) {
+export async function compareAndSwapSession({ binding, expectedRevision, record, env = process.env, beforeWrite = null }) {
   validateBinding(binding); validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
   const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory'); const lockPath = `${path}.lock`; let lock;
   try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
@@ -57,7 +58,8 @@ export async function compareAndSwapSession({ binding, expectedRevision, record,
       prior = null;
     }
     const actual = prior?.revision ?? 0;
-    const retry = prior && record.revision === prior.revision && JSON.stringify(record) === JSON.stringify(prior);
+    if (beforeWrite) await beforeWrite();
+    const retry = prior && prior.revision === expectedRevision + 1 && JSON.stringify(prior.lastMutation) === JSON.stringify(record.lastMutation);
     if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
     if (actual !== expectedRevision) throw coded('stale-session-revision');
     if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');

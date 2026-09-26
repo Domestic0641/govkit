@@ -23,16 +23,6 @@ export function packetText(context, request = 'REQUEST') {
   });
 }
 
-export async function preserveStageOneInstruction(binding, body, env = process.env) {
-  const directory = join(runtimeRoot(env), 'packets', bindingKey(binding));
-  await privateDirectory(directory);
-  const sha256 = createHash('sha256').update(body).digest('hex');
-  const path = join(directory, `${sha256}.stage1.md`);
-  try { await lstat(path); await privateFile(path); if (await readFile(path, 'utf8') !== body) throw new Error('packet-content-conflict'); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; await atomicPrivateWrite(directory, path, body); }
-  return { path, sha256, bytes: Buffer.byteLength(body) };
-}
-
 export async function preservePacket(binding, context, env = process.env) {
   const priorRevision = context.sections?.find((section) => section.id === 'prior-record')?.value?.revision ?? null;
   const metadata = { schema: context.schema, action: context.action, targetSelection: context.targetSelection, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };

@@ -190,10 +190,12 @@ export async function collectSelectedFacts({ root = process.cwd(), ids, env = pr
   return collectRegisteredFacts({ definitions, ids, registry, context: { ...context, ...supplied, observed, change, dependenciesById: { ...dependenciesById, ...context.dependenciesById }, dependencies: context.dependencies ?? (change ? { change } : {}), captureFailures: context.captureFailures ?? true } });
 }
 
-export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}) {
+export async function observeFrameFacts(root = process.cwd(), env = process.env, collectors = {}, ids = null) {
   const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
-  return collectSelectedFacts({ root, ids: catalog.baseSelection, env, collectors, definitions });
+  const selected = ids ?? catalog.baseSelection;
+  if (selected.some((id) => !catalog.baseSelection.includes(id))) throw new Error('unknown-or-inapplicable-fact');
+  return collectSelectedFacts({ root, ids: selected, env, collectors, definitions });
 }
 
 export function observationValue(observations, id) { return observations.find(({ definition }) => definition === id)?.value; }

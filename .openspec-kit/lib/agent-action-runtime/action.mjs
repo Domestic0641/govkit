@@ -26,7 +26,7 @@ async function loadProcedures(root, action) {
   }
   if (!action.stage1Procedure && !action.stage2Procedure) return null;
   const result = {};
-  for (const stage of ['stage1', 'stage2']) {
+  for (const stage of ['stage1', 'stage2'].filter((name) => action[`${name}Procedure`])) {
     const path = action[`${stage}Procedure`];
     const text = await readFile(await containedFile(root, path), 'utf8');
     const anchors = [...text.matchAll(TEMPLATE_ANCHOR)].map((match) => match[1]);
@@ -136,14 +136,18 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
+  if (id === 'governance.confirm-frame' && (!Number.isInteger(action.contractRevision) || action.contractRevision < 1)) throw new Error('action-contract-revision-invalid');
+  if (id === 'governance.confirm-frame' && (!action.retrieveProcedure || !(await readFile(await containedFile(root, action.retrieveProcedure), 'utf8')).trim())) throw new Error('retrieve-procedure-invalid');
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
   if (!action.operations || typeof action.operations !== 'object' || !action.failureFixes || typeof action.failureFixes !== 'object') throw new Error('action-operation-contract-invalid');
   if (Object.entries(action.failureFixes).some(([code, fix]) => !/^[a-z]+(?:-[a-z]+)*$/u.test(code) || typeof fix !== 'string' || !fix.trim())) throw new Error('action-fix-contract-invalid');
   for (const [operation, details] of Object.entries(action.operations)) {
-    if (!/^[a-z]+(?:-[a-z]+)*$/u.test(operation) || !Array.isArray(details.options) || details.options.some((option) => typeof option !== 'string' || !/^--[a-z]+(?:-[a-z]+)*$/u.test(option)) || new Set(details.options).size !== details.options.length || !Array.isArray(details.effects) || details.effects.some((effect) => !action.permittedEffects.includes(effect))) throw new Error('action-operation-contract-invalid');
+    if (!/^[a-z]+(?:-[a-z]+)*$/u.test(operation) || !Array.isArray(details.options) || details.options.some((option) => typeof option !== 'string' || !/^--[a-z]+(?:-[a-z]+)*$/u.test(option)) || new Set(details.options).size !== details.options.length || !Array.isArray(details.effects) || details.effects.some((effect) => !action.permittedEffects.includes(effect)) || (details.facts !== undefined && (!Array.isArray(details.facts) || details.facts.some((fact) => typeof fact !== 'string')))) throw new Error('action-operation-contract-invalid');
     if (operation !== 'snapshot' && details.effects.includes('checkpoint-projection-write')) throw new Error('undeclared-checkpoint-projection-write');
+    if (operation !== 'requalify' && details.effects.includes('qualification-packet-write')) throw new Error('undeclared-qualification-packet-write');
   }
   if (action.operations.snapshot && !action.operations.snapshot.effects.includes('checkpoint-projection-write')) throw new Error('snapshot-effect-missing');
+  if (action.operations.requalify && !action.operations.requalify.effects.includes('qualification-packet-write')) throw new Error('qualification-packet-effect-missing');
   const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const factIds = new Set(catalog.facts.map(({ id: fact }) => fact));
   if (factIds.size !== catalog.facts.length) throw new Error('duplicate-fact-identity');
@@ -160,11 +164,9 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   }
   if (catalog.schema !== 'osgk-fact-catalog/v1' || !Array.isArray(catalog.baseSelection) || action.facts.some((fact) => !factIds.has(fact) || (contract.requireBaseSelection && !catalog.baseSelection.includes(fact)))) throw new Error('unknown-or-inapplicable-fact');
   if (action.mechanicalFacts.some((fact) => !factIds.has(fact))) throw new Error('unknown-mechanical-fact');
+  for (const details of Object.values(action.operations)) if (details.facts?.some((fact) => !factIds.has(fact))) throw new Error('unknown-or-inapplicable-fact');
   const procedures = await loadProcedures(root, action);
   const references = await referencedInstructions(root, procedures, catalog, action);
-  if (procedures?.stage1 && procedures?.stage2) {
-    if (new Set(action.automaticConditions).size !== action.automaticConditions.length || action.automaticConditions.some((condition) => !contract.automaticConditions.includes(condition))) throw new Error('automatic-condition-invalid');
-  }
   return { action, catalog, canonicalRules: references.rules, stages: references.stages, procedures, source: await realpath(path) };
 }
 
@@ -194,7 +196,7 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const sections = order.map((id) => ({ id, value: values[id] }));
   const procedureIdentity = Object.fromEntries(Object.entries(loaded.procedures ?? {}).map(([stage, value]) => [stage, { path: value.path, sha256: value.sha256 }]));
   const presentations = Object.fromEntries(loaded.catalog.facts.map(({ id: fact, label, presenter, limitation, source, freshness }) => [fact, { label: label ?? fact, presenter: presenter ?? 'fields', limitation, source, freshness }]));
-  const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, stages: loaded.stages, automaticConditions: loaded.action.automaticConditions ?? [], stage1Facts: loaded.stages.stage1?.facts ?? [] } : null;
+  const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, stages: loaded.stages } : null;
   const presentationSource = createHash('sha256').update(await readFile(await containedFile(root, '.openspec-kit/lib/agent-action-runtime/template.mjs'))).digest('hex');
   const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
   const digestInput = { ...qualificationInput, targetSelection, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };

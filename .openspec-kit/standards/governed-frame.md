@@ -47,15 +47,20 @@ when its target and authority still apply in the current context. Resolve
 material contradictions before consequential reliance. Repository changes
 are evidence, not automatic permission or automatic semantic change.
 
-Ordinary lifecycle advancement does not change the frame. Entry routing is a
+Ordinary lifecycle advancement, HEAD movement, and task-progress movement do not
+by themselves change the frame. A different branch or binding blocks ordinary
+inheritance. A passing core comparison still requires the agent to judge the
+newest human request and any known material contradiction. Entry routing is a
 transient Governance result; current workflow state belongs to its canonical
 records. Do not add a destination, sequence, progress list, or status field
 to keep the frame synchronized with a workflow.
 
 ## Persistence and display
 
-The private session record holds the current frame and necessary mechanical
-binding and freshness data. A display is not storage. The root checkpoint
+The private session record holds the current frame, genuine binding, small core
+baseline, optional qualification basis, record revision, finite action contract
+revision, and latest mutation retry identity. Ordinary retrieval reads it
+without writing. A display is not storage. The root checkpoint
 projection is historical evidence of exact committed bytes, not fresh
 permission, a governed event, or an acceptance record. Current qualification
 is required before relying on either stored source.

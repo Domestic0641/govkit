@@ -17,11 +17,12 @@ Neither stored bytes nor a rendered declaration grants permission.
    effects without requiring Question/Feedback/Direction labels. Ordinary
    accepted operations and explanations follow their existing contracts.
    Mixed restrictions and contract changes must still be handled.
-2. On the supported governed path, run the confirmation command in the
-   [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) before
-   other task operations. Follow its returned stage and exact
-   submission instructions. Normal continuation requires no change argument.
-   Do not run Stage 2 merely because an instruction describes it.
+2. On the supported governed path, run `./osgk governance.confirm-frame
+   retrieve` as the [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn)
+   explains. Healthy retrieval is read only. A core pass returns the exact
+   frame; it does not decide whether the newest request preserves its meaning.
+   Use direct amendment for a same-target authority change and explicit
+   requalification for a changed target, missing state, or material uncertainty.
 3. Use the complete prior frame as a candidate, never as automatic authority.
    Preserve target and authority when applicable; qualify changed meaning
    against the current human request and the necessary authoritative evidence.
@@ -37,7 +38,7 @@ Neither stored bytes nor a rendered declaration grants permission.
    automatic route already applies. A new consequential outcome, expanded
    permission, or missing owner decision still requires the existing gate.
 
-On successful confirmation, place the short returned frame header before the
+On successful confirmation, place a short faithful frame header before the
 substantive governed response, then address the human's actual request.
 Keep technical verification out of that header. At control return, report
 workflow-qualified state through the existing footer rules; those fields are

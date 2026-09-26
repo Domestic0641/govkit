@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-confirmation-result/v2",
+  "$id": "osgk-frame-confirmation-result/v3",
   "type": "object",
   "required": [
     "schema",
@@ -13,13 +13,10 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-frame-confirmation-result/v2"
+      "const": "osgk-frame-confirmation-result/v3"
     },
     "outcome": {
-      "enum": [
-        "inherited",
-        "qualified"
-      ]
+      "const": "qualified"
     },
     "sourceRevision": {
       "type": "integer",

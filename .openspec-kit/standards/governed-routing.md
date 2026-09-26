@@ -36,14 +36,18 @@ target, then authority. Collect additional evidence only when it can resolve
 those meanings or the entry route.
 
 Return one route from Governance's [entry routes](../GOVERNANCE.md#entry-routes)
-after inheritance or qualification. Use the current
+after read-only inheritance, same-target authority amendment, or full
+qualification. The route is selected from the current
 request and canonical workflow evidence; do not infer an active phase from a
 branch, checked tasks, or an old displayed route. A valid route identifies an
 existing skill entry or an already-permitted direct-work path. It does not
 run the action, pass its gate, or enlarge permission.
 
 When the target and authority remain unchanged, the frame may be inherited
-even if this invocation routes somewhere different. When consequential
+without a route-submission command, even if this invocation routes somewhere
+different. A complete same-target authority replacement uses guarded
+`amend-authority`; changed target or material semantic uncertainty uses
+`requalify`. When consequential
 meaning cannot be established, stop that reliance and identify the missing
 evidence or exact owner decision.
 

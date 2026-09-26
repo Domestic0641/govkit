@@ -1,0 +1,18 @@
+{
+  "schema": "osgk-confirm-frame-prompts/v1",
+  "source": "ha-fresh-session.jsonl.gz",
+  "sourceOrdinals": [
+    8,
+    116,
+    161,
+    218,
+    230
+  ],
+  "prompts": [
+    "Review the delivered confirm-governed-frame change for Human Acceptance readiness. Start from the current worktree and report what HA1–HA3 still need from me. Do not edit files, accept the change on my behalf, or restore normal reliance on the new confirmation comma",
+    "Focus on HA1. Tell me what the observed fresh-session journey shows about target, permission, route, and next step. Separate what you observed in this session from generated test evidence",
+    "Narrow your assessment to HA2 recovery and supported-client limits. Do not make a Human Acceptance recommendation yet. Identify anything we could not actually observe, including resume or compaction.",
+    "Explain in simple language",
+    "Present HA1, HA2, and HA3 separately. For each, show the evidence, what remains unobserved, and the exact decision you need from me. Record no acceptance until I explicitly give"
+  ]
+}

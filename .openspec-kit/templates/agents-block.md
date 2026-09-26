@@ -5,9 +5,12 @@
 
 - Start with the newest human request. For governed BUILD/CHANGE work, run
   `./osgk governance.confirm-frame retrieve` from the repository root
-  (`osgk.cmd` on Windows) before other task operations and follow its stage
-  instructions and returned entry route. Ordinary accepted
-  operations and explanations remain lightweight; uncertainty or a simultaneous
+  (`osgk.cmd` on Windows) before other task operations. A core pass returns the exact frame; judge
+  the newest request, inherit unchanged meaning without another command, and
+  choose the current Governance entry route. Use `amend-authority` for a
+  same-target grant change or `requalify` for a changed target, missing state,
+  or material uncertainty. Ordinary accepted operations and explanations
+  remain lightweight; uncertainty or a simultaneous
   authority restriction must not bypass governed interpretation. If this client
   has no supported session binding, use Governance's direct target-and-authority
   path and the runtime guide's hand-written snapshot procedure.
@@ -19,7 +22,7 @@
   skill consumes it and owns exact admission, scope, work, checkpoint, and
   handoff. A route grants no permission. Ordinary authorized handoffs do not
   rewrite the frame.
-- Place the short returned confirmation header, unchanged, before
+- Place a short faithful target, authority, and next-action header before
   substantive governed content, then address the human's request. This is voluntary agent
   invocation, not host enforcement. Use the known reliable source checkpoint when the
   command or its governing source is unavailable or untrusted; never let the

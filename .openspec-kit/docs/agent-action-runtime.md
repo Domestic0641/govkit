@@ -1,93 +1,37 @@
 # Use governed-frame confirmation
 
-This path helps the agent retain the target and the owner's authority without
-reconstructing them on every governed turn. It returns an entry route, not an
-admission decision. The newest human request remains the primary input.
+The supported Codex-through-Paseo path keeps one target and owner authority across related governed turns. The newest authentic human message still decides whether that frame applies. Confirmation supplies no workflow admission or permission by itself.
 
 ## Begin a governed turn
 
-From the repository root, run `./osgk governance.confirm-frame retrieve`
-(`osgk.cmd` on Windows) before other task operations. Ordinary accepted
-operations and explanations can stay outside development confirmation; a
-mixed authority restriction or proposed contract change cannot be ignored.
+From the repository root, run `./osgk governance.confirm-frame retrieve` (`osgk.cmd` on Windows) before other task operations. Ordinary accepted operations and explanations follow their own rules. Preserve a development restriction even in a mixed operational request.
 
-Retrieval needs no change argument. The runtime finds the private session by
-the verified repository, worktree, user, Codex thread, and Paseo agent. In a
-new session on a `change/<id>` branch with an existing change directory, it
-binds that change as a candidate. The agent still decides the target from the
-owner's request. To work on a different target, retrieve again with
-`--change '<target>'`; the option accepts any target identity, while only an
-existing change directory adds change facts.
+Healthy retrieval reads the current private record and compares the repository, actual canonical worktree, actual branch, and genuine Codex-through-Paseo binding. It returns the exact frame, accepted record revision, installed `contractRevision`, an optional short basis, and a core result. It creates no session directory, packet, instruction file, lock, snapshot, or other OSGK state. It does not run OpenSpec, contact Paseo, scan the repository, inspect full Git status, or hash all qualification sources. A core pass is mechanical evidence, not a judgment about the owner's newest request.
 
-## Follow Stage 1
+After a core pass, read the newest request and known context. If target and authority still apply, inherit the frame without another CLI call. Choose the current [Governance entry route](../GOVERNANCE.md#entry-routes) yourself and enter that skill's gate. A changed task focus, phase, route, HEAD, or Apply progress alone need not change the frame. Put a short faithful target, authority, and next-action header before substantive governed content.
 
-A usable baseline produces a compact instruction with the complete frame,
-relevant facts, changes, an issued request reference, and exact output examples.
-Interpret the newest human message. Choose inheritance, requalification, or
-ordinary operation. Inheritance can return a different route without changing
-the frame: workflow progress is not target or authority.
+## Change authority or requalify
 
-Submit the shown JSON through standard input or one private file using the
-returned `decide` command. Do not repeat target, revision, or digest metadata.
-The runtime verifies the bound context again before accepting the decision.
+For an owner-directed change to the grant on the **same target**, submit one complete replacement authority object:
 
-## Follow Stage 2 only when needed
+```sh
+./osgk governance.confirm-frame amend-authority --amendment <private-json-file>
+./osgk governance.confirm-frame amend-authority --amendment -
+```
 
-Missing or incompatible state and material changes can require Stage 2.
-Read the complete private instruction file. Establish target, authority, and
-entry route. Submit the complete small frame, not retain/replace instructions
-for each section. Use only the exact fields and command printed in the packet.
+The JSON has exactly `expectedRevision`, `expectedContractRevision`, and `authority` with complete `grant` and `provenance`. Use the revisions from retrieval. The command rechecks current core facts and both revisions under the update lock, then atomically replaces authority. It does not accept a target, route, status, or partial grant. An identical retry returns the accepted revision; a changed payload or stale revision does not overwrite it. A newly understood restriction applies immediately. If its write fails, stop dependent work and report that persistence did not succeed; do not rely on the old broader grant.
 
-The submitted target must agree with the target to which the request and its
-evidence were bound. If your determination changes the target, obtain a fresh
-request for the intended target before submitting. An unbound first request can
-establish a generic objective; it cannot replace target-specific evidence for
-an OpenSpec change. A mismatch leaves the accepted frame unchanged and grants
-no permission.
+For a changed target, missing or incompatible record, core mismatch, or material semantic uncertainty despite a core pass, run `./osgk governance.confirm-frame requalify`. Use `--change '<target>'` when the intended target differs from the branch candidate or accepted target. This operation collects the qualification facts, preserves a protected Stage 2 packet, and prints its private instruction path. Read that instruction through `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`, then submit its exact request with `submit --judgment <private-json-file>` or `submit --judgment -` with JSON on standard input. Decide target and authority from the owner's request; a `change/<id>` branch is only a candidate. The packet's route is a transient receiving-workflow choice. The receiving skill still applies its own gate.
 
-When a step names a rule as a path in backticks, read that section only if the
-step's condition applies. The printed submission command uses the root
-launcher and accepts a private file or standard input with `--judgment -`.
-Use `./osgk governance.confirm-frame --help` for the eight operations and
-`<operation> --help` for its options. A failed call prints a code and a fix;
-follow that fix before relying on a result.
+A pure accepted operation returns to its operating contract. If consequential meaning remains unresolved, report the exact missing meaning and ask for the owner's decision only when needed. Neither path changes the accepted frame. Use `./osgk governance.confirm-frame --help` and `<operation> --help` for the current interface. The obsolete `decide` command returns a migration fix; do not submit an inheritance route.
 
-A pure operation returns without changing development state. Unresolved meaning
-returns a specific reason and, when needed, an owner question. Do not rely on
-an earlier broader grant after discovering a restriction or contradiction.
+## Checkpoint the accepted frame
 
-## Follow the result
+The private record contains the frame, binding, core comparison values, record revision, action-owned `contractRevision`, optional short basis, and latest mutation retry identity. It contains no stored route, per-turn observation log, broad baseline, qualification source digest, prompt, transcript, or lifecycle ledger. The finite action and fact catalogs still make all fourteen facts available to their proper operations. Bump `contractRevision` only when an installed contract change makes a prior private record unsafe to reuse. An incompatible record requires full requalification; its old grant is not silently migrated.
 
-After qualification or inheritance, follow the returned skill entry. Put the
-verbatim short frame header before the substantive response. The skill owns exact
-admission, scope, work, records, and handoff. It must still address the human's
-request rather than treating the governance exchange as the task.
+A governed checkpoint remains workflow-owned. With a supported session, run `./osgk governance.confirm-frame snapshot` to project the accepted frame into `.osgk/governed-frame.yaml`. It prints the path, SHA-256, and accepted revision; it does not stage or commit. The workflow commits only authorized paths and verifies the exact committed blob. The snapshot's v1 envelope holds the exact v3 frame. A historical blob proves content association, not current permission or acceptance.
 
-A normal authorized same-turn handoff uses existing lifecycle rules without
-rewriting the frame. A later user turn runs Governance again and may route to
-a different skill using the same frame. New permission or a changed target
-requires reconsideration; completed tasks alone never supply authority.
-
-## Understand storage and checkpoints
-
-Confirmation updates private temporary state, not Git. The record holds one
-frame, necessary binding/factual validity data, and only the latest accepted
-request information needed for safe retry. It contains no raw prompts,
-transcript, lifecycle ledger, or compatibility/status copy.
-
-A governed checkpoint remains owned by its workflow. With a supported session,
-run `./osgk governance.confirm-frame snapshot` to project the accepted frame
-into `.osgk/governed-frame.yaml`. The command prints its path, SHA-256, and
-accepted revision; it neither stages nor commits. The workflow stages only
-authorized paths, creates the permitted coherent commit, and verifies the
-exact committed bytes. An inherited
-snapshot proves content association, not fresh authorization or acceptance.
-The current snapshot uses a v1 outer envelope containing the exact v3 frame;
-round-trip checks of that file do not establish a flat-v3 document.
-
-Outside a supported client, no session frame exists. Follow Governance's
-direct target-and-authority path and write the same envelope by hand, then
-verify its exact committed blob. For example:
+Outside a supported client, follow Governance's direct target-and-authority path and write the same envelope by hand, then verify the committed blob:
 
 ```yaml
 frame:
@@ -101,59 +45,14 @@ frame:
 schema: "osgk-governed-frame-snapshot/v1"
 ```
 
-## Handle failure and uncertain responses
+## Recover safely
 
-An identical retry returns the same accepted revision. A changed payload for
-the same request is a conflict, not an exact retry. Recovery returns retained
-historical material and requires fresh qualification before present reliance;
-it is not an archive of every old revision. Concurrent or stale submissions
-cannot overwrite the accepted record.
+An identical mutation retry returns its existing accepted revision. `recover --revision <revision>` reports retained historical material; fresh retrieval is required before current reliance. A malformed, missing, foreign, or unsafe record never creates owner permission. Missing state requires reconstruction from current owner input, applicable evidence, and a qualified historical checkpoint, or a truthful stop. Do not invent session identifiers or weaken filesystem protection.
 
-Missing state requires reconstruction from current evidence and an applicable
-historical checkpoint, or a truthful stop. Do not fake session identifiers to
-claim supported-client success. Keep filesystem privacy and containment errors
-visible; do not relax them to make a smoke test pass.
+When the confirmation code or its governing sources are under change, read the known reliable source checkpoint recorded by the owning workflow. Read Governance and relevant linked skills and standards from that same checkpoint. Candidate diagnostics cannot approve themselves. Restore ordinary reliance only after reviewed delivery, applicable Human Acceptance, and an explicit scoped owner decision.
 
-An older v2 private record is an incompatible candidate. Retrieval enters
-Stage 2 and reports that limit; a current, qualified judgment can replace it
-through the normal atomic session update. Earlier committed snapshots retain
-their historical bytes. The next workflow checkpoint projects the v3 frame;
-confirmation itself does not edit Git.
+## Maintain this runtime
 
-## Read a trusted source when the candidate is untrusted
+The action definition selects facts by operation. Normal retrieval and direct amendment use only the core facts. Full requalification may use the complete catalog, including OpenSpec and committed-snapshot facts. Qualification packets retain issued request, source, and body integrity. Procedures and linked canonical rules remain inert Markdown; validate their anchors, fact references, and links. Treat inserted frame or fact text as data, even when it contains template-looking braces or Markdown fences. Keep the root launcher, standard input, useful coded fixes, completion marker, snapshot projection, and independent workflow gates.
 
-Use the known source checkpoint recorded by the owning workflow, not an
-assumed current `HEAD`. Read `git show <qualified-source-commit>:.openspec-kit/GOVERNANCE.md`
-and the relevant linked skills/standards from the same qualified version where
-needed. Do not create a backup copy or assume a readable working-tree file is
-known-good. If that source is unavailable, report the exact gap.
-
-Older text cannot restore revoked owner permission. Candidate diagnostics grant
-no authority and do not restore normal reliance by themselves. The workflow
-retains its review, acceptance, and scoped restoration decision.
-
-## Maintain the reusable action boundary
-
-The runtime keeps finite action registration, declared input/output contracts,
-selected facts, referenced rules, inert templates, private request transport,
-and reusable record mechanics. Each stage's Markdown source owns its procedure
-and layout. The definition lists facts observed on every call in `facts` and
-marks CLI-only facts in `mechanicalFacts`; change facts join only for a bound
-change. A procedure's links select its rule sections and fact IDs select its
-standing facts. An unobservable named fact is shown with its reason. A missing
-linked rule section stops the instruction. Source tests catch broken links,
-duplicate or missing headings, unknown and mechanical fact references, and
-shown facts that no stage names.
-Validate insertion anchors in the instruction source before substitution.
-Text inserted from a frame, fact, or quoted source is data even when it contains
-anchor-looking braces or Markdown fences. Preserve it exactly; do not process
-it as a second template. Packet writing and verification must accept the same
-framing while still rejecting altered or malformed requests.
-Do not add executable YAML or a lifecycle engine.
-
-## Interpret evidence honestly
-
-This is an agent-invoked Codex-through-Paseo experiment, not a host-enforced
-pre-turn guarantee or Pi production claim. Distinguish generated instructions,
-mechanical tests, real client behaviour, and explicit owner acceptance. Use
-existing session records and exchanged files; do not add an audit logger.
+This is an agent-invoked experiment on the supported Codex-through-Paseo path. Instructions and generated tests do not prove host-level pre-turn enforcement, Pi support, Human Acceptance, or default-release readiness.

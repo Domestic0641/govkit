@@ -1,99 +1,46 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame-record/v2",
+  "$id": "osgk-governed-frame-record/v3",
   "type": "object",
-  "required": [
-    "schema",
-    "revision",
-    "binding",
-    "frame",
-    "observations",
-    "qualificationDigest",
-    "lastAccepted"
-  ],
+  "required": ["schema", "revision", "contractRevision", "binding", "frame", "core", "lastMutation"],
   "additionalProperties": false,
   "properties": {
-    "schema": {
-      "const": "osgk-governed-frame-record/v2"
-    },
-    "revision": {
-      "type": "integer",
-      "minimum": 1
-    },
+    "schema": {"const": "osgk-governed-frame-record/v3"},
+    "revision": {"type": "integer", "minimum": 1},
+    "contractRevision": {"type": "integer", "minimum": 1},
     "binding": {
       "type": "object",
-      "required": [
-        "user",
-        "repository",
-        "worktree",
-        "codexThread",
-        "paseoAgent"
-      ],
+      "required": ["user", "repository", "worktree", "codexThread", "paseoAgent"],
       "additionalProperties": false,
       "properties": {
-        "user": {
-          "type": "string",
-          "minLength": 1
-        },
-        "repository": {
-          "type": "string",
-          "minLength": 1
-        },
-        "worktree": {
-          "type": "string",
-          "minLength": 1
-        },
-        "codexThread": {
-          "type": "string",
-          "minLength": 1
-        },
-        "paseoAgent": {
-          "type": "string",
-          "minLength": 1
-        }
+        "user": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "minLength": 1},
+        "worktree": {"type": "string", "minLength": 1},
+        "codexThread": {"type": "string", "minLength": 1},
+        "paseoAgent": {"type": "string", "minLength": 1}
       }
     },
-    "frame": {
-      "$ref": "governed-frame.schema.json"
-    },
-    "observations": {
-      "type": "array",
-      "items": {
-        "$ref": "observation.schema.json"
-      }
-    },
-    "qualificationDigest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
-    },
-    "lastAccepted": {
+    "frame": {"$ref": "governed-frame.schema.json"},
+    "core": {
       "type": "object",
-      "required": [
-        "request",
-        "payloadDigest",
-        "outcome",
-        "route"
-      ],
+      "required": ["repository", "worktree", "branch"],
       "additionalProperties": false,
       "properties": {
-        "request": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        },
-        "payloadDigest": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        },
-        "outcome": {
-          "enum": [
-            "inherited",
-            "qualified"
-          ]
-        },
-        "route": {
-          "type": "string",
-          "minLength": 1
-        }
+        "repository": {"type": "string", "minLength": 1},
+        "worktree": {"type": "string", "minLength": 1},
+        "branch": {"type": ["string", "null"]}
+      }
+    },
+    "basis": {"type": "string", "minLength": 1},
+    "lastMutation": {
+      "type": "object",
+      "required": ["operation", "predecessorRevision", "contractRevision", "payloadDigest"],
+      "additionalProperties": false,
+      "properties": {
+        "operation": {"enum": ["submit", "amend-authority"]},
+        "predecessorRevision": {"type": "integer", "minimum": 0},
+        "contractRevision": {"type": "integer", "minimum": 1},
+        "payloadDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
       }
     }
   }
