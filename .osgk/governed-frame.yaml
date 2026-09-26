@@ -1,10 +1,8 @@
 frame:
   authority:
-    grant: "Execute the stable PRF6C Task 24 plan for confirm-governed-frame within cli-agent-actions Item 1's reviewed Codex-through-Paseo boundary. Complete implementation, evidence, a scoped delivery checkpoint, and automatic Change Review Preflight. Keep native Codex and the Codex/Pi Windows/Linux with/without-Paseo matrix for the next separately governed change. Do not treat this delivery as Human Acceptance, restoration of normal confirmation reliance, completion, archive, push, publication, or Issue closure."
+    grant: "Receive and independently assess GitHub Issue #86 as prior external advisory work for confirm-governed-frame Change Review; perform local Preflight and Stage 2 and disposition its OD decisions and EFF findings within the review workflow. Do not treat the Issue as authority for implementation, plan mutation, Human Acceptance, restoration, default rollout, publication, completion, archive, merge, or Issue closure. Material protected-plan correction follows Change Update, Plan Review, separately qualified Execute, and originating Change Review."
     provenance:
-      - "Current owner direction: Execute confirm-governed-frame / cli-agent-actions."
-      - "Stable PRF6C corrected Plan Review at 4dde24738464947f7e8a8a62adc5892310841825."
-      - "Recorded owner decision on 2026-09-26 deferring native Codex support from Item 1."
+      - "Current owner direction: Governed Advisory Receiver Handoff for confirm-governed-frame / cli-agent-actions Item 1 and Issue #86."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
