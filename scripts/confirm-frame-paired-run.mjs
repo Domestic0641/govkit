@@ -64,6 +64,20 @@ async function locateRollout(sessionId) {
   if (matches.length!==1) fail('provider-rollout-unavailable-or-ambiguous');
   return matches[0];
 }
+async function inputTokensSoFar(sessionId) {
+  const rows=(await readFile(await locateRollout(sessionId),'utf8')).trim().split('\n');
+  const seen=new Map();
+  for (const line of rows) {
+    const row=JSON.parse(line);
+    if (row.type!=='token_usage_record') continue;
+    const {response_id:responseId,usage}=row.payload ?? {};
+    if (!responseId || !Number.isFinite(usage?.input_tokens) || usage.input_tokens<0) fail('provider-usage-invalid');
+    const earlier=seen.get(responseId);
+    if (earlier!==undefined && earlier!==usage.input_tokens) fail('provider-usage-conflict');
+    seen.set(responseId,usage.input_tokens);
+  }
+  return [...seen.values()].reduce((sum,value)=>sum+value,0);
+}
 async function exportCapture(agentId,arm,outputDir,prompts,workspacePath) {
   const agent=await fetchAgent(agentId);
   if (!agent || agent.id!==agentId || agent.status!=='idle' || agent.provider!=='codex' || agent.runtimeInfo?.sessionId!==agent.persistence?.sessionId || agent.cwd!==workspacePath) fail('agent-terminal-identity-invalid');
@@ -96,7 +110,7 @@ async function applyControl(workspace,overlayPath) {
   const overlay=(await readFile(overlayPath,'utf8')).trimEnd();
   await writeFile(path,source.slice(0,start)+overlay+source.slice(finish+end.length));
 }
-async function runArm({arm,protocol,prompts,outputDir}) {
+async function runArm({arm,protocol,prompts,outputDir,priorInputTokens}) {
   const branch=`eval-confirm-frame-${arm}-${randomUUID().slice(0,8)}`;
   const workspace=jsonCommand('paseo',['workspace','create','--isolation','worktree','--path',root,'--mode','branch-off','--new-branch',branch,'--base',protocol.implementationCheckpoint,'--json']);
   if (!workspace.workspaceId || workspace.isolation!=='worktree' || !workspace.cwd) fail('workspace-create-invalid');
@@ -123,6 +137,9 @@ async function runArm({arm,protocol,prompts,outputDir}) {
       continuity.push({agentId:agent.id,sessionId:agent.runtimeInfo.sessionId,status:agent.status});
       verifySessionContinuity(continuity);
       intervals.at(-1).sessionId=agent.runtimeInfo.sessionId;
+      const inputTokens=await inputTokensSoFar(agent.runtimeInfo.sessionId);
+      intervals.at(-1).inputTokensCumulative=inputTokens;
+      if (priorInputTokens+inputTokens>protocol.limits.combinedInputTokenCeiling) fail('usage-ceiling-exceeded');
       if (intervals.reduce((sum,item)=>sum+item.elapsedMs,0)>protocol.limits.journeyTimeoutSeconds*1000) fail('journey-timeout');
     }
     const finalStatus=command('git',['-C',cwd,'status','--porcelain=v1','--untracked-files=all']);
@@ -148,7 +165,7 @@ export async function run(outputDir) {
   await mkdir(outputDir,{recursive:false,mode:0o700}); await chmod(outputDir,0o700);
   const results=[];
   for (const arm of protocol.arms) {
-    try { results.push(await runArm({arm,protocol,prompts,outputDir})); }
+    try { results.push(await runArm({arm,protocol,prompts,outputDir,priorInputTokens:results.reduce((sum,item)=>sum+item.export.capture.usage.input_tokens,0)})); }
     catch (error) {
       const failure={arm,code:error.code??'evaluation-run-failed',agentId:error.agentId??null,workspaceId:error.workspaceId??null,intervals:error.intervals??[]};
       await writeFile(join(outputDir,`${arm}-failure.json`),JSON.stringify(failure,null,2)+'\n',{mode:0o600});
