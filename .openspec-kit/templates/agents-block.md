@@ -4,9 +4,9 @@
 [Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
 - Start with the newest human request. For governed BUILD/CHANGE work, run
-  `./osgk governance.confirm-frame retrieve` from the repository root before
-  other task operations and follow its stage instructions and returned entry
-  route. Ordinary accepted
+  `./osgk governance.confirm-frame retrieve` from the repository root
+  (`osgk.cmd` on Windows) before other task operations and follow its stage
+  instructions and returned entry route. Ordinary accepted
   operations and explanations remain lightweight; uncertainty or a simultaneous
   authority restriction must not bypass governed interpretation. If this client
   has no supported session binding, use Governance's direct target-and-authority
@@ -19,9 +19,9 @@
   skill consumes it and owns exact admission, scope, work, checkpoint, and
   handoff. A route grants no permission. Ordinary authorized handoffs do not
   rewrite the frame.
-- Place the short returned confirmation header before substantive governed
-  content, then address the human's request. This is voluntary agent invocation,
-  not host enforcement. Use the known reliable source checkpoint when the
+- Place the short returned confirmation header, unchanged, before
+  substantive governed content, then address the human's request. This is voluntary agent
+  invocation, not host enforcement. Use the known reliable source checkpoint when the
   command or its governing source is unavailable or untrusted; never let the
   affected mechanism approve itself. Restoration requires reviewed delivery,
   applicable Human Acceptance, and an explicit scoped owner decision.

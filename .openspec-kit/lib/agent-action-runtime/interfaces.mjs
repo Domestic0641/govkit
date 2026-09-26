@@ -26,7 +26,7 @@ export const frameActionContract = Object.freeze({
     '.openspec-kit/config/agent-actions/schemas/inheritance-check.schema.json',
     '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
   ],
-  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','stage1Procedure','stage2Procedure','automaticConditions','mechanicalFacts','operations','failureFixes'],
+  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','stage1Procedure','stage2Procedure','automaticConditions','mechanicalFacts','operations','obsoleteOptions','failureFixes'],
   listDefinitionKeys: ['facts','permittedEffects','automaticConditions','mechanicalFacts'],
   buildSubmission: (action, schemas) => ({ interface: 'Submit the applicable complete-frame, inheritance, operation, or unresolved payload with the issued request reference', schemas }),
   contextSchema: 'osgk-agent-context/v1',
@@ -69,7 +69,9 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
     }
     const operationOptions = Object.fromEntries(Object.entries(definition.operations).map(([key, details]) => [key, details.options]));
     const flagOptions = new Set(['--json']);
-    if (args.some((item) => ['--owner-override','--substantial-communication'].includes(item))) throw Object.assign(new Error('obsolete-rule-option'), { code: 'obsolete-rule-option' });
+    for (const [option, code] of Object.entries(definition.obsoleteOptions ?? {})) {
+      if (args.includes(option)) throw Object.assign(new Error(code), { code });
+    }
     if (!Object.hasOwn(operationOptions, operation)) throw Object.assign(new Error('unsupported-agent-action-operation'), { code: 'unsupported-agent-action-operation' });
     const valueOptions = new Set(operationOptions[operation]);
     const seen = new Set();
@@ -81,7 +83,6 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
       if (!valueOptions.has(option) || !args[index + 1] || args[index + 1].startsWith('--')) throw Object.assign(new Error('unknown-or-invalid-agent-action-option'), { code: 'unknown-or-invalid-agent-action-option' });
       index += 1;
     }
-    if (args.includes('--safety')) throw Object.assign(new Error('obsolete-confirm-frame-option'), { code: 'obsolete-confirm-frame-option' });
   }
   const handler = handlers.get(id);
   if (!handler) throw Object.assign(new Error('agent-action-handler-missing'), { code: 'agent-action-handler-missing' });
@@ -91,7 +92,7 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
 export async function readStructuredInput({ args, name, stdin = process.stdin, readFile, onConsumed = null }) {
   const index = args.indexOf(name);
   let raw; let source;
-  if (index >= 0 && args[index + 1] && args[index + 1] !== '-') { source = args[index + 1]; raw = await readFile(source, 'utf8'); }
+  if (index >= 0 && args[index + 1] && args[index + 1] !== '-') { source = args[index + 1]; try { raw = await readFile(source, 'utf8'); } catch (cause) { throw Object.assign(new Error(`${name.slice(2)}-file-unreadable: ${source}: ${cause.message}`), { code: `${name.slice(2)}-file-unreadable` }); } }
   else { source = 'stdin'; raw = ''; for await (const chunk of stdin) raw += chunk; }
   if (!raw.trim()) throw Object.assign(new Error(`missing-${name.slice(2)}`), { code: `missing-${name.slice(2)}` });
   if (onConsumed) await onConsumed({ source, raw });
@@ -102,19 +103,19 @@ export async function readStructuredInput({ args, name, stdin = process.stdin, r
 }
 
 export function writeCliSuccess(value, stream = process.stdout) { stream.write(`${JSON.stringify(value, null, 2)}\n`); }
-export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'internal-error', fix: error.fix ?? 'Check the command and current request, then run ./osgk governance.confirm-frame retrieve for fresh instructions.' })}\n`); }
+export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'internal-error', fix: error.fix ?? 'Report the failure and stop. Do not retry blindly, delete the session, or loosen file protections.' })}\n`); }
 export async function writeActionCliFailure(error, root, id, stream = process.stderr) {
   let fixes = {};
   try { fixes = parseReadableYaml(await readFile(resolve(root, `.openspec-kit/config/agent-actions/${id}.yaml`), 'utf8')).failureFixes ?? {}; }
   catch { /* A broken action source still gets a usable generic fix. */ }
   const code = error.code ?? 'internal-error';
-  stream.write(`${JSON.stringify({ status: 'failed', code, fix: error.fix ?? fixes[code] ?? (error.code ? fixes['coded-error'] : fixes['internal-error']) ?? `Run ./osgk ${id} retrieve for fresh instructions.` })}\n`);
+  stream.write(`${JSON.stringify({ status: 'failed', code, fix: error.fix ?? fixes[code] ?? (error.code ? fixes['coded-error'] : fixes['internal-error']) ?? 'Report the failure and stop. Do not retry blindly, delete the session, or loosen file protections.' })}\n`);
 }
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
   if (value.schema === 'osgk-frame-confirmation-submission/v2' && value.rendered) return `${value.rendered}\n\n${value.acceptedRevision !== undefined ? `Accepted revision: ${value.acceptedRevision}. ` : ''}${value.recovery ?? ''}\n`;
   if (value.historical && value.renderedHistorical) return `Historical recovery — fresh qualification required.\n\n${value.renderedHistorical}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? ''}\n`;
-  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\n\nRead the complete Markdown instructions at:\n\n\`${value.delivery.path}\`\n\n- Request: \`${value.delivery.request}\`\n- Diagnostics: \`${value.delivery.diagnosticPath}\`\n- Bytes: ${value.delivery.bytes}\n- SHA-256: \`${value.delivery.sha256}\`\n- Accepted revision: ${value.session.revision}\n\nAfter reading through \`OSGK_CONFIRM_FRAME_PACKET_COMPLETE\`, submit the applicable complete-frame, operation, or unresolved result with \`./osgk governance.confirm-frame submit\`.\n`;
+  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\nCandidate change: ${value.candidate ?? 'none'}\n\nRead the whole instruction file (${value.delivery.bytes} bytes; it ends with OSGK_CONFIRM_FRAME_PACKET_COMPLETE):\n\n\`${value.delivery.path}\`\n\n- Request: \`${value.delivery.request}\`\n- Accepted revision: ${value.session.revision}\n- Diagnostics: \`${value.delivery.diagnosticPath}\`\n- SHA-256: \`${value.delivery.sha256}\`\n\nThen, from the repository root:\n\n    ./osgk governance.confirm-frame submit --judgment <file>\n    ./osgk governance.confirm-frame submit --judgment -   (JSON on standard input)\n`;
   if (value.schema === 'osgk-frame-inheritance-result/v2') return `${value.rendered}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? 'Exact retry returned the existing accepted revision.'}\n`;
   return `${JSON.stringify(value, null, 2)}\n`;
 }

@@ -142,10 +142,29 @@ test('action failure presentation covers unknown coded and uncoded errors', asyn
   };
   const coded = await capture(Object.assign(new Error('unknown state'), { code: 'unexpected-coded-state' }));
   assert.equal(coded.code, 'unexpected-coded-state');
-  assert.match(coded.fix, /fresh instructions/u);
+  assert.match(coded.fix, /Report this code and stop.*Do not retry blindly/u);
   const uncoded = await capture(new Error('unexpected exception'));
   assert.equal(uncoded.code, 'internal-error');
-  assert.match(uncoded.fix, /retrieve again/u);
+  assert.match(uncoded.fix, /Report this failure and stop.*loosen file protections/u);
+});
+test('public CLI fixes and instruction pointers cover the reviewed cases', async () => {
+  const api = client();
+  const issued = api.call(['retrieve', '--change', 'confirm-governed-frame']);
+  assert.equal(issued.status, 0);
+  assert.match(issued.value.candidate, /confirm-governed-frame/u);
+  const { renderAgentCliResult } = await import('../.openspec-kit/lib/agent-action-runtime/interfaces.mjs');
+  const pointer = renderAgentCliResult(issued.value);
+  assert.match(pointer, /Candidate change: confirm-governed-frame/u);
+  assert.match(pointer, /submit --judgment <file>/u);
+  const malformed = api.call(['submit', '--judgment', '-'], '{}');
+  assert.equal(malformed.value.code, 'judgment-schema-invalid');
+  assert.match(malformed.value.fix, /exactly the fields/u);
+  const unreadable = api.call(['submit', '--judgment', '/nonexistent/judgment.json']);
+  assert.equal(unreadable.value.code, 'judgment-file-unreadable');
+  assert.match(unreadable.value.fix, /standard input/u);
+  const missing = api.call(['submit']);
+  assert.equal(missing.value.code, 'missing-judgment');
+  assert.match(missing.value.fix, /--judgment/u);
 });
 test('standard-input judgment and malformed JSON use the public fix path', () => {
   const api = client();

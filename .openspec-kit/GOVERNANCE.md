@@ -111,17 +111,6 @@ routes; the receiving skill applies its own gate.
 | [`osgk-manage-documentation`](../.agents/skills/osgk-manage-documentation/SKILL.md) | Improve project documentation outside a change |
 | `direct-work` | Perform qualified prompt-driven direct work |
 
-Follow the selected skill and only its qualified scope:
-
-- [Roadmap Develop](../.agents/skills/osgk-roadmap-develop/SKILL.md)
-- [Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md)
-- [Plan Review](../.agents/skills/osgk-plan-review/SKILL.md)
-- [Change Update](../.agents/skills/osgk-change-update/SKILL.md)
-- [Change Execute](../.agents/skills/osgk-change-execute/SKILL.md)
-- [Change Review](../.agents/skills/osgk-change-review/SKILL.md)
-- [Change Complete](../.agents/skills/osgk-change-complete/SKILL.md)
-- [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
-
 Every selected skill reads root `AGENTS.md`, uses the current target and authority, and checks its own prerequisites. If exact skill inputs contradict either frame section, return the affected meaning for reconsideration before mutation.
 
 For a qualified prompt-driven direct action, follow repository instructions

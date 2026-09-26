@@ -66,7 +66,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const stage2 = async (reason) => {
     const context = await contextFor(session.record);
     const packet = await preservePacket(currentBinding, context);
-    return { schema: 'osgk-frame-confirmation-retrieval/v2', stage: 2, reason, session: { status: session.status, diagnostic: session.diagnostic, revision: session.record?.revision ?? 0 }, delivery: deliverPacket(packet, context) };
+    return { schema: 'osgk-frame-confirmation-retrieval/v2', stage: 2, reason, candidate: target ? `${target} (from branch ${branch})` : `none (branch ${branch ?? 'unavailable'})`, session: { status: session.status, diagnostic: session.diagnostic, revision: session.record?.revision ?? 0 }, delivery: deliverPacket(packet, context) };
   };
   if (operation === 'retrieve') {
     if (!session.record) return stage2(session.status === 'unusable' ? 'accepted-record-unusable' : 'accepted-observation-baseline-unavailable');
@@ -76,7 +76,7 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     if (check.blockers.length) return stage2(check.blockers.join(','));
     const body = renderInheritanceCheck(check, context.instructionContract);
     const delivery = await preserveStageOneInstruction(currentBinding, body);
-    return { ...check, delivery, renderedAgent: body.replace('\n', `\n\nSaved complete instruction: \`${delivery.path}\` (${delivery.bytes} bytes; SHA-256 \`${delivery.sha256}\`). Read through \`OSGK_CONFIRM_FRAME_PACKET_COMPLETE\`.\n`) };
+    return { ...check, delivery, renderedAgent: `Stage 1 instruction (also saved at \`${delivery.path}\`; ${delivery.bytes} bytes; SHA-256 \`${delivery.sha256}\`). Read through \`OSGK_CONFIRM_FRAME_PACKET_COMPLETE\`.\n\n${body}` };
   }
   if (operation === 'decide') {
     const decision = validateInheritanceDecision(await structuredInput('--decision'));

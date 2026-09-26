@@ -39,7 +39,36 @@ operations:
   render-header: {"options":["--result"],"effects":["session-read"]}
   render-footer: {"options":["--frame","--disposition"],"effects":["session-read"]}
   snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"]}
+obsoleteOptions:
+  --owner-override: obsolete-rule-option
+  --substantial-communication: obsolete-rule-option
+  --safety: obsolete-confirm-frame-option
 failureFixes:
+  judgment-schema-invalid: "Submit exactly the fields in the issued instruction's complete-frame, operation, or unresolved example."
+  inheritance-decision-invalid: "Submit exactly the request and decision fields in the Stage 1 example."
+  judgment-file-unreadable: "Write readable JSON at the given path, or use --judgment - with JSON on standard input."
+  decision-file-unreadable: "Write readable JSON at the given path, or use --decision - with JSON on standard input."
+  missing-judgment: "Pass --judgment <file>, or --judgment - with JSON on standard input."
+  missing-decision: "Pass --decision <file>, or --decision - with JSON on standard input."
+  missing-change: "Pass --change <id> with a change identifier."
+  missing-request: "Pass --request <issued-request> from the latest retrieve."
+  missing-revision: "Pass --revision <accepted-revision>."
+  missing-result: "Pass --result <file> with the confirmation result."
+  missing-frame: "Pass --frame <file> with the accepted frame."
+  missing-disposition: "Pass --disposition <value> with the control return disposition."
+  request-reference-invalid: "Use the request printed by your latest retrieve in this session."
+  request-unissued: "Use the request printed by your latest retrieve in this session."
+  request-integrity-mismatch: "The issued request changed. Run retrieve again and reread its instruction."
+  stale-inheritance-decision: "The session changed after the request. Run retrieve again and reread."
+  frame-target-requires-fresh-request: "Run retrieve --change <id> for the intended change, then reread its instruction."
+  target-hint-conflicts-with-request: "The request is bound to another target. Run retrieve --change <id> for the intended target."
+  target-hint-conflicts-with-session: "Run retrieve --change <id> to retarget this session."
+  route-source-invalid: "The route's skill file is missing or invalid. Report this and stop."
+  changed-confirmation-replay: "This request accepted another payload. Run retrieve for a fresh request."
+  changed-inheritance-replay: "This request accepted another payload. Run retrieve for a fresh request."
+  accepted-revision-unavailable: "Use recover --revision <retained-revision>."
+  snapshot-frame-unavailable: "Confirm the frame in this session first, then run snapshot."
+  obsolete-confirm-frame-option: "Remove --safety and follow the runtime guide's trusted-source recovery."
   unsupported-session-binding: "Use Governance's direct frame path for this client."
   accepted-frame-unavailable: "Run ./osgk governance.confirm-frame retrieve first."
   frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame retrieve --change '<target>' for the intended target."
@@ -52,8 +81,8 @@ failureFixes:
   unsupported-agent-action-operation: "Run ./osgk governance.confirm-frame --help to see the available operations."
   confirmation-context-changed: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
   confirmation-source-revision-mismatch: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
-  coded-error: "Use the reported code to correct the input or state, then run ./osgk governance.confirm-frame retrieve for fresh instructions."
-  internal-error: "Inspect the failure and run ./osgk governance.confirm-frame retrieve again."
+  coded-error: "Report this code and stop. Do not retry blindly, delete the session, or loosen file protections."
+  internal-error: "Report this failure and stop. Do not retry blindly, delete the session, or loosen file protections."
 failureRoute: governance-requalification
 stage1Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md
 stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md

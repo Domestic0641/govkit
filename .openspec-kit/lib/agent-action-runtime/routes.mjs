@@ -14,7 +14,7 @@ export async function resolveRoute(root, route) {
   const candidate = resolve(repository, path);
   let actual;
   try { actual = await realpath(candidate); }
-  catch { throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' }); }
+  catch { throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' }); }
   const rel = relative(repository, actual);
   const source = await lstat(candidate);
   if (rel === '..' || rel.startsWith('../') || source.isSymbolicLink() || !source.isFile()) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });

@@ -7242,3 +7242,29 @@ The candidate-as-evidence rule, direct fallback for unsupported clients,
 trusted-source boundary, exact frame envelope, and pending acceptance stayed
 explicit. A shorter version that collapsed any of those distinctions was
 rejected. This is execution-owned writing evidence, not independent review.
+
+## Task 24 linked Execute correction after CR24 review — 2026-09-26
+
+The bounded review at `bdd578fe` returned CR24-01 and CR24-02 to Execute
+under the original owner direction and stable PRF6C Task 24 plan. This linked
+successor completes the public CLI fix contract and removes the duplicate
+Governance route list. The action YAML now owns retired options and concrete
+fixes for schema, unreadable input, missing values, request/session currentness,
+route source, replay, accepted revision, and snapshot absence. Unknown coded
+and uncoded failures retain a code and instruct the agent to report and stop
+without blind retry, session deletion, or relaxed file permissions. Stage 2
+shows the candidate, complete file marker, and exact submit forms; Stage 1
+puts the saved instruction path on its first line. Root and template entry
+blocks state the Windows launcher and unchanged header. The v3 frame, v1
+snapshot, session CAS, accepted specs, plan, and roadmap meaning did not change.
+
+The affected runtime suite passed 35/35, including new public schema,
+unreadable-file, missing-judgment, candidate-pointer, and fallback checks.
+The six-file fast suite passed 17/17; catalog plus updater passed 21/21;
+generated catalog check found no drift. Strict OpenSpec validation passed,
+and `git diff --check` found no whitespace error. The saved Stage 2 and Stage 1
+instruction bodies did not change; the public pointers and action definition
+did. Earlier V18 generated-body sizes therefore remain 10,886 and 6,709 bytes.
+The release-bundle clean-source case is checked after this successor commit.
+Real client observation and HA1–HA3 remain pending. This is Execute evidence,
+not independent review or Human Acceptance.
