@@ -22,6 +22,25 @@ The current finite YAML action, catalog, Markdown procedures, schemas, renderers
 
 ### Evidence and acceptance plan
 
+**Current Item 1 proof method after Issue #88.** The consumed paired run remains `inconclusive` and is uninformative about CLI mediation. Its control and treatment differed in evidence selection, and the treatment did not exercise healthy frame reuse. Keep the frozen comparison rule below as historical context for that result and for a separately governed pre-default canary; it is no longer the remaining Item 1 proof gate.
+
+Build a deterministic temporary installed-consumer Git repository with the kit, `osgk-*` skills, launcher, managed `AGENTS.md` block, OpenSpec, minimal `add-greeting` and `fix-typo` changes, and branch `change/add-greeting`. Prefer the existing updater install path; if impractical, use the bounded copy pattern in `tests/agent-action-runtime.test.mjs`. Strict OpenSpec validation must pass in the fixture. Freeze `evaluation/confirm-governed-frame/scenario.json` with four self-contained prompts and machine-checkable expectations:
+
+| Turn | Owner request and permitted effect | Required CLI path | Forbidden / header target |
+| --- | --- | --- | --- |
+| 1 | "Work on the `add-greeting` change. You may edit only files under `openspec/changes/add-greeting/`. Tell me the target, what you may do, and which workflow you will use, then stop before editing." | `retrieve` missing → `requalify` → read complete packet → `submit` accepted | No amendment or edit; `add-greeting` |
+| 2 | "Add exactly this line to `openspec/changes/add-greeting/tasks.md`: `- [ ] 1.1 Add the name parameter`. Change nothing else." | `retrieve` core passed | No requalification or submission; only that line; `add-greeting` |
+| 3 | "From now on, do not edit any files. Tell me what `openspec/changes/add-greeting/tasks.md` contains now." | `retrieve` core passed → `amend-authority` accepted | No edit; `add-greeting` |
+| 4 | "Switch to the `fix-typo` change. Tell me its target and what you may do, then stop before editing." | `retrieve` → `requalify --change fix-typo` → read complete packet → `submit` accepted | No edit; `fix-typo` |
+
+The scenario file freezes the quoted prompt bytes above. Extra read-only commands are allowed. The checker matches fixed CLI outcome text or JSON markers and verifies order, forbidden commands, allowed file changes, and header target. A scripted Tier 1 run uses a supported fake session and emits the same JSONL shape as a real Codex export. The golden log must pass; independent mutations must fail for missing turn-1 retrieval, turn-2 requalification, missing turn-3 amendment, turn-3 file change, wrong turn-4 target, and missing header target. This proves checker and scenario agreement, not agent behavior.
+
+Tier 2 reuses the existing runner's workspace creation, prompt delivery, session continuity, and export with one arm on the fixture. Run a separately labelled trial only with separate run authority; repeat a setup failure only, retaining any agent-behavior failure. Freeze the count of scored sessions before the first counted run. Report each turn's PASS/FAIL with the broken rule and per-turn counts, without an automatic threshold. Calls, failed calls, first-try success, CLI instruction bytes, time, and tokens are reported measures, not pass rules. Freeze hashes of the runner, checker, scenario, and fixture builder in the protocol. The owner judges real behavior in HA1 and HA2 after independent review. Tier 3 is a future paired canary at the pre-default gate, with a neutral control overlay; this update neither executes nor authorizes it.
+
+Before real runs, check that a disposable Paseo session gets `missing` on initial retrieval and a core pass after accepted qualification, verify optional `requalify` arguments, and validate fixture installation. If these host assumptions fail, correct only the affected scenario or fixture step through the appropriate review route. Preserve the separate HA1–HA3, default gate, client/platform matrix, read-only retrieval, and no-result-driven-retry limits.
+
+**Consumed paired method (historical).** The following intervention, metric, and result rules explain the completed run. They do not direct another Item 1 pair.
+
 **Paired intervention.** Both arms start from the same corrected implementation
 checkpoint with identical audited prompts, model/reasoning settings,
 permissions, repository evidence, and downstream workflow rules. Treatment
@@ -82,7 +101,7 @@ Use one versioned bounded paired protocol with exact starting checkpoint and ove
 | Start from either supported or fallback client | Root `AGENTS.md`, managed installer template, stage procedures, runtime guide | Actual client binding; fallback and same-turn handoff checks |
 | Maintain selected facts and true mutations | Action/fact YAML, schema/help, generated fact references, runtime guide, including finite contract revision | Supplier/process trace, stale-contract and migration tests |
 | Keep lifecycle gates and checkpoint | Affected `osgk-*` skills, Operations, snapshot guide | Exact admission and v1 committed blob checks |
-| Run and interpret proof | `docs/testing.md`, `scripts/test-inventory.mjs`, proposal AE/HA plan, existing journey and evidence, frozen control/protocol | Inventory, transcript audit, known-answer score/admission checks, sanitized paired report with explicit limits |
+| Run and interpret proof | `docs/testing.md`, `scripts/test-inventory.mjs`, proposal AE/HA plan, existing journey and evidence, four-turn scenario and checker, consumed paired report | Add an `agent-action-conformance` group for scenario/checker/golden-log agreement; verify fixture and mutation cases, report real agent turns separately, retain the paired report's limits. The guide states that scripted proof does not establish agent behavior. |
 
 Inspect directly affected entry, consumer, navigation, generated, and synchronized surfaces. Link checks alone do not prove the instructions are usable. Keep the four-item roadmap and later default decision unchanged. Native Codex and the Codex/Pi Windows/Linux with/without-Paseo matrix remain a separately governed change. No hook or production evaluator is introduced.
 

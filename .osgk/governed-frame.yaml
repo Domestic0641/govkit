@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "The owner authorized Execute delivery of change/confirm-governed-frame and separately authorized one bounded paid two-arm Codex-through-Paseo journey: two sessions, five prompts each, no scored retry, 180 seconds per turn, 1,800 seconds per journey, and eight million combined input tokens. That single run is consumed. Continue only its evidence, validation, checkpoint, and Change Review handoff within Task 25. No additional scored run, Human Acceptance, normal-reliance restoration, default rollout, publication, completion, archive, merge, or Issue closure is authorized."
+    grant: "Update the existing confirm-governed-frame plan to reflect the complete Stage 1 recommendations in Issue #88, including the approved D1 replacement proof method and related tasks, documentation, and evidence strategy, through Change Update and its required Plan Review handoff. Preserve the consumed paired run as inconclusive and all existing safety and acceptance limits. No further scored run, Human Acceptance, restoration, default rollout, Issue closure, completion, archive, merge, or publication is authorized."
     provenance:
-      - "Owner request 'Execute change/confirm-governed-frame' on 2026-09-26, following the stable reviewed Task 25 plan."
-      - "Owner answer 'Authorize the bounded paid run' to the exact finite paired-run request on 2026-09-26; the run completed without retry."
-      - "Issue #86 and #87 dispositions, stable Plan Review, and the Task 25 execution and paired-canary evidence in this change."
+      - "Owner direction to update the plan from Stage 1 recommendations, followed by 'Approve' to the concrete correction briefing and D1."
+      - "Issue #88 complete body and comment containing Stage 1 recommendations and R1-R3."
+      - "Earlier owner Execute authorization and consumed bounded paid run recorded in the predecessor committed frame snapshot."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
