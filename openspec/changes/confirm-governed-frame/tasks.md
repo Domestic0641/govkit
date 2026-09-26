@@ -462,14 +462,19 @@ historical work.
   Preserve unrelated rules and reader paths. Verify links, managed-block
   parity, distribution, actual instructions, and absence of bare `osgk`
   commands or a second route list.
-- [ ] 24.8 Apply D10 only to this change's ADDED `agent-action-runtime` and
-  `governed-work` requirements; compare retained accepted scenarios before
-  strict validation. Reconcile proposal, design, generated reference,
-  distribution, journey, and evidence with actual delivery. Replay the fresh
-  change-branch journey (V18), reporting bytes, calls, failed calls, first-try
-  result, and the verbatim header against the recorded baseline. Add §C and
-  O6 to voluntary-invocation evidence. Run focused affected checks, catalog
-  check, strict OpenSpec validation, and whitespace check. Preserve HA1–HA3,
+- [ ] 24.8 Verify D10's already planned ADDED `agent-action-runtime` and
+  `governed-work` requirements against delivered behavior. Compare retained
+  accepted scenarios and the resulting archive effect. Reconcile the
+  proposal and design with the delivered contract; preserve `skip_specs`
+  absent and accepted `governed-review`/Operations checkpoint meaning. Verify
+  V11 and strict OpenSpec validation; do not edit protected plan meaning
+  during Execute.
+- [ ] 24.9 Reconcile the generated reference, distribution, HA journey, and
+  evidence with actual delivery. Replay the fresh change-branch journey
+  (V18), reporting bytes, calls, failed calls, first-try result, and the
+  verbatim header against the recorded baseline. Add §C and O6 to
+  voluntary-invocation evidence. Run focused affected checks, catalog check,
+  distribution and link checks, and whitespace check. Preserve HA1–HA3,
   default-path canary, restoration, completion, archive, and publication as
   later decisions.
 

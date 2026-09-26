@@ -62,6 +62,12 @@ marked the older table historical. No requirement, task, roadmap, permission,
 or delivery meaning changed in this readiness correction. Repeat complete-plan
 Preflight against its successor before substantive review.
 
+The readiness recheck also separated Task 24's accepted-specification proof
+from the later client journey and evidence reconciliation. Task 24.8 now
+verifies the already planned D10 requirements against delivery and preserves
+the plan boundary; Task 24.9 owns the journey, distribution, and evidence
+closeout. The split adds no production feature or acceptance authority.
+
 ## CRB3 Issue #82 receipt and local review — 2026-09-26
 
 The Issue body is GitHub Issue `5590759888` in `Domestic0641/openspec-governance-kit`; it locates the complete packet in comment `5842457115`. The reported comment count is one. `gh api --paginate .../issues/82/comments?per_page=100` returned that one comment, by `Domestic0641`, created and updated `2026-09-26T02:41:39Z`. The same count, identity, timestamp, order, and 64,845-character body were read again immediately before the first disposition write. The exact packet is preserved in [crb3-advisory-return.md](evidence/crb3-advisory-return.md); its drafts and proposed tests are advisory until the later plan gates. The body and comment have no other addenda to qualify at this read.
