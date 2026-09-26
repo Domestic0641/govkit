@@ -6393,3 +6393,772 @@ decision or rationale on an accepted opaque request to be refused as a
 non-exact retry. CR21-01 therefore blocks acceptance readiness. Earlier passing
 evidence remains reusable outside Stage 1 exact-replay identity and its direct
 result fields. C29 remains unavailable, and HA1–HA3 remain pending.
+
+## PRF6C Plan Review source and scope decision — 2026-09-26
+
+The complete Plan Review Stage 1 return below was retrieved from Issue #82,
+comment 5846362218, including the Issue body and both comments. It is preserved
+as advice and execution detail for the bounded PRF6C correction. Local Stage 2
+in `plan-review.md` controls its disposition. The owner's later decision at
+`66fe0d27` defers native Codex support from Item 1. Therefore the packet's
+Feedback Item 2 native-Codex binding, proof, and roadmap edits do not enter
+Task 24; the next separately governed change must confirm Codex and Pi on
+Windows and Linux, with and without Paseo. Historical advisory language below
+is retained verbatim and grants no extra scope or authority.
+
+---
+# External Governed Work Packet
+
+## Provenance
+
+- **Workflow / phase:** `osgk-plan-review`, owner-operated External Advisory Plan Review Stage 1 (read-only), focused on the Issue #82 CRB3 plan correction. Finding prefix `PRF6C` means Plan Review of `f6c98fb7`. This is revision 3: it records owner feedback received during the review (§M) and revises PRF6C-01, PRF6C-03, PRF6C-05, PRF6C-07, and PRF6C-09 to match it.
+- **Repository:** `Domestic0641/openspec-governance-kit`
+- **Exact inspected Git checkpoint:** `f6c98fb705d3db3a0b4968412431b7c866b68116` on `change/confirm-governed-frame`. `git ls-remote` returned this commit for `refs/heads/change/confirm-governed-frame`. The advisor read a clean local checkout at that exact commit (the change's registered Paseo worktree). No fetch, commit, or repository write occurred.
+- **Target / proposed target:** change `confirm-governed-frame`; roadmap `roadmaps/cli-agent-actions/roadmap.md#item-1` (Active).
+- **Entry source:** Governed-agent initiated. The owner supplied the governed agent's External Governed Advisory Handoff.
+
+## Procedure basis
+
+- **Owning skill:** `.agents/skills/osgk-plan-review/SKILL.md`
+- **External Advisory section:** `osgk-plan-review` → `## External Advisory`. This section is unchanged since reviewed plan checkpoint `59ae227f`.
+- **Lifecycle procedure performed:** `## Stage 1 — inspect and challenge`, steps 4–8. It covered the CRB3 correction and the unchanged surfaces it directly affects. Source investigation was read-only, in the Explore stance: premises, counterexamples, hidden coupling, and alternatives. No artifact was created.
+- **Primary shared procedures applied:**
+  - `review-and-response.md`: Stage 1, planning-target Documentation review, and roadmap alignment.
+  - `planning-and-exploration.md`: settled-realization task rule, owner-readable planning artifacts, and outcome preservation.
+  - `change-boundaries.md`: minimum sufficiency.
+  - `testing-and-evidence.md`: method selection, fixtures, observable evidence, and test-group guidance.
+  - `operations-and-handoffs.md`: delta archive applicability.
+  - `external-advisory.md`: downstream fidelity and return.
+- **Governance source used:** This change modifies the confirmation mechanism itself, so the advisor did not use `osgk governance.confirm-frame` to establish its frame. Root `AGENTS.md` and `GOVERNANCE.md` were read at the recorded reliable checkpoint `59ae227f`. The standards, packet template, and rewrite skill used here are byte-identical at `59ae227f` and `f6c98fb7` (`git diff --stat` printed nothing).
+- **Lifecycle work completed:**
+  - Stage 1 challenge of the proposal, design, the two changed deltas, Task 24, the Documentation Plan, and the Evidence and Acceptance Plan.
+  - Roadmap alignment, deferred-work ownership, and a fresh-executor test.
+  - Delta archive-applicability, `skip_specs`, and completeness checks.
+- **Additional advisory realization completed:**
+  - Exact replacement text for the proposal, design, five requirement locations, Task 24, and the V6, V11, V13, V14, V16, and V18 proof rows.
+  - Amendments to CRB3-D4, D4b, D5, D6, D7, and D9.
+  - A `docs/testing.md` row update and host checks.
+  - Owner feedback received during the review, with its consequences (§M).
+- **Local boundary:** Local Preflight, host checks, Stage 2 dispositions, owner decisions, Change Update writes, the next Plan Review, Execute authority, Human Acceptance, publication, and Issue closure all remain local. This packet grants none of them.
+
+## Responsibility
+
+- **Work completed externally:**
+  - Inspection of the plan artifacts, the CRB3 support file, runtime source, tests, roadmap, and standards.
+  - Nine findings (PRF6C-01 to 09) with correction text, plus five nonblocking notes.
+  - The minimum-sufficiency reconciliation, roadmap alignment, documentation review, and structure checks.
+  - Recording of five owner feedback items and their effects (§M).
+- **Work remaining locally:**
+  - Preflight and host checks HC1–HC7.
+  - Stage 2 disposition of PRF6C-01 to 09, the notes, and Feedback Items 1–5.
+  - The roadmap-impact decision for Feedback Item 2 and the choices listed under "Unresolved matters".
+  - Change Update, then bounded Plan Review, then later gates.
+- **Limitations:**
+  - No test suite, implementation, OpenSpec mutation, or Git mutation was run. Claims about test failures come from reading the tests and code paths (HC3).
+  - Commands run: read-only `openspec validate`, `show`, `status`, and `instructions apply`; `git ls-remote`; `git diff`; and two CLI calls that fail before any state is created (`retrieve` and `retrieve --help`).
+  - Temporary files were written only outside the repository.
+  - The advisor's session is Claude Code through Paseo without a Codex thread. The runtime treats that as an unsupported binding, which is how PRF6C-05's refusal was reproduced.
+  - Section byte sizes were measured from source files and the committed journey. No CRB3 instruction was generated.
+  - Issue #82 was not reread on GitHub; the change-local copy was used.
+  - The owner feedback in §M was given in the advisory conversation, not in a repository record. §M quotes it exactly.
+
+## Receiving agent requirements
+
+- **Applicability to confirm:**
+  - The branch is at `f6c98fb7`, or at a descendant where every cited plan, source, and test path is unchanged.
+  - No newer owner direction supersedes U1–U4, OD19–OD23, or the feedback in §M.
+  - The reviewed roadmap is unchanged.
+- **Current-host/environment checks:** HC1–HC7 in §J.
+- **Required owner confirmation / Stage 2 / Human Acceptance / other local decision:**
+  - Stage 2 disposition of PRF6C-01 to 09 and Feedback Items 1–5.
+  - Stage 2's roadmap-impact decision for Feedback Item 2 (Codex with and without Paseo).
+  - The optional Operations policy question in PRF6C-05, and the missing-rule safeguard choice in PRF6C-01.
+  - HA1–HA3 stay pending after corrected delivery.
+- **Receiving point in the owning lifecycle:** `osgk-plan-review` → `## External Advisory` → `### Receiving returned advice`, then `## Stage 2`. Feedback Items 1–5 enter Stage 2 as owner input under their original source. Route accepted protected-plan corrections through Change Update, then Plan Review. Feedback Item 2 widens Item 1's supported client to Codex without Paseo; if Stage 2 confirms that roadmap-layer effect, route the bounded roadmap correction to Roadmap Develop before Change Update.
+- **Material assumptions or conditions:** GitHub-style heading slugs. Change branches are named `change/<id>`. The existing `--change` option binds any target identity (code-verified).
+- **If validation fails, reopen:** only the finding whose cited evidence changed. See each finding's "Reopen only" line.
+- **If validation succeeds, preserve as settled:** §D and the accepted corrections below.
+- **For an Issue-backed locator, retrieve the complete body and all comments under External Advisory's receiving rule; qualify addenda separately:** Required when received from the return Issue.
+- **For an authorized external Improvement Capture intake, identify exact packet/branch/commit/draft-PR effects, verification, residual state, and advisory-only authority:** Not applicable.
+
+## Evidence and decisions
+
+- **Important evidence and sources:**
+  - `openspec/changes/confirm-governed-frame/{proposal,design,tasks,findings,evidence,plan-review}.md`
+  - `specs/{agent-action-runtime,governed-work}/spec.md`
+  - `evidence/crb3-advisory-return.md` §§H–L
+  - `.openspec-kit/bin/governance-confirm-frame.mjs`
+  - `.openspec-kit/lib/agent-action-runtime/{action,facts,inheritance,interfaces,template,packet,session,contracts,routes}.mjs`
+  - `.openspec-kit/config/agent-actions/*`
+  - `tests/agent-action-runtime.test.mjs`
+  - `docs/testing.md`
+  - `.openspec-kit/standards/operations-and-handoffs.md`
+  - `roadmaps/cli-agent-actions/`
+- **Material assumptions:** as listed above.
+- **Owner decisions already supplied:**
+  - U1–U4, from local Stage 2.
+  - OD19–OD23, attributed to the owner's discussion.
+  - Reviewed roadmap Addendum A1.
+  - The Change Update and Plan Review sequence.
+  - During this review (§M): unavailable facts are reported, not failures; missing rules are caught by tests; Codex first (with and without Paseo), Pi later; the kit default is the first release that installs the entry block in other projects; improvement work on a change branch must be possible; roadmap-branch-to-`main` merging is out of scope here.
+- **Unresolved matters:**
+  - Whether native Codex exposes a stable thread identifier to tool processes (HC8), which the native-Codex binding depends on.
+  - Whether a rule section that is still missing at run time should stop the instruction (advisor recommendation) or be reported and skipped (PRF6C-01).
+  - Whether Operations' snapshot rule should be limited to the supported client (PRF6C-05 observation).
+
+## Workflow result
+
+### A. Result
+
+**Not stable; one correction batch needed.** Six items are blocking (PRF6C-01, 02, 03, 04, 06, and PRF6C-05's fix line and D9 wording). Two are material proof corrections (PRF6C-07, 08). PRF6C-09 is a roadmap-alignment clarification the owner has now answered. All nine fit one Change Update inside the approved Item 1 scope. None adds a production feature. Separately, Feedback Item 2 adds scope: the command must also work in Codex without Paseo, which changes Item 1's supported-client boundary (§M).
+
+Checks that passed:
+- Strict validation passes.
+- `openspec show --json --deltas-only` reports 55 operations: `agent-action-runtime` 24 ADDED; `governance-action-qualification` 10 ADDED and 8 REMOVED; `governed-work` 9 ADDED and 4 MODIFIED.
+- Status reports all four artifacts complete; Apply reports 156/165 tasks.
+
+Suggested Preflight record: coverage **bounded**, because every changed surface and direct effect is listed below. The findings support **Deep**-level rigor, because the changes are shared conventions later actions inherit. Human entry keeps Stage 1 context-integrated.
+
+### B. Findings
+
+#### PRF6C-01 — The fact-reference rules contradict the drafted procedures and fact configuration
+
+**Classification:** Blocking plan correction (design, CRB3-D6, D10 requirement, V14). Confidence: high. Revised in revision 2 to follow Feedback Item 1.
+
+**Evidence:**
+- CRB3-D4 step 3 and CRB3-D4b step 2 name `plan.progress`. CRB3-D6's `facts` list omits it; it joins only when a change is bound (`facts.mjs:201–207`, catalog applicability `openspec-change`). H.1.4 and the new ADDED requirement (`agent-action-runtime` spec line 159) refuse "a referenced fact that is not observed". A static check fails because `plan.progress` isn't declared. A per-request check fails on every confirmation without a bound change, including generic objectives, `main`, and the existing test targets.
+- `observeTargetFacts` collects all six change facts. CRB3-D6 makes only `openspec.*` and `change.identity` mechanical, and no step names `plan.artifacts`, so the refusal for "a displayed fact that isn't referenced" fires on exactly the V13 candidate path.
+- `checkpoint.frame` and `target.candidate` are named only by Stage 2. The plan doesn't say whether the check runs per stage or per action.
+- CRB3-D4b keeps automatic change display "as today". Today, `inheritance.mjs:165` shows every changed fact, including `git.head` and `git.changes`. That conflicts with "SHALL display a fact only when a step names it" and with H.2's "`mechanicalFacts` … never displayed".
+
+**Why it matters:** This is the reference convention that roadmap Item 1 says later actions reuse (OD18, OD19). As written, Execute must invent the checking rules, and the drafted rules would stop instructions from being issued in ordinary situations.
+
+**Owner rule (Feedback Item 1):** When an instruction names a fact that can't be observed right now, the instruction is still issued and says honestly that the fact isn't observable now and why. Missing rule references are caught by tests.
+
+**Correction:**
+
+Design, "Shared instruction and action contract". Replace "Reject broken references, duplicate slugs, unobserved referenced facts, and selected display facts with no procedure reference." with:
+
+```markdown
+Authoring mistakes are caught by automated tests over the shipped instruction
+sources, not discovered by agents. The tests fail on a broken link or
+conditional path, a missing or duplicate heading in a referenced file, an
+unknown or mechanical fact reference, and a non-mechanical declared fact that
+no stage names. At run time, each stage shows exactly the facts its own
+procedure names, once, in first-reference order. When a named fact cannot be
+observed for the current request, the instruction is still issued and says so
+with the reason, for example "Not observable now: no change is selected" or
+"Not observable now: OpenSpec status failed (<code>)". If a linked rule
+section cannot be found at run time, the command refuses to issue the
+instruction rather than issue it incomplete. Stage 1 also lists every
+observed fact that changed since the accepted revision, with before and after
+values, including mechanical facts. Heading extraction ignores lines inside
+fenced code blocks.
+```
+
+In the same section, replace "The action definition declares observed `facts` and CLI-only `mechanicalFacts`; procedure references select visible facts and rules." with:
+
+```markdown
+The action definition lists the facts it observes on every call in `facts`
+and marks facts used only by the CLI in `mechanicalFacts`. Catalog facts that
+apply only to a bound change join when a change target or branch candidate is
+bound, and `mechanicalFacts` may name them. For confirmation,
+`openspec.runtime`, `openspec.health`, `openspec.schema`, `change.identity`,
+and `plan.artifacts` are mechanical, and `plan.progress` is shown. Procedure
+references select the shown facts and rules.
+```
+
+CRB3-D6 amendment: add `openspec.runtime`, `openspec.health`, `openspec.schema`, `change.identity`, and `plan.artifacts` to `mechanicalFacts`. The loader accepts a `mechanicalFacts` entry that is in `facts` or is a catalog change fact. Invalid YAML definitions (an unregistered fact, an unsafe path, an unsupported effect) keep failing closed, as the existing requirement "Reuse a finite declarative action foundation" requires.
+
+CRB3-D4b step 2 amendment: replace "using `plan.progress` and any changed facts" with "using `plan.progress` and the changed facts listed under Facts".
+
+Spec `agent-action-runtime`. Replace the requirement body and scenario of "Instructions contain only referenced facts and rules" with:
+
+```markdown
+### Requirement: Instructions contain only referenced facts and rules
+A stage instruction SHALL include a rule section only when one of its
+procedure steps links to that heading, and SHALL show a standing fact only
+when one of its steps names the fact ID. Conditional rules SHALL be named by
+path and anchor for reading only when their condition applies. The action
+definition SHALL declare the facts it observes and SHALL mark facts used only
+by the CLI as mechanical; a mechanical fact SHALL NOT be shown as a standing
+fact. Stage 1 SHALL also list each observed fact that changed since the
+accepted revision. When a named fact cannot be observed for the current
+request, the instruction SHALL still be issued and SHALL say that the fact is
+not observable now and why. Automated tests over the shipped instruction
+sources SHALL fail on an unresolved link or conditional path, a missing or
+duplicate heading in a referenced file, an unknown or mechanical fact
+reference, and a non-mechanical declared fact that no stage names. If a
+linked rule section cannot be found at run time, the runtime SHALL refuse to
+issue the instruction rather than issue it incomplete.
+
+#### Scenario: A named fact is not observable now
+- **WHEN** a stage names `plan.progress` and no change target or candidate is bound
+- **THEN** the instruction is issued and says the fact is not observable now because no change is selected
+
+#### Scenario: A shipped instruction source has an authoring mistake
+- **WHEN** a shipped procedure links a missing heading or names an unknown fact, or the action declares a shown fact that no stage names
+- **THEN** the instruction-source test fails before the kit is released
+```
+
+CRB3-D5 ("Maintain the reusable action boundary"):
+- Replace "The action definition lists observed `facts` and `mechanicalFacts`, which the CLI uses but never displays." with "The action definition lists the facts it always observes in `facts` and marks CLI-only facts in `mechanicalFacts`. They are never shown as standing facts, but Stage 1 lists their changes. Facts that apply only to a bound change join when a change or candidate is bound, and `mechanicalFacts` may name them. A named fact that cannot be observed for a request is shown as not observable now, with the reason."
+- Replace "The loader refuses broken or unused references." with "The instruction-source tests catch broken links, missing or duplicate headings, unknown or mechanical fact references, and shown facts that no stage names. At run time a missing rule section stops the instruction; an unobservable fact never does."
+
+Task 24.1: replace "and the named loader refusals" with "the instruction-source tests, the not-observable-now fact display, and the missing-rule refusal in design 'Shared instruction and action contract', and Stage 1's changed-fact list including mechanical facts".
+
+V14 (revised):
+- The instruction-source test fails on each authoring mistake listed above, using small bad copies of a procedure.
+- The shipped confirmation procedures pass that test.
+- `plan.progress` shows "not observable now" with the reason when no change is bound, and its value when one is; a failed OpenSpec supplier shows its failure reason; neither stops the instruction.
+- A rule section removed at run time stops the instruction with a fix.
+- Stage 1 shows a changed `git.head` with before and after values, and does not show unchanged mechanical facts.
+- A `#` line inside a fenced block does not end an included section.
+
+**Open choice for Stage 2:** The advisor recommends the run-time refusal for a missing rule section, because an instruction missing a rule the procedure depends on could mislead the agent, and the tests make this case nearly impossible. The alternative is to report the missing section in the instruction and continue, matching the fact rule.
+
+**Alternative for Stage 2:** Stop collecting the four unused change facts in confirmation and keep only `change.identity` and `plan.progress`. This avoids the slow OpenSpec preflight call, but it changes the observed facts and needs V3 and V5 reruns. It isn't required for consistency.
+
+**Preserved:** Canonical rule text; one Markdown source per stage; finite anchors; presenters; private diagnostics; CRB3-D4 and D4b except the named phrase.
+
+**Proof and host checks:** V14 changes as above. V4 and V6 reruns were already planned. AE2's intent is unchanged.
+
+**Reopen only:** CRB3-D4b's Facts design, if the host shows another consumer depends on Stage 1's standing facts.
+
+#### PRF6C-02 — An ADDED requirement in the same delta still requires the retired rule catalog and a Stage 1 without rule text
+
+**Classification:** Blocking specification correction. Confidence: high.
+
+**Evidence:**
+- `specs/agent-action-runtime/spec.md` lines 289–314, "Owner-readable YAML definitions drive context assembly", requires:
+  - "canonical-rule catalog … in human-readable YAML";
+  - "named fact and canonical rule references";
+  - "YAML SHALL select sources, facts, and rules".
+- Its scenario "Supported action is assembled" requires Stage 1 "without including full canonical rule text".
+- Its scenario "Action definition contains an unknown reference" covers rules named in YAML.
+- Task 24.1 retires `rules.yaml` and the `rules` key. CRB3-D4b links three sections that H.1 includes in full.
+- CRB3-D10 and the Change Update changed only the governed-work authoring requirement. Task 24.8 forbids editing plan meaning during Execute. The delivered behavior would therefore contradict an archived requirement.
+
+**Correction:** Replace that requirement with:
+
+```markdown
+### Requirement: Owner-readable YAML definitions drive context assembly
+
+The kit SHALL define the supported frame-confirmation action and the shared
+fact catalog in human-readable YAML. The action SHALL have a stable action
+identity, purpose, permitted effects, observed and mechanical fact
+declarations, one self-contained templated Markdown instruction source per
+confirmation stage, input contract, result contract, and failure boundary.
+Rule sections SHALL be selected only by heading links in those sources; the
+kit SHALL NOT keep a separate rule catalog. Runtime code SHALL assemble the
+action from the definition and its sources, SHALL reject unknown or unsafe
+definition entries, and SHALL NOT treat YAML or Markdown as executable shell
+or a general expression language.
+
+Each source SHALL own that stage's procedure, visible order, and shown facts
+and rules. YAML SHALL select sources and observed facts without copying
+procedural prose or maintaining a competing layout.
+
+#### Scenario: Supported action is assembled
+- **WHEN** the agent requests Stage 1 of the admitted frame-confirmation action
+- **THEN** the runtime resolves the compact contract, the selected observation comparison, and only the rule sections Stage 1 links, without whole standards or unreferenced facts
+
+#### Scenario: Full action context is assembled conditionally
+- **WHEN** the agent or runtime requires Stage 2 requalification
+- **THEN** the runtime resolves every declared supplier and each rule section the Stage 2 source links, and returns the complete readable instruction with source identities and limitations
+
+#### Scenario: Owner inspects definitions
+- **WHEN** an owner reviews the action, fact, or committed-frame definition
+- **THEN** each owner-maintained definition uses readable YAML, rules are read in their canonical Markdown documents, and the committed snapshot is rendered as readable YAML rather than JSON syntax
+
+#### Scenario: Action definition contains an unknown entry
+- **WHEN** the YAML names an unregistered fact, unsafe path, or unsupported effect
+- **THEN** assembly fails closed without running the action or falling through to another action
+```
+
+In "Reuse a finite declarative action foundation":
+- Replace "selected facts and canonical rules" with "declared facts and linked canonical rule sections".
+- Replace "Procedure, presentation, selection, and serialization SHALL each have one owner." with "Procedure and display selection, observation selection, presentation, and serialization SHALL each have one owner."
+
+Task 24.8: add "including the corrected 'Owner-readable YAML definitions drive context assembly' and 'Reuse a finite declarative action foundation' requirements".
+
+**Size consequence (not a defect):** CRB3-D4b's three links add about 4.1 KB of rule text to every Stage 1 (measured: 639 + 601 + about 2,900 bytes). Today's generated Stage 1 is about 4.9 KB, and U4's goal is 6,000 bytes. This follows OD18. If a smaller Stage 1 is preferred, make only `continued-applicability` a conditional path. Entry routes are always needed for inheritance.
+
+**Reopen only:** this requirement, if the host finds that another consumer reads `rules.yaml` (H9).
+
+#### PRF6C-03 — New-session candidate binding is undefined for other targets and makes existing tests depend on the checkout's branch
+
+**Classification:** Blocking plan correction (design, spec scenario, CRB3-D4, D5, D7, V13, test apparatus, `docs/testing.md`). Confidence: high. Revised in revision 3 for Feedback Item 4: improvement work on a change branch must be possible without a failed call.
+
+**Evidence:**
+- `governance-confirm-frame.mjs:45, 105–109`: submission compares the frame target with the request's `targetSelection`. When `targetSelection` is null, an existing change is refused with `frame-target-requires-fresh-request`.
+- The spec and CRB3-D4 call the candidate "the bound one", which implies `targetSelection` equals the candidate. In that case every other target is refused, including a non-change objective, improvement, or roadmap target. Spec, design, CRB3-D4, and V13 cover only "a different existing change".
+- If the candidate is not bound instead, the null branch refuses the candidate itself, and a non-change target would be stored with the candidate's change facts. That is the association CRB2-01 closed.
+- Existing public tests run the real CLI on the source checkout with fresh bindings and no hint, then submit `unit-objective`. With candidate binding on `change/confirm-governed-frame`, six of them fail: `tests/agent-action-runtime.test.mjs` lines 55, 74, 86, 123, 173, and 182. In the test at line 182, the expected `route-unsupported` becomes a target conflict, because the target check runs first.
+- The test at lines 109–121 expects `frame-target-requires-fresh-request` for `confirm-governed-frame`. With the candidate, that submission succeeds. The same test already depends on this change's active directory and will fail after archive.
+- Hint-free retrievals on the change branch would also start invoking OpenSpec suppliers (O8's 9.5-second calls).
+
+**Correction (recommended; keeps CRB2-01's guarantee and the existing codes):**
+
+Design, first paragraph of "First session, routes, CLI, and checkpoint". Replace it with:
+
+```markdown
+When a binding has no usable accepted record and the branch is `change/<id>`
+with an existing `openspec/changes/<id>/` directory, retrieve binds the request
+to `<id>` exactly as `retrieve --change <id>` would, observes its change facts,
+and shows `target.candidate`. An explicit `--change` hint takes precedence over
+the branch. The candidate is not the frame target: the agent still decides the
+target from the owner's request. A submission naming the candidate succeeds
+without a second retrieval. A submission naming any other target—another
+existing change or an objective, improvement, or roadmap target—is refused
+before route resolution or CAS with `frame-target-conflicts-with-request` and
+the fix `./osgk governance.confirm-frame retrieve --change '<target>'`. That
+option binds any target identity; only an existing change directory adds
+change facts. `operate` and `unresolved` need no target. Other branches,
+detached HEAD, and missing change directories supply no candidate, and the
+CRB2-01 rules for unbound requests stay unchanged.
+```
+
+Spec, "Ordinary retrieval uses the bound frame target". Replace the appended sentence with: "In a session without a usable accepted record, a `change/<id>` branch for an existing change SHALL bind the issued request to that candidate; the candidate SHALL NOT decide the frame target, and a judgment naming another target SHALL be refused with the exact command for a fresh request bound to that target." Replace the scenario "The agent chooses a different existing change" with:
+
+```markdown
+#### Scenario: The agent chooses a target other than the candidate
+- **WHEN** a request is bound to a branch candidate and the submitted target is another existing change or a target that is not an OpenSpec change
+- **THEN** submission is refused without changing state and prints the exact `retrieve --change` command for that target, whose fresh request accepts it
+```
+
+CRB3-D4 step 3: replace "If the target is an existing change other than the bound candidate, submission is refused…" with "If the owner's request is about a target other than the bound candidate—another change, an improvement, or roadmap work—first run `./osgk governance.confirm-frame retrieve --change '<target>'` and read the new instruction. If you submit another target without doing that, submission is refused with that exact command."
+
+CRB3-D5 ("Begin a governed turn"): replace "For another existing change, the refusal prints the exact `retrieve --change <id>` command to run." with "If the agent chooses another target, the refusal prints the exact `retrieve --change <target>` command to run; the option accepts any target identity."
+
+CRB3-D7 (fix for `frame-target-conflicts-with-request` and `target-hint-conflicts-with-request`): "Request <R> is bound to <A>. For <B>, run `./osgk governance.confirm-frame retrieve --change '<B>'` and read the new instruction."
+
+Task 24.3: replace "Give the different-existing-target refusal its exact `retrieve --change <id>` fix." with:
+
+```markdown
+Bind the candidate as the request's target selection unless `--change` is
+given, and refuse any other submitted target with the
+`retrieve --change '<target>'` fix. Move every public test that retrieves
+without a hint into a temporary repository holding the kit payload
+(`.openspec-kit/`, `.agents/skills/osgk-*/`) on a branch the test sets, as the
+existing source-fixture test does, or pass an explicit `--change`, so no result
+depends on the host checkout's branch or on this change's active directory.
+```
+
+V13 (new plan-owned row):
+
+```markdown
+In a temporary repository or detached worktree whose branch and
+`openspec/changes/<fixture>/` directory the test controls (never the host
+checkout's branch):
+- a fresh binding on `change/<fixture>` shows `target.candidate`, binds the
+  change facts, and accepts the first valid submission for `<fixture>`;
+- a submission for another existing change, and one for a non-change
+  objective, is each refused with the printed fix, and that fix then succeeds;
+- an improvement target on the change branch, reached through the
+  instruction's up-front `retrieve --change '<improvement>'` step, is
+  accepted with no failed call;
+- `operate` and `unresolved` succeed without a target;
+- an explicit `--change` overrides the candidate;
+- `main`, another branch, detached HEAD, and a missing change directory give
+  no candidate and keep the CRB2-01 refusal for an existing change.
+```
+
+`docs/testing.md`, `agent-action-runtime` row:
+- Purpose adds: branch candidate, instruction-source tests, single route table, CLI help and fix output, and the snapshot operation.
+- Apparatus adds: a controlled change-branch fixture, and the statement that public tests don't depend on the host checkout's branch.
+
+Also add a Documentation Plan row: "Maintainers running runtime tests | `docs/testing.md` `agent-action-runtime` row | — | test inventory check; the row matches the tests."
+
+**Rejected alternative:** Bind the candidate's facts without binding the target, then drop those facts when another target is chosen. This adds state rules and reopens CRB2-01's association risk.
+
+**Preserved:** CRB2-01's comparison before route resolution and CAS; argument-free continuation from a usable record; `--change` as the retarget hint.
+
+**Reopen only:** the test-apparatus part, if HC3 finds these tests already run in fixtures.
+
+#### PRF6C-04 — The drafted fix table can't meet "every failure states its fix", and V16's check wouldn't notice
+
+**Classification:** Blocking plan correction (CRB3-D7, D10 requirement, V16, Task 24.6). Confidence: high.
+
+**Evidence:** These codes are reachable from public operations but missing from CRB3-D7:
+- `judgment-schema-invalid` and `inheritance-decision-invalid` (`contracts.mjs:98, 113, 118`). This is the likeliest agent error after F2–F4.
+- `missing-request`, `missing-revision`, `missing-result`, `missing-frame`, `missing-disposition` (from the `value()` helper).
+- `stale-session-revision`, `session-update-in-progress`, `next-session-revision-required`, `malformed-session-state` (`session.mjs`).
+- `unsafe-*` file codes passed in as variables (`safe-files.mjs`), and `packet-content-conflict`.
+- Loader and configuration codes.
+
+V16's "static scan … for every `coded('…')`" misses `fail(...)`, `Object.assign(new Error(...), { code })`, and `coded(code)` called with a variable.
+
+CRB3-D7's `unsupported-confirm-frame-operation` fix lists six operations. `dispatchAction` also exposes `render-header` and `render-footer`, and Governance §10 uses the footer renderer on the supported path.
+
+**Correction:** Spec. Replace the body of "Every failure states its fix" with the text below and add the scenario:
+
+```markdown
+Every failure the CLI prints SHALL include a `fix` line naming the exact next
+command or decision. The owning action SHALL define fixes for its
+agent-facing failure codes. Any other coded failure SHALL keep its code and
+receive a general fix that says to report it and not to retry blindly or
+loosen file protections; an uncoded exception SHALL be reported as
+`internal-error` with that general fix. Every operation SHALL accept `--help`,
+standard input SHALL be available as `-`, and printed commands SHALL name the
+repository-root launcher.
+
+#### Scenario: A judgment does not match the printed shape
+- **WHEN** the submitted JSON has an unknown field or lacks a required one
+- **THEN** the failure keeps `judgment-schema-invalid` and its fix says to resubmit exactly the fields shown in the instruction's example
+```
+
+CRB3-D7 fix-table additions:
+
+| Code | Fix |
+|---|---|
+| `judgment-schema-invalid` / `inheritance-decision-invalid` | The JSON does not match the example in your instruction. Resubmit exactly those fields; do not add status, sequence, or revision fields. |
+| `missing-request` / `missing-revision` / `missing-result` / `missing-frame` / `missing-disposition` | Pass `<option> <value>`. Run `./osgk governance.confirm-frame <op> --help`. |
+| `stale-session-revision` / `session-update-in-progress` / `next-session-revision-required` | Another update changed this session. Run retrieve again and reread. |
+| any other coded failure | `<code>`: report this code and stop. Do not retry blindly, delete session state, or loosen file permissions. |
+
+Change the `unsupported-confirm-frame-operation` fix to list all eight operations, including `render-header` and `render-footer`, and keep both in the action's option table.
+
+V16: replace "A static scan finds a fix for every `coded('…')`" with:
+
+```markdown
+Every failure printed by the public CLI in V13–V17 and the existing
+failure-path tests carries `fix`. The action's fix table has an entry for
+each code listed in CRB3-D7 as amended; a code without an entry prints the
+general fix; an uncoded exception prints `internal-error`.
+`./osgk governance.confirm-frame --help` and `<op> --help` exit 0 for all
+eight operations.
+```
+
+Task 24.6: replace "including the coded-failure fix inventory and actual standard input" with "including the amended CRB3-D7 fix table, the general fix, top-level and per-operation help for all eight operations, and actual standard input".
+
+**Reopen only:** the addition list, if HC4 shows a listed code is unreachable.
+
+#### PRF6C-05 — Unsupported clients get a wrong fix, and CRB3-D9 prescribes a command they can't run
+
+**Classification:** Material. Blocking for the CRB3-D7 line and the CRB3-D9 wording, which stay within U1 (wording only). The Operations policy observation needs a Stage 2 or owner decision. Confidence: high for the fix and mechanics; medium for the policy observation. Revised in revisions 2 and 3: Feedback Item 2 puts Codex (with and without Paseo) first and Pi later, and says Governance must work with and without Paseo. Clients outside the supported bindings, including Pi until its change, still need a working path.
+
+**Evidence:**
+- The managed entry block, current and CRB3-D8, tells every installed project to run the command for governed work.
+- Outside Codex-through-Paseo, retrieval returns `unsupported-session-binding` (`session.mjs:28`). This was reproduced in the advisor's session with `{"status":"failed","code":"unsupported-session-binding"}`.
+- CRB3-D7's fix sends the agent to "the runtime guide's trusted-source route". That route reads a source checkpoint recorded by a workflow and otherwise reports a gap, which is a stop, not the normal Governance path.
+- CRB3-D9 and CRB3-D5 tell every checkpoint to use `snapshot`, which needs a session frame.
+- The governed-work scenario "Non-pilot workflow is entered" (`specs/governed-work/spec.md:142`) keeps direct entry available without a new persisted-frame prerequisite.
+
+**Correction:**
+
+CRB3-D7 fix for `unsupported-session-binding`:
+- For `retrieve`, `decide`, and `submit`: "This client is not yet a supported binding, so no session frame is kept. Continue without this command: establish target and authority from the owner's request under `.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it`."
+- For `snapshot`: "No session frame exists for this client. Write the snapshot as the runtime guide's checkpoint section shows."
+
+CRB3-D9 replacement: "Before staging, write `.osgk/governed-frame.yaml`—on the supported path with `./osgk governance.confirm-frame snapshot`, otherwise as the v1 envelope around the exact v3 frame shown in the runtime guide—include that exact path in the scoped commit, and after commit verify its expected blob with `git show HEAD:.osgk/governed-frame.yaml`."
+
+CRB3-D5 ("Understand storage and checkpoints"). After the snapshot sentence, add: "Outside a supported client no session frame exists; write the same envelope by hand as below, then verify the committed blob." Follow it with this example:
+
+```yaml
+frame:
+  authority:
+    grant: "<exact current owner permission and limits>"
+    provenance:
+      - "<owner direction>"
+  schema: "osgk-governed-frame/v3"
+  target:
+    identity: "<target>"
+schema: "osgk-governed-frame-snapshot/v1"
+```
+
+Proof: add `unsupported-session-binding` fix cases for `retrieve` and `snapshot` to V16 and V17. HA2's unsupported-binding case shows the corrected fix. Item 2's `verify-snapshot` remains the owner of hand-written snapshot checking.
+
+**Observation for Stage 2:** This change introduced the Operations sentence "Every governed checkpoint requires the applicable confirmed governed frame as input" (commit `0828cc37`; not on `main`). It applies to non-pilot workflows too. Limiting it to the supported path would be a policy change outside U1 and needs an explicit owner decision.
+
+**Reopen only:** the fix text, if HC7 shows supported clients can't reach this code.
+
+#### PRF6C-06 — Two draft sets share the same labels, and V11 still gives the superseded stage drafts priority
+
+**Classification:** Blocking downstream-fidelity correction (proposal, design, tasks wording). Confidence: high.
+
+**Evidence:**
+- Unprefixed "D1–D10" means the CRB3 drafts in proposal line 20, design line 12, tasks line 7, the Documentation Plan Draft column, and Task 24.7 ("Apply D1–D5, D8, … D9").
+- The same label means the older controlling-packet drafts in proposal line 61, V11 (line 132), HA3 (line 159), tasks line 22, and Tasks 23.7–23.10.
+- The Documentation Plan mixes "D1", "Prior D4", and "CRB3-D3/D8".
+- V11 says "PR667-D2/D3 precedence for stage instructions", while Task 24.7 applies CRB3-D4 and D4b as complete replacements. Task 24.8 verifies V11.
+- §K of the support file asked for an explicit list of superseded lines. It wasn't carried over, and design line 136 still says "YAML selects the source and applicable facts/rules".
+- V11 says Operations checkpoint policy is unchanged, while CRB3-D9 edits Operations.
+- HA3 doesn't ask the owner to inspect the new single owners.
+- The Task 24 intro asks Execute to compare the roadmap with advisory §M.
+
+**Correction:**
+
+1. Add this paragraph to the proposal and design CRB3 sections:
+
+```markdown
+Where this section, Task 24, and CRB3-D1–D10 differ from the previous
+baseline below, they control. They replace: ordinary retrieval's "no repeated
+`--change`" statement (now the branch candidate and printed fix); "YAML
+selects the source and applicable facts/rules" (now YAML declares observed and
+mechanical facts, and procedure links select shown facts and rules); the
+`--owner-override` and `--substantial-communication` options; and PR667-D2/D3
+as the stage-source drafts (now CRB3-D4 and CRB3-D4b). Unprefixed "D1–D10" in
+the previous baseline and in Tasks 1–23 means the controlling-packet drafts in
+`evidence.md`. The PRF6C amendments preserved in `plan-review.md` take
+precedence over the matching lines of CRB3-D4, D4b, D5, D6, D7, and D9.
+```
+
+2. Prefix every current CRB3 reference:
+   - Proposal line 20, design line 12, and tasks line 7: "CRB3-D1–D10".
+   - Documentation Plan Draft cells: CRB3-D1/D5; CRB3-D2, D4/D4b; CRB3-D3/D8; CRB3-D5–D7; CRB3-D5/D9; CRB3-D10 and CRB3 §K; "controlling-packet D4, D7; CRB3-D3/D8"; "controlling-packet D6–D7; CRB3-D5".
+   - Task 24.7: "Apply CRB3-D1–D5 (including CRB3-D4b), CRB3-D8, and the U1-approved mechanical CRB3-D9 sentence".
+
+3. V11 replacement:
+
+```markdown
+Inspect the actual three-delta inventory and compare each retained MODIFIED
+block with complete accepted requirement and scenario meaning, then run
+strict validation. Confirm the accepted `governed-review` requirement is
+unchanged and Operations changes only by CRB3-D9's mechanical sentence. Check
+canonical owner and consumer links, current-main overlap, generated drift,
+controlling-packet D1–D10 for surfaces Task 24 does not change, and
+CRB3-D1–D10 with the PRF6C amendments for Task 24 surfaces; CRB3-D4/D4b
+replace PR667-D2/D3 as the stage-source drafts. Preserve history rather than
+a repository-wide terminology rewrite.
+```
+
+4. HA3: replace "Inspect D1–D7's delivered surfaces" with "Inspect the controlling-packet D1–D7 surfaces and CRB3's single owners—the Governance entry-route table, the runtime guide's command and reference convention, the header rule, and the action definition shape—".
+
+5. Task 24 intro: replace "Apply the reviewed roadmap's separate target-enrichment dependency and canary timing where they supersede the advisor's earlier deferral table." with "Build none of the features the proposal's CRB3 section excludes; the reviewed roadmap, not §M of the advisory support, names their owners and timing. Apply the PRF6C amendments in `plan-review.md` where they differ from the support file."
+
+#### PRF6C-07 — V18 mixes a scripted rerun with the real new-session observation the roadmap requires
+
+**Classification:** Material evidence-plan correction (proposal HA1, Task 24.9, one Documentation Plan cell). Confidence: high.
+
+**Evidence:**
+- The baseline (30,484 bytes, eight calls, two failures) comes from a real agent (O8).
+- Task 24.9 has Execute "Replay the fresh change-branch journey (V18), reporting … calls, failed calls, first-try result". In a rerun the script chooses the calls, so only the byte counts are comparable.
+- The roadmap's primary real-use proof requires observing an agent in a new change-branch session, and keeps mechanical and client observations separate.
+- The journey already uses Generated and Client-observed labels.
+
+**Correction:**
+
+Proposal HA1: replace the sentence beginning "Report V18's actual…" with:
+
+```markdown
+Report V18 in two labelled parts, each against the
+30,484-byte/eight-call/two-failure baseline. Generated: actual Stage 2 and
+Stage 1 instruction bytes and the minimal public path in a fresh fixture
+binding on a change branch. Client-observed: the agent's actual calls, failed
+calls, bytes read, first-try result, and verbatim header in the first
+owner-started fresh Codex-through-Paseo session on
+`change/confirm-governed-frame` after corrected delivery. One session is not
+a reliability rate, and these measurements do not replace the owner's
+judgment.
+```
+
+Task 24.9: replace "Replay the fresh change-branch journey (V18) … recorded baseline." with "Record V18's Generated part (instruction bytes, and the one-read, retrieve-and-submit path with zero failures, in a fresh fixture binding on a change branch). Prepare the journey slot for its Client-observed part, which comes from the first owner-started fresh session after delivery; do not simulate it."
+
+Documentation Plan, "Human Acceptance journey" proof cell: "Actual client path with Generated and Client-observed labels; owner HA1–HA3 decision kept separate".
+
+Because Feedback Item 2 includes Codex without Paseo, the Client-observed part also needs one owner-started fresh session in Codex without Paseo, labelled separately.
+
+#### PRF6C-08 — The disposable second action isn't moved to the new conventions, so their reuse is unproven
+
+**Classification:** Material proof correction (Tasks 24.1–24.2, V6). Confidence: medium-high.
+
+**Evidence:**
+- Roadmap Item 1 says Item 1 "establishes the conventions later actions reuse". §F of the support file justifies building them now so that Item 2 doesn't rewrite them.
+- The only reuse proof is V6's disposable action (`tests/agent-action-runtime.test.mjs:316–379`). It uses a YAML `rules` key, `requiredRules`, `contextOrder`, and a YAML `procedure` list.
+- Task 24.1 retires `rules` and `requiredRules`, and the plan says only "rerun affected V4/V6".
+- CRB3's H.2 section moves options and fixes into each action's contract, but no second action exercises that path.
+
+**Correction:**
+- Task 24.1 add: "Move the disposable second action to the new shape: one Markdown procedure that links one kit heading and names one catalog fact, `facts`/`mechanicalFacts`, and no `rules` key. The same loader and instruction-source test used for the confirmation stages must load, check, and render its references."
+- Task 24.2 add: "Give the disposable action its own one-operation option and fix table, and prove the shared dispatcher's help, unknown-option, and fix output for it with no action-specific branch."
+- V6 replacement: "Reuse the existing disposable alternate-action test, moved to the CRB3 definition shape, with an existing and a new fact, one linked rule section, and its own option and fix table. Exercise the real loader, instruction-source test, input/output validation, transport, presenters, and dispatcher help and fix output. Do not modify confirm-frame internals to make it work or ship the fixture as production."
+
+#### PRF6C-09 — The plan doesn't say how the canary comes before confirmation becomes the installed-kit default
+
+**Classification:** Roadmap-alignment clarification. Not blocking for Execute; needed before Change Complete or a release. **Owner decision received (Feedback Item 3):** the kit default is the first release that installs the confirmation-first entry block in other projects. Confidence: high after the owner's answer.
+
+**Evidence:**
+- Roadmap Item 1: "The paired canary … precedes making confirmation the kit default; it is not part of Item 1 Human Acceptance."
+- Design line 93 weakens this to "precedes a later recommendation".
+- This change edits the distributed template (`.openspec-kit/templates/agents-block.md`, CRB3-D8) that tells installed projects to run the command. `main`'s template doesn't contain it yet, and the release bundle ships the managed block.
+- Nothing in the plan or in release readiness links completion or release to the canary.
+
+**Correction (matches the owner's decision; no roadmap change needed):**
+- Proposal CRB3 exclusions, add: "Completing Item 1 does not make confirmation the kit default for installed projects. A kit release that installs the confirmation-first entry block in other projects waits for the roadmap's paired canary and a separate owner decision; Change Complete records this dependency with Item 1's roadmap result."
+- Design: replace "The paired canary in the reviewed roadmap precedes a later recommendation to make an action the kit default, not Item 1 HA." with "The roadmap's paired canary precedes making confirmation the kit default—the first release that installs the confirmation-first entry block in other projects. It is not part of Item 1 HA."
+
+### C. Nonblocking notes
+
+- **N1 — Roadmap provenance isn't published.**
+  - Reviewed roadmap commits `0d99f47e`, `48544a89`, `6fc5577e`, and `89ceec8b` exist only on local `main`. `origin/main` was `8960c388` at advisor time, and no published ref contains them.
+  - `roadmaps/cli-agent-actions/` on this branch is byte-identical to local `89ceec8b` (verified).
+  - Remote reviewers can read the copied review records but can't verify the cited checkpoints.
+  - Branch integration must preserve the review-history episodes.
+- **N2 — The Entry routes section is larger than needed.** As drafted, `#entry-routes` runs to the next `###` heading, so every instruction also carries the three unchanged §8 paragraphs (about 760 bytes). Option: put them under their own `####` heading and point the `direct-work` row to it.
+- **N3 — `snapshot` output.** CRB3-05 says `snapshot` prints path, SHA-256, and accepted revision. The design and Task 24.5 omit the revision; add it.
+- **N4 — Where snapshot's write permission is declared.** "`checkpoint-projection-write` only for snapshot" has no declared place. Put each operation's effects in the action's operation table and reject undeclared use. State this in Task 24.5.
+- **N5 — Record which rule sections are dropped.** Governed-work's "Complete canonical procedure and conditional consumers" asks to account for every instruction unit. V14 should record the rule sections the stages no longer include: frame "Persistence and display", Governance "Clear communication" (U2), and routing "Invocation limits" (merged).
+
+### D. Preserved as settled
+
+- The v3 target-and-authority frame; transient route; wrapper-owned admission, effects, checkpoint, and handoff.
+- Private request binding, CAS, and exact retry; the v1 envelope; trusted-source recovery; voluntary invocation; no hook, engine, or store.
+- CRB3-01 to 08 as dispositioned; U1–U4; OD19–OD23.
+- The reviewed roadmap's deferrals: target enrichment, Mode, and direct work in a separate change after Item 1 HA; the named Item 2 features; the horizon candidates; wrapper boilerplate for Items 3–4.
+- CRB3-D1, D2, D3, and D8 as drafted. CRB3-D4, D4b, D5, D6, D7, D9, and D10 except the amendments above.
+- Tasks 1–23 as history.
+
+### E. Minimum-sufficiency reconciliation
+
+- **Objective:** Item 1 and HA1, widened by Feedback Item 2 to Codex with and without Paseo (subject to Stage 2's roadmap-impact decision).
+- **Baseline:** Task 24 with CRB3-D1–D10.
+- **Challenge:** Each retained addition traces to F1–F6, O1–O9, or the owner's OD19 shared-convention decision, and the reviewed roadmap names them all in Item 1's outcome. No reduction is recommended beyond PRF6C-01's optional dropping of unused change facts.
+- **What the corrections add:**
+  - One requirement rewrite, two statement edits, four scenarios, and fix-table rows.
+  - An instruction-source test replacing run-time reference refusals (Feedback Item 1).
+  - A bounded change-branch fixture for V13. It protects a named repository-shape behavior (branch plus change directory) and replaces live dependence on the host checkout's branch.
+  - Moving an existing test to the new shape, and one testing-guide row.
+- **Result:** No production feature is added. Leaving these choices to Execute would fail the settled-realization rule.
+
+### F. Roadmap alignment and deferred work
+
+- Item 1's outcome, conventions, and exclusions match the Addendum A1 roadmap.
+- Deferred-work owners are consistent with the roadmap, except that the Task 24 intro wording needs PRF6C-06.
+- The primary real-use proof needs the PRF6C-07 split.
+- The canary boundary is settled by the owner's answer (PRF6C-09).
+- Feedback Item 2 changes Item 1's supported-client boundary: the reviewed roadmap names only the Codex-through-Paseo journey. This needs a bounded Roadmap Develop correction before Change Update.
+- Feedback Item 5 (roadmap work on a branch, merged to `main`) is out of scope for this change and creates no task.
+- Item 1 stays Active, and the roadmap's next-action pointer is being followed.
+
+### G. Documentation review
+
+- **Documentation Plan:** The owners and consumers are correct, and the OD22 consolidation is reflected. Missing: unsupported-client guidance (PRF6C-05), the testing-guide row (PRF6C-03), consistent draft labels (PRF6C-06), and V18 labels (PRF6C-07).
+- **Planning artifacts:** The CRB3 opening sections are clear and short. The one observable comprehension failure is the ambiguous D-labels and missing precedence statement (PRF6C-06). A fresh executor can't tell which V11 rule applies.
+
+### H. Structure, archive applicability, and completeness
+
+- `isPlanningComplete` is true.
+- `skip_specs` is absent. That is correct, because accepted behavior changes and deltas exist.
+- No ADDED requirement name collides with an accepted name. Every MODIFIED and REMOVED name exists in the accepted specs. `agent-action-runtime` is a new capability.
+- The governed-work MODIFIED blocks are unchanged by CRB3.
+- Structural archive applicability passes. The semantic conflicts are PRF6C-01 and PRF6C-02.
+
+### I. Proof effects and evidence reuse
+
+- CRB2 mechanical results stay reusable for unchanged code.
+- Already reopened by Task 24: V13–V18, plus reruns of V2, V4, V5, V6, V7, and V11.
+- These findings change V6, V11, V13, V14, V16, V17, and V18 as stated above, and move seven existing public tests into fixtures while keeping their claims.
+- HA1–HA3 remain pending, and nothing here is acceptance evidence.
+
+### J. Current-host checks
+
+| ID | Unknown fact | Smallest check | Expected | If contradicted, reopen only |
+|---|---|---|---|---|
+| HC1 | Same target | `git rev-parse HEAD`, clean status, branch; cited plan files unchanged since `f6c98fb7` | Same or unchanged descendant | Findings whose cited lines changed |
+| HC2 | Validation and inventory | `openspec validate confirm-governed-frame --strict --no-interactive`; `openspec show … --json --deltas-only` | Valid; 55 operations | §H |
+| HC3 | Test dependence (PRF6C-03) | Read `tests/agent-action-runtime.test.mjs` lines 55–189 | Hint-free retrievals run on the host checkout | PRF6C-03 test part |
+| HC4 | Reachable codes (PRF6C-04) | Search for `fail(`, `coded(`, and `new Error(` codes reachable from public operations | Listed codes present | PRF6C-04 addition list |
+| HC5 | Footer renderer use | Confirm Governance §10's renderer is `render-footer` | In use | PRF6C-04 operation list |
+| HC6 | `main` publication (N1) | `git ls-remote origin refs/heads/main`; local `main` | Local `89ceec8b` not on origin | N1 |
+| HC7 | Unsupported binding | `./osgk governance.confirm-frame retrieve --json` without a Codex thread | `unsupported-session-binding` (reproduced by the advisor) | PRF6C-05 evidence |
+| HC8 | Native-Codex identity (Feedback Item 2) | In a Codex session started without Paseo, check which thread identifier tool processes receive (for example `CODEX_THREAD_ID`) and whether it stays stable across turns | A stable per-thread identifier is present | The native-Codex binding design only; without it, native Codex uses PRF6C-05's Governance path until a host identity exists |
+
+### K. Change Update realization map
+
+| File | Edits | From |
+|---|---|---|
+| `proposal.md` (CRB3 section and plan tables) | Precedence paragraph; CRB3- prefixes; canary exclusion; HA1 V18 split; HA3 scope; V6 and V11 rows; add plan-owned V13–V18 rows carrying the amended text; after Roadmap Develop, add Codex-without-Paseo support to the outcome, V2, V12, V18, and HA1 | 06, 09, 07, 08, 03, 04, §M |
+| `design.md` | Precedence paragraph; two contract paragraphs; first-session paragraph; Documentation Plan labels, testing-guide row, unsupported-client guidance, journey proof cell; canary sentence | 06, 01, 03, 05, 07, 09 |
+| `specs/agent-action-runtime/spec.md` | Candidate sentence and scenario; referenced-facts requirement; fix requirement and scenario; YAML-definitions requirement; foundation sentence | 03, 01, 04, 02 |
+| `tasks.md` | Header labels; Task 24 intro; 24.1, 24.2, 24.3, 24.5, 24.6, 24.7, 24.8, 24.9 | 06, 01, 08, 03, N3/N4, 04, 05, 02, 07 |
+| `plan-review.md` | Preserve the PRF6C amendments to CRB3-D4, D4b, D5, D6, D7, D9 with precedence, and §M's owner feedback with its exact wording; leave `evidence/crb3-advisory-return.md` unchanged | 06, §M |
+
+### L. Recommended local route
+
+1. Run Preflight, recording human entry, bounded coverage, and rigor.
+2. Run HC1–HC7.
+3. Stage 2 dispositions PRF6C-01 to 09, N1–N5, and Feedback Items 1–5, including the roadmap impact of Feedback Item 2. Run HC8.
+4. Run a bounded Roadmap Develop correction for Item 1's supported client (Codex with and without Paseo; Pi still later).
+5. Run an owner-authorized Change Update using §K.
+6. Run a bounded Plan Review.
+7. Change Execute only under separate authority, then the originating Change Review, then HA1–HA3.
+
+### M. Owner feedback received during this review
+
+These items are owner input given in the advisory conversation on 2026-09-26, after the advisor's first findings preview. They enter local Stage 2 under their original source. They are recorded here with the owner's words; they are not advisor findings and grant no authority beyond their stated meaning.
+
+**Feedback Item 1 — Unavailable facts and missing rules.**
+- **Owner's words:** "If the action procedure mentions a fact that is not available then it shouldn't fail it should honestly just say the fact isn't observable currently and why. If referenced rules don't exist that should be caught by tests."
+- **Effect:** PRF6C-01's correction is rewritten to this rule. An unobservable fact never stops an instruction; it is shown as not observable now, with the reason. Broken rule links and other authoring mistakes are caught by an instruction-source test before release.
+- **Open for Stage 2:** the advisor also recommends that a rule section still missing at run time stops the instruction. The owner hasn't ruled on that safeguard.
+
+**Feedback Item 2 — Supported clients.**
+- **Owner's words:** first "The command should work in codex and pi", then "Ok let's just start with codex compatibility only for now.", then "Governance should work with and without paseo."
+- **Advisor's reading:** Codex support now includes Codex without Paseo. Pi support is deferred and stays with the separate change the existing requirement "Production readiness depends on Pi-through-Paseo compatibility" already names. Governance must also keep working when the command can't be used, which PRF6C-05 provides.
+- **Effect:** Today the session binding needs both `CODEX_THREAD_ID` and `PASEO_AGENT_ID` (`facts.mjs:160–162`, `session.mjs:28`), so Codex without Paseo is unsupported. Supporting it changes Item 1's supported-client boundary; the reviewed roadmap names only the Codex-through-Paseo journey. Recommended route: Stage 2 records the roadmap-layer effect, then a bounded Roadmap Develop correction, then the Change Update adds:
+  - a session binding for a Codex thread with no Paseo agent (the Paseo agent field is empty, and the binding key and isolation still separate threads and worktrees);
+  - Paseo placement checks (`PASEO_AGENT_CWD`) applied only when the session is Paseo-bound;
+  - V2 isolation cases for the new binding, including a Paseo and a non-Paseo session in the same worktree;
+  - a real native-Codex observation in V12 and V18, labelled separately;
+  - runtime-guide and entry-block wording that names both supported Codex paths.
+- **Depends on:** HC8. If native Codex gives tool processes no stable thread identifier, native Codex keeps PRF6C-05's Governance path until a host identity exists.
+- **Unchanged:** Clients outside the supported set (including Pi for now) still need PRF6C-05's working fix and snapshot instructions.
+
+**Feedback Item 3 — Kit default.**
+- **Owner's words:** "Agree w the other recommendation", given in reply to the recommendation that "making confirmation the kit default" means the first kit release that installs the entry block in other projects.
+- **Effect:** PRF6C-09 is settled with that meaning. Item 1 can complete as planned, and that first release waits for the paired canary and a separate owner decision.
+
+**Feedback Item 4 — Improvement work on a change branch.**
+- **Owner's words:** "Users should be able to work on improvements on a change branch."
+- **Effect:** PRF6C-03's correction supports this. The Stage 2 instruction tells the agent to bind a non-candidate target first, with `retrieve --change '<improvement>'`, so improvement work on a change branch needs no failed call. V13 covers it. Improvement-branch candidates and target kinds stay with the separate target-enrichment change named by the roadmap.
+
+**Feedback Item 5 — Roadmap work on a branch.**
+- **Owner's words:** "Also ideally roadmap work could be completed on a branch and then merged to main …. But merge to main is critical. That seems out of scope"
+- **Effect:** Out of scope for this change; no task is created. It is recorded so a later improvement or roadmap item can take it up. It relates to N1: the reviewed roadmap commits currently exist only on local `main`.
+
+## PRF6C Change Update return — 2026-09-26
+
+The owner authorized the bounded correction after Plan Review Stage 2 at
+`66fe0d27`. This Update preserves the complete Issue #82 Plan Review packet
+above, with the Stage 2 deferral of native Codex controlling its scope. It
+revises the current proposal, design, `agent-action-runtime` delta, and Task 24;
+this record supplies the local execution source. The roadmap and other deltas
+are unchanged. The prior reviewed CRB3 plan checkpoint remains a relied-upon
+predecessor. The new working commit is a successor, not an amendment.
+
+The corrected result keeps the v3 target-and-authority frame, v1 snapshot,
+private binding and exact retry, one route source, supported
+Codex-through-Paseo journey, wrapper-owned checkpoints, and HA1–HA3 pending.
+It adds no native-Codex binding, Pi support, or Windows/Linux support claim.
+The next separate change must qualify the complete owner-named client,
+platform, and Paseo matrix. The optional fact reduction and route-heading
+split from PRF6C remain deferred.
+
+Proposal: current exclusions, V6, V11, V13–V18, HA1, HA3, and canary boundary
+are revised. Design: reference behavior, candidate binding, Documentation Plan,
+client fallback, and canary boundary are revised. The runtime delta changes
+ADDED requirements for candidate binding, references, fixes, YAML definitions,
+and the reusable foundation. Task 24 now points to repository-local CRB3 and
+PRF6C realization and names all implementation and proof obligations.
+Historical Tasks 1–23 and their completed evidence remain unchanged.
+
+OpenSpec 1.8.0 status reports all four planning artifacts complete. The
+`skip_specs` marker remains absent because this correction changes accepted
+behavior. Show reports 55 delta operations. The only delta file edited here is
+`agent-action-runtime/spec.md`, whose changed operations are ADDED; all four
+`governed-work` MODIFIED blocks retain the same complete text and scenarios
+as at `f6c98fb7`. The earlier direct accepted-scenario comparison therefore
+remains applicable to them. Strict validation and `git diff --check` pass.
+
+CRB2 mechanics and proof remain reusable only where neither CRB3 nor PRF6C
+changes their assumptions. Reopen V2, V4–V7, V11, and V13–V18 as named in Task
+24. Generated V18 measurements cannot prove a real client journey. The first
+owner-started Codex-through-Paseo observation and HA1–HA3 stay pending after
+delivery and independent Change Review. The release canary and kit-default
+decision remain later gates. No implementation or acceptance is claimed.
+
+Return the corrected plan to Plan Review Preflight. It must independently test
+repository-only realization fidelity, delta applicability, proof and
+Documentation Plan coherence, and acceptance preview before calling the plan
+stable. If stable, Execute still needs separately qualified authority.

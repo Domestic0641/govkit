@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "Adopt the reviewed cli-agent-actions roadmap files from main into change/confirm-governed-frame so they match main, then apply the Issue #82 Change Review Stage 2 correction through Change Update and return the corrected complete plan to Plan Review. Do not implement delivery, accept Human Acceptance, complete, archive, push, publish, or close Issues."
+    grant: "Apply the bounded PRF6C planning corrections for confirm-governed-frame through Change Update and return the corrected plan to Plan Review. Keep Item 1 within its reviewed Codex-through-Paseo boundary. Defer broader support to the next separately governed change, which must confirm Codex and Pi on Windows and Linux, each with and without Paseo. Do not implement delivery, accept Human Acceptance, complete, archive, push, publish, or close Issues."
     provenance:
-      - "Current owner request: Update change/confirm-governed-frame from main so its roadmap files match main's reviewed version, then continue the #82 route with Change Update."
-      - "Issue #82 Stage 2 dispositions recorded at 9f40ffb1; reviewed roadmap on main at 48544a89."
+      - "Current owner request: Please proceed, following the PRF6C Stage 2 handoff at 66fe0d27."
+      - "Owner direction: Defer codex only support but the next chnage needs to confirm support for codex and pi across windows and Linux with and without paseo."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

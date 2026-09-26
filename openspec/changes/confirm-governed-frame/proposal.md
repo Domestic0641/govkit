@@ -1,4 +1,13 @@
-## Current CRB3 correction for Plan Review — 2026-09-26
+## Current PRF6C-corrected CRB3 plan — 2026-09-26
+
+This section and Task 24 control where they differ from the previous baseline.
+Branch-candidate retrieval and its printed fix replace the earlier claim that
+ordinary retrieval never needs `--change`. YAML declares observed and
+mechanical facts; procedure links select shown facts and rules. The two
+conditional-rule options retire. CRB3-D4/D4b replace PR667-D2/D3 as stage
+source drafts. Earlier unprefixed D1–D10 references mean the controlling
+packet in `evidence.md`. The PRF6C amendments preserved there take precedence
+over matching CRB3 drafts.
 
 The [reviewed Item 1 roadmap](../../../roadmaps/cli-agent-actions/roadmap.md) is
 now present from `main` through its reviewed Addendum A1 at `89ceec8b`. The [Issue #82 Stage 2 record](findings.md)
@@ -17,7 +26,7 @@ and rule sections; reads valid routes from one Governance table; gives every
 failure a useful fix and every operation help; and writes a snapshot from the
 accepted frame through one public command. It keeps the v3 frame, v1 snapshot
 envelope, request binding, private transport, workflow-owned checkpoint, and
-independent gates. The exact affected and preserved surfaces, drafts D1–D10,
+independent gates. The exact affected and preserved surfaces, drafts CRB3-D1–D10,
 host checks H1–H9, and proof V13–V18 are preserved in
 [the change-local advisory support](evidence/crb3-advisory-return.md).
 
@@ -33,7 +42,13 @@ Wrapper boilerplate migration belongs to Items 3–4. Computed route
 eligibility beyond target-kind checks, structured review and acceptance
 records, enforcement, transcript replay, per-step model choice, and a
 lower-reasoning-agent Plan Review task check remain conditional candidates.
-None is part of this correction.
+None is part of this correction. Completing Item 1 does not make confirmation
+the kit default for installed projects. A release that installs the
+confirmation-first entry block in other projects waits for the roadmap's
+paired canary and a separate owner decision; Change Complete records this
+dependency with Item 1's result. Native Codex support is deferred. The next
+separately governed change must confirm Codex and Pi on Windows and Linux,
+each with and without Paseo, before claiming that coverage.
 
 AE1 adds new-session target binding, route-list, and CLI failure proof (V13,
 V15, V16). AE2 adds reference and loader proof (V14). AE3 adds the public
@@ -124,13 +139,19 @@ Prove instruction-source/schema distribution, reference generation, retirement o
 | **V3 — Selection and route** | Verify ordinary target resolution, absent generic objective, explicit wrong hint, changed target during request, and source coalescing. Same frame plus legitimate workflow progress can yield another route. A wrong or arbitrary route is refused; task completion alone never proves admission. |
 | **V4 — Actual instructions** | Generate real no-change Stage 1 and first/requalified Stage 2. Follow each exact example through the public command. Check finite anchors, source-owned order, one rule/procedure owner, actual request visibility, complete restrictions, useful formatting, and explicit next action. A grep for headings is insufficient. |
 | **V5 — Retry/currentness** | Identical accepted payload returns the same historical revision; same request with changed decision, route, grant, or provenance conflicts. Tampering, unavailable packet, schema/rule/template identity drift, stale facts, and competing writers preserve accepted state. |
-| **V6 — Reusable foundation** | Reuse the existing disposable alternate-action test with an existing and a new fact. Exercise real loader, selected sources, input/output validation, transport, and presenters. Do not modify confirm-frame internals to make it work or ship the fixture as production. |
+| **V6 — Reusable foundation** | Move the existing disposable alternate-action test to the CRB3 definition shape, with an existing and new fact, one linked rule section, and its own option and fix table. Exercise the real loader, instruction-source checks, input/output validation, transport, presenters, and shared dispatcher help and fix output. Do not modify confirm-frame internals or ship the fixture. |
 | **V7 — Files and Git** | Preserve symlink/path/type/private-permission checks, ordinary collaborative project modes, exclusive temporary files, and owned cleanup. Assert retrieve/decide/submit do not change index/HEAD/tracked files. Only authorized checkpoint projection creates/updates the tracked frame; verify exact blob and failure truth. |
 | **V8 — Workflow handoffs** | Exercise Initiate→Plan Review and Execute→Change Review using exact predecessor results and existing gate authority, with unchanged frame. Contrast Plan Review→Execute without authority, missing acceptance→Complete, owner prohibition, failed receiving gate, and incorrect target. These must stop correctly without invented sequence/status fields. |
 | **V9 — Fallback** | Change candidate Governance and confirm direct reads use the qualified immutable source and needed linked versions. Missing source gives an exact limitation. Old --safety cannot silently invoke normal work. Recovery cannot restore revoked authority. |
 | **V10 — Distribution** | Use existing clean-target install/update fixtures and bundle checks. New sources arrive, unrelated files stay unchanged, obsolete imports/commands are removed intentionally, and source project state is excluded. No user hook/global harness config changes. |
-| **V11 — Plan/document consistency** | Inspect the actual three-delta inventory and compare each retained MODIFIED block with complete accepted requirement and scenario meaning, then run strict validation. Confirm the accepted `governed-review` requirement and Operations checkpoint policy are unchanged. Check canonical owner/consumer links, current-main overlap, generated drift, and applicable D1–D10 drafts with PR667-D2/D3 precedence for stage instructions. Preserve history rather than a repository-wide terminology rewrite. |
+| **V11 — Plan/document consistency** | Inspect the actual three-delta inventory and compare retained MODIFIED blocks with complete accepted meaning, then run strict validation. Confirm accepted `governed-review` is unchanged and Operations changes only by CRB3-D9's mechanical sentence. Check canonical links, current-main overlap, generated drift, controlling-packet D1–D10 for unchanged surfaces, and CRB3-D1–D10 with PRF6C amendments for Task 24. CRB3-D4/D4b replace PR667-D2/D3 as stage-source drafts. Preserve history. |
 | **V12 — Supported client** | Observe actual Codex-through-Paseo retrieval, complete file read, valid submission, visible short header, dispatch, and response to the human. Record unavailable resume/compaction/Windows/Pi cases as unavailable, not simulated successes. |
+| **V13 — Branch candidate** | In a temporary repository with controlled branch and change directory, prove first-try candidate submission, refusal and printed fixes for another change and a non-change target, an improvement target reached by an up-front explicit hint, operate/unresolved, hint precedence, and no candidate on other branches, detached HEAD, or a missing directory. Public tests must not depend on this host branch. |
+| **V14 — Instruction references** | Check shipped sources and small broken copies for bad links, conditional paths, duplicate headings, unknown or mechanical fact references, and unused shown facts. Show unavailable named facts with reasons without stopping; stop on a missing linked rule at run time; include changed mechanical facts only in Stage 1 changes. Record dropped rule sections. |
+| **V15 — Entry routes** | Read only Governance's entry-route table, reject unknown and support-skill routes, preserve `direct-work` admission, and inspect emitted route guidance. |
+| **V16 — CLI help and fixes** | Exercise public failure paths for exact action-owned fixes and the general coded/uncoded fallback. Confirm top-level and per-operation help for all eight operations and real standard input. Every printed failure has a fix. |
+| **V17 — Snapshot** | Write the v1-envelope/v3-frame snapshot from accepted state, report path, SHA-256 and revision, keep index and HEAD unchanged, refuse without a frame, and verify exact committed blob through the wrapper checkpoint. Check unsupported-client manual projection guidance. |
+| **V18 — Fresh journey** | Generated: measure Stage 2/Stage 1 instruction bytes and a one-read, retrieve-and-submit path with zero failures in a fresh change-branch fixture. Client-observed: record actual calls, failures, bytes read, first-try result, and verbatim header in the first owner-started fresh Codex-through-Paseo session after delivery. Compare each labelled part with the 30,484-byte/eight-call/two-failure baseline; one session gives no reliability rate. |
 
 Run the existing executable inventory, not a guessed `npm test` script. Known focused entry points include:
 
@@ -146,7 +167,7 @@ The host first verifies these paths and the qualified OpenSpec version. Use the 
 
 ### Human Acceptance 1: The supported owner interaction is understandable
 
-After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request in a fresh change-branch session, retrieves without a repeated target, establishes the first frame on the first valid submission, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response. Report V18's actual instruction bytes, calls, failed calls, and first-try result against the recorded 30,484-byte/eight-call/two-failure baseline; these measurements do not replace the owner's judgment.
+After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request in a fresh change-branch session, retrieves without a repeated target, establishes the first frame on the first valid submission, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response. Report V18 in two labelled parts against the 30,484-byte/eight-call/two-failure baseline. Generated evidence measures actual Stage 2 and Stage 1 instruction bytes and the minimal public path in a fresh fixture binding on a change branch. Client-observed evidence records the agent's actual calls, failed calls, bytes read, first-try result, and verbatim header in the first owner-started fresh Codex-through-Paseo session after corrected delivery. One session is not a reliability rate, and these measurements do not replace the owner's judgment.
 
 Acceptance question: **Is the target, permission basis, current entry route, and next step clear with less reconstruction and corrective prompting?** Packet size is evidence, not a substitute for this judgment or permission to truncate restrictions.
 
@@ -158,7 +179,14 @@ Acceptance question: **Can the owner tell what remains reliable, what was not pe
 
 ### Human Acceptance 3: Canonical ownership and migration are complete
 
-Inspect D1–D7's delivered surfaces, the actual schemas, and the retained generic runtime/templates. Confirm no persistent route/status/sequence, no duplicated Governance session-status/compatibility model, no mandatory QFD classifier, no wrapper frame updates, and no hidden loss of declarations, gates, or permission constraints. Confirm preserved source realization makes later work repository-only.
+Inspect the controlling-packet D1–D7 surfaces, the actual schemas, and the
+retained generic runtime and templates. Inspect CRB3's single owners: the
+Governance entry-route table, the runtime guide's command and reference
+convention, the header rule, and the action definition shape. Confirm no
+persistent route, status, or sequence; no duplicate Governance session or
+compatibility model; no mandatory QFD classifier; no wrapper frame updates;
+and no lost declarations, gates, or permission constraints. Confirm that
+preserved source detail makes later work possible from this repository alone.
 
 Acceptance question: **Does each semantic or procedural fact have a clear owner, and is this the smallest complete implementation of the approved architecture?**
 

@@ -5,7 +5,8 @@ Change Review Stage 2 and the reviewed roadmap's adoption from `main` through
 Addendum A1 at `43031e56`. Tasks 1–23 remain checked historical delivery; their checks do
 not prove Task 24 or HA1–HA3. The detailed accepted remedies, preserved
 surfaces, drafts D1–D10, host checks H1–H9, and proof V13–V18 are in
-[CRB3 advisory support](evidence/crb3-advisory-return.md), with local
+[CRB3 advisory support](evidence/crb3-advisory-return.md), amended by the
+[PRF6C return](evidence.md#prf6c-plan-review-source-and-scope-decision--2026-09-26), with local
 dispositions in [findings](findings.md). An executor can use these repository
 files without the remote Issue. The reviewed roadmap assigns target
 enrichment and Mode/direct-work changes to a separate change after Item 1 HA;
@@ -421,62 +422,89 @@ the corrected result. Prior tasks stay checked as history. These tasks are
 implementation units after stable Plan Review and separate execution authority,
 not one commit per checkbox. No task grants Human Acceptance or completion.
 
-## 24. Deliver the session-evidence review correction (CRB3)
+## 24. Deliver the session-evidence review correction (CRB3/PRF6C)
 
-The exact affected and preserved surfaces and drafts CRB3-D1–D10 are in
-`evidence/crb3-advisory-return.md` §§G–L; the local dispositions, reviewed
-roadmap boundary, and proof limits are in `findings.md` and `evidence.md`.
-Section K maps the drafts to existing files. Apply the reviewed roadmap's
-separate target-enrichment dependency and canary timing where they supersede
-the advisor's earlier deferral table. Leave all prior tasks checked as
-historical work.
+The existing [CRB3 support](evidence/crb3-advisory-return.md) supplies
+CRB3-D1–D10 and H1–H9. The complete
+[PRF6C correction source](evidence.md#prf6c-plan-review-source-and-scope-decision--2026-09-26)
+supplies the exact amendments, scenarios, fixes, proof, and host checks. The
+local [Stage 2 record](plan-review.md#prf6c-external-advice-receipt-and-stage-2--2026-09-26)
+controls conflicts: native Codex work is deferred. Build none of the features
+excluded by the proposal's current section; the reviewed roadmap names their
+owners and timing. CRB3-D4/D4b replace PR667-D2/D3 as stage-source drafts.
+Leave Tasks 1–23 checked as history. The affected proof cases are V2, V4–V7,
+V11, and V13–V18 in the proposal.
 
-- [ ] 24.1 Implement the §H.1 reference convention in the existing stage
-  procedures and shared loader: linked heading sections, conditional paths,
-  referenced fact IDs, first-reference order, section identity, and the named
-  loader refusals. Retire `rules.yaml`, the action `rules` key,
-  `requiredRules`/`validateRules`, and the two conditional options with an
-  obsolete-option fix. Preserve canonical rule text and private diagnostics.
-  Verify V14 and rerun affected V4/V6 checks.
-- [ ] 24.2 Apply §H.2's action definition: observed `facts`, CLI-only
-  `mechanicalFacts`, and action-owned option and failure-fix tables. Remove
-  the dispatcher's confirmation-specific option branch; add no replacement
-  special case. Verify V14 and V16.
-- [ ] 24.3 Add `target.candidate` from an existing `change/<id>` branch on a
-  fresh binding and bind its change facts without selecting the semantic
-  target. Give the different-existing-target refusal its exact
-  `retrieve --change <id>` fix. Regenerate the fact reference. Verify V13;
-  rerun affected V2/V5 checks and preserve CRB2-01.
-- [ ] 24.4 Use Governance's `#### Entry routes` table as the only accepted
-  route inventory. Reject support skills and unknown routes with a fix; retain
-  `direct-work`'s existing gate. Verify V15.
-- [ ] 24.5 Add `snapshot` with `checkpoint-projection-write` only for that
-  operation. Write the accepted v1-envelope/v3-frame file without hand-built
-  input, staging, or committing; refuse when no accepted frame exists. Verify
-  V17 and rerun affected V7 checks.
-- [ ] 24.6 Apply D7's CLI input, help, fixes, printed root-launcher commands,
-  success header, saved Stage 1 path, and completion marker. Verify V16,
-  including the coded-failure fix inventory and actual standard input.
-- [ ] 24.7 Apply D1–D5, D8, and the U1-approved mechanical D9 sentence to the
-  named canonical documents, entry block/template, and stage procedures.
-  Preserve unrelated rules and reader paths. Verify links, managed-block
-  parity, distribution, actual instructions, and absence of bare `osgk`
-  commands or a second route list.
-- [ ] 24.8 Verify D10's already planned ADDED `agent-action-runtime` and
-  `governed-work` requirements against delivered behavior. Compare retained
-  accepted scenarios and the resulting archive effect. Reconcile the
-  proposal and design with the delivered contract; preserve `skip_specs`
-  absent and accepted `governed-review`/Operations checkpoint meaning. Verify
-  V11 and strict OpenSpec validation; do not edit protected plan meaning
-  during Execute.
-- [ ] 24.9 Reconcile the generated reference, distribution, HA journey, and
-  evidence with actual delivery. Replay the fresh change-branch journey
-  (V18), reporting bytes, calls, failed calls, first-try result, and the
-  verbatim header against the recorded baseline. Add §C and O6 to
-  voluntary-invocation evidence. Run focused affected checks, catalog check,
-  distribution and link checks, and whitespace check. Preserve HA1–HA3,
-  default-path canary, restoration, completion, archive, and publication as
-  later decisions.
+- [ ] 24.1 Implement the linked-heading and fact-ID reference convention in
+  the existing Markdown stage sources and loader. Use first-reference order,
+  bounded section extraction that ignores fenced headings, section identity,
+  and conditional path references. Retire `rules.yaml`, the action `rules`
+  key, `requiredRules`/`validateRules`, and the two obsolete options with
+  fixes. Move the disposable second action to this shape: one Markdown
+  procedure linking a kit heading and naming a catalog fact, `facts` and
+  `mechanicalFacts`, no `rules` key. An instruction-source test checks shipped
+  and small bad copies for broken links/paths, duplicate or missing headings,
+  unknown or mechanical fact references, and unused shown facts. At run time
+  show an unobservable named fact with its reason; refuse a missing rule
+  section. Stage 1 lists changed mechanical facts but not unchanged standing
+  mechanical facts. Verify V4, V6, and V14.
+- [ ] 24.2 Declare observed and mechanical facts and action-owned options and
+  fixes. Remove confirmation-specific option branches from the shared
+  dispatcher. Give the disposable action its own option and fix table and
+  prove shared help, unknown-option, and fix output without a special branch.
+  Run the actual loader, input/output, transport, and presenter path in V6.
+- [ ] 24.3 Bind a fresh `change/<id>` branch candidate to the issued request
+  when its change directory exists, unless explicit `--change` takes
+  precedence. The candidate supplies facts but does not decide the frame
+  target. For another change or a non-change target, print the exact fresh
+  `retrieve --change '<target>'` fix before route resolution or CAS. The
+  option accepts any target identity; only existing change directories add
+  change facts. Stage 2 tells an agent whose request concerns an improvement
+  or roadmap to bind that target up front. Move every public hint-free
+  retrieval test off the host checkout into a controlled temporary repository
+  or give it an explicit hint. V13 covers candidate, alternate target,
+  improvement, operate/unresolved, branch, detached, and missing-directory
+  cases. Rerun V2/V5 and preserve CRB2-01.
+- [ ] 24.4 Read Governance's `#### Entry routes` table as the only valid route
+  inventory. Reject support-skill and unknown routes with a fix; preserve
+  `direct-work`'s gate. Verify V15.
+- [ ] 24.5 Add the public `snapshot` operation, with
+  `checkpoint-projection-write` declared only in its operation-effect table
+  and undeclared use rejected. Write the v1-envelope/v3-frame projection from
+  accepted state without staging or committing. Print path, SHA-256, and
+  accepted revision. Refuse absent frame with a fix. Verify V17 and rerun V7.
+- [ ] 24.6 Apply CRB3-D7 with PRF6C-04/05: real `--judgment -` input, top-level
+  and per-operation help for all eight operations, action-owned fixes for
+  agent-facing errors, a general fix for other coded errors, and
+  `internal-error` with that fix for uncoded exceptions. Include malformed
+  judgment, missing-value, stale-session, unsupported-binding, and snapshot
+  cases in V16/V17. Every public failure prints `fix`; printed commands name
+  the root launcher. Success prints the revision and verbatim header; Stage 1
+  names its saved path and completion marker.
+- [ ] 24.7 Apply CRB3-D1–D5, including D4b, CRB3-D8, and the amended
+  mechanical CRB3-D9 sentence to the named canonical documents, entry block,
+  template, and stage procedures. For an unsupported client, use Governance's
+  direct target-and-authority path and write the v1 snapshot envelope by hand
+  as the runtime guide shows. Keep Operations' checkpoint policy intact.
+  Check links, managed-block parity, distribution, actual instructions,
+  dropped rule sections, and absence of bare `osgk` commands or a second
+  route list.
+- [ ] 24.8 Verify the amended `agent-action-runtime` requirements, including
+  referenced facts/rules, YAML definitions, foundation reuse, candidate
+  binding, and failure fixes, plus the affected `governed-work` delta. Compare
+  retained accepted scenarios and archive effect. Reconcile proposal and
+  design with delivery. Keep `skip_specs` absent; preserve accepted
+  `governed-review` and Operations policy. Run V11 and strict validation;
+  Execute cannot edit protected plan meaning.
+- [ ] 24.9 Reconcile generated reference, distribution, testing-guide row,
+  journey, and evidence with actual delivery. Record V18 Generated bytes and
+  the one-read retrieve/submit path in a fresh fixture; prepare the
+  Client-observed slot for the first owner-started fresh Codex-through-Paseo
+  session after delivery. Do not simulate client calls. Compare both with
+  the recorded baseline and preserve the verbatim header. Add §C and O6 to
+  voluntary-invocation evidence. Run the focused affected checks, catalog,
+  distribution, link, and whitespace checks. HA1–HA3, the paired canary,
+  restoration, completion, archive, and publication remain later decisions.
 
 Task 24 changes protected plan meaning and implementation obligations. It
 authorizes no delivery work until stable Plan Review and a qualified Execute

@@ -48,8 +48,10 @@ The runtime SHALL locate the session before selecting target-specific facts.
 Normal retrieve, decide, and submit SHALL NOT require repeated target input.
 Bootstrap hints SHALL remain non-authorizing and conflicts SHALL require
 requalification rather than silently changing target.
-In a new session, a `change/<id>` branch for an existing change SHALL supply
-a candidate whose facts are bound; the candidate SHALL NOT decide the target.
+In a session without a usable accepted record, a `change/<id>` branch for an
+existing change SHALL bind the issued request to that candidate; the candidate
+SHALL NOT decide the frame target, and a judgment naming another target SHALL
+be refused with the exact command for a fresh request bound to that target.
 
 #### Scenario: Normal continuation omits a change argument
 - **WHEN** a usable session contains an exact OpenSpec target
@@ -67,10 +69,11 @@ a candidate whose facts are bound; the candidate SHALL NOT decide the target.
   candidate and a valid submission for that change succeeds without a second
   retrieval
 
-#### Scenario: The agent chooses a different existing change
-- **WHEN** the submitted target is an existing change other than the bound one
-- **THEN** submission is refused and prints the exact command for a fresh
-  request bound to that change
+#### Scenario: The agent chooses a target other than the candidate
+- **WHEN** a request is bound to a branch candidate and the submitted target is
+  another existing change or a target that is not an OpenSpec change
+- **THEN** submission is refused without changing state and prints the exact
+  `retrieve --change` command for that target, whose fresh request accepts it
 
 ### Requirement: Two stages have small explicit semantic outputs
 Stage 1 SHALL display the exact frame, relevant prior/current evidence, material
@@ -109,9 +112,10 @@ SHALL remain in private or explicit diagnostic material.
 
 ### Requirement: Reuse a finite declarative action foundation
 The runtime SHALL retain registered actions, action-owned input/output,
-selected facts and canonical rules, inert templates, finite anchors, private
-transport, and reusable governed-record mechanics. Procedure, presentation,
-selection, and serialization SHALL each have one owner. Unknown references,
+declared facts and linked canonical rule sections, inert templates, finite
+anchors, private transport, and reusable governed-record mechanics. Procedure
+and display selection, observation selection, presentation, and serialization
+SHALL each have one owner. Unknown references,
 unsafe paths, or executable configuration SHALL fail before effects.
 
 #### Scenario: A disposable second action exercises the shared boundary
@@ -157,22 +161,43 @@ session frame without staging or committing.
   refuses when none exists, and leaves the index and HEAD unchanged
 
 ### Requirement: Instructions contain only referenced facts and rules
-A stage instruction SHALL include a rule section only when a procedure step
-links to its heading and SHALL display a fact only when a step names it.
-Conditional rules SHALL be named by path and anchor for reading only when
-their condition applies. Loading SHALL fail on an unresolved reference, a
-duplicate heading slug, an unreferenced displayed fact, or a referenced fact
-that is not observed.
+A stage instruction SHALL include a rule section only when one of its
+procedure steps links to that heading, and SHALL show a standing fact only
+when one of its steps names the fact ID. Conditional rules SHALL be named by
+path and anchor for reading only when their condition applies. The action
+definition SHALL declare the facts it observes and SHALL mark facts used only
+by the CLI as mechanical; a mechanical fact SHALL NOT be shown as a standing
+fact. Stage 1 SHALL also list each observed fact that changed since the
+accepted revision. When a named fact cannot be observed for the current
+request, the instruction SHALL still be issued and SHALL say that the fact is
+not observable now and why. Automated tests over the shipped instruction
+sources SHALL fail on an unresolved link or conditional path, a missing or
+duplicate heading in a referenced file, an unknown or mechanical fact
+reference, and a non-mechanical declared fact that no stage names. If a
+linked rule section cannot be found at run time, the runtime SHALL refuse to
+issue the instruction rather than issue it incomplete.
 
-#### Scenario: An unreferenced fact is selected for display
-- **WHEN** an action displays a fact that no step names
-- **THEN** loading fails before any instruction is issued
+#### Scenario: A named fact is not observable now
+- **WHEN** a stage names `plan.progress` and no change target or candidate is bound
+- **THEN** the instruction is issued and says the fact is not observable now because no change is selected
+
+#### Scenario: A shipped instruction source has an authoring mistake
+- **WHEN** a shipped procedure links a missing heading or names an unknown fact, or the action declares a shown fact that no stage names
+- **THEN** the instruction-source test fails before the kit is released
 
 ### Requirement: Every failure states its fix
-Each coded CLI failure SHALL include one line naming the exact next command
-or decision, defined by the owning action. Every operation SHALL accept
-`--help`, standard input SHALL be available as `-`, and printed commands
-SHALL name the repository-root launcher.
+Every failure the CLI prints SHALL include a `fix` line naming the exact next
+command or decision. The owning action SHALL define fixes for its
+agent-facing failure codes. Any other coded failure SHALL keep its code and
+receive a general fix that says to report it and not to retry blindly or
+loosen file protections; an uncoded exception SHALL be reported as
+`internal-error` with that general fix. Every operation SHALL accept `--help`,
+standard input SHALL be available as `-`, and printed commands SHALL name the
+repository-root launcher.
+
+#### Scenario: A judgment does not match the printed shape
+- **WHEN** the submitted JSON has an unknown field or lacks a required one
+- **THEN** the failure keeps `judgment-schema-invalid` and its fix says to resubmit exactly the fields shown in the instruction's example
 
 #### Scenario: The agent passes standard input as a dash
 - **WHEN** the agent runs submit with `--judgment -` and JSON on standard input
@@ -288,32 +313,35 @@ on every value that can change the decision.
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
-The kit SHALL define the supported frame-confirmation action, canonical-rule
-catalog, and shared fact catalog in human-readable YAML. The action SHALL have a
-stable action identity, purpose, permitted effects, named fact and canonical
-rule references, one self-contained templated Markdown instruction source per
-confirmation stage, input contract, result contract, and failure boundary. Runtime code SHALL assemble the action from that
-definition, SHALL reject unknown or unsafe references, and SHALL NOT treat the
-YAML as executable shell or a general expression language.
+The kit SHALL define the supported frame-confirmation action and the shared
+fact catalog in human-readable YAML. The action SHALL have a stable action
+identity, purpose, permitted effects, observed and mechanical fact
+declarations, one self-contained templated Markdown instruction source per
+confirmation stage, input contract, result contract, and failure boundary.
+Rule sections SHALL be selected only by heading links in those sources; the
+kit SHALL NOT keep a separate rule catalog. Runtime code SHALL assemble the
+action from the definition and its sources, SHALL reject unknown or unsafe
+definition entries, and SHALL NOT treat YAML or Markdown as executable shell
+or a general expression language.
 
-Each source SHALL own that stage's procedure and visible order. YAML SHALL
-select sources, facts, and rules without copying procedural prose or
-maintaining a competing layout.
+Each source SHALL own that stage's procedure, visible order, and shown facts
+and rules. YAML SHALL select sources and observed facts without copying
+procedural prose or maintaining a competing layout.
 
 #### Scenario: Supported action is assembled
 - **WHEN** the agent requests Stage 1 of the admitted frame-confirmation action
-- **THEN** the runtime resolves the compact contract and selected observation comparison without including full canonical rule text
+- **THEN** the runtime resolves the compact contract, the selected observation comparison, and only the rule sections Stage 1 links, without whole standards or unreferenced facts
 
 #### Scenario: Full action context is assembled conditionally
 - **WHEN** the agent or runtime requires Stage 2 requalification
-- **THEN** the runtime resolves every named supplier and applicable canonical rule source and returns the complete readable context with source identities and limitations
+- **THEN** the runtime resolves every declared supplier and each rule section the Stage 2 source links, and returns the complete readable instruction with source identities and limitations
 
 #### Scenario: Owner inspects definitions
-- **WHEN** an owner reviews the action, rule, fact, or committed-frame definition
-- **THEN** each owner-maintained source uses readable YAML and the committed snapshot is rendered as readable YAML rather than JSON syntax
+- **WHEN** an owner reviews the action, fact, or committed-frame definition
+- **THEN** each owner-maintained definition uses readable YAML, rules are read in their canonical Markdown documents, and the committed snapshot is rendered as readable YAML rather than JSON syntax
 
-#### Scenario: Action definition contains an unknown reference
-- **WHEN** the YAML names an unregistered fact, rule, unsafe path, or unsupported effect
+#### Scenario: Action definition contains an unknown entry
+- **WHEN** the YAML names an unregistered fact, unsafe path, or unsupported effect
 - **THEN** assembly fails closed without running the action or falling through to another action
 
 ### Requirement: Session state is isolated and conflict-safe

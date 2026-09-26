@@ -1,4 +1,13 @@
-## Current correction: session-evidence review (CRB3) — 2026-09-26
+## Current correction: PRF6C review of CRB3 — 2026-09-26
+
+This section and Task 24 control where they differ from the previous baseline.
+Branch-candidate retrieval and its printed fix replace the old claim that
+ordinary retrieval never needs `--change`. YAML declares observed and
+mechanical facts; procedure links select shown facts and rules. The two
+conditional-rule options retire. CRB3-D4/D4b replace PR667-D2/D3 as stage
+source drafts. Earlier unprefixed D1–D10 references mean the controlling
+packet in `evidence.md`; the PRF6C amendments preserved there take precedence
+over matching CRB3 drafts.
 
 ### Outcome and retained boundary
 
@@ -9,7 +18,7 @@ instruction selection, route validation, CLI guidance, and checkpointing. The
 current plan corrects those failures before HA1–HA3. Its full attributed
 realization is [CRB3 advisory support](evidence/crb3-advisory-return.md), with
 local Stage 2 decisions and limits in [findings](findings.md). The exact
-drafts D1–D10 are execution sources after stable Plan Review, not authority to
+drafts CRB3-D1–D10 are execution sources after stable Plan Review, not authority to
 edit kit code now.
 
 Keep the v3 target-and-authority frame, transient route, private request
@@ -27,15 +36,26 @@ to a heading in an allowed kit Markdown file; the loader takes that section
 once, in first-reference order, through the next same-or-higher heading and
 records its path, slug, and content hash. A conditional rule is a backtick
 path and anchor read by the agent only when the stated condition holds. A
-displayed fact is a backtick catalog ID named by a procedure step. Reject
-broken references, duplicate slugs, unobserved referenced facts, and selected
-display facts with no procedure reference. This replaces the `rules.yaml`
-inventory and its two conditional-rule options; it preserves the canonical
-rule text and finite, inert procedure sources. Section H.1 and drafts D2–D4
-in the support file specify the exact extraction and source edits.
+displayed fact is a backtick catalog ID named by a procedure step.
 
-The action definition declares observed `facts` and CLI-only
-`mechanicalFacts`; procedure references select visible facts and rules.
+Automated tests catch authoring mistakes in shipped instruction sources:
+broken links or conditional paths, missing or duplicate headings, unknown or
+mechanical fact references, and non-mechanical declared facts that no stage
+names. At run time, each stage shows its referenced facts once in
+first-reference order. An unobservable named fact appears with its reason;
+a missing linked rule section stops the instruction. Stage 1 also lists every
+observed fact changed since the accepted revision, including mechanical facts,
+with before and after values. Heading extraction ignores fenced code. This
+replaces `rules.yaml` and its two conditional-rule options while preserving
+canonical rule text and inert procedure sources. The CRB3 support §H.1 and
+CRB3-D2–D4, as amended by PRF6C, supply the exact source edits.
+
+The action definition lists facts it always observes in `facts` and marks
+CLI-only facts in `mechanicalFacts`. Catalog facts that apply only to a bound
+change join when a change target or branch candidate is bound;
+`mechanicalFacts` may name them. For confirmation, OpenSpec runtime, health,
+schema, change identity, and plan artifacts are mechanical; `plan.progress`
+is shown. Procedure references select visible facts and rules.
 Per-action contracts own operation options and failure fixes. The shared
 dispatcher loses its confirmation-specific option branch without gaining a
 new one. Keep remaining confirmation-specific packet behavior for later work
@@ -45,12 +65,20 @@ separate or conditional as the roadmap specifies.
 
 ### First session, routes, CLI, and checkpoint
 
-For a new binding on `change/<id>` with an existing change directory, retrieve
-binds that change's facts and shows `target.candidate`. The submitted target
-still comes from the owner's request. A different existing target is refused
-with the exact `retrieve --change <id>` recovery command. Other branches and
-missing directories supply no candidate. Preserve the CRB2 request-to-target
-comparison and its refusal before route resolution or CAS.
+When a binding has no usable accepted record and the branch is `change/<id>`
+with an existing `openspec/changes/<id>/` directory, retrieve binds the request
+to `<id>` exactly as `retrieve --change <id>` would, observes its change facts,
+and shows `target.candidate`. An explicit `--change` hint takes precedence over
+the branch. The candidate is not the frame target: the agent still decides the
+target from the owner's request. A submission naming the candidate succeeds
+without a second retrieval. A submission naming any other target—another
+existing change or an objective, improvement, or roadmap target—is refused
+before route resolution or CAS with `frame-target-conflicts-with-request` and
+the fix `./osgk governance.confirm-frame retrieve --change '<target>'`. That
+option binds any target identity; only an existing change directory adds
+change facts. `operate` and `unresolved` need no target. Other branches,
+detached HEAD, and missing change directories supply no candidate, and the
+CRB2-01 rules for unbound requests stay unchanged.
 
 Governance's `#### Entry routes` table is the sole valid route list. Skill
 routes enter at the start of their skill; `direct-work` retains its current
@@ -64,8 +92,8 @@ completion marker; both stage procedures require reading through it.
 
 The public `./osgk governance.confirm-frame snapshot` operation writes the
 existing v1-envelope/v3-frame projection from the accepted session frame,
-prints its path and SHA-256, and refuses with a fix when no frame exists. It
-does not stage or commit. The owning workflow still decides when to
+prints its path, SHA-256, and accepted revision, and refuses with a fix when
+no frame exists. It does not stage or commit. The owning workflow decides when to
 checkpoint and verifies the exact committed blob. Operations gains only
 D9's command sentence; its checkpoint policy remains unchanged.
 
@@ -73,16 +101,18 @@ D9's command sentence; its checkpoint policy remains unchanged.
 
 | Reader need | Canonical owner and affected surface | Draft | Proof |
 | --- | --- | --- | --- |
-| Branch candidate and recovery | `governed-frame.md` Target; runtime guide | D1, D5 | V13 and links |
-| Referenced rule sections | `governed-routing.md`; both stage sources | D2, D4/D4b | V14, V4, measured sizes |
-| One route list, command, and header | Governance; root `AGENTS.md` and installed template | D3, D8 | V15, parity, entry walk-through |
-| Action facts, options, and fixes | `facts.yaml`, action YAML, runtime guide, generated fact reference | D5–D7 | V13, V14, V16, catalog check |
-| Snapshot operation | runtime guide and one Operations sentence | D5, D9 | V17 and exact Git blob |
-| Current plan and acceptance | proposal, design, tasks, two affected deltas, journey and evidence | D10; §K | strict validation, V18, HA1–HA3 |
+| Branch candidate and recovery | `governed-frame.md` Target; runtime guide | CRB3-D1/D5 with PRF6C | V13 and links |
+| Referenced rule sections | `governed-routing.md`; both stage sources | CRB3-D2/D4/D4b with PRF6C | V14, V4, measured sizes |
+| One route list, command, and header | Governance; root `AGENTS.md` and installed template | CRB3-D3/D8 | V15, parity, entry walk-through |
+| Action facts, options, and fixes | `facts.yaml`, action YAML, runtime guide, generated fact reference | CRB3-D5–D7 with PRF6C | V13, V14, V16, catalog check |
+| Snapshot operation | runtime guide and one Operations sentence | CRB3-D5/D9 with PRF6C | V17 and exact Git blob |
+| Current plan and acceptance | proposal, design, tasks, affected deltas, journey and evidence | CRB3-D10 and PRF6C §K | strict validation, V18, HA1–HA3 |
 | Workflow admission and migration | Existing affected lifecycle skills, installer and upgrade guidance; keep each local gate and old snapshot meaning | Prior D4, D7; CRB3-D3/D8 where directly affected | Same-turn handoff checks, clean-target installation, preserved historical bytes |
 | Safe recovery and owner limits | Runtime guide and direct qualified-source recovery; no mutable fallback or new host enforcement | Prior D6–D7; CRB3-D5 | Source-unavailable case, actual failure output, no unsupported platform claim |
 | Reviewed Item 1 strategy | Active roadmap and brief already reviewed on `main` through Addendum A1 at `89ceec8b`; this change only adopts them | Reviewed roadmap; no change-local strategy draft | Exact directory comparison, item status and boundary check |
-| Human Acceptance journey | Existing `evidence/ha-agent-journey.md` and `evidence.md`; revise after delivery without a new logger | CRB3 §C, V18; prior journey | Actual client path, source labels, owner HA1–HA3 decision kept separate |
+| Human Acceptance journey | Existing `evidence/ha-agent-journey.md` and `evidence.md`; revise after delivery without a new logger | CRB3 §C, V18; prior journey | Actual client path with Generated and Client-observed labels; owner HA1–HA3 decision kept separate |
+| Maintainers running runtime tests | `docs/testing.md` runtime test inventory | PRF6C-03 | Inventory matches controlled branch fixture and instruction-source tests |
+| Clients without a supported binding | Runtime guide, entry block, and Operations checkpoint instruction | PRF6C-05 | Governance fallback and manual v1 snapshot path are executable |
 
 Use the established documentation owners and directly affected consumers.
 Inspect actual links, reader entry, and synchronized copies after delivery;
@@ -90,8 +120,7 @@ string presence alone does not establish usable guidance. New claims reopen
 only their dependent AE/V evidence. Preserve unchanged CRB2 proof within its
 tested conditions. The new-session journey reports actual bytes, calls,
 failures, and first-try result; size goals do not justify removing needed
-instructions. The paired canary in the reviewed roadmap precedes a later
-recommendation to make an action the kit default, not Item 1 HA.
+instructions. The roadmap's paired canary precedes making confirmation the kit default: the first release that installs the confirmation-first entry block in other projects. It is not part of Item 1 HA. Native Codex command support, and the Codex/Pi × Windows/Linux × with/without-Paseo matrix, belong to the next separately governed change.
 
 ## Previous reviewed design baseline — 2026-09-25
 
