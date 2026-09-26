@@ -9,7 +9,10 @@ across related work. It does not record lifecycle state or admit an action.
 or other governed work. `target.roadmap`, when present, identifies an
 already-qualified roadmap relationship. Its absence does not prove that no
 relationship exists. Resolve uncertainty when that relationship affects the
-requested work; do not invent it from a branch name.
+requested work.
+
+Choose the target from the owner's request. A branch named `change/<id>`
+supplies a candidate change and its facts; it is evidence, never the decision.
 
 ## Authority
 

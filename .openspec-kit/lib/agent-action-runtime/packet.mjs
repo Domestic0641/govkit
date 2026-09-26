@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { lstat, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { compareObservationBaseline } from './inheritance.mjs';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
 import { fenced, renderFacts, renderRules, resolveInstructionTemplate, submissionCommand } from './template.mjs';
@@ -14,14 +13,24 @@ export function packetText(context, request = 'REQUEST') {
   if (!contract?.procedures?.stage2) throw new Error('instruction-contract-missing');
   const previous = byId.get('prior-record')?.observations ?? [];
   const observations = byId.get('observations') ?? [];
-  const deltas = previous.length ? compareObservationBaseline(previous, observations).deltas : [];
   return resolveInstructionTemplate(contract.procedures.stage2, {
     submission: `Issued request: \`${request}\`\n\nSubmit one JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ request, outcome: 'qualified', frame: { schema: 'osgk-governed-frame/v3', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] } }, route: 'osgk-change-review' })}\n\nFor an accepted operation use ${JSON.stringify({ request, outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ request, outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Unknown or branch-specific extra fields are refused.`,
     'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
-    facts: renderFacts(observations, previous, contract.presentations, null, deltas),
-    rules: renderRules(contract),
+    'target-candidate': context.targetSelection ? `\`${context.targetSelection}\` (evidence only; decide from the owner's request)` : 'None bound for this request.',
+    facts: renderFacts(observations, previous, contract.presentations, contract.stages.stage2.facts),
+    rules: renderRules(contract, { stage: 'stage2' }),
     'completion-marker': context.completionMarker,
   });
+}
+
+export async function preserveStageOneInstruction(binding, body, env = process.env) {
+  const directory = join(runtimeRoot(env), 'packets', bindingKey(binding));
+  await privateDirectory(directory);
+  const sha256 = createHash('sha256').update(body).digest('hex');
+  const path = join(directory, `${sha256}.stage1.md`);
+  try { await lstat(path); await privateFile(path); if (await readFile(path, 'utf8') !== body) throw new Error('packet-content-conflict'); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; await atomicPrivateWrite(directory, path, body); }
+  return { path, sha256, bytes: Buffer.byteLength(body) };
 }
 
 export async function preservePacket(binding, context, env = process.env) {

@@ -3,13 +3,14 @@ import { createHash } from 'node:crypto';
 import { readFile, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
-import { assembleContext } from '../lib/agent-action-runtime/action.mjs';
+import { assembleContext, loadAction } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
-import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
-import { deliverPacket, preservePacket, verifyRequest, inspectRequest } from '../lib/agent-action-runtime/packet.mjs';
+import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
+import { deliverPacket, preservePacket, preserveStageOneInstruction, verifyRequest, inspectRequest } from '../lib/agent-action-runtime/packet.mjs';
 import { buildInheritanceCheck, renderInheritanceCheck, validateInheritanceDecision } from '../lib/agent-action-runtime/inheritance.mjs';
 import { resolveRoute } from '../lib/agent-action-runtime/routes.mjs';
+import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
 function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
@@ -35,6 +36,14 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   if (operation === 'inspect') return inspectRequest(value(args, '--request'), currentBinding);
   const session = await retrieveSession(currentBinding);
   if (session.status === 'unsupported') throw coded('unsupported-session-binding');
+  if (operation === 'snapshot') {
+    const definition = (await loadAction(root)).action;
+    if (!definition.operations.snapshot?.effects.includes('checkpoint-projection-write')) throw coded('snapshot-effect-undeclared');
+    if (!session.record?.frame) throw Object.assign(coded('accepted-frame-unavailable'), { fix: './osgk governance.confirm-frame retrieve' });
+    const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v1', frame: session.record.frame });
+    const sha256 = createHash('sha256').update(await readFile(path)).digest('hex');
+    return { schema: 'osgk-frame-snapshot-result/v1', path, sha256, acceptedRevision: session.record.revision };
+  }
   const structuredInput = async (name) => (await readStructuredInput({ args, name, readFile })).value;
   const submittedJudgment = operation === 'submit' ? frameActionContract.validateInput(await structuredInput('--judgment')) : null;
   const issuedRequest = submittedJudgment ? await verifyRequest(submittedJudgment.request, currentBinding, process.env, frameActionContract) : null;
@@ -42,18 +51,18 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const acceptedTarget = session.record?.frame?.target?.identity ?? null;
   if (issuedRequest && hint && hint !== issuedRequest.targetSelection) throw coded('target-hint-conflicts-with-request');
   if (operation === 'decide' && hint && acceptedTarget && hint !== acceptedTarget) throw coded('target-hint-conflicts-with-session');
-  const target = hint ?? issuedRequest?.targetSelection ?? acceptedTarget;
+  const branch = observationValue(baseObservations, 'git.branch');
+  const branchCandidate = !session.record && typeof branch === 'string' && branch.startsWith('change/') ? branch.slice('change/'.length) : null;
+  const candidatePath = branchCandidate && /^[a-z0-9][a-z0-9-]*$/u.test(branchCandidate) ? join(root, 'openspec', 'changes', branchCandidate) : null;
+  const candidateExists = candidatePath ? await lstat(candidatePath).then((info) => info.isDirectory(), () => false) : false;
+  const target = hint ?? issuedRequest?.targetSelection ?? acceptedTarget ?? (candidateExists ? branchCandidate : null);
   const retarget = operation === 'retrieve' && hint && acceptedTarget && hint !== acceptedTarget;
   const changePath = target && /^[a-z0-9][a-z0-9-]*$/u.test(target) ? join(root, 'openspec', 'changes', target) : null;
   const changeExists = changePath ? await lstat(changePath).then((info) => info.isDirectory(), () => false) : false;
   const observedTargetFacts = changeExists ? await observeTargetFacts(root, target) : [];
   const targetFacts = observedTargetFacts.map(({ definition }) => definition);
   const observations = [...baseObservations, ...observedTargetFacts];
-  const ruleApplicability = {};
-  for (const [option, condition] of [['--owner-override','owner-override-triggered'],['--substantial-communication','substantial-communication-triggered']]) {
-    if (args.includes(option)) ruleApplicability[condition] = value(args, option);
-  }
-  const contextFor = (record) => assembleContext({ root, priorRecord: record, observations, targetFacts, targetSelection: target, ruleApplicability });
+  const contextFor = (record) => assembleContext({ root, priorRecord: record, observations, targetFacts, targetSelection: target });
   const stage2 = async (reason) => {
     const context = await contextFor(session.record);
     const packet = await preservePacket(currentBinding, context);
@@ -65,7 +74,9 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
     const context = await contextFor(session.record);
     const check = buildInheritanceCheck({ priorRecord: session.record, observations, binding: currentBinding, sessionStatus: session.status, qualificationDigest: context.qualificationDigest, instructionContract: context.instructionContract });
     if (check.blockers.length) return stage2(check.blockers.join(','));
-    return { ...check, renderedAgent: renderInheritanceCheck(check, context.instructionContract) };
+    const body = renderInheritanceCheck(check, context.instructionContract);
+    const delivery = await preserveStageOneInstruction(currentBinding, body);
+    return { ...check, delivery, renderedAgent: body.replace('\n', `\n\nSaved complete instruction: \`${delivery.path}\` (${delivery.bytes} bytes; SHA-256 \`${delivery.sha256}\`). Read through \`OSGK_CONFIRM_FRAME_PACKET_COMPLETE\`.\n`) };
   }
   if (operation === 'decide') {
     const decision = validateInheritanceDecision(await structuredInput('--decision'));
@@ -102,7 +113,11 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
       response.rendered = frameActionContract.render.unresolved({ acceptedRevision: expectedRevision, reason: judgment.reason, question: judgment.question, observations, historicalRecord: session.record });
       return response;
     }
-    if (target && judgment.frame.target.identity !== target) throw coded('frame-target-conflicts-with-request');
+    if (target && judgment.frame.target.identity !== target) {
+      const error = coded('frame-target-conflicts-with-request');
+      error.fix = `./osgk governance.confirm-frame retrieve --change '${judgment.frame.target.identity.replaceAll("'", "'\\''")}'`;
+      throw error;
+    }
     if (!target) {
       const selectedPath = /^[a-z0-9][a-z0-9-]*$/u.test(judgment.frame.target.identity) ? join(root, 'openspec', 'changes', judgment.frame.target.identity) : null;
       if (selectedPath && await lstat(selectedPath).then((info) => info.isDirectory(), () => false)) throw coded('frame-target-requires-fresh-request');
@@ -124,4 +139,4 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
 }
 
 export async function run(args = process.argv.slice(2), root = process.cwd()) { return runCore(args, root); }
-if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((output) => process.argv.includes('--json') ? writeCliSuccess(output) : writeAgentCliSuccess(output)).catch((error) => { writeCliFailure(error); process.exitCode = 1; });
+if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((output) => process.argv.includes('--json') ? writeCliSuccess(output) : writeAgentCliSuccess(output)).catch(async (error) => { await writeActionCliFailure(error, process.cwd(), 'governance.confirm-frame'); process.exitCode = 1; });

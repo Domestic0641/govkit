@@ -1422,3 +1422,40 @@ The source worktree checkpoint remains owned by the lifecycle workflow: confirma
 ## 7. Limits and owner decisions
 
 Generated and diagnostic results cover CLI behavior under the temporary binding. They do not prove voluntary invocation on every governed turn, the model’s semantic choices, Paseo UI behavior, Pi production behavior, or owner satisfaction. HA1 asks whether this actual journey reduces reconstruction and corrective prompting without weakening authority handling. HA2 asks about recovery and stated supported-platform limits. HA3 asks about the canonical guidance, fact migration, and owner-facing documentation. All remain pending independent Change Review and explicit owner decision.
+
+## 8. Corrected Task 24 journey slots — 2026-09-26
+
+### Generated in a controlled change-branch fixture
+
+A fresh temporary Git repository used `change/v18-fixture`, an existing
+`openspec/changes/v18-fixture/` directory, a fresh Codex thread/Paseo agent
+binding, and the public `governance.confirm-frame` dispatcher. The first
+`retrieve` bound `v18-fixture` as evidence without a `--change` option. Its
+Stage 2 instruction was 10,886 bytes and ended in the completion marker. One
+`submit --judgment -` call accepted a fixture grant on the first attempt at
+revision 1 and returned the verbatim header beginning:
+
+```text
+Governed Frame
+- **Confirmation result:** qualified; source revision 0
+- **Target:** v18-fixture
+- **Authority:** Inspect the fixture only.
+```
+
+The initial path used two CLI calls, one instruction read, and zero failed
+calls. A later `retrieve` measured the saved Stage 1 instruction at 6,709
+bytes and found its completion marker. Against the recorded O8 baseline of
+30,484 instruction bytes, eight calls, and two failed calls, the generated
+initial path read 10,886 bytes with two calls and zero failures. Stage 2 is
+below the 12,000-byte size goal; Stage 1 exceeds the 6,000-byte goal by 709
+bytes. Those goals are diagnostic, not grounds to remove needed rules. The
+fixture proves CLI and generated-instruction behavior only.
+
+### Client-observed in the first owner-started fresh session
+
+Pending after corrected delivery and independent Change Review. Record the
+actual Codex-through-Paseo request, calls, failed calls, bytes read, first-try
+result, verbatim header, and whether the agent returned to the human task.
+Report unavailable resume, compaction, Windows, Pi, or native Codex evidence
+as unavailable. Do not substitute the fixture above for this observation or
+for HA1–HA3.

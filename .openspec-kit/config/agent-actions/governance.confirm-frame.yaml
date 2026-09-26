@@ -13,14 +13,47 @@ facts:
   - runtime.codex-paseo
   - session.binding
   - checkpoint.frame
-rules:
-  - governance.frame-definition
-  - governance.frame-and-route
-  - governance.owner-overrides
-  - governance.clear-communication
+mechanicalFacts:
+  - repository.identity
+  - worktree.identity
+  - git.branch
+  - git.head
+  - git.changes
+  - runtime.codex-paseo
+  - session.binding
+  - openspec.runtime
+  - openspec.health
+  - openspec.schema
+  - change.identity
+  - plan.artifacts
 permittedEffects:
   - session-read
   - session-compare-and-swap
+  - checkpoint-projection-write
+operations:
+  retrieve: {"options":["--change"],"effects":["session-read"]}
+  decide: {"options":["--change","--decision"],"effects":["session-read","session-compare-and-swap"]}
+  submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"]}
+  inspect: {"options":["--request"],"effects":["session-read"]}
+  recover: {"options":["--revision"],"effects":["session-read"]}
+  render-header: {"options":["--result"],"effects":["session-read"]}
+  render-footer: {"options":["--frame","--disposition"],"effects":["session-read"]}
+  snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"]}
+failureFixes:
+  unsupported-session-binding: "Use Governance's direct frame path for this client."
+  accepted-frame-unavailable: "Run ./osgk governance.confirm-frame retrieve first."
+  frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame retrieve --change '<target>' for the intended target."
+  route-unsupported: "Choose an entry route from .openspec-kit/GOVERNANCE.md#entry-routes."
+  obsolete-rule-option: "Remove the obsolete rule option and run ./osgk governance.confirm-frame retrieve again."
+  invalid-judgment-json: "Correct the JSON file or standard input, then submit the same issued request."
+  invalid-decision-json: "Correct the JSON file or standard input, then decide the same issued request."
+  unknown-or-invalid-agent-action-option: "Run ./osgk governance.confirm-frame --help and use an option listed for this operation."
+  duplicate-agent-action-option: "Remove the repeated option and run the command again."
+  unsupported-agent-action-operation: "Run ./osgk governance.confirm-frame --help to see the available operations."
+  confirmation-context-changed: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
+  confirmation-source-revision-mismatch: "Run ./osgk governance.confirm-frame retrieve for a fresh request."
+  coded-error: "Use the reported code to correct the input or state, then run ./osgk governance.confirm-frame retrieve for fresh instructions."
+  internal-error: "Inspect the failure and run ./osgk governance.confirm-frame retrieve again."
 failureRoute: governance-requalification
 stage1Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md
 stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
@@ -31,9 +64,3 @@ automaticConditions:
   - session-binding-mismatch
   - qualification-identity-mismatch
   - mechanical-target-identity-conflict
-stage1Facts:
-  - repository.identity
-  - worktree.identity
-  - git.branch
-  - git.head
-  - session.binding

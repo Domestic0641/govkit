@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, chmod, rm, stat, cp, symlink, mkdir } from 'node:fs/promises';
+import { mkdtempSync, cpSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { spawnSync, execFileSync } from 'node:child_process';
 import test, { after } from 'node:test';
 import { validateFrame, validateJudgment, validateRecord, validatePublicSchemaValue } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
@@ -13,26 +14,151 @@ import { compareObservationBaseline } from '../.openspec-kit/lib/agent-action-ru
 import { validateSnapshot, writeSnapshot, verifyCommittedSnapshot } from '../.openspec-kit/lib/agent-action-runtime/snapshot.mjs';
 import { resolveRoute } from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import { renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
-import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
+import { actionRegistry, dispatchAction, finiteRegistry, frameActionContract, readStructuredInput, writeActionCliFailure } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { preservePacket, deliverPacket, verifyPacket } from '../.openspec-kit/lib/agent-action-runtime/packet.mjs';
 import { parseReadableYaml, renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { atomicPrivateWrite, privateFile } from '../.openspec-kit/lib/agent-action-runtime/safe-files.mjs';
-import { resolveInstructionTemplate } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
+import { resolveInstructionTemplate, renderFacts } from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 
 const root = resolve('.');
 const files = new Set();
+const publicRoot = mkdtempSync(join(tmpdir(), 'osgk-public-runtime-'));
+files.add(publicRoot);
+cpSync(join(root, '.openspec-kit'), join(publicRoot, '.openspec-kit'), { recursive: true });
+mkdirSync(join(publicRoot, '.agents', 'skills'), { recursive: true });
+mkdirSync(join(publicRoot, 'openspec', 'changes', 'confirm-governed-frame'), { recursive: true });
+for (const route of ['osgk-roadmap-develop','osgk-change-initiate','osgk-plan-review','osgk-change-update','osgk-change-execute','osgk-change-review','osgk-change-complete','osgk-manage-documentation','osgk-improvement-capture']) cpSync(join(root, '.agents', 'skills', route), join(publicRoot, '.agents', 'skills', route), { recursive: true });
+execFileSync('git', ['init', '-b', 'main'], { cwd: publicRoot });
+execFileSync('git', ['config', 'user.name', 'Test'], { cwd: publicRoot });
+execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: publicRoot });
+execFileSync('git', ['add', '.'], { cwd: publicRoot });
+execFileSync('git', ['commit', '-m', 'Controlled public runtime'], { cwd: publicRoot });
 async function temporary(prefix) { const path = await mkdtemp(join(tmpdir(), prefix)); files.add(path); return path; }
 after(async () => Promise.all([...files].map((path) => rm(path, { recursive: true, force: true }))));
 const frame = (grant = 'Review this change only.') => ({ schema: 'osgk-governed-frame/v3', target: { identity: 'unit-objective' }, authority: { grant, provenance: ['Current owner direction.'] } });
 const observation = (definition, value) => ({ schema: 'osgk-observation/v2', definition, definitionDigest: 'a'.repeat(64), value, dependencies: {} });
-function client() {
+function client(cwd = publicRoot) {
   const id = randomUUID(); const env = { ...process.env, CODEX_THREAD_ID: id, PASEO_AGENT_ID: id };
-  return { call(args) {
-    const result = spawnSync(process.execPath, ['.openspec-kit/bin/osgk.mjs','governance.confirm-frame',...args,'--json'], { cwd: root, env, encoding: 'utf8' });
+  return { call(args, input = undefined) {
+    const result = spawnSync(process.execPath, ['.openspec-kit/bin/osgk.mjs','governance.confirm-frame',...args,'--json'], { cwd, env, input, encoding: 'utf8' });
     const parsed = JSON.parse(result.status === 0 ? result.stdout : result.stderr);
     return { status: result.status, value: parsed };
   } };
 }
+test('a fresh change branch binds the request but does not choose the frame target', async () => {
+  const cwd = await temporary('osgk-branch-candidate-');
+  await cp(join(root, '.openspec-kit'), join(cwd, '.openspec-kit'), { recursive: true });
+  await cp(join(root, '.agents'), join(cwd, '.agents'), { recursive: true });
+  await mkdir(join(cwd, 'openspec', 'changes', 'candidate'), { recursive: true });
+  execFileSync('git', ['init', '-b', 'change/candidate'], { cwd });
+  execFileSync('git', ['config', 'user.name', 'Test'], { cwd });
+  execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd });
+  execFileSync('git', ['add', '.'], { cwd });
+  execFileSync('git', ['commit', '-m', 'Branch candidate'], { cwd });
+  const api = client(cwd);
+  const issued = api.call(['retrieve']);
+  assert.equal(issued.status, 0);
+  assert.equal(issued.value.stage, 2);
+  const alternate = { ...frame(), target: { identity: 'another-objective' } };
+  const refused = api.call(['submit', '--judgment', await input({ request: issued.value.delivery.request, outcome: 'qualified', frame: alternate, route: 'direct-work' })]);
+  assert.equal(refused.value.code, 'frame-target-conflicts-with-request');
+  assert.match(refused.value.fix, /retrieve --change 'another-objective'/u);
+  const fresh = api.call(['retrieve', '--change', 'another-objective']);
+  assert.equal(fresh.status, 0);
+  assert.equal(api.call(['submit', '--judgment', await input({ request: fresh.value.delivery.request, outcome: 'qualified', frame: alternate, route: 'direct-work' })]).status, 0);
+  const candidateApi = client(cwd);
+  const candidateRequest = candidateApi.call(['retrieve']);
+  assert.equal(candidateRequest.status, 0);
+  assert.equal(candidateApi.call(['submit', '--judgment', await input({ request: candidateRequest.value.delivery.request, outcome: 'qualified', frame: { ...frame(), target: { identity: 'candidate' } }, route: 'direct-work' })]).status, 0);
+  const operationApi = client(cwd);
+  const operationRequest = operationApi.call(['retrieve']);
+  assert.equal(operationApi.call(['submit', '--judgment', await input({ request: operationRequest.value.delivery.request, outcome: 'operate' })]).status, 0);
+  const unresolvedRequest = operationApi.call(['retrieve']);
+  assert.equal(operationApi.call(['submit', '--judgment', await input({ request: unresolvedRequest.value.delivery.request, outcome: 'unresolved', reason: 'Fixture owner direction is missing.' })]).status, 0);
+  await mkdir(join(cwd, 'openspec', 'changes', 'other-change'), { recursive: true });
+  const otherChangeApi = client(cwd);
+  const otherChangeRequest = otherChangeApi.call(['retrieve']);
+  const otherChangeFrame = { ...frame(), target: { identity: 'other-change' } };
+  const otherChangeRefusal = otherChangeApi.call(['submit', '--judgment', await input({ request: otherChangeRequest.value.delivery.request, outcome: 'qualified', frame: otherChangeFrame, route: 'direct-work' })]);
+  assert.equal(otherChangeRefusal.value.code, 'frame-target-conflicts-with-request');
+  assert.match(otherChangeRefusal.value.fix, /retrieve --change 'other-change'/u);
+  const improvementApi = client(cwd);
+  const improvement = improvementApi.call(['retrieve', '--change', 'improvement/issue-1']);
+  assert.equal(improvement.status, 0);
+  assert.match(await readFile(improvement.value.delivery.path, 'utf8'), /Candidate target: `improvement\/issue-1`/u);
+  execFileSync('git', ['checkout', '-b', 'main'], { cwd });
+  const mainRequest = client(cwd).call(['retrieve']);
+  assert.match(await readFile(mainRequest.value.delivery.path, 'utf8'), /Candidate target: None bound/u);
+  execFileSync('git', ['checkout', '--detach'], { cwd });
+  const detachedRequest = client(cwd).call(['retrieve']);
+  assert.match(await readFile(detachedRequest.value.delivery.path, 'utf8'), /Candidate target: None bound/u);
+  execFileSync('git', ['checkout', '-b', 'change/missing'], { cwd });
+  const missingRequest = client(cwd).call(['retrieve']);
+  assert.match(await readFile(missingRequest.value.delivery.path, 'utf8'), /Candidate target: None bound/u);
+});
+test('snapshot writes the accepted frame projection without making a commit', async () => {
+  const api = client();
+  const missing = api.call(['snapshot']);
+  assert.equal(missing.status, 1);
+  assert.equal(missing.value.code, 'accepted-frame-unavailable');
+  const issued = api.call(['retrieve', '--change', 'unit-objective']).value;
+  const accepted = api.call(['submit', '--judgment', await input({ request: issued.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' })]);
+  assert.equal(accepted.status, 0);
+  const before = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: publicRoot, encoding: 'utf8' });
+  const projected = api.call(['snapshot']);
+  assert.equal(projected.status, 0);
+  assert.equal(projected.value.acceptedRevision, 1);
+  assert.match(projected.value.path, /\.osgk\/governed-frame\.yaml$/u);
+  const bytes = await readFile(projected.value.path);
+  assert.equal(projected.value.sha256, createHash('sha256').update(bytes).digest('hex'));
+  assert.deepEqual(parseReadableYaml(bytes.toString('utf8')).frame, frame());
+  assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: publicRoot, encoding: 'utf8' }), before);
+});
+test('unsupported-client snapshot example is a valid v1 envelope', async () => {
+  const guide = await readFile(join(root, '.openspec-kit/docs/agent-action-runtime.md'), 'utf8');
+  const example = guide.match(/Outside a supported client[\s\S]*?```yaml\n([\s\S]*?)\n```/u)?.[1];
+  assert.ok(example);
+  validateSnapshot(parseReadableYaml(example));
+});
+test('public help and coded failures give a root command or concrete fix', () => {
+  const api = client();
+  const help = api.call(['--help']);
+  assert.equal(help.status, 0);
+  assert.match(help.value.renderedAgent, /\.\/osgk governance\.confirm-frame <operation>/u);
+  for (const operation of ['retrieve','decide','submit','inspect','recover','render-header','render-footer','snapshot']) {
+    const answer = api.call([operation, '--help']);
+    assert.equal(answer.status, 0);
+    assert.match(answer.value.renderedAgent, new RegExp(`\\.\\/osgk governance\\.confirm-frame ${operation}`));
+  }
+  const invalid = api.call(['retrieve', '--unknown']);
+  assert.equal(invalid.status, 1);
+  assert.ok(invalid.value.fix);
+});
+test('action failure presentation covers unknown coded and uncoded errors', async () => {
+  const capture = async (error) => {
+    let output = '';
+    await writeActionCliFailure(error, root, 'governance.confirm-frame', { write(value) { output += value; } });
+    return JSON.parse(output);
+  };
+  const coded = await capture(Object.assign(new Error('unknown state'), { code: 'unexpected-coded-state' }));
+  assert.equal(coded.code, 'unexpected-coded-state');
+  assert.match(coded.fix, /fresh instructions/u);
+  const uncoded = await capture(new Error('unexpected exception'));
+  assert.equal(uncoded.code, 'internal-error');
+  assert.match(uncoded.fix, /retrieve again/u);
+});
+test('standard-input judgment and malformed JSON use the public fix path', () => {
+  const api = client();
+  const issued = api.call(['retrieve']).value;
+  const malformed = api.call(['submit', '--judgment', '-'], '{bad');
+  assert.equal(malformed.status, 1);
+  assert.equal(malformed.value.code, 'invalid-judgment-json');
+  assert.ok(malformed.value.fix);
+  const payload = { request: issued.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' };
+  const accepted = api.call(['submit', '--judgment', '-'], JSON.stringify(payload));
+  assert.equal(accepted.status, 0);
+  assert.equal(accepted.value.acceptedRevision, 1);
+});
 async function input(value) { const directory = await temporary('osgk-v3-input-'); const path = join(directory, 'input.json'); await writeFile(path, JSON.stringify(value)); return path; }
 
  test('v3 frame and small judgment unions reject retired and branch-specific fields', () => {
@@ -75,6 +201,8 @@ async function input(value) { const directory = await temporary('osgk-v3-input-'
   const api = client(); const stage2 = api.call(['retrieve']).value;
   const first = api.call(['submit','--judgment',await input({ request: stage2.delivery.request, outcome: 'qualified', frame: frame(), route: 'osgk-change-execute' })]); assert.equal(first.status, 0);
   const stage1 = api.call(['retrieve']); assert.equal(stage1.status, 0); assert.equal(stage1.value.stage, 1); assert.match(stage1.value.renderedAgent, /# Confirm the current request/);
+  assert.ok(stage1.value.renderedAgent.includes(stage1.value.delivery.path));
+  assert.match(await readFile(stage1.value.delivery.path, 'utf8'), /OSGK_CONFIRM_FRAME_PACKET_COMPLETE\s*$/u);
   assert.match(stage1.value.renderedAgent, /"decision": "inherit"/);
   const decision = { request: stage1.value.request, decision: 'inherit', route: 'osgk-change-review' };
   const accepted = api.call(['decide','--decision',await input(decision)]); assert.equal(accepted.status, 0); assert.equal(accepted.value.acceptedRevision, 2); assert.equal(accepted.value.route, 'osgk-change-review');
@@ -134,32 +262,15 @@ test('public packet and instruction preserve literal anchor and fence text', asy
   assert.deepEqual(JSON.parse(await readFile(next.value.update.path, 'utf8')).frame, literal);
 });
 
-test('printed commands retain nondefault conditional rule selections', async () => {
-  const api = client(); const flags = ['--owner-override', 'applicable', '--substantial-communication', 'inapplicable'];
-  const issued = api.call(['retrieve', ...flags]); assert.equal(issued.status, 0);
+test('stage commands use the root launcher and obsolete rule options fail with fixes', async () => {
+  const api = client(); const issued = api.call(['retrieve']); assert.equal(issued.status, 0);
   const instruction = await readFile(issued.value.delivery.path, 'utf8');
-  assert.match(instruction, /submit --owner-override applicable --substantial-communication inapplicable --judgment/);
-  const payload = { request: issued.value.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' };
-  const omitted = api.call(['submit', '--judgment', await input(payload)]);
-  assert.equal(omitted.status, 1); assert.equal(omitted.value.code, 'confirmation-context-changed');
-  assert.equal(api.call(['submit', ...flags, '--judgment', await input(payload)]).status, 0);
-  const stage1 = api.call(['retrieve', ...flags]); assert.equal(stage1.status, 0); assert.equal(stage1.value.stage, 1);
-  assert.match(stage1.value.renderedAgent, /decide --owner-override applicable --substantial-communication inapplicable --decision/);
-  assert.match(stage1.value.decision.command, /decide --owner-override applicable --substantial-communication inapplicable --decision/);
-  const decision = { request: stage1.value.request, decision: 'inherit', route: 'direct-work' };
-  assert.equal(api.call(['decide', '--decision', await input(decision)]).status, 1);
-  assert.equal(api.call(['decide', ...flags, '--decision', await input(decision)]).status, 0);
-  const changed = api.call(['retrieve', ...flags]);
-  assert.equal(changed.status, 0);
-  for (const selected of [
-    ['--owner-override', 'inapplicable'],
-    ['--substantial-communication', 'applicable'],
-    ['--owner-override', 'inapplicable', '--substantial-communication', 'applicable'],
-  ]) {
-    const local = client(); const start = local.call(['retrieve', ...selected]); assert.equal(start.status, 0);
-    const command = (await readFile(start.value.delivery.path, 'utf8')).match(/osgk governance\.confirm-frame submit ([^`]+) --judgment <private-file>/u);
-    assert.ok(command); assert.deepEqual(command[1].split(' '), selected);
-    assert.equal(local.call(['submit', ...selected, '--judgment', await input({ request: start.value.delivery.request, outcome: 'qualified', frame: frame(), route: 'direct-work' })]).status, 0);
+  assert.match(instruction, /\.\/osgk governance\.confirm-frame submit --judgment <private-file>/u);
+  for (const option of ['--owner-override','--substantial-communication']) {
+    const refused = api.call(['retrieve', option, 'applicable']);
+    assert.equal(refused.status, 1);
+    assert.equal(refused.value.code, 'obsolete-rule-option');
+    assert.ok(refused.value.fix);
   }
 });
 
@@ -168,6 +279,51 @@ test('source anchors stay validated while inserted anchor-looking data stays lit
   assert.throws(() => resolveInstructionTemplate({ text: '{{facts}} {{facts}}', anchors: ['facts'] }, { facts: 'value' }), /duplicate-template-anchor/);
   assert.throws(() => resolveInstructionTemplate({ text: '{{unknown}}', anchors: ['facts'] }, { facts: 'value' }), /unknown-template-anchor/);
   assert.throws(() => resolveInstructionTemplate({ text: '{{facts}}', anchors: ['facts', 'rules'] }, { facts: 'value' }), /missing-template-anchor/);
+});
+test('shipped stage references resolve and broken source references fail', async () => {
+  const shipped = await loadAction(root);
+  assert.deepEqual(shipped.stages.stage1.facts, ['plan.progress']);
+  assert.deepEqual(shipped.stages.stage2.facts, ['checkpoint.frame','plan.progress']);
+  const cases = [
+    ['procedures/confirm-frame-stage-1.md', (text) => text.replace('#entry-routes', '#missing-route-heading'), /canonical-rule-anchor-missing/u],
+    ['procedures/confirm-frame-stage-1.md', (text) => `${text}\n\`unknown.fact\`\n`, /unknown-referenced-fact/u],
+    ['procedures/confirm-frame-stage-1.md', (text) => `${text}\n\`git.head\`\n`, /mechanical-fact-referenced/u],
+    ['procedures/confirm-frame-stage-2.md', (text) => text.replace('`checkpoint.frame`', 'checkpoint frame'), /shown-fact-unreferenced/u],
+    ['procedures/confirm-frame-stage-2.md', (text) => text.replace('#apply-exact-owner-overrides', '#missing-owner-overrides'), /conditional-rule-anchor-missing/u],
+  ];
+  for (const [suffix, mutate, error] of cases) {
+    const directory = await temporary('osgk-source-refs-');
+    await cp(join(root, '.openspec-kit'), join(directory, '.openspec-kit'), { recursive: true });
+    const path = join(directory, '.openspec-kit/config/agent-actions', suffix);
+    await writeFile(path, mutate(await readFile(path, 'utf8')));
+    await assert.rejects(loadAction(directory), error);
+  }
+  const directory = await temporary('osgk-fenced-heading-');
+  await cp(join(root, '.openspec-kit'), join(directory, '.openspec-kit'), { recursive: true });
+  const path = join(directory, '.openspec-kit/standards/governed-frame.md');
+  await writeFile(path, `${await readFile(path, 'utf8')}\n\`\`\`md\n## Target\n\`\`\`\n`);
+  await loadAction(directory);
+  const duplicateRoot = await temporary('osgk-duplicate-heading-');
+  await cp(join(root, '.openspec-kit'), join(duplicateRoot, '.openspec-kit'), { recursive: true });
+  const routingPath = join(duplicateRoot, '.openspec-kit/standards/governed-routing.md');
+  await writeFile(routingPath, `${await readFile(routingPath, 'utf8')}\n## Begin with the human request\n`);
+  await assert.rejects(loadAction(duplicateRoot), /canonical-rule-anchor-missing/u);
+  const effectsRoot = await temporary('osgk-effect-table-');
+  await cp(join(root, '.openspec-kit'), join(effectsRoot, '.openspec-kit'), { recursive: true });
+  const effectsPath = join(effectsRoot, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml');
+  await writeFile(effectsPath, (await readFile(effectsPath, 'utf8')).replace('retrieve: {"options":["--change"],"effects":["session-read"]}', 'retrieve: {"options":["--change"],"effects":["session-read","checkpoint-projection-write"]}'));
+  await assert.rejects(loadAction(effectsRoot), /undeclared-checkpoint-projection-write/u);
+});
+test('named unavailable facts and changed mechanical facts have distinct displays', () => {
+  const presentations = { 'plan.progress': { label: 'Plan progress', presenter: 'fields', limitation: 'Evidence only.' }, 'git.head': { label: 'HEAD', presenter: 'scalar', limitation: 'No permission.' } };
+  const before = [observation('git.head', 'a'.repeat(40))];
+  const after = [observation('git.head', 'b'.repeat(40))];
+  const stage1 = renderFacts(after, before, presentations, ['plan.progress'], [{ definition: 'git.head', kind: 'changed' }]);
+  assert.match(stage1, /Not observable now: no change is selected/u);
+  assert.match(stage1, /Before:[\s\S]*After:/u);
+  assert.equal(stage1.match(/\(`git\.head`\)/gu)?.length, 1);
+  const unavailable = { ...observation('plan.progress', null), failureResult: { kind: 'unknown', diagnostic: 'OpenSpec status failed' } };
+  assert.match(renderFacts([unavailable], [], presentations, ['plan.progress']), /Not observable now: OpenSpec status failed/u);
 });
 
  test('unresolved and stale requests cannot overwrite accepted authority', async () => {
@@ -182,6 +338,7 @@ test('source anchors stay validated while inserted anchor-looking data stays lit
  test('tampered, foreign, and invalid routes are refused before state update', async () => {
   const api = client(); const retrieved = api.call(['retrieve']).value;
   const invalid = api.call(['submit','--judgment',await input({ request: retrieved.delivery.request, outcome: 'qualified', frame: frame(), route: 'arbitrary-shell-command' })]); assert.equal(invalid.status, 1); assert.equal(invalid.value.code, 'route-unsupported');
+  const support = api.call(['submit','--judgment',await input({ request: retrieved.delivery.request, outcome: 'qualified', frame: frame(), route: 'osgk-same-context-rewrite' })]); assert.equal(support.status, 1); assert.equal(support.value.code, 'route-unsupported'); assert.ok(support.value.fix);
   const foreign = api.call(['submit','--judgment',await input({ request: 'a'.repeat(64), outcome: 'qualified', frame: frame(), route: 'osgk-change-review' })]); assert.equal(foreign.status, 1); assert.equal(foreign.value.code, 'request-unissued');
   await chmod(retrieved.delivery.path, 0o600); await writeFile(retrieved.delivery.path, 'tampered');
   const tampered = api.call(['submit','--judgment',await input({ request: retrieved.delivery.request, outcome: 'qualified', frame: frame(), route: 'osgk-change-review' })]); assert.equal(tampered.status, 1); assert.equal(tampered.value.code, 'request-integrity-mismatch');
@@ -214,7 +371,7 @@ test('source anchors stay validated while inserted anchor-looking data stays lit
   const observations = await observeFrameFacts(root);
   const before = await assembleContext({ root:directory,priorRecord:null,observations });
   const path = join(directory,'.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-1.md');
-  await writeFile(path,(await readFile(path,'utf8')).replace('Start with the newest authentic human message','Start with the latest authentic human message'));
+  await writeFile(path,(await readFile(path,'utf8')).replace('newest authentic human message','latest authentic human message'));
   const after = await assembleContext({ root:directory,priorRecord:null,observations }); assert.notEqual(before.contextDigest,after.contextDigest);
 });
 
@@ -278,8 +435,11 @@ test('source anchors stay validated while inserted anchor-looking data stays lit
 });
 
  test('generic action registry and dispatcher remain reusable', async () => {
+  const directory = await temporary('osgk-dispatch-demo-');
+  await mkdir(join(directory, '.openspec-kit', 'config', 'agent-actions'), { recursive: true });
+  await writeFile(join(directory, '.openspec-kit', 'config', 'agent-actions', 'demo.inspect.yaml'), 'operations:\n  inspect: {"options":[],"effects":[]}\n');
   const registry = finiteRegistry([{ id:'demo.inspect' }],'test');
-  const result = await dispatchAction(['demo.inspect'],registry,new Map([['demo.inspect',async () => ({ observed: true })]]));
+  const result = await dispatchAction(['demo.inspect','inspect'],registry,new Map([['demo.inspect',async () => ({ observed: true })]]),directory);
   assert.deepEqual(result,{ observed:true });
   assert.equal(frameActionContract.id,'governance.confirm-frame');
 });
@@ -319,6 +479,7 @@ test('a disposable action and fact use the shared finite extension interfaces', 
   const demoInputSchema = { $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'demo-inspection-input/v1', type: 'object', required: ['branch'], properties: { branch: { type: 'string', minLength: 1 } }, additionalProperties: false };
   const demoResultSchema = { $schema: 'https://json-schema.org/draft/2020-12/schema', $id: 'demo-inspection-result/v1', type: 'object', required: ['observed'], properties: { observed: { type: 'string', minLength: 1 } }, additionalProperties: false };
   await writeFile(join(demoSchemaDir, 'demo-input.schema.json'), JSON.stringify(demoInputSchema)); await writeFile(join(demoSchemaDir, 'demo-result.schema.json'), JSON.stringify(demoResultSchema));
+  await writeFile(join(root, '.openspec-kit/config/agent-actions/procedures/demo.md'), '# Inspect a branch\n\nRead [Begin with the human request](../../../standards/governed-routing.md#begin-with-the-human-request) and inspect `demo.branch`.\n');
   await writeFile(join(root, '.openspec-kit/config/agent-actions/demo.inspect.yaml'), `schema: osgk-agent-action/v1
 id: demo.inspect
 purpose: Inspect one branch without frame qualification
@@ -328,26 +489,30 @@ consumer: disposable-test
 facts:
   - git.branch
   - demo.branch
-rules:
-  - governance.clear-communication
+mechanicalFacts:
+  - git.branch
 contextOrder:
   - action
   - observations
   - canonical-rules
 permittedEffects:
   - inspect
+operations:
+  inspect: {"options":[],"effects":["inspect"]}
+failureFixes:
+  internal-error: Run the demo inspection again
+  unknown-or-invalid-agent-action-option: Run ./osgk demo.inspect inspect --help
 failureRoute: demo-stop
-procedure:
-  - Inspect the collected branch and return a result
+procedureSource: .openspec-kit/config/agent-actions/procedures/demo.md
 `);
   const catalogPath = join(root, '.openspec-kit/config/agent-actions/facts.yaml'); const catalog = parseReadableYaml(await readFile(catalogPath, 'utf8')); const branch = catalog.facts.find(({ id }) => id === 'git.branch');
   catalog.facts.push({ ...branch, id: 'demo.branch', implementation: 'demo.branch' }); await writeFile(catalogPath, renderReadableYaml(catalog));
   const demoFactRegistry = finiteRegistry([...factRegistry, ['demo.branch', { ...factRegistry.get('git.branch'), id: 'demo.branch', collect: async () => 'change/demo' }]], 'fact');
   const demoContract = {
     id: 'demo.inspect', inputSchema: 'demo-inspection-input/v1', resultSchema: 'demo-inspection-result/v1', failureRoute: 'demo-stop',
-    permittedEffects: ['inspect'], requiredRules: ['governance.clear-communication'], requireBaseSelection: false, schemaPaths: ['.openspec-kit/config/agent-actions/schemas/demo-input.schema.json','.openspec-kit/config/agent-actions/schemas/demo-result.schema.json'],
-    definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','rules','contextOrder','permittedEffects','failureRoute','procedure'],
-    listDefinitionKeys: ['facts','rules','contextOrder','permittedEffects','procedure'],
+    permittedEffects: ['inspect'], requireBaseSelection: false, schemaPaths: ['.openspec-kit/config/agent-actions/schemas/demo-input.schema.json','.openspec-kit/config/agent-actions/schemas/demo-result.schema.json'],
+    definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','mechanicalFacts','contextOrder','permittedEffects','operations','failureFixes','failureRoute','procedureSource'],
+    listDefinitionKeys: ['facts','mechanicalFacts','contextOrder','permittedEffects'],
     buildSubmission: (_action, schemas) => ({ interface: 'one demo inspection input', schemas }),
     contextSchema: 'demo-action-context/v1', completionMarker: 'DEMO_INSPECTION_COMPLETE',
     validateInput: (value) => validatePublicSchemaValue(value, demoInputSchema), validateResult: (value) => validatePublicSchemaValue(value, demoResultSchema), render: { result: (value) => `Observed ${value.observed}` },
@@ -367,13 +532,22 @@ procedure:
   assert.deepEqual(await verifyPacket(descriptor, binding, env, demoContract), context);
   await assert.rejects(verifyPacket(descriptor, binding, env, frameActionContract), /packet-integrity-mismatch/);
   const handler = async () => demoContract.validateResult({ observed: demoContract.validateInput({ branch: 'change/demo' }).branch });
-  const handled = await dispatchAction(['demo.inspect'], demoActions, new Map([['demo.inspect', handler]])); assert.deepEqual(handled, { observed: 'change/demo' }); assert.equal(demoContract.render.result(handled), 'Observed change/demo');
+  const handled = await dispatchAction(['demo.inspect','inspect'], demoActions, new Map([['demo.inspect', handler]]), root); assert.deepEqual(handled, { observed: 'change/demo' }); assert.equal(demoContract.render.result(handled), 'Observed change/demo');
+  const help = await dispatchAction(['demo.inspect','inspect','--help'], demoActions, new Map([['demo.inspect', handler]]), root);
+  assert.match(help.renderedAgent, /\.\/osgk demo\.inspect inspect/u);
+  let badOption;
+  try { await dispatchAction(['demo.inspect','inspect','--unknown'], demoActions, new Map([['demo.inspect', handler]]), root); }
+  catch (error) { badOption = error; }
+  assert.equal(badOption?.code, 'unknown-or-invalid-agent-action-option');
+  let failure = '';
+  await writeActionCliFailure(badOption, root, 'demo.inspect', { write(value) { failure += value; } });
+  assert.equal(JSON.parse(failure).fix, 'Run ./osgk demo.inspect inspect --help');
   assert.throws(() => demoContract.validateInput({ branch: '' }), /judgment-schema-invalid/); assert.throws(() => demoContract.validateResult({}), /judgment-schema-invalid/);
   await assert.rejects(dispatchAction(['missing'], demoActions, new Map([['missing', async () => 'handled']])), /unknown-agent-action/);
-  await assert.rejects(dispatchAction(['demo.inspect'], demoActions, new Map()), /agent-action-handler-missing/);
+  await assert.rejects(dispatchAction(['demo.inspect','inspect'], demoActions, new Map(), root), /agent-action-handler-missing/);
   const invalidActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, permittedEffects: [] }]], 'action');
   await assert.rejects(loadAction(root, 'demo.inspect', { actionRegistry: invalidActions, factRegistry: demoFactRegistry }), /unsupported-action-effect/);
   const incompleteActions = finiteRegistry([...actionRegistry, ['demo.inspect', { ...demoContract, validateInput: undefined }]], 'action');
   await assert.rejects(loadAction(root, 'demo.inspect', { actionRegistry: incompleteActions, factRegistry: demoFactRegistry }), /action-runtime-contract-incomplete/);
-  let captured; await assert.rejects(readStructuredInput({ args: ['--input','x'], name: '--input', readFile: async () => '{bad', onConsumed: async (input) => { captured = input.raw; } }), /JSON/); assert.equal(captured, '{bad');
+  let captured; await assert.rejects(readStructuredInput({ args: ['--input','x'], name: '--input', readFile: async () => '{bad', onConsumed: async (input) => { captured = input.raw; } }), /invalid-input-json/); assert.equal(captured, '{bad');
 });

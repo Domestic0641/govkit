@@ -3,6 +3,19 @@
 Governance interprets the current request and chooses where work should enter.
 The receiving workflow owns admission and execution. A route is not authority.
 
+## Invoke confirmation first
+
+For a governed user turn, run the confirmation command in the
+[runtime guide](../docs/agent-action-runtime.md#begin-a-governed-turn) before
+other task operations, except the minimum trusted bootstrap or recovery
+needed to invoke it.
+
+This supported path is agent-invoked. Instructions and visible output do not
+prove automatic invocation or newest-message detection. Hooks are not a
+prerequisite for the bounded experiment. Do not use a suspect candidate
+mechanism to qualify itself; follow the runtime guide's trusted-source
+recovery route.
+
 ## Begin with the human request
 
 Read the newest authentic human message before applying stored context.
@@ -16,15 +29,14 @@ an accepted capability follows that capability's permission and safety rules.
 A mixed operational message must not hide a development restriction or a
 contract change.
 
-## Confirm, then route
+## Confirm target, then authority, then route
 
-For a governed user turn, run the confirmation command before other task
-operations, except the minimum trusted bootstrap or recovery needed to invoke
-it. Use the newest message, exact prior frame, and relevant evidence to
-confirm target, then authority. Collect additional evidence only when it can
-resolve those meanings or the entry route.
+Use the newest message, exact prior frame, and relevant evidence to confirm
+target, then authority. Collect additional evidence only when it can resolve
+those meanings or the entry route.
 
-Return one entry route after inheritance or qualification. Use the current
+Return one route from Governance's [entry routes](../GOVERNANCE.md#entry-routes)
+after inheritance or qualification. Use the current
 request and canonical workflow evidence; do not infer an active phase from a
 branch, checked tasks, or an old displayed route. A valid route identifies an
 existing skill entry or an already-permitted direct-work path. It does not
@@ -52,11 +64,3 @@ Reconsider the frame when new human input or consequential evidence changes
 its target or authority. Merely learning the workflow's current state changes
 the route, not necessarily the frame. A missing workflow fact is resolved
 with its owner; do not create a lifecycle database in Governance.
-
-## Invocation limits
-
-This supported path is agent-invoked. Instructions and visible output do not
-prove automatic invocation or newest-message detection. Hooks are not a
-prerequisite for the bounded experiment. Do not use a suspect candidate
-mechanism to qualify itself; follow the runtime guide's trusted-source
-recovery route.

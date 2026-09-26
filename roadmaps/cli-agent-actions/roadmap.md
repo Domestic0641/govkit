@@ -87,9 +87,7 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 
 ## Next governed action
 
-On `change/confirm-governed-frame`, Change Review Stage 2 has accepted findings
-from the Item 1 session-evidence review returned in [Issue #82](https://github.com/Domestic0641/openspec-governance-kit/issues/82).
-That branch next adopts this reviewed roadmap from `main`, then continues with
-`change-update confirm-governed-frame` and independent Plan Review. Item 1
-remains Active. This pointer grants no Human Acceptance, completion,
-publication, or later-item authority.
+On `change/confirm-governed-frame`, the next action for Active Item 1 is
+`change-review confirm-governed-frame` after corrected Task 24 delivery. This
+pointer grants no Human Acceptance, completion, publication, or later-item
+authority.

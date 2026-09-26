@@ -86,6 +86,7 @@ export function renderInheritanceCheck(check, instructionContract) {
     submission: `Issued request: \`${check.request}\`\n\nSubmit one JSON object with \`${submissionCommand('decide', instructionContract.applicability)}\` or standard input:\n\n${fenced({ request: check.request, decision: 'inherit', route: 'osgk-change-execute' })}\n\nIf target or authority changed, use ${JSON.stringify({ request: check.request, decision: 'requalify', reason: 'The exact changed meaning.' })}. For a pure accepted operation use ${JSON.stringify({ request: check.request, decision: 'operate' })}. Choose an actual qualified route; the example does not select one for you.`,
     'accepted-frame': fenced(check.previousFrame),
     facts: renderFacts(check.keyFacts.map((pair) => pair.current).filter(Boolean), check.keyFacts.map((pair) => pair.previous).filter(Boolean), instructionContract.presentations, check.keyFacts.map((pair) => pair.definition), check.deltas),
-    rules: renderRules(instructionContract, { referencesOnly: true }),
+    rules: renderRules(instructionContract, { stage: 'stage1' }),
+    'completion-marker': 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',
   });
 }

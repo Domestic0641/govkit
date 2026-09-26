@@ -7162,3 +7162,83 @@ Return the corrected plan to Plan Review Preflight. It must independently test
 repository-only realization fidelity, delta applicability, proof and
 Documentation Plan coherence, and acceptance preview before calling the plan
 stable. If stable, Execute still needs separately qualified authority.
+
+## Task 24 corrected execution evidence — 2026-09-26
+
+**Authority and checkpoint.** The owner's “Execute confirm-governed-frame /
+cli-agent-actions” applies to the PRF6C stable Task 24 plan at `4dde2473`.
+The change edits confirmation itself. The global `osgk` command was absent, so
+execution used the recorded reliable `59ae227f` governance source for the
+frame and the repository-root launcher only as a candidate under test. The
+canonical non-primary `change/confirm-governed-frame` worktree and actual
+Paseo cwd/binding matched. OpenSpec preflight resolved exact 1.8.0, healthy
+Doctor, complete planning artifacts, and the expected checkpoint before
+change-local evidence and task edits. This is delivery authority, not HA or
+restoration authority.
+
+**AE1/AE2, V4/V6/V13–V16.** The runtime now binds a fresh existing
+`change/<id>` branch candidate to its issued request without making it the
+frame target. A different target gets a fresh `retrieve --change '<target>'`
+fix before route resolution or session CAS. The action YAML owns operation
+options, effects, and fixes; `snapshot` alone declares projection write.
+Governance's linked Entry routes table is the only accepted route inventory.
+Each Markdown stage procedure links the rule sections it uses and names its
+standing facts; the loader extracts those sections by heading outside fenced
+code. The retired rule catalog and conditional rule options are gone. A
+missing rule section stops instruction issue, while a named unavailable fact
+is displayed with its reason. Stage 1 includes changed mechanical facts in
+its change list, and both stages carry a completion marker. A temporary
+second action exercises the shared loader, transport, dispatcher, option and
+fix definition path. The 34-case `agent-action-runtime` suite passed. Its
+controlled branch fixture covers candidate, alternate change and non-change
+targets, up-front improvement hint, hint precedence, operation/unresolved
+responses, main, detached HEAD, and missing change directory. Source tests
+cover bad links and conditional paths, duplicate/missing headings, unknown or
+mechanical fact references, unused shown facts, and fenced headings.
+
+**AE3/AE4, V7/V17.** The public snapshot command writes the
+v1-envelope/v3-frame YAML from accepted state and prints path, SHA-256, and
+revision without staging or committing. It refuses absent state with a fix.
+The focused suite verifies the bytes and unchanged HEAD; existing checkpoint
+cases verify exact committed blobs and historical limits. The current
+execute checkpoint still needs the hand-written projection described below.
+The supported session command is not used to approve its own changed
+mechanism.
+
+**AE5, V10/V11.** The six-file fast deterministic suite passed 17/17; the
+catalog, documentation, and distribution checks passed 7/7; the updater
+suite passed 18/18; generated catalog check mode found no drift. Managed
+entry-block bytes now match the template. `openspec show --json
+--deltas-only` reports 55 current operations: 43 ADDED, eight REMOVED, and
+four MODIFIED. No accepted spec or change delta changed in this delivery, so
+the Plan Review's complete accepted-scenario comparison remains applicable.
+Operations changed only by the planned snapshot-command sentence; its
+checkpoint policy remains intact. Strict OpenSpec validation passed.
+The release-bundle test's built-bundle case refused `release-source-dirty`
+before the delivery commit, as its source-clean guard requires. From the clean
+delivery checkpoint, the complete release-bundle test passed
+13/13. No archive or release operation was run.
+
+**V18 Generated.** In a new controlled `change/v18-fixture` repository and
+fresh Codex/Paseo binding, Stage 2 was 10,886 bytes. One instruction read,
+`retrieve`, and `submit --judgment -` accepted the fixture frame at revision
+1 on the first try, with two CLI calls and zero failed calls. A later retrieval
+measured saved Stage 1 at 6,709 bytes with its completion marker. The
+recorded O8 baseline was 30,484 bytes, eight calls, and two failures. Stage
+2 meets the 12,000-byte diagnostic goal; Stage 1 is 709 bytes above its
+6,000-byte diagnostic goal. The required rule text was retained. The
+verbatim generated header and the separate pending real-client observation
+slot are in [the journey record](evidence/ha-agent-journey.md#8-corrected-task-24-journey-slots--2026-09-26).
+The fixture supports CLI and generated-instruction claims only; it does not
+prove voluntary invocation, the model's authority judgment, client display,
+or HA1–HA3. One future real session cannot establish a reliability rate.
+
+**Writing reconciliation.** The stage instructions, entry block, runtime
+guide, routing guidance, and journey section were rewritten for the agent or
+owner who must act on them. The rewrite removed a second route list and
+obsolete option steps, put the branch candidate and fresh-request fix beside
+the decision, and kept snapshot writing separate from staging and commit.
+The candidate-as-evidence rule, direct fallback for unsupported clients,
+trusted-source boundary, exact frame envelope, and pending acceptance stayed
+explicit. A shorter version that collapsed any of those distinctions was
+rejected. This is execution-owned writing evidence, not independent review.

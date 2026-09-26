@@ -17,20 +17,17 @@ Neither stored bytes nor a rendered declaration grants permission.
    effects without requiring Question/Feedback/Direction labels. Ordinary
    accepted operations and explanations follow their existing contracts.
    Mixed restrictions and contract changes must still be handled.
-2. On the supported governed path, invoke `osgk governance.confirm-frame
-   retrieve` before other task operations. Follow its returned stage and exact
+2. On the supported governed path, run the confirmation command in the
+   [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) before
+   other task operations. Follow its returned stage and exact
    submission instructions. Normal continuation requires no change argument.
    Do not run Stage 2 merely because an instruction describes it.
 3. Use the complete prior frame as a candidate, never as automatic authority.
    Preserve target and authority when applicable; qualify changed meaning
    against the current human request and the necessary authoritative evidence.
-4. Select the entry route from those meanings and current workflow evidence.
-   Strategy belongs to Roadmap Develop; an absent or incomplete first plan to
-   Change Initiate; a complete plan to Plan Review, Change Update, or authorized
-   Execute as appropriate; unfinished execution to Execute; completed delivery
-   and pending acceptance to Change Review; explicitly accepted delivery to
-   Change Complete. Standalone documentation and permitted direct work retain
-   their existing owners. This map does not perform the selected skill's gate.
+4. Select the entry route from those meanings and current workflow evidence
+   using [Entry routes](#entry-routes). The table does not perform the selected
+   skill's gate.
 5. Enter the returned owner. It verifies exact artifacts, checkpoint, overlap,
    prerequisites, authority, evidence, and permitted effects. Reuse settled
    frame meaning; do not duplicate qualification. A concrete contradiction
@@ -95,6 +92,24 @@ and Update create no Governance Kit phase; embedded Change Update retains its
 parent phase.
 
 ### 8. Perform the selected action
+
+#### Entry routes
+
+A route names where work enters. The confirmation command accepts only these
+routes; the receiving skill applies its own gate.
+
+| Route | Use when |
+| --- | --- |
+| [`osgk-roadmap-develop`](../.agents/skills/osgk-roadmap-develop/SKILL.md) | Develop or revise roadmap strategy |
+| [`osgk-improvement-capture`](../.agents/skills/osgk-improvement-capture/SKILL.md) | Investigate and record an improvement opportunity |
+| [`osgk-change-initiate`](../.agents/skills/osgk-change-initiate/SKILL.md) | Create a first complete change plan |
+| [`osgk-change-update`](../.agents/skills/osgk-change-update/SKILL.md) | Correct an existing complete plan |
+| [`osgk-plan-review`](../.agents/skills/osgk-plan-review/SKILL.md) | Review a complete plan |
+| [`osgk-change-execute`](../.agents/skills/osgk-change-execute/SKILL.md) | Deliver a stable reviewed plan |
+| [`osgk-change-review`](../.agents/skills/osgk-change-review/SKILL.md) | Review delivered work |
+| [`osgk-change-complete`](../.agents/skills/osgk-change-complete/SKILL.md) | Complete reviewed, accepted work |
+| [`osgk-manage-documentation`](../.agents/skills/osgk-manage-documentation/SKILL.md) | Improve project documentation outside a change |
+| `direct-work` | Perform qualified prompt-driven direct work |
 
 Follow the selected skill and only its qualified scope:
 

@@ -10,13 +10,9 @@ export function resolveInstructionTemplate(template, values) {
   return rendered.endsWith('\n') ? rendered : `${rendered}\n`;
 }
 
-export function submissionCommand(operation, applicability = {}) {
+export function submissionCommand(operation) {
   if (!['decide', 'submit'].includes(operation)) throw new Error('submission-operation-invalid');
-  const options = [
-    ['governance.owner-overrides', '--owner-override'],
-    ['governance.clear-communication', '--substantial-communication'],
-  ].flatMap(([rule, option]) => ['applicable', 'inapplicable'].includes(applicability[rule]) ? [`${option} ${applicability[rule]}`] : []);
-  return `osgk governance.confirm-frame ${operation}${options.length ? ` ${options.join(' ')}` : ''} --${operation === 'decide' ? 'decision' : 'judgment'} <private-file>`;
+  return `./osgk governance.confirm-frame ${operation} --${operation === 'decide' ? 'decision' : 'judgment'} <private-file>`;
 }
 
 export function fenced(value) { return block(JSON.stringify(value, null, 2), 'json'); }
@@ -59,7 +55,7 @@ export function observationText(observation, presentation = {}, previous, change
   if (!representative) throw new Error('fact-observation-missing');
   const presenter = factPresenters[presentation.presenter ?? 'fields'];
   if (!presenter) throw new Error('unknown-fact-presenter');
-  const valueText = (item) => !item ? '_Absent from selection._' : item.failureResult ? `**${item.failureResult.kind}**\n\n${scalar(item.failureResult.diagnostic)}` : presenter(item.value);
+  const valueText = (item) => !item ? 'Not observable now: no change is selected.' : item.failureResult ? `Not observable now: ${item.failureResult.diagnostic ?? item.failureResult.kind} (\`${item.failureResult.kind}\`).` : presenter(item.value);
   const same = previous && current && JSON.stringify(previous.value) === JSON.stringify(current.value) && JSON.stringify(previous.failureResult) === JSON.stringify(current.failureResult);
   const metadata = (item) => {
     if (!item) return '';
@@ -81,11 +77,16 @@ export function observationText(observation, presentation = {}, previous, change
 
 export function renderFacts(observations, previous = [], presentations = {}, selected = null, deltas = []) {
   const ids = [...new Set([...(selected ?? observations.map((item) => item.definition)), ...deltas.map((item) => item.definition)])];
-  return ids.map((id) => observationText(observations.find((item) => item.definition === id), presentations[id], previous.find((item) => item.definition === id), deltas.find((item) => item.definition === id))).join('\n\n');
+  return ids.map((id) => {
+    const current = observations.find((item) => item.definition === id);
+    const prior = previous.find((item) => item.definition === id);
+    if (!current && !prior) return `### ${presentations[id]?.label ?? id} (\`${id}\`)\n\nNot observable now: no change is selected.`;
+    return observationText(current, presentations[id], prior, deltas.find((item) => item.definition === id));
+  }).join('\n\n');
 }
 
-export function renderRules(contract, { referencesOnly = false } = {}) {
-  const parts = contract.rules.map((rule) => referencesOnly
+export function renderRules(contract, { referencesOnly = false, stage = null } = {}) {
+  const parts = (stage ? contract.stages?.[stage]?.rules ?? [] : contract.rules).map((rule) => referencesOnly
     ? `- \`${rule.id}\`: read \`${rule.path}\` (${rule.anchor}) before relying on it.`
     : `### ${rule.id}\n\nSource: \`${rule.path}\` · condition: ${rule.applicability}\n\n${rule.text.replace(/^(#{1,6}) /gmu, (_match, hashes) => `${'#'.repeat(Math.min(6, hashes.length + 3))} `)}`);
   for (const rule of contract.conditionalRules) parts.push(`- Conditional rule \`${rule.id}\` (${rule.applicability}): applicability is unknown. If this condition affects the response, read \`${rule.path}\` (${rule.anchor}) before relying on it; otherwise no rule body is needed.`);

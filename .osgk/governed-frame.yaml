@@ -1,9 +1,10 @@
 frame:
   authority:
-    grant: "Apply the bounded PRF6C planning corrections for confirm-governed-frame through Change Update and return the corrected plan to Plan Review. Keep Item 1 within its reviewed Codex-through-Paseo boundary. Defer broader support to the next separately governed change, which must confirm Codex and Pi on Windows and Linux, each with and without Paseo. Do not implement delivery, accept Human Acceptance, complete, archive, push, publish, or close Issues."
+    grant: "Execute the stable PRF6C Task 24 plan for confirm-governed-frame within cli-agent-actions Item 1's reviewed Codex-through-Paseo boundary. Complete implementation, evidence, a scoped delivery checkpoint, and automatic Change Review Preflight. Keep native Codex and the Codex/Pi Windows/Linux with/without-Paseo matrix for the next separately governed change. Do not treat this delivery as Human Acceptance, restoration of normal confirmation reliance, completion, archive, push, publication, or Issue closure."
     provenance:
-      - "Current owner request: Please proceed, following the PRF6C Stage 2 handoff at 66fe0d27."
-      - "Owner direction: Defer codex only support but the next chnage needs to confirm support for codex and pi across windows and Linux with and without paseo."
+      - "Current owner direction: Execute confirm-governed-frame / cli-agent-actions."
+      - "Stable PRF6C corrected Plan Review at 4dde24738464947f7e8a8a62adc5892310841825."
+      - "Recorded owner decision on 2026-09-26 deferring native Codex support from Item 1."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

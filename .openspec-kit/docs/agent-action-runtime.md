@@ -6,16 +6,18 @@ admission decision. The newest human request remains the primary input.
 
 ## Begin a governed turn
 
-Run `osgk governance.confirm-frame retrieve` before other task operations.
-Use the qualified local launcher equivalent if necessary. Ordinary accepted
+From the repository root, run `./osgk governance.confirm-frame retrieve`
+(`osgk.cmd` on Windows) before other task operations. Ordinary accepted
 operations and explanations can stay outside development confirmation; a
 mixed authority restriction or proposed contract change cannot be ignored.
 
-Normal retrieval takes no change argument. The runtime first finds the private
-session using the verified repository, worktree, user, Codex thread, and Paseo
-agent binding. It uses the accepted target to select relevant evidence. An
-explicit change hint is exceptional bootstrap or retargeting input, not a
-second canonical identity or authority source.
+Retrieval needs no change argument. The runtime finds the private session by
+the verified repository, worktree, user, Codex thread, and Paseo agent. In a
+new session on a `change/<id>` branch with an existing change directory, it
+binds that change as a candidate. The agent still decides the target from the
+owner's request. To work on a different target, retrieve again with
+`--change '<target>'`; the option accepts any target identity, while only an
+existing change directory adds change facts.
 
 ## Follow Stage 1
 
@@ -43,11 +45,12 @@ establish a generic objective; it cannot replace target-specific evidence for
 an OpenSpec change. A mismatch leaves the accepted frame unchanged and grants
 no permission.
 
-Use the complete command printed with the request. It includes selected
-nondefault `--owner-override` and `--substantial-communication` options needed
-to reproduce the same context. Do not drop or change them. If their
-applicability changes, obtain a fresh request. Normal target selection needs
-no repeated argument.
+When a step names a rule as a path in backticks, read that section only if the
+step's condition applies. The printed submission command uses the root
+launcher and accepts a private file or standard input with `--judgment -`.
+Use `./osgk governance.confirm-frame --help` for the eight operations and
+`<operation> --help` for its options. A failed call prints a code and a fix;
+follow that fix before relying on a result.
 
 A pure operation returns without changing development state. Unresolved meaning
 returns a specific reason and, when needed, an owner question. Do not rely on
@@ -55,8 +58,8 @@ an earlier broader grant after discovering a restriction or contradiction.
 
 ## Follow the result
 
-After qualification or inheritance, put the short frame header before the
-substantive response and follow the returned skill entry. The skill owns exact
+After qualification or inheritance, follow the returned skill entry. Put the
+verbatim short frame header before the substantive response. The skill owns exact
 admission, scope, work, records, and handoff. It must still address the human's
 request rather than treating the governance exchange as the task.
 
@@ -72,12 +75,31 @@ frame, necessary binding/factual validity data, and only the latest accepted
 request information needed for safe retry. It contains no raw prompts,
 transcript, lifecycle ledger, or compatibility/status copy.
 
-A governed checkpoint remains owned by its workflow. It projects the exact
-frame into `.osgk/governed-frame.yaml`, stages only authorized paths, creates the
-permitted coherent commit, and verifies the exact committed bytes. An inherited
+A governed checkpoint remains owned by its workflow. With a supported session,
+run `./osgk governance.confirm-frame snapshot` to project the accepted frame
+into `.osgk/governed-frame.yaml`. The command prints its path, SHA-256, and
+accepted revision; it neither stages nor commits. The workflow stages only
+authorized paths, creates the permitted coherent commit, and verifies the
+exact committed bytes. An inherited
 snapshot proves content association, not fresh authorization or acceptance.
 The current snapshot uses a v1 outer envelope containing the exact v3 frame;
 round-trip checks of that file do not establish a flat-v3 document.
+
+Outside a supported client, no session frame exists. Follow Governance's
+direct target-and-authority path and write the same envelope by hand, then
+verify its exact committed blob. For example:
+
+```yaml
+frame:
+  authority:
+    grant: "The exact current owner permission and limits."
+    provenance:
+      - "Current owner direction."
+  schema: "osgk-governed-frame/v3"
+  target:
+    identity: "example-change"
+schema: "osgk-governed-frame-snapshot/v1"
+```
 
 ## Handle failure and uncertain responses
 
@@ -113,10 +135,15 @@ retains its review, acceptance, and scoped restoration decision.
 ## Maintain the reusable action boundary
 
 The runtime keeps finite action registration, declared input/output contracts,
-selected facts/rules, inert templates, private request transport, and reusable
-record mechanics. Each stage’s templated Markdown source owns its procedure and layout;
-definitions select sources, facts, and rules; code validates input, output,
-and substitution.
+selected facts, referenced rules, inert templates, private request transport,
+and reusable record mechanics. Each stage's Markdown source owns its procedure
+and layout. The definition lists facts observed on every call in `facts` and
+marks CLI-only facts in `mechanicalFacts`; change facts join only for a bound
+change. A procedure's links select its rule sections and fact IDs select its
+standing facts. An unobservable named fact is shown with its reason. A missing
+linked rule section stops the instruction. Source tests catch broken links,
+duplicate or missing headings, unknown and mechanical fact references, and
+shown facts that no stage names.
 Validate insertion anchors in the instruction source before substitution.
 Text inserted from a frame, fact, or quoted source is data even when it contains
 anchor-looking braces or Markdown fences. Preserve it exactly; do not process

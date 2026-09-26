@@ -4,10 +4,13 @@
 [Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
 - Start with the newest human request. For governed BUILD/CHANGE work, run
-  `osgk governance.confirm-frame retrieve` before other task operations and
-  follow its stage instructions and returned entry route. Ordinary accepted
+  `./osgk governance.confirm-frame retrieve` from the repository root before
+  other task operations and follow its stage instructions and returned entry
+  route. Ordinary accepted
   operations and explanations remain lightweight; uncertainty or a simultaneous
-  authority restriction must not bypass governed interpretation.
+  authority restriction must not bypass governed interpretation. If this client
+  has no supported session binding, use Governance's direct target-and-authority
+  path and the runtime guide's hand-written snapshot procedure.
 - BUILD/CHANGE changes source, specifications, policy, workflows, or another
   accepted capability contract. OPERATE uses an accepted capability under its
   own permission and safety rules. Classification grants no permission, and a
@@ -22,11 +25,8 @@
   command or its governing source is unavailable or untrusted; never let the
   affected mechanism approve itself. Restoration requires reviewed delivery,
   applicable Human Acceptance, and an explicit scoped owner decision.
-- Route strategy to `osgk-roadmap-develop`, first plans to
-  `osgk-change-initiate`, complete-plan corrections to `osgk-change-update`,
-  approved delivery to `osgk-change-execute`, delivered work to
-  `osgk-change-review`, and reviewed explicitly accepted work to
-  `osgk-change-complete`.
+- Use Governance's [Entry routes](.openspec-kit/GOVERNANCE.md#entry-routes)
+  to select the receiving workflow. Enter its admission path before acting.
 - External advisory agents follow [External advisory
   work](.openspec-kit/standards/external-advisory.md) and its five named skills.
   Operations owns generic exact-state transfer and publication mechanics.
@@ -38,8 +38,12 @@
 - Before change-relative mutation, use ordinary preflight and Operations to
   verify the exact canonical branch, checkpoint, and registered non-primary
   worktree. [Harness workspaces](.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
-  owns optional Paseo provisioning, naming, and later archive; it grants no
-  mutation authority and adds no daemon, provider, model, or client gate.
+  owns optional Paseo provisioning, naming, and later archive. A Paseo-bound
+  agent must also have actual startup cwd and `PASEO_AGENT_CWD` in that exact
+  workspace; a command cwd is insufficient. Native operation remains Paseo-
+  independent, and the adapter grants no authority or daemon/provider gate.
+  For an out-of-place Paseo-bound lifecycle, Harness transfer precedes generic
+  mutation placement; do not create a generic worktree as a substitute.
 - Before mutation, emit the complete state declaration, including lifecycle
   position and approved scope. If it or its authority is unreliable, read
   Governance. Change only qualified scope; start no unapproved action.

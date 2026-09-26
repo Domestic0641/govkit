@@ -508,7 +508,9 @@ as one durable commit while amendment remains safe. Reliance preserves that
 checkpoint; later authorized work follows the linked-batch rule above.
 
 Every governed checkpoint requires the applicable confirmed governed frame as
-input. Before staging, write `.osgk/governed-frame.yaml`, include that exact
+input. With a supported session, run `./osgk governance.confirm-frame snapshot`
+before staging.
+Before staging, write `.osgk/governed-frame.yaml`, include that exact
 path in the scoped commit, and after commit verify its expected blob with `git
 show HEAD:.osgk/governed-frame.yaml`. The snapshot describes the frame for the
 current checkpoint. When a batch contains materially different earlier

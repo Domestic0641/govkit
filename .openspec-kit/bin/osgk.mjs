@@ -3,11 +3,11 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './osgk-updater.mjs';
 import { run as confirmFrame } from './governance-confirm-frame.mjs';
-import { actionRegistry, dispatchAction, writeAgentCliSuccess, writeCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
+import { actionRegistry, dispatchAction, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const actionHandlers = new Map([['governance.confirm-frame', (args) => confirmFrame(args, root)]]);
 if (actionHandlers.has(process.argv[2])) {
-  dispatchAction(process.argv.slice(2), actionRegistry, actionHandlers, root).then((result) => process.argv.includes('--json') ? writeCliSuccess(result) : writeAgentCliSuccess(result)).catch((error) => { writeCliFailure(error); process.exitCode = 1; });
+  dispatchAction(process.argv.slice(2), actionRegistry, actionHandlers, root).then((result) => process.argv.includes('--json') ? writeCliSuccess(result) : writeAgentCliSuccess(result)).catch(async (error) => { await writeActionCliFailure(error, root, process.argv[2]); process.exitCode = 1; });
 } else {
   if (!process.argv.includes('--target')) process.argv.push('--target', root);
   main().catch((error) => { process.stderr.write(`${error.code ?? error.message}\n`); process.exitCode = 1; });
