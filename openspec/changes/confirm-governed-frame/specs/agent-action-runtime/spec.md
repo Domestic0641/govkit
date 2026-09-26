@@ -93,7 +93,12 @@ basis, cheap core comparison, and short procedure without creating any OSGK
 state or issuing an inheritance reference. The agent MAY inherit without a
 second command after judging current input and context. `amend-authority`
 SHALL accept one complete replacement grant and provenance for the same
-qualified target against current core context and expected revision.
+qualified target against current core context, `expectedRevision`, and
+`expectedContractRevision`. The action definition SHALL own one finite
+`contractRevision`; healthy retrieval SHALL return it and refuse ordinary
+reuse when the stored revision is incompatible with the installed supported
+revision. Direct amendment SHALL recheck core, record revision, and contract
+revision before atomic replacement, without creating a Stage 2 packet.
 `requalify` SHALL provide an explicit agent-requested path, including when
 core checks pass but material meaning is uncertain; actual full submission
 SHALL accept a complete small frame, operate, or unresolved result without
@@ -120,7 +125,14 @@ report a bounded recovery or stop. The public contract SHALL match validation.
 
 #### Scenario: Restriction cannot be persisted
 - **WHEN** the newest owner direction narrows permission but amendment fails
-- **THEN** dependent governed work stops and the older broad grant is not relied on
+- **THEN** no success is returned, dependent governed work stops, and the
+  current agent does not rely on the old broad grant; later use starts from
+  newest authentic owner input and ordinary retrieval/reconstruction without
+  claiming durable revocation was stored
+
+#### Scenario: Authority amendment was prepared under an obsolete contract
+- **WHEN** `amend-authority` names an expected confirmation-contract revision that no longer matches the installed supported revision
+- **THEN** the runtime preserves the accepted record, refuses amendment, and requires fresh retrieval or requalification without applying the stale payload
 
 #### Scenario: Ordinary progress occurs
 - **WHEN** HEAD or task progress changes during authorized work while core context and known meaning remain applicable
@@ -153,7 +165,19 @@ unsafe paths, or executable configuration SHALL fail before effects.
   changing confirm-frame internals or shipping another lifecycle action
 
 ### Requirement: Accepted session updates are isolated and exact
-The private record SHALL contain one frame, genuine binding, small core baseline, optional explanatory qualification basis, revision, compatibility information, and only the latest actual mutation retry identity. It SHALL NOT store an inherited result, last route, broad normal-turn observation baseline, or per-turn qualification-source digest. Identical accepted mutation input SHALL be historical and idempotent. Changed operation, complete payload, target, binding, or stale context SHALL NOT be labelled exact retry or overwrite newer state. No transcript or result-history service SHALL be added.
+The private record SHALL contain one frame, genuine binding, small core
+baseline, optional explanatory qualification basis, record revision, the
+action-owned finite `contractRevision`, and only the latest actual mutation
+retry identity. The action revision SHALL change only when an installed
+contract change makes an existing private record unsafe to reuse; an
+incompatible record SHALL be refused and reconstructed without inventing
+authority. The record SHALL NOT store an inherited result, last route, broad
+normal-turn observation baseline, or per-turn qualification-source digest.
+Identical accepted mutation input SHALL be historical and idempotent. Retry
+identity SHALL include operation, predecessor record revision, contract
+revision, and complete semantic payload. Changed operation, payload, target,
+binding, or stale context SHALL NOT be labelled exact retry or overwrite newer
+state. No transcript or result-history service SHALL be added.
 
 #### Scenario: An accepted request is retried with another decision
 - **WHEN** the request matches but any validated semantic payload differs
@@ -406,17 +430,20 @@ model-receipt claim.
 - **WHEN** the owner inspects stored harness items and the exact exchanged action files
 - **THEN** the owner can reconstruct each available CLI invocation, consumed input, returned output or error, and exit outcome, with gaps and truncation stated explicitly and no duplicate trace created
 
-### Requirement: Production readiness depends on Pi-through-Paseo compatibility
+### Requirement: Production readiness depends on separately reviewed cross-client and platform qualification
 
-This change SHALL support development and experimental acceptance on the
-Codex-through-Paseo adapter. It SHALL make no production-readiness claim until a
-separate reviewed change demonstrates Pi-through-Paseo invocation, identity,
-private state, complete packet delivery, semantic submission, visible rendering,
-recovery, and owner acceptance using the same shared contracts.
+This change SHALL support development and experimental acceptance only through
+the currently qualified Codex-through-Paseo path. It SHALL make no broader
+production-readiness or multi-client/platform support claim until a separately
+governed and reviewed change demonstrates the owner-required compatibility
+matrix: Codex and Pi on Windows and Linux, each with and without Paseo. That
+later qualification SHALL establish applicable host/session identity,
+platform-specific launch and path behavior, isolation, recovery, and genuine
+client evidence before claiming support for a covered combination.
 
-#### Scenario: Codex experiment passes before Pi qualification
-- **WHEN** Codex-through-Paseo evidence and owner acceptance pass but the Pi dependency has not passed
-- **THEN** Item 1 may be retained as an accepted bounded experiment but the kit does not claim production-ready multi-agent support
+#### Scenario: Item 1 passes before the compatibility matrix
+- **WHEN** Item 1's Codex-through-Paseo implementation, review, and applicable owner acceptance pass but the separately governed matrix has not passed
+- **THEN** Item 1 may remain an accepted bounded result, while no broader production-ready Codex/Pi, Windows/Linux, or with/without-Paseo support is claimed
 
 ### Requirement: Keep governed records distinct from session observability
 

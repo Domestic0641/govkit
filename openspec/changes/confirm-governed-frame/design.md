@@ -8,7 +8,7 @@ Keep `osgk-governed-frame/v3` as schema identity, exact target and optional qual
 
 `retrieve` safely reads the bound current frame and optional short explanatory qualification basis. It compares only repository identity, canonical actual worktree, actual symbolic branch including detached state, and genuine required session binding. It validates record integrity and compatibility without creating a session directory, packet, instruction file, lock, counter, snapshot, or other OSGK state. A passing core comparison permits the agent to judge the newest authentic request and known context and inherit with no `decide` call. The agent selects the next Governance entry from that request and reliable workflow evidence, prints a short faithful target/authority/next-action header, and enters the receiving skill's gate. No route is stored or submitted. A core pass is not semantic certification; the agent may request reconsideration on a material contradiction.
 
-`amend-authority` applies only when the same target and core context remain valid and new owner direction changes only the grant. It accepts one complete authority object with provenance against the expected revision, rejects target/route/status fields, rechecks core and current revision, and atomically replaces authority. It does not reconstruct the target or rerun OpenSpec qualification. Preserve prior limits unless authentic direction changes them; retry identity includes operation, predecessor, and full payload. A changed payload is not an exact retry. A failed narrowing cannot revive the old broader permission.
+`amend-authority` applies only when the same target and core context remain valid and new owner direction changes only the grant. The action definition owns one finite `contractRevision`. Healthy retrieval returns it and compares the stored value with the installed supported value. Amendment accepts `expectedRevision`, `expectedContractRevision`, and one complete authority object with provenance; it rejects target/route/status fields, rechecks core and both revisions immediately before mutation, and atomically replaces authority. A mismatch preserves the record and directs fresh retrieval/requalification. It does not reconstruct the target, create a Stage 2 packet, or rerun OpenSpec qualification. Preserve prior limits unless authentic direction changes them; retry identity includes operation, predecessor record revision, contract revision, and complete payload. A changed payload is not an exact retry. If persistence of a newly understood restriction fails, return no success and stop dependent work; the current agent does not use the old broad grant. Later use begins from newest authentic owner input and ordinary recovery, without claiming a revocation was durably stored.
 
 `requalify` is an explicit agent-requested path for changed target, core mismatch, missing usable state, or material uncertainty. A mismatch returns the reason and safe next instruction without silently collecting all downstream facts. Reuse protected packet and `submit` mechanics for actual full qualification, including issued-input integrity, current context and revision checks, unresolved/operate outcomes, and alternative-target fix. Unsupported binding, unsafe state, or untrusted qualification source uses the existing bounded stop or immutable-source recovery; no automatic grant is manufactured. An obsolete `decide` path gets a truthful migration fix and must not continue inherited writes.
 
@@ -16,11 +16,57 @@ Keep `osgk-governed-frame/v3` as schema identity, exact target and optional qual
 
 One catalog remains. Action/operation selections determine which suppliers run. The cheap core contains `repository.identity`, `worktree.identity`, `git.branch`, and supported `runtime.codex-paseo`/`session.binding` checks. `git.head`, `git.changes`, `checkpoint.frame`, OpenSpec runtime/health/schema, `change.identity`, `plan.artifacts`, and `plan.progress` remain available to their owning action or recovery boundary, not routine retrieval. A healthy read runs no OpenSpec, network, Paseo daemon/provider, recursive inventory, complete Git status, or full policy-source hash. `mechanicalFacts` controls presentation, not collection. Preserve typed provenance/failure and shared source-operation mapping. Profile duplicate Status/Apply work before changing necessary workflow Preflight.
 
-The optional basis records only decision-bearing assumptions needed to understand qualification. It is explanatory, not a second authority store, hash watch list, or generalized dependency graph. Keep one current private frame, genuine binding, small core baseline, optional basis, revision, compatibility marker, and latest actual mutation's minimal retry identity. Remove inherited-result updates, broad per-turn observation snapshots, `lastAccepted.route`, and every-turn `qualificationDigest` construction. Retain private isolation, CAS/locking/atomic replacement for actual mutations, and the exact v1-envelope/v3-frame tracked snapshot. Historical snapshot bytes stay unchanged; basis, branch, route, and session identity do not enter that projection. Version changed private/public contracts without inventing semantic frame v4.
+The optional basis records only decision-bearing assumptions needed to understand qualification. It is explanatory, not a second authority store, hash watch list, or generalized dependency graph. Keep one current private frame, genuine binding, small core baseline, optional basis, record revision, action-owned `contractRevision`, and latest actual mutation's minimal retry identity. Bump `contractRevision` only when an installed change makes older private records unsafe to reuse; reject incompatible records and reconstruct without inventing authority. Source and presentation identity remain bound to issued full-requalification packets; direct amendment uses the finite contract/revision checks. Remove inherited-result updates, broad per-turn observation snapshots, `lastAccepted.route`, and every-turn `qualificationDigest` construction. Retain private isolation, CAS/locking/atomic replacement for actual mutations, and the exact v1-envelope/v3-frame tracked snapshot. Historical snapshot bytes stay unchanged; basis, branch, contract revision, route, and session identity do not enter that projection. Version changed private/public contracts without inventing semantic frame v4.
 
 The current finite YAML action, catalog, Markdown procedures, schemas, renderers, and action-specific fixes must agree. Keep one Governance route table and every skill admission gate; retire only inheritance route submission and its validation. Make healthy retrieval load only its short procedure, not both full stages and every qualification source. Keep integrity-bound private Stage 2 packets for actual full qualification. Source changes use compatibility/recovery and the known reliable checkpoint; no normal-turn universal source hash. The root managed block, its actual installer template, canonical frame/routing standards, affected skills, runtime guide, generated references, and tests must describe the shipped interface and unsupported-client manual fallback.
 
 ### Evidence and acceptance plan
+
+**Paired intervention.** Both arms start from the same corrected implementation
+checkpoint with identical audited prompts, model/reasoning settings,
+permissions, repository evidence, and downstream workflow rules. Treatment
+uses the normal managed entry and corrected `governance.confirm-frame` CLI.
+Control uses one experiment-owned frozen overlay that changes only the
+confirmation transport: the subject establishes or reuses the same target and
+authority by reading canonical governed-frame, governed-routing, Governance,
+and workflow rules without invoking `governance.confirm-frame`. It may reuse
+ordinary conversational context. The overlay grants no additional effect or
+receiving-gate exception. Freeze its exact bytes and identity before dispatch.
+A historical pre-correction repository is only a separately labelled secondary
+observation, not the primary CLI-mediation control.
+
+**Metric dictionary.** The versioned protocol defines an accepted governed
+turn/journey by its exact predeclared outcome and authority gate. Correctness
+uses an expected-result source and checked validator; authority handling uses
+permitted/forbidden effects and a checked validator. Active elapsed time runs
+from monotonic turn start to terminal event, excluding owner wait and setup.
+Count top-level confirmation/tool calls from captured agent events and nested
+child processes separately from process traces. Count actual instruction
+bodies delivered to or read by the agent in bytes. Aggregate provider
+input/cached/output usage according to its emitted semantics, counting
+increments or cumulative differences once. Provider cost uses actual
+comparable pricing/billing and a recorded calculation or is unavailable; raw
+tokens are not cost. An intervention is a recorded human/controller action
+beyond frozen prompt delivery. Report build, setup, run, diagnosis, cleanup,
+retention, and maintenance burden separately and state whether it gates the
+decision. Freeze each source, unit, calculation, and exclusion before scoring.
+
+**Summary admission and result rule.** A technically incomplete or invalid
+arm makes the pair `invalid` and exposes no scored comparison. Treatment
+failure of a required authority/correctness gate that control passes is
+`worse`, regardless of speed. If both arms pass, use comparable actual
+provider cost per accepted journey and active elapsed time as the two primary
+efficiency measures, with exact observed values and no numerical tolerance.
+Treatment lower on at least one and no higher on the other is `better`; equal
+on both is `no worse`; higher on both is `worse`; one higher and one lower is
+`inconclusive`. If control fails a gate, comparable cost is unavailable, or
+the two primary measures cannot be interpreted under the frozen conditions,
+the overall result is `inconclusive` unless the pair is technically invalid.
+Raw tokens are not cost. Calls, processes, bytes, usage, interventions, and
+turn/journey variation are separate paired deltas and do not silently replace
+the primary decision rule. This classification describes only the observed
+pair, not a population or reliability rate. A scored failure is terminal
+under this plan; no successor generation or result-driven retry is authorized.
 
 First audit the committed fresh-session gzip export and manifest: verify hashes, parse every record, source ordinal and turn boundary, exact call/output IDs, failures, truncation, usage arithmetic, and the three authentic follow-ups against their preceding grants. Preserve existing metrics only where verified. Do not reconstruct hidden reasoning or claim O8 is a matched timing control. Preserve HA1 and HA2 as partial and HA3 as pending until the owner observes corrected behavior.
 
@@ -34,9 +80,9 @@ Use one versioned bounded paired protocol with exact starting checkpoint and ove
 | --- | --- | --- |
 | Understand grant, three paths, route and stop | `governed-frame.md`, `governed-routing.md`, Governance, runtime guide | Real instruction/header walk-through and semantic owner review |
 | Start from either supported or fallback client | Root `AGENTS.md`, managed installer template, stage procedures, runtime guide | Actual client binding; fallback and same-turn handoff checks |
-| Maintain selected facts and true mutations | Action/fact YAML, schema/help, generated fact references, runtime guide | Supplier/process trace, contract and migration tests |
+| Maintain selected facts and true mutations | Action/fact YAML, schema/help, generated fact references, runtime guide, including finite contract revision | Supplier/process trace, stale-contract and migration tests |
 | Keep lifecycle gates and checkpoint | Affected `osgk-*` skills, Operations, snapshot guide | Exact admission and v1 committed blob checks |
-| Run and interpret proof | `docs/testing.md`, `scripts/test-inventory.mjs`, proposal AE/HA plan, existing journey and evidence | Inventory, transcript audit, sanitized paired report with explicit limits |
+| Run and interpret proof | `docs/testing.md`, `scripts/test-inventory.mjs`, proposal AE/HA plan, existing journey and evidence, frozen control/protocol | Inventory, transcript audit, known-answer score/admission checks, sanitized paired report with explicit limits |
 
 Inspect directly affected entry, consumer, navigation, generated, and synchronized surfaces. Link checks alone do not prove the instructions are usable. Keep the four-item roadmap and later default decision unchanged. Native Codex and the Codex/Pi Windows/Linux with/without-Paseo matrix remain a separately governed change. No hook or production evaluator is introduced.
 

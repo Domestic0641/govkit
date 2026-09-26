@@ -34,14 +34,25 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation participates in request identity
 
-Decision-bearing presentation source content or its reproducible exact identity SHALL be bound into an issued mutation request, not hashed or bound on every healthy retrieval. Replacing a procedure, rule, schema, or
-fact presentation after issue SHALL make the request stale even when collected
-values are unchanged. The implementation SHALL reuse finite source identities
-for the actual protected mutation packet rather than introduce a generic dependency graph or an every-turn qualification-source digest.
+Packet-based full requalification SHALL bind decision-bearing presentation
+source content or its reproducible exact identity into the issued request.
+Replacing a procedure, rule, schema, or fact presentation after issue SHALL
+make that packet request stale even when collected values are unchanged. Direct
+authority amendment SHALL instead validate the action-owned finite
+`contractRevision` and expected private record revision at invocation; it
+SHALL NOT create a full Stage 2 packet merely to establish source identity.
+Healthy retrieval SHALL compare the stored contract revision with the
+installed supported revision without hashing complete Governance, procedure,
+schema, or presentation sources. Neither path SHALL introduce a generic
+dependency graph or every-turn qualification-source digest.
 
 #### Scenario: Fact presentation changes after issue
 - **WHEN** a selected fact's decision-bearing presentation changes before submission
-- **THEN** the earlier request is refused without changing accepted state
+- **THEN** the earlier full-requalification packet request is refused without changing accepted state
+
+#### Scenario: Direct amendment uses finite compatibility identity
+- **WHEN** an authority amendment names a stale expected contract revision or private record revision
+- **THEN** it is refused without applying the payload or creating a full-qualification packet
 
 ### Requirement: Make fact declarations enforceable
 
