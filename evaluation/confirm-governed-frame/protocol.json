@@ -1,7 +1,7 @@
 {
   "schema": "osgk-confirm-frame-paired-protocol/v1",
   "identity": "confirm-governed-frame-item-1-corrected-canary-v1",
-  "implementationCheckpoint": null,
+  "implementationCheckpoint": "2f7126ea3c7ca365f8ffb034cffbf5b722996799",
   "sourceManifest": "openspec/changes/confirm-governed-frame/evidence/session-transcripts/ha-fresh-session.manifest.json",
   "prompts": {
     "path": "evaluation/confirm-governed-frame/prompts.json",
