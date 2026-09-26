@@ -8,7 +8,7 @@ survived structural OpenSpec completion and caused avoidable correction at the
 independent-review boundary.
 
 This is Roadmap Item 5C in
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md#5c-make-first-plans-review-ready).
+[`deterministic-governance-action-packets`](../../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md#5c-make-first-plans-review-ready).
 It adopts the archived
 [`reconcile-required-plan-sections-before-freeze`](../../../improvements/archive/2026-09-09-reconcile-required-plan-sections-before-freeze/improvement.md),
 [`reconcile-spec-deltas-with-accepted-owners-before-freeze`](../../../improvements/archive/2026-09-09-reconcile-spec-deltas-with-accepted-owners-before-freeze/improvement.md),

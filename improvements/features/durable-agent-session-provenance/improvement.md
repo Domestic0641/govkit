@@ -203,7 +203,7 @@ record.
 The active
 [`governed-change-git-lineage`](../../archive/2026-09-15-governed-change-git-lineage/improvement.md)
 packet and Item 7 of the
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md)
+[`deterministic-governance-action-packets`](../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md)
 roadmap are complementary. They address durable Git lineage, reviewed
 checkpoint identity, and isolated change work. They do not own native harness
 archives or commit-to-session lookup, so enhancing that packet would combine

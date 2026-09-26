@@ -54,7 +54,7 @@ does not replace them or make the new advisory report mandatory.
   implementation, command remapping, general plan parser, lifecycle
   controller, persistent state, or mutation surface is introduced.
 - The change is roadmap-driven by
-  [`deterministic-governance-action-packets-roadmap.md`](../../../../roadmaps/deterministic-governance-action-packets/roadmap.md),
+  [`deterministic-governance-action-packets-roadmap.md`](../../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md),
   Item 2. The roadmap retains strategy and source boundaries; this change owns
   the detailed field schema, derivations, failure behavior, implementation,
   documentation, and evidence for the first slice.

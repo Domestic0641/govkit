@@ -8,7 +8,7 @@ and Paseo.
 
 This is Roadmap Item 7, **Preserve reviewed checkpoints and trial isolated
 change work**, in
-[`deterministic-governance-action-packets`](../../../roadmaps/deterministic-governance-action-packets/roadmap.md).
+[`deterministic-governance-action-packets`](../../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md).
 The owner has waived completion of Item 5C for this initiation and its Plan
 Review result only. The prerequisite is `waived`, not passed: Item 5C remains
 Active and awaiting two Human Acceptance decisions. The resulting risk is
