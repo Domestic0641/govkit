@@ -24,9 +24,15 @@ Authority states the current grant and provenance, including material conditions
 
 ## Instructions and visible results
 
-Action definitions select bounded facts and canonical rules. A procedure owns the reasoning and stops; a finite inert template owns display order; code validates and substitutes. Instructions must tell the agent what it decides, which exact payload and command it submits, and where it continues. These owners must not compete through duplicated prose or state.
+Action definitions select observed facts. Each stage's Markdown procedure owns its reasoning, stops, and display order. A link to a heading includes that rule section, a path in backticks names a conditional rule, and a fact ID in backticks displays that fact. Code validates references and substitutes values. Instructions tell the agent what it decides, the exact payload and command it submits, and where it continues; every failure names its fix.
 
 The short confirmation header reports the frame and next route. Workflow-owned results and fresh observations supply the existing footer. Visible text does not itself prove invocation, correct model judgment, admission, review, or Human Acceptance. Item 1 observes voluntary Codex-through-Paseo invocation before any separate hook proposal.
+
+## Serving the next step
+
+Later actions serve the exact procedure, facts, and rules for the agent's next step, including skill work. The CLI handles mechanical retrieval and formatting while the agent makes the judgments. Each call reads current repository state; actions do not store lifecycle progress or use retry metadata to choose a next step. Shared runtime features are added when a later action needs them. Serving review and acceptance steps depends on their owning records exposing state clearly.
+
+Before wider rollout, a bounded canary runs representative governed tasks with the current skill instructions and CLI-served instructions from equivalent starting states. The plan fixes the tasks, comparable agent settings, outcome checks, measures, and stop conditions before dispatch. Correctness and authority handling gate the comparison; token use, calls, failures, elapsed time, interventions, and cost per accepted task show whether the CLI path improves productivity within the tested route. Results remain limited to the observed tasks and environment.
 
 ## Failure and recovery
 
@@ -36,4 +42,4 @@ When candidate confirmation or its governing source is under change, use a quali
 
 ## Deferred work
 
-Items 2–4 remain separate read-only proposal, confirmed artifact-creation, and Initiate-to-Plan-Review transition outcomes. Item 1 does not ship their production actions. Do not add a daemon, replacement client, lifecycle ledger, workflow graph, generalized receipt system, all-harness adapter, or mandatory hook through this correction. The generic agent-action runtime and readable templates remain part of the accepted foundation.
+Items 2–4 remain separate read-only proposal, confirmed artifact-creation, and Initiate-to-Plan-Review transition outcomes. Item 1 does not ship their production actions. Item 2 evaluates target kinds, state categories, fact expansion, rule fetching, and generalized packet code against Initiate's real need. Wrapper boilerplate is removed as Items 3–4 migrate wrappers. A separately governed change may bundle target enrichment with Mode removal and owner-authorized direct work; this roadmap does not authorize that change. Do not add a daemon, replacement client, lifecycle ledger, workflow graph, generalized receipt system, all-harness adapter, or mandatory hook through this correction.
