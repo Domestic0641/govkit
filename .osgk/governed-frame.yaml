@@ -1,8 +1,9 @@
 frame:
   authority:
-    grant: "Receive and independently assess GitHub Issue #86 as prior external advisory work for confirm-governed-frame Change Review; perform local Preflight and Stage 2 and disposition its OD decisions and EFF findings within the review workflow. Do not treat the Issue as authority for implementation, plan mutation, Human Acceptance, restoration, default rollout, publication, completion, archive, merge, or Issue closure. Material protected-plan correction follows Change Update, Plan Review, separately qualified Execute, and originating Change Review."
+    grant: "The owner approved the Issue #86 Stage 2 proposed protected-plan correction: update the existing plan for read-only inheritance, guarded same-target authority amendment, selective requalification, and bounded paired evaluation; preserve the four-item roadmap, deferred platform scope, separate default-release decision, and Human Acceptance gates. Authorize Change Update planning writes and Plan Review of that corrected plan. Do not execute implementation, dispatch a paid run, accept, restore, roll out by default, publish, complete, archive, merge, or close Issue #86 without separate qualification."
     provenance:
-      - "Current owner direction: Governed Advisory Receiver Handoff for confirm-governed-frame / cli-agent-actions Item 1 and Issue #86."
+      - "Owner reply 'approve' to the exact Change Review correction-and-Plan-Review proposal following Issue #86 disposition at 5f0c094f."
+      - "Owner's Issue #86 receiver handoff and local Stage 2 findings/evidence at 5f0c094f."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

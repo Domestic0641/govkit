@@ -34,12 +34,10 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation participates in request identity
 
-Decision-bearing presentation source content or its reproducible exact identity
-SHALL be bound into the issued request. Replacing a procedure, rule, schema, or
+Decision-bearing presentation source content or its reproducible exact identity SHALL be bound into an issued mutation request, not hashed or bound on every healthy retrieval. Replacing a procedure, rule, schema, or
 fact presentation after issue SHALL make the request stale even when collected
 values are unchanged. The implementation SHALL reuse finite source identities
-and existing qualification/context digests rather than introduce a generic
-dependency graph.
+for the actual protected mutation packet rather than introduce a generic dependency graph or an every-turn qualification-source digest.
 
 #### Scenario: Fact presentation changes after issue
 - **WHEN** a selected fact's decision-bearing presentation changes before submission
@@ -65,8 +63,7 @@ The fact runtime SHALL implement this contract (ER-06): Disposition all 17 forme
 
 Every fact definition SHALL name a registered supplier key and declared
 applicability selectors. The runtime SHALL reject an unknown or duplicate key,
-select base and target-dependent facts from those selectors, invoke only the
-selected suppliers, and validate each result against the fact's value,
+select facts explicitly for the consumer operation, invoke only the selected suppliers, and validate each result against the fact's value,
 provenance, freshness, failure, and limitation contract.
 
 #### Scenario: A target-dependent fact applies
@@ -89,7 +86,7 @@ universe.
 
 #### Scenario: Frame confirmation selects facts
 - **WHEN** the frame-confirmation action requests its declared consumer selection
-- **THEN** the catalog supplies its admitted base repository, worktree, Git, runtime, session, and committed-frame observations plus only applicable target-dependent observations selected from the audited inventory, with their provenance and limitations
+- **THEN** the catalog supplies only the cheap repository, actual worktree, branch, and genuine session-binding core selected for healthy retrieval; other catalog facts remain on demand with their provenance and limitations
 
 #### Scenario: Target-dependent fact does not apply
 - **WHEN** an admitted OpenSpec or other target-dependent fact is unnecessary for the current frame judgment or its applicability dependencies do not match
@@ -109,8 +106,9 @@ universe.
 
 ### Requirement: Observation provenance controls reuse
 
-Every observation SHALL identify its exact fact definition and carry a
-value or typed failure plus the dependency identities needed to judge reuse.
+Every selected observation SHALL identify its exact fact definition and carry a
+value or typed failure plus the dependencies its consumer needs to judge reuse.
+Healthy retrieval SHALL NOT construct a broad observation baseline.
 Supplier description, source role, limitations, freshness and failure policy
 SHALL remain in the matching catalog definition rather than being repeated in
 each observation. Immutable observations MAY be reused only while the exact
@@ -163,7 +161,7 @@ contract remains applicable.
 
 ### Requirement: Selected target facts invoke only required source operations
 
-The fact runtime SHALL map selected target fact identities to their required
+The fact runtime SHALL honor each explicit consumer selection and map selected target fact identities to their required
 finite raw source operations, invoke only those operations, invoke each
 required operation at most once, and share one raw result among selected facts
 that require it. Each fact SHALL retain its own projection, validation,
@@ -178,6 +176,18 @@ generic cache, or a dataflow engine.
 #### Scenario: Several facts share one source
 - **WHEN** several selected facts require the same raw source operation
 - **THEN** that operation runs once and each fact independently projects and validates its observation
+
+#### Scenario: Healthy frame retrieval selects the cheap core
+- **WHEN** a compatible bound record is retrieved for ordinary continuation
+- **THEN** repository identity, actual canonical worktree, actual branch, and genuine required session binding are checked without OpenSpec, daemon, network, recursive worktree inventory, full Git status, snapshot lookup, or source-wide hashing
+
+#### Scenario: Branch changes while HEAD or progress is irrelevant
+- **WHEN** the actual branch differs from the stored core baseline
+- **THEN** ordinary inheritance is blocked; a HEAD, task-progress, or unrelated-file change alone does not have that automatic effect
+
+#### Scenario: A workflow selects downstream facts
+- **WHEN** Change Review requires OpenSpec Status, Apply, or project health
+- **THEN** that workflow invokes the necessary qualified source operations at its own boundary while the grant remains a separate semantic determination
 
 ## REMOVED Requirements
 

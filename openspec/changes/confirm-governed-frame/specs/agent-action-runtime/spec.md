@@ -1,6 +1,6 @@
 ## Purpose
 
-Provide one bounded, owner-readable runtime contract for establishing target and owner authority, returning a transient entry route, retaining qualified session context, associating governed checkpoints, and rendering truthful owner-facing results. The changed core below replaces earlier v2 lifecycle-frame contracts. The independently retained requirements follow it. `evidence.md` holds the complete Stage 2 realization and scenario-mapping instructions in packet §5.1.
+Provide one bounded, owner-readable runtime contract for establishing target and owner authority, reading a still-applicable frame without mutation, amending only authority when appropriate, selectively requalifying changed meaning, associating governed checkpoints, and rendering truthful owner-facing results. The agent chooses a transient next route from current input and reliable workflow evidence. The changed core below replaces earlier v2 lifecycle-frame contracts. The independently retained requirements follow it. The current Issue #86 correction design controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
 
 ## ADDED Requirements
 
@@ -10,6 +10,9 @@ qualified roadmap relationship, and authority consisting of a grant and
 provenance. It SHALL preserve material limits and conditional continuation
 without current action, status, phase, route, sequence, or history fields.
 Facts and schema validity SHALL NOT grant permission.
+The grant SHALL express permitted effects, conditions, exclusions, reviewer
+constraints, required returns, stopping boundaries, and pre-authorized
+continuation when the owner provides them. Workflow gates remain independent.
 
 #### Scenario: Owner narrows authority without a repository change
 - **WHEN** the newest owner message withdraws a previously permitted effect
@@ -20,18 +23,27 @@ Facts and schema validity SHALL NOT grant permission.
 - **WHEN** a v3 frame includes currentAction, status, route, or authorizedSequence
 - **THEN** validation rejects it rather than silently preserving it elsewhere
 
-### Requirement: Confirmation returns a transient entry route
-Inheritance or full qualification for governed work SHALL return an explicit
-existing entry route and exact next instruction. The route SHALL NOT become
-persistent lifecycle state, admit a wrapper, or authorize its effects.
-The route SHALL be one listed in Governance's entry-route table, which is the
-only route list. A skill route starts at the beginning of that skill.
+#### Scenario: One direction pre-authorizes a bounded journey
+- **WHEN** an authentic owner direction permits artifact creation and isolated Plan Review with a specified reviewer and requires a stop after review
+- **THEN** the grant preserves that continuation and stop without claiming that artifact, reviewer, or review gates have already passed
+
+#### Scenario: A stopping boundary is reached
+- **WHEN** the grant's permitted journey ends before Execute
+- **THEN** the agent stops without inferring a new grant from requalification
+
+### Requirement: Confirmation leaves the transient entry route to the agent
+The agent SHALL choose and display the next existing entry route from the
+newest authentic request, applicable frame, and reliable workflow evidence.
+Ordinary inheritance SHALL require no route submission or stored route. The
+route SHALL NOT become persistent lifecycle state, admit a wrapper, or
+authorize its effects. Governance's entry-route table SHALL remain the only
+route list. A skill route starts at the beginning of that skill.
 
 #### Scenario: The same frame supports a later route
 - **WHEN** target and authority remain applicable but workflow evidence supports
   entering Plan Review after Initiate
-- **THEN** the result may inherit the exact frame and route to Plan Review without
-  a successor-frame update
+- **THEN** the agent may inherit the exact frame, choose Plan Review, and enter
+  its gate without a successor-frame update or route transaction
 
 #### Scenario: A normal authorized handoff occurs within a turn
 - **WHEN** the admitted workflow supplies its completed result and canonical
@@ -39,13 +51,13 @@ only route list. A skill route starts at the beginning of that skill.
 - **THEN** the receiver applies its own gate without rewriting the frame or
   demanding redundant owner approval solely for the handoff
 
-#### Scenario: A support skill is submitted as a route
-- **WHEN** a submission names a skill that is not in the entry-route table
-- **THEN** the runtime refuses it with a fix naming where valid routes are
+#### Scenario: A support skill is considered as a route
+- **WHEN** the agent considers a skill that is not in Governance's entry-route table
+- **THEN** it does not enter that skill as a lifecycle route
 
 ### Requirement: Ordinary retrieval uses the bound frame target
 The runtime SHALL locate the session before selecting target-specific facts.
-Normal retrieve, decide, and submit SHALL NOT require repeated target input.
+Normal retrieve and actual mutation SHALL NOT require repeated target input.
 Bootstrap hints SHALL remain non-authorizing and conflicts SHALL require
 requalification rather than silently changing target.
 In a session without a usable accepted record, a `change/<id>` branch for an
@@ -55,7 +67,7 @@ be refused with the exact command for a fresh request bound to that target.
 
 #### Scenario: Normal continuation omits a change argument
 - **WHEN** a usable session contains an exact OpenSpec target
-- **THEN** the command selects its relevant facts and verifies the issued request
+- **THEN** retrieval selects only its cheap core facts and validates the bound frame
   without requiring the agent to retranscribe the target
 
 #### Scenario: A supplied hint conflicts with the established target
@@ -75,27 +87,44 @@ be refused with the exact command for a fresh request bound to that target.
 - **THEN** submission is refused without changing state and prints the exact
   `retrieve --change` command for that target, whose fresh request accepts it
 
-### Requirement: Two stages have small explicit semantic outputs
-Stage 1 SHALL display the exact frame, relevant prior/current evidence, material
-changes, and an issued reference. It SHALL accept inherit with a transient
-route, requalify with a reason, or operate. Stage 2 SHALL accept a complete
-small frame and route, operate, or an unresolved reason with any genuinely
-needed owner question. The public contract SHALL match actual validation.
-No section-patch language, duplicate classification, or mechanical metadata
-retranscription SHALL be required.
+### Requirement: Three confirmation paths have explicit effects
+Healthy `retrieve` SHALL return the exact frame, concise optional qualification
+basis, cheap core comparison, and short procedure without creating any OSGK
+state or issuing an inheritance reference. The agent MAY inherit without a
+second command after judging current input and context. `amend-authority`
+SHALL accept one complete replacement grant and provenance for the same
+qualified target against current core context and expected revision.
+`requalify` SHALL provide an explicit agent-requested path, including when
+core checks pass but material meaning is uncertain; actual full submission
+SHALL accept a complete small frame, operate, or unresolved result without
+route in the frame or mutation payload. Unsupported or unsafe state SHALL
+report a bounded recovery or stop. The public contract SHALL match validation.
 
 #### Scenario: The frame is inherited
 - **WHEN** the agent confirms applicability against the current human request
-- **THEN** the runtime preserves the frame, verifies context, and returns the exact
-  receiving instruction without requiring Stage 2
+- **THEN** the runtime returns the applicable frame and core result once;
+  inheritance needs no submission, revision, packet, or OSGK write
 
 #### Scenario: The baseline is unusable
-- **WHEN** binding, qualification identity, or usable state prevents inheritance
-- **THEN** the command issues Stage 2 or a bounded recovery result directly
+- **WHEN** binding, compatibility, or usable state prevents inheritance
+- **THEN** the command states the reason and selective requalification or
+  bounded recovery path without silently collecting all downstream facts
 
 #### Scenario: A complete small judgment is supplied
 - **WHEN** the valid Stage 2 result contains only the required current contract
 - **THEN** submission succeeds without compatibility, sessionStatus, or old sections
+
+#### Scenario: Authority alone changes
+- **WHEN** an authentic owner direction changes only the grant on a valid same-target core baseline
+- **THEN** guarded authority amendment replaces the complete grant and provenance without reconstructing the target or running OpenSpec diagnostics
+
+#### Scenario: Restriction cannot be persisted
+- **WHEN** the newest owner direction narrows permission but amendment fails
+- **THEN** dependent governed work stops and the older broad grant is not relied on
+
+#### Scenario: Ordinary progress occurs
+- **WHEN** HEAD or task progress changes during authorized work while core context and known meaning remain applicable
+- **THEN** that change alone does not invalidate the frame
 
 ### Requirement: The human request precedes governance machinery
 Action instructions SHALL identify the newest authentic human message as their
@@ -124,11 +153,7 @@ unsafe paths, or executable configuration SHALL fail before effects.
   changing confirm-frame internals or shipping another lifecycle action
 
 ### Requirement: Accepted session updates are isolated and exact
-The private record SHALL contain one frame and only the factual and request
-metadata needed for currentness, isolation, CAS, and latest-result retry.
-Identical accepted input SHALL be historical and idempotent. Changed payload,
-route, target, binding, or stale context SHALL NOT be labelled exact retry or
-overwrite newer state. No transcript or result-history service SHALL be added.
+The private record SHALL contain one frame, genuine binding, small core baseline, optional explanatory qualification basis, revision, compatibility information, and only the latest actual mutation retry identity. It SHALL NOT store an inherited result, last route, broad normal-turn observation baseline, or per-turn qualification-source digest. Identical accepted mutation input SHALL be historical and idempotent. Changed operation, complete payload, target, binding, or stale context SHALL NOT be labelled exact retry or overwrite newer state. No transcript or result-history service SHALL be added.
 
 #### Scenario: An accepted request is retried with another decision
 - **WHEN** the request matches but any validated semantic payload differs
@@ -139,7 +164,7 @@ overwrite newer state. No transcript or result-history service SHALL be added.
 - **THEN** only one can advance the record and the other cannot erase its result
 
 ### Requirement: Confirmation and checkpoints have different owners
-Confirmation SHALL update private session state only. The authorized workflow
+Only actual frame qualification or authority amendment SHALL update private session state; healthy retrieval and inheritance SHALL create no OSGK state. The authorized workflow
 checkpoint SHALL project the exact versioned frame, stage its owned paths,
 create its permitted coherent commit, and verify the resulting blob. No frame
 update SHALL independently create a Git commit or a lifecycle history.
@@ -147,7 +172,7 @@ The runtime's snapshot operation SHALL write the projection from the accepted
 session frame without staging or committing.
 
 #### Scenario: Qualification succeeds without checkpointing
-- **WHEN** a frame is accepted or inherited
+- **WHEN** a frame is accepted, amended, or inherited
 - **THEN** tracked files, the Git index, and HEAD remain unchanged
 
 #### Scenario: A governed checkpoint succeeds or fails
@@ -161,14 +186,13 @@ session frame without staging or committing.
   refuses when none exists, and leaves the index and HEAD unchanged
 
 ### Requirement: Instructions contain only referenced facts and rules
-A stage instruction SHALL include a rule section only when one of its
+A full qualification instruction SHALL include a rule section only when one of its
 procedure steps links to that heading, and SHALL show a standing fact only
 when one of its steps names the fact ID. Conditional rules SHALL be named by
 path and anchor for reading only when their condition applies. The action
 definition SHALL declare the facts it observes and SHALL mark facts used only
 by the CLI as mechanical; a mechanical fact SHALL NOT be shown as a standing
-fact. Stage 1 SHALL also list each observed fact that changed since the
-accepted revision. When a named fact cannot be observed for the current
+fact. Full qualification MAY list selected changed facts; healthy retrieval SHALL NOT diff all declared facts against the accepted revision. When a named fact cannot be observed for the current
 request, the instruction SHALL still be issued and SHALL say that the fact is
 not observable now and why. Automated tests over the shipped instruction
 sources SHALL fail on an unresolved link or conditional path, a missing or
@@ -265,7 +289,7 @@ otherwise modify that project.
 
 ### Requirement: Packet transport is file-only and mechanically verified
 
-The runtime SHALL atomically store every complete Stage 2 instruction packet in
+For actual full requalification, the runtime SHALL atomically store the complete Stage 2 instruction packet in
 the private bound session directory and SHALL issue one opaque request reference
 only after binding its safe path, encoded byte count, SHA-256 digest, ordered
 section manifest, unique completion marker, and complete mechanical context.
@@ -291,16 +315,14 @@ instructional prose as JSON string values. An explicit `--json` representation
 MAY expose the compact structured equivalent for automation. Judgment input
 MAY remain compact JSON or exact flags where strict validation is useful.
 
-The no-change Stage 1 representation SHALL omit full Governance, complete
-schemas, raw complete observation envelopes, and repeated mechanical record
-envelopes while showing the complete semantic `record.frame`. Measured
+The no-change retrieval representation SHALL omit full Governance, complete schemas, raw observation envelopes, and repeated mechanical record envelopes while showing the complete semantic `record.frame` and optional concise basis. It SHALL NOT create an issued inheritance reference. Measured
 size is evidence, not a truncation limit. Retry and recovery SHALL
 identify byte-identical accepted material by revision and digest rather than
 repeat it in the agent-readable view. Structured and Markdown views SHALL agree
 on every value that can change the decision.
 
 #### Scenario: Default output is readable and compact
-- **WHEN** the agent requests an ordinary Stage 1 inheritance check
+- **WHEN** the agent requests an ordinary retrieval
 - **THEN** it receives native Markdown containing the complete decision-relevant result without JSON-escaped instructional prose
 
 #### Scenario: Automation requests structured output
@@ -315,9 +337,7 @@ on every value that can change the decision.
 
 The kit SHALL define the supported frame-confirmation action and the shared
 fact catalog in human-readable YAML. The action SHALL have a stable action
-identity, purpose, permitted effects, observed and mechanical fact
-declarations, one self-contained templated Markdown instruction source per
-confirmation stage, input contract, result contract, and failure boundary.
+identity, purpose, operation-selected effects and fact declarations, a short retrieval procedure and complete requalification source, input contract, result contract, and failure boundary.
 Rule sections SHALL be selected only by heading links in those sources; the
 kit SHALL NOT keep a separate rule catalog. Runtime code SHALL assemble the
 action from the definition and its sources, SHALL reject unknown or unsafe
@@ -329,12 +349,12 @@ and rules. YAML SHALL select sources and observed facts without copying
 procedural prose or maintaining a competing layout.
 
 #### Scenario: Supported action is assembled
-- **WHEN** the agent requests Stage 1 of the admitted frame-confirmation action
-- **THEN** the runtime resolves the compact contract, the selected observation comparison, and only the rule sections Stage 1 links, without whole standards or unreferenced facts
+- **WHEN** the agent requests healthy retrieval of the admitted frame-confirmation action
+- **THEN** the runtime resolves only the lightweight contract, core comparison, and short referenced procedure without full rule/schema/source-identity assembly, OpenSpec, or unreferenced facts
 
 #### Scenario: Full action context is assembled conditionally
 - **WHEN** the agent or runtime requires Stage 2 requalification
-- **THEN** the runtime resolves every declared supplier and each rule section the Stage 2 source links, and returns the complete readable instruction with source identities and limitations
+- **THEN** the runtime resolves only selected additional suppliers and each rule section the qualification source links, and returns the complete readable instruction with source identities and limitations
 
 #### Scenario: Owner inspects definitions
 - **WHEN** an owner reviews the action, fact, or committed-frame definition
@@ -366,9 +386,9 @@ activate an action.
 - **WHEN** an agent or thread identity differs from the record binding
 - **THEN** the adapter refuses ordinary inheritance and returns the exact reconstruction or explicit-adoption requirement
 
-#### Scenario: Conversational input needs no durable checkpoint
-- **WHEN** frame continuity changes without a governed project checkpoint
-- **THEN** the adapter may update untracked session state without dirtying tracked project files
+#### Scenario: Ordinary inheritance needs no mutation
+- **WHEN** frame and authority remain applicable without a governed project checkpoint
+- **THEN** the adapter reads existing state without creating or updating any OSGK file
 
 #### Scenario: Temporary state is missing
 - **WHEN** cleanup, restart, compaction, or another supported boundary removes the live record
@@ -377,8 +397,8 @@ activate an action.
 ### Requirement: The supported session preserves an inspectable diagnostic trace
 
 The supported path SHALL use persisted Codex-through-Paseo session items and
-the exact assembled packet and judgment files to cover the reconstructable
-invocation journey. Evidence SHALL state gaps and truncation explicitly and
+actual exchanged files, when an operation creates them, to cover the reconstructable
+invocation journey. Healthy retrieval SHALL NOT create a packet merely for observability. Evidence SHALL state gaps and truncation explicitly and
 SHALL NOT add an OSGK event trace, raw prompt, transcript, authority store, or
 model-receipt claim.
 

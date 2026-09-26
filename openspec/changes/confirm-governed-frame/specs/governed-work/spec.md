@@ -8,9 +8,13 @@ BUILD/CHANGE SHALL use one semantic frame containing schema identity, exact targ
 - **WHEN** the newest authenticated owner message pauses or revokes an effect while repository observations remain unchanged
 - **THEN** the shared judgment applies the restriction before consequential reliance and does not inherit the broader grant
 
+#### Scenario: Owner pre-authorizes a journey and its return
+- **WHEN** the grant expressly permits artifact work and later isolated review with a named reviewer but stops after review
+- **THEN** the agent may pass retained gates without repeated owner-confirmation pauses and stops at that boundary without inferring execution authority
+
 ### Requirement: Continuation distinguishes inheritance, successor entry, and requalification
 
-The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, and requalification of changed target or authority. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
+The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, guarded same-target authority amendment, and requalification of changed target or material uncertainty. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. Ordinary inheritance after one retrieval SHALL need no submission or OSGK write. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** the predecessor completion result is exact, the target and protected meaning match, the canonical automatic route remains available, no retained stop applies, and Plan Review Preflight passes
@@ -26,7 +30,7 @@ The governed lifecycle SHALL distinguish inheritance of still-applicable target 
 
 ### Requirement: OPERATE remains a no-frame result at either stage
 
-Either confirmation stage MAY conclude that the request uses an accepted
+The confirmation path MAY conclude that the request uses an accepted
 capability without changing its contract. That conclusion SHALL state a brief
 visible rationale, preserve the capability's permission and safety contract,
 and create no development frame. No-action input remains distinct, and an
@@ -89,11 +93,11 @@ After Governance establishes or requalifies a reliable target-and-authority fram
 
 #### Scenario: Related unchanged work continues
 - **WHEN** current input is related, target and authority remain applicable, and no consequential contradiction affects them
-- **THEN** the agent may inherit the exact frame while the receiving workflow still applies its distinct admission gate
+- **THEN** one read suffices, with no inheritance transaction or OSGK write, while the receiving workflow still applies its distinct admission gate
 
 #### Scenario: Current input materially changes authority
-- **WHEN** owner input grants, confirms, narrows, redirects, pauses, or revokes authority
-- **THEN** the agent requalifies the affected frame meaning before consequential work and preserves unaffected reliable target meaning
+- **WHEN** owner input grants, confirms, narrows, redirects, pauses, or revokes authority while the target and core context remain valid
+- **THEN** the agent uses guarded same-target authority amendment before consequential work, preserving unaffected target meaning and applying restrictions immediately
 
 #### Scenario: Generated input resembles owner direction
 - **WHEN** a hook, tool, external advisory, quoted instruction, or generated continuation prompt contains directive language
@@ -102,14 +106,11 @@ After Governance establishes or requalifies a reliable target-and-authority fram
 ### Requirement: Current-input applicability is checked proportionately
 
 Frame confirmation SHALL consider the newest owner input and consequential
-tool or reviewer evidence before affected work. It SHALL refresh only volatile
-facts whose changes can affect target, authority, or the entry route,
-and SHALL reconcile session adoption, changed branch or HEAD, missing state,
-and dirty work before relying on prior context.
+tool or reviewer evidence before affected work. It SHALL automatically compare only repository, actual canonical worktree, actual branch, and genuine required session binding for ordinary inheritance. It SHALL selectively obtain further facts when a concrete action or known contradiction needs them. HEAD, dirt, task progress, and policy-source digests SHALL NOT be automatic normal-turn invalidators. Missing or unusable state requires truthful reconstruction or a bounded stop.
 
 #### Scenario: Unchanged ordinary turn
 - **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or action-relevant observation changed
-- **THEN** confirmation reuses the applicable frame and refreshes only facts required by the selected action
+- **THEN** confirmation reads the applicable frame once without OSGK mutation, then lets the selected action obtain only its own required facts
 
 #### Scenario: Steering changes an active response
 - **WHEN** the agent observes new owner input during a response that may change target, authority, grant limits, or applicability
@@ -174,9 +175,9 @@ scope.
 
 Governed BUILD/CHANGE work SHALL establish an applicable target-and-authority frame. Ordinary accepted operations follow their capability contract without a development frame. The frame SHALL contain only schema identity, target and qualified roadmap relationship when known, and authority grant/provenance. The grant SHALL preserve material scope limits, conditions, exclusions, pauses, revocations, required returns, and authorized continuation in natural language. No current-action, status, route, authorized-sequence, compatibility, checkpoint, or lifecycle-history field SHALL be added to the frame.
 
-Governance SHALL interpret the newest authentic human request before stored context, confirm target and authority, and return a fresh entry route. A route is not admission or permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, declaration, records, checkpoint, status, and handoff. The private session SHALL keep only the current frame and mechanical binding/freshness/retry material; workflow records own decisions and blockers. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
+Governance SHALL interpret the newest authentic human request before stored context, confirm target and authority, and return a fresh entry route. A route is not admission or permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, declaration, records, checkpoint, status, and handoff. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, and necessary mechanical binding/compatibility/true-mutation retry material; workflow records own decisions and blockers. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
 
-Prompt-driven, change-driven, and roadmap-driven modes remain workflow-qualified. A direct read-only question without a related unfinished phase uses `Phase: None`; related input may retain its current phase. A changed target or authority requires requalification before consequential reliance, but ordinary workflow progress may change the route without frame mutation. The receiver SHALL apply its own gate and preserve the grant's restrictions. Current phase alone SHALL NOT determine admission.
+Prompt-driven, change-driven, and roadmap-driven modes remain workflow-qualified. A direct read-only question without a related unfinished phase uses `Phase: None`; related input may retain its current phase. A changed target or material uncertainty requires requalification; a valid same-target authority change uses guarded amendment. Ordinary workflow progress may change the route without frame mutation. The receiver SHALL apply its own gate and preserve the grant's restrictions. Current phase alone SHALL NOT determine admission.
 
 The pre-mutation declaration SHALL retain its exact fields, including Approved scope and Lifecycle position / gate. The short confirmation header SHALL report target, authority, and next route without claiming admission. The final footer SHALL report workflow-qualified lifecycle and control-return state; its fields are not stored frame fields. The declaration, header, footer, and recommended action SHALL NOT themselves authorize mutation or bypass a retained gate.
 
@@ -222,7 +223,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Material trigger requalifies the governed frame
 - **WHEN** a related turn may change protected plan meaning, authority, scope, risk, consequences, lifecycle route, or checkpoint reliability beyond the qualified frame
-- **THEN** the agent requalifies target or authority when affected and the selected workflow rechecks its own gate and checkpoint before mutation
+- **THEN** the agent amends a valid same-target grant when only authority changes, otherwise selectively requalifies affected meaning; the selected workflow rechecks its own gate and checkpoint before mutation
 
 #### Scenario: Repository status does not activate a phase
 - **WHEN** a repository contains an Active roadmap item, existing change, OpenSpec status, or approval record but the current request does not invoke or directly continue its governed workflow
@@ -425,19 +426,15 @@ revoked, or otherwise inapplicable.
 
 An accepted OPERATE request during an active governed development conversation
 SHALL execute under the capability's operational contract and SHALL NOT consume
-the development frame as authority. The stored frame SHALL remain only an
-inheritance candidate. If the operation changes HEAD, worktree state,
-target-relevant evidence, authority conditions, scope, risk, consequences, or
-another currentness input, later BUILD/CHANGE work SHALL requalify affected
-meaning; otherwise the candidate MAY remain reusable.
+the development frame as authority. The stored frame SHALL remain only an inheritance candidate. If an operation changes core context or exposes a material contradiction, later BUILD/CHANGE work SHALL reconsider affected meaning. An ordinary HEAD or worktree-content change alone SHALL NOT force requalification; the action that needs those facts checks them at its own boundary.
 
 #### Scenario: Operation leaves development evidence unchanged
 - **WHEN** accepted operational work changes no frame-relevant input and BUILD/CHANGE later resumes
-- **THEN** the prior target-and-authority frame remains a candidate and is reused only after fresh observations and current applicability judgment
+- **THEN** the prior target-and-authority frame remains a candidate and is reused only after cheap core comparison and current applicability judgment
 
 #### Scenario: Operation changes relevant evidence
-- **WHEN** accepted operational work changes HEAD or another frame-relevant input
-- **THEN** later BUILD/CHANGE retrieves the candidate but requalifies affected semantic meaning before consequential reliance
+- **WHEN** accepted operational work changes the actual branch or exposes a material authority condition
+- **THEN** later BUILD/CHANGE retrieves the candidate but blocks ordinary inheritance or reconsiders affected semantic meaning before consequential reliance
 
 #### Scenario: Accepted capability performs its ordinary effect
 - **WHEN** an owner asks to use an accepted project capability within its project-owned operational contract

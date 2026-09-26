@@ -1,4 +1,22 @@
-## Current PRF6C-corrected CRB3 plan — 2026-09-26
+## Current Issue #86 correction plan — 2026-09-26
+
+The owner approved the [local Change Review disposition](findings.md#external-issue-86-receiver--local-preflight-and-stage-2-2026-09-26) at `5f0c094f` for Change Update and Plan Review. This section and Task 25 control wherever older planning text differs. Earlier tasks and evidence remain historical; they do not assert that this correction has been delivered.
+
+Ordinary confirmation currently runs repeated change diagnostics and records inherited decisions. The corrected result keeps the v3 target and authority grant across an authorized journey, checks a small core of repository, actual worktree, branch, and genuine session binding before reuse, and lets the agent reconsider material context. An unchanged turn retrieves the frame without an OSGK write or inheritance submission. A same-target authority change uses a narrow guarded amendment. Changed target, core mismatch, unusable state, or material uncertainty uses selective requalification or a truthful stop. The agent chooses a transient next route from current input and workflow evidence; no route is submitted or stored.
+
+The authority grant can permit a bounded continuation in advance, including later owner-decision points, but each workflow still applies its own admission, review, and stop. A new restriction takes effect immediately, even when private persistence fails. A reached stopping boundary is a stop, not permission to requalify into more work. Keep the qualified roadmap relationship, v1 checkpoint envelope, safe true mutations, independent review, source recovery, and unsupported-client fallback. A branch remains a candidate and core comparison fact, never automatic target selection. Do not add a hook, target v4 features, Mode removal, native Codex support, or the Codex/Pi platform matrix to this correction.
+
+A bounded paired-session evaluator will make the value claim testable. It compares a context-reusing instruction-only control with the corrected CLI using genuine Codex-through-Paseo persistent sessions, frozen prompts and authority/outcome checks, captured full-workflow costs, independently checked parsers, and sanitized exports. The evaluator stays outside the distributed runtime. If the supported client cannot be driven through a bounded public interface, report that blocker rather than substituting native Codex or fabricated binding. No current speed, token, reliability, Human Acceptance, or default-rollout gain is established. The [local correction realization](evidence.md#external-issue-86-receipt-and-correction-realization--2026-09-26) and current design supply the complete details; Task 25 gives the execution order.
+
+The four-item roadmap and separate default-path decision remain intact. Item 1's HA1–HA3 remain pending after corrected delivery and independent Change Review. The paired result informs the later release decision and may be worse or inconclusive. This plan and Plan Review authorize no implementation, paid experiment, acceptance, restoration, completion, archive, publication, or Issue closure.
+
+## Current Evidence and Acceptance Plan
+
+AE1 verifies the three public paths and changed contracts: zero-write inheritance, exact same-target amendment, selective requalification, typed failures, stale/concurrent/exact retry, and immediate restrictions. AE2 verifies explicit fact selection, cheap core comparison, genuine session identity, source/procedure integrity on actual mutations, and no ordinary OpenSpec or broad source collection. AE3 retains exact v1 snapshot and checkpoint behavior while proving healthy retrieval creates neither private nor tracked state. AE4 checks agent-visible header/next-route meaning, unsupported-client fallback, same-turn handoffs, recovery, and current documentation against the real interface. AE5 checks package/distribution boundaries, generated references, executable test inventory, and downstream workflow admission. Repeat earlier evidence only where changed code or assumptions invalidate it; the [design](design.md#evidence-and-acceptance-plan) names the focused proof and limits.
+
+The first evidence dependency is a bounded audit of the existing compressed fresh-session export and exact follow-up grants. The second is a versioned, independently checked paired protocol and a genuine supported Codex-through-Paseo client feasibility check. A scored paired journey requires separately qualified run authority after stable Plan Review. Report correctness and authority before time, token, call, and maintenance costs. Preserve failed and inconclusive results and avoid a default-release claim. HA1 and HA2 remain partial; HA3 has no owner acceptance. After corrected delivery and originating Change Review, present the owner with the unchanged HA1–HA3 labels and their newly affected observations. The roadmap's later default decision remains separate.
+
+## Previous PRF6C-corrected CRB3 plan — 2026-09-26
 
 This section and Task 24 control where they differ from the previous baseline.
 Branch-candidate retrieval and its printed fix replace the earlier claim that
@@ -106,7 +124,7 @@ The accepted `governed-review` checkpoint and successor rules remain a dependenc
 
 This is a breaking correction to the unaccepted Item 1 experiment. Schemas, session shape, instruction sources, documentation, tests, and proof must change together. Legacy v2 records require current qualification before v3 storage; old committed snapshots remain unchanged. The accepted roadmap correction changes Item 1's semantic description without advancing its status or later items. Delivery and real client behavior require new evidence before independent Change Review and explicit HA1–HA3.
 
-## Evidence and Acceptance Plan
+## Previous Evidence and Acceptance Plan (PRF6C baseline)
 
 This section is the replacement proposal's single current Evidence and Acceptance Plan. Preserve stable AE/HA identities and the distinction between mechanical proof, actual agent judgment, client delivery, and owner acceptance. All proposed observations below are future work; this advisor has not run them.
 
