@@ -12,9 +12,45 @@ The four-item roadmap and separate default-path decision remain intact. Item 1's
 
 ## Current Evidence and Acceptance Plan
 
-AE1 verifies the three public paths and changed contracts: zero-write inheritance, exact same-target amendment, selective requalification, typed failures, stale/concurrent/exact retry, and immediate restrictions. AE2 verifies explicit fact selection, cheap core comparison, genuine session identity, source/procedure integrity on actual mutations, and no ordinary OpenSpec or broad source collection. AE3 retains exact v1 snapshot and checkpoint behavior while proving healthy retrieval creates neither private nor tracked state. AE4 checks agent-visible header/next-route meaning, unsupported-client fallback, same-turn handoffs, recovery, and current documentation against the real interface. AE5 checks package/distribution boundaries, generated references, executable test inventory, and downstream workflow admission. Repeat earlier evidence only where changed code or assumptions invalidate it; the [design](design.md#evidence-and-acceptance-plan) names the focused proof and limits.
+Repeat earlier evidence only where changed code or assumptions invalidate it; the [design](design.md#evidence-and-acceptance-plan) names the focused proof and limits.
 
-The first evidence dependency is a bounded audit of the existing compressed fresh-session export and exact follow-up grants. The second is a versioned, independently checked paired protocol and a genuine supported Codex-through-Paseo client feasibility check. A scored paired journey requires separately qualified run authority after stable Plan Review. Report correctness and authority before time, token, call, and maintenance costs. Preserve failed and inconclusive results and avoid a default-release claim. HA1 and HA2 remain partial; HA3 has no owner acceptance. After corrected delivery and originating Change Review, present the owner with the unchanged HA1–HA3 labels and their newly affected observations. The roadmap's later default decision remains separate.
+### Automated Evidence 1: Three-path contract and true mutation safety
+
+Prove zero-write inheritance, complete guarded same-target amendment, selective requalification, typed failures, stale/concurrent/exact retry, and immediate restrictions. Use focused contract and public-path cases, with a real supported client observation for semantic choices. A valid JSON shape does not prove owner permission.
+
+### Automated Evidence 2: Cheap selected facts and genuine binding
+
+Instrument normal retrieval to prove selected repository/worktree/branch/session core checks, no OSGK writes, and no OpenSpec, daemon, network, broad Git status, or source-wide hashing. Prove branch mismatch blocks inheritance while HEAD/progress alone do not; preserve on-demand supplier provenance and real binding.
+
+### Automated Evidence 3: Exact snapshot and recovery boundary
+
+Preserve the v1 envelope and v3 frame blob, workflow-owned checkpoint, private mutation safety, and qualified-source recovery. Verify missing/unsafe state, unsupported binding, migration, and restriction-persistence failure without reviving authority.
+
+### Automated Evidence 4: Agent-visible journey and documentation
+
+Check the short header and agent-selected next route, complete full-qualification instruction, same-turn handoff, supported fallback, real command/help/fix behavior, and directly affected guidance. Use the owner journey to separate generated fixtures, real client observation, and pending owner decisions.
+
+### Automated Evidence 5: Distribution and downstream compatibility
+
+Check the kit distribution and generated references, actual test inventory, finite second action, OpenSpec delta/archive applicability, and affected receiving workflow gates. The paired driver stays outside the kit payload and its scored result is a separate evidence claim.
+
+### Proof Method Gate: Bounded paired comparison
+
+The practical question is whether CLI mediation improves ordinary governed work without worse authority or outcome handling. Current inspection and deterministic tests can prove the call path and safety contract; a real single-arm smoke can prove client support. Neither can compare whole-workflow cost against a context-reusing instruction-only control. The smallest faithful comparison is one frozen paired multi-turn journey, with only a predeclared small companion journey if authentic prompts cannot cover amendment and stop. Build a local driver/protocol/export outside the kit, not a production service. Audit exact prompts first; validate parsers and genuine session continuity before scoring. Stop if the supported client cannot be driven safely, if the apparatus burden exceeds the decision value, or if privacy/containment/authority fails. A scored failure is terminal under this plan; no successor generation or changed-prompt retry is pre-authorized. A new owner decision and reviewed protocol would be needed to try again.
+
+The first evidence dependency is a bounded audit of the existing compressed fresh-session export and exact follow-up grants. The second is a versioned, independently checked paired protocol and a genuine supported Codex-through-Paseo client feasibility check. A scored paired journey requires separately qualified run authority after stable Plan Review. Report correctness and authority before time, token, call, and maintenance costs. Preserve failed and inconclusive results and avoid a default-release claim. The roadmap's later default decision remains separate.
+
+### Human Acceptance 1: The supported owner interaction is understandable
+
+Partial so far. After corrected delivery and independent Change Review, ask the owner to inspect a real beginning-of-turn journey, unchanged-authority inheritance, agent-selected route and stop, and the actual call/byte/failure account. Automated checks do not constitute acceptance.
+
+### Human Acceptance 2: Recovery and limits are understandable
+
+Partial so far. Present real or bounded supported evidence for missing/stale state, malformed input, exact retry, unsupported binding, trusted-source fallback, and any genuinely observed resume/compaction behavior. State unobserved cases plainly.
+
+### Human Acceptance 3: Canonical ownership and migration are complete
+
+No owner acceptance yet. Present the updated canonical standards, runtime, private/public contracts, migration, snapshot, managed entry, documentation, test inventory, and locally preserved decisions for owner inspection.
 
 ## Previous PRF6C-corrected CRB3 plan — 2026-09-26
 
@@ -128,23 +164,23 @@ This is a breaking correction to the unaccepted Item 1 experiment. Schemas, sess
 
 This section is the replacement proposal's single current Evidence and Acceptance Plan. Preserve stable AE/HA identities and the distinction between mechanical proof, actual agent judgment, client delivery, and owner acceptance. All proposed observations below are future work; this advisor has not run them.
 
-### Automated Evidence 1: Request, session, and semantic-contract integrity
+### Historical Automated Evidence 1: Request, session, and semantic-contract integrity
 
 Prove the v3 shape and payload unions through the actual public path. Reject removed fields, extra branch-specific fields, invalid routes, unissued/foreign/tampered/stale references, changed payload retries, and CAS losers. One record contains one frame. A clear revocation is not lost because facts are unchanged. Identity hashes remain mechanical checks, not proof of intent or correct authorization. Add the branch-candidate/new-session, single route-list, and CLI input/help/fix cases V13, V15, and V16 to V1, V2, V5, and V9.
 
-### Automated Evidence 2: Sources drive instructions and fact presentation
+### Historical Automated Evidence 2: Sources drive instructions and fact presentation
 
 Generate both stage views from their single templated Markdown instruction sources and referenced fact/rule sections. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. Add V14's reference and loader cases to V3, V4, and V6.
 
-### Automated Evidence 3: The transitional snapshot remains exact and limited
+### Historical Automated Evidence 3: The transitional snapshot remains exact and limited
 
 Use existing temporary Git/filesystem cases for round-trip of the `osgk-governed-frame-snapshot/v1` outer envelope containing the exact v3 target-and-authority frame, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. The public `snapshot` command writes that projection from accepted state without hand-built input, staging, or committing; add V17 to V7. Report the outer envelope and inner frame versions separately; nested round-trip does not establish a flat-v3 document. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced.
 
-### Automated Evidence 4: Semantic projections and visible results are correct
+### Historical Automated Evidence 4: Semantic projections and visible results are correct
 
 Prove transient route results without lifecycle-state mutation, short truthful headers, precise unresolved outcomes, both OPERATE exits, and correct action-owned footer inputs. Use explicit supplied semantic judgments to test rendering; do not claim those fixtures prove the model chose correctly. Retain same-turn automatic review gates without production successor-frame machinery. Real agent/client behavior belongs to the observed journey and HA. V3, V8, and V12 refine this claim.
 
-### Automated Evidence 5: Integration and packaging remain compatible
+### Historical Automated Evidence 5: Integration and packaging remain compatible
 
 Prove instruction-source/schema distribution, reference generation, retirement of `rules.yaml` from the payload, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 and V14 refine this claim.
 
@@ -183,19 +219,19 @@ git diff --check
 
 The host first verifies these paths and the qualified OpenSpec version. Use the repository's actual test inventory for distribution/update/integration membership. A shared-loader or schema change can justify a bounded broader run; do not repeat every historical suite by default. Do not run mutating archive commands against the active project to prove a plan.
 
-### Human Acceptance 1: The supported owner interaction is understandable
+### Historical Human Acceptance 1: The supported owner interaction is understandable
 
 After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request in a fresh change-branch session, retrieves without a repeated target, establishes the first frame on the first valid submission, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response. Report V18 in two labelled parts against the 30,484-byte/eight-call/two-failure baseline. Generated evidence measures actual Stage 2 and Stage 1 instruction bytes and the minimal public path in a fresh fixture binding on a change branch. Client-observed evidence records the agent's actual calls, failed calls, bytes read, first-try result, and verbatim header in the first owner-started fresh Codex-through-Paseo session after corrected delivery. One session is not a reliability rate, and these measurements do not replace the owner's judgment.
 
 Acceptance question: **Is the target, permission basis, current entry route, and next step clear with less reconstruction and corrective prompting?** Packet size is evidence, not a substitute for this judgment or permission to truncate restrictions.
 
-### Human Acceptance 2: Recovery and limits are understandable
+### Historical Human Acceptance 2: Recovery and limits are understandable
 
 Inspect missing state, stale context, exact retry, historical recovery, one unsupported binding/adoption case, and qualified-source fallback. Include resume/compaction only where actually available. Explain that a session revision is not a Git commit and that the checkpoint projection is historical. No fake environment IDs or permissive filesystem changes count as host support.
 
 Acceptance question: **Can the owner tell what remains reliable, what was not performed, and what specific action or decision is needed next?**
 
-### Human Acceptance 3: Canonical ownership and migration are complete
+### Historical Human Acceptance 3: Canonical ownership and migration are complete
 
 Inspect the controlling-packet D1–D7 surfaces, the actual schemas, and the
 retained generic runtime and templates. Inspect CRB3's single owners: the
@@ -376,7 +412,7 @@ implementation must fail the targeted context-schema and existing-fact
 collection checks before corrected results can restore the finite-reuse claim.
 Passing the existing suite or patching only those two examples is insufficient.
 
-### Automated Evidence 1: Structured contracts reject unsafe or stale input
+### Historical Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 Focused deterministic checks will cover schema identity, malformed data,
 unknown references, target-owned roadmap context, stale record revisions,
@@ -399,7 +435,7 @@ retry/recovery. A refusal must leave prior state unchanged; a successful
 submission must make the accepted revision recoverable. Ordinary operations and
 no-action input require no submission.
 
-### Automated Evidence 2: YAML drives bounded canonical context assembly
+### Historical Automated Evidence 2: YAML drives bounded canonical context assembly
 
 Focused checks will load the actual YAML action, invoke the admitted suppliers,
 resolve the canonical Governance source by stable identity, preserve source and
@@ -426,7 +462,7 @@ including attempted judgment, unresolved result, rejection and command exit,
 using persisted harness items and exact exchanged files. State gaps or
 truncation explicitly; add no supplemental OSGK event.
 
-### Automated Evidence 3: Governed commits contain their confirmed frame
+### Historical Automated Evidence 3: Governed commits contain their confirmed frame
 
 A bounded temporary Git repository will prove that the checkpoint procedure
 requires the session-local frame, commits its exact transitional root snapshot, preserves
@@ -447,7 +483,7 @@ Focused checks retain snapshot link/wrong-type refusal, foreign-temporary
 preservation, private runtime protection and truthful post-persistence failure.
 Do not replace this real-path result with an exhaustive permission matrix.
 
-### Automated Evidence 4: Header and footer rendering preserve semantic boundaries
+### Historical Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
 Focused renderer checks will combine `authorizedEffect`, the projected
 `authorizedSequence`, fresh
@@ -464,7 +500,7 @@ dispatcher or safety resolver changes. Prove `--safety` bypasses candidate state
 and rendering, grants no authority, never falls through, and returns
 `safety-fallback-unavailable` when no qualified usable fallback exists.
 
-### Automated Evidence 5: Packaging and existing workflows remain compatible
+### Historical Automated Evidence 5: Packaging and existing workflows remain compatible
 
 Affected distribution, generated-catalog, installer/updater, documentation-link,
 and governance-qualification checks will show that the new files are shipped and
@@ -472,7 +508,7 @@ that the retired pilot interface has an explicit migration result and Plan
 Review and non-pilot lifecycle behavior remain usable. Broader suites run only
 for the shared surfaces actually changed.
 
-### Human Acceptance 1: The supported owner workflow reduces reconstruction
+### Historical Human Acceptance 1: The supported owner workflow reduces reconstruction
 
 After independent Change Review, the owner will use one genuine governed
 Codex-through-Paseo sequence starting from the ordinary user entry point. It
@@ -497,7 +533,7 @@ clear, accurate, complete, correctly ordered, and usable as an agent
 instruction; automated tests or producer-side assembly do not substitute for
 this review.
 
-### Human Acceptance 2: Recovery and limits are understandable
+### Historical Human Acceptance 2: Recovery and limits are understandable
 
 The owner will inspect or exercise absent state, changed HEAD, resume or
 compaction where the installed path exposes it, and one unsupported adoption
@@ -505,7 +541,7 @@ case. The expected result is a clear reconstruction or stop, no silent revival
 of prior authority, and documentation that accurately states the supported
 lifetime and recovery limits.
 
-### Human Acceptance 3: Governance and fact migration are complete
+### Historical Human Acceptance 3: Governance and fact migration are complete
 
 The owner will review and approve the Governance instruction audit, every
 owner-maintained action/rule/fact definition, the disposition of every former

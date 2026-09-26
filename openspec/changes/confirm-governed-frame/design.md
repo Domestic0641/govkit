@@ -139,7 +139,7 @@ no frame exists. It does not stage or commit. The owning workflow decides when t
 checkpoint and verifies the exact committed blob. Operations gains only
 D9's command sentence; its checkpoint policy remains unchanged.
 
-## Documentation Plan
+## Historical Documentation Plan (PRF6C baseline)
 
 | Reader need | Canonical owner and affected surface | Draft | Proof |
 | --- | --- | --- | --- |
