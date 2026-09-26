@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "Apply the owner-approved Issue #90 protected plan correction for confirm-governed-frame: conditional missing/wrong-session guidance and delta scenario, one separate read-only H1 handoff after the four-turn conformance journey, its checker and budget obligations, a defined trusted-source fallback, and candidate CLI use as experimental observation only. Return the corrected plan to Plan Review. No implementation, fixture construction, trial or counted run, D2/D3 decision, Human Acceptance, restoration, default rollout, Issue closure, merge, or publication is authorized."
+    grant: "Remove the separate H1 handoff check from the confirm-governed-frame Task 25 plan, including its fixture, checker, runner, golden-log, measurement, and D3 budget obligations, and return the narrowed plan to Plan Review. Preserve the existing four-turn conformance journey, conditional missing-frame guidance, and known reliable source boundary. This owner correction grants no implementation, fixture construction, trial or counted run, D2/D3 decision, Human Acceptance, restoration, default rollout, Issue closure, merge, or publication."
     provenance:
-      - "Owner approval: 'Approve' to the Issue #90 Stage 2 correction and Change Update to Plan Review sequence at review checkpoint 8b102880."
-      - "Issue #90 local Stage 2 dispositions F1-F5 and HC1-HC4, with F2 staleness claim rejected."
+      - "Current owner direction: 'Remove that. I don’t approve that. It’s over building' after H1 handoff check explanation."
+      - "Issue #90 plan and review at 533337c0, narrowed only by removing the H1 check and its dependent proof work."
       - "Earlier approved D1: consumed pair remains inconclusive and further paired comparison belongs to the pre-default gate."
   schema: "osgk-governed-frame/v3"
   target:
