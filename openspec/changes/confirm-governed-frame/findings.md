@@ -3559,3 +3559,49 @@ changed decision and changed rationale on the same issued request. Preserve the
 session, packet, CAS, Stage 2, snapshot, safety, and roadmap contracts. Return
 the bounded correction automatically to this Change Review. HA1–HA3 remain
 closed pending the correction and re-review.
+
+## Task 24 linked correction Change Review — bounded Stage 1 and Stage 2, 2026-09-26
+
+**Preflight and scope.** Automatic return from linked Execute checkpoint
+`be9d3359f91c3c2e751961806e8d42702ad29f99` followed CR24-01 and
+CR24-02 at review checkpoint `bdd578fe`. The canonical non-primary branch
+and actual Paseo cwd/binding matched; the worktree was clean, OpenSpec 1.8.0
+was healthy, Apply reported 165/165, and the committed snapshot blob matched
+its worktree copy. The bounded Stage 1 stayed in this context. It rechecked
+the two corrected surfaces and dependent proof under Deep challenge; the
+unchanged v3 frame, v1 envelope, session CAS, specs, and roadmap alignment
+retain their earlier bounded proof.
+
+**Stage 1 and Stage 2 result.** CR24-01 is resolved at the delivered source:
+public schema, unreadable-file, missing-value, session, request, replay,
+route-source, and snapshot failures have action-owned fixes; unknown coded and
+uncoded errors instruct report and stop. The Stage 2 pointer names the
+candidate and both submit forms, and the Stage 1 result starts with its saved
+file path. CR24-02 is resolved: Governance has one entry-route table, the
+shared dispatcher reads retired option identities from the action definition,
+and the managed block documents the Windows launcher and unchanged header.
+The temporary second action still uses the shared dispatcher. No new material
+plan or roadmap effect was found. The full runtime suite passed 35/35, the
+fast suite 17/17, catalog/updater 21/21, release-bundle 13/13 from a clean
+checkpoint, generated catalog check, strict OpenSpec validation, and whitespace
+check. The Task 24 delivery is stable under these tested conditions. No
+change delta was edited by this linked correction; the earlier Plan Review's
+55-operation accepted-scenario and archive-applicability comparison still
+applies. This review does not establish semantic agent reliability or owner
+acceptance.
+
+**Client observation and acceptance boundary.** In this owner-started
+Codex-through-Paseo conversation, after delivery, this agent invoked the
+public candidate CLI as an observation without using it as authority. A
+Stage 2 `retrieve --change confirm-governed-frame --json` returned the correct
+candidate, one saved 11,313-byte instruction ending in the completion marker,
+and an issued request. The agent read it and submitted one qualified judgment
+from the current owner grant with `submit --judgment - --json`; the first
+submission accepted revision 1 and routed to Change Review. This was two CLI
+calls and zero failed calls after delivery, with the `Governed Frame` header
+rendered in the result. It shows the current client transport and judgment
+path in this turn. It does not observe voluntary first-turn invocation in a
+new session, Stage 1 client use, resume or compaction, Windows, Pi, or native
+Codex. The planned fresh-session HA1 observation and owner HA1–HA3 decisions
+remain open. Normal confirmed-frame reliance, Change Complete, archive,
+push, publication, and Issue closure remain unauthorized.

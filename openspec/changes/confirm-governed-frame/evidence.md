@@ -7268,3 +7268,28 @@ did. Earlier V18 generated-body sizes therefore remain 10,886 and 6,709 bytes.
 The release-bundle clean-source case is checked after this successor commit.
 Real client observation and HA1–HA3 remain pending. This is Execute evidence,
 not independent review or Human Acceptance.
+
+## Task 24 linked correction independent review — 2026-09-26
+
+Review fixed its baseline at clean `be9d3359` after automatic Execute return.
+The branch, registered worktree, actual Paseo cwd and binding, OpenSpec 1.8.0,
+165/165 task state, and committed snapshot hash
+`edc833faf8e6b09c4d39c8d8b4519711e7881e78395f75d7d1ec3aab4a0f7fa3`
+matched. Bounded Stage 1 and presiding Stage 2 found CR24-01 and CR24-02
+resolved in source and tests, with no new material defect. The 35/35 runtime,
+17/17 fast, 21/21 catalog/updater, 13/13 clean-source release-bundle, catalog
+check, strict validation, and whitespace results support that finding. The
+linked successor changed no delta spec; Plan Review's archive-applicability
+comparison of 55 operations remains valid under unchanged assumptions.
+
+A real post-delivery candidate CLI observation used the present owner-started
+Codex/Paseo binding. The `retrieve --change confirm-governed-frame --json`
+call produced Stage 2 for the correct candidate and an 11,313-byte saved
+instruction ending at `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`. After reading it,
+this agent sent one complete qualified JSON judgment via `submit --judgment -
+--json`; revision 1 was accepted with `osgk-change-review` route and rendered
+header. There were two CLI calls and no failures. The call pair did not edit
+tracked files and was not relied on for this review's authority. Its private
+request ID and session path are not copied into this record. It is a real
+client observation within the delivery session, not the planned fresh-session
+first-turn voluntary invocation. HA1–HA3 and restoration remain pending.
