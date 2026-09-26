@@ -1,5 +1,73 @@
 # Plan Review
 
+## PRF6C corrected plan review — 2026-09-26
+
+**Result:** the bounded Task 24 plan is stable and Apply-ready within Item 1's
+reviewed Codex-through-Paseo scope. This review grants no delivery, Human
+Acceptance, release, or publication authority.
+
+### Preflight and scope
+
+Entry is the automatic return from the owner-authorized PRF6C Change Update.
+The relied-upon review record at `66fe0d27` remains intact. Update created
+successor `6c633924` with only the current proposal, design, runtime delta,
+tasks, evidence, and required frame snapshot changed. The registered
+non-primary worktree is clean on `change/confirm-governed-frame` at that commit;
+`PASEO_AGENT_CWD` matches it. OpenSpec 1.8.0 preflight and Doctor pass. Status
+reports all four planning artifacts complete. The full Apply ledger reports
+156 of 165 tasks complete, leaving exactly Task 24.1–24.9. This is **bounded**
+coverage and **Deep** rigor in the presiding context: shared conventions and
+proof changed, while the external return, Stage 2, and Update map every
+affected surface. No isolated Stage 1 is warranted for bounded coverage.
+
+### Independent challenge
+
+The corrected plan keeps Item 1's useful confirmed-frame journey and all
+necessary safeguards. The candidate is request-bound without deciding the
+frame target; another target gets a fresh-request fix before route resolution
+or CAS. Unobservable facts remain visible with reasons, while missing linked
+rules stop an incomplete instruction. Shipped-source tests catch authoring
+errors. The ADDED YAML requirement no longer requires the retired rule
+catalog, and the second disposable action tests the shared dispatcher and
+definition shape. Help and fixes cover eight operations and unknown coded or
+uncoded failures. Unsupported clients retain the Governance and manual
+snapshot path. The canary still gates a later release default.
+
+The PRF6C source is preserved in `evidence.md`, and Task 24 names its exact
+amendments, proof, and host checks. The owner later deferred native Codex
+support, so the proposed native binding and extra client observation are
+excluded. The next separately governed change must qualify Codex and Pi on
+Windows and Linux, each with and without Paseo. The current plan does not
+claim that matrix works. The corrected plan adds no other production feature;
+the controlled branch fixture and moved disposable action protect named
+repository behaviors without a permanent apparatus. Tasks 1–23 remain
+historical, and no accepted detail is left only in the remote Issue.
+
+The Documentation Plan identifies the runtime guide, installed entry,
+Operations checkpoint instruction, testing guide, source procedures, owner
+journey, and maintainers. The proposal separates Generated V18 fixture
+measurements from the first real Codex-through-Paseo client observation.
+Neither substitutes for owner HA1–HA3. The plan preserves prior proof only
+where its assumptions remain valid and reopens V2, V4–V7, V11, and V13–V18.
+
+### Delta, validation, and return
+
+`skip_specs` is absent, correctly, because accepted behavior changes. Show
+reports 55 operations: 43 ADDED, four MODIFIED, and eight REMOVED. Update
+changed only ADDED blocks in `agent-action-runtime`; all four `governed-work`
+MODIFIED blocks and their accepted-scenario comparison are unchanged from the
+inspected `f6c98fb7` baseline. The retained accepted requirements and
+scenarios therefore remain applicable. Strict OpenSpec validation, the
+documentation link test, and `git diff --check` pass. The committed v1
+snapshot matches the worktree file exactly. No archive operation was run.
+
+AE1–AE5 have assigned methods and expected results; V13–V18 state the new
+checks. HA1–HA3 remain pending for the owner after corrected delivery and
+independent Change Review. The paired canary and separate kit-default
+decision remain later gates. Plan Review returns a stable plan; Change Execute
+may begin only with separately qualified implementation authority and must
+return completed work to the originating Change Review.
+
 ## PRF6C external advice receipt and Stage 2 — 2026-09-26
 
 **Result:** the current Task 24 plan is not stable. One bounded correction batch is needed before Execute. This record receives advice; it does not approve a plan edit, implementation, release, or Human Acceptance.
