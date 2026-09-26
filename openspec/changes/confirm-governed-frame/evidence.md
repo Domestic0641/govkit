@@ -1,5 +1,59 @@
 # Delivery evidence
 
+## CRB3 plan correction and reviewed roadmap adoption — 2026-09-26
+
+`roadmaps/cli-agent-actions/` was copied from reviewed `main` checkpoint
+`48544a89` into this branch at `eb95fc3e`. A later reviewed Addendum A1
+advanced `main` to `89ceec8b`; its four changed roadmap files were copied at
+`43031e56`. `git diff --quiet main -- roadmaps/cli-agent-actions` passed
+after the second copy, and
+`node --test tests/roadmap-organization.test.mjs` passed 3/3. The active
+roadmap's review record points to the stable Issue #84 Roadmap Review and
+then to this branch's Issue #82 Change Update. The copy does not claim
+that unrelated branch files equal `main` or that Item 1 is accepted.
+
+The Issue #82 packet's ordered evidence covers 120 prior-session and 41
+current-session paired tool calls and outputs. Its compliance assessment found
+four governed turns that attempted confirmation first; three completed it
+before other task work, and two encountered confirmation failures. This is one
+agent across two sessions and one day, not a reliability estimate. The
+post-cutoff push turn declared a narrower pushed commit than it actually
+created and pushed, and its handoff format diverged; record those as observed
+voluntary-invocation and handoff limitations, not as an additional runtime
+code defect. The new-session baseline remains 30,484 instruction bytes,
+eight confirmation calls, and two failed calls. V18 must report actual
+corrected measurements and first-try success; no size threshold permits
+dropping needed rules. The full source classification, truncation list, and
+limits remain in [CRB3 advisory support](evidence/crb3-advisory-return.md).
+
+This Change Update changes only current plan meaning and its two affected
+ADDED delta contracts. It preserves the existing accepted requirement and
+scenario text, the three-file delta inventory, and `skip_specs` absent. The
+exact OpenSpec 1.8.0 preflight after the Addendum A1 adoption returned ready,
+healthy Doctor, and the registered `change/confirm-governed-frame` worktree
+at `43031e56`. `openspec show --json --deltas-only` reported 55 delta
+operations after the two new ADDED requirements; direct comparison with
+`eb95fc3e` found the complete `governed-work` MODIFIED text unchanged and
+`agent-action-runtime` has no MODIFIED block. Strict OpenSpec validation,
+`git diff --check`, and the roadmap organization test (3/3) passed. The
+prior CRB2 mechanical results remain reusable only for unchanged code and
+claims; V13–V18 reopen the named new-session, instruction, CLI, route, and
+snapshot proof. The proposal and design identify the affected documentation
+owners, retained safeguards, reviewed roadmap deferrals, and HA limits. No
+Task 24 checkbox, corrected delivery, client-use result, canary, HA result,
+normal-confirmation restoration, completion, archive, or Issue state is
+claimed by this plan.
+
+The same-context rewrite covered the new proposal outcome and exclusion
+briefing, the design's execution path, and Task 24's downstream instructions.
+The proposal's first draft called the new-session failure "repeated target
+binding"; the final text says that a fresh change-branch session needs a
+second retrieval. The design groups the decision, shared instruction contract,
+first-session behavior, and documentation proof in the order a maintainer
+uses them. Task IDs, draft locators, exact safeguards, the reviewed roadmap's
+separate-change dependency, and the Plan Review stop were retained because
+shorter wording would lose execution or authority detail.
+
 ## CRB3 Issue #82 receipt and local review — 2026-09-26
 
 The Issue body is GitHub Issue `5590759888` in `Domestic0641/openspec-governance-kit`; it locates the complete packet in comment `5842457115`. The reported comment count is one. `gh api --paginate .../issues/82/comments?per_page=100` returned that one comment, by `Domestic0641`, created and updated `2026-09-26T02:41:39Z`. The same count, identity, timestamp, order, and 64,845-character body were read again immediately before the first disposition write. The exact packet is preserved in [crb3-advisory-return.md](evidence/crb3-advisory-return.md); its drafts and proposed tests are advisory until the later plan gates. The body and comment have no other addenda to qualify at this read.

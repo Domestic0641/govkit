@@ -1,4 +1,95 @@
-## Current design for Plan Review — 2026-09-25
+## Current correction: session-evidence review (CRB3) — 2026-09-26
+
+### Outcome and retained boundary
+
+The reviewed `cli-agent-actions` Item 1 roadmap, adopted from `main` through
+Addendum A1 at `89ceec8b`, calls for one useful confirmation path and the conventions later
+actions reuse. Issue #82 exposed failures in the current new-session path,
+instruction selection, route validation, CLI guidance, and checkpointing. The
+current plan corrects those failures before HA1–HA3. Its full attributed
+realization is [CRB3 advisory support](evidence/crb3-advisory-return.md), with
+local Stage 2 decisions and limits in [findings](findings.md). The exact
+drafts D1–D10 are execution sources after stable Plan Review, not authority to
+edit kit code now.
+
+Keep the v3 target-and-authority frame, transient route, private request
+binding, CAS and exact retry, finite registered action foundation, v1 outer
+snapshot envelope, workflow-owned checkpoint, and trusted-source recovery.
+The branch is a candidate signal and never selects the target for the agent.
+Do not add target kinds or optional targets here; the separate change named in
+the reviewed roadmap follows Item 1 Human Acceptance. No hook, workflow
+engine, lifecycle store, or new production action is introduced.
+
+### Shared instruction and action contract
+
+Each stage source remains one Markdown procedure. An included rule is a link
+to a heading in an allowed kit Markdown file; the loader takes that section
+once, in first-reference order, through the next same-or-higher heading and
+records its path, slug, and content hash. A conditional rule is a backtick
+path and anchor read by the agent only when the stated condition holds. A
+displayed fact is a backtick catalog ID named by a procedure step. Reject
+broken references, duplicate slugs, unobserved referenced facts, and selected
+display facts with no procedure reference. This replaces the `rules.yaml`
+inventory and its two conditional-rule options; it preserves the canonical
+rule text and finite, inert procedure sources. Section H.1 and drafts D2–D4
+in the support file specify the exact extraction and source edits.
+
+The action definition declares observed `facts` and CLI-only
+`mechanicalFacts`; procedure references select visible facts and rules.
+Per-action contracts own operation options and failure fixes. The shared
+dispatcher loses its confirmation-specific option branch without gaining a
+new one. Keep remaining confirmation-specific packet behavior for later work
+unless a named CRB3 test requires its change. The reviewed foundation is
+minimum sufficient; target enrichment and general packet features remain
+separate or conditional as the roadmap specifies.
+
+### First session, routes, CLI, and checkpoint
+
+For a new binding on `change/<id>` with an existing change directory, retrieve
+binds that change's facts and shows `target.candidate`. The submitted target
+still comes from the owner's request. A different existing target is refused
+with the exact `retrieve --change <id>` recovery command. Other branches and
+missing directories supply no candidate. Preserve the CRB2 request-to-target
+comparison and its refusal before route resolution or CAS.
+
+Governance's `#### Entry routes` table is the sole valid route list. Skill
+routes enter at the start of their skill; `direct-work` retains its current
+permission boundary. The CLI refuses support skills and unknown routes with
+a fix. Root entry text and routing guidance link to that table. The runtime
+guide and entry block print `./osgk` from a repository root (`osgk.cmd` on
+Windows). Standard input `-`, `--help`, and every coded failure have the
+per-action behavior in D7. Success prints the accepted revision and a
+verbatim header instruction. Stage 1 names its saved file and ends in the
+completion marker; both stage procedures require reading through it.
+
+The public `./osgk governance.confirm-frame snapshot` operation writes the
+existing v1-envelope/v3-frame projection from the accepted session frame,
+prints its path and SHA-256, and refuses with a fix when no frame exists. It
+does not stage or commit. The owning workflow still decides when to
+checkpoint and verifies the exact committed blob. Operations gains only
+D9's command sentence; its checkpoint policy remains unchanged.
+
+### Documentation Plan additions
+
+| Reader need | Canonical owner and affected surface | Draft | Proof |
+| --- | --- | --- | --- |
+| Branch candidate and recovery | `governed-frame.md` Target; runtime guide | D1, D5 | V13 and links |
+| Referenced rule sections | `governed-routing.md`; both stage sources | D2, D4/D4b | V14, V4, measured sizes |
+| One route list, command, and header | Governance; root `AGENTS.md` and installed template | D3, D8 | V15, parity, entry walk-through |
+| Action facts, options, and fixes | `facts.yaml`, action YAML, runtime guide, generated fact reference | D5–D7 | V13, V14, V16, catalog check |
+| Snapshot operation | runtime guide and one Operations sentence | D5, D9 | V17 and exact Git blob |
+| Current plan and acceptance | proposal, design, tasks, two affected deltas, journey and evidence | D10; §K | strict validation, V18, HA1–HA3 |
+
+Use the established documentation owners and directly affected consumers.
+Inspect actual links, reader entry, and synchronized copies after delivery;
+string presence alone does not establish usable guidance. New claims reopen
+only their dependent AE/V evidence. Preserve unchanged CRB2 proof within its
+tested conditions. The new-session journey reports actual bytes, calls,
+failures, and first-try result; size goals do not justify removing needed
+instructions. The paired canary in the reviewed roadmap precedes a later
+recommendation to make an action the kit default, not Item 1 HA.
+
+## Previous reviewed design baseline — 2026-09-25
 
 ### Outcome and decision
 

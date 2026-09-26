@@ -1,4 +1,58 @@
-## Current correction for Plan Review — 2026-09-25
+## Current CRB3 correction for Plan Review — 2026-09-26
+
+The [reviewed Item 1 roadmap](../../../roadmaps/cli-agent-actions/roadmap.md) is
+now present from `main` through its reviewed Addendum A1 at `89ceec8b`. The [Issue #82 Stage 2 record](findings.md)
+accepts the session-evidence defects and the owner's minimum-sufficiency
+decision. This update changes the existing plan; it does not claim corrected
+delivery or Human Acceptance.
+
+A fresh session on a change branch currently needs a second retrieval to bind
+the change. The CLI emits unreferenced facts and rules, accepts support skills
+as routes,
+and has no public checkpoint snapshot command. Its launcher, input, help,
+failure, header, and truncation instructions also hinder the supported journey.
+The corrected Item 1 result uses the change branch as a *candidate* while the
+agent still decides the target from the request; includes only referenced facts
+and rule sections; reads valid routes from one Governance table; gives every
+failure a useful fix and every operation help; and writes a snapshot from the
+accepted frame through one public command. It keeps the v3 frame, v1 snapshot
+envelope, request binding, private transport, workflow-owned checkpoint, and
+independent gates. The exact affected and preserved surfaces, drafts D1–D10,
+host checks H1–H9, and proof V13–V18 are preserved in
+[the change-local advisory support](evidence/crb3-advisory-return.md).
+
+This change adds the shared conventions every later action needs. It does not
+add frame v4 target kinds, optional targets, derived target-state categories,
+improvement-branch candidates, active-roadmap listing, route checks by target
+kind, Mode removal, or the direct-work rule; the reviewed roadmap assigns
+those to a separate change after Item 1 Human Acceptance. Item 2 evaluates
+fact expansion with a retrievable-fact menu and submission re-verification,
+catalog search, conditional rule fetching, snapshot verification, generalized
+packet code, and a maintainer guide only as its Initiate action needs them.
+Wrapper boilerplate migration belongs to Items 3–4. Computed route
+eligibility beyond target-kind checks, structured review and acceptance
+records, enforcement, transcript replay, per-step model choice, and a
+lower-reasoning-agent Plan Review task check remain conditional candidates.
+None is part of this correction.
+
+AE1 adds new-session target binding, route-list, and CLI failure proof (V13,
+V15, V16). AE2 adds reference and loader proof (V14). AE3 adds the public
+snapshot proof (V17). AE5 verifies retirement of `rules.yaml` from the kit
+distribution. HA1 includes a fresh change-branch session and reports actual
+instruction bytes, calls, failed calls, and first-try result against the
+30,484-byte/eight-call/two-failure observed baseline (V18). The voluntary-use
+record retains the observed compliance failures and post-cutoff deviation;
+one agent and two sessions establish no reliability rate. HA1–HA3 remain for
+the owner after corrected delivery and Change Review.
+
+The owner directed this #82 correction through Change Update after the main
+roadmap was reviewed and adopted. The authorized sequence is this plan update,
+independent Plan Review, then separately qualified Change Execute and the
+originating Change Review. No implementation, default-path canary, Human
+Acceptance, restoration of normal confirmation, completion, archive, Issue
+closure, or publication follows from this plan.
+
+## Previous reviewed correction baseline — 2026-09-25
 
 ### Why
 
@@ -43,15 +97,15 @@ This section is the replacement proposal's single current Evidence and Acceptanc
 
 ### Automated Evidence 1: Request, session, and semantic-contract integrity
 
-Prove the v3 shape and payload unions through the actual public path. Reject removed fields, extra branch-specific fields, invalid routes, unissued/foreign/tampered/stale references, changed payload retries, and CAS losers. One record contains one frame. A clear revocation is not lost because facts are unchanged. Identity hashes remain mechanical checks, not proof of intent or correct authorization. V1, V2, V5, and V9 refine this claim.
+Prove the v3 shape and payload unions through the actual public path. Reject removed fields, extra branch-specific fields, invalid routes, unissued/foreign/tampered/stale references, changed payload retries, and CAS losers. One record contains one frame. A clear revocation is not lost because facts are unchanged. Identity hashes remain mechanical checks, not proof of intent or correct authorization. Add the branch-candidate/new-session, single route-list, and CLI input/help/fix cases V13, V15, and V16 to V1, V2, V5, and V9.
 
 ### Automated Evidence 2: Sources drive instructions and fact presentation
 
-Generate both stage views from their single templated Markdown instruction sources and shared fact/rule sources. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. V3, V4, and V6 refine this claim.
+Generate both stage views from their single templated Markdown instruction sources and referenced fact/rule sections. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. Add V14's reference and loader cases to V3, V4, and V6.
 
 ### Automated Evidence 3: The transitional snapshot remains exact and limited
 
-Use existing temporary Git/filesystem cases for round-trip of the `osgk-governed-frame-snapshot/v1` outer envelope containing the exact v3 target-and-authority frame, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. Report the outer envelope and inner frame versions separately; nested round-trip does not establish a flat-v3 document. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced. V7 refines this claim.
+Use existing temporary Git/filesystem cases for round-trip of the `osgk-governed-frame-snapshot/v1` outer envelope containing the exact v3 target-and-authority frame, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. The public `snapshot` command writes that projection from accepted state without hand-built input, staging, or committing; add V17 to V7. Report the outer envelope and inner frame versions separately; nested round-trip does not establish a flat-v3 document. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced.
 
 ### Automated Evidence 4: Semantic projections and visible results are correct
 
@@ -59,7 +113,7 @@ Prove transient route results without lifecycle-state mutation, short truthful h
 
 ### Automated Evidence 5: Integration and packaging remain compatible
 
-Prove instruction-source/schema distribution, reference generation, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 refine this claim.
+Prove instruction-source/schema distribution, reference generation, retirement of `rules.yaml` from the payload, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 and V14 refine this claim.
 
 ### Minimal concrete validation cases
 
@@ -92,7 +146,7 @@ The host first verifies these paths and the qualified OpenSpec version. Use the 
 
 ### Human Acceptance 1: The supported owner interaction is understandable
 
-After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request, retrieves without a repeated target, establishes the first frame, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response.
+After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request in a fresh change-branch session, retrieves without a repeated target, establishes the first frame on the first valid submission, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response. Report V18's actual instruction bytes, calls, failed calls, and first-try result against the recorded 30,484-byte/eight-call/two-failure baseline; these measurements do not replace the owner's judgment.
 
 Acceptance question: **Is the target, permission basis, current entry route, and next step clear with less reconstruction and corrective prompting?** Packet size is evidence, not a substitute for this judgment or permission to truncate restrictions.
 
@@ -112,7 +166,7 @@ Acceptance question: **Does each semantic or procedural fact have a clear owner,
 
 Do not assert a compliance probability. Observe ordinary supported use before adding hooks. A suggested window is roughly 30–50 relevant turns when worthwhile, not a fixed acceptance quota or statistical certification. Existing transcripts/tool records and the normal evidence file suffice; add no monitoring service.
 
-Record for each relevant turn: whether confirmation was required; whether it occurred before other task operations; whether any minimum bootstrap exception applied; whether the result was followed; and whether the human request remained central. Include short approvals, ambiguous corrections, long messages, ordinary operations, mixed revocation, resumed sessions, and compaction when supported. A same-turn wrapper handoff is not another user turn; an ordinary operational bypass is not an invocation failure.
+Record for each relevant turn: whether confirmation was required; whether it occurred before other task operations; whether any minimum bootstrap exception applied; whether the result was followed; and whether the human request remained central. Seed this record with the bounded two-session classification and post-cutoff deviation in `evidence.md`; preserve its truncation and one-agent limits. Include short approvals, ambiguous corrections, long messages, ordinary operations, mixed revocation, resumed sessions, and compaction when supported. A same-turn wrapper handoff is not another user turn; an ordinary operational bypass is not an invocation failure.
 
 Report actual numerator/denominator and conditions, without extrapolating universal reliability. A missed or late call invalidates a claim that this observed run always invoked first. Stop any consequential work that lacks current authority. Repeated omissions, excessive reminders, or substantial governance burden justify a separately bounded hook/host experiment; they do not authorize one automatically. No specific hook event, SDK behavior, or Windows upstream defect is assumed by this plan.
 

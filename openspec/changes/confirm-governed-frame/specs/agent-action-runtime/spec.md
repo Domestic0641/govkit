@@ -24,6 +24,8 @@ Facts and schema validity SHALL NOT grant permission.
 Inheritance or full qualification for governed work SHALL return an explicit
 existing entry route and exact next instruction. The route SHALL NOT become
 persistent lifecycle state, admit a wrapper, or authorize its effects.
+The route SHALL be one listed in Governance's entry-route table, which is the
+only route list. A skill route starts at the beginning of that skill.
 
 #### Scenario: The same frame supports a later route
 - **WHEN** target and authority remain applicable but workflow evidence supports
@@ -37,11 +39,17 @@ persistent lifecycle state, admit a wrapper, or authorize its effects.
 - **THEN** the receiver applies its own gate without rewriting the frame or
   demanding redundant owner approval solely for the handoff
 
+#### Scenario: A support skill is submitted as a route
+- **WHEN** a submission names a skill that is not in the entry-route table
+- **THEN** the runtime refuses it with a fix naming where valid routes are
+
 ### Requirement: Ordinary retrieval uses the bound frame target
 The runtime SHALL locate the session before selecting target-specific facts.
 Normal retrieve, decide, and submit SHALL NOT require repeated target input.
 Bootstrap hints SHALL remain non-authorizing and conflicts SHALL require
 requalification rather than silently changing target.
+In a new session, a `change/<id>` branch for an existing change SHALL supply
+a candidate whose facts are bound; the candidate SHALL NOT decide the target.
 
 #### Scenario: Normal continuation omits a change argument
 - **WHEN** a usable session contains an exact OpenSpec target
@@ -51,6 +59,18 @@ requalification rather than silently changing target.
 #### Scenario: A supplied hint conflicts with the established target
 - **WHEN** a bootstrap or retarget hint identifies different work
 - **THEN** the runtime exposes the conflict and prevents silent inheritance
+
+#### Scenario: A new session starts on a change branch
+- **WHEN** no session record exists and the branch is `change/<id>` for an
+  existing change
+- **THEN** the first Stage 2 request carries that change's facts as a
+  candidate and a valid submission for that change succeeds without a second
+  retrieval
+
+#### Scenario: The agent chooses a different existing change
+- **WHEN** the submitted target is an existing change other than the bound one
+- **THEN** submission is refused and prints the exact command for a fresh
+  request bound to that change
 
 ### Requirement: Two stages have small explicit semantic outputs
 Stage 1 SHALL display the exact frame, relevant prior/current evidence, material
@@ -119,6 +139,8 @@ Confirmation SHALL update private session state only. The authorized workflow
 checkpoint SHALL project the exact versioned frame, stage its owned paths,
 create its permitted coherent commit, and verify the resulting blob. No frame
 update SHALL independently create a Git commit or a lifecycle history.
+The runtime's snapshot operation SHALL write the projection from the accepted
+session frame without staging or committing.
 
 #### Scenario: Qualification succeeds without checkpointing
 - **WHEN** a frame is accepted or inherited
@@ -128,6 +150,33 @@ update SHALL independently create a Git commit or a lifecycle history.
 - **WHEN** the wrapper performs the authorized checkpoint operation
 - **THEN** exact committed bytes are verified on success, or actual failure and
   residual state are reported without inventing a successful association
+
+#### Scenario: The snapshot is written without hand-built input
+- **WHEN** a workflow checkpoint needs the frame file
+- **THEN** the snapshot operation writes it from the accepted session frame,
+  refuses when none exists, and leaves the index and HEAD unchanged
+
+### Requirement: Instructions contain only referenced facts and rules
+A stage instruction SHALL include a rule section only when a procedure step
+links to its heading and SHALL display a fact only when a step names it.
+Conditional rules SHALL be named by path and anchor for reading only when
+their condition applies. Loading SHALL fail on an unresolved reference, a
+duplicate heading slug, an unreferenced displayed fact, or a referenced fact
+that is not observed.
+
+#### Scenario: An unreferenced fact is selected for display
+- **WHEN** an action displays a fact that no step names
+- **THEN** loading fails before any instruction is issued
+
+### Requirement: Every failure states its fix
+Each coded CLI failure SHALL include one line naming the exact next command
+or decision, defined by the owning action. Every operation SHALL accept
+`--help`, standard input SHALL be available as `-`, and printed commands
+SHALL name the repository-root launcher.
+
+#### Scenario: The agent passes standard input as a dash
+- **WHEN** the agent runs submit with `--judgment -` and JSON on standard input
+- **THEN** the submission is read from standard input
 
 ### Requirement: Trusted-source recovery is independent of candidate code
 When candidate confirmation or its governing sources cannot be trusted, the

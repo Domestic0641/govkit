@@ -150,7 +150,8 @@ agent instructions. Each confirmation stage SHALL use one self-contained,
 templated Markdown source with one title and Procedure, Facts, and Rules
 sections. Numbered procedure steps SHALL place decisions, conditions,
 submission, recovery, handoff, and stops where needed. The finite action
-definition SHALL select the source and relevant facts/rules; the generic
+definition SHALL select the source and observed facts; procedure references
+SHALL select displayed facts and rules; the generic
 runtime SHALL validate substitution and typed input/output. Neither separate
 layout copies, YAML prose/order controls, nor renderer-authored instructions
 SHALL compete with that source. Static skills identify inputs and authoritative

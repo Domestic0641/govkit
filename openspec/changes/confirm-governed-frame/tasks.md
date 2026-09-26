@@ -1,4 +1,19 @@
-## Current correction status — 2026-09-25
+## Current correction status — 2026-09-26
+
+The complete CRB3 correction is planned in Task 24 below after Issue #82
+Change Review Stage 2 and the reviewed roadmap's adoption from `main` through
+Addendum A1 at `43031e56`. Tasks 1–23 remain checked historical delivery; their checks do
+not prove Task 24 or HA1–HA3. The detailed accepted remedies, preserved
+surfaces, drafts D1–D10, host checks H1–H9, and proof V13–V18 are in
+[CRB3 advisory support](evidence/crb3-advisory-return.md), with local
+dispositions in [findings](findings.md). An executor can use these repository
+files without the remote Issue. The reviewed roadmap assigns target
+enrichment and Mode/direct-work changes to a separate change after Item 1 HA;
+Item 2 evaluates its demonstrated fact expansion, catalog search, rule fetch,
+snapshot verification, packet, and guide needs. Plan Review must stabilize
+this correction before execution.
+
+## Previous correction status — 2026-09-25
 
 Tasks 1–22 record historical delivery. The accepted external Stage 1 return changes
 protected Item 1 meaning; Task 23 below is delivered and awaiting independent
@@ -405,3 +420,59 @@ checkpoint/recovery/distribution boundaries; 23.11–23.12 prove and reconcile
 the corrected result. Prior tasks stay checked as history. These tasks are
 implementation units after stable Plan Review and separate execution authority,
 not one commit per checkbox. No task grants Human Acceptance or completion.
+
+## 24. Deliver the session-evidence review correction (CRB3)
+
+The exact affected and preserved surfaces and drafts CRB3-D1–D10 are in
+`evidence/crb3-advisory-return.md` §§G–L; the local dispositions, reviewed
+roadmap boundary, and proof limits are in `findings.md` and `evidence.md`.
+Section K maps the drafts to existing files. Apply the reviewed roadmap's
+separate target-enrichment dependency and canary timing where they supersede
+the advisor's earlier deferral table. Leave all prior tasks checked as
+historical work.
+
+- [ ] 24.1 Implement the §H.1 reference convention in the existing stage
+  procedures and shared loader: linked heading sections, conditional paths,
+  referenced fact IDs, first-reference order, section identity, and the named
+  loader refusals. Retire `rules.yaml`, the action `rules` key,
+  `requiredRules`/`validateRules`, and the two conditional options with an
+  obsolete-option fix. Preserve canonical rule text and private diagnostics.
+  Verify V14 and rerun affected V4/V6 checks.
+- [ ] 24.2 Apply §H.2's action definition: observed `facts`, CLI-only
+  `mechanicalFacts`, and action-owned option and failure-fix tables. Remove
+  the dispatcher's confirmation-specific option branch; add no replacement
+  special case. Verify V14 and V16.
+- [ ] 24.3 Add `target.candidate` from an existing `change/<id>` branch on a
+  fresh binding and bind its change facts without selecting the semantic
+  target. Give the different-existing-target refusal its exact
+  `retrieve --change <id>` fix. Regenerate the fact reference. Verify V13;
+  rerun affected V2/V5 checks and preserve CRB2-01.
+- [ ] 24.4 Use Governance's `#### Entry routes` table as the only accepted
+  route inventory. Reject support skills and unknown routes with a fix; retain
+  `direct-work`'s existing gate. Verify V15.
+- [ ] 24.5 Add `snapshot` with `checkpoint-projection-write` only for that
+  operation. Write the accepted v1-envelope/v3-frame file without hand-built
+  input, staging, or committing; refuse when no accepted frame exists. Verify
+  V17 and rerun affected V7 checks.
+- [ ] 24.6 Apply D7's CLI input, help, fixes, printed root-launcher commands,
+  success header, saved Stage 1 path, and completion marker. Verify V16,
+  including the coded-failure fix inventory and actual standard input.
+- [ ] 24.7 Apply D1–D5, D8, and the U1-approved mechanical D9 sentence to the
+  named canonical documents, entry block/template, and stage procedures.
+  Preserve unrelated rules and reader paths. Verify links, managed-block
+  parity, distribution, actual instructions, and absence of bare `osgk`
+  commands or a second route list.
+- [ ] 24.8 Apply D10 only to this change's ADDED `agent-action-runtime` and
+  `governed-work` requirements; compare retained accepted scenarios before
+  strict validation. Reconcile proposal, design, generated reference,
+  distribution, journey, and evidence with actual delivery. Replay the fresh
+  change-branch journey (V18), reporting bytes, calls, failed calls, first-try
+  result, and the verbatim header against the recorded baseline. Add §C and
+  O6 to voluntary-invocation evidence. Run focused affected checks, catalog
+  check, strict OpenSpec validation, and whitespace check. Preserve HA1–HA3,
+  default-path canary, restoration, completion, archive, and publication as
+  later decisions.
+
+Task 24 changes protected plan meaning and implementation obligations. It
+authorizes no delivery work until stable Plan Review and a qualified Execute
+grant. The completed Execute result returns to the originating Change Review.

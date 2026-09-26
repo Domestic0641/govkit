@@ -1,5 +1,45 @@
 # Delivery findings
 
+## CRB3 correction handoff after reviewed roadmap adoption — 2026-09-26
+
+The owner directed this branch to adopt the reviewed `cli-agent-actions`
+roadmap from `main`, then continue Issue #82 through Change Update. Commit
+`eb95fc3e` copied the active roadmap collection from reviewed `main`
+checkpoint `48544a89`. After `main` completed reviewed Addendum A1 at
+`89ceec8b`, commit `43031e56` copied its four changed roadmap files. The
+collection now matches `main` byte for byte. The earlier R-U1
+deferral below is the historical stop that preceded this direction. The
+roadmap work was completed and reviewed on `main` before this branch adopted
+it. Item 1 remains Active, Items 2–4 remain Proposed, and no roadmap meaning
+was authored in this Change Update.
+
+The exact plan correction is CRB3-01–08 and U1–U4 as dispositioned below,
+with the owner's minimum-sufficiency decisions in the [local advisory
+support](evidence/crb3-advisory-return.md). Before correction, the plan
+promised an argument-free new-session path without binding an existing change
+candidate and did not specify the shared reference, route, CLI-fix, or public
+snapshot contracts. After correction, Item 1 includes those shared
+conventions and V13–V18 proof while retaining the v3 frame, v1 envelope,
+request safety, wrapper checkpoint ownership, and HA1–HA3. The reviewed
+roadmap supersedes the advisor's earlier ownership table: target enrichment,
+Mode removal, and the direct-work rule belong to a separate change after
+Item 1 Human Acceptance; Item 2 evaluates fact expansion with a retrievable
+menu and submission re-verification, catalog search, rule fetching, snapshot
+verification, generalized packet code, and the authoring guide only on
+demonstrated need. Improvement-branch candidates, active-roadmap listing,
+and route checks by target kind also belong to the separate change;
+the lower-reasoning-agent Plan Review task check remains a conditional horizon
+candidate outside this sequence.
+This plan change does not grant execution or a canary dispatch.
+
+The current owner request supplies the Change Update and return-to-Plan-Review
+sequence after the exact #82 Stage 2 result. Proposal, design, two existing
+delta files, and Task 24 are the authorized protected-plan surfaces. Existing
+findings/evidence and the root frame snapshot record the correction and its
+checkpoint. Plan Review must decide stability before Execute; corrected
+delivery returns to the originating Change Review, and Human Acceptance
+remains the owner's separate decision.
+
 ## CRB3 session evidence review — Issue #82 receipt and Stage 2
 
 **Receipt and authority (2026-09-26).** The owner directed Change Review to receive the full external return in [Issue #82](https://github.com/Domestic0641/openspec-governance-kit/issues/82), record the R-U1 deferrals, and stop before Roadmap Develop. The Issue body names this change, the `c672295b` inspected delivery, and the first comment as the complete packet. The exhaustive one-page read found exactly one comment, ID `5842457115`, by `Domestic0641`, created and updated `2026-09-26T02:41:39Z`; the Issue reports one comment. A fresh read immediately before this disposition found the same ID, timestamp, order, and 64,845-character body. The [complete attributed packet](evidence/crb3-advisory-return.md) preserves findings CRB3-01–08, the listed owner-discussion decisions, design H, proof I, host checks J, plan realization K, drafts D1–D10, and deferral table M. Its advice grants no review, correction, roadmap, acceptance, publication, or Issue-closure authority.
