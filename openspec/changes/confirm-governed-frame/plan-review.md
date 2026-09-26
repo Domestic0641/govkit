@@ -1,5 +1,35 @@
 # Plan Review
 
+## PRF6C external advice receipt and Stage 2 — 2026-09-26
+
+**Result:** the current Task 24 plan is not stable. One bounded correction batch is needed before Execute. This record receives advice; it does not approve a plan edit, implementation, release, or Human Acceptance.
+
+### Receipt and local preflight
+
+The owner supplied Issue #82 comment 5846362218 as the Plan Review Stage 1 return. The complete Issue body and both comments were retrieved. The body and first comment are the earlier Change Review CRB3 return at `c672295b`; they remain provenance, not the current Plan Review finding set. The second comment is the PRF6C packet at `f6c98fb7`. Its text matches `/tmp/prf6c-packet-r3.md` apart from the extraction's final newline. The Issue remains open. The external packet grants no local authority.
+
+Entry is human, with bounded coverage and Deep rigor applied in this context. The registered non-primary worktree is clean on `change/confirm-governed-frame` at exact `f6c98fb7`; `PASEO_AGENT_CWD` matches it. OpenSpec preflight resolves 1.8.0 with healthy Doctor and all four schema artifacts complete. Strict validation passes; the delta inventory reports 55 operations. `skip_specs` is absent, correctly, because accepted behavior changes. Current public tests contain hint-free retrievals tied to the host checkout; Governance names `render-footer`; the runtime still requires Codex and Paseo identifiers together. Local `main` is `89ceec8b`, while `origin/main` is `8960c388`. The native-Codex identity check needs an owner-started session without Paseo; this Paseo-bound session cannot establish that fact.
+
+### Disposition
+
+| Source | Stage 2 result and response | Consequence |
+|---|---|---|
+| PRF6C-01 | Accept the fact/reference inconsistency as a blocking **plan correction**. Preserve the owner's not-observable-now rule and instruction-source tests. Accept the proposed run-time stop for a missing linked rule section as a safety choice, subject to the exact correction decision below. Defer the optional reduction in collected change facts. | Amend design, runtime delta, CRB3-D4b/D5/D6, Task 24.1, and V14 using packet §B. |
+| PRF6C-02 | Accept as a blocking **plan correction**. The current ADDED YAML requirement still describes the catalog being retired. | Replace that complete requirement and align Task 24.8 and V11/V14 with packet §B. |
+| PRF6C-03 | Accept as a blocking **plan correction**. The candidate must bind the request without choosing the frame target; another target needs an up-front explicit hint. The host-dependent test cases confirm the proof gap. | Apply the first-session design, spec scenario, CRB3-D4/D5/D7, Task 24.3, bounded test fixture, V13, and testing-guide row in packet §B. |
+| PRF6C-04 | Accept as a blocking **plan correction**. The proposed fix inventory misses reachable failures, and the static `coded(...)` scan is incomplete. | Apply the full spec/fix-table/V16/Task 24.6 realization in packet §B, including all eight operations and a general coded/uncoded failure fix. |
+| PRF6C-05 | Accept the unsupported-client fix and hand-written snapshot instructions as a blocking **plan correction**. Do not silently narrow Operations' existing checkpoint rule; this response supplies a way for unsupported clients to satisfy it. | Apply CRB3-D5/D7/D9 and V16/V17/HA2 amendments in packet §B. Native Codex remains conditional on a stable host thread identity. |
+| PRF6C-06 | Accept as a blocking **plan correction**. Two draft sets share labels and V11 points to superseded stage drafts. | Apply packet §B's precedence and label edits to proposal, design, tasks, and local support; preserve the historical advisory file. |
+| PRF6C-07 | Accept as a material **plan correction**. A fixture's scripted calls cannot stand in for a real fresh agent journey. | Split V18 into Generated and Client-observed evidence, with separate Codex-through-Paseo and native-Codex observations if the latter is supported. Amend HA1, Task 24.9, and Documentation Plan as specified. |
+| PRF6C-08 | Accept as a material **plan correction**. The second action must prove the new shared definition and dispatcher path. | Move the disposable fixture and V6 to the new shape; amend Tasks 24.1–24.2 exactly as packet §B specifies. |
+| PRF6C-09 | Accept the owner's kit-default definition as a **plan correction**. | State in proposal and design that the first release installing the entry block in other projects waits for the paired canary and separate owner decision. It is outside Item 1 HA. |
+| N1–N5 | Record N1's unpublished roadmap history; accept N3–N5 as details of the same correction batch; defer N2's optional heading split unless instruction size makes it necessary. | Preserve roadmap history; include snapshot revision/effect declaration and dropped-section accounting in Task 24/V14. |
+| Feedback 1–5 | Preserve the owner's exact words in the received packet §M. Items 1, 3, and 4 govern the corrections above. Item 2 requests Codex with and without Paseo; this changes the roadmap's supported-client boundary. Item 5 is outside this change. | Roadmap Develop must decide Item 1's native-Codex scope before Change Update. No roadmap-branch or merge work enters Task 24. |
+
+The corrected baseline remains Item 1's confirmation-first journey, v3 frame, private binding and CAS, one route source, bounded action definitions, `snapshot`, and the CRB3 failure repairs. The batch adds no production feature beyond the owner's client-boundary request. It clarifies the contract and moves proof into controlled fixtures and actual client observation. Keep Tasks 1–23 historical, and keep Pi, Mode removal, target enrichment, generalized actions, and release defaulting with their reviewed later owners. The current plan does not contain the accepted realization in repository-owned planning artifacts, so it cannot be treated as Apply-ready merely by linking the Issue.
+
+**Authority and route:** the PRF6C findings and owner feedback are evidence, not approval to edit protected planning meaning. One owner decision is needed on the complete roadmap-and-plan correction: update Item 1 now for native Codex support, then apply the packet's bounded Task 24 corrections through Roadmap Develop → Change Update → Plan Review; or defer native Codex and restrict the current correction to the existing reviewed client boundary. If a native Codex session exposes no stable per-thread identity, preserve the Governance fallback and return that specific design question before promising command support. The optional fact reduction and heading split are not part of the proposed batch. After a corrected stable plan, Execute needs separate authority; HA1–HA3 remain pending.
+
 ## Current correction awaiting Plan Review — 2026-09-25
 
 Change Review Stage 2 accepted the owner's target-and-authority direction and
