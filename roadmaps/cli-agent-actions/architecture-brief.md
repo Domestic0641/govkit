@@ -30,9 +30,9 @@ The short confirmation header reports the frame and next route. Workflow-owned r
 
 ## Serving the next step
 
-Later actions serve the exact procedure, facts, and rules for the agent's next step, including skill work. The CLI handles mechanical retrieval and formatting while the agent makes the judgments. Each call reads current repository state; actions do not store lifecycle progress or use retry metadata to choose a next step. Shared runtime features are added when a later action needs them. Serving review and acceptance steps depends on their owning records exposing state clearly.
+Later actions are intended to serve the exact procedure, facts, and rules for the agent's next step, including skill work. The CLI handles mechanical retrieval and formatting while the agent makes the judgments. Each call reads current repository state; actions do not store lifecycle progress or use retry metadata to choose a next step. Shared runtime features are added when a later action needs them. Serving review and acceptance steps depends on their owning records exposing state clearly.
 
-Before wider rollout, a bounded canary runs representative governed tasks with the current skill instructions and CLI-served instructions from equivalent starting states. The plan fixes the tasks, comparable agent settings, outcome checks, measures, and stop conditions before dispatch. Correctness and authority handling gate the comparison; token use, calls, failures, elapsed time, interventions, and cost per accepted task show whether the CLI path improves productivity within the tested route. Results remain limited to the observed tasks and environment.
+The [roadmap's shared architecture](roadmap.md#shared-architecture-and-authority-boundaries) defines the paired canary before any action becomes the kit default. Its results apply only to the routes and environment exercised.
 
 ## Failure and recovery
 
@@ -42,4 +42,4 @@ When candidate confirmation or its governing source is under change, use a quali
 
 ## Deferred work
 
-Items 2–4 remain separate read-only proposal, confirmed artifact-creation, and Initiate-to-Plan-Review transition outcomes. Item 1 does not ship their production actions. Item 2 evaluates target kinds, state categories, fact expansion, rule fetching, and generalized packet code against Initiate's real need. Wrapper boilerplate is removed as Items 3–4 migrate wrappers. A separately governed change may bundle target enrichment with Mode removal and owner-authorized direct work; this roadmap does not authorize that change. Do not add a daemon, replacement client, lifecycle ledger, workflow graph, generalized receipt system, all-harness adapter, or mandatory hook through this correction.
+Items 2–4 remain separate read-only proposal, confirmed artifact-creation, and Initiate-to-Plan-Review transition outcomes. Item 1 does not ship their production actions. After Item 1 Human Acceptance, a separately governed change owns target enrichment, Mode removal, and owner-authorized direct work; Item 2 consumes its target features and evaluates fact expansion, rule fetching, and generalized packet code against Initiate's real need. Wrapper boilerplate is removed as Items 3–4 migrate wrappers. This roadmap does not authorize the separate change. Do not add a daemon, replacement client, lifecycle ledger, workflow graph, generalized receipt system, all-harness adapter, or mandatory hook through this correction.
