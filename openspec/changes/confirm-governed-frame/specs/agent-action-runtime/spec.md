@@ -103,7 +103,14 @@ revision before atomic replacement, without creating a Stage 2 packet.
 core checks pass but material meaning is uncertain; actual full submission
 SHALL accept a complete small frame, operate, or unresolved result without
 route in the frame or mutation payload. Unsupported or unsafe state SHALL
-report a bounded recovery or stop. The public contract SHALL match validation.
+report a bounded recovery or stop. For missing or wrong-session state, human
+output and JSON `instruction` SHALL distinguish required requalification for
+governed BUILD/CHANGE work from a standalone read-only explanation that may
+proceed visibly unconfirmed without a phase, authority claim, or change, and
+from a pure accepted operation following its own contract. They SHALL identify
+a committed frame as historical evidence rather than current permission.
+The explanation exception SHALL NOT apply to unfinished governed work or the
+unsupported-session-binding path. The public contract SHALL match validation.
 
 #### Scenario: The frame is inherited
 - **WHEN** the agent confirms applicability against the current human request
@@ -114,6 +121,14 @@ report a bounded recovery or stop. The public contract SHALL match validation.
 - **WHEN** binding, compatibility, or usable state prevents inheritance
 - **THEN** the command states the reason and selective requalification or
   bounded recovery path without silently collecting all downstream facts
+
+#### Scenario: Explanation proceeds without a usable frame
+- **WHEN** retrieval reports missing or wrong-session state and the newest
+  request is a standalone read-only explanation rather than governed work or
+  a question during unfinished governed work
+- **THEN** the agent either requalifies or answers with a visible
+  `Frame: unconfirmed` marker, claims no governed phase or authority, and makes
+  no change; a pure accepted operation follows its own contract
 
 #### Scenario: A complete small judgment is supplied
 - **WHEN** the valid Stage 2 result contains only the required current contract
