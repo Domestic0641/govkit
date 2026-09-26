@@ -111,7 +111,7 @@ async function runArm({arm,protocol,prompts,outputDir}) {
     for (let index=0;index<prompts.length;index++) {
       const started=process.hrtime.bigint();
       if (index===0) {
-        const result=jsonCommand('paseo',['run','--workspace',workspace.workspaceId,'--background','--provider',`${protocol.client.provider}/${protocol.client.model}`,'--thinking',protocol.client.thinking,'--mode',protocol.client.mode,'--json',prompts[index]],root,30000);
+        const result=jsonCommand('paseo',['run','--workspace',workspace.workspaceId,'--cwd',cwd,'--env',`PASEO_AGENT_CWD=${cwd}`,'--background','--provider',`${protocol.client.provider}/${protocol.client.model}`,'--thinking',protocol.client.thinking,'--mode',protocol.client.mode,'--json',prompts[index]],root,30000);
         agentId=result.agentId;
         if (!agentId || result.cwd!==cwd) fail('agent-startup-invalid');
       } else jsonCommand('paseo',['send',agentId,'--prompt',prompts[index],'--no-wait','--json'],root,30000);
