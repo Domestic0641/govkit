@@ -1,9 +1,8 @@
 frame:
   authority:
-    grant: "Verify the already committed sanitized session evidence and prepared external reviewer handoff, push the exact change/confirm-governed-frame branch checkpoint to its qualified remote so the external reviewer can inspect it, and print the handoff. Do not send a message or publish an Issue, merge, accept HA1–HA3, restore normal confirmation, complete, or archive the change."
+    grant: "Receive External Advisory Issue #82 body and all comments into Change Review Stage 2 for confirm-governed-frame, perform local qualification, record review-only dispositions and deferrals, and stop before Roadmap Develop. R-U1 puts roadmap work on main from Issue #83. Do not mutate roadmap, plan, delivery, acceptance, completion, or Issue state."
     provenance:
-      - "Current owner request: print the handoff and ensure the evidence is committed and pushed for an external agent reviewer."
-      - "Committed evidence packet at 993f7c2b and bounded Change Review return at 078c1511."
+      - "Current owner request on 2026-09-26: Receive External Advisory return Issue #82 (all comments) into Change Review Stage 2 for confirm-governed-frame. For R-U1, roadmap work happens on main: record the deferrals and stop before Roadmap Develop. That runs on main from Issue #83."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
