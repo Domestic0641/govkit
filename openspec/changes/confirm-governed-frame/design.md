@@ -69,7 +69,7 @@ does not stage or commit. The owning workflow still decides when to
 checkpoint and verifies the exact committed blob. Operations gains only
 D9's command sentence; its checkpoint policy remains unchanged.
 
-### Documentation Plan additions
+## Documentation Plan
 
 | Reader need | Canonical owner and affected surface | Draft | Proof |
 | --- | --- | --- | --- |
@@ -79,6 +79,10 @@ D9's command sentence; its checkpoint policy remains unchanged.
 | Action facts, options, and fixes | `facts.yaml`, action YAML, runtime guide, generated fact reference | D5–D7 | V13, V14, V16, catalog check |
 | Snapshot operation | runtime guide and one Operations sentence | D5, D9 | V17 and exact Git blob |
 | Current plan and acceptance | proposal, design, tasks, two affected deltas, journey and evidence | D10; §K | strict validation, V18, HA1–HA3 |
+| Workflow admission and migration | Existing affected lifecycle skills, installer and upgrade guidance; keep each local gate and old snapshot meaning | Prior D4, D7; CRB3-D3/D8 where directly affected | Same-turn handoff checks, clean-target installation, preserved historical bytes |
+| Safe recovery and owner limits | Runtime guide and direct qualified-source recovery; no mutable fallback or new host enforcement | Prior D6–D7; CRB3-D5 | Source-unavailable case, actual failure output, no unsupported platform claim |
+| Reviewed Item 1 strategy | Active roadmap and brief already reviewed on `main` through Addendum A1 at `89ceec8b`; this change only adopts them | Reviewed roadmap; no change-local strategy draft | Exact directory comparison, item status and boundary check |
+| Human Acceptance journey | Existing `evidence/ha-agent-journey.md` and `evidence.md`; revise after delivery without a new logger | CRB3 §C, V18; prior journey | Actual client path, source labels, owner HA1–HA3 decision kept separate |
 
 Use the established documentation owners and directly affected consumers.
 Inspect actual links, reader entry, and synchronized copies after delivery;
@@ -141,7 +145,7 @@ When candidate confirmation or its governing source is untrusted, read a qualifi
 
 The supported path remains voluntary Codex-through-Paseo invocation. The experiment does not claim host-level newest-message detection, mandatory hooks, Windows/Pi production support, or universal invocation. Observe the real supported client and record gaps honestly. A missed or late call is evidence, not automatic permission to build enforcement.
 
-## Documentation Plan
+## Historical Documentation Plan (superseded by the current CRB3 plan)
 
 | Audience and need | Canonical owner, treatment, and affected consumers | Draft source | Delivery proof |
 | --- | --- | --- | --- |

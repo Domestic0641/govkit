@@ -54,6 +54,14 @@ uses them. Task IDs, draft locators, exact safeguards, the reviewed roadmap's
 separate-change dependency, and the Plan Review stop were retained because
 shorter wording would lose execution or authority detail.
 
+Automatic Plan Review Preflight of `0890cbe8` found the new CRB3 documentation
+actions in a separate addendum table while the required `## Documentation
+Plan` still held the prior baseline. Change Update moved the complete current
+reader/action/proof map into the single canonical `## Documentation Plan` and
+marked the older table historical. No requirement, task, roadmap, permission,
+or delivery meaning changed in this readiness correction. Repeat complete-plan
+Preflight against its successor before substantive review.
+
 ## CRB3 Issue #82 receipt and local review — 2026-09-26
 
 The Issue body is GitHub Issue `5590759888` in `Domestic0641/openspec-governance-kit`; it locates the complete packet in comment `5842457115`. The reported comment count is one. `gh api --paginate .../issues/82/comments?per_page=100` returned that one comment, by `Domestic0641`, created and updated `2026-09-26T02:41:39Z`. The same count, identity, timestamp, order, and 64,845-character body were read again immediately before the first disposition write. The exact packet is preserved in [crb3-advisory-return.md](evidence/crb3-advisory-return.md); its drafts and proposed tests are advisory until the later plan gates. The body and comment have no other addenda to qualify at this read.
