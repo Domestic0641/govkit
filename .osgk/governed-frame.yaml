@@ -1,10 +1,9 @@
 frame:
   authority:
-    grant: "Apply the owner-approved Issue #89 protected plan correction for confirm-governed-frame: a temporary dummy OpenSpec fixture with add-greeting and fix-typo, a four-turn read-only conformance journey with no file edit, existing-branch runner placement, bounded trial and separate protocol/checker/docs obligations, then return the corrected plan to Plan Review. No implementation, trial or counted run, Human Acceptance, restoration, default rollout, Issue closure, merge, or publication is authorized."
+    grant: "Receive the complete Issue #90 external Plan Review advisory packet for confirm-governed-frame, qualify local Preflight and host checks HC1-HC4, and make local Stage 2 dispositions of F1-F5 at the exact inspected checkpoint. The packet grants no plan edit, stability decision by itself, Execute or test run, D2/D3 decision, Human Acceptance, restoration, default rollout, merge, Issue closure, or publication. Any accepted protected-plan correction must use Change Update and return to Plan Review; F5's dogfooding decision remains with the owner."
     provenance:
-      - "Owner approval: 'Ok I approve please make the corrections' after the concrete Issue #89 correction briefing and clarification that dummy OpenSpec proposal/tasks files are temporary fixtures and the journey makes no edits."
-      - "Issue #89 local Plan Review Stage 2 dispositions and correction packet at c242ddb7."
-      - "Earlier approved D1: consumed pair remains inconclusive and further paired comparison belongs to the pre-default gate."
+      - "Current owner Issue #90 receiver handoff, including its advisory-only authority and receiving instructions."
+      - "Prior owner approval of the Issue #89 plan correction, as recorded at the inspected plan checkpoint."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
