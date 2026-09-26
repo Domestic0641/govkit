@@ -1,8 +1,9 @@
 frame:
   authority:
-    grant: "Receive External Advisory Issue #82 body and all comments into Change Review Stage 2 for confirm-governed-frame, perform local qualification, record review-only dispositions and deferrals, and stop before Roadmap Develop. R-U1 puts roadmap work on main from Issue #83. Do not mutate roadmap, plan, delivery, acceptance, completion, or Issue state."
+    grant: "Adopt the reviewed cli-agent-actions roadmap files from main into change/confirm-governed-frame so they match main, then apply the Issue #82 Change Review Stage 2 correction through Change Update and return the corrected complete plan to Plan Review. Do not implement delivery, accept Human Acceptance, complete, archive, push, publish, or close Issues."
     provenance:
-      - "Current owner request on 2026-09-26: Receive External Advisory return Issue #82 (all comments) into Change Review Stage 2 for confirm-governed-frame. For R-U1, roadmap work happens on main: record the deferrals and stop before Roadmap Develop. That runs on main from Issue #83."
+      - "Current owner request: Update change/confirm-governed-frame from main so its roadmap files match main's reviewed version, then continue the #82 route with Change Update."
+      - "Issue #82 Stage 2 dispositions recorded at 9f40ffb1; reviewed roadmap on main at 48544a89."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
