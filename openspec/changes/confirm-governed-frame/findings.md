@@ -1,5 +1,97 @@
 # Delivery findings
 
+## Task 24 automatic Change Review — bounded Stage 1 and Stage 2 return, 2026-09-26
+
+**Preflight.** Automatic entry followed Execute delivery
+`42ad2fa708aa0fb978cf79fb1146e4cc81ee198c` against the stable PRF6C
+reviewed plan at `4dde24738464947f7e8a8a62adc5892310841825` and the
+originating CRB3 session-evidence review. The registered canonical non-primary
+worktree is clean at the delivery tip; actual startup cwd and
+`PASEO_AGENT_CWD` match. OpenSpec 1.8.0 and Doctor are healthy, Status reports
+complete planning, Apply reports 165/165, strict validation passes, and the
+committed v1 snapshot blob matches the worktree. Roadmap Item 1 remains
+Active with only its next-action pointer advanced to Change Review. No
+unrelated checkout work overlaps the reviewed paths.
+
+**Scope and mode.** The frozen delivery packet is Tasks 24.1–24.9; 27
+changed paths cover the runtime loader/dispatcher/CLI, two stage procedures,
+the route and checkpoint guidance, generated and real-client evidence slots,
+tests, task record, snapshot, and the one roadmap pointer. The prior review
+baseline already challenged the session mechanism and named these CRB3/PRF6C
+corrections. The v3 frame, v1 snapshot envelope, private session/CAS model,
+accepted specs, and Human Acceptance boundary remain stable. Changed
+instruction selection, first-session binding, options/fixes, snapshot entry,
+and dependent proof are re-opened. The scope is **bounded**: effects and
+dependencies are known and earlier proof is reusable only where its
+assumptions hold. Shared runtime effects merit **Deep** challenge, but
+automatic bounded Change Review keeps Stage 1 in the presiding context. No
+isolated reviewer was dispatched. The generated 10,886-byte Stage 2 and
+6,709-byte Stage 1 measurements are fixture evidence; real client use and
+HA1–HA3 remain pending.
+
+### Review Finding CR24-01 — public failure fixes do not match the stable plan
+
+The ADDED `agent-action-runtime` requirement “Every failure states its fix”
+requires action-owned fixes for agent-facing codes. A general coded or
+uncoded failure must tell the agent to report it and stop rather than retry
+blindly or relax file protection. The delivered YAML lacks the required
+`judgment-schema-invalid` and `inheritance-decision-invalid` fixes, missing
+value and stale-session fixes, and request-integrity fixes. An unreadable
+judgment file becomes `internal-error`; a missing linked rule section also
+falls to `internal-error`. The current general fix tells the agent to run
+`retrieve` again and omits the stop/protection rule. The stage pointer and
+Stage 1 saved-file heading also do not fully state the reviewed CRB3-D7
+instructions. Current tests prove that a fix field exists, not that these
+specific failures give the promised next action. This is a blocking
+implementation and proof defect within Tasks 24.1 and 24.6; it changes no
+accepted plan meaning.
+
+**Exact correction.** Complete the action-owned fix table from amended
+CRB3-D7/PRF6C-04, including malformed/schema input, missing option values,
+unreadable files, request/session currentness, route source, snapshot absence,
+and general coded/uncoded fallback. Preserve original codes where the plan
+names them; print a concrete fix on every public failure. Make the general
+fallback say to report the code and stop without blind retry, session
+deletion, or loosened permissions. Show the candidate and exact submit
+command in the Stage 2 pointer, and place the saved Stage 1 path at the
+beginning of its public result. Add public failure and success-output checks
+for those cases. Repeat focused runtime, source-reference, V16, generated
+instruction measurements if visible text changes, strict OpenSpec, and
+whitespace checks; preserve unchanged snapshot, session-CAS, and roadmap
+proof. Close only when each named code and fallback follows the stable plan.
+
+### Review Finding CR24-02 — one route list and action-owned options are incomplete
+
+Governance §8 now has the Entry routes table but still repeats eight skill
+routes in the list immediately below it. That conflicts with Task 24.7's
+single-route-list result. In the shared `dispatchAction`, the obsolete
+`--owner-override` and `--substantial-communication` names, plus `--safety`,
+remain hard-coded. Task 24.2 requires the action definition to own those
+options and fixes without a confirmation-specific dispatcher branch. Root
+`AGENTS.md` also omits the reviewed Windows launcher note and the instruction
+to place the returned header unchanged. These are blocking instruction and
+shared-boundary implementation defects within the stable plan.
+
+**Exact correction.** Remove the duplicate Governance skill list while
+keeping the receiving-skill gate and direct-work instructions. Put retired
+option identities and their failure codes in the action's readable definition
+and let the shared dispatcher apply that table generically. Keep snapshot's
+effect restricted to its declared operation. Align root and template entry
+blocks with the reviewed D8 wording, including the Windows launcher and
+verbatim header. Recheck table routing, the disposable second action, managed
+block parity, installed documentation links, distribution, affected runtime
+tests, strict OpenSpec, and whitespace. Preserve the v3 frame, session
+adapter, accepted specs, roadmap meaning, and other Task 24 evidence.
+
+**Stage 2 disposition and return.** Both findings are accepted as
+implementation-only corrections. The original owner Execute direction and
+stable Task 24 plan cover them. There is no protected-plan or roadmap-layer
+effect and no new owner choice. Preserve delivery checkpoint `42ad2fa7` and
+return these two bounded packets to Change Execute for a linked successor;
+then enter this originating Change Review Preflight automatically. Do not
+declare HA readiness, restore normal confirmation reliance, archive, push,
+publish, or close the external Issue.
+
 ## CRB3 correction handoff after reviewed roadmap adoption — 2026-09-26
 
 The owner directed this branch to adopt the reviewed `cli-agent-actions`
