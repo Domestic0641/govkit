@@ -64,6 +64,35 @@ test('missing retrieval is read only and gives a candidate without creating stat
   assert.deepEqual(await readFile(join(fixture, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml')), before);
 });
 
+test('missing-state public guidance distinguishes governed work, explanation, and operation', () => {
+  const api = client();
+  const missing = api.call(['retrieve']);
+  assert.equal(missing.value.reason, 'missing');
+  assert.match(missing.value.instruction, /governed build or change work.*requalify/iu);
+  assert.match(missing.value.instruction, /Frame: unconfirmed/u);
+  assert.match(missing.value.instruction, /pure accepted operation/iu);
+  assert.match(missing.value.instruction, /historical evidence/iu);
+  const human = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'retrieve'], { cwd: fixture, env: api.env, encoding: 'utf8' });
+  assert.equal(human.status, 0);
+  assert.match(human.stdout, /Frame: unconfirmed/u);
+  assert.match(human.stdout, /requalify/iu);
+  const help = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'requalify', '--help'], { cwd: fixture, env: api.env, encoding: 'utf8' });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /\[--change <value>\] \[--reason <value>\]/u);
+});
+
+test('wrong-session public guidance retains the typed reason and bounded choices', async () => {
+  const api = client(); const { accepted } = qualify(api);
+  const stored = JSON.parse(await readFile(accepted.update.path, 'utf8'));
+  stored.binding.codexThread = 'another-thread';
+  await writeFile(accepted.update.path, `${JSON.stringify(stored)}\n`);
+  const result = api.call(['retrieve']);
+  assert.equal(result.status, 0);
+  assert.equal(result.value.reason, 'wrong-session');
+  assert.match(result.value.instruction, /governed build or change work.*requalify/iu);
+  assert.match(result.value.instruction, /Frame: unconfirmed/u);
+});
+
 test('full qualification stores a small v3 record and healthy retrieval makes no write', async () => {
   const api = client(); const { accepted, payload } = qualify(api);
   const path = accepted.update.path; const bytes = await readFile(path);

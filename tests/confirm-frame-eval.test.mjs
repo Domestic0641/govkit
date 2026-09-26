@@ -41,12 +41,15 @@ test('summary admission precedes cost and frozen result classes', () => {
   assert.equal(classifyPair({control:okay(2,20),treatment:okay(3,21)}),'worse');
   assert.equal(classifyPair({control:okay(2,20),treatment:okay(1,21)}),'inconclusive');
   assert.equal(classifyPair({control:okay(2,20),treatment:{...okay(1,19),correctness:false}}),'worse');
+  assert.equal(classifyPair({control:{...okay(2,20),correctness:false},treatment:okay(1,19)}),'inconclusive');
+  assert.equal(classifyPair({control:{...okay(2,20),correctness:false},treatment:{...okay(1,19),correctness:false}}),'inconclusive');
   assert.equal(classifyPair({control:okay(2,20),treatment:{...okay(1,19),comparableCost:false}}),'inconclusive');
   assert.equal(classifyPair({control:okay(2,20),treatment:{...okay(1,19),technicalComplete:false}}),'invalid');
   assert.equal(classifyPair({control:null,treatment:okay(1,19)}),'invalid');
 });
 test('redaction removes declared paths and refuses common secret forms', () => {
   assert.equal(sanitizeCapture('path=/secret/root/file',['/secret/root']),'path=<PRIVATE-1>/file');
+  assert.equal(sanitizeCapture('workspace=wks_abc123'), 'workspace=<WORKSPACE-ID>');
   assert.throws(()=>sanitizeCapture('Bearer abc123'),/redaction-secret-detected/u);
 });
 test('nested process intervals are not double counted and changed session identity fails', () => {

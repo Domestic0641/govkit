@@ -64,7 +64,7 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
     if (args.includes('--help')) {
       const details = definition.operations[operation];
       if (!details) throw Object.assign(new Error('unsupported-agent-action-operation'), { code: 'unsupported-agent-action-operation' });
-      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${option} <value>`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n` };
+      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'requalify' && ['--change', '--reason'].includes(option) ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n` };
     }
     const operationOptions = Object.fromEntries(Object.entries(definition.operations).map(([key, details]) => [key, details.options]));
     const flagOptions = new Set(['--json']);
@@ -112,7 +112,7 @@ export async function writeActionCliFailure(error, root, id, stream = process.st
 }
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
-  if (value.schema === 'osgk-frame-retrieval/v3') return value.result === 'core-passed' ? `# Governed frame: core passed\n\nAccepted revision: ${value.acceptedRevision}; contract revision: ${value.contractRevision}\n\n${JSON.stringify(value.frame, null, 2)}\n\n${value.basis ? `Basis: ${value.basis}\n\n` : ''}${value.instruction}\n` : `# Governed frame: requalification required\n\nReason: ${value.reason}\nCandidate: ${value.candidate ?? 'none'}\nAccepted revision: ${value.acceptedRevision}; contract revision: ${value.contractRevision}\n\nRun ${value.next}.\n`;
+  if (value.schema === 'osgk-frame-retrieval/v3') return value.result === 'core-passed' ? `# Governed frame: core passed\n\nAccepted revision: ${value.acceptedRevision}; contract revision: ${value.contractRevision}\n\n${JSON.stringify(value.frame, null, 2)}\n\n${value.basis ? `Basis: ${value.basis}\n\n` : ''}${value.instruction}\n` : `# Governed frame: requalification required\n\nReason: ${value.reason}\nCandidate: ${value.candidate ?? 'none'}\nAccepted revision: ${value.acceptedRevision}; contract revision: ${value.contractRevision}\n\n${value.instruction ?? `Run ${value.next}.`}\n`;
   if (value.schema === 'osgk-authority-amendment-result/v1') return `Authority amendment ${value.status}; accepted revision ${value.acceptedRevision}; contract revision ${value.contractRevision}. ${value.recovery}\n`;
   if (value.schema === 'osgk-frame-confirmation-submission/v3' && value.rendered) return `${value.rendered}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? ''}\n`;
   if (value.historical && value.renderedHistorical) return `Historical recovery — fresh qualification required.\n\n${value.renderedHistorical}\n\nAccepted revision: ${value.acceptedRevision}. ${value.recovery ?? ''}\n`;

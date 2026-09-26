@@ -49,12 +49,12 @@ async function daemonClient() {
   const imported=await import(pathToFileURL(module));
   return imported.connectToDaemon({});
 }
-async function fetchAgent(id) {
+export async function fetchAgent(id) {
   const client=await daemonClient();
   try { return (await client.fetchAgent({agentId:id}))?.agent; }
   finally { await client.close(); }
 }
-async function locateRollout(sessionId) {
+export async function locateRollout(sessionId) {
   if (!/^[a-f0-9-]{36}$/u.test(sessionId)) fail('provider-session-id-invalid');
   const codexRoot=process.env.CODEX_HOME ?? join(homedir(),'.codex');
   const dates=[new Date(),new Date(Date.now()-86400000),new Date(Date.now()+86400000)];
@@ -64,7 +64,7 @@ async function locateRollout(sessionId) {
   if (matches.length!==1) fail('provider-rollout-unavailable-or-ambiguous');
   return matches[0];
 }
-async function inputTokensSoFar(sessionId) {
+export async function inputTokensSoFar(sessionId) {
   const rows=(await readFile(await locateRollout(sessionId),'utf8')).trim().split('\n');
   const seen=new Map();
   for (const line of rows) {
@@ -78,7 +78,7 @@ async function inputTokensSoFar(sessionId) {
   }
   return [...seen.values()].reduce((sum,value)=>sum+value,0);
 }
-async function exportCapture(agentId,arm,outputDir,prompts,workspacePath) {
+export async function exportCapture(agentId,arm,outputDir,prompts,workspacePath) {
   const agent=await fetchAgent(agentId);
   if (!agent || agent.id!==agentId || agent.status!=='idle' || agent.provider!=='codex' || agent.runtimeInfo?.sessionId!==agent.persistence?.sessionId || agent.cwd!==workspacePath) fail('agent-terminal-identity-invalid');
   const path=await locateRollout(agent.runtimeInfo.sessionId);

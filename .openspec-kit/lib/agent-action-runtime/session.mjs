@@ -35,14 +35,14 @@ export async function retrieveSession(binding, env = process.env) {
     throw error;
   }
   if (!record) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
-  if (JSON.stringify(record.binding) !== JSON.stringify(binding)) return { status: 'wrong-session', diagnostic: 'ordinary inheritance refused; reconstruct or explicitly adopt', record: null, path };
+  if (JSON.stringify(record.binding) !== JSON.stringify(binding)) return { status: 'wrong-session', diagnostic: 'ordinary inheritance refused; reconstruct from current evidence and historical committed frame', record: null, path };
   return { status: 'candidate', diagnostic: 'semantic confirmation required before reliance', record, path };
 }
 
 export async function inspectSessionRecord(path, expectedBinding) {
   const record = await readExisting(path);
   if (!record) return { status: 'missing', record: null };
-  if (JSON.stringify(record.binding) !== JSON.stringify(expectedBinding)) return { status: 'wrong-session', record: null, diagnostic: 'ordinary inheritance refused; reconstruct or explicitly adopt' };
+  if (JSON.stringify(record.binding) !== JSON.stringify(expectedBinding)) return { status: 'wrong-session', record: null, diagnostic: 'ordinary inheritance refused; reconstruct from current evidence and historical committed frame' };
   return { status: 'candidate', record };
 }
 

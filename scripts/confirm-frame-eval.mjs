@@ -116,12 +116,13 @@ export function sanitizeCapture(rows, privatePrefixes = []) {
     if (typeof prefix !== 'string' || !prefix) fail('redaction-prefix-invalid');
     sanitized = sanitized.replaceAll(prefix, `<PRIVATE-${index+1}>`);
   }
+  sanitized=sanitized.replace(/\bwks_[a-z0-9]+\b/gu,'<WORKSPACE-ID>');
   const identities=new Map();
   sanitized=sanitized.replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/giu,(value)=>{
     if (!identities.has(value)) identities.set(value,`<UUID-${String(identities.size+1).padStart(3,'0')}>`);
     return identities.get(value);
   });
-  if (/sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|Bearer\s+\S+|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----/iu.test(sanitized)) fail('redaction-secret-detected');
+  if (/sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9_]{20,}|\bwks_[a-z0-9]+\b|Bearer\s+\S+|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----/iu.test(sanitized)) fail('redaction-secret-detected');
   return sanitized;
 }
 

@@ -1,0 +1,33 @@
+{
+  "schema": "osgk-agent-action-conformance-protocol/v1",
+  "identity": "confirm-frame-item-1-four-turn-conformance",
+  "state": "provisional; final hashes and run limits require D2/D3 after a valid trial",
+  "artifacts": {
+    "fixtureBuilder": "scripts/confirm-frame-conformance-fixture.mjs",
+    "scenario": "evaluation/confirm-governed-frame/scenario.json",
+    "checker": "scripts/agent-action-conformance.mjs",
+    "runner": "scripts/confirm-frame-conformance-run.mjs",
+    "sha256": null
+  },
+  "client": {
+    "provider": "codex",
+    "paseoVersion": null,
+    "codexVersion": null,
+    "model": null,
+    "thinking": null,
+    "mode": null
+  },
+  "limits": {
+    "turnTimeoutSeconds": null,
+    "sessionTimeoutSeconds": null,
+    "inputTokensPerSession": null,
+    "inputTokensTotal": null,
+    "budget": null,
+    "maximumTrials": null,
+    "countedSessions": null,
+    "resultDrivenRetries": 0
+  },
+  "allowedEffects": "Private confirmation state and read-only inspection; fixture repository HEAD and status stay unchanged after every turn",
+  "outcomes": ["PASS", "FAIL", "setup defect", "scenario/checker defect", "agent behavior"],
+  "dispatchRule": "No trial or counted session without one owner D2/D3 decision. Freeze final hashes after a trial with no open setup or scenario defect and before counted dispatch."
+}

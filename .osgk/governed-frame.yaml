@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Remove the separate H1 handoff check from the confirm-governed-frame Task 25 plan, including its fixture, checker, runner, golden-log, measurement, and D3 budget obligations, and return the narrowed plan to Plan Review. Preserve the existing four-turn conformance journey, conditional missing-frame guidance, and known reliable source boundary. This owner correction grants no implementation, fixture construction, trial or counted run, D2/D3 decision, Human Acceptance, restoration, default rollout, Issue closure, merge, or publication."
+    grant: "Execute the stable, narrowed Task 25 plan for confirm-governed-frame, including authorized implementation, fixture and scripted conformance proof, evidence reconciliation, validation, checkpoint, and automatic Change Review handoff. Preserve the four-turn journey, conditional missing-frame guidance, and known reliable source boundary. Do not build the withdrawn H1 handoff check. Trial and counted real-agent runs require the later D2/D3 owner decision; this request grants no D2/D3, Human Acceptance, restoration of candidate CLI reliance, default rollout, completion, archive, merge, publication, or Issue closure."
     provenance:
-      - "Current owner direction: 'Remove that. I don’t approve that. It’s over building' after H1 handoff check explanation."
-      - "Issue #90 plan and review at 533337c0, narrowed only by removing the H1 check and its dependent proof work."
-      - "Earlier approved D1: consumed pair remains inconclusive and further paired comparison belongs to the pre-default gate."
+      - "Current owner direction: Execute confirm-governed-frame."
+      - "H1 removal Plan Review Stage 2 at 30d89729: narrowed Task 25 stable and Apply-ready; D2/D3 and HA reserved."
+      - "Earlier owner withdrawal of H1 after Issue #90 review."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
