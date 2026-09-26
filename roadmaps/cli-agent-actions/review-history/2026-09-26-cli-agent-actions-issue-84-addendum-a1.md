@@ -1,0 +1,21 @@
+# CLI agent actions roadmap review — Issue #84 Addendum A1
+
+## Entry and authority
+
+The owner posted [Addendum A1](https://github.com/Domestic0641/openspec-governance-kit/issues/84#issuecomment-5842989184) after the earlier Issue #84 review closed at `48544a89`. The Issue body `5591142485` and both owner comments, packet `5842913805` and A1 `5842989184`, were read in order. The full comment set was checked again before disposition. A1 corrects the advisor's own omission; it does not alter the first comment or grant write, acceptance, publication, or Issue-closure authority. The owner approved the exact A1 roadmap correction and bounded review in the subsequent conversation. Issue #84 remains open.
+
+This is human-entered, context-integrated Roadmap Review Stage 2 of the clean `main` checkpoint `48544a89`, whose earlier review had already resolved RR-01 through RR-06. The new scope is bounded to deferred-work ownership in `roadmap.md`, any directly needed brief clarification, and this review record. A1 changes the Item 2 boundary and separate-change definition, so the correction is substantive but does not reopen the objective, four-item order, statuses, canary decision, or next-action pointer.
+
+## Stage 2 disposition and correction
+
+Accept A1 as a correction to the earlier accepted RR-03 and RR-04 realization. The earlier review had omitted several deferred items from the roadmap. Item 2 now names fact expansion (`expand`) with a retrievable-fact menu and submission re-verification, catalog search, conditional rule fetching (`rules show`), snapshot verification (`verify-snapshot`), generalized packet and presentation code, and the full maintainer authoring guide. Item 2 adopts these only when Initiate needs them. The separate target-enrichment change alone owns frame v4 target kinds, optional target, state categories, improvement-branch candidates, active-roadmap listing, route checks by target kind, Mode removal, and the direct-work rule. It follows Item 1 Human Acceptance, and Item 2 states its dependency. The conditional horizon now includes the lower-reasoning-agent Plan Review task check outside this sequence.
+
+The seven omissions identified by A1 are thus assigned: retrievable-fact menu and submission re-verification, catalog search, and snapshot verification to Item 2; improvement-branch candidates, active-roadmap listing, and route checks by target kind to the separate target-enrichment change; and the Plan Review task check to the conditional horizon. Against Issue #82 §M, each other deferred feature also has one owner: Item 2 for its named action features, Items 3–4 for wrapper boilerplate and declaration-template migration, the separate change for target enrichment and direct work, and the conditional horizon for the remaining candidates. The horizon is a candidate location, not implementation approval.
+
+Authoring changed only `roadmap.md` at `6fc5577ea70db1f688b81d8d3c0ec735d5fb2964`. The [architecture brief](../architecture-brief.md) already links to the canonical roadmap and describes these areas at the same level; no brief edit was needed. The previous review-history episode is preserved as written because it records what was known at its close. This addendum episode supplies the later correction and source identity.
+
+## Bounded recheck and result
+
+The Issue still had two comments in the recorded order at the disposition check. Every item in §M has one named owner or candidate location in the roadmap. Item 1 remains Active; Items 2–4 remain Proposed. The next-action pointer and canary rule are unchanged. The relative Markdown links in the roadmap, brief, current review record, review index, and this episode resolve. `git diff --check` found no whitespace errors, and `node --test tests/roadmap-organization.test.mjs` passed 3/3. These checks establish roadmap coherence, not later action behavior or acceptance.
+
+Review of the Authoring checkpoint found no new material defect. This episode is stable. It grants no implementation, canary dispatch, separate-change initiation, Human Acceptance, publication, or Issue closure. The next eligible action remains adoption of the reviewed roadmap on `change/confirm-governed-frame`, followed by Change Update and independent Plan Review under that branch's own gates.
