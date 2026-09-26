@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Update the existing confirm-governed-frame plan to reflect the complete Stage 1 recommendations in Issue #88, including the approved D1 replacement proof method and related tasks, documentation, and evidence strategy, through Change Update and its required Plan Review handoff. Preserve the consumed paired run as inconclusive and all existing safety and acceptance limits. No further scored run, Human Acceptance, restoration, default rollout, Issue closure, completion, archive, merge, or publication is authorized."
+    grant: "Receive the complete Issue #89 external Plan Review advisory packet for confirm-governed-frame, perform local Preflight, host checks H8-H11 where feasible, and Stage 2 assessment and dispositions of PR88-01 through PR88-09. Preserve the existing limits: the advisory grants no plan mutation, stability decision by itself, run, Human Acceptance, restoration, default rollout, Issue closure, merge, or publication. Any accepted protected-plan correction requires the owning confirmation and Change Update route."
     provenance:
-      - "Owner direction to update the plan from Stage 1 recommendations, followed by 'Approve' to the concrete correction briefing and D1."
-      - "Issue #88 complete body and comment containing Stage 1 recommendations and R1-R3."
-      - "Earlier owner Execute authorization and consumed bounded paid run recorded in the predecessor committed frame snapshot."
+      - "Current owner Issue #89 receiver handoff and its explicit advisory-only authority boundary."
+      - "Owner-approved Issue #88 plan correction and prior local Update/Plan Review checkpoint 0b259937."
+      - "Issue #89 body and first packet comment, to be assessed locally."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
