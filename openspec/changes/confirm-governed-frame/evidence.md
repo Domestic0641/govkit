@@ -7424,3 +7424,24 @@ The Plan Review record in `findings.md` explains why PR86-01–03 are resolved a
 **Proof and lifecycle reconciliation.** AE1's changed retrieval, amendment, binding, and failure behavior has focused deterministic proof; the scored treatment also shows a real missing-state safe fallback, but not a healthy accepted-state reuse. AE2's selected-fact and protected full-requalification behavior has focused proof; it is not generalized into real-agent semantic judgment from fixtures. AE3's v1-envelope/v3-frame snapshot remains the exact project projection, now hand-written from the owner grants because the candidate confirmation mechanism is under repair. Its Git blob must be checked at the new checkpoint. AE4's header, route and independent gate behavior is supported by source checks and this journey's preserved no-acceptance stop, with the control's factual HA2 error retained. AE5's source distribution and managed-template checks remain applicable within their changed-code test scope. Earlier proof for deleted Stage 1 inheritance transactions is superseded; unaffected packet containment, true-mutation CAS, historical snapshot shape, and packaging evidence retain their stated limits. HA1 and HA2 remain partial; HA3 has no owner decision. The current Documentation Plan's entry, contract, generated reference, test-inventory, and evidence surfaces were updated; the separately governed Codex/Pi × Windows/Linux × with/without-Paseo matrix and later default-release gate remain deferred. No canonical spec or roadmap meaning changed, so the Plan Review's delta-scenario/archive applicability remains the relevant baseline; no sync or archive was performed. The canary result supplies an exact blocker for completed Execute delivery, not a reason to infer acceptance or rerun the pair.
 
 **Checkpoint validation.** The paired evidence and current hand-written snapshot were committed at `e81bb018`. The exact snapshot Git blob and working-file blob both resolved to `4dad534d35e50843999570c7062326f62e5aadc2`. From that clean checkpoint, the 13-case release-bundle suite passed, including the built-bundle and Linux/Windows launcher cases. Strict OpenSpec validation, the executable test-inventory check, gzip integrity, independent capture parsing, and `git diff --check` passed. The first attempted release-suite filename was wrong and ran no tests; the corrected `tests/osgk-release-bundle.test.mjs` passed 13/13. No release bundle was published.
+
+## External experiment-review packet — 2026-09-26
+
+The owner asked for an external assessment of whether the governance CLI
+experiment improved consistency, safety, and efficiency, and asked that the
+executing agent's session and the test sessions be sanitized and committed
+with serial tool, response, wall-clock, and usage detail. The
+[packet index](evidence/session-transcripts/external-review-20260926/README.md)
+and [manifest](evidence/session-transcripts/external-review-20260926/manifest.json)
+identify four gzip logs: the executing agent's visible session through a
+stated active-turn cutoff, both complete paired-agent sessions, and fresh
+timestamped deterministic checks. The original scored captures, audited
+historical export, reviewed protocol, and terminal `inconclusive` finding
+remain separately linked. Raw provider rollouts and private report paths
+were not committed. The export omits hidden reasoning, retains stable
+pseudonyms for call/turn correlation, and states the partial root-session
+boundary and redaction limits. The deterministic checks passed 14/14 runtime
+and evaluator cases, 22/22 documentation/updater/distribution cases, strict
+OpenSpec validation, inventory, and generated-catalog checks. This packet
+adds review evidence; it does not complete Tasks 25.9–25.12, admit formal
+Change Review, authorize another scored run, or alter Human Acceptance.
