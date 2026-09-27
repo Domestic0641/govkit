@@ -159,11 +159,11 @@
         }
       ],
       "runtime": {
-        "sessionElapsedMs": 251418.41497699995,
         "maxTurnMs": 43526.265033,
         "modeledCredits": 13.03491,
         "fixtureCleanEveryTurn": true,
-        "persistentSession": true
+        "persistentSession": true,
+        "summedTurnElapsedMs": 251418.41497699995
       }
     },
     {
@@ -300,11 +300,11 @@
         }
       ],
       "runtime": {
-        "sessionElapsedMs": 289883.712994,
         "maxTurnMs": 66702.203956,
         "modeledCredits": 16.28749,
         "fixtureCleanEveryTurn": true,
-        "persistentSession": true
+        "persistentSession": true,
+        "summedTurnElapsedMs": 289883.712994
       }
     }
   ],
