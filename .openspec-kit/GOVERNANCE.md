@@ -1,7 +1,7 @@
 # Governance contract
 
 Governance interprets the owner's request, confirms target and authority,
-and selects an entry route. Skills own exact admission, permitted work,
+and selects a receiving route when one is needed. Skills own exact admission, permitted work,
 workflow state, checkpointing, and handoffs. Standards own shared safeguards.
 
 ## Understand the governed frame
@@ -11,32 +11,27 @@ authority model. The [routing standard](standards/governed-routing.md) defines
 current-input interpretation, transient routing, and workflow-owned handoffs.
 Neither stored bytes nor a rendered declaration grants permission.
 
-## Establish the frame once and process later messages within it
+## Establish the frame for each turn
 
-1. Read the newest human message. Interpret its actual request and authority
-   effects without requiring Question/Feedback/Direction labels. Ordinary
-   accepted operations and explanations follow their existing contracts.
-   Mixed restrictions and contract changes must still be handled.
-2. On the supported governed path, run `./osgk governance.confirm-frame
-   retrieve` as the [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn)
-   explains. Healthy retrieval is read only. A core pass returns the exact
-   frame; it does not decide whether the newest request preserves its meaning.
-   Use direct amendment for a same-target authority change and explicit
-   requalification for a changed target, missing state, or material uncertainty.
-3. Use the complete prior frame as a candidate, never as automatic authority.
-   Preserve target and authority when applicable; qualify changed meaning
-   against the current human request and the necessary authoritative evidence.
-4. Select the entry route from those meanings and current workflow evidence
-   using [Entry routes](#entry-routes). The table does not perform the selected
-   skill's gate.
-5. Enter the returned owner. It verifies exact artifacts, checkpoint, overlap,
-   prerequisites, authority, evidence, and permitted effects. Reuse settled
-   frame meaning; do not duplicate qualification. A concrete contradiction
-   returns only the affected meaning for reconsideration.
-6. Follow the admitted workflow's continuation and stops. Its normal handoffs
-   do not rewrite the frame or require an extra approval when the canonical
-   automatic route already applies. A new consequential outcome, expanded
-   permission, or missing owner decision still requires the existing gate.
+1. Begin with `./osgk governance.confirm-frame` as the
+   [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) explains.
+   Entry is a read-only candidate lookup. Then interpret the newest human
+   request, including mixed development restrictions, without requiring labels.
+2. Decide OPERATE versus BUILD/CHANGE, target, and applicable authority. A
+   candidate frame is evidence, not automatic permission. A question does not
+   narrow a broader grant unless the owner explicitly or clearly implicitly
+   changes permission. For new BUILD/CHANGE discussion without a broader grant,
+   establish baseline read-only inspection and discussion authority before
+   presenting a frame. A same-target grant change uses `amend-authority`; changed
+   target, missing state, or material uncertainty uses `requalify` and `submit`.
+3. Present the established target and authority with one `Next`. Choose a real
+   [entry route](#entry-routes) only when a receiving workflow is ready. A
+   discussion can have no route; absence admits no workflow or mutation.
+4. A selected owner verifies its own artifacts, checkpoint, overlap,
+   prerequisites, authority, evidence, and effects. Its ordinary authorized
+   handoffs reuse applicable frame meaning without restarting turn entry.
+   New consequences, expanded permission, or a missing owner decision still
+   require the existing gate.
 
 On successful confirmation, place a short faithful frame header before the
 substantive governed response, then address the human's actual request.
@@ -44,12 +39,9 @@ Keep technical verification out of that header. At control return, report
 workflow-qualified state through the existing footer rules; those fields are
 not additions to the stored frame.
 
-When the confirmation mechanism or its governing sources are under change or
-untrusted, read the known reliable source version directly. Do not assume
-working-tree `GOVERNANCE.md` is that version. Preserve the exact source
-checkpoint and relevant linked sources in the current workflow record.
-Candidate diagnostics do not restore normal reliance. Restoration requires the
-applicable reviewed delivery, acceptance, and scoped owner decision.
+If the command fails, report the failure and stop work that depends on a
+confirmed frame. No alternate success path is created by a historical
+checkpoint or a candidate diagnostic.
 
 ### 7. Declare the complete state before mutation
 
@@ -97,7 +89,7 @@ parent phase.
 #### Entry routes
 
 A route names where work enters. The confirmation command accepts only these
-routes; the receiving skill applies its own gate.
+routes when one is selected; the receiving skill applies its own gate.
 
 | Route | Use when |
 | --- | --- |
@@ -187,10 +179,10 @@ commentary, trailing prose, or instruction to extract part of the response.
 This changes presentation only; it omits no qualification, transfers no
 authority, and does not waive the receiving workflow's own admission checks.
 
-On the supported Codex-through-Paseo path, obtain fresh workspace observations,
-supply the qualified frame and control-return disposition to the deterministic
-renderer, and place its exact footer in the assistant response. CLI or TUI
-display is not response-placement proof.
+On the supported Codex-through-Paseo path, supply the qualified frame and
+control-return disposition, including the freshly observed branch, to the pure
+renderer. Place its exact footer in the assistant response. CLI or TUI display
+is not response-placement proof.
 
 The footer omits `Approved scope`. Re-read the branch at control return and
 report location only; it supplies neither authority nor checkpoint trust. Keep

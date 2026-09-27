@@ -88,6 +88,6 @@ Roadmap Review evidence is preserved in the [dedicated review record](review.md)
 ## Next governed action
 
 On `change/confirm-governed-frame`, the next action for Active Item 1 is
-`change-review confirm-governed-frame` after corrected Task 24 delivery. This
+`change-review confirm-governed-frame` after corrected Task 26 delivery. This
 pointer grants no Human Acceptance, completion, publication, or later-item
 authority.

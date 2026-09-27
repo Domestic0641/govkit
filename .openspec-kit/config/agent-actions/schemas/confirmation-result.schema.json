@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-confirmation-result/v3",
+  "$id": "osgk-frame-confirmation-result/v4",
   "type": "object",
   "required": [
     "schema",
     "outcome",
     "sourceRevision",
     "contextDigest",
-    "frame",
-    "route"
+    "frame"
   ],
   "additionalProperties": false,
   "properties": {

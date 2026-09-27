@@ -1,5 +1,5 @@
 const FRAME = 'osgk-governed-frame/v3';
-const RESULT = 'osgk-frame-confirmation-result/v3';
+const RESULT = 'osgk-frame-confirmation-result/v4';
 const RECORD = 'osgk-governed-frame-record/v3';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -131,8 +131,9 @@ export function validateObservation(value) {
 }
 export function validateResult(result) {
   keys(result, ['schema','outcome','sourceRevision','contextDigest'], 'confirmation-result-invalid', ['frame','route']);
-  if (result.schema !== 'osgk-frame-confirmation-result/v3' || result.outcome !== 'qualified' || !Number.isInteger(result.sourceRevision) || result.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(result.contextDigest)) fail('confirmation-result-invalid');
-  validateFrame(result.frame); text(result.route, 'confirmation-result-invalid');
+  if (result.schema !== RESULT || result.outcome !== 'qualified' || !Number.isInteger(result.sourceRevision) || result.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(result.contextDigest)) fail('confirmation-result-invalid');
+  validateFrame(result.frame);
+  if (result.route !== undefined) text(result.route, 'confirmation-result-invalid');
   return result;
 }
 export function validateRecord(record) {

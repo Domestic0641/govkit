@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-judgment/v2",
+  "$id": "osgk-frame-judgment/v3",
   "oneOf": [
     {
       "type": "object",
       "required": [
         "request",
         "outcome",
-        "frame",
-        "route"
+        "frame"
       ],
       "additionalProperties": false,
       "properties": {

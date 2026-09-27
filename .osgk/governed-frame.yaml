@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, preserve the approved PR25-C1 proof-method replacement and its completed detailed evidence at checkpoint d8eac613, with no new paid agent sessions, Human Acceptance, default rollout, normal-reliance restoration, completion, archive, merge, or Issue closure. The owner now requests an external Change Review Stage 1 assessment of next steps, specific failures, mitigation, tool-call overhead, agent instruction consistency, simplification, and whether the three governed-frame commands work. Prepare and commit a sanitized complete observable log of this current session for the reviewer, then establish a remotely inspectable exact checkpoint and route a read-only external review. Review-record and evidence-only changes and one safe ordinary non-force publication attempt are authorized to support that assignment. The external advisor receives no mutation, acceptance, or rollout authority; presiding Stage 2 remains local. Do not perform further paid test sessions or implementation changes from the advisor's prospective recommendations without the applicable gate and owner authority."
+    grant: "Execute the stable reviewed confirm-governed-frame successor plan Task 26 within existing plan boundaries, including implementation, proportionate validation, evidence, checkpoint, and automatic Change Review handoff. Task 26.9 paid numeric agent sessions require a separate grant and remain pending. Preserve prior restrictions on Human Acceptance, default rollout, normal-reliance restoration, completion, archive, merge, Issue closure, and publication unless separately authorized."
     provenance:
-      - "Current owner request: 'Please route to external change review to assess next steps and whether further testing or changes are needed', with six reviewer questions and an instruction to record and commit a sanitized complete log of this session."
-      - "Prior owner approval of PR25-C1: 'Approve and make sure the evidence is recorded and committed with full detail'; final reviewed evidence checkpoint d8eac613."
-      - "Earlier H1 withdrawal and limits on Human Acceptance, default, restoration, completion, archive, merge, publication beyond one qualified outbound checkpoint attempt, and Issue closure remain binding."
+      - "Current owner direction: 'Execute confirmed governed frame', continued by 'Yes'."
+      - "Stable Plan Review at 7c7c1240 identifies Task 26.1–26.10 as Apply-ready, with Task 26.9 separately gated."
+      - "Historical confirmed-frame snapshot at HEAD preserves prior restrictions."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

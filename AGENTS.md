@@ -40,17 +40,8 @@ Policy: balanced
 
 [Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
-- Start with the newest human request. For governed BUILD/CHANGE work, run
-  `./osgk governance.confirm-frame retrieve` from the repository root
-  (`osgk.cmd` on Windows) before other task operations. A core pass returns the exact frame; judge
-  the newest request, inherit unchanged meaning without another command, and
-  choose the current Governance entry route. Use `amend-authority` for a
-  same-target grant change or `requalify` for a changed target, missing state,
-  or material uncertainty. Ordinary accepted operations and explanations
-  remain lightweight; uncertainty or a simultaneous
-  authority restriction must not bypass governed interpretation. If this client
-  has no supported session binding, use Governance's direct target-and-authority
-  path and the runtime guide's hand-written snapshot procedure.
+- Begin every turn with `./osgk governance.confirm-frame` from the repository
+  root (`osgk.cmd` on Windows), then follow its returned interpretation procedure.
 - BUILD/CHANGE changes source, specifications, policy, workflows, or another
   accepted capability contract. OPERATE uses an accepted capability under its
   own permission and safety rules. Classification grants no permission, and a
@@ -59,12 +50,10 @@ Policy: balanced
   skill consumes it and owns exact admission, scope, work, checkpoint, and
   handoff. A route grants no permission. Ordinary authorized handoffs do not
   rewrite the frame.
-- Place a short faithful target, authority, and next-action header before
-  substantive governed content, then address the human's request. This is voluntary agent
-  invocation, not host enforcement. Use the known reliable source checkpoint when the
-  command or its governing source is unavailable or untrusted; never let the
-  affected mechanism approve itself. Restoration requires reviewed delivery,
-  applicable Human Acceptance, and an explicit scoped owner decision.
+- Place the established target, authority, and one `Next` before substantive
+  governed content, then address the human's request. A discussion may have no
+  receiving route; absence grants no workflow admission. Command failure stops
+  dependent work. This is voluntary agent invocation, not host enforcement.
 - Use Governance's [Entry routes](.openspec-kit/GOVERNANCE.md#entry-routes)
   to select the receiving workflow. Enter its admission path before acting.
 - External advisory agents follow [External advisory

@@ -1,24 +1,27 @@
 # Governed routing
 
-Governance interprets the current request and chooses where work should enter.
-The receiving workflow owns admission and execution. A route is not authority.
+Governance interprets the current request and chooses a receiving workflow when
+one is needed. That workflow owns admission and execution. A route is not
+authority, and a discussion can have no route.
 
 ## Invoke confirmation first
 
-For a governed user turn, run the confirmation command in the
+For every user turn in a qualified repository-local runtime, run the
+no-argument confirmation command in the
 [runtime guide](../docs/agent-action-runtime.md#begin-a-governed-turn) before
-other task operations, except the minimum trusted bootstrap or recovery
-needed to invoke it.
+other task operations.
 
 This supported path is agent-invoked. Instructions and visible output do not
 prove automatic invocation or newest-message detection. Hooks are not a
-prerequisite for the bounded experiment. Do not use a suspect candidate
-mechanism to qualify itself; follow the runtime guide's trusted-source
-recovery route.
+prerequisite for the bounded experiment. A failed entry stops dependent work;
+it does not establish an alternate success mode. A remote-only External
+Advisory actor consumes its exact handoff under the external-advisory standard
+and does not pretend to run a repository-local command.
 
 ## Begin with the human request
 
-Read the newest authentic human message before applying stored context.
+Read the newest authentic human message after candidate lookup and before
+applying stored context.
 Distinguish ordinary use or explanation from governed BUILD/CHANGE work.
 Do not require Question, Feedback, or Direction labels. Interpret assessment,
 approval, narrowing, revocation, and mixed intent naturally.
@@ -35,19 +38,24 @@ Use the newest message, exact prior frame, and relevant evidence to confirm
 target, then authority. Collect additional evidence only when it can resolve
 those meanings or the entry route.
 
-Return one route from Governance's [entry routes](../GOVERNANCE.md#entry-routes)
-after read-only inheritance, same-target authority amendment, or full
-qualification. The route is selected from the current
+Select one `Next` after read-only inheritance, same-target authority amendment,
+or full qualification. A real route comes from Governance's
+[entry routes](../GOVERNANCE.md#entry-routes); deliberate absence means
+discussion only. The route is selected from the current
 request and canonical workflow evidence; do not infer an active phase from a
 branch, checked tasks, or an old displayed route. A valid route identifies an
 existing skill entry or an already-permitted direct-work path. It does not
-run the action, pass its gate, or enlarge permission.
+run the action, pass its gate, or enlarge permission. Route absence does not
+resolve a skill or admit mutation.
 
 When the target and authority remain unchanged, the frame may be inherited
 without a route-submission command, even if this invocation routes somewhere
 different. A complete same-target authority replacement uses guarded
 `amend-authority`; changed target or material semantic uncertainty uses
-`requalify`. When consequential
+`requalify`. New BUILD/CHANGE discussion with no broader applicable grant
+establishes baseline read-only inspection and discussion authority before
+presentation. A question preserves a broader grant unless the owner explicitly
+or clearly implicitly changes permission. When consequential
 meaning cannot be established, stop that reliance and identify the missing
 evidence or exact owner decision.
 

@@ -2,15 +2,13 @@ schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
 inputSchema: osgk-governed-frame-record/v3
-resultSchema: osgk-frame-confirmation-result/v3
-contractRevision: 1
+resultSchema: osgk-frame-confirmation-result/v4
+contractRevision: 2
 consumer: frame-confirmation
 facts:
   - repository.identity
   - worktree.identity
   - git.branch
-  - git.head
-  - git.changes
   - runtime.codex-paseo
   - session.binding
   - checkpoint.frame
@@ -34,14 +32,14 @@ permittedEffects:
   - checkpoint-projection-write
 operations:
   retrieve: {"options":["--change"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame","openspec.runtime","openspec.health","openspec.schema","change.identity","plan.artifacts","plan.progress"]}
+  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
   amend-authority: {"options":["--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"]}
-  inspect: {"options":["--request"],"effects":["session-read"]}
-  recover: {"options":["--revision"],"effects":["session-read"]}
-  render-header: {"options":["--result"],"effects":["session-read"]}
-  render-footer: {"options":["--frame","--disposition"],"effects":["session-read"]}
-  snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"]}
+  submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
+  inspect: {"options":["--request"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
+  recover: {"options":["--revision"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
+  render-header: {"options":["--result"],"effects":[],"facts":[]}
+  render-footer: {"options":["--frame","--disposition"],"effects":[],"facts":[]}
+  snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
 obsoleteOptions:
   --owner-override: obsolete-rule-option
   --substantial-communication: obsolete-rule-option
@@ -73,8 +71,8 @@ failureFixes:
   changed-confirmation-replay: "This request accepted another payload. Run requalify for a fresh request."
   accepted-revision-unavailable: "Use recover --revision <retained-revision>."
   snapshot-frame-unavailable: "Requalify and confirm the frame in this session first, then run snapshot."
-  obsolete-confirm-frame-option: "Remove --safety and follow the runtime guide's trusted-source recovery."
-  unsupported-session-binding: "Use Governance's direct frame path for this client."
+  obsolete-confirm-frame-option: "Remove --safety and use the documented command. If entry fails, stop dependent work."
+  unsupported-session-binding: "This client is not qualified for the local confirmation action. Stop dependent governed work."
   accepted-frame-unavailable: "Run ./osgk governance.confirm-frame requalify and confirm the frame first."
   frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame requalify --change '<target>' for the intended target."
   route-unsupported: "Choose an entry route from .openspec-kit/GOVERNANCE.md#entry-routes."

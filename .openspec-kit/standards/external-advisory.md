@@ -6,6 +6,12 @@ It is particularly useful when a more capable or higher-reasoning model can mate
 
 The external advisor does not take over the governed workflow. The governed agent retains lifecycle admission, current-host validation, protected decisions, Stage 2, acceptance, and external effects outside that exact Improvement Capture intake.
 
+A remote-only advisor consumes the exact handoff for target, authority boundary,
+workflow, and inspected checkpoint. It does not run the project's local
+`governance.confirm-frame` command or acquire a local frame. An advisor actually
+operating in a qualified repository-local runtime follows the normal turn
+entry. Neither actor gains mutation or acceptance authority from the handoff.
+
 External Advisory is optional. The governed agent can perform every supported lifecycle workflow without it.
 
 ## When to use external advisory work

@@ -4,7 +4,7 @@ import { readFile, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
 import { assembleContext, loadAction } from '../lib/agent-action-runtime/action.mjs';
-import { observeFrameFacts, observeTargetFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
+import { observeFrameFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
 import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 import { deliverPacket, preservePacket, verifyRequest, inspectRequest } from '../lib/agent-action-runtime/packet.mjs';
@@ -23,16 +23,23 @@ function binding(observations) {
 function core(observations) { return { repository: observationValue(observations, 'repository.identity'), worktree: observationValue(observations, 'worktree.identity'), branch: observationValue(observations, 'git.branch') }; }
 function same(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
 function mutation(operation, predecessorRevision, contractRevision, payload) { return { operation, predecessorRevision, contractRevision, payloadDigest: digest({ operation, predecessorRevision, contractRevision, payload }) }; }
-function result(record, sourceRevision, contextDigest, route) { return frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v3', outcome: 'qualified', sourceRevision, contextDigest, frame: record.frame, route }); }
+function result(record, sourceRevision, contextDigest, route) { return frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v4', outcome: 'qualified', sourceRevision, contextDigest, frame: record.frame, ...(route ? { route } : {}) }); }
 const CORE_FACTS = ['repository.identity','worktree.identity','git.branch','runtime.codex-paseo','session.binding'];
 
 async function runCore(args = process.argv.slice(2), root = process.cwd()) {
-  const operation = args[0];
+  const operation = args[0] ?? 'retrieve';
   const definition = parseReadableYaml(await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8'));
   if (definition.retrieveProcedure !== '.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md') throw coded('retrieve-procedure-invalid');
   if (!same(definition.operations.retrieve?.facts, CORE_FACTS) || !same(definition.operations['amend-authority']?.facts, CORE_FACTS)) throw coded('core-fact-selection-invalid');
-  const selected = definition.operations[operation]?.facts ?? (['submit','requalify','render-header','render-footer'].includes(operation) ? definition.facts : definition.operations.retrieve.facts);
-  const baseObservations = await observeFrameFacts(root, process.env, {}, selected.filter((id) => !['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress'].includes(id)));
+  if (operation === 'render-header' || operation === 'render-footer') {
+    const structuredInput = async (name) => (await readStructuredInput({ args, name, readFile })).value;
+    return operation === 'render-header'
+      ? { rendered: frameActionContract.render.confirmation({ result: await structuredInput('--result') }) }
+      : { rendered: frameActionContract.render.controlReturn({ frame: await structuredInput('--frame'), disposition: await structuredInput('--disposition') }) };
+  }
+  const selected = definition.operations[operation]?.facts;
+  if (!selected) throw coded('unsupported-confirm-frame-operation');
+  const baseObservations = await observeFrameFacts(root, process.env, {}, selected);
   const currentBinding = binding(baseObservations);
   if (operation === 'inspect') return inspectRequest(value(args, '--request'), currentBinding);
   const session = await retrieveSession(currentBinding);
@@ -42,14 +49,14 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   if (operation === 'retrieve') {
     const hint = args.includes('--change') ? value(args, '--change') : null;
     const reason = !session.record ? session.status : session.record.contractRevision !== definition.contractRevision ? 'contract-revision-mismatch' : !same(session.record.core, currentCore) ? 'core-context-mismatch' : hint && hint !== session.record.frame.target.identity ? 'target-hint-conflicts-with-session' : null;
-    if (reason) return { schema: 'osgk-frame-retrieval/v3', result: 'requalify', reason, acceptedRevision: session.record?.revision ?? 0, contractRevision: definition.contractRevision, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null, next: './osgk governance.confirm-frame requalify' + (hint ? ` --change '${hint.replaceAll("'", "'\\''")}'` : ''), instruction: 'For governed build or change work, including a question during unfinished governed work, requalify before relying on a frame. A standalone read-only explanation may proceed without requalification only if its first non-empty paragraph says "Frame: unconfirmed" and it claims no governed phase or authority and makes no change. A pure accepted operation follows its own contract. A committed frame is historical evidence for reconstruction, not current permission. If active work or this branch changes the confirmation action, runtime, procedures, frame or routing standards, or Governance, use the known reliable source directly; candidate CLI output is experimental observation only until reviewed delivery, applicable Human Acceptance, and an explicit scoped restoration decision.' };
+    if (reason) return { schema: 'osgk-frame-retrieval/v3', result: 'requalify', reason, acceptedRevision: session.record?.revision ?? 0, contractRevision: definition.contractRevision, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null, next: './osgk governance.confirm-frame requalify' + (hint ? ` --change '${hint.replaceAll("'", "'\\''")}'` : ''), instruction: 'Interpret the newest request. For new BUILD/CHANGE discussion without a broader grant, establish baseline read-only inspection and discussion authority by requalifying before presentation. Requalify for changed target, missing or incompatible state, or material uncertainty. Pure accepted operations follow their own contract. A question alone does not narrow an applicable broader grant. A failed command stops dependent work; a committed frame is historical evidence, not current permission.' };
     const instruction = await readFile(join(root, definition.retrieveProcedure), 'utf8');
     return { schema: 'osgk-frame-retrieval/v3', result: 'core-passed', acceptedRevision: session.record.revision, contractRevision: definition.contractRevision, frame: session.record.frame, ...(session.record.basis ? { basis: session.record.basis } : {}), instruction };
   }
   if (operation === 'snapshot') {
     const definition = (await loadAction(root)).action;
     if (!definition.operations.snapshot?.effects.includes('checkpoint-projection-write')) throw coded('snapshot-effect-undeclared');
-    if (!session.record?.frame) throw Object.assign(coded('accepted-frame-unavailable'), { fix: './osgk governance.confirm-frame retrieve' });
+    if (!usable) throw Object.assign(coded('accepted-frame-unavailable'), { fix: './osgk governance.confirm-frame requalify' });
     const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v1', frame: session.record.frame });
     const sha256 = createHash('sha256').update(await readFile(path)).digest('hex');
     return { schema: 'osgk-frame-snapshot-result/v1', path, sha256, acceptedRevision: session.record.revision };
@@ -84,12 +91,8 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const candidatePath = branchCandidate && /^[a-z0-9][a-z0-9-]*$/u.test(branchCandidate) ? join(root, 'openspec', 'changes', branchCandidate) : null;
   const candidateExists = candidatePath ? await lstat(candidatePath).then((info) => info.isDirectory(), () => false) : false;
   const target = hint ?? issuedRequest?.targetSelection ?? acceptedTarget ?? (candidateExists ? branchCandidate : null);
-  const changePath = target && /^[a-z0-9][a-z0-9-]*$/u.test(target) ? join(root, 'openspec', 'changes', target) : null;
-  const changeExists = changePath ? await lstat(changePath).then((info) => info.isDirectory(), () => false) : false;
-  const observedTargetFacts = changeExists ? await observeTargetFacts(root, target) : [];
-  const targetFacts = observedTargetFacts.map(({ definition }) => definition);
-  const observations = [...baseObservations, ...observedTargetFacts];
-  const contextFor = (record) => assembleContext({ root, priorRecord: record, observations, targetFacts, targetSelection: target });
+  const observations = baseObservations;
+  const contextFor = (record) => assembleContext({ root, priorRecord: record, observations, targetFacts: [], targetSelection: target });
   const stage2 = async (reason) => {
     const context = await contextFor(session.record);
     const packet = await preservePacket(currentBinding, context);
@@ -126,25 +129,26 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
       const selectedPath = /^[a-z0-9][a-z0-9-]*$/u.test(judgment.frame.target.identity) ? join(root, 'openspec', 'changes', judgment.frame.target.identity) : null;
       if (selectedPath && await lstat(selectedPath).then((info) => info.isDirectory(), () => false)) throw coded('frame-target-requires-fresh-request');
     }
-    const entry = await resolveRoute(root, judgment.route);
+    const entry = judgment.route ? await resolveRoute(root, judgment.route) : null;
     const record = { schema: 'osgk-governed-frame-record/v3', revision: expectedRevision + 1, contractRevision: definition.contractRevision, binding: currentBinding, frame: judgment.frame, core: currentCore, lastMutation: nextMutation };
     const beforeWrite = async () => {
-      const fresh = await observeFrameFacts(root, process.env, {}, definition.operations.retrieve.facts);
+      const fresh = await observeFrameFacts(root, process.env, {}, definition.operations.submit.facts);
       if (!same(core(fresh), currentCore)) throw coded('confirmation-context-changed');
+      const issuedCheckpoint = baseObservations.find(({ definition: id }) => id === 'checkpoint.frame');
+      const freshCheckpoint = fresh.find(({ definition: id }) => id === 'checkpoint.frame');
+      if (!same(issuedCheckpoint?.value, freshCheckpoint?.value) || !same(issuedCheckpoint?.dependencies, freshCheckpoint?.dependencies)) throw coded('confirmation-context-changed');
       const installed = parseReadableYaml(await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8'));
       if (installed.contractRevision !== definition.contractRevision) throw coded('stale-contract-revision');
     };
     const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record, beforeWrite });
     const confirmation = result(update.record, expectedRevision, issued.contextDigest, judgment.route);
-    return { schema: 'osgk-frame-confirmation-submission/v3', acceptedRevision: update.revision, contractRevision: definition.contractRevision, recovery: `Recover accepted revision ${update.revision}; obtain fresh confirmation before current reliance.`, update: { status: update.status, revision: update.revision, path: update.path }, rendered: frameActionContract.render.confirmation({ result: confirmation, observations, entry }), route: judgment.route, entry };
+    return { schema: 'osgk-frame-confirmation-submission/v3', acceptedRevision: update.revision, contractRevision: definition.contractRevision, recovery: `Recover accepted revision ${update.revision}; obtain fresh confirmation before current reliance.`, update: { status: update.status, revision: update.revision, path: update.path }, rendered: frameActionContract.render.confirmation({ result: confirmation, observations, entry }), ...(judgment.route ? { route: judgment.route, entry } : {}) };
   }
   if (operation === 'recover') {
     const requested = Number(value(args, '--revision'));
     if (session.record?.revision !== requested) throw coded('accepted-revision-unavailable');
     return { schema: 'osgk-frame-recovery/v3', acceptedRevision: requested, frame: session.record.frame, presentReliance: 'Fresh retrieval required for current reliance.' };
   }
-  if (operation === 'render-header') return { rendered: frameActionContract.render.confirmation({ result: await structuredInput('--result'), observations }) };
-  if (operation === 'render-footer') return { rendered: frameActionContract.render.controlReturn({ frame: await structuredInput('--frame'), observations, disposition: await structuredInput('--disposition') }) };
   throw coded('unsupported-confirm-frame-operation');
 }
 

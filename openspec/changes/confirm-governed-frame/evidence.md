@@ -7692,3 +7692,124 @@ Commands and results at `5af0a708548bf858e11da166b04059abd6574161`:
 - Manifest/archive/turn-stream recomputation: pass for the current-session packet and `trial-1`, `trial-2`, and `counted-1`. Stream hashes are `6358a072…`, `db4f10bc…`, `d874b2bd…`, and `d46e7b4a…` respectively. Targeted credential/path scans found no raw home path, workspace ID, GitHub token form, bearer credential, or private-key header. Generic token-shaped scans can false-positive on ordinary text such as `Task 25`; pattern scanning is not exhaustive.
 
 The truthful result is **Stage 2 complete and one protected-plan correction ready for Change Update, with no roadmap change**. The corrected behavior has not been planned into the canonical artifacts, implemented, observed, accepted, restored, or enabled by default. Starting Change Update requires exact owner authority; its completed correction returns automatically to Plan Review. Later Change Execute, any subject sessions, Human Acceptance, restoration, rollout, release, merge, publication, archive, Issue closure, and completion remain separate decisions or gates.
+
+## Task 26 evidence-precision correction — 2026-09-27
+
+The Task 25 narrative above is retained as historical evidence. Its current-
+status claims ended at their named checkpoints and do not describe the Task 26
+successor plan or delivery. The owner subsequently accepted the Issue #92 and
+Issue #95 corrections, and Plan Review stabilized Task 26 at `7c7c1240`.
+The reviewed Item 1 roadmap alignment at `767b943b` supersedes the earlier
+no-roadmap-change conclusion only for route-optional `Next` wording.
+
+The recorded empty-standard-input attempt shows delivery and validation as
+separate events: the public CLI received an empty input stream, returned
+`missing-judgment`, and did not accept a frame. It does not show that a valid
+judgment was delivered and then semantically rejected. Later valid submissions
+are evidenced by their own call/result pairs.
+
+Retained captures include the instruction bodies visible in exported rows.
+Their byte counts are available for those bodies only; the complete original
+instruction-read byte total was not instrumented and remains unavailable.
+Source ordinals identify the original sanitized stream order. Numbered split
+files provide access to those rows, but a split-file line number is not a
+source ordinal. Claims and citations must identify which locator they use.
+The frozen invalid checker score, corrected diagnostic rescore, transcripts,
+commits, historical checked tasks, privacy limits, and unchanged proof remain
+as recorded. This correction makes no new agent-behavior or reliability claim.
+
+### Task 26 local command profile and boundaries
+
+At the uncommitted Task 26 delivery state, a disposable Git fixture with a
+fresh private runtime and supported test binding ran three sequential samples
+per operation. Parent process elapsed milliseconds were: no-argument entry
+`87.8, 83.2, 84.1`; requalification `141.9, 141.8, 137.3`; fresh submission
+`175.4, 170.6, 175.8`; fresh amendment `115.1, 116.1, 139.5`; and explicit
+header rendering `69.0, 68.1, 69.5`. Each submit used a new issued request;
+each amendment used the current expected revisions. The fixture was deleted.
+These are local parent-process samples, not percentiles, production latency
+guarantees, or a causal comparison with the older host observations. The
+receiving pre-correction record measured entry near 0.2 seconds,
+requalification near 9.5 seconds, and submission near 9.4–9.6 seconds
+untraced; it did not record comparable amendment or explicit-render samples.
+Its 33.91-second traced qualification includes tracer overhead and 19 OpenSpec
+CLI executions, so it is not summed with either parent timing series. Nested
+after-correction timing was not instrumented. A disposable fake `openspec`
+supplier test found no OpenSpec invocation during qualification and submission;
+the source now selects only core and committed-snapshot facts for those paths.
+
+Focused runtime and fact-catalog checks pass 22/22 after the route-optional,
+no-argument, migration, snapshot, and supplier-selection changes. The existing
+documentation, distribution, and evidence tests pass 9/9; updater projection
+checks pass 18/18; strict OpenSpec validation and `git diff --check` pass.
+These checks support the command contracts and document relationships. They
+do not establish that an agent will invoke entry on every turn, interpret a
+question correctly, or complete the separately gated two-session journey.
+
+### Task 26 deterministic proof map
+
+| Obligation | Observed support and limit |
+| --- | --- |
+| M1–M2 | No-argument and explicit entry return the same candidate result. Missing entry leaves the private session directory absent; healthy retrieval leaves the record bytes unchanged. Help and obsolete-operation checks pass. |
+| M3, M3A–M3B | A qualified judgment without `route` returns structured absence and one rendered non-route `Next`; no route is resolved or stored. An invalid real route is rejected before storage. Missing-state guidance requires baseline read-only qualification and exposes no successful `Frame: unconfirmed` path. Agent interpretation remains for the later journey. |
+| M4–M5 | Fresh submit and amendment print target and grant directly. Exact retry, changed payload, stale and contract revisions, concurrent amendment, wrong binding, packet integrity, and route rejection pass in the public CLI fixture. |
+| M6–M7 | Every operation declares facts before collection. A fake OpenSpec command detects no OpenSpec supplier call during requalification or submission; no-argument entry uses core facts and rendering uses none. A HEAD change after packet issue rejects submission; target selection cannot use a prior target's packet. Receiving workflow preflight remains separate. |
+| M8, M9–M9A | Empty standard input, malformed input, unavailable frame, tampered packet, and unsupported binding return failures. Concise candidate, fresh success, and pure control-return rendering use the same target/authority formatter; footer `Mode` remains. No semantic claim is made from a rendered success alone. |
+| M10 | The change's independent OpenSpec 1.8.0 preflight checked the canonical worktree and healthy runtime before Execute; Governance no longer runs that preflight. |
+| M11, M11A–M11B | Contract revision 2 makes prior private records incompatible, requiring reconstruction. Root and installer managed blocks match byte for byte. The runtime guide, canonical External Advisory actor rule, thin Plan/Change Review links, and reviewed roadmap Item 1 use route-optional `Next`. Unsupported-client qualification and the paired pre-default gate remain explicit. These are document/read-through claims, not a remote-advisor experiment. |
+| M12 | Snapshot v1/v3 exact-byte test, generated fact-catalog check, updater projection tests, distribution test, test-inventory check, and strict OpenSpec validation pass. Task 25 real-agent captures and checker defect remain historical; changed entry and authority assumptions are not reused as current behavioral proof. |
+
+**Writing reconciliation.** The managed block and installer template were
+rewritten together from a multi-step entry summary to one unconditional
+command and a pointer to its returned procedure. Governance, routing, the
+runtime guide, and the retrieved procedure were reorganized around entry,
+interpretation, qualification, `Next`, and failure. The External Advisory rule
+and thin review links now distinguish a remote-only advisor from a qualified
+local runtime at the point each actor starts. The testing guide's runtime row
+now describes the changed fixture and its limits. Comparison with the prior
+text found these versions clearer while retaining owner authority, workflow
+admission, migration, and stop conditions. Exact command, schema, route, and
+snapshot identifiers were retained for technical precision. The Task 25
+historical record was left intact; the separate correction above clarifies its
+time-bound claims.
+
+### Task 26 delivery boundary
+
+The changed surfaces are the confirmation command, finite action and
+interchange schemas, packet and rendering code, managed entry and installer
+template, Governance and routing instructions, runtime and installation
+guidance, External Advisory actor rule and thin review consumers, the focused
+runtime tests, testing guide, Task 26 ledger, snapshot projection, and the
+Item 1 Change Review pointer wording. Frame v3, snapshot envelope v1,
+session binding and atomic update machinery, route table, OpenSpec receiving
+gates, accepted delta specifications, and other roadmap items are preserved.
+The private action contract moves to revision 2; old session records require
+current qualification. The snapshot was projected from the current owner
+grant at accepted revision 2 with SHA-256
+`5ca62b8be052f5913376af558b3793b62ecb7372944e102bf6f775a2e4cc77fd`;
+the post-commit blob must match those bytes. Because the confirmation code itself
+is under this change, its local output is implementation evidence, not
+independent Human Acceptance or normal-reliance restoration.
+
+OpenSpec 1.8.0 preflight confirms the registered non-primary
+`change/confirm-governed-frame` worktree, actual startup cwd and
+`PASEO_AGENT_CWD`, healthy Doctor, and complete planning artifacts. Strict
+validation passes. Structured deltas remain 43 ADDED, four MODIFIED, and eight
+REMOVED. The delta files were not edited in this delivery; the stable Plan
+Review's accepted-scenario applicability check remains applicable. The
+reviewed roadmap Item 1 stays Active and its canonical pointer remains
+`change-review confirm-governed-frame`; only its stale Task 24 timing phrase
+was updated to Task 26. The deferred client/platform matrix, paired
+pre-default gate, and HA1–HA3 remain pending.
+
+Task 26.9 is still unchecked because its two paid subject sessions require a
+separate numeric grant. This delivery makes no corrected real-agent behavior,
+reliability, usability, Human Acceptance, restoration, default rollout,
+release, merge, publication, archive, Issue closure, or completion claim.
+Automatic Change Review must independently inspect the changed code,
+documentation, evidence, and preserved boundaries.
+
+The final focused command, fact-catalog, documentation, distribution, capture,
+and updater suite passes 49/49. Test-inventory and generated-catalog check
+modes, strict OpenSpec validation, and `git diff --check` pass. No paid subject
+session was dispatched.

@@ -9,13 +9,14 @@
    The prior frame and `checkpoint.frame` are candidates only
    ([Continued applicability](../../../standards/governed-frame.md#continued-applicability)).
 3. Decide the target ([Target](../../../standards/governed-frame.md#target)).
-   The branch candidate and `plan.progress` are evidence. If the owner's
+   The branch candidate is evidence. If the owner's
    target differs from the bound candidate, use the printed fresh-request fix.
 4. Decide the authority
    ([Authority](../../../standards/governed-frame.md#authority)). If the owner
    waives a prerequisite, read
    `.openspec-kit/GOVERNANCE.md#apply-exact-owner-overrides` first.
-5. Choose an entry route ([Entry routes](../../../GOVERNANCE.md#entry-routes);
+5. Choose one `Next`: a real entry route when an action is ready, or deliberate
+   absence for discussion ([Entry routes](../../../GOVERNANCE.md#entry-routes);
    [Confirm target, then authority, then route](../../../standards/governed-routing.md#confirm-target-then-authority-then-route)).
    If meaning is unresolved, submit `unresolved` with a specific reason and
    ask a question only when an owner decision is missing. Submit `operate`

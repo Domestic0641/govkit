@@ -16,9 +16,9 @@ meaning; return a concrete target or authority contradiction for Governance
 reconsideration. Do not rewrite the frame merely to reflect this skill's phase
 or repeat confirmation solely for a same-turn handoff.
 
-When the confirmation mechanism or its sources are under change, use the known
-reliable source checkpoint directly. Restore normal use only after reviewed
-delivery, applicable Human Acceptance, and an explicit scoped owner decision.
+The turn-entry command establishes the current frame before this skill starts.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
 
 ## Eligibility and inputs
 
@@ -48,6 +48,8 @@ delivery, applicable Human Acceptance, and an explicit scoped owner decision.
   overlap, history, and mutation scope packet: the exact review target.
 
 ## External Advisory
+
+Apply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.
 
 ### External advisor task
 

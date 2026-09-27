@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, cpSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, cpSync, mkdirSync, chmodSync } from 'node:fs';
 import { readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -12,6 +12,7 @@ import { collectSelectedFacts, factRegistry } from '../.openspec-kit/lib/agent-a
 import { retrieveSession, compareAndSwapSession } from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { resolveRoute } from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
+import { renderControlReturnFooter } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 
 const source = resolve('.');
 const fixture = mkdtempSync(join(tmpdir(), 'osgk-frame-v3-'));
@@ -44,12 +45,12 @@ function qualify(api, nextFrame = frame(), route = 'direct-work') {
   assert.equal(accepted.status, 0, accepted.output);
   return { packet: packet.value, payload, accepted: accepted.value };
 }
-function amend(api, expectedRevision, authority) { return api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision, expectedContractRevision: 1, authority })); }
+function amend(api, expectedRevision, authority) { return api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision, expectedContractRevision: 2, authority })); }
 function asyncAmend(api, expectedRevision, authority) { return new Promise((done) => {
   const child=spawn(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame','amend-authority','--amendment','-','--json'],{cwd:fixture,env:api.env});
   let stdout='',stderr=''; child.stdout.on('data',(chunk)=>stdout+=chunk); child.stderr.on('data',(chunk)=>stderr+=chunk);
   child.on('close',(status)=>done({status,value:JSON.parse(stdout||stderr)}));
-  child.stdin.end(JSON.stringify({expectedRevision,expectedContractRevision:1,authority}));
+  child.stdin.end(JSON.stringify({expectedRevision,expectedContractRevision:2,authority}));
 }); }
 
 test('missing retrieval is read only and gives a candidate without creating state', async () => {
@@ -59,22 +60,32 @@ test('missing retrieval is read only and gives a candidate without creating stat
   assert.equal(first.status, 0);
   assert.equal(first.value.result, 'requalify');
   assert.equal(first.value.candidate, 'confirm-governed-frame');
-  assert.equal(first.value.contractRevision, 1);
+  assert.equal(first.value.contractRevision, 2);
   assert.equal((await stat(join(runtime, `osgk-${process.getuid()}/sessions`)).catch(() => null)), null);
   assert.deepEqual(await readFile(join(fixture, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml')), before);
 });
 
-test('missing-state public guidance distinguishes governed work, explanation, and operation', () => {
+test('no-argument entry matches explicit retrieval', () => {
+  const api = client();
+  const implicit = api.call([]);
+  const explicit = api.call(['retrieve']);
+  assert.equal(implicit.status, 0);
+  assert.equal(explicit.status, 0);
+  assert.equal(implicit.value.result, explicit.value.result);
+  assert.equal(implicit.value.candidate, explicit.value.candidate);
+});
+
+test('missing-state entry requires qualification before governed discussion', () => {
   const api = client();
   const missing = api.call(['retrieve']);
   assert.equal(missing.value.reason, 'missing');
-  assert.match(missing.value.instruction, /governed build or change work.*requalify/iu);
-  assert.match(missing.value.instruction, /Frame: unconfirmed/u);
+  assert.match(missing.value.instruction, /baseline read-only.*requalifying/iu);
+  assert.doesNotMatch(missing.value.instruction, /Frame: unconfirmed/u);
   assert.match(missing.value.instruction, /pure accepted operation/iu);
   assert.match(missing.value.instruction, /historical evidence/iu);
   const human = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'retrieve'], { cwd: fixture, env: api.env, encoding: 'utf8' });
   assert.equal(human.status, 0);
-  assert.match(human.stdout, /Frame: unconfirmed/u);
+  assert.doesNotMatch(human.stdout, /Frame: unconfirmed/u);
   assert.match(human.stdout, /requalify/iu);
   const help = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'requalify', '--help'], { cwd: fixture, env: api.env, encoding: 'utf8' });
   assert.equal(help.status, 0);
@@ -89,8 +100,8 @@ test('wrong-session public guidance retains the typed reason and bounded choices
   const result = api.call(['retrieve']);
   assert.equal(result.status, 0);
   assert.equal(result.value.reason, 'wrong-session');
-  assert.match(result.value.instruction, /governed build or change work.*requalify/iu);
-  assert.match(result.value.instruction, /Frame: unconfirmed/u);
+  assert.match(result.value.instruction, /Requalify for changed target, missing or incompatible state/iu);
+  assert.doesNotMatch(result.value.instruction, /Frame: unconfirmed/u);
 });
 
 test('full qualification stores a small v3 record and healthy retrieval makes no write', async () => {
@@ -98,7 +109,7 @@ test('full qualification stores a small v3 record and healthy retrieval makes no
   const path = accepted.update.path; const bytes = await readFile(path);
   const stored = validateRecord(JSON.parse(bytes));
   assert.equal(stored.schema, 'osgk-governed-frame-record/v3');
-  assert.equal(stored.contractRevision, 1);
+  assert.equal(stored.contractRevision, 2);
   assert.equal('route' in stored, false);
   assert.equal('observations' in stored, false);
   assert.equal('qualificationDigest' in stored, false);
@@ -137,9 +148,9 @@ test('same-target amendment replaces complete authority with exact revision and 
   assert.equal(exact.status, 0); assert.equal(exact.value.status, 'exact-retry');
   const changed = amend(api, 1, { ...authority, grant: 'Another grant.' });
   assert.equal(changed.status, 1); assert.equal(changed.value.code, 'stale-session-revision');
-  const staleContract = api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision: 2, expectedContractRevision: 2, authority }));
+  const staleContract = api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision: 2, expectedContractRevision: 1, authority }));
   assert.equal(staleContract.status, 1); assert.equal(staleContract.value.code, 'stale-contract-revision');
-  const extra = api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision: 2, expectedContractRevision: 1, authority, route: 'direct-work' }));
+  const extra = api.call(['amend-authority','--amendment','-'], JSON.stringify({ expectedRevision: 2, expectedContractRevision: 2, authority, route: 'direct-work' }));
   assert.equal(extra.status, 1); assert.equal(extra.value.code, 'judgment-schema-invalid');
   const malformed = api.call(['amend-authority','--amendment','-'], '{bad');
   assert.equal(malformed.status, 1); assert.equal(malformed.value.code, 'invalid-amendment-json');
@@ -181,6 +192,73 @@ test('candidate target, packet integrity, and transient route stay distinct', as
   assert.equal(refused.status, 1); assert.ok(refused.value.code);
 });
 
+test('discussion can establish a frame without resolving or storing a route', async () => {
+  const api = client();
+  const packet = api.call(['requalify']);
+  assert.equal(packet.status, 0);
+  const accepted = api.call(['submit','--judgment','-'], JSON.stringify({ request: packet.value.delivery.request, outcome: 'qualified', frame: frame('Read-only inspection and discussion.') }));
+  assert.equal(accepted.status, 0, accepted.output);
+  assert.equal('route' in accepted.value, false);
+  assert.match(accepted.value.rendered, /None; continue the authorized discussion/u);
+  const stored = JSON.parse(await readFile(accepted.value.update.path));
+  assert.equal('route' in stored, false);
+});
+
+test('fresh submission and amendment print the accepted concise frame', () => {
+  const api = client();
+  const packet = api.call(['requalify']);
+  const submit = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'submit', '--judgment', '-'], { cwd: fixture, env: api.env, input: JSON.stringify({ request: packet.value.delivery.request, outcome: 'qualified', frame: frame('Read-only discussion.') }), encoding: 'utf8' });
+  assert.equal(submit.status, 0, submit.stderr);
+  assert.match(submit.stdout, /\*\*Target:\*\* confirm-governed-frame/u);
+  assert.match(submit.stdout, /\*\*Authority:\*\* Read-only discussion\./u);
+  assert.match(submit.stdout, /\*\*Next:\*\* None;/u);
+  assert.doesNotMatch(submit.stdout, /Accepted revision|Observed workspace/u);
+  const amended = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame', 'amend-authority', '--amendment', '-'], { cwd: fixture, env: api.env, input: JSON.stringify({ expectedRevision: 1, expectedContractRevision: 2, authority: { grant: 'Still read only.', provenance: ['Later owner direction.'] } }), encoding: 'utf8' });
+  assert.equal(amended.status, 0, amended.stderr);
+  assert.match(amended.stdout, /\*\*Authority:\*\* Still read only\./u);
+  assert.doesNotMatch(amended.stdout, /Accepted revision|Observed workspace/u);
+});
+
+test('an invalid real route is rejected before the frame is stored', () => {
+  const api = client();
+  const packet = api.call(['requalify']);
+  const attempt = api.call(['submit','--judgment','-'], JSON.stringify({ request: packet.value.delivery.request, outcome: 'qualified', frame: frame(), route: 'not-a-route' }));
+  assert.equal(attempt.status, 1);
+  assert.equal(attempt.value.code, 'route-unsupported');
+  assert.equal(api.call(['retrieve']).value.result, 'requalify');
+});
+
+test('qualification and submission do not invoke OpenSpec suppliers', async () => {
+  const api = client();
+  const bin = join(runtime, 'fake-bin'); mkdirSync(bin, { recursive: true });
+  const marker = join(runtime, 'openspec-called');
+  const fake = join(bin, 'openspec');
+  await writeFile(fake, `#!/bin/sh\nprintf called > '${marker}'\nexit 77\n`);
+  chmodSync(fake, 0o755);
+  api.env.PATH = `${bin}:${api.env.PATH}`;
+  qualify(api, frame('Read-only inspection and discussion.'), undefined);
+  assert.equal(await stat(marker).catch(() => null), null);
+});
+
+test('a changed checkpoint invalidates an issued qualification request', () => {
+  const api = client();
+  const packet = api.call(['requalify']);
+  assert.equal(packet.status, 0);
+  execFileSync('git', ['commit', '--allow-empty', '-m', 'Changed checkpoint'], { cwd: fixture });
+  const attempted = api.call(['submit','--judgment','-'], JSON.stringify({ request: packet.value.delivery.request, outcome: 'qualified', frame: frame() }));
+  assert.equal(attempted.status, 1);
+  assert.equal(attempted.value.code, 'confirmation-context-changed');
+  assert.equal(api.call(['retrieve']).value.result, 'requalify');
+});
+
+test('pure control-return rendering uses supplied branch and the common frame text', () => {
+  const disposition = { kind: 'Complete', phase: 'None', lifecycleGate: 'Discussion complete', approvalEvidence: 'Current owner request', mode: 'change-driven', changeRoadmap: 'confirm-governed-frame', branch: 'change/confirm-governed-frame', trustedCheckpoint: '7c7c1240', recommendedNextAction: 'None', reason: 'Question answered.' };
+  const output = renderControlReturnFooter({ frame: frame('Read-only inspection and discussion.'), disposition });
+  assert.match(output, /\*\*Authority:\*\* Read-only inspection and discussion\./u);
+  assert.match(output, /\*\*Branch:\*\* change\/confirm-governed-frame/u);
+  assert.match(output, /\*\*Mode:\*\* change-driven/u);
+});
+
 test('snapshot remains the v1 envelope with the exact v3 frame', async () => {
   const api = client(); const missing = api.call(['snapshot']); assert.equal(missing.value.code, 'accepted-frame-unavailable');
   const { accepted } = qualify(api);
@@ -189,6 +267,20 @@ test('snapshot remains the v1 envelope with the exact v3 frame', async () => {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), snapshot.value.sha256);
   assert.deepEqual(parseReadableYaml(bytes.toString('utf8')), { schema: 'osgk-governed-frame-snapshot/v1', frame: frame() });
   assert.equal(snapshot.value.acceptedRevision, accepted.acceptedRevision);
+});
+
+test('an older private contract cannot authorize retrieval or snapshot projection', async () => {
+  const api = client(); const { accepted } = qualify(api);
+  const stored = JSON.parse(await readFile(accepted.update.path, 'utf8'));
+  stored.contractRevision = 1;
+  stored.lastMutation.contractRevision = 1;
+  await writeFile(accepted.update.path, `${JSON.stringify(stored)}\n`);
+  const candidate = api.call(['retrieve']);
+  assert.equal(candidate.value.result, 'requalify');
+  assert.equal(candidate.value.reason, 'contract-revision-mismatch');
+  const snapshot = api.call(['snapshot']);
+  assert.equal(snapshot.status, 1);
+  assert.equal(snapshot.value.code, 'accepted-frame-unavailable');
 });
 
 test('old decide operation gives migration guidance and unsupported binding fails safely', () => {
@@ -206,7 +298,7 @@ test('frame, judgment, action, catalog, and route contracts remain finite', asyn
   assert.throws(() => validateFrame({ ...frame(), status: 'active' }), /frame-invalid/u);
   assert.deepEqual(validateJudgment({ request: 'a'.repeat(64), outcome: 'operate' }).outcome, 'operate');
   const loaded = await loadAction(source);
-  assert.equal(loaded.action.contractRevision, 1);
+  assert.equal(loaded.action.contractRevision, 2);
   assert.equal(loaded.action.operations.retrieve.facts.length, 5);
   assert.equal(loaded.catalog.facts.length, 14);
   assert.equal(loaded.stages.stage2.facts.includes('checkpoint.frame'), true);
