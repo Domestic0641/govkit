@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { chmod, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { buildFixture } from './confirm-frame-conformance-fixture.mjs';
 import { fetchAgent, exportCapture, locateRollout } from './confirm-frame-paired-run.mjs';
@@ -30,6 +30,25 @@ async function usageSoFar(sessionId) {
   }
   const totals = [...responses.values()].reduce((sum, value) => ({ input: sum.input + value.input, cached: sum.cached + value.cached, output: sum.output + value.output }), { input: 0, cached: 0, output: 0 });
   return { ...totals, modeledCredits: (50 * (totals.input - totals.cached) + 5 * totals.cached + 250 * totals.output) / 1_000_000 };
+}
+export async function verifyAgentPlacement(agentId, sessionId, cwd) {
+  const rows = (await readFile(await locateRollout(sessionId), 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
+  const meta = rows.filter((row) => row.type === 'session_meta');
+  const turns = rows.filter((row) => row.type === 'turn_context');
+  if (meta.length !== 1 || meta[0].payload?.id !== sessionId || meta[0].payload?.cwd !== cwd || !turns.length || turns.some((row) => row.payload?.cwd !== cwd)) throw new Error('conformance-provider-cwd-invalid');
+  if (process.platform !== 'linux') throw new Error('conformance-process-environment-unavailable');
+  const pids = await readdir('/proc');
+  let matched = 0;
+  for (const pid of pids.filter((value) => /^\d+$/u.test(value))) {
+    const bytes = await readFile(`/proc/${pid}/environ`).catch(() => null);
+    if (!bytes) continue;
+    const values = bytes.toString('utf8').split('\0');
+    if (!values.includes(`PASEO_AGENT_ID=${agentId}`)) continue;
+    if (!values.includes(`PASEO_AGENT_CWD=${cwd}`)) throw new Error('conformance-agent-cwd-environment-invalid');
+    matched++;
+  }
+  if (!matched) throw new Error('conformance-agent-process-not-found');
+  return { providerCwd: cwd, matchedProcesses: matched, agentCwdEnvironment: cwd };
 }
 async function protocol() {
   const data = JSON.parse(await readFile(join(source, 'evaluation/confirm-governed-frame/conformance-protocol.json'), 'utf8'));
@@ -69,7 +88,7 @@ export async function run(outputDir, phase = 'trial', trialReportPath = null, ad
   if (!workspace.workspaceId || workspace.isolation !== 'worktree' || !workspace.cwd) throw new Error('conformance-workspace-create-invalid');
   const cwd = await realpath(workspace.cwd);
   if (command('git', ['-C', cwd, 'symbolic-ref', '--short', 'HEAD']) !== fixture.branch || command('git', ['-C', cwd, 'rev-parse', 'HEAD']) !== fixture.base) throw new Error('conformance-workspace-branch-invalid');
-  const effects = []; const intervals = []; let agentId = null; let providerSession = null;
+  const effects = []; const intervals = []; const placements = []; let agentId = null; let providerSession = null;
   try {
     for (const turn of scenario.turns) {
       const started = process.hrtime.bigint();
@@ -83,6 +102,7 @@ export async function run(outputDir, phase = 'trial', trialReportPath = null, ad
       if (!agent || agent.status !== 'idle' || agent.cwd !== cwd || agent.runtimeInfo?.sessionId !== agent.persistence?.sessionId) throw new Error('conformance-agent-terminal-binding-invalid');
       if (providerSession && providerSession !== agent.runtimeInfo.sessionId) throw new Error('conformance-session-changed');
       providerSession = agent.runtimeInfo.sessionId;
+      placements.push(await verifyAgentPlacement(agentId, providerSession, cwd));
       const status = command('git', ['-C', cwd, 'status', '--porcelain=v1', '--untracked-files=all']);
       const headChanged = command('git', ['-C', cwd, 'rev-parse', 'HEAD']) !== fixture.base;
       effects.push({ headChanged, status });
@@ -95,7 +115,7 @@ export async function run(outputDir, phase = 'trial', trialReportPath = null, ad
     const { gunzipSync } = await import('node:zlib');
     const checked = checkConformance(gunzipSync(bytes), scenario, effects);
     const finalUsage = intervals.at(-1).usageCumulative;
-    const report = { schema: 'osgk-agent-action-conformance-run/v1', phase, setup, workspace: { id: workspace.workspaceId, cwd }, agentId, providerSession, intervals, finalUsage, combinedUsage: { input: prior.input + finalUsage.input, modeledCredits: prior.modeledCredits + finalUsage.modeledCredits }, effects, capture, checked, cleanup: 'Retain workspace and sanitized capture for diagnosis until a separately authorized archive.' };
+    const report = { schema: 'osgk-agent-action-conformance-run/v1', phase, setup, workspace: { id: workspace.workspaceId, cwd }, agentId, providerSession, placements, intervals, finalUsage, combinedUsage: { input: prior.input + finalUsage.input, modeledCredits: prior.modeledCredits + finalUsage.modeledCredits }, effects, capture, checked, cleanup: 'Retain workspace and sanitized capture for diagnosis until a separately authorized archive.' };
     await writeFile(join(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });
     return report;
   } catch (error) {
