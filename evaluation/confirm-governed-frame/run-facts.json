@@ -613,5 +613,13 @@
         "modeledCredits": 22.72635
       }
     }
-  ]
+  ],
+  "configuredClient": {
+    "sourceCommit": "8ba57dec",
+    "sourcePath": "evaluation/confirm-governed-frame/conformance-protocol.json",
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access"
+  }
 }
