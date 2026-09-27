@@ -65,7 +65,8 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
     if (args.includes('--help')) {
       const details = definition.operations[operation];
       if (!details) throw Object.assign(new Error('unsupported-agent-action-operation'), { code: 'unsupported-agent-action-operation' });
-      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'requalify' && ['--change', '--reason'].includes(option) ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n` };
+      const effect = operation === 'snapshot' ? '\nEffect: Writes .osgk/governed-frame.yaml for an authorized workflow checkpoint. Use read-only ./osgk governance.confirm-frame --json to look up amendment revisions.\n' : '';
+      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'requalify' && ['--change', '--reason'].includes(option) ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n${effect}` };
     }
     const operationOptions = Object.fromEntries(Object.entries(definition.operations).map(([key, details]) => [key, details.options]));
     const flagOptions = new Set(['--json']);

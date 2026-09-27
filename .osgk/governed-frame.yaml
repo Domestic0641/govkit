@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Execute the stable reviewed confirm-governed-frame successor plan Task 26 within existing plan boundaries, including implementation, proportionate validation, evidence, checkpoint, and automatic Change Review handoff. Task 26.9 paid numeric agent sessions require a separate grant and remain pending. Preserve prior restrictions on Human Acceptance, default rollout, normal-reliance restoration, completion, archive, merge, Issue closure, and publication unless separately authorized."
+    grant: "Apply the owner-approved bounded amendment-guidance and snapshot-help correction to confirm-governed-frame after stable Plan Review, including Task 26.11 implementation, focused verification, evidence, checkpoint, and automatic Change Review return. Preserve the stopped Task 26.9 evidence and its exhausted two-session grant. No paid retry, replacement subject run, Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or publication without separate authority."
     provenance:
-      - "Current owner direction: 'Execute confirmed governed frame', continued by 'Yes'."
-      - "Stable Plan Review at 7c7c1240 identifies Task 26.1–26.10 as Apply-ready, with Task 26.9 separately gated."
-      - "Historical confirmed-frame snapshot at HEAD preserves prior restrictions."
+      - "Owner reply 'Approve' to the proposed correction: update the short returned turn-entry instruction and snapshot help, with a reviewed plan before retry."
+      - "Bounded corrected plan stable at 14f6ad6b after automatic Plan Review."
+      - "Task 26.9 grant exhausted at stopped-run evidence checkpoint 03127e9b."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

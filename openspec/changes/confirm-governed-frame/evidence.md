@@ -7848,3 +7848,28 @@ no `MODIFIED` block or accepted scenario set. Strict validation passes. The
 existing `skip_specs: false` classification and unchanged other deltas remain
 applicable. Plan Review must independently repeat archive applicability before
 stability.
+
+### Task 26.11 guidance correction — 2026-09-27
+
+Automatic bounded Plan Review stabilized the owner-approved correction at
+`14f6ad6b`. Under the same owner's approved implementation scope, the short
+returned procedure now tells the agent to get both amendment revisions through
+read-only `./osgk governance.confirm-frame --json`, supplies the complete
+standard-input amendment shape, and warns that `snapshot` writes a repository
+file for a workflow checkpoint. Public `snapshot --help` names that write and
+its checkpoint purpose. The runtime guide agrees. No session-state, snapshot,
+CAS, retry, or workflow-admission implementation changed; the first and stopped
+second subject captures retain their original hashes and findings.
+
+The focused public runtime suite passes 19/19, including structured entry,
+standard-input amendment, snapshot help, guarded mutation, and exact snapshot
+cases. Documentation and updater instruction-migration checks pass 2/2.
+Generated action-catalog and test-inventory check modes, strict OpenSpec 1.8.0
+validation, and `git diff --check` pass. The authorized workflow checkpoint
+projected the current accepted frame at revision 5 to
+`.osgk/governed-frame.yaml` with SHA-256
+`58ace6b4a7f028bbc4f6a4c3c45addd7bb95b8e9e87af3cc1efcfd3ea9564dde`;
+the committed blob must match. No new paid subject was dispatched, so this
+correction has deterministic interface proof but no new real-agent success
+claim. Task 26.9 remains unchecked, its two-session grant exhausted, and
+Change Review remains waiting.
