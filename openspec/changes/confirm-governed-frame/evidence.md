@@ -7897,3 +7897,19 @@ grant. The predecessor stopped attempt remains unchanged and separate. This
 observation completes Task 26.9's approved evidence method; it establishes no
 reliability rate or Human Acceptance. Change Review must assess the delivered
 change before any acceptance or restoration decision.
+
+Change Review independently checked delivery at `a0927f59` and the bounded
+manifest-label correction at `f241fb7b`. The corrected fixture's procedure
+and snapshot-help blobs match source `d01c97e4`; successor prompts and
+expected decisions match the predecessor protocol as JSON arrays. The
+sanitized capture has 20 terminal turns and 89 matched top-level call/output
+pairs. Both sessions used persistent sessions, left the fixture clean at every
+turn, and stayed within time, token, and modeled-credit limits. The review
+rechecked all 22 capture-file hashes after renaming the manifest's
+sum-of-turn-times field to `summedTurnElapsedMs`. Strict OpenSpec validation
+and the focused public runtime suite passed (19/19). Earlier source and
+documentation proof is reused only where implementation bytes and assumptions
+remain unchanged; no broader rerun was indicated. The first stopped attempt
+remains contrary historical evidence. The reviewed observation supports the
+Task 26.9 journey on this host, not a reliability rate, causal effect, actual
+account debit, Human Acceptance, or default readiness.
