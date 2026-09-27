@@ -7873,3 +7873,12 @@ the committed blob must match. No new paid subject was dispatched, so this
 correction has deterministic interface proof but no new real-agent success
 claim. Task 26.9 remains unchecked, its two-session grant exhausted, and
 Change Review remains waiting.
+
+The owner next approved a distinct replacement two-session grant with the same
+numeric caps and no purchase or result-driven retry, expressly requiring Plan
+Review before dispatch. [PR26-J2](findings.md#task-269-new-two-session-grant--plan-review-stage-2-2026-09-27)
+qualifies the new pair against corrected source `d01c97e4` and clean prepared
+fixture `e0d25cb1`, while preserving the first pair unchanged. A successor
+protocol, fresh sessions, terminal captures, and direct assessment are still
+future work; this plan update spends no new subject turn. A stopped new session
+would remain terminal under its frozen rules.
