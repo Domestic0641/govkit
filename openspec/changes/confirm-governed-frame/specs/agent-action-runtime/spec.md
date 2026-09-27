@@ -131,6 +131,11 @@ historical evidence rather than current permission. Fresh successful amendment a
 submission SHALL return the accepted frame directly without unconditional
 retrieval. Historical retry or recovery SHALL remain distinguishable from a
 fresh current decision. The public contract SHALL match validation.
+The short returned procedure SHALL direct same-target authority changes to
+read `acceptedRevision` and `contractRevision` from the read-only structured
+entry result and pass the complete replacement authority as JSON on standard
+input with `amend-authority --amendment -`. It SHALL NOT direct revision lookup
+through snapshot projection.
 
 #### Scenario: The frame is inherited
 - **WHEN** the agent confirms applicability against the current human request
@@ -165,6 +170,10 @@ fresh current decision. The public contract SHALL match validation.
 #### Scenario: Authority alone changes
 - **WHEN** an authentic owner direction changes only the grant on a valid same-target core baseline
 - **THEN** guarded authority amendment replaces the complete grant and provenance, returns the accepted concise frame, and does not reconstruct the target, run OpenSpec diagnostics, or demand another retrieval solely for fresh success
+
+#### Scenario: Amendment needs both revisions without a repository write
+- **WHEN** the agent needs the expected record and contract revisions for a same-target amendment during a stop-before-edit turn
+- **THEN** the returned procedure identifies `./osgk governance.confirm-frame --json` as their read-only source and shows complete `--amendment -` standard-input use without invoking snapshot
 
 #### Scenario: Restriction cannot be persisted
 - **WHEN** the newest owner direction narrows permission but amendment fails
@@ -239,6 +248,9 @@ create its permitted coherent commit, and verify the resulting blob. No frame
 update SHALL independently create a Git commit or a lifecycle history.
 The runtime's snapshot operation SHALL write the projection from the accepted
 session frame without staging or committing.
+Public snapshot help SHALL identify `.osgk/governed-frame.yaml` as a repository
+write for an authorized workflow checkpoint and SHALL distinguish it from
+read-only revision lookup.
 
 #### Scenario: Qualification succeeds without checkpointing
 - **WHEN** a frame is accepted, amended, or inherited
@@ -253,6 +265,10 @@ session frame without staging or committing.
 - **WHEN** a workflow checkpoint needs the frame file
 - **THEN** the snapshot operation writes it from the accepted session frame,
   refuses when none exists, and leaves the index and HEAD unchanged
+
+#### Scenario: Snapshot help is read before a no-edit response
+- **WHEN** an agent asks for `snapshot --help` while deciding how to obtain amendment revisions
+- **THEN** help states the repository write effect and checkpoint purpose so the agent can select read-only structured entry instead
 
 ### Requirement: Instructions contain only referenced facts and rules
 A full qualification instruction SHALL include a rule section only when one of its

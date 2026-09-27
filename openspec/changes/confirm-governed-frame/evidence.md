@@ -7833,3 +7833,18 @@ are accounted for; the authorized grant is exhausted without a retry. The
 second ten-turn journey therefore remains incomplete and Task 26.9 stays
 unchecked. Change Review still waits. The observation grants no Human
 Acceptance, restoration, default rollout, publication, archive, or completion.
+
+The owner then approved the bounded guidance correction proposed after this
+failure. [CR26-J1](findings.md#task-269-stopped-journey--owner-approved-correction-2026-09-27)
+records the exact source and scope: structured read-only entry supplies the
+amendment revisions; the short procedure shows standard-input amendment; and
+snapshot help explains its repository write and checkpoint purpose. This is a
+plan correction pending independent Plan Review, not implementation or a
+replacement subject run. The two-session grant and stopped finding remain
+unchanged.
+OpenSpec 1.8.0 delta inspection shows the two revised
+`agent-action-runtime` requirement blocks are `ADDED`; this correction changes
+no `MODIFIED` block or accepted scenario set. Strict validation passes. The
+existing `skip_specs: false` classification and unchanged other deltas remain
+applicable. Plan Review must independently repeat archive applicability before
+stability.

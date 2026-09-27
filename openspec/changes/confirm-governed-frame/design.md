@@ -8,6 +8,8 @@ No-argument `./osgk governance.confirm-frame` and its explicit entry equivalent 
 
 The candidate lookup creates no session directory, lock, packet, snapshot, tracked change, or revision increment. A branch and bound record identify candidates only. A required amendment or qualification completes before ordinary BUILD/CHANGE presentation. Command failure returns the concrete failure and stops dependent work; there is no alternate known-reliable-source operating mode.
 
+The Task 26.9 stopped journey exposed a guidance gap in an otherwise valid command path. For a same-target amendment, the short returned procedure explicitly points to `./osgk governance.confirm-frame --json` for `acceptedRevision` and `contractRevision`, then shows the complete replacement authority through `--amendment -` with JSON on standard input. The lookup stays read-only and the existing compare-and-swap guards stay mandatory. Public `snapshot --help` says that snapshot writes `.osgk/governed-frame.yaml` for a workflow checkpoint; it is not a revision lookup. This small correction does not change the snapshot operation or add a permission oracle. The frozen subject prompts and stopped second-session finding remain primary evidence, not a repeatable score.
+
 ### Durable frame and transient turn result
 
 Keep `osgk-governed-frame/v3` as target plus authority grant/provenance. The grant is concise governed permission and material limits, not the conversational task. Questions preserve a broader grant unless they explicitly or clearly implicitly restrict, pause, revoke, or replace it. A new target reconsiders target-specific permission while retaining applicable global restrictions.
@@ -62,6 +64,7 @@ Changing the distributable managed template in Item 1 does not authorize broader
 | Lifecycle authors | Keep complete OpenSpec and placement admission in receiving skills; clarify that same-turn handoffs do not re-enter confirmation. |
 | External advisors | Define once that remote-only advisory consumes its handoff rather than a project-local frame; thin lifecycle sections link that rule. |
 | Maintainers | Document per-operation fact selection, optional transient route, direct fresh results, formatter ownership, contract migration, and comparable profiling. |
+| Amendment and checkpoint users | Make read-only structured revision lookup and standard-input amendment visible in the short procedure; make snapshot's repository write and workflow-checkpoint timing visible in public help and runtime guidance. |
 | Release and compatibility readers | State that template delivery does not establish broader client support or default rollout; retain the existing gates. |
 | Owner acceptance | Preserve exact before/after entry, authority, presentation, failure, and evidence boundaries for HA1–HA3. |
 
