@@ -405,6 +405,10 @@ Questions and feedback SHALL grant no new mutation authority; direction SHALL
 carry only its qualified effect. Preserve mixed requests, pauses, revocations,
 conditions, and exclusions. Distinguish BUILD/CHANGE from accepted OPERATE and
 no-action input without turning those distinctions into a second message router.
+When no broader applicable grant exists, BUILD/CHANGE inspection and discussion
+SHALL use baseline read-only authority. When a broader grant already applies, a
+question or discussion SHALL NOT narrow it unless the newest input explicitly
+or clearly implicitly changes permission.
 Eligible input about a reviewed plan or delivery SHALL enter its owning Review
 Stage 2 for disposition; a simple explanation MAY remain read-only. Previously
 qualified exact correction authority SHALL remain available unless narrowed,

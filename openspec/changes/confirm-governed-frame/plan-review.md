@@ -2189,3 +2189,15 @@ This Change Update returns the complete successor plan automatically to Plan
 Review. It grants no implementation, Task 26.9 session, Human Acceptance,
 restoration/default rollout, release, merge, publication, Issue closure,
 archive, or completion.
+
+**Bounded correction during automatic Plan Review.** Review of Update
+checkpoint `432703a5eb7b8da24cda53723fd2588729bdd560` found that the
+baseline-read-only rule had been added to the current contextual-intent
+requirement but not to the active MODIFIED `Owner input uses Question,
+Feedback, and Direction` requirement named by PR92P-01. The accepted meaning
+already resolves the issue. Change Update copied both halves into that
+requirement: absent a broader grant, BUILD/CHANGE inspection/discussion uses
+baseline read-only authority; an applicable broader grant is not narrowed by
+a question unless the newest input explicitly or clearly implicitly changes
+permission. No other meaning or scope changed. Automatic Plan Review restarts
+from the successor checkpoint.
