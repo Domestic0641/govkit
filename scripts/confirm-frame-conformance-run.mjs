@@ -63,20 +63,26 @@ export async function prepare() {
   const hashes = Object.fromEntries(await Promise.all(['fixtureBuilder', 'scenario', 'checker', 'runner'].map(async (name) => [name, hash(await readFile(join(source, data.artifacts[name])))])));
   return { fixture, versions, hashes, prompts: scenario.turns.map((turn) => turn.prompt), status: 'prepared; no agent dispatched' };
 }
-export async function run(outputDir, phase = 'trial', trialReportPath = null, admissionPath = null) {
+export async function run(outputDir, phase = 'replacement', trialReportPath = null, admissionPath = null) {
   const { data, scenario } = await protocol();
   if (!data.artifacts.sha256 || Object.values(data.client).some((value) => value == null) || Object.entries(data.limits).some(([key, value]) => key !== 'resultDrivenRetries' && value == null)) throw new Error('conformance-protocol-not-frozen-or-authorized');
-  if (phase === 'trial' && (data.state !== 'trial-authorized' || data.limits.maximumTrials !== 1 || trialReportPath || admissionPath)) throw new Error('conformance-trial-admission-invalid');
+  if (phase === 'replacement' && (data.state !== 'replacement-authorized' || data.limits.maximumTrials !== 2 || !trialReportPath || admissionPath)) throw new Error('conformance-replacement-admission-invalid');
   if (phase === 'counted' && (data.state !== 'frozen' || data.limits.countedSessions !== 1 || !trialReportPath || !admissionPath)) throw new Error('conformance-counted-admission-invalid');
-  if (!['trial', 'counted'].includes(phase)) throw new Error('conformance-phase-invalid');
-  let prior = { input: 0, cached: 0, output: 0, modeledCredits: 0 };
+  if (!['replacement', 'counted'].includes(phase)) throw new Error('conformance-phase-invalid');
+  let prior = data.limits.consumedTrialUsage;
+  if (!prior || !Number.isFinite(prior.input) || !Number.isFinite(prior.modeledCredits)) throw new Error('conformance-consumed-usage-invalid');
+  if (phase === 'replacement') {
+    const bytes = await readFile(resolve(trialReportPath));
+    const first = JSON.parse(bytes);
+    if (hash(bytes) !== data.limits.consumedTrialReportSha256 || first.phase !== 'trial' || JSON.stringify(first.finalUsage) !== JSON.stringify(prior)) throw new Error('conformance-consumed-trial-invalid');
+  }
   if (phase === 'counted') {
     const reportBytes = await readFile(resolve(trialReportPath));
     const trial = JSON.parse(reportBytes);
     const admission = JSON.parse(await readFile(resolve(admissionPath), 'utf8'));
-    if (trial.phase !== 'trial' || admission.schema !== 'osgk-conformance-trial-admission/v1' || admission.trialReportSha256 !== hash(reportBytes) || admission.openSetupDefect !== false || admission.openScenarioDefect !== false || JSON.stringify(trial.setup?.hashes) !== JSON.stringify(data.artifacts.sha256)) throw new Error('conformance-trial-not-admitted');
+    if (trial.phase !== 'replacement' || admission.schema !== 'osgk-conformance-trial-admission/v1' || admission.trialReportSha256 !== hash(reportBytes) || admission.openSetupDefect !== false || admission.openScenarioDefect !== false || JSON.stringify(trial.setup?.hashes) !== JSON.stringify(data.artifacts.sha256)) throw new Error('conformance-trial-not-admitted');
     if (!trial.finalUsage || !Number.isFinite(trial.finalUsage.input) || !Number.isFinite(trial.finalUsage.modeledCredits)) throw new Error('conformance-trial-usage-invalid');
-    prior = trial.finalUsage;
+    prior = { input: prior.input + trial.finalUsage.input, modeledCredits: prior.modeledCredits + trial.finalUsage.modeledCredits };
   }
   const setup = await prepare();
   for (const [key, value] of Object.entries(setup.hashes)) if (data.artifacts.sha256[key] !== value) throw new Error(`conformance-artifact-hash-mismatch:${key}`);
@@ -126,5 +132,5 @@ export async function run(outputDir, phase = 'trial', trialReportPath = null, ad
 }
 if (process.argv[1]?.endsWith('confirm-frame-conformance-run.mjs')) {
   const [, , action, arg, trialReport, admission] = process.argv;
-  (action === 'prepare' ? prepare() : action === 'trial' && arg ? run(arg, 'trial') : action === 'counted' && arg ? run(arg, 'counted', trialReport, admission) : Promise.reject(new Error('Usage: prepare | trial <output-directory> | counted <output-directory> <trial-report.json> <trial-admission.json>'))).then((value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)).catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
+  (action === 'prepare' ? prepare() : action === 'replacement' && arg ? run(arg, 'replacement', trialReport) : action === 'counted' && arg ? run(arg, 'counted', trialReport, admission) : Promise.reject(new Error('Usage: prepare | replacement <output-directory> <consumed-trial-report.json> | counted <output-directory> <replacement-report.json> <trial-admission.json>'))).then((value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)).catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
 }
