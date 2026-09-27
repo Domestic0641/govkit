@@ -7913,3 +7913,19 @@ remain unchanged; no broader rerun was indicated. The first stopped attempt
 remains contrary historical evidence. The reviewed observation supports the
 Task 26.9 journey on this host, not a reliability rate, causal effect, actual
 account debit, Human Acceptance, or default readiness.
+
+A supplemental call/output scan for the owner's CLI-efficiency question found
+one agent-side wrapper failure in S2-T05. The CLI's read-only `--json`
+lookup succeeded, but the agent requested only 550 output tokens and parsed
+the resulting truncation warning as JSON. It repeated the lookup with a
+larger limit before making the correct no-edit amendment. No other latest-pair
+wrapper or CLI operation failed in the sanitized stream. This extra read and
+the two unnecessary same-target question-turn amendments limit first-try and
+efficiency claims; they did not change the compliant authority decisions or
+clean repository effects. The local Task 26 command profile recorded
+approximately 0.08-second entry, 0.14-second requalification, and
+0.17-second submission samples in a disposable fixture, compared with older
+untraced host observations near 0.2, 9.5, and 9.4–9.6 seconds respectively.
+These are different measurement conditions, not a matched agent-journey
+speedup. The successor sessions did not capture a comparable prior
+instruction-byte, token, or complete journey-time baseline.
