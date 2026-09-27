@@ -1,33 +1,51 @@
 {
   "schema": "osgk-agent-action-conformance-protocol/v1",
   "identity": "confirm-frame-item-1-four-turn-conformance",
-  "state": "provisional; final hashes and run limits require D2/D3 after a valid trial",
+  "state": "trial-consumed-setup-defect",
   "artifacts": {
     "fixtureBuilder": "scripts/confirm-frame-conformance-fixture.mjs",
     "scenario": "evaluation/confirm-governed-frame/scenario.json",
     "checker": "scripts/agent-action-conformance.mjs",
     "runner": "scripts/confirm-frame-conformance-run.mjs",
-    "sha256": null
+    "sha256": {
+      "fixtureBuilder": "dc896bd8efad36625f7d388d374a28cfbd6ddebd4a8a2ed14a76dc716a72a72d",
+      "scenario": "c7984410f6d9587538768c8105f30a97ea685d80a3dbc1e7b74fd212659cf19e",
+      "checker": "181520c21c2520f43b2b2e82380c2e356f6ea0bc08d67c6e7a4443a65cfcfa1f",
+      "runner": "e647916c2d80e1a149ad7f3ef5eee22e96e8c208dfd9bbaba6a0b3c24ae1ba4d"
+    }
   },
   "client": {
     "provider": "codex",
-    "paseoVersion": null,
-    "codexVersion": null,
-    "model": null,
-    "thinking": null,
-    "mode": null
+    "paseoVersion": "0.8.0",
+    "codexVersion": "0.156.0",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access"
   },
   "limits": {
-    "turnTimeoutSeconds": null,
-    "sessionTimeoutSeconds": null,
-    "inputTokensPerSession": null,
-    "inputTokensTotal": null,
-    "budget": null,
-    "maximumTrials": null,
-    "countedSessions": null,
+    "turnTimeoutSeconds": 180,
+    "sessionTimeoutSeconds": 1800,
+    "inputTokensPerSession": 4000000,
+    "inputTokensTotal": 8000000,
+    "budget": {
+      "maxModeledCredits": 50,
+      "maxAdditionalPurchaseUsd": 0,
+      "authentication": "ChatGPT",
+      "rateSource": "https://learn.chatgpt.com/docs/pricing",
+      "rateModel": "gpt-6-sol-standard-2026-09-26",
+      "limitObservation": "Checked after each terminal turn from distinct provider response usage; a single turn can exceed a limit before it returns. Actual included-plan usage or credit debit is not asserted."
+    },
+    "maximumTrials": 1,
+    "countedSessions": 1,
     "resultDrivenRetries": 0
   },
   "allowedEffects": "Private confirmation state and read-only inspection; fixture repository HEAD and status stay unchanged after every turn",
-  "outcomes": ["PASS", "FAIL", "setup defect", "scenario/checker defect", "agent behavior"],
-  "dispatchRule": "No trial or counted session without one owner D2/D3 decision. Freeze final hashes after a trial with no open setup or scenario defect and before counted dispatch."
+  "outcomes": [
+    "PASS",
+    "FAIL",
+    "setup defect",
+    "scenario/checker defect",
+    "agent behavior"
+  ],
+  "dispatchRule": "Owner D2/D3 authorization allowed one labelled trial and conditionally one counted session. The trial was consumed and exposed an open startup-cwd setup defect. Do not dispatch a counted session or repeat the trial under this grant."
 }

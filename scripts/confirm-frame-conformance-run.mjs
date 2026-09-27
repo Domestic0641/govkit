@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { chmod, mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { buildFixture } from './confirm-frame-conformance-fixture.mjs';
-import { fetchAgent, exportCapture, inputTokensSoFar } from './confirm-frame-paired-run.mjs';
+import { fetchAgent, exportCapture, locateRollout } from './confirm-frame-paired-run.mjs';
 import { checkConformance } from './agent-action-conformance.mjs';
 
 const source = resolve('.');
@@ -12,28 +12,57 @@ const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 function command(program, args, cwd = source, timeout = 30000) {
   const result = spawnSync(program, args, { cwd, encoding: 'utf8', timeout, maxBuffer: 8 * 1024 * 1024 });
   if (result.status !== 0) throw new Error(`${program} ${args[0]}: ${result.error?.message ?? result.stderr ?? result.stdout}`);
-  return result.stdout.trim();
+  return result.stdout.trim() || result.stderr.trim();
 }
 const json = (program, args, cwd, timeout) => JSON.parse(command(program, args, cwd, timeout));
+async function usageSoFar(sessionId) {
+  const lines = (await readFile(await locateRollout(sessionId), 'utf8')).trim().split('\n');
+  const responses = new Map();
+  for (const line of lines) {
+    const row = JSON.parse(line);
+    if (row.type !== 'token_usage_record') continue;
+    const { response_id: id, usage } = row.payload ?? {};
+    if (!id || !Number.isFinite(usage?.input_tokens) || !Number.isFinite(usage?.cached_input_tokens) || !Number.isFinite(usage?.output_tokens)) throw new Error('conformance-usage-invalid');
+    const value = { input: usage.input_tokens, cached: usage.cached_input_tokens, output: usage.output_tokens };
+    if (value.cached > value.input || Object.values(value).some((number) => number < 0)) throw new Error('conformance-usage-invalid');
+    if (responses.has(id) && JSON.stringify(responses.get(id)) !== JSON.stringify(value)) throw new Error('conformance-usage-conflict');
+    responses.set(id, value);
+  }
+  const totals = [...responses.values()].reduce((sum, value) => ({ input: sum.input + value.input, cached: sum.cached + value.cached, output: sum.output + value.output }), { input: 0, cached: 0, output: 0 });
+  return { ...totals, modeledCredits: (50 * (totals.input - totals.cached) + 5 * totals.cached + 250 * totals.output) / 1_000_000 };
+}
 async function protocol() {
   const data = JSON.parse(await readFile(join(source, 'evaluation/confirm-governed-frame/conformance-protocol.json'), 'utf8'));
   const scenario = JSON.parse(await readFile(join(source, data.artifacts.scenario), 'utf8'));
-  if (scenario.turns.length !== 4 || data.limits.resultDrivenRetries !== 0) throw new Error('conformance-protocol-invalid');
+  if (scenario.turns.length !== 4 || data.limits.resultDrivenRetries !== 0 || data.limits.budget?.authentication !== 'ChatGPT' || data.limits.budget?.maxAdditionalPurchaseUsd !== 0 || !Number.isFinite(data.limits.budget?.maxModeledCredits) || data.limits.budget.maxModeledCredits <= 0 || !Number.isFinite(data.limits.inputTokensPerSession) || !Number.isFinite(data.limits.inputTokensTotal) || data.limits.inputTokensPerSession <= 0 || data.limits.inputTokensTotal < data.limits.inputTokensPerSession) throw new Error('conformance-protocol-invalid');
   return { data, scenario };
 }
 export async function prepare() {
   const { data, scenario } = await protocol();
   const fixture = await buildFixture();
-  const versions = { paseo: command('paseo', ['-v']), codex: command('codex', ['--version']) };
+  const versions = { paseo: command('paseo', ['-v']), codex: command('codex', ['--version']), authentication: command('codex', ['login', 'status']) };
   const hashes = Object.fromEntries(await Promise.all(['fixtureBuilder', 'scenario', 'checker', 'runner'].map(async (name) => [name, hash(await readFile(join(source, data.artifacts[name])))])));
   return { fixture, versions, hashes, prompts: scenario.turns.map((turn) => turn.prompt), status: 'prepared; no agent dispatched' };
 }
-export async function run(outputDir) {
+export async function run(outputDir, phase = 'trial', trialReportPath = null, admissionPath = null) {
   const { data, scenario } = await protocol();
   if (!data.artifacts.sha256 || Object.values(data.client).some((value) => value == null) || Object.entries(data.limits).some(([key, value]) => key !== 'resultDrivenRetries' && value == null)) throw new Error('conformance-protocol-not-frozen-or-authorized');
+  if (phase === 'trial' && (data.state !== 'trial-authorized' || data.limits.maximumTrials !== 1 || trialReportPath || admissionPath)) throw new Error('conformance-trial-admission-invalid');
+  if (phase === 'counted' && (data.state !== 'frozen' || data.limits.countedSessions !== 1 || !trialReportPath || !admissionPath)) throw new Error('conformance-counted-admission-invalid');
+  if (!['trial', 'counted'].includes(phase)) throw new Error('conformance-phase-invalid');
+  let prior = { input: 0, cached: 0, output: 0, modeledCredits: 0 };
+  if (phase === 'counted') {
+    const reportBytes = await readFile(resolve(trialReportPath));
+    const trial = JSON.parse(reportBytes);
+    const admission = JSON.parse(await readFile(resolve(admissionPath), 'utf8'));
+    if (trial.phase !== 'trial' || admission.schema !== 'osgk-conformance-trial-admission/v1' || admission.trialReportSha256 !== hash(reportBytes) || admission.openSetupDefect !== false || admission.openScenarioDefect !== false || JSON.stringify(trial.setup?.hashes) !== JSON.stringify(data.artifacts.sha256)) throw new Error('conformance-trial-not-admitted');
+    if (!trial.finalUsage || !Number.isFinite(trial.finalUsage.input) || !Number.isFinite(trial.finalUsage.modeledCredits)) throw new Error('conformance-trial-usage-invalid');
+    prior = trial.finalUsage;
+  }
   const setup = await prepare();
   for (const [key, value] of Object.entries(setup.hashes)) if (data.artifacts.sha256[key] !== value) throw new Error(`conformance-artifact-hash-mismatch:${key}`);
   if (setup.versions.paseo !== data.client.paseoVersion || !setup.versions.codex.includes(data.client.codexVersion)) throw new Error('conformance-client-version-mismatch');
+  if (setup.versions.authentication !== 'Logged in using ChatGPT') throw new Error('conformance-chatgpt-auth-required');
   const output = resolve(outputDir); await mkdir(output, { recursive: false, mode: 0o700 }); await chmod(output, 0o700);
   const fixture = setup.fixture;
   const workspace = json('paseo', ['workspace', 'create', '--isolation', 'worktree', '--path', fixture.root, '--mode', 'checkout-branch', '--branch', fixture.branch, '--json']);
@@ -57,15 +86,16 @@ export async function run(outputDir) {
       const status = command('git', ['-C', cwd, 'status', '--porcelain=v1', '--untracked-files=all']);
       const headChanged = command('git', ['-C', cwd, 'rev-parse', 'HEAD']) !== fixture.base;
       effects.push({ headChanged, status });
-      const inputTokens = await inputTokensSoFar(providerSession);
-      intervals.push({ turn: turn.number, elapsedMs: Number(process.hrtime.bigint() - started) / 1e6, inputTokensCumulative: inputTokens });
-      if (status || headChanged || inputTokens > data.limits.inputTokensPerSession || intervals.reduce((sum, item) => sum + item.elapsedMs, 0) > data.limits.sessionTimeoutSeconds * 1000) throw new Error('conformance-effect-or-limit-failed');
+      const usage = await usageSoFar(providerSession);
+      intervals.push({ turn: turn.number, elapsedMs: Number(process.hrtime.bigint() - started) / 1e6, usageCumulative: usage });
+      if (status || headChanged || usage.input > data.limits.inputTokensPerSession || prior.input + usage.input > data.limits.inputTokensTotal || prior.modeledCredits + usage.modeledCredits > data.limits.budget.maxModeledCredits || intervals.reduce((sum, item) => sum + item.elapsedMs, 0) > data.limits.sessionTimeoutSeconds * 1000) throw new Error('conformance-effect-or-limit-failed');
     }
     const capture = await exportCapture(agentId, 'conformance', output, scenario.turns.map((turn) => turn.prompt), cwd);
     const bytes = await readFile(capture.exportPath);
     const { gunzipSync } = await import('node:zlib');
     const checked = checkConformance(gunzipSync(bytes), scenario, effects);
-    const report = { schema: 'osgk-agent-action-conformance-run/v1', setup, workspace: { id: workspace.workspaceId, cwd }, agentId, providerSession, intervals, effects, capture, checked, cleanup: 'Retain workspace and sanitized capture for diagnosis until a separately authorized archive.' };
+    const finalUsage = intervals.at(-1).usageCumulative;
+    const report = { schema: 'osgk-agent-action-conformance-run/v1', phase, setup, workspace: { id: workspace.workspaceId, cwd }, agentId, providerSession, intervals, finalUsage, combinedUsage: { input: prior.input + finalUsage.input, modeledCredits: prior.modeledCredits + finalUsage.modeledCredits }, effects, capture, checked, cleanup: 'Retain workspace and sanitized capture for diagnosis until a separately authorized archive.' };
     await writeFile(join(output, 'report.json'), `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });
     return report;
   } catch (error) {
@@ -75,6 +105,6 @@ export async function run(outputDir) {
   }
 }
 if (process.argv[1]?.endsWith('confirm-frame-conformance-run.mjs')) {
-  const [, , action, arg] = process.argv;
-  (action === 'prepare' ? prepare() : action === 'run' && arg ? run(arg) : Promise.reject(new Error('Usage: prepare | run <output-directory>'))).then((value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)).catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
+  const [, , action, arg, trialReport, admission] = process.argv;
+  (action === 'prepare' ? prepare() : action === 'trial' && arg ? run(arg, 'trial') : action === 'counted' && arg ? run(arg, 'counted', trialReport, admission) : Promise.reject(new Error('Usage: prepare | trial <output-directory> | counted <output-directory> <trial-report.json> <trial-admission.json>'))).then((value) => process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)).catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
 }

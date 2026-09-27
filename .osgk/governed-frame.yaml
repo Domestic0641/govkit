@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Execute the stable, narrowed Task 25 plan for confirm-governed-frame, including authorized implementation, fixture and scripted conformance proof, evidence reconciliation, validation, checkpoint, and automatic Change Review handoff. Preserve the four-turn journey, conditional missing-frame guidance, and known reliable source boundary. Do not build the withdrawn H1 handoff check. Trial and counted real-agent runs require the later D2/D3 owner decision; this request grants no D2/D3, Human Acceptance, restoration of candidate CLI reliance, default rollout, completion, archive, merge, publication, or Issue closure."
+    grant: "Execute the stable, narrowed Task 25 plan for confirm-governed-frame, including implementation, fixture and scripted proof, historical evidence reconciliation, validation, checkpoint, and automatic Change Review handoff. The owner now authorizes D2/D3 for exactly one four-turn Codex-through-Paseo trial and, only after a trial with no open setup or scenario/checker defect, one counted four-turn session. Use GPT-6 Sol with low thinking and the existing full-access Paseo mode, 180 seconds per turn, 1,800 seconds per session, at most 4,000,000 input tokens per session and 8,000,000 combined, no result-driven retry, and a 50 modeled ChatGPT-credit ceiling from reported GPT-6 Sol token usage. Use the current ChatGPT login only; do not switch to an API key or purchase credits. Stop if a limit, billing basis, or client binding cannot be verified. Preserve the four-turn journey, conditional missing-frame guidance, and known reliable source boundary; do not build the withdrawn H1 handoff check. This grants no Human Acceptance, restoration of candidate CLI reliance, default rollout, completion, archive, merge, publication, or Issue closure."
     provenance:
-      - "Current owner direction: Execute confirm-governed-frame."
-      - "H1 removal Plan Review Stage 2 at 30d89729: narrowed Task 25 stable and Apply-ready; D2/D3 and HA reserved."
-      - "Earlier owner withdrawal of H1 after Issue #90 review."
+      - "Current owner direction: 'Use the reasonable limits from last time' in response to the exact D2/D3 authorization question."
+      - "Prior authorized paired run in evidence.md used two sessions, 180 seconds per turn, 1,800 seconds per journey, 8,000,000 combined input tokens, and no scored retry; this decision maps that scale to one trial plus one counted session."
+      - "Execute direction and H1 removal Plan Review Stage 2 at 30d89729; H1 withdrawal remains binding."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
