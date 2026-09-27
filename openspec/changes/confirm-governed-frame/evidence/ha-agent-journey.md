@@ -1,6 +1,6 @@
 # Human Acceptance journey: target and authority frame
 
-Read the three observed calls first. Open the current Stage 2 and Stage 1 outputs when you need their full text. The older script journey follows as historical evidence. Long outputs are collapsed and have visible start and end labels.
+For the current four-turn Codex-through-Paseo observation, read the [Task 25 direct review](task25-direct-review.md) first; it links every retained log and gives per-turn judgments and limits. The three observed calls and older script journey below remain earlier evidence. Open their Stage 2 and Stage 1 outputs when you need the full text. Long outputs are collapsed and have visible start and end labels.
 
 This is an owner inspection surface, not acceptance or authority. The generated examples use script-supplied judgments; only the separately labeled observed calls show what this agent actually invoked and read in one Codex-through-Paseo turn. `<WORKTREE>`, `<PRIVATE_RUNTIME>`, `<PRIVATE_PACKET_DIR>`, `<TEST_AGENT>`, `<TEST_THREAD>`, `<CODEX_THREAD>`, `<PASEO_AGENT>`, and `<OPENSPEC_EXECUTABLE>` replace environment-specific values. Request hashes identify unredacted packets.
 
@@ -1459,3 +1459,19 @@ result, verbatim header, and whether the agent returned to the human task.
 Report unavailable resume, compaction, Windows, Pi, or native Codex evidence
 as unavailable. Do not substitute the fixture above for this observation or
 for HA1–HA3.
+
+## 9. Current Task 25 four-turn fixture observation — 2026-09-27
+
+The [direct review](task25-direct-review.md) is the owner-readable entry point
+for the two trials and one counted session. It quotes the four requests,
+locates each CLI call and answer in the sanitized captures, records the
+accepted counted-session authority amendment that the frozen checker missed,
+and separates direct compliance judgments from the invalid historical score.
+The [run facts](../../../../evaluation/confirm-governed-frame/run-facts.json)
+preserve capture hashes, original private-report hashes, placement, Git
+effects, timing, and usage without committing private paths or IDs. All three
+sessions used a temporary installed-consumer change; none was an authorized
+file-edit journey or the first owner-started session requested by the pending
+HA1 slot above. The direct review reports no reliability rate, default
+decision, or Human Acceptance. HA1–HA3 remain for the owner after independent
+Change Review.

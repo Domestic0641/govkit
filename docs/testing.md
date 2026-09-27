@@ -28,7 +28,6 @@ every ordinary case added within an unchanged group.
 | `governed-publication-policy` | Protect cadence tokens and legacy migration, direct and required-PR integration routing, GitHub setting discovery, eligible topic cleanup, Paseo public daemon/provider evidence, and exact-Direction workspace archival. | Pure fixture responses, one disposable bare remote with two sequential local clones, one bounded local repository, and in-process Paseo evidence/archive decisions; no live remote or source-repository mutation. | Run for governed Git publication, integration, GitHub rules, merge methods, completion, cleanup, or Paseo admission/archive changes. It proves resolver decisions, Git topology, fail-closed public evidence, and retention-versus-authority decisions; it does not prove prose quality, Paseo's UI, live merge behavior, or live archive effects. Reconsider if a smaller accepted provider contract covers these transitions. |
 | `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and local clones; no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
 | `confirm-frame-eval` | Protect capture pairing, usage arithmetic, summary admission, result classes, and redaction for the bounded confirmation comparison. | In-memory known-answer JSONL and gzip fixtures; low setup and no paid agent. | Run when the local comparison parser, protocol, or scoring rule changes. It does not prove genuine client capture, comparable cost, or Human Acceptance. |
-| `agent-action-conformance` | Check that the four-turn scenario, command-order checker, target headers, and repository-effect rules agree before real agent use. | Temporary installed-consumer Git fixture, public CLI shape checks, and real-format golden and independently broken logs; no paid agent. | Run when an action, its instructions, CLI outcome text, checker, scenario, or fixture changes. It proves scripted agreement, not agent behavior. Later actions can reuse the checker and runner with a new scenario; reconsider if rules expand beyond order, forbidden operations, allowed effects, completion marker, and header target. |
 
 ## Current integration groups
 
@@ -44,6 +43,15 @@ every ordinary case added within an unchanged group.
 | `osgk-release-bundle` | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, and Pi release binding. | Temporary bundles and release candidates. Packaging and identity diagnosis are material. | Run for payload, packaging, predecessor, publication, Pi binding, or release changes. Reconsider if packaging gains a smaller accepted boundary. |
 
 ## Oversight boundaries
+
+Task 25's four-turn real-agent observation is reviewed in the
+[direct evidence record](../openspec/changes/confirm-governed-frame/evidence/task25-direct-review.md).
+The retired conformance checker, fixture, runner, protocol, and golden-log
+tests are not a current test group. Focused runtime and public CLI tests still
+protect mechanical contracts; the governed reviewer and later independent
+Change Review assess the agent's target and authority decisions. The separate
+`confirm-frame-eval` group remains for the historical paired comparison and
+its later pre-default gate.
 
 These groups are current rationale units, not permanent entitlements. Review
 total lifecycle cost when scope or apparatus materially grows. Remove,
