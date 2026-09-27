@@ -4,7 +4,7 @@ This design implements the [accepted Issue #92 realization](evidence.md#issue-92
 
 ### One turn-entry path
 
-No-argument `./osgk governance.confirm-frame` and its explicit entry equivalent perform the same read-only candidate lookup. Root `AGENTS.md` carries only the unconditional entry sentence preserved in the accepted realization. The returned instruction owns the execution path: interpret the newest message; decide OPERATE versus BUILD/CHANGE; identify the intended target; decide whether the continuing grant still applies; reuse without a write, amend authority, or requalify and submit; then present the established frame and one `Next`. A same-turn workflow handoff reuses applicable meaning and does not invoke entry again merely because the workflow changed.
+No-argument `./osgk governance.confirm-frame` and its explicit entry equivalent perform the same read-only candidate lookup. Root `AGENTS.md` carries only the unconditional entry sentence preserved in the accepted realization. The returned instruction owns the execution path: interpret the newest message; decide OPERATE versus BUILD/CHANGE; identify the intended target; decide whether the continuing grant still applies; reuse without a write, amend authority, or requalify and submit; then present the established frame and one `Next`. When a new BUILD/CHANGE discussion has no applicable broader grant, qualification establishes baseline read-only inspection/discussion authority before presentation. Missing state never creates a successful `Frame: unconfirmed` mode. A same-turn workflow handoff reuses applicable meaning and does not invoke entry again merely because the workflow changed.
 
 The candidate lookup creates no session directory, lock, packet, snapshot, tracked change, or revision increment. A branch and bound record identify candidates only. A required amendment or qualification completes before ordinary BUILD/CHANGE presentation. Command failure returns the concrete failure and stops dependent work; there is no alternate known-reliable-source operating mode.
 
@@ -12,7 +12,7 @@ The candidate lookup creates no session directory, lock, packet, snapshot, track
 
 Keep `osgk-governed-frame/v3` as target plus authority grant/provenance. The grant is concise governed permission and material limits, not the conversational task. Questions preserve a broader grant unless they explicitly or clearly implicitly restrict, pause, revoke, or replace it. A new target reconsiders target-specific permission while retaining applicable global restrictions.
 
-OPERATE versus BUILD/CHANGE and one `Next` are transient. Structured interchange may carry an optional real workflow identifier, but discussion can deliberately omit it. Absence is not admission. Do not persist current action, route, lifecycle position, or a second authority summary.
+OPERATE versus BUILD/CHANGE and one `Next` are transient. Structured interchange deliberately represents route absence; it carries a real workflow identifier only when one is selected, and route resolution runs only then. Markdown and JSON agree about route presence. Discussion can omit a route, and absence is not admission. Do not persist current action, route, lifecycle position, or a second authority summary.
 
 ### Operations and effects
 
@@ -47,6 +47,12 @@ Version changed public judgment/result interchange independently from frame v3. 
 
 Preserve the M1–M12 checks, C1–C10 task realization, evidence reuse boundaries, two-session ten-turn journey, capture/privacy requirements, and H1–H8 local results in the accepted realization. The reusable generic evidence proposal remains separate.
 
+### Actor and rollout boundary
+
+The unconditional managed trigger belongs to a qualified repository-local governed runtime. An owner-operated remote-only External Advisory session is a different actor context: it consumes the exact advisory handoff for target, workflow, inspected checkpoint, and read-only authority boundary and does not pretend to run the project's local confirmation command. This is not a fallback and grants no local lifecycle or mutation authority. An advisor actually operating inside a qualified local governed runtime follows normal turn entry.
+
+Changing the distributable managed template in Item 1 does not authorize broader client/platform support or make the command the installed default for unqualified clients. The existing client/platform qualification and paired pre-default gate remain prerequisites. Task 26 adds documentation and read-through proof for this boundary, not a remote-advisor harness or new cross-platform suite.
+
 ### Documentation Plan
 
 | Reader path | Canonical work |
@@ -54,7 +60,9 @@ Preserve the M1–M12 checks, C1–C10 task realization, evidence reuse boundari
 | Agent entry | Synchronize root managed block and installer template with the one-sentence unconditional entry; returned procedure carries the detailed decisions. |
 | Governance owners | Update Governance, frame/routing standards, action YAML/procedures, runtime guide, help, and generated references around candidate-to-established execution and failure. |
 | Lifecycle authors | Keep complete OpenSpec and placement admission in receiving skills; clarify that same-turn handoffs do not re-enter confirmation. |
+| External advisors | Define once that remote-only advisory consumes its handoff rather than a project-local frame; thin lifecycle sections link that rule. |
 | Maintainers | Document per-operation fact selection, optional transient route, direct fresh results, formatter ownership, contract migration, and comparable profiling. |
+| Release and compatibility readers | State that template delivery does not establish broader client support or default rollout; retain the existing gates. |
 | Owner acceptance | Preserve exact before/after entry, authority, presentation, failure, and evidence boundaries for HA1–HA3. |
 
 Do not hand-edit generated projections. Update source owners and run their existing generators. The plan remains `skip_specs: false` because accepted behavior and scenarios change.

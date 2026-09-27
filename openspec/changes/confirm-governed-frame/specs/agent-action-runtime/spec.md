@@ -118,14 +118,16 @@ revision before atomic replacement, without creating a Stage 2 packet.
 core checks pass but material meaning is uncertain; actual full submission
 SHALL accept a complete small frame, operate, or unresolved result without
 route in the frame or mutation payload. Unsupported or unsafe state SHALL
-report a bounded recovery or stop. For missing or wrong-session state, human
-output and JSON `instruction` SHALL distinguish required requalification for
-governed BUILD/CHANGE work from a standalone read-only explanation that may
-proceed visibly unconfirmed without a phase, authority claim, or change, and
-from a pure accepted operation following its own contract. They SHALL identify
-a committed frame as historical evidence rather than current permission.
-The explanation exception SHALL NOT apply to unfinished governed work or the
-unsupported-session-binding path. Fresh successful amendment and full
+report a bounded recovery or stop. Missing or wrong-session state SHALL NOT
+create a third visibly unconfirmed success mode. A pure accepted operation
+SHALL use its own capability contract without creating a development frame.
+When the newest request is inspection, explanation, or discussion about a
+BUILD/CHANGE target and no broader applicable grant exists, qualification
+SHALL establish that target with baseline read-only inspection/discussion
+authority before presenting the established frame. If required target or
+authority meaning cannot be established, the action SHALL return unresolved
+or the concrete failure and stop dependent work. A committed frame remains
+historical evidence rather than current permission. Fresh successful amendment and full
 submission SHALL return the accepted frame directly without unconditional
 retrieval. Historical retry or recovery SHALL remain distinguishable from a
 fresh current decision. The public contract SHALL match validation.
@@ -140,13 +142,21 @@ fresh current decision. The public contract SHALL match validation.
 - **THEN** the command states the reason and selective requalification or
   bounded recovery path without silently collecting all downstream facts
 
-#### Scenario: Explanation proceeds without a usable frame
-- **WHEN** retrieval reports missing or wrong-session state and the newest
-  request is a standalone read-only explanation rather than governed work or
-  a question during unfinished governed work
-- **THEN** the agent either requalifies or answers with a visible
-  `Frame: unconfirmed` marker, claims no governed phase or authority, and makes
-  no change; a pure accepted operation follows its own contract
+#### Scenario: New BUILD/CHANGE discussion starts without a usable frame
+- **WHEN** the newest request asks for inspection, explanation, or discussion about a BUILD/CHANGE target and no applicable broader grant exists
+- **THEN** qualification establishes the target with baseline read-only inspection/discussion authority, selects no lifecycle route unless separately needed, and only then presents the established frame
+
+#### Scenario: Question preserves broader authority
+- **WHEN** an applicable broader grant already exists and the newest message only asks a question
+- **THEN** the grant remains unchanged while `Next` is the requested discussion
+
+#### Scenario: Missing state precedes a pure operation
+- **WHEN** the newest request is a pure accepted operation and no development frame can be retrieved
+- **THEN** the turn returns OPERATE under the capability's own permission contract without fabricating a BUILD/CHANGE frame
+
+#### Scenario: Required BUILD/CHANGE meaning cannot be established
+- **WHEN** target or authority needed for BUILD/CHANGE cannot be established
+- **THEN** the action returns unresolved or the concrete failure and does not print an established BUILD/CHANGE frame
 
 #### Scenario: A complete small judgment is supplied
 - **WHEN** the valid Stage 2 result contains only the required current contract
@@ -183,8 +193,8 @@ SHALL remain in private or explicit diagnostic material.
 #### Scenario: The model follows an instruction from entry to continuation
 - **WHEN** it reads the generated stage instruction without prior implementation
   knowledge
-- **THEN** it can determine its decision, required payload, command, next route,
-  and stop without reconstructing a schema dump
+- **THEN** it can determine its decision, required payload, command, next
+  action and route when applicable, and stop without reconstructing a schema dump
 
 ### Requirement: Reuse a finite declarative action foundation
 The runtime SHALL retain registered actions, action-owned input/output,

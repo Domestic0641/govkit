@@ -2145,3 +2145,47 @@ originating Change Review. Task 26.9 still requires a separate numeric subject-
 session grant. This Stage 2 record grants no roadmap or plan mutation,
 implementation, subject observation, Human Acceptance, restoration/default
 rollout, release, merge, publication, Issue closure, archive, or completion.
+
+## Issue #95 Roadmap Develop and Change Update return — 2026-09-27
+
+The owner selected `update now` at review checkpoint
+`a665698d53e08f26fa6d1e321abf678f84f37a45`. Roadmap Develop Authoring
+changed only the Item 1 Outcome, Primary real-use proof, and Shared architecture
+route wording at `52480a6352dc7d68e7ba953f468781931ac236cf`. Bounded
+Verification closed at `767b943be84b4a492f7aade5c7ee391ddc3d82df` and
+preserved Item 1 Active status, the four-item order, dependencies, later
+target-v4 and Mode-removal allocation, paired pre-default gate, and all later-
+item boundaries.
+
+Change Update then incorporated PR92P-01 through PR92P-04 into the current
+proposal, design, runtime and governed-work deltas, and Task 26. A new
+BUILD/CHANGE discussion with no broader applicable grant establishes baseline
+read-only inspection/discussion authority before frame presentation. The old
+successful `Frame: unconfirmed` path is removed. Structured and rendered
+results carry one transient `Next`; route absence is deliberate, runs no route
+resolution, admits no workflow, and remains outside the frame. A real route is
+validated and handed to its independent receiving gate only when selected.
+
+The plan also defines the actor boundary exposed by PR92P-04. A remote-only
+External Advisory session consumes its exact handoff and is not the qualified
+repository-local execution runtime; it acquires neither a local frame nor
+mutation authority. An advisor inside a qualified local runtime follows the
+normal trigger. Delivering the managed template establishes no broader client
+support or default-rollout readiness. The existing client/platform
+qualification and paired pre-default gate remain prerequisites, and the plan
+adds documentation/read-through proof rather than a remote harness or new
+cross-platform suite.
+
+The Evidence and Acceptance Plan adds M3A, M3B, M9A, M11A, and M11B and amends
+the separately gated two-session journey's first turn. Task 26.1–26.3 and
+26.8–26.10 contain the corresponding repository-local execution detail and
+preserve all unaffected Issue #92 architecture and historical evidence. The
+plan remains `skip_specs: false`: accepted behavior changes and three parsed
+delta capabilities remain. OpenSpec 1.8.0 strict validation passes with 43
+ADDED, four MODIFIED, and eight REMOVED operations, and the MODIFIED blocks
+retain their accepted scenario titles for archive applicability.
+
+This Change Update returns the complete successor plan automatically to Plan
+Review. It grants no implementation, Task 26.9 session, Human Acceptance,
+restoration/default rollout, release, merge, publication, Issue closure,
+archive, or completion.

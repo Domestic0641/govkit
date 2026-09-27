@@ -73,6 +73,8 @@ correction disposition.
 Discussion about a BUILD/CHANGE target MAY keep the established target and
 continuing grant while selecting no lifecycle route. A question SHALL NOT by
 itself narrow a broader grant; explicit or clearly implied restriction SHALL.
+When no broader applicable grant exists, BUILD/CHANGE inspection and discussion
+SHALL establish baseline read-only authority before presenting the frame.
 
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract
@@ -185,15 +187,15 @@ scope.
 
 Governed BUILD/CHANGE work SHALL establish an applicable target-and-authority frame. Ordinary accepted operations follow their capability contract without a development frame. The frame SHALL contain only schema identity, target and qualified roadmap relationship when known, and authority grant/provenance. The grant SHALL preserve material scope limits, conditions, exclusions, pauses, revocations, required returns, and authorized continuation in natural language. No current-action, status, route, authorized-sequence, compatibility, checkpoint, or lifecycle-history field SHALL be added to the frame.
 
-Governance SHALL interpret the newest authentic human request before stored context, confirm target and authority, and return a fresh entry route. A route is not admission or permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, declaration, records, checkpoint, status, and handoff. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, and necessary mechanical binding/compatibility/true-mutation retry material; workflow records own decisions and blockers. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
+Governance SHALL interpret the newest authentic human request before stored context, confirm target and authority, and determine one transient `Next`. `Next` SHALL name an existing Governance entry route only when the current request requires a lifecycle workflow; otherwise it SHALL describe the permitted current action without inventing a route. A route is not admission or permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, declaration, records, checkpoint, status, and handoff. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, and necessary mechanical binding/compatibility/true-mutation retry material; workflow records own decisions and blockers. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
 
 Prompt-driven, change-driven, and roadmap-driven modes remain workflow-qualified. A direct read-only question without a related unfinished phase uses `Phase: None`; related input may retain its current phase. A changed target or material uncertainty requires requalification; a valid same-target authority change uses guarded amendment. Ordinary workflow progress may change the route without frame mutation. The receiver SHALL apply its own gate and preserve the grant's restrictions. Current phase alone SHALL NOT determine admission.
 
-The pre-mutation declaration SHALL retain its exact fields, including Approved scope and Lifecycle position / gate. The short confirmation header SHALL report target, authority, and next route without claiming admission. The final footer SHALL report workflow-qualified lifecycle and control-return state; its fields are not stored frame fields. The declaration, header, footer, and recommended action SHALL NOT themselves authorize mutation or bypass a retained gate.
+The pre-mutation declaration SHALL retain its exact fields, including Approved scope and Lifecycle position / gate. The short confirmation header SHALL report the established target, concise authority, and one `Next` without claiming admission. When `Next` names a lifecycle route, the receiving workflow still owns admission. The final footer SHALL report workflow-qualified lifecycle and control-return state; its fields are not stored frame fields. The declaration, header, footer, and recommended action SHALL NOT themselves authorize mutation or bypass a retained gate.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work with no reliable current frame
-- **THEN** the agent confirms target and authority, returns a candidate entry route, and lets the receiving workflow determine roadmap-driven or change-driven mode through its gate
+- **THEN** the agent establishes target and authority, returns one `Next`, and invokes a receiving workflow only when `Next` contains its real entry route
 
 #### Scenario: Candidate target is ineligible
 - **WHEN** the read-only check finds that the requested target belongs in another workflow or has an ambiguous strategic relationship
@@ -305,7 +307,23 @@ result, dependent work SHALL stop with the concrete failure; the agent-facing
 contract SHALL provide no immutable-source, known-reliable-source, or other
 fallback operating mode.
 
-Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL explain how to use target and authority, return a route, and let the selected workflow perform exact gate and state work. A route, header, footer, stored session, and old snapshot SHALL NOT grant authority or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
+Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL own the universal target/authority decision and transient `Next`; a route SHALL be present only when a selected lifecycle workflow is required, and that workflow SHALL perform exact gate and state work. A route, header, footer, stored session, and old snapshot SHALL NOT grant authority or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
+
+An owner-operated External Advisory session with remote repository access only
+SHALL consume its exact advisory handoff and SHALL NOT be treated as the
+repository-local governed execution session or pretend to invoke that session's
+local confirmation command. The handoff SHALL grant no local lifecycle or
+mutation authority. An external advisor operating inside a qualified local
+governed runtime SHALL follow the normal managed turn-entry rule. Distributing
+the trigger SHALL NOT claim support or default readiness for unqualified clients.
+
+#### Scenario: Remote external advisor uses its handoff
+- **WHEN** an owner-operated external advisor has remote repository access but no qualified local governed runtime
+- **THEN** it uses the exact advisory handoff for read-only cognitive work without acquiring a local frame, invoking the project-local command, or gaining mutation authority
+
+#### Scenario: Template delivery does not establish client readiness
+- **WHEN** Item 1 updates the distributable managed trigger
+- **THEN** broader client/platform support and installed-default use remain gated by their separately reviewed qualification and paired pre-default decision
 
 Every distributed operational skill SHALL remain usable from eligibility through stop. A consumer SHALL preserve its own gate and required review/acceptance. When shared wording changes, the action SHALL identify owners and consumers, update or remove directly affected restatements, preserve intentional copies, and check links. Plain, direct communication SHALL explain a consequential owner decision before administrative metadata; concision SHALL not discard required authority, conditions, proof limits, or stops.
 
@@ -351,7 +369,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Consequential owner decision is explained before metadata
 - **WHEN** an agent needs approval for a result with material boundaries, consequences, uncertainty, or later lifecycle effects
-- **THEN** the response explains the practical result, decision, important consequences, and next route before presenting required governance metadata
+- **THEN** the response explains the practical result, decision, important consequences, and next action with a route when applicable before presenting required governance metadata
 
 #### Scenario: Administrative fields are complete but the result is opaque
 - **WHEN** a response contains every required declaration or authorization field but the owner still cannot identify the recommendation or practical consequence
