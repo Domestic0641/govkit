@@ -295,7 +295,15 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 The kit SHALL give each meaning and procedure one canonical owner. The managed root block owns the short always-loaded governed invocation trigger and links. The frame standard owns target and authority grant/provenance; the routing standard owns contextual input interpretation, transient entry route, and workflow-owned handoffs. Governance owns universal authority, scope, declaration, mode, stop, override, safety, and footer rules. Lifecycle skills own exact admission, qualified effects, current state, checkpoint, evidence, and local handoff. Review and correction standards own impact and response; Operations owns Git placement and checkpoint mechanics; Documentation owns writing rules; bounded templates own presentation order. READMEs orient readers and specifications own accepted behavior. Consumers SHALL state only their local trigger or effect and link canonical rules rather than duplicate lifecycle state in the frame.
 
-The managed kernel SHALL remain short and direct. It SHALL invoke confirmation on governed user turns under the supported path, while ordinary accepted operations and explanations use their contracts. New human restrictions and consequential contradictions SHALL be preserved before reliance. While confirmation or its governing source is under development, agents SHALL consult a qualified immutable source and linked rules directly without letting candidate code certify itself. No mutable fallback file SHALL be presumed known-good.
+The managed kernel SHALL remain short and direct. On every new user turn under
+the supported path, it SHALL invoke the no-argument confirmation entry before
+other task actions. The returned procedure SHALL classify ordinary accepted
+operations and explanations and then apply their contracts. New human
+restrictions and consequential contradictions SHALL be preserved before
+reliance. If confirmation or its governing source cannot establish a reliable
+result, dependent work SHALL stop with the concrete failure; the agent-facing
+contract SHALL provide no immutable-source, known-reliable-source, or other
+fallback operating mode.
 
 Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL explain how to use target and authority, return a route, and let the selected workflow perform exact gate and state work. A route, header, footer, stored session, and old snapshot SHALL NOT grant authority or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
 

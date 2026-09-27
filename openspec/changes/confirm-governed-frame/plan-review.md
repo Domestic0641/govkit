@@ -1913,3 +1913,20 @@ No implementation, subject run, Human Acceptance, restoration, default
 rollout, completion, archive, release, merge, publication, or Issue closure is
 authorized by this Update. The exact revised plan returns automatically to
 Plan Review.
+
+### Plan Review finding and bounded Update correction
+
+Focused comparison of the revised deltas with the accepted Issue #92 meaning
+found one contradiction in `Canonical concise governance surfaces`: its older
+kernel paragraph still exempted ordinary operations and explanations from the
+universal entry and retained qualified-immutable-source recovery. That text
+conflicted with the controlling proposal, design, runtime delta, Task 26.2,
+Feedback Items 1 and 3, and the accepted no-bypass disposition. The owner had
+already settled both meanings, so no new material choice existed.
+
+Plan Review routed the exact inconsistency through Change Update. The paragraph
+now invokes no-argument entry on every supported new user turn, lets the
+returned procedure classify operations and explanations, and stops dependent
+work on confirmation failure without an agent-facing fallback. No other plan,
+roadmap, evidence, or execution scope changed. Automatic Plan Review restarts
+from the successor Update checkpoint.
