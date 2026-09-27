@@ -1979,3 +1979,169 @@ requires separately qualified authority and must return the completed delivery
 to the originating Change Review. This review grants no implementation, new
 subject observation, Human Acceptance, restoration, default rollout,
 completion, archive, release, merge, publication, or Issue closure.
+
+## External Issue #95 receipt and Plan Review Stage 2 — 2026-09-27
+
+### Receipt, provenance, and current applicability
+
+The owner returned the external Plan Review through open GitHub Issue #95,
+`External Plan Review: confirm-governed-frame at 03ba105b`. The Issue body is
+the packet heading `# External Governed Work Packet`; the substantive packet
+is in three ordered owner-authored comments. The complete-Issue read and the
+required immediately-pre-disposition freshness check both found exactly:
+
+1. comment `5853080707`, created and last updated `2026-09-27T05:42:14Z`;
+2. comment `5853082350`, created and last updated `2026-09-27T05:42:32Z`; and
+3. comment `5853084792`, created and last updated `2026-09-27T05:42:59Z`.
+
+There was no later Issue conversation or addendum. At the freshness check the
+body length was 31 characters and the ordered comment body lengths were
+15,084, 6,455, and 12,013 characters. The `jq -r` read hashes, including its
+terminating newline, were respectively
+`0aa9b0eaa743ba9433e42345217e7876c8c21d45dfcc689bf9e507cefd4b1cf9`,
+`a259937ca7ad1f889f8a418179f64ff62ddf219afd18cf126f32ba8a397c1e9c`,
+`84a2fb914985c6735d3a8380550f0d2411eb1f53bf6ee85805e40f35b199dc3a`,
+and `0b062f3e20fcb4a92a60ea200afe193709fc50ee56edb09a5028affccd073b5b`.
+The packet is external advisory prior work, not an authority source.
+
+The advisor inspected `03ba105bc576a495c163f30b7822e04038fd0664`, which
+is still the clean local HEAD of the registered
+`change/confirm-governed-frame` worktree. Actual startup cwd and
+`PASEO_AGENT_CWD` equal that canonical Paseo workspace. OpenSpec 1.8.0 reports
+the `spec-driven` proposal, three delta specifications, design, and tasks
+complete; Apply reports 177/187 tasks with only Task 26.1–26.10 open; strict
+validation passes. No later code, evidence, assumption, or rule change reopens
+or supersedes the packet. External current-host limitations are satisfied for
+disposition: placement, plan completeness, exact checkpoint, and the active
+specification, roadmap, and advisory-consumer text were inspected locally.
+
+### Stage 2 dispositions
+
+**PR92P-01 — accepted, blocking plan correction.** The active
+`agent-action-runtime` delta still permits a standalone visibly unconfirmed
+explanation and retains the `Frame: unconfirmed` scenario. That is a third
+normal response mode and contradicts the settled universal candidate-to-
+established design. Removing it alone would leave first-turn BUILD/CHANGE
+discussion without a stated authority baseline. The correction must establish
+the target plus baseline read-only inspection/discussion authority when no
+broader applicable grant exists; preserve a broader grant across a mere
+question; let a pure accepted operation use its own contract without creating
+a development frame; and return unresolved or the concrete failure when
+required BUILD/CHANGE meaning cannot be established. Questions and feedback
+grant no mutation authority, and this does not restore mandatory input labels.
+
+The successor Change Update must remove the old exception and scenario from
+the runtime delta, add the four packet scenarios, and amend the governed-work
+input requirement with both the baseline-read-only and broader-grant rules.
+Task 26.2 must cover first discussion from missing state without an unconfirmed
+third mode. Task 26.8/M8 must prove missing or wrong-session BUILD/CHANGE
+discussion cannot succeed as `Frame: unconfirmed`. Task 26.9's first turn must
+expect an established baseline read-only frame and a non-route `Next` without
+unnecessary mutation authority. Active procedures, runtime guidance, help,
+generated examples, and affected consumers must retire the marker; historical
+evidence remains unchanged and cannot prove the corrected first-turn path.
+
+**PR92P-02 — accepted, blocking plan correction.** Active MODIFIED
+`governed-work` requirements still say Governance returns a fresh route, the
+header reports the next route, and the concise surface returns a route. Those
+normative statements conflict with the accepted single transient `Next`, which
+contains a lifecycle route only when a workflow is required. Change Update
+must replace route-always wording in `Phase-first operating-mode routing` and
+`Canonical concise governance surfaces`, and change the runtime instructional
+completeness scenario from `next route` to next action and route when
+applicable. Deliberate route absence must have an explicit structured
+representation rather than a fake token; route resolution runs only when a
+route exists; route stays outside the frame; no-route discussion admits no
+mutation; and Markdown and JSON agree. Extend M3/M9 to check structured route
+absence, rendered `Next`, and workflow invocation only for a real route. The
+real-agent journey fails if discussion invents a lifecycle route.
+
+**PR92P-03 — accepted as a roadmap-layer effect; pending owner choice.** The
+canonical Item 1 Outcome still promises a fresh entry route for every request,
+and Shared architecture says Governance returns an entry route for every
+invocation. The corrected plan deliberately permits a route-free `Next`, so
+the prior `no roadmap change` conclusion is inaccurate under the roadmap
+taxonomy. This is narrow and does not change Item 1 identity/status, the
+four-item order, dependencies, target-v4 and Mode-removal allocation, paired
+pre-default gate, or later-action boundaries.
+
+Stage 2 recommends **update now**. Roadmap Develop Authoring should change the
+Item 1 Outcome to promise one transient `Next`, naming a Governance entry route
+only when a lifecycle workflow is required; add real-use proof for route-free
+discussion, preservation of a broader grant across questions, and later
+selection of a real route without frame mutation; and make the matching
+Shared architecture correction. Roadmap Develop Review then verifies the
+preserved sequence, status, dependencies, and later-item boundaries. If the
+owner instead chooses **defer/skip**, this change becomes standalone, records
+the exact divergence, claims no current roadmap fit, and applies no roadmap
+pointer, status, dependency, completion, or later-item effect.
+
+**PR92P-04 — accepted, blocking plan correction with a bounded strategic
+consumer effect.** External Advisory supports a remote-only advisor that begins
+at root `AGENTS.md`, but the proposed universal local command trigger has no
+role boundary for an actor without a checkout or shell. Treating that actor as
+a failed local runtime would disable supported advisory work; treating an
+unqualified client as supported would bypass the deferred compatibility and
+default-rollout gates. This is not a reason to restore trusted-source,
+hand-written-frame, or immutable-source fallback behavior.
+
+The correction must add one canonical External Advisory composition rule: an
+owner-operated remote-only advisory session is not the repository-local
+governed execution session and does not invoke its local confirmation command;
+the exact advisory handoff supplies the target, workflow, inspected checkpoint,
+and read-only authority boundary without granting local lifecycle or mutation
+authority. An advisor actually operating in a qualified local runtime follows
+normal turn entry. Thin Plan Review and Change Review advisory sections should
+link rather than duplicate that rule. The design and Documentation Plan must
+also say that changing the distributable template does not authorize broader
+client support or default rollout; the existing client/platform qualification
+and paired pre-default gate remain prerequisites. Inspect the advisory
+standard, Plan/Change Review consumers, runtime guide, and release/default
+documentation. Extend Task 26.2 or 26.10 and M11 to prove the composition,
+absence of fallback, and retained rollout gate. A documentation/read-through
+check is sufficient; no remote-advisor harness or new cross-platform suite is
+part of Task 26.
+
+### Consolidated correction, proof, and preserved meaning
+
+The smallest complete successor plan incorporates all four findings. It adds
+M3A for no unconfirmed missing-state discussion, M3B for route-optional
+structured results, M9A for non-route `Next` presentation, M11A for remote
+advisory composition, and—if update now is selected—M11B for corrected roadmap
+text. The Documentation Plan must cover local governed agents, frame/routing
+readers, lifecycle consumers, remote advisors, maintainers, roadmap readers,
+and release/compatibility readers. The two-session ten-turn journey remains
+separately gated; its first turn establishes baseline read-only authority and
+non-route `Next`, and it fails on `Frame: unconfirmed`, invented discussion
+route, unnecessary mutation authority, or narrowing caused solely by a
+question. Mechanical tooling continues to verify structure, hashes, effects,
+timing, and contracts while governed review assesses target, authority, and
+`Next`; no semantic mechanical scorer or generic evidence system returns.
+
+Preserve all unaffected Issue #92 architecture and evidence: the target-plus-
+authority frame, guarded mutation and direct fresh results, one formatter,
+surgical fact selection, downstream admission, historical Task 25 transcripts,
+omitted-amendment/requalification findings, invalid frozen checker result,
+stdin rejection, successful mechanical amendment and target switch, CAS and
+request-integrity proof, snapshot ownership, sanitized manifests, measured
+retrieval/amendment timing, and recorded broad qualification overhead within
+their original assumptions. Preserve the later target-v4, formal Mode removal,
+client/platform qualification, paired default gate, and generic evidence
+proposal outside Task 26. Historical evidence is not rewritten.
+
+### Result and required owner decision
+
+The external Stage 1 result is applicable and all four findings are accepted.
+The current plan is **not stable or Apply-ready** and Task 26 execution is
+blocked. The only new material owner choice is the roadmap taxonomy decision:
+`update now` or `defer/skip`. Stage 2 recommends `update now` because the
+required roadmap correction is narrow and restores truthful fit for the active
+roadmap-linked change.
+
+If the owner selects `update now`, the requested sequence is Roadmap Develop
+Authoring/Review → Change Update → Plan Review. A later separately authorized
+Change Execute must deliver the corrected plan before return to the
+originating Change Review. Task 26.9 still requires a separate numeric subject-
+session grant. This Stage 2 record grants no roadmap or plan mutation,
+implementation, subject observation, Human Acceptance, restoration/default
+rollout, release, merge, publication, Issue closure, archive, or completion.
