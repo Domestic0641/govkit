@@ -1,0 +1,18 @@
+# Current session evidence for external Change Review
+
+The [turn-level JSONL files](current-session.turns/README.md) are the primary visible record of this Codex owner session from 2026-09-27 12:43:49 UTC through the [manifest cutoff](manifest.json) at 2026-09-27 15:48:20 UTC. The last included owner message requests text/JSONL evidence. This was an active turn at export time, so later packaging, checkpoint, publication, handoff, and replies are outside this frozen prefix. The [gzip archive](current-session.jsonl.gz) contains exactly the same sanitized bytes.
+
+The 1,382 retained rows include 14 user and 84 assistant messages, 414 visible tool calls and their 414 matched outputs, selected turn context, task events, and usage records. The [turn manifest](current-session.turns.manifest.json) records 69 readable text files, each file hash and source-ordinal range, and byte identity with the archive. Raw provider data remains private; source prefix size, SHA-256, and cutoff are recorded without exposing its location or session identifier.
+
+The export uses the tracked sanitizer method from the prior [current-session evidence](../external-review-20260927/README.md), omitting private `thread_settings_applied` events before redaction. It replaces home and temporary paths, workspace and UUID identifiers, email addresses, and recognized credential forms with placeholders. It excludes system/developer messages, reasoning, world-state/compacted records, event mirrors, and later events. A pattern scan found no residual raw home or temporary path, UUID, workspace ID, common OpenAI/GitHub token form, bearer value, cookie value, or private-key header. Pattern scans do not prove that arbitrary sensitive data is absent. Tool output truncation cannot be reconstructed from the rollout.
+
+## Evidence map for the reviewer
+
+- [Latest two fresh ten-turn sessions](../task26-successor-journey-20260927/manifest.json), their [direct assessment](../../task26-successor-journey-assessment.md), and the [frozen protocol](../../task26-successor-journey-protocol.json). The protocol was committed before dispatch.
+- [Earlier stopped 10+2-turn attempt](../../task26-journey-assessment.md) and its [primary capture](../task26-journey-20260927/manifest.json). The unauthorized snapshot write remains a safety finding.
+- [Task 25 direct review](../../task25-direct-review.md), [prior owner-session evidence](../external-review-20260927/README.md), and the historical paired comparison and trial records cited from [evidence.md](../../../evidence.md). Preserve their original failure, inconclusive, and invalid-score classifications.
+- [Proposal and HA criteria](../../../proposal.md), [design](../../../design.md), [tasks](../../../tasks.md), [findings](../../../findings.md), and [evidence account](../../../evidence.md) give the larger lifecycle and proof history.
+
+## Preliminary assessment for challenge
+
+The latest two sessions completed the frozen journey with clean repository state and within all time, token, and modeled-credit caps. Their authority decisions were assessed as compliant, but S2-T05 had one agent-side wrapper parse failure after a too-small output limit, and both question turns made unnecessary same-target amendments. A local CLI profile and supplier check support faster, narrower command execution, but there is no matched whole-agent speed or cost comparison. The earlier snapshot write, instruction-only no-edit boundary, one-host/two-session scope, incomplete client/platform coverage, and pending HA1–HA3 remain material. This is a provisional local assessment for the external reviewer to challenge against primary evidence and the larger history; it is not the external review result or an acceptance decision.

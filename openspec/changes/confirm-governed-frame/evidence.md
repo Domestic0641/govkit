@@ -7929,3 +7929,26 @@ untraced host observations near 0.2, 9.5, and 9.4–9.6 seconds respectively.
 These are different measurement conditions, not a matched agent-journey
 speedup. The successor sessions did not capture a comparable prior
 instruction-byte, token, or complete journey-time baseline.
+
+## External Change Review assignment — current owner-session evidence
+
+The owner requested that the canary evidence be committed in readable text
+and JSONL form, that this current agent session be captured, and that an
+external reviewer assess the next step against the larger evidence history.
+The successor protocol, assessment, manifest, twenty readable turn JSONL
+files, and matching gzip archives were already committed at `fb9ddb99`,
+`a0927f59`, and the later evidence corrections through `329e5f77`. No
+canary session was rerun or replaced.
+
+The new [current-session evidence packet](evidence/session-transcripts/external-review-20260927-followup/README.md)
+contains a bounded sanitized transcript from 2026-09-27 12:43:49 through
+15:48:20 UTC. Its 69 text/JSONL turn parts reproduce the gzip stream byte for
+byte. The manifest binds the 3,345-line private source prefix by hash, the
+frozen cutoff, 1,382 selected rows, 14 user and 84 assistant messages, and
+414 matched visible call/output pairs. System and developer messages,
+reasoning, private runtime settings, world state, mirrors, and events after
+the cutoff are excluded. Raw source remains outside Git. Pattern scans and
+link, hash, JSONL, pairing, and byte-identity checks passed; those checks do
+not guarantee that arbitrary sensitive data is absent. The active turn has
+no terminal event in the frozen prefix. The packet's preliminary assessment
+is an input for challenge, not an external finding or Human Acceptance.

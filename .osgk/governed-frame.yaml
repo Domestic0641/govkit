@@ -1,10 +1,9 @@
 frame:
   authority:
-    grant: "Resolve Task 26.9 through a reviewed replacement two-session journey after the stopped first attempt. Authorize exactly two new fresh independent ten-turn Codex-through-Paseo sessions in a disposable read-only fixture using GPT-6 Sol low, capped at 180 seconds per turn, 1,800 seconds per session, 4,000,000 input tokens per session, 8,000,000 combined input tokens, and 50 modeled credits total for this new pair. No purchase or result-driven retry. Preserve the earlier stopped sessions and primary evidence. Complete Plan Review before subject dispatch; after stable review, execute only this exact run and its evidence/checkpoint, then return to Change Review if delivery is complete. No Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or publication without separate authority."
+    grant: "For confirm-governed-frame, verify and preserve the already committed Task 26.9 canary evidence; prepare and commit a sanitized, bounded evidentiary transcript of this current agent session with exact provenance and limits; prepare a read-only external Change Review Stage 1 handoff at an exact remotely inspectable checkpoint, including the larger evidence history and this agent's preliminary assessment. One safe ordinary non-force publication attempt for that exact outbound checkpoint is authorized by the handoff Direction if Operations' gates pass. No new paid agent sessions, result-driven retry, Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or unrelated publication."
     provenance:
-      - "Owner answered 'Approve these new limits and plan review' to the exact new two-session proposal."
-      - "Earlier Task 26.9 run grant exhausted after one complete and one stopped session, preserved at 03127e9b."
-      - "Task 26.11 guidance correction delivered at d01c97e4; Change Review waits for Task 26.9."
+      - "Owner request: commit canary evidence, prepare current-session evidentiary transcript, and hand off to an external reviewer for contextual recommendations."
+      - "Canary protocol and successor evidence already checkpointed through 329e5f77; stable Change Review with HA1-HA3 pending."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
