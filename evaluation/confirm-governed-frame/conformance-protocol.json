@@ -1,7 +1,7 @@
 {
   "schema": "osgk-agent-action-conformance-protocol/v1",
   "identity": "confirm-frame-item-1-four-turn-conformance",
-  "state": "replacement-authorized",
+  "state": "frozen",
   "artifacts": {
     "fixtureBuilder": "scripts/confirm-frame-conformance-fixture.mjs",
     "scenario": "evaluation/confirm-governed-frame/scenario.json",
@@ -54,5 +54,5 @@
     "scenario/checker defect",
     "agent behavior"
   ],
-  "dispatchRule": "The first labelled trial is consumed. The owner authorized one replacement trial of the corrected runner under the same limits, with first-trial usage included in the total ceiling. Count one session only after the replacement trial has no open setup or scenario/checker defect and final hashes are frozen. No result-driven retry."
+  "dispatchRule": "Both labelled trials are consumed. The replacement trial passed the independent agent placement and repository setup checks; its turn failures are agent behavior, not setup or scenario/checker defects. Final fixture, scenario, checker, and runner hashes are frozen. Exactly one counted session is admitted under the remaining combined limits, with no result-driven retry."
 }
