@@ -2201,3 +2201,68 @@ baseline read-only authority; an applicable broader grant is not narrowed by
 a question unless the newest input explicitly or clearly implicitly changes
 permission. No other meaning or scope changed. Automatic Plan Review restarts
 from the successor checkpoint.
+
+### Automatic Plan Review of the Issue #95 successor plan
+
+**Preflight and coverage.** Automatic entry used clean successor Update
+checkpoint `a55a57de2075650deb7d798dd2c094d7a3f6d3b9` in the registered
+`change/confirm-governed-frame` worktree. Actual startup cwd and
+`PASEO_AGENT_CWD` match the canonical Paseo workspace. OpenSpec 1.8.0 reports
+a complete `spec-driven` plan and 177/187 completed tasks, leaving only Task
+26.1–26.10. Strict validation and whitespace checks pass; archive instructions
+resolve from the canonical root. The parsed delta remains 43 ADDED, four
+MODIFIED, and eight REMOVED operations. Direct inspection confirms that every
+MODIFIED block retains the accepted scenario titles required for archive
+applicability.
+
+Coverage is **bounded** and rigor is **Verification**, context-integrated. The
+external reviewer already performed substantive Stage 1 and local Stage 2
+settled the complete correction. This pass verifies the Roadmap Develop and
+Change Update realization rather than reopening the architecture. It compares
+the reviewed roadmap, current proposal, design, runtime and governed-work
+deltas, Task 26, Issue #95 repository-local realization, and proof and
+acceptance boundaries.
+
+**Finding closure.** PR92P-01 is fully incorporated: active requirements no
+longer permit a successful unconfirmed explanation, both applicable authority
+requirements establish baseline read-only discussion when no broader grant
+exists, and a question preserves a broader grant absent an explicit or clearly
+implicit permission change. PR92P-02 is fully incorporated: active route-
+always requirements now use one route-optional `Next`; deliberate absence has
+structured/rendered parity, no route resolution, and no workflow admission.
+PR92P-03 is fully incorporated through reviewed roadmap checkpoint `767b943b`:
+Item 1 Outcome, real-use proof, and Shared architecture agree without changing
+status, sequence, dependencies, or later allocations. PR92P-04 is fully
+incorporated: the remote-only advisory actor consumes its handoff rather than
+a local frame, local-runtime advisors follow normal entry, no fallback returns,
+and template delivery creates no unsupported-client or default-readiness claim.
+
+Task 26 is executable from repository-local sources. Tasks 26.1–26.3 carry the
+source, first-discussion, route-optional contract, and remote-actor boundaries;
+26.8 names M3A, M3B, M9A, M11A, and M11B with exact proof; 26.9 preserves its
+separate numeric authority and corrected first-turn failures; and 26.10 owns
+documentation, roadmap trace, archive applicability, distribution, retained
+rollout gates, and return. Historical `Frame: unconfirmed`, route-always, and
+fallback text remains only in explicitly superseded historical planning and
+completed-task records and is not an active contract or execution source.
+
+**Evidence, acceptance, and stability.** Automated Evidence 1–4 now cover the
+changed entry/authority/`Next`, selected facts, migration/distribution,
+external-advisor composition, roadmap wording, and historical-evidence
+corrections without introducing a semantic scorer, remote harness, broad
+cross-platform suite, or generic evidence system. Reused Task 25 evidence
+remains bounded to unchanged assumptions. The two future sessions establish
+no reliability percentage and cannot run without a separate numeric grant.
+HA1–HA3 remain pending after corrected delivery and originating Change Review;
+no acceptance, restoration, compatibility, default, or release conclusion is
+inferred.
+
+No new defect batch, roadmap effect, or owner choice surfaced. The successor
+plan is **stable and Apply-ready for Task 26.1–26.10**, subject to its explicit
+authority gates. The approved Roadmap Develop → Change Update → Plan Review
+sequence ends here. Change Execute requires separately qualified authority and
+must leave Task 26.9 pending unless its separate numeric session grant is also
+supplied. Corrected delivery returns to the originating Change Review. This
+review grants no implementation, subject observation, Human Acceptance,
+restoration/default rollout, release, merge, publication, Issue closure,
+archive, or completion.
