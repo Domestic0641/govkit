@@ -5,10 +5,10 @@ This brief develops the advisory improvement proposal
 a specification, implementation plan, service-deployment instruction, or
 authority to collect agent telemetry or archive session content.
 
-The proposal deliberately absorbs the earlier
+The proposal deliberately expands and renames the existing active
 `durable-agent-session-provenance` opportunity into a broader architecture.
-The predecessor packet is preserved in the dated improvement archive on this
-branch.
+Its substantive research is incorporated here rather than independently
+archived or left as a competing active packet.
 
 ## Decision question
 
@@ -649,28 +649,29 @@ source evidence without timestamps or local source state.
 The capability does not impose unacceptable setup, maintenance, latency,
 privacy, or infrastructure burden.
 
-## Portfolio disposition of the predecessor proposal
+## Portfolio relationship to the predecessor proposal
 
-The predecessor `durable-agent-session-provenance` packet is not rejected.
+The predecessor `durable-agent-session-provenance` packet is not rejected or
+archived by this capture.
 
-Its validated research and architecture are incorporated here. On this branch
-the original files are moved unchanged into:
+This intake treats the broader proposal as an **enhancement/rename of that one
+active identity**. Its validated research and architecture are incorporated
+here, and the narrower active path is replaced by the expanded active packet on
+this intake branch.
 
-`improvements/archive/2026-09-27-durable-agent-session-provenance/`
-
-The new observability/provenance proposal becomes the one active owner of:
+The expanded observability/provenance proposal becomes the one active owner of:
 
 - commit-to-native-session association;
 - Pi/Codex provenance research;
 - the external manifest concept;
-- archive/integrity/privacy semantics; and
-- the bounded native-provenance proof.
+- archive/integrity/privacy semantics;
+- the bounded native-provenance proof; and
+- the broader cross-agent telemetry/correlation opportunity.
 
-A later lifecycle should not plan both packets independently.
-
-If this broader proposal were ever abandoned before adoption, a future
-portfolio review could deliberately reactivate the narrower archived idea, but
-there should not be two active competing packets now.
+This replacement does not adopt the proposal into a roadmap or change and does
+not constitute an archive/disposition decision under the owning lifecycle. It
+only avoids two competing active improvement identities for one combined
+opportunity.
 
 ## Likely sequencing if a roadmap is later justified
 
