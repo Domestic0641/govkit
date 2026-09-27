@@ -7,13 +7,13 @@ The delivery still has open Tasks 25.9–25.12.
 
 ## Read the serial record
 
-Start with [the manifest](manifest.json), then inspect these gzip JSONL files:
+Start with [the manifest](manifest.json), then inspect the primary UTF-8 JSONL turn files in order. The gzip files remain byte-identical archives.
 
 | File | Contents |
 | --- | --- |
-| [root-session.jsonl.gz](root-session.jsonl.gz) | The executing agent's visible session from 18:53:16 to the 21:15:41 UTC cutoff. It includes the implementation, prior test commands and responses, scored-run dispatch, and the beginning of this packet request. The current turn was still active at the cutoff. |
-| [control-session.jsonl.gz](control-session.jsonl.gz) | All five terminal turns of the instruction-only control, from its archived provider rollout. |
-| [treatment-session.jsonl.gz](treatment-session.jsonl.gz) | All five terminal turns of the CLI treatment, from its archived provider rollout. |
+| [Root session turn files](root-session.turns/README.md) | The executing agent's visible session from 18:53:16 to the 21:15:41 UTC cutoff. It includes the implementation, prior test commands and responses, scored-run dispatch, and the beginning of this packet request. The current turn was still active at the cutoff. [Turn manifest](root-session.turns.manifest.json); [gzip archive](root-session.jsonl.gz). |
+| [Control turn files](control-session.turns/README.md) | All five terminal turns of the instruction-only control. [Turn manifest](control-session.turns.manifest.json); [gzip archive](control-session.jsonl.gz). |
+| [Treatment turn files](treatment-session.turns/README.md) | All five terminal turns of the CLI treatment. [Turn manifest](treatment-session.turns.manifest.json); [gzip archive](treatment-session.jsonl.gz). |
 | [deterministic-checks.jsonl.gz](deterministic-checks.jsonl.gz) | Five fresh validation commands with arguments, timestamped stdout/stderr chunks, elapsed milliseconds, exit codes, and terminal status. |
 
 Each session row has the raw source line's `sourceOrdinal`, wall-clock
@@ -26,16 +26,24 @@ starts, five completions, and complete call/output pairing.
 
 The earlier [scored capture and finding manifest](../paired-canary-20260926/manifest.json)
 remain the authoritative run report. The two files there retain the runner's
-own source ordinals and scored prompt validation. This packet adds selected
+own source ordinals and scored prompt validation; [control](../paired-canary-20260926/control.turns/README.md) and [treatment](../paired-canary-20260926/treatment.turns/README.md) turn files expose their sanitized rows directly. This packet adds selected
 provider context and the executing agent's longer session. The committed
-[historical fresh-session export](../ha-fresh-session.jsonl.gz) is the source
+[historical fresh-session turn files](../ha-fresh-session.turns/README.md) are the source
 for the original prompt and `missing-judgment` audit.
 
 The two `export-session.mjs` and `capture-tests.mjs` files show how this packet
 was produced. Raw provider rollouts and the unsanitized private run report were
-not committed. The export excludes hidden reasoning and duplicate event
-mirrors. It redacts home and temporary paths, UUIDs, emails, and recognized
-credential forms. The manifest records source and export hashes, event counts,
+not committed. A later transport audit found developer-message rows and
+private thread-settings records in all three earlier agent archives, plus raw
+workspace IDs in the root archive. With the owner's approval, the current
+gzip files were corrected by removing only those private rows and replacing
+the workspace IDs with stable placeholders.
+Their source ordinals and cutoffs remain unchanged. The manifest preserves the
+prior gzip hashes and lists the removed source ordinals. Earlier Git history
+still contains the superseded bytes; this correction does not erase it.
+The current exports exclude hidden reasoning and duplicate event mirrors and
+redact home and temporary paths, UUIDs, workspace IDs, emails, and recognized
+credential forms. Per-session turn manifests record each file's path, SHA-256, source-ordinal range, row count, tool-call and output counts, and the SHA-256 of the complete sanitized stream. They also verify that concatenating the turn files equals decompressing the corrected gzip archive. The packet manifest records source and export hashes, event counts,
 usage, and cutoff. Tool outputs can themselves be truncated by the client;
 redaction cannot reconstruct omitted content. The agent session's provider
 usage includes repeated cached context and is not a cost figure.

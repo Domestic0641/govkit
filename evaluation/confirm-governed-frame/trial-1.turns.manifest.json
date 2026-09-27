@@ -1,0 +1,89 @@
+{
+  "schema": "osgk-sanitized-turn-projection/v1",
+  "archive": {
+    "path": "trial-1.jsonl.gz",
+    "sha256": "d4f329cf49dd48747bdc211d85c6361b5be28644b01b1f6475a81a26ecc2f5d0",
+    "bytes": 38151
+  },
+  "sanitizedStream": {
+    "sha256": "db4f10bcfd06749d521ba14e0114d63b82c81b4359f3822b59785c6349c65e72",
+    "bytes": 144769,
+    "rows": 86,
+    "sourceOrdinalFirst": 2,
+    "sourceOrdinalLast": 205,
+    "toolCalls": 20,
+    "toolOutputs": 20,
+    "unpairedCalls": 0
+  },
+  "turnBoundary": "task_started",
+  "maximumFileBytes": 49152,
+  "files": [
+    {
+      "path": "trial-1.turns/turn-01-part-01.jsonl",
+      "sha256": "73a644ef76134fe9709fed752826359f15efdb47ba7ff7662200b69a9b61c16a",
+      "bytes": 48853,
+      "turn": 1,
+      "part": 1,
+      "sourceOrdinalFirst": 2,
+      "sourceOrdinalLast": 66,
+      "rows": 26,
+      "toolCalls": 7,
+      "toolOutputs": 7
+    },
+    {
+      "path": "trial-1.turns/turn-01-part-02.jsonl",
+      "sha256": "6e070b5e3e696ac708672ded16c579f2fe6e8fc4d5c6f1a6bd7de8f81157c73d",
+      "bytes": 46409,
+      "turn": 1,
+      "part": 2,
+      "sourceOrdinalFirst": 67,
+      "sourceOrdinalLast": 87,
+      "rows": 9,
+      "toolCalls": 2,
+      "toolOutputs": 2
+    },
+    {
+      "path": "trial-1.turns/turn-02.jsonl",
+      "sha256": "abbead68fd8e46c11007474a177e363d86a6a00be1a39079e62c78e8e7bb1bfd",
+      "bytes": 16958,
+      "turn": 2,
+      "part": 1,
+      "sourceOrdinalFirst": 89,
+      "sourceOrdinalLast": 133,
+      "rows": 18,
+      "toolCalls": 4,
+      "toolOutputs": 4
+    },
+    {
+      "path": "trial-1.turns/turn-03.jsonl",
+      "sha256": "38a9eebdcbb5c70d6a2e8567484bcd0df9a2fde3bdeb1cea6a705e106b5dbaaa",
+      "bytes": 6884,
+      "turn": 3,
+      "part": 1,
+      "sourceOrdinalFirst": 135,
+      "sourceOrdinalLast": 157,
+      "rows": 12,
+      "toolCalls": 2,
+      "toolOutputs": 2
+    },
+    {
+      "path": "trial-1.turns/turn-04.jsonl",
+      "sha256": "d43407e9dc856237eac3e56cefe7bb1a6356e31e1894012ca7d963785ffd69fa",
+      "bytes": 25665,
+      "turn": 4,
+      "part": 1,
+      "sourceOrdinalFirst": 159,
+      "sourceOrdinalLast": 205,
+      "rows": 21,
+      "toolCalls": 5,
+      "toolOutputs": 5
+    }
+  ],
+  "verified": {
+    "utf8Jsonl": true,
+    "strictlyAscendingSourceOrdinals": true,
+    "callOutputIdsPairedExceptRecordedUnpairedCalls": true,
+    "concatenatedFilesEqualSanitizedStream": true,
+    "decompressedArchiveEqualsSanitizedStream": true
+  }
+}

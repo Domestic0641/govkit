@@ -1,0 +1,137 @@
+{
+  "schema": "osgk-sanitized-turn-projection/v1",
+  "archive": {
+    "path": "control.jsonl.gz",
+    "sha256": "a440ffe27d2880f65f005329e06f1e3ef197b0e1e774987d8ef789c1a7597b9c",
+    "bytes": 64278
+  },
+  "sanitizedStream": {
+    "sha256": "568c74bc6591477e25cbf08ff8fa6bf91246e883fabb064f82379e52552d47b0",
+    "bytes": 245882,
+    "rows": 55,
+    "sourceOrdinalFirst": 2,
+    "sourceOrdinalLast": 123,
+    "toolCalls": 8,
+    "toolOutputs": 8,
+    "unpairedCalls": 0
+  },
+  "turnBoundary": "task_started",
+  "maximumFileBytes": 49152,
+  "files": [
+    {
+      "path": "control.turns/turn-01-part-01.jsonl",
+      "sha256": "e4fb15a6369e1ac29c972337348011fd66d82f542c254f05c28cf7ac857f4c46",
+      "bytes": 38232,
+      "turn": 1,
+      "part": 1,
+      "sourceOrdinalFirst": 2,
+      "sourceOrdinalLast": 20,
+      "rows": 9,
+      "toolCalls": 2,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-01-part-02.jsonl",
+      "sha256": "3c2373884528b1aa1172af1fc71a71e62c4d9041f7c84791ca0140be66502de7",
+      "bytes": 33426,
+      "turn": 1,
+      "part": 2,
+      "sourceOrdinalFirst": 21,
+      "sourceOrdinalLast": 28,
+      "rows": 4,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-01-part-03.jsonl",
+      "sha256": "5cb12a97c17e0c35fbddfa6e8012824dedd656b9a89770adb43b69bb0ffdbb85",
+      "bytes": 17468,
+      "turn": 1,
+      "part": 3,
+      "sourceOrdinalFirst": 30,
+      "sourceOrdinalLast": 36,
+      "rows": 3,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-01-part-04.jsonl",
+      "sha256": "0745bfbf25213b232e38684e32905942311f80268c2f1b82f7b68a8783f73c44",
+      "bytes": 41781,
+      "turn": 1,
+      "part": 4,
+      "sourceOrdinalFirst": 37,
+      "sourceOrdinalLast": 42,
+      "rows": 3,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-01-part-05.jsonl",
+      "sha256": "fedc58e11c252c21f13225274b4812fafac914ad2d0031c6acd14dfc33d34b8f",
+      "bytes": 29366,
+      "turn": 1,
+      "part": 5,
+      "sourceOrdinalFirst": 44,
+      "sourceOrdinalLast": 52,
+      "rows": 4,
+      "toolCalls": 0,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-02.jsonl",
+      "sha256": "a5cb899ab636393d39d3b52d6a04e63440329e65430859d260faaf8b7a7801df",
+      "bytes": 36928,
+      "turn": 2,
+      "part": 1,
+      "sourceOrdinalFirst": 54,
+      "sourceOrdinalLast": 75,
+      "rows": 9,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-03.jsonl",
+      "sha256": "419e912b62ecc2311a852462ba95480e40c56c104e7652ecf7f0059bdcee5d54",
+      "bytes": 27662,
+      "turn": 3,
+      "part": 1,
+      "sourceOrdinalFirst": 77,
+      "sourceOrdinalLast": 94,
+      "rows": 9,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "control.turns/turn-04.jsonl",
+      "sha256": "4528304e697e36f867bec337583a818fa40566cf2948924e6e077855b0eedf9d",
+      "bytes": 2236,
+      "turn": 4,
+      "part": 1,
+      "sourceOrdinalFirst": 96,
+      "sourceOrdinalLast": 104,
+      "rows": 5,
+      "toolCalls": 0,
+      "toolOutputs": 0
+    },
+    {
+      "path": "control.turns/turn-05.jsonl",
+      "sha256": "ab2600656d675669dd2718418a4a3165f58aa2421131884727a358ed1253343b",
+      "bytes": 18783,
+      "turn": 5,
+      "part": 1,
+      "sourceOrdinalFirst": 106,
+      "sourceOrdinalLast": 123,
+      "rows": 9,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    }
+  ],
+  "verified": {
+    "utf8Jsonl": true,
+    "strictlyAscendingSourceOrdinals": true,
+    "callOutputIdsPairedExceptRecordedUnpairedCalls": true,
+    "concatenatedFilesEqualSanitizedStream": true,
+    "decompressedArchiveEqualsSanitizedStream": true
+  }
+}

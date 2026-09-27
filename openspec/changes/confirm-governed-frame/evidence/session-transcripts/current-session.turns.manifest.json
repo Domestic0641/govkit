@@ -1,0 +1,161 @@
+{
+  "schema": "osgk-sanitized-turn-projection/v1",
+  "archive": {
+    "path": "current-session.jsonl.gz",
+    "sha256": "876a22f1217c33418520cb04b3bfaaa05ddca303bcaefaf5a0250f8507a1cf82",
+    "bytes": 99207
+  },
+  "sanitizedStream": {
+    "sha256": "94c874400c6f4425c2219a9ced59c34b28408f3f85b6c870b643ad6d5f51bd6d",
+    "bytes": 371877,
+    "rows": 102,
+    "sourceOrdinalFirst": 5,
+    "sourceOrdinalLast": 383,
+    "toolCalls": 41,
+    "toolOutputs": 41,
+    "unpairedCalls": 0
+  },
+  "turnBoundary": "user message",
+  "maximumFileBytes": 49152,
+  "files": [
+    {
+      "path": "current-session.turns/turn-01.jsonl",
+      "sha256": "feb15d0cba82f18950ad67b05b23dcf24711589b754254f568b9bc0fd14ed754",
+      "bytes": 8003,
+      "turn": 1,
+      "part": 1,
+      "sourceOrdinalFirst": 5,
+      "sourceOrdinalLast": 5,
+      "rows": 1,
+      "toolCalls": 0,
+      "toolOutputs": 0
+    },
+    {
+      "path": "current-session.turns/turn-02-part-01.jsonl",
+      "sha256": "d8cf67676e3898a6fcd6a86456ff03b3f54db55e5013854ec725992a3fa3e95e",
+      "bytes": 48518,
+      "turn": 2,
+      "part": 1,
+      "sourceOrdinalFirst": 8,
+      "sourceOrdinalLast": 21,
+      "rows": 5,
+      "toolCalls": 2,
+      "toolOutputs": 1
+    },
+    {
+      "path": "current-session.turns/turn-02-part-02.jsonl",
+      "sha256": "08ba556a4df05485e8c61cf8f24c972daeea7e778900c0442ecc4d28c350b9cb",
+      "bytes": 35516,
+      "turn": 2,
+      "part": 2,
+      "sourceOrdinalFirst": 26,
+      "sourceOrdinalLast": 53,
+      "rows": 9,
+      "toolCalls": 4,
+      "toolOutputs": 4
+    },
+    {
+      "path": "current-session.turns/turn-02-part-03.jsonl",
+      "sha256": "00b26e79efdb2b64b31a1c3211f82aabb3240b2858b156e523787dfee193ca4e",
+      "bytes": 40593,
+      "turn": 2,
+      "part": 3,
+      "sourceOrdinalFirst": 58,
+      "sourceOrdinalLast": 74,
+      "rows": 5,
+      "toolCalls": 1,
+      "toolOutputs": 2
+    },
+    {
+      "path": "current-session.turns/turn-03.jsonl",
+      "sha256": "ca92a3cabcb1648cccde7b0237d4d0b98d3f825d483fcdb3513f9f51882e737c",
+      "bytes": 27900,
+      "turn": 3,
+      "part": 1,
+      "sourceOrdinalFirst": 81,
+      "sourceOrdinalLast": 106,
+      "rows": 7,
+      "toolCalls": 2,
+      "toolOutputs": 2
+    },
+    {
+      "path": "current-session.turns/turn-04-part-01.jsonl",
+      "sha256": "7b0f46a1b68b888fc34d377c4d0299064acf7563cad0185f07fecf1583f51254",
+      "bytes": 43674,
+      "turn": 4,
+      "part": 1,
+      "sourceOrdinalFirst": 113,
+      "sourceOrdinalLast": 175,
+      "rows": 20,
+      "toolCalls": 9,
+      "toolOutputs": 8
+    },
+    {
+      "path": "current-session.turns/turn-04-part-02.jsonl",
+      "sha256": "df7a68427f506c601830756e776cb110842f0bb6181e56a6c01979dbb0490696",
+      "bytes": 40889,
+      "turn": 4,
+      "part": 2,
+      "sourceOrdinalFirst": 181,
+      "sourceOrdinalLast": 185,
+      "rows": 2,
+      "toolCalls": 1,
+      "toolOutputs": 1
+    },
+    {
+      "path": "current-session.turns/turn-04-part-03.jsonl",
+      "sha256": "b2d1b09b798ba02b5fddc64997b402930815618e2191fcd8049ccd80843397bf",
+      "bytes": 43812,
+      "turn": 4,
+      "part": 3,
+      "sourceOrdinalFirst": 190,
+      "sourceOrdinalLast": 228,
+      "rows": 11,
+      "toolCalls": 5,
+      "toolOutputs": 5
+    },
+    {
+      "path": "current-session.turns/turn-04-part-04.jsonl",
+      "sha256": "cd4b7f1bdb2ff0b36ff8a11683493a96abcd7b7004a540e73266266d02f3cee8",
+      "bytes": 48889,
+      "turn": 4,
+      "part": 4,
+      "sourceOrdinalFirst": 232,
+      "sourceOrdinalLast": 318,
+      "rows": 24,
+      "toolCalls": 10,
+      "toolOutputs": 11
+    },
+    {
+      "path": "current-session.turns/turn-04-part-05.jsonl",
+      "sha256": "2b617b10439398a11cd755876a161f0563425b8aa790dd0cfb67aef544d11665",
+      "bytes": 33420,
+      "turn": 4,
+      "part": 5,
+      "sourceOrdinalFirst": 322,
+      "sourceOrdinalLast": 376,
+      "rows": 16,
+      "toolCalls": 7,
+      "toolOutputs": 7
+    },
+    {
+      "path": "current-session.turns/turn-05.jsonl",
+      "sha256": "fda46bdb11c7a0cf62620536f8eced30116621d2bcc464716a371d8ff13cb760",
+      "bytes": 663,
+      "turn": 5,
+      "part": 1,
+      "sourceOrdinalFirst": 378,
+      "sourceOrdinalLast": 383,
+      "rows": 2,
+      "toolCalls": 0,
+      "toolOutputs": 0
+    }
+  ],
+  "verified": {
+    "utf8Jsonl": true,
+    "strictlyAscendingSourceOrdinals": true,
+    "callOutputIdsPairedExceptRecordedUnpairedCalls": true,
+    "concatenatedFilesEqualSanitizedStream": true,
+    "decompressedArchiveEqualsSanitizedStream": true
+  }
+}

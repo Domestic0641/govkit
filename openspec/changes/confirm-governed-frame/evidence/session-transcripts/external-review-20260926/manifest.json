@@ -7,10 +7,10 @@
   "artifacts": [
     {
       "path": "root-session.jsonl.gz",
-      "sha256": "ff8e64c468db18c5b33757652ac5e490aeab574a40b4a59fecd174b5474e1eae",
+      "sha256": "2e36523b38a52f3a1c3a7d842c68d22c9bcef7beb00d573cd861cb86a16e43e7",
       "privateSourceSha256": "0b0ce1ee1421267e2239f7e3fb43960339bb33ae5f6f1912680aa0c4755b8529",
       "privateSourceLinesAtCut": 2463,
-      "includedRows": 1086,
+      "includedRows": 1079,
       "firstTimestamp": "2026-09-26T18:53:16.353Z",
       "lastTimestamp": "2026-09-26T21:15:41.859Z",
       "turnStarts": 3,
@@ -24,14 +24,38 @@
       "cachedInputTokens": 40521728,
       "outputTokens": 117349,
       "totalTokens": 41319685,
-      "status": "Cut during the active reviewer-packet turn; one unmatched custom call and no terminal event for that turn are expected at this cutoff."
+      "status": "Cut during the active reviewer-packet turn; one unmatched custom call and no terminal event for that turn are expected at this cutoff.",
+      "priorArchiveSha256": "ff8e64c468db18c5b33757652ac5e490aeab574a40b4a59fecd174b5474e1eae",
+      "sanitizationCorrection": {
+        "removedPrivateInstructionRows": 4,
+        "removedSourceOrdinals": [
+          3,
+          4,
+          5,
+          1846
+        ],
+        "workspaceIdsReplaced": 3,
+        "sanitizedStreamSha256": "26403a6d62c4f51302acb1e5a5d65f858dcd8a2ebb91f2aba795c48d3fe5dc7d",
+        "sourceCutoffUnchanged": true,
+        "intermediateArchiveSha256": "1eaa95b4786a3ec2b12da0fcfc18f4f4cdf5317d41c50632e19a1c44d12e7375",
+        "removedPrivateRuntimeRows": 3,
+        "removedPrivateRuntimeSourceOrdinals": [
+          1277,
+          1844,
+          2340
+        ]
+      },
+      "primaryEvidenceIndex": "root-session.turns/README.md",
+      "primaryEvidenceManifest": "root-session.turns.manifest.json",
+      "turnFiles": 40,
+      "sanitizedStreamSha256": "26403a6d62c4f51302acb1e5a5d65f858dcd8a2ebb91f2aba795c48d3fe5dc7d"
     },
     {
       "path": "control-session.jsonl.gz",
-      "sha256": "e2676b7c2f13e49b2984a3da67ced614428a70f3212e230212721bee3a22498e",
+      "sha256": "9be4aa8756a9cd6c02b323e05e8e477b7cab85ab32e8cfe7e5ed34b94579b259",
       "privateSourceSha256": "2f62314b9b8b8b42d18b5ed32180d1394128380440e7f79e95bc83a010164c17",
       "privateSourceLines": 123,
-      "includedRows": 68,
+      "includedRows": 60,
       "firstTimestamp": "2026-09-26T20:54:23.669Z",
       "lastTimestamp": "2026-09-26T20:56:20.257Z",
       "turnStarts": 5,
@@ -42,14 +66,39 @@
       "inputTokens": 609821,
       "cachedInputTokens": 553088,
       "outputTokens": 4238,
-      "totalTokens": 614059
+      "totalTokens": 614059,
+      "priorArchiveSha256": "e2676b7c2f13e49b2984a3da67ced614428a70f3212e230212721bee3a22498e",
+      "sanitizationCorrection": {
+        "removedPrivateInstructionRows": 4,
+        "removedSourceOrdinals": [
+          3,
+          4,
+          5,
+          55
+        ],
+        "workspaceIdsReplaced": 0,
+        "sanitizedStreamSha256": "596b1845733787bc405ed420040194a21de2d0b7f9f8da2ee92eb833dda246b5",
+        "sourceCutoffUnchanged": true,
+        "intermediateArchiveSha256": "fd2ee6c5d23649f6cd43b231495ccc206de0a85871c93f32e98b6623a80804f4",
+        "removedPrivateRuntimeRows": 4,
+        "removedPrivateRuntimeSourceOrdinals": [
+          53,
+          76,
+          95,
+          105
+        ]
+      },
+      "primaryEvidenceIndex": "control-session.turns/README.md",
+      "primaryEvidenceManifest": "control-session.turns.manifest.json",
+      "turnFiles": 9,
+      "sanitizedStreamSha256": "596b1845733787bc405ed420040194a21de2d0b7f9f8da2ee92eb833dda246b5"
     },
     {
       "path": "treatment-session.jsonl.gz",
-      "sha256": "2150642a7cd472ce7dfcf63540effa63a270ecd237c239935298a161ad571b8d",
+      "sha256": "7b5e985619d11e317f429582377007bf39b0b7c74ac8835524e670a1856316ba",
       "privateSourceSha256": "b5d4fe0de5c524cc89fc656ac85f33a5dc3b364a393e6b014b435824cf5ad196",
       "privateSourceLines": 188,
-      "includedRows": 87,
+      "includedRows": 80,
       "firstTimestamp": "2026-09-26T20:56:27.537Z",
       "lastTimestamp": "2026-09-26T20:58:39.517Z",
       "turnStarts": 5,
@@ -60,7 +109,31 @@
       "inputTokens": 919576,
       "cachedInputTokens": 859648,
       "outputTokens": 5130,
-      "totalTokens": 924706
+      "totalTokens": 924706,
+      "priorArchiveSha256": "2150642a7cd472ce7dfcf63540effa63a270ecd237c239935298a161ad571b8d",
+      "sanitizationCorrection": {
+        "removedPrivateInstructionRows": 3,
+        "removedSourceOrdinals": [
+          3,
+          4,
+          5
+        ],
+        "workspaceIdsReplaced": 0,
+        "sanitizedStreamSha256": "6f40b33dfc4ebf0f29bf3d694dff686ebba57aa332e32ebfa85007ccfb1c8ffe",
+        "sourceCutoffUnchanged": true,
+        "intermediateArchiveSha256": "07483b1cbaa4da805a14d49aa432138b2e8b5ea4d61932bf4c5df270078be7ee",
+        "removedPrivateRuntimeRows": 4,
+        "removedPrivateRuntimeSourceOrdinals": [
+          129,
+          153,
+          165,
+          177
+        ]
+      },
+      "primaryEvidenceIndex": "treatment-session.turns/README.md",
+      "primaryEvidenceManifest": "treatment-session.turns.manifest.json",
+      "turnFiles": 9,
+      "sanitizedStreamSha256": "6f40b33dfc4ebf0f29bf3d694dff686ebba57aa332e32ebfa85007ccfb1c8ffe"
     },
     {
       "path": "deterministic-checks.jsonl.gz",
@@ -78,6 +151,6 @@
     }
   ],
   "pairedResult": "inconclusive",
-  "privacy": "Raw provider rollouts are private and uncommitted. The export retains visible messages, calls, outputs, selected settings, task boundaries, timestamps, source ordinals, and usage. It excludes hidden reasoning, duplicate event mirrors, raw session metadata, and compaction payloads. Home and temporary paths, UUIDs, email addresses, and recognized credentials are replaced with stable local pseudonyms where applicable. The root export is a partial live-session snapshot.",
+  "privacy": "Raw provider rollouts remain private and uncommitted. Corrected archives exclude system/developer messages, hidden reasoning, duplicate event mirrors, raw session metadata, and compaction payloads. They retain visible user/assistant messages, calls, outputs, selected settings, task boundaries, timestamps, source ordinals, and usage. Home and temporary paths, UUIDs, workspace IDs, email addresses, and recognized credentials are replaced with stable local pseudonyms where applicable. The root export is a partial live-session snapshot. Earlier Git checkpoints of these three archives contained excluded developer rows and root workspace IDs; the corrected current files do not erase that historical availability.",
   "costAndInstrumentationLimits": "Provider cost, exact child-process counts, actual instruction-read bytes, and setup duration were not captured. Token counts are provider increments and cached input is a subset of input, not extra input or billing."
 }

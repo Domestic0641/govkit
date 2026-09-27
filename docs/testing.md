@@ -62,3 +62,20 @@ integration, platform, and release protection even when it is expensive.
 Change-local evidence records what was observed and decided at delivery time.
 This guide records current rationale. The executable inventory determines what
 runs in each tier.
+
+## Agent session evidence transport
+
+For an authorized sanitized agent-session archive, publish the primary record
+as UTF-8 JSONL files grouped by conversational turn. Use
+[`scripts/project-sanitized-session-turns.py`](../scripts/project-sanitized-session-turns.py)
+on the retained `.jsonl.gz` archive. It copies each sanitized JSONL row byte for
+byte, splitting large turns into numbered parts at row boundaries so each text
+file can be fetched directly from GitHub. Keep the gzip as an archival copy.
+
+Publish the generated turn-file index and manifest with the evidence. The
+manifest records every part's path, SHA-256, source-ordinal range, row count,
+tool-call count, and tool-output count; it also records the complete sanitized
+stream hash and verifies that the ordered text files concatenate to the exact
+decompressed archive bytes. Check the existing packet's redaction and exclusion
+rules before publication. A projection does not reopen a frozen source cutoff,
+recover truncated tool output, or authorize a new agent run.
