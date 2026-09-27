@@ -7882,3 +7882,18 @@ fixture `e0d25cb1`, while preserving the first pair unchanged. A successor
 protocol, fresh sessions, terminal captures, and direct assessment are still
 future work; this plan update spends no new subject turn. A stopped new session
 would remain terminal under its frozen rules.
+
+## Task 26.9 successor journey — corrected guidance observation
+
+After stable successor Plan Review at `d896eee2`, the protocol was frozen at
+`fb9ddb99` before subject dispatch. Two fresh persistent Codex-through-Paseo
+sessions each completed all ten frozen turns on fixture `e0d25cb1` with the
+Task 26.11 corrected source. The [direct assessment](evidence/task26-successor-journey-assessment.md)
+and [capture manifest](evidence/session-transcripts/task26-successor-journey-20260927/manifest.json)
+record every terminal turn, call/output pairing, repository effect, usage,
+limits, hashes, and limitations. Both fixtures stayed clean. Combined input
+was 3,808,251 tokens and modeled cost was 29.3224 credits, within the new
+grant. The predecessor stopped attempt remains unchanged and separate. This
+observation completes Task 26.9's approved evidence method; it establishes no
+reliability rate or Human Acceptance. Change Review must assess the delivered
+change before any acceptance or restoration decision.

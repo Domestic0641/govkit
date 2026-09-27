@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Apply the owner-approved bounded amendment-guidance and snapshot-help correction to confirm-governed-frame after stable Plan Review, including Task 26.11 implementation, focused verification, evidence, checkpoint, and automatic Change Review return. Preserve the stopped Task 26.9 evidence and its exhausted two-session grant. No paid retry, replacement subject run, Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or publication without separate authority."
+    grant: "Resolve Task 26.9 through a reviewed replacement two-session journey after the stopped first attempt. Authorize exactly two new fresh independent ten-turn Codex-through-Paseo sessions in a disposable read-only fixture using GPT-6 Sol low, capped at 180 seconds per turn, 1,800 seconds per session, 4,000,000 input tokens per session, 8,000,000 combined input tokens, and 50 modeled credits total for this new pair. No purchase or result-driven retry. Preserve the earlier stopped sessions and primary evidence. Complete Plan Review before subject dispatch; after stable review, execute only this exact run and its evidence/checkpoint, then return to Change Review if delivery is complete. No Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or publication without separate authority."
     provenance:
-      - "Owner reply 'Approve' to the proposed correction: update the short returned turn-entry instruction and snapshot help, with a reviewed plan before retry."
-      - "Bounded corrected plan stable at 14f6ad6b after automatic Plan Review."
-      - "Task 26.9 grant exhausted at stopped-run evidence checkpoint 03127e9b."
+      - "Owner answered 'Approve these new limits and plan review' to the exact new two-session proposal."
+      - "Earlier Task 26.9 run grant exhausted after one complete and one stopped session, preserved at 03127e9b."
+      - "Task 26.11 guidance correction delivered at d01c97e4; Change Review waits for Task 26.9."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
