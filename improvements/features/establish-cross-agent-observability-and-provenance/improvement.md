@@ -604,16 +604,17 @@ Routine observability and optional provenance do not impose unacceptable
 latency, maintenance, privacy, infrastructure, or cognitive burden on ordinary
 governed work.
 
-## Disposition of durable-agent-session-provenance
+## Relationship to the existing durable-agent-session-provenance packet
 
-The active proposal improvements/features/durable-agent-session-provenance is
-superseded and absorbed by this proposal on adoption of this packet.
+This proposal is an **enhancement and scope expansion of the existing active
+`durable-agent-session-provenance` packet**, not a competing second active
+idea and not an archival disposition.
 
-Its problem was valid; it is not being rejected. The broader opportunity shows
-that commit-to-session lookup is naturally one component of the same identity
-and correlation substrate used for cross-agent observability.
+The existing packet's problem was valid; it is not being rejected. The broader
+opportunity shows that commit-to-session lookup is naturally one component of
+the same identity and correlation substrate used for cross-agent observability.
 
-This packet incorporates its:
+This packet carries forward its:
 
 - harness ownership boundary;
 - finalized-commit lookup model;
@@ -627,12 +628,13 @@ This packet incorporates its:
 - caution against prematurely adding Phoenix, Langfuse, or an OSGK-owned
   service solely for provenance.
 
-The original packet should therefore be archived as superseded on the branch
-that adopts this improvement, with a forward link to this proposal and with
-its original research retained for history.
+The intended intake effect is therefore to replace the narrower active packet
+with this broader active packet, preserving the predecessor's substantive
+research inside the expanded proposal/support brief. This is an improvement
+capture enhancement/rename, not a lifecycle adoption or archive disposition.
 
 No independent future roadmap or OpenSpec change should be created for the
-older packet unless later evidence shows that native provenance must be
+narrower identity unless later evidence shows that native provenance must be
 delivered independently from this broader architecture.
 
 ## Related proposals and roadmap fit
@@ -658,8 +660,8 @@ change may be sufficient.
 - Detailed architecture, inherited provenance research, candidate telemetry
   model, backend comparison, security considerations, and bounded proof:
   [support-brief.md](support-brief.md)
-- Historical precursor preserved in archive:
-  improvements/archive/2026-09-27-durable-agent-session-provenance/
+- Precursor research is incorporated into this expanded packet from the
+  existing active `durable-agent-session-provenance` proposal.
 
 ## Boundaries and limitations
 
