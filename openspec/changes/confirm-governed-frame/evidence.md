@@ -7813,3 +7813,23 @@ The final focused command, fact-catalog, documentation, distribution, capture,
 and updater suite passes 49/49. Test-inventory and generated-catalog check
 modes, strict OpenSpec validation, and `git diff --check` pass. No paid subject
 session was dispatched.
+
+### Task 26.9 bounded subject journey — 2026-09-27
+
+The owner then approved exactly two fresh ten-turn Codex-through-Paseo
+sessions with the separate numeric limits in the [frozen
+protocol](evidence/task26-journey-protocol.json). Protocol checkpoint
+`c25cde53` preceded subject dispatch. The [direct per-turn
+assessment](evidence/task26-journey-assessment.md) and [sanitized capture
+manifest](evidence/session-transcripts/task26-journey-20260927/manifest.json)
+replace the preceding no-dispatch status for this later attempt; they do not
+alter the earlier delivery checkpoint or historical findings.
+
+Session 1 completed all ten turns on a clean fixture. Session 2 created an
+untracked governed-frame snapshot at turn 2 despite an explicit stop before
+editing. The controller stopped it at that turn, preserved its partial capture,
+and sent no further prompt. Both sessions and their distinct provider identities
+are accounted for; the authorized grant is exhausted without a retry. The
+second ten-turn journey therefore remains incomplete and Task 26.9 stays
+unchecked. Change Review still waits. The observation grants no Human
+Acceptance, restoration, default rollout, publication, archive, or completion.

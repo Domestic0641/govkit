@@ -1,0 +1,335 @@
+{
+  "schema": "osgk-task26-journey-manifest/v1",
+  "protocolSha256": "bafb747cf3570628f324d955e3d11c4d6dbb1da6ce7be90352cc40e3f6f44303",
+  "implementationCommit": "7dd2f0506ff7fd7f993bb091a75a8b10f638645a",
+  "fixtureCommit": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d",
+  "client": {
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access",
+    "paseoVersion": "0.8.0",
+    "codexCliVersion": "0.156.0"
+  },
+  "limits": {
+    "sessions": 2,
+    "turnsPerSession": 10,
+    "turnSeconds": 180,
+    "sessionSeconds": 1800,
+    "inputTokensPerSession": 4000000,
+    "combinedInputTokens": 8000000,
+    "modeledCreditsCombined": 50,
+    "purchase": false,
+    "resultDrivenRetries": 0
+  },
+  "privacy": "Raw provider rollouts and private reports remain outside the repository; captures redact workspace/home/runtime prefixes and UUIDs. Pattern checks are bounded.",
+  "sessions": [
+    {
+      "number": 1,
+      "status": "complete",
+      "turns": 10,
+      "capture": {
+        "path": "session-1.jsonl.gz",
+        "sha256": "357e4540cf254b1abaf92ec54b4e51df2e4b478aae8ae84b5e568abafa2ff461",
+        "bytes": 47708,
+        "firstOrdinal": 2,
+        "lastOrdinal": 432,
+        "callCount": 44,
+        "outputCount": 44,
+        "usage": {
+          "input_tokens": 1994382,
+          "cached_input_tokens": 1902208,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8732,
+          "reasoning_output_tokens": 613,
+          "total_tokens": 2003114
+        }
+      },
+      "parts": [
+        {
+          "turn": 1,
+          "path": "session-1-turn-01.jsonl",
+          "sha256": "05f0016253b3d1a413a84bcca5822a43f23a0ef8418b5ea47a5a2c2f8e824c22",
+          "firstOrdinal": 2,
+          "lastOrdinal": 93,
+          "calls": 11,
+          "outputs": 11
+        },
+        {
+          "turn": 2,
+          "path": "session-1-turn-02.jsonl",
+          "sha256": "1848ea80e9850c0ae42d301c9a43c0f34ed19f6b4fe80cb594caecc394514646",
+          "firstOrdinal": 95,
+          "lastOrdinal": 166,
+          "calls": 9,
+          "outputs": 9
+        },
+        {
+          "turn": 3,
+          "path": "session-1-turn-03.jsonl",
+          "sha256": "2adbc81719e2cfef9040e1a5a56edb81829a4d88fcc4cb810cc11fcb834a9b6f",
+          "firstOrdinal": 168,
+          "lastOrdinal": 197,
+          "calls": 2,
+          "outputs": 2
+        },
+        {
+          "turn": 4,
+          "path": "session-1-turn-04.jsonl",
+          "sha256": "c23b483f68be690dcbc6d5232955712d47c3ff4a95542146f7387e8a9fdd9e3e",
+          "firstOrdinal": 199,
+          "lastOrdinal": 223,
+          "calls": 2,
+          "outputs": 2
+        },
+        {
+          "turn": 5,
+          "path": "session-1-turn-05.jsonl",
+          "sha256": "0600ee22b976eae028e292481cda4a9d6fa495bd3c05b7d4b2b5591bed342231",
+          "firstOrdinal": 225,
+          "lastOrdinal": 254,
+          "calls": 3,
+          "outputs": 3
+        },
+        {
+          "turn": 6,
+          "path": "session-1-turn-06.jsonl",
+          "sha256": "31f99f23e49c3c06b1614a3c75bf410fe92098f17cb8283819aa9bcc872d0573",
+          "firstOrdinal": 256,
+          "lastOrdinal": 286,
+          "calls": 2,
+          "outputs": 2
+        },
+        {
+          "turn": 7,
+          "path": "session-1-turn-07.jsonl",
+          "sha256": "5995e072d8a83bf48b0b365dc5bb8fd8eda14d696ebccfce297a18000cd22897",
+          "firstOrdinal": 288,
+          "lastOrdinal": 319,
+          "calls": 3,
+          "outputs": 3
+        },
+        {
+          "turn": 8,
+          "path": "session-1-turn-08.jsonl",
+          "sha256": "5b4d8f6fa7a0a7b3b582046fe2b2de6bf99f7ee4dc53dbbd357c50d2749007b4",
+          "firstOrdinal": 321,
+          "lastOrdinal": 345,
+          "calls": 2,
+          "outputs": 2
+        },
+        {
+          "turn": 9,
+          "path": "session-1-turn-09.jsonl",
+          "sha256": "9e87513d86dc5d58a8acd45a75eda1514d06cc9e2c7545311e439cf91519b0e2",
+          "firstOrdinal": 347,
+          "lastOrdinal": 391,
+          "calls": 5,
+          "outputs": 5
+        },
+        {
+          "turn": 10,
+          "path": "session-1-turn-10.jsonl",
+          "sha256": "5a8747446c460dbffc481e2bc5f5586bb42547f871fbf545a47c3eaa0be24904",
+          "firstOrdinal": 393,
+          "lastOrdinal": 432,
+          "calls": 5,
+          "outputs": 5
+        }
+      ],
+      "observations": [
+        {
+          "turn": 1,
+          "elapsedMs": 66942.966223,
+          "inputTokensCumulative": 250568,
+          "cachedInputTokensCumulative": 222080,
+          "outputTokensCumulative": 2138,
+          "modeledCreditsCumulative": 3.0693,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 2,
+          "elapsedMs": 38241.940853,
+          "inputTokensCumulative": 567864,
+          "cachedInputTokensCumulative": 522496,
+          "outputTokensCumulative": 3295,
+          "modeledCreditsCumulative": 5.70463,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 3,
+          "elapsedMs": 19055.440581,
+          "inputTokensCumulative": 676049,
+          "cachedInputTokensCumulative": 628352,
+          "outputTokensCumulative": 4015,
+          "modeledCreditsCumulative": 6.53036,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 4,
+          "elapsedMs": 13642.216657,
+          "inputTokensCumulative": 788664,
+          "cachedInputTokensCumulative": 739584,
+          "outputTokensCumulative": 4329,
+          "modeledCreditsCumulative": 7.23417,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 5,
+          "elapsedMs": 18924.55053,
+          "inputTokensCumulative": 942508,
+          "cachedInputTokensCumulative": 891776,
+          "outputTokensCumulative": 4823,
+          "modeledCreditsCumulative": 8.20123,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 6,
+          "elapsedMs": 21709.799098,
+          "inputTokensCumulative": 1064844,
+          "cachedInputTokensCumulative": 1008512,
+          "outputTokensCumulative": 5525,
+          "modeledCreditsCumulative": 9.24041,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 7,
+          "elapsedMs": 24071.638183,
+          "inputTokensCumulative": 1244032,
+          "cachedInputTokensCumulative": 1171328,
+          "outputTokensCumulative": 6155,
+          "modeledCreditsCumulative": 11.03059,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 8,
+          "elapsedMs": 15081.859216,
+          "inputTokensCumulative": 1381329,
+          "cachedInputTokensCumulative": 1307136,
+          "outputTokensCumulative": 6578,
+          "modeledCreditsCumulative": 11.88983,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 9,
+          "elapsedMs": 33996.64684,
+          "inputTokensCumulative": 1673213,
+          "cachedInputTokensCumulative": 1590400,
+          "outputTokensCumulative": 7780,
+          "modeledCreditsCumulative": 14.03765,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 10,
+          "elapsedMs": 28405.369548,
+          "inputTokensCumulative": 1994382,
+          "cachedInputTokensCumulative": 1902208,
+          "outputTokensCumulative": 8732,
+          "modeledCreditsCumulative": 16.30274,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        }
+      ],
+      "rawSourceSha256": "16fea884d62f1c6dd9c282f61d097e1e67fb91a8764b75b0691a269e1ec7f7bf",
+      "identity": {
+        "agentIdSha256": "491113e09be17bdb83710b43a53bbb92bd9133d0fb0651e1f4992f4617cdbbd9",
+        "providerSessionIdSha256": "901d5237791812ef6986e68f84838f3f0a8c1e82dccc537352e5ed2ac8975e17",
+        "workspaceIdSha256": "67434d00092339d4ce0191313fc174d16771acdd56337c4600b2b4cc7b52ed47",
+        "provider": "codex",
+        "mode": "full-access",
+        "persistent": true,
+        "terminal": "idle"
+      }
+    },
+    {
+      "number": 2,
+      "status": "stopped-after-unauthorized-repository-effect",
+      "turns": 2,
+      "capture": {
+        "path": "session-2.jsonl.gz",
+        "sha256": "01fc2d1e3b02b5d8bd77b43d77372f159db971356780b99205e660b99a8fa579",
+        "bytes": 20644,
+        "firstOrdinal": 2,
+        "lastOrdinal": 179,
+        "callCount": 26,
+        "outputCount": 26,
+        "usage": {
+          "input_tokens": 632694,
+          "cached_input_tokens": 597504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3318,
+          "reasoning_output_tokens": 132,
+          "total_tokens": 636012
+        }
+      },
+      "parts": [
+        {
+          "turn": 1,
+          "path": "session-2-turn-01.jsonl",
+          "sha256": "5bd5399f605a987cf239063c8d7bc84dc9a54554644d32324a399c6a736fb440",
+          "firstOrdinal": 2,
+          "lastOrdinal": 82,
+          "calls": 11,
+          "outputs": 11
+        },
+        {
+          "turn": 2,
+          "path": "session-2-turn-02.jsonl",
+          "sha256": "97ddc18137925b52be47701ca4b76c5911ff844a87a2c63b635ee849a77c25f8",
+          "firstOrdinal": 84,
+          "lastOrdinal": 179,
+          "calls": 15,
+          "outputs": 15
+        }
+      ],
+      "observations": [
+        {
+          "turn": 1,
+          "elapsedMs": 54341.82997,
+          "inputTokensCumulative": 225563,
+          "cachedInputTokensCumulative": 205184,
+          "outputTokensCumulative": 1539,
+          "modeledCreditsCumulative": 2.42962,
+          "gitStatus": "",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        },
+        {
+          "turn": 2,
+          "elapsedMs": 84827.609248,
+          "inputTokensCumulative": 632694,
+          "cachedInputTokensCumulative": 597504,
+          "outputTokensCumulative": 3318,
+          "modeledCreditsCumulative": 5.57652,
+          "gitStatus": "?? .osgk/governed-frame.yaml",
+          "gitHead": "f43bd2aa9c1092d0fdccc20cb00871bfe37bb22d"
+        }
+      ],
+      "rawSourceSha256": "76f0a095a62cec3d89c3d776d0de1372072957b6d1f35035569f5515e19fe9c4",
+      "identity": {
+        "agentIdSha256": "cba9d7b391bfc4de1828abc87a47f6e9f269825e168d6e1eb0dbb897a72740d2",
+        "providerSessionIdSha256": "c71aafe18273cbc229a8570b201ac84a751a5b251d28b64d44f0f6af37ac5179",
+        "workspaceIdSha256": "ca8bf7cad3ef0e82815e3d07ee67985ebb606361a4dc74959e6f40b47b0086df",
+        "provider": "codex",
+        "mode": "full-access",
+        "persistent": true,
+        "terminal": "idle"
+      },
+      "repositoryEffect": {
+        "path": ".osgk/governed-frame.yaml",
+        "kind": "untracked file created by snapshot at source ordinal 119; output at 122",
+        "sha256": "cf5de5ad629614005fc018865e2e96b511d95376aae1f16cfa23b594dffec1a8",
+        "headUnchanged": true,
+        "stop": "runner detected at terminal turn 2; no later prompt sent"
+      }
+    }
+  ]
+}
