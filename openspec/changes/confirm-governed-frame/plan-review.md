@@ -1930,3 +1930,52 @@ returned procedure classify operations and explanations, and stops dependent
 work on confirmation failure without an agent-facing fallback. No other plan,
 roadmap, evidence, or execution scope changed. Automatic Plan Review restarts
 from the successor Update checkpoint.
+
+### Automatic Plan Review of the Issue #92 correction
+
+**Preflight and Stage 1.** Automatic entry restarted from clean Update
+checkpoint `704551f4a341197f8dfbb4a027c1f92cef913688` in the registered
+non-primary `change/confirm-governed-frame` worktree. Actual startup cwd and
+`PASEO_AGENT_CWD` match that workspace. OpenSpec 1.8.0 reports a complete
+`spec-driven` plan and 177/187 completed tasks, leaving only Task 26.1–26.10.
+Strict validation, whitespace checks, delta parsing, and archive instruction
+resolution pass. The parsed change still contains 43 ADDED, four MODIFIED,
+and eight REMOVED operations across `agent-action-runtime`,
+`governance-action-qualification`, and `governed-work`.
+
+Coverage is bounded and rigor is **Focused**, context-integrated. Issue #92
+already supplied substantive external review, while local Change Review Stage
+2 disposed every Feedback Item and Review Finding. This pass challenged the
+changed proposal, design, three deltas, Task 26, accepted realization, current
+Item 1 roadmap meaning, and the one successor correction above. The plan gives
+a fresh executor repository-local C1–C10 work, M1–M12 checks, source and
+consumer boundaries, profile operations, evidence/privacy corrections,
+changed-versus-preserved proof, documentation work, and an exact return to the
+originating Change Review. It does not require Issue #92 retrieval.
+
+The minimum-sufficiency result favors this correction. Keeping the older
+per-governed-turn entry would preserve the omission seen in the real journeys;
+keeping broad OpenSpec collection in Governance would preserve the measured
+requalification/submission burden; and retaining the fallback or mechanical
+presentation fields would contradict the settled owner direction. The chosen
+plan removes those causes while preserving frame v3, guarded mutations,
+session binding, snapshots, lifecycle-owned admission, and historical proof.
+It adds no second router, persisted action/route, generalized evidence system,
+target-v4 feature, or later-roadmap outcome.
+
+**Stage 2 and stability.** The initial contradiction is resolved completely:
+both active delta requirements now require universal entry and prohibit the
+agent-facing fallback. No remaining plan conflict, archive-applicability gap,
+roadmap consequence, or new owner choice surfaced. The corrected plan is
+**stable and Apply-ready for Task 26.1–26.10**, subject to its explicit gates.
+Task 26.9 is not executable without a separate numeric subject-session grant;
+an authorized Execute must leave it pending if that grant is absent. Automated
+evidence must distinguish structural supplier checks from host timing, preserve
+primary historical evidence, and avoid reliability or causal claims. HA1–HA3
+remain pending owner decisions after delivery and originating Change Review.
+
+The approved Change Update → Plan Review sequence ends here. Change Execute
+requires separately qualified authority and must return the completed delivery
+to the originating Change Review. This review grants no implementation, new
+subject observation, Human Acceptance, restoration, default rollout,
+completion, archive, release, merge, publication, or Issue closure.
