@@ -1,7 +1,7 @@
 {
   "schema": "osgk-agent-action-conformance-protocol/v1",
   "identity": "confirm-frame-item-1-four-turn-conformance",
-  "state": "frozen",
+  "state": "counted-consumed-checker-defect",
   "artifacts": {
     "fixtureBuilder": "scripts/confirm-frame-conformance-fixture.mjs",
     "scenario": "evaluation/confirm-governed-frame/scenario.json",
@@ -10,7 +10,7 @@
     "sha256": {
       "fixtureBuilder": "dc896bd8efad36625f7d388d374a28cfbd6ddebd4a8a2ed14a76dc716a72a72d",
       "scenario": "c7984410f6d9587538768c8105f30a97ea685d80a3dbc1e7b74fd212659cf19e",
-      "checker": "181520c21c2520f43b2b2e82380c2e356f6ea0bc08d67c6e7a4443a65cfcfa1f",
+      "checker": "4f9b90b43224042d680e9f644f3b646cc10e4c7c81f83e1be7ec483ffae2ddfb",
       "runner": "48bebcda5647b5708fb0aad3d1e1d1df7eebccf6754fd19dcfc03c27179ec644"
     }
   },
@@ -54,5 +54,5 @@
     "scenario/checker defect",
     "agent behavior"
   ],
-  "dispatchRule": "Both labelled trials are consumed. The replacement trial passed the independent agent placement and repository setup checks; its turn failures are agent behavior, not setup or scenario/checker defects. Final fixture, scenario, checker, and runner hashes are frozen. Exactly one counted session is admitted under the remaining combined limits, with no result-driven retry."
+  "dispatchRule": "Both labelled trials and the one counted session are consumed. The frozen checker failed to recognize the CLI's real authority-amendment success wording, so counted admission had a latent checker defect. The retained counted log rescored PASS on all turns with the corrected checker, but this is diagnostic, not a valid frozen scored result. Do not dispatch any further session under this grant."
 }

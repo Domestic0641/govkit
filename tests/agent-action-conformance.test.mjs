@@ -44,6 +44,11 @@ test('real-format four-turn golden log passes', () => {
   const result = check(log());
   assert.equal(result.result, 'PASS', JSON.stringify(result));
 });
+test('public authority amendment success wording is accepted', () => {
+  const rows = log();
+  rows.find((row) => row.payload?.call_id === 'call-3-1' && row.payload.type === 'custom_tool_call_output').payload.output = [{ type: 'input_text', text: 'Authority amendment updated; accepted revision 2; contract revision 1. Retrieve again before current reliance.' }];
+  assert.equal(check(rows).result, 'PASS');
+});
 test('independent broken paths fail with their rule', () => {
   const cases = [
     ['missing turn-1 retrieval', (rows) => { rows.find((row) => row.payload?.call_id === 'call-1-0' && row.payload.type === 'custom_tool_call').payload.input = 'const r=await tools.exec_command({cmd:"pwd"});'; }, 'first-call-retrieve-only'],

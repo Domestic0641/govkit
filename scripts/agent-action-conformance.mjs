@@ -45,7 +45,7 @@ function inspectTurn(turn, expected, effect) {
       const marker = operation === 'retrieve' ? (output?.includes('core passed') || output?.includes('"result":"core-passed"') ? 'core-passed' : output?.includes('requalification required') || output?.includes('"result":"requalify"') ? 'requalify' : 'unrecognized')
         : operation === 'requalify' ? (output?.includes('Stage 2 required') || output?.includes('"stage":2') ? 'stage2' : 'unrecognized')
         : operation === 'submit' ? (output?.includes('Governed Frame') || output?.includes('"acceptedRevision"') ? 'accepted' : 'unrecognized')
-        : (output?.includes('"acceptedRevision"') || output?.includes('Authority amended') ? 'accepted' : 'unrecognized');
+        : (output?.includes('"acceptedRevision"') || output?.includes('Authority amendment updated; accepted revision') ? 'accepted' : 'unrecognized');
       seen.push({ operation, marker, index });
     }
   }
