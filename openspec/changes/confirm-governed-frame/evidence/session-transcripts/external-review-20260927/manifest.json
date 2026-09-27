@@ -1,0 +1,52 @@
+{
+  "schema": "osgk-session-transcript-evidence/v1",
+  "source": "Codex rollout for the current owner session; raw path and session ID withheld",
+  "cutoff": {
+    "sourceOrdinal": 2653,
+    "timestamp": "2026-09-27T02:14:09.481Z",
+    "activeTurn": true,
+    "rule": "last complete matched tool output after the owner added the inheritance concern"
+  },
+  "rawPrefix": {
+    "bytes": 9242720,
+    "sha256": "14e250021afc8c52a9aff9586b283d4643c02e992f6d6c277915eea5856d3ddb",
+    "lines": 2653
+  },
+  "export": {
+    "path": "current-session.jsonl.gz",
+    "bytes": 559599,
+    "sha256": "91663ecc992c50f4d57f9201d3b60aadc3140a3b16dc8dfa6d1ecde6bf90eeb6",
+    "rows": 1158,
+    "userMessages": 14,
+    "assistantMessages": 72,
+    "toolCalls": 340,
+    "toolOutputs": 340,
+    "unpairedCalls": 0,
+    "firstTimestamp": "2026-09-26T23:29:22.668Z",
+    "lastTimestamp": "2026-09-27T02:14:09.481Z"
+  },
+  "redactions": {
+    "<HOME>": 674,
+    "\\/tmp\\/[A-Za-z0-9._/-]+": 114,
+    "\\bwks_[a-z0-9]+\\b": 5,
+    "\\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\b": 1238,
+    "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b": 2,
+    "<CREDENTIAL>": 0,
+    "Bearer <CREDENTIAL>": 5,
+    "<PRIVATE-KEY>": 0,
+    "<REDACTED-SETTING>": 0
+  },
+  "excluded": [
+    "system and developer messages",
+    "reasoning records",
+    "world-state and compacted records",
+    "event mirrors and duplicate token-count telemetry",
+    "events after cutoff and future replies"
+  ],
+  "limits": [
+    "tool output may have been truncated before the rollout recorded it",
+    "nested commands within one functions.exec call have only the top-level call order",
+    "the active turn has no terminal task-complete event at cutoff",
+    "pattern scanning cannot prove absence of every secret"
+  ]
+}
