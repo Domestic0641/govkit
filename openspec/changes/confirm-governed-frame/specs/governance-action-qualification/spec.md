@@ -179,6 +179,11 @@ that require it. Each fact SHALL retain its own projection, validation,
 provenance, freshness, applicability, and typed failure contract. The mapping
 SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
 generic cache, or a dataflow engine.
+Applicability SHALL NOT imply selection. Frame entry, amendment,
+requalification, submission, and rendering SHALL each declare and honor their
+own exact selection before suppliers run. Governance SHALL NOT select full
+OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
+or workflow readiness. The receiving lifecycle SHALL retain those checks.
 
 #### Scenario: Unneeded target source is not invoked
 - **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
@@ -191,6 +196,18 @@ generic cache, or a dataflow engine.
 #### Scenario: Healthy frame retrieval selects the cheap core
 - **WHEN** a compatible bound record is retrieved for ordinary continuation
 - **THEN** repository identity, actual canonical worktree, actual branch, and genuine required session binding are checked without OpenSpec, daemon, network, recursive worktree inventory, full Git status, snapshot lookup, or source-wide hashing
+
+#### Scenario: Intended target differs from the candidate
+- **WHEN** the newest request concerns target B while the bound candidate and
+  stored target-specific observations concern target A
+- **THEN** the runtime selects no A-specific fact for B, issues or validates a
+  fresh B-bound request, and rechecks only dependencies that can invalidate it
+
+#### Scenario: Governance does not perform lifecycle admission
+- **WHEN** entry, amendment, requalification, submission, or rendering needs no
+  OpenSpec lifecycle readiness result
+- **THEN** Preflight, Status, Apply, Archive, templates, and unrelated facts are
+  not invoked, while a later selected lifecycle performs its required checks
 
 #### Scenario: Branch changes while HEAD or progress is irrelevant
 - **WHEN** the actual branch differs from the stored core baseline

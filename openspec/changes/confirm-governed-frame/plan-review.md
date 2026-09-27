@@ -1881,3 +1881,35 @@ completion, archive, publication, or Issue closure.
 **Bounded wording correction during Execute.** At clean evidence checkpoint `fdbf553a`, Execute found that one current design paragraph still used future-tense fixture and scenario construction language. Stage 2 classified this as a contradiction with, not a change to, the approved PR25-C1 method: the fixture and scenario had already been built, used, and selected for retirement. Change Update changed that paragraph to historical observation and left the four prompt meanings intact. Strict validation and the existing specs still apply; automatic Plan Review rechecks this narrow correction before implementation continues.
 
 **Automatic bounded return.** Plan Review checked clean Update checkpoint `c25a25797cfb7f635759784d3383d4864c1c59f8`, OpenSpec 1.8.0 preflight, complete Status, strict validation, and the two changed paths. Coverage is bounded Verification in the current context. The current design now describes the fixture and prompts as retained evidence and agrees with the approved direct-review Proof Method Gate and Tasks 25.10–25.12. No new finding or owner choice surfaced. PR25-C1 remains stable and Apply-ready; Execute may continue the authorized evidence and removal work, with independent Change Review and HA1–HA3 still pending.
+
+## Issue #92 Change Update return — 2026-09-27
+
+The owner approved the complete Issue #92 Stage 2 correction recorded at
+`641dc1b1eb0d2f805143831b554cc7a3a0a5b966`. Change Update revised the
+current proposal, design, all three delta specifications, and task ledger. The
+new controlling plan requires universal no-argument turn entry, candidate-first
+interpretation, a concise continuing target-and-authority frame, transient
+OPERATE/BUILD classification and `Next`, route-free discussion, direct fresh
+amendment and submission results, one lightweight formatter, and operation-
+specific surgical fact selection. It removes the active agent-facing trusted-
+source bypass while preserving historical evidence and independent receiving-
+workflow admission.
+
+Task 26 is the complete execution packet: C1–C10 and M1–M12, evidence and
+privacy corrections, changed-versus-preserved proof, comparable local
+profiling, downstream admission checks, and the bounded two-session ten-turn
+journey. Task 26.9 remains conditional on a separate numeric subject-session
+grant. Tasks 1–25 remain completed history and are not reinterpreted as proof
+of the successor behavior. The update changes no roadmap allocation: Item 1
+already owns this confirmation correction; formal declaration/footer `Mode`
+removal, target-v4, the generic evidence protocol, and the later paired default
+gate remain outside this plan.
+
+OpenSpec 1.8.0 reports a complete `spec-driven` artifact set. Strict validation
+passes, `openspec show --json --deltas-only` still parses 43 ADDED, four
+MODIFIED, and eight REMOVED operations across the same three capabilities, and
+archive instructions resolve this active change from the canonical worktree.
+No implementation, subject run, Human Acceptance, restoration, default
+rollout, completion, archive, release, merge, publication, or Issue closure is
+authorized by this Update. The exact revised plan returns automatically to
+Plan Review.

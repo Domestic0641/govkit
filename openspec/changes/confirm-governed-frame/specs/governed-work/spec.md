@@ -14,7 +14,7 @@ BUILD/CHANGE SHALL use one semantic frame containing schema identity, exact targ
 
 ### Requirement: Continuation distinguishes inheritance, successor entry, and requalification
 
-The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, guarded same-target authority amendment, and requalification of changed target or material uncertainty. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. Ordinary inheritance after one retrieval SHALL need no submission or OSGK write. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
+The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, guarded same-target authority amendment, and requalification of changed target or material uncertainty. Each new user turn SHALL begin with the supported no-argument confirmation entry before other task actions. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. Ordinary inheritance after entry SHALL need no submission or OSGK write. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** the predecessor completion result is exact, the target and protected meaning match, the canonical automatic route remains available, no retained stop applies, and Plan Review Preflight passes
@@ -70,6 +70,9 @@ new correction authority, but an existing qualified grant MAY cover the exact
 correction. Direction SHALL NOT bypass disposition or retained gates. A simple
 explanatory question MAY remain read-only in its current context without
 correction disposition.
+Discussion about a BUILD/CHANGE target MAY keep the established target and
+continuing grant while selecting no lifecycle route. A question SHALL NOT by
+itself narrow a broader grant; explicit or clearly implied restriction SHALL.
 
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract
@@ -107,6 +110,8 @@ After Governance establishes or requalifies a reliable target-and-authority fram
 
 Frame confirmation SHALL consider the newest owner input and consequential
 tool or reviewer evidence before affected work. It SHALL automatically compare only repository, actual canonical worktree, actual branch, and genuine required session binding for ordinary inheritance. It SHALL selectively obtain further facts when a concrete action or known contradiction needs them. HEAD, dirt, task progress, and policy-source digests SHALL NOT be automatic normal-turn invalidators. Missing or unusable state requires truthful reconstruction or a bounded stop.
+The managed entry instruction SHALL unconditionally invoke confirmation first;
+the returned procedure, not the managed block, SHALL own the detailed decision.
 
 #### Scenario: Unchanged ordinary turn
 - **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or action-relevant observation changed
@@ -118,7 +123,7 @@ tool or reviewer evidence before affected work. It SHALL automatically compare o
 
 #### Scenario: Agent knows when to invoke confirmation
 - **WHEN** root instructions or an applicable lifecycle skill governs the response
-- **THEN** that instruction explicitly directs the agent to invoke frame retrieval before substantive governed work and the returned packet begins with the ordered confirmation procedure
+- **THEN** the managed root instruction directs the agent to invoke the no-argument command immediately after the user message and before any other task action, and the returned result supplies the ordered interpretation procedure
 
 #### Scenario: Workflow is entered during a response
 - **WHEN** the agent enters another governed workflow after confirming the frame in the same response
@@ -131,6 +136,11 @@ tool or reviewer evidence before affected work. It SHALL automatically compare o
 ### Requirement: Canonical governance surfaces support rendered projections
 
 The frame and routing standards SHALL own target/authority and entry-route meaning. Governance SHALL own common authority, declaration, stop, and footer rules. The managed kernel SHALL own the invocation trigger; the selected workflow SHALL own exact admission, status, effects, checkpoint, and handoff; inert templates SHALL own confirmation display. These surfaces SHALL agree without duplicating frame state or requiring a Question/Feedback/Direction label. A short frame header SHALL precede substantive governed content. The workflow's qualified disposition and fresh observations SHALL supply its existing footer; neither display is authority.
+One lightweight formatter SHALL own target-and-authority text for candidate,
+fresh accepted result, ordinary opening, and control return. Opening and
+control return SHALL compose `Next` and the return reason around that shared
+text without ordinary revision, core-pass, provenance-array, or workspace
+diagnostic noise. Formatting SHALL have no qualification, state, or admission effect.
 
 #### Scenario: Supported agent prepares its final response
 - **WHEN** the selected workflow reaches a control-return point on the supported path
@@ -138,7 +148,7 @@ The frame and routing standards SHALL own target/authority and entry-route meani
 
 #### Scenario: Supported agent confirms the frame
 - **WHEN** frame confirmation completes at the beginning of a governed response
-- **THEN** the agent includes the short confirmation header and exact next instruction before substantive content without treating the header as admission or authority
+- **THEN** the agent includes the established target, concise authority, and one exact `Next` before substantive content without treating presentation as admission or authority; a required amendment or requalification completes before this established frame is shown
 
 #### Scenario: Non-pilot workflow is entered
 - **WHEN** an existing lifecycle action runs outside the supported frame-confirmation integration

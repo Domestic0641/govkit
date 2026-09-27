@@ -1,6 +1,6 @@
 ## Purpose
 
-Provide one bounded, owner-readable runtime contract for establishing target and owner authority, reading a still-applicable frame without mutation, amending only authority when appropriate, selectively requalifying changed meaning, associating governed checkpoints, and rendering truthful owner-facing results. The agent chooses a transient next route from current input and reliable workflow evidence. The changed core below replaces earlier v2 lifecycle-frame contracts. The independently retained requirements follow it. The current Issue #86 correction design controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
+Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, establishing target and continuing owner authority, reusing a still-applicable frame without mutation, amending only authority when appropriate, selectively requalifying changed meaning, associating governed checkpoints, and rendering truthful owner-facing results. The agent chooses one transient `Next`, with a lifecycle route only when needed. The current Issue #92 correction design controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
 
 ## ADDED Requirements
 
@@ -10,9 +10,12 @@ qualified roadmap relationship, and authority consisting of a grant and
 provenance. It SHALL preserve material limits and conditional continuation
 without current action, status, phase, route, sequence, or history fields.
 Facts and schema validity SHALL NOT grant permission.
-The grant SHALL express permitted effects, conditions, exclusions, reviewer
-constraints, required returns, stopping boundaries, and pre-authorized
-continuation when the owner provides them. Workflow gates remain independent.
+The grant SHALL concisely express authorized governed work and mutations plus
+material specific limits, conditions, exclusions, required returns, stopping
+boundaries, and pre-authorized continuation. A question or discussion SHALL
+NOT by itself narrow a broader continuing grant; an explicit or clearly
+implied restriction, pause, revocation, or replacement SHALL change it.
+Workflow gates remain independent.
 
 #### Scenario: Owner narrows authority without a repository change
 - **WHEN** the newest owner message withdraws a previously permitted effect
@@ -31,13 +34,19 @@ continuation when the owner provides them. Workflow gates remain independent.
 - **WHEN** the grant's permitted journey ends before Execute
 - **THEN** the agent stops without inferring a new grant from requalification
 
-### Requirement: Confirmation leaves the transient entry route to the agent
-The agent SHALL choose and display the next existing entry route from the
-newest authentic request, applicable frame, and reliable workflow evidence.
+### Requirement: Confirmation leaves one transient next action to the agent
+The agent SHALL choose and display one `Next` from the newest authentic
+request, applicable frame, and reliable workflow evidence. `Next` SHALL name
+an existing entry route only when a lifecycle workflow is required; discussion
+about a BUILD/CHANGE target MAY deliberately have no route.
 Ordinary inheritance SHALL require no route submission or stored route. The
 route SHALL NOT become persistent lifecycle state, admit a wrapper, or
 authorize its effects. Governance's entry-route table SHALL remain the only
 route list. A skill route starts at the beginning of that skill.
+
+#### Scenario: Discussion needs no lifecycle route
+- **WHEN** the owner asks a question about a BUILD/CHANGE target without requesting a lifecycle action
+- **THEN** the established frame is preserved, `Next` describes the discussion, and transient interchange omits a route without admitting mutation
 
 #### Scenario: The same frame supports a later route
 - **WHEN** target and authority remain applicable but workflow evidence supports
@@ -55,8 +64,8 @@ route list. A skill route starts at the beginning of that skill.
 - **WHEN** the agent considers a skill that is not in Governance's entry-route table
 - **THEN** it does not enter that skill as a lifecycle route
 
-### Requirement: Ordinary retrieval uses the bound frame target
-The runtime SHALL locate the session before selecting target-specific facts.
+### Requirement: Ordinary retrieval returns a candidate before target-specific facts
+The runtime SHALL locate the session candidate before selecting target-specific facts.
 Normal retrieve and actual mutation SHALL NOT require repeated target input.
 Bootstrap hints SHALL remain non-authorizing and conflicts SHALL require
 requalification rather than silently changing target.
@@ -64,6 +73,9 @@ In a session without a usable accepted record, a `change/<id>` branch for an
 existing change SHALL bind the issued request to that candidate; the candidate
 SHALL NOT decide the frame target, and a judgment naming another target SHALL
 be refused with the exact command for a fresh request bound to that target.
+The agent SHALL interpret the intended target from the newest request before
+requesting target-specific observations. Observations for candidate target A
+SHALL NOT be treated as observations for newly intended target B.
 
 #### Scenario: Normal continuation omits a change argument
 - **WHEN** a usable session contains an exact OpenSpec target
@@ -87,8 +99,11 @@ be refused with the exact command for a fresh request bound to that target.
 - **THEN** submission is refused without changing state and prints the exact
   `retrieve --change` command for that target, whose fresh request accepts it
 
-### Requirement: Three confirmation paths have explicit effects
-Healthy `retrieve` SHALL return the exact frame, concise optional qualification
+### Requirement: Universal entry and three confirmation paths have explicit effects
+At the start of every new user turn, the agent SHALL invoke the no-argument
+confirmation entry before other task actions and follow the returned procedure.
+The no-argument and explicit entry forms SHALL share one supported path. Healthy
+entry SHALL return the candidate frame, concise optional qualification
 basis, cheap core comparison, and short procedure without creating any OSGK
 state or issuing an inheritance reference. The agent MAY inherit without a
 second command after judging current input and context. `amend-authority`
@@ -110,7 +125,10 @@ proceed visibly unconfirmed without a phase, authority claim, or change, and
 from a pure accepted operation following its own contract. They SHALL identify
 a committed frame as historical evidence rather than current permission.
 The explanation exception SHALL NOT apply to unfinished governed work or the
-unsupported-session-binding path. The public contract SHALL match validation.
+unsupported-session-binding path. Fresh successful amendment and full
+submission SHALL return the accepted frame directly without unconditional
+retrieval. Historical retry or recovery SHALL remain distinguishable from a
+fresh current decision. The public contract SHALL match validation.
 
 #### Scenario: The frame is inherited
 - **WHEN** the agent confirms applicability against the current human request
@@ -136,7 +154,7 @@ unsupported-session-binding path. The public contract SHALL match validation.
 
 #### Scenario: Authority alone changes
 - **WHEN** an authentic owner direction changes only the grant on a valid same-target core baseline
-- **THEN** guarded authority amendment replaces the complete grant and provenance without reconstructing the target or running OpenSpec diagnostics
+- **THEN** guarded authority amendment replaces the complete grant and provenance, returns the accepted concise frame, and does not reconstruct the target, run OpenSpec diagnostics, or demand another retrieval solely for fresh success
 
 #### Scenario: Restriction cannot be persisted
 - **WHEN** the newest owner direction narrows permission but amendment fails
@@ -154,8 +172,10 @@ unsupported-session-binding path. The public contract SHALL match validation.
 - **THEN** that change alone does not invalidate the frame
 
 ### Requirement: The human request precedes governance machinery
-Action instructions SHALL identify the newest authentic human message as their
-primary semantic input and supply context only for the necessary judgment.
+The managed entry SHALL require immediate command invocation after each newest
+authentic human message and before any other task action. Returned action
+instructions SHALL identify that message as their primary semantic input and
+supply context only for the necessary judgment.
 Default output SHALL be readable Markdown with exact response examples and
 commands. Canonical rules SHALL occur once; non-decision-bearing mechanics
 SHALL remain in private or explicit diagnostic material.
@@ -266,17 +286,18 @@ repository-root launcher.
 - **WHEN** the agent runs submit with `--judgment -` and JSON on standard input
 - **THEN** the submission is read from standard input
 
-### Requirement: Trusted-source recovery is independent of candidate code
-When candidate confirmation or its governing sources cannot be trusted, the
-agent SHALL consult the qualified immutable source version directly, including
-needed linked sources. A mutable readable file SHALL NOT establish that trust.
-Older policy SHALL NOT revive revoked owner permission. The obsolete safety
-flag SHALL NOT silently execute the normal candidate action.
+### Requirement: Confirmation failure stops dependent work without a bypass
+The agent-facing contract SHALL have no alternate known-reliable-source or
+trusted-source operating mode. If invocation or qualification fails, the agent
+SHALL report the concrete failure, preserve newly understood restrictions, and
+stop work that depends on an established frame. Candidate code, a readable
+working-tree file, an earlier snapshot, or historical success SHALL NOT certify
+the current result as established.
 
-#### Scenario: Candidate Governance has changed
-- **WHEN** the workflow requires its previously qualified source
-- **THEN** recovery retrieves the exact qualified revision or reports its absence,
-  without certifying the modified working-tree file as known-good
+#### Scenario: Candidate confirmation fails
+- **WHEN** the required entry command or qualification cannot establish a frame
+- **THEN** the agent reports the failure and stops dependent work without
+  invoking a renamed bypass or presenting a provisional frame as established
 
 ### Requirement: Ordinary operations remain separate from development
 Either stage MAY return operate without modifying the development frame or
@@ -359,6 +380,12 @@ size is evidence, not a truncation limit. Retry and recovery SHALL
 identify byte-identical accepted material by revision and digest rather than
 repeat it in the agent-readable view. Structured and Markdown views SHALL agree
 on every value that can change the decision.
+One pure formatter SHALL render concise target and authority text for candidate
+material, fresh amendment, successful submission, and ordinary opening and
+control return. Candidate text SHALL remain labelled candidate. Rendering
+SHALL NOT qualify, persist, admit, or collect broad observations. Ordinary
+presentation SHALL omit revision, core-pass, provenance-array, and workspace
+diagnostic noise while preserving consequential authority limits.
 
 #### Scenario: Default output is readable and compact
 - **WHEN** the agent requests an ordinary retrieval
@@ -518,7 +545,11 @@ governing reads, annotations, judgment and submission, complete result,
 rendered header and actual client placement, checkpoint and snapshot,
 committed-blob verification, footer, retry, recovery, and relevant stale and
 target-mismatch behavior. It SHALL contain no hidden reasoning. `evidence.md`
-SHALL summarize and link rather than duplicate it.
+SHALL summarize and link rather than duplicate it. The corrected journey SHALL
+also cover universal entry, route-free discussion, preservation of a broader
+grant across questions, explicit and implied restriction, a pure operation,
+target switch without old-target facts, return without revived permission,
+direct fresh results, and consistent opening/control-return presentation.
 
 #### Scenario: Owner accepts without reading implementation code
 - **WHEN** the owner opens the canonical journey artifact

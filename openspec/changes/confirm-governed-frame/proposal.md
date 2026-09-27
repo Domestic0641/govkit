@@ -1,3 +1,51 @@
+## Current Issue #92 correction plan — 2026-09-27
+
+The owner approved the [Issue #92 Change Review Stage 2 result](findings.md#external-issue-92-receiver--local-preflight-and-stage-2-2026-09-27) at `641dc1b1` for Change Update and automatic Plan Review. This section, the [current design](design.md#current-design-issue-92-turn-entry-and-frame-correction--2026-09-27), the three delta specifications, and Task 26 control wherever older planning text differs. Tasks 1–25 and their evidence remain truthful history; they do not prove this successor behavior.
+
+The corrected Item 1 path invokes `./osgk governance.confirm-frame` at the start of every user turn before other task actions. The command returns a candidate and the complete interpretation procedure; the agent decides whether the newest message preserves the target and continuing authority grant, changes only authority, changes target, is a pure accepted operation, or needs no lifecycle route because it is discussion. The durable frame remains target plus concise authority. OPERATE versus BUILD/CHANGE and one `Next` explanation are transient. A fresh amendment or qualification submission returns the accepted frame directly, and ordinary opening and control return share one lightweight target/authority formatter.
+
+Governance collects only facts needed for candidate lookup or the exact frame update. It no longer performs OpenSpec lifecycle Preflight, redundant Status/Apply, template verification, or full workflow-readiness checks; receiving workflows retain those gates. Target-specific facts are selected only after the intended target is known. Remove the agent-facing known-reliable-source bypass: command failure is a truthful stop, not permission to substitute another operating mode or present a provisional frame.
+
+This is one coherent correction to the entry, authority, route, presentation, and fact-selection boundaries. Preserve private state containment, atomic mutation, request integrity, exact retry and conflict guards, finite contract migration, genuine session binding, snapshot ownership, independent lifecycle admission, and the v3 target-plus-authority frame. Do not add a persisted inheritance transaction, stored current action or route, a discussion workflow, authority-summary store, generic dependency graph/cache, daemon, telemetry service, target-v4 features, or the separately proposed generic evidence protocol.
+
+Roadmap allocation is unchanged. Item 1 already owns confirmation, readable instructions, transient routing, and visible results. Formal declaration/footer `Mode` removal and target-v4 remain with their separately allocated later change. The four-item order, later paired pre-default gate, and later-action exclusions remain intact.
+
+## Current Evidence and Acceptance Plan for Issue #92
+
+### Automated Evidence 1: Entry, candidate, and direct accepted results
+
+Prove M1–M5 and M8–M9 from the [accepted realization](evidence.md#issue-92-accepted-correction-realization--2026-09-27): no-argument entry equivalence, read-only candidate lookup, deliberate no-route discussion, direct fresh amendment/submission output, exact retry and stale/conflict safety, truthful failures, and one formatter with no qualification or persistence effect.
+
+### Automated Evidence 2: Surgical facts and downstream gates
+
+Prove M6, M7, and M10: each frame path invokes only declared suppliers; no full OpenSpec Preflight or duplicate Status/Apply occurs in Governance; target B never reuses target A facts; and each receiving lifecycle still performs its own placement and OpenSpec admission. Record comparable before/after local command profiles without claiming a universal latency percentile.
+
+### Automated Evidence 3: Migration, snapshot, and distribution
+
+Prove M11–M12: incompatible records reconstruct without invented permission; managed and installer wording, runtime guidance, help, generated references, and distribution agree; retired fallback rules are absent from active consumers; snapshot ownership and exact blob fidelity remain intact.
+
+### Automated Evidence 4: Corrected evidence account
+
+Correct the stdin failure attribution, instruction-body availability, source-ordinal terminology, and stale Task 25 status without changing primary transcripts, historical commits, the invalid frozen checker result, or earlier outcomes. Reuse unchanged containment, retry, snapshot, workflow-admission, and sanitized-transport proof only within unchanged assumptions.
+
+### Proof Method Gate: Bounded corrected journey
+
+After stable Plan Review and a separate numeric run grant, use two fresh independent supported Codex-through-Paseo sessions for the ten-turn journey defined in the accepted realization. Freeze prompts, checkpoints, expected permission effects, allowed repository effects, limits, interruption/replacement rules, and legitimate gate stops before dispatch. Assess each decision-bearing turn from primary evidence as `compliant`, `noncompliant`, or `uncertain`; two observations establish no reliability rate. If no run authority is granted, Task 26 leaves this obligation pending and makes no corrected-interaction observation claim.
+
+### Human Acceptance 1: The corrected everyday interaction is understandable
+
+Pending after corrected delivery and originating Change Review. Present the actual universal entry, candidate-to-established transition, concise continuing grant, discussion without a route, operation boundary, target switch, opening, control return, and measured burden.
+
+### Human Acceptance 2: Failure, retry, and recovery remain safe
+
+Pending. Present empty/invalid stdin, missing or tampered packet, stale and concurrent writes, exact retry, changed dependency, unavailable state, and command failure without a bypass or provisional established frame.
+
+### Human Acceptance 3: Canonical ownership and migration are coherent
+
+Pending. Present the synchronized managed/template/runtime/specification surfaces, downstream admission ownership, record migration, snapshot behavior, retained evidence, and explicit later-roadmap boundary.
+
+This plan authorizes no implementation, new subject session, Human Acceptance, restoration, default rollout, release, merge, publication, archive, Issue closure, or completion.
+
 ## Current Issue #86 correction plan — 2026-09-26
 
 The owner approved the [local Change Review disposition](findings.md#external-issue-86-receiver--local-preflight-and-stage-2-2026-09-26) at `5f0c094f` for Change Update and Plan Review. This section and Task 25 control wherever older planning text differs. Earlier tasks and evidence remain historical; they do not assert that this correction has been delivered.

@@ -1,4 +1,65 @@
-## Current design: Issue #86 three-path correction — 2026-09-26
+## Current design: Issue #92 turn-entry and frame correction — 2026-09-27
+
+This design implements the [accepted Issue #92 realization](evidence.md#issue-92-accepted-correction-realization--2026-09-27). It supersedes the Issue #86 three-path design where they conflict and preserves unaffected runtime safety, evidence, and roadmap boundaries.
+
+### One turn-entry path
+
+No-argument `./osgk governance.confirm-frame` and its explicit entry equivalent perform the same read-only candidate lookup. Root `AGENTS.md` carries only the unconditional entry sentence preserved in the accepted realization. The returned instruction owns the execution path: interpret the newest message; decide OPERATE versus BUILD/CHANGE; identify the intended target; decide whether the continuing grant still applies; reuse without a write, amend authority, or requalify and submit; then present the established frame and one `Next`. A same-turn workflow handoff reuses applicable meaning and does not invoke entry again merely because the workflow changed.
+
+The candidate lookup creates no session directory, lock, packet, snapshot, tracked change, or revision increment. A branch and bound record identify candidates only. A required amendment or qualification completes before ordinary BUILD/CHANGE presentation. Command failure returns the concrete failure and stops dependent work; there is no alternate known-reliable-source operating mode.
+
+### Durable frame and transient turn result
+
+Keep `osgk-governed-frame/v3` as target plus authority grant/provenance. The grant is concise governed permission and material limits, not the conversational task. Questions preserve a broader grant unless they explicitly or clearly implicitly restrict, pause, revoke, or replace it. A new target reconsiders target-specific permission while retaining applicable global restrictions.
+
+OPERATE versus BUILD/CHANGE and one `Next` are transient. Structured interchange may carry an optional real workflow identifier, but discussion can deliberately omit it. Absence is not admission. Do not persist current action, route, lifecycle position, or a second authority summary.
+
+### Operations and effects
+
+| Path | Meaning | Effects |
+| --- | --- | --- |
+| Entry / explicit retrieval | Candidate plus interpretation instructions | Read-only; no private or tracked creation and no revision change |
+| Unchanged reuse | Agent-established applicability | No inheritance transaction |
+| Pure OPERATE | Current accepted operation | Does not replace the development frame |
+| `amend-authority` | Complete same-target authority replacement | Existing guarded atomic mutation; returns accepted frame on fresh success |
+| `requalify` | Qualification preparation | Existing integrity-bound private packet only |
+| Fresh `submit` | Accepted complete frame | Existing guarded state mutation; returns accepted frame |
+| Rendering | Presentation only | No qualification, persistence, admission, or observation collection |
+| `snapshot` | Workflow-requested checkpoint projection | Existing tracked projection only; no staging or commit |
+
+Exact retry, record and contract revisions, request integrity, current binding, atomic replacement, and conflict detection remain mechanical safeguards. A historical retry result is not silently presented as a fresh current determination.
+
+### Presentation
+
+One pure frame formatter renders concise target and authority text for candidate material, fresh amendment, successful submission, ordinary opening, and control return. Candidate text remains labelled candidate. Opening composes BUILD/CHANGE, target, authority, and `Next`; control return composes the same frame, return reason, and next recommended action. OPERATE uses its own short classification and next step. Ordinary text omits accepted revisions, core-pass labels, provenance arrays, workspace diagnostics, and repeated delivery status.
+
+Keep complete pre-mutation declarations and special whole-response handoff envelopes with their owners. This design does not take the later roadmap allocation for formal declaration/footer `Mode` removal.
+
+### Surgical fact selection and performance
+
+Entry selects only repository identity, canonical worktree, branch, and genuine session binding. Target facts are selected after the intended target is known. Each operation declares its exact selection before suppliers run. Governance never invokes OpenSpec lifecycle Preflight, Apply/Archive admission, template verification, or full readiness; submission rechecks only dependencies capable of invalidating the issued judgment. Receiving workflows keep their current admission.
+
+The recorded baseline is about 0.2 seconds for entry, about 9.5 seconds for untraced requalification, and about 9.4–9.6 seconds for untraced submission. A traced requalification took 33.91 seconds with tracer overhead and 65 successful child executions, including 19 OpenSpec invocations. Record the same bounded operations after correction. The structural requirement is no full Preflight and no unselected suppliers; timing describes the reference host, not a universal promise.
+
+### Migration, failure, and evidence
+
+Version changed public judgment/result interchange independently from frame v3. Bump the finite action contract revision if old records are unsafe. Reconstruct incompatible records without inventing permission. Remove active fallback/provisional guidance from Governance, frame/routing standards, procedures, skills, runtime guide, root managed block, installer template, help, generated references, and directly affected consumers while preserving historical evidence as history.
+
+Preserve the M1–M12 checks, C1–C10 task realization, evidence reuse boundaries, two-session ten-turn journey, capture/privacy requirements, and H1–H8 local results in the accepted realization. The reusable generic evidence proposal remains separate.
+
+### Documentation Plan
+
+| Reader path | Canonical work |
+| --- | --- |
+| Agent entry | Synchronize root managed block and installer template with the one-sentence unconditional entry; returned procedure carries the detailed decisions. |
+| Governance owners | Update Governance, frame/routing standards, action YAML/procedures, runtime guide, help, and generated references around candidate-to-established execution and failure. |
+| Lifecycle authors | Keep complete OpenSpec and placement admission in receiving skills; clarify that same-turn handoffs do not re-enter confirmation. |
+| Maintainers | Document per-operation fact selection, optional transient route, direct fresh results, formatter ownership, contract migration, and comparable profiling. |
+| Owner acceptance | Preserve exact before/after entry, authority, presentation, failure, and evidence boundaries for HA1–HA3. |
+
+Do not hand-edit generated projections. Update source owners and run their existing generators. The plan remains `skip_specs: false` because accepted behavior and scenarios change.
+
+## Historical design: Issue #86 three-path correction — 2026-09-26
 
 This design and Task 25 supersede the earlier issued-inheritance, stored-route, broad-observation, and per-turn qualification-digest design where they conflict. The [local Stage 2 record](findings.md#external-issue-86-receiver--local-preflight-and-stage-2-2026-09-26) owns dispositions; the [correction realization](evidence.md#external-issue-86-receipt-and-correction-realization--2026-09-26) owns source maps, host checks, and proof. The existing PRF6C plan remains historical and controls unaffected Task 24 behavior until a separately qualified Execute delivers this correction.
 
