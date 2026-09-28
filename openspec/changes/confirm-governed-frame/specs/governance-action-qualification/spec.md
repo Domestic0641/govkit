@@ -33,7 +33,7 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
 ### Requirement: Presentation participates in current qualification integrity
-Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and validation against the installed current private-record schema without creating a full packet. The agent SHALL supply only grant and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
+Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and validation against the installed current private-record schema without creating a full packet. The agent SHALL supply only owner-authorized entry and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
 
 #### Scenario: Fact presentation changes after issue
 - **WHEN** selected decision-bearing presentation changes before submission
@@ -208,7 +208,7 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 
 #### Scenario: A workflow selects downstream facts
 - **WHEN** Change Review requires OpenSpec Status, Apply, or project health
-- **THEN** that workflow invokes the necessary qualified source operations at its own boundary while the grant remains a separate semantic determination
+- **THEN** that workflow invokes the necessary qualified source operations at its own boundary while owner-authorized entry remains a separate semantic determination
 
 ## REMOVED Requirements
 
