@@ -32,37 +32,20 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **WHEN** either stage renders multiline frame evidence or Git porcelain with meaningful leading spaces
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
-### Requirement: Presentation participates in request identity
-
-Packet-based full requalification SHALL bind decision-bearing presentation
-source content or its reproducible exact identity into the issued request.
-Replacing a procedure, rule, schema, or fact presentation after issue SHALL
-make that packet request stale even when collected values are unchanged. Direct
-authority amendment SHALL instead validate the action-owned finite
-`contractRevision` against the stored record and the generated guarded record
-revision at invocation; the agent SHALL NOT carry `contractRevision` in its
-semantic amendment JSON. It SHALL NOT create a full Stage 2 packet merely to
-establish source identity.
-Healthy retrieval SHALL compare the stored contract revision with the
-installed supported revision without hashing complete Governance, procedure,
-schema, or presentation sources. Neither path SHALL introduce a generic
-dependency graph or every-turn qualification-source digest.
+### Requirement: Presentation participates in current qualification integrity
+Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and CLI-owned current contract validation without creating a full packet. The agent SHALL supply only grant and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
 
 #### Scenario: Fact presentation changes after issue
-- **WHEN** a selected fact's decision-bearing presentation changes before submission
-- **THEN** the earlier full-requalification packet request is refused without changing accepted state
+- **WHEN** selected decision-bearing presentation changes before submission
+- **THEN** the current packet is refused without changing the accepted frame
 
-#### Scenario: Direct amendment uses finite compatibility identity
-- **WHEN** an authority amendment uses a stale generated record guard or the stored contract is incompatible with the installed version
-- **THEN** it is refused without applying the payload or creating a full-qualification packet
+#### Scenario: Direct amendment is stale or incompatible
+- **WHEN** generation is stale or the installed contract cannot validate the current record
+- **THEN** amendment is refused without applying the payload
 
-#### Scenario: Private pending pointer preserves one qualification identity
-- **WHEN** full requalification issues an integrity-bound packet for the bound session
-- **THEN** the runtime records at most one live private pending identity and resolves semantic submission through that identity without requiring the agent to copy a request or hash
-
-#### Scenario: Pending qualification cannot be silently retargeted
-- **WHEN** a second requalification requests different meaning while the first packet remains pending
-- **THEN** the first identity remains live or is explicitly invalidated before a successor is issued, and no stale packet is accepted as current permission
+#### Scenario: Current packet is replaced
+- **WHEN** a new explicit requalification supersedes an unfinished qualification
+- **THEN** only the new packet is current and semantic submission resolves it without an agent-authored request identity
 
 ### Requirement: Make fact declarations enforceable
 

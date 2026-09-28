@@ -1,9 +1,8 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, continue the approved Plan Review by routing read-only Stage 1 through External Advisory against the exact current complete-plan checkpoint. Prepare and return the governed external assignment. If the checkpoint is not remotely inspectable, one safe ordinary non-force publication attempt for that exact outbound checkpoint is authorized under Operations' gates, with independent remote-ref verification. On a returned packet, complete local Preflight and Stage 2 and authorized review-only records and bounded plan corrections. No implementation, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, or Issue closure."
+    grant: "For confirm-governed-frame, apply the repository-local Issue #97 Stage 2 minimum-sufficient protected-plan correction recorded at 3985b99c through Change Update, then automatic Plan Review. Keep roadmap Item 1 and the stated durable and canary boundaries. No implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or publication."
     provenance:
-      - "Owner's 2026-09-28 direction: Route to external reviewer, in answer to the isolated Plan Review reviewer-choice question."
-      - "Owner's earlier approval of Change Update and Plan Review; Issue #96 Stage 2 correction at b35b095c and current plan checkpoint 2d2a9006."
+      - "Owner's 2026-09-28 'Approve' in response to the exact Issue #97 correction-and-review request at review checkpoint 3985b99c."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
