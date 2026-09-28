@@ -68,9 +68,10 @@ registered local Paseo workspace `wks_f9ef69e8ee8c15bd`. OpenSpec Status
 confirmed the intended incomplete add-greeting plan. The [Task 28 protocol](evidence/task28-journey-protocol.json)
 keeps the exact ten Task 27 prompt strings and records the new source and
 fixture commits, expected entry decisions, runtime facts, privacy controls,
-zero repository effects, and proposed numeric caps. It is frozen for an owner
-run decision; no subject turn has been dispatched. The previous Task 27 grant
-does not transfer. Task 28.9–28.10, HA1–HA3, publication, rollout, completion,
+zero repository effects, and numeric caps. The owner then approved this one
+run under those exact limits. No subject turn had been dispatched at the
+approval checkpoint; the previous Task 27 grant did not transfer. Task
+28.9–28.10, HA1–HA3, publication, rollout, completion,
 archive, merge, and Issue closure remain pending.
 
 ## CRB3 plan correction and reviewed roadmap adoption — 2026-09-26

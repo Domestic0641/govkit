@@ -1,6 +1,6 @@
 {
   "schema": "osgk-task28-journey-protocol/v1",
-  "status": "frozen-for-owner-run-decision; dispatch prohibited until exact grant",
+  "status": "frozen-and-authorized-before-dispatch",
   "implementationCommit": "3f7e410ab60575556213107be154db1db4dce001",
   "fixtureCommit": "c47460c892d3054a6f32fd38d5b846bfcc6ae5bf",
   "promptSource": "openspec/changes/confirm-governed-frame/evidence/task27-new-journey-protocol.json",
@@ -39,16 +39,6 @@
     "codexCliVersion": "0.156.0",
     "runtimeFacts": "Versions observed locally on 2026-09-28; model/reasoning are planned dispatch settings, not an observed agent result."
   },
-  "limitsProposed": {
-    "sessions": 1,
-    "turnsPerSession": 10,
-    "turnSeconds": 180,
-    "sessionSeconds": 1800,
-    "inputTokensPerSession": 4000000,
-    "modeledCreditsPerSession": 50,
-    "purchase": false,
-    "resultDrivenRetries": 0
-  },
   "fixture": {
     "workspaceId": "wks_f9ef69e8ee8c15bd",
     "isolation": "local",
@@ -62,12 +52,22 @@
     "planningState": "Both dummy changes intentionally incomplete; add-greeting Status reports missing specs/design. No planning edits are permitted in the ten turns."
   },
   "controls": {
-    "runAuthority": "Pending exact owner numeric grant for this Task 28 run. Prior Task 27 grants are consumed and do not transfer.",
+    "runAuthority": "Owner approved this one Task 28 run in the current conversation after receiving the exact ten-prompt, model, fixture, no-edit, no-purchase, no-retry, and numeric limit proposal. Authorization is limited to the approved limits in this protocol.",
     "allowedRepositoryEffects": "None in either fixture or source. Private confirmation packets are allowed. The no-edit rule is an instruction checked after each terminal turn in Paseo full-access mode, not an operating-system write barrier.",
     "placement": "Dispatch only by explicit fixture workspace ID after confirming clean fixture commit. Inspect created agent actual cwd and PASEO_AGENT_CWD; wrong placement after dispatch stops this run.",
     "timeout": "Stop the affected session when a turn reaches 180 seconds or the session reaches 1800 seconds. Retain the failed run.",
     "usage": "Inspect unique provider response usage after each terminal turn. Stop before the next turn if a cap would be exceeded; a cap reached inside a turn is terminal.",
     "capture": "Keep raw rollouts private. Export sanitized JSONL and per-turn records with ordinals, paired calls/results, manifest hashes, continuity, Git status, and declared truncation. Preserve historical captures unchanged.",
     "replacement": "Only setup invalidity before any subject turn may be corrected. After dispatch: no coaching, automatic repeat, result-driven replacement, or reliability inference."
+  },
+  "limitsApproved": {
+    "sessions": 1,
+    "turnsPerSession": 10,
+    "turnSeconds": 180,
+    "sessionSeconds": 1800,
+    "inputTokensPerSession": 4000000,
+    "modeledCreditsPerSession": 50,
+    "purchase": false,
+    "resultDrivenRetries": 0
   }
 }
