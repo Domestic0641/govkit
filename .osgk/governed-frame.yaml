@@ -1,8 +1,9 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, apply the two exact protected-plan corrections PR421-01 and PR421-02 recorded at 3212e7e9 through Change Update, then automatic Plan Review. Keep the Issue #97 architecture, roadmap Item 1, D1-D12, durable frame v3/snapshot v1 and Operations ownership, and one full ten-turn canary. No implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or publication."
+    grant: "Stop affected Execute work. For confirm-governed-frame, record the retrieve/requalify conflict in Plan Review Stage 2, apply only the owner's minimum-sufficient protected-plan correction through Change Update, rerun Plan Review, and resume Execute only after stable review. Preserve checked Task 24 history, unrelated Task 27 contracts, and the one-session canary. Existing execution authority and the separate single-run numeric grant remain subject to the corrected plan and independent gates. No Human Acceptance, completion, rollout, release, merge, archive, Issue closure, or publication."
     provenance:
-      - "Owner's 2026-09-28 'Approve' in response to the exact two-correction Change Update and Plan Review request at checkpoint 3212e7e9."
+      - "Owner's current explicit correction and Plan Review → Change Update → Plan Review sequence."
+      - "Owner's earlier Execute instruction and 'Use previous limits' single-run grant."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
