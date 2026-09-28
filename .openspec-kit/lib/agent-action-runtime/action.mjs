@@ -7,7 +7,7 @@ import { factPresenters } from './template.mjs';
 import { actionRegistry as defaultActionRegistry } from './interfaces.mjs';
 
 const SUPPLIERS = new Set(['git','environment','caller','osgk-preflight','openspec','openspec-status','openspec-apply']);
-const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','status plus nullable Codex-thread and Paseo-agent identifiers','repository/worktree and nullable Codex-thread/Paseo-agent object','qualified absent status or committed UTF-8 snapshot content','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
+const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','status plus nullable Codex-thread and Paseo-agent identifiers','repository/worktree and nullable Codex-thread/Paseo-agent object','qualified absent status or committed UTF-8 snapshot content','compact governed target and placement inventory','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
 const FRESHNESS = new Set(['session-binding','every-confirmation','head-bound','invocation']);
 const FAILURES = new Set(['unknown','blocker','unsupported','qualified-absence','conflict']);
 const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
@@ -169,7 +169,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   return { action, catalog, canonicalRules: references.rules, stages: references.stages, procedures, source: await realpath(path) };
 }
 
-export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], targetSelection = null, actionId = 'governance.confirm-frame', actionRegistry, factRegistry }) {
+export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], candidateHint = null, actionId = 'governance.confirm-frame', actionRegistry, factRegistry }) {
   const loaded = await loadAction(root, actionId, { actionRegistry, factRegistry });
   const selectedFacts = [...loaded.action.facts, ...targetFacts];
   if (!Array.isArray(observations) || JSON.stringify(observations.map(({ definition }) => definition)) !== JSON.stringify(selectedFacts)) throw new Error('observation-selection-mismatch');
@@ -198,6 +198,6 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, stages: loaded.stages } : null;
   const presentationSource = createHash('sha256').update(await readFile(await containedFile(root, '.openspec-kit/lib/agent-action-runtime/template.mjs'))).digest('hex');
   const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  const digestInput = { ...qualificationInput, targetSelection, priorGeneration: priorRecord?.generation ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
-  return { schema: contract.contextSchema, action: loaded.action.id, targetSelection, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
+  const digestInput = { ...qualificationInput, candidateHint, priorGeneration: priorRecord?.generation ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
+  return { schema: contract.contextSchema, action: loaded.action.id, candidateHint, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

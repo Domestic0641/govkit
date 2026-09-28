@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame/v4",
+  "$id": "osgk-governed-frame/v5",
   "type": "object",
   "required": [
     "schema",
@@ -10,15 +10,19 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-governed-frame/v4"
+      "const": "osgk-governed-frame/v5"
     },
     "target": {
       "type": "object",
       "required": [
+        "kind",
         "identity"
       ],
       "additionalProperties": false,
       "properties": {
+        "kind": {
+          "enum": ["roadmap", "improvement", "change"]
+        },
         "identity": {
           "type": "string",
           "minLength": 1

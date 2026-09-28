@@ -10,6 +10,7 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 Use the current confirmed target and authority under the shared
 [frame](../../../.openspec-kit/standards/governed-frame.md) and
 [routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+Require `target.kind = change` and the exact existing change identity.
 Routing to this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
 meaning; return a concrete target or authority contradiction for Governance

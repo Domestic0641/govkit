@@ -22,12 +22,11 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md` and use the current confirmed target and authority.
-  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
-  meaning is missing, stale, changed, conflicting, or untrusted, or when this
-  skill's exact inputs expose a consequential contradiction. An automatic
-  same-turn handoff reuses applicable meaning and still passes this skill's
-  own gate.
+- Read root `AGENTS.md` and await ordinary frame entry. Standalone
+  documentation uses Governance's supporting path and current-request scope;
+  it does not acquire a fake governed target, requalify, submit, or change an
+  earlier frame. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md)
+  when the supporting-path meaning or exact scope is conflicting or untrusted.
 - Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
   bounded documentation area, or an explicitly named whole-repository
@@ -81,8 +80,8 @@ kit behavior.
 - **Pass for assessment:** The target set, direct relationships, exclusions,
   depth, limitations, and evidence dependencies are clear.
 - **Pass for mutation:** The owner selects an exact recorded prompt-driven
-  batch whose result preserves behavior and governed decisions, and its paths
-  and overlap checks pass.
+  batch whose result preserves behavior and governed decisions, the checkout
+  is qualified default/main, and its paths and overlap checks pass.
 - **Return:** Clarify a materially ambiguous scope; route kit behavior,
   lifecycle records, active-change defects, broad redesign, or another
   governed result to its owning workflow.

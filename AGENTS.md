@@ -52,11 +52,14 @@ Policy: balanced
   handoff. Entry names no current phase; ordinary authorized handoffs do not
   rewrite the frame.
 - Place the established Target and Authorized workflow before substantive
-  governed content, then address the human's request. Null authorized entry
+  governed BUILD/CHANGE content, then address the human's request. Null authorized entry
   grants no workflow admission. Command failure stops dependent work. This is
   voluntary agent invocation, not host enforcement.
 - Use Governance's [Entry routes](.openspec-kit/GOVERNANCE.md#entry-routes)
-  to select the receiving workflow. Enter its admission path before acting.
+  to select a compatible receiving workflow for a governed roadmap,
+  improvement, or change. Qualified direct work and standalone documentation
+  follow [supporting paths](.openspec-kit/GOVERNANCE.md#supporting-paths)
+  after awaited entry, without a frame write.
 - External advisory agents follow [External advisory
   work](.openspec-kit/standards/external-advisory.md) and its five named skills.
   Operations owns generic exact-state transfer and publication mechanics.

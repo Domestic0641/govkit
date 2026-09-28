@@ -1,8 +1,8 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
-inputSchema: osgk-governed-frame-record/v5
-resultSchema: osgk-frame-confirmation-result/v5
+inputSchema: osgk-governed-frame-record/v6
+resultSchema: osgk-frame-confirmation-result/v6
 consumer: frame-confirmation
 facts:
   - repository.identity
@@ -11,6 +11,7 @@ facts:
   - runtime.codex-paseo
   - session.binding
   - checkpoint.frame
+  - target.catalog
 mechanicalFacts:
   - repository.identity
   - worktree.identity
@@ -24,6 +25,7 @@ mechanicalFacts:
   - openspec.schema
   - change.identity
   - plan.artifacts
+  - target.catalog
 permittedEffects:
   - session-read
   - session-compare-and-swap
@@ -31,9 +33,9 @@ permittedEffects:
   - checkpoint-projection-write
 operations:
   retrieve: {"options":[],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
-  amend-authority: {"options":["--if-generation","--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
+  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame","target.catalog"]}
+  amend-authority: {"options":["--if-generation","--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","target.catalog"]}
+  submit: {"options":["--judgment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame","target.catalog"]}
   inspect: {"options":["--request"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
   render-header: {"options":["--result"],"effects":[],"facts":[]}
   render-footer: {"options":["--frame","--disposition"],"effects":[],"facts":[]}
@@ -54,8 +56,7 @@ failureFixes:
   judgment-schema-invalid: "Submit only the semantic fields in the current private instruction."
   judgment-file-unreadable: "Use a readable JSON file or --judgment - with JSON on standard input."
   missing-judgment: "Pass --judgment <file> or --judgment - with JSON on standard input."
-  missing-change: "Pass --change <id> for the intended target."
-  target-hint-required: "Use requalify --change '<branch-candidate>' to establish BUILD/CHANGE authority from this change branch."
+  missing-change: "Pass an optional --change <id> hint or omit it and let requalification acquire the target."
   missing-request: "Pass a current private request to inspect."
   missing-result: "Pass --result <file> with the confirmation result."
   missing-frame: "Pass --frame <file> with the accepted frame."
@@ -64,9 +65,9 @@ failureFixes:
   request-unissued: "Run requalify for a fresh current packet."
   request-integrity-mismatch: "The current packet changed. Requalify and reread its instruction."
   current-qualification-unavailable: "Run ordinary entry, then requalify for the newest request."
-  frame-target-requires-fresh-request: "Run requalify --change <id> for the intended target."
-  target-hint-conflicts-with-request: "Requalify for the intended target."
-  target-hint-conflicts-with-session: "Requalify for the intended target."
+  frame-target-invalid: "Requalify, then choose one exact roadmap, improvement, or change target."
+  target-entry-incompatible: "Choose an entry compatible with the target kind and current new/existing state, or submit unresolved."
+  target-catalog-unavailable: "Target candidates could not be verified. Stop dependent work and repair the supplier before requalification."
   route-source-invalid: "The selected authorized entry's skill is missing or invalid. Stop and report it."
   snapshot-frame-unavailable: "Confirm the frame in this session before an authorized checkpoint."
   obsolete-confirm-frame-option: "Remove the obsolete option and run ordinary entry again."

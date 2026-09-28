@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
+import { targetCatalog } from './targets.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
@@ -20,6 +21,7 @@ const validators = {
     'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
     'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
     'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null) && (value.status !== 'error' || text(value.diagnostic)),
+    'target.catalog': (value) => object(value) && value.schema === 'osgk-target-catalog/v1' && Array.isArray(value.candidates) && value.candidates.every((item) => object(item) && ['roadmap','improvement','change'].includes(item.kind) && text(item.identity) && item.existing === true && (item.kind !== 'improvement' || text(item.path)) && (item.kind !== 'change' || text(item.branch) && typeof item.branchExists === 'boolean' && (item.worktree === null || text(item.worktree)))) && (value.defaultBranch === null || text(value.defaultBranch)) && (value.defaultWorktree === null || text(value.defaultWorktree)),
     'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version) && text(value.requiredVersion) && ['ready','unsupported'].includes(value.status) && typeof value.compatible === 'boolean',
     'openspec.health': (value) => object(value) && typeof value.healthy === 'boolean' && Array.isArray(value.status),
     'openspec.schema': (value) => object(value) && ['identity','source','preflight','status','apply'].every((key) => text(value[key])) && value.identity === value.preflight && value.identity === value.status && value.identity === value.apply,
@@ -42,6 +44,7 @@ const provenanceContracts = {
   'runtime.codex-paseo': ['CODEX_THREAD_ID and PASEO_AGENT_ID', 'Environment bindings identify only the supported development adapter.'],
   'session.binding': ['current user, repository, worktree, Codex thread, Paseo agent', 'A matching binding permits lookup, not inheritance or authority.'],
   'checkpoint.frame': ['git show observed HEAD root governed-frame snapshot', 'File presence associates committed content only; it authenticates no governed event.'],
+  'target.catalog': ['repository roadmap, improvement, change and Git worktree inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
   'openspec.runtime': ['OpenSpec compatibility preflight', 'Runtime identity does not establish plan quality.'],
   'openspec.health': ['OpenSpec Doctor', 'Health does not establish readiness.'],
   'openspec.schema': ['OpenSpec schema diagnostics', 'Schema identity does not establish plan quality.'],
@@ -83,6 +86,7 @@ export const factRegistry = new Map([
   entry('runtime.codex-paseo','environment','status plus nullable Codex-thread and Paseo-agent identifiers','every-confirmation','unsupported','always','base'),
   entry('session.binding','caller','repository/worktree and nullable Codex-thread/Paseo-agent object','every-confirmation','blocker','always','base'),
   entry('checkpoint.frame','git','qualified absent status or committed UTF-8 snapshot content','head-bound','qualified-absence','always','base'),
+  entry('target.catalog','git','compact governed target and placement inventory','invocation','blocker','always','base'),
   entry('openspec.runtime','osgk-preflight','structured OpenSpec version and compatibility status','invocation','unknown','openspec-target','target'),
   entry('openspec.health','osgk-preflight','structured Doctor health status','invocation','blocker','openspec-target','target'),
   entry('openspec.schema','osgk-preflight','selected schema identity and source','invocation','conflict','openspec-target','target'),
@@ -141,7 +145,7 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     };
   }));
 }
-const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.codex-paseo','session.binding','checkpoint.frame']);
+const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.codex-paseo','session.binding','checkpoint.frame','target.catalog']);
 const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
 
 async function collectBaseSources(root, env, collectors, ids) {
@@ -174,6 +178,7 @@ async function collectBaseSources(root, env, collectors, ids) {
       const checkpoint = snapshotRead.status === 0 ? { status: 'fact', value: snapshotRead.stdout } : /does not exist|exists on disk, but not in|path .* not in/u.test(snapshotRead.stderr) ? { status: 'absent', value: null } : { status: 'error', value: null, diagnostic: snapshotRead.stderr.trim() || `git show exited ${snapshotRead.status}` };
       supplied[id] = [checkpoint, { repository: await repository(), head: headValue }];
     }
+    if (id === 'target.catalog') supplied[id] = [await collect(id, () => targetCatalog(root)), { repository: await repository(), worktree: await worktree() }];
   }
   return supplied;
 }

@@ -10,6 +10,9 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 Use the current confirmed target and authority under the shared
 [frame](../../../.openspec-kit/standards/governed-frame.md) and
 [routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+Require `target.kind = change` and the exact existing change identity. The
+qualified predecessor review or active Execute correction supplies this
+internal successor; do not demand `authorizedEntry = osgk-change-update`.
 Routing to this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
 meaning; return a concrete target or authority contradiction for Governance
@@ -27,8 +30,8 @@ external-advisory standard; it does not use this local runtime.
 - The correction originates in governed Stage 2: Plan Review for a
   pre-execution complete plan or plan-changing input preserved by active
   Change Execute, or Change Review when completed delivery exposes a plan
-  defect. Governance may also supply an exact qualified correction packet
-  directly.
+  defect. Change Update is an internal successor under the applicable
+  originating frame; it is not a persisted owner-facing entry.
 - Change Update applies the qualified mutation and checks its work. It does not
   own Stage 2 assessment, disposition, review, delivery, or the decision that
   the corrected plan is stable.

@@ -17,13 +17,15 @@ Neither stored bytes nor a rendered declaration grants permission.
    [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) explains.
    Entry is a read-only candidate lookup. Then interpret the newest human
    request, including mixed development restrictions, without requiring labels.
-2. Decide OPERATE versus BUILD/CHANGE, target, and owner-authorized lifecycle
+2. Decide OPERATE versus BUILD/CHANGE, target kind and identity, and owner-authorized lifecycle
    entry. A candidate frame is evidence, not automatic permission. A question,
    operation, phase progression, stop, hold, no-write direction, or automatic
    handoff does not itself change target or entry. For BUILD/CHANGE discussion
    without lifecycle entry, use null. When both frame fields remain applicable,
    make no write. A same-target entry change uses `amend-authority`; changed
    target, missing state, or material uncertainty uses `requalify` and `submit`.
+   Full requalification acquires the target from the newest owner request and
+   repository candidates without a required `--change` preselection.
 3. Present Target and Authorized workflow. A non-null entry comes from the
    [entry routes](#entry-routes). Null admits no workflow or mutation. An
    automatic receiver may differ from the originating entry under the exact
@@ -98,15 +100,31 @@ applies its own gate.
 | [`osgk-roadmap-develop`](../.agents/skills/osgk-roadmap-develop/SKILL.md) | Develop or revise roadmap strategy |
 | [`osgk-improvement-capture`](../.agents/skills/osgk-improvement-capture/SKILL.md) | Investigate and record an improvement opportunity |
 | [`osgk-change-initiate`](../.agents/skills/osgk-change-initiate/SKILL.md) | Create a first complete change plan |
-| [`osgk-change-update`](../.agents/skills/osgk-change-update/SKILL.md) | Correct an existing complete plan |
 | [`osgk-plan-review`](../.agents/skills/osgk-plan-review/SKILL.md) | Review a complete plan |
 | [`osgk-change-execute`](../.agents/skills/osgk-change-execute/SKILL.md) | Deliver a stable reviewed plan |
 | [`osgk-change-review`](../.agents/skills/osgk-change-review/SKILL.md) | Review delivered work |
 | [`osgk-change-complete`](../.agents/skills/osgk-change-complete/SKILL.md) | Complete reviewed, accepted work |
-| [`osgk-manage-documentation`](../.agents/skills/osgk-manage-documentation/SKILL.md) | Improve project documentation outside a change |
-| `direct-work` | Perform qualified prompt-driven direct work |
+
+Roadmap permits Roadmap Develop; improvement permits Improvement Capture; a
+new change permits Change Initiate; an existing change permits Change Initiate,
+Plan Review, Change Execute, Change Review, or Change Complete. Each also
+permits null for discussion. Governance checks this pairing mechanically and
+the receiving skill independently checks readiness, scope, and authority.
+Change Update remains an internal successor from exact review or active Execute
+correction meaning, under the originating frame.
 
 Every selected skill reads root `AGENTS.md`, uses the current target and authority, and checks its own prerequisites. If exact skill inputs contradict either frame section, return the affected meaning for reconsideration before mutation.
+
+#### Supporting paths
+
+After awaited ordinary entry, a qualified prompt-driven direct request or
+standalone documentation request can follow its own procedure on qualified
+default/main. Neither path creates a frame, requalifies, submits a semantic
+judgment, or changes an existing frame. Each request supplies fresh permission
+and exact scope. [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
+owns standalone documentation admission; documentation inside a governed
+entity stays with that entity's owner. Direct work cannot bypass the owner of
+a governed behavior or artifact.
 
 For a qualified prompt-driven direct action, follow repository instructions
 and applicable standards, mutate only the declared scope, and retain

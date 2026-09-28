@@ -10,6 +10,7 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 Use the current confirmed target and owner-authorized entry under the shared
 [frame](../../../.openspec-kit/standards/governed-frame.md) and
 [routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+Require `target.kind = change` and the exact existing change identity.
 Entry naming this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
 meaning; return a concrete target or entry-authority contradiction for Governance

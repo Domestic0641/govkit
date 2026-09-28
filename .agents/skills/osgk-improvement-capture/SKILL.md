@@ -5,6 +5,12 @@ description: Investigate, research, recommend, and after exact approval preserve
 
 # Develop an improvement proposal
 
+For qualified local governed work, await ordinary confirmation and require
+`target.kind = improvement` with the exact proposed or existing improvement
+identity. The frame's compatible owner entry names this skill; it does not
+grant capture, checkpoint, publication, or another effect. This skill applies
+each independent gate below.
+
 Follow these steps in order. The shared
 [improvement-proposal standard](../../../.openspec-kit/standards/improvement-proposals.md)
 owns rules used by Capture, Roadmap Develop, and Change Initiate. This skill

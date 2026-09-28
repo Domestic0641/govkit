@@ -5,20 +5,24 @@ across related work. It does not record lifecycle state or admit an action.
 
 ## Target
 
-`target.identity` names the exact subject: an objective, change, improvement,
-or other governed work. `target.roadmap`, when present, identifies an
+`target.kind` is `roadmap`, `improvement`, or `change`. `target.identity` names
+that governed subject. `target.roadmap`, when present, identifies an
 already-qualified roadmap relationship. Its absence does not prove that no
 relationship exists. Resolve uncertainty when that relationship affects the
 requested work.
 
-Choose the target from the owner's request. A branch named `change/<id>`
-supplies a candidate change and its facts; it is evidence, never the decision.
+Choose the kind and identity from the owner's newest request and current
+repository candidates. Existing or new state is derived from the repository
+when entry compatibility matters; it is not stored in the frame. A branch named
+`change/<id>` supplies candidate evidence, never the decision. Direct work and
+standalone documentation use their own supporting procedures without a
+persisted target.
 
 ## Authority
 
 `authority.authorizedEntry` identifies the lifecycle workflow the owner
 authorized entering. It is one identifier in Governance's Entry Routes table,
-including qualified `direct-work`, or null when no lifecycle entry is
+or null when no lifecycle entry is
 authorized. It does not name the current phase or receiving workflow after an
 automatic handoff. An assessment request does not authorize implementation.
 

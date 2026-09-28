@@ -1,5 +1,98 @@
 # Delivery evidence
 
+## Task 29 v5 implementation and deterministic proof in progress — 2026-09-28
+
+**Reviewed input and host.** Execution started from clean reviewed-plan
+checkpoint `ba073fbf` in the registered `change/confirm-governed-frame`
+worktree; actual cwd and `PASEO_AGENT_CWD` match. Fresh OpenSpec 1.8.0
+Preflight/Doctor passed, Status reported all four planning artifacts complete,
+and Apply reported 207/220 tasks complete before this delivery. The current
+proposal and design, three delta specifications, Tasks 29.1–29.12, Issue #99
+body/zero-comment [receipt](evidence/issue99-receipt.md), Issue #102 corrected
+[Plan Review](plan-review.md#issue-102-bounded-correction-return--2026-09-28),
+and reviewed [roadmap Item 1](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits)
+agree on PR99-01–06. The receipt preserves the advisor checkpoint and host
+comparison. Task 28's failed timeout and historical committed snapshots remain
+unchanged; the placement foundation remains separate. No new protected-meaning
+choice was needed for the work recorded here.
+
+**Current implementation.** Frame v5 stores `target.kind` and `identity`, an
+optional roadmap relationship, and owner entry/provenance; current private
+record v6 rejects incompatible older state. Current snapshot v3 is written
+only by the existing checkpoint operation. No migration reader, direct-work
+target, placement or workflow status was added to the frame. Full
+`requalify` now supplies the registered `target.catalog` fact: active roadmap
+folders with `roadmap.md`, active `features`/`bugs` improvement packets with
+`improvement.md`, and existing OpenSpec change folders with `.openspec.yaml`,
+plus canonical branch existence/worktree and qualified default placement.
+Ordinary entry still selects five core facts and creates no packet. The
+agent reads the newest owner message in conversation; no raw message is sent
+to the CLI. A hint is labelled candidate evidence. Submission rechecks the
+catalog and packet under the existing lock, derives new/existing state, and
+rejects incompatible entries. Guarded same-target amendment uses the same
+compatibility check. Roadmap and existing-change placement mismatches are
+reported before lifecycle work; new-change creation remains with Initiate and
+improvement topology remains deferred.
+
+**Deterministic observations and limits.** The focused runtime test group
+passed 17/17 after the active-improvement layout correction. It checks v5
+shape and old-state rejection; no-hint acquisition for new and existing
+roadmap, improvement and change targets; compatibility refusal; a hint that
+does not bind the chosen target; catalog-change stale refusal; guarded
+amendment; current snapshot bytes; ordinary no-write entry; and placement
+classification. The added matrix check covers every compatible and
+incompatible owner entry for all six kind/state combinations, including null,
+and rejects direct work as a frame target. A unique owner-message marker present only in the test
+environment was absent from packet and private state. This checks the CLI's
+bounded input path; it does not prove an agent's semantic judgment. Source
+inspection found no owner-prompt or transcript write in the packet, session,
+or action code. Governance's entry table and the routing standard keep direct
+work, standalone documentation, and Change Update outside persisted owner
+entries. The routing text preserves the prior frame byte for byte for the two
+supporting paths and for automatic handoffs; reviewer choice remains owned by
+the receiving workflow. These are instruction claims awaiting agent observation
+in the canaries, not runtime enforcement claims. The documentation-link,
+distribution and fact-catalog groups passed 7/7, the updater group passed
+18/18, and strict OpenSpec validation passed with 58 parsed delta blocks.
+The current full local Node run passed 164 cases, skipped one platform case,
+and had one expected dirty-source
+`release-source-dirty` refusal; that release-bundle case needs a clean
+checkpoint rerun. Archive instructions resolved under the same exact-version
+preflight, and `git diff --check` passed. Existing S1–S12 evidence is
+reused only for unchanged private containment, CAS, packet integrity,
+automatic handoff and historical snapshot behavior; v4 target/entry and Task
+28 canary observations do not prove v5 acquisition.
+
+**Hard-watchdog qualification.** The change-local 20 ms unscored synthetic
+over-deadline check called cancellation once, observed synthetic idle cleanup,
+kept the terminal deadline after a late wait result, and refused another turn.
+A second synthetic case stalled cancellation; the 30 ms cleanup bound returned
+`timeout` and still refused another turn. The controller publishes a terminal
+deadline before cleanup and never promotes a late result to success. These
+observations qualify the controller's own enforcement path for a bounded
+canary protocol. A separate fake-CLI check of the Paseo adapter passed
+dispatch, wait abort, stop and inspect with its expected JSON shape. These
+checks do not establish that a live Paseo `stop` reaches an
+agent; each scored run must capture actual stop and inspect results and stop
+dispatch if the adapter cannot verify cleanup. No scored agent was dispatched.
+
+**Writing reconciliation.** The revised frame and routing standards serve
+agents deciding target and entry; Governance owns the entry table and
+supporting paths; the runtime guide and generated catalog serve maintainers;
+the managed block and affected skills point to those owners; the HA journey
+now gives a current inspection path above intact historical captures. The
+rewrite replaced change-only and mandatory-hint wording with the reviewed
+target-acquisition sequence, removed standalone support paths from owner
+entries, and kept provenance, independent gates, stop rules and unrelated
+declaration/footer Mode fields. Required identifiers and historical quoted
+evidence were retained for precision. The resulting prose was compared with
+each source and the reviewed Task 29 meaning; no unresolved wording change
+was introduced.
+
+**Remaining gate.** Canary A, B and C each need a frozen protocol and
+separate run authority. No scored run, Human Acceptance, default rollout,
+publication, merge, archive, completion or Issue closure is claimed here.
+
 ## Task 28 deterministic delivery — 2026-09-28
 
 **Reviewed basis.** Execution began from clean `73a7639e` on the registered

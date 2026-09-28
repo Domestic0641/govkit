@@ -1,6 +1,6 @@
-const FRAME = 'osgk-governed-frame/v4';
-const RESULT = 'osgk-frame-confirmation-result/v5';
-const RECORD = 'osgk-governed-frame-record/v5';
+const FRAME = 'osgk-governed-frame/v5';
+const RESULT = 'osgk-frame-confirmation-result/v6';
+const RECORD = 'osgk-governed-frame-record/v6';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const schemaMap = Object.fromEntries(['judgment','governed-frame','record'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
@@ -145,10 +145,10 @@ export function validateRecord(record) {
   text(record.core.repository, 'record-invalid'); text(record.core.worktree, 'record-invalid');
   if (record.core.branch !== null) text(record.core.branch, 'record-invalid');
   if (record.currentPacket !== null) {
-    keys(record.currentPacket, ['identity','path','instructionPath','bytes','sha256','targetSelection','generation','contextDigest'], 'record-invalid');
+    keys(record.currentPacket, ['identity','path','instructionPath','bytes','sha256','candidateHint','generation','contextDigest'], 'record-invalid');
     if (!/^[a-f0-9]{64}$/u.test(record.currentPacket.identity) || record.currentPacket.sha256 !== record.currentPacket.identity || !Number.isInteger(record.currentPacket.bytes) || record.currentPacket.bytes < 1 || record.currentPacket.generation !== record.generation || !/^[a-f0-9]{64}$/u.test(record.currentPacket.contextDigest)) fail('record-invalid');
     text(record.currentPacket.path, 'record-invalid'); text(record.currentPacket.instructionPath, 'record-invalid');
-    if (record.currentPacket.targetSelection !== null) text(record.currentPacket.targetSelection, 'record-invalid');
+    if (record.currentPacket.candidateHint !== null) text(record.currentPacket.candidateHint, 'record-invalid');
   }
   return record;
 }

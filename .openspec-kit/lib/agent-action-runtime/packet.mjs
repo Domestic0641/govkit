@@ -14,9 +14,9 @@ export function packetText(context, request = 'REQUEST') {
   const previous = byId.get('prior-record')?.observations ?? [];
   const observations = byId.get('observations') ?? [];
   return resolveInstructionTemplate(contract.procedures.stage2, {
-    submission: `Submit one semantic JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ outcome: 'qualified', target: { identity: 'example-change' }, authority: { authorizedEntry: 'osgk-change-review', provenance: ['Current owner direction.'] } })}\n\nUse null authorizedEntry for discussion without lifecycle entry. For an accepted operation use ${JSON.stringify({ outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Do not copy request, schema, revision, route, or packet fields into the judgment. Unknown fields are refused.`,
+    submission: `Submit one semantic JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ outcome: 'qualified', target: { kind: 'change', identity: 'example-change' }, authority: { authorizedEntry: 'osgk-change-review', provenance: ['Current owner direction.'] } })}\n\nUse null authorizedEntry for discussion without lifecycle entry. For an accepted operation use ${JSON.stringify({ outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Do not copy request, schema, revision, route, or packet fields into the judgment. Unknown fields are refused.`,
     'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
-    'target-candidate': context.targetSelection ? `\`${context.targetSelection}\` (evidence only; decide from the owner's request)` : 'None bound for this request.',
+    'target-candidate': `${context.candidateHint ? `Optional hint: \`${context.candidateHint}\`.` : 'No target hint supplied.'} Interpret the newest owner request already in the conversation. The hint and branch never override it.\n\n${renderFacts(observations, previous, contract.presentations, ['target.catalog'])}`,
     facts: renderFacts(observations, previous, contract.presentations, contract.stages.stage2.facts),
     rules: renderRules(contract, { stage: 'stage2' }),
     'completion-marker': context.completionMarker,
@@ -25,7 +25,7 @@ export function packetText(context, request = 'REQUEST') {
 
 export async function preservePacket(binding, context, env = process.env) {
   const priorGeneration = context.sections?.find((section) => section.id === 'prior-record')?.value?.generation ?? 0;
-  const metadata = { schema: context.schema, action: context.action, targetSelection: context.targetSelection, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorGeneration, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };
+  const metadata = { schema: context.schema, action: context.action, candidateHint: context.candidateHint, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorGeneration, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };
   const canonicalBody = packetText(context);
   const identity = context.action === FRAME_PACKET_CONTRACT.id
     ? createHash('sha256').update(canonicalBody).update(JSON.stringify(metadata)).digest('hex')

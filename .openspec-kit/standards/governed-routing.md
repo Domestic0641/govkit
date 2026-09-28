@@ -34,8 +34,9 @@ contract change.
 
 ## Confirm target and authorized entry
 
-Use the newest message, exact prior frame, and relevant evidence to confirm
-target and owner-authorized lifecycle entry. A non-null entry comes from
+Use the newest message, exact prior frame, and relevant evidence to acquire
+one roadmap, improvement, or change target and confirm its owner-authorized
+lifecycle entry. A non-null entry comes from
 Governance's [entry routes](../GOVERNANCE.md#entry-routes); null means no
 lifecycle entry. It does not grant workflow admission or describe current
 phase. Do not infer entry authority from a branch, checked tasks, or an old
@@ -45,9 +46,11 @@ When the target and authorized entry remain unchanged, inherit the frame
 without a write, even if an automatic handoff enters another workflow.
 A complete same-target entry replacement uses guarded
 `amend-authority` with the current generation; changed target or material
-semantic uncertainty uses `requalify --change '<target>'` and its one current
-private packet. Ordinary retrieve/no-argument entry never creates a packet;
-branch target text is candidate evidence only.
+semantic uncertainty uses `requalify` and its one current private packet.
+Requalification supplies compact repository candidates and placement evidence;
+the agent interprets the newest owner message already in the conversation.
+An optional `--change` hint and branch text are candidates only. Ordinary
+retrieve/no-argument entry never creates a packet or builds the full catalog.
 After an ambiguous write result, ordinary entry shows only reconstructable
 state; there is no exact mutation replay. New BUILD/CHANGE discussion without
 lifecycle entry uses null. A return to a prior target restores its former
@@ -55,6 +58,13 @@ entry only when trustworthy owner or workflow evidence shows it remains
 applicable and was not revoked or superseded. When consequential
 meaning cannot be established, stop that reliance and identify the missing
 evidence or exact owner decision.
+
+After awaited ordinary entry, a pure accepted operation follows its own
+contract. Qualified direct work and standalone documentation follow the
+[supporting paths](../GOVERNANCE.md#supporting-paths) without requalification,
+submission, a fake target, or a frame write. A prior frame stays byte-identical.
+The current request supplies permission anew; neither supporting path can edit
+a governed entity around its owner.
 
 ## Continue through workflow-owned handoffs
 

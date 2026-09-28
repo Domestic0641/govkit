@@ -17,6 +17,7 @@ Use this table to understand what the agent can observe. A fact can inform quali
 | `runtime.codex-paseo` | Codex through Paseo adapter | `fields` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
 | `session.binding` | Session binding | `binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
 | `checkpoint.frame` | Historical committed frame snapshot | `multiline` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
+| `target.catalog` | Governed target candidates | `multiline` | compact governed target and placement inventory | repository roadmap, improvement, change and Git worktree inventory | invocation; always | blocker | Candidate identities and placement are evidence, not owner meaning or workflow readiness. |
 | `openspec.runtime` | OpenSpec runtime | `fields` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
 | `openspec.health` | OpenSpec health | `fields` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
 | `openspec.schema` | OpenSpec schema agreement | `fields` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
@@ -36,6 +37,7 @@ Full qualification can include these base facts. Normal retrieval uses only the 
 - `runtime.codex-paseo`
 - `session.binding`
 - `checkpoint.frame`
+- `target.catalog`
 
 ## Maintainer details
 
@@ -184,6 +186,24 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.failureHandler:qualified-absence`
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
 - Limitation: File presence associates committed content only; it authenticates no governed event.
+
+### `target.catalog`
+
+- Label: Governed target candidates
+- Presenter: `multiline`
+- Value contract: compact governed target and placement inventory
+- Supplier: `git`
+- Implementation: `target.catalog`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.provenance`
+- Source: repository roadmap, improvement, change and Git worktree inventory
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.freshnessHandler:invocation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.failureHandler:blocker`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.selector:always`
+- Limitation: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
 
 ### `openspec.runtime`
 

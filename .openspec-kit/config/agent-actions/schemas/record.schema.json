@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame-record/v5",
+  "$id": "osgk-governed-frame-record/v6",
   "type": "object",
   "required": [
     "schema",
@@ -71,7 +71,7 @@
       }
     },
     "schema": {
-      "const": "osgk-governed-frame-record/v5"
+      "const": "osgk-governed-frame-record/v6"
     },
     "generation": {
       "type": "integer",
@@ -100,7 +100,7 @@
             "instructionPath",
             "bytes",
             "sha256",
-            "targetSelection",
+            "candidateHint",
             "generation",
             "contextDigest"
           ],
@@ -126,7 +126,7 @@
               "type": "string",
               "pattern": "^[a-f0-9]{64}$"
             },
-            "targetSelection": {
+            "candidateHint": {
               "type": [
                 "string",
                 "null"

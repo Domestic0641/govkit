@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-confirmation-result/v5",
+  "$id": "osgk-frame-confirmation-result/v6",
   "type": "object",
   "required": [
     "schema",
@@ -10,7 +10,7 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-frame-confirmation-result/v5"
+      "const": "osgk-frame-confirmation-result/v6"
     },
     "outcome": {
       "const": "qualified"

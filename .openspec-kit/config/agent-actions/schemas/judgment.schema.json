@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-judgment/v5",
+  "$id": "osgk-frame-judgment/v6",
   "oneOf": [
     {
       "type": "object",
@@ -17,10 +17,14 @@
         "target": {
           "type": "object",
           "required": [
+            "kind",
             "identity"
           ],
           "additionalProperties": false,
           "properties": {
+            "kind": {
+              "enum": ["roadmap", "improvement", "change"]
+            },
             "identity": {
               "type": "string",
               "minLength": 1

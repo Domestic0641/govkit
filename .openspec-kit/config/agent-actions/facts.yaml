@@ -7,7 +7,7 @@ supplierImplementations:
   openspec: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
   openspec-status: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
   openspec-apply: .openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction
-baseSelection: ["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame"]
+baseSelection: ["repository.identity","worktree.identity","git.branch","git.head","git.changes","runtime.codex-paseo","session.binding","checkpoint.frame","target.catalog"]
 facts:
   - id: repository.identity
     label: Repository root
@@ -97,6 +97,17 @@ facts:
     failure: qualified-absence
     applicability: always
     limitation: File presence associates committed content only; it authenticates no governed event.
+  - id: target.catalog
+    label: Governed target candidates
+    presenter: multiline
+    implementation: target.catalog
+    valueContract: compact governed target and placement inventory
+    supplier: git
+    source: repository roadmap, improvement, change and Git worktree inventory
+    freshness: invocation
+    failure: blocker
+    applicability: always
+    limitation: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
   - id: openspec.runtime
     label: OpenSpec runtime
     presenter: fields

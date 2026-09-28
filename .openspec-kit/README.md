@@ -29,8 +29,12 @@ owner-facing behavior and recovery rules.
 
 ## How the agent activates the kit
 
-The agent—not the user—classifies each requested action before looking for a
-governed frame. You can describe the outcome in ordinary language.
+The agent awaits the read-only confirmation entry at the start of each turn,
+then interprets your newest request. You can describe the outcome in ordinary
+language. Governed roadmap, improvement and change work acquires an exact
+target kind, identity and compatible owner-authorized workflow entry. Direct
+work and standalone documentation use their own current-request procedures
+without a persisted frame target.
 
 Ordinary use of an accepted project capability is OPERATE, even when it
 changes data, calls an API, sends an intended notification, or produces

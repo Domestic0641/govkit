@@ -17,6 +17,8 @@ description: Research, author, maintain, and internally review one strategic roa
 ## Required context
 
 - Read root `AGENTS.md` and use the current confirmed target and authority.
+  Require `target.kind = roadmap` and the exact roadmap identity for local
+  governed work; a new roadmap still passes this skill's own creation gate.
   Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
   meaning is missing, stale, changed, conflicting, or untrusted, or when this
   skill's exact inputs expose a consequential contradiction. An automatic

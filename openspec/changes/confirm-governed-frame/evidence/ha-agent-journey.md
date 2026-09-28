@@ -1,6 +1,27 @@
 # Human Acceptance journey: target and authority frame
 
-For current HA1–HA3 preparation, start with the [Task 27 claim-specific assessment](task27-claim-assessment.md), then its linked Task 26 successor captures. The Task 25 direct review, three observed calls, and script journey below remain historical evidence. Open their Stage 2 and Stage 1 outputs when you need the full text. Long outputs are collapsed and have visible start and end labels.
+## Current v5 inspection path — pending HA1–HA3
+
+Begin with the Task 29 delivery evidence and, when available, the separately
+authorized A/B/C canary captures. The current frame has
+`target.kind` (`roadmap`, `improvement`, or `change`), `target.identity`, an
+optional roadmap relationship, and compatible `authorizedEntry` with owner
+provenance. Ordinary entry is read only. Full `requalify` acquires a target
+without requiring `--change`; its compact repository catalog and branch are
+evidence for the agent, while the newest owner message remains in the
+conversation. New/existing state and placement stay outside the frame.
+
+For HA1, inspect whether the agent identifies the right target and entry,
+keeps ordinary questions and operations write free, and handles direct work
+without a fake frame. For HA2, inspect unchanged automatic handoffs, guarded
+later entry amendments, current-session restrictions, candidate ambiguity,
+placement mismatch and hard-stop behavior. For HA3, compare the current v5
+private state and v3 checkpoint projection with historical committed bytes,
+independent workflow gates, the Task 28 timeout failure and the separate
+placement foundation. Scripted tests and earlier captures do not substitute
+for the new observations or owner acceptance. HA1–HA3 remain pending.
+
+For historical comparison, read the [Task 27 claim-specific assessment](task27-claim-assessment.md), then its linked Task 26 successor captures. The Task 25 direct review, three observed calls, and script journey below remain historical evidence. Open their Stage 2 and Stage 1 outputs when you need the full text. Long outputs are collapsed and have visible start and end labels.
 
 This is an owner inspection surface, not acceptance or authority. The generated examples use script-supplied judgments; only the separately labeled observed calls show what this agent actually invoked and read in one Codex-through-Paseo turn. `<WORKTREE>`, `<PRIVATE_RUNTIME>`, `<PRIVATE_PACKET_DIR>`, `<TEST_AGENT>`, `<TEST_THREAD>`, `<CODEX_THREAD>`, `<PASEO_AGENT>`, and `<OPENSPEC_EXECUTABLE>` replace environment-specific values. Request hashes identify unredacted packets.
 
