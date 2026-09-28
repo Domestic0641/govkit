@@ -2,7 +2,7 @@
 
 ### Requirement: Governed frame meaning has one canonical shared owner
 
-BUILD/CHANGE SHALL use one semantic frame containing schema identity, exact target with optional qualified roadmap relationship, and owner authority as a grant with provenance. The canonical frame standard SHALL own those meanings and continued applicability. The routing standard SHALL own current-request interpretation and transient entry routing. Governance and its managed entry SHALL point to those owners. Lifecycle status, current action, route, mutation scope, sequence, checkpoint, and workflow disposition SHALL remain with their existing workflow owners rather than being stored as frame sections. Stored bytes, facts, and rendered text SHALL NOT create authority.
+BUILD/CHANGE SHALL use one semantic frame containing schema identity, exact target with optional qualified roadmap relationship, and owner authority as a grant with provenance. The canonical frame standard SHALL own those meanings and continued applicability. The routing standard SHALL own current-request interpretation and transient entry routing. Governance and its managed entry SHALL point to those owners. Lifecycle status, current action, route, mutation scope, sequence, checkpoint, and workflow disposition SHALL remain with their existing workflow owners rather than being stored as frame sections. Stored bytes, facts, and rendered text SHALL NOT create authority. Authority SHALL express continuing permission and material limits, not the current answer. A read-only question or present-answer no-edit request SHALL reuse an applicable broader grant without a durable authority write; a standing restriction, pause, revocation, or new permission SHALL change it.
 
 #### Scenario: New owner input revokes permission without a Git delta
 - **WHEN** the newest authenticated owner message pauses or revokes an effect while repository observations remain unchanged
@@ -14,7 +14,7 @@ BUILD/CHANGE SHALL use one semantic frame containing schema identity, exact targ
 
 ### Requirement: Continuation distinguishes inheritance, successor entry, and requalification
 
-The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, guarded same-target authority amendment, and requalification of changed target or material uncertainty. Each new user turn SHALL begin with the supported no-argument confirmation entry before other task actions. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. Ordinary inheritance after entry SHALL need no submission or OSGK write. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
+The governed lifecycle SHALL distinguish inheritance of still-applicable target and authority, entry into a receiving workflow through a transient route, guarded same-target authority amendment, and requalification of changed target or material uncertainty. Each new user turn, including a question, SHALL begin with the supported no-argument confirmation entry. The agent SHALL await and interpret its result before dispatching dependent task operations, and SHALL NOT batch confirmation in parallel with them. A different workflow or phase SHALL NOT by itself require a frame update or another Governance invocation in the same turn. Ordinary inheritance after entry SHALL need no submission or OSGK write. The receiving workflow SHALL consume the exact predecessor result, apply its own gate, and determine permitted effects under the unchanged or freshly qualified grant. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** the predecessor completion result is exact, the target and protected meaning match, the canonical automatic route remains available, no retained stop applies, and Plan Review Preflight passes
@@ -27,6 +27,10 @@ The governed lifecycle SHALL distinguish inheritance of still-applicable target 
 #### Scenario: Item 1 proves only the bounded contract
 - **WHEN** this change tests handoff behavior
 - **THEN** it uses the existing disposable test-only action/record boundary and ships no production transition command, workflow graph, third confirmation stage, or receipt system
+
+#### Scenario: Confirmation precedes dependent work
+- **WHEN** a new BUILD/CHANGE question arrives in the supported local runtime
+- **THEN** the agent awaits confirmation and interprets target, authority, and current action before issuing dependent repository or evidence operations
 
 ### Requirement: OPERATE remains a no-frame result at either stage
 
@@ -72,7 +76,9 @@ explanatory question MAY remain read-only in its current context without
 correction disposition.
 Discussion about a BUILD/CHANGE target MAY keep the established target and
 continuing grant while selecting no lifecycle route. A question SHALL NOT by
-itself narrow a broader grant; explicit or clearly implied restriction SHALL.
+itself narrow a broader grant; explicit or clearly implied standing restriction
+SHALL. A present-answer no-edit limit SHALL retain its stated duration and
+change current `Next` without an unnecessary durable authority amendment.
 When no broader applicable grant exists, BUILD/CHANGE inspection and discussion
 SHALL establish baseline read-only authority before presenting the frame.
 
@@ -83,6 +89,10 @@ SHALL establish baseline read-only authority before presenting the frame.
 #### Scenario: Mixed input narrows permission while asking a question
 - **WHEN** the owner asks for an explanation and also pauses previously authorized work
 - **THEN** the agent answers, preserves the pause before consequential work, and requires no separate message labels
+
+#### Scenario: Question preserves planning permission without a write
+- **WHEN** an existing planning grant applies and the owner asks what artifacts are missing with no edits during the answer
+- **THEN** the agent answers without editing, keeps the continuing grant unchanged, and performs no authority amendment
 
 #### Scenario: Non-authorizing evidence invalidates an existing frame
 - **WHEN** feedback or tool evidence exposes a consequential contradiction
@@ -142,11 +152,21 @@ One lightweight formatter SHALL own target-and-authority text for candidate,
 fresh accepted result, ordinary opening, and control return. Opening and
 control return SHALL compose `Next` and the return reason around that shared
 text without ordinary revision, core-pass, provenance-array, or workspace
-diagnostic noise. Formatting SHALL have no qualification, state, or admission effect.
+diagnostic noise. Formatting SHALL have no qualification, state, or admission
+effect. The assistant SHALL place established Target, continuing Authority,
+and actual `Next` before substantive BUILD/CHANGE content; CLI output in a
+tool call alone SHALL NOT count. Route-free discussion SHALL name its present
+action rather than `Next: None`. Pure OPERATE SHALL display its operation
+without fabricating a BUILD/CHANGE frame. Existing lifecycle-specific footer
+and declaration fields remain where required.
 
 #### Scenario: Supported agent prepares its final response
 - **WHEN** the selected workflow reaches a control-return point on the supported path
 - **THEN** it supplies its own qualified disposition and fresh workspace observations for the canonical footer without treating the footer as frame storage or authority
+
+#### Scenario: Route-free discussion has a visible next action
+- **WHEN** the agent answers a BUILD/CHANGE question under an established frame without entering a lifecycle workflow
+- **THEN** its own response shows Target, continuing Authority, and the actual discussion `Next` before the answer, rather than relying on CLI output or displaying `Next: None`
 
 #### Scenario: Supported agent confirms the frame
 - **WHEN** frame confirmation completes at the beginning of a governed response

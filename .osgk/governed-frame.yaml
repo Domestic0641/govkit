@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, complete Change Review Stage 2 by writing and checkpointing review-only findings.md and evidence.md that preserve the accepted Issue #96 disposition and detailed realization. Perform necessary read-only checks and validation. No plan correction, implementation, canary dispatch, Human Acceptance, restoration, rollout, release, publication, merge, archive, completion, or Issue closure."
+    grant: "For confirm-governed-frame, apply the Issue #96 correction recorded in the Stage 2 review through Change Update: revise protected proposal, design, delta specifications, tasks, and plan evidence; validate and checkpoint the plan; then hand it automatically to Plan Review and complete that review's authorized record and bounded corrections. No implementation, canary dispatch, Human Acceptance, restoration, rollout, release, remote publication, merge, archive, completion, or Issue closure."
     provenance:
-      - "Owner's 2026-09-28 Yes to the exact review-only findings.md and evidence.md checkpoint request."
-      - "Governed Advisory Receiver Handoff for Issue #96 and its retained downstream authority limits."
+      - "Owner's 2026-09-28 Yes to Change Update and Plan Review handoff after the Stage 2 checkpoint b35b095c."
+      - "Issue #96 accepted disposition and exact correction packet in findings.md and evidence.md at b35b095c."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

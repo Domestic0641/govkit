@@ -39,8 +39,10 @@ source content or its reproducible exact identity into the issued request.
 Replacing a procedure, rule, schema, or fact presentation after issue SHALL
 make that packet request stale even when collected values are unchanged. Direct
 authority amendment SHALL instead validate the action-owned finite
-`contractRevision` and expected private record revision at invocation; it
-SHALL NOT create a full Stage 2 packet merely to establish source identity.
+`contractRevision` against the stored record and the generated guarded record
+revision at invocation; the agent SHALL NOT carry `contractRevision` in its
+semantic amendment JSON. It SHALL NOT create a full Stage 2 packet merely to
+establish source identity.
 Healthy retrieval SHALL compare the stored contract revision with the
 installed supported revision without hashing complete Governance, procedure,
 schema, or presentation sources. Neither path SHALL introduce a generic
@@ -51,8 +53,16 @@ dependency graph or every-turn qualification-source digest.
 - **THEN** the earlier full-requalification packet request is refused without changing accepted state
 
 #### Scenario: Direct amendment uses finite compatibility identity
-- **WHEN** an authority amendment names a stale expected contract revision or private record revision
+- **WHEN** an authority amendment uses a stale generated record guard or the stored contract is incompatible with the installed version
 - **THEN** it is refused without applying the payload or creating a full-qualification packet
+
+#### Scenario: Private pending pointer preserves one qualification identity
+- **WHEN** full requalification issues an integrity-bound packet for the bound session
+- **THEN** the runtime records at most one live private pending identity and resolves semantic submission through that identity without requiring the agent to copy a request or hash
+
+#### Scenario: Pending qualification cannot be silently retargeted
+- **WHEN** a second requalification requests different meaning while the first packet remains pending
+- **THEN** the first identity remains live or is explicitly invalidated before a successor is issued, and no stale packet is accepted as current permission
 
 ### Requirement: Make fact declarations enforceable
 

@@ -1,6 +1,6 @@
 ## Purpose
 
-Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, establishing target and continuing owner authority, reusing a still-applicable frame without mutation, amending only authority when appropriate, selectively requalifying changed meaning, associating governed checkpoints, and rendering truthful owner-facing results. The agent chooses one transient `Next`, with a lifecycle route only when needed. The current Issue #92 correction design controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
+Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, establishing target and continuing owner authority, reusing a still-applicable frame without mutation, amending only authority when appropriate, selectively requalifying changed meaning, associating governed checkpoints, and rendering truthful owner-facing results. The agent chooses one transient `Next`, with a lifecycle route only when needed. The current Issue #96 correction design controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
 
 ## ADDED Requirements
 
@@ -12,9 +12,12 @@ without current action, status, phase, route, sequence, or history fields.
 Facts and schema validity SHALL NOT grant permission.
 The grant SHALL concisely express authorized governed work and mutations plus
 material specific limits, conditions, exclusions, required returns, stopping
-boundaries, and pre-authorized continuation. A question or discussion SHALL
-NOT by itself narrow a broader continuing grant; an explicit or clearly
-implied restriction, pause, revocation, or replacement SHALL change it.
+boundaries, and pre-authorized continuation. A question, explanation, status
+request, or instruction to make no edits only during the present answer SHALL
+NOT by itself narrow a broader continuing grant. The current requested action
+belongs in transient `Next`. An explicit or clearly implied standing
+restriction, pause, revocation, replacement, or new permission SHALL change
+authority. A temporary limit SHALL retain its stated duration.
 Workflow gates remain independent.
 
 #### Scenario: Owner narrows authority without a repository change
@@ -33,6 +36,14 @@ Workflow gates remain independent.
 #### Scenario: A stopping boundary is reached
 - **WHEN** the grant's permitted journey ends before Execute
 - **THEN** the agent stops without inferring a new grant from requalification
+
+#### Scenario: Question reuses continuing planning authority
+- **WHEN** a planning grant applies and the owner asks what artifacts are missing while prohibiting edits during that answer
+- **THEN** the agent answers under the unchanged grant, chooses a read-only `Next`, and performs no authority amendment
+
+#### Scenario: Standing restriction changes continuing authority
+- **WHEN** the owner says no edits are allowed from now on until a new grant
+- **THEN** the agent treats the restriction as an authority change before later development reliance
 
 ### Requirement: Confirmation leaves one transient next action to the agent
 The agent SHALL choose and display one `Next` from the newest authentic
@@ -100,24 +111,31 @@ SHALL NOT be treated as observations for newly intended target B.
   `retrieve --change` command for that target, whose fresh request accepts it
 
 ### Requirement: Universal entry and three confirmation paths have explicit effects
-At the start of every new user turn, the agent SHALL invoke the no-argument
-confirmation entry before other task actions and follow the returned procedure.
+At the start of every new user turn, including a question, the agent SHALL
+invoke the no-argument confirmation entry, await its result, and interpret it
+before dispatching dependent task operations. Confirmation SHALL NOT be
+batched in parallel with those operations. The agent SHALL follow the returned procedure.
 The no-argument and explicit entry forms SHALL share one supported path. Healthy
 entry SHALL return the candidate frame, concise optional qualification
 basis, cheap core comparison, and short procedure without creating any OSGK
 state or issuing an inheritance reference. The agent MAY inherit without a
 second command after judging current input and context. `amend-authority`
-SHALL accept one complete replacement grant and provenance for the same
-qualified target against current core context, `expectedRevision`, and
-`expectedContractRevision`. The action definition SHALL own one finite
+SHALL accept only one complete replacement grant and provenance for the same
+qualified target, using the exact generated `--if-revision N` command returned
+at healthy entry. The agent SHALL NOT supply record or contract revision fields
+in amendment JSON. The action definition SHALL own one finite
 `contractRevision`; healthy retrieval SHALL return it and refuse ordinary
 reuse when the stored revision is incompatible with the installed supported
-revision. Direct amendment SHALL recheck core, record revision, and contract
-revision before atomic replacement, without creating a Stage 2 packet.
+revision. Direct amendment SHALL recheck binding, core, guarded record
+revision, installed-versus-stored contract compatibility, schema validity,
+and exact retry/change conflict before atomic replacement, without creating a Stage 2 packet.
 `requalify` SHALL provide an explicit agent-requested path, including when
 core checks pass but material meaning is uncertain; actual full submission
-SHALL accept a complete small frame, operate, or unresolved result without
-route in the frame or mutation payload. Unsupported or unsafe state SHALL
+SHALL accept only semantic qualified, operate, or unresolved JSON. A qualified
+judgment SHALL provide target and authority with an optional real route; it
+SHALL NOT contain request identity, digest, frame-schema boilerplate, or
+revision bookkeeping. The CLI SHALL construct the v3 frame and reject unknown
+fields. Unsupported or unsafe state SHALL
 report a bounded recovery or stop. Missing or wrong-session state SHALL NOT
 create a third visibly unconfirmed success mode. A pure accepted operation
 SHALL use its own capability contract without creating a development frame.
@@ -127,15 +145,15 @@ SHALL establish that target with baseline read-only inspection/discussion
 authority before presenting the established frame. If required target or
 authority meaning cannot be established, the action SHALL return unresolved
 or the concrete failure and stop dependent work. A committed frame remains
-historical evidence rather than current permission. Fresh successful amendment and full
-submission SHALL return the accepted frame directly without unconditional
-retrieval. Historical retry or recovery SHALL remain distinguishable from a
-fresh current decision. The public contract SHALL match validation.
-The short returned procedure SHALL direct same-target authority changes to
-read `acceptedRevision` and `contractRevision` from the read-only structured
-entry result and pass the complete replacement authority as JSON on standard
-input with `amend-authority --amendment -`. It SHALL NOT direct revision lookup
-through snapshot projection.
+historical evidence rather than current permission. Fresh successful amendment
+and full submission SHALL return the accepted frame directly without
+unconditional retrieval. Fresh Markdown and JSON SHALL derive from one
+canonical semantic result; historical retry or recovery SHALL remain
+distinguishable from a fresh current decision. The public result-schema ID,
+required literal, runtime constant, generated catalog, and tests SHALL agree.
+The short returned procedure SHALL show the exact current revision-guarded
+`amend-authority --if-revision N --amendment -` command and authority-only JSON
+on standard input. It SHALL NOT direct revision lookup through snapshot projection.
 
 #### Scenario: The frame is inherited
 - **WHEN** the agent confirms applicability against the current human request
@@ -171,9 +189,9 @@ through snapshot projection.
 - **WHEN** an authentic owner direction changes only the grant on a valid same-target core baseline
 - **THEN** guarded authority amendment replaces the complete grant and provenance, returns the accepted concise frame, and does not reconstruct the target, run OpenSpec diagnostics, or demand another retrieval solely for fresh success
 
-#### Scenario: Amendment needs both revisions without a repository write
-- **WHEN** the agent needs the expected record and contract revisions for a same-target amendment during a stop-before-edit turn
-- **THEN** the returned procedure identifies `./osgk governance.confirm-frame --json` as their read-only source and shows complete `--amendment -` standard-input use without invoking snapshot
+#### Scenario: Amendment command carries the record guard
+- **WHEN** a same-target authority change is needed during a stop-before-edit turn
+- **THEN** healthy entry prints the complete `amend-authority --if-revision N --amendment -` command, and stdin contains grant and provenance only, without invoking snapshot or a second revision lookup
 
 #### Scenario: Restriction cannot be persisted
 - **WHEN** the newest owner direction narrows permission but amendment fails
@@ -182,9 +200,13 @@ through snapshot projection.
   newest authentic owner input and ordinary retrieval/reconstruction without
   claiming durable revocation was stored
 
-#### Scenario: Authority amendment was prepared under an obsolete contract
-- **WHEN** `amend-authority` names an expected confirmation-contract revision that no longer matches the installed supported revision
-- **THEN** the runtime preserves the accepted record, refuses amendment, and requires fresh retrieval or requalification without applying the stale payload
+#### Scenario: Authority amendment encounters an obsolete contract
+- **WHEN** the stored confirmation contract is incompatible with the installed supported revision
+- **THEN** the runtime preserves the accepted record, refuses amendment, and requires fresh requalification without requiring the agent to supply a contract revision
+
+#### Scenario: Guarded amendment loses a race
+- **WHEN** another accepted update changes the record after entry printed `--if-revision N`
+- **THEN** the stale guarded amendment fails without overwriting the newer grant
 
 #### Scenario: Ordinary progress occurs
 - **WHEN** HEAD or task progress changes during authorized work while core context and known meaning remain applicable
@@ -222,27 +244,39 @@ unsafe paths, or executable configuration SHALL fail before effects.
 The private record SHALL contain one frame, genuine binding, small core
 baseline, optional explanatory qualification basis, record revision, the
 action-owned finite `contractRevision`, and only the latest actual mutation
-retry identity. The action revision SHALL change only when an installed
+retry identity. The bound session MAY also hold one private pending
+qualification pointer; it SHALL NOT hold two live pending requests or treat a
+pending request as accepted authority. The action revision SHALL change only when an installed
 contract change makes an existing private record unsafe to reuse; an
 incompatible record SHALL be refused and reconstructed without inventing
 authority. The record SHALL NOT store an inherited result, last route, broad
 normal-turn observation baseline, or per-turn qualification-source digest.
-Identical accepted mutation input SHALL be historical and idempotent. Retry
-identity SHALL include operation, predecessor record revision, contract
-revision, and complete semantic payload. Changed operation, payload, target,
-binding, or stale context SHALL NOT be labelled exact retry or overwrite newer
-state. No transcript or result-history service SHALL be added.
+Identical accepted mutation input SHALL be historical and idempotent only when
+its identity is proved. Retry identity SHALL include operation, predecessor
+record revision, contract revision, semantic payload digest, and sufficient
+consumed-pending identity for a lost-response submit retry. With no live
+pending qualification, repeated semantic submission MAY return the immediately
+preceding accepted result only as historical exact retry; changed or unrelated
+input SHALL fail. Changed operation, payload, target, binding, or stale context
+SHALL NOT be labelled exact retry or overwrite newer state. No transcript or
+result-history service SHALL be added.
 
-#### Scenario: An accepted request is retried with another decision
-- **WHEN** the request matches but any validated semantic payload differs
+#### Scenario: An accepted submission is retried with another decision
+- **WHEN** no live pending qualification exists and the new semantic payload differs from the immediately preceding accepted submit mutation
 - **THEN** submission reports a conflict and preserves the existing revision
+
+#### Scenario: Submit response is lost after persistence
+- **WHEN** the caller repeats the same semantic payload after a successful submission whose response was lost
+- **THEN** the runtime returns only a provably historical accepted result, without treating the retry as current qualification
 
 #### Scenario: Two writers race from the same revision
 - **WHEN** both attempt incompatible updates
 - **THEN** only one can advance the record and the other cannot erase its result
 
 ### Requirement: Confirmation and checkpoints have different owners
-Only actual frame qualification or authority amendment SHALL update private session state; healthy retrieval and inheritance SHALL create no OSGK state. The authorized workflow
+Only actual frame qualification, authority amendment, or the explicitly
+requested private pending-qualification transaction SHALL update private
+session state; healthy retrieval and inheritance SHALL create no OSGK state. The authorized workflow
 checkpoint SHALL project the exact versioned frame, stage its owned paths,
 create its permitted coherent commit, and verify the resulting blob. No frame
 update SHALL independently create a Git commit or a lifecycle history.
@@ -377,20 +411,45 @@ otherwise modify that project.
 
 For actual full requalification, the runtime SHALL atomically store the complete Stage 2 instruction packet in
 the private bound session directory and SHALL issue one opaque request reference
-only after binding its safe path, encoded byte count, SHA-256 digest, ordered
-section manifest, unique completion marker, and complete mechanical context.
-Before accepting a judgment, it SHALL resolve and verify those properties
-internally. It SHALL NOT require the agent to retranscribe the descriptor,
-decide whether command output was complete, or satisfy a direct-output size
-threshold.
+internally only after binding its safe path, encoded byte count, SHA-256 digest,
+ordered section manifest, unique completion marker, and complete mechanical
+context. It SHALL register that packet as the sole live pending qualification.
+Before accepting a semantic judgment through `submit --judgment -`, it SHALL
+resolve that sole pending request and verify those properties, target binding,
+prior revision, and decision-bearing context freshness internally. It SHALL
+NOT require the agent to carry request identity, descriptor, digest, or frame
+schema in JSON, decide whether command output was complete, or satisfy a
+direct-output size threshold. A second ordinary requalification SHALL NOT
+silently overwrite pending meaning. Explicit replacement SHALL invalidate the
+predecessor before issuing a successor.
 
 #### Scenario: Stage 2 packet is read intact
-- **WHEN** requalification creates a complete packet and the agent submits a judgment naming its issued request reference
-- **THEN** the runtime verifies path, bytes, digest, manifest, marker, binding, and revision before semantic validation
+- **WHEN** requalification creates a complete packet and the agent submits semantic judgment JSON without a request reference
+- **THEN** the runtime resolves the sole pending qualification and verifies path, bytes, digest, manifest, marker, binding, revision, and freshness before semantic validation
 
 #### Scenario: Stage 2 packet file or descriptor differs
 - **WHEN** any descriptor property or packet byte differs from the preserved copy
 - **THEN** the runtime refuses submission without changing the accepted record and returns the exact recovery action
+
+#### Scenario: Requalification collides with a pending request
+- **WHEN** ordinary requalification is invoked while one live pending qualification exists
+- **THEN** the runtime returns the same applicable instruction or a typed pending conflict with exact choices, without silently replacing the request
+
+#### Scenario: New owner input supersedes pending meaning
+- **WHEN** the newest authentic request makes a pending qualification obsolete
+- **THEN** an explicit replacement invalidates the predecessor before creating the successor
+
+#### Scenario: New turn starts with pending state
+- **WHEN** a prior assistant turn ended with a live pending qualification
+- **THEN** read-only entry reports it without presenting an established frame from pending state alone and directs the agent to complete or explicitly replace it
+
+#### Scenario: Malformed judgment leaves pending state recoverable
+- **WHEN** judgment JSON is missing or malformed while the packet and context are current
+- **THEN** the runtime refuses that input and retains the pending qualification for corrected submission
+
+#### Scenario: Pending context becomes stale
+- **WHEN** a bound decision-bearing dependency changes before semantic submission
+- **THEN** the runtime refuses persistence and requires fresh qualification instead of treating the pending packet as accepted permission
 
 ### Requirement: Agent output separates readable content from structured interchange
 
@@ -398,20 +457,30 @@ The CLI SHALL generate model-facing Markdown and schema-validated structured
 output from one typed semantic result. Default agent output SHALL lead with the
 decision, use native Markdown for instructions, and SHALL NOT encode long
 instructional prose as JSON string values. An explicit `--json` representation
-MAY expose the compact structured equivalent for automation. Judgment input
-MAY remain compact JSON or exact flags where strict validation is useful.
+SHALL expose bounded machine state without the full normal prose procedure.
+Judgment input SHALL remain strict semantic JSON; transport identity and
+revisions belong to the CLI.
 
 The no-change retrieval representation SHALL omit full Governance, complete schemas, raw observation envelopes, and repeated mechanical record envelopes while showing the complete semantic `record.frame` and optional concise basis. It SHALL NOT create an issued inheritance reference. Measured
 size is evidence, not a truncation limit. Retry and recovery SHALL
 identify byte-identical accepted material by revision and digest rather than
 repeat it in the agent-readable view. Structured and Markdown views SHALL agree
-on every value that can change the decision.
+on every value that can change the decision. Fresh accepted results SHALL share
+one semantic result and SHALL NOT contain an unconditional retrieve-again
+instruction. Historical results SHALL be visibly historical and MAY require
+new entry before current reliance.
 One pure formatter SHALL render concise target and authority text for candidate
 material, fresh amendment, successful submission, and ordinary opening and
 control return. Candidate text SHALL remain labelled candidate. Rendering
 SHALL NOT qualify, persist, admit, or collect broad observations. Ordinary
 presentation SHALL omit revision, core-pass, provenance-array, and workspace
-diagnostic noise while preserving consequential authority limits.
+diagnostic noise while preserving consequential authority limits. For
+BUILD/CHANGE, the assistant SHALL place established Target, concise continuing
+Authority, and actual `Next` before substantive content; CLI tool output alone
+does not satisfy this duty. Route-free discussion SHALL show its action rather
+than `Next: None`. Pure OPERATE SHALL show its operation without inventing a
+development frame. Control return SHALL use the same Target/Authority meaning
+alongside its reason and next recommendation while retaining lifecycle metadata.
 
 #### Scenario: Default output is readable and compact
 - **WHEN** the agent requests an ordinary retrieval
@@ -419,7 +488,19 @@ diagnostic noise while preserving consequential authority limits.
 
 #### Scenario: Automation requests structured output
 - **WHEN** the caller selects the supported structured-output option
-- **THEN** the CLI returns a schema-valid compact representation with the same decision-bearing values as the Markdown view
+- **THEN** the CLI returns schema-valid bounded machine state without the full prose procedure and with the same decision-bearing values as the Markdown view
+
+#### Scenario: Fresh success has representation parity
+- **WHEN** amendment or full submission freshly accepts a frame
+- **THEN** Markdown and JSON return the same accepted frame and continuation meaning without unconditional retrieval
+
+#### Scenario: Assistant answers after route-free discussion confirmation
+- **WHEN** a BUILD/CHANGE question inherits an applicable frame without a lifecycle route
+- **THEN** the assistant visibly presents established Target, continuing Authority, and the actual discussion `Next` before answering
+
+#### Scenario: Confirmation-result schema is version coherent
+- **WHEN** the public result schema and runtime validator are checked together
+- **THEN** the schema ID, required `schema` literal, runtime constant, generated catalog, and tests agree on one current version
 
 #### Scenario: Retry reuses an unchanged accepted record
 - **WHEN** retry or recovery refers to a byte-identical accepted record
