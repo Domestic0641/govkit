@@ -57,11 +57,21 @@ the handoff rule. The snapshot example retains required schema identifiers.
 The historical HA captures were left intact and given a current-contract
 orientation. No protected meaning needed a new planning decision.
 
-**Remaining gate.** This deterministic delivery does not claim the Task 28
-ten-turn Codex-through-Paseo canary. Its exact prompt strings remain in the
-Task 27 protocol, and a new Task 28 protocol, fixture, numeric run grant, and
-observation are required before Task 28.9–28.10 can close. No Human Acceptance,
-publication, rollout, completion, archive, merge, or Issue closure follows.
+**Checkpoint and remaining gate.** `3f7e410a` contains the deterministic
+delivery. Its committed v2 snapshot blob matches the writer's SHA-256
+`df4982ca0e9d261707be40edf491edabd0d038fa9e6bb4a7045e5b4cf6cfc6b0`;
+the worktree was clean after the commit. The clean-source release-bundle test
+then passed 13/13, closing the earlier dirty-source refusal. A fresh fixture
+copied the committed Kit payload and managed block into the two-change dummy
+repository at `c47460c8`, with clean `change/add-greeting` branch and
+registered local Paseo workspace `wks_f9ef69e8ee8c15bd`. OpenSpec Status
+confirmed the intended incomplete add-greeting plan. The [Task 28 protocol](evidence/task28-journey-protocol.json)
+keeps the exact ten Task 27 prompt strings and records the new source and
+fixture commits, expected entry decisions, runtime facts, privacy controls,
+zero repository effects, and proposed numeric caps. It is frozen for an owner
+run decision; no subject turn has been dispatched. The previous Task 27 grant
+does not transfer. Task 28.9–28.10, HA1–HA3, publication, rollout, completion,
+archive, merge, and Issue closure remain pending.
 
 ## CRB3 plan correction and reviewed roadmap adoption — 2026-09-26
 
