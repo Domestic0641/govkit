@@ -38,6 +38,16 @@ The v5 frame SHALL contain only schema identity, exact governed target with requ
 ### Requirement: Target acquisition enforces owner-entry compatibility without workflow admission
 Governance SHALL derive target kind and new/existing state from current evidence and validate the owner-facing entry against one canonical table: roadmap permits Roadmap Develop; improvement permits Improvement Capture; new change permits Change Initiate; existing change permits Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Each governed target permits null discussion. Change Update SHALL remain a workflow-internal correction successor. Direct work and standalone Manage Documentation SHALL remain non-frame paths. Governance SHALL NOT decide plan readiness or delivery status to determine semantic compatibility.
 
+An authentic request for a clearly identified new target MAY acquire an absent roadmap, improvement or change when its compatible owner-facing creation workflow is respectively Roadmap Develop, Improvement Capture or Change Initiate. Catalog absence alone SHALL NOT make that request unresolved; a matching canonical existing target SHALL NOT be reinvented as new.
+
+#### Scenario: New roadmap absent from catalog
+- **WHEN** authentic owner meaning clearly starts a new roadmap and no matching canonical roadmap exists
+- **THEN** Governance acquires a roadmap target, derives newness, and accepts Roadmap Develop as compatible subject to its independent gate
+
+#### Scenario: New improvement absent from catalog
+- **WHEN** authentic owner meaning clearly starts a new improvement and no matching canonical improvement exists
+- **THEN** Governance acquires an improvement target, derives newness, and accepts Improvement Capture as compatible subject to its independent gate
+
 #### Scenario: Incompatible roadmap entry
 - **WHEN** an owner asks to execute an acquired roadmap target
 - **THEN** Governance refuses the incompatible entry without inventing a change target
@@ -52,7 +62,11 @@ Governance SHALL derive target kind and new/existing state from current evidence
 
 #### Scenario: Non-frame direct work
 - **WHEN** the owner requests one bounded direct edit outside a governed target
-- **THEN** universal entry runs, the existing frame stays unchanged, and current-request permission, declaration and qualified default/main placement govern the edit
+- **THEN** universal awaited entry runs, no target-acquiring requalification or semantic submission occurs, the existing frame stays unchanged, and current-request permission, declaration and qualified default/main placement govern the edit
+
+#### Scenario: Standalone documentation outside the frame
+- **WHEN** the owner requests standalone documentation outside a governed target
+- **THEN** universal awaited entry runs, no fake target, target-acquiring requalification or semantic submission occurs, the existing frame stays unchanged, and Manage Documentation applies its own admission on qualified default/main
 
 #### Scenario: Reviewer choice after automatic handoff
 - **WHEN** automatic Plan Review asks the owner for a reviewer model after Change Initiate
@@ -78,7 +92,7 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 - **THEN** it may report a recommended next action separate from the frame and confirmation result
 
 ### Requirement: Ordinary retrieval returns a candidate before target-specific facts
-The runtime SHALL locate the session candidate before selecting target-acquisition facts. Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL never create or replace a qualification packet. Actual mutation SHALL NOT require repeated target input. A `change/<id>` branch MAY expose kind `change` and identity `<id>` as candidate evidence but SHALL NOT decide the frame target or issue a packet. Full no-argument `requalify` SHALL create or replace one current packet and SHALL acquire the governed target from the newest authentic owner request, prior candidate, compact repository-derived inventory, current/default branch and worktree, repository identity and genuine session binding. It SHALL NOT require `--change '<target>'` preselection. An optional supplied hint SHALL remain candidate evidence only. Wrong-target, ambiguous or stale judgment SHALL be refused without changing accepted state and direct a fresh target-acquiring requalification. `retrieve --change` remains removed. Observations for candidate A SHALL NOT be treated as observations for newly acquired B. The inventory SHALL include identity/kind and derived existence/branch evidence needed for acquisition and SHALL exclude plan or delivery readiness.
+The runtime SHALL locate the session candidate before selecting target-acquisition facts. Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL never create or replace a qualification packet. Actual mutation SHALL NOT require repeated target input. A `change/<id>` branch MAY expose kind `change` and identity `<id>` as candidate evidence but SHALL NOT decide the frame target or issue a packet. Full no-argument `requalify` SHALL create or replace one current packet and SHALL instruct the agent to acquire the governed target by interpreting the newest authentic owner request already present in its conversation, using prior candidate, compact repository-derived inventory, current/default branch and worktree, repository identity and genuine session binding. The runtime SHALL NOT copy raw owner-message bytes into qualification packet, session or audit state merely for acquisition. It SHALL NOT require `--change '<target>'` preselection. An optional supplied hint SHALL remain candidate evidence only. Wrong-target, ambiguous or stale judgment SHALL be refused without changing accepted state and direct a fresh target-acquiring requalification. `retrieve --change` remains removed. Observations for candidate A SHALL NOT be treated as observations for newly acquired B. The inventory SHALL include identity/kind and derived existence/branch evidence needed for acquisition and SHALL exclude plan or delivery readiness.
 
 #### Scenario: Normal continuation omits a change argument
 - **WHEN** a usable session contains an exact governed target
