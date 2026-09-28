@@ -1,8 +1,8 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, route the corrected Plan Review to the external reviewer against exact plan checkpoint 421cc5f8. One safe ordinary non-force push of the clean branch through review record 5a1ee01a is authorized solely to make that checkpoint remotely inspectable, subject to Operations' gates and independent remote-ref verification. Prepare and return the bounded read-only external assignment. No further plan mutation, implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or other publication."
+    grant: "For confirm-governed-frame, apply the two exact protected-plan corrections PR421-01 and PR421-02 recorded at 3212e7e9 through Change Update, then automatic Plan Review. Keep the Issue #97 architecture, roadmap Item 1, D1-D12, durable frame v3/snapshot v1 and Operations ownership, and one full ten-turn canary. No implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or publication."
     provenance:
-      - "Owner's 2026-09-28 'Route to external reviewer' in direct response to the request for one ordinary non-force push through 5a1ee01a and external handoff for exact plan checkpoint 421cc5f8."
+      - "Owner's 2026-09-28 'Approve' in response to the exact two-correction Change Update and Plan Review request at checkpoint 3212e7e9."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"

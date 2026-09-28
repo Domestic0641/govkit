@@ -111,11 +111,11 @@ SHALL NOT be treated as observations for newly intended target B.
   `retrieve --change` command for that target, whose fresh request accepts it
 
 ### Requirement: Universal entry and three confirmation paths have explicit effects
-At the start of every new user turn, including a question, the agent SHALL invoke and await confirmation entry before dependent task operations; it SHALL NOT dispatch them in parallel. Healthy entry SHALL be read-only, return the current candidate/frame, small core comparison and short procedure, and identify an unfinished qualification without treating it as authority. The agent MAY reuse an applicable frame without mutation. For a same-target authority change, entry SHALL generate `amend-authority --if-generation N --amendment -`; the agent SHALL submit only grant and provenance. The CLI SHALL check current generation, binding, core, schema, and installed contract compatibility under the existing lock and SHALL reject stale writes.
+At the start of every new user turn, including a question, the agent SHALL invoke and await confirmation entry before dependent task operations; it SHALL NOT dispatch them in parallel. Healthy entry SHALL be read-only, return the current candidate/frame, small core comparison and short procedure, and identify an unfinished qualification without treating it as authority. The agent MAY reuse an applicable frame without mutation. For a same-target authority change, entry SHALL generate `amend-authority --if-generation N --amendment -`; the agent SHALL submit only grant and provenance. The CLI SHALL check current generation, binding, core, and validity under the installed private-record schema under the existing lock and SHALL reject stale writes.
 
 Full `requalify` SHALL issue one current complete integrity-bound qualification for the bound session, replacing an unfinished one on explicit invocation. `submit --judgment -` SHALL accept qualified, operate, or unresolved semantic JSON without request, hash, generation, revision, or frame-schema fields. The CLI SHALL resolve the current packet, validate target and decision-bearing context, construct the v3 frame when qualified, and reject unknown input fields. Operate/unresolved SHALL consume the current packet without rewriting the frame. Fresh successful Markdown and JSON SHALL express the same accepted frame and optional real route without unconditional retrieval. Default structured retrieval SHALL be compact and omit the complete prose procedure. After an ambiguous command response, ordinary entry SHALL be the sole recovery path and SHALL not invent a result it cannot reconstruct.
 
-A question under an applicable broader grant SHALL keep it unchanged with a read-only Next; a standing permission change SHALL amend it. Pure accepted OPERATE SHALL follow its own contract without creating a development frame. New BUILD/CHANGE discussion without a broader grant SHALL establish baseline read-only target authority before presenting a frame. Missing or unsafe meaning SHALL stop dependent work. The public result schema ID, literal, runtime constant, catalog and tests SHALL agree.
+A question under an applicable broader grant SHALL keep it unchanged with a read-only Next; a standing permission change SHALL amend it. Pure accepted OPERATE SHALL follow its own contract without creating a development frame. New BUILD/CHANGE discussion without a broader grant SHALL establish baseline read-only target authority before presenting a frame. Missing or unsafe meaning SHALL stop dependent work. The public result schema ID, literal, runtime constant, catalog and tests SHALL agree. Current result schemas SHALL omit obsolete accepted-revision fields, including from snapshot; the snapshot command result SHALL contain path and SHA-256 without ephemeral generation. The snapshot v1 file and Operations checkpoint behavior SHALL remain unchanged.
 
 #### Scenario: Question preserves broader authority
 - **WHEN** the owner asks a read-only question under a continuing planning grant
@@ -162,15 +162,15 @@ unsafe paths, or executable configuration SHALL fail before effects.
   changing confirm-frame internals or shipping another lifecycle action
 
 ### Requirement: Accepted session updates are isolated and conflict-safe
-The private bound session SHALL hold one ephemeral accepted frame, small core baseline, one internal generation guard, and at most one current qualification packet. It SHALL NOT hold a pending registry, `lastMutation`, semantic payload digest history, consumed-request identity, stored route/workflow history, or revision-recovery state. The current packet SHALL be replaced only by explicit requalification. Frame mutation SHALL compare generation under the existing lock, write atomically, advance generation, and consume the packet when applicable. An unfinished packet SHALL not grant authority. Current-schema-invalid old private state SHALL be refused as unusable and reconstructed from current owner input and historical checkpoint evidence; no transient-schema migration reader is required.
+The private bound session SHALL hold one ephemeral accepted frame, small core baseline, one internal generation guard, and at most one current qualification packet. It SHALL NOT hold a pending registry, `lastMutation`, semantic payload digest history, consumed-request identity, stored route/workflow history, or revision-recovery state. The current packet SHALL be replaced only by explicit requalification. Frame mutation SHALL compare generation under the existing lock, write atomically, advance generation, and consume the packet when applicable. An unfinished packet SHALL not grant authority. An installed change that makes an old ephemeral frame unsafe SHALL change the current private-record schema identifier or shape; current validation SHALL refuse the old record as unusable at entry. Reconstruction SHALL use current owner input and applicable historical snapshot evidence before requalification. Amendment SHALL accept only a current-schema-valid record. No separate contract counter, compatibility history, or transient-schema migration reader is required.
 
 #### Scenario: Two writers race from one generation
 - **WHEN** two incompatible frame updates start from the same generation
 - **THEN** only one advances the frame and the other cannot overwrite it
 
 #### Scenario: Old private state is read
-- **WHEN** private session state fails the current transient schema
-- **THEN** ordinary reuse is refused and reconstruction plus requalification is required
+- **WHEN** an incompatible installed change updates the current private-record schema identifier or shape and old state fails validation
+- **THEN** entry reports unusable state; ordinary reuse and amendment are refused until reconstruction and requalification
 
 ### Requirement: Confirmation and checkpoints have different owners
 Only actual frame qualification, authority amendment, or the explicitly
@@ -183,7 +183,7 @@ The runtime's snapshot operation SHALL write the projection from the accepted
 session frame without staging or committing.
 Public snapshot help SHALL identify `.osgk/governed-frame.yaml` as a repository
 write for an authorized workflow checkpoint and SHALL distinguish it from
-ordinary read-only entry.
+ordinary read-only entry. The snapshot command result SHALL report only the durable/useful path and SHA-256, without accepted revision or generation; snapshot v1 file bytes and Operations snapshot-before-staging and committed-blob verification SHALL remain unchanged.
 
 #### Scenario: Qualification succeeds without checkpointing
 - **WHEN** a frame is accepted, amended, or inherited
@@ -193,6 +193,10 @@ ordinary read-only entry.
 - **WHEN** the wrapper performs the authorized checkpoint operation
 - **THEN** exact committed bytes are verified on success, or actual failure and
   residual state are reported without inventing a successful association
+
+#### Scenario: The snapshot result carries no private version
+- **WHEN** a current accepted frame is projected by `snapshot`
+- **THEN** its command result reports path and SHA-256 only, while the v1 file contains the exact v3 frame and Operations verifies the committed blob
 
 #### Scenario: The snapshot is written without hand-built input
 - **WHEN** a workflow checkpoint needs the frame file

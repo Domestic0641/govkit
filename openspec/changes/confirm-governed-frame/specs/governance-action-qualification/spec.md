@@ -33,14 +33,14 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
 ### Requirement: Presentation participates in current qualification integrity
-Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and CLI-owned current contract validation without creating a full packet. The agent SHALL supply only grant and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
+Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and validation against the installed current private-record schema without creating a full packet. The agent SHALL supply only grant and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
 
 #### Scenario: Fact presentation changes after issue
 - **WHEN** selected decision-bearing presentation changes before submission
 - **THEN** the current packet is refused without changing the accepted frame
 
 #### Scenario: Direct amendment is stale or incompatible
-- **WHEN** generation is stale or the installed contract cannot validate the current record
+- **WHEN** generation is stale or the current private-record schema rejects the record
 - **THEN** amendment is refused without applying the payload
 
 #### Scenario: Current packet is replaced
