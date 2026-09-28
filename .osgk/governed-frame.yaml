@@ -1,8 +1,8 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, apply the repository-local Issue #97 Stage 2 minimum-sufficient protected-plan correction recorded at 3985b99c through Change Update, then automatic Plan Review. Keep roadmap Item 1 and the stated durable and canary boundaries. No implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or publication."
+    grant: "For confirm-governed-frame, route the corrected Plan Review to the external reviewer against exact plan checkpoint 421cc5f8. One safe ordinary non-force push of the clean branch through review record 5a1ee01a is authorized solely to make that checkpoint remotely inspectable, subject to Operations' gates and independent remote-ref verification. Prepare and return the bounded read-only external assignment. No further plan mutation, implementation, deterministic delivery run, canary dispatch, Human Acceptance, restoration, rollout, release, merge, archive, completion, Issue closure, or other publication."
     provenance:
-      - "Owner's 2026-09-28 'Approve' in response to the exact Issue #97 correction-and-review request at review checkpoint 3985b99c."
+      - "Owner's 2026-09-28 'Route to external reviewer' in direct response to the request for one ordinary non-force push through 5a1ee01a and external handoff for exact plan checkpoint 421cc5f8."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
