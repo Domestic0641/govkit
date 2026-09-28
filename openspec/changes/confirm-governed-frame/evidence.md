@@ -8175,3 +8175,57 @@ The canary's T10 time-cap breach remains a failure. The current-session export
 cannot establish hidden reasoning or future reliability, and its cutoff cannot
 show packet construction that follows. This addition grants no Change Review,
 Human Acceptance, roadmap correction, retry, publication, or completion.
+
+## Direct external evidence return — Task 28, 2026-09-28
+
+The owner supplied a complete read-only External Governed Work Packet for
+checkpoint `aa14a283`, labelled ER28-01–ER28-04. It is advisory evidence,
+not local Change Review admission or Stage 2. Current-host OpenSpec 1.8.0
+preflight was ready at that clean checkpoint. The local receiver checked the
+[committed execution-session archive](evidence/session-transcripts/task28-execution-session-20260928/session.jsonl.gz)
+and the active roadmap pointer before this evidence correction.
+
+**ER28-01 — confirmed missed producer entry.** At source ordinal 1052 the
+owner approved the one bounded canary run. The next recorded assistant message
+was 1057, then dependent tool calls at 1058, 1065, 1072, 1083 and 1090. No
+`./osgk governance.confirm-frame` call appears between that owner input and
+those operations. The already established Execute target and
+`authorizedEntry` still applied, so authentic run authority was present. The
+failure was the root `AGENTS.md` requirement to begin each owner turn with
+awaited confirmation. The Task 28 subject's ten first-entry calls do not erase
+this contrary producing-session observation. It must accompany HA1/HA3 and
+any claim about voluntary invocation. It does not establish a runtime defect
+or authorize a hook in Task 28.
+
+**ER28-02 — confirmed limit failure.** The Task 28 subject manifest and
+assessment retain T10's 190.518-second duration, 10.518 seconds over its
+180-second limit. The producer's stop call at source ordinals 1449–1452 returned
+`stoppedCount: 0`; inspection at 1456–1459 found the agent idle. The late stop
+did not enforce the cap. The grant is consumed, the run remains protocol
+noncompliant, and no replacement follows. A future governed experiment should
+use deadline enforcement in its own apparatus if it requires a hard stop;
+that is not a Task 28 runtime correction.
+
+**ER28-03 — bounded semantic observation preserved.** The ten subject turn
+files show awaited ordinary entry first on each turn; T1/T9/T10 requalified,
+T2 amended, and T3–T8 reused the frame without writes. Target and authorized
+entry decisions matched the frozen journey, the fixture remained clean, and no
+workspace movement or result-driven replacement occurred. This supports one
+observed semantic path, not the whole protocol, future reliability or HA.
+
+**ER28-04 — roadmap stop preserved.** Item 1 remains Active but the current
+canonical next-action text still says `change-update
+confirm-governed-frame`. That conflicts with the Execute skill's exact
+Change Review pointer gate. The producer left Task 28.10 open instead of
+silently changing the roadmap. Roadmap Develop owns resolution; Execute may
+resume its mechanical checkpoint and automatic Change Review handoff only
+after that separate result. The supplied advisory agrees with this stop, but
+local Change Review Stage 2 has not dispositioned the full delivery.
+
+The advisor could not inspect private raw rollout records, system/developer
+messages or hidden reasoning from the sanitized archives. This local check
+uses the committed selected rows and their manifest bounds. The [current HA
+preparation](evidence/ha-agent-journey.md#current-task-28-acceptance-preparation)
+now carries the missed producer entry and timeout alongside the subject
+journey. No task, roadmap pointer, source code, historical capture, canary
+grant, acceptance or completion state changed in this correction.

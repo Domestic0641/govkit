@@ -1488,3 +1488,17 @@ The originating entry remains unchanged when Change Initiate hands a complete
 plan to Plan Review, which applies its own gate. Current checkpoints use a v4
 frame in a v2 snapshot; the later roadmap target-enrichment contract is v5.
 HA1–HA3 remain pending after delivery and independent review.
+
+For HA1, present the Task 28 subject's ten observed first-entry calls together
+with the producing Execute session's missed entry after the owner approved the
+canary at source ordinal 1052. The approval left the Execute frame applicable
+and authorized the bounded run, but the agent proceeded to dependent calls and
+evidence writes without beginning that owner turn with confirmation. This is
+contrary evidence about voluntary invocation, not a frame-runtime defect.
+
+For HA2, present the T10 duration of 190.518 seconds against the approved
+180-second limit, the late stop that found the subject idle, and the preserved
+failed run without a retry. For HA3, distinguish deterministic handoff proof
+from the subject journey, then present the workflow-owned roadmap stop and the
+absence of a host-level first-call guarantee. These observations do not decide
+HA1–HA3 or justify a default rollout.
