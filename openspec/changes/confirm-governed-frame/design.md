@@ -1,6 +1,44 @@
-## Current design: Issue #98 owner-authorized entry — 2026-09-28
+## Current design: Issue #99 target acquisition and compatible entry — 2026-09-28
 
-The [approved Stage 2 packet](evidence.md#issue-98-receipt-and-protected-correction-packet--2026-09-28), [current proposal](proposal.md#current-issue-98-owner-authorized-entry-correction--2026-09-28), reviewed Item 1 roadmap, three delta specifications and Task 28 control this correction. The Issue #97 design and checked Task 27 below are historical wherever they conflict.
+The [accepted Plan Review correction](plan-review.md#issue-99-plan-changing-input-from-active-execute--2026-09-28), [complete packet](evidence/issue99-advisory-packet.md), and [reviewed roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits) control Task 29. This section supersedes the Issue #98 design below where they differ. Tasks 1–28, v4 proof and the failed Task 28 timeout remain historical.
+
+### Target, candidate inventory and qualification
+
+Keep one private frame, actual repository/worktree/session binding, small core baseline, generation guard and at most one current integrity-bound qualification packet. The v5 target is `{kind, identity, roadmap?}` with `kind` exactly `roadmap`, `improvement` or `change`; `roadmap` is a qualified relationship, never a substitute for identity. Authority remains `{authorizedEntry, provenance}`. Do not persist new/existing, canonical placement, phase, readiness, workflow status, immediate action, reviewer choice, direct-work subject, or a target registry. A prior frame is a candidate whose meaning is reconsidered against the newest authentic owner message.
+
+Ordinary entry remains read-only and cheap: prior candidate, repository identity, canonical worktree, symbolic branch and genuine session binding. Full `requalify` no longer requires `--change`; it issues one current packet with a compact repository-derived inventory of active roadmap identities, improvement identities, existing change identities and canonical branch evidence, plus current/default branch and worktree. Optional CLI hints remain labelled candidates and cannot constrain the submitted target. Derive new/existing from current canonical identity evidence for the selected kind when applying compatibility; do not fetch plan completeness, reviewed state or task progress for Governance. A branch `change/<slug>` supplies a change candidate only. Similar names across kinds or ambiguous owner reference produce `unresolved`, without branch-based tie-breaking. A clearly named absent change can be new; no matching canonical existing target may be invented as new. Recheck the selected candidate facts and binding at submission under the existing lock; stale or wrong-target input refuses persistence and gives the no-preselection recovery route. Preserve operate/unresolved outcomes, packet replacement, semantic-only JSON, atomic write and ordinary-entry recovery after ambiguous output.
+
+### Entry compatibility and supporting paths
+
+Define one mechanically validated compatibility table in Governance's entry owner: roadmap → Roadmap Develop; improvement → Improvement Capture; new change → Change Initiate; existing change → Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Every acquired governed target also permits null discussion. This checks semantic pairing only. Each receiving skill independently checks plan, delivery, checkpoint, scope, authority and effects. Remove `direct-work`, `osgk-manage-documentation` and `osgk-change-update` from the persisted non-null domain and ordinary owner-entry table. Update remains an exact Plan Review, Change Review or active-Execute correction successor. A direct owner statement of a plan defect enters that disposition path.
+
+For bounded direct work, run universal entry, identify that no governed roadmap/improvement/change target is requested, leave a prior frame untouched, qualify the current request and default/main placement, declare exact scope, then mutate only that scope. The prior direct request grants no later work; a governed entity cannot be changed by direct-work bypass. Pure operations create no frame. Standalone Manage Documentation follows its own admission and exact scope as a non-frame supporting path on qualified default/main; documentation inside a governed entity stays with that entity's owner. These paths need an explicit result distinct from qualified governed-target submission without persisting a fake file or documentation target.
+
+### Continuity, placement and version
+
+Preserve automatic Initiate→Plan Review and Execute→Change Review predecessor handoffs under the unchanged originating frame. Model/reasoning or internal/external reviewer choices configure the already-admitted Review and are not owner-entry amendments. Later authentic “execute it” or “complete it” changes the same target's entry through the current guarded generation update, with complete provenance and no full reacquisition. Current stop/hold/no-write limits continue through their workflow owner; they are not frame fields. Keep `amend-authority` as a compatible public spelling unless Plan Review accepts a separately justified rename and alias.
+
+Classify the selected target's canonical placement after acquisition and before lifecycle mutation: qualified default/main for roadmap and supporting direct/documentation work; `change/<slug>` for existing changes; Change Initiate's existing creation path for new changes. A mismatch reports target, current and required placement and an eligible existing handoff, or stops. The current change does not provision generalized Paseo workspaces, move agents, alter binding, decide universal improvement topology, or create a global frame registry. The [placement foundation](../../../roadmaps/cli-agent-actions/roadmap.md#placement-foundation--canonical-target-placement-and-workspace-routing) owns that later result.
+
+The incompatible target/entry contract is `osgk-governed-frame/v5`. Bump the current private-record contract so v4 records cannot silently confer old entries; reconstruct from authentic owner input and historical evidence. Use current snapshot envelope v3 for v5 and validate only current-format writes; preserve every historical committed snapshot byte. Operations alone requests snapshot before a scoped checkpoint and verifies the committed blob. Ordinary entry has no Git effect. Preserve packet protection, generation CAS, atomic replacement, selected fact discipline and readable Markdown/JSON parity.
+
+### Documentation Plan
+
+| Reader | Current source and change |
+| --- | --- |
+| Agent beginning a turn | Update root/installed managed entry and the returned qualification procedure to acquire a target before choosing compatible entry; keep ordinary entry short and read-only. |
+| Governance and runtime maintainer | Update frame/routing standards, Governance table, fact catalog and suppliers, action YAML, current schemas, CLI and renderer; generate references from source. |
+| Lifecycle operator | Update only affected workflow input/handoff sections for internal Change Update, automatic unchanged-frame handoffs, and non-frame direct/documentation admission. Keep exact receiving gates with their owners. |
+| Owner judging readiness | Update runtime guide, distribution/navigation and HA material to explain v5/snapshot-v3 migration, real canary observations and limits, and the separate placement foundation. |
+
+Do not hand-edit generated projections or rewrite historical captures. Reconcile all three existing delta specifications, `skip_specs` absent/false, and Task 29 against this design before implementation. The local packet's Task 29 and Canary A/B/C sections are execution-fidelity sources, not permission to run. Deterministic proof precedes separately frozen and authorized canaries. Each canary has a hard enforced deadline, paired call/output capture, retained failure and no result-driven replacement. Reuse S1–S12 only by unchanged claim. No reliability, default, platform or Human Acceptance claim follows from one journey.
+
+## Historical design: Issue #98 owner-authorized entry — 2026-09-28
+
+The following section records Task 28's v4 design and is superseded for new delivery by the Issue #99 section above where meanings differ.
+
+
+The [approved Stage 2 packet](evidence.md#issue-98-receipt-and-protected-correction-packet--2026-09-28), [current proposal](proposal.md#historical-issue-98-owner-authorized-entry-correction--2026-09-28), reviewed Item 1 roadmap, three delta specifications and Task 28 control this correction. The Issue #97 design and checked Task 27 below are historical wherever they conflict.
 
 ### Frame and every-turn decision
 

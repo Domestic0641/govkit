@@ -1,5 +1,21 @@
 ## ADDED Requirements
 
+### Requirement: Full qualification receives a compact governed-target catalog
+
+Full target-acquiring requalification SHALL receive a bounded repository-derived catalog of active roadmap, improvement and existing-change identities, canonical branch evidence where applicable, qualified default/current branch and worktree, repository identity, prior candidate and genuine session binding. The catalog SHALL expose only facts needed to acquire target kind/identity and derive new/existing compatibility. It SHALL NOT supply plan completeness, stable review, task completion, delivered state or Human Acceptance as Governance admission facts. Ordinary unchanged entry SHALL retain its cheap core selection and SHALL NOT fetch this catalog.
+
+#### Scenario: Similar names across kinds
+- **WHEN** one owner reference can identify both a roadmap and a change
+- **THEN** the selected catalog exposes both candidates and qualification returns unresolved unless authentic owner meaning disambiguates them
+
+#### Scenario: Branch differs from owner target
+- **WHEN** the owner explicitly names a roadmap while the current branch is `change/foo`
+- **THEN** `foo` remains candidate branch evidence and cannot override the roadmap target
+
+#### Scenario: Existing target and new target
+- **WHEN** the selected change identity is present or absent in canonical current evidence
+- **THEN** new/existing is derived for compatibility at that time and is not stored in the frame
+
 ### Requirement: Each fact owns one reusable presentation
 
 Each selected fact SHALL declare one reusable presentation contract alongside
@@ -194,7 +210,7 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 - **WHEN** the newest request concerns target B while the bound candidate and
   stored target-specific observations concern target A
 - **THEN** the runtime selects no A-specific fact for B, issues or validates a
-  fresh B-bound request, and rechecks only dependencies that can invalidate it
+  fresh target-acquisition packet, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
 
 #### Scenario: Governance does not perform lifecycle admission
 - **WHEN** entry, amendment, requalification, submission, or rendering needs no

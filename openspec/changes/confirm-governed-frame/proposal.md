@@ -1,4 +1,67 @@
-## Current Issue #98 owner-authorized entry correction — 2026-09-28
+## Current Issue #99 target-acquisition correction — 2026-09-28
+
+The owner directed the [Issue #99 Stage 2 correction](plan-review.md#issue-99-plan-changing-input-from-active-execute--2026-09-28) after the [reviewed Item 1 roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits) assigned target acquisition to this change. The [complete local packet](evidence/issue99-advisory-packet.md) retains the exact journeys and negative assertions. This section, the current Issue #99 design, the three corrected delta specifications and Task 29 control new delivery. Tasks 1–28 and the Task 28 canary remain historical. Task 28.10 remains open until corrected delivery and evidence reconcile; it is not silently checked off.
+
+### Outcome and boundary
+
+Governance first acquires the exact governed lifecycle target from the newest authentic owner request and compact repository candidates, then authenticates a compatible owner-facing entry. A persisted target has required `kind` (`roadmap`, `improvement`, or `change`) and `identity`, with a qualified roadmap relationship when applicable. It does not store new/existing state, placement, phase, readiness, action, handoff or acceptance. New/existing is derived when compatibility is needed. Governance rejects incompatible target/entry pairs but leaves plan and delivery readiness to the receiving workflow.
+
+Roadmap permits Roadmap Develop or null; improvement permits Improvement Capture or null; a new change permits Change Initiate or null; an existing change permits Change Initiate, Plan Review, Change Execute, Change Review, Change Complete or null. Change Update is a qualified review or active-Execute successor, not an ordinary owner-facing frame entry. Direct work and standalone Manage Documentation are supporting non-frame paths. They retain their current-request permission, exact scope, declaration and independent admission; ordinary mutation belongs on qualified default/main and cannot edit a governed entity around its owner. An earlier direct request grants nothing later.
+
+Full requalification acquires target kind and identity; it does not require `--change <target>` preselection. Start with the newest request, then use the prior candidate, compact catalog, repository/session identity and current/default Git facts as evidence. If more than one target fits, return unresolved. The catalog identifies active roadmaps, improvements and existing changes, with enough branch evidence to derive new/existing state; it contains no workflow readiness. Same-target later owner directions such as “execute it” or, after accepted review, “complete it” use a guarded entry amendment. Automatic Initiate→Plan Review and Execute→Change Review handoffs retain the originating entry. Reviewer-model choice configures Review and does not amend the frame.
+
+Classify canonical placement without implementing generalized workspace movement: roadmap, direct work and standalone documentation belong on qualified default/main; existing changes use `change/<slug>`; Change Initiate owns new-change workspace creation. A mismatch uses only an already-qualified handoff or stops. Improvement topology, default-workspace return, generalized Paseo reuse and cross-workspace transport belong to the separately governed [placement foundation](../../../roadmaps/cli-agent-actions/roadmap.md#placement-foundation--canonical-target-placement-and-workspace-routing). Placement remains derived operational state, never a frame field.
+
+This incompatible target and entry contract advances the current frame from v4 to v5 and requires current snapshot envelope v3 for v5. Historical committed snapshots stay byte-identical; old private state cannot grant authority under the new contract. Retain the existing read-only ordinary entry, one current private packet, semantic-only judgment, generation guard, atomic mutation, genuine session binding, packet integrity and ordinary-entry recovery. `amend-authority` may remain as a compatible command name unless a reviewed migration makes `amend-entry` worthwhile.
+
+### Documentation effects
+
+Revise Governance, frame/routing and placement guidance; the returned target-acquisition procedure; action YAML, fact catalog and selected suppliers; current frame/judgment/result/private/snapshot schemas; CLI, renderer and generated references; root and installed managed entry; affected lifecycle input/handoff sections; runtime guide and HA material. Keep canonical lifecycle admission with each receiving skill and snapshot checkpointing with Operations. Explain the non-frame direct and standalone documentation paths at the point of use. Do not implement the placement foundation, alter unrelated Mode declarations, hand-edit generated projections, or rewrite historical captures.
+
+### Evidence and Acceptance Plan
+
+#### Automated Evidence 1: Target acquisition is exact and bounded
+
+Prove target-kind schema, compact catalog, no-preselection acquisition, ambiguous-name refusal, branch-candidate non-authority and current new/existing derivation. Ordinary unchanged entry remains cheap, read-only and free of the full catalog.
+
+#### Automated Evidence 2: Compatible entry and supporting paths preserve authority
+
+Prove every positive and negative target-kind/entry pairing, independent workflow-readiness rejection, Change Update's internal route, direct-work and standalone-documentation exclusion from persisted frame state, fresh prompt-driven authority and qualified default/main placement.
+
+#### Automated Evidence 3: Continuation and incremental authority stay distinct
+
+Prove unchanged automatic Initiate→Plan Review and Execute→Change Review handoffs, reviewer-choice no-write, genuine same-target guarded amendment, current-session restrictions, and refusal to revive revoked prior entry.
+
+#### Automated Evidence 4: Current version and historical evidence stay truthful
+
+Prove frame v5 and snapshot v3 current validation, old private-state rejection, historical committed snapshot bytes, Operations-owned snapshot/committed-blob checks and no ordinary confirmation Git effect. Reuse S1–S12 only where code basis and claim assumptions remain unchanged.
+
+#### Automated Evidence 5: Plan, distribution and evidence remain coherent
+
+Verify changed-delta archive applicability, strict OpenSpec, generated references, current schemas/catalog, distribution, documentation links, scoped diff and claim-by-claim evidence reuse. A machine-readable success result or prose match does not establish an agent's semantic judgment.
+
+#### Proof Method Gate: Three separately authorized behavioral canaries
+
+After separately authorized Execute and deterministic proof, freeze and separately authorize three independent canary groups: **A Target Acquisition & Entry Compatibility**, **B Lifecycle Continuation & Incremental Authority**, and **C Direct Work Outside Governed Frame**. The [local packet](evidence/issue99-advisory-packet.md#16-minimum-robust-behavioral-canary-suite) supplies each exact fixture, ordered journey and decision-bearing failure. Freeze source/fixture commits, prompts, allowed effects, model/runtime facts, full paired call/output capture, privacy and stop limits before each run. Use an actual hard per-turn watchdog; retain every failed run without result-driven replacement. Do not rerun Task 28 or infer a reliability rate from one journey.
+
+#### Human Acceptance 1: Target and entry are understandable in real use
+
+Present observed target acquisition, compatible entry, ambiguity and ordinary no-write reuse with exact source and limits.
+
+#### Human Acceptance 2: Continuation, authority and recovery remain safe
+
+Present automatic continuation, reviewer choice, incremental owner authority, recovery, restrictions and the truthful Task 28 and successor run limits.
+
+#### Human Acceptance 3: Ownership, migration and documentation are coherent
+
+Present non-frame direct/documentation ownership, frame v5/snapshot v3 migration, historical bytes, placement boundary and documentation/distribution coherence.
+
+All three remain pending independent Change Review and explicit owner acceptance. This plan grants no Execute, canary dispatch, rollout, publication, merge, archive, completion or Issue closure.
+
+## Historical Issue #98 owner-authorized entry correction — 2026-09-28
+
+The following section records Task 28's reviewed v4 plan. The Issue #99 section above supersedes it for new delivery where meanings differ.
+
 
 The owner approved the [Change Review Stage 2 correction](findings.md#issue-98-authority-entry-redesign--change-review-stage-2-2026-09-28) and the [reviewed Item 1 roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits). This section, the current Issue #98 design, three delta specifications, and unchecked Task 28 supersede the earlier free-text grant and transient `Next` plan where they conflict. Tasks 1–27, their delivered code, direct observations, and failed ten-turn canary remain historical evidence, not proof of the new model.
 

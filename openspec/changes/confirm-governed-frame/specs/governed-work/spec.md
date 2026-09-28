@@ -2,7 +2,7 @@
 
 ### Requirement: Governed frame meaning has one canonical shared owner
 
-BUILD/CHANGE SHALL use one v4 semantic frame containing schema identity, exact target with optional qualified roadmap relationship, and owner-authorized lifecycle entry with authentic provenance. The canonical frame standard SHALL own those meanings and continued applicability. The routing standard SHALL own current-owner-input interpretation and workflow handoffs. Governance and managed entry SHALL point to those owners. Current workflow, phase, continuation directive, action, scope, sequence, checkpoint, disposition, and recommended next action SHALL remain with the workflow/agent rather than the frame. Stored bytes, facts and rendered text SHALL NOT create authority. The Entry Routes table SHALL be the canonical namespace for non-null entries; null SHALL express no authorized lifecycle entry for discussion. A receiving workflow SHALL apply its own gate.
+Governed BUILD/CHANGE SHALL use one v5 semantic frame containing schema identity, acquired target kind and identity with optional qualified roadmap relationship, and compatible owner-authorized lifecycle entry with authentic provenance. The canonical frame standard SHALL own those meanings and continued applicability. The routing standard SHALL own current-owner-input interpretation and workflow handoffs. Governance and managed entry SHALL point to those owners. Derived new/existing and placement, current workflow, phase, continuation directive, action, scope, sequence, checkpoint, disposition, and recommended next action SHALL remain outside the frame. Stored bytes, facts and rendered text SHALL NOT create authority. The target-kind compatibility table SHALL be the canonical namespace for non-null owner entries; null SHALL express no authorized lifecycle entry for discussion. Direct work and standalone documentation SHALL be supporting non-frame paths. A receiving workflow SHALL apply its own gate.
 
 #### Scenario: New owner input revokes lifecycle entry without a Git delta
 - **WHEN** the newest authenticated owner message withdraws lifecycle-entry authority while repository observations remain unchanged
@@ -199,13 +199,29 @@ scope.
 - **WHEN** an authorized revision changes the order within its single declared Markdown instruction source
 - **THEN** the public output follows that source, preserves the required three-section structure and complete submission instructions, and requires no competing YAML or renderer procedure edit
 
+### Requirement: Supporting direct and documentation paths remain outside governed frame authority
+
+The universal turn entry SHALL still run for direct work and standalone Manage Documentation. An ordinary direct request SHALL be qualified from the current owner message, with exact scope, default/main placement and mutation declaration, without persisting `direct-work` as an authorized entry or inventing a governed target for a file. Standalone Manage Documentation SHALL use its own admission and exact scope on qualified default/main. Work that changes a governed roadmap, improvement or change SHALL remain with that target's owning workflow. A prior supporting request SHALL not confer authority on a later request.
+
+#### Scenario: Two separate direct edits
+- **WHEN** the owner asks for one bounded direct edit and later asks for a different edit
+- **THEN** each request supplies its own permission and scope, while no direct-work grant or file target enters the persisted frame
+
+#### Scenario: Direct edit from change worktree
+- **WHEN** a direct mutation request arrives in a change worktree and no qualified default placement handoff is available
+- **THEN** the agent stops rather than mutating that change lineage
+
+#### Scenario: Governed behavior disguised as direct work
+- **WHEN** the requested edit would change a governed capability contract
+- **THEN** the prompt-driven direct path refuses it and routes target/entry qualification to its owner
+
 ## MODIFIED Requirements
 
 ### Requirement: Phase-first operating-mode routing
 
-Governed BUILD/CHANGE work SHALL establish an applicable target-and-authorized-entry frame. Ordinary accepted operations follow their capability contract without creating a development frame. The v4 frame SHALL contain only schema identity, target and qualified roadmap relationship when known, and owner-authorized lifecycle entry with provenance. An entry MAY be null for discussion. The frame SHALL have no current-action, status, route, sequence, directive, compatibility, checkpoint, or lifecycle-history field.
+Governed BUILD/CHANGE work SHALL establish an applicable acquired-target-and-compatible-entry frame. Ordinary accepted operations follow their capability contract without creating a development frame. The v5 frame SHALL contain only schema identity, target kind and identity, qualified roadmap relationship when known, and owner-authorized lifecycle entry with provenance. An entry MAY be null for discussion. The frame SHALL have no derived new/existing, placement, direct-work subject, current-action, status, route, sequence, directive, compatibility, checkpoint, or lifecycle-history field.
 
-Governance SHALL interpret the newest authentic owner request before stored context and confirm whether the owner changed target or lifecycle-entry authority. It SHALL NOT generate or require a transient `Next`. The Entry Routes table SHALL be the canonical namespace for non-null entries. Entry is neither admission nor effect permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, continuation directives, declaration, records, checkpoint, status, and handoff. The agent/workflow chooses immediate actions. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, one optional current qualification when applicable, and one internal generation stale-write guard plus mechanical binding/compatibility material. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
+Governance SHALL interpret the newest authentic owner request before stored context, acquire the governed target from compact candidates when requalification is needed, and confirm whether the owner changed target or lifecycle-entry authority. It SHALL NOT generate or require a transient `Next`. The target-kind owner-entry compatibility table SHALL be the canonical namespace for non-null entries; Change Update is workflow-internal. Entry is neither admission nor effect permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, continuation directives, declaration, records, checkpoint, status, and handoff. The agent/workflow chooses immediate actions. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, one optional current qualification when applicable, and one internal generation stale-write guard plus mechanical binding/compatibility material. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
 
 Prompt-driven, change-driven, and roadmap-driven modes remain workflow-qualified. A direct read-only question without a related unfinished phase uses `Phase: None`; related input may retain its current phase. A changed target requires requalification; a genuine same-target owner change of lifecycle entry uses guarded amendment. A consequential contradiction may stop reliance without making current phase a frame-comparison field. Ordinary workflow progress and canonical automatic handoff leave the frame unchanged. The receiver SHALL apply its own gate and live workflow directives, and SHALL NOT require its own name to equal originating entry after a valid predecessor handoff.
 
@@ -213,7 +229,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work with no reliable current frame
-- **THEN** the agent establishes target and owner-authorized entry or null, and invokes a receiving workflow only after that workflow passes its independent gate
+- **THEN** the agent acquires a governed target and compatible owner-authorized entry or null, or selects a qualified non-frame supporting path, and invokes a receiving workflow only after that workflow passes its independent gate
 
 #### Scenario: Candidate target is ineligible
 - **WHEN** the read-only check finds that the requested target belongs in another workflow or has an ambiguous strategic relationship
@@ -293,7 +309,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Governed skill entry point is needed
 - **WHEN** a request needs roadmap development, change initiation, or approved plan correction
-- **THEN** Governance links the installed `roadmap-develop`, `change-initiate`, or `change-update` entry point instead of relying on an unlinked hidden instruction
+- **THEN** Governance links the compatible owner-facing `roadmap-develop` or `change-initiate` entry point; an approved plan correction reaches Change Update through its review or active-Execute handoff rather than a free-standing frame entry
 
 #### Scenario: Every response preserves visible state
 - **WHEN** the agent returns control after any final response during or at the end of a governed phase
@@ -301,7 +317,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Small direct work remains lightweight
 - **WHEN** a Question, inspection, explanation, or small direct edit does not invoke or directly continue a governed phase and does not need durable planning
-- **THEN** it can remain prompt-driven without creating a roadmap or OpenSpec artifacts
+- **THEN** it can remain prompt-driven without creating a governed frame target or OpenSpec artifacts, and a direct mutation still requires current-request scope and qualified default/main placement
 
 #### Scenario: Durable core functionality needs a change
 - **WHEN** requested work durably changes core project features, architecture, integration behavior, or a public contract
@@ -325,7 +341,7 @@ result, dependent work SHALL stop with the concrete failure; the agent-facing
 contract SHALL provide no immutable-source, known-reliable-source, or other
 fallback operating mode.
 
-Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL own the universal target/authorized-entry comparison and SHALL NOT generate transient `Next`. The Entry Routes table names valid non-null entries; the selected workflow performs exact gate and state work. An entry, header, footer, stored session, and old snapshot SHALL NOT grant authority beyond authentic owner meaning or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
+Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL own governed-target acquisition, compatible owner-entry comparison and SHALL NOT generate transient `Next`. The target-kind table names valid non-null owner entries; the selected workflow performs exact gate and state work. An entry, header, footer, stored session, and old snapshot SHALL NOT grant authority beyond authentic owner meaning or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
 
 An owner-operated External Advisory session with remote repository access only
 SHALL consume its exact advisory handoff and SHALL NOT be treated as the

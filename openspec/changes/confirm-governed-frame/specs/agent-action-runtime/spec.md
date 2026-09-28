@@ -1,22 +1,22 @@
 ## Purpose
 
-Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, establishing target and owner-authorized lifecycle entry, reusing a still-applicable frame without mutation, amending entry authority only from authentic owner meaning, requalifying changed target, associating governed checkpoints, and rendering truthful owner-facing results. Workflow progression, directives, and immediate actions remain outside the frame. The current Issue #98 correction controls older incompatible scenarios; `evidence.md` preserves its complete local realization.
+Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, acquiring a governed target and compatible owner-authorized entry, reusing a still-applicable frame without mutation, amending entry authority only from authentic owner meaning, associating governed checkpoints, and rendering truthful owner-facing results. Workflow progression, directives, placement and immediate actions remain outside the frame. The current Issue #99 correction controls older incompatible scenarios; the [local packet](../../evidence/issue99-advisory-packet.md) preserves its exact realization.
 
 ## ADDED Requirements
 
 ### Requirement: The governed frame contains target and owner-authorized entry
-The v4 frame SHALL contain only schema identity, exact target with optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL be null for discussion/inspection without lifecycle entry or a non-null identifier from Governance's Entry Routes table, including qualified `direct-work`. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no free-text continuing grant, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
+The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL be null for discussion/inspection without lifecycle entry or a non-null identifier compatible with the target kind and derived new/existing state. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
 
 #### Scenario: Owner authorizes workflow entry
 - **WHEN** the owner authorizes Change Initiate for target X
-- **THEN** the frame records target X and `authorizedEntry = osgk-change-initiate` with owner provenance
+- **THEN** the frame records `kind = change`, identity X and `authorizedEntry = osgk-change-initiate` with owner provenance
 
 #### Scenario: Discussion authorizes no lifecycle entry
 - **WHEN** the owner requests only discussion of target X
 - **THEN** the frame records target X with `authorizedEntry = null` and does not admit a workflow
 
 #### Scenario: A legacy lifecycle field is supplied
-- **WHEN** a v4 frame includes currentAction, status, route, authorizedSequence, grant, directive, or Next
+- **WHEN** a v5 frame includes currentAction, status, route, authorizedSequence, grant, directive, placement, new/existing state, or Next
 - **THEN** validation rejects it rather than silently preserving it elsewhere
 
 #### Scenario: Question reuses authorized entry
@@ -35,8 +35,31 @@ The v4 frame SHALL contain only schema identity, exact target with optional qual
 - **WHEN** target A previously had lifecycle-entry authority but authentic owner input revoked or superseded it before or during another target
 - **THEN** returning to A SHALL NOT revive that old entry authority
 
+### Requirement: Target acquisition enforces owner-entry compatibility without workflow admission
+Governance SHALL derive target kind and new/existing state from current evidence and validate the owner-facing entry against one canonical table: roadmap permits Roadmap Develop; improvement permits Improvement Capture; new change permits Change Initiate; existing change permits Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Each governed target permits null discussion. Change Update SHALL remain a workflow-internal correction successor. Direct work and standalone Manage Documentation SHALL remain non-frame paths. Governance SHALL NOT decide plan readiness or delivery status to determine semantic compatibility.
+
+#### Scenario: Incompatible roadmap entry
+- **WHEN** an owner asks to execute an acquired roadmap target
+- **THEN** Governance refuses the incompatible entry without inventing a change target
+
+#### Scenario: Existing incomplete change requests Execute
+- **WHEN** the owner names an existing change with an incomplete plan and authorizes Execute
+- **THEN** Governance accepts the semantic target/entry pairing and the Execute gate independently rejects plan readiness
+
+#### Scenario: Ambiguous candidate names
+- **WHEN** one owner reference plausibly matches more than one governed kind or identity
+- **THEN** qualification returns unresolved without using the current branch to choose
+
+#### Scenario: Non-frame direct work
+- **WHEN** the owner requests one bounded direct edit outside a governed target
+- **THEN** universal entry runs, the existing frame stays unchanged, and current-request permission, declaration and qualified default/main placement govern the edit
+
+#### Scenario: Reviewer choice after automatic handoff
+- **WHEN** automatic Plan Review asks the owner for a reviewer model after Change Initiate
+- **THEN** the selection configures Review without amending the originating Change Initiate entry
+
 ### Requirement: Confirmation leaves immediate action to the agent and workflow
-Confirmation SHALL NOT select, persist, generate, or require a transient `Next`. The agent and applicable workflow SHALL use the newest request, confirmed target and authorized entry, active workflow state, and workflow contract to choose immediate actions. Governance's Entry Routes table SHALL remain the canonical namespace for non-null authorized entries. An entry SHALL NOT by itself admit a workflow or authorize its effects. A canonical automatic successor SHALL use its predecessor result and receiving gate under the unchanged originating frame.
+Confirmation SHALL NOT select, persist, generate, or require a transient `Next`. The agent and applicable workflow SHALL use the newest request, confirmed target and authorized entry, active workflow state, and workflow contract to choose immediate actions. Governance's target-kind compatibility table SHALL be the canonical namespace for non-null owner entries. An entry SHALL NOT by itself admit a workflow or authorize its effects. A canonical automatic successor SHALL use its predecessor result and receiving gate under the unchanged originating frame. Reviewer-model or other workflow configuration SHALL NOT itself change entry authority.
 
 #### Scenario: Discussion needs no lifecycle entry
 - **WHEN** the owner asks a question about a BUILD/CHANGE target without requesting a lifecycle entry
@@ -47,7 +70,7 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 - **THEN** Plan Review applies its own gate under the unchanged Change Initiate entry without authority mismatch, amendment, or requalification solely for the handoff
 
 #### Scenario: A support skill is considered as an entry
-- **WHEN** an owner requests lifecycle entry not named in Governance's Entry Routes table
+- **WHEN** an owner requests an entry absent from the compatible owner-facing table, including Change Update or direct-work
 - **THEN** confirmation refuses the unknown identifier rather than inventing an entry
 
 #### Scenario: Workflow recommends a next action
@@ -55,52 +78,34 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 - **THEN** it may report a recommended next action separate from the frame and confirmation result
 
 ### Requirement: Ordinary retrieval returns a candidate before target-specific facts
-The runtime SHALL locate the session candidate before selecting target-specific facts.
-Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL
-never create or replace a qualification packet. Actual mutation SHALL NOT
-require repeated target input. A `change/<id>` branch MAY expose `<id>` as
-candidate evidence but SHALL NOT decide the frame target or issue a packet.
-BUILD/CHANGE establishment in a new session SHALL call
-`requalify --change '<id>'` before submission. When the newest authentic request
-needs another target, `requalify --change '<target>'` SHALL be the sole
-target-hinted packet-creating or replacing operation. A wrong-target judgment
-SHALL be refused without changing state and receive that exact recovery command.
-No current consumer requires `retrieve --change`; the retrieve option SHALL
-be removed.
-The agent SHALL interpret the intended target from the newest request before
-requesting target-specific observations. Observations for candidate target A
-SHALL NOT be treated as observations for newly intended target B.
+The runtime SHALL locate the session candidate before selecting target-acquisition facts. Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL never create or replace a qualification packet. Actual mutation SHALL NOT require repeated target input. A `change/<id>` branch MAY expose kind `change` and identity `<id>` as candidate evidence but SHALL NOT decide the frame target or issue a packet. Full no-argument `requalify` SHALL create or replace one current packet and SHALL acquire the governed target from the newest authentic owner request, prior candidate, compact repository-derived inventory, current/default branch and worktree, repository identity and genuine session binding. It SHALL NOT require `--change '<target>'` preselection. An optional supplied hint SHALL remain candidate evidence only. Wrong-target, ambiguous or stale judgment SHALL be refused without changing accepted state and direct a fresh target-acquiring requalification. `retrieve --change` remains removed. Observations for candidate A SHALL NOT be treated as observations for newly acquired B. The inventory SHALL include identity/kind and derived existence/branch evidence needed for acquisition and SHALL exclude plan or delivery readiness.
 
 #### Scenario: Normal continuation omits a change argument
-- **WHEN** a usable session contains an exact OpenSpec target
+- **WHEN** a usable session contains an exact governed target
 - **THEN** retrieval selects only its cheap core facts and validates the bound frame
   without requiring the agent to retranscribe the target
 
 #### Scenario: A supplied hint conflicts with the established target
 - **WHEN** a requalification hint identifies different work
-- **THEN** the runtime creates or replaces only the current packet for that target,
-  and the agent still decides the frame target from the newest request
+- **THEN** the runtime creates or replaces one target-acquisition packet with the hint labelled as evidence, and the agent still decides the frame target from the newest request
 
 #### Scenario: A new session starts on a change branch
 - **WHEN** no session record exists and the branch is `change/<id>` for an
   existing change
 - **THEN** ordinary entry exposes `<id>` only as a read-only candidate;
-  `requalify --change '<id>'` creates the current packet before a valid
+  no-argument `requalify` creates the current target-acquisition packet before a valid
   semantic submission can establish the frame
 
 #### Scenario: The agent chooses a target other than the candidate
-- **WHEN** a request is bound to a branch candidate and the submitted target is
-  another existing change or a target that is not an OpenSpec change
-- **THEN** submission is refused without changing state and prints the exact
-  `./osgk governance.confirm-frame requalify --change '<target>'` command;
-  the new current packet can then be read and consumed by semantic submission
+- **WHEN** a current acquisition packet contains a branch candidate but authentic owner meaning selects another catalogued governed roadmap, improvement or change
+- **THEN** submission can establish that owner-selected target after current fact, binding and compatibility checks; the branch candidate does not cause refusal merely because it differs
 
 ### Requirement: Universal entry and three confirmation paths have explicit effects
-At the start of every new user turn, including a question, the agent SHALL invoke and await read-only confirmation entry before dependent task operations and SHALL NOT dispatch them in parallel. The agent SHALL compare the newest authentic owner message with target and authorized lifecycle entry only. A changed target SHALL use `requalify --change '<target>'`; a same-target owner change to entry SHALL use generated `amend-authority --if-generation N --amendment -` with `authorizedEntry` and provenance only; neither change SHALL reuse the frame without an OSGK write. Current workflow phase, normal progression, canonical automatic handoff, ordinary operation, and immediate command choice SHALL NOT trigger an amendment or requalification. A consequential contradiction MAY still stop reliance without creating authority.
+At the start of every new user turn, including a question, the agent SHALL invoke and await read-only confirmation entry before dependent task operations and SHALL NOT dispatch them in parallel. The agent SHALL compare the newest authentic owner message with governed target and authorized lifecycle entry only. A changed target SHALL use target-acquiring `requalify`; a same-target owner change to entry SHALL use generated guarded `amend-authority --if-generation N --amendment -` with `authorizedEntry` and provenance only; neither change SHALL reuse the frame without an OSGK write. Current workflow phase, normal progression, canonical automatic handoff, reviewer choice, ordinary operation, and immediate command choice SHALL NOT trigger an amendment or requalification. A consequential contradiction MAY still stop reliance without creating authority. A direct-work or standalone-documentation request SHALL leave an existing governed frame untouched and use its own prompt-driven/admission path.
 
-Full `requalify` SHALL issue one current complete integrity-bound qualification for the bound session, replacing an unfinished one on explicit invocation. `submit --judgment -` SHALL accept qualified, operate, or unresolved semantic JSON without request, hash, generation, revision, route-for-immediate-action, or frame-schema fields. The CLI SHALL resolve the current packet, validate target and decision-bearing context, construct the v4 frame when qualified, and reject unknown input fields. Non-null `authorizedEntry` SHALL be validated against Governance's Entry Routes table. Operate/unresolved SHALL consume the current packet without rewriting the frame. Fresh successful Markdown and JSON SHALL express the same accepted frame without a confirmation-owned `Next`. Default structured retrieval SHALL be compact. After an ambiguous response, ordinary entry SHALL be the sole recovery path and SHALL not invent a result it cannot reconstruct.
+Full `requalify` SHALL issue one current complete integrity-bound qualification for the bound session, replacing an unfinished one on explicit invocation. `submit --judgment -` SHALL accept qualified, operate, or unresolved semantic JSON without request, hash, generation, revision, route-for-immediate-action, or frame-schema fields. The CLI SHALL resolve the current packet, validate acquired target and decision-bearing context, derive new/existing state, check kind/entry compatibility, construct the v5 frame when qualified, and reject unknown input fields. Operate/unresolved SHALL consume the current packet without rewriting the frame. Fresh successful Markdown and JSON SHALL express the same accepted frame without a confirmation-owned `Next`. Default structured retrieval SHALL be compact. After an ambiguous response, ordinary entry SHALL be the sole recovery path and SHALL not invent a result it cannot reconstruct.
 
-Healthy entry SHALL remain read-only and report the current candidate/frame, small core comparison, short two-question procedure, and unfinished qualification without treating it as authority. The private record SHALL use one current packet and an internal generation guard checked with binding/core and current schema under the existing lock. Old grant-based private records SHALL be incompatible and reconstructed from newest owner input and applicable historical evidence; no migration reader SHALL be added. A pure accepted OPERATE SHALL follow its own contract without creating a development frame. New BUILD/CHANGE discussion without owner-authorized lifecycle entry SHALL establish target with null entry before presenting the frame. Missing or unsafe meaning SHALL stop dependent work. Current frame schema SHALL be v4; new checkpoint snapshots SHALL use a v2 envelope validated against v4, preserving historical v1/v3 bytes and Operations ownership. Current runtime validators need not parse superseded frame or snapshot schemas. Snapshot command results SHALL report path and SHA-256 without ephemeral generation.
+Healthy entry SHALL remain read-only and report the current candidate/frame, small core comparison, short target/entry procedure, and unfinished qualification without treating it as authority. The private record SHALL use one current packet and an internal generation guard checked with binding/core and current schema under the existing lock. Old v4 private records SHALL be incompatible and reconstructed from newest owner input and applicable historical evidence; no migration reader SHALL be added. A pure accepted OPERATE SHALL follow its own contract without creating a development frame. New governed BUILD/CHANGE discussion without owner-authorized lifecycle entry SHALL establish an acquired target with null entry before presenting the frame. Missing or unsafe meaning SHALL stop dependent work. Current frame schema SHALL be v5; new checkpoint snapshots SHALL use envelope v3 validated against v5, preserving historical snapshot bytes and Operations ownership. Current runtime validators need not parse superseded frame or snapshot schemas. Snapshot command results SHALL report path and SHA-256 without ephemeral generation.
 
 #### Scenario: Question preserves authorized entry
 - **WHEN** the owner asks a read-only question without changing target or lifecycle-entry authority
@@ -108,7 +113,7 @@ Healthy entry SHALL remain read-only and report the current candidate/frame, sma
 
 #### Scenario: Fresh qualification succeeds
 - **WHEN** a current packet and valid semantic qualified judgment match binding, target, context and generation
-- **THEN** the CLI accepts the v4 frame, increments generation, consumes the packet, and returns equivalent fresh Markdown and JSON meaning
+- **THEN** the CLI accepts the v5 frame, increments generation, consumes the packet, and returns equivalent fresh Markdown and JSON meaning
 
 #### Scenario: Entry authority alone changes
 - **WHEN** the owner directly authorizes another entry for the same target
@@ -172,7 +177,7 @@ The runtime's snapshot operation SHALL write the projection from the accepted
 session frame without staging or committing.
 Public snapshot help SHALL identify `.osgk/governed-frame.yaml` as a repository
 write for an authorized workflow checkpoint and SHALL distinguish it from
-ordinary read-only entry. The snapshot command result SHALL report only the durable/useful path and SHA-256, without accepted revision or generation; historical snapshot v1 bytes SHALL remain unchanged; new frame-v4 checkpoints SHALL use snapshot v2. Operations snapshot-before-staging and committed-blob verification SHALL remain unchanged.
+ordinary read-only entry. The snapshot command result SHALL report only the durable/useful path and SHA-256, without accepted revision or generation; historical snapshot bytes SHALL remain unchanged; new frame-v5 checkpoints SHALL use snapshot v3. Operations snapshot-before-staging and committed-blob verification SHALL remain unchanged.
 
 #### Scenario: Qualification succeeds without checkpointing
 - **WHEN** a frame is accepted, amended, or inherited
@@ -185,7 +190,7 @@ ordinary read-only entry. The snapshot command result SHALL report only the dura
 
 #### Scenario: The snapshot result carries no private version
 - **WHEN** a current accepted frame is projected by `snapshot`
-- **THEN** its command result reports path and SHA-256 only, while the v2 file contains the exact v4 frame and Operations verifies the committed blob; historical v1/v3 snapshots remain unchanged
+- **THEN** its command result reports path and SHA-256 only, while the snapshot v3 file contains the exact v5 frame and Operations verifies the committed blob; historical snapshots remain unchanged
 
 #### Scenario: The snapshot is written without hand-built input
 - **WHEN** a workflow checkpoint needs the frame file
