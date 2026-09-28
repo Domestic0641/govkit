@@ -1,5 +1,7 @@
 # CLI agent actions roadmap review baseline
 
-The [Issue #98 authorized-entry correction review](review-history/2026-09-28-issue-98-authorized-entry.md) closed for Authoring checkpoint `6da9ece7`. Item 1 remains Active with a target plus owner-authorized-entry frame, unchanged across canonical workflow handoffs. The next governed action is Change Update for the approved `confirm-governed-frame` plan correction, followed by independent Plan Review. Items 2–4 remain Proposed and retain their distinct outcomes; the later target-enrichment change follows Item 1 in frame v5.
+The [Issue #101 target-acquisition review](review-history/2026-09-28-cli-agent-actions-issue-101-target-acquisition-review.md) closed at corrected Authoring checkpoint `a9df0567b3040624a2f19b14ab51b9a851bf409e`. It accepted and rechecked the target/entry, architecture, candidate-inventory, improvement-topology and Task 28 evidence corrections; the local Plan Review record confirmed standalone Manage Documentation as a non-frame path. Item 1 remains Active. The placement foundation and Items 2–4 remain Proposed.
 
-The earlier [Issue #95 Item 1 `Next` review](review-history/2026-09-27-issue-95-next-alignment.md) and other closed episodes remain in the [review history](review-history/README.md). This roadmap review grants no Change Execute, subject run, Human Acceptance, rollout, publication, completion, archive, merge or Issue closure authority.
+The next eligible action is for `change/confirm-governed-frame` to adopt this reviewed roadmap from `main`, then enter Change Update and independent Plan Review. This record grants no implementation, canary dispatch, Human Acceptance, publication, completion or Issue #101 closure.
+
+Earlier closed episodes are indexed in [review history](review-history/README.md).
