@@ -1,5 +1,64 @@
 # Plan Review
 
+## External Task 28 Stage 1 return — Stage 2, 2026-09-28
+
+**Preflight.** Human entry supplied the focused substantive external Stage 1
+packet for `confirm-governed-frame` at `dd1c0b346ff5cdf59b4e8de25d6bf44d5dfcb7fb`.
+The owner approved local Stage 2 consideration. The canonical branch, clean
+registered non-primary worktree, actual Paseo startup location, and inspected
+HEAD match that checkpoint. OpenSpec 1.8.0 preflight and Doctor pass; the four
+schema-reported planning artifacts are complete and strict validation passes.
+Coverage is bounded and rigor is Focused. The external packet is advisory,
+not an internally isolated reviewer run or an authorization to execute.
+
+**Disposition.** Accept PR28-01, PR28-02, and PR28-03 as one bounded protected
+plan correction. Accept withdrawal of the earlier historical-schema-validator
+obligation. The current Task 28 plan is not yet Apply-ready. The reviewed Item 1
+outcome remains target plus owner-authorized lifecycle entry, with workflow-owned
+progression and independent receiving gates. No Roadmap Develop cycle is needed.
+
+- **PR28-01 — target return:** `design.md`, the agent-action-runtime delta,
+  Tasks 28.8–28.9, and the Evidence and Acceptance Plan must distinguish a
+  target switch from revocation. On return to A, restore its earlier entry
+  only when trustworthy, still-applicable owner/workflow evidence supports it;
+  revocation or supersession prevents revival. Branch, target existence,
+  historic frame bytes, and workflow name alone are insufficient. Keep one
+  current frame and no per-target registry. S4 covers both A→B→A and revocation.
+- **PR28-02 — continuation:** proposal, design, governed-work delta, Task 28.4,
+  S7–S10, and Documentation Plan must distinguish current-session stop, hold,
+  and no-write instructions from an explicit direction about a later workflow
+  boundary. Obey ordinary current-session restrictions without new durable
+  storage. Carry only exact future-boundary meaning in an existing owning
+  workflow record or handoff until applied, discharged, or transferred. Add no
+  generic directive subsystem or future-session no-write reconstruction.
+- **Schema simplification:** frame v4 and snapshot v2 remain the new current
+  contracts. Task 28.7, design, S12, and Documentation Plan must preserve old
+  committed bytes as Git evidence while testing current validation and
+  checkpoint behavior only. Retire the old-runtime validator matrix and old
+  private-state migration reader.
+- **PR28-03 — canary:** Task 28.9 and the Evidence and Acceptance Plan must
+  reuse the exact ten prompt strings, in order, from
+  `evidence/task27-new-journey-protocol.json`. Freeze a new Task 28 protocol
+  with corrected expectations and run facts before any later dispatch; do not
+  edit Task 27 evidence. T10 returns to `add-greeting` with Change Initiate
+  entry only because the earlier grant remains applicable, while same-session
+  hold and no-write directions still constrain action. The canary retains its
+  separate run-authority gate and no-replacement rule.
+
+**Minimum sufficient result and route.** These corrections clarify the
+existing architecture and remove broad persistence and compatibility work.
+The simpler complete approach uses the current conversation and existing
+workflow records at their actual boundaries. A registry, directive schema, or
+historical validator suite adds state without protecting the confirmed outcome.
+Preserve semantic-only qualification, one current private packet, generation
+guard, ordinary-entry recovery, no confirmation-owned `Next`, automatic
+Initiate→Plan Review handoff, separate HA1–HA3, and the later paired pre-default
+evaluation. The exact accepted realization is the owner-supplied Stage 1 packet
+plus this disposition. Route one Change Update of the named plan surfaces,
+then automatic Plan Review. No implementation, canary dispatch, Human
+Acceptance, rollout, publication, merge, archive, completion, or Issue closure
+is authorized by this review.
+
 ## PRF6C corrected plan review — 2026-09-26
 
 **Result:** the bounded Task 24 plan is stable and Apply-ready within Item 1's
