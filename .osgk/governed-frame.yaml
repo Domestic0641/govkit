@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Complete the corrected confirm-governed-frame Execute delivery and required Change Review preflight. The owner authorized one new ten-turn Codex-through-Paseo subject session after the stopped wrong-workspace run, using the previous per-session limits: 180 seconds per turn, 1,800 seconds total, 4,000,000 input tokens, at most 50 modeled credits, no purchase or result-driven replacement. Register and verify the fixture workspace before dispatch. Preserve Task 24 history and PR27-R1 boundaries. No Human Acceptance, completion, rollout, release, merge, archive, Issue closure, or publication."
+    grant: "Prepare the external read-only Change Review Stage 1 handoff for confirm-governed-frame. The owner additionally requests a sanitized, cutoff-bounded JSONL evidence packet of this current Codex session for that review. Write only the change-local evidence packet and its manifest, checkpoint it with the governed frame snapshot, and make that exact successor checkpoint remotely inspectable through one safe ordinary non-force push to the same-named canonical branch with independent remote-tip verification. Preserve the earlier delivered commit and subject-canary evidence. The external advisor has no mutation, Stage 2, acceptance, merge, release, archive, Issue closure, or further publication authority."
     provenance:
-      - "Owner: Please try again, after the recorded stopped Task 27 run."
-      - "Prior owner numeric authorization: use previous per-session limits."
-      - "Stable corrected Plan Review eb874f1b; the new run requires plan correction and review before resuming Execute."
+      - "Owner: Route to external reviewer."
+      - "Owner: Alps please export this current session as an eveidence packet jsonl to be reviewed."
+      - "External Advisory outbound handoff and Operations exact-state transfer apply."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
