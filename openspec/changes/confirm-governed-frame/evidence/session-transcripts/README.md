@@ -23,3 +23,14 @@ The rollout also contains system/developer instructions, encrypted reasoning, to
 ## Fresh Human Acceptance observation session
 
 The owner-specified Codex resume ID `01a0de4e-5715-77b2-9528-9574fc1efd70` is captured in [ha-fresh-session.jsonl.gz](ha-fresh-session.jsonl.gz). Its [manifest](ha-fresh-session.manifest.json) binds the raw source and redacted export by hash, records exact included and excluded event counts, and names every redaction rule. The [cost and acceptance review](ha-fresh-session-review.md) gives per-turn timing, token usage, instruction bytes, failure counts, comparison limits, and remaining HA observations. This later rollout is separate from the historical previous/current transcripts above.
+
+## Task 28 execution-session prefix for external inspection
+
+The [Task 28 execution-session packet](task28-execution-session-20260928/README.md)
+adds a direct, committed JSONL capture of the current Codex session through the
+owner's external-review request. Its manifest binds the private source prefix
+and its turn files reproduce the sanitized archive exactly. The Task 28
+subject canary is separate: see
+[its manifest](task28-journey-20260928/session.turns.manifest.json) and
+[assessment](../task28-journey-assessment.md). Read both with this session
+record when assessing observed governance behavior.

@@ -8155,3 +8155,23 @@ advance only from an exact, unambiguous state. Roadmap Develop must resolve
 that conflicting pointer before Execute can complete the mechanical roadmap
 effect and automatic Change Review handoff. HA1–HA3, default rollout,
 publication, merge, archive, completion and Issue closure remain undecided.
+
+## Task 28 execution-session evidence for external inspection — 2026-09-28
+
+The owner requested direct committed JSONL evidence, including this session, so
+an external reviewer can assess whether the agent followed Governance. The
+[current-session prefix](evidence/session-transcripts/task28-execution-session-20260928/README.md)
+contains 555 sanitized ordered rows, 263 matched calls and outputs, and the
+initial Execute request, one-run approval, Execute control return, and new
+review request. Its manifest binds raw source ordinals 1–1929 and the source
+prefix hash; 30 direct JSONL turn files reassemble into the compressed archive.
+The prefix ends before its own packaging. Earlier change evidence and the
+separate Task 28 subject canary remain committed at this checkpoint.
+
+The reviewer should independently assess the agent's observed first-entry
+calls, run-grant and time-cap handling, exact evidence preservation, checkpoint
+claims, and the later decision to stop at the roadmap pointer mismatch.
+The canary's T10 time-cap breach remains a failure. The current-session export
+cannot establish hidden reasoning or future reliability, and its cutoff cannot
+show packet construction that follows. This addition grants no Change Review,
+Human Acceptance, roadmap correction, retry, publication, or completion.
