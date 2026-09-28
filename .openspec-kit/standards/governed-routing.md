@@ -7,9 +7,9 @@ authority, and a discussion can have no route.
 ## Invoke confirmation first
 
 For every user turn in a qualified repository-local runtime, run the
-no-argument confirmation command in the
-[runtime guide](../docs/agent-action-runtime.md#begin-a-governed-turn) before
-other task operations.
+no-argument confirmation command and wait for its result before dependent
+operations, as described in the
+[runtime guide](../docs/agent-action-runtime.md#begin-a-governed-turn).
 
 This supported path is agent-invoked. Instructions and visible output do not
 prove automatic invocation or newest-message detection. Hooks are not a
@@ -51,8 +51,12 @@ resolve a skill or admit mutation.
 When the target and authority remain unchanged, the frame may be inherited
 without a route-submission command, even if this invocation routes somewhere
 different. A complete same-target authority replacement uses guarded
-`amend-authority`; changed target or material semantic uncertainty uses
-`requalify`. New BUILD/CHANGE discussion with no broader applicable grant
+`amend-authority` with the current generation; changed target or material
+semantic uncertainty uses `requalify --change '<target>'` and its one current
+private packet. Ordinary retrieve/no-argument entry never creates a packet;
+branch target text is candidate evidence only.
+After an ambiguous write result, ordinary entry shows only reconstructable
+state; there is no exact mutation replay. New BUILD/CHANGE discussion with no broader applicable grant
 establishes baseline read-only inspection and discussion authority before
 presentation. A question preserves a broader grant unless the owner explicitly
 or clearly implicitly changes permission. When consequential

@@ -41,7 +41,8 @@ Policy: balanced
 [Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
 - Begin every turn with `./osgk governance.confirm-frame` from the repository
-  root (`osgk.cmd` on Windows), then follow its returned interpretation procedure.
+  root (`osgk.cmd` on Windows). Wait for its result and complete the returned
+  interpretation procedure before dependent work.
 - BUILD/CHANGE changes source, specifications, policy, workflows, or another
   accepted capability contract. OPERATE uses an accepted capability under its
   own permission and safety rules. Classification grants no permission, and a

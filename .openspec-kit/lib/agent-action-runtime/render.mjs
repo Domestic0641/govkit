@@ -12,19 +12,19 @@ export function renderConfirmationHeader({ result, entry }) {
   return [
     'Governed Frame',
     ...formatFrame(frame),
-    line('Next', result.route ? entry?.instruction ?? `Enter ${result.route} through its own admission gate.` : 'None; continue the authorized discussion without workflow admission.'),
+    line('Next', result.route ? entry?.instruction ?? `Enter ${result.route} through its own admission gate.` : 'Continue the current discussion under the confirmed authority; no workflow is admitted.'),
   ].join('\n');
 }
 
-export function renderUnresolvedHeader({ acceptedRevision, reason, question, historicalRecord = null }) {
-  if (!Number.isInteger(acceptedRevision) || acceptedRevision < 0 || typeof reason !== 'string' || !reason) throw new Error('unresolved-render-input-invalid');
+export function renderUnresolvedHeader({ reason, question, historicalRecord = null }) {
+  if (typeof reason !== 'string' || !reason) throw new Error('unresolved-render-input-invalid');
   return [
     'Governed Frame',
-    line('Confirmation result', `unresolved; accepted revision unchanged at ${acceptedRevision}`),
+    line('Confirmation result', 'unresolved; no new authority accepted'),
     line('Reason', reason),
     ...(question ? [line('Owner decision', question)] : []),
     line('Next', 'Stop dependent work and resolve the missing meaning.'),
-    line('Historical accepted frame', historicalRecord ? `revision ${historicalRecord.revision}; not current qualification` : 'None'),
+    line('Historical accepted frame', historicalRecord?.frame ? 'Present; reassess before reliance' : 'None'),
   ].join('\n');
 }
 

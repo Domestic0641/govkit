@@ -1,9 +1,9 @@
 const FRAME = 'osgk-governed-frame/v3';
 const RESULT = 'osgk-frame-confirmation-result/v4';
-const RECORD = 'osgk-governed-frame-record/v3';
+const RECORD = 'osgk-governed-frame-record/v4';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const schemaMap = Object.fromEntries(['judgment','governed-frame'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
+const schemaMap = Object.fromEntries(['judgment','governed-frame','record'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
 const SCHEMA_KEYS = new Set(['$schema','$id','$ref','title','type','const','enum','minimum','minLength','pattern','required','properties','additionalProperties','items','minItems','maxItems','contains','minContains','maxContains','allOf','oneOf','if','then']);
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
@@ -111,7 +111,6 @@ export function validateFrame(frame) {
 export function validateJudgment(value) {
   admitSchema(schemaMap.judgment);
   if (!schemaValid(value, schemaMap.judgment)) fail('judgment-schema-invalid');
-  if (value.outcome === 'qualified') validateFrame(value.frame);
   return value;
 }
 export function validateObservation(value) {
@@ -130,22 +129,28 @@ export function validateObservation(value) {
   return value;
 }
 export function validateResult(result) {
-  keys(result, ['schema','outcome','sourceRevision','contextDigest'], 'confirmation-result-invalid', ['frame','route']);
-  if (result.schema !== RESULT || result.outcome !== 'qualified' || !Number.isInteger(result.sourceRevision) || result.sourceRevision < 0 || !/^[a-f0-9]{64}$/u.test(result.contextDigest)) fail('confirmation-result-invalid');
+  keys(result, ['schema','outcome','frame'], 'confirmation-result-invalid', ['route']);
+  if (result.schema !== RESULT || result.outcome !== 'qualified') fail('confirmation-result-invalid');
   validateFrame(result.frame);
   if (result.route !== undefined) text(result.route, 'confirmation-result-invalid');
   return result;
 }
 export function validateRecord(record) {
-  keys(record, ['schema','revision','contractRevision','binding','frame','core','lastMutation'], 'record-invalid', ['basis']);
-  if (record.schema !== RECORD || !Number.isInteger(record.revision) || record.revision < 1 || !Number.isInteger(record.contractRevision) || record.contractRevision < 1) fail('record-invalid');
-  validateBinding(record.binding); validateFrame(record.frame);
+  admitSchema(schemaMap.record);
+  if (!schemaValid(record, schemaMap.record)) fail('record-invalid');
+  keys(record, ['schema','generation','binding','frame','core','currentPacket'], 'record-invalid');
+  if (record.schema !== RECORD || !Number.isInteger(record.generation) || record.generation < 0) fail('record-invalid');
+  validateBinding(record.binding); if (record.frame !== null) validateFrame(record.frame);
+  if (record.frame === null && record.generation !== 0) fail('record-invalid');
   keys(record.core, ['repository','worktree','branch'], 'record-invalid');
   text(record.core.repository, 'record-invalid'); text(record.core.worktree, 'record-invalid');
   if (record.core.branch !== null) text(record.core.branch, 'record-invalid');
-  if (record.basis !== undefined) text(record.basis, 'record-invalid');
-  keys(record.lastMutation, ['operation','predecessorRevision','contractRevision','payloadDigest'], 'record-invalid');
-  if (!['submit','amend-authority'].includes(record.lastMutation.operation) || !Number.isInteger(record.lastMutation.predecessorRevision) || record.lastMutation.predecessorRevision < 0 || record.lastMutation.contractRevision !== record.contractRevision || !/^[a-f0-9]{64}$/u.test(record.lastMutation.payloadDigest)) fail('record-invalid');
+  if (record.currentPacket !== null) {
+    keys(record.currentPacket, ['identity','path','instructionPath','bytes','sha256','targetSelection','generation','contextDigest'], 'record-invalid');
+    if (!/^[a-f0-9]{64}$/u.test(record.currentPacket.identity) || record.currentPacket.sha256 !== record.currentPacket.identity || !Number.isInteger(record.currentPacket.bytes) || record.currentPacket.bytes < 1 || record.currentPacket.generation !== record.generation || !/^[a-f0-9]{64}$/u.test(record.currentPacket.contextDigest)) fail('record-invalid');
+    text(record.currentPacket.path, 'record-invalid'); text(record.currentPacket.instructionPath, 'record-invalid');
+    if (record.currentPacket.targetSelection !== null) text(record.currentPacket.targetSelection, 'record-invalid');
+  }
   return record;
 }
 export const schemas = { frame: FRAME, result: RESULT, record: RECORD };

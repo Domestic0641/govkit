@@ -46,25 +46,20 @@ export async function inspectSessionRecord(path, expectedBinding) {
   return { status: 'candidate', record };
 }
 
-export async function compareAndSwapSession({ binding, expectedRevision, record, env = process.env, beforeWrite = null }) {
-  validateBinding(binding); validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
+export async function updateSession({ binding, env = process.env, update }) {
+  validateBinding(binding);
   const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory'); const lockPath = `${path}.lock`; let lock;
   try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
   try {
     let prior;
-    try { prior = await readExisting(path); }
-    catch (error) {
-      if (!isUnusableRecordError(error) || expectedRevision !== 0) throw error;
-      prior = null;
-    }
-    const actual = prior?.revision ?? 0;
-    if (beforeWrite) await beforeWrite();
-    const retry = prior && prior.revision === expectedRevision + 1 && JSON.stringify(prior.lastMutation) === JSON.stringify(record.lastMutation);
-    if (retry) return { status: 'exact-retry', revision: actual, path, record: prior };
-    if (actual !== expectedRevision) throw coded('stale-session-revision');
-    if (record.revision !== expectedRevision + 1) throw coded('next-session-revision-required');
+    try { prior = await readExisting(path); } catch (error) { if (!isUnusableRecordError(error)) throw error; prior = null; }
+    const outcome = await update(prior);
+    if (!outcome || !Object.hasOwn(outcome, 'record')) throw coded('session-update-invalid');
+    const { record } = outcome;
+    if (record === null) return { ...outcome, path, record: prior };
+    validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
     await atomicPrivateWrite(dirname(path), path, `${JSON.stringify(record, null, 2)}\n`);
     const mode = (await stat(path)).mode & 0o777; if (mode !== 0o600) throw coded('unsafe-session-file');
-    return { status: 'updated', revision: record.revision, path, record };
+    return { ...outcome, path, record };
   } finally { await lock.close(); await unlink(lockPath).catch(() => {}); }
 }

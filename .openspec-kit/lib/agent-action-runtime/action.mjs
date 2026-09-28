@@ -136,7 +136,6 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
-  if (id === 'governance.confirm-frame' && (!Number.isInteger(action.contractRevision) || action.contractRevision < 1)) throw new Error('action-contract-revision-invalid');
   if (id === 'governance.confirm-frame' && (!action.retrieveProcedure || !(await readFile(await containedFile(root, action.retrieveProcedure), 'utf8')).trim())) throw new Error('retrieve-procedure-invalid');
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
   if (!action.operations || typeof action.operations !== 'object' || !action.failureFixes || typeof action.failureFixes !== 'object') throw new Error('action-operation-contract-invalid');
@@ -199,6 +198,6 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const instructionContract = loaded.procedures ? { procedures: loaded.procedures, presentations, rules: selectedRules, conditionalRules, applicability, stages: loaded.stages } : null;
   const presentationSource = createHash('sha256').update(await readFile(await containedFile(root, '.openspec-kit/lib/agent-action-runtime/template.mjs'))).digest('hex');
   const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
-  const digestInput = { ...qualificationInput, targetSelection, priorRevision: priorRecord?.revision ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
+  const digestInput = { ...qualificationInput, targetSelection, priorGeneration: priorRecord?.generation ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
   return { schema: contract.contextSchema, action: loaded.action.id, targetSelection, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
 }

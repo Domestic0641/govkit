@@ -57,10 +57,12 @@ to keep the frame synchronized with a workflow.
 
 ## Persistence and display
 
-The private session record holds the current frame, genuine binding, small core
-baseline, optional qualification basis, record revision, finite action contract
-revision, and latest mutation retry identity. Ordinary retrieval reads it
-without writing. A display is not storage. The root checkpoint
+The private session record holds the accepted frame, genuine binding, small
+core baseline, one internal generation, and at most one unfinished current
+qualification packet. An incompatible installed change updates the private
+record schema identifier or shape; old state then fails validation and must be
+reconstructed from current owner input and applicable historical evidence.
+Ordinary retrieval reads it without writing. A display is not storage. The root checkpoint
 projection is historical evidence of exact committed bytes, not fresh
 permission, a governed event, or an acceptance record. Current qualification
 is required before relying on either stored source.

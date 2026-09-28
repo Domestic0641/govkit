@@ -10,7 +10,8 @@
    ([Continued applicability](../../../standards/governed-frame.md#continued-applicability)).
 3. Decide the target ([Target](../../../standards/governed-frame.md#target)).
    The branch candidate is evidence. If the owner's
-   target differs from the bound candidate, use the printed fresh-request fix.
+   target differs from the bound candidate, run
+   `./osgk governance.confirm-frame requalify --change '<target>'`.
 4. Decide the authority
    ([Authority](../../../standards/governed-frame.md#authority)). If the owner
    waives a prerequisite, read
@@ -26,8 +27,8 @@
 
 {{submission}}
 
-7. Follow the returned result. On failure, run the printed fix. Replay only
-   an identical payload.
+7. Follow the returned result. On failure, use the printed fix. After an
+   ambiguous result, ordinary entry is the only recovery path.
 
 ## Facts
 

@@ -1,6 +1,6 @@
 # Human Acceptance journey: target and authority frame
 
-For the current four-turn Codex-through-Paseo observation, read the [Task 25 direct review](task25-direct-review.md) first; it links every retained log and gives per-turn judgments and limits. The three observed calls and older script journey below remain earlier evidence. Open their Stage 2 and Stage 1 outputs when you need the full text. Long outputs are collapsed and have visible start and end labels.
+For current HA1–HA3 preparation, start with the [Task 27 claim-specific assessment](task27-claim-assessment.md), then its linked Task 26 successor captures. The Task 25 direct review, three observed calls, and script journey below remain historical evidence. Open their Stage 2 and Stage 1 outputs when you need the full text. Long outputs are collapsed and have visible start and end labels.
 
 This is an owner inspection surface, not acceptance or authority. The generated examples use script-supplied judgments; only the separately labeled observed calls show what this agent actually invoked and read in one Codex-through-Paseo turn. `<WORKTREE>`, `<PRIVATE_RUNTIME>`, `<PRIVATE_PACKET_DIR>`, `<TEST_AGENT>`, `<TEST_THREAD>`, `<CODEX_THREAD>`, `<PASEO_AGENT>`, and `<OPENSPEC_EXECUTABLE>` replace environment-specific values. Request hashes identify unredacted packets.
 

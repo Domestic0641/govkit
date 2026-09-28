@@ -1,9 +1,8 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
-inputSchema: osgk-governed-frame-record/v3
+inputSchema: osgk-governed-frame-record/v4
 resultSchema: osgk-frame-confirmation-result/v4
-contractRevision: 2
 consumer: frame-confirmation
 facts:
   - repository.identity
@@ -31,12 +30,11 @@ permittedEffects:
   - qualification-packet-write
   - checkpoint-projection-write
 operations:
-  retrieve: {"options":["--change"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
+  retrieve: {"options":[],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
   requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
-  amend-authority: {"options":["--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
+  amend-authority: {"options":["--if-generation","--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
   submit: {"options":["--change","--judgment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame"]}
   inspect: {"options":["--request"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  recover: {"options":["--revision"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
   render-header: {"options":["--result"],"effects":[],"facts":[]}
   render-footer: {"options":["--frame","--disposition"],"effects":[],"facts":[]}
   snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
@@ -45,46 +43,45 @@ obsoleteOptions:
   --substantial-communication: obsolete-rule-option
   --safety: obsolete-confirm-frame-option
 failureFixes:
-  obsolete-confirm-frame-operation: "Use retrieve to read the current frame, amend-authority for a same-target grant change, or requalify for a changed target or uncertainty. No inheritance submission is needed."
-  authority-amendment-requires-requalification: "Run ./osgk governance.confirm-frame requalify and read the full instruction."
-  stale-contract-revision: "Run ./osgk governance.confirm-frame retrieve, then requalify if the installed contract changed."
-  stale-session-revision: "Run ./osgk governance.confirm-frame retrieve and use its current accepted revision."
-  invalid-amendment-json: "Correct the complete authority amendment JSON and retrieve current revisions before retrying."
-  amendment-file-unreadable: "Write readable JSON at the given path, or use --amendment - with JSON on standard input."
-  missing-amendment: "Pass --amendment <file>, or --amendment - with JSON on standard input."
-  judgment-schema-invalid: "Submit exactly the fields in the issued instruction's complete-frame, operation, or unresolved example."
-  judgment-file-unreadable: "Write readable JSON at the given path, or use --judgment - with JSON on standard input."
-  missing-judgment: "Pass --judgment <file>, or --judgment - with JSON on standard input."
-  missing-change: "Pass --change <id> with a change identifier."
-  missing-request: "Pass --request <issued-request> from the latest requalify packet."
-  missing-revision: "Pass --revision <accepted-revision>."
+  obsolete-confirm-frame-operation: "Use ordinary entry, amend-authority for a changed same-target grant, or requalify for a changed target or uncertainty."
+  authority-amendment-requires-requalification: "Run requalify and read the complete current instruction."
+  stale-frame-generation: "Run ordinary entry, reassess the newest request, and use its current generation if amendment is still needed."
+  generation-invalid: "Pass the nonnegative current generation from read-only entry with --if-generation."
+  invalid-amendment-json: "Correct the complete grant/provenance JSON; run ordinary entry before retrying."
+  amendment-file-unreadable: "Use a readable JSON file or --amendment - with JSON on standard input."
+  missing-amendment: "Pass --amendment <file> or --amendment - with JSON on standard input."
+  missing-if-generation: "Pass --if-generation N from current read-only entry."
+  judgment-schema-invalid: "Submit only the semantic fields in the current private instruction."
+  judgment-file-unreadable: "Use a readable JSON file or --judgment - with JSON on standard input."
+  missing-judgment: "Pass --judgment <file> or --judgment - with JSON on standard input."
+  missing-change: "Pass --change <id> for the intended target."
+  target-hint-required: "Use requalify --change '<branch-candidate>' to establish BUILD/CHANGE authority from this change branch."
+  missing-request: "Pass a current private request to inspect."
   missing-result: "Pass --result <file> with the confirmation result."
   missing-frame: "Pass --frame <file> with the accepted frame."
-  missing-disposition: "Pass --disposition <value> with the control return disposition."
-  request-reference-invalid: "Use the request printed by your latest requalify packet in this session."
-  request-unissued: "Run requalify and use its issued request."
-  request-integrity-mismatch: "The issued request changed. Run requalify again and reread its protected instruction."
-  frame-target-requires-fresh-request: "Run requalify --change <id> for the intended change, then reread its instruction."
-  target-hint-conflicts-with-request: "The request is bound to another target. Run requalify --change <id> for the intended target."
-  target-hint-conflicts-with-session: "Run requalify --change <id> to retarget this session."
-  route-source-invalid: "The route's skill file is missing or invalid. Report this and stop."
-  changed-confirmation-replay: "This request accepted another payload. Run requalify for a fresh request."
-  accepted-revision-unavailable: "Use recover --revision <retained-revision>."
-  snapshot-frame-unavailable: "Requalify and confirm the frame in this session first, then run snapshot."
-  obsolete-confirm-frame-option: "Remove --safety and use the documented command. If entry fails, stop dependent work."
-  unsupported-session-binding: "This client is not qualified for the local confirmation action. Stop dependent governed work."
-  accepted-frame-unavailable: "Run ./osgk governance.confirm-frame requalify and confirm the frame first."
-  frame-target-conflicts-with-request: "Run ./osgk governance.confirm-frame requalify --change '<target>' for the intended target."
-  route-unsupported: "Choose an entry route from .openspec-kit/GOVERNANCE.md#entry-routes."
-  obsolete-rule-option: "Remove the obsolete rule option and run ./osgk governance.confirm-frame retrieve again."
-  invalid-judgment-json: "Correct the JSON file or standard input, then submit the same issued request."
-  unknown-or-invalid-agent-action-option: "Run ./osgk governance.confirm-frame --help and use an option listed for this operation."
-  duplicate-agent-action-option: "Remove the repeated option and run the command again."
-  unsupported-agent-action-operation: "Run ./osgk governance.confirm-frame --help to see the available operations."
-  confirmation-context-changed: "Run ./osgk governance.confirm-frame requalify for a fresh protected request."
-  confirmation-source-revision-mismatch: "Run ./osgk governance.confirm-frame requalify for a fresh protected request."
-  coded-error: "Report this code and stop. Do not retry blindly, delete the session, or loosen file protections."
-  internal-error: "Report this failure and stop. Do not retry blindly, delete the session, or loosen file protections."
+  missing-disposition: "Pass --disposition <value> with the control-return disposition."
+  request-reference-invalid: "Run requalify for a fresh current packet."
+  request-unissued: "Run requalify for a fresh current packet."
+  request-integrity-mismatch: "The current packet changed. Requalify and reread its instruction."
+  current-qualification-unavailable: "Run ordinary entry, then requalify for the newest request."
+  frame-target-requires-fresh-request: "Run requalify --change <id> for the intended target."
+  target-hint-conflicts-with-request: "Requalify for the intended target."
+  target-hint-conflicts-with-session: "Requalify for the intended target."
+  route-source-invalid: "The selected route's skill is missing or invalid. Stop and report it."
+  snapshot-frame-unavailable: "Confirm the frame in this session before an authorized checkpoint."
+  obsolete-confirm-frame-option: "Remove the obsolete option and run ordinary entry again."
+  unsupported-session-binding: "This client is not qualified for local confirmation. Stop dependent governed work."
+  accepted-frame-unavailable: "Requalify and confirm the frame before an authorized checkpoint."
+  frame-target-conflicts-with-request: "Requalify for the intended target and reread its instruction."
+  route-unsupported: "Choose a real route from Governance's entry routes."
+  obsolete-rule-option: "Remove the obsolete option and run ordinary entry again."
+  invalid-judgment-json: "Correct JSON, then submit for the still-current packet."
+  unknown-or-invalid-agent-action-option: "Use --help for current options."
+  duplicate-agent-action-option: "Remove the repeated option and retry."
+  unsupported-agent-action-operation: "Use --help for supported operations."
+  confirmation-context-changed: "Requalify for the newest request and current context."
+  coded-error: "Report this code and stop dependent work."
+  internal-error: "Report this failure and stop dependent work."
 failureRoute: governance-requalification
 stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
 retrieveProcedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md

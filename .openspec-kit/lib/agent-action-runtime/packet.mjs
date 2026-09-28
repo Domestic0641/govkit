@@ -14,7 +14,7 @@ export function packetText(context, request = 'REQUEST') {
   const previous = byId.get('prior-record')?.observations ?? [];
   const observations = byId.get('observations') ?? [];
   return resolveInstructionTemplate(contract.procedures.stage2, {
-    submission: `Issued request: \`${request}\`\n\nSubmit one JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ request, outcome: 'qualified', frame: { schema: 'osgk-governed-frame/v3', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] } }, route: 'osgk-change-review' })}\n\nFor discussion without a receiving workflow, omit \`route\` from the qualified object. Absence admits no workflow or mutation. For an accepted operation use ${JSON.stringify({ request, outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ request, outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Unknown or branch-specific extra fields are refused.`,
+    submission: `Submit one semantic JSON object using \`${submissionCommand('submit', contract.applicability)}\` or standard input:\n\n${fenced({ outcome: 'qualified', target: { identity: 'example-change' }, authority: { grant: 'The exact current owner permission and limits.', provenance: ['Current owner direction.'] }, route: 'osgk-change-review' })}\n\nFor discussion without a receiving workflow, omit \`route\`. For an accepted operation use ${JSON.stringify({ outcome: 'operate' })}. For unresolved meaning use ${JSON.stringify({ outcome: 'unresolved', reason: 'The specific missing meaning.', question: 'The exact owner decision, if needed.' })}. Do not copy request, schema, revision, or packet fields into the judgment. Unknown fields are refused.`,
     'accepted-frame': fenced(byId.get('prior-record')?.frame ?? null),
     'target-candidate': context.targetSelection ? `\`${context.targetSelection}\` (evidence only; decide from the owner's request)` : 'None bound for this request.',
     facts: renderFacts(observations, previous, contract.presentations, contract.stages.stage2.facts),
@@ -24,8 +24,8 @@ export function packetText(context, request = 'REQUEST') {
 }
 
 export async function preservePacket(binding, context, env = process.env) {
-  const priorRevision = context.sections?.find((section) => section.id === 'prior-record')?.value?.revision ?? null;
-  const metadata = { schema: context.schema, action: context.action, targetSelection: context.targetSelection, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorRevision, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };
+  const priorGeneration = context.sections?.find((section) => section.id === 'prior-record')?.value?.generation ?? 0;
+  const metadata = { schema: context.schema, action: context.action, targetSelection: context.targetSelection, order: context.order, qualificationDigest: context.qualificationDigest, contextDigest: context.contextDigest, completionMarker: context.completionMarker, priorGeneration, contextHash: createHash('sha256').update(JSON.stringify(context)).digest('hex') };
   const canonicalBody = packetText(context);
   const identity = context.action === FRAME_PACKET_CONTRACT.id
     ? createHash('sha256').update(canonicalBody).update(JSON.stringify(metadata)).digest('hex')
@@ -46,14 +46,15 @@ export async function preservePacket(binding, context, env = process.env) {
 }
 export function deliverPacket(packet, context) {
   if (context.action !== FRAME_PACKET_CONTRACT.id) return { mode: 'file', action: context.action, packet: packet.identity, path: packet.path, bytes: packet.bytes, sha256: packet.identity, manifest: context.order, expectedMarker: context.completionMarker, instruction: 'Read this exact private packet file completely before judgment; submission verifies it mechanically.' };
-  return { mode: 'file', action: context.action, request: packet.identity, path: packet.instructionPath, diagnosticPath: packet.path, bytes: Buffer.byteLength(packet.body), sha256: createHash('sha256').update(packet.body).digest('hex'), instruction: 'Read the complete instruction file, then submit the issued request with your semantic judgment. The diagnostic file preserves full verification context.' };
+  return { mode: 'file', action: context.action, request: packet.identity, path: packet.instructionPath, diagnosticPath: packet.path, bytes: Buffer.byteLength(packet.body), sha256: createHash('sha256').update(packet.body).digest('hex'), instruction: 'Read the complete instruction file, then submit semantic judgment for the current private packet. The diagnostic file preserves verification context.' };
 }
-export async function verifyRequest(request, binding, env = process.env, contract = FRAME_PACKET_CONTRACT) {
+export async function verifyRequest(request, binding, env = process.env, contract = FRAME_PACKET_CONTRACT, descriptor = null) {
   if (!/^[a-f0-9]{64}$/u.test(request ?? '')) throw Object.assign(new Error('request-reference-invalid'), { code: 'request-reference-invalid' });
   const root = join(runtimeRoot(env), 'packets', bindingKey(binding)); const path = resolve(root, `${request}.packet`);
   try { await existingContainedPrivatePath(root, path); await privateFile(path); }
   catch (error) { if (error.code === 'ENOENT') throw Object.assign(new Error('request-unissued'), { code: 'request-unissued' }); throw error; }
   const text = await readFile(path, 'utf8');
+  if (descriptor && (resolve(descriptor.path) !== path || resolve(descriptor.instructionPath) !== resolve(root, `${request}.md`) || descriptor.bytes !== Buffer.byteLength(text) || descriptor.sha256 !== request || descriptor.identity !== request)) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (!text.endsWith(`${contract.completionMarker}\n`)) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
   if (!match) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
@@ -68,7 +69,7 @@ export async function verifyRequest(request, binding, env = process.env, contrac
   if (createHash('sha256').update(body.replaceAll(request, 'REQUEST')).update(JSON.stringify(metadata)).digest('hex') !== request) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (await readFile(instructionPath, 'utf8') !== body) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
   if (metadata.action !== contract.id || metadata.completionMarker !== contract.completionMarker) throw Object.assign(new Error('request-integrity-mismatch'), { code: 'request-integrity-mismatch' });
-  return { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };
+  return { ...metadata, sections: [{ id: 'prior-record', value: { generation: metadata.priorGeneration } }] };
 }
 export async function verifyPacket(descriptor, binding, env = process.env, contract = FRAME_PACKET_CONTRACT) {
   if (!descriptor || typeof descriptor !== 'object' || !/^[a-f0-9]{64}$/u.test(descriptor.packet ?? '') || descriptor.sha256 !== descriptor.packet) throw Object.assign(new Error('packet-descriptor-invalid'), { code: 'packet-descriptor-invalid' });
@@ -82,7 +83,7 @@ export async function verifyPacket(descriptor, binding, env = process.env, contr
     const match = /<!-- OSGK_PACKET_METADATA_BEGIN -->\n```json\n([\s\S]*?)\n```\n<!-- OSGK_PACKET_METADATA_END -->/u.exec(text);
     if (match) {
       const metadata = JSON.parse(match[1]);
-      packet = { ...metadata, sections: [{ id: 'prior-record', value: metadata.priorRevision === null ? null : { revision: metadata.priorRevision } }] };
+      packet = { ...metadata, sections: [{ id: 'prior-record', value: { generation: metadata.priorGeneration } }] };
     } else packet = JSON.parse(text.slice(0, text.lastIndexOf(`\n${descriptor.expectedMarker}`)));
   } catch { throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' }); }
   if (!contract || descriptor.action !== contract.id || packet.schema !== contract.contextSchema || packet.action !== contract.id || descriptor.expectedMarker !== contract.completionMarker || JSON.stringify(packet.order) !== JSON.stringify(descriptor.manifest) || packet.completionMarker !== descriptor.expectedMarker) throw Object.assign(new Error('packet-integrity-mismatch'), { code: 'packet-integrity-mismatch' });

@@ -5,25 +5,15 @@
   "required": [
     "schema",
     "outcome",
-    "sourceRevision",
-    "contextDigest",
     "frame"
   ],
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-frame-confirmation-result/v3"
+      "const": "osgk-frame-confirmation-result/v4"
     },
     "outcome": {
       "const": "qualified"
-    },
-    "sourceRevision": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "contextDigest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
     },
     "frame": {
       "$ref": "governed-frame.schema.json"

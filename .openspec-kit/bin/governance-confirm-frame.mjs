@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import process from 'node:process';
 import { assembleContext, loadAction } from '../lib/agent-action-runtime/action.mjs';
 import { observeFrameFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
-import { compareAndSwapSession, retrieveSession } from '../lib/agent-action-runtime/session.mjs';
+import { retrieveSession, updateSession } from '../lib/agent-action-runtime/session.mjs';
 import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 import { deliverPacket, preservePacket, verifyRequest, inspectRequest } from '../lib/agent-action-runtime/packet.mjs';
 import { resolveRoute } from '../lib/agent-action-runtime/routes.mjs';
@@ -14,7 +14,6 @@ import { parseReadableYaml } from '../lib/agent-action-runtime/yaml.mjs';
 import { validateFrame, validatePublicSchemaValue } from '../lib/agent-action-runtime/contracts.mjs';
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
-function digest(value) { return createHash('sha256').update(JSON.stringify(value)).digest('hex'); }
 function value(args, name) { const index = args.indexOf(name); if (index < 0 || !args[index + 1]) throw coded(`missing-${name.slice(2)}`); return args[index + 1]; }
 function binding(observations) {
   const current = observationValue(observations, 'session.binding');
@@ -22,8 +21,7 @@ function binding(observations) {
 }
 function core(observations) { return { repository: observationValue(observations, 'repository.identity'), worktree: observationValue(observations, 'worktree.identity'), branch: observationValue(observations, 'git.branch') }; }
 function same(left, right) { return JSON.stringify(left) === JSON.stringify(right); }
-function mutation(operation, predecessorRevision, contractRevision, payload) { return { operation, predecessorRevision, contractRevision, payloadDigest: digest({ operation, predecessorRevision, contractRevision, payload }) }; }
-function result(record, sourceRevision, contextDigest, route) { return frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v4', outcome: 'qualified', sourceRevision, contextDigest, frame: record.frame, ...(route ? { route } : {}) }); }
+function contextRecord(record) { return record?.frame ? { ...record, currentPacket: null } : null; }
 const CORE_FACTS = ['repository.identity','worktree.identity','git.branch','runtime.codex-paseo','session.binding'];
 
 async function runCore(args = process.argv.slice(2), root = process.cwd()) {
@@ -31,126 +29,107 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const definition = parseReadableYaml(await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8'));
   if (definition.retrieveProcedure !== '.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md') throw coded('retrieve-procedure-invalid');
   if (!same(definition.operations.retrieve?.facts, CORE_FACTS) || !same(definition.operations['amend-authority']?.facts, CORE_FACTS)) throw coded('core-fact-selection-invalid');
-  if (operation === 'render-header' || operation === 'render-footer') {
-    const structuredInput = async (name) => (await readStructuredInput({ args, name, readFile })).value;
-    return operation === 'render-header'
-      ? { rendered: frameActionContract.render.confirmation({ result: await structuredInput('--result') }) }
-      : { rendered: frameActionContract.render.controlReturn({ frame: await structuredInput('--frame'), disposition: await structuredInput('--disposition') }) };
-  }
+  const structuredInput = async (name) => (await readStructuredInput({ args, name, readFile })).value;
+  if (operation === 'render-header' || operation === 'render-footer') return operation === 'render-header'
+    ? { rendered: frameActionContract.render.confirmation({ result: await structuredInput('--result') }) }
+    : { rendered: frameActionContract.render.controlReturn({ frame: await structuredInput('--frame'), disposition: await structuredInput('--disposition') }) };
   const selected = definition.operations[operation]?.facts;
   if (!selected) throw coded('unsupported-confirm-frame-operation');
-  const baseObservations = await observeFrameFacts(root, process.env, {}, selected);
-  const currentBinding = binding(baseObservations);
+  const observations = await observeFrameFacts(root, process.env, {}, selected);
+  const currentBinding = binding(observations);
   if (operation === 'inspect') return inspectRequest(value(args, '--request'), currentBinding);
   const session = await retrieveSession(currentBinding);
   if (session.status === 'unsupported') throw coded('unsupported-session-binding');
-  const currentCore = core(baseObservations);
-  const usable = session.record && session.record.contractRevision === definition.contractRevision && same(session.record.core, currentCore);
+  const currentCore = core(observations);
+  const usable = session.record && same(session.record.core, currentCore);
   if (operation === 'retrieve') {
-    const hint = args.includes('--change') ? value(args, '--change') : null;
-    const reason = !session.record ? session.status : session.record.contractRevision !== definition.contractRevision ? 'contract-revision-mismatch' : !same(session.record.core, currentCore) ? 'core-context-mismatch' : hint && hint !== session.record.frame.target.identity ? 'target-hint-conflicts-with-session' : null;
-    if (reason) return { schema: 'osgk-frame-retrieval/v3', result: 'requalify', reason, acceptedRevision: session.record?.revision ?? 0, contractRevision: definition.contractRevision, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null, next: './osgk governance.confirm-frame requalify' + (hint ? ` --change '${hint.replaceAll("'", "'\\''")}'` : ''), instruction: 'Interpret the newest request. For new BUILD/CHANGE discussion without a broader grant, establish baseline read-only inspection and discussion authority by requalifying before presentation. Requalify for changed target, missing or incompatible state, or material uncertainty. Pure accepted operations follow their own contract. A question alone does not narrow an applicable broader grant. A failed command stops dependent work; a committed frame is historical evidence, not current permission.' };
-    const instruction = await readFile(join(root, definition.retrieveProcedure), 'utf8');
-    return { schema: 'osgk-frame-retrieval/v3', result: 'core-passed', acceptedRevision: session.record.revision, contractRevision: definition.contractRevision, frame: session.record.frame, ...(session.record.basis ? { basis: session.record.basis } : {}), instruction };
+    const reason = !session.record ? session.status : !usable ? 'core-context-mismatch' : null;
+    if (reason) return { schema: 'osgk-frame-retrieval/v4', result: 'requalify', reason, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null, next: './osgk governance.confirm-frame requalify' };
+    return { schema: 'osgk-frame-retrieval/v4', result: session.record.frame ? 'candidate' : 'unfinished', ...(session.record.frame ? { frame: session.record.frame } : {}), ...(session.record.currentPacket ? { unfinishedPacket: true } : {}), generation: session.record.generation, amendCommand: session.record.frame ? `./osgk governance.confirm-frame amend-authority --if-generation ${session.record.generation} --amendment -` : null };
   }
   if (operation === 'snapshot') {
-    const definition = (await loadAction(root)).action;
-    if (!definition.operations.snapshot?.effects.includes('checkpoint-projection-write')) throw coded('snapshot-effect-undeclared');
-    if (!usable) throw Object.assign(coded('accepted-frame-unavailable'), { fix: './osgk governance.confirm-frame requalify' });
+    const action = (await loadAction(root)).action;
+    if (!action.operations.snapshot?.effects.includes('checkpoint-projection-write')) throw coded('snapshot-effect-undeclared');
+    if (!usable || !session.record.frame) throw Object.assign(coded('accepted-frame-unavailable'), { fix: './osgk governance.confirm-frame requalify' });
     const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v1', frame: session.record.frame });
-    const sha256 = createHash('sha256').update(await readFile(path)).digest('hex');
-    return { schema: 'osgk-frame-snapshot-result/v1', path, sha256, acceptedRevision: session.record.revision };
+    return { schema: 'osgk-frame-snapshot-result/v1', path, sha256: createHash('sha256').update(await readFile(path)).digest('hex') };
   }
-  const structuredInput = async (name) => (await readStructuredInput({ args, name, readFile })).value;
   if (operation === 'amend-authority') {
-    const amendment = await structuredInput('--amendment');
+    const generation = Number(value(args, '--if-generation'));
+    if (!Number.isSafeInteger(generation) || generation < 1) throw coded('generation-invalid');
+    const authority = await structuredInput('--amendment');
     const schema = JSON.parse(await readFile(join(root, '.openspec-kit/config/agent-actions/schemas/authority-amendment.schema.json'), 'utf8'));
-    validatePublicSchemaValue(amendment, schema);
-    if (!usable) throw Object.assign(coded('authority-amendment-requires-requalification'), { fix: './osgk governance.confirm-frame requalify' });
-    validateFrame({ ...session.record.frame, authority: amendment.authority });
-    const nextMutation = mutation('amend-authority', amendment.expectedRevision, amendment.expectedContractRevision, amendment);
-    if (amendment.expectedContractRevision !== definition.contractRevision) throw coded('stale-contract-revision');
-    if (amendment.expectedRevision !== session.record.revision && !(session.record.revision === amendment.expectedRevision + 1 && same(session.record.lastMutation, nextMutation))) throw coded('stale-session-revision');
-    const record = { ...session.record, revision: amendment.expectedRevision + 1, frame: { ...session.record.frame, authority: amendment.authority }, lastMutation: nextMutation };
-    const beforeWrite = async () => {
+    validatePublicSchemaValue(authority, schema);
+    const updated = await updateSession({ binding: currentBinding, update: async (prior) => {
+      if (!prior || !prior.frame || !same(prior.core, currentCore)) throw coded('authority-amendment-requires-requalification');
+      if (prior.generation !== generation) throw coded('stale-frame-generation');
       const fresh = await observeFrameFacts(root, process.env, {}, definition.operations['amend-authority'].facts);
       if (!same(core(fresh), currentCore)) throw coded('confirmation-context-changed');
-      const installed = parseReadableYaml(await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8'));
-      if (installed.contractRevision !== amendment.expectedContractRevision) throw coded('stale-contract-revision');
-    };
-    const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision: amendment.expectedRevision, record, beforeWrite });
-    return { schema: 'osgk-authority-amendment-result/v1', status: update.status, acceptedRevision: update.revision, contractRevision: definition.contractRevision, frame: update.record.frame, recovery: 'Retrieve again before current reliance.' };
+      const frame = validateFrame({ ...prior.frame, authority });
+      return { record: { ...prior, frame, generation: generation + 1, currentPacket: null } };
+    }});
+    return { schema: 'osgk-authority-amendment-result/v2', status: 'updated', frame: updated.record.frame };
   }
-  const submittedJudgment = operation === 'submit' ? frameActionContract.validateInput(await structuredInput('--judgment')) : null;
-  const issuedRequest = submittedJudgment ? await verifyRequest(submittedJudgment.request, currentBinding, process.env, frameActionContract) : null;
   const hint = args.includes('--change') ? value(args, '--change') : null;
-  const acceptedTarget = session.record?.frame?.target?.identity ?? null;
-  if (issuedRequest && hint && hint !== issuedRequest.targetSelection) throw coded('target-hint-conflicts-with-request');
-  const branch = observationValue(baseObservations, 'git.branch');
-  const branchCandidate = !session.record && typeof branch === 'string' && branch.startsWith('change/') ? branch.slice('change/'.length) : null;
+  const branch = observationValue(observations, 'git.branch');
+  const branchCandidate = !session.record?.frame && typeof branch === 'string' && branch.startsWith('change/') ? branch.slice(7) : null;
   const candidatePath = branchCandidate && /^[a-z0-9][a-z0-9-]*$/u.test(branchCandidate) ? join(root, 'openspec', 'changes', branchCandidate) : null;
   const candidateExists = candidatePath ? await lstat(candidatePath).then((info) => info.isDirectory(), () => false) : false;
-  const target = hint ?? issuedRequest?.targetSelection ?? acceptedTarget ?? (candidateExists ? branchCandidate : null);
-  const observations = baseObservations;
-  const contextFor = (record) => assembleContext({ root, priorRecord: record, observations, targetFacts: [], targetSelection: target });
-  const stage2 = async (reason) => {
-    const context = await contextFor(session.record);
-    const packet = await preservePacket(currentBinding, context);
-    return { schema: 'osgk-frame-confirmation-retrieval/v2', stage: 2, reason, candidate: target ? `${target} (from branch ${branch})` : `none (branch ${branch ?? 'unavailable'})`, session: { status: session.status, diagnostic: session.diagnostic, revision: session.record?.revision ?? 0 }, delivery: deliverPacket(packet, context) };
-  };
+  if (operation === 'requalify' && !session.record?.frame && candidateExists && !hint) {
+    const error = coded('target-hint-required');
+    error.fix = `./osgk governance.confirm-frame requalify --change '${branchCandidate}'`;
+    throw error;
+  }
+  const target = hint ?? session.record?.frame?.target?.identity ?? (candidateExists ? branchCandidate : null);
+  const contextFor = (record, selectedTarget = target) => assembleContext({ root, priorRecord: contextRecord(record), observations, targetFacts: [], targetSelection: selectedTarget });
   if (operation === 'requalify') {
     if (!definition.operations.requalify.effects.includes('qualification-packet-write')) throw coded('qualification-packet-effect-undeclared');
-    return stage2(args.includes('--reason') ? value(args, '--reason') : (!session.record ? session.status : usable ? 'agent-requested-semantic-requalification' : 'core-or-contract-mismatch'));
+    const updated = await updateSession({ binding: currentBinding, update: async (prior) => {
+      if (prior && !same(prior.core, currentCore)) throw coded('confirmation-context-changed');
+      const fresh = await observeFrameFacts(root, process.env, {}, definition.operations.requalify.facts);
+      if (!same(core(fresh), currentCore)) throw coded('confirmation-context-changed');
+      const context = await contextFor(prior);
+      const packet = await preservePacket(currentBinding, context);
+      const currentPacket = { identity: packet.identity, path: packet.path, instructionPath: packet.instructionPath, bytes: packet.bytes, sha256: packet.identity, targetSelection: target, generation: prior?.generation ?? 0, contextDigest: context.contextDigest };
+      return { record: { schema: 'osgk-governed-frame-record/v4', generation: prior?.generation ?? 0, binding: currentBinding, frame: prior?.frame ?? null, core: currentCore, currentPacket }, delivery: deliverPacket(packet, context) };
+    }});
+    return { schema: 'osgk-frame-confirmation-retrieval/v3', stage: 2, reason: args.includes('--reason') ? value(args, '--reason') : 'semantic-requalification', candidate: target ? `${target} (from branch ${branch})` : `none (branch ${branch ?? 'unavailable'})`, delivery: updated.delivery };
   }
   if (operation === 'submit') {
-    const judgment = submittedJudgment;
-    const issued = issuedRequest;
-    const expectedRevision = issued.priorRevision ?? 0;
-    const nextMutation = mutation('submit', expectedRevision, definition.contractRevision, judgment);
-    if (session.record?.revision === expectedRevision + 1) {
-      if (!same(session.record.lastMutation, nextMutation)) throw coded('changed-confirmation-replay');
-      return { schema: 'osgk-frame-confirmation-submission/v3', historical: true, acceptedRevision: session.record.revision, frame: session.record.frame, recovery: 'Exact retry of the accepted submission; retrieve again before current reliance.' };
-    }
-    if ((session.record?.revision ?? 0) !== expectedRevision) throw coded('confirmation-source-revision-mismatch');
-    const context = await contextFor(session.record);
-    if (issued.contextDigest !== context.contextDigest || issued.priorRevision !== (session.record?.revision ?? null)) throw coded('confirmation-context-changed');
-    if (judgment.outcome === 'operate') return { schema: 'osgk-frame-operation-result/v2', decision: 'operate', request: judgment.request, frameRevision: expectedRevision, developmentStateChanged: false };
-    if (judgment.outcome === 'unresolved') {
-      const response = { schema: 'osgk-frame-confirmation-submission/v2', status: 'unresolved', acceptedRevision: expectedRevision, reason: judgment.reason, ...(judgment.question ? { question: judgment.question } : {}) };
-      response.rendered = frameActionContract.render.unresolved({ acceptedRevision: expectedRevision, reason: judgment.reason, question: judgment.question, observations, historicalRecord: session.record });
-      return response;
-    }
-    if (target && judgment.frame.target.identity !== target) {
-      const error = coded('frame-target-conflicts-with-request');
-      error.fix = `./osgk governance.confirm-frame requalify --change '${judgment.frame.target.identity.replaceAll("'", "'\\''")}'`;
-      throw error;
-    }
-    if (!target) {
-      const selectedPath = /^[a-z0-9][a-z0-9-]*$/u.test(judgment.frame.target.identity) ? join(root, 'openspec', 'changes', judgment.frame.target.identity) : null;
-      if (selectedPath && await lstat(selectedPath).then((info) => info.isDirectory(), () => false)) throw coded('frame-target-requires-fresh-request');
-    }
-    const entry = judgment.route ? await resolveRoute(root, judgment.route) : null;
-    const record = { schema: 'osgk-governed-frame-record/v3', revision: expectedRevision + 1, contractRevision: definition.contractRevision, binding: currentBinding, frame: judgment.frame, core: currentCore, lastMutation: nextMutation };
-    const beforeWrite = async () => {
+    const judgment = frameActionContract.validateInput(await structuredInput('--judgment'));
+    const updated = await updateSession({ binding: currentBinding, update: async (prior) => {
+      if (!prior?.currentPacket || !same(prior.core, currentCore)) throw coded('current-qualification-unavailable');
+      const packet = prior.currentPacket;
+      const issued = await verifyRequest(packet.identity, currentBinding, process.env, frameActionContract, packet);
+      if (packet.generation !== prior.generation || issued.priorGeneration !== prior.generation || issued.targetSelection !== packet.targetSelection || issued.contextDigest !== packet.contextDigest) throw coded('confirmation-context-changed');
+      if (hint && hint !== packet.targetSelection) throw coded('target-hint-conflicts-with-request');
+      const context = await contextFor(prior, packet.targetSelection);
+      if (context.contextDigest !== packet.contextDigest) throw coded('confirmation-context-changed');
       const fresh = await observeFrameFacts(root, process.env, {}, definition.operations.submit.facts);
       if (!same(core(fresh), currentCore)) throw coded('confirmation-context-changed');
-      const issuedCheckpoint = baseObservations.find(({ definition: id }) => id === 'checkpoint.frame');
-      const freshCheckpoint = fresh.find(({ definition: id }) => id === 'checkpoint.frame');
-      if (!same(issuedCheckpoint?.value, freshCheckpoint?.value) || !same(issuedCheckpoint?.dependencies, freshCheckpoint?.dependencies)) throw coded('confirmation-context-changed');
-      const installed = parseReadableYaml(await readFile(join(root, '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'), 'utf8'));
-      if (installed.contractRevision !== definition.contractRevision) throw coded('stale-contract-revision');
-    };
-    const update = await compareAndSwapSession({ binding: currentBinding, expectedRevision, record, beforeWrite });
-    const confirmation = result(update.record, expectedRevision, issued.contextDigest, judgment.route);
-    return { schema: 'osgk-frame-confirmation-submission/v3', acceptedRevision: update.revision, contractRevision: definition.contractRevision, recovery: `Recover accepted revision ${update.revision}; obtain fresh confirmation before current reliance.`, update: { status: update.status, revision: update.revision, path: update.path }, rendered: frameActionContract.render.confirmation({ result: confirmation, observations, entry }), ...(judgment.route ? { route: judgment.route, entry } : {}) };
-  }
-  if (operation === 'recover') {
-    const requested = Number(value(args, '--revision'));
-    if (session.record?.revision !== requested) throw coded('accepted-revision-unavailable');
-    return { schema: 'osgk-frame-recovery/v3', acceptedRevision: requested, frame: session.record.frame, presentReliance: 'Fresh retrieval required for current reliance.' };
+      const priorCheckpoint = observations.find(({ definition: id }) => id === 'checkpoint.frame');
+      const nextCheckpoint = fresh.find(({ definition: id }) => id === 'checkpoint.frame');
+      if (!same(priorCheckpoint?.value, nextCheckpoint?.value) || !same(priorCheckpoint?.dependencies, nextCheckpoint?.dependencies)) throw coded('confirmation-context-changed');
+      if (judgment.outcome !== 'qualified') return { record: { ...prior, currentPacket: null }, decision: judgment.outcome };
+      const frame = validateFrame({ schema: 'osgk-governed-frame/v3', target: judgment.target, authority: judgment.authority });
+      if (packet.targetSelection && frame.target.identity !== packet.targetSelection) {
+        const error = coded('frame-target-conflicts-with-request');
+        error.fix = `./osgk governance.confirm-frame requalify --change '${frame.target.identity.replaceAll("'", "'\\''")}'`;
+        throw error;
+      }
+      if (!packet.targetSelection) {
+        const path = /^[a-z0-9][a-z0-9-]*$/u.test(frame.target.identity) ? join(root, 'openspec', 'changes', frame.target.identity) : null;
+        if (path && await lstat(path).then((info) => info.isDirectory(), () => false)) throw coded('frame-target-requires-fresh-request');
+      }
+      const entry = judgment.route ? await resolveRoute(root, judgment.route) : null;
+      return { record: { ...prior, frame, generation: prior.generation + 1, currentPacket: null }, decision: 'qualified', route: judgment.route, entry };
+    }});
+    if (updated.decision === 'operate') return { schema: 'osgk-frame-operation-result/v3', decision: 'operate', developmentStateChanged: false };
+    if (updated.decision === 'unresolved') return { schema: 'osgk-frame-confirmation-submission/v4', status: 'unresolved', reason: judgment.reason, ...(judgment.question ? { question: judgment.question } : {}), rendered: frameActionContract.render.unresolved({ reason: judgment.reason, question: judgment.question, historicalRecord: updated.record }) };
+    const confirmation = frameActionContract.validateResult({ schema: 'osgk-frame-confirmation-result/v4', outcome: 'qualified', frame: updated.record.frame, ...(updated.route ? { route: updated.route } : {}) });
+    return { schema: 'osgk-frame-confirmation-submission/v4', rendered: frameActionContract.render.confirmation({ result: confirmation, entry: updated.entry }), frame: updated.record.frame, ...(updated.route ? { route: updated.route } : {}) };
   }
   throw coded('unsupported-confirm-frame-operation');
 }
-
 export async function run(args = process.argv.slice(2), root = process.cwd()) { return runCore(args, root); }
 if (process.argv[1] && process.argv[1].endsWith('governance-confirm-frame.mjs')) run().then((output) => process.argv.includes('--json') ? writeCliSuccess(output) : writeAgentCliSuccess(output)).catch(async (error) => { await writeActionCliFailure(error, process.cwd(), 'governance.confirm-frame'); process.exitCode = 1; });
