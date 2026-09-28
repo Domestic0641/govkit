@@ -93,6 +93,23 @@ was introduced.
 separate run authority. No scored run, Human Acceptance, default rollout,
 publication, merge, archive, completion or Issue closure is claimed here.
 
+**Canary A preparation.** The first unpublished Execute source commit is
+`88c84a0896bb21fa3aa19c1bcbb8879da4ccc041`; its committed v3 snapshot
+contains the v5 change target and Execute entry. The release-bundle group
+passed 13/13 from that clean checkpoint, resolving its earlier dirty-source
+refusal. A disposable `/tmp` fixture at
+`050cd02c872fe702de1933151cdf33573fff6838` has a clean qualified `main`,
+overlapping `shared-target` roadmap/improvement candidates, an incomplete
+`alpha-incomplete` plan, a complete `beta-stable` plan, and registered change
+worktrees. OpenSpec Status confirmed the two planning states; the target catalog
+reported the intended overlap and branch/worktree evidence. Paseo registered
+the fixture as local workspace `wks_2902ab242b5da3c7`. The exact sixteen
+owner turns, expected results, source/fixture identities, requested runtime,
+no-edit effects, hard limits, capture and terminal rules are in
+[the Canary A protocol](evidence/task29-canary-a-protocol.json). It is prepared
+for review, not approved or dispatched. No Canary B or C fixture or run is
+claimed.
+
 ## Task 28 deterministic delivery — 2026-09-28
 
 **Reviewed basis.** Execution began from clean `73a7639e` on the registered
