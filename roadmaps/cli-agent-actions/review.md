@@ -1,16 +1,5 @@
 # CLI agent actions roadmap review baseline
 
-The [Issue #95 Item 1 `Next` alignment review](review-history/2026-09-27-issue-95-next-alignment.md)
-closed for Authoring checkpoint `52480a63`. Item 1 remains Active and now
-promises one transient `Next`, with a Governance route only when a lifecycle
-workflow is required. Items 2–4 remain Proposed; their sequence, dependencies,
-later target-v4 and Mode-removal allocation, and paired default gate are
-unchanged. The exact next action is Change Update for the accepted Issue #95
-plan corrections, followed by Plan Review.
+The [Issue #98 authorized-entry correction review](review-history/2026-09-28-issue-98-authorized-entry.md) closed for Authoring checkpoint `6da9ece7`. Item 1 remains Active with a target plus owner-authorized-entry frame, unchanged across canonical workflow handoffs. The next governed action is Change Update for the approved `confirm-governed-frame` plan correction, followed by independent Plan Review. Items 2–4 remain Proposed and retain their distinct outcomes; the later target-enrichment change follows Item 1 in frame v5.
 
-The earlier [Issue #84 Roadmap Review](review-history/2026-09-26-cli-agent-actions-issue-84-roadmap-review.md)
-and [Addendum A1](review-history/2026-09-26-cli-agent-actions-issue-84-addendum-a1.md)
-remain closed history. All episodes are indexed in [review history](review-history/README.md).
-This record grants no implementation, subject-session dispatch, Human
-Acceptance, restoration/default rollout, release, merge, publication, Issue
-closure, archive, or completion authority.
+The earlier [Issue #95 Item 1 `Next` review](review-history/2026-09-27-issue-95-next-alignment.md) and other closed episodes remain in the [review history](review-history/README.md). This roadmap review grants no Change Execute, subject run, Human Acceptance, rollout, publication, completion, archive, merge or Issue closure authority.
