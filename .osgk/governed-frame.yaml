@@ -1,10 +1,10 @@
 frame:
   authority:
-    grant: "Prepare the external read-only Change Review Stage 1 handoff for confirm-governed-frame. The owner additionally requests a sanitized, cutoff-bounded JSONL evidence packet of this current Codex session for that review. Write only the change-local evidence packet and its manifest, checkpoint it with the governed frame snapshot, and make that exact successor checkpoint remotely inspectable through one safe ordinary non-force push to the same-named canonical branch with independent remote-tip verification. Preserve the earlier delivered commit and subject-canary evidence. The external advisor has no mutation, Stage 2, acceptance, merge, release, archive, Issue closure, or further publication authority."
+    grant: "Approve the Issue #98 protected correction and roadmap update now, followed by Roadmap Develop, Change Update, and Plan Review, as concretely presented in the prior Stage 2 assessment and clarified agent-facing instructions. Authorize the necessary Change Review Stage 2 record/checkpoint and those planning workflow writes and checkpoints under their own gates. Do not authorize Change Execute, behavioral canary, Human Acceptance, rollout, publication, completion, archive, merge, or Issue closure."
     provenance:
-      - "Owner: Route to external reviewer."
-      - "Owner: Alps please export this current session as an eveidence packet jsonl to be reviewed."
-      - "External Advisory outbound handoff and Operations exact-state transfer apply."
+      - "Owner: Governed Advisory Receiver Handoff for Issue #98."
+      - "Owner: asked what changed instructions the agent will receive; assistant supplied exact turn-entry decision procedure and workflow-handoff meaning."
+      - "Owner: 'approve.' following the proposed protected correction and Roadmap Develop → Change Update → Plan Review sequence."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
