@@ -1,9 +1,9 @@
 frame:
   authority:
-    grant: "For confirm-governed-frame, verify and preserve the already committed Task 26.9 canary evidence; prepare and commit a sanitized, bounded evidentiary transcript of this current agent session with exact provenance and limits; prepare a read-only external Change Review Stage 1 handoff at an exact remotely inspectable checkpoint, including the larger evidence history and this agent's preliminary assessment. One safe ordinary non-force publication attempt for that exact outbound checkpoint is authorized by the handoff Direction if Operations' gates pass. No new paid agent sessions, result-driven retry, Human Acceptance, normal-reliance restoration, default rollout, completion, archive, merge, Issue closure, or unrelated publication."
+    grant: "For confirm-governed-frame, complete Change Review Stage 2 by writing and checkpointing review-only findings.md and evidence.md that preserve the accepted Issue #96 disposition and detailed realization. Perform necessary read-only checks and validation. No plan correction, implementation, canary dispatch, Human Acceptance, restoration, rollout, release, publication, merge, archive, completion, or Issue closure."
     provenance:
-      - "Owner request: commit canary evidence, prepare current-session evidentiary transcript, and hand off to an external reviewer for contextual recommendations."
-      - "Canary protocol and successor evidence already checkpointed through 329e5f77; stable Change Review with HA1-HA3 pending."
+      - "Owner's 2026-09-28 Yes to the exact review-only findings.md and evidence.md checkpoint request."
+      - "Governed Advisory Receiver Handoff for Issue #96 and its retained downstream authority limits."
   schema: "osgk-governed-frame/v3"
   target:
     identity: "confirm-governed-frame"
