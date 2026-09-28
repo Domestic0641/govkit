@@ -12,9 +12,13 @@ BUILD/CHANGE SHALL use one v4 semantic frame containing schema identity, exact t
 - **WHEN** the owner authorizes Change Initiate and preauthorizes a bounded continuation through a later owner-return point
 - **THEN** the frame records Change Initiate entry while the applicable workflow preserves the bounded directive and still applies retained gates
 
-#### Scenario: Workflow directive does not mutate frame
-- **WHEN** owner input adds an early stop, hold, standing restriction or preauthorization without changing target or lifecycle entry
-- **THEN** the applicable workflow receives and, if needed, durably preserves the directive while the frame stays unchanged
+#### Scenario: Current-session restriction
+- **WHEN** the owner tells the current agent/workflow to stop, hold, avoid further writes, or remain read-only without explicitly extending that instruction to a later workflow boundary or session
+- **THEN** the active workflow obeys it for the current session without changing the governed frame or requiring durable directive storage
+
+#### Scenario: Explicit future workflow continuation
+- **WHEN** the owner explicitly authorizes or restricts continuation at a later named or clearly identifiable workflow boundary
+- **THEN** the owning workflow preserves the minimum exact owner direction until that boundary, applies it there, and discharges or transfers it only as its meaning requires
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
@@ -82,7 +86,7 @@ new correction authority, but existing qualified workflow authority MAY cover th
 correction. Direction SHALL NOT bypass disposition or retained gates. A simple
 explanatory question MAY remain read-only in its current context without
 correction disposition.
-Discussion about a BUILD/CHANGE target MAY establish or reuse the target with null authorized entry. A question SHALL NOT by itself change authorized entry. A standing restriction, hold, early stop, or preauthorization that does not change lifecycle entry SHALL go to the applicable workflow, which preserves and enforces it at its gate. A present-answer no-edit limit applies to that answer without a frame write. When no lifecycle entry is authorized, BUILD/CHANGE inspection and discussion SHALL use null entry before presenting the frame.
+Discussion about a BUILD/CHANGE target MAY establish or reuse the target with null authorized entry. A question SHALL NOT by itself change authorized entry. A current-session standing restriction, hold, or early stop that does not change lifecycle entry SHALL constrain the current workflow without a frame write or durable directive record. Only an explicit owner direction for a later workflow boundary SHALL be carried by that workflow in an existing record or handoff until applied, discharged, or transferred as its meaning requires. A present-answer no-edit limit applies to that answer without a frame write. When no lifecycle entry is authorized, BUILD/CHANGE inspection and discussion SHALL use null entry before presenting the frame.
 
 #### Scenario: Current request is an operation
 - **WHEN** the agent determines that the request uses an accepted capability without changing its contract

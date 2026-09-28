@@ -25,7 +25,15 @@ The v4 frame SHALL contain only schema identity, exact target with optional qual
 
 #### Scenario: Standing workflow restriction does not change entry
 - **WHEN** the owner says no edits are allowed from now on but does not revoke lifecycle entry
-- **THEN** the applicable workflow preserves and enforces the restriction while the frame remains unchanged
+- **THEN** the current session/workflow enforces the restriction without changing the frame or requiring durable directive storage
+
+#### Scenario: Return to a previously authorized target
+- **WHEN** target A had an authentic owner-authorized lifecycle entry, the owner temporarily switches to B without revoking A's entry authority, and later returns to A
+- **THEN** requalification may restore A's prior entry only from trustworthy, still-applicable owner/workflow evidence and SHALL NOT default from branch or target history alone
+
+#### Scenario: Prior target authority was revoked
+- **WHEN** target A previously had lifecycle-entry authority but authentic owner input revoked or superseded it before or during another target
+- **THEN** returning to A SHALL NOT revive that old entry authority
 
 ### Requirement: Confirmation leaves immediate action to the agent and workflow
 Confirmation SHALL NOT select, persist, generate, or require a transient `Next`. The agent and applicable workflow SHALL use the newest request, confirmed target and authorized entry, active workflow state, and workflow contract to choose immediate actions. Governance's Entry Routes table SHALL remain the canonical namespace for non-null authorized entries. An entry SHALL NOT by itself admit a workflow or authorize its effects. A canonical automatic successor SHALL use its predecessor result and receiving gate under the unchanged originating frame.
@@ -92,7 +100,7 @@ At the start of every new user turn, including a question, the agent SHALL invok
 
 Full `requalify` SHALL issue one current complete integrity-bound qualification for the bound session, replacing an unfinished one on explicit invocation. `submit --judgment -` SHALL accept qualified, operate, or unresolved semantic JSON without request, hash, generation, revision, route-for-immediate-action, or frame-schema fields. The CLI SHALL resolve the current packet, validate target and decision-bearing context, construct the v4 frame when qualified, and reject unknown input fields. Non-null `authorizedEntry` SHALL be validated against Governance's Entry Routes table. Operate/unresolved SHALL consume the current packet without rewriting the frame. Fresh successful Markdown and JSON SHALL express the same accepted frame without a confirmation-owned `Next`. Default structured retrieval SHALL be compact. After an ambiguous response, ordinary entry SHALL be the sole recovery path and SHALL not invent a result it cannot reconstruct.
 
-Healthy entry SHALL remain read-only and report the current candidate/frame, small core comparison, short two-question procedure, and unfinished qualification without treating it as authority. The private record SHALL use one current packet and an internal generation guard checked with binding/core and current schema under the existing lock. Old grant-based private records SHALL be incompatible and reconstructed from newest owner input and applicable historical evidence; no migration reader SHALL be added. A pure accepted OPERATE SHALL follow its own contract without creating a development frame. New BUILD/CHANGE discussion without owner-authorized lifecycle entry SHALL establish target with null entry before presenting the frame. Missing or unsafe meaning SHALL stop dependent work. Current frame schema SHALL be v4; new checkpoint snapshots SHALL use a v2 envelope validated against v4, preserving historical v1/v3 bytes and Operations ownership. Snapshot command results SHALL report path and SHA-256 without ephemeral generation.
+Healthy entry SHALL remain read-only and report the current candidate/frame, small core comparison, short two-question procedure, and unfinished qualification without treating it as authority. The private record SHALL use one current packet and an internal generation guard checked with binding/core and current schema under the existing lock. Old grant-based private records SHALL be incompatible and reconstructed from newest owner input and applicable historical evidence; no migration reader SHALL be added. A pure accepted OPERATE SHALL follow its own contract without creating a development frame. New BUILD/CHANGE discussion without owner-authorized lifecycle entry SHALL establish target with null entry before presenting the frame. Missing or unsafe meaning SHALL stop dependent work. Current frame schema SHALL be v4; new checkpoint snapshots SHALL use a v2 envelope validated against v4, preserving historical v1/v3 bytes and Operations ownership. Current runtime validators need not parse superseded frame or snapshot schemas. Snapshot command results SHALL report path and SHA-256 without ephemeral generation.
 
 #### Scenario: Question preserves authorized entry
 - **WHEN** the owner asks a read-only question without changing target or lifecycle-entry authority
@@ -490,7 +498,8 @@ target-mismatch behavior. It SHALL contain no hidden reasoning. `evidence.md`
 SHALL summarize and link rather than duplicate it. The corrected journey SHALL
 also cover universal entry, discussion with null entry, unchanged entry across
 questions and operations, workflow-owned restrictions and hold, target switch
-without old-target facts, return without invented entry authority, direct fresh
+without old-target facts, evidence-based return to a still-authorized target
+and refusal after revocation, direct fresh
 results, and consistent opening/control-return presentation. Historical
 grant-based captures SHALL remain clearly labelled historical.
 
