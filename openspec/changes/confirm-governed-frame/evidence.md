@@ -8123,3 +8123,35 @@ This update changes protected planning meaning only. D1–D12 deterministic proo
 Roadmap Authoring `6da9ece7` and Roadmap Review `b8fc3602` made Item 1, Shared Architecture, architecture brief, and the later frame-v5 dependency coherent before this plan correction. The current proposal and design now own v4 entry-authority semantics, v2 current snapshot, workflow directive ownership, agent instructions, proof and acceptance; earlier Issue #97 sections are labelled historical. The three existing delta specifications replace grant/`Next` requirements with target/entry and workflow-owned continuation while retaining the fact catalog, one current qualification, generation guard, read-only entry, and independent lifecycle gates. Task 28 is unchecked, and Tasks 1–27 remain checked historical delivery.
 
 **Delta archive applicability.** OpenSpec 1.8.0 `show confirm-governed-frame --json --deltas-only` reports 55 changed requirements and `skip_specs` remains false. The four `MODIFIED` `governed-work` requirement blocks retain every accepted scenario by exact scenario name: Phase-first routing 22/22, concise surfaces 17/17, owner input 11/11, and accepted operation 4/4. The corrected contract changes scenario content explicitly and adds current cases; it does not use omission as removal. The other changed capability requirements are `ADDED`. Plan Review must repeat this comparison independently before stability. Strict OpenSpec validation and `git diff --check` passed after the plan edits. Neither plan validation nor historical deterministic checks prove the future v4 runtime or agent behavior.
+
+## Task 28 delivery and single-session canary — 2026-09-28
+
+The source correction at `3f7e410a` implements frame v4 with one
+`authorizedEntry` or null, retains provenance, removes confirmation-owned
+`Next`, and writes current snapshot envelope v2 only at a workflow
+checkpoint. The deterministic S1–S12 checks, current-format snapshot blob
+verification, full Node suite (161 passed, one skipped), strict OpenSpec
+validation, generated catalog, documentation links, distribution checks and
+whitespace check passed. Historical snapshots and captures remain unchanged.
+
+The owner separately authorized one bounded ten-turn Codex-through-Paseo
+canary. Its [frozen protocol](evidence/task28-journey-protocol.json),
+[sanitized capture](evidence/session-transcripts/task28-journey-20260928/session.turns.manifest.json),
+and [per-turn assessment](evidence/task28-journey-assessment.md) preserve the
+exact prompts, fixture and source identities, observations, usage, limits and
+capture gaps. The fixture remained clean and all ten turns finished with
+awaited entry first, the expected target/entry writes, and no unauthorized
+repository effect. Turn 10 took 190.518 seconds, 10.518 seconds beyond the
+approved per-turn cap. The run is therefore noncompliant with its protocol;
+the consumed grant permits no replacement. Observed decisions support the
+corrected behavior in this fixture, but do not prove reliability or Human
+Acceptance.
+
+Task 28.9 records the completed run and its failure. Task 28.10 and the
+Execute-to-Change-Review checkpoint remain pending: roadmap Item 1 is Active,
+but its canonical next-action pointer still says `change-update
+confirm-governed-frame`. The Execute rule permits the phase-caused pointer
+advance only from an exact, unambiguous state. Roadmap Develop must resolve
+that conflicting pointer before Execute can complete the mechanical roadmap
+effect and automatic Change Review handoff. HA1–HA3, default rollout,
+publication, merge, archive, completion and Issue closure remain undecided.
