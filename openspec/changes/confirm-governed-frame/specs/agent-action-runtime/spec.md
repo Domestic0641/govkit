@@ -77,13 +77,17 @@ route list. A skill route starts at the beginning of that skill.
 
 ### Requirement: Ordinary retrieval returns a candidate before target-specific facts
 The runtime SHALL locate the session candidate before selecting target-specific facts.
-Normal retrieve and actual mutation SHALL NOT require repeated target input.
-Bootstrap hints SHALL remain non-authorizing and conflicts SHALL require
-requalification rather than silently changing target.
-In a session without a usable accepted record, a `change/<id>` branch for an
-existing change SHALL bind the issued request to that candidate; the candidate
-SHALL NOT decide the frame target, and a judgment naming another target SHALL
-be refused with the exact command for a fresh request bound to that target.
+Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL
+never create or replace a qualification packet. Actual mutation SHALL NOT
+require repeated target input. A `change/<id>` branch MAY expose `<id>` as
+candidate evidence but SHALL NOT decide the frame target or issue a packet.
+BUILD/CHANGE establishment in a new session SHALL call
+`requalify --change '<id>'` before submission. When the newest authentic request
+needs another target, `requalify --change '<target>'` SHALL be the sole
+target-hinted packet-creating or replacing operation. A wrong-target judgment
+SHALL be refused without changing state and receive that exact recovery command.
+No current consumer requires `retrieve --change`; the retrieve option SHALL
+be removed.
 The agent SHALL interpret the intended target from the newest request before
 requesting target-specific observations. Observations for candidate target A
 SHALL NOT be treated as observations for newly intended target B.
@@ -94,21 +98,23 @@ SHALL NOT be treated as observations for newly intended target B.
   without requiring the agent to retranscribe the target
 
 #### Scenario: A supplied hint conflicts with the established target
-- **WHEN** a bootstrap or retarget hint identifies different work
-- **THEN** the runtime exposes the conflict and prevents silent inheritance
+- **WHEN** a requalification hint identifies different work
+- **THEN** the runtime creates or replaces only the current packet for that target,
+  and the agent still decides the frame target from the newest request
 
 #### Scenario: A new session starts on a change branch
 - **WHEN** no session record exists and the branch is `change/<id>` for an
   existing change
-- **THEN** the first Stage 2 request carries that change's facts as a
-  candidate and a valid submission for that change succeeds without a second
-  retrieval
+- **THEN** ordinary entry exposes `<id>` only as a read-only candidate;
+  `requalify --change '<id>'` creates the current packet before a valid
+  semantic submission can establish the frame
 
 #### Scenario: The agent chooses a target other than the candidate
 - **WHEN** a request is bound to a branch candidate and the submitted target is
   another existing change or a target that is not an OpenSpec change
 - **THEN** submission is refused without changing state and prints the exact
-  `retrieve --change` command for that target, whose fresh request accepts it
+  `./osgk governance.confirm-frame requalify --change '<target>'` command;
+  the new current packet can then be read and consumed by semantic submission
 
 ### Requirement: Universal entry and three confirmation paths have explicit effects
 At the start of every new user turn, including a question, the agent SHALL invoke and await confirmation entry before dependent task operations; it SHALL NOT dispatch them in parallel. Healthy entry SHALL be read-only, return the current candidate/frame, small core comparison and short procedure, and identify an unfinished qualification without treating it as authority. The agent MAY reuse an applicable frame without mutation. For a same-target authority change, entry SHALL generate `amend-authority --if-generation N --amendment -`; the agent SHALL submit only grant and provenance. The CLI SHALL check current generation, binding, core, and validity under the installed private-record schema under the existing lock and SHALL reject stale writes.
