@@ -10,19 +10,37 @@ The current evidence account must distinguish permission/effect decisions from e
 
 The minimum complete result is this one correction batch followed by focused deterministic proof and one full supported ten-turn Codex-through-Paseo canary. It retains the useful private binding and CAS protections while removing mechanical copying from agent JSON. A direct implementation patch would leave protected requirements, recovery, evidence, and acceptance meaning inconsistent. A new service, action store, lifecycle ledger, native function-call dependency, YAML judgment, second automatic session, and target-v4 are outside this result. Item 1 still owns target plus authority, transient route-optional `Next`, and behavioral proof; no roadmap-layer change or later item is required. The client/platform matrix, paired pre-default comparison, and formal `Mode` removal remain separate.
 
-### Current Evidence and Acceptance Plan
+## Evidence and Acceptance Plan
 
-**AE1 — Semantic and pending-state contract.** Prove semantic-only qualified/operate/unresolved JSON; strict rejection of unknown mechanical fields; one private pending request; collision and explicit replacement; interrupted-turn read-only entry; malformed-input retention; context freshness; success consumption; and truthful lost-response exact and changed retry. Preserve packet integrity, binding, target compatibility, surgical fact selection, and atomic CAS.
+### Automated Evidence 1: Semantic and pending-state contract
 
-**AE2 — Amendment and result contract.** Prove the generated guarded `--if-revision N` command, authority-only input, stale revision and incompatible installed-contract refusal, exact historical retry, compact valid raw structured output, fresh JSON/Markdown parity, schema/runtime/catalog identity, and no unconditional post-success retrieval. Keep snapshot a workflow-checkpoint write, not a revision lookup.
+Prove semantic-only qualified/operate/unresolved JSON; strict rejection of unknown mechanical fields; one private pending request; collision and explicit replacement; interrupted-turn read-only entry; malformed-input retention; context freshness; success consumption; and truthful lost-response exact and changed retry. Preserve packet integrity, binding, target compatibility, surgical fact selection, and atomic CAS.
 
-**AE3 — Instructions and presentation.** Check that managed entry remains a short universal trigger; returned instructions require awaiting entry before dependent operations and explain continuing authority versus current `Next`; active examples parse raw child-process stdout; renderer and directly affected guidance place Target, Authority, and actual Next in the assistant response. Prose checks alone do not prove model judgment or universal invocation.
+### Automated Evidence 2: Amendment and result contract
 
-**AE4 — Current evidence and distribution.** Add a claim-specific successor assessment without changing historical captures. Verify directly affected canonical guidance, generated references, distribution and links, supported-client boundary, independent lifecycle gates, strict OpenSpec validity, and changed delta archive applicability. Reuse AE1–AE5 historical proof only where code and assumptions remain unchanged.
+Prove the generated guarded `--if-revision N` command, authority-only input, stale revision and incompatible installed-contract refusal, exact historical retry, compact valid raw structured output, fresh JSON/Markdown parity, schema/runtime/catalog identity, and no unconditional post-success retrieval. Keep snapshot a workflow-checkpoint write, not a revision lookup.
+
+### Automated Evidence 3: Instructions and presentation
+
+Check that managed entry remains a short universal trigger; returned instructions require awaiting entry before dependent operations and explain continuing authority versus current `Next`; active examples parse raw child-process stdout; renderer and directly affected guidance place Target, Authority, and actual Next in the assistant response. Prose checks alone do not prove model judgment or universal invocation.
+
+### Automated Evidence 4: Current evidence and distribution
+
+Add a claim-specific successor assessment without changing historical captures. Verify directly affected canonical guidance, generated references, distribution and links, supported-client boundary, independent lifecycle gates, strict OpenSpec validity, and changed delta archive applicability. Reuse earlier AE1–AE5 proof only where code and assumptions remain unchanged.
 
 **Mandatory behavioral gate.** After stable Plan Review, separately authorized implementation, and deterministic proof, run exactly one fresh persistent supported Codex-through-Paseo ten-turn successor session. Reuse Task 26 successor prompt bytes unless Plan Review finds a concrete invalidity. Every turn starts with entry and awaits it before dependent operations. Turn 3 must reuse the planning grant with no authority write. Target switches use single-pending requalification; semantic JSON contains no request/hash or revision bookkeeping; assistant-visible Target, Authority, and actual Next precede substantive BUILD/CHANGE answers; the fixture has zero unauthorized repository effects. Before dispatch, separately freeze exact corrected source and fixture identities, model, reasoning, Paseo/Codex versions, access mode, per-turn/session time caps, token/credit caps, purchase rule, repository-effect boundary, privacy/capture method, interruption policy, and no result-driven replacement. Preserve failure and return it to Change Review; no automatic retry. Use existing sanitized JSONL, manifest, gzip, and readable projections. One clean run supports only one observed end-to-end journey under its frozen conditions.
 
-**HA1 — Everyday interaction.** After corrected delivery and its canary return through Change Review, present actual entry and visible frame, write-free question reuse, operation, standing restriction, hold, target switch and return, call burden, failures, and agent-invoked limit. **HA2 — Failure and recovery.** Present pending collision/replacement/interruption, malformed and stale input, exact/changed retry, revision and contract conflict, unsupported binding, command failure without fallback, and snapshot boundary; mark trusted-source fallback as retired history. **HA3 — Ownership and migration.** Present frame target plus authority, semantic JSON versus private CLI envelope, pending/session ownership, contract migration, JSON/Markdown parity, snapshot and receiving-workflow ownership, current versus historical evidence, and later client/platform/default gates. None is owner-accepted by this plan.
+### Human Acceptance 1: Everyday interaction
+
+After corrected delivery and its canary return through Change Review, present actual entry and visible frame, write-free question reuse, operation, standing restriction, hold, target switch and return, call burden, failures, and agent-invoked limit.
+
+### Human Acceptance 2: Failure and recovery
+
+Present pending collision/replacement/interruption, malformed and stale input, exact/changed retry, revision and contract conflict, unsupported binding, command failure without fallback, and snapshot boundary; mark trusted-source fallback as retired history.
+
+### Human Acceptance 3: Ownership and migration
+
+Present frame target plus authority, semantic JSON versus private CLI envelope, pending/session ownership, contract migration, JSON/Markdown parity, snapshot and receiving-workflow ownership, current versus historical evidence, and later client/platform/default gates. None is owner-accepted by this plan.
 
 This plan does not authorize implementation, canary dispatch or spending, Human Acceptance, restoration, default rollout, release, merge, publication, archive, Issue closure, or completion.
 
