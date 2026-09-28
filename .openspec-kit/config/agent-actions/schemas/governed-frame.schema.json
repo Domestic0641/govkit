@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame/v3",
+  "$id": "osgk-governed-frame/v4",
   "type": "object",
   "required": [
     "schema",
@@ -10,7 +10,7 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-governed-frame/v3"
+      "const": "osgk-governed-frame/v4"
     },
     "target": {
       "type": "object",
@@ -32,15 +32,11 @@
     "authority": {
       "type": "object",
       "required": [
-        "grant",
+        "authorizedEntry",
         "provenance"
       ],
       "additionalProperties": false,
       "properties": {
-        "grant": {
-          "type": "string",
-          "minLength": 1
-        },
         "provenance": {
           "type": "array",
           "minItems": 1,
@@ -48,6 +44,12 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "authorizedEntry": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     }

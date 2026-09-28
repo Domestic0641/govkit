@@ -34,7 +34,7 @@ test('Documentation links and generated locators resolve to the canonical owner'
   assert.equal(source.schema, 'osgk-fact-catalog/v1');
   for (const id of source.baseSelection) assert.ok(source.facts.some((fact) => fact.id === id), id);
   assert.match(actionText, /retrieveProcedure: .+confirm-frame-retrieve\.md/u);
-  assert.match(await read('.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md'), /governed-routing\.md#confirm-target-then-authority-then-route/u);
+  assert.match(await read('.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md'), /governed-routing\.md#confirm-target-and-authorized-entry/u);
   assert.match(catalog, /# Agent-action fact catalog/);
   assert.match(catalog, /## Owner view/);
   for (const heading of ['What it tells the agent', 'How obtained', 'When refreshed and included', 'If unavailable', 'What it cannot decide']) assert.match(catalog, new RegExp(heading));

@@ -1475,3 +1475,16 @@ file-edit journey or the first owner-started session requested by the pending
 HA1 slot above. The direct review reports no reliability rate, default
 decision, or Human Acceptance. HA1–HA3 remain for the owner after independent
 Change Review.
+# Current Task 28 acceptance preparation
+
+The captured journeys below are historical observations of earlier frame
+contracts. Their original command outputs and snapshot bytes remain evidence
+of those runs. The current frame presents **Target** and **Authorized workflow**.
+Its entry is a Governance identifier or null for discussion. The agent makes
+no frame write for a question, operation, current-session stop or no-write
+direction, phase progression, or automatic handoff. An authentic same-target
+entry change uses guarded amendment; a changed target uses requalification.
+The originating entry remains unchanged when Change Initiate hands a complete
+plan to Plan Review, which applies its own gate. Current checkpoints use a v4
+frame in a v2 snapshot; the later roadmap target-enrichment contract is v5.
+HA1–HA3 remain pending after delivery and independent review.

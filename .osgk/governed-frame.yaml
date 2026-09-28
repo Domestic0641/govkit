@@ -1,12 +1,10 @@
 frame:
   authority:
-    grant: "Approve the Issue #98 protected correction and roadmap update now, followed by Roadmap Develop, Change Update, and Plan Review, as concretely presented in the prior Stage 2 assessment and clarified agent-facing instructions. Authorize the necessary Change Review Stage 2 record/checkpoint and those planning workflow writes and checkpoints under their own gates. Do not authorize Change Execute, behavioral canary, Human Acceptance, rollout, publication, completion, archive, merge, or Issue closure."
+    authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner: Governed Advisory Receiver Handoff for Issue #98."
-      - "Owner: asked what changed instructions the agent will receive; assistant supplied exact turn-entry decision procedure and workflow-handoff meaning."
-      - "Owner: 'approve.' following the proposed protected correction and Roadmap Develop → Change Update → Plan Review sequence."
-  schema: "osgk-governed-frame/v3"
+      - "Current owner request: Execute change/confirm-governed-frame."
+  schema: "osgk-governed-frame/v4"
   target:
     identity: "confirm-governed-frame"
     roadmap: "roadmaps/cli-agent-actions/roadmap.md#item-1"
-schema: "osgk-governed-frame-snapshot/v1"
+schema: "osgk-governed-frame-snapshot/v2"

@@ -1,6 +1,6 @@
 # Use governed-frame confirmation
 
-The supported Codex-through-Paseo path carries one target and the owner's continuing authority across related governed turns. The newest authentic human message decides whether that frame still applies. Confirmation does not admit a workflow or grant permission by itself.
+The supported Codex-through-Paseo path carries one target and the workflow the owner authorized entering. The newest authentic human message decides whether those two fields still apply. Confirmation does not admit a workflow by itself.
 
 ## Begin a governed turn
 
@@ -8,38 +8,38 @@ From the repository root, run and await `./osgk governance.confirm-frame` (`osgk
 
 Entry reads the private session and compares its repository, canonical worktree, branch, and genuine Codex-through-Paseo binding. It is read only and returns a labelled candidate or an unusable-state reason. It does not classify the newest message, invoke OpenSpec, contact Paseo, write a packet, or write a snapshot. An unfinished qualification is reported without making it authority.
 
-Read the newest request. Pure OPERATE follows its accepted contract; mixed requests retain every development restriction. For BUILD/CHANGE, decide target and continuing authority. A question alone does not narrow a broader grant unless the owner changes permission. Reuse an applicable frame without a write. For new BUILD/CHANGE discussion without a broader grant, first qualify baseline read-only inspection and discussion authority. Put the established Target, concise Authority, and actual Next in the assistant response before substantive governed content. A real [Governance route](../GOVERNANCE.md#entry-routes) enters its own admission gate; discussion can have no route. An authorized same-turn lifecycle handoff does not restart entry solely because the receiving route changes.
+Read the newest request. Pure OPERATE follows its accepted contract; mixed requests retain every development restriction. For BUILD/CHANGE, decide whether the target or authorized entry changed. If neither changed, make no frame write. A question, operation, phase progression, stop, hold, no-write direction, or automatic handoff does not itself change either field. Use null entry for discussion without lifecycle entry. Present Target and Authorized workflow before substantive governed content. A non-null [Governance entry](../GOVERNANCE.md#entry-routes) still requires its own gate. An automatic handoff may enter a different receiver under the unchanged originating entry when its exact predecessor result and receiving gate permit it.
 
 ## Change authority or requalify
 
-For a changed grant on the same target, obtain the current `generation` with read-only `./osgk governance.confirm-frame --json`. Send a complete replacement authority object containing only `grant` and `provenance`:
+For a changed authorized entry on the same target, obtain the current `generation` with read-only `./osgk governance.confirm-frame --json`. Send a complete replacement authority object containing only `authorizedEntry` and `provenance`:
 
 ```sh
 ./osgk governance.confirm-frame amend-authority --if-generation N --amendment -
 ```
 
-For example, standard input can be `{"grant":"The complete current permission and limits.","provenance":["Current owner direction."]}`. The command checks the generation, binding, core facts, and current private-record schema under the session lock, then atomically replaces the authority and increments generation. A stale generation fails. A newly understood restriction applies immediately; if persistence fails, stop dependent work.
+For example, standard input can be `{"authorizedEntry":"osgk-change-review","provenance":["Current owner direction."]}`. Use null for discussion. The command checks the generation, binding, core facts, current private-record schema, and non-null entry against Governance's table before atomically replacing authority. A stale generation fails. Current-session stop, hold, and no-write directions apply without a frame write; only explicit later-boundary directions are carried in an existing workflow record or handoff.
 
-Run `./osgk governance.confirm-frame requalify --change '<target>'` when the newest request changes target, state is missing or unusable, core facts differ, or meaning is materially uncertain. Ordinary retrieve and no-argument entry never create or replace a packet. A `change/<id>` branch supplies a read-only candidate only; even a new BUILD/CHANGE discussion for that candidate uses `requalify --change '<id>'` before submission. No current consumer needs `retrieve --change`, so that option is removed. Read the complete private instruction through `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`. A new requalification replaces the unfinished current packet under the lock. Submit semantic JSON with `submit --judgment -` or `submit --judgment <private-json-file>`: `outcome: qualified` carries `target`, `authority`, and an optional real `route`; `operate` carries only its outcome; `unresolved` carries its reason and optional question. Do not copy packet identity, schema, generation, or other mechanical fields into the judgment. The CLI resolves and checks the current packet privately. Malformed input leaves it available; stale context refuses persistence. Operate and unresolved consume it without changing the accepted frame.
+Run `./osgk governance.confirm-frame requalify --change '<target>'` when the newest request changes target, state is missing or unusable, core facts differ, or meaning is materially uncertain. Ordinary entry never creates a packet. A `change/<id>` branch supplies candidate evidence only. Read the complete private instruction through `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`. A new requalification replaces the unfinished packet. Submit semantic JSON with `submit --judgment -` or a private JSON file: `qualified` carries target and authority; `operate` carries only its outcome; `unresolved` carries its reason and optional question. Do not add a separate route or mechanical fields. Malformed input leaves the packet available; stale context refuses persistence. Operate and unresolved consume it without changing the accepted frame. A return to a prior target restores its earlier entry only from trustworthy, still-applicable owner or workflow evidence; revocation or supersession prevents restoration.
 
-A successful fresh result presents the established target, grant, and one Next directly. Route absence skips route resolution and grants no mutation. If meaning is unresolved, identify the missing meaning and request an owner decision only when needed. Command failure has no successful unconfirmed mode: stop dependent work. Use `./osgk governance.confirm-frame --help` and `<operation> --help` for options.
+A successful fresh result presents Target and Authorized workflow without a confirmation `Next`. A workflow control return still states its next recommendation. If meaning is unresolved, identify the missing meaning and request an owner decision only when needed. Command failure stops dependent work. Use `./osgk governance.confirm-frame --help` and `<operation> --help` for options.
 
 ## Checkpoint the accepted frame
 
-The private session contains one ephemeral accepted frame, binding, small core baseline, internal generation guard, and at most one current qualification packet. It contains no stored route, pending registry, replay history, separate contract counter, transcript, or lifecycle ledger. An installed incompatible change updates the private-record schema identifier or shape so old state is rejected as unusable. Reconstruct from the current owner request and applicable historical snapshot or evidence, then requalify. The durable frame remains v3 target plus authority.
+The private session contains one accepted frame, binding, small core baseline, generation guard, and at most one current qualification packet. It contains no directive registry, replay history, transcript, or lifecycle ledger. The v5 private-record contract rejects old grant records; reconstruct from current owner input and applicable historical evidence, then requalify. The current durable frame is v4.
 
-Only an authorized workflow checkpoint calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` and returns its path and SHA-256. The workflow stages authorized paths and verifies the committed blob under the [Operations checkpoint rule](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run). The snapshot remains a v1 envelope containing the exact v3 frame. Historical bytes do not establish current permission or acceptance.
+Only an authorized workflow checkpoint calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` and returns its path and SHA-256. The workflow stages authorized paths and verifies the committed blob under the [Operations checkpoint rule](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run). Current checkpoints use a v2 envelope containing the v4 frame. Historical v1/v3 bytes remain Git evidence; current validators need not accept them.
 
 ```yaml
 frame:
   authority:
-    grant: "The exact current owner permission and limits."
+    authorizedEntry: "osgk-change-review"
     provenance:
       - "Current owner direction."
-  schema: "osgk-governed-frame/v3"
+  schema: "osgk-governed-frame/v4"
   target:
     identity: "example-change"
-schema: "osgk-governed-frame-snapshot/v1"
+schema: "osgk-governed-frame-snapshot/v2"
 ```
 
 This local path does not authorize unsupported clients. Client and platform qualification and the paired pre-default gate remain separate prerequisites for wider rollout.

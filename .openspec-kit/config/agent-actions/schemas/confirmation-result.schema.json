@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-frame-confirmation-result/v4",
+  "$id": "osgk-frame-confirmation-result/v5",
   "type": "object",
   "required": [
     "schema",
@@ -10,17 +10,13 @@
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-frame-confirmation-result/v4"
+      "const": "osgk-frame-confirmation-result/v5"
     },
     "outcome": {
       "const": "qualified"
     },
     "frame": {
       "$ref": "governed-frame.schema.json"
-    },
-    "route": {
-      "type": "string",
-      "minLength": 1
     }
   }
 }

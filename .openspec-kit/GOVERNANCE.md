@@ -1,14 +1,14 @@
 # Governance contract
 
-Governance interprets the owner's request, confirms target and authority,
-and selects a receiving route when one is needed. Skills own exact admission, permitted work,
+Governance interprets the owner's request and confirms target and owner-authorized
+workflow entry. Skills own exact admission, permitted work,
 workflow state, checkpointing, and handoffs. Standards own shared safeguards.
 
 ## Understand the governed frame
 
 The [frame standard](standards/governed-frame.md) defines the exact target and
 authority model. The [routing standard](standards/governed-routing.md) defines
-current-input interpretation, transient routing, and workflow-owned handoffs.
+current-input interpretation and workflow-owned handoffs.
 Neither stored bytes nor a rendered declaration grants permission.
 
 ## Establish the frame for each turn
@@ -17,16 +17,17 @@ Neither stored bytes nor a rendered declaration grants permission.
    [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) explains.
    Entry is a read-only candidate lookup. Then interpret the newest human
    request, including mixed development restrictions, without requiring labels.
-2. Decide OPERATE versus BUILD/CHANGE, target, and applicable authority. A
-   candidate frame is evidence, not automatic permission. A question does not
-   narrow a broader grant unless the owner explicitly or clearly implicitly
-   changes permission. For new BUILD/CHANGE discussion without a broader grant,
-   establish baseline read-only inspection and discussion authority before
-   presenting a frame. A same-target grant change uses `amend-authority`; changed
+2. Decide OPERATE versus BUILD/CHANGE, target, and owner-authorized lifecycle
+   entry. A candidate frame is evidence, not automatic permission. A question,
+   operation, phase progression, stop, hold, no-write direction, or automatic
+   handoff does not itself change target or entry. For BUILD/CHANGE discussion
+   without lifecycle entry, use null. When both frame fields remain applicable,
+   make no write. A same-target entry change uses `amend-authority`; changed
    target, missing state, or material uncertainty uses `requalify` and `submit`.
-3. Present the established target and authority with one `Next`. Choose a real
-   [entry route](#entry-routes) only when a receiving workflow is ready. A
-   discussion can have no route; absence admits no workflow or mutation.
+3. Present Target and Authorized workflow. A non-null entry comes from the
+   [entry routes](#entry-routes). Null admits no workflow or mutation. An
+   automatic receiver may differ from the originating entry under the exact
+   predecessor handoff and its independent gate.
 4. A selected owner verifies its own artifacts, checkpoint, overlap,
    prerequisites, authority, evidence, and effects. Its ordinary authorized
    handoffs reuse applicable frame meaning without restarting turn entry.
@@ -88,8 +89,9 @@ parent phase.
 
 #### Entry routes
 
-A route names where work enters. The confirmation command accepts only these
-routes when one is selected; the receiving skill applies its own gate.
+An entry names the lifecycle workflow the owner authorized entering. The
+confirmation command accepts only these non-null entries; the receiving skill
+applies its own gate.
 
 | Route | Use when |
 | --- | --- |

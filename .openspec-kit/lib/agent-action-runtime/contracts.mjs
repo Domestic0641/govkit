@@ -1,6 +1,6 @@
-const FRAME = 'osgk-governed-frame/v3';
-const RESULT = 'osgk-frame-confirmation-result/v4';
-const RECORD = 'osgk-governed-frame-record/v4';
+const FRAME = 'osgk-governed-frame/v4';
+const RESULT = 'osgk-frame-confirmation-result/v5';
+const RECORD = 'osgk-governed-frame-record/v5';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const schemaMap = Object.fromEntries(['judgment','governed-frame','record'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
@@ -129,10 +129,9 @@ export function validateObservation(value) {
   return value;
 }
 export function validateResult(result) {
-  keys(result, ['schema','outcome','frame'], 'confirmation-result-invalid', ['route']);
+  keys(result, ['schema','outcome','frame'], 'confirmation-result-invalid');
   if (result.schema !== RESULT || result.outcome !== 'qualified') fail('confirmation-result-invalid');
   validateFrame(result.frame);
-  if (result.route !== undefined) text(result.route, 'confirmation-result-invalid');
   return result;
 }
 export function validateRecord(record) {

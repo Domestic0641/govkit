@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame-record/v4",
+  "$id": "osgk-governed-frame-record/v5",
   "type": "object",
   "required": [
     "schema",
@@ -71,7 +71,7 @@
       }
     },
     "schema": {
-      "const": "osgk-governed-frame-record/v4"
+      "const": "osgk-governed-frame-record/v5"
     },
     "generation": {
       "type": "integer",
@@ -79,26 +79,67 @@
     },
     "frame": {
       "oneOf": [
-        { "$ref": "governed-frame.schema.json" },
-        { "type": "null" }
+        {
+          "$ref": "governed-frame.schema.json"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "currentPacket": {
       "oneOf": [
-        { "type": "null" },
+        {
+          "type": "null"
+        },
         {
           "type": "object",
-          "required": ["identity", "path", "instructionPath", "bytes", "sha256", "targetSelection", "generation", "contextDigest"],
+          "required": [
+            "identity",
+            "path",
+            "instructionPath",
+            "bytes",
+            "sha256",
+            "targetSelection",
+            "generation",
+            "contextDigest"
+          ],
           "additionalProperties": false,
           "properties": {
-            "identity": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-            "path": { "type": "string", "minLength": 1 },
-            "instructionPath": { "type": "string", "minLength": 1 },
-            "bytes": { "type": "integer", "minimum": 1 },
-            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-            "targetSelection": { "type": ["string", "null"] },
-            "generation": { "type": "integer", "minimum": 0 },
-            "contextDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            "identity": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "instructionPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "targetSelection": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "contextDigest": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
           }
         }
       ]

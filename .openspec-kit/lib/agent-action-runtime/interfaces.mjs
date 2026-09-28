@@ -13,8 +13,8 @@ export function finiteRegistry(entries, label) {
 
 export const frameActionContract = Object.freeze({
   id: 'governance.confirm-frame',
-  inputSchema: 'osgk-governed-frame-record/v4',
-  resultSchema: 'osgk-frame-confirmation-result/v4',
+  inputSchema: 'osgk-governed-frame-record/v5',
+  resultSchema: 'osgk-frame-confirmation-result/v5',
   failureRoute: 'governance-requalification',
   permittedEffects: ['session-read', 'session-compare-and-swap', 'qualification-packet-write', 'checkpoint-projection-write'],
   requireBaseSelection: true,
@@ -26,7 +26,7 @@ export const frameActionContract = Object.freeze({
   ],
   definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','stage2Procedure','retrieveProcedure','mechanicalFacts','operations','obsoleteOptions','failureFixes'],
   listDefinitionKeys: ['facts','permittedEffects','mechanicalFacts'],
-  buildSubmission: (action, schemas) => ({ interface: 'Submit semantic target and authority with an optional real route, an operation, or an unresolved result for the current private packet', schemas }),
+  buildSubmission: (action, schemas) => ({ interface: 'Submit semantic target and authorized entry, an operation, or an unresolved result for the current private packet', schemas }),
   contextSchema: 'osgk-agent-context/v1',
   completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',
   validateInput: validateJudgment,
@@ -37,12 +37,12 @@ export const frameActionContract = Object.freeze({
     unresolved: renderUnresolvedHeader,
   }),
   governedRecord: {
-    schema: 'osgk-governed-frame-snapshot/v1',
+    schema: 'osgk-governed-frame-snapshot/v2',
     path: '.osgk/governed-frame.yaml',
     errorCode: 'unsafe-snapshot-path',
     validate(content) {
       const snapshot = parseReadableYaml(Buffer.isBuffer(content) ? content.toString('utf8') : content);
-      if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
+      if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v2') throw new Error('snapshot-invalid');
       validateFrame(snapshot.frame);
       if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
       return snapshot;
@@ -116,12 +116,12 @@ export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
   if (value.rendered && !value.schema) return `${value.rendered}\n`;
   if (value.schema === 'osgk-frame-retrieval/v4') {
-    if (value.result === 'candidate') return `# Candidate governed frame\n\n${formatFrame(value.frame, { candidate: true }).join('\n')}\n\n${value.unfinishedPacket ? 'An unfinished qualification exists; it grants no authority. Complete or replace it for the newest request.\n\n' : ''}Reassess the newest request. For a changed grant, use ${value.amendCommand}. For a changed target, use requalify --change '<target>'. A question alone does not narrow a broader grant.\n`;
+    if (value.result === 'candidate') return `# Candidate governed frame\n\n${formatFrame(value.frame, { candidate: true }).join('\n')}\n\n${value.unfinishedPacket ? 'An unfinished qualification exists; it grants no authority. Complete or replace it for the newest request.\n\n' : ''}Compare the newest owner's target and authorized workflow with this candidate. If neither changed, make no frame write. If the same target's authorized workflow changed, use ${value.amendCommand} with authorizedEntry and provenance. If the target changed, use requalify --change '<target>'. Questions, operations, phase progression, and automatic handoffs do not themselves change the frame.\n`;
     const candidateCommand = /^[a-z0-9][a-z0-9-]*$/u.test(value.candidate ?? '') ? `./osgk governance.confirm-frame requalify --change '${value.candidate}'` : "./osgk governance.confirm-frame requalify --change '<target>'";
     return `# Candidate governed frame unavailable\n\nReason: ${value.reason ?? value.result}\nCandidate target: ${value.candidate ?? 'none'}\n\nOrdinary entry is read-only. If the newest BUILD/CHANGE request names this branch candidate, use ${candidateCommand} before submission; otherwise use its actual target. A pure accepted operation follows its own contract. Stop dependent work after command failure.\n`;
   }
-  if (value.schema === 'osgk-authority-amendment-result/v2') return `Governed Frame\n${formatFrame(value.frame).join('\n')}\n- **Next:** Apply the current request through its independent gate.\n`;
-  if (value.schema === 'osgk-frame-confirmation-submission/v4' && value.rendered) return `${value.rendered}\n`;
+  if (value.schema === 'osgk-authority-amendment-result/v3') return `Governed Frame\n${formatFrame(value.frame).join('\n')}\n`;
+  if (value.schema === 'osgk-frame-confirmation-submission/v5' && value.rendered) return `${value.rendered}\n`;
   if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\nCandidate change: ${value.candidate ?? 'none'}\n\nRead the whole instruction file (${value.delivery.bytes} bytes; it ends with OSGK_CONFIRM_FRAME_PACKET_COMPLETE):\n\n\`${value.delivery.path}\`\n\n- Diagnostics: \`${value.delivery.diagnosticPath}\`\n- SHA-256: \`${value.delivery.sha256}\`\n\nThen submit semantic JSON with ./osgk governance.confirm-frame submit --judgment -.\n`;
   return `${JSON.stringify(value, null, 2)}\n`;
 }

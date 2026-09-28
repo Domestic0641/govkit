@@ -1,5 +1,68 @@
 # Delivery evidence
 
+## Task 28 deterministic delivery — 2026-09-28
+
+**Reviewed basis.** Execution began from clean `73a7639e` on the registered
+`change/confirm-governed-frame` worktree. Actual cwd and `PASEO_AGENT_CWD`
+matched. OpenSpec 1.8.0 Preflight/Doctor passed; Status reported all four
+planning artifacts complete and Apply reported 198/208 tasks complete. The
+current proposal, design, three deltas, Task 28, Issue #98 receipt, Stage 2
+dispositions, and reviewed roadmap Item 1 agree on target plus owner-authorized
+entry, workflow-owned continuation, frame v4/snapshot v2, and the separate
+subject-run gate. The existing [Issue #98 receipt](evidence.md#issue-98-receipt-and-protected-correction-packet--2026-09-28)
+preserves the body and four ordered comments. Earlier tasks, primary captures,
+and committed v1/v3 snapshot bytes remain historical evidence.
+
+**Changed behavior.** The current frame carries `authorizedEntry` and
+provenance. Null means no lifecycle entry; non-null values are checked against
+Governance's Entry Routes, including `direct-work`. Qualified judgment no
+longer accepts an immediate route, and confirmation output no longer supplies
+`Next`. Same-target entry changes retain the generation guard; target changes
+still require a current integrity-bound packet. Current private records reject
+old grant shape, and workflow checkpoints project v4 frames into v2 snapshots.
+Entry, render, amendment, submission, and snapshot paths check non-null entry
+against the canonical table. No registry, directive store, migration reader,
+or historical validator was added.
+
+| Scenario | Deterministic evidence and limit |
+| --- | --- |
+| S1–S3 | Runtime tests cover null, valid and unknown entry, read-only reuse, and guarded same-target amendment. The CLI cannot decide authentic owner meaning. |
+| S4 | A→B→A fixture requires a new semantic judgment on return; unresolved and null do not revive A's old entry. The agent still must judge revocation and still-applicable evidence. |
+| S5–S6 | Routing, handoff, Change Initiate, and Plan Review instructions keep the originating entry through automatic review and require the receiver's independent gate. No runtime phase/name comparator was added. This is an instruction read-through, not an agent observation. |
+| S7–S10 | Shared handoff guidance distinguishes current-session stop, hold and no-write from explicit later-boundary directions, with concrete carry, transfer, application, and discharge examples. It creates no persistence for current-session restrictions. Actual agent adherence remains for the subject observation. |
+| S11 | Runtime tests reject judgment `route`, show Target plus Authorized workflow without confirmation `Next`, and retain the workflow footer's next recommendation. |
+| S12 | Runtime tests reject old grant records, write/parse current v2/v4 snapshots, verify their exact committed blob in temporary Git, leave historical source snapshot bytes unchanged, and show ordinary entry has no Git effect. |
+
+**Checks and proof scope.** The focused runtime and documentation-link tests
+passed 15/15. The full local Node suite passed 160/161 runnable cases; its
+single release-bundle case refused the intentionally dirty source checkout
+with `release-source-dirty`, so it must be rerun after the checkpoint. The
+distribution, updater, schema/catalog, generated-reference, and documentation
+groups otherwise passed. The generated fact catalog check found no drift.
+`openspec show --json --deltas-only` still reports 55 requirement blocks;
+the three delta files have no execution edit, so the stable Plan Review's
+scenario-preservation comparison remains applicable. Strict OpenSpec
+validation and `git diff --check` passed. Prior packet integrity, private
+containment, and generation-guard proof remains applicable to unchanged
+mechanisms. Prior grant/route presentation and the failed Task 27 canary do
+not prove this new behavior. HA1–HA3 remain pending.
+
+**Writing reconciliation.** The revised frame/routing standards serve agents
+deciding the next governed action; the runtime guide serves maintainers and
+operators; the managed block is a short entry point; the handoff text serves
+workflow authors. The rewrite removed repeated grant and transient-route
+instructions, kept the exact commands, provenance, independent gates, and
+failure stops, and placed current-session versus later-boundary direction at
+the handoff rule. The snapshot example retains required schema identifiers.
+The historical HA captures were left intact and given a current-contract
+orientation. No protected meaning needed a new planning decision.
+
+**Remaining gate.** This deterministic delivery does not claim the Task 28
+ten-turn Codex-through-Paseo canary. Its exact prompt strings remain in the
+Task 27 protocol, and a new Task 28 protocol, fixture, numeric run grant, and
+observation are required before Task 28.9–28.10 can close. No Human Acceptance,
+publication, rollout, completion, archive, merge, or Issue closure follows.
+
 ## CRB3 plan correction and reviewed roadmap adoption — 2026-09-26
 
 `roadmaps/cli-agent-actions/` was copied from reviewed `main` checkpoint

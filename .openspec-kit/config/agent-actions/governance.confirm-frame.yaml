@@ -1,8 +1,8 @@
 schema: osgk-agent-action/v1
 id: governance.confirm-frame
 purpose: Confirm the governed frame before a governed response.
-inputSchema: osgk-governed-frame-record/v4
-resultSchema: osgk-frame-confirmation-result/v4
+inputSchema: osgk-governed-frame-record/v5
+resultSchema: osgk-frame-confirmation-result/v5
 consumer: frame-confirmation
 facts:
   - repository.identity
@@ -43,11 +43,11 @@ obsoleteOptions:
   --substantial-communication: obsolete-rule-option
   --safety: obsolete-confirm-frame-option
 failureFixes:
-  obsolete-confirm-frame-operation: "Use ordinary entry, amend-authority for a changed same-target grant, or requalify for a changed target or uncertainty."
+  obsolete-confirm-frame-operation: "Use ordinary entry, amend-authority for a changed same-target authorized entry, or requalify for a changed target or uncertainty."
   authority-amendment-requires-requalification: "Run requalify and read the complete current instruction."
   stale-frame-generation: "Run ordinary entry, reassess the newest request, and use its current generation if amendment is still needed."
   generation-invalid: "Pass the nonnegative current generation from read-only entry with --if-generation."
-  invalid-amendment-json: "Correct the complete grant/provenance JSON; run ordinary entry before retrying."
+  invalid-amendment-json: "Correct the authorizedEntry/provenance JSON; run ordinary entry before retrying."
   amendment-file-unreadable: "Use a readable JSON file or --amendment - with JSON on standard input."
   missing-amendment: "Pass --amendment <file> or --amendment - with JSON on standard input."
   missing-if-generation: "Pass --if-generation N from current read-only entry."
@@ -67,13 +67,13 @@ failureFixes:
   frame-target-requires-fresh-request: "Run requalify --change <id> for the intended target."
   target-hint-conflicts-with-request: "Requalify for the intended target."
   target-hint-conflicts-with-session: "Requalify for the intended target."
-  route-source-invalid: "The selected route's skill is missing or invalid. Stop and report it."
+  route-source-invalid: "The selected authorized entry's skill is missing or invalid. Stop and report it."
   snapshot-frame-unavailable: "Confirm the frame in this session before an authorized checkpoint."
   obsolete-confirm-frame-option: "Remove the obsolete option and run ordinary entry again."
   unsupported-session-binding: "This client is not qualified for local confirmation. Stop dependent governed work."
   accepted-frame-unavailable: "Requalify and confirm the frame before an authorized checkpoint."
   frame-target-conflicts-with-request: "Requalify for the intended target and reread its instruction."
-  route-unsupported: "Choose a real route from Governance's entry routes."
+  route-unsupported: "Choose a authorized entry from Governance's entry routes."
   obsolete-rule-option: "Remove the obsolete option and run ordinary entry again."
   invalid-judgment-json: "Correct JSON, then submit for the still-current packet."
   unknown-or-invalid-agent-action-option: "Use --help for current options."

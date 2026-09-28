@@ -16,10 +16,7 @@
    ([Authority](../../../standards/governed-frame.md#authority)). If the owner
    waives a prerequisite, read
    `.openspec-kit/GOVERNANCE.md#apply-exact-owner-overrides` first.
-5. Choose one `Next`: a real entry route when an action is ready, or deliberate
-   absence for discussion ([Entry routes](../../../GOVERNANCE.md#entry-routes);
-   [Confirm target, then authority, then route](../../../standards/governed-routing.md#confirm-target-then-authority-then-route)).
-   If meaning is unresolved, submit `unresolved` with a specific reason and
+5. Decide the owner-authorized lifecycle entry from [Entry routes](../../../GOVERNANCE.md#entry-routes), or null for discussion without lifecycle entry. Apply [Confirm target and authorized entry](../../../standards/governed-routing.md#confirm-target-and-authorized-entry): a question, operation, phase change, or automatic handoff does not itself change entry authority. If meaning is unresolved, submit `unresolved` with a specific reason and
    ask a question only when an owner decision is missing. Submit `operate`
    for a pure accepted operation while preserving development restrictions.
 6. Submit one JSON object. Do not add status, sequence, route, or revision

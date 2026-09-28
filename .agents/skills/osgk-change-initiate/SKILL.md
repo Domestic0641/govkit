@@ -7,14 +7,16 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
 
 ## Governed-frame input
 
-Use the current confirmed target and authority under the shared
+Use the current confirmed target and owner-authorized entry under the shared
 [frame](../../../.openspec-kit/standards/governed-frame.md) and
 [routing](../../../.openspec-kit/standards/governed-routing.md) standards.
-Routing to this skill does not admit it. This skill owns its exact prerequisites,
+Entry naming this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
-meaning; return a concrete target or authority contradiction for Governance
+meaning; return a concrete target or entry-authority contradiction for Governance
 reconsideration. Do not rewrite the frame merely to reflect this skill's phase
-or repeat confirmation solely for a same-turn handoff.
+or repeat confirmation solely for a same-turn handoff. Carry any explicit
+later-boundary owner direction in the existing plan record or exact handoff;
+current-session stop, hold, and no-write directions need no durable copy.
 
 The turn-entry command establishes the current frame before this skill starts.
 A remote-only External Advisory actor follows its exact handoff and the
@@ -32,7 +34,9 @@ external-advisory standard; it does not use this local runtime.
   meaning is missing, stale, changed, conflicting, or untrusted, or when this
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's
-  own gate.
+  own gate. Its Plan Review receiver consumes the exact predecessor result and
+  applicable directions under the unchanged originating entry. The receiver's
+  different name does not make the frame stale.
 - For a new target, run bootstrap admission with the proposed name and selected
   schema before scaffolding, then run ordinary structured OpenSpec diagnostics
   immediately after the scaffold. For an existing target, run ordinary

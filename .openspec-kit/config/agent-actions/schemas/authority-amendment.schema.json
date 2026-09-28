@@ -1,17 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-authority-amendment/v2",
+  "$id": "osgk-authority-amendment/v3",
   "type": "object",
   "required": [
-    "grant",
+    "authorizedEntry",
     "provenance"
   ],
   "additionalProperties": false,
   "properties": {
-    "grant": {
-      "type": "string",
-      "minLength": 1
-    },
     "provenance": {
       "type": "array",
       "minItems": 1,
@@ -19,6 +15,12 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "authorizedEntry": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   }
 }

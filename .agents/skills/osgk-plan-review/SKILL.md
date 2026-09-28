@@ -7,14 +7,18 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 
 ## Governed-frame input
 
-Use the current confirmed target and authority under the shared
+Use the current confirmed target and owner-authorized entry under the shared
 [frame](../../../.openspec-kit/standards/governed-frame.md) and
 [routing](../../../.openspec-kit/standards/governed-routing.md) standards.
-Routing to this skill does not admit it. This skill owns its exact prerequisites,
+Entry naming this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
-meaning; return a concrete target or authority contradiction for Governance
+meaning; return a concrete target or entry-authority contradiction for Governance
 reconsideration. Do not rewrite the frame merely to reflect this skill's phase
-or repeat confirmation solely for a same-turn handoff.
+or repeat confirmation solely for a same-turn handoff. An automatic entry from
+Change Initiate uses its exact predecessor result and applicable owner
+directions under the unchanged originating entry; apply this skill's own gate.
+Do not treat the receiver name differing from `authorizedEntry` as stale
+authority. Direct owner invocation needs authentic Plan Review entry authority.
 
 The turn-entry command establishes the current frame before this skill starts.
 A remote-only External Advisory actor follows its exact handoff and the
@@ -31,7 +35,7 @@ external-advisory standard; it does not use this local runtime.
 - Eligible human feedback, direction, comments, or a review request concerning
   the complete plan enters Plan Review Stage 2 directly after Preflight
   preserves its source and qualified authority. Interpret the whole request in
-  context without a mandatory label; preserve exact prior grants and mixed
+  context without a mandatory label; preserve applicable owner directions and mixed
   restrictions. Explanatory questions may remain read-only.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`, and current validation before any review-record mutation.

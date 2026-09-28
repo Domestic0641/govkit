@@ -675,6 +675,26 @@ Use the smallest transfer that gives the receiving agent or environment the
 exact governed state it needs. A handoff does not itself authorize publication
 or the next lifecycle action.
 
+Current-session stop, hold, and no-write directions remain in the active
+workflow context without a new record or frame amendment. If the owner
+explicitly directs what must happen at a later workflow boundary, the owning
+workflow carries only that exact meaning in its existing record or handoff.
+Apply and discharge a workflow-local direction when its named boundary is
+reached; transfer it only when it genuinely applies to the receiver. Do not
+copy normal workflow rules or create a directive registry. A receiving
+workflow checks the exact predecessor result and its own gate under the
+unchanged originating authorized entry, even if its name differs from that
+entry.
+
+For example, an owner may authorize execution after a named plan passes Plan
+Review. Record that exact future-boundary permission in the existing plan
+handoff, then apply it only at Execute's independent gate and discharge it.
+An owner direction to keep a stated scope limit through Plan Review travels
+with the Initiate handoff because it still applies to the receiver. A direction
+to hold only the current Initiate write is discharged when that hold ends; it
+is not copied into the Plan Review handoff. A current-session no-write request
+also needs no repository write merely to preserve it.
+
 ### Choose how the receiving agent can access the state
 
 #### Supported same-environment or session transfer

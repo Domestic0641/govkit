@@ -5,7 +5,7 @@ import { verifyCommittedGovernedRecord, writeGovernedRecord } from './records.mj
 
 function ordered(value) { if (Array.isArray(value)) return value.map(ordered); if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map((key) => [key, ordered(value[key])])); return value; }
 export function validateSnapshot(snapshot) {
-  if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v1') throw new Error('snapshot-invalid');
+  if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v2') throw new Error('snapshot-invalid');
   validateFrame(snapshot.frame);
   if (Object.keys(snapshot).some((key) => !['schema','frame'].includes(key))) throw new Error('snapshot-history-forbidden');
   if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');

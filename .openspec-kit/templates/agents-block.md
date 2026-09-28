@@ -1,7 +1,7 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-[Governance](.openspec-kit/GOVERNANCE.md) confirms target and authority and selects an entry route. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
+[Governance](.openspec-kit/GOVERNANCE.md) confirms target and owner-authorized workflow entry. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
 - Begin every turn with `./osgk governance.confirm-frame` from the repository
   root (`osgk.cmd` on Windows). Wait for its result and complete the returned
@@ -10,14 +10,14 @@
   accepted capability contract. OPERATE uses an accepted capability under its
   own permission and safety rules. Classification grants no permission, and a
   mixed request preserves every development restriction.
-- The frame contains target and authority, not lifecycle status. The selected
-  skill consumes it and owns exact admission, scope, work, checkpoint, and
-  handoff. A route grants no permission. Ordinary authorized handoffs do not
+- The frame contains target and authorized workflow entry, not lifecycle status.
+  The receiving skill owns exact admission, scope, work, checkpoint, and
+  handoff. Entry names no current phase; ordinary authorized handoffs do not
   rewrite the frame.
-- Place the established target, authority, and one `Next` before substantive
-  governed content, then address the human's request. A discussion may have no
-  receiving route; absence grants no workflow admission. Command failure stops
-  dependent work. This is voluntary agent invocation, not host enforcement.
+- Place the established Target and Authorized workflow before substantive
+  governed content, then address the human's request. Null authorized entry
+  grants no workflow admission. Command failure stops dependent work. This is
+  voluntary agent invocation, not host enforcement.
 - Use Governance's [Entry routes](.openspec-kit/GOVERNANCE.md#entry-routes)
   to select the receiving workflow. Enter its admission path before acting.
 - External advisory agents follow [External advisory
