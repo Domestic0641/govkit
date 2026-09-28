@@ -1,8 +1,9 @@
 frame:
   authority:
-    authorizedEntry: "osgk-change-execute"
+    authorizedEntry: "osgk-change-update"
     provenance:
-      - "Current owner request: Execute change/confirm-governed-frame."
+      - "Current owner direction: reviewed cli-agent-actions roadmap updates are complete; continue with updates to confirm-governed-frame."
+      - "Issue #99 plan-changing-input disposition in openspec/changes/confirm-governed-frame/plan-review.md routes the protected correction through Roadmap Develop, Change Update, and Plan Review."
   schema: "osgk-governed-frame/v4"
   target:
     identity: "confirm-governed-frame"
