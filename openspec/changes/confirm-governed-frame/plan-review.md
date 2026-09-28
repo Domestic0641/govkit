@@ -1,5 +1,47 @@
 # Plan Review
 
+## Task 28 bounded correction return — 2026-09-28
+
+**Preflight.** Automatic entry follows the qualified Change Update at
+`0ca4c646bddf658de8e5e82acbe5599869277bcb`, based on the preserved Stage 2
+checkpoint `027306de`. The canonical branch and registered non-primary worktree
+are clean at that commit; actual cwd and `PASEO_AGENT_CWD` match. OpenSpec 1.8.0
+preflight and Doctor pass. Status reports all four schema-reported planning
+artifacts complete; strict validation passes. Review coverage is bounded and
+rigor is Verification in this presiding context. The exact changed paths are
+proposal, design, agent-action-runtime and governed-work deltas, and tasks;
+historical evidence and the committed frame snapshot did not change.
+
+**Correction check.** PR28-01 now defines evidence-based A→B→A entry restoration
+and revocation refusal without a target registry. PR28-02 keeps current-session
+stop, hold and no-write directions in session/workflow context and preserves
+only explicit future-boundary meaning in existing workflow records or handoffs.
+The old historical-schema-validator obligation is removed: v4/v2 are current
+contracts, while superseded committed bytes remain evidence. PR28-03 binds
+Task 28.9 to the exact ten strings in the existing Task 27 protocol and gives
+T10 its still-applicable Change Initiate expectation. A new Task 28 protocol
+must be frozen before any separately authorized dispatch. The proposal's
+Documentation and Evidence and Acceptance Plans, design, two affected deltas,
+and Tasks 28.4 and 28.7–28.9 carry the accepted meaning. The unedited
+governance-action-qualification delta remains applicable.
+
+**Archive applicability and proof.** `openspec show --deltas-only` reports 55
+changed requirement blocks. The four MODIFIED governed-work blocks retain all
+accepted scenario titles: 22/22, 17/17, 11/11, and 4/4. The changed content
+states its replacement meaning rather than silently dropping scenarios.
+`skip_specs` remains false because accepted behavior changes and three
+schema-reported deltas remain. Strict validation and `git diff --check` pass.
+The Task 27 protocol has ten prompts; neither it nor historical snapshot bytes
+changed. These plan checks do not prove the future runtime, canary, or HA1–HA3.
+
+**Result.** No further bounded plan defect or roadmap change surfaced. The
+corrected Task 28 plan is stable and Apply-ready under its own future gates.
+Change Execute remains separately admitted; S1–S12 precede any canary, and
+the canary needs its exact future run authority. Completed delivery returns to
+originating Change Review. This result grants no implementation, canary
+dispatch, Human Acceptance, rollout, publication, merge, archive, completion,
+or Issue closure.
+
 ## External Task 28 Stage 1 return — Stage 2, 2026-09-28
 
 **Preflight.** Human entry supplied the focused substantive external Stage 1
