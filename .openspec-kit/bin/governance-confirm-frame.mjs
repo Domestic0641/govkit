@@ -7,7 +7,7 @@ import { assembleContext, loadAction } from '../lib/agent-action-runtime/action.
 import { observeFrameFacts, observationValue } from '../lib/agent-action-runtime/facts.mjs';
 import { retrieveSession, updateSession } from '../lib/agent-action-runtime/session.mjs';
 import { frameActionContract, readStructuredInput, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
-import { deliverPacket, preservePacket, verifyRequest, inspectRequest } from '../lib/agent-action-runtime/packet.mjs';
+import { deliverPacket, preservePacket, verifyRequest, inspectRequest, retrievalInstruction } from '../lib/agent-action-runtime/packet.mjs';
 import { resolveRoute } from '../lib/agent-action-runtime/routes.mjs';
 import { writeSnapshot } from '../lib/agent-action-runtime/snapshot.mjs';
 import { parseReadableYaml } from '../lib/agent-action-runtime/yaml.mjs';
@@ -52,9 +52,15 @@ async function runCore(args = process.argv.slice(2), root = process.cwd()) {
   const usable = session.record && same(session.record.core, currentCore);
   if (operation === 'retrieve') {
     const reason = !session.record ? session.status : !usable ? 'core-context-mismatch' : null;
-    if (reason) return { schema: 'osgk-frame-retrieval/v5', result: 'requalify', reason, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null };
-    if (session.record.frame && session.record.frame.authority.authorizedEntry !== null) await resolveRoute(root, session.record.frame.authority.authorizedEntry);
-    return { schema: 'osgk-frame-retrieval/v5', result: session.record.frame ? 'candidate' : 'unfinished', ...(session.record.frame ? { frame: session.record.frame } : {}), ...(session.record.currentPacket ? { unfinishedPacket: true } : {}), generation: session.record.generation, amendCommand: session.record.frame ? `./osgk governance.confirm-frame amend-authority --if-generation ${session.record.generation} --amendment -` : null };
+    let result;
+    if (reason) result = { schema: 'osgk-frame-retrieval/v5', result: 'requalify', reason, candidate: currentCore.branch?.startsWith('change/') ? currentCore.branch.slice(7) : null };
+    else {
+      if (session.record.frame && session.record.frame.authority.authorizedEntry !== null) await resolveRoute(root, session.record.frame.authority.authorizedEntry);
+      result = { schema: 'osgk-frame-retrieval/v5', result: session.record.frame ? 'candidate' : 'unfinished', ...(session.record.frame ? { frame: session.record.frame } : {}), ...(session.record.currentPacket ? { unfinishedPacket: true } : {}), generation: session.record.generation, amendCommand: session.record.frame ? `./osgk governance.confirm-frame amend-authority --if-generation ${session.record.generation} --amendment -` : null };
+    }
+    const template = await readFile(join(root, definition.retrieveProcedure), 'utf8');
+    Object.defineProperty(result, 'renderedAgent', { value: retrievalInstruction(template, result, observations) });
+    return result;
   }
   if (operation === 'snapshot') {
     const action = (await loadAction(root)).action;

@@ -83,6 +83,24 @@ test('D1 entry is read only, compact, and bound to core facts', async () => {
   execFileSync('git', ['checkout', 'change/confirm-governed-frame'], { cwd: fixture });
 });
 
+test('D1 human entry renders the source-owned procedure, facts, and rules', async () => {
+  const api = client();
+  const procedure = join(fixture, '.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md');
+  const original = await readFile(procedure, 'utf8');
+  try {
+    await writeFile(procedure, original.replace('## Procedure', '## Procedure\n\nSource-owned entry marker.'));
+    const result = spawnSync(process.execPath, [join(fixture, '.openspec-kit/bin/osgk.mjs'), 'governance.confirm-frame'], { cwd: fixture, env: api.env, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Source-owned entry marker/u);
+    assert.match(result.stdout, /## Facts[\s\S]*repository\.identity/u);
+    assert.match(result.stdout, /## Rules[\s\S]*Continued applicability/u);
+    assert.match(result.stdout, /No usable candidate frame/u);
+    assert.equal(api.call([]).value.renderedAgent, undefined);
+  } finally {
+    await writeFile(procedure, original);
+  }
+});
+
 test('D2 semantic qualification writes one current packet, then consumes it', async () => {
   const api = client(); const packet = api.call(['requalify','--change','confirm-governed-frame']);
   assert.equal(packet.status, 0); assert.equal((await stored(api)).record.currentPacket.identity, packet.value.delivery.request);

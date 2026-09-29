@@ -4,7 +4,21 @@ import { join, resolve } from 'node:path';
 import { runtimeRoot, bindingKey } from './session.mjs';
 import { atomicPrivateWrite, existingContainedPrivatePath, privateDirectory, privateFile } from './safe-files.mjs';
 import { fenced, renderFacts, renderRules, resolveInstructionTemplate, submissionCommand } from './template.mjs';
+import { formatFrame } from './render.mjs';
 const FRAME_PACKET_CONTRACT = Object.freeze({ id: 'governance.confirm-frame', contextSchema: 'osgk-agent-context/v1', completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE' });
+
+export function retrievalInstruction(template, result, observations) {
+  const headings = [...template.matchAll(/^## (.+)$/gmu)].map((match) => match[1]);
+  if (JSON.stringify(headings) !== JSON.stringify(['Procedure', 'Facts', 'Rules'])) throw new Error('retrieve-procedure-structure-invalid');
+  const candidate = result.result === 'candidate'
+    ? `Candidate frame (not yet current-request authority):\n\n${formatFrame(result.frame, { candidate: true }).join('\n')}${result.unfinishedPacket ? '\n\nAn unfinished qualification exists; it grants no authority.' : ''}`
+    : `No usable candidate frame. Reason: ${result.reason ?? result.result}. Branch hint: ${result.candidate ?? 'none'} (evidence only).`;
+  return resolveInstructionTemplate({ text: template, anchors: ['amend-command', 'candidate', 'facts'] }, {
+    'amend-command': result.amendCommand ?? 'Unavailable until a frame is qualified; use requalify when governed BUILD/CHANGE needs one.',
+    candidate,
+    facts: renderFacts(observations),
+  });
+}
 
 export function packetText(context, request = 'REQUEST') {
   if (context.action !== 'governance.confirm-frame' || !Array.isArray(context.sections)) return `${JSON.stringify(context, null, 2)}\n${context.completionMarker}\n`;

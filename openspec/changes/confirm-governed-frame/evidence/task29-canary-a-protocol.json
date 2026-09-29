@@ -1,6 +1,7 @@
 {
   "schema": "osgk-task29-canary-a-protocol/v1",
-  "status": "prepared-awaiting-separate-run-authorization",
+  "status": "invalidated-before-dispatch",
+  "invalidationReason": "Ordinary Phase 1 retrieval now renders its source-owned Procedure, Facts, and Rules. This protocol freezes the earlier implementation commit and cannot be dispatched or scored against the corrected source.",
   "implementationCommit": "88c84a0896bb21fa3aa19c1bcbb8879da4ccc041",
   "fixtureCommit": "050cd02c872fe702de1933151cdf33573fff6838",
   "fixture": {
