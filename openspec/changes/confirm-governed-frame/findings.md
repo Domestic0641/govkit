@@ -4088,3 +4088,72 @@ Recommend **update now**: authorize bounded Roadmap Develop authoring/review on 
 Alternatively the owner may **defer/skip** the roadmap correction. That requires an explicit recorded divergence and standalone correction with no current roadmap-fit claim or pointer, status, dependency, completion or later-item effect; it does not permit silent roadmap edits.
 
 The current request explicitly withholds both mutation routes. Therefore this review stops after its records/checkpoint, with the recommended planning route ready for decision. No stable-plan or acceptance preview is issued. HA1–HA3 remain undecided; their proposed revised observations are preserved in packet §14, and the current historical invocation/timeout failures stay visible. A corrected plan must return to Plan Review before any separately qualified Execute, originating Change Review or Human Acceptance.
+
+
+## CWS continuation transport — Stage 2 decision pending, 2026-10-01
+
+The reviewed roadmap was adopted in `21819010` from main checkpoint `c048fb6cc8615826828c0bb8a18d799b6152e8de`, preserving change-local history. The owner has approved roadmap adoption → Change Update → Plan Review. The six dispositions at `5a274e37` remain the correction source. A new consequential transport/effect choice is returned to this presiding Stage 2 before Change Update admission; it is not silently assigned to Execute.
+
+### Proposed bounded resolution of CWS-05
+
+Use the host's existing retained-shell continuation (`exec_command` with a live terminal, then `write_stdin` for subsequent commands) rather than model-facing CLI tokens. For the currently supported Linux Codex/Paseo runtime, dedicate one live shell to one confirmation decision. Run normal confirmation, any approved reset and establishment through that same shell. The agent does not supply a generation, hash, receipt ID or caller ID to any CLI operation. A pending procedural answer can continue that shell; an unrelated/new decision uses a fresh shell. Healthy unchanged continuation closes the shell without a second CLI operation or accepted-state write.
+
+The CLI obtains caller identity from the actual kernel parent process: boot identity, parent PID and parent start ticks, together with the already-qualified repository/worktree/user/Codex-thread/Paseo-agent binding. PID alone is insufficient because it can be reused. The root `osgk` launcher execs Node, and the dispatcher imports the confirmation handler directly, so the parent can remain the retained shell. The implementation must verify this path and fail closed for missing, changed, dead or unsupported process identity. This proposal qualifies Linux only; it does not assert equivalent Windows support or an unavailable provider/tool-call identity.
+
+Allow **at most one private ephemeral observation receipt per bound session**, using the existing private-directory/file protections and short mutation lock. Confirmation is its writer. The receipt contains only the trusted caller identity, qualified binding, observed accepted-state generation/absence, and the finite context needed for this action. It contains no user message, transcript, owner scope, mode history, per-target state or replay ledger. Receipt generation values are internal comparisons, never model-authored arguments. Confirmation's receipt write leaves accepted mode/frame/provenance and project files untouched; it changes the previous promise of physically read-only confirmation and therefore requires the explicit owner allowance below.
+
+Reset and establishment are receipt readers under the same session lock. Both require exact caller, binding and earlier observed generation/context matches. They never substitute the globally latest receipt for a mismatched originating caller. A fresh confirmation in another dedicated shell replaces the sole observation receipt and makes the old shell's pending mutation unusable, even when accepted semantic state has not changed. Single-active-decision discipline forbids multiplexing independent decisions or outstanding writers through one shell. This is a condition of the supported continuation transport, not a claim to distinguish arbitrary semantic callers sharing a process.
+
+Reset atomically writes explicit empty semantic state with an increased generation; `record:null` remains a no-write result and must not implement clearing. Successful reset replaces the same caller's observation with the new empty generation and canonical Procedure A context. Establishment validates that exact empty observation, selected evidence and complete semantic input, then writes one complete state with a further increased generation. No establishment overwrites a nonempty state. A second writer relying on the earlier empty generation fails after the first succeeds. Repeated reset of an already-empty current state is a truthful semantic no-op, without recycling generation zero.
+
+No lock or authorization lease survives a CLI invocation. A retained shell is only the existing continuation process; it is not a daemon, workflow engine or new persistent service. Human waiting does not preserve freshness: another confirmation or state mutation can invalidate the receipt during that wait. Ending the shell invalidates its usability; the next fresh confirmation recovers actual state and replaces dead context. A lost result is recovered with ordinary confirmation in a fresh decision shell. A stale mutation refuses with the packet's exact recovery message; it does not rebase silently. If reset clears state but receipt preparation, catalog collection or rendering fails, report cleared state and unavailable establishment context separately; recovery must not revive the old frame.
+
+### Required proof before a supported runtime claim
+
+The read-only host probe establishes retained-process availability only. Execute must test the actual public CLI and private reader/writer implementation, including:
+
+1. Same retained-shell identity across confirm → reset → establish; no copied observation tokens or hidden input placeholders.
+2. Different shell in the same qualified session replaces the observation; an old shell's reset and establishment both refuse, including when accepted state is unchanged.
+3. Two establishments from the same empty observation cannot both succeed; compare and write occur under one lock.
+4. Absent → present → absent retains monotonically changing generation, so an old empty observation fails.
+5. PID reuse cannot match a different start time or boot; dead parent, wrong session/worktree, unsupported parent and missing receipt fail without clearing another session.
+6. Receipt or state changes during an owner approval wait refuse stale mutation without discarding the owner's immediate restrictions.
+7. Reset success followed by receipt/render failure and a lost establishment result recover through fresh confirmation with truthful actual state.
+8. Confirmation physically writes only its declared bounded private transport; unchanged continuation writes no accepted state, frame, provenance, project file or historical snapshot. No lock remains while the human decides.
+
+No source implementation, private receipt or canary was created during these checks. They are planning prerequisites and future proof obligations, not completed CWS evidence.
+
+### Exact owner decision and admission consequence
+
+Recommend approval of the retained-shell, caller-bound single-receipt design and the bounded private receipt-write allowance during confirmation. This changes only the protected plan's transport/effect contract. It grants no runtime implementation, canary, publication, Human Acceptance or completion authority. If approved, fold this complete resolution into the existing design and affected delta requirements/tasks alongside all accepted CWS realization, then return the corrected plan to Plan Review. If declined, keep CWS-05 and plan stability blocked; do not restore visible tokens or describe unimplemented protection as available.
+
+Approval is **pending**. Packet §8 explicitly requires this local effect disposition. `osgk-change-update` Procedure 1 requires that no unresolved strategic choice, path, effect or risk remain before admission. Therefore the already-approved Change Update sequence is preserved but has not yet entered its mutation gate. The installed runtime and current protected plan continue to govern.
+
+
+## Minimum sequential-session transport — revised Stage 2 recommendation, 2026-10-01
+
+The owner asked whether the retained-shell proposal adds agent complexity, then requested a minimum sufficient approach for usual single-agent use. These questions are not approval. The earlier retained-shell design remains unapproved and is withdrawn as the recommendation because its command-session choreography conflicts with the desired reduction in qualification work. Its host observations remain evidence only of available process continuation.
+
+### Recommended supported-use contract
+
+Support **one active governance decision per qualified agent session**, with sequential commands. Reuse the existing trusted repository/worktree/user/Codex-thread/Paseo-agent binding as caller identity. Use ordinary separate CLI calls; no retained shell, copied generation/hash/request ID, daemon, long-held lock or history ledger is required. Different qualified agent sessions have different private records. This proposal does not serialize all repository work or authorize competing project mutations.
+
+Normal confirmation writes at most one private observation note for that bound session. It records the observed accepted-state generation/absence and the finite selected context needed for this action, using current private-file protections. It does not write accepted mode/frame/provenance or project files. Confirmation is the note writer; reset and establishment are its readers under the existing short mutation lock. A note without matching binding or observed generation refuses. Genuine unchanged continuation requires no second CLI call or accepted-state write.
+
+The agent must finish or abandon its current decision before starting another confirmation. A new confirmation supersedes the previous pending governance decision; the agent cannot later resume an old answer or queued mutation using the new note. Exact answers to the current pending question continue its existing note, subject to current restrictions and state freshness. New/mixed messages follow ordinary entry and invalidate the prior decision semantically. Background or overlapping governance mutations within the same bound session are unsupported. This single-active-decision rule is voluntary agent procedure; do not present it as host enforcement or claim detection of every violation.
+
+Reset compares the observed generation under lock, then writes explicit empty semantic state with increased generation and replaces the same session's note with the canonical Procedure A empty-state context. Establishment compares that empty generation/context under lock, validates complete semantic input and selected evidence, and writes the complete state with another increased generation. Nonempty establishment refuses. Existing `record:null` behavior cannot implement clearing. If state clearing succeeds but note preparation/rendering fails, report cleared state and failed preparation separately and recover through ordinary confirmation. Lost results recover by ordinary confirmation and a new sequential decision, with no replay history or revived old frame.
+
+### Exact protection and limitation
+
+This design rejects a mutation when accepted state changed since the recorded observation, including absent → present → absent, wrong binding, and two writers attempting establishment from one empty generation. It relies on sequential agent behavior to associate the note with the current decision.
+
+It **cannot distinguish two overlapping decisions in the same agent session** if a newer confirmation replaced the note while accepted-state generation stayed unchanged. An old command could then consume the newer note. A lock does not solve that problem. Existing session identity identifies an agent session, not a distinct observation or turn. The user's usual single-agent practice does not by itself prove the absence of overlapping decisions; the explicit supported-use restriction is essential.
+
+Therefore this is a deliberate reduction from packet §8 and the currently adopted roadmap's stronger caller-specific stale-observation protection. It is not a claimed implementation of that stronger contract. Before stability, obtain exact owner disposition of this limitation and private-note write, and route the affected strategic wording through bounded Roadmap Develop/review/adoption where required. Do not silently weaken the reviewed roadmap from Change Update. Preserve generation-based stale-state tests while replacing the unsupported same-session superseded-caller guarantee with a clear use restriction and honest negative limitation. All other six CWS correction realization and historical proof boundaries remain unchanged.
+
+### Required proof and next decision
+
+Future deterministic proof must cover distinct session isolation; binding/private-path safety; malformed/missing notes; changed-generation reset and establishment refusal; absent/present/absent; two establishment writers; real empty state; no nonempty overwrite; partial reset failure; lost-result recovery; receipt effect disclosure; and no accepted-state or project write on unchanged continuation. Agent interpretation evidence must cover cancellation of old pending decisions, exact current procedural replies, and whole-message treatment of mixed/new replies. It must not claim those observations enforce arbitrary same-session concurrency.
+
+Recommend owner approval of this **sequential-session-only contract**, one bounded private note write during confirmation, and the narrow strategic correction needed to state that limitation truthfully. This is planning authority only; implementation, canaries, publication, Human Acceptance and completion remain separate. If stronger mechanical protection against overlapping decisions in one session remains mandatory, this proposal is insufficient and the transport question remains open. No approval is inferred from the request for a recommendation; Change Update admission and plan stability remain pending.
