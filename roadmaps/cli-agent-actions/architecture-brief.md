@@ -6,7 +6,7 @@ This brief supports the [roadmap](roadmap.md). The roadmap owns the objective, s
 
 A CLI action is bounded agent work with understandable inputs, a required judgment, an exact result, and clear limits. Mechanical suppliers observe facts; they do not decide intent or permission. The finite reusable runtime, owner-readable YAML, safe private transport, shared record mechanics, and inert readable instruction templates support Item 1 and later actions.
 
-Confirmation checks the current activity using its tailored procedure. Without current state, it establishes one of four working modes and, only for GOVERNED, acquires a roadmap, improvement or change target and compatible owner-authorized entry with provenance. The receiving workflow checks its own prerequisites, effects, scope and handoff. Confirmation does not activate a lifecycle phase.
+Confirmation checks the current activity using its tailored procedure. Without current state, it returns the no-state procedure for establishing one of four working modes through the separate establishment command. Only GOVERNED acquires a roadmap, improvement or change target and compatible owner-authorized entry with provenance. The receiving workflow checks its own prerequisites, effects, scope and handoff. Confirmation does not activate a lifecycle phase.
 
 ## Current state and historical checkpoints
 

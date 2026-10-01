@@ -7,3 +7,5 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [Issue #84 CLI action strategy and canary review](2026-09-26-cli-agent-actions-issue-84-roadmap-review.md) — external Stage 1 and local Stage 2 of corrected Authoring checkpoint `0d99f47e`, including the archive-link repair and the next Change Update handoff.
 - [Issue #84 Addendum A1 review](2026-09-26-cli-agent-actions-issue-84-addendum-a1.md) — owner addendum received after the prior episode closed; assigns the deferred work from Issue #82 §M at Authoring checkpoint `6fc5577ea70db1f688b81d8d3c0ec735d5fb2964`.
 - [Issue #101 target-acquisition roadmap review](2026-09-28-cli-agent-actions-issue-101-target-acquisition-review.md) — external Stage 1 at `5d90f568` and local Stage 2 with bounded recheck of corrected Authoring checkpoint `a9df0567`.
+
+- [CWS working-state roadmap review](2026-10-01-cws-working-state-review.md) — automatic focused Roadmap Review of immutable Authoring checkpoint `f7a25374575ce7559e798bd062f7cb5b406f1bd6`, one bounded brief wording correction, and the retained transport/placement gates before Change Update.
