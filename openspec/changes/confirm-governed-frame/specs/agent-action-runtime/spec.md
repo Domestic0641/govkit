@@ -1,8 +1,32 @@
 ## Purpose
 
-Provide one bounded, owner-readable runtime contract for invoking confirmation at the start of every user turn, acquiring a governed target and compatible owner-authorized entry, reusing a still-applicable frame without mutation, amending entry authority only from authentic owner meaning, associating governed checkpoints, and rendering truthful owner-facing results. Workflow progression, directives, placement and immediate actions remain outside the frame. The current Issue #99 correction controls older incompatible scenarios; the [local packet](../../evidence/issue99-advisory-packet.md) preserves its exact realization.
-
+Provide a bounded current working-state interface with four modes, a governed frame only for current GOVERNED work, tailored confirmation, approved reset and complete semantic establishment, truthful private-note effects, generation-based stale-state protection within sequential sessions, and separately owned historical checkpoints. Workflow readiness, scope and effect permission remain with their canonical owners.
 ## ADDED Requirements
+
+### Requirement: Current working state has a strict four-mode union
+
+Current semantic working state SHALL have exactly workingMode governed, operate, direct or read-only, with CLI-owned schema. Only governed contains a current v5 frame. Non-governed records SHALL reject frame, target, task, scope and authority fields. No current state is absence, not a fifth mode; unresolved meaning is procedural stop. Only current GOVERNED frame may be inherited; approved departure clears it and returning requires fresh authentic establishment. Modes are continuity labels, not effect permission.
+
+#### Scenario: Each mode can be initially established
+- **WHEN** current state is absent and owner meaning/approval qualifies a mode
+- **THEN** complete semantic establishment accepts governed with full frame or operate/direct/read-only without a frame
+
+#### Scenario: Illegal non-governed frame or scope
+- **WHEN** non-governed input contains frame, target, task, scope or authority
+- **THEN** validation refuses without accepted-state mutation
+
+#### Scenario: Unknown mode or extra field
+- **WHEN** input names another mode or unknown semantic field
+- **THEN** validation refuses rather than inventing a mode
+
+#### Scenario: Leaving governed clears current frame
+- **WHEN** the owner approves departure to a qualified non-governed activity
+- **THEN** reset clears mode/frame and fresh establishment carries no frame
+
+#### Scenario: Returning after departure
+- **WHEN** the owner returns to former governed work
+- **THEN** A re-establishes from still-applicable authentic evidence and cannot revive revoked entry or a historical frame
+
 
 ### Requirement: The governed frame contains target and owner-authorized entry
 The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL be null for discussion/inspection without lifecycle entry or a non-null identifier compatible with the target kind and derived new/existing state. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
@@ -29,7 +53,7 @@ The v5 frame SHALL contain only schema identity, exact governed target with requ
 
 #### Scenario: Return to a previously authorized target
 - **WHEN** target A had an authentic owner-authorized lifecycle entry, the owner temporarily switches to B without revoking A's entry authority, and later returns to A
-- **THEN** requalification may restore A's prior entry only from trustworthy, still-applicable owner/workflow evidence and SHALL NOT default from branch or target history alone
+- **THEN** fresh complete establishment may use A's entry only from trustworthy, still-applicable owner/workflow evidence and SHALL NOT default from branch or target history alone
 
 #### Scenario: Prior target authority was revoked
 - **WHEN** target A previously had lifecycle-entry authority but authentic owner input revoked or superseded it before or during another target
@@ -62,11 +86,11 @@ An authentic request for a clearly identified new target MAY acquire an absent r
 
 #### Scenario: Non-frame direct work
 - **WHEN** the owner requests one bounded direct edit outside a governed target
-- **THEN** universal awaited entry runs, no target-acquiring requalification or semantic submission occurs, the existing frame stays unchanged, and current-request permission, declaration and qualified default/main placement govern the edit
+- **THEN** normal entry or the current pending-answer exception applies; after any required explicit departure approval reset clears the old frame and A establishes DIRECT without a fake target, while informed current-request scope, declaration and qualified default placement govern the edit
 
 #### Scenario: Standalone documentation outside the frame
 - **WHEN** the owner requests standalone documentation outside a governed target
-- **THEN** universal awaited entry runs, no fake target, target-acquiring requalification or semantic submission occurs, the existing frame stays unchanged, and Manage Documentation applies its own admission on qualified default/main
+- **THEN** after any required approved departure/reset, A establishes DIRECT with no fake target and Manage Documentation applies its own admission and scope on qualified default placement; no fifth mode or documentation entry is stored
 
 #### Scenario: Reviewer choice after automatic handoff
 - **WHEN** automatic Plan Review asks the owner for a reviewer model after Change Initiate
@@ -81,7 +105,7 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 
 #### Scenario: Current workflow differs from authorized entry
 - **WHEN** Change Initiate completes and canonically hands a valid result to Plan Review
-- **THEN** Plan Review applies its own gate under the unchanged Change Initiate entry without authority mismatch, amendment, or requalification solely for the handoff
+- **THEN** Plan Review applies its own gate under the unchanged Change Initiate entry without authority mismatch, reset or establishment solely for the handoff
 
 #### Scenario: A support skill is considered as an entry
 - **WHEN** an owner requests an entry absent from the compatible owner-facing table, including Change Update or direct-work
@@ -91,70 +115,73 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 - **WHEN** a workflow returns control after its own gate
 - **THEN** it may report a recommended next action separate from the frame and confirmation result
 
-### Requirement: Ordinary retrieval returns a candidate before target-specific facts
-The runtime SHALL locate the session candidate before selecting target-acquisition facts. Ordinary retrieve and no-argument entry SHALL always be read-only and SHALL never create or replace a qualification packet. Actual mutation SHALL NOT require repeated target input. A `change/<id>` branch MAY expose kind `change` and identity `<id>` as candidate evidence but SHALL NOT decide the frame target or issue a packet. Full no-argument `requalify` SHALL create or replace one current packet and SHALL instruct the agent to acquire the governed target by interpreting the newest authentic owner request already present in its conversation, using prior candidate, compact repository-derived inventory, current/default branch and worktree, repository identity and genuine session binding. The runtime SHALL NOT copy raw owner-message bytes into qualification packet, session or audit state merely for acquisition. It SHALL NOT require `--change '<target>'` preselection. An optional supplied hint SHALL remain candidate evidence only. Wrong-target, ambiguous or stale judgment SHALL be refused without changing accepted state and direct a fresh target-acquiring requalification. `retrieve --change` remains removed. Observations for candidate A SHALL NOT be treated as observations for newly acquired B. The inventory SHALL include identity/kind and derived existence/branch evidence needed for acquisition and SHALL exclude plan or delivery readiness.
+### Requirement: Ordinary retrieval selects the current-state procedure before target-specific facts
 
-#### Scenario: Normal continuation omits a change argument
-- **WHEN** a usable session contains an exact governed target
-- **THEN** retrieval selects only its cheap core facts and validates the bound frame
-  without requiring the agent to retranscribe the target
+The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL return complete Procedure A for absence, or the applicable narrow B/GOVERNED, C/OPERATE, D/DIRECT or E/READ-ONLY continuity procedure. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note and SHALL disclose that effect separately. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
 
-#### Scenario: A supplied hint conflicts with the established target
-- **WHEN** a requalification hint identifies different work
-- **THEN** the runtime creates or replaces one target-acquisition packet with the hint labelled as evidence, and the agent still decides the frame target from the newest request
+#### Scenario: Each starting condition selects its procedure
+- **WHEN** state is absent, GOVERNED, OPERATE, DIRECT or READ-ONLY
+- **THEN** the output selects A, B, C, D or E respectively with actual applicable facts and complete titled rule sections
 
-#### Scenario: A new session starts on a change branch
-- **WHEN** no session record exists and the branch is `change/<id>` for an
-  existing change
-- **THEN** ordinary entry exposes `<id>` only as a read-only candidate;
-  no-argument `requalify` creates the current target-acquisition packet before a valid
-  semantic submission can establish the frame
+#### Scenario: Unchanged continuation
+- **WHEN** the current activity, target and entry as applicable remain unchanged
+- **THEN** the procedure terminates without accepted-state/frame/provenance write or establishment response
 
-#### Scenario: The agent chooses a target other than the candidate
-- **WHEN** a current acquisition packet contains a branch candidate but authentic owner meaning selects another catalogued governed roadmap, improvement or change
-- **THEN** submission can establish that owner-selected target after current fact, binding and compatibility checks; the branch candidate does not cause refusal merely because it differs
+#### Scenario: Candidate differs from owner target
+- **WHEN** current branch suggests A but authentic owner meaning selects B
+- **THEN** A is only evidence and the agent acquires B using qualified sources and compatible entry
 
-### Requirement: Universal entry and three confirmation paths have explicit effects
-At the start of every new user turn, including a question, the agent SHALL invoke and await read-only confirmation entry before dependent task operations and SHALL NOT dispatch them in parallel. The agent SHALL compare the newest authentic owner message with governed target and authorized lifecycle entry only. A changed target SHALL use target-acquiring `requalify`; a same-target owner change to entry SHALL use generated guarded `amend-authority --if-generation N --amendment -` with `authorizedEntry` and provenance only; neither change SHALL reuse the frame without an OSGK write. Current workflow phase, normal progression, canonical automatic handoff, reviewer choice, ordinary operation, and immediate command choice SHALL NOT trigger an amendment or requalification. A consequential contradiction MAY still stop reliance without creating authority. A direct-work or standalone-documentation request SHALL leave an existing governed frame untouched and use its own prompt-driven/admission path.
+#### Scenario: Unusable state
+- **WHEN** an old private schema or binding cannot be validated
+- **THEN** ordinary inheritance fails truthfully and cannot revive historical authority
 
-Full `requalify` SHALL issue one current complete integrity-bound qualification for the bound session, replacing an unfinished one on explicit invocation. `submit --judgment -` SHALL accept qualified, operate, or unresolved semantic JSON without request, hash, generation, revision, route-for-immediate-action, or frame-schema fields. The CLI SHALL resolve the current packet, validate acquired target and decision-bearing context, derive new/existing state, check kind/entry compatibility, construct the v5 frame when qualified, and reject unknown input fields. Operate/unresolved SHALL consume the current packet without rewriting the frame. Fresh successful Markdown and JSON SHALL express the same accepted frame without a confirmation-owned `Next`. Default structured retrieval SHALL be compact. After an ambiguous response, ordinary entry SHALL be the sole recovery path and SHALL not invent a result it cannot reconstruct.
+### Requirement: Confirmation, reset and establishment have explicit effects
 
-Healthy entry SHALL remain read-only and report the current candidate/frame, small core comparison, short target/entry procedure, and unfinished qualification without treating it as authority. The private record SHALL use one current packet and an internal generation guard checked with binding/core and current schema under the existing lock. Old v4 private records SHALL be incompatible and reconstructed from newest owner input and applicable historical evidence; no migration reader SHALL be added. A pure accepted OPERATE SHALL follow its own contract without creating a development frame. New governed BUILD/CHANGE discussion without owner-authorized lifecycle entry SHALL establish an acquired target with null entry before presenting the frame. Missing or unsafe meaning SHALL stop dependent work. Current frame schema SHALL be v5; new checkpoint snapshots SHALL use envelope v3 validated against v5, preserving historical snapshot bytes and Operations ownership. Current runtime validators need not parse superseded frame or snapshot schemas. Snapshot command results SHALL report path and SHA-256 without ephemeral generation.
+A new user message SHALL invoke and await no-argument confirmation before dependent work except an exact direct answer within the scope of the current reconstructable pending procedural question. That answer resumes its procedure; exemption expires when consumed or superseded. New/mixed messages SHALL be reconciled as a whole through ordinary entry. Genuine target/entry/activity departure after applicable owner approval SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
 
-#### Scenario: Question preserves authorized entry
-- **WHEN** the owner asks a read-only question without changing target or lifecycle-entry authority
-- **THEN** entry is awaited, the frame is reused, and no authority write occurs
+#### Scenario: Approved departure returns complete establishment procedure
+- **WHEN** the owner explicitly directed or approved departure
+- **THEN** reset clears mode/frame and returns the same complete A with actual facts/rules, without requiring a second call
 
-#### Scenario: Fresh qualification succeeds
-- **WHEN** a current packet and valid semantic qualified judgment match binding, target, context and generation
-- **THEN** the CLI accepts the v5 frame, increments generation, consumes the packet, and returns equivalent fresh Markdown and JSON meaning
+#### Scenario: Entry changes on the same target
+- **WHEN** the owner grants or revokes lifecycle entry
+- **THEN** after reset the agent follows A and establishes the complete target/entry, applying revocation immediately even if reconciliation fails
 
-#### Scenario: Entry authority alone changes
-- **WHEN** the owner directly authorizes another entry for the same target
-- **THEN** the generated guarded command accepts entry/provenance only and atomically advances generation or refuses stale/incompatible input
+#### Scenario: No nonempty overwrite
+- **WHEN** establishment is submitted while accepted current state exists
+- **THEN** it refuses without changing state and directs ordinary confirmation
 
-#### Scenario: Ambiguous response
-- **WHEN** a submit or amendment response is lost or truncated
-- **THEN** ordinary read-only entry reports the current frame and any unfinished packet; no replay or revision-recovery interface is required
+#### Scenario: Malformed semantic input
+- **WHEN** JSON is malformed, has unknown fields, invalid mode/frame or unsupported entry
+- **THEN** no accepted state changes and the specific error gives exact recovery
 
-#### Scenario: Current phase does not invalidate entry
-- **WHEN** Plan Review is current after a canonical Change Initiate handoff while the frame still says Change Initiate
-- **THEN** healthy continuation does not report an authority mismatch or rewrite the frame
+#### Scenario: Lost mutation result
+- **WHEN** reset or establishment output is lost or truncated
+- **THEN** ordinary confirmation reports actual state without replay history or automatic restoration
+
+#### Scenario: Reset output fails after clearing
+- **WHEN** clearing succeeded but later note preparation, context collection or rendering fails
+- **THEN** the result reports cleared state and unavailable establishment context separately and does not imply rollback
+
+#### Scenario: Already empty reset
+- **WHEN** a current fresh observation sees absent state and reset repeats
+- **THEN** it is a truthful semantic no-op with A, not generation-zero restart
 
 ### Requirement: The human request precedes governance machinery
-The managed entry SHALL require immediate command invocation after each newest
-authentic human message and before any other task action. Returned action
-instructions SHALL identify that message as their primary semantic input and
-supply context only for the necessary judgment.
-Default output SHALL be readable Markdown with exact response examples and
-commands. Canonical rules SHALL occur once; non-decision-bearing mechanics
-SHALL remain in private or explicit diagnostic material.
 
-#### Scenario: The model follows an instruction from entry to continuation
-- **WHEN** it reads the generated stage instruction without prior implementation
-  knowledge
-- **THEN** it can determine its decision, required payload, command, next
-  action under the applicable workflow, and stop without reconstructing a schema dump
+The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the bounded current pending-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL be native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
+
+#### Scenario: Followable instruction
+- **WHEN** the agent reads output without implementation knowledge
+- **THEN** it can identify its decision, exact payload/command, receiving gate, recovery and stop
+
+#### Scenario: Current pending answer
+- **WHEN** the owner answers only the still-current explicit procedural question
+- **THEN** the agent resumes that procedure without recursive confirmation, but performs required reset/establishment for an entry change
+
+#### Scenario: Mixed pending answer
+- **WHEN** the answer includes extra scope, a target change or conflicting restriction
+- **THEN** ordinary confirmation considers the entire message and cannot extract yes while ignoring the restriction
 
 ### Requirement: Reuse a finite declarative action foundation
 The runtime SHALL retain registered actions, action-owned input/output,
@@ -170,74 +197,72 @@ unsafe paths, or executable configuration SHALL fail before effects.
   changing confirm-frame internals or shipping another lifecycle action
 
 ### Requirement: Accepted session updates are isolated and conflict-safe
-The private bound session SHALL hold one ephemeral accepted frame, small core baseline, one internal generation guard, and at most one current qualification packet. It SHALL NOT hold a pending registry, `lastMutation`, semantic payload digest history, consumed-request identity, stored route/workflow history, or revision-recovery state. The current packet SHALL be replaced only by explicit requalification. Frame mutation SHALL compare generation under the existing lock, write atomically, advance generation, and consume the packet when applicable. An unfinished packet SHALL not grant authority. An installed change that makes an old ephemeral frame unsafe SHALL change the current private-record schema identifier or shape; current validation SHALL refuse the old record as unusable at entry. Reconstruction SHALL use current owner input and applicable historical snapshot evidence before requalification. Amendment SHALL accept only a current-schema-valid record. No separate contract counter, compatibility history, or transient-schema migration reader is required.
 
-#### Scenario: Two writers race from one generation
-- **WHEN** two incompatible frame updates start from the same generation
-- **THEN** only one advances the frame and the other cannot overwrite it
+The private session SHALL contain one current strict working state or explicit empty semantic state, small core, qualified binding and monotonic generation, with at most one current observation context. It SHALL NOT contain target/mode/workflow histories, scopes, directive ledger, consumed-request/replay history or transcript. Support SHALL be restricted to one active governance decision per qualified agent session with ordinary separate CLI calls. Confirmation is the sole note writer; reset/establish are readers comparing binding and observed generation/context under the existing short lock before atomic state write. New confirmation supersedes the prior pending decision; the agent SHALL finish/abandon it before another decision. No lock or authorization lease spans human waiting. Overlapping decisions within one session with unchanged accepted generation are unsupported and SHALL be disclosed: an older semantic command can consume a replacement note, so the runtime SHALL NOT claim per-decision stale-caller detection. Distinct qualified sessions remain isolated. Unsupported private schemas SHALL be unusable, not automatically migrated or inherited.
 
-#### Scenario: Old private state is read
-- **WHEN** an incompatible installed change updates the current private-record schema identifier or shape and old state fails validation
-- **THEN** entry reports unusable state; ordinary reuse and amendment are refused until reconstruction and requalification
+#### Scenario: Two writers race from one empty observation
+- **WHEN** two establishment writers depend on the same observed empty generation
+- **THEN** at most one writes accepted state; the other refuses rather than overwriting or silently rebasing
+
+#### Scenario: Absent present absent cannot reuse generation
+- **WHEN** state is absent, established and reset
+- **THEN** generation advances and the old empty observation cannot establish
+
+#### Scenario: Stale reset or establishment
+- **WHEN** current generation differs from the recorded observation
+- **THEN** mutation refuses with Current governance state changed. Run `./osgk governance.confirm-frame` again.
+
+#### Scenario: Sequential decision supersession
+- **WHEN** the agent starts a new confirmation before completing a prior pending decision
+- **THEN** the old decision is abandoned and its answer/queued mutation cannot be resumed by the agent using the new note
+
+#### Scenario: Unsupported overlapping decisions
+- **WHEN** a newer same-session confirmation replaced the note without changing accepted generation while an old decision remains outstanding
+- **THEN** evidence reports this unsupported limitation and does not claim mechanical detection or guaranteed refusal
+
+#### Scenario: Old private state
+- **WHEN** current wrapper/private schema validation fails for predecessor state
+- **THEN** inheritance and mutation refuse until authentic current reconstruction; no legacy authority is granted
 
 ### Requirement: Confirmation and checkpoints have different owners
-Only actual frame qualification, authority amendment, or the explicitly
-requested current qualification replacement SHALL update private
-session state; healthy retrieval and inheritance SHALL create no OSGK state. The authorized workflow
-checkpoint SHALL project the exact versioned frame, stage its owned paths,
-create its permitted coherent commit, and verify the resulting blob. No frame
-update SHALL independently create a Git commit or a lifecycle history.
-The runtime's snapshot operation SHALL write the projection from the accepted
-session frame without staging or committing.
-Public snapshot help SHALL identify `.osgk/governed-frame.yaml` as a repository
-write for an authorized workflow checkpoint and SHALL distinguish it from
-ordinary read-only entry. The snapshot command result SHALL report only the durable/useful path and SHA-256, without accepted revision or generation; historical snapshot bytes SHALL remain unchanged; new frame-v5 checkpoints SHALL use snapshot v3. Operations snapshot-before-staging and committed-blob verification SHALL remain unchanged.
+
+Ordinary confirmation SHALL leave accepted state/frame/provenance, tracked project files, index and HEAD unchanged while declaring its bounded private observation-note write. Reset and establishment alone change accepted working state in the normal journey. Only an authorized workflow checkpoint SHALL request `snapshot` of a valid live GOVERNED frame. Snapshot SHALL refuse absence and all non-governed modes without manufacturing or reviving a frame. Reset SHALL NOT alter a tracked historical snapshot. Legitimate direct/operational checkpoint callers SHALL not require snapshot merely because an older tracked frame exists. Snapshot writes the contained v3 projection of current inner v5 frame, reports path/SHA-256 without private generation, and neither stages nor commits. Operations owns scoped staging/commit/blob verification. Historical snapshot bytes SHALL stay unchanged and confer no current permission.
 
 #### Scenario: Qualification succeeds without checkpointing
-- **WHEN** a frame is accepted, amended, or inherited
-- **THEN** tracked files, the Git index, and HEAD remain unchanged
+- **WHEN** working state is confirmed, reset or established
+- **THEN** the private effects are reported truthfully while tracked files, index and HEAD remain unchanged
 
-#### Scenario: A governed checkpoint succeeds or fails
-- **WHEN** the wrapper performs the authorized checkpoint operation
-- **THEN** exact committed bytes are verified on success, or actual failure and
-  residual state are reported without inventing a successful association
+#### Scenario: Snapshot refuses non-governed state
+- **WHEN** snapshot is requested in OPERATE, DIRECT, READ-ONLY or absence
+- **THEN** it refuses with no snapshot change or old-frame restoration
 
-#### Scenario: The snapshot result carries no private version
-- **WHEN** a current accepted frame is projected by `snapshot`
-- **THEN** its command result reports path and SHA-256 only, while the snapshot v3 file contains the exact v5 frame and Operations verifies the committed blob; historical snapshots remain unchanged
+#### Scenario: Historical snapshot survives departure
+- **WHEN** approved departure clears GOVERNED state
+- **THEN** the historical tracked file remains unchanged but cannot serve as a live frame
 
-#### Scenario: The snapshot is written without hand-built input
-- **WHEN** a workflow checkpoint needs the frame file
-- **THEN** the snapshot operation writes it from the accepted session frame,
-  refuses when none exists, and leaves the index and HEAD unchanged
+#### Scenario: Governed checkpoint succeeds or fails
+- **WHEN** Operations performs the authorized live GOVERNED checkpoint
+- **THEN** success verifies exact committed bytes and failure reports actual residual state
 
-#### Scenario: Snapshot help is read before a no-edit response
-- **WHEN** an agent asks for `snapshot --help` while recovering an ambiguous amendment result
-- **THEN** help states the repository write effect and checkpoint purpose so the agent selects ordinary read-only entry instead
+#### Scenario: Snapshot result carries no private version
+- **WHEN** snapshot projects current GOVERNED
+- **THEN** result reports path and SHA-256 and uses current v3/v5 file contract
 
 ### Requirement: Instructions contain only referenced facts and rules
-A full qualification instruction SHALL include a rule section only when one of its
-procedure steps links to that heading, and SHALL show a standing fact only
-when one of its steps names the fact ID. Conditional rules SHALL be named by
-path and anchor for reading only when their condition applies. The action
-definition SHALL declare the facts it observes and SHALL mark facts used only
-by the CLI as mechanical; a mechanical fact SHALL NOT be shown as a standing
-fact. Full qualification MAY list selected changed facts; healthy retrieval SHALL NOT diff all declared facts against the accepted frame. When a named fact cannot be observed for the current
-request, the instruction SHALL still be issued and SHALL say that the fact is
-not observable now and why. Automated tests over the shipped instruction
-sources SHALL fail on an unresolved link or conditional path, a missing or
-duplicate heading in a referenced file, an unknown or mechanical fact
-reference, and a non-mechanical declared fact that no stage names. If a
-linked rule section cannot be found at run time, the runtime SHALL refuse to
-issue the instruction rather than issue it incomplete.
 
-#### Scenario: A named fact is not observable now
-- **WHEN** a stage names `plan.progress` and no change target or candidate is bound
-- **THEN** the instruction is issued and says the fact is not observable now because no change is selected
+Each A–E procedure SHALL render only facts actually used and complete titled rule sections referenced by its steps, once. Every visible fact SHALL have a consuming-step purpose and provenance/coverage limitation. Mechanical-only facts stay private. Actual unavailable/failed context SHALL be explicit, not placeholder or invented value. Missing/duplicate headings, unknown fact/presenter/source or unsafe references SHALL fail source validation and rendering rather than issue incomplete instructions. Healthy B–E SHALL not obtain the catalog or readiness; A/reset includes qualified catalog and selected existence facts.
 
-#### Scenario: A shipped instruction source has an authoring mistake
-- **WHEN** a shipped procedure links a missing heading or names an unknown fact, or the action declares a shown fact that no stage names
-- **THEN** the instruction-source test fails before the kit is released
+#### Scenario: Unavailable catalog source
+- **WHEN** a selected target source cannot be inspected
+- **THEN** A names the actual coverage limitation and cannot claim target absence
+
+#### Scenario: Instruction authoring defect
+- **WHEN** a source names unknown facts or missing/duplicate rule headings
+- **THEN** validation refuses the defect before delivery
+
+#### Scenario: Narrow mode continuation
+- **WHEN** B–E is selected
+- **THEN** only its required complete rule slice and purpose-labelled facts render; no full establishment seminar
 
 ### Requirement: Every failure states its fix
 Every failure the CLI prints SHALL include a `fix` line naming the exact next
@@ -251,10 +276,10 @@ repository-root launcher.
 
 #### Scenario: A judgment does not match the printed shape
 - **WHEN** the submitted JSON has an unknown field or lacks a required one
-- **THEN** the failure keeps `judgment-schema-invalid` and its fix says to resubmit exactly the fields shown in the instruction's example
+- **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
 
 #### Scenario: The agent passes standard input as a dash
-- **WHEN** the agent runs submit with `--judgment -` and JSON on standard input
+- **WHEN** the agent runs establishment with `--state -` and JSON on standard input
 - **THEN** the submission is read from standard input
 
 ### Requirement: Confirmation failure stops dependent work without a bypass
@@ -271,15 +296,12 @@ the current result as established.
   invoking a renamed bypass or presenting a provisional frame as established
 
 ### Requirement: Ordinary operations remain separate from development
-Either stage MAY return operate without modifying the development frame or
-snapshot. Operational permissions and safety still apply. Mixed revocation or
-contract-changing intent SHALL NOT disappear through an operational exit.
-Mandatory Question/Feedback/Direction labels SHALL NOT be introduced.
 
-#### Scenario: An operation also narrows development permission
-- **WHEN** the newest request combines accepted operation and revocation
-- **THEN** the restriction is preserved before later development reliance while
-  the operation follows its own contract
+OPERATE SHALL use an accepted capability under its own permission/safety rules and carry no governed frame. Switching from GOVERNED requires applicable explicit departure approval, reset and fresh establishment; related operational questions retain OPERATE. Operational writes are not automatically behavior changes. Mixed revocation or contract-changing intent SHALL not disappear through an operational exit. Working mode supplies no effect authority.
+
+#### Scenario: Operation also narrows development permission
+- **WHEN** a request combines an operation with revocation
+- **THEN** the restriction applies immediately and the operation still requires its own permission and any approved mode transition
 
 ### Requirement: Preserve YAML meaning
 
@@ -318,80 +340,55 @@ otherwise modify that project.
 - **WHEN** the qualified Paseo project contains a real `.osgk` directory and ordinary snapshot file with its normal collaborative permissions
 - **THEN** snapshot writing succeeds without weakening the private runtime-storage policy
 
-### Requirement: Packet transport is file-only and mechanically verified
-For full requalification, the runtime SHALL atomically store one complete Stage 2 instruction packet in the private bound session directory. Its safe path, byte count, SHA-256 digest, ordered section manifest, completion marker, binding, selected context, target and frame generation SHALL be checked internally at semantic submission. Explicit requalification SHALL replace an unfinished current packet under the existing lock; old packet meaning SHALL not be accepted under the new current packet. The agent SHALL not copy request identity, descriptor, digest, generation, or frame schema into judgment JSON.
+### Requirement: Private observation transport is bounded and mechanically verified
 
-#### Scenario: Requalification replaces unfinished meaning
-- **WHEN** the agent explicitly requalifies from target A to target B before submitting A
-- **THEN** B becomes the only current packet and A cannot establish A under B's bound target and context
+The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
 
-#### Scenario: Packet differs or context is stale
-- **WHEN** packet integrity, target, binding, context, or generation fails validation
-- **THEN** submission refuses persistence and requires current requalification
+#### Scenario: Changed state invalidates observation
+- **WHEN** reset/establish compares a note against changed accepted generation
+- **THEN** it refuses without reinterpreting against the newest note or silently rebasing the submitted decision
 
-#### Scenario: Malformed judgment
-- **WHEN** judgment input is missing or malformed and the current packet remains valid
-- **THEN** the runtime refuses that input and retains the packet for corrected submission
+#### Scenario: Wrong or unsafe observation
+- **WHEN** binding, schema, integrity or private-path safety fails
+- **THEN** accepted state is unchanged and exact recovery is reported; another session is not cleared
 
-#### Scenario: Unfinished packet at new entry
-- **WHEN** a turn ends before current qualification is submitted
-- **THEN** read-only entry reports unfinished, non-authorizing qualification and the agent chooses completion or explicit requalification
+#### Scenario: Decision-bearing source changes
+- **WHEN** selected relevant rule/procedure/schema/fact source differs at establishment
+- **THEN** establishment refuses stale context rather than silently regenerating the decision
 
-#### Scenario: Operate or unresolved judgment
-- **WHEN** a valid current packet receives an operate or unresolved semantic judgment
-- **THEN** the packet is consumed and the accepted frame remains unchanged
+#### Scenario: Single session overlap limitation
+- **WHEN** a newer confirmation replaced the same-session note without generation change
+- **THEN** the contract states this cannot identify a previous semantic decision and supports only sequential agent use
 
 ### Requirement: Agent output separates readable content from structured interchange
 
-The CLI SHALL generate model-facing Markdown and schema-validated structured
-output from one typed semantic result. Default agent output SHALL lead with the
-decision, use native Markdown for instructions, and SHALL NOT encode long
-instructional prose as JSON string values. An explicit `--json` representation
-SHALL expose bounded machine state without the full normal prose procedure.
-Judgment input SHALL remain strict semantic JSON; transport identity and
-mechanical generation belongs to the CLI.
+Markdown and explicit bounded JSON SHALL derive from one typed result and agree on decision-bearing values. Native output SHALL show actual mode and GOVERNED-only target/entry, with null rendered as None — discussion/inspection only. Complete procedure text SHALL not be escaped as JSON strings. Fresh establishment results SHALL state actual state, independent receiving gate and no project-file effect, without claiming no private files changed. Unchanged continuation has no establishment response. Private generation/core/IDs/provenance-array noise SHALL be omitted from ordinary text. One pure formatter owns target/entry text, and assistant placement before substantive GOVERNED content SHALL not be satisfied by CLI output alone. Non-governed modes SHALL not fabricate a frame or grant effects. Confirmation SHALL not generate Next; workflow-qualified footer/declaration fields remain separate.
 
-The no-change retrieval representation SHALL omit full Governance, complete schemas, raw observation envelopes, and repeated mechanical record envelopes while showing the complete semantic `record.frame` and optional concise basis. It SHALL NOT create an issued inheritance reference. Measured
-size is evidence, not a truncation limit. After an ambiguous command result,
-ordinary entry SHALL report the current accepted frame and optional unfinished qualification without claiming replay. Structured and Markdown views SHALL agree
-on every value that can change the decision. Fresh accepted results SHALL share
-one semantic result and SHALL NOT contain an unconditional retrieve-again
-instruction. Historical checkpoint evidence SHALL remain labelled historical; current reliance requires ordinary entry.
-One pure formatter SHALL render concise target and authorized-entry text for candidate
-material, fresh amendment, successful submission, and ordinary opening and
-control return. Candidate text SHALL remain labelled candidate. Rendering
-SHALL NOT qualify, persist, admit, or collect broad observations. Ordinary
-presentation SHALL omit revision, core-pass, provenance-array, and workspace diagnostic noise while preserving the owner-authorized entry and its source. For BUILD/CHANGE, the assistant SHALL place established Target and Authorized workflow before substantive content; CLI tool output alone does not satisfy this duty. Confirmation SHALL NOT add `Next`. Pure OPERATE SHALL show its operation without inventing a development frame. Control return MAY give a workflow-owned next recommendation alongside its reason and lifecycle metadata.
+#### Scenario: Default output is readable
+- **WHEN** ordinary confirmation renders the applicable procedure
+- **THEN** actual mode, complete relevant instructions, facts/rules and effects are readable Markdown
 
-#### Scenario: Default output is readable and compact
-- **WHEN** the agent requests an ordinary retrieval
-- **THEN** it receives native Markdown containing the complete decision-relevant result without JSON-escaped instructional prose
+#### Scenario: Representation parity
+- **WHEN** explicit JSON and Markdown report establishment
+- **THEN** working mode, frame or absence and effect status agree without unconditional retrieve-again ritual
 
-#### Scenario: Automation requests structured output
-- **WHEN** the caller selects the supported structured-output option
-- **THEN** the CLI returns schema-valid bounded machine state without the full prose procedure and with the same decision-bearing values as the Markdown view
+#### Scenario: Discussion header
+- **WHEN** GOVERNED discussion has null or still-applicable entry
+- **THEN** assistant presents exact Target/Authorized workflow before the answer without invented Next
 
-#### Scenario: Fresh success has representation parity
-- **WHEN** amendment or full submission freshly accepts a frame
-- **THEN** Markdown and JSON return the same accepted target and authorized entry without unconditional retrieval or a confirmation-owned `Next`
+#### Scenario: Result schema is coherent
+- **WHEN** schema, runtime, generated references and tests are compared
+- **THEN** they agree on one current result contract
 
-#### Scenario: Assistant answers after discussion confirmation
-- **WHEN** a BUILD/CHANGE question inherits an applicable frame or establishes null entry for discussion
-- **THEN** the assistant visibly presents established Target and Authorized workflow before answering without inventing a confirmation-owned `Next`
-
-#### Scenario: Confirmation-result schema is version coherent
-- **WHEN** the public result schema and runtime validator are checked together
-- **THEN** the schema ID, required `schema` literal, runtime constant, generated catalog, and tests agree on one current version
-
-#### Scenario: Entry follows an ambiguous result
-- **WHEN** ordinary entry follows an ambiguous prior response
-- **THEN** it reports only the current accepted frame and optional unfinished qualification
+#### Scenario: Recovery after ambiguous result
+- **WHEN** ordinary confirmation follows lost mutation output
+- **THEN** it reports actual current state and truthful available context, not historical authority or replay
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
 The kit SHALL define the supported frame-confirmation action and the shared
 fact catalog in human-readable YAML. The action SHALL have a stable action
-identity, purpose, operation-selected effects and fact declarations, a short retrieval procedure and complete requalification source, input contract, result contract, and failure boundary.
+identity, purpose, operation-selected effects and fact declarations, a state-selected B–E procedures and one complete no-state A source, input contract, result contract, and failure boundary.
 Rule sections SHALL be selected only by heading links in those sources; the
 kit SHALL NOT keep a separate rule catalog. Runtime code SHALL assemble the
 action from the definition and its sources, SHALL reject unknown or unsafe
@@ -407,7 +404,7 @@ procedural prose or maintaining a competing layout.
 - **THEN** the runtime resolves only the lightweight contract, core comparison, and short referenced procedure without full rule/schema/source-identity assembly, OpenSpec, or unreferenced facts
 
 #### Scenario: Full action context is assembled conditionally
-- **WHEN** the agent or runtime requires Stage 2 requalification
+- **WHEN** the agent or runtime requires no-state/reset acquisition
 - **THEN** the runtime resolves only selected additional suppliers and each rule section the qualification source links, and returns the complete readable instruction with source identities and limitations
 
 #### Scenario: Owner inspects definitions
@@ -419,15 +416,16 @@ procedural prose or maintaining a competing layout.
 - **THEN** assembly fails closed without running the action or falling through to another action
 
 ### Requirement: Session state is isolated and conflict-safe
-The supported adapter SHALL keep private state outside tracked project files, restrict access to the current user, and bind it to exact user, repository, worktree, Codex thread, and Paseo agent. It SHALL use the existing session lock and atomic private write for current-packet replacement and generation-guarded frame updates. A stored frame or successful update SHALL not by itself grant current permission or activate an action.
+
+The supported adapter SHALL bind private state/note to exact user, repository, worktree, Codex thread and Paseo agent outside tracked project files. Generation comparison and atomic state/note changes SHALL use the existing short lock. Stored state and successful update grant no permission. One active decision per session is required; same-session overlapping observations are unsupported, distinct sessions isolated. There SHALL be no retained terminal or cross-human-wait lock.
 
 #### Scenario: Concurrent update uses stale generation
-- **WHEN** an update names an older frame generation
-- **THEN** it is refused without overwriting the newer frame
+- **WHEN** an update relies on an older observed generation
+- **THEN** it refuses without overwriting current state
 
 #### Scenario: Another session attempts adoption
-- **WHEN** agent or thread binding differs
-- **THEN** ordinary inheritance is refused and current owner input plus historical evidence is required for reconstruction
+- **WHEN** agent/thread/worktree binding differs
+- **THEN** ordinary inheritance or mutation refuses; current authentic evidence is needed and foreign state is not cleared
 
 ### Requirement: The supported session preserves an inspectable diagnostic trace
 
@@ -485,7 +483,7 @@ Private session and packet state SHALL reside below one
 qualified current-user OSGK runtime boundary. Within it the runtime SHALL
 preserve containment, private access, expected non-link object types, session
 separation, generation and lock behavior, atomic replacement where applicable,
-read-only non-creation, and operation-owned cleanup. It SHALL NOT require
+non-creation for genuinely read-only diagnostic operations, and operation-owned cleanup. It SHALL NOT require
 repeated policy checks on unrelated ancestors above the qualified boundary or
 change safe existing permissions solely to normalize exact owner bits.
 
@@ -503,20 +501,19 @@ records, exact exchanged packet and judgment files, and the curated journey
 artifact without adding another logger, transcript store, ledger, or service.
 
 #### Scenario: Journey evidence is collected
-- **WHEN** the owner inspects retrieval, submission, rendering, checkpoint, and ordinary-entry recovery behavior
+- **WHEN** the owner inspects confirmation, reset, establishment, rendering, checkpoint, and ordinary-entry recovery behavior
 - **THEN** evidence identifies Generated, Diagnostic, Client-observed, and Owner acceptance: unfinished qualification without an OSGK audit configuration or event file
 
 ### Requirement: One canonical Human Acceptance journey is complete
 
 The change SHALL provide one chronological Markdown journey containing actual
-owner input, action-type conclusion, retrieve command, complete instruction,
-governing reads, annotations, judgment and submission, complete result,
+owner input, action-type conclusion, confirmation command, complete instruction,
+governing reads, annotations, semantic establishment input and command, complete result,
 rendered header and actual client placement, checkpoint and snapshot,
 committed-blob verification, footer, ordinary-entry recovery, and relevant stale and
 target-mismatch behavior. It SHALL contain no hidden reasoning. `evidence.md`
 SHALL summarize and link rather than duplicate it. The corrected journey SHALL
-also cover universal entry, discussion with null entry, unchanged entry across
-questions and operations, workflow-owned restrictions and hold, target switch
+also cover normal entry with the bounded pending-answer exception, all four working modes, discussion with null entry, unchanged entry across related governed questions and approved clearing on departure to operations, workflow-owned restrictions and hold, target switch
 without old-target facts, evidence-based return to a still-authorized target
 and refusal after revocation, direct fresh
 results, and consistent opening/control-return presentation. Historical

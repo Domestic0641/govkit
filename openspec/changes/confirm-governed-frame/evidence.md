@@ -8441,3 +8441,89 @@ Checkpoint paths are findings.md and evidence.md only. Current Plan Review snaps
 Owner-supplied reviewed source: `c65df4a241a78afecd335fd1c64ca107ac39a939`. Clean immutable change base: `816284052ca163a8d690b1848867a123cefb8c1f`. Awaited confirmation retained the applicable change/Plan Review frame. Root AGENTS/Governance, exact OpenSpec 1.8.0 healthy preflight, and actual-session placement passed. The complete sequential-session roadmap review episode and current baseline confirm stability for adoption only, including the approved limited transport and private-note effect.
 
 Only the reviewed collection was copied. Every source file matches its committed bytes except the review-history index, which additionally retains Issue #95/#98 links; both local historical files remain byte-identical to the change base. No whole-main merge or local-history deletion occurred. Completed Task 29, all source and plan artifacts, complete CWS packet and historical captures remain unchanged. Adoption resolves strategic fit for the approved correction, not plan stability or implementation proof. Next is the already-approved Change Update → Plan Review.
+
+
+## CWS Change Update — corrected complete plan, 2026-10-01
+
+Immutable correction base: `38100546afb727c41f97dd02f25b13a7f29d7044`, the reviewed sequential-session roadmap adoption after owner-requested clean `81628405`. The canonical repository, bound branch, registered non-primary worktree and actual startup/PASEO_AGENT_CWD were qualified; exact OpenSpec 1.8.0 preflight, healthy Doctor, schema status and artifact instructions resolved proposal/design/three existing deltas/tasks. No new schema artifact or implementation file was created. Owner's exact CWS planning sequence, six final Stage 2 dispositions, private-note/sequential limitation approval and reviewed roadmap `c65df4a2` qualify this correction. No unresolved transport design or private-write allowance remains; full per-decision stale-caller protection is deliberately excluded, not claimed passed.
+
+The complete packet remains byte-identical, SHA-256 `1d8b4297ef458b835bdaa2b0d050081c5114d814802ef5c4394ef52ea6833343`. Full proposal/design predecessor bodies remain historical; their former Issue #99 links resolve through explicit preserved anchors. New controlling sections integrate the packet's §§2–14 through concrete contracts, canonical draft locators, Documentation Plan, AE1–AE5/HA1–HA3 and successor Task 30. Checked predecessor task lines are byte-identical; 28.10 remains open. Pending 29.9–29.12 route to revised successor journeys instead of obsolete dormant-frame/amendment cases. CLI Apply tracks 233 units, 215 complete and 18 pending: 28.10, 29.9–29.12 and 30.1–30.13. No delivery check was newly completed.
+
+Correction-owned paths: proposal.md, design.md, tasks.md; specs/agent-action-runtime/spec.md, specs/governance-action-qualification/spec.md, specs/governed-work/spec.md; evidence.md and plan-review.md. Reviewed roadmap/histories, runtime/source/installed rules, complete packet and historical captures are not correction mutations. The Plan Review frame snapshot remains current and byte-identical. Protected behavior changes keep skip_specs absent/false. Every accepted correction remains inside Item 1, without later-item absorption, placement implementation, canary dispatch or acceptance/publication authority.
+
+### Archive applicability — OpenSpec 1.8.0
+
+Show's complete deltas-only inventory contains 60 operations: runtime 26 ADDED; qualification 11 ADDED and 8 REMOVED; governed-work 11 ADDED and 4 MODIFIED. Each ADDED title has no accepted counterpart; each REMOVED title exists and retains explicit reason/migration. Each MODIFIED requirement exists and preserves the full accepted scenario set, not just matching requirement titles. Direct semantic comparison changes obsolete guarded amendment/unconditional invocation/dormant operation scenarios to reset/establishment, current pending answers and fresh return, and reconciles informed DIRECT with retained effect gates. Counts: Phase-first 22 accepted/25 delta; concise surfaces 17/19; owner input 11/12; accepted operation 4/7. No accepted scenario is silently omitted; no accepted-spec mutation or archive invocation occurred. Strict validation passes after direct comparison. This is archive applicability, not archive or delivery proof.
+
+| Capability | Operation | Exact delta requirement | Accepted counterpart disposition |
+| --- | --- | --- | --- |
+| agent-action-runtime | ADDED | Current working state has a strict four-mode union | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | The governed frame contains target and owner-authorized entry | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Target acquisition enforces owner-entry compatibility without workflow admission | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Confirmation leaves immediate action to the agent and workflow | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Ordinary retrieval selects the current-state procedure before target-specific facts | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Confirmation, reset and establishment have explicit effects | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | The human request precedes governance machinery | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Reuse a finite declarative action foundation | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Accepted session updates are isolated and conflict-safe | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Confirmation and checkpoints have different owners | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Instructions contain only referenced facts and rules | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Every failure states its fix | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Confirmation failure stops dependent work without a bypass | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Ordinary operations remain separate from development | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Preserve YAML meaning | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Enforce all filesystem boundaries | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Private observation transport is bounded and mechanically verified | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Agent output separates readable content from structured interchange | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Owner-readable YAML definitions drive context assembly | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Session state is isolated and conflict-safe | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | The supported session preserves an inspectable diagnostic trace | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Production readiness depends on separately reviewed cross-client and platform qualification | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Keep governed records distinct from session observability | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Use a minimum private runtime boundary | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | Supplemental OSGK audit is absent | No accepted counterpart; new contract |
+| agent-action-runtime | ADDED | One canonical Human Acceptance journey is complete | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | No-state acquisition receives a compact governed-target catalog | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Each fact owns one reusable presentation | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Presentation participates in current qualification integrity | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Make fact declarations enforceable | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Preserve applicable facts and diagnostics | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Catalog facts resolve through a validated supplier registry | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | One YAML fact catalog supplies applicable Governance facts | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Observation provenance controls reuse | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Facts never establish semantic authority | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Catalog projections remain generated and testable | No accepted counterpart; new contract |
+| governance-action-qualification | ADDED | Selected target facts invoke only required source operations | No accepted counterpart; new contract |
+| governance-action-qualification | REMOVED | Qualification begins from an explicit operation request | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | Neutral facts compose authoritative structured suppliers | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | The fact contract is versioned, neutral, and explainable | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | The first policy checks only Plan Review Preflight structure | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | One manifest owns the deterministic fact definitions | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | Generated machine and human fact projections cannot drift | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | Qualification is read-only and fail-closed | Accepted requirement explicitly removed; reason/migration preserved |
+| governance-action-qualification | REMOVED | Later shadow qualification has a bounded evidence contract | Accepted requirement explicitly removed; reason/migration preserved |
+| governed-work | ADDED | Governed frame meaning has one canonical shared owner | No accepted counterpart; new contract |
+| governed-work | ADDED | Continuation distinguishes entry authority from current workflow | No accepted counterpart; new contract |
+| governed-work | ADDED | Non-governed working modes retain continuity without a frame | No accepted counterpart; new contract |
+| governed-work | ADDED | Complete canonical procedure and conditional consumers | No accepted counterpart; new contract |
+| governed-work | ADDED | Contextual intent judgment includes routing | No accepted counterpart; new contract |
+| governed-work | ADDED | A confirmed governed frame is reusable action input | No accepted counterpart; new contract |
+| governed-work | ADDED | Current-input applicability is checked proportionately | No accepted counterpart; new contract |
+| governed-work | ADDED | Canonical governance surfaces support rendered projections | No accepted counterpart; new contract |
+| governed-work | ADDED | Shared instruction authoring has one documentation owner | No accepted counterpart; new contract |
+| governed-work | ADDED | Supporting direct and documentation paths remain outside governed frame authority | No accepted counterpart; new contract |
+| governed-work | ADDED | Owner-directed transitions and procedural replies preserve current permission | No accepted counterpart; new contract |
+| governed-work | MODIFIED | Phase-first operating-mode routing | Accepted requirement fully replaced with preserved scenario set |
+| governed-work | MODIFIED | Canonical concise governance surfaces | Accepted requirement fully replaced with preserved scenario set |
+| governed-work | MODIFIED | Owner input uses Question, Feedback, and Direction | Accepted requirement fully replaced with preserved scenario set |
+| governed-work | MODIFIED | Accepted project operation is distinct from Governance Kit development | Accepted requirement fully replaced with preserved scenario set |
+
+### Fidelity, proof and writing reconciliation
+
+Preserved: exact target-kind/entry matrix, null discussion, independent receiver gates, unchanged automatic successor entry, immediate holds/revocations, real default/placement foundation boundaries, inner v5/v3 historical bytes, privacy, finite recovery, three canary groups and explicit HA1–HA3. Invalidated for CWS: dormant-frame retention, unconditional every-message entry, guarded amendments, physically read-only confirmation, matching prior canary assumptions and stronger per-decision concurrency. Prior canaries/tests remain evidence of their own contracts. The approved note only guarantees binding/generation freshness within one sequential session; unchanged-generation overlapping semantic callers remain unsupported.
+
+Proof Method Gate compares focused deterministic checks with bounded behavioral observation. Schema/race/rendering/source checks answer mechanics; static text cannot show informed owner choice or actual interpretation. Exactly three bounded fixture journeys are retained with A14/B13/C12 detailed local drafts, hard-watchdog prequalification, independently bounded nested work, frozen later numeric run conditions, full sanitized traces, per-claim producer assessment and independent challenge. No fourth suite, scorer/platform/logger, paid replacement or broad rerun is added. Existing guide/inventory updates name trigger, risk, limit and evidence reuse. No current CWS mechanics or judgment is reported as proved by plan validation.
+
+Same-context rewrite was invoked over proposal, design, all three deltas, Task 30 and the correction/handoff explanation. Reader inventory: owner deciding readiness; repository-only executor needing exact contracts/drafts; lifecycle reviewer needing changed/preserved meaning. An actual attempt replaced “the transport is resolved internally” with named note writer/readers, binding/generation checks and the exact unsupported overlap; replaced “implement working modes” with strict union, real empty-state contract and A–E canonical locators; separated mode/permission and procedural/current versus mixed answers. Proposal leads with practical outcome and preserves AE/HA distinctions. Design orders state → commands → canonical instructions → selected facts → note → recovery → Documentation Plan. Normative SHALL conditions, accepted scenario identities, commands/schema identifiers, substantive packet drafts and completed historical tasks were substantially retained for precision. Task descriptions carry concrete effects/proof plus exact local locators. No editorial inference selected a new authority or design. Legacy Issue #96 task-status references were already stale at the immutable base; their old paragraph is historical under current precedence and is not a Task 30 execution source.
+
+Verification: strict OpenSpec passed; current CWS plan/task links and substantial-draft anchors resolve; packet hash, every checked predecessor task and pending 28.10 were directly compared; changed scopes and whitespace passed. Do not run implementation suites for a plan-only correction. Freeze the exact working commit/tree and handoff to Plan Review; Update owns no stability decision.

@@ -1,20 +1,28 @@
 ## ADDED Requirements
 
-### Requirement: Full qualification receives a compact governed-target catalog
+### Requirement: No-state acquisition receives a compact governed-target catalog
 
-Full target-acquiring requalification SHALL receive a bounded repository-derived catalog of active roadmap, improvement and existing-change identities, canonical branch evidence where applicable, qualified default/current branch and worktree, repository identity, prior candidate and genuine session binding. The catalog enumerates canonical existing candidates; absence SHALL NOT bar acquisition of an authentically requested new roadmap, improvement or change, and an existing match SHALL NOT be invented as new. The catalog SHALL expose only mechanical facts needed to acquire target kind/identity and derive new/existing compatibility; the newest authentic owner message remains agent-visible conversational input, not a catalog fact or copied packet/session/audit payload. It SHALL NOT supply plan completeness, stable review, task completion, delivered state or Human Acceptance as Governance admission facts. Ordinary unchanged entry SHALL retain its cheap core selection and SHALL NOT fetch this catalog.
+Procedure A/no-state/reset SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy B–E SHALL select only required core/current-state facts, not a catalog.
 
 #### Scenario: Similar names across kinds
-- **WHEN** one owner reference can identify both a roadmap and a change
-- **THEN** the selected catalog exposes both candidates and qualification returns unresolved unless authentic owner meaning disambiguates them
+- **WHEN** one reference could identify a roadmap and change
+- **THEN** A exposes both and asks without branch-based tie breaking
 
 #### Scenario: Branch differs from owner target
-- **WHEN** the owner explicitly names a roadmap while the current branch is `change/foo`
-- **THEN** `foo` remains candidate branch evidence and cannot override the roadmap target
+- **WHEN** the owner names roadmap while branch suggests change foo
+- **THEN** foo remains candidate evidence and cannot override owner target
 
-#### Scenario: Existing target and new target
-- **WHEN** the selected change identity is present or absent in canonical current evidence
-- **THEN** new/existing is derived for compatibility at that time and is not stored in the frame
+#### Scenario: New and existing all target kinds
+- **WHEN** qualified inspected sources establish presence or absence of selected roadmap/change/improvement
+- **THEN** the agent derives existence for compatible entry and does not persist it
+
+#### Scenario: Branch-only target
+- **WHEN** selected identity exists only on a known relevant branch
+- **THEN** catalog reports its actual source and does not invent a new target
+
+#### Scenario: Incomplete or archived coverage
+- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
+- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
 
 ### Requirement: Each fact owns one reusable presentation
 
@@ -28,7 +36,7 @@ meaningful values, provenance, absence/unavailable/conflict/failure
 distinctions, multiline content, definition/freshness identity, and Git
 porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
 Rendering SHALL
-actually dispatch the declared presenter in both stages. Unchanged values SHALL
+actually dispatch the declared presenter in every selected procedure. Unchanged values SHALL
 appear once; changed values SHALL show before/after. Exact multiline content
 SHALL remain readable rather than hidden inside escaped JSON strings.
 
@@ -49,19 +57,20 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
 ### Requirement: Presentation participates in current qualification integrity
-Full requalification SHALL bind decision-bearing presentation source content or reproducible exact identity into its current private packet. Replacing a procedure, rule, schema, or selected fact presentation after issue SHALL make that packet stale. Direct authority amendment SHALL use entry's generated `--if-generation N` guard and validation against the installed current private-record schema without creating a full packet. The agent SHALL supply only owner-authorized entry and provenance. Healthy retrieval SHALL not hash all Governance sources or build a generic dependency graph.
 
-#### Scenario: Fact presentation changes after issue
-- **WHEN** selected decision-bearing presentation changes before submission
-- **THEN** the current packet is refused without changing the accepted frame
+Selected decision-bearing procedure/rule/schema/fact presentation identity SHALL be bound into the sole private observation context. Establishment SHALL recheck relevant selected sources, binding, current schema and privately observed generation under lock; stale context refuses before accepted-state write. No public generation/request/hash argument SHALL be required. Confirmation SHALL not hash all Governance sources or construct a dependency graph. One active decision per session is supported; a new confirmation cancels prior pending meaning voluntarily, and unchanged-generation overlapping decisions are explicitly unsupported.
 
-#### Scenario: Direct amendment is stale or incompatible
-- **WHEN** generation is stale or the current private-record schema rejects the record
-- **THEN** amendment is refused without applying the payload
+#### Scenario: Fact presentation changes after observation
+- **WHEN** selected decision-bearing source changed before establishment
+- **THEN** establishment refuses without changing state and directs ordinary confirmation
 
-#### Scenario: Current packet is replaced
-- **WHEN** a new explicit requalification supersedes an unfinished qualification
-- **THEN** only the new packet is current and semantic submission resolves it without an agent-authored request identity
+#### Scenario: Observed generation is stale
+- **WHEN** accepted generation changed before reset or establishment
+- **THEN** the locked private comparison refuses with no silent rebase
+
+#### Scenario: Current observation is replaced
+- **WHEN** a new confirmation starts a new sequential decision
+- **THEN** the prior pending decision is abandoned; replacement does not claim per-decision mechanical identity
 
 ### Requirement: Make fact declarations enforceable
 
@@ -188,8 +197,8 @@ that require it. Each fact SHALL retain its own projection, validation,
 provenance, freshness, applicability, and typed failure contract. The mapping
 SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
 generic cache, or a dataflow engine.
-Applicability SHALL NOT imply selection. Frame entry, amendment,
-requalification, submission, and rendering SHALL each declare and honor their
+Applicability SHALL NOT imply selection. Frame confirmation, reset,
+establishment, and rendering SHALL each declare and honor their
 own exact selection before suppliers run. Governance SHALL NOT select full
 OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
 or workflow readiness. The receiving lifecycle SHALL retain those checks.
@@ -210,10 +219,10 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 - **WHEN** the newest request concerns target B while the bound candidate and
   stored target-specific observations concern target A
 - **THEN** the runtime selects no A-specific fact for B, issues or validates a
-  fresh target-acquisition packet, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
+  fresh no-state/reset acquisition context, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
 
 #### Scenario: Governance does not perform lifecycle admission
-- **WHEN** entry, amendment, requalification, submission, or rendering needs no
+- **WHEN** confirmation, reset, establishment, or rendering needs no
   OpenSpec lifecycle readiness result
 - **THEN** Preflight, Status, Apply, Archive, templates, and unrelated facts are
   not invoked, while a later selected lifecycle performs its required checks

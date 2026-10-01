@@ -2,60 +2,79 @@
 
 ### Requirement: Governed frame meaning has one canonical shared owner
 
-Governed BUILD/CHANGE SHALL use one v5 semantic frame containing schema identity, acquired target kind and identity with optional qualified roadmap relationship, and compatible owner-authorized lifecycle entry with authentic provenance. The canonical frame standard SHALL own those meanings and continued applicability. The routing standard SHALL own current-owner-input interpretation and workflow handoffs. Governance and managed entry SHALL point to those owners. Derived new/existing and placement, current workflow, phase, continuation directive, action, scope, sequence, checkpoint, disposition, and recommended next action SHALL remain outside the frame. Stored bytes, facts and rendered text SHALL NOT create authority. The target-kind compatibility table SHALL be the canonical namespace for non-null owner entries; null SHALL express no authorized lifecycle entry for discussion. Direct work and standalone documentation SHALL be supporting non-frame paths. A receiving workflow SHALL apply its own gate.
+The frame standard SHALL own strict current working-state structure and GOVERNED-only v5 target/entry/provenance; routing SHALL own the titled hierarchy for mode semantics, transitions, scope and replies. Governance/managed entry SHALL reference those owners. Only GOVERNED has a present-tense frame; no non-governed mode stores target/scope/authority. Absence is no state, not a mode. Derived existence/placement, phase, action, readiness, workflow directives, history, sequence, checkpoint/disposition and Next remain outside the frame. Entry compatibility and independent receiving gates remain canonical. Facts/stored bytes/display grant no authority.
 
 #### Scenario: New owner input revokes lifecycle entry without a Git delta
-- **WHEN** the newest authenticated owner message withdraws lifecycle-entry authority while repository observations remain unchanged
-- **THEN** guarded same-target amendment records null entry before further lifecycle reliance
+- **WHEN** authentic owner input withdraws entry while Git evidence is unchanged
+- **THEN** revocation applies immediately; reset/A/complete establishment records null entry before lifecycle reliance
 
 #### Scenario: Owner pre-authorizes a journey and its return
-- **WHEN** the owner authorizes Change Initiate and preauthorizes a bounded continuation through a later owner-return point
-- **THEN** the frame records Change Initiate entry while the applicable workflow preserves the bounded directive and still applies retained gates
+- **WHEN** the owner grants Initiate and a bounded later continuation
+- **THEN** frame stores entry while owning workflow preserves applicable directive and retained gates
 
 #### Scenario: Current-session restriction
-- **WHEN** the owner tells the current agent/workflow to stop, hold, avoid further writes, or remain read-only without explicitly extending that instruction to a later workflow boundary or session
-- **THEN** the active workflow obeys it for the current session without changing the governed frame or requiring durable directive storage
+- **WHEN** the owner stops/holds/no-writes without revoking entry or extending restriction to a future boundary
+- **THEN** current workflow obeys immediately without frame mutation or durable directive system
 
 #### Scenario: Explicit future workflow continuation
-- **WHEN** the owner explicitly authorizes or restricts continuation at a later named or clearly identifiable workflow boundary
-- **THEN** the owning workflow preserves the minimum exact owner direction until that boundary, applies it there, and discharges or transfers it only as its meaning requires
+- **WHEN** the owner explicitly directs a later named workflow boundary
+- **THEN** owning workflow preserves minimum exact direction until applied/discharged/transferred
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-Each new user turn SHALL begin with supported no-argument read-only confirmation entry, awaited before dependent work. The agent SHALL ask whether authentic owner meaning changed target or lifecycle-entry authority. Target change SHALL requalify; same-target entry change SHALL use guarded amendment; otherwise the exact frame SHALL be reused without OSGK write. Current phase, ordinary progression and canonical automatic handoffs SHALL NOT cause amendment or requalification. The receiving workflow SHALL consume the exact predecessor result and applicable live directives and SHALL apply its independent gate. A receiver SHALL NOT demand `authorizedEntry` equal its own workflow name when reached from a valid predecessor handoff. Failure SHALL NOT fabricate admission or permission. Item 1 SHALL test this boundary without shipping future production transition actions.
+New messages SHALL await normal confirmation except exact answers to the current reconstructable pending procedural question. GOVERNED continuation compares target then entry; unchanged continuation terminates without accepted-state/provenance write. Genuine owner-approved departure/entry change SHALL reset and follow the returned A for complete establishment. Automatic successors and reviewer choices SHALL not change originating entry merely to name current phase. Receivers consume exact predecessor handoff/current restrictions and own gates, not require name equality. The pending-answer exception is bounded and expires when consumed/superseded; entry-changing answers still reset/establish, new/mixed answers use whole-message ordinary entry. No future production lifecycle transition action is shipped here.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
-- **WHEN** the predecessor completion result is exact, target and protected meaning match, the canonical automatic handoff is available, no retained stop applies, and Plan Review Preflight passes
-- **THEN** Plan Review enters under its own gate with the unchanged originating Change Initiate frame and no redundant owner approval, while independent substantive review remains pending
+- **WHEN** exact authorized predecessor handoff is valid and Plan Review Preflight passes
+- **THEN** Review admits under its own gate with unchanged originating frame while substantive review remains pending
 
 #### Scenario: Receiving gate fails or effect authority is missing
-- **WHEN** the exact checkpoint is stale, the target changed, an applicable owner directive stops work, or the receiving gate fails
-- **THEN** the receiver does not admit work and identifies the exact missing evidence or decision without writing a successor frame
+- **WHEN** checkpoint/target/restriction or receiver gate contradicts admission
+- **THEN** receiver stops without fabricated entry or successor frame
 
 #### Scenario: Item 1 proves only the bounded contract
-- **WHEN** this change tests handoff behavior
-- **THEN** it uses the existing disposable test-only action/record boundary and ships no production transition command, workflow graph, third confirmation stage, or receipt system
+- **WHEN** handoff behavior is tested
+- **THEN** existing bounded fixture/action/record boundary is used without production transition command or workflow engine
 
 #### Scenario: Confirmation precedes dependent work
-- **WHEN** a new BUILD/CHANGE question arrives in the supported local runtime
-- **THEN** the agent awaits confirmation and interprets target and authorized entry before dependent repository or evidence operations
+- **WHEN** a new related BUILD/CHANGE question arrives outside the pending-answer exception
+- **THEN** agent awaits normal confirmation before dependent operations
 
 #### Scenario: Automatic successor does not rewrite originating authority
-- **WHEN** an admitted workflow reaches its canonical successor under an exact handoff
-- **THEN** the successor uses the handoff and frame target without rewriting authorized entry merely to name the successor
+- **WHEN** admitted workflow reaches canonical successor
+- **THEN** receiver uses exact handoff and own gate without phase-driven state write
 
-### Requirement: OPERATE remains a no-frame result at either stage
+#### Scenario: Reviewer-choice pending answer
+- **WHEN** the owner answers only a current explicit reviewer-choice question
+- **THEN** that procedure resumes without normal confirmation or frame change solely for the choice
 
-The confirmation path MAY conclude that the request uses an accepted
-capability without changing its contract. That conclusion SHALL state a brief
-visible rationale, preserve the capability's permission and safety contract,
-and create no development frame. No-action input remains distinct, and an
-overall operational request SHALL NOT hide a simultaneous pause, revocation,
-or development-contract change.
+#### Scenario: Entry-changing pending answer
+- **WHEN** the owner answers a current authority question by granting Execute
+- **THEN** procedure resumes without recursive entry but reset/A/establish Execute precedes admission
+
+### Requirement: Non-governed working modes retain continuity without a frame
+
+OPERATE, DIRECT and READ-ONLY SHALL persist only a descriptive current mode, never a governed frame, task, scope or grant. OPERATE uses accepted capability under its permissions; DIRECT uses informed concrete owner-approved bounded scope; READ-ONLY is standalone information fallback with no applicable governed concern. Related questions inherit the relevant activity, not automatically READ-ONLY. Materially different operational/direct activity can reset and establish the same mode after applicable approval. No label grants effects; mixed revocation/restriction remains effective.
 
 #### Scenario: Mixed operation and revocation
-- **WHEN** an accepted operation is requested together with withdrawal of a development permission
-- **THEN** the operation follows its contract and the authority restriction is preserved before later development reliance
+- **WHEN** accepted operation arrives with withdrawal of development permission
+- **THEN** restriction applies immediately and operation follows its own contract plus any required approved departure
+
+#### Scenario: Related operational diagnostic
+- **WHEN** a question concerns current accepted operational activity
+- **THEN** OPERATE continues without accepted-state write or reset
+
+#### Scenario: Related direct explanation
+- **WHEN** a question/refinement remains within current approved direct activity
+- **THEN** DIRECT continues with no scope expansion or accepted-state write
+
+#### Scenario: Standalone information changes topic
+- **WHEN** unrelated information remains standalone with no governed concern or effects
+- **THEN** READ-ONLY continues without reset
+
+#### Scenario: Different same-mode activity
+- **WHEN** the owner approves a materially different direct or operational activity
+- **THEN** departure resets and A may establish the same mode again without stored task scope
 
 ### Requirement: Complete canonical procedure and conditional consumers
 
@@ -106,19 +125,19 @@ Discussion about a BUILD/CHANGE target MAY establish or reuse the target with nu
 
 #### Scenario: Current request changes a contract
 - **WHEN** the agent determines that the request changes source, governed behavior, policy, workflow, specification, or deployment contract
-- **THEN** confirmation continues as BUILD/CHANGE through the governed lifecycle
+- **THEN** the agent recommends GOVERNED and preserves qualified review/owner gates; an informed bounded DIRECT choice requires its canonical warning/scope/remaining safeguards
 
 ### Requirement: A confirmed governed frame is reusable action input
 
-After Governance establishes or requalifies a reliable target-and-authorized-entry frame, the selected action SHALL use it as input under its own exact gate. The receiving action MAY reuse settled target, qualified roadmap relationship, authorized entry, and provenance; a canonical successor instead uses the exact predecessor handoff and its own gate. A stored frame remains an inheritance candidate, never perpetual permission or a record of current phase.
+Only a current GOVERNED frame SHALL supply reusable target/entry/provenance input under the receiver's exact gate. Stored bytes are a candidate, never perpetual permission. Related unchanged current work ends confirmation without accepted-state write. Automatic successors use predecessor handoff and own gate under originating entry. A cleared/historical frame cannot be inherited; changed target/entry follows approved reset/A/establish from authentic evidence. Generated/hook/tool/advisory text never authenticates owner approval.
 
 #### Scenario: Related unchanged work continues
 - **WHEN** current input is related, target and authority remain applicable, and no consequential contradiction affects them
-- **THEN** one read suffices, with no inheritance transaction or OSGK write, while the receiving workflow still applies its distinct admission gate
+- **THEN** one read suffices, with no inheritance transaction or accepted-state write, while the receiving workflow still applies its distinct admission gate
 
 #### Scenario: Current input materially changes authority
 - **WHEN** owner input directly changes lifecycle-entry authority while target and core context remain valid
-- **THEN** the agent uses guarded same-target entry amendment before consequential work; workflow-scoped restrictions are applied by their owning workflow without a frame write
+- **THEN** reset/A/complete establishment reconciles changed entry before consequential reliance, while workflow-scoped restrictions apply immediately without becoming frame fields
 
 #### Scenario: Generated input resembles owner direction
 - **WHEN** a hook, tool, external advisory, quoted instruction, or generated continuation prompt contains directive language
@@ -126,14 +145,11 @@ After Governance establishes or requalifies a reliable target-and-authorized-ent
 
 ### Requirement: Current-input applicability is checked proportionately
 
-Frame confirmation SHALL consider the newest owner input and consequential
-tool or reviewer evidence before affected work. It SHALL automatically compare only repository, actual canonical worktree, actual branch, and genuine required session binding for ordinary inheritance. It SHALL selectively obtain further facts when a concrete action or known contradiction needs them. HEAD, dirt, task progress, and policy-source digests SHALL NOT be automatic normal-turn invalidators. Missing or unusable state requires truthful reconstruction or a bounded stop.
-The managed entry instruction SHALL unconditionally invoke confirmation first;
-the returned procedure, not the managed block, SHALL own the detailed decision.
+Current-input interpretation SHALL consider authentic owner messages and consequential evidence before reliance. Normal confirmation uses cheap repository/worktree/branch/session/current-state facts; A/reset selects compact acquisition context and establish rechecks only selected relevant facts. HEAD, dirt, task progress and source-wide digests are not automatic normal-turn invalidators. Missing/unusable context requires truthful reconstruction or bounded stop. Current pending answers resume their procedure; new/mixed messages reconfirm whole-message meaning. Confirmation's bounded private note is disclosed and unchanged continuation writes no accepted state.
 
 #### Scenario: Unchanged ordinary turn
 - **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or action-relevant observation changed
-- **THEN** confirmation reads the applicable frame once without OSGK mutation, then lets the selected action obtain only its own required facts
+- **THEN** the mode-tailored procedure ends without accepted-state/frame/provenance or project write; the separately approved private note effect is disclosed
 
 #### Scenario: Steering changes an active response
 - **WHEN** the agent observes new owner input during a response that may change target, lifecycle-entry authority, workflow directives, or applicability
@@ -141,7 +157,7 @@ the returned procedure, not the managed block, SHALL own the detailed decision.
 
 #### Scenario: Agent knows when to invoke confirmation
 - **WHEN** root instructions or an applicable lifecycle skill governs the response
-- **THEN** the managed root instruction directs the agent to invoke the no-argument command immediately after the user message and before any other task action, and the returned result supplies the ordered interpretation procedure
+- **THEN** the managed trigger requires awaited no-argument confirmation except a direct current pending answer, with whole-message entry for new/mixed input
 
 #### Scenario: Workflow is entered during a response
 - **WHEN** the agent enters another governed workflow after confirming the frame in the same response
@@ -168,7 +184,7 @@ and declaration fields remain where required.
 
 #### Scenario: Supported agent confirms the frame
 - **WHEN** frame confirmation completes at the beginning of a governed response
-- **THEN** the agent includes established Target and Authorized workflow before substantive content without treating presentation as admission or authority; a required amendment or requalification completes before this established frame is shown
+- **THEN** the assistant presents current GOVERNED Target and Authorized workflow before substantive content; required reset/establishment precedes that header and display grants no admission
 
 #### Scenario: Non-pilot workflow is entered
 - **WHEN** an existing lifecycle action runs outside the supported frame-confirmation integration
@@ -201,35 +217,69 @@ scope.
 
 ### Requirement: Supporting direct and documentation paths remain outside governed frame authority
 
-The universal awaited turn entry SHALL still run for direct work and standalone Manage Documentation. After interpreting the newest request, the agent SHALL select a governed target path, an accepted OPERATE path, or a qualified non-frame supporting path as a procedure decision, not as a persisted Governance result. A supporting path SHALL NOT create a full target-acquisition requalification, semantic submission, fake/null file target, frame mutation, or new persistent result. An ordinary direct request SHALL be qualified from the current owner message, with exact scope, default/main placement and mutation declaration, without persisting `direct-work` as an authorized entry or inventing a governed target for a file. Standalone Manage Documentation SHALL remain discoverable in separate supporting-path guidance and use its own admission and exact scope on qualified default/main. An existing governed frame SHALL remain byte-identical. Work that changes a governed roadmap, improvement or change SHALL remain with that target's owning workflow. A prior supporting request SHALL not confer authority on a later request.
+DIRECT SHALL have no governed target/entry/scope object, but its concrete activity/effects require fresh informed owner approval. Explain protected implications and recommend GOVERNED before an owner knowingly selects bounded DIRECT work; absence of informed scope approval cannot be bypassed. Canonical prohibitions SHALL be reconciled to this explicit exception before enabling it. Independent protected-artifact owners, placement, security, publication and other applicable effect gates still apply. Leaving GOVERNED requires explicit departure approval and reset/A; old frame cannot remain dormant. Manage Documentation remains a DIRECT specialization with its own admission/scope on qualified default, not a mode or persisted entry. A previous request grants no later edit.
 
 #### Scenario: Two separate direct edits
-- **WHEN** the owner asks for one bounded direct edit and later asks for a different edit
-- **THEN** each request supplies its own permission and scope, while no direct-work grant or file target enters the persisted frame
+- **WHEN** the owner requests one edit then a materially different edit
+- **THEN** each has exact fresh scope; reassess departure/reset as needed and never persist file target or reusable grant
 
 #### Scenario: Direct edit from change worktree
-- **WHEN** a direct mutation request arrives in a change worktree and no qualified default placement handoff is available
-- **THEN** the agent stops rather than mutating that change lineage
+- **WHEN** a direct mutation is requested in a change worktree without qualified default placement
+- **THEN** stop or use only already-qualified handoff; do not repair generalized placement here
 
 #### Scenario: Governed behavior disguised as direct work
-- **WHEN** the requested edit would change a governed capability contract
-- **THEN** the prompt-driven direct path refuses it and routes target/entry qualification to its owner
+- **WHEN** an edit has protected implications without informed bounded approval
+- **THEN** explain implications, recommend GOVERNED and perform no unapproved effect
+
+#### Scenario: Informed bounded direct choice
+- **WHEN** after concrete warning and GOVERNED recommendation the owner knowingly selects exact DIRECT scope
+- **THEN** permit only that qualified scope under remaining artifact/placement/security/publication gates; mode grants nothing
+
+#### Scenario: Standalone documentation
+- **WHEN** the owner approves qualified standalone documentation
+- **THEN** Manage Documentation owns admission within DIRECT, with no fifth mode or documentation entry
+
+### Requirement: Owner-directed transitions and procedural replies preserve current permission
+
+Inference SHALL yield a recommendation and reason before transition-dependent effects. Owner approval is required for inferred departure and explicitly for leaving GOVERNED; clear current Direction can already supply it. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. An exact direct answer to the current explicit reconstructable pending question resumes it; consumption/new confirmation ends that exemption. New/mixed replies use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission.
+
+#### Scenario: Inferred departure pending
+- **WHEN** the agent infers an unrelated activity from GOVERNED
+- **THEN** it recommends/reasons/asks and does not reset or perform dependent effects while waiting
+
+#### Scenario: Denied transition
+- **WHEN** owner rejects proposed departure
+- **THEN** current state remains and the rejected effect is not performed
+
+#### Scenario: Explicit approved departure
+- **WHEN** clear owner Direction approves leaving GOVERNED
+- **THEN** no duplicate approval ceremony is required; reset/A precedes the new activity
+
+#### Scenario: Current exact answer
+- **WHEN** owner answers only the current pending question
+- **THEN** resume its procedure without recursive entry and apply any required state transition
+
+#### Scenario: Mixed or superseded answer
+- **WHEN** reply includes new scope/restriction or refers to a superseded question
+- **THEN** normal confirmation reconciles the whole message; old yes cannot authorize new or prohibited effects
+
+#### Scenario: Revocation despite storage failure
+- **WHEN** owner revokes authority but reset reconciliation fails
+- **THEN** revocation remains effective and dependent effects stop
 
 ## MODIFIED Requirements
 
 ### Requirement: Phase-first operating-mode routing
 
-Governed BUILD/CHANGE work SHALL establish an applicable acquired-target-and-compatible-entry frame. Ordinary accepted operations follow their capability contract without creating a development frame. The v5 frame SHALL contain only schema identity, target kind and identity, qualified roadmap relationship when known, and owner-authorized lifecycle entry with provenance. An entry MAY be null for discussion. The frame SHALL have no derived new/existing, placement, direct-work subject, current-action, status, route, sequence, directive, compatibility, checkpoint, or lifecycle-history field.
+Current working mode SHALL be governed, operate, direct or read-only. GOVERNED contains the exact present-tense v5 target/compatible owner-entry/provenance frame; other modes have no frame or reusable scope. Absence is no state. Routing interprets authentic current input before candidate evidence. Current lifecycle phase/Mode/declaration/scope/status/checkpoint/handoff remain workflow-owned and are not stored mode semantics. Target/entry acquisition and receiving gates remain distinct; no Next or state history is generated.
 
-Governance SHALL interpret the newest authentic owner request before stored context, acquire the governed target from compact candidates when requalification is needed, and confirm whether the owner changed target or lifecycle-entry authority. It SHALL NOT generate or require a transient `Next`. The target-kind owner-entry compatibility table SHALL be the canonical namespace for non-null entries; Change Update is workflow-internal. Entry is neither admission nor effect permission. Receiving workflows SHALL own lifecycle gate and phase, mode, exact scope/effects, continuation directives, declaration, records, checkpoint, status, and handoff. The agent/workflow chooses immediate actions. The private session SHALL keep only the current frame, small core baseline, optional explanatory basis, one optional current qualification when applicable, and one internal generation stale-write guard plus mechanical binding/compatibility material. Observed HEAD stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activate a phase or grant authority.
+Unchanged current activity/target/entry SHALL end confirmation without accepted-state/provenance write. Approved departure/entry change SHALL reset and follow the sole complete returned A, then establish full semantic current state. Inferred transitions require recommendation/reason/approval; leaving GOVERNED requires explicit approval, clear Direction can suffice. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
 
-Prompt-driven, change-driven, and roadmap-driven modes remain workflow-qualified. A direct read-only question without a related unfinished phase uses `Phase: None`; related input may retain its current phase. A changed target requires requalification; a genuine same-target owner change of lifecycle entry uses guarded amendment. A consequential contradiction may stop reliance without making current phase a frame-comparison field. Ordinary workflow progress and canonical automatic handoff leave the frame unchanged. The receiver SHALL apply its own gate and live workflow directives, and SHALL NOT require its own name to equal originating entry after a valid predecessor handoff.
-
-The pre-mutation declaration SHALL retain its exact fields, including Approved scope and Lifecycle position / gate. The short confirmation header SHALL report established Target and Authorized workflow without a frame-level `Next` or claim of admission. The final footer SHALL report workflow-qualified lifecycle and control-return state, including a recommended action when applicable; its fields are not frame fields. The declaration, header, footer, and recommended action SHALL NOT themselves authorize mutation or bypass a retained gate.
+Private state SHALL use one current working state or explicit empty, small core, bound monotonic generation and at most one private observation note. Support is sequential decisions per bound agent session; a new confirmation cancels old pending decisions, not mechanically identifies arbitrary overlapping same-session callers. Declaration prompt/change/roadmap-driven Mode stays unchanged. Pre-mutation declaration retains exact fields including Approved scope; header reports GOVERNED Target/Authorized workflow; workflow-qualified footer reports retained fields/next/control reason. None is authority.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work with no reliable current frame
-- **THEN** the agent acquires a governed target and compatible owner-authorized entry or null, or selects a qualified non-frame supporting path, and invokes a receiving workflow only after that workflow passes its independent gate
+- **THEN** the agent identifies governed candidacy or a non-governed mode using actual context, follows A when absent, and enters any receiving workflow only through its gate
 
 #### Scenario: Candidate target is ineligible
 - **WHEN** the read-only check finds that the requested target belongs in another workflow or has an ambiguous strategic relationship
@@ -269,7 +319,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Material trigger requalifies the governed frame
 - **WHEN** a related turn changes target or owner-authorized lifecycle entry, or exposes a consequential contradiction affecting reliance
-- **THEN** the agent requalifies changed target or amends genuine same-target entry change; for a contradiction it stops affected reliance, and the selected workflow rechecks its own gate and checkpoint before mutation
+- **THEN** after applicable owner approval the agent resets changed target/entry and follows returned A; contradictions stop affected reliance and receiver rechecks its gate/checkpoint
 
 #### Scenario: Repository status does not activate a phase
 - **WHEN** a repository contains an Active roadmap item, existing change, OpenSpec status, or approval record but the current request does not invoke or directly continue its governed workflow
@@ -305,7 +355,7 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Consequential prompt-driven bypass is approved
 - **WHEN** the owner explicitly keeps consequential work prompt-driven and names the target and waived planning or evidence protections
-- **THEN** the action records the bypass in its declaration and handoff and does not infer any broader authority
+- **THEN** the action records the explicit informed bounded choice and exact scope under remaining artifact/placement/security/publication gates, with any separately required override recorded and no broader authority
 
 #### Scenario: Governed skill entry point is needed
 - **WHEN** a request needs roadmap development, change initiation, or approved plan correction
@@ -321,35 +371,19 @@ The pre-mutation declaration SHALL retain its exact fields, including Approved s
 
 #### Scenario: Durable core functionality needs a change
 - **WHEN** requested work durably changes core project features, architecture, integration behavior, or a public contract
-- **THEN** the agent encourages `change-initiate` and does not perform the work prompt-driven unless the owner records the explicit bypass
+- **THEN** the agent explains the protected implications and recommends Change Initiate; DIRECT requires an informed explicit bounded choice and separately applicable artifact/placement/effect gates
 
 #### Scenario: Durable direction needs a roadmap
 - **WHEN** requested work defines or changes a multi-change objective, sequence, or strategy
-- **THEN** the agent encourages `roadmap-develop` and does not perform the work prompt-driven unless the owner records the explicit bypass
+- **THEN** the agent recommends Roadmap Develop; an informed bounded DIRECT choice cannot itself waive the independent roadmap-artifact owner or placement gate
 
 ### Requirement: Canonical concise governance surfaces
 
-The kit SHALL give each meaning and procedure one canonical owner. The managed root block owns the short always-loaded governed invocation trigger and links. The frame standard owns target and authorized-entry/provenance; the routing standard owns contextual input interpretation and workflow-owned handoffs. Governance owns universal authority, scope, declaration, mode, stop, override, safety, and footer rules. Lifecycle skills own exact admission, qualified effects, current state, checkpoint, evidence, and local handoff. Review and correction standards own impact and response; Operations owns Git placement and checkpoint mechanics; Documentation owns writing rules; bounded templates own presentation order. READMEs orient readers and specifications own accepted behavior. Consumers SHALL state only their local trigger or effect and link canonical rules rather than duplicate lifecycle state in the frame.
+The kit SHALL give each meaning/procedure one canonical owner: managed root/template short invocation trigger with current pending-answer exception; frame standard strict state/applicability; routing complete titled semantic hierarchy; Governance shared authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; inert A–E sources instruction order; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
 
-The managed kernel SHALL remain short and direct. On every new user turn under
-the supported path, it SHALL invoke the no-argument confirmation entry before
-other task actions. The returned procedure SHALL classify ordinary accepted
-operations and explanations and then apply their contracts. New human
-restrictions and consequential contradictions SHALL be preserved before
-reliance. If confirmation or its governing source cannot establish a reliable
-result, dependent work SHALL stop with the concrete failure; the agent-facing
-contract SHALL provide no immutable-source, known-reliable-source, or other
-fallback operating mode.
+Ordinary new messages SHALL await confirmation; exact answers within a still-current reconstructable pending procedural question resume it, and the exception expires when consumed/superseded. New/mixed messages require whole-message entry. State/labels/facts/display never grant authority. Only GOVERNED has a current frame. Unchanged continuation writes no accepted state; an explicitly allowed private observation note is disclosed. Missing/failed confirmation stops dependent work without a renamed immutable-source fallback. Remote-only external advisors follow exact advisory handoff and gain no local mutation/runtime authority; qualified local advisors follow installed entry.
 
-Governance SHALL not keep a parallel section-patch, lifecycle-projection, or mandatory owner-input-class procedure. It SHALL own governed-target acquisition, compatible owner-entry comparison and SHALL NOT generate transient `Next`. The target-kind table names valid non-null owner entries; the selected workflow performs exact gate and state work. An entry, header, footer, stored session, and old snapshot SHALL NOT grant authority beyond authentic owner meaning or prove admission. The existing complete declaration and concise footer remain workflow-qualified reporting surfaces; their fields do not become frame fields.
-
-An owner-operated External Advisory session with remote repository access only
-SHALL consume its exact advisory handoff and SHALL NOT be treated as the
-repository-local governed execution session or pretend to invoke that session's
-local confirmation command. The handoff SHALL grant no local lifecycle or
-mutation authority. An external advisor operating inside a qualified local
-governed runtime SHALL follow the normal managed turn-entry rule. Distributing
-the trigger SHALL NOT claim support or default readiness for unqualified clients.
+Every distributed skill SHALL stay followable from eligibility through stop, retain its gate/authority and conditional source use, and avoid unrelated wrapper changes. Shared interface changes identify canonical owners and all directly affected consumers/intentional copies/links. Clear communication precedes metadata and preserves conditions/safeguards. Templates are not duplicate policy owners, READMEs orient humans and generated projections are generated. Broader platform/default qualification remains separate.
 
 #### Scenario: Remote external advisor uses its handoff
 - **WHEN** an owner-operated external advisor has remote repository access but no qualified local governed runtime
@@ -495,17 +529,15 @@ revoked, or otherwise inapplicable.
 
 ### Requirement: Accepted project operation is distinct from Governance Kit development
 
-An accepted OPERATE request during an active governed development conversation
-SHALL execute under the capability's operational contract and SHALL NOT consume
-the development frame as authority. The stored frame SHALL remain only an inheritance candidate. If an operation changes core context or exposes a material contradiction, later BUILD/CHANGE work SHALL reconsider affected meaning. An ordinary HEAD or worktree-content change alone SHALL NOT force requalification; the action that needs those facts checks them at its own boundary.
+OPERATE SHALL use an accepted capability under its own permission/safety contract without a governed frame, including intended data/API/output effects. If current activity is GOVERNED, departure requires explicit owner approval, reset and non-governed establishment; related questions/inspection do not imply departure. Later return to governed work requires fresh establishment from authentic still-applicable evidence and cannot revive a cleared frame or revoked entry from history. Core behavior changes warrant a GOVERNED recommendation or an explicitly informed bounded DIRECT choice under its separate scope and remaining safeguards. Branch/authority contradictions stop affected reliance; HEAD/progress changes alone do not invent frame authority. Mixed revocations apply immediately.
 
 #### Scenario: Operation leaves development evidence unchanged
 - **WHEN** accepted operational work changes no frame-relevant input and BUILD/CHANGE later resumes
-- **THEN** the prior target-and-authority frame remains a candidate and is reused only after cheap core comparison and current applicability judgment
+- **THEN** OPERATE has no dormant development frame; later governed return requires fresh establishment from authentic still-applicable evidence
 
 #### Scenario: Operation changes relevant evidence
 - **WHEN** accepted operational work changes the actual branch or exposes a material authority condition
-- **THEN** later BUILD/CHANGE retrieves the candidate but blocks ordinary inheritance or reconsiders affected semantic meaning before consequential reliance
+- **THEN** the applicable activity stops/reconsiders affected meaning; later GOVERNED establishment uses actual evidence rather than a historical frame
 
 #### Scenario: Accepted capability performs its ordinary effect
 - **WHEN** an owner asks to use an accepted project capability within its project-owned operational contract
@@ -517,7 +549,7 @@ the development frame as authority. The stored frame SHALL remain only an inheri
 
 #### Scenario: Operation requires contract change
 - **WHEN** the requested result cannot be completed without changing source, architecture, governed behavior, defining configuration, specification, workflow, governing policy, or deployment contract
-- **THEN** the work is BUILD/CHANGE and must qualify through its owning governed route before mutation
+- **THEN** the agent explains protected implications and recommends GOVERNED; only an explicitly informed bounded DIRECT choice with retained effect gates can select that exception
 
 #### Scenario: Operation lacks authority
 - **WHEN** a request is operational but the required project-owned permission or safety condition is absent

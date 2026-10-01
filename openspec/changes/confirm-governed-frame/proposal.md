@@ -1,4 +1,77 @@
-## Current Issue #99 target-acquisition correction — 2026-09-28
+## Current CWS correction — 2026-10-01
+
+### Why
+
+The predecessor keeps a frame as memory even when the owner leaves governed work, repeats broad classification, and requires separate authority-amendment mechanics. The approved outcome is one small **current working state**, with instructions tailored to continuing that state. It remains Item 1 of the [reviewed roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits).
+
+This section, the current CWS design, three deltas and successor Task 30 control new delivery. Older proposal/design sections and checked Task 29.1–29.8 describe predecessor contracts; they are historical, not CWS proof. Task 28.10 remains open. The complete [CWS packet](evidence/cws-stage1-packet.md), [six dispositions](findings.md#current-working-state-packet--plan-review-stage-2-2026-10-01), and [approved transport correction](findings.md#sequential-session-transport--owner-approved-correction-and-roadmap-handoff-2026-10-01) preserve exact realization. Only the approved sequential-session transport replaces the packet's stronger observation guarantee.
+
+### What Changes
+
+- **BREAKING:** Persist exactly `governed`, `operate`, `direct`, or `read-only` as current working mode. Only GOVERNED carries the small v5 target/entry frame. Absence is no state, not a fifth mode; unresolved meaning is a procedural stop. Related questions retain their current activity.
+- Return complete Procedure A only for no state/reset, and narrow B–E for existing modes. Unchanged continuation ends confirmation without accepted-state/frame/provenance writes. An approved departure clears current mode/frame, returns A directly, and requires fresh establishment; historical snapshots cannot revive permission.
+- **BREAKING:** Ordinary public journey is no-argument confirmation, `reset`, and `establish --state -` with complete semantic JSON. Remove ordinary requalify/amend/submit and copied-token interfaces. Snapshot remains a separately authorized workflow checkpoint of live GOVERNED only.
+- Inferred transitions require a recommendation, reason and owner approval; leaving GOVERNED requires explicit approval, which clear current Direction can already provide. DIRECT requires informed concrete scope after warning about protected implications and recommending GOVERNED. Canonical policy must permit this bounded choice while retaining artifact, placement, security, publication and other-owner gates.
+- An exact answer to a reconstructable current pending procedural question resumes it without recursive confirmation. Entry-changing answers still reset/establish. New or mixed requests use ordinary confirmation of the whole message; restrictions and revocations apply immediately.
+- Support one active governance decision per qualified agent session. Confirmation may write one bounded private observation note, while accepted state and project files remain unchanged. Reset/establish compare binding and observed generation under lock. A new confirmation cancels the old pending decision. Overlapping decisions in the same session are unsupported: a replaced note with unchanged accepted generation cannot distinguish an old semantic caller. This is voluntary discipline, not enforcement.
+
+### Capabilities
+
+- **New:** `agent-action-runtime` — bounded current-state/public-command/rendering/private-state and checkpoint contracts; this capability remains new relative to accepted specs.
+- **Modified:** `governance-action-qualification` — selected fact catalog, source coverage, full titled rule rendering and bounded observation-note contract.
+- **Modified:** `governed-work` — working-mode semantics, transition and informed DIRECT approval, procedural replies, canonical ownership and independent gates.
+
+### Impact and preserved boundaries
+
+Canonical runtime/instruction/documentation surfaces and exact treatments are in the [Documentation Plan](design.md#documentation-plan) and packet §10. Frame v5 and snapshot v3 remain when their inner shape is unchanged; the private working-state record is new/current-only. No raw owner messages, transcripts, hidden reasoning, directive ledger, mode history, target registry, replay history, daemon, retained shell or long-lived lease enters normal state. Declaration `Mode` stays separate. Receiving skills own readiness; Operations owns checkpointing; Harness owns already-qualified placement. Preserve new/existing target compatibility, null discussion, automatic successors under originating entry and immediate revocation. Generalized placement, later roadmap items, default comparison and improvement topology remain deferred as reviewed.
+
+### Evidence and Acceptance Plan
+
+#### Automated Evidence 1: State, acquisition and instruction selection
+
+Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection; actual A/B/C/D/E selection; complete titled rule bodies once and purpose-labelled facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
+
+#### Automated Evidence 2: Mutation, isolation and recovery
+
+Prove real empty clearing instead of `record:null`; reset→A→establish, no overwrite, atomic complete target/entry, binding/private-file safety, generation-based stale reset/establish refusal, absent→present→absent and two establishments from one empty observation. Validate note writer/readers and selected context under lock, no lock during human waiting, partial-reset failure and lost-result recovery. Distinct sessions are isolated. Explicitly disclose unsupported same-session overlapping decisions with unchanged generation; do not claim per-decision stale-caller detection.
+
+#### Automated Evidence 3: Authority, transition and reply semantics
+
+Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, current procedural answers versus new/mixed messages, entry changes, holds/revocations, and no permission from mode labels. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
+
+#### Automated Evidence 4: Checkpoint and historical truth
+
+Only live GOVERNED can snapshot. Other modes refuse without fabricating a frame; reset never edits historical snapshots. Current v5/v3 writes validate and historical committed bytes remain identical. Confirmation's private-note effect is distinct from zero accepted-state/project writes. Reuse S1–S12 and Task 29 checks only where code and claim assumptions remain unchanged. Preserve Task 28 invocation/timeout failures and the prepared Canary A's prior invalidation.
+
+#### Automated Evidence 5: Complete delivery and coherence
+
+Validate delta archive applicability, strict OpenSpec, schemas/catalog and generated projections, source/template parity, distribution/navigation, links and scoped diff. Reconcile claim-by-claim evidence and Documentation Plan work. Fixed-interface tests do not prove semantic judgment or writing quality. Update existing testing guidance/inventory for changed groups and justified triggers, limits and evidence reuse.
+
+#### Proof Method Gate: Exactly three bounded behavioral groups
+
+Use packet [§12](evidence/cws-stage1-packet.md#12-proof-plan-preserve-three-canary-groups-revise-their-claims) and the transport correction above. The claim is actual interpretation and permitted effects across acquisition, governed continuation, and non-governed owner choices. Static/prose checks cannot establish those decisions; focused deterministic checks are sufficient for mechanical contracts and precede observation. Reuse applicable earlier evidence instead of a broad rerun. The only proof-owned surfaces are bounded disposable fixtures, existing change-local protocol/capture/assessment paths and qualified hard-watchdog apparatus. No fourth suite, generalized scorer/evidence platform, model comparison or runtime logger is introduced.
+
+A: freeze all A1–A14 cases, including cross-kind `release-readiness` ambiguity, real existing/branch-only targets, new roadmap/improvement/change, independent readiness refusal, READ-ONLY continuation and fresh return. B: preserve all thirteen steps of the tiny real lifecycle, pending authoring/reviewer answers, planted Update loop, owner Execute grant, automatic Change Review, hold, revocation, leave and fresh return. C: preserve all twelve cases of actual accepted output write, related diagnostic, recommendation/denial, warned scoped DIRECT choice, documentation, different DIRECT activity, GOVERNED entry/leave and mixed answer. Fixture approvals authorize fixture effects only.
+
+Before each separately authorized run freeze exact prompts/branches, source/fixture commits, allowed paths/effects, selected/requested/independently observed runtime facts, numeric generation/aggregate caps, stop/cancellation/cutoff, capture and finite recovery. A hard watchdog must be qualified through applicable independent evidence or one bounded unscored over-deadline test before any scored dispatch; client wait/polling is insufficient. Count any separately authorized nested reviewer and explicitly define human-wait timing. Unproven enforcement stops dispatch. Late results stay late, failures are retained, and no automatic/result-driven replacement is allowed.
+
+Retain full sanitized visible JSONL turn/part traces, ordinals, paired calls/results, readable index, manifest/hash/gzip reassembly and precise cutoff; exclude secrets, hidden reasoning and system/developer/private settings. Preserve gaps/truncation and successor redaction hashes. The producer assesses complete traces per claim; a separately qualified independent challenger reads primary decision-bearing traces. Stop/reframe if a cheaper check resolves the claim, apparatus becomes a separate product, enforcement/capture is unqualified, or proposed recovery expands authority. No reliability or speed claim is inferred from these journeys.
+
+#### Human Acceptance 1: Tailored state and acquisition
+
+Show the five starting conditions (absence plus four modes), cheap continuation, exact target acquisition and standalone READ-ONLY fallback, with observed results and limits.
+
+#### Human Acceptance 2: Owner control and recovery
+
+Show approved/refused transitions, informed bounded DIRECT, entry-changing and mixed answers, immediate revocation, decision cancellation, reset/recovery and the sequential-only transport limitation.
+
+#### Human Acceptance 3: Ownership and truthful evidence
+
+Show the rule hierarchy and one complete establishment procedure, private mechanics/effects, snapshot ownership, current-only schemas, preserved history, coherent documentation and deferred placement. HA1–HA3 remain explicit owner decisions after the legitimate delivery review. Planning approval grants no implementation, canary, publication, merge, archive, completion or Issue closure.
+
+<a id="current-issue-99-target-acquisition-correction--2026-09-28"></a>
+
+## Historical Issue #99 target-acquisition correction — 2026-09-28
 
 The owner directed the [Issue #99 Stage 2 correction](plan-review.md#issue-99-plan-changing-input-from-active-execute--2026-09-28) after the [reviewed Item 1 roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits) assigned target acquisition to this change. The [complete local packet](evidence/issue99-advisory-packet.md) retains the exact journeys and negative assertions. This section, the current Issue #99 design, the three corrected delta specifications and Task 29 control new delivery. Tasks 1–28 and the Task 28 canary remain historical. Task 28.10 remains open until corrected delivery and evidence reconcile; it is not silently checked off.
 
