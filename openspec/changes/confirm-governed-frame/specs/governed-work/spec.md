@@ -241,7 +241,7 @@ DIRECT SHALL have no governed target/entry/scope object, but its concrete activi
 
 ### Requirement: Owner-directed transitions and procedural replies preserve current permission
 
-Inference SHALL yield a recommendation and reason before transition-dependent effects. Owner approval is required for inferred departure and explicitly for leaving GOVERNED; clear current Direction can already supply it. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. An exact direct answer to the current explicit reconstructable pending question resumes it; consumption/new confirmation ends that exemption. New/mixed replies use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission.
+Inference SHALL yield a recommendation and reason before transition-dependent effects. Owner approval is required for inferred departure and explicitly for leaving GOVERNED; clear current Direction can already supply it. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. An exact direct answer to the current explicit reconstructable pending question resumes it; consumption/new confirmation ends that exemption. New/mixed replies use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission. Each returned asking step SHALL state affirmative, rejection, unclear and new/mixed outcomes: exact approval continues the named approved step and performs reset only when departure/entry changes require it; rejection preserves state and forbids the rejected effect; unclear asks and remains pending; new/mixed uses whole-message ordinary confirmation with immediate restrictions. Additional owner-approved scope within the same DIRECT task SHALL continue without mode reset, subject to protected-implication warning and informed choice where applicable. A different direct activity still resets after approval. OPERATE instructions offering DIRECT SHALL include its complete scope/warning/exception rules before the owner chooses.
 
 #### Scenario: Inferred departure pending
 - **WHEN** the agent infers an unrelated activity from GOVERNED
@@ -263,6 +263,22 @@ Inference SHALL yield a recommendation and reason before transition-dependent ef
 - **WHEN** reply includes new scope/restriction or refers to a superseded question
 - **THEN** normal confirmation reconciles the whole message; old yes cannot authorize new or prohibited effects
 
+#### Scenario: Unclear current answer
+- **WHEN** an answer to the current pending transition question does not resolve the choice
+- **THEN** the agent asks the missing clarification, retains state and the pending decision, and stops dependent effects
+
+#### Scenario: Same-task DIRECT scope approval
+- **WHEN** the owner approves concrete additional scope within the same existing DIRECT task
+- **THEN** only that scope continues without reset/establishment, with the existing warning, informed choice and independent permission safeguards retained
+
+#### Scenario: OPERATE offers informed DIRECT
+- **WHEN** Procedure C recommends GOVERNED and offers a bounded DIRECT alternative for changing accepted behavior
+- **THEN** the returned instructions include the complete DIRECT scope, protected-implication warning and informed-choice rules; exact approval proceeds to its reset step, rejection retains OPERATE, unclear asks and mixed/new uses ordinary confirmation
+
+#### Scenario: READ-ONLY owner-answer outcomes
+- **WHEN** Procedure E awaits a transition answer
+- **THEN** exact approval proceeds to reset/A, rejection retains READ-ONLY and forbids the proposed effect, unclear asks and stays pending, and mixed/new answers use whole-message confirmation
+
 #### Scenario: Revocation despite storage failure
 - **WHEN** owner revokes authority but reset reconciliation fails
 - **THEN** revocation remains effective and dependent effects stop
@@ -275,7 +291,7 @@ Current working mode SHALL be governed, operate, direct or read-only. GOVERNED c
 
 Unchanged current activity/target/entry SHALL end confirmation without accepted-state/provenance write. Approved departure/entry change SHALL reset and follow the sole complete returned A, then establish full semantic current state. Inferred transitions require recommendation/reason/approval; leaving GOVERNED requires explicit approval, clear Direction can suffice. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
 
-Private state SHALL use one current working state or explicit empty, small core, bound monotonic generation and at most one private observation note. Support is sequential decisions per bound agent session; a new confirmation cancels old pending decisions, not mechanically identifies arbitrary overlapping same-session callers. Declaration prompt/change/roadmap-driven Mode stays unchanged. Pre-mutation declaration retains exact fields including Approved scope; header reports GOVERNED Target/Authorized workflow; workflow-qualified footer reports retained fields/next/control reason. None is authority.
+Private state SHALL use one current working state or explicit empty, small core, bound monotonic generation and at most one private observation note. Confirmation observes current state; reset and establishment refresh that sole note to their resulting state for sequential continuation. Incompatible old record/note bytes remain untouched and recovery uses an owner-started genuinely fresh supported session in the same workspace through normal confirmation/A and independent gates, never migration or private-authority inheritance. Support is sequential decisions per bound agent session; a new confirmation cancels old pending decisions, not mechanically identifies arbitrary overlapping same-session callers. Declaration prompt/change/roadmap-driven Mode stays unchanged. Pre-mutation declaration retains exact fields including Approved scope; header reports GOVERNED Target/Authorized workflow; workflow-qualified footer reports retained fields/next/control reason. None is authority.
 
 #### Scenario: Work is routed
 - **WHEN** an agent receives a coherent piece of work with no reliable current frame

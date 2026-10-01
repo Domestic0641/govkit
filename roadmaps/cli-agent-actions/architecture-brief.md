@@ -54,7 +54,7 @@ The owner approved the bounded private-note write and this limitation at `816284
 
 If reset clears state but context collection/rendering fails, report both facts. Ordinary confirmation recovers actual current state after missing/truncated results; no hidden rollback or old-frame restoration occurs. Failed establishment preserves state. Immediate restrictions remain effective throughout. Keep private-file and containment protections, historical bytes and separate sanitized evidence export.
 
-When confirmation or its governing source is under change, use a qualified immutable Git source and needed linked rules directly. A readable mutable Governance file alone is not a trusted fallback; older text cannot restore revoked permission.
+Immutable Git sources may support diagnosis or review when confirmation or its governing source is under change. They cannot substitute for successful local governance qualification or authorize mutation. Confirmation failure stops dependent governed work; there is no alternate trusted-source operating mode.
 
 ## Deferred work
 
