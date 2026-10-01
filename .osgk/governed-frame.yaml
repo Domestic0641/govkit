@@ -1,12 +1,10 @@
 frame:
   authority:
-    authorizedEntry: "osgk-change-execute"
+    authorizedEntry: "osgk-plan-review"
     provenance:
-      - "Owner direction: confirm-governed-frame execute, followed by Continue."
-      - "Stable Plan Review disposition in openspec/changes/confirm-governed-frame/plan-review.md."
+      - "Current owner request: local Plan Review Preflight and Stage 2 disposition of attached CWS Stage 1 advisory packet; no Change Update or implementation authority."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
     kind: "change"
-    roadmap: "roadmaps/cli-agent-actions/roadmap.md#item-1"
 schema: "osgk-governed-frame-snapshot/v3"
