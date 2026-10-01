@@ -6,6 +6,10 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [Item 1 target-and-authority correction](2026-09-25-confirm-governed-frame-item-1-correction.md) — bounded Roadmap Review of Authoring checkpoint `9152c160`, preserving the four-item sequence and returning the corrected meaning to Change Update.
 - [Issue #84 CLI action strategy and canary review](2026-09-26-cli-agent-actions-issue-84-roadmap-review.md) — external Stage 1 and local Stage 2 of corrected Authoring checkpoint `0d99f47e`, including the archive-link repair and the next Change Update handoff.
 - [Issue #84 Addendum A1 review](2026-09-26-cli-agent-actions-issue-84-addendum-a1.md) — owner addendum received after the prior episode closed; assigns the deferred work from Issue #82 §M at Authoring checkpoint `6fc5577ea70db1f688b81d8d3c0ec735d5fb2964`.
-- [Issue #95 Item 1 `Next` alignment review](2026-09-27-issue-95-next-alignment.md) — bounded Verification of Authoring checkpoint `52480a6352dc7d68e7ba953f468781931ac236cf`, replacing route-always wording while preserving the four-item strategy and later gates.
-- [Issue #98 Item 1 authorized-entry correction](2026-09-28-issue-98-authorized-entry.md) — bounded Verification of Authoring checkpoint `6da9ece7`, replacing transient `Next` with owner-authorized entry and moving the later target-enrichment frame version to v5.
 - [Issue #101 target-acquisition roadmap review](2026-09-28-cli-agent-actions-issue-101-target-acquisition-review.md) — external Stage 1 at `5d90f568` and local Stage 2 with bounded recheck of corrected Authoring checkpoint `a9df0567`.
+
+- [CWS working-state roadmap review](2026-10-01-cws-working-state-review.md) — automatic focused Roadmap Review of immutable Authoring checkpoint `f7a25374575ce7559e798bd062f7cb5b406f1bd6`, one bounded brief wording correction, and the retained transport/placement gates before Change Update.
+
+- [Issue #95 Item 1 `Next` alignment review](2026-09-27-issue-95-next-alignment.md) — bounded Verification of Authoring checkpoint `52480a6352dc7d68e7ba953f468781931ac236cf`, replacing route-always wording while preserving the four-item strategy and later gates.
+
+- [Issue #98 Item 1 authorized-entry correction](2026-09-28-issue-98-authorized-entry.md) — bounded Verification of Authoring checkpoint `6da9ece7`, replacing transient `Next` with owner-authorized entry and moving the later target-enrichment frame version to v5.

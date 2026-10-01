@@ -2,9 +2,11 @@ frame:
   authority:
     authorizedEntry: "osgk-plan-review"
     provenance:
-      - "Current owner request: local Plan Review Preflight and Stage 2 disposition of attached CWS Stage 1 advisory packet; no Change Update or implementation authority."
+      - "Owner approved CWS protected correction and Roadmap Develop → adoption → Change Update → Plan Review sequence after review checkpoint 5a274e37."
+      - "Current owner requests continuation after roadmap review; admission still requires the exact reviewed roadmap result."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
     kind: "change"
+    roadmap: "roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits"
 schema: "osgk-governed-frame-snapshot/v3"
