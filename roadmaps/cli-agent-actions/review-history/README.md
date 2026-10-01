@@ -9,3 +9,5 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [Issue #101 target-acquisition roadmap review](2026-09-28-cli-agent-actions-issue-101-target-acquisition-review.md) — external Stage 1 at `5d90f568` and local Stage 2 with bounded recheck of corrected Authoring checkpoint `a9df0567`.
 
 - [CWS working-state roadmap review](2026-10-01-cws-working-state-review.md) — automatic focused Roadmap Review of immutable Authoring checkpoint `f7a25374575ce7559e798bd062f7cb5b406f1bd6`, one bounded brief wording correction, and the retained transport/placement gates before Change Update.
+
+- [Sequential-session transport review](2026-10-01-sequential-session-transport-review.md) — automatic focused review of immutable Authoring checkpoint `dc80dd2a51af8485225b783303a753a8f8f2660f`, incorporating the approved private-note effect and unsupported same-session overlapping-decision limit.
