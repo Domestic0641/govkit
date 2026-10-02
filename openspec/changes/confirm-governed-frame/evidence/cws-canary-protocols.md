@@ -2,6 +2,13 @@
 
 These three protocols preserve the reviewed A14/B13/C12 journeys. The owner authorized their preparation on 2026-10-01. They are not dispatchable: implementation and deterministic readiness, exact source and fixture checkpoints, live watchdog qualification, full capture verification, and separate approval of each frozen run remain required. No behavioral agent was dispatched while preparing this document.
 
+The owner subsequently approved qualification preparation. The
+[readiness packet](cws-qualification-readiness.md) records inspected source and
+launcher capabilities, the proposed single unscored watchdog observation and
+the unresolved hard-budget/full-export gates. No fixture, pilot or scored run
+was created or dispatched by that preparation; the limits below remain proposed
+and unqualified.
+
 The controlling case definitions and evidence requirements are [CWS packet §12](cws-stage1-packet.md#12-proof-plan-preserve-three-canary-groups-revise-their-claims), qualified by the current design's [owner-answer branches](../design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts). Those sources retain the complete expected decisions. This document specifies the proposed prompts, effects and practical run limits so the next receiver can finish freezing them without inventing the journey.
 
 ## Finish freezing before approval
