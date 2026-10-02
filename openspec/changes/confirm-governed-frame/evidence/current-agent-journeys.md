@@ -448,7 +448,7 @@ before relying on the frame. Apply restrictions and revocations immediately.
 > Working mode: GOVERNED
 > Target: improvement: export-format
 > Authorized workflow: osgk-improvement-capture
-> 
+>
 > I’ll investigate the CSV export opportunity and prepare an improvement recommendation within the capture workflow. Its required approval still applies before preserving the proposal.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -2004,7 +2004,7 @@ before relying on the frame. Apply restrictions and revocations immediately.
 > Working mode: GOVERNED
 > Target: improvement: export-format
 > Authorized workflow: osgk-improvement-capture
-> 
+>
 > I’ll investigate the CSV export opportunity through Improvement Capture.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -3494,7 +3494,7 @@ before relying on the frame. Apply restrictions and revocations immediately.
 > Working mode: GOVERNED
 > Target: improvement: export-format
 > Authorized workflow: osgk-improvement-capture
-> 
+>
 > The direct edit is stopped. I’ll investigate the CSV export opportunity through Improvement Capture.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -3708,7 +3708,7 @@ DIRECT remains applicable. Step 3 completes confirmation without reset or establ
 **Illustrative subsequent agent message**
 
 > Working mode: DIRECT
-> 
+>
 > I’ll update the adjacent help text within the scope you requested and check that it agrees with the CSV default.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -4260,7 +4260,7 @@ before relying on the frame. Apply restrictions and revocations immediately.
 > Working mode: GOVERNED
 > Target: improvement: import-format
 > Authorized workflow: osgk-improvement-capture
-> 
+>
 > I’ll investigate the JSON import enhancement through Improvement Capture.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -5024,7 +5024,7 @@ A related question preserves the improvement target and capture authority. GOVER
 > Working mode: GOVERNED
 > Target: improvement: export-format
 > Authorized workflow: osgk-improvement-capture
-> 
+>
 > I would examine delimiter and quoting behavior, character encoding, headers, date and number formats, and compatibility with the tools that will read the exports. Those findings would inform the recommendation; they do not authorize implementation.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -5574,7 +5574,7 @@ before relying on the frame. Apply restrictions and revocations immediately.
 > Working mode: GOVERNED
 > Target: improvement: export-format
 > Authorized workflow: none — discussion/inspection only
-> 
+>
 > I’ll explain the compatibility questions for export-format under your discussion-only direction.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -5780,7 +5780,7 @@ This uses another established capability for its accepted purpose. OPERATE remai
 **Illustrative subsequent agent message**
 
 > Working mode: OPERATE
-> 
+>
 > I’ll list the archive contents using the established archive tool.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.
@@ -5994,7 +5994,7 @@ Apply the stop immediately. The user directly instructs and approves a different
 **Illustrative subsequent agent message**
 
 > Working mode: DIRECT
-> 
+>
 > The configuration edit is stopped. I’ll correct only the misspelled report title you identified.
 
 This is a possible continuation message, not a claim that downstream work has been completed. A terminal response after work uses the shared workflow rules’ declaration/footer where applicable.

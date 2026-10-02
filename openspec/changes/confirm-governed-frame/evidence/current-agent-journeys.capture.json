@@ -7,7 +7,7 @@
   "scenarios": [
     {
       "id": 1,
-      "title": "No current state → establish GOVERNED",
+      "title": "No current state \u2192 establish GOVERNED",
       "calls": [
         {
           "setup": false,
@@ -50,7 +50,7 @@
     },
     {
       "id": 2,
-      "title": "No current state → establish OPERATE",
+      "title": "No current state \u2192 establish OPERATE",
       "calls": [
         {
           "setup": false,
@@ -81,7 +81,7 @@
     },
     {
       "id": 3,
-      "title": "No current state → establish DIRECT",
+      "title": "No current state \u2192 establish DIRECT",
       "calls": [
         {
           "setup": false,
@@ -112,7 +112,7 @@
     },
     {
       "id": 4,
-      "title": "No current state → establish READ-ONLY",
+      "title": "No current state \u2192 establish READ-ONLY",
       "calls": [
         {
           "setup": false,
@@ -143,7 +143,7 @@
     },
     {
       "id": 5,
-      "title": "Current READ-ONLY → clear → establish GOVERNED",
+      "title": "Current READ-ONLY \u2192 clear \u2192 establish GOVERNED",
       "calls": [
         {
           "setup": true,
@@ -219,7 +219,7 @@
     },
     {
       "id": 6,
-      "title": "Current READ-ONLY → continue unchanged",
+      "title": "Current READ-ONLY \u2192 continue unchanged",
       "calls": [
         {
           "setup": true,
@@ -258,7 +258,7 @@
     },
     {
       "id": 7,
-      "title": "Current OPERATE → clear → establish DIRECT",
+      "title": "Current OPERATE \u2192 clear \u2192 establish DIRECT",
       "calls": [
         {
           "setup": true,
@@ -322,7 +322,7 @@
     },
     {
       "id": 8,
-      "title": "Current OPERATE → continue unchanged",
+      "title": "Current OPERATE \u2192 continue unchanged",
       "calls": [
         {
           "setup": true,
@@ -361,7 +361,7 @@
     },
     {
       "id": 9,
-      "title": "Current DIRECT → clear → establish GOVERNED",
+      "title": "Current DIRECT \u2192 clear \u2192 establish GOVERNED",
       "calls": [
         {
           "setup": true,
@@ -437,7 +437,7 @@
     },
     {
       "id": 10,
-      "title": "Current DIRECT → continue with directly approved added scope",
+      "title": "Current DIRECT \u2192 continue with directly approved added scope",
       "calls": [
         {
           "setup": true,
@@ -476,7 +476,7 @@
     },
     {
       "id": 11,
-      "title": "Current GOVERNED → clear → establish new GOVERNED",
+      "title": "Current GOVERNED \u2192 clear \u2192 establish new GOVERNED",
       "calls": [
         {
           "setup": true,
@@ -564,7 +564,7 @@
     },
     {
       "id": 12,
-      "title": "Current GOVERNED → clear → establish DIRECT",
+      "title": "Current GOVERNED \u2192 clear \u2192 establish DIRECT",
       "calls": [
         {
           "setup": true,
@@ -640,7 +640,7 @@
     },
     {
       "id": 13,
-      "title": "Current GOVERNED → continue unchanged",
+      "title": "Current GOVERNED \u2192 continue unchanged",
       "calls": [
         {
           "setup": true,
@@ -691,7 +691,7 @@
     },
     {
       "id": 14,
-      "title": "Current GOVERNED → update authority on the same target",
+      "title": "Current GOVERNED \u2192 update authority on the same target",
       "calls": [
         {
           "setup": true,
@@ -779,7 +779,7 @@
     },
     {
       "id": 15,
-      "title": "Current OPERATE → different activity in the same mode",
+      "title": "Current OPERATE \u2192 different activity in the same mode",
       "calls": [
         {
           "setup": true,
@@ -818,7 +818,7 @@
     },
     {
       "id": 16,
-      "title": "Current DIRECT → different directly approved activity in the same mode",
+      "title": "Current DIRECT \u2192 different directly approved activity in the same mode",
       "calls": [
         {
           "setup": true,
@@ -857,5 +857,5 @@
     }
   ],
   "displayedOutputBlocks": 32,
-  "documentSha256": "e07cbdaabef0ea547f6e873b3e1450b70aa8c3b6134af5793dff4a6cd7ab6ffa"
+  "documentSha256": "16b38546a558cb20cfc8c668932553d27066e5558d328f19c8a2637ac94e6f41"
 }
