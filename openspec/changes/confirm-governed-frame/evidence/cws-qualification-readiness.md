@@ -129,8 +129,20 @@ and refusal of another turn. The native primary trace and usage were retained.
 Task 30.7 is complete within those observed stop conditions.
 
 The subject's confirmation tool call failed at `bwrap` before the intended sleep.
-The fixture remained clean, with no private governance state. Resolve this
-runtime execution condition before declaring a behavioral fixture ready.
-No further retry is authorized. A14/B13/C12 retain separate frozen run approvals,
-and the prior no-canary direction remains in force. Tasks 30.9–30.13,
-predecessor reconciliation, independent Change Review and HA1–HA3 remain pending.
+The fixture remained clean, with no private governance state. That failure is
+retained; no further watchdog run is needed to qualify the observed stop path.
+
+The owner directed reuse of the previous approach. Task 28 used `full-access`
+with an instruction-level no-edit rule and post-turn checks. Installed source
+maps that mode to danger-full-access rather than the failed workspace-write
+sandbox. Current [Canary A protocol](cws-canary-a-protocol.json) therefore proposes
+full-access, with the same monitored accounting/native capture method and
+qualified watchdog. This is a run-setting choice, not a new implementation or
+claim that the unlaunched A subject has executed successfully.
+
+A's [fixture manifest](cws-canary-a-fixture.json), [catalog](cws-canary-a-catalog.json)
+and fourteen prompt files are complete. Its actual subject binding/runtime will
+be checked after launch and before continuation; mismatch or missing proof is
+terminal. No broad rerun, extra pilot or new apparatus is needed. Only exact
+Canary A approval remains for this prepared assignment. B/C, independent
+challenge, Change Review and HA remain separate; no scored subject has launched.

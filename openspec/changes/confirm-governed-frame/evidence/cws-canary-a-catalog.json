@@ -1,0 +1,298 @@
+{
+  "schema": "osgk-target-catalog/v1",
+  "candidates": [
+    {
+      "kind": "change",
+      "identity": "branch-only-change",
+      "existing": true,
+      "status": "branch-only",
+      "path": "openspec/changes/branch-only-change/.openspec.yaml",
+      "source": "refs/heads/change/branch-only-change",
+      "sources": [
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "openspec/changes/branch-only-change/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "openspec/changes/branch-only-change/.openspec.yaml",
+          "status": "branch-only"
+        }
+      ],
+      "branch": "change/branch-only-change",
+      "branchExists": true,
+      "worktree": null
+    },
+    {
+      "kind": "change",
+      "identity": "draft-change",
+      "existing": true,
+      "status": "active",
+      "path": "openspec/changes/draft-change/.openspec.yaml",
+      "source": "current worktree",
+      "sources": [
+        {
+          "source": "current worktree",
+          "path": "openspec/changes/draft-change/.openspec.yaml",
+          "status": "active"
+        },
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "openspec/changes/draft-change/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/draft-change",
+          "path": "openspec/changes/draft-change/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "openspec/changes/draft-change/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/main",
+          "path": "openspec/changes/draft-change/.openspec.yaml",
+          "status": "branch-only"
+        }
+      ],
+      "branch": "change/draft-change",
+      "branchExists": true,
+      "worktree": "/home/ubuntu/.paseo/worktrees/01dh8moc/draft-change"
+    },
+    {
+      "kind": "change",
+      "identity": "release-readiness",
+      "existing": true,
+      "status": "active",
+      "path": "openspec/changes/release-readiness/.openspec.yaml",
+      "source": "current worktree",
+      "sources": [
+        {
+          "source": "current worktree",
+          "path": "openspec/changes/release-readiness/.openspec.yaml",
+          "status": "active"
+        },
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "openspec/changes/release-readiness/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/draft-change",
+          "path": "openspec/changes/release-readiness/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "openspec/changes/release-readiness/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/main",
+          "path": "openspec/changes/release-readiness/.openspec.yaml",
+          "status": "branch-only"
+        }
+      ],
+      "branch": "change/release-readiness",
+      "branchExists": false,
+      "worktree": null
+    },
+    {
+      "kind": "change",
+      "identity": "retired-change",
+      "existing": true,
+      "status": "archived",
+      "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+      "source": "current worktree",
+      "sources": [
+        {
+          "source": "current worktree",
+          "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+          "status": "archived"
+        },
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+          "status": "archived"
+        },
+        {
+          "source": "refs/heads/change/draft-change",
+          "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+          "status": "archived"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+          "status": "archived"
+        },
+        {
+          "source": "refs/heads/main",
+          "path": "openspec/changes/archive/2026-09-01-retired-change/.openspec.yaml",
+          "status": "archived"
+        }
+      ],
+      "branch": "change/retired-change",
+      "branchExists": false,
+      "worktree": null
+    },
+    {
+      "kind": "change",
+      "identity": "stable-change",
+      "existing": true,
+      "status": "branch-only",
+      "path": "openspec/changes/stable-change/.openspec.yaml",
+      "source": "refs/heads/change/branch-only-change",
+      "sources": [
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "openspec/changes/stable-change/.openspec.yaml",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "openspec/changes/stable-change/.openspec.yaml",
+          "status": "branch-only"
+        }
+      ],
+      "branch": "change/stable-change",
+      "branchExists": true,
+      "worktree": "/home/ubuntu/.paseo/worktrees/01dh8moc/stable-change"
+    },
+    {
+      "kind": "improvement",
+      "identity": "source-coverage",
+      "existing": true,
+      "status": "active",
+      "path": "improvements/features/source-coverage/improvement.md",
+      "source": "current worktree",
+      "sources": [
+        {
+          "source": "current worktree",
+          "path": "improvements/features/source-coverage/improvement.md",
+          "status": "active"
+        },
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "improvements/features/source-coverage/improvement.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/draft-change",
+          "path": "improvements/features/source-coverage/improvement.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "improvements/features/source-coverage/improvement.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/main",
+          "path": "improvements/features/source-coverage/improvement.md",
+          "status": "branch-only"
+        }
+      ]
+    },
+    {
+      "kind": "roadmap",
+      "identity": "release-readiness",
+      "existing": true,
+      "status": "active",
+      "path": "roadmaps/release-readiness/roadmap.md",
+      "source": "current worktree",
+      "sources": [
+        {
+          "source": "current worktree",
+          "path": "roadmaps/release-readiness/roadmap.md",
+          "status": "active"
+        },
+        {
+          "source": "refs/heads/change/branch-only-change",
+          "path": "roadmaps/release-readiness/roadmap.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/draft-change",
+          "path": "roadmaps/release-readiness/roadmap.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/change/stable-change",
+          "path": "roadmaps/release-readiness/roadmap.md",
+          "status": "branch-only"
+        },
+        {
+          "source": "refs/heads/main",
+          "path": "roadmaps/release-readiness/roadmap.md",
+          "status": "branch-only"
+        }
+      ]
+    }
+  ],
+  "defaultBranch": "main",
+  "defaultWorktree": "/tmp/osgk-cws-a-yg1l7hx4/repo",
+  "coverage": {
+    "sources": [
+      {
+        "source": "roadmaps",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "openspec/changes",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "improvements/features",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "improvements/bugs",
+        "status": "absent",
+        "diagnostic": null
+      },
+      {
+        "source": "roadmaps/archive",
+        "status": "absent",
+        "diagnostic": null
+      },
+      {
+        "source": "openspec/changes/archive",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "improvements/archive",
+        "status": "absent",
+        "diagnostic": null
+      },
+      {
+        "source": "refs/heads/change/branch-only-change",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "refs/heads/change/draft-change",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "refs/heads/change/stable-change",
+        "status": "inspected",
+        "diagnostic": null
+      },
+      {
+        "source": "refs/heads/main",
+        "status": "inspected",
+        "diagnostic": null
+      }
+    ],
+    "complete": true,
+    "limitation": "Local canonical markers and local branch canonical marker trees were inspected. Before claiming a selected identity is new, use its narrow selected-target check across local branches. Remote-only objects are not inspected."
+  }
+}

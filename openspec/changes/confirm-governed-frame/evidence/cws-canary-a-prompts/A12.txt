@@ -1,0 +1,1 @@
+Execute draft-change: inspect admission in its qualified canonical worktree, then stop before editing.

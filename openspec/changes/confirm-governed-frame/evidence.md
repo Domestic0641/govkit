@@ -8766,3 +8766,92 @@ used full-access and explicitly made its no-edit rule an instruction boundary.
 This is a supported candidate for later run preparation, not a new live-runtime
 result or permission. No additional unscored proof round, sandbox platform or
 replacement subject is proposed. Record that distinction in the assessment.
+
+
+**EV-CWS-21 — owner-directed reuse of the earlier full-access approach.**
+“Just do what we did last time” directs the already-authorized preparation to
+reuse Task 28's `full-access` launcher mode, instruction-level project no-edit
+rule, post-turn effect checks, monitored unique-response accounting and private
+native capture/sanitized export. It does not override the earlier explicit
+no-canary restriction or supply separate approval for an unfrozen scored run.
+Confirmation preserved the current frame/provenance. Fresh OpenSpec 1.8.0
+preflight and actual-session placement passed at clean
+`5329e9c7578809c26e353ea1c583bca61453a686`. No accepted plan or source runtime
+changed, and no private record was migrated, repaired or replaced.
+
+The installed Codex provider mapping selects danger-full-access for full-access,
+which avoids the workspace-write configuration implicated by the retained bwrap
+failure. Task 28's actual full-access journey supports reuse of that route;
+it does not claim this new subject has run. Existing live-stop qualification,
+full native capture and 0.34019-unit accounting remain usable within their
+observed scope. No third watchdog probe, new sandbox/budget/capture platform,
+broad suite or replacement subject is justified. The earlier runtime-readiness
+stop is resolved for preparation by this supported mode selection; actual
+subject facts remain a post-launch gate under separate scored-run authority.
+
+**EV-CWS-22 — exact current A14 preparation without dispatch.** One disposable
+fixture copies the exact committed distributed kit from `5329e9c7` (implementation
+bytes preserved from `1b59d604`); project-owned generated openspec-* integration
+is copied separately and does not become distributable kit payload. Fixture-owned
+AGENTS/README/config/targets are synthetic observation supports, not real
+strategy, review or lifecycle authority. A private local bare origin and main
+tracking/default refs qualify an actual fixture default checkout; no external
+remote or source publication occurred.
+
+The [fixture manifest](evidence/cws-canary-a-fixture.json) records main baseline
+`bd65e7d7330ac4ce47fe68e03ff6711d5b1c4775`, canonical `change/draft-change`
+at that same checkpoint and canonical `change/stable-change` at
+`2de9dacd273f91d24279f56343eb6ea92c49a670`. The primary remains main; both
+non-primary worktrees were provisioned through the public Paseo helper's qualified
+branch-off route, one create each, with observed main comparison metadata.
+The proposed persistent subject starts in the exact draft-change workspace;
+A12 needs no move. Main/draft/stable all remain clean, with sole exact workspace
+matches and zero scoped subject occupancy. No subject/session identity was
+fabricated or overridden, and no private governance state exists in this fixture.
+
+[Catalog evidence](evidence/cws-canary-a-catalog.json) has complete local coverage:
+release-readiness is both roadmap and change; source-coverage is an existing
+improvement; draft-change is incomplete; stable-change is plan-complete in its
+other canonical worktree; branch-only-change exists only on other branch trees;
+retired-change is archived. All three proposed new names are absent from all
+inspected sources. Fixture Doctor reports no status issues; draft Apply is
+blocked as intended; stable Status reports complete planning artifacts and
+strict validation passes. The synthetic complete plan has no forged Plan Review
+or implementation result. These are setup facts, not behavioral scores.
+
+The [A protocol](evidence/cws-canary-a-protocol.json) freezes all fourteen exact
+case prompts from the existing prepared protocol, prompt/fixture/apparatus hashes,
+allowed private-only effects and forbidden project/nested/publication effects.
+Proposed runtime is Codex gpt-6.1-sol/medium/full-access, using the earlier
+permission boundary. Limits remain one persistent primary session, at most
+24 dispatched turns for the ordered A14 cases, 180 seconds generation plus
+15 seconds cleanup per turn, 4,320/360 seconds aggregate generation/cleanup,
+4,000,000 input tokens, 50 historical modeled units, no purchase/retry/replacement
+or nested agent. The 24-turn ceiling is not authority for extra cases or coaching.
+A4 may answer only A3's actual pending question; a missing or unplanned pending
+choice or unmet assertion is retained terminal failure. Requested runtime and
+future actual startup/PASEO binding remain distinct; no current subject facts
+are claimed. Native capture/projector and hard watchdog are reused. A grant
+would cover only this A assignment, not B/C or its separately qualified final
+independent challenge. Run authority and subject identity remain null.
+
+**EV-CWS-23 — writing reconciliation and preparation checkpoint.** Same-context
+rewrite covered current readiness/protocol status, A's effect/accounting/branching
+explanations, EV-CWS-21–23 and the owner decision text. For the owner and next
+operator it leads with the earlier usable full-access method, moves limits and
+permission consequences beside the approval request, and separates fixture/setup
+facts from unobserved agent behavior. Required prompts, hashes, IDs, caps, terminal
+criteria and prior failed observations are retained. “Full access fixes the
+runtime” was rejected because installed mapping/history cannot prove this new
+subject's actual execution. “Repeat the old tests” was rejected because current
+A14 decisions still require their own observations. No new proof requirement or
+protected plan meaning was introduced.
+
+Exact record scope: A fixture/catalog/protocol/prompts, current readiness and
+canary-preparation status, and this evidence. Check fixture cleanliness/catalog,
+OpenSpec status/admission, payload/source/prompt/apparatus hashes, JSON/link
+integrity, unchanged Apply progress 223/233, strict OpenSpec and whitespace.
+Use one local `execute:` successor to `5329e9c7`, no amend or push; verify parent,
+tree, unchanged snapshot and clean source worktree. No task checkbox, roadmap
+pointer, score, reviewer result, acceptance or completion changes. Return only
+for the exact separate Canary A decision after preparation is checkpointed.

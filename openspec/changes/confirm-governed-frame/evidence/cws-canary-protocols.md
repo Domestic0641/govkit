@@ -7,9 +7,14 @@ established evidence approach. The [readiness packet](cws-qualification-readines
 uses monitored provider usage, the existing native-rollout capture route and
 one bounded unscored watchdog qualification. The earlier added prerequisite
 for token/credit enforcement before consumption is withdrawn; no new budget
-or capture platform is needed. One clean unscored watchdog fixture and proposed
-assignment are prepared; no pilot or scored run has been dispatched. The
-canary limits below remain proposed and each group still needs separate approval.
+or capture platform is needed. The separately approved auto-mode watchdog
+qualified the live stop/capture path; its confirmation command failed at the
+sandbox boundary and that limitation remains recorded. Following the owner's
+“Just do what we did last time” direction, current [Canary A preparation](cws-canary-a-protocol.json)
+uses the earlier full-access launcher mode and instruction-level no-edit checks.
+Its exact A14 fixture/prompts are frozen for separate approval; no scored
+subject has launched. B/C remain proposals and need their own preparation and approvals.
+
 
 The controlling case definitions and evidence requirements are [CWS packet §12](cws-stage1-packet.md#12-proof-plan-preserve-three-canary-groups-revise-their-claims), qualified by the current design's [owner-answer branches](../design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts). Those sources retain the complete expected decisions. This document specifies the proposed prompts, effects and practical run limits so the next receiver can finish freezing them without inventing the journey.
 
