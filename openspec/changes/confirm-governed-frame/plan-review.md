@@ -2652,6 +2652,33 @@ approved design; plan remains stable for Task 30.15. Preserve predecessor
 files and pre-existing journey dirt are excluded from this plan-only checkpoint.
 ## CF-UX-RECOVERY — human correction admission, 2026-10-02
 
+Update return and Plan Review: proposal/design/three deltas/task 31 now preserve
+the complete approved realization and proof obligations. Context-integrated
+Focused review covers the owner checklist, runtime's early core guard,
+observation/reset requirements, renderer and direct footer consumers. The
+chosen recovery is deliberately branch-only within an unchanged verified
+binding; it neither migrates incompatible bytes nor treats prior authority as
+current permission. No extra state, command or automatic retrieval reset is
+needed. The prior mode/target stays available until the explicit guarded reset,
+and snapshot/nonempty establishment remain refused during drift.
+
+Scope, risk and rollback remain bounded to the named correction. The shorter
+prose-only alternative cannot deliver guarded recovery or mode-aware footer
+validation. Existing fixture extensions are sufficient; no new live-run or
+proof machinery is justified. Strict OpenSpec validation passes. Delta review
+preserves all accepted scenarios in the four MODIFIED governed-work
+requirements; footer-field meaning is explicitly replaced and new continuation
+requirements are ADDED. The new runtime capability has no accepted counterpart.
+No skip_specs policy change is appropriate.
+
+Stage 2: stable for task 31. Continue the owner's already-authorized execution.
+Prior live probes, integration smoke, roadmap decision and Human Acceptance
+remain pending. Same-context rewrite shortened the owner feedback into the
+design's execution sequence and reconciled every target: kernel/procedure
+question rule; intent/selection/catalog; completion/continuation; declarations;
+branch recovery; proof/limits. Required commands, authority and safety
+conditions were retained. No unresolved meaning was invented.
+
 Preflight at e87125dffaadb64f7b0fe92aa332b52d2fc6da44: exact OpenSpec 1.8.0,
 healthy Doctor, complete schema artifacts and strict validation; registered
 canonical branch/worktree and actual startup/PASEO_AGENT_CWD agree. Existing

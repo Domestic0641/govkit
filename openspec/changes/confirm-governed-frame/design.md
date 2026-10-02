@@ -1,5 +1,100 @@
 ## Current CWS design — 2026-10-01
 
+### Approved intent, output and recovery correction — 2026-10-02
+
+CF-UX-RECOVERY implements the owner's approved conversation feedback. This
+section controls conflicting earlier current-plan wording; historical evidence
+remains unchanged. It is a bounded correction, not a redesign of workflow gates.
+
+**Confirmation and intent (feedback 1–5, 9–11, 23–24).** Kernel and procedure
+introduction use the same short rule: if a question or clarification is asked
+during frame confirmation, continue that confirmation when the user responds;
+do not rerun unless the response materially changes intent or introduces
+unrelated direction. Assess the latest message in the whole conversation,
+including earlier direction, to understand current intent. Prior mode direction
+is binding when still applicable, not an automatic classification. Put detailed
+pending/rejected/superseded-answer handling in workflow-rules; keep an exact
+reference from governed-routing for existing consumers. No pending-question
+state or raw-message classification is introduced.
+
+**Instruction delivery (6–8, 12–22, 25–28).** Keep AGENTS' standing shared-rules
+reference, explicitly covering authorization/scope, mutation safeguards,
+declarations, handoffs, communication and control return. Print only relevant
+canonical sections. The top Procedure paragraph carries the short question
+rule; shared rules carry the longer detail. Print the current mode definition
+and transition rules on healthy continuation; all four definitions on selection.
+READ-ONLY retains its boundary with other modes. Hide mechanical core facts on
+healthy continuation while preserving internal checks. A/no-state/reset and
+branch reassessment show the target catalog as a readable table with source,
+placement and coverage, and explicitly point to Facts → target.catalog. The
+withdrawn extra step-4 catalog request creates no separate step. Do not repeat
+the catalog after successful establishment. Omit routine private-record write
+narration in normal text; structured effects and maintainer guidance retain
+truthful disclosure.
+
+Keep Finish confirmation and mode instructions in output, under a distinct
+After confirmation heading. OPERATE reports its mode without GOVERNED-only
+instructions. Recommend GOVERNED if operation would require changing behavior;
+do not proactively offer DIRECT there, while preserving explicit informed
+DIRECT choice in selection rules. Non-null establishment says to invoke the
+authorized skill and follow its entry/admission instructions; clarify that the
+result supplies this invocation instruction, not the full skill. Unchanged
+continuation resumes the current workflow. Permitted successors pass their own
+gates without changing frame solely because their name differs from entry.
+
+**Shared continuation and presentation.** Continue all authorized workflow work
+and required handoffs until complete, explicitly stopped by the user, or an
+authority boundary/unmet prerequisite/genuine blocker cannot be resolved within
+existing authority. A checkpoint, subtask completion or unexpected condition
+alone is no stop. Replace competing prompt/change/roadmap-driven declaration
+and footer modes with GOVERNED/OPERATE/DIRECT/READ-ONLY. Common fields are
+Working mode; GOVERNED-only Target and Authorized workflow; Authority evidence
+(concise provenance, plus applicable action permission); Current workflow / gate
+when applicable; Branch and Checkpoint / commit when relevant. Declaration adds
+Approved scope; footer omits it and adds Next recommended action and Control
+returned because. Do not persist phase/progress in the frame. Update the pure
+footer renderer, public consumer, examples and directly affected skill templates
+together; no unrelated workflow gate changes.
+
+**Bounded recovery.** Only a changed branch within the same valid repository,
+worktree and genuine session is recoverable here. A core inconsistent with its
+binding, unsafe storage, malformed/incompatible record, unsupported binding or
+workspace remains a blocker with existing recovery. On branch drift, ordinary
+confirmation returns A with status `reassessment-required`, previous current
+state and previous/current branch context. Preserve accepted record bytes;
+refresh only the existing observation with A/current facts. A recovery preamble
+requires comparison against that prior mode/target, authentic authority and any
+needed transition approval before reset. No work or snapshot relies on the old
+frame in the changed context. Establish still refuses nonempty state.
+
+The same existing reset validates the observation's current core, source,
+generation, binding and recovery-selected A under lock, then clears state and
+updates its core to the observed branch. A stale note, another branch change or
+generation drift refuses the write. Reset returns normal empty-state A. With
+applicable authority, continue immediately through establishment and the
+receiving workflow. No new command, persisted recovery flag/history, copied
+token or automatic reset during retrieval. A branch returning to its recorded
+context selects normal continuation; it invalidates a pending recovery reset.
+An already-empty record with branch drift uses the same guarded reset to refresh
+its core. Snapshot refuses unresolved branch drift.
+
+Stale observations/instruction sources refresh ordinary confirmation. Lost
+results inspect actual persisted state: empty → A, established → continuation;
+never replay or roll back a successful write. Each recovery explains actual
+state, next action and what prevents proceeding, without routine bookkeeping.
+
+**Documentation and proof.** Owners are AGENTS/template, workflow-rules,
+governed-routing, A–E procedures, working-confirm/working-session/contracts/
+result schema, pure footer renderer/CLI, and existing user/runtime/testing
+guides. Update generated catalogs and consumer references. Use existing bounded
+runtime fixtures for all four modes, source freshness, footer mode/frame
+validation, recovery preservation and guarded reset, branch reversal/drift,
+nonempty establishment, snapshot refusal and unsafe/incompatible state.
+Directly inspect rendered outputs and links. No prose score or new apparatus.
+Run archive applicability, strict validation, relevant tests, distribution and
+diff checks. Preserve older live/HA obligations; approval here does not authorize
+new live model runs, roadmap effects, publication, acceptance or archive.
+
 ### Approved confirmation simplification — 2026-10-02
 
 The owner approved the conversation's coordinated revision, including the final

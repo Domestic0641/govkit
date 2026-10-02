@@ -1,5 +1,18 @@
 ## Current CWS correction — 2026-10-01
 
+### Approved intent, output and recovery correction — 2026-10-02
+
+The owner approved all itemized confirmation feedback, stronger authorized
+continuation, mode-aligned declarations/footers, selective shared-rule delivery
+and bounded recovery improvements. The [design realization](design.md#approved-intent-output-and-recovery-correction--2026-10-02)
+controls earlier conflicting output, question-exception, legacy declaration-mode
+and core-mismatch wording. A verified same-session branch change returns the
+establishment procedure for reassessment while preserving prior state until a
+guarded authorized reset. Invalid storage/binding and unsupported-schema stops
+remain. Update existing rules, consumers, renderers and tests together. This
+approval includes implementation after corrected Plan Review; remaining live
+proof, roadmap, acceptance, publication and completion boundaries are unchanged.
+
 ### Approved confirmation simplification — 2026-10-02
 
 The owner approved clearer mode definitions, a local definition of protected

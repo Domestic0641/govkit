@@ -166,7 +166,7 @@ mode fields, command or instruction registry SHALL be required.
 
 #### Scenario: Establishment and continuation share instructions
 - **WHEN** any of the four modes is established and later confirmed unchanged
-- **THEN** both outputs include the same canonical mode instructions, and unchanged continuation writes no accepted state
+- **THEN** both outputs include the same canonical mode instructions under After confirmation, with a selected invocation instruction only at new entry, and unchanged continuation writes no accepted state
 
 #### Scenario: Selection precedes mode instructions
 - **WHEN** state is absent or reset
@@ -174,7 +174,7 @@ mode fields, command or instruction registry SHALL be required.
 
 ### Requirement: Ordinary retrieval selects the current-state procedure before target-specific facts
 
-The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL return complete Procedure A for absence, or the applicable narrow B/GOVERNED, C/OPERATE, D/DIRECT or E/READ-ONLY continuity procedure. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note and SHALL disclose that effect separately. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
+The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL return complete Procedure A for absence, or the applicable narrow B/GOVERNED, C/OPERATE, D/DIRECT or E/READ-ONLY continuity procedure. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note; structured effects and maintainer documentation SHALL disclose it without routine bookkeeping in normal text. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
 
 #### Scenario: Each starting condition selects its procedure
 - **WHEN** state is absent, GOVERNED, OPERATE, DIRECT or READ-ONLY
@@ -202,7 +202,7 @@ The runtime SHALL distinguish valid current state, absence and unusable state be
 
 ### Requirement: Confirmation, reset and establishment have explicit effects
 
-A new user message SHALL invoke and await no-argument confirmation before dependent work except a direct answer within a specific reconstructable question asked by active frame confirmation because it cannot yet finish. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. New/mixed messages SHALL be reconciled as a whole through ordinary entry. A change of working mode or governed target after user approval, or an authority-entry change reflecting user instructions, SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
+A new user message SHALL invoke and await no-argument confirmation before dependent work except a response to a reconstructable question or clarification within unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction SHALL be reconciled as a whole through ordinary entry; related clarification alone SHALL resume the pending step. A change of working mode or governed target after user approval, or an authority-entry change reflecting user instructions, SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
 
 #### Scenario: Approved departure returns complete establishment procedure
 - **WHEN** the owner explicitly directed or approved departure
@@ -238,7 +238,7 @@ A new user message SHALL invoke and await no-argument confirmation before depend
 
 ### Requirement: The human request precedes governance machinery
 
-The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the frame-confirmation-only direct-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL be native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
+The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the frame-confirmation-only direct-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL use one short Procedure introduction, a separate After confirmation section, and native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
 
 #### Scenario: Followable instruction
 - **WHEN** the agent reads output without implementation knowledge
@@ -411,7 +411,7 @@ otherwise modify that project.
 
 ### Requirement: Private observation transport is bounded and mechanically verified
 
-The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write. This refreshed observation SHALL preserve sequential binding, generation and applicable-source freshness. It SHALL NOT extend the confirmation-response exception beyond completed establishment: a later workflow-question answer normally invokes confirmation. A direct answer to an unfinished active frame-confirmation question may resume required reset without recursion. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
+The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write in structured effects. This refreshed observation SHALL preserve sequential binding, generation and applicable-source freshness. It SHALL NOT extend the confirmation-response exception beyond completed establishment: a later workflow-question answer normally invokes confirmation. A direct answer to an unfinished active frame-confirmation question may resume required reset without recursion. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
 
 #### Scenario: Established state leaves a current observation
 - **WHEN** sequential confirmation, optional approved reset and establishment succeed, then a lifecycle workflow asks an entry-change question and the owner answers
@@ -595,3 +595,34 @@ grant-based captures SHALL remain clearly labelled historical.
 #### Scenario: Owner accepts without reading implementation code
 - **WHEN** the owner opens the canonical journey artifact
 - **THEN** the complete supported journey and evidence classifications are inspectable without reading implementation code
+
+### Requirement: Valid branch drift returns guarded reassessment
+
+When only branch context differs within a valid bound repository/worktree/session,
+confirmation SHALL return establishment Procedure A with status
+`reassessment-required`, prior state and previous/current branches. It SHALL
+preserve accepted bytes and refresh only its existing private observation.
+Reassessment SHALL compare previous mode/target and authentic current authority
+before any required approved reset. Establishment SHALL still refuse nonempty
+state. Reset SHALL verify current branch, bound observation, generation and
+selected sources under lock before clearing state and adopting current core.
+Snapshots SHALL refuse unresolved drift. Invalid storage, inconsistent core or
+unverifiable binding SHALL retain their concrete blocker/recovery paths.
+No recovery history, new command or automatic accepted-state write on retrieval
+SHALL be introduced.
+
+#### Scenario: Branch drift retains comparison context
+- **WHEN** a supported session changes branch after establishing a mode
+- **THEN** confirmation returns A and prior mode/target without changing accepted state; the agent resolves intent and transition authority before guarded reset and establishment
+
+#### Scenario: Recovery note becomes stale
+- **WHEN** branch, generation or selected source changes after reassessment
+- **THEN** reset refuses without clearing state and directs fresh confirmation
+
+#### Scenario: Drift cannot checkpoint or overwrite authority
+- **WHEN** snapshot or nonempty establishment is attempted before branch recovery
+- **THEN** the operation refuses without changing accepted state or the historical snapshot
+
+#### Scenario: Branch returns before reset
+- **WHEN** the branch returns to the recorded context after a recovery observation
+- **THEN** pending reset refuses its stale observation and fresh confirmation selects normal continuation
