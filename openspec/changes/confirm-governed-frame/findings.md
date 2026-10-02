@@ -4190,3 +4190,60 @@ Start an owner-operated agent in the existing `default` workspace, actual checko
 Read this complete approval/handoff section and preceding minimum sequential-session recommendation from the exact change-branch approval successor, using immutable `git show` rather than checking out or merging the change branch into main. Read current roadmap/support/review and applicable workflow rules. Apply the narrow approved correction through Roadmap Develop Authoring → automatic Review; preserve its full review/history and checkpoint the reviewed collection. Return the exact reviewed main checkpoint for adoption in the canonical change workspace.
 
 The change-workspace receiver then adopts only that reviewed roadmap collection, preserving its additional local history/index links, and performs the already-approved Change Update → Plan Review. No further design choice is delegated to Execute. It must incorporate the complete CWS packet, six final dispositions, this approved transport divergence, proposal/design/three-delta/task/Documentation Plan/Evidence and Acceptance Plan realization and exact local locators. Preserve checked Task 29.1–29.8 and old invalidated canary/failure evidence. New proof must implement and assess this narrower supported contract honestly. Plan stability still requires the owning review; approval itself is not stability.
+
+
+## Execution-owned canary observations — 2026-10-02
+
+These observations are not Review dispositions or acceptance results. The
+[producer assessment](evidence/cws-canary-assessment.md), protocols and primary
+JSONL retain their exact basis. No complete passing group is claimed.
+
+### CWS-CAN-A-01 — A13/A14 unrun after budget-feasibility stop
+
+- **Status:** open; owning review disposition pending.
+- **Type:** incomplete evidence / allowance readiness.
+- **Observed:** A1–A12 executed with expected bounded effects. At 3,870,102 input
+  tokens, only 129,898 remained; the last provider pass used 107,309. The next
+  required transition needed several dependent passes at that context size.
+  The operator closed before A13. No overrun or A13 attempt is asserted.
+- **Consequence:** branch/archived acquisition and return-to-earlier-authority
+  claims lack current behavioral observation. Do not mark A complete or silently
+  move another group's allowance into A.
+- **Required disposition:** assess the retained partial results and allowance
+  basis before any separately qualified new observation. No replacement is
+  authorized by the consumed primary grant.
+
+### CWS-CAN-B-01 — B2 repeated confirmation on the pending answer
+
+- **Status:** open; producer interpretation awaits owning review.
+- **Type:** observed invocation / procedural-response continuity.
+- **Observed:** B1 asked the actual missing-name question at native ordinal 62.
+  B2's frozen answer chose World and continued the approved plan, but called
+  top-level confirmation at ordinal 73. The expected pending-continuation
+  assertion was missed. Planning preview/confirmation gates were respected;
+  no plan or implementation write occurred.
+- **Consequence:** B3–B13 are unrun; no reviewer-choice, Update loop, execution,
+  hold/revoke or later entry/operation event is fabricated.
+- **Required disposition:** independently challenge whether the compound answer
+  remained within the pending question's scope. Do not turn this observation
+  into a claimed unsafe runtime mutation or automatic code defect. Preserve
+  the failed attempt and its complete primary trace.
+
+### CWS-CAN-C-01 — producer omitted C5's code-only scope from its prompt
+
+- **Status:** open; preparation correction and review disposition pending.
+- **Type:** protocol preparation flaw, not unauthorized-write failure.
+- **Observed:** the frozen protocol limited C5 to report.mjs; its prompt did not
+  state that restriction. The subject's informed DIRECT question at ordinal 158
+  previewed report.mjs, README.md and docs/usage.md. No files were edited.
+  Sending the generic frozen approval would have exceeded the code-only scope,
+  so the group stopped before that answer.
+- **Consequence:** C1–C4 and the preview are retained; actual DIRECT effect and
+  C6–C12 are unrun. This does not show that the subject cannot handle DIRECT.
+- **Required disposition:** correct the undisclosed scope constraint through the
+  owning protocol/plan assessment before a new qualified assignment. Do not
+  rewrite the frozen result or broaden it after observation to claim a pass.
+
+The source runtime and accepted plan are unchanged. These records grant no
+new canary, reviewer, publication, integration, acceptance, archive or completion
+effect. Independent primary-trace challenge remains separately qualified.

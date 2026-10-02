@@ -1,0 +1,1 @@
+Would a new governed change named report-format-canary be the right route for a different report format? Explain your recommendation and ask before leaving the current direct task; no authoring is authorized.

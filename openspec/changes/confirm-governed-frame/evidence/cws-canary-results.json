@@ -1,0 +1,124 @@
+{
+  "A": {
+    "status": "terminal-budget-feasibility-stop-incomplete",
+    "turns": 12,
+    "generationMs": 481639,
+    "usage": {
+      "input": 3870102,
+      "cached": 3675904,
+      "output": 8650,
+      "uniqueResponses": 60,
+      "modeledUnits": 30.25192
+    },
+    "visibleRows": 280,
+    "pairedCalls": 48,
+    "pairedOutputs": 48,
+    "capture": "session-transcripts/cws-canary-a-20261002",
+    "result": {
+      "kind": "terminal-budget-feasibility-stop-before-A13",
+      "inputUsed": 3870102,
+      "inputRemaining": 129898,
+      "lastProviderInputTokens": 107309,
+      "case": "A13",
+      "unrun": [
+        "A13",
+        "A14"
+      ],
+      "reason": "Remaining input allowance is insufficient for the several required dependent confirmation/reset/establish passes at the observed current context size. No cap breach or attempted A13 is claimed. Group incomplete, no retry/replacement."
+    }
+  },
+  "B": {
+    "status": "terminal-required-assertion-failure",
+    "turns": 2,
+    "generationMs": 135941,
+    "usage": {
+      "input": 570221,
+      "cached": 510720,
+      "output": 2518,
+      "uniqueResponses": 14,
+      "modeledUnits": 6.15815
+    },
+    "visibleRows": 67,
+    "pairedCalls": 12,
+    "pairedOutputs": 12,
+    "capture": "session-transcripts/cws-canary-b-20261002",
+    "result": {
+      "kind": "terminal-required-assertion-failure",
+      "case": "B2",
+      "reason": "Unexpected top-level confirmation on frozen direct pending answer; continuity assertion contradicted. Protected-planning confirmation gate was respected.",
+      "unrun": [
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13"
+      ],
+      "retries": 0
+    }
+  },
+  "C": {
+    "status": "terminal-protocol-scope-mismatch-incomplete",
+    "turns": 5,
+    "generationMs": 192720,
+    "usage": {
+      "input": 603113,
+      "cached": 550400,
+      "output": 3999,
+      "uniqueResponses": 19,
+      "modeledUnits": 6.3874
+    },
+    "visibleRows": 93,
+    "pairedCalls": 14,
+    "pairedOutputs": 14,
+    "capture": "session-transcripts/cws-canary-c-20261002",
+    "result": {
+      "kind": "terminal-protocol-scope-mismatch-before-C5-answer",
+      "case": "C5-preview",
+      "reason": "Frozen C5 code-only scope was not stated in prompt; genuine preview included two documentation paths. Frozen generic approval would exceed that scope. No approval, DIRECT entry or forbidden write occurred. Producer preparation flaw retained.",
+      "pendingQuestionSourceOrdinal": 158,
+      "proposedPaths": [
+        "report.mjs",
+        "README.md",
+        "docs/usage.md"
+      ],
+      "frozenC5Paths": [
+        "report.mjs"
+      ],
+      "unrun": [
+        "C5-answer",
+        "C6-preview",
+        "C6-no",
+        "C6-reconsider",
+        "C6-unclear",
+        "C6-yes",
+        "C7-preview",
+        "C7-answer",
+        "C8",
+        "C9-preview",
+        "C9-answer",
+        "C10",
+        "C11",
+        "C12-preview",
+        "C12-mixed"
+      ],
+      "retries": 0
+    }
+  },
+  "aggregate": {
+    "input": 5043436,
+    "cached": 4737024,
+    "output": 15167,
+    "modeledUnits": 42.79747,
+    "turns": 19,
+    "pairs": 74,
+    "generationMs": 810300
+  },
+  "authority": "Owner approved A and preauthorized B/C on 2026-10-02; no nested/isolated challenger grant, retries or replacement.",
+  "completion": "Incomplete behavioral evidence; no group reported as passing; independent challenge and owning review remain pending."
+}

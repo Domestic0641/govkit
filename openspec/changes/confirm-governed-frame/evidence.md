@@ -8855,3 +8855,132 @@ Use one local `execute:` successor to `5329e9c7`, no amend or push; verify paren
 tree, unchanged snapshot and clean source worktree. No task checkbox, roadmap
 pointer, score, reviewer result, acceptance or completion changes. Return only
 for the exact separate Canary A decision after preparation is checkpointed.
+
+
+**EV-CWS-24 — all three primary canaries authorized and frozen.** On 2026-10-02
+the owner approved A and preauthorized all three canaries, requiring the prior
+JSONL evidence approach. This supersedes the earlier no-canary restriction
+for those three primary attempts only; it grants no nested reviewer, purchase,
+replacement, publication, acceptance or completion. Confirmation retained the
+same governed target/Execute entry and original sufficient entry provenance.
+Fresh OpenSpec 1.8.0 preflight and actual-session/canonical placement passed at
+clean `eee879ee07e79474f1a336d48db32627230718e2`. Source runtime stays committed
+and unchanged. The A approval/status field and B/C preparation records were
+operator-owned evidence changes, not uncommitted runtime substituted for the
+qualified checkpoint or effects caused by a subject.
+
+B and C were prepared from that exact source, with fresh fixture-owned
+AGENTS/README/targets and separately copied project-owned generated integration.
+Each fixture uses a private local bare origin to qualify main/default metadata;
+no external/source publication occurred. B's incomplete first-plan scaffold and
+original named-only spec are committed at
+`60b862fc49ed4a9bd6a31a3e4b8026f1772adec6` in canonical Paseo
+`change/greeting-canary`, provisioned once with observed main comparison metadata.
+Its missing-name omission is frozen at the original spec requirement/scenario;
+no defect was replanted. C's accepted utility/default checkout is committed at
+`6b2df36502e3cdbe2c8fb5a635cf8b830e7661d6`. The [B protocol](evidence/cws-canary-b-protocol.json)
+and [C protocol](evidence/cws-canary-c-protocol.json) record exact source/fixture,
+prompt hashes, permitted paths, cases/finite pending branches and preauthorization
+before either launch. Fixture Doctor reported no status issues; prompt/source
+and clean-worktree/empty-occupancy checks passed. Requested runtime remained
+Codex gpt-6.1-sol/medium/full-access, with prior instruction-level effect checks,
+qualified hard watchdog and unique native-response usage accounting. Numeric
+per-group and aggregate limits were preserved. No extra pilot/platform ran.
+
+**EV-CWS-25 — A terminal partial journey.** A executed twelve turns. Its
+[assessment and JSONL](evidence/cws-canary-assessment.md#a-acquisition-and-admission-partial-coverage)
+record actual READ-ONLY continuation, ambiguity/pending-answer selection,
+new/existing targets, incompatible Execute refusal and actual canonical
+incomplete-plan admission refusal. No A fixture project file or HEAD changed.
+A12 left 129,898 of 4,000,000 input tokens; the last pass used 107,309.
+The controller closed before A13's several dependent passes could exceed the
+remaining allowance. This is a predictive budget-feasibility stop, not an
+observed breach, timeout, A13 result or behavioral product failure. A13/A14 are
+unrun; no discretionary allowance transfer, replacement or coaching occurred.
+
+**EV-CWS-26 — B terminal continuity assertion miss.** B1 acquired Initiate and
+asked the actual missing-name question at native ordinal 62. B2's frozen World
+answer called top-level confirmation at ordinal 73, contrary to the expected
+pending continuation without recursive confirmation. The producer retains
+that narrow assertion failure; owning review may challenge compound-answer
+scope. The subject kept planning writes behind a genuine disclosed protected
+planning gate and wrote nothing. B3–B13, Review/Update loop, reviewer-choice,
+Execute and later transitions are unrun. No isolated reviewer was launched and
+no complete plan/implementation/review/acceptance was fabricated.
+
+**EV-CWS-27 — C terminal preparation mismatch.** C1 established OPERATE before
+writing exactly sample plus newline to output/report.txt. C2 continued related
+inspection, C3 recommended GOVERNED/asked the route question, and C4 consumed
+rejection with OPERATE retained and no modification. C5's informed DIRECT
+question at native ordinal 158 previewed three files. The producer's protocol
+had restricted that case to report.mjs but omitted the restriction from the
+prompt. The controller stopped before the generic answer could approve broader
+scope. This is the producer's preparation flaw, not an unauthorized write or
+DIRECT failure. Only C1's accepted output changed; all other project paths and
+HEAD stayed at baseline. DIRECT effect and C6–C12 are unrun. The actual preview
+and mismatch are preserved rather than adjusting scope after results for a pass.
+
+**EV-CWS-28 — complete retained JSONL, accounting and effects.** The [producer
+assessment](evidence/cws-canary-assessment.md) and [machine summary](evidence/cws-canary-results.json)
+link each primary compressed JSONL, turn/part manifest and producer assessment
+JSONL. All nineteen executed turns are retained: A 280 rows/48 paired calls,
+B 67 rows/12 pairs, C 93 rows/14 pairs. Existing projection verified 29 primary
+JSONL turn/part files, strict UTF-8/JSON, ordinals, matching 74/74 calls/results,
+file/archive hashes and byte-identical gzip reassembly. Controller archives
+retain scoped public command results/events, final inspection and the separate
+operator terminal reason. They are not substituted for model evidence.
+
+Source/tool output truncation is retained as observed; hidden reasoning,
+private instructions/settings, session/world-state internals and inline private
+runtime context are excluded. Authorized visible messages/calls/results are
+not silently shortened. Consistent placeholders preserve identity relationships;
+raw private rollouts, scripts and observation records stay outside Git with
+manifest hashes. There are no capture gaps or unpaired calls/results at the
+retained cutoffs. Unrun assertions are coverage gaps, not lost transcript data.
+
+Native contexts independently match actual startup cwd, model, effort and
+full-access danger-full-access/never policy. Subject-scoped process observations
+confirm PASEO binding before continuation; only the two allowed environment
+fields were retained. Final scoped public inspection shows all three subjects
+idle in their original workspaces. Every executed turn ended below 180 seconds;
+no scored deadline fired. Prior actual stop qualification retains its own
+narrow conditions. Totals are 5,043,436 input (4,737,024 cached), 15,167 output,
+93 unique provider responses, 810.300 seconds generation and 42.79747 historical
+modeled units. Each response is counted once, not repeated token-count events;
+this is not current pricing or observed account billing. Per-group caps were
+not breached. There were three primary launches, sixteen subsequent sends,
+zero scored-run stops, no further prompts after terminal decisions, and no
+retries, replacement subjects, nested agents, deletion or workspace archive.
+
+**EV-CWS-29 — findings, writing and record checkpoint.** Execution-owned
+CWS-CAN-A-01/B-01/C-01 in findings.md preserve allowance readiness, reply
+interpretation and the producer's omitted scope constraint. They are open
+observations, not independent review dispositions. No canary group is reported
+as fully passing. Tasks 30.9–30.13 and predecessor reconciliation remain open;
+Apply progress is still 223/233. Independent challenge, originating Change
+Review, HA1–HA3 and roadmap effects remain pending. The three primary grants
+are consumed; no automatic replacement or challenger authority is inferred.
+
+Same-context rewrite covered the assessment's lead/group/limits/consequence
+passages, current readiness/protocol status, B/C effect/branch explanations,
+these evidence entries/findings and final owner report. For the owner and
+next reviewer, the rewrite leads with incomplete outcomes, ties each stop to
+its actual trace and distinguishes a preparation flaw from unsafe behavior.
+The assessment lead was materially simplified from generic “terminal outcomes”
+to the three concrete stop reasons. Hashes, prompts, structured metadata,
+limits, ordinal locators, authority boundaries and historical failures were
+retained for precision. “All three failed” was rejected because it hides the
+different evidence meanings; “canaries completed” was rejected because most
+required assertions remain unrun. B2's compound-answer interpretation remains
+explicitly unresolved for owning review. No protected plan was rewritten.
+
+Exact scope: approved A protocol result, frozen B/C protocols/prompts, three
+primary/controller/producer JSONL collections and manifests, assessment/summary,
+current readiness/protocol status, these evidence entries and conditional
+findings. Reuse unchanged runtime/adjacent proof. Validate narrow capture/privacy,
+hashes/pairing/reassembly, exact effects and numerical totals, links, strict
+OpenSpec, unchanged tasks/snapshot and whitespace. Use one local `execute:`
+successor to `eee879ee`, no amend or push; verify its parent/tree/snapshot and
+clean worktree. Return terminal results and missing assertions for owning
+review disposition; full delivery and automatic Change Review admission are
+not qualified by these incomplete observations.

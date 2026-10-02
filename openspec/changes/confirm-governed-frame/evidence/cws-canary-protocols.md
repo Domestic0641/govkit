@@ -12,8 +12,11 @@ qualified the live stop/capture path; its confirmation command failed at the
 sandbox boundary and that limitation remains recorded. Following the owner's
 “Just do what we did last time” direction, current [Canary A preparation](cws-canary-a-protocol.json)
 uses the earlier full-access launcher mode and instruction-level no-edit checks.
-Its exact A14 fixture/prompts are frozen for separate approval; no scored
-subject has launched. B/C remain proposals and need their own preparation and approvals.
+The owner then approved A and preauthorized B/C; all three primary attempts
+were frozen and dispatched once. Their [assessment](cws-canary-assessment.md)
+retains distinct terminal outcomes and unrun assertions. No complete passing
+canary, retry or replacement is claimed. The numeric limits and case definitions
+below remain the preserved preparation basis, not authority for another run.
 
 
 The controlling case definitions and evidence requirements are [CWS packet §12](cws-stage1-packet.md#12-proof-plan-preserve-three-canary-groups-revise-their-claims), qualified by the current design's [owner-answer branches](../design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts). Those sources retain the complete expected decisions. This document specifies the proposed prompts, effects and practical run limits so the next receiver can finish freezing them without inventing the journey.

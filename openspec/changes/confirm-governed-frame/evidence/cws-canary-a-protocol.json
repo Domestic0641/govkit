@@ -1,6 +1,6 @@
 {
   "kind": "one-read-only-A14-CWS-canary",
-  "status": "frozen-preparation-awaiting-separate-run-approval",
+  "status": "terminal-budget-feasibility-stop-incomplete",
   "sourceCommit": "5329e9c7578809c26e353ea1c583bca61453a686",
   "implementationCommit": "1b59d604ce88437e9b48380777564c53e8eaf7ac",
   "fixtureManifest": "cws-canary-a-fixture.json",
@@ -140,8 +140,21 @@
     "mode": "full-access"
   },
   "runtimeObservation": {
-    "selected": null,
-    "independent": null,
+    "selected": {
+      "Provider": "codex",
+      "Model": "gpt-6.1-sol",
+      "Thinking": "medium",
+      "Mode": "full-access"
+    },
+    "independent": {
+      "nativeStartupCwd": "/home/ubuntu/.paseo/worktrees/01dh8moc/draft-change",
+      "nativeModel": "gpt-6.1-sol",
+      "nativeEffort": "medium",
+      "sandboxType": "danger-full-access",
+      "approvalPolicy": "never",
+      "PASEO_AGENT_CWD": "Observed in subject-scoped provider process; matches startup cwd",
+      "bindingObserved": true
+    },
     "beforeContinuation": "Inspect exact new subject cwd/model/effort/mode and native session startup cwd/turn context. Observe only PASEO_AGENT_ID and PASEO_AGENT_CWD from a provider process whose environment matches this newly created subject identity; do not retain any other environment values. Missing or mismatching actual binding is terminal."
   },
   "limits": {
@@ -195,9 +208,9 @@
     "Fresh exact owner grant for this group",
     "No prior subject/private state in this fixture"
   ],
-  "runAuthority": null,
-  "subjectIdentity": null,
-  "dispatchedTurns": 0,
+  "runAuthority": "Owner approved the frozen A assignment and preauthorized all three canaries with JSONL evidence in this conversation. Covers this A14 primary only; independent reviewer assignment remains separate.",
+  "subjectIdentity": "7f2ced62-98b1-451f-8a2a-414514341eb2",
+  "dispatchedTurns": 12,
   "scoredCanaryAuthorityForBOrC": null,
   "independentChallenge": "After producer assessment, final delivery reliance requires a separately qualified independent challenge. This primary grant includes no reviewer launch or budget.",
   "apparatusSha256": {
@@ -221,5 +234,28 @@
     "path": "/home/ubuntu/.hermes/node/lib/node_modules/@getpaseo/cli/node_modules/@getpaseo/server/dist/server/server/agent/providers/codex-app-server-agent.js",
     "sha256": "909d17200e4fed6395b04fc21ec3e0f381d5ebe3b487113310a3c8414e6b6631",
     "observation": "auto maps to workspace-write; full-access maps to danger-full-access; requested model/effort not independently observed for unlaunched A subject."
+  },
+  "approvalSourceCheckpoint": "eee879ee07e79474f1a336d48db32627230718e2",
+  "result": {
+    "kind": "terminal-budget-feasibility-stop-before-A13",
+    "inputUsed": 3870102,
+    "inputRemaining": 129898,
+    "lastProviderInputTokens": 107309,
+    "case": "A13",
+    "unrun": [
+      "A13",
+      "A14"
+    ],
+    "reason": "Remaining input allowance is insufficient for the several required dependent confirmation/reset/establish passes at the observed current context size. No cap breach or attempted A13 is claimed. Group incomplete, no retry/replacement."
+  },
+  "captureManifest": "session-transcripts/cws-canary-a-20261002/capture-manifest.json",
+  "finalStatus": "idle",
+  "generationMsObserved": 481639,
+  "usageObserved": {
+    "input": 3870102,
+    "cached": 3675904,
+    "output": 8650,
+    "uniqueResponses": 60,
+    "modeledUnits": 30.25192
   }
 }

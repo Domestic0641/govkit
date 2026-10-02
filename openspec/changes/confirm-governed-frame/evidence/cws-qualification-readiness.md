@@ -140,9 +140,17 @@ full-access, with the same monitored accounting/native capture method and
 qualified watchdog. This is a run-setting choice, not a new implementation or
 claim that the unlaunched A subject has executed successfully.
 
-A's [fixture manifest](cws-canary-a-fixture.json), [catalog](cws-canary-a-catalog.json)
-and fourteen prompt files are complete. Its actual subject binding/runtime will
-be checked after launch and before continuation; mismatch or missing proof is
-terminal. No broad rerun, extra pilot or new apparatus is needed. Only exact
-Canary A approval remains for this prepared assignment. B/C, independent
-challenge, Change Review and HA remain separate; no scored subject has launched.
+The owner approved A and preauthorized B/C with the established JSONL method.
+All three primary attempts are now terminal and idle. The [assessment](cws-canary-assessment.md)
+and [machine summary](cws-canary-results.json) preserve A's budget-feasibility
+stop, B's pending-response continuity miss and C's preparation scope mismatch.
+No complete passing group is claimed, and no retry or replacement ran.
+
+The earlier no-canary restriction is superseded by that exact primary grant;
+it did not change the governed workflow entry. The grant is consumed by the
+three attempts. Primary/controller/producer JSONL, gzip archives, turn/part
+indexes, manifest hashes, cutoff, exclusions and missing behavioral coverage
+are retained. No new capture platform or broad implementation rerun was added.
+Tasks 30.9–30.13, predecessor reconciliation, independent challenge, owning
+Change Review and HA remain pending. Return the terminal outcomes and unrun
+assertions to owning review before any new paid assignment.
