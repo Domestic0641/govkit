@@ -1,0 +1,707 @@
+{
+  "sourceCheckpoint": "9240067ae6b41a08c7788a6358f57bf5c7fe8771",
+  "fixtureRoot": "/tmp/osgk-agent-journey-mB69O3",
+  "fixtureCommit": "da6bf5f32c47acfbfc2d46c3bdcd03a6782926a6",
+  "capturedAt": "2026-10-02T13:34:57.580Z",
+  "kind": "deterministic-cli-captures-with-authored-conversation",
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "No current state → establish GOVERNED",
+      "calls": [
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner authorizes investigating and capturing the export-format feature opportunity; no implementation."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 2,
+      "title": "No current state → establish OPERATE",
+      "calls": [
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "operate"
+          },
+          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
+          "stdoutBytes": 283,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "operate",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 3,
+      "title": "No current state → establish DIRECT",
+      "calls": [
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
+          "stdoutBytes": 297,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "direct",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 4,
+      "title": "No current state → establish READ-ONLY",
+      "calls": [
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "read-only"
+          },
+          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
+          "stdoutBytes": 307,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "read-only",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 5,
+      "title": "Current READ-ONLY → clear → establish GOVERNED",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "read-only"
+          },
+          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
+          "stdoutBytes": 307,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "ef0e384d91342cc5108ff309d7024c0a987c53e80eb29efe7bd864f074091abf",
+          "stdoutBytes": 16517,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
+          "stdoutBytes": 20495,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner clarifies and authorizes investigation and capture of export-format, not implementation."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 6,
+      "title": "Current READ-ONLY → inherit",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "read-only"
+          },
+          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
+          "stdoutBytes": 307,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "ef0e384d91342cc5108ff309d7024c0a987c53e80eb29efe7bd864f074091abf",
+          "stdoutBytes": 16517,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "read-only",
+      "acceptedRecordUnchanged": true
+    },
+    {
+      "id": 7,
+      "title": "Current OPERATE → clear → establish DIRECT",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "operate"
+          },
+          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
+          "stdoutBytes": 283,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "c16f31889868a9a5e3311a7e2d236bccdea1739d86a3e48dd6b80d1466e7bc7b",
+          "stdoutBytes": 16345,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
+          "stdoutBytes": 20495,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
+          "stdoutBytes": 297,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "direct",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 8,
+      "title": "Current OPERATE → inherit",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "operate"
+          },
+          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
+          "stdoutBytes": 283,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "c16f31889868a9a5e3311a7e2d236bccdea1739d86a3e48dd6b80d1466e7bc7b",
+          "stdoutBytes": 16345,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "operate",
+      "acceptedRecordUnchanged": true
+    },
+    {
+      "id": 9,
+      "title": "Current DIRECT → clear → establish GOVERNED",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
+          "stdoutBytes": 297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "2621e983a2c6ee5327e102f781d75ce6909de3e10faf888e83e3e2ea04a52544",
+          "stdoutBytes": 16556,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
+          "stdoutBytes": 20495,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner stops direct work and explicitly authorizes investigation and capture of export-format."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 10,
+      "title": "Current DIRECT → inherit",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
+          "stdoutBytes": 297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "2621e983a2c6ee5327e102f781d75ce6909de3e10faf888e83e3e2ea04a52544",
+          "stdoutBytes": 16556,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "direct",
+      "acceptedRecordUnchanged": true
+    },
+    {
+      "id": 11,
+      "title": "Current GOVERNED → clear → establish new GOVERNED",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner authorized investigation and capture of the export-format improvement."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
+          "stdoutBytes": 13819,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
+          "stdoutBytes": 20495,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "import-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner explicitly switches to investigation and capture of import-format; no implementation."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "4978765f524545aa99c3980c026deb71828ff5c29ca295465715d401b218a0fa",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 12,
+      "title": "Current GOVERNED → clear → establish DIRECT",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner authorized investigation and capture of the export-format improvement."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
+          "stdoutBytes": 13819,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
+          "stdoutBytes": 20495,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
+          "stdoutBytes": 297,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "direct",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 13,
+      "title": "Current GOVERNED → inherit",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
+          "stdoutBytes": 20297,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner authorized investigation and capture of the export-format improvement."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
+          "stdoutBytes": 690,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
+          "stdoutBytes": 13819,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": true
+    }
+  ],
+  "authoringReconciliation": {
+    "reader": "Owner reviewing the actual agent instruction path",
+    "targets": [
+      "Introduction and terminology",
+      "Scenario index",
+      "Thirteen user messages, procedure decisions, pending questions and direct answers",
+      "Thirteen illustrative continuation responses",
+      "Capture-check and limit explanation"
+    ],
+    "rewritten": "Organized each example in execution order: user input, standalone confirmation, actual output, decision, pending clarification when needed, reset when needed, establishment, receiving boundary and illustrative message. Replaced clear-command ambiguity with the real reset command and distinguished absent state from absence of a governed frame.",
+    "retained": "AGENTS.md, CLI stdout, receiving skill and shared workflow rules are verbatim source/capture content. Required route names, state payloads, permissions and decision conditions remain precise.",
+    "comparison": "The authored paths were checked against each returned procedure: explicit selection avoids repeated approval; inferred transitions wait; protected DIRECT choice is informed and bounded; direct answers resume only unfinished confirmation; added DIRECT scope can preserve mode; workflow-owned gates remain after establishment.",
+    "unresolved": []
+  }
+}
