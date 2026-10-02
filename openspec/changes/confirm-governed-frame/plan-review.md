@@ -2634,3 +2634,19 @@ roadmap-alignment or human-acceptance obligations. Same-context rewrite covered
 the correction explanation, proposal summary, design, delta requirements,
 task and this record: simplified sequence/terms, retained exact commands and
 schema boundaries; no unresolved wording authority was inferred.
+
+### Approved instruction-placement coherence follow-up
+
+Execution read-through found two old delta sentences still requiring complete
+DIRECT action rules before a choice in OPERATE. The owner-approved correction
+explicitly separates selection criteria from post-confirmation instructions.
+Stage 2 classifies this as a bounded restoration of that settled meaning, with
+no new decision: Change Update replaces those two sentences, retains informed
+bounded choice and the protected-implication recommendation before selection,
+and requires full DIRECT instructions after establishment/continuation.
+The existing requirement and scenario titles remain unchanged; no canonical
+accepted scenario is omitted. OpenSpec 1.8.0 preflight and strict validation
+pass. Context-integrated Verification on return finds consistency with the
+approved design; plan remains stable for Task 30.15. Preserve predecessor
+`cc50060d`; resume the same authorized implementation. Uncommitted delivery
+files and pre-existing journey dirt are excluded from this plan-only checkpoint.
