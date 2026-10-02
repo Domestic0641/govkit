@@ -62,6 +62,14 @@ Supporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,
 Explore and Update create no Governance Kit phase; embedded Change Update
 retains its parent phase.
 
+## Continuation reminder
+
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
+
 ## Continue or stop
 
 Once the user authorizes a workflow, continue its authorized work, including

@@ -4738,3 +4738,38 @@ Return: Change Update checks and checkpoints these planning changes, then owning
 Plan Review independently assesses the bounded returned packet. Live/reconciliation
 tasks remain open. Execution resumes only under applicable subsequent authority;
 this record supplies neither actual behavioral evidence nor acceptance.
+
+## CF-CONTINUE-SHORT — approved presentation correction, 2026-10-02
+
+The owner asked why confirmed-frame output repeats the entire Continue or stop
+section. Inspection found that the common mode-instruction renderer embeds its
+281-word body after every establishment and healthy continuation. The rationale
+was useful: prevent premature stops and preserve authorized handoffs. No observed
+behavioral evidence establishes that the whole section must be printed each time.
+The presiding recommendation was a short linked reminder with the complete rule
+retained canonically; the owner answered “agree, pls update it.”
+
+Stage 2: accept / local correction within the approved Task 31 presentation and
+continuation scope. The stable plan already requires selected canonical sections,
+continued authorized work and independent gates; it does not require this exact
+long body in each result. Runtime/specification behavior, permission, handoff
+ownership, return categories and stops remain unchanged. No Change Update or new
+capability is needed for this bounded source-delivery correction.
+
+Realization: add one canonical Continuation reminder in workflow-rules.md, linked
+to its unchanged full Continue or stop rule. The existing shared renderer selects
+that reminder for all four modes, in both establishment and continuation. Include
+both reminder and full rule in source identity so a pending decision becomes stale
+when either governing source changes. Do not inline another prose copy in code,
+shorten the authoritative rule, introduce new state or alter AGENTS/workflow gates.
+Update runtime/testing guidance and extend the two existing source-delivery and
+freshness checks; no new fixture or test group. Preserve every historical capture,
+the unrelated prepared-journey edit and remaining live-proof/HA tasks.
+
+Authority and route: exact owner approval covers this implementation and scoped
+verification/checkpoint. Plan Review routes the unchanged-plan correction to
+Change Execute, then automatic originating Change Review Preflight. No live agent,
+roadmap, publication, acceptance, archive or completion effect is granted. The
+approved five-conversation runbook remains controlling; its executor must use the
+current reminder and applicable evidence assumptions without inventing a separate
+paid test of this prose edit.

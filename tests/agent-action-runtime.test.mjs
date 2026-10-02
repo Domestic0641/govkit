@@ -178,14 +178,14 @@ test('changed source procedure invalidates prior observation before establishmen
   api.call();const direct=join(fixture,'.openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md'),before=await readFile(direct,'utf8');try{await writeFile(direct,`${before}\nChanged source context.\n`);const refused=api.call(['reset']);assert.notEqual(refused.status,0);assert.equal(refused.value.code,'working-source-context-changed');assert.equal((await record(api)).state.workingMode,'direct');api.call();assert.equal(api.call(['reset']).status,0);}finally{await writeFile(direct,before);}
 });
 
-test('shared clarification source guards both establishment and continuing-mode reset',async()=>{
+test('shared clarification and continuation sources guard establishment and continuing-mode reset',async()=>{
   const path=join(fixture,'.openspec-kit/standards/workflow-rules.md');
   const original=await readFile(path,'utf8');
-  for(const mode of [null,'direct']){
+  for(const title of ['Questions during confirmation','Continuation reminder','Continue or stop'])for(const mode of [null,'direct']){
     const api=client();if(mode)establish(api,mode);else api.call();
     const before=await record(api);
     try{
-      await writeFile(path,original.replace('## Questions during confirmation','## Questions during confirmation\n\nFixture clarification revision.'));
+      await writeFile(path,original.replace(`## ${title}\n`,`## ${title}\n\nFixture shared-rule revision.\n`));
       const refused=mode?api.call(['reset']):api.call(['establish','--state','-'],input('direct'));
       assert.notEqual(refused.status,0);assert.equal(refused.value.code,'working-source-context-changed');assert.deepEqual(await record(api),before);
       assert.equal(api.call().status,0);
@@ -315,14 +315,20 @@ test('route resolution refuses unsupported routes, unsafe skill sources and inco
 // Delivery/freshness of canonical sections, not a prose-quality assertion.
 test('all modes share canonical completion instructions across establishment and continuation',async()=>{
   const rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+  const shared=await readFile(join(fixture,'.openspec-kit/standards/workflow-rules.md'),'utf8');
+  const sharedBody=title=>shared.split(`## ${title}\n`)[1].split(/^## /mu)[0].trim();
   const take=title=>rules.split(`### ${title}\n`)[1].split(/^#{1,3} /mu)[0].trim();
   for(const mode of ['governed','operate','direct','read-only']){
     const api=client();const initial=establish(api,mode);
     const before=await readFile(sessionPath(api.binding,api.env));
     const continued=api.render();
-    for(const body of [take('Finish confirmation'),take(`${mode.toUpperCase()} instructions`)]){
+    for(const body of [take('Finish confirmation'),take(`${mode.toUpperCase()} instructions`),sharedBody('Continuation reminder')]){
       assert.equal(initial.value.renderedAgent.split(body).length-1,1);
       assert.equal(continued.split(body).length-1,1);
+    }
+    for(const output of [initial.value.renderedAgent,continued]){
+      assert.ok(!output.includes(sharedBody('Continue or stop')));
+      assert.ok(output.includes('(workflow-rules.md#continue-or-stop)'));
     }
     for(const other of ['governed','operate','direct','read-only'].filter(value=>value!==mode)){
       assert.ok(!continued.includes(`### ${other.toUpperCase()} instructions`));

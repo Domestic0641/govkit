@@ -63,12 +63,15 @@ Acquisition and branch reassessment show the readable target catalog with source
 and coverage limits. Fact definitions own its presenter.
 
 A separate **After confirmation** section contains common completion, the selected
-mode's canonical instructions and the applicable Continue or stop rule. It is
+mode's canonical instructions and a short continuation reminder. It is
 included after successful establishment and for unchanged continuation. The
-kernel keeps the standing shared-rules reference; the CLI does not print the
-whole shared document. OPERATE results carry no governed-only reporting duties.
+reminder links to the full [Continue or stop rule](../standards/workflow-rules.md#continue-or-stop),
+which remains authoritative without being repeated in each result. The kernel
+keeps the standing shared-rules reference. OPERATE results carry no governed-only
+reporting duties.
 
-Source identity covers the introduction, shared question and continuation rules,
+Source identity covers the introduction, shared question rule, continuation
+reminder and full continuation rule,
 recovery instructions, referenced rules and applicable mode instructions. Empty
 observations cover all possible mode instructions. Changed sources invalidate
 pending reset/establishment. Normal text omits routine private-record bookkeeping;

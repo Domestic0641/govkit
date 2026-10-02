@@ -68,7 +68,7 @@ async function sourceIdentity(root, selected) {
   const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const titles = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
   const shared = await readFile(join(root, '.openspec-kit/standards/workflow-rules.md'), 'utf8');
-  for (const title of ['Questions during confirmation', 'Continue or stop']) digest.update(title).update(section(shared, title)).update('\0');
+  for (const title of ['Questions during confirmation', 'Continuation reminder', 'Continue or stop']) digest.update(title).update(section(shared, title)).update('\0');
   for (const title of ['Confirmation procedure introduction', 'Reassess changed branch context', ...(selected.workingMode === 'none' ? ['Working after confirmation'] : ['Finish confirmation', `${selected.workingMode.toUpperCase()} instructions`]), ...titles]) digest.update(title).update(section(rules, title)).update('\0');
   return digest.digest('hex');
 }
@@ -106,7 +106,7 @@ async function render(root, result, facts, selected, presentations) {
   return `# Confirm current working state\n\n${stateText}\n\n## Procedure\n\n${intro}\n\n${recoveryInstructions}${body}${factText}\n\n## Rules\n\n${ruleText}${instructions}\n`;
 }
 function modeInstructions(rules, shared, mode) {
-  return `## After confirmation\n\n${section(rules, 'Finish confirmation').trim()}\n\n${section(rules, `${mode.toUpperCase()} instructions`).trim()}\n\n${section(shared, 'Continue or stop').replace(/^## /u, '### ').trim()}`;
+  return `## After confirmation\n\n${section(rules, 'Finish confirmation').trim()}\n\n${section(rules, `${mode.toUpperCase()} instructions`).trim()}\n\n${section(shared, 'Continuation reminder').replace(/^## /u, '### ').trim()}`;
 }
 
 function observation(bound, record, currentCore, facts, selected, identity) {

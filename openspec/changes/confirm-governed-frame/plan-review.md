@@ -2828,3 +2828,26 @@ boundaries. Final checks repeat only affected plan validation, link/diff checks
 and the small documentation group. Preserve the substantively reviewed mutation
 checkpoint; one `update:` successor records this review and its in-scope local
 clarification, with the ordinary governed snapshot and excluded dirt retained.
+
+## CF-CONTINUE-SHORT — bounded presentation disposition, 2026-10-02
+
+Human approval: “agree, pls update it,” following the specific recommendation to
+serve a short linked continuation reminder and retain the full canonical rule.
+At `13b1927de38b8c3c5c2b2c35a99e885efe5d0319`, inspection confirms the renderer
+currently embeds the complete 281-word section. Stage 2 accepts a local correction
+within the stable Task 31 instruction/presentation scope, as recorded in findings.
+No protected plan or delta requirement changes: the shared section renderer,
+source-freshness contract, authorized continuation and independent gates remain.
+
+The smallest faithful implementation is one canonical reminder, one selected
+section change, its freshness dependency, and affected guidance/existing checks.
+Simply deleting the rule would lose the useful reminder; hard-coding a shorter
+copy in JavaScript would create a competing prose owner. Runtime output now
+references the retained full rule at the point of use. Source-delivery and
+freshness checks can verify this local change; they do not prove adherence.
+
+Exact OpenSpec 1.8.0 preflight, healthy Doctor and canonical placement pass.
+The existing prepared-journey dirt remains separable and excluded. Current
+roadmap divergence, 12 unfinished evidence tasks and HA remain unchanged. Route
+this exact authorized local correction through Execute and its required Change
+Review Preflight; no new review configuration or live run is authorized here.

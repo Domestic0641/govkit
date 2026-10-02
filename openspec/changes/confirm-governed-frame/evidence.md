@@ -11141,3 +11141,58 @@ statuses remain unchanged. The current plan is ready for the executing agent to
 prepare the concrete assignment; observations and Human Acceptance remain
 unperformed. The reviewed mutation commit is preserved, and its review/local
 clarification is checkpointed as a linked planning successor. No publication.
+
+## CF-CONTINUE-SHORT — compact continuation output, 2026-10-02
+
+The owner's “agree, pls update it” approves the preceding concrete recommendation.
+Plan Review classified this as an implementation-only presentation correction
+within Task 31's existing scope; production semantics and plan/deltas are unchanged.
+Immutable run base: `13b1927de38b8c3c5c2b2c35a99e885efe5d0319`.
+
+Added one canonical Continuation reminder in workflow-rules.md. The existing
+shared completion renderer serves it for establishment and healthy continuation
+in all four modes, linking to the full Continue or stop rule. Direct comparison
+against the run base confirms the full rule is unchanged. Its body is 281
+whitespace-separated words; the replacement reminder is 48. The reminder retains
+continued authorized work/handoffs, no arbitrary checkpoint/subtask stop, immediate
+user stops and concrete authority/prerequisite/blocker limits. The full rule
+continues to own exact review handoffs, return classifications and effect limits.
+
+Both the reminder and full rule remain selected-source identity dependencies.
+Changing either refuses a stale reset/establishment until ordinary confirmation
+refreshes context. No duplicate JavaScript prose, state/schema change, new
+fixture/group, mode-routing change or workflow permission was introduced.
+Runtime reference and the existing testing group's explanation now describe
+this delivery and freshness boundary. Historical captures remain untouched.
+
+Verification:
+
+- The two existing selected runtime tests pass: all-mode establishment and
+  continuation deliver the reminder once, retain its canonical link, omit the
+  full rule body and leave accepted state unchanged; changes to the question,
+  reminder or full rule reject stale establishment/reset and recover after refresh.
+- Four existing documentation/distribution tests pass. Generated action-catalog
+  `--check`, strict OpenSpec validation and scoped whitespace checks pass.
+- Actual repository-root CLI output was inspected: After confirmation now ends
+  in the short linked reminder. This is output verification, not an autonomous
+  adherence claim. No paid subjects or regenerated historical journeys.
+- Exact OpenSpec 1.8.0/Doctor and actual canonical worktree/session placement pass.
+  Structured Apply remains 230/242 complete, with the same 12 outstanding tasks.
+  No task was marked complete merely for this correction. Deltas and accepted
+  specifications are unchanged; no new archive-applicability work is triggered.
+
+Same-context rewrite covered the reminder, runtime/testing explanations and
+owner-facing record. It shortened the delivered continuation instruction while
+retaining the complete canonical rule verbatim and linking it at point of use.
+Commands, authority/gate meaning and required limits were preserved; no unresolved
+meaning was inferred. Two focused existing tests provide the affected proof;
+unrelated full runtime/integration reruns would add no named protection here.
+
+Frozen delivery surfaces: shared workflow-rules, working-confirm renderer/source
+identity, runtime guide, testing guide, existing runtime tests, findings,
+plan-review, this evidence record and normal governed snapshot. The pre-existing
+prepared-journey modification is excluded and its SHA-256 remains
+`fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`.
+The correction introduces no roadmap/default/publication/HA effect and does not
+discharge pending live proof. Checkpoint this exact result and enter originating
+Change Review Preflight immediately; whole-change completion remains separate.
