@@ -4592,3 +4592,54 @@ requested Execute. Validate deltas/strict OpenSpec, instruction composition and
 freshness, managed parity and actual output reading. Earlier same-mode-reset
 expectations are superseded, never relabelled passed. Existing journey-file dirt
 is excluded from this correction and its checkpoints.
+## CF-UX-RECOVERY — approved confirmation and recovery correction, 2026-10-02
+
+Source: the owner's itemized conversation feedback, subsequent continuation and
+declaration/footer refinements, and recovery recommendations, approved with
+“ok i approve all of these updates . please go ahead.” Human entry, accept,
+plan correction; bounded to the current confirmation capability. The approval
+includes Change Update → Plan Review → Execute and required correction review.
+It supplies implementation authority as well as the exact planning correction;
+no repeat approval is needed for the settled meaning.
+
+Changed meaning: resume confirmation questions unless the reply materially
+changes intent or introduces unrelated direction; assess intent holistically;
+shorten and place instructions at the consuming step; omit routine private-note
+narration; expose the target catalog at acquisition; distinguish new workflow
+entry from continuation and permitted handoffs; use current working modes and
+governed target/entry/provenance consistently in declarations and footers;
+continue authorized workflows until completion or a concrete authority/blocker
+boundary. Keep shared rules canonical and render only relevant sections.
+Recover a changed branch within the same verified session/workspace through
+reassessment and guarded reset/establishment instead of an ineffective retry.
+Retain the previous state for transition comparison until an authorized reset.
+
+Preserved meaning: four modes, target/entry frame, genuine session binding,
+private-file safety, generation and selected-source checks, explicit mode/target
+transition approval, immediate restrictions, independent workflow gates,
+nonempty establishment refusal, snapshot ownership and unsupported-schema
+fresh-session recovery. Stale observations refresh confirmation; lost results
+inspect actual state, never replay successful writes. New repository/worktree
+identity is not treated as a recoverable same-session branch change.
+
+Affected paths: existing proposal/design/three deltas/tasks and owning records;
+AGENTS/template; governed-routing/workflow-rules and direct instruction
+consumers; A–E procedures/action metadata; working-confirm/working-session,
+renderers/contracts and their schemas; runtime/user/testing guidance; existing
+deterministic runtime and footer tests and generated catalogs. Historical
+captures, accepted specifications, roadmap and the pre-existing prepared
+journey modification are excluded. No new command, state history, raw-message
+classifier, recovery ledger, live probe, publication or acceptance is granted.
+
+Proof: use existing bounded fixtures for continuation and establishment output,
+footer modes, branch mismatch → pending comparison → guarded reset → establish,
+stale recovery refusal, snapshot refusal before recovery, malformed/unsupported
+state preservation and persisted-result recovery. Inspect actual output and
+documentation navigation; run strict OpenSpec, archive applicability, generated
+parity, links/distribution and scoped diff checks. These prove mechanics, not
+agent judgment; older live-proof and HA obligations remain pending.
+
+Stage 2 accepts this exact packet. The simpler prose-only approach cannot fix
+the runtime mismatch guard or footer contract. Reuse existing procedures,
+private observation and locks; no additional coordination mechanism is needed.
+Return the corrected complete plan to Plan Review before execution.

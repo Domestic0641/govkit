@@ -1,8 +1,9 @@
 frame:
   authority:
-    authorizedEntry: "osgk-change-execute"
+    authorizedEntry: "osgk-plan-review"
     provenance:
-      - "User approved proceeding with the discussed confirmation simplification, mode definitions, mode instructions and approval-rule corrections: ok please proceed with the latest updates."
+      - "User approved all discussed confirmation, continuation, declaration/footer, CLI presentation and bounded recovery updates and instructed implementation."
+      - "Approval authorizes plan reconciliation through Plan Review and Change Update, then execution and required review of these corrections; no publication or archive requested."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

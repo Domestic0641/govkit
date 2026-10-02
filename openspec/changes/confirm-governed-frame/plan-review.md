@@ -2650,3 +2650,20 @@ pass. Context-integrated Verification on return finds consistency with the
 approved design; plan remains stable for Task 30.15. Preserve predecessor
 `cc50060d`; resume the same authorized implementation. Uncommitted delivery
 files and pre-existing journey dirt are excluded from this plan-only checkpoint.
+## CF-UX-RECOVERY — human correction admission, 2026-10-02
+
+Preflight at e87125dffaadb64f7b0fe92aa332b52d2fc6da44: exact OpenSpec 1.8.0,
+healthy Doctor, complete schema artifacts and strict validation; registered
+canonical branch/worktree and actual startup/PASEO_AGENT_CWD agree. Existing
+prepared-journey dirt is separable and excluded. Human feedback goes directly
+to Stage 2; its exact approved correction and preserved boundaries are recorded
+in findings under CF-UX-RECOVERY. Current roadmap alignment remains deferred.
+
+Scope is bounded, Focused and context-integrated: known instruction consumers,
+footer interface and one guarded branch-recovery path; reversible through Git.
+Primary risks are lost approval conditions, unintended inheritance of authority,
+stale reset and misleading output. Existing fixtures directly expose those
+effects. Prior storage-safety and live-proof claims remain only within their
+unchanged assumptions. Change Update owns the plan correction; its return must
+reconcile all affected deltas and task realization before the already-authorized
+implementation proceeds. No separate live experiment or broad workflow redesign.
