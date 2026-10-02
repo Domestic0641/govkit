@@ -10548,3 +10548,42 @@ the distinction between completion of the approved correction, mechanical proof,
 review admission and whole-change acceptance, retaining all limitations. The
 remaining live-probe/smoke authority and final reconciliation belong to the
 existing proof plan, outside the approved correction batch.
+
+
+## Agent journey refresh after CF-UX-RECOVERY — 2026-10-02
+
+The owner requested regeneration of the agent journey document. Refreshed
+`evidence/current-agent-journeys.md` and its existing capture manifest from
+source checkpoint `536b62134af582c2d091d4ab0bdac40ff07e5cce`. The 16 existing
+selection/transition/continuation examples retain their purpose, with current
+complete CLI output. Four additional same-session branch-recovery examples cover
+GOVERNED, OPERATE, DIRECT and READ-ONLY: A reassessment, retained prior state,
+guarded reset and establishment. Authored conversation remains explicitly
+separate from actual command output.
+
+Independent document verification matched all 44 displayed stdout blocks to
+manifest byte counts and SHA-256 values; all 76 fixture commands returned zero.
+Twenty final modes matched expectations. Six unchanged-mode paths retained the
+accepted record, including generation; the four reassessment paths also retained
+it until reset. Recovery output immediately selected A, identified old/current
+branches and supplied target.catalog with coverage. Healthy continuations omitted
+Facts. Current AGENTS, Improvement Capture skill and shared-rule source reads
+match their complete appendices. All 20 scenario links resolve. The manifest
+contains the regenerated document hash and actual source/fixture checkpoints.
+The isolated fixture and private runtime directory were removed.
+
+Same-context rewrite covered the introduction, index/approval descriptions,
+question-answer explanation, affected OPERATE narration, recovery decisions,
+next actions, illustrative replies and capture limits. It placed the retained
+state comparison before guarded reset, uses the material-intent/unrelated-
+direction exception and preserves independent action/admission boundaries.
+Verbatim stdout and source appendices were retained as quoted evidence. No
+unresolved scope or authority was inferred; no behavior or plan change occurred.
+
+Exact OpenSpec 1.8.0 preflight/Doctor and actual registered branch/worktree/session
+placement passed; scoped whitespace checks passed. The original prepared-journey
+edit remains excluded. This refresh supplies mechanical captures and authored
+explanation, not an autonomous model run or discharge of the 12 earlier open
+proof/reconciliation tasks. The existing Change Review completeness boundary
+continues to apply; no whole-change review success or Human Acceptance is claimed.
+Only the two current-journey files and this refresh evidence are checkpointed.
