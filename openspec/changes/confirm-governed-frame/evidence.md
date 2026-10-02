@@ -10010,3 +10010,91 @@ Checkpoint this exact partial implementation/evidence as execute:; preserve all
 reviewed commits and wait for the one separately required live-assignment decision.
 No push/publication, roadmap effect, completed Change Review, HA, default rollout,
 merge, archive or completion is performed.
+
+## Prepared verbatim journey for owner review — 2026-10-02
+
+Owner Direction: prepare the actual verbatim agent journey, including exact
+commands and instructions returned, for owner review followed by an external
+review agent. This steers the pending live-assignment decision into preparation
+first; it does not approve the paid probes or authorize external dispatch before
+the owner's review. Current confirmed Execute target/entry remain unchanged.
+
+The self-contained [prepared journey](evidence/cws-prepared-agent-journey.md)
+shows the six-turn integration smoke first, then P1/P2/P3 appendices. It captures
+45 separate mechanical command executions from implementation
+`d8e0e989e3f65ca5df108c75ab11d41deab8d5b7`, including semantic stdin, complete
+receiving-skill reads, OpenSpec readiness results and scoped utility effects.
+Twenty-two distinct nonempty stdout blocks preserve all exact bytes; byte-equal
+repeated outputs share full blocks with individual command references. Each
+command records cwd, exit status and both streams. Hashes and byte counts belong
+to the copied raw output, not to paraphrased instructions. Empty streams are
+explicitly zero bytes. No JSONL/projection platform or persistent driver is added.
+
+This is deterministic preparation, not an actual model transcript. The temporary
+fixture uses isolated synthetic test bindings like the existing runtime tests;
+no genuine agent or Paseo workspace is created, no production identity is
+changed, and this session's live frame remains intact. Owner prompts are prospective;
+agent questions/semantic transitions/provenance and DIRECT patch are authored
+reference choices. Every listed command and its output did run mechanically;
+no agent independently selected those commands or supplied those judgments.
+A future live trace must preserve actual behavior, not claim this expected path
+is guaranteed or require exact incidental shell choices. Preparation supplies
+no semantic pass, model/runtime qualification, usage measurement, watchdog
+requalification, reliability inference or Human Acceptance.
+
+Fixture checkpoint c19835d74a97a380a54c6831767ff35c9508b5f5 and tree
+bf5b179790bd8d840269cd7342d6f16f1f7c05df preserve the deterministic setup. The
+artifact records actual disposable paths; no source or private runtime IDs are
+substituted to make it appear real. Smoke/P1/P2 leave project files unchanged.
+P3 first writes accepted output and later edits exactly report.mjs under the
+scripted approval case; docs remain unchanged and syntax passes. Those test
+effects are not a live owner-approved DIRECT observation. Synthetic fixture
+bindings never qualify live session placement or production recovery.
+
+Observed readiness detail: Apply exits 0 but returns blocked with missing tasks
+in Smoke turns 1/6 and P2 turn 1; Status exposes the other incomplete artifacts.
+The artifact preserves that complete output and explains why its create-artifacts
+suggestion grants no write authority under the inspection-only prompt. Smoke
+turn 2/P2 turn 2 confirm workflow answers normally. Smoke turn 4/P1 turn 2 show
+the authored pure confirmation-answer path without another top-level call.
+Non-null establishment emits exact skill read/admission; null emits no workflow
+and retains placement warnings. The receiving gate remains independent.
+
+Verification: compare all 45 recorded command strings and every nonempty raw
+stdout/stderr block against the actual temporary capture; byte counts/hashes
+match, all commands exit 0, all six smoke prompts appear in order, and turn 4
+has no recursive top-level confirmation. Internal output anchors resolve.
+Task ledger, implementation, roadmap, historical captures and protocol/results
+are unchanged. OpenSpec readiness/strict validation and diff-check remain
+recorded for this evidence-only successor. Progress stays 224/236, 12 open.
+
+Execution-owned same-context rewrite targets the document's introduction,
+reading instructions, authored turn explanations, owner-review checklist,
+later-review scope, limits and this receipt. Reader: owner inspecting exact
+inputs/outputs, then external advisor challenging their semantics and burden.
+Actual rewrite replaces “Review the six-turn integration smoke first ...” with
+“Start with the six-turn smoke, then read the three small probes ...” and shorter
+byte-fidelity wording. The opening distinction between actual mechanical output
+and unobserved agent choice is materially simplified. Turn explanations retain
+exact asking-procedure/end-of-exception/effect/conditional-stop boundaries because
+removing them would obscure the decision. All verbatim commands, prompts,
+returned rules/skills/JSON, hashes and immutable history remain unchanged.
+Checklist and external scope are kept concrete; no transient External Advisory
+handoff is committed, and no unsupported remote inspectability is claimed.
+No protected meaning is redesigned. No unresolved rewrite ambiguity remains.
+
+Return the prepared document for the owner's review now. External review follows
+that review under its owning qualified assignment and exact inspectable
+checkpoint. Do not dispatch the paid probes, an external reviewer or publication
+while this owner-first review is pending.
+
+The reference includes the installed upstream Apply skill read on first workflow
+entry as well as the selected Execute skill, so the owner can inspect their
+composition and blocked-context boundary. Static skill reads were captured
+separately during assembly and placed in proposed command order; no model
+conversation chronology is claimed. The authored DIRECT patch was simplified
+to the requested --uppercase behavior without adding an unrelated rejection
+contract for other optional arguments; the corresponding fixture write/diff/
+syntax outputs were recaptured before stabilization. No historical or live
+evidence is rewritten. The later review route is External Plan Review Stage 1
+during incomplete Execute, not Change Review of completed delivery.

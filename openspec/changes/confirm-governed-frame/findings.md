@@ -4549,3 +4549,20 @@ A/B/C preauthorization is not reused. Stop before those effects. Change Review
 receives completed delivery only after the required actual behavioral results
 and reconciliation; this partial checkpoint does not enter completed-delivery
 review or HA. Roadmap update remains deferred and the change standalone.
+
+## Owner-first verbatim journey review — 2026-10-02
+
+Owner requests exact agent command/returned-instruction preparation before
+reviewing it personally and then through an external review agent. Prepared
+`evidence/cws-prepared-agent-journey.md` from d8e0e989 with complete mechanically
+executed fixture outputs, the six-turn smoke and all three probe appendices.
+Authored agent questions/decisions and patch are explicitly unobserved reference
+choices; no live agent evidence or new authority is inferred. Actual receiving
+skill output and blocked Apply state are shown without abridgment.
+
+Disposition: within-plan evidence preparation under Execute, not protected-plan
+correction or completed-delivery Change Review. Task progress remains 224/236;
+no semantic task is passed. Pending live authority is deferred until owner-first
+review and the requested subsequent external review. No external agent, paid
+subject, remote write or publication is dispatched. Return the concrete document
+for owner inspection, preserving the completed implementation checkpoint.
