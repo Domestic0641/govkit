@@ -35,7 +35,25 @@ Remove obsolete ordinary requalify/amend/submit/retarget/reauthorize/clear examp
 
 ### Canonical instructions and semantic ownership
 
-Routing owns the complete titled hierarchy and semantic definitions in packet [§3](evidence/cws-stage1-packet.md#3-canonical-rule-owner-and-hierarchy); frame standard owns structural state/applicability; Governance links their rules and preserves effect/placement/override/declaration/footer safeguards. Procedure sources own numbered A–E; YAML selects procedures, observed facts and effects, never competing prose. Fact definitions own presentation and limitations. Runtime templates render complete referenced titled sections once. Workflows own lifecycle readiness and exact admission; Operations owns checkpoints; Harness owns existing placement.
+The owner-approved documentation consolidation places shared agent rules in
+`.openspec-kit/standards/governed-routing.md`: mode and target meaning, authorized
+entries and their canonical table, supporting evidence, transition approval,
+questions during confirmation, and later workflow progression. It replaces
+root `GOVERNANCE.md` and `standards/governed-frame.md`; schemas retain structural
+validation and the runtime reference owns storage and recovery details. The
+managed kernel owns invocation and its short exception. Procedure sources own
+numbered decisions, while YAML selects procedures, facts and effects. The CLI
+renders the shared clarification section once above every procedure and covers
+it in the source-identity guard. Workflows retain admission and lifecycle rules;
+`workflow-rules.md` owns shared safeguards, declarations and control return.
+
+The entry resolver reads the same governance standard and preserves route,
+path and frontmatter validation. Successful establishment gives one short
+selected-skill admission instruction, or discussion/inspection only for null.
+Update current references, indexes and installer retirement checks together.
+Keep internal A–E selectors and historical captures unchanged. User explanations
+belong in getting-started guidance; the runtime guide serves maintainers.
+
 
 Use the [confirmation response rule and managed trigger draft](evidence.md#confirmation-response-rule-and-managed-trigger-draft)
 as the corrected source for packet §4. Ordinarily each new owner message runs
@@ -48,8 +66,9 @@ OPERATE, DIRECT and ordinary discussion questions never create it. Their owner
 answers confirm normally before workflow continuation. New/mixed input confirms
 the whole message; stops and revocations apply immediately. Unknown pending
 context uses normal entry. No classifier, stored pending question or message
-label is added. Root/template synchronize the short trigger and affected
-consumers link this rule rather than restate it.
+label is added. Root/template synchronize the short trigger and exception. The shared
+“Questions during confirmation” section supplies the full reminder in CLI
+output; affected consumers link it instead of storing another copy.
 
 The full numbered A–E drafts in [§5](evidence/cws-stage1-packet.md#5-returned-procedures-full-replacement-drafts) are substantial accepted drafts, not optional illustration. Implement the sole no-state establishment path A: read current input, select governed/non-governed using shared rules, acquire target/catalog evidence and compatible entry, obtain missing scope/transition approval, establish complete state and, for non-null GOVERNED entry, immediately use the shared initial handoff below; null enters no lifecycle workflow. Obey the receiver gate. GOVERNED B compares target then entry; OPERATE C checks current activity; DIRECT D checks approved activity/scope; READ-ONLY E checks standalone information. Unchanged paths terminate confirmation. Explicit/approved departure resets and follows returned A; inferred departure recommends/reasons/asks first and keeps state while pending. Different operational/direct activities can reset to the same eventual mode. Unrelated standalone informational topics retain READ-ONLY.
 
@@ -57,16 +76,17 @@ References use complete section titles and facts grouped by consuming step/purpo
 
 ### Initial authorized-entry handoff
 
-After Procedure A successfully establishes a new GOVERNED frame, invoke one
-shared managed handoff owned by governed-routing. Governance's Entry routes
-table alone owns route IDs, skill locators and concise purposes. Procedure A
+After Procedure A successfully establishes a new GOVERNED frame, return one
+short admission instruction. The Entry routes table in governed-routing alone
+owns route IDs, skill locators and concise purposes. Procedure A
 owns the invocation point. `routes.mjs` resolves/validates canonical metadata;
 `working-confirm.mjs` preserves that result and renders one standardized form.
 Each lifecycle skill owns readiness, admission, scope, effects, records,
 checkpoints, review/acceptance and later handoffs.
 
-The [shared handoff draft](evidence.md#shared-initial-authorized-entry-handoff-draft)
-is the exact renderer source. Keep the current `resolveRoute()` validation of
+The owner-approved consolidation shortens the earlier
+[shared handoff draft](evidence.md#shared-initial-authorized-entry-handoff-draft)
+without removing its selected-skill, null-entry or independent-admission meaning. Keep the current `resolveRoute()` validation of
 inventory, route naming, safe real repository skill path and frontmatter.
 Return normalized route ID/path/canonical purpose and, if needed, a display name
 derived mechanically from validated route words. Add only minimal declarative
@@ -152,7 +172,7 @@ Important partial results: schemas or mode labels alone do not deliver the outco
 
 | Scope, audience and need | Canonical owner and location | Consumer treatment / required action | Delivery and proof |
 | --- | --- | --- | --- |
-| Mode meaning and informed owner choice; agents/owners | `.openspec-kit/standards/governed-routing.md` hierarchy from packet §3; frame standard owns wrapper/frame applicability | Rewrite contradictory dormant-frame/direct prohibitions in `.openspec-kit/GOVERNANCE.md` and deltas; Governance links complete titled rules instead of copying the hierarchy | 30.5; actual instruction read-through, direct warning/approval scenarios and preserved independent safeguards |
+| Agent rules, user explanation and maintainer contracts | `standards/governed-routing.md` owns decision rules and the entry table; kernel owns invocation; CLI procedures own ordered decisions | Retire root Governance/frame documents; migrate consumers. Explain modes and establishment in getting-started guidance; keep storage, schemas and recovery in the runtime reference. Render one shared clarification reminder and short establishment handoff. | 30.5 and 30.14; source read-through, reminder freshness, route validation, links, managed parity and installer retirement; semantic proof remains separately gated |
 | Entry and confirmation replies; agents beginning turns | Managed `AGENTS.md` block and `.openspec-kit/templates/agents-block.md`, packet §4 | Intentionally synchronize concise trigger/exception; affected lifecycle skill inputs/handoffs retain local gates, reference shared rule and remove unconditional/amend restatements | 30.5/30.8; root/template parity, affected-consumer inventory, confirmation-question/control observations |
 | Followable A–E and initial authorized-entry handoff; executing agent | Existing/renamed confirmation procedure sources, action YAML, packet §§5–7 | One A, B–E route to it through reset; A invokes the shared routing-owned initial handoff; canonical metadata feeds one renderer; null enters no skill; titled rule slices and purpose facts; no duplicate route list or competing procedure | 30.3/30.4/30.5; rendered actual paths, all-route metadata/handoff/null checks, source links and payload/stop completeness |
 | Catalog and private mechanics; runtime maintainers | `facts.yaml`, selected suppliers/targets, current schemas/contracts, session/packet/interfaces/render/confirmation modules | Update exact current contracts and finite selections; generated references remain generated, no ready-state suppliers or raw-message intake | 30.1–30.4; current-schema/selection/isolation/recovery proofs |

@@ -452,7 +452,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Always-loaded trigger differs from the full contract
 - **WHEN** a rule must apply even when no skill is invoked
-- **THEN** the managed `AGENTS.md` block states the concise trigger while Governance owns the complete shared semantics
+- **THEN** the managed `AGENTS.md` block states the concise trigger while the shared governance standard owns the complete decision rules
 
 #### Scenario: Reliable-frame work uses only the managed kernel
 - **WHEN** related read-only input, already-authorized in-phase work, or an exact separately invoked next lifecycle action has a reliable frame and raises no requalification, materiality, override, or other unqualified consequential trigger
@@ -460,11 +460,11 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Requalification work loads the complete contract
 - **WHEN** an agent must reconstruct a frame, resolve unreliable fields, reconcile possible protected-plan change, expand a consequential boundary, enter an unrecorded route, apply an override, or make another consequential decision not already qualified by target, authority, and canonical workflow evidence
-- **THEN** the managed block requires the agent to read Governance before that decision or action
+- **THEN** the agent follows the CLI procedure and its referenced governance rules before that decision or action
 
 #### Scenario: Skill input invalidates an inherited frame
 - **WHEN** an operational skill's exact artifact, checkpoint, overlap, safety, evidence, or approval checks contradict inherited target or authority meaning
-- **THEN** the skill stops frame reuse and reads Governance before requalification or mutation
+- **THEN** the skill stops frame reuse and consults the shared governance rules before requalification or mutation
 
 #### Scenario: Governance is shortened without semantic loss
 - **WHEN** delivery removes or combines Governance prose for context efficiency
@@ -476,7 +476,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Governance front door stays cohesive
 - **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
-- **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision path together in `GOVERNANCE.md`
+- **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision rules and entry table together in `.openspec-kit/standards/governed-routing.md`
 
 #### Scenario: Phase-specific authority procedure accumulates in governance
 - **WHEN** correction, execution, review-remediation, concurrency, or another workflow-specific rule has a canonical skill, standard, or guide owner

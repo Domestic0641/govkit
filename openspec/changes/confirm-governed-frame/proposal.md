@@ -19,6 +19,20 @@ and live observations. The roadmap's broader reply and proof wording remains
 an explicit alignment decision; this plan claims no current roadmap fit until
 that divergence is resolved, and changes no roadmap status, pointer or dependency.
 
+### Approved documentation consolidation — 2026-10-02
+
+The owner approved consolidating the agent's decision rules and separating user
+and maintainer guidance. `standards/governed-routing.md` now owns frame meaning,
+mode and entry selection, the entry table, and questions during confirmation.
+Retire root `GOVERNANCE.md` and `standards/governed-frame.md` after migrating all
+current consumers. Keep invocation in the kernel, ordered decisions in CLI
+procedures, user explanation in getting-started guidance, and storage/runtime
+details in the runtime reference. The CLI includes one shared clarification
+reminder before each procedure and gives a short admission instruction after
+establishment. Preserve the current exception, permissions, state contracts,
+recovery and all remaining proof/acceptance boundaries. This refines source
+placement and wording, not mode or lifecycle behavior.
+
 ### What Changes
 
 - **BREAKING:** Persist exactly `governed`, `operate`, `direct`, or `read-only` as current working mode. Only GOVERNED carries the small v5 target/entry frame. Absence is no state, not a fifth mode; unresolved meaning is a procedural stop. Related questions retain their current activity.

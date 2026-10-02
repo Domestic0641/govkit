@@ -2524,3 +2524,28 @@ Return the exact Update commit/tree and changed paths automatically to Plan Revi
 **Stage 2 result.** CWS-C1–C4 are resolved in the corrected plan; no new blocking planning defect was exposed by this bounded recheck. The corrected CWS plan is **stable and Apply-ready within the accepted external Stage 1/Stage 2 scope**, with its unchanged separate execution and run gates. The previous “await external return” blocker is removed as a provenance error. The first consolidated correction-and-review cycle is closed; there is no further correction batch or renewed external assignment. Change Execute requires separately qualified owner authority. Canary A/B/C runs, nested reviewer effects, HA1–HA3, default rollout, publication, merge, archive, completion and Issue closure remain separately gated.
 
 **Checkpoint.** Preserve `ff88bd09` and `8137f7ab`; write one linked terminal record successor using the source mutation prefix `update:`. This automatic review does not create a separate `review:` commit or amend a substantively reviewed identity. Exact run-owned paths are plan-review.md/evidence.md plus the current governed snapshot if changed. Scope is record correction and bounded review closure only; balanced publication leaves this successor local because no remote reliance is requested.
+
+## CF-DOC-01 — owner-approved documentation consolidation, 2026-10-02
+
+Plan Review Stage 2 receives the owner's exact approval of the producing
+conversation's documentation assessment under active Change Execute. The target
+is `confirm-governed-frame`, standalone; no roadmap effect or new behavior is
+requested. Baseline is stable plan f10d20eb with delivery/source checkpoint
+68886c4d. The active delta still names `GOVERNANCE.md` as the required rule home,
+so leaving it unchanged would contradict the approved retirement.
+
+Disposition: accept the bounded source-ownership correction. Send existing
+proposal, current design/Documentation Plan, governed-work delta, Task 30.14 and
+records to embedded Change Update, then return to Plan Review before resuming
+Execute. Scope is the approved recommendation: consolidate frame/routing/entry
+rules, shared reminder placement and audience separation. Preserve all mode,
+target, permission, state, recovery, compatibility, proof and acceptance meaning.
+The user approval supplies this exact correction and its implementation; it
+supplies no live-probe, publication, roadmap or acceptance authority.
+
+The correction uses existing artifacts and no new workflow or runtime state.
+Validation dependencies are the current rule source, route resolver, renderer,
+source guards, consuming links, installed-block parity, upgrade retirement and
+unchanged source/schema safety checks. Historical packets and the existing
+uncommitted journey edit are outside mutation scope. Task 30.14 captures the
+source migration; all previous pending proof tasks remain pending.
