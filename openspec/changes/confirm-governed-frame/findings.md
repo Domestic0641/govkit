@@ -4524,3 +4524,28 @@ disposition remain unchanged. AE1–AE5 and HA1–HA3 acceptance preview is pres
 No plan/runtime/roadmap mutation or new correction batch follows. Delivery remains
 incomplete at 220/236; implementation/live observations and acceptance are not
 authorized by reviewer selection or this result. Return before Change Execute.
+
+## Accepted CWS correction — Execute implementation checkpoint, 2026-10-02
+
+Owner directed Execute after the isolated Astra/high stable standalone-plan
+review at f10d20eb. Normal confirmation/reset/establishment now records
+osgk-change-execute for confirm-governed-frame. Implemented only the accepted
+response-continuity/initial-handoff correction and its affected documentation
+and mechanics: Tasks 30.5.1, 30.5.2, 30.7 and 30.8 are complete. Source/runtime/
+canonical ownership, actual checks, rewrite and evidence-reuse limits are in
+evidence.md under EV-CWS-07. No new protected design correction was needed.
+
+Historical canary/producing-session interpretations are preserved and appended
+truthfully. Frozen protocol/result/capture bytes and roadmap files are untouched;
+HA historical sections remain unchanged. No semantic success, acceptance or
+reliability follows from the 32 passed checks. Remaining live probes/smoke and
+predecessor/final reconciliation keep delivery incomplete at 224/236.
+
+The concrete proposed three small probes and six-turn smoke are prepared in
+evidence.md under Prepared minimum live observations. No paid dispatch, new
+fixture workspace or isolated behavioral subject has occurred. Their exact
+separate authority remains pending under Tasks 30.9–30.12; the previous consumed
+A/B/C preauthorization is not reused. Stop before those effects. Change Review
+receives completed delivery only after the required actual behavioral results
+and reconciliation; this partial checkpoint does not enter completed-delivery
+review or HA. Roadmap update remains deferred and the change standalone.

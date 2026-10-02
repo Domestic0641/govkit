@@ -2,29 +2,44 @@
 
 ## Current CWS inspection path — pending HA1–HA3
 
-Begin with [EV-CWS-01–06 and the continuation evidence](../evidence.md#cws-implementation-preparation-and-current-only-cutover--2026-10-02),
-the [current runtime guide](../../../../.openspec-kit/docs/agent-action-runtime.md),
-and the [prepared A/B/C protocols](cws-canary-protocols.md). Protocol preparation
-and deterministic checks do not establish behavioral results or Human Acceptance.
+Begin with the [corrected plan and retained evidence](../evidence.md#accepted-cws-correction-realization--2026-10-02),
+the [current runtime guide](../../../../.openspec-kit/docs/agent-action-runtime.md)
+and the [historical A/B/C assessment](cws-canary-assessment.md). The old protocols
+and terminal outcomes remain historical. Required future evidence uses focused
+mechanics, small semantic probes and one short integration smoke; no uninterrupted
+A14/B13/C12 success is required. Preparation and deterministic checks do not
+establish behavioral success or Human Acceptance.
 
-For HA1, inspect absence plus the four working modes, complete A establishment,
-tailored B–E continuation, target acquisition and READ-ONLY fallback. For HA2,
-inspect approved and denied transitions, informed bounded DIRECT scope, current
-pending answers, mixed replies, immediate revocation and recovery. Only GOVERNED
-carries a frame; mode labels and stored bytes supply no effect permission.
+For HA1, inspect absence plus the four modes, complete A establishment, tailored
+B–E continuation, acquisition and READ-ONLY fallback. New non-null GOVERNED
+establishment should show the exact selected skill loaded through the shared
+initial handoff and its independent admission gate. Null enters no lifecycle
+workflow. Later automatic successors retain the originating entry.
 
-For HA3, inspect canonical rule ownership, the declared private-note effect,
-zero accepted-state/project writes during unchanged continuation, live-GOVERNED
-snapshots and preserved historical captures. Reset and establishment refresh the
-sole note. A new confirmation cancels the previous decision; overlapping decisions
-in the same session with unchanged generation remain unsupported. Incompatible
-old private records require an owner-started fresh supported session, without
-repair or transfer of private authority.
+For HA2, distinguish a direct answer to a specific unfinished frame-confirmation
+question (same confirmation resumes without recursion) from a lifecycle or
+activity answer (normal confirmation first). Inspect approved/denied transitions,
+informed bounded DIRECT with visible file/effect scope, mixed replies, immediate
+revocation and recovery. Neither a mode nor a frame supplies effect permission.
+B2's frozen bypass expectation is superseded, not passed; producing-session
+ordinal 600 confirms a workflow answer correctly. C4 supports rejection and
+non-mutation, not future workflow-answer bypass; C5's hidden scope is a preparation
+defect, and its effect remains unrun.
 
-Use full primary traces and their independent assessment when the separately
-authorized journeys exist. The actual fresh-session confirmation and A
-establishment recorded in this continuation support that one path only. They do
-not replace A14/B13/C12, independent Change Review or the owner's HA1–HA3 decisions.
+For HA3, inspect canonical rule and route ownership, one shared renderer,
+private-note effects, zero accepted-state/project writes during unchanged
+continuation, live-GOVERNED snapshots and preserved captures. Reset and
+establishment refresh the sole note. New confirmation supersedes its prior
+decision; overlapping same-session decisions with unchanged generation remain
+unsupported. Old private schemas need an owner-started fresh supported session.
+
+Use applicable retained observations plus separately authorized small probes
+and the final integration smoke, each with truthful outcomes and limits. Ordinary
+probes use proportional capture; the final smoke needs full primary JSONL and
+independent trace challenge through originating Change Review. Reuse qualified
+watchdog evidence unless its mechanism changes. None of this replaces independent
+Change Review or the owner's HA1–HA3 decisions. Roadmap update is deferred: the
+corrected change is standalone and claims no current roadmap fit or effects.
 The sections below preserve observations of predecessor contracts.
 
 ## Historical v5 inspection path — predecessor HA guidance

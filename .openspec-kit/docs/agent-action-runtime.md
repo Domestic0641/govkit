@@ -4,7 +4,7 @@ The runtime confirms one current working state for the supported bound agent ses
 
 ## Begin a governed turn
 
-Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` from the repository root (`osgk.cmd` on Windows). Run it as a standalone tool action before dependent commands. A reconstructable direct answer within a current pending question resumes that procedure under [Procedural-response continuity](../standards/governed-routing.md#procedural-response-continuity). New or mixed requests reconfirm the whole message; holds and revocations apply immediately. A remote-only External Advisory actor follows its exact handoff instead.
+Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` from the repository root (`osgk.cmd` on Windows). Run it as a standalone tool action before dependent commands. Only a direct answer within a reconstructable question asked by unfinished frame confirmation resumes that same confirmation under [Procedural-response continuity](../standards/governed-routing.md#procedural-response-continuity). Answers to lifecycle, operational or DIRECT questions confirm normally. New or mixed requests reconfirm the whole message; holds and revocations apply immediately. A remote-only External Advisory actor follows its exact handoff instead.
 
 The result selects the numbered no-state procedure A or current-mode procedure B–E. It provides actual facts grouped by their use and complete referenced rule sections once. Read the latest human input in context, judge applicability and follow that procedure. “Terminate this confirmation procedure” means continue the qualified work or answer; it does not end the response. Healthy continuity needs no target catalog or lifecycle readiness calls.
 
@@ -40,9 +40,17 @@ GOVERNED is the normal route for protected meaning and related governed activity
    {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":null,"provenance":["Owner requested discussion of example-change."]}}}
    ```
 
-4. Read the complete result. Successful establishment reports actual mode/frame and effects, then refreshes the sole observation note for later continuation. Enter a receiving workflow only through its own gate. Null entry supports governed discussion and admits no lifecycle workflow.
+4. Read the complete result. Successful establishment reports actual mode/frame and effects, then refreshes the sole observation note. For a new GOVERNED frame, follow the shared [initial authorized-entry handoff](../standards/governed-routing.md#initial-authorized-entry-handoff). Non-null entry names the exact selected skill to read now and enter through its own admission path. Reuse confirmed target/entry unless the receiver identifies a concrete contradiction; the receiver still owns readiness, scope, permissions and effects. Null entry explicitly enters no lifecycle workflow and continues governed discussion or inspection only.
 
-Exact approval continues the proposed next step subject to its independent permissions. Rejection retains stored state and forbids the rejected effect. Unclear answers preserve the pending decision and ask for clarification. New/mixed answers reconfirm the whole message. Additional scope in the same DIRECT task needs concrete approval but no reset; a different activity can require reset even when its eventual mode label stays DIRECT or OPERATE.
+The handoff uses route ID, skill path and purpose from Governance's sole
+[Entry routes table](../GOVERNANCE.md#entry-routes), with a display name derived
+from validated route words. All routes use one renderer. The established JSON
+result includes the same text in `renderedAgent`; no handoff or phase is stored
+in the frame. Initial handoff applies after establishment, not every unchanged
+turn. Later automatic successors use their own gates under the originating
+frame without forcing the current phase to match authorizedEntry.
+
+Within unfinished frame confirmation, exact approval continues its proposed next step subject to independent permissions. Questions asked after confirmation by a receiving workflow or other activity require normal confirmation of the next owner answer. Rejection retains stored state and forbids the rejected effect. Unclear answers preserve the pending decision and ask for clarification. New/mixed answers reconfirm the whole message. Additional scope in the same DIRECT task needs concrete approval but no reset; a different activity can require reset even when its eventual mode label stays DIRECT or OPERATE.
 
 ## Private effects and sequential use
 

@@ -20,13 +20,12 @@ or repeat confirmation solely for a same-turn handoff. Carry any explicit
 later-boundary owner direction in the existing plan record or exact handoff;
 current-session stop, hold, and no-write directions need no durable copy.
 
-Confirmation qualifies current state before this skill starts, except for a
-current pending answer under routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
-Exact approval, rejection and clarification resume that decision; unclear
-answers ask and stop dependent effects. New/mixed requests reconfirm the whole
-message. Apply stops and revocations immediately. An entry-changing answer
-resets and establishes before this skill's gate; reviewer choice alone does
-not change entry. No stored mode or frame supplies admission.
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions. Only unfinished frame
+confirmation can use routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity)
+exception. After normal confirmation, this skill owns how approval, rejection
+or clarification affects its pending workflow decision. Apply stops and
+revocations immediately. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 

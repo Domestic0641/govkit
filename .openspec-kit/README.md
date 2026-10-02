@@ -29,7 +29,7 @@ owner-facing behavior and recovery rules.
 
 ## How the agent activates the kit
 
-The agent confirms current working state before answering or doing task work for a new message. A direct answer within a reconstructable pending question resumes that procedure; new/mixed requests reconfirm the whole message. Stops and revocations apply immediately. Describe your outcome in ordinary language.
+The agent confirms current working state before answering or doing task work for a new message. Only a direct answer to a reconstructable question asked by unfinished frame confirmation resumes that confirmation; answers to workflow or activity questions confirm normally, and new/mixed requests reconfirm the whole message. Stops and revocations apply immediately. Describe your outcome in ordinary language.
 
 The [routing rules](standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) define four working modes: GOVERNED for protected meaning and related lifecycle activity, OPERATE for accepted capability use, DIRECT for bounded owner-approved project changes, and READ-ONLY for standalone information. Governed work acquires a target and compatible authorized entry; other modes store only their marker. No mode grants permission. Protected DIRECT work requires an explained implication, GOVERNED recommendation and informed bounded owner choice.
 

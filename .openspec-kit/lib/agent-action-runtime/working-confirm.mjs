@@ -57,7 +57,11 @@ async function sourceIdentity(root, selected) {
     '.openspec-kit/lib/agent-action-runtime/safe-files.mjs',
     '.openspec-kit/lib/agent-action-runtime/template.mjs',
     selected.path,
-    ...(selected.facts.includes('target.catalog') ? ['.openspec-kit/lib/agent-action-runtime/targets.mjs'] : []),
+    ...(selected.facts.includes('target.catalog') ? [
+      '.openspec-kit/lib/agent-action-runtime/targets.mjs',
+      '.openspec-kit/lib/agent-action-runtime/routes.mjs',
+      '.openspec-kit/GOVERNANCE.md',
+    ] : []),
   ];
   const digest = createHash('sha256');
   for (const path of paths) digest.update(path).update(await readFile(join(root, path))).update('\0');
@@ -96,10 +100,12 @@ function observation(bound, record, currentCore, facts, selected, identity) {
     facts, procedure: selected.letter, sourceIdentity: identity,
   };
 }
-function establishmentText(state, placement) {
+function establishmentText(state, placement, route) {
   const governed = state.frame;
   const meaning = governed
-    ? `Target: ${governed.target.kind} / ${governed.target.identity}\nAuthorized lifecycle entry: ${governed.authority.authorizedEntry ?? 'None — discussion/inspection only'}\n\nThis frame does not establish workflow admission.\nUse the receiving workflow's own gate.`
+    ? `Target: ${governed.target.kind} / ${governed.target.identity}\n${route
+      ? `Authorized workflow: ${route.displayName} (${route.route})\nPurpose: ${route.purpose}\n\nInitial next action: ${route.instruction}\nReuse the confirmed target and owner-authorized entry. Do not repeat Governance qualification unless the receiving workflow identifies a concrete contradiction.\nThis handoff does not itself admit the workflow or authorize its effects. The receiving workflow owns prerequisites, readiness, admission, scope, permissions, records, checkpoints, review, acceptance and downstream handoffs.`
+      : `Authorized workflow: none — discussion/inspection only\n\nInitial next action: do not enter a lifecycle workflow. Address the owner's governed question or inspection request using this confirmed target.\nNo lifecycle effect is authorized by this frame.`}`
     : `Governed frame: none.\nThis mode records continuity context, not permission for ${state.workingMode === 'operate' ? 'an operation' : state.workingMode === 'direct' ? 'an additional direct effect' : 'effects beyond read-only retrieval'}.`;
   const warning = placement?.status === 'mismatch'
     ? `\nPlacement mismatch: current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.`
@@ -134,6 +140,7 @@ export async function runWorking(args, root, input) {
     }
     let status = 'observed';
     let placement;
+    let route;
     if (operation === 'reset' || operation === 'establish') {
       const priorObservation = await io.readNote();
       verifyWorkingObservation(priorObservation, record, currentCore);
@@ -149,7 +156,7 @@ export async function runWorking(args, root, input) {
           const frozen = selectedTargetEvidenceFromCatalog(state.frame.target, catalog);
           const fresh = await selectedTargetEvidence(root, state.frame.target);
           if (!same(frozen, fresh)) fail('selected-target-source-changed', STALE);
-          if (state.frame.authority.authorizedEntry !== null) await resolveRoute(root, state.frame.authority.authorizedEntry);
+          if (state.frame.authority.authorizedEntry !== null) route = await resolveRoute(root, state.frame.authority.authorizedEntry);
           placement = classifyPlacement(state.frame.target, catalog, currentCore.branch, qualification);
         }
         const freshCoreFacts = await observeFrameFacts(root, process.env, {}, coreIds);
@@ -173,9 +180,11 @@ export async function runWorking(args, root, input) {
         effects: ['sole private observation note replaced', ...(status === 'established' || status === 'cleared' ? ['accepted current state written'] : ['zero accepted-state/frame/provenance/project writes'])],
         ...(placement ? { placement } : {}),
       };
-      const renderedAgent = status === 'established' ? establishmentText(record.state, placement) : await render(root, result, selectedFacts, selected);
+      const renderedAgent = status === 'established' ? establishmentText(record.state, placement, route) : await render(root, result, selectedFacts, selected);
+      // Established JSON carries the same initial handoff as agent-facing output.
+      // Continuation JSON stays compact; no handoff is persisted in session state.
+      Object.defineProperty(result, 'renderedAgent', { value: renderedAgent, enumerable: status === 'established' });
       validateWorkingResult(result);
-      Object.defineProperty(result, 'renderedAgent', { value: renderedAgent });
       return result;
     } catch (error) {
       if (status === 'established' || status === 'cleared') {

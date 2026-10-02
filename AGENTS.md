@@ -44,10 +44,11 @@ Policy: balanced
   `./osgk governance.confirm-frame` as a standalone tool action from the
   repository root (`osgk.cmd` on Windows). Follow its returned procedure before
   dependent work; do not chain or parallelize dependent commands with it.
-- Exception: a direct answer to a reconstructable explicit pending question
-  from the active procedure/action, within that question's scope, resumes that
-  procedure under [Procedural-response continuity](.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
-  The procedure still resets and establishes when the answer changes entry.
+- Exception: a direct answer within a reconstructable explicit question asked
+  by active frame confirmation because it cannot yet finish resumes that same
+  confirmation under [Procedural-response continuity](.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  Questions asked after confirmation by lifecycle workflows, operations, DIRECT
+  work or other activities do not qualify; their owner answers confirm normally.
   Unknown, consumed or superseded context grants no exception. New/mixed
   requests or scope/target changes reconfirm the whole message. Stops and
   revocations apply immediately.

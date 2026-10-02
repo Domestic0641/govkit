@@ -1,8 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-plan-review"
+    authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner approved local Plan Review Stage 2 and incorporation of accepted external advisory corrections through Change Update and Plan Review; implementation and live runs excluded."
+      - "Owner directed Execute after isolated Astra high Plan Review and presiding Stage 2 established the corrected standalone plan as stable; roadmap update deferred."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

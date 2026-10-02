@@ -24,7 +24,7 @@
    Current State procedure. Reset may legitimately lead back to OPERATE
    when a different operational activity has been explicitly selected.
 
-At every pending question: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.
+At every pending question asked by this unfinished frame-confirmation procedure: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.
 
 At step 5 explain protected implications and concrete proposed DIRECT scope before an informed choice. DIRECT never supplies scope approval. Approval proceeds to step 6; rejection retains OPERATE; unclear answers remain pending.
 

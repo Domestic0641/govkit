@@ -22,7 +22,8 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md` and follow current-state confirmation, including
+- Read root `AGENTS.md` and confirm each new owner message, including answers
+  to this activity's questions. Only unfinished frame confirmation may use
   routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
   Standalone documentation assessment is READ-ONLY when it continues no
   current activity; an approved standalone edit batch is a DIRECT

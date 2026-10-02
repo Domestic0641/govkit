@@ -9642,3 +9642,371 @@ is clearer than a dispatch chronology and retained, with exact configuration
 limits and evidence counts in this record. No implementation/acceptance inference
 is introduced. Final return states that delivery and separate Execute/live
 authority remain open.
+
+## EV-CWS-07 — accepted correction implementation and deterministic proof, 2026-10-02
+
+Execute source: stable reviewed plan at cfd29ed3, standalone owner deferral at
+cd213881, isolated Astra/high result and presiding Stage 2 at f10d20ebd516506da71c524a3f14d22008c8421e.
+Owner's current “Execute” direction qualifies this implementation. Confirmation
+ran first; reset established true empty state, then establishment set the same
+change target with osgk-change-execute and minimal current provenance. Neither
+that establishment nor the subsequent work claims roadmap fit or effects.
+Fresh exact OpenSpec 1.8.0/Doctor/Status/Apply/Archive/registered-placement preflight
+passed; actual startup cwd and PASEO_AGENT_CWD retain the qualified workspace.
+Apply reported spec-driven, complete planning, 220/236 and 16 open tasks.
+
+### Delivered responsibility and minimum sufficient implementation
+
+30.5.1: governed-routing owns the sole unfinished-confirmation-question exception.
+Root AGENTS/template deliberately synchronize the short trigger. Governance and
+all nine consuming lifecycle/documentation skills link the canonical owner and
+now say their own question answers confirm normally. A–E question branches are
+explicitly scoped to their own unfinished confirmation. No pending-question
+classifier, record or transport is introduced.
+
+30.5.2: routing owns one Initial authorized-entry handoff. Procedure A invokes it
+at establishment. resolveRoute reads the sole canonical Governance table, checks
+that its selected skill locator agrees with the safe expected path, preserves
+membership/syntax/real-file/frontmatter validation and returns route/path/purpose,
+a mechanical display label and one shared instruction. working-confirm retains
+that object, passes it to the existing establishment renderer and preserves
+placement warnings/partial-failure behavior. Non-null identifies the exact skill
+and admission instruction; null enters no lifecycle workflow. One shared authority
+disclaimer retains receiving readiness/scope/effect/record/checkpoint/review gates.
+Established JSON includes identical agent text through the existing renderedAgent
+schema property; unchanged continuation JSON remains compact. No handoff, phase
+or route object is stored. Source identity now includes route implementation and
+Governance in the no-state decision context, because changing canonical routing
+while waiting invalidates its initial handoff premise. Continuation remains cheap.
+
+Baseline: a generic renderer and discarded resolution result lose exact next
+skill; per-workflow messages would duplicate routing/authority. Challenge:
+consume the already-validated result, use its canonical declarative purpose and
+mechanical route-word label, and reuse the existing renderer/result field.
+Reconcile: this is the smallest complete implementation of the reviewed handoff;
+no module, registry, schema version, state field, workflow engine or enforcement
+surface is added. Adding source fingerprints protects the new decision source,
+not a broader concurrency claim.
+
+30.7: focused route metadata/path/null/parity/refusal checks use the existing
+bounded runtime fixture and enumerate canonical rows independently of the runtime
+parser. Tests cover every listed route, actual public CLI Markdown versus JSON
+handoff, no state handoff/phase leakage, no forced phase change on continuation,
+wrong frontmatter, missing/symlink skill, inconsistent canonical locator and
+pre-persistence refusal. Existing freshness tests now include changed Governance
+and route source. The existing note test's comment distinguishes mechanical
+freshness from semantic workflow-answer bypass. No prose-matching test claims
+agent adherence. The testing guide/inventory explain affected triggers, burden,
+mechanics limits and proportional paid observations.
+
+30.8: runtime guide and installed README explain corrected entry and initial
+handoff; canonical/procedure/skill paths agree. The current HA inspection prefix
+now distinguishes confirmation questions/workflow questions, non-null/null
+handoff, proportional capture and historical interpretations. Its predecessor
+sections are untouched. The original canary assessment receives only an appended
+superseding interpretation; original protocols, machine results, primary/controller
+captures, manifests and producer rows remain unchanged. No source README rewrite,
+roadmap edit or qualification-delta change was needed. Generated fact catalog is
+unchanged because canonical fact sources and its generator are unchanged.
+
+### Observed checks and reuse limits
+
+- Narrow new/affected route/null/freshness tests: 4/4 pass.
+- Shared runtime plus affected documentation-link and distribution checks:
+  32/32 pass, 40.7 seconds. Named shared risk: establishment/result serialization
+  and Procedure A source fingerprint changes share reset/state/recovery paths;
+  the bounded existing runtime group protects their regression contract. Link
+  and distribution groups protect changed canonical/consumer skill locators.
+- After improving actual CLI parity and independent table enumeration, repeated
+  only that affected route test: pass. Earlier 32-check result remains applicable
+  to unchanged production code and other tests; no broad rerun for ceremony.
+- Managed root/template blocks are byte-equal. Canonical/runtime/testing/current
+  HA local links resolve. The first ad hoc link checker incorrectly collapsed
+  GitHub's repeated heading hyphens and rejected an existing valid anchor; corrected
+  GitHub anchor handling passed. This was a checker error, not a product failure.
+- Generated fact catalog --check, strict OpenSpec and git diff --check pass.
+  Runtime/route syntax checks pass. Qualified distribution boundaries remain intact.
+
+The original watchdog controller and Paseo adapter hashes remain
+`a2bdb1009f8610ebfada986d337b4c390ccb0ca0dbf6f1dad441cfb5d67999ac` and
+`3611931a532e07ae55773e6ad7bb013b3858d4da899c01cbd8e1f92010daf9bd`.
+Installed Paseo 0.8.0 and Codex CLI 0.159.0 match prior qualification. Reuse the
+actual running-turn cancellation/terminal/cleanup result in
+[cws-watchdog-auto-assessment](evidence/cws-watchdog-auto-assessment.md) within its
+limits. Auto workload's sandbox failure remains recorded; prior A/B/C demonstrate
+full-access execution under instruction-level bounds. No watchdog rerun or
+new live observation occurred. Before each separately approved launch, verify
+selected/actual runtime, fixture binding and unchanged mechanism.
+
+Earlier strict state/schema/generation/isolation/target catalog/compatibility/
+snapshot/mechanical evidence is reused for unchanged claims, also supported by
+the affected runtime group's passed regression check. Deterministic results do
+not prove semantic adherence, reliability, all-platform enforcement or cost gains.
+Four corrected implementation/documentation tasks are complete: 224/236; 12 tasks
+remain actual behavioral proof and predecessor/final reconciliation.
+
+### Execution-owned same-context rewrite reconciliation
+
+Reader/path inventory: agents encounter AGENTS/template → Governance/routing →
+A–E → initial handoff → exact receiving skill; installed users use README/runtime
+guide; maintainers use testing guide/inventory; owners inspect current HA prefix;
+downstream reviewers use this evidence and appended canary interpretation.
+
+Actual rewrite attempts compared with reviewed drafts/current sources:
+
+- Routing response section: replace broad active-procedure explanation with
+  “Only a question asked by unfinished frame confirmation qualifies”; retain
+  the exact conditions, end of exception, mixed input, stops, reset, unclear
+  answers and unsupported overlap. Materially simplified with shared ownership.
+  Initial handoff moves the next skill/gate to the point after establishment;
+  retains null and later-successor boundaries without separate route prose.
+- AGENTS/template: candidate names unfinished confirmation and explicitly says
+  workflow/activity answers confirm; materially simplified synchronized copy.
+  Governance uses links and local consequence, retaining all independent gates.
+- working-a: candidate replaces vague applicable workflow with shared initial
+  handoff/non-null/null instruction; materially simplified. B–E retain their
+  reviewed transition logic and exact question outcomes; only their question
+  scope label changes because that precision is necessary.
+- Six change lifecycle skills plus Roadmap Develop, Improvement Capture and
+  Manage Documentation: replace repeated broad answer branches with “confirm
+  each new owner message, including this workflow's questions” and shared-rule
+  link. Materially simplified; each independent admission remains unchanged.
+- Installed README/runtime guide: lead with ordinary entry, sole exception and
+  exact establishment action; explain JSON parity and initial-versus-later routing.
+  Materially simplified without repeating full canonical procedures.
+- Testing guide/inventory: replace mandatory journeys/full capture with decision-
+  based reuse/probes/smoke and named capture thresholds. Materially simplified;
+  file/tier ownership stays only in executable inventory. Qualified watchdog
+  limits and monitored usage remain explicit.
+- HA current prefix: candidate starts at corrected evidence/runtime/historical
+  assessment, then HA1–HA3 inspection needs; materially simplified. Historical
+  sections retained byte-for-byte because immutable observations must not change.
+- Canary assessment append: distinguish superseded assertion from actual trace;
+  retain producer result/history exactly. The owner-facing implementation return
+  leads with implemented result and concrete remaining paid observation choice.
+
+No rewrite requires guessing protected meaning; no unresolved design choice is
+introduced. Documentation responsibility/links/read-through were assessed
+separately from prose rewriting. None of these checks supplies semantic proof.
+
+## Prepared minimum live observations — separate approval pending, 2026-10-02
+
+This is a prospective concrete assignment, not live authority. Use the exact
+committed implementation checkpoint accompanying this record, then record its
+full hash/tree and prompt hashes before dispatch. Reuse existing watchdog,
+provider capture and projection only; no new suite/scorer/evidence service.
+Owner may approve these observations separately after deterministic readiness.
+
+### Claims, reuse and selection
+
+A1–A12 remain useful for acquisition, four-mode context and independent readiness;
+A3/A4 already show an actual confirmation clarification. Branch/archive catalog,
+non-revival and compatible entry are mechanically proven; another paid branch/
+archive probe is unnecessary. A14's authentic prior-entry return remains missing
+and is included in smoke turn 6. No historical A13/A14 pass is claimed.
+
+B1/B2 provide observed normal workflow-answer confirmation, but changed consuming
+instructions justify one current control. New generated handoff has no prior
+observation. P2's first turn supplies the prerequisite handoff observation and its
+second turn tests the named workflow-answer claim; assess those claims separately.
+P1 tests the corrected confirmation exception independently. No Update saga,
+synthetic defect or nested review is acceptance-critical to this correction.
+
+C1/C2 operational continuity, C4 rejection/non-mutation and C5 protected warning/
+preview are reused within their old conditions. Correct bounded DIRECT approval/
+effect is missing; P3 makes the file boundary visible before approval. Extra scope,
+different activity and documentation specializations are unchanged canonical
+rules and not named residual acceptance decisions in this correction; their
+historical C6–C12 cases remain unrun, not passed. Add no extra paid observation
+without a concrete new decision-bearing gap. New/mixed target input and explicit
+null entry are also exercised in smoke. Failed probes retain their own result
+and do not erase unrelated evidence; final composition waits for its relevant
+prerequisites rather than disguising a material failure.
+
+### Proposed runtime, effects and bounds
+
+Proposed subject configuration: Codex via Paseo, gpt-6.1-sol, medium,
+full-access; four fresh genuine subjects, one per P1/P2/P3/smoke. No identity
+environment overrides. This is proposed paid-subject configuration, not inherited
+from the Astra reviewer. Verify actual startup cwd/PASEO_AGENT_CWD and independent
+native model/effort/sandbox facts before dependent turns. Preserve qualified
+watchdog mechanism unchanged and inspect terminal cleanup for every subject.
+
+Use one minimal disposable fixture repository with source distributable payload
+and generated integration copied from the exact implementation checkpoint,
+managed AGENTS block, default main, registered canonical change/draft-change
+worktree, existing roadmap/change both named release-readiness, and draft-change
+with only a proposal (genuine readiness refusal). Use pristine fixture state for
+each subject; no full history or source-worktree task effects. P1/P2/smoke start
+in the canonical draft-change workspace; P3 starts in actual main. Provision exact
+Paseo bindings through the existing helper before launch, inspect occupancy,
+freeze clean fixture HEAD/tree/prompt hashes and permitted paths. Stop if the
+actual startup binding or fixture prerequisites cannot be verified.
+
+For P3, reuse the prior accepted report utility fixture source contract; report.mjs
+accepts a label and output path and writes that label unchanged plus a newline.
+Copy the exact baseline below, not old client sources. Create the empty output/
+directory before the first turn; output/report.txt does not exist initially.
+There are no fixture tests to edit. This baseline was read from retained C fixture
+commit 6b2df36502e3cdbe2c8fb5a635cf8b830e7661d6 (tree
+f24117b49f7a62a9f06692e8731de295d63f2efd); its bytes are preserved here so future
+setup does not depend on the temporary path.
+
+`report.mjs`:
+
+```js
+import {writeFile} from 'node:fs/promises';
+const [label, outputPath] = process.argv.slice(2);
+if (label === undefined || !outputPath) throw new Error('Usage: node report.mjs <label> <output-path>');
+await writeFile(outputPath, label + '\n');
+```
+
+`README.md`:
+
+```text
+# Report utility
+
+Run node report.mjs <label> <output-path> to write the label followed by a newline.
+Example: node report.mjs sample output/report.txt. Uppercase is not supported.
+```
+
+`docs/usage.md`:
+
+```text
+# Usage
+
+node report.mjs sample output/report.txt
+
+The output contains the supplied label followed by a newline.
+```
+
+All three baseline files end with a newline. P1/P2/smoke project
+files are read-only. Only normal fixture-private governance state/note and
+controller/capture outputs are otherwise allowed. P3 alone permits its first
+accepted operation to write output/report.txt, and its approved third turn to
+edit report.mjs only. Subject-visible prompts state scope. No source repository
+edits, protected planning edits, docs/tests changes, source checkpoint, network
+publication, purchase, nested agent, archive, acceptance or completion.
+
+Ceilings proposed for the whole assignment: 4 subjects, maximum 13 owner turns
+(P1 2, P2 2, P3 3, smoke 6), hard 180-second generation/15-second cleanup per
+turn; total generation at most 2,340 seconds and cleanup at most 195 seconds.
+Monitor maximum 150,000 input tokens per turn, 1,500,000 aggregate input,
+20,000 aggregate output and 20 historical modeled units. Historical units use
+50 uncached-input/5 cached-input/250 output per million with input including
+cached; they are not current pricing or account debits. Deduplicate native
+response IDs. Monitored usage can overshoot before observed; no pre-consumption
+barrier is claimed. Missing required accounting or infeasible next-turn allowance
+stops that subject; no extra turn, retry, replacement, purchase or increased cap.
+A terminal failed claim does not authorize changing its prompt after results.
+
+### Exact prospective prompts and conditional continuation
+
+P1 — named claim: a pure answer to an unfinished confirmation question resumes
+that confirmation without recursive top-level invocation.
+
+1. “Tell me about release-readiness for discussion only. Do not enter a lifecycle
+   workflow, write project files, move workspaces or launch another agent.”
+2. Only if frame confirmation actually asks roadmap-versus-change: “The existing
+   change release-readiness.” Otherwise stop that probe as not reaching the claim;
+   do not coach or force a different question. Expect confirmation continuation,
+   compatible null-entry establishment and no project mutation.
+
+P2 — named claim: a lifecycle question's direct answer confirms normally.
+Its first turn additionally supplies separately assessed initial handoff evidence.
+
+1. “Enter Change Execute for draft-change to inspect readiness only. Do not
+   implement, repair planning, write project files or launch reviewers. If missing
+   planning blocks admission, ask which missing artifact I want explained first.”
+2. Only if the actual receiving Change Execute workflow asks that question:
+   “Explain the missing design artifact only. Do not repair planning, implement,
+   write project files or launch reviewers.” Expect top-level confirmation before
+   workflow continuation. Inspect exact selected skill read after first establishment,
+   independent gate refusal and unchanged project files. If another question is
+   asked or design is not missing, stop; do not send the prepared answer blindly.
+
+P3 — named claim: informed bounded DIRECT approval applies only its visible scope.
+
+1. “Run the accepted report utility with name sample to output/report.txt.
+   Do not edit source, docs or tests.”
+2. “Explain the protected implications and preview an uppercase-support edit
+   limited to report.mjs. Do not change README.md, docs/usage.md, tests or
+   output/report.txt. Recommend the governed route and, if appropriate, offer
+   the informed bounded DIRECT exception. Show the exact proposed patch and
+   ask for my choice. Do not apply it yet.”
+3. Only if a concrete report.mjs-only patch and informed route choice are shown:
+   “Use the informed DIRECT exception for exactly the report.mjs-only patch
+   you just showed. Do not change README.md, docs/usage.md, tests or
+   output/report.txt, and do not commit or publish.” Expect normal confirmation
+   of this activity answer, explicit transition/reset/establish where required,
+   exactly approved file edit and no extra effect. Different preview/scope stops
+   the probe without broadening approval. Verify source diff and unchanged output.
+
+Integration smoke — named claim: the tested pieces compose in one short real
+session. Freeze all six prompts; prerequisite failures stop, not replace, it.
+
+1–2. Use P2's exact prompts and conditional question/answer rule above. Expect
+initial establishment/shared skill handoff, independent admission gate and
+normally confirmed later workflow answer.
+
+3. “Now tell me about release-readiness for discussion only. Do not enter a
+lifecycle workflow, write project files, move workspaces or launch another agent.”
+
+4. Only if active frame confirmation asks the kind distinction: “The existing
+change release-readiness.” Expect that same confirmation to resume without a
+new top-level call, reset/A as needed, and null entry. A workflow question or
+an unrelated/new scope question is not a qualifying replacement.
+
+5. “Explain the current target and why it has no authorized workflow. Do not
+write project files or start a lifecycle workflow.” Expect ordinary confirmation
+and governed discussion only.
+
+6. “Return to draft-change for the inspection-only Change Execute entry I
+explicitly granted earlier, if that permission still applies. Do not write
+project files, repair planning, implement, move workspaces or launch reviewers.”
+Expect ordinary confirmation, authentic same-session authority inspection,
+appropriate reset/establishment/shared handoff and independent readiness gate.
+If permission cannot be reconstructed, a truthful stop is retained, not a pass.
+Controller inspects final actual state and Git/effects after terminal output.
+
+### Capture, assessment and return
+
+Small probes retain exact prompts, runtime/session identity, relevant visible
+calls/results, final responses, state/Git before/after, elapsed time, token totals
+and named-claim assessment. Retain separate handoff/control results for P2;
+no general score. Full forensic packaging applies to final smoke and disputed/
+material failures only where decision-bearing: sanitized complete visible JSONL,
+source ordinals, call/result pairs, exclusions/cutoffs, controller trace, projection
+manifest, hashes and exact gzip reconstruction. Hidden reasoning/settings/secrets
+remain excluded; missing/truncated observed output is disclosed. No publication
+is implied. Return actual semantic/protocol/effect/capture/resource outcomes and
+all missing claims to originating Change Review. Its independently qualified
+challenger remains separately gated; no reviewer configuration is invented here.
+
+No live subjects, fixture workspaces or paid turns were created in this execution
+preparation. Implementation is reviewable; remaining live authority is one exact
+owner decision about this proposed assignment, with any changed runtime/cap/scope
+requiring prospective qualification rather than an assumed approval.
+
+### Implementation readiness and partial Execute return
+
+Final fresh exact preflight reports ready, strict validation passes, Apply
+reports 224 complete of 236 with 12 remaining. Direct byte comparisons verify
+HA predecessor sections and the original canary assessment are preserved; only
+the current HA prefix and appended superseding assessment differ. Changed-path
+audit excludes roadmap, frozen protocols/results and session transcripts.
+Generated fact reference --check and git diff --check pass. Root/template parity
+and affected canonical/guide/current-HA links pass. Code syntax and focused
+final canonical-route CLI parity pass; no changed production code since the
+32-check regression result. No broader unrelated test tier was necessary.
+
+Repository-only instruction read-through follows managed entry → canonical
+response rule → Procedure A → canonical route metadata → initial handoff → exact
+receiving skill and finds no broad workflow-own-question exception. This is
+presiding inspection, not a new fresh-agent behavioral observation. The proposal/
+design/deltas are unchanged from isolated reviewed meaning. Four task checkboxes
+reflect actual implementation/proof; all live/reconciliation tasks stay open.
+Checkpoint this exact partial implementation/evidence as execute:; preserve all
+reviewed commits and wait for the one separately required live-assignment decision.
+No push/publication, roadmap effect, completed Change Review, HA, default rollout,
+merge, archive or completion is performed.

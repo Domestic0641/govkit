@@ -5,10 +5,11 @@ export async function resolveRoute(root, route) {
   const governance = await readFile(resolve(root, '.openspec-kit/GOVERNANCE.md'), 'utf8');
   const section = governance.split('#### Entry routes\n')[1];
   const table = section?.split(/^#{1,4} /mu)[0] ?? '';
-  const allowed = new Set([...table.matchAll(/^\| (?:\[`([^`]+)`\]|`([^`]+)`)/gmu)].map((match) => match[1] ?? match[2]));
-  if (!allowed.has(route)) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported', fix: 'Choose a route from .openspec-kit/GOVERNANCE.md#entry-routes, then submit a fresh judgment.' });
+  const selected = [...table.matchAll(/^\| \[`([^`]+)`\]\(([^)]+)\) \| ([^|]+) \|$/gmu)].find(match => match[1] === route);
+  if (!selected) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported', fix: 'Choose a route from .openspec-kit/GOVERNANCE.md#entry-routes, then follow fresh confirmation.' });
   if (typeof route !== 'string' || !/^osgk-[a-z]+(?:-[a-z]+)*$/u.test(route)) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' });
   const path = `.agents/skills/${route}/SKILL.md`;
+  if (selected[2] !== `../${path}`) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });
   const repository = await realpath(root);
   const candidate = resolve(repository, path);
   let actual;
@@ -19,5 +20,9 @@ export async function resolveRoute(root, route) {
   if (rel === '..' || rel.startsWith('../') || source.isSymbolicLink() || !source.isFile()) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });
   const content = await readFile(candidate, 'utf8');
   if (!content.startsWith(`---\nname: ${route}\n`)) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });
-  return { route, path, instruction: `Read \`${path}\` and enter its applicable admission path. Use the newest human message and the confirmed frame. This route neither admits the action nor enlarges authority.` };
+  const displayName = route.slice('osgk-'.length).split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+  return {
+    route, path, displayName, purpose: selected[3].trim(),
+    instruction: `Read \`${path}\` now and enter its applicable admission path using the newest owner message and this confirmed frame.`,
+  };
 }

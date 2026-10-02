@@ -17,10 +17,10 @@ description: Research, author, maintain, and internally review one strategic roa
 ## Required context
 
 - Read root `AGENTS.md` and use the current confirmed target and authority.
-  Follow routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity)
-  for reconstructable current pending answers. New/mixed requests reconfirm
-  the whole message; stops and revocations apply immediately. Entry-changing
-  answers reset and establish before this skill's independent gate.
+  Each new owner message, including answers to this workflow's questions,
+  confirms normally. Only unfinished frame confirmation may use routing's
+  [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  Apply stops and revocations immediately.
   Require `target.kind = roadmap` and the exact roadmap identity for local
   governed work; a new roadmap still passes this skill's own creation gate.
   Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either

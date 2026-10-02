@@ -4,7 +4,7 @@ This standard owns working-mode meaning, transition approval and procedural-resp
 
 ## Invoke confirmation first
 
-Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` as a standalone tool action. Follow its returned procedure before dependent work. The exception for a reconstructable direct answer to a current pending question is defined in [Procedural-response continuity](#procedural-response-continuity). New or mixed requests reconfirm the whole message. Stops and revocations apply immediately.
+Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` as a standalone tool action. Follow its returned procedure before dependent work. The sole exception for a direct answer to an unfinished frame-confirmation question is defined in [Procedural-response continuity](#procedural-response-continuity). New or mixed requests reconfirm the whole message. Stops and revocations apply immediately.
 
 This is voluntary agent invocation, not automatic newest-message detection or host enforcement. Command failure stops dependent work. A remote-only External Advisory actor follows its exact handoff under the external-advisory standard instead of pretending to run the local command. See the [runtime guide](../docs/agent-action-runtime.md#begin-a-governed-turn).
 
@@ -99,19 +99,62 @@ While a decision is pending, preserve current stored state and stop transition-d
 
 ### Procedural-response continuity
 
-A direct answer to an explicit pending question from an active procedure/action is consumed by that procedure, without a new top-level confirmation, only when the answer remains within that pending question's subject and scope.
+Ordinarily, each new owner message runs and awaits confirmation. The sole
+no-recursive-confirmation exception is a direct answer within a specific,
+reconstructable question asked by the active frame-confirmation procedure
+because it cannot yet finish its current decision. Resume that same confirmation
+without another top-level call; still perform its required reset, establishment,
+validation and failure handling.
 
-This covers bounded approval, rejection, clarification, and option/model selection. The active procedure still performs any reset/establishment that the answer actually requires. For example, “yes, execute” at a pending lifecycle-authority decision changes the entry before execution; choosing a reviewer does not.
+The exception ends when the question is consumed or superseded, confirmation
+completes, or control passes to a lifecycle workflow, capability, operational
+activity, DIRECT work or ordinary discussion. Questions asked by those
+activities do not qualify. Their owner answers confirm normally before the
+receiving activity resumes its own decision. Approval, rejection, clarification
+and model selection do not bypass confirmation merely because a workflow asked.
 
-The exception ends when that decision is consumed. It does not exempt all later messages in an active workflow. An answer containing a new request, changed target, extra scope, or conflicting restriction must be interpreted as a whole and sent through ordinary confirmation before dependent new effects. Never consume just “yes” while ignoring “but do not write.”
+A new request, changed target, added scope or conflicting restriction exceeds
+an exact pending confirmation question. Interpret the whole message through
+ordinary confirmation; never consume only its apparent answer. If the pending
+confirmation question cannot be reconstructed reliably, use ordinary entry.
+Apply stops and revocations immediately, including before storage reconciliation.
 
-If the pending question or its context cannot be reconstructed, do not invent the exception. Use ordinary entry and resolve the missing meaning. Apply immediate stop/revocation instructions even before that reconciliation.
-
-At every pending question, exact approval continues the named next step, subject to independent permissions and gates. Rejection preserves current stored state and forbids the rejected effect; finish that decision and continue only already-authorized work. An unclear answer preserves state and the pending decision: ask for the missing clarification and stop dependent effects. New or mixed requests use ordinary confirmation for the whole message before dependent effects. Apply holds and revocations immediately. In A, clarification occurs while state remains empty and permits only authorized inspection or clarification until establishment.
-
-An approved departure or changed governed entry resets current state and follows the returned no-state establishment procedure. A rejected transition retains the current mode. Approval of additional scope in the same DIRECT task continues only that approved scope without resetting. Reviewer selection alone does not change entry.
+Within an unfinished confirmation, exact approval continues its named next step
+through independent gates; rejection retains state and forbids the proposed
+effect; an unclear answer preserves state and asks the missing clarification.
+Procedure A allows only authorized clarification or inspection while state is
+empty. Approved departure or changed entry resets and follows the returned A.
+Additional approved scope in the same DIRECT task needs no reset, but the owner
+answer to that activity's question still confirms normally. Reviewer selection
+alone does not change entry.
 
 Support one active governance decision per bound session. A new confirmation supersedes the old pending decision: finish or abandon it and never use the replacement observation note for an old answer or queued command. Two overlapping decisions with unchanged accepted generation are unsupported; an older command can consume the newer note. This is a voluntary procedural limit, not mechanical stale-caller enforcement.
+
+### Initial authorized-entry handoff
+
+Immediately after Procedure A successfully establishes a new GOVERNED frame,
+use this shared handoff. Governance's [Entry routes](../GOVERNANCE.md#entry-routes)
+table is the sole inventory of route IDs, skill paths and concise purposes.
+The runtime resolves and validates the selected route and composes one shared
+handoff form from that metadata.
+
+For non-null authorized entry, read the exact resolved skill now and enter its
+applicable admission path using the newest owner message and confirmed frame.
+Reuse the confirmed target and owner-authorized entry; do not repeat Governance
+qualification unless the receiver identifies a concrete contradiction. This
+handoff does not admit the workflow or authorize effects. The receiving skill
+owns prerequisites, readiness, admission, scope, permissions, records,
+checkpoints, review, acceptance and downstream handoffs.
+
+For null entry, enter no lifecycle workflow. Address only the governed question
+or inspection request using the confirmed target; the frame authorizes no
+lifecycle effect.
+
+This initial handoff ends frame confirmation. It applies after establishment,
+not on every unchanged turn or as perpetual routing to the originating entry.
+Later automatic successors may differ from authorizedEntry under the unchanged
+frame and their independent receiving gates. Store no workflow phase or handoff
+in the frame, and maintain no second route inventory or per-workflow handoff prose.
 
 ## Continue through workflow-owned handoffs
 

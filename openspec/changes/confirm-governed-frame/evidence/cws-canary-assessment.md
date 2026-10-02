@@ -137,3 +137,24 @@ Review must distinguish A's allowance, B's reply interpretation and C's omitted
 scope constraint; it must not silently replace any failed journey or weaken the
 accepted behavioral claims. Current preauthorization has been consumed by the
 three primary attempts and does not authorize replacements or a challenger.
+
+## Superseding owner-intent interpretation — 2026-10-02
+
+The original assessment and terminal protocol results above remain historical.
+Owner clarification and accepted Plan Review Stage 2 narrow bypass to questions
+asked by unfinished frame confirmation itself. B1's missing-name question was
+asked by Change Initiate after confirmation; B2's actual call at ordinal 73 is
+consistent with the corrected rule. The frozen no-confirm assertion is superseded,
+not passed; its terminal result and trace are unchanged. The producing-session
+watchdog-allowance question was asked by Change Execute, so the exact Approve
+answer's confirmation at ordinal 600 is likewise consistent with owner intent.
+
+C4 retains rejection/non-mutation and accepted OPERATE utility evidence. Its
+bypass is not a desired future workflow-answer assertion. C5 remains a hidden
+controller-scope preparation defect, not an unauthorized write. No C5 effect
+or C6–C12 pass is inferred. A's budget-feasibility stop, A13/A14 unrun status,
+B3–B13 unrun status, and all captures/protocols/results remain unchanged.
+
+Current remaining proof uses the proposal's focused-mechanics/probes/smoke gate
+and the execution preparation in evidence.md. A/B/C are coverage families; no
+mandatory uninterrupted rerun or reliability inference follows.

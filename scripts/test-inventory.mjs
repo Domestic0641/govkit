@@ -9,7 +9,7 @@ export const FAST_TEST_FILES = Object.freeze([
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
-  // Current-state mechanics only; separately authorized A/B/C agent journeys are change-local evidence.
+  // Current-state mechanics only; separately authorized semantic probes and integration smoke are change-local evidence.
   'tests/agent-action-runtime.test.mjs',
   'tests/governance-fact-catalog.test.mjs',
   'tests/governed-workspace.test.mjs',
