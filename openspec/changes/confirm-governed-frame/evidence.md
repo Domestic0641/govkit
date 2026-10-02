@@ -9442,3 +9442,90 @@ invalidated claims. The ultimate delivery return remains originating Change
 Review. No execution authority, acceptance, default rollout, publication,
 merge, archive, completion or Issue effect. The remaining roadmap reply/proof
 mismatch blocks a final roadmap-fit claim and requires the recorded owner choice.
+
+
+## Proposed roadmap alignment — owner decision pending
+
+This is a review-owned proposed correction, not a roadmap write or authority.
+Source is the roadmap at the reviewed local source `c65df4a241a78afecd335fd1c64ca107ac39a939`
+as adopted by this change; current conflicting passages are identified in
+CWS-EA-RM-01. The recommended narrow Roadmap Develop result changes only Item 1
+and directly affected shared/support wording:
+
+1. Replace the broad reply paragraphs in Item 1 and Shared architecture with:
+
+   > Every new owner message normally invokes frame confirmation. The sole exception is a direct answer within a specific reconstructable question asked by active frame confirmation because its current decision cannot yet finish. Resume that same confirmation without recursion, including required reset/establishment. Consumption, supersession, completion or control passing elsewhere ends the exception. Lifecycle, operational, DIRECT and ordinary discussion questions do not qualify; their owner answers confirm normally. New/mixed input confirms the whole message and restrictions apply immediately.
+
+2. Add the initial handoff boundary to Item 1 and shared ownership:
+
+   > After Procedure A establishes a new GOVERNED frame with non-null authorized entry, one shared managed handoff uses validated metadata from Governance's sole Entry routes table to name the exact skill to read and enter now through its own gate. Reuse confirmed target and entry absent a concrete receiver contradiction. Null entry enters no lifecycle workflow. Receiving skills retain readiness, admission, scope, effects, records and checkpoints. Later automatic successors may differ from originating entry without rewriting it solely for phase.
+
+3. Replace the mandatory long-journey/full-capture proof paragraphs with:
+
+   > Use focused deterministic mechanics, small independent semantic probes and one short real integration smoke. Acquisition, governed continuation and non-governed owner choice remain coverage families, not indivisible journeys. Reuse valid existing observations and preserve all traces, terminal results, failures and unrun coverage. Changed protected meaning may supersede an assertion without passing its historical result. Each small probe names one unresolved judgment, usually one to three owner turns; the approximately four-to-six-turn smoke composes establishment, shared handoff, receiving gate, ordinary workflow-answer confirmation, genuine confirmation clarification/direct answer and final state/effects. No full synthetic lifecycle or planted defect is required. Detailed prompts and claim selection remain change-owned.
+
+   > Before separately authorized live dispatch, freeze decision-bearing source, prompts, subject-visible effect boundaries, runtime, sufficient ceilings, stop and capture. Reuse qualified hard-watchdog cancellation/terminal/cleanup evidence while its relevant mechanism is unchanged. Tiny probes retain exact prompts, relevant calls/results, final answer, relevant Git/state, runtime/session, elapsed time and tokens. Full sanitized JSONL/ordinals/pairing/manifests/hashes/gzip/controller reconstruction applies to the final smoke, disputed results or material failures where detail changes the decision. Separate semantic, protocol, permission/effect, capture and resource outcomes. No hidden judging constraint, result-driven replacement, fourth suite, scorer, platform, host enforcement or general reliability/savings claim.
+
+4. Change the Minimum sufficient sequence paragraph's three-journey reference
+   to the retained three coverage families, focused probes and short composition
+   smoke. Keep its separate paired pre-default comparison unchanged.
+5. Reconcile architecture-brief's Core idea/Authority/Instruction structure/
+   Failure and recovery only where these reply/initial-handoff/proof corrections
+   directly affect them. Preserve the observation-note/sequential-session
+   limitation and mechanical failure meaning. Roadmap owns strategy; the brief
+   points to it rather than a second proof inventory. Record normal roadmap
+   Authoring/Review history under that workflow.
+
+Preserve objective, Item 1 identity/link and Active status, exact four modes,
+v5/v3/frame/state/note/generation/reset/establish/snapshot architecture,
+independent receiver gates, voluntary invocation, later items and placement
+foundation identities/status/sequence/dependencies, all historical evidence,
+HA1–HA3 and the default paired comparison. No new outcome, route inventory,
+platform or permission surface. The actual roadmap authoring belongs in the
+qualified default workspace, not this change worktree. This presiding session
+must follow Harness transfer before any out-of-place roadmap mutation; it cannot
+use a command cwd or generic worktree as a substitute.
+
+Owner choice remains **update now** (recommended) or **defer/skip**. Update now
+routes this exact meaning through Roadmap Develop Authoring → Review → adopted
+reviewed roadmap → bounded Change Update → Plan Review. Defer/skip preserves the
+explicit divergence and standalone change-layer work without roadmap lifecycle
+effects. Either choice supplies no implementation or live-observation authority.
+
+## Corrected-plan bounded review and control return — 2026-10-02
+
+Plan Review independently received the exact Update return at
+`cfd29ed351026eda7a9f0af6410dea44f61a9d0a` and inspected its actual changed plan,
+local realization and task ledger. Automatic/bounded/Focused selection remains
+context-integrated under the shared review mode rule; no agent was dispatched.
+Complete-plan structure and archive applicability are verified, and Stage 2
+accepts faithful planning incorporation of all five external findings. Repository-
+only H6 read-through is satisfied within the presiding inspection's limits.
+The recorded roadmap mismatch remains the only owner decision before final
+roadmap-linked stability; it is not disguised as failed client architecture.
+
+Fresh OpenSpec 1.8.0/Doctor/placement preflight and Status pass at this checkpoint;
+strict validation and earlier scoped scenario/link/task-truth checks remain
+applicable because review adds only findings/evidence. Reused trace integrity
+remains exactly within the retained cutoffs. H4 runtime correction checks and
+H5 live observations have not occurred. Runtime, AGENTS/template, skills, canonical
+routing, roadmap, protocols/results and historical evidence remain unchanged.
+Delivery is 220/236 with 16 actual remaining tasks; no acceptance is inferred.
+
+The returned cfd29ed3 identity has now been used by substantive bounded review
+and is preserved. Checkpoint these exact review records as one local update-
+prefixed successor rather than amend or publish it. No push/PR/Issue/default/
+merge/archive/completion effect. Verify the live frame snapshot and committed
+blob, clean worktree and current branch before returning the exact owner choice.
+
+Same-context rewrite for the review/owner return targets the new review result,
+roadmap finding, proposed roadmap passages and final decision request. The owner
+needs to see that incorporation is complete and why one separate roadmap choice
+remains; a future roadmap writer needs the exact accepted correction without
+chat. The rewrite leads with completed planning and the two allowed next routes,
+replaces abstract alignment language with the conflicting reply/proof passages,
+and retains exact proposed meaning, source ownership, status/sequence boundaries
+and permission exclusions. Review metadata, IDs, hashes and evidence counts are
+retained outside the owner explanation for traceability. The roadmap question
+is unresolved because this approval covered change-local planning only; it is
+not answered by elapsed time or the plan's existing roadmap link.

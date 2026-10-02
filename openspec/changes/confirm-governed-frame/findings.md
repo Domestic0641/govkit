@@ -4371,3 +4371,116 @@ result, not silent redesign of its accepted correction.
 Status: accepted and routed to Change Update under the exact owner approval;
 implementation resolution and remaining behavioral evidence are open. Review
 records carry current dispositions; historical producer records are unchanged.
+
+
+## Corrected CWS plan return — Plan Review, 2026-10-02
+
+**Preflight:** automatic exact Change Update return from
+`66e3c81f8d89482587747e73cb51c9380646d5de` to
+`cfd29ed351026eda7a9f0af6410dea44f61a9d0a`, tree
+`42f20870c7ce418f4066717047321018175db595`. Registered branch/worktree and actual
+Paseo session placement match; worktree clean. OpenSpec 1.8.0 exact preflight,
+Doctor, Status/Apply and strict validation pass. Schema reports complete
+proposal/design/three deltas/tasks. Readiness structure is complete: one current
+Documentation Plan and AE1–AE5/HA1–HA3 Evidence and Acceptance Plan, coherent
+236-unit CLI ledger with 16 open obligations and direct archive-applicability
+comparison. Qualification delta and historical planning/evidence are preserved.
+This qualifies bounded correction assessment; it does not resolve roadmap fit.
+
+Coverage is **bounded**, rigor **Focused challenge**, Stage 1 context-integrated.
+Scope is the five planning surfaces and evidence additions listed in the exact
+return. Risk is incorrect reply exception/routing/proof or historical truth;
+no state service, effect permission or implementation is added. Complexity is
+one existing metadata path/shared renderer and proportional proof; reversible
+planning writes have no rollout. Changed semantic assertions are explicitly
+invalidated, while mechanics and preserved traces remain qualified by their
+original conditions. Alternatives and significant design choices were already
+challenged by applicable external Stage 1 and dispositioned locally; no hidden
+thought recheck, replacement review or isolated dispatch is warranted. The
+roadmap mismatch is concrete and limits final alignment/stability only.
+
+### Bounded Stage 1 and Stage 2 result
+
+Every accepted finding has repository-owned realization, not merely a label:
+CWS-EA-01's exact asking-procedure/end-of-exception rule appears in proposal,
+design, governed-work/runtime deltas and 30.5.1; CWS-EA-02's shared handoff,
+metadata ownership/path validation, null behavior and later-phase boundary in
+design/renderer draft/deltas and 30.5.2/30.10.2; CWS-EA-03's subject-visible
+scope and exact prospective DIRECT prompt in realization/proof gate/30.11;
+CWS-EA-04's independent real requirement-change precondition instead of planted
+omission in proof/task 30.10.1; CWS-EA-05's layered proof/capture/watchdog reuse,
+retained evidence and concrete remaining claims in proposal/design/tasks.
+
+The specification's former ban on any confirmation-generated Next was narrowed
+only to allow the approved initial handoff; no Next frame field or general phase
+router is introduced. The note-refresh scenario now distinguishes mechanical
+freshness from the later workflow answer's normal confirmation. Scenario titles
+are preserved where protected meaning changed, and new handoff scenarios are
+explicit ADDED requirements. Current accepted scenario sets are not silently
+retired. No qualification-spec neighbor edit is needed.
+
+Independent correction challenge confirms: four-mode/state architecture and
+independent admission remain intact; no duplicate route inventory; initial rule
+does not route every later phase back to entry; null enters no skill; workflow
+questions never manufacture confirmation continuity; mixed/new requests and
+restrictions survive. Proof has independent event units instead of brittle
+late branches; the final smoke proves composition without a full artificial
+lifecycle. This plan cannot guarantee every future probe reaches its event;
+freeze source/prompt/resource/effect/stop facts and apply its stop rule first.
+The change's recurring testing guide remains its planned executable inventory,
+not a new platform. No causal savings claim is substituted for a useful outcome.
+
+Documentation Plan is prospectively complete for corrected sources/consumers:
+routing and canonical inventory own semantics/metadata; managed entry only the
+short trigger; A the invocation point; runtime shared rendering; skills their
+gates; guide/HA/testing inventory explain current behavior and proof limits.
+Actual planning prose is separately checked for readable before/after meaning,
+references, substantial draft locators and permissions. It keeps historical
+suffixes intact and makes current precedence explicit. Labels and link success
+are not prose-quality or behavioral certificates.
+
+AE1 and AE2 preserve strict state/acquisition/isolation/failure proof with the
+reply semantic qualification. AE3 explicitly distinguishes confirmation answers,
+workflow answers and initial handoff, with focused actual observation. AE4
+preserves snapshot/evidence truth and superseding interpretation. AE5 adds
+canonical route/renderer/null/parity/coherence checks. Each has a clear claim,
+method and expected boundary; proof gate supplies timing and resource/authority
+preconditions. HA1 shows acquisition, states and new handoff/null behavior;
+HA2 owner choices, corrected answer boundary and recovery; HA3 source/receiver
+ownership, proportional evidence and preserved limitations. All remain explicit
+owner decisions after completed delivery and legitimate Change Review. Nothing
+in this return requests or records HA.
+
+**Disposition:** accepted planning realization is faithfully incorporated;
+CWS-EA-01–05 are resolved as planning incorporation, open as implementation/proof
+obligations. No further change-layer design choice or follow-up correction batch
+is introduced. Strict validation and direct scenario/link/task-history checks
+pass. Final roadmap-linked stability is withheld for the concrete issue below;
+no separately qualified Execute or live-run authority is available or used.
+
+### CWS-EA-RM-01 — current roadmap reply and planned proof conflict
+
+**Source:** local H1/H6 and bounded return inspection, not a new external finding.
+**Evidence:** roadmap Item 1 line 33 and Shared architecture line 91 broadly allow
+pending-procedure answers; Item 1 lines 38–42 prescribe exactly three canary
+groups, a real Update event and full paired traces; line 113 calls them journeys.
+Architecture brief lines 29/37/51 repeat the broad continuity model and omit
+the explicit initial handoff. The corrected plan replaces that protected reply
+and proof meaning. Later item identities, statuses, sequence, dependencies,
+placement foundation and default paired comparison are unaffected.
+
+**Assessment:** accept as a roadmap-layer alignment correction; final fit cannot
+be inferred from the unchanged Item 1 link. Route the narrow corrected meaning
+through Roadmap Develop Authoring → Review, then reviewed adoption and the
+bounded Change Update → Plan Review return. No roadmap mutation is authorized
+by the current change-local approval. Under Roadmaps' impact rule and Review
+and Response's route, the owner must choose update now or defer/skip. Defer
+records the divergence and treats the change as standalone without current
+roadmap-fit, status/pointer/dependency/completion/later-item effects.
+
+Recommended end state and concrete proposed roadmap wording are preserved in
+[evidence](evidence.md#proposed-roadmap-alignment--owner-decision-pending).
+Status: pending owner decision. Prefer update now because the active roadmap
+then describes the owner-approved product/proof while preserving Item 1 and
+all later strategic boundaries. This approval would still exclude implementation,
+live observation, HA, default rollout, publication, merge, archive and completion.
