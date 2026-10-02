@@ -2549,3 +2549,46 @@ source guards, consuming links, installed-block parity, upgrade retirement and
 unchanged source/schema safety checks. Historical packets and the existing
 uncommitted journey edit are outside mutation scope. Task 30.14 captures the
 source migration; all previous pending proof tasks remain pending.
+
+### CF-DOC-01 — automatic Plan Review result
+
+Preflight: exact update checkpoint `d43381b82aeecb4755569fb7438f2d3ce5933708`,
+parent/source baseline `68886c4d`, trusted prior stable-plan review f10d20eb.
+OpenSpec 1.8.0 preflight, status and Apply report complete planning and ready
+implementation, with the twelve previous incomplete tasks plus new Task 30.14.
+The canonical non-primary workspace is unchanged. Source implementation dirt
+is the separately scoped approved Execute work, not proof of plan completion;
+the pre-existing journey edit is excluded. Entry is automatic.
+
+Coverage is bounded, Verification rigor, context-integrated Stage 1. Scope is
+five known planning/record files. Risk is loss of a rule, locator or consumer
+when retiring documents; no permission, security, storage or external-effect
+contract changes. Complexity is limited to canonical placement and presentation;
+uncertainty is low because source readers and affected consumers are identified.
+The correction is reversible in Git. It invalidates old document locators and
+instruction-layout expectations, not earlier mode/schema/recovery proofs.
+Direct checks cover references, rule delivery, source freshness and retirement.
+
+Stage 1 compared the five-file correction against the exact approved
+recommendation and current contract. The proposal, design ownership and
+Documentation Plan, four affected delta scenarios and Task 30.14 agree. Agent,
+user and maintainer needs have named existing homes. A root pointer document
+would retain an unnecessary navigation step; putting decision prose in runtime
+code would obscure its owner. The selected standard plus existing section
+renderer meets the outcome without another registry or state field. The shared
+reminder retains direct-answer, new/mixed-input, revocation and completion
+boundaries; short handoff wording retains independent admission and null entry.
+
+Archive applicability was independently checked against the accepted
+“Canonical concise governance surfaces” requirement: all 17 accepted scenario
+titles remain represented among the delta's 19; only four current scenario
+references/reading instructions changed in this correction. Existing additional
+scenarios and unaffected wording remain. Strict validation passes. No accepted
+specification or historical capture was edited. `skip_specs` remains absent;
+this documentation correction does not erase the enclosing behavior change.
+
+Stage 2: no material finding; the corrected plan is stable for Task 30.14.
+Resume the already-authorized Execute consolidation. Existing HA1–HA3,
+remaining live probes/smoke, final reconciliation and acceptance preview stay
+unchanged and pending. This review grants no new live-run, roadmap,
+publication, acceptance or completion authority.
