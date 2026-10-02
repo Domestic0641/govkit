@@ -8984,3 +8984,100 @@ successor to `eee879ee`, no amend or push; verify its parent/tree/snapshot and
 clean worktree. Return terminal results and missing assertions for owning
 review disposition; full delivery and automatic Change Review admission are
 not qualified by these incomplete observations.
+
+## External evidence assessment and producing-session export — 2026-10-02
+
+**EV-CWS-30 — owner direction and route.** The owner requested an external
+review of the evidence: whether governance achieved the intended behavior,
+whether the governance client works as intended, whether a simpler or better
+solution would achieve the same goal, and what corrections to consider. The
+same request directs export of this producing session's detailed JSONL to show
+how the agent followed the implemented governance changes. Standalone normal
+confirmation returned B for the unchanged change target and originating
+Execute entry. Preserve frame/provenance; do not amend them for an external
+reviewer choice or additional evidence scope.
+
+Execute remains incomplete at 223/233. No complete-delivery Change Review
+handoff is fabricated. Use Execute's required Plan Review Stage 2 route for
+assessment of possible plan/evidence-method corrections, with the complete
+stable plan at `25b37cf661ada826b07bf26a64f21b5d9f1c1e9d`, observed partial
+implementation at `1b59d604ce88437e9b48380777564c53e8eaf7ac` and canary evidence
+at `dd407d1cd31c99e21ce7d4dc64755eec14421328`. Plan Review's External Advisory
+section supplies read-only challenge and correction-ready realization. The
+owner operates the external reviewer through the transient handoff; no internal
+isolated reviewer or replacement canary is launched. Local eligibility,
+Stage 2 disposition, any protected-plan correction, execution, acceptance and
+completion remain with their owners. The prior no-challenger limit is now
+superseded only for this external assessment; the consumed three primary
+canary grants still provide no replacement or nested-agent authority.
+
+The exact external-assignment direction qualifies External Advisory's one safe
+ordinary publication attempt after the requested session export is committed.
+Operations must verify destination, newly reachable history, non-force
+ancestry, unchanged remote predecessor and exact resulting ref. It authorizes
+no force, automatic retry, merge, PR, Issue, tag, deletion or acceptance.
+The outbound handoff is transient and must not be committed as a repository
+artifact. The receiver follows canonical External Advisory return rules.
+
+**EV-CWS-31 — producing-session capture.** The
+[session index](evidence/session-transcripts/cws-producing-session-20261002/README.md)
+links compressed JSONL, 54 ordered JSONL turn/part files, capture/projection
+manifests and governance-call candidates. The current Paseo agent ID selected
+exactly one private agent record and its exact native Codex session rollout;
+no broad other-session content was read. Frozen source spans
+2026-10-02T00:19:23.961Z through 2026-10-02T02:29:22.194Z, 1,702 native rows.
+Retain 943 authorized-visible/accounting rows, 2,082,605 sanitized UTF-8 bytes,
+210/210 paired calls/results and nine native turn segments. No unpaired
+call/result or capture gap exists within this cutoff. The source retains
+original visible pre-compaction rows, while hidden reasoning, private
+system/developer/runtime context/settings, session/world-state internals,
+compaction summaries and duplicate mirrors are excluded. Home paths, UUIDs and
+workspace IDs use consistent placeholders. Raw bytes and identity mapping
+remain private outside Git with the exact raw hash in the capture manifest.
+
+The current owner-request turn is ongoing at the cutoff. Its request,
+confirmation, route inspection and mutation declaration are included, but
+export construction, subsequent validation, checkpoint, publication and final
+handoff are later effects. Do not claim their transcript capture or a complete
+terminal current turn. Tool retrieval truncation remains as actually received;
+no exported visible content was silently shortened. Governance-call candidates
+include quoted/source occurrences as well as calls; they are navigation, not
+proof of a governed event or correct interpretation. Producing-session usage
+is separately deduplicated by native response ID and is not added to scored
+canary usage. Dispatches were serial; the requested current-session export
+creates no claim of simultaneous A/B/C generation.
+
+**EV-CWS-32 — qualification, validation and checkpoint scope.** Exact OpenSpec
+1.8.0/Doctor preflight and actual-session canonical placement passed at
+`dd407d1c`; root, startup cwd, PASEO_AGENT_CWD and branch match the registered
+non-primary worktree. Status confirms complete planning artifacts; Apply
+reports 233 total, 223 complete and ten remaining tasks. Strict OpenSpec
+validation passed. Runtime, approved plan, task ledger, roadmap meaning and
+private records are unchanged. This action only adds the producing-session
+export, its interpretation/index and these execution evidence records.
+
+Existing projection verifies strict UTF-8/JSON, source-ordinal order, privacy
+patterns, 210/210 pairing, per-file/archive hashes and byte-exact reassembly.
+No single retained row exceeds the established 48 KiB retrieval limit.
+Check local links, JSON, whitespace, task/snapshot identity and exact scope
+before one local `execute:` successor checkpoint; preserve relied-upon
+`dd407d1c`. The canonical sole origin fetch/push endpoints match
+Domestic0641/openspec-governance-kit with full remote-head mapping. Observed
+remote topic predecessor is `f03bb6dba3924ca4f3d8357326175ea55199ad1e`, an ancestor
+of delivery. Inspect all eleven already-local newly reachable commits and
+this successor before publishing; private native rollouts/maps/agent records
+and credential markers are absent. The published default `7f3adbde` does not
+contain the qualified CWS plan baseline `25b37cf6`; this handoff names exact
+checkpoint comparisons and makes no claim of a bounded default-branch PR or
+Paseo comparison. No default-branch effect is authorized or performed.
+
+Same-context rewrite covers this record, the session index and transient final
+assignment for the external reviewer and receiving agent. The actual rewrite
+leads with evidence assessment and incomplete coverage, states the live cutoff
+and separates protocol flaws from product defects. Structured source counts,
+SHA identifiers, permissions, exclusions and canonical return delimiters are
+retained for precision. A draft saying that all three canaries failed was
+rejected because A's allowance, B's interpretation and C's omitted scope have
+different meanings. A draft calling this completed-delivery Change Review was
+rejected because delivery and required observations remain incomplete. No
+finding is dispositioned or plan meaning changed by this preparation.
