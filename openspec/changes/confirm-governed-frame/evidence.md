@@ -9559,3 +9559,86 @@ standalone stable plan, then states delivery's open authority boundary. Compare
 with the owner's exact choice: no roadmap action or new work is added, and no
 acceptance or execution is inferred. Required state and checkpoint metadata
 remain in the footer.
+
+## Owner-directed isolated Astra high Plan Review — 2026-10-02
+
+Exact reviewed checkpoint: cd213881c7524ccb99bf4a2d9a13602ddf1664b5; baseline:
+a42b62042a72ce51d02a98285bbc4feabf191745. Source: owner explicitly requested
+“Route plan review to isolated Astra high reviewer.” This explicit direction
+overrides the ordinary human/bounded context-integrated selection for this
+review. The controlling design supplies no reviewer choice. Selected and
+requested configuration: gpt-6-astra, reasoning high; actual model/reasoning
+were not independently exposed and remain unavailable. One Codex internal
+subagent, fresh context (fork_turns none), stage-1-reviewer read-only profile.
+No authoring conversation inherited, no follow-up or replacement.
+
+The frozen assignment supplied exact target/checkpoints, normative plan paths,
+affected baseline diff, current correction/deferral record locators, canonical
+rule owners, preserved/invalidated claims, risk/evidence boundaries and one-shot
+output contract. It excluded full history, private reasoning, unrelated support,
+implementation/live dispatch and all mutations. Fresh exact OpenSpec 1.8.0
+preflight passed before dispatch and receipt; strict validation passed.
+
+### Received Stage 1 advisory
+
+Result: no material findings identified. Reviewer returned once and terminated.
+The advisory assessed:
+
+- Outcome/minimum sufficiency: four modes, GOVERNED-only v5 frame, sequential
+  note, generation/reset/establishment/snapshot and independent gates retained.
+  Frame-only loses approved continuity; generic receiving-gate wording loses
+  exact initial handoff. Metadata retention/shared renderer is bounded and
+  credible (design.md sections Initial authorized-entry handoff and Minimum
+  sufficient result and tradeoffs).
+- Reply semantics: proposal/design/deltas/local rule draft/Task 30.5.1 consistently
+  narrow bypass to unresolved frame-confirmation questions; workflow answers
+  confirm, mixed messages and immediate revocations remain covered (evidence.md
+  corrected semantic draft beginning at line 9155 at reviewed checkpoint).
+- Handoff feasibility: current resolveRoute validates canonical membership,
+  syntax, safe skill file and frontmatter; establishment discards return. Planned
+  retention/normalization fixes that gap, with separate null and successor rules.
+  Runtime is intentionally unchanged pending Execute.
+- Repository-only realization: concrete tasks and local draft references carry
+  correction details; Documentation Plan covers canonical/managed consumers,
+  skills, runtime guidance, navigation, generated projections, testing guidance
+  and rewrite verification (tasks.md:619 and design.md:151 at reviewed checkpoint).
+- Proportional proof: mechanics, independent small probes and short smoke answer
+  distinct claims. Scope is subject-visible, unchanged watchdog reusable, history
+  preserved; no mandatory omission-dependent Update or routine full forensic
+  capture (proposal.md:67).
+- Roadmap: final owner deferral supersedes pending alignment language; Item 1
+  remains provenance only, no current fit or roadmap effect (findings.md:4488).
+
+Independent checks reported by reviewer: OpenSpec 1.8.0; complete Status and
+three delta paths; Show 62 operations (runtime 27 ADDED; qualification 11 ADDED/
+8 REMOVED; governed-work 12 ADDED/4 MODIFIED). No added-name collisions or missing
+operation owners. Modified requirements retain accepted scenario titles:
+22/25, 17/19, 11/12, 4/7 accepted/delta. Changed scenario meaning agrees with
+approved architecture. Strict validation and scoped diff check pass; exact HEAD
+and clean worktree retained.
+
+Acceptance preview: AE1–AE5 identify mechanics, semantics, historical integrity
+and coherence; HA1–HA3 remain later owner judgments of actual journey, control/
+recovery and ownership/evidence. Planning review satisfies none by itself.
+High confidence in coherence and repository-local realization; behavioral
+success remains unproved. Reviewer did not independently verify capture hashes
+or replay full traces; B2/C4/C5/producer interpretations are not new independent
+observations. Delivery remains 220/236, 16 tasks open. Advisory grants no stability
+disposition, Execute/live authority, acceptance, publication or completion.
+
+### Presiding receipt and reconciliation
+
+Result identity, scope and one-shot terminal return match the frozen assignment.
+Presiding Stage 2 accepts the no-material-findings advisory and preserves the
+standalone stable-plan disposition. No new correction batch is needed. Exact
+reviewed checkpoint is preserved; record-only successor does not alter the plan,
+proof claims, roadmap or implementation. Actual runtime configuration remains
+unavailable rather than inferred from selected/requested values.
+
+Same-context rewrite targets this review receipt and owner return: the reader
+needs reviewer identity, result and unresolved delivery boundary. Candidate
+“Isolated review found no material issues; the standalone plan remains stable”
+is clearer than a dispatch chronology and retained, with exact configuration
+limits and evidence counts in this record. No implementation/acceptance inference
+is introduced. Final return states that delivery and separate Execute/live
+authority remain open.

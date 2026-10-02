@@ -4508,3 +4508,19 @@ CWS-EA-01–05 incorporated, unchanged AE1–AE5/HA1–HA3 acceptance preview, a
 implementation/proof still incomplete. The roadmap divergence does not block
 standalone stability. Stop before Change Execute: exact authority for implementing
 the corrected meaning or dispatching live observations has not been supplied.
+
+## Owner-directed isolated review Stage 2 disposition — 2026-10-02
+
+Received one fresh-context read-only Astra/high Stage 1 advisory for exact
+cd213881c7524ccb99bf4a2d9a13602ddf1664b5 against a42b6204. Owner explicitly
+requested isolation; selected/requested gpt-6-astra high, actual configuration
+unavailable. No material findings returned. Configuration, assessment, independent
+checks and limits are preserved in evidence.md under Owner-directed isolated
+Astra high Plan Review.
+
+Stage 2 accepts the advisory within its stated limits. The corrected standalone
+plan remains stable; roadmap deferral and no-current-fit/no-roadmap-effects
+disposition remain unchanged. AE1–AE5 and HA1–HA3 acceptance preview is preserved.
+No plan/runtime/roadmap mutation or new correction batch follows. Delivery remains
+incomplete at 220/236; implementation/live observations and acceptance are not
+authorized by reviewer selection or this result. Return before Change Execute.
