@@ -3,8 +3,8 @@
 Use the established testing approach: focused mechanical checks, bounded real
 journeys, monitored usage, full sanitized traces and direct assessment. Reuse
 prior evidence whose code, assumptions and claims still apply. No new budget
-enforcement or capture platform is required. The approved unscored launch failed
-before subject creation; no canary has run.
+enforcement or capture platform is required. The first launch failed before subject creation. A separately approved
+second assignment qualified the live stop path; no canary has run.
 
 The earlier preparation added an unsupported prerequisite: token and modeled-credit
 limits enforced before consumption. That prerequisite is withdrawn. Its installed-code
@@ -121,12 +121,16 @@ retains the failure; it does not qualify the live watchdog or primary capture pa
 
 ## Current status and next action
 
-The approved attempt is terminal, with no retry or replacement. Before any
-new live assignment, correct the requested runtime mode and obtain separate
-exact authority. This is not continuation under the consumed approval.
-A14/B13/C12 remain separately unapproved and require passing live watchdog
-qualification. The prior no-canary direction remains in force.
+The first attempt remains terminal and preserved. The owner separately approved
+one new `auto` assignment with the same limits. Its [assessment](cws-watchdog-auto-assessment.md)
+and [protocol](cws-watchdog-auto-protocol.json) record a running subject at the
+deadline, one actual stop, authoritative idle within cleanup, late-wait exclusion
+and refusal of another turn. The native primary trace and usage were retained.
+Task 30.7 is complete within those observed stop conditions.
 
-Task 30.7 remains open, as do Tasks 30.9–30.13, predecessor reconciliation,
-independent Change Review and HA1–HA3. Runtime proof from the prior delivery is
-unchanged. No plan, accepted requirement or proposed canary cap changed.
+The subject's confirmation tool call failed at `bwrap` before the intended sleep.
+The fixture remained clean, with no private governance state. Resolve this
+runtime execution condition before declaring a behavioral fixture ready.
+No further retry is authorized. A14/B13/C12 retain separate frozen run approvals,
+and the prior no-canary direction remains in force. Tasks 30.9–30.13,
+predecessor reconciliation, independent Change Review and HA1–HA3 remain pending.

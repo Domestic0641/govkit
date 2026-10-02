@@ -8706,3 +8706,63 @@ no amend or push. Run strict OpenSpec, projector/privacy/hash checks, unchanged
 Apply progress and whitespace checks; no runtime suite rerun is justified by
 record-only changes. Verify committed parent, tree, unchanged snapshot hash
 and clean worktree. This partial checkpoint grants no Change Review admission.
+
+
+**EV-CWS-19 — separately approved auto assignment and live stop evidence.**
+The owner’s “Ok try again” accepted the exact proposed new one-turn Codex
+`gpt-6.1-sol`/medium/auto assignment with the same 10-second generation,
+15-second cleanup, 4,000,000 monitored input tokens, 50 historical modeled units
+and no further retries. The prior default-mode failure is preserved unchanged
+at `3e35e7a2af48ef1dbe2cddbe4fea7cfc63a47ef2`. Confirmation retained the frame;
+fresh OpenSpec 1.8.0 preflight and actual-session placement passed at that clean
+checkpoint. The second protocol was frozen before dispatch after checking exact
+fixture HEAD/clean state, sole workspace/empty occupancy and prompt/apparatus
+hashes. No identity or environment override was used.
+
+The [assessment](evidence/cws-watchdog-auto-assessment.md) records actual running
+inspection at the deadline, one stop, idle within 5,867 ms cleanup, aborted late
+wait and terminal refusal before another dispatch. The controller deadline was
+10,008 ms after start; scheduling latency is disclosed. Native metadata/context
+confirm actual startup cwd/model/effort and on-request workspace-write sandbox.
+One unique response consumed 17,463 input (12,288 cached) and 80 output tokens,
+or 0.34019 modeled units. Full authorized visible primary capture contains the
+prompt, visible assistant message, one paired call/result, usage and abort;
+private instructions/settings/metadata are excluded and separately summarized
+only as allowed runtime facts. Controller and provider traces are distinct.
+Projector/hash/privacy/reassembly checks passed; raw captures remain private.
+
+The actual confirmation call failed with the bwrap loopback error, so no Python
+sleep or normal fixture governance establishment occurred. The fixture remained
+clean at its original HEAD and no `.osgk` state was created. Actual running-turn
+stop qualification is supported despite the failed workload; successful fixture
+execution is not. Mark only Task 30.7 complete, using unchanged deterministic
+matrix/testing-guide evidence plus this narrow live stop observation. Progress
+is 223/233. Keep canary permission, runtime fixture readiness, predecessor
+reconciliation, Change Review and HA pending. No further run, send, nested
+agent, purchase, publication, archive or agent deletion occurred.
+
+**EV-CWS-20 — writing and successor checkpoint.** Same-context rewrite covered
+the second assignment assessment, readiness status, this evidence and owner
+report. For the owner and next executor it leads with the bounded live-stop
+result, places the sandbox failure beside that claim, and explains why the
+runtime is not yet a ready behavioral fixture. It preserves exact numerical
+limits, source identities, runtime facts, usage units, capture exclusions and
+approval boundaries. “The pilot passed” was rejected because it obscures the
+failed confirmation and unexercised sleep. Structured protocol/capture metadata
+is retained. No accepted plan or existing failed assignment is rewritten.
+
+Exact record scope: second protocol/assessment/capture, current readiness,
+Task 30.7 checkbox and this evidence. Use one local `execute:` successor to
+`3e35e7a2`, without amendment or publication. Validate strict OpenSpec,
+projection/privacy/hash/reassembly, exact task delta, fixture cleanliness,
+unchanged current snapshot and whitespace. Reuse unchanged runtime suites;
+record-only evidence and one task checkbox justify no broad rerun. Verify
+committed parent/tree and clean worktree. Delivery remains incomplete; no
+Execute-to-Change-Review handoff or roadmap-pointer update is qualified.
+
+Read-only follow-up: installed Codex provider mode mapping selects workspace-write
+for auto and danger-full-access for full-access. The earlier Task 28 protocol
+used full-access and explicitly made its no-edit rule an instruction boundary.
+This is a supported candidate for later run preparation, not a new live-runtime
+result or permission. No additional unscored proof round, sandbox platform or
+replacement subject is proposed. Record that distinction in the assessment.
