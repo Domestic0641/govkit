@@ -122,8 +122,9 @@ Apply stops and revocations immediately, including before storage reconciliation
 Within an unfinished confirmation, exact approval continues its named next step
 through independent gates; rejection retains state and forbids the proposed
 effect; an unclear answer preserves state and asks the missing clarification.
-Procedure A allows only authorized clarification or inspection while state is
-empty. Approved departure or changed entry resets and follows the returned A.
+The Governance establishment procedure allows only authorized clarification or
+inspection while state is empty. Approved departure or changed entry resets
+and follows the returned establishment procedure.
 Additional approved scope in the same DIRECT task needs no reset, but the owner
 answer to that activity's question still confirms normally. Reviewer selection
 alone does not change entry.
@@ -132,8 +133,8 @@ Support one active governance decision per bound session. A new confirmation sup
 
 ### Initial authorized-entry handoff
 
-Immediately after Procedure A successfully establishes a new GOVERNED frame,
-use this shared handoff. Governance's [Entry routes](../GOVERNANCE.md#entry-routes)
+After the Governance establishment procedure establishes a new GOVERNED frame,
+immediately use this shared handoff. Governance's [Entry routes](../GOVERNANCE.md#entry-routes)
 table is the sole inventory of route IDs, skill paths and concise purposes.
 The runtime resolves and validates the selected route and composes one shared
 handoff form from that metadata.

@@ -1,3 +1,5 @@
+### Governance: confirm governed work
+
 1. Read the latest user message in the context of the current governed work.
 
 2. Determine whether the latest response indicates a change to the current
@@ -30,8 +32,8 @@
 
      ./osgk governance.confirm-frame reset
 
-   On success, stop following this procedure and follow the complete No
-   Current State procedure returned by reset. Do not reconstruct the new
+   On success, stop following this procedure and follow the complete Governance establishment
+   procedure returned by reset. Do not reconstruct the new
    target/entry using a second copy of establishment instructions here.
 
 At every pending question asked by this unfinished frame-confirmation procedure: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.

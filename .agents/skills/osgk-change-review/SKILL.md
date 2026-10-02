@@ -176,8 +176,8 @@ packet, evidence dependencies, records, overlap, and checkpoint. Review has no
 implementation, planning, roadmap, acceptance, completion, push, or publication
 authority unless separately qualified.
 
-Before any review-record mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any review-record mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
 - **Phase:** review

@@ -194,8 +194,8 @@ Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
 read-only for planning and delivery and never authorizes execution.
 
-Before any review-record mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any review-record mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
 - **Phase:** review

@@ -1,3 +1,5 @@
+### Governance: confirm read-only work
+
 1. Read the latest user message in context.
 
 2. Check whether it identifies/continues a governed concern, requests an
@@ -16,8 +18,8 @@
    Preserve READ-ONLY while awaiting the answer. Consume a direct answer
    under Procedural-response continuity.
 
-6. Run ./osgk governance.confirm-frame reset and follow its returned No
-   Current State procedure.
+6. Run ./osgk governance.confirm-frame reset and follow its returned Governance establishment
+   procedure.
 
 At every pending question asked by this unfinished frame-confirmation procedure: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.
 

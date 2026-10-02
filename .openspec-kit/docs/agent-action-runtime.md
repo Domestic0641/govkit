@@ -6,14 +6,14 @@ The runtime confirms one current working state for the supported bound agent ses
 
 Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` from the repository root (`osgk.cmd` on Windows). Run it as a standalone tool action before dependent commands. Only a direct answer within a reconstructable question asked by unfinished frame confirmation resumes that same confirmation under [Procedural-response continuity](../standards/governed-routing.md#procedural-response-continuity). Answers to lifecycle, operational or DIRECT questions confirm normally. New or mixed requests reconfirm the whole message; holds and revocations apply immediately. A remote-only External Advisory actor follows its exact handoff instead.
 
-The result selects the numbered no-state procedure A or current-mode procedure B–E. It provides actual facts grouped by their use and complete referenced rule sections once. Read the latest human input in context, judge applicability and follow that procedure. “Terminate this confirmation procedure” means continue the qualified work or answer; it does not end the response. Healthy continuity needs no target catalog or lifecycle readiness calls.
+The result selects Governance establishment when state is empty, or Governance confirmation for the current mode. It provides actual facts grouped by their use and complete referenced rule sections once. Read the latest human input in context, judge applicability and follow that procedure. “Terminate this confirmation procedure” means continue the qualified work or answer; it does not end the response. Healthy continuity needs no target catalog or lifecycle readiness calls.
 
 GOVERNED is the normal route for protected meaning and related governed activity. OPERATE uses an accepted capability under its contract. DIRECT is bounded owner-approved project-changing work, including an informed exception where protected implications have been explained. READ-ONLY covers standalone information. Missing target or entry meaning does not turn governed work into another mode. No marker supplies permission or stores task/scope authority.
 
 ## Reset and establish
 
-1. With no current state, follow A to resolve the mode, target evidence where needed, compatible entry and missing owner approval. The supplied catalog identifies sources and actual coverage; absence from an incomplete catalog cannot establish nonexistence.
-2. For an approved departure or changed governed entry, run `./osgk governance.confirm-frame reset`. It clears current state and returns the same complete A, with fresh facts and rules. No second confirmation is needed. An inferred departure needs a reasoned recommendation and approval first; leaving GOVERNED needs explicit approval.
+1. With no current state, follow Governance establishment to resolve the mode, target evidence where needed, compatible entry and missing owner approval. The supplied catalog identifies sources and actual coverage; absence from an incomplete catalog cannot establish nonexistence.
+2. For an approved departure or changed governed entry, run `./osgk governance.confirm-frame reset`. It clears current state and returns the same complete establishment procedure, with fresh facts and rules. No second confirmation is needed. An inferred departure needs a reasoned recommendation and approval first; leaving GOVERNED needs explicit approval.
 3. Establish complete state only when empty:
 
    ```sh
@@ -74,8 +74,25 @@ After a lost or truncated result, confirm actual state normally. Do not replay e
 
 For an incompatible old private schema, leave the record and note untouched. Stop dependent work and return a handoff for the owner to start a genuinely fresh supported session in the same qualified workspace. Include current target/task context, authentic applicable permissions and restrictions, trusted checkpoint, unresolved decision and diagnostic. Transfer no old record, note, private tokens or authority inferred from them. Do not delete, repair, migrate or overwrite state, edit environment variables to invent identity, launch a replacement or monitor one.
 
-The owner starts the fresh session. Its receiver confirms normally, verifies actual workspace/session binding, reconstructs applicable meaning from authentic handoff and repository evidence and follows A. The handoff grants no authority and bypasses no gate. If a fresh supported session is unavailable, report that concrete blocker; there is no same-session escape command or legacy reader.
+The owner starts the fresh session. Its receiver confirms normally, verifies actual workspace/session binding, reconstructs applicable meaning from authentic handoff and repository evidence and follows Governance establishment. The handoff grants no authority and bypasses no gate. If a fresh supported session is unavailable, report that concrete blocker; there is no same-session escape command or legacy reader.
 
 ## Sources and generated references
 
-Procedure sources own numbered A–E. Action YAML selects procedures, facts and declared effects; it does not duplicate semantic rules. Fact definitions own presentation and limitations; finite suppliers observe the selected facts without lifecycle admission calls. Runtime rendering includes complete referenced titled sections once. Generated action/fact references come from those sources, not hand-edited copies. Use `./osgk governance.confirm-frame --help` and operation help for the current command contract.
+Procedure sources own the numbered decisions. Action YAML selects procedures, facts and declared effects; it does not duplicate semantic rules. Fact definitions own presentation and limitations; finite suppliers observe the selected facts without lifecycle admission calls. Runtime rendering includes complete referenced titled sections once. Generated action/fact references come from those sources, not hand-edited copies. Use `./osgk governance.confirm-frame --help` and operation help for the current command contract.
+
+
+The shared rules already have a permanent home in
+[`standards/governed-routing.md`](../standards/governed-routing.md). The command
+renders applicable sections from that source. Governance defines the outer
+contract; [shared workflow rules](../standards/workflow-rules.md) govern work
+after confirmation.
+
+| Starting state | Procedure source |
+| --- | --- |
+| None | [`governance-establish-state`](../config/agent-actions/procedures/governance-establish-state.md) |
+| GOVERNED | [`governance-confirm-governed`](../config/agent-actions/procedures/governance-confirm-governed.md) |
+| OPERATE | [`governance-confirm-operate`](../config/agent-actions/procedures/governance-confirm-operate.md) |
+| DIRECT | [`governance-confirm-direct`](../config/agent-actions/procedures/governance-confirm-direct.md) |
+| READ-ONLY | [`governance-confirm-read-only`](../config/agent-actions/procedures/governance-confirm-read-only.md) |
+
+The internal A–E selectors remain unchanged for result and private-note compatibility; procedure files and reader-facing names describe their purpose.

@@ -95,8 +95,8 @@ kit behavior.
 - **Stop:** The initial request always stops after the recommendation report.
   Do not infer edit authority from assessment scope.
 
-Before an approved prompt-driven batch mutates files, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before an approved prompt-driven batch mutates files, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
 - **Phase:** None
@@ -197,4 +197,4 @@ with these exact values:
 - Remain at `Phase: None`; do not enter planning, execution, review,
   completion, roadmap development, installation, upgrade, push, publication,
   or deployment. End with the
-  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
+  [shared footer](../../../.openspec-kit/standards/workflow-rules.md#handoff-and-final-footer).

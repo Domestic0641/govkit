@@ -1,3 +1,4 @@
+import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
@@ -257,7 +258,8 @@ test('instruction migration installs the authored sources and removes only retir
   const root = await mkdtemp(join(tmpdir(), 'osgk-instruction-install-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const target = join(root, 'target'); const bundle = join(root, 'bundle');
-  const paths = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
+  const action = parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml', 'utf8'));
+  const paths = Object.values(action.procedures).map(procedure => procedure.path);
   paths.push('.openspec-kit/templates/agent-instruction.md');
   const files = [];
   for (const path of paths) {
@@ -265,11 +267,11 @@ test('instruction migration installs the authored sources and removes only retir
     files.push({ path, source: path, type: 'regular-file', sha256: digest(content), executable: false });
   }
   await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
-  const retired = '.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md';
-  await put(target, retired, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched');
-  const old = state([{ path: retired, type: 'regular-file', sha256: digest('old'), executable: false }]);
+  const retired = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
+  for (const path of retired) await put(target, path, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched');
+  const old = state(retired.map(path => ({ path, type: 'regular-file', sha256: digest('old'), executable: false })));
   await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(files), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
   for (const path of paths) assert.equal(await readFile(join(target, path), 'utf8'), await readFile(path, 'utf8'));
-  await assert.rejects(readFile(join(target, retired)), /ENOENT/);
+  for (const path of retired) await assert.rejects(readFile(join(target, path)), /ENOENT/);
   assert.equal(await readFile(join(target, 'keep.txt'), 'utf8'), 'untouched');
 });

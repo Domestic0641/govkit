@@ -3,7 +3,7 @@ import { resolve, relative } from 'node:path';
 
 export async function resolveRoute(root, route) {
   const governance = await readFile(resolve(root, '.openspec-kit/GOVERNANCE.md'), 'utf8');
-  const section = governance.split('#### Entry routes\n')[1];
+  const section = governance.split('## Entry routes\n')[1];
   const table = section?.split(/^#{1,4} /mu)[0] ?? '';
   const selected = [...table.matchAll(/^\| \[`([^`]+)`\]\(([^)]+)\) \| ([^|]+) \|$/gmu)].find(match => match[1] === route);
   if (!selected) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported', fix: 'Choose a route from .openspec-kit/GOVERNANCE.md#entry-routes, then follow fresh confirmation.' });

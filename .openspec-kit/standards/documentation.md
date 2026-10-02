@@ -2,8 +2,8 @@
 
 Use this standard for durable documentation: project and Kit guidance,
 agent-facing instructions, reference material, and governed lifecycle records.
-Governance owns universal clear communication. This standard decides what must
-be documented, defines the additional requirements for durable documents, and
+The shared workflow rules own universal clear communication. This standard
+decides what must be documented, defines the requirements for durable documents, and
 explains how governed work plans, produces, and verifies them.
 
 ## Decide documentation responsibility
@@ -99,7 +99,7 @@ links when their replacement is established.
 
 ### Make documentation effective for its reader
 
-Apply Governance's [clear communication rule](../GOVERNANCE.md#clear-communication)
+Apply the [clear communication rule](workflow-rules.md#clear-communication)
 to durable writing. For documentation specifically:
 
 - organize the explanation around the reader's purpose and likely path;

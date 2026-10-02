@@ -10098,3 +10098,76 @@ contract for other optional arguments; the corresponding fixture write/diff/
 syntax outputs were recaptured before stabilization. No historical or live
 evidence is rewritten. The later review route is External Plan Review Stage 1
 during incomplete Execute, not Change Review of completed delivery.
+
+## Confirmation contract and entry-point cleanup — 2026-10-02
+
+Owner requested a careful simplification of Governance and the managed kernel,
+permanent shared-rule ownership, and descriptive governance procedure names.
+This Execute batch starts at `9c77abb1664ba85adeee51cab3cf4333dadc14f2` and
+preserves the existing uncommitted edit to `evidence/cws-prepared-agent-journey.md`.
+It is a within-contract source organization and naming correction: no mode,
+authority, transition, admission, state schema or lifecycle gate changes.
+The change remains standalone; no roadmap effects are claimed.
+
+The runtime already loads shared mode rules from
+`.openspec-kit/standards/governed-routing.md`, not temporary storage. Retained
+that canonical owner. Reduced Governance from 265 to 67 lines and the installed
+managed kernel from 76 to 23 lines. Governance now explains intent confirmation,
+the small frame, workflow ownership, the canonical entry table and supporting
+paths. The kernel supplies the invocation trigger, narrow continuity exception,
+failure/revocation duty and essential downstream references. Detailed mode,
+state-effect and handoff instructions remain with returned procedures and their
+canonical standards instead of being copied into both entry points.
+
+Moved shared mutation declarations, placement safeguards, continuation/stops,
+footer/whole-response exceptions, exact owner overrides, clear communication
+and the standards index into `standards/workflow-rules.md`. Updated current
+skill declaration/footer links, Documentation's communication owner, and the
+source documentation index. The rules remain mandatory through Governance and
+the managed kernel; relocation does not waive them. Root and installed managed
+blocks are identical. The entry table remains in Governance; the route reader
+now consumes its level-two heading and retains all route/path/frontmatter gates.
+
+Renamed the five procedure sources to `governance-establish-state`,
+`governance-confirm-governed`, `governance-confirm-operate`,
+`governance-confirm-direct` and `governance-confirm-read-only`, with `.md`
+extensions. Added descriptive displayed titles and updated reset instructions,
+YAML, current guidance and source-consuming tests. Internal A–E selectors remain
+unchanged so the current result/private-note contracts need no migration.
+Historical plans, captures and prepared journey text are not renamed in place.
+
+### Rewrite reconciliation
+
+Audience: agents following the confirmation/workflow path and maintainers
+locating its canonical rules. Targets: Governance; root/installed kernel;
+relocated workflow rules; procedure titles/reset references; routing references;
+runtime guide; Documentation owner wording; source index; affected skill links;
+and this execution record. Rewrote Governance and the kernel around invocation
+and the next receiving owner, then compared them against the original duties.
+The workflow standard's introduction was further shortened to “Apply these
+rules after frame confirmation.” Relocated safeguard text and required metadata
+were substantially retained because changing their meaning is outside this
+cleanup. Procedure steps were retained; descriptive names replace letter-based
+reader directions. Runtime guidance now names the actual sources and explains
+the retained internal selectors. Link-only consumers retain their surrounding
+workflow instructions. No unresolved protected-meaning ambiguity was identified.
+
+### Validation and limits
+
+Exact OpenSpec 1.8.0 preflight and actual Paseo session/worktree verification
+passed at the starting checkpoint. Runtime, documentation, distribution and
+catalog groups passed all 35 tests. The updater initially exposed one stale
+constructed source filename; corrected its fixture to consume action YAML and
+verify removal of all five retired managed files. All 18 updater tests then
+passed. The final runtime group includes updated reset wording; no state or
+semantic assertions were removed. Generated catalog check, strict OpenSpec,
+64 new/changed local link targets, managed-block parity and diff whitespace
+checks passed. A broader exploratory link scan also encountered unrelated
+pre-existing anchors and template-relative paths; scoped verification checked
+the changed destinations with the template's installed-root semantics.
+
+These checks prove source/reference/rendering and package behavior, not agent
+judgment. Task progress remains 224/236. Existing live-probe/smoke authority and
+owner-first journey review remain pending; this cleanup dispatches no reviewer,
+paid subject or external action and grants no acceptance. Completed-delivery
+Change Review waits for the remaining delivery evidence as already recorded.

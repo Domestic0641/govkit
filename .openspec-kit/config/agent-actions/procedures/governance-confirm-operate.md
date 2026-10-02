@@ -1,3 +1,5 @@
+### Governance: confirm operational work
+
 1. Read the latest user message in the context of the operational activity
    immediately preceding it. The mode record contains no capability/task scope.
 
@@ -20,8 +22,8 @@
    transition-dependent effects until the decision is resolved. Consume a
    direct answer under Procedural-response continuity.
 
-6. Run ./osgk governance.confirm-frame reset and follow its returned No
-   Current State procedure. Reset may legitimately lead back to OPERATE
+6. Run ./osgk governance.confirm-frame reset and follow its returned Governance establishment
+   procedure. Reset may legitimately lead back to OPERATE
    when a different operational activity has been explicitly selected.
 
 At every pending question asked by this unfinished frame-confirmation procedure: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.

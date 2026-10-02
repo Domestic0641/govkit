@@ -48,7 +48,8 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Need | Start here |
 | --- | --- |
 | Use the installed kit | [Kit README](../.openspec-kit/README.md) |
-| Understand governance, permission, and phase boundaries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
+| Understand the confirmation contract and workflow entries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
+| Apply workflow declarations, safeguards, communication and control return | [Shared workflow rules](../.openspec-kit/standards/workflow-rules.md) |
 | Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
 | Research and preserve an evidence-backed project or Governance Kit improvement | [Owner-facing improvement proposal guide](../.openspec-kit/docs/improvement-proposals.md) and [flexible proposal template](../.openspec-kit/docs/templates/improvement-proposal.md) |
 | Maintain the shared improvement-proposal procedure | [Improvement-proposal standard](../.openspec-kit/standards/improvement-proposals.md) |

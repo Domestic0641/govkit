@@ -126,8 +126,8 @@ target, protected-meaning effect, classification, authority, affected existing
 paths, validation, evidence dependencies, and return route. Return raw Question
 or Feedback to its review owner without mutation.
 
-Before mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
 - **Phase:** `<update or the embedding parent phase>`

@@ -89,7 +89,7 @@ async function render(root, result, facts, selected) {
   const frame = result.state?.frame;
   const stored = frame ? `\nTarget: ${frame.target.kind}/${frame.target.identity}\nAuthorized workflow: ${frame.authority.authorizedEntry ?? 'none (discussion only)'}\nProvenance: ${frame.authority.provenance.join('; ')}` : '\nNo governed frame is current.';
   const reset = result.status === 'cleared'
-    ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the No Current State procedure below from step 1.\n\n'
+    ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the Governance establishment procedure below from step 1.\n\n'
     : result.status === 'no-op' ? 'Current governance state was already empty; no accepted-state write occurred.\n\n' : '';
   return `# Confirm current working state\n\n${reset}Current stored state: ${mode}. Applicability must be judged against the current message.${stored}\n\nEffect: ${result.effects.join('; ')}. This result grants no effect permission.\n\n## Procedure\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\nRules referenced\n\n${uniqueSlices.join('\n\n')}\n`;
 }

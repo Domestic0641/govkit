@@ -131,8 +131,8 @@ repeat Change Review's substantive assessment. An exact owner waiver may record
 an unresolved result, authority, risk, and limitation, but it never converts
 missing outcome proof into a pass.
 
-When it passes, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+When it passes, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
 - **Phase:** completion
@@ -289,4 +289,4 @@ authority needed.
   remains.
 - Do not start a successor, documentation management, installation, upgrade,
   improvement capture, push, publication, deployment, or release. End with the
-  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
+  [shared footer](../../../.openspec-kit/standards/workflow-rules.md#handoff-and-final-footer).

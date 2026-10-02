@@ -143,8 +143,8 @@ An owner review request supplies review-only authority. Every roadmap or
 support-surface mutation needs exact qualified write authority and enters
 Review before stability.
 
-Before any Authoring or review-record mutation, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any Authoring or review-record mutation, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with exact values:
 
 - **Phase:** roadmap development

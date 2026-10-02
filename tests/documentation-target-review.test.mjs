@@ -37,7 +37,7 @@ test('Documentation links and generated locators resolve to the canonical owner'
   const action = parseReadableYaml(actionText);
   assert.deepEqual(Object.keys(action.procedures), ['A', 'B', 'C', 'D', 'E']);
   for (const [letter, procedure] of Object.entries(action.procedures)) {
-    assert.equal(procedure.path, `.openspec-kit/config/agent-actions/procedures/working-${letter.toLowerCase()}.md`);
+    assert.match(procedure.path, /^\.openspec-kit\/config\/agent-actions\/procedures\/governance-[a-z-]+\.md$/u);
     const text = await read(procedure.path);
     const links = [...text.matchAll(/\[[^\]]+\]\(([^)\s]+)#([a-z0-9-]+)\)/gu)];
     assert.ok(links.length > 0, `${letter}: canonical rule links`);

@@ -2,7 +2,7 @@ frame:
   authority:
     authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner directed Execute after isolated Astra high Plan Review and presiding Stage 2 established the corrected standalone plan as stable; roadmap update deferred."
+      - "Owner requests further simplification of the current confirmation contract, shared-rule placement, Governance and managed kernel, and descriptive governance procedure names."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
