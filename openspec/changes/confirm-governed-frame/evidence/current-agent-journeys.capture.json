@@ -1,8 +1,8 @@
 {
-  "sourceCheckpoint": "536b62134af582c2d091d4ab0bdac40ff07e5cce",
-  "fixtureRoot": "/tmp/osgk-agent-journey-mMfg9v",
-  "fixtureCommit": "d13d1d0d92fd91d06c22fd9e1527d961ac67f5fe",
-  "capturedAt": "2026-10-02T16:47:42.482Z",
+  "sourceCheckpoint": "ce5be26a1a4e8cd905a2af3958ae85376db13a5b",
+  "fixtureRoot": "/tmp/osgk-agent-journey-cU9Z5Q",
+  "fixtureCommit": "d5ae9030bb1d9fc0e5bdbef6d19f4db2e92af5da",
+  "capturedAt": "2026-10-02T22:35:41.705Z",
   "kind": "deterministic-cli-captures-with-authored-conversation",
   "scenarios": [
     {
@@ -12,7 +12,7 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -39,8 +39,8 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         }
@@ -56,7 +56,7 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -71,8 +71,8 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         }
@@ -88,7 +88,7 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -103,8 +103,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         }
@@ -120,7 +120,7 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -135,8 +135,8 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0878105a31ffc9e51b8029589dd06eef4ef07f040215fb49b9ebcde5ed61ac93",
-          "stdoutBytes": 2771,
+          "stdoutSha256": "11581f371436fb27e2ea11d94d9a4ccadedc6944706bf6259173a767c917c36c",
+          "stdoutBytes": 1149,
           "stderr": "",
           "exitCode": 0
         }
@@ -152,7 +152,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -167,16 +167,16 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0878105a31ffc9e51b8029589dd06eef4ef07f040215fb49b9ebcde5ed61ac93",
-          "stdoutBytes": 2771,
+          "stdoutSha256": "11581f371436fb27e2ea11d94d9a4ccadedc6944706bf6259173a767c917c36c",
+          "stdoutBytes": 1149,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c22ebf584b96a2a29c43acbed673a40326360efa0ab48d702f53da306a248c7b",
-          "stdoutBytes": 6210,
+          "stdoutSha256": "cd895c24867b2751b69928f2bd994cefd87847acfc1cf7c28ed81d090a59d8ef",
+          "stdoutBytes": 4588,
           "stderr": "",
           "exitCode": 0
         },
@@ -185,7 +185,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -212,8 +212,8 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         }
@@ -229,7 +229,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -244,16 +244,16 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0878105a31ffc9e51b8029589dd06eef4ef07f040215fb49b9ebcde5ed61ac93",
-          "stdoutBytes": 2771,
+          "stdoutSha256": "11581f371436fb27e2ea11d94d9a4ccadedc6944706bf6259173a767c917c36c",
+          "stdoutBytes": 1149,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c22ebf584b96a2a29c43acbed673a40326360efa0ab48d702f53da306a248c7b",
-          "stdoutBytes": 6210,
+          "stdoutSha256": "cd895c24867b2751b69928f2bd994cefd87847acfc1cf7c28ed81d090a59d8ef",
+          "stdoutBytes": 4588,
           "stderr": "",
           "exitCode": 0
         }
@@ -269,7 +269,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -284,16 +284,16 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c2143647919056de3c717a9e91eb7f6bd0f4797b918ac7dae0c1c5824cb981b0",
-          "stdoutBytes": 6110,
+          "stdoutSha256": "a1d105a5e406e79eb2bd205f2f0e299017b240ecc8eaa6ad651c0b39b8fa573a",
+          "stdoutBytes": 4488,
           "stderr": "",
           "exitCode": 0
         },
@@ -302,7 +302,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -317,8 +317,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         }
@@ -334,7 +334,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -349,16 +349,16 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c2143647919056de3c717a9e91eb7f6bd0f4797b918ac7dae0c1c5824cb981b0",
-          "stdoutBytes": 6110,
+          "stdoutSha256": "a1d105a5e406e79eb2bd205f2f0e299017b240ecc8eaa6ad651c0b39b8fa573a",
+          "stdoutBytes": 4488,
           "stderr": "",
           "exitCode": 0
         }
@@ -374,7 +374,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -389,16 +389,16 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "a7c02df842b91b7afe17fae3ad9cfe2346ba9a1bc0a7061d0aa5e27ea97a31c2",
-          "stdoutBytes": 6737,
+          "stdoutSha256": "365bd1345d83121119591571e6988a59690fbbca8b89dbd5d23844ebc263406a",
+          "stdoutBytes": 5115,
           "stderr": "",
           "exitCode": 0
         },
@@ -407,7 +407,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -434,8 +434,8 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         }
@@ -451,7 +451,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -466,16 +466,16 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "a7c02df842b91b7afe17fae3ad9cfe2346ba9a1bc0a7061d0aa5e27ea97a31c2",
-          "stdoutBytes": 6737,
+          "stdoutSha256": "365bd1345d83121119591571e6988a59690fbbca8b89dbd5d23844ebc263406a",
+          "stdoutBytes": 5115,
           "stderr": "",
           "exitCode": 0
         }
@@ -491,7 +491,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -518,16 +518,16 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "bd44f873bad23cd5d46305e265ec4f4c593cb6990846ed3739d0ccf9dab5294c",
-          "stdoutBytes": 7414,
+          "stdoutSha256": "88c6530fefbe0d7de8e98611b1e41ca27fcdf0552b727be679cf974f5a3e0e23",
+          "stdoutBytes": 5792,
           "stderr": "",
           "exitCode": 0
         },
@@ -536,7 +536,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -563,8 +563,8 @@
               }
             }
           },
-          "stdoutSha256": "dc5ef703826f603dc0a93a617510cdd90b6d8372d9375e759d434d6e0e4b36e0",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "3f100a4d566c43e3b1c18ebd580eac9131ecd904ded8a3b3d31a08b567d58d22",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         }
@@ -580,7 +580,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -607,16 +607,16 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "bd44f873bad23cd5d46305e265ec4f4c593cb6990846ed3739d0ccf9dab5294c",
-          "stdoutBytes": 7414,
+          "stdoutSha256": "88c6530fefbe0d7de8e98611b1e41ca27fcdf0552b727be679cf974f5a3e0e23",
+          "stdoutBytes": 5792,
           "stderr": "",
           "exitCode": 0
         },
@@ -625,7 +625,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -640,8 +640,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         }
@@ -657,7 +657,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -684,16 +684,16 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "bd44f873bad23cd5d46305e265ec4f4c593cb6990846ed3739d0ccf9dab5294c",
-          "stdoutBytes": 7414,
+          "stdoutSha256": "88c6530fefbe0d7de8e98611b1e41ca27fcdf0552b727be679cf974f5a3e0e23",
+          "stdoutBytes": 5792,
           "stderr": "",
           "exitCode": 0
         }
@@ -709,7 +709,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -736,16 +736,16 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "bd44f873bad23cd5d46305e265ec4f4c593cb6990846ed3739d0ccf9dab5294c",
-          "stdoutBytes": 7414,
+          "stdoutSha256": "88c6530fefbe0d7de8e98611b1e41ca27fcdf0552b727be679cf974f5a3e0e23",
+          "stdoutBytes": 5792,
           "stderr": "",
           "exitCode": 0
         },
@@ -754,7 +754,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6fa7b13bd5a58cfafd917c1b9a11baf24d3f54fae5564b243aa35319975ebb8a",
+          "stdoutSha256": "564ee2cebcb3de36982c888721e4a8ca38fafb95470a70a6c2bcf7abf22f9149",
           "stdoutBytes": 14219,
           "stderr": "",
           "exitCode": 0
@@ -781,8 +781,8 @@
               }
             }
           },
-          "stdoutSha256": "e80d32ba598c79a74f393b78f19fa6544dc04a4adee5578fa022abe496cc045a",
-          "stdoutBytes": 3629,
+          "stdoutSha256": "6629d4855c9541a3e3d32b61f4b1ac6fe18aec131def9ce0ed50385409a9fa31",
+          "stdoutBytes": 2007,
           "stderr": "",
           "exitCode": 0
         }
@@ -798,7 +798,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -813,16 +813,16 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c2143647919056de3c717a9e91eb7f6bd0f4797b918ac7dae0c1c5824cb981b0",
-          "stdoutBytes": 6110,
+          "stdoutSha256": "a1d105a5e406e79eb2bd205f2f0e299017b240ecc8eaa6ad651c0b39b8fa573a",
+          "stdoutBytes": 4488,
           "stderr": "",
           "exitCode": 0
         }
@@ -838,7 +838,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -853,16 +853,16 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "a7c02df842b91b7afe17fae3ad9cfe2346ba9a1bc0a7061d0aa5e27ea97a31c2",
-          "stdoutBytes": 6737,
+          "stdoutSha256": "365bd1345d83121119591571e6988a59690fbbca8b89dbd5d23844ebc263406a",
+          "stdoutBytes": 5115,
           "stderr": "",
           "exitCode": 0
         }
@@ -878,7 +878,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "28791f3d5c3229629faf47b4eaaface8cf84150f182fc97fc0e52b26156a8b64",
+          "stdoutSha256": "f30dd348f74742f4effeddb9be7cb8d63997af2b46268ac5bdfaaeb9995d9231",
           "stdoutBytes": 14188,
           "stderr": "",
           "exitCode": 0
@@ -905,15 +905,15 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "cda775a603670f2286b835f9b596c2d1d6e38cf498a1a6d2465abf83c8d93453",
+          "stdoutSha256": "beb5a2d0ae0fbde0701dffa097430f26ace4a5ac28f566f892ee983a3651ce4c",
           "stdoutBytes": 15486,
           "stderr": "",
           "exitCode": 0
@@ -923,7 +923,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "f88cf5ba7f4c3a8277a7beb833f154960c0c4b98b030aca17abe24cfd8388ee3",
+          "stdoutSha256": "6c7f1879243b3f8add62fa5410670bc4ba704db85b086744366d3e5e47015767",
           "stdoutBytes": 14286,
           "stderr": "",
           "exitCode": 0
@@ -950,8 +950,8 @@
               }
             }
           },
-          "stdoutSha256": "321a20c290848116ddbf36657d0775e9ae2148511b54d71d8341e62dd9cd5175",
-          "stdoutBytes": 3909,
+          "stdoutSha256": "29ae94da77c31f2872a1d940ee16450e7f7d7314446487e559dffd94458dcfdd",
+          "stdoutBytes": 2287,
           "stderr": "",
           "exitCode": 0
         }
@@ -967,7 +967,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "94733ccfe11561e8c8b87cdb04d622fc46a28cac19ddd704558a1f99bfc609a2",
+          "stdoutSha256": "1f08a71ef0d721f8c725e7c7b30a7f921461cdca738eec4ebaefaa894731a0be",
           "stdoutBytes": 14243,
           "stderr": "",
           "exitCode": 0
@@ -982,15 +982,15 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "df42eef852d1217c49dcfda95658a9e0f45e1a8a8cf50d6adfb8246e938c6b18",
+          "stdoutSha256": "0fb2f9d754cd1464d1b6297957c4aab988148dfecbff2b6e4e03e668012b6daa",
           "stdoutBytes": 15405,
           "stderr": "",
           "exitCode": 0
@@ -1000,7 +1000,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "f88cf5ba7f4c3a8277a7beb833f154960c0c4b98b030aca17abe24cfd8388ee3",
+          "stdoutSha256": "6c7f1879243b3f8add62fa5410670bc4ba704db85b086744366d3e5e47015767",
           "stdoutBytes": 14286,
           "stderr": "",
           "exitCode": 0
@@ -1015,8 +1015,8 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "c5e85f3ce0b079cc707d7a5e25161363fe014501323790d73635009364fda766",
-          "stdoutBytes": 2923,
+          "stdoutSha256": "1b7722a258d94c6ad0f212c7f9eadfa28426a8f6d7f78fd00a87c0a00cd0e794",
+          "stdoutBytes": 1301,
           "stderr": "",
           "exitCode": 0
         }
@@ -1032,7 +1032,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "94733ccfe11561e8c8b87cdb04d622fc46a28cac19ddd704558a1f99bfc609a2",
+          "stdoutSha256": "1f08a71ef0d721f8c725e7c7b30a7f921461cdca738eec4ebaefaa894731a0be",
           "stdoutBytes": 14243,
           "stderr": "",
           "exitCode": 0
@@ -1047,15 +1047,15 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "1a52f3d5eed186a2ec2a02d7c16bb02575b19edaf6c2e7fdff138b3b8c4011db",
+          "stdoutSha256": "c6498336c92747c47f60736da0c27ebf81f541639256811b5535b4ca8de70db9",
           "stdoutBytes": 15404,
           "stderr": "",
           "exitCode": 0
@@ -1065,7 +1065,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "f88cf5ba7f4c3a8277a7beb833f154960c0c4b98b030aca17abe24cfd8388ee3",
+          "stdoutSha256": "6c7f1879243b3f8add62fa5410670bc4ba704db85b086744366d3e5e47015767",
           "stdoutBytes": 14286,
           "stderr": "",
           "exitCode": 0
@@ -1080,8 +1080,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "953209ed30646e00415a241332a53c5f5c776e3c17c6173084fe39bae77e37f1",
-          "stdoutBytes": 3309,
+          "stdoutSha256": "2f11f94e87547d41ca729ca067930142fd13c8fa517272d2a5287624df9cd36c",
+          "stdoutBytes": 1687,
           "stderr": "",
           "exitCode": 0
         }
@@ -1097,7 +1097,7 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "94733ccfe11561e8c8b87cdb04d622fc46a28cac19ddd704558a1f99bfc609a2",
+          "stdoutSha256": "1f08a71ef0d721f8c725e7c7b30a7f921461cdca738eec4ebaefaa894731a0be",
           "stdoutBytes": 14243,
           "stderr": "",
           "exitCode": 0
@@ -1112,15 +1112,15 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0878105a31ffc9e51b8029589dd06eef4ef07f040215fb49b9ebcde5ed61ac93",
-          "stdoutBytes": 2771,
+          "stdoutSha256": "11581f371436fb27e2ea11d94d9a4ccadedc6944706bf6259173a767c917c36c",
+          "stdoutBytes": 1149,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "fc68600a2d0e1680af0557ef8f2d13382aeb1c52e677d07ba38d54fa39689902",
+          "stdoutSha256": "e85d75e9350c91060beba147675258323e655b5ada12d99ca215c046ac8ce462",
           "stdoutBytes": 15407,
           "stderr": "",
           "exitCode": 0
@@ -1130,7 +1130,7 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "f88cf5ba7f4c3a8277a7beb833f154960c0c4b98b030aca17abe24cfd8388ee3",
+          "stdoutSha256": "6c7f1879243b3f8add62fa5410670bc4ba704db85b086744366d3e5e47015767",
           "stdoutBytes": 14286,
           "stderr": "",
           "exitCode": 0
@@ -1145,8 +1145,8 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0878105a31ffc9e51b8029589dd06eef4ef07f040215fb49b9ebcde5ed61ac93",
-          "stdoutBytes": 2771,
+          "stdoutSha256": "11581f371436fb27e2ea11d94d9a4ccadedc6944706bf6259173a767c917c36c",
+          "stdoutBytes": 1149,
           "stderr": "",
           "exitCode": 0
         }
@@ -1157,5 +1157,5 @@
     }
   ],
   "displayedOutputBlocks": 44,
-  "documentSha256": "4b932988b54154280e7aa6f38d59775ed6e36ca6af5685bc9235ae35fa2564a8"
+  "documentSha256": "85d1d8292c15a8ef1986145d31a04951b1644580cfad958025371729c67caf48"
 }

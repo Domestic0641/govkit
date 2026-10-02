@@ -1,6 +1,6 @@
 # Agent journeys: current confirmation flow
 
-Captured from source checkpoint `536b62134af582c2d091d4ab0bdac40ff07e5cce` on 2026-10-02.
+Captured from source checkpoint `ce5be26a1a4e8cd905a2af3958ae85376db13a5b` on 2026-10-02.
 
 This document is for the owner reviewing the instructions agents receive. All CLI output blocks below are verbatim stdout from the current repository-root launcher in an isolated fixture. They include every returned procedure, fact and rule, without excerpts or path substitutions. User messages, decision explanations, clarification questions and subsequent agent messages are illustrative authored examples; no autonomous model or lifecycle delivery was run. A successful command establishes state, not admission or task completion.
 
@@ -207,7 +207,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -219,7 +219,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -462,43 +462,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the mode, target and authorized workflow; follow the returned initial skill instruction and its independent admission checks. The source skill is reproduced in the appendix.
@@ -615,7 +585,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -627,7 +597,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -844,43 +814,13 @@ explain why and recommend switching to GOVERNED. Ask for direction if the user
 has not already provided it. Obtain any required mode-transition approval before
 resetting state or doing dependent work.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -994,7 +934,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -1006,7 +946,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -1239,43 +1179,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -1389,7 +1299,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -1401,7 +1311,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -1616,43 +1526,13 @@ and inspection without mutating files or performing operational effects. If the
 request moves into another mode, obtain transition approval before resetting
 state or doing work dependent on that change.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -1769,43 +1649,13 @@ and inspection without mutating files or performing operational effects. If the
 request moves into another mode, obtain transition approval before resetting
 state or doing work dependent on that change.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -1916,7 +1766,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -1928,7 +1778,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -2167,43 +2017,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the mode, target and authorized workflow; follow the returned initial skill instruction and its independent admission checks. The source skill is reproduced in the appendix.
@@ -2323,43 +2143,13 @@ and inspection without mutating files or performing operational effects. If the
 request moves into another mode, obtain transition approval before resetting
 state or doing work dependent on that change.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -2483,43 +2273,13 @@ explain why and recommend switching to GOVERNED. Ask for direction if the user
 has not already provided it. Obtain any required mode-transition approval before
 resetting state or doing dependent work.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -2630,7 +2390,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -2642,7 +2402,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -2861,43 +2621,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -3015,43 +2745,13 @@ explain why and recommend switching to GOVERNED. Ask for direction if the user
 has not already provided it. Obtain any required mode-transition approval before
 resetting state or doing dependent work.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -3185,43 +2885,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -3322,7 +2992,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -3334,7 +3004,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -3573,43 +3243,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the mode, target and authorized workflow; follow the returned initial skill instruction and its independent admission checks. The source skill is reproduced in the appendix.
@@ -3740,43 +3380,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -3921,43 +3531,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -4058,7 +3638,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -4070,7 +3650,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -4309,43 +3889,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the mode, target and authorized workflow; follow the returned initial skill instruction and its independent admission checks. The source skill is reproduced in the appendix.
@@ -4486,43 +4036,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -4633,7 +4153,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -4645,7 +4165,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -4864,43 +4384,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -5038,43 +4528,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -5221,43 +4681,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -5358,7 +4788,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -5370,7 +4800,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -5607,43 +5037,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** follow Finish confirmation and GOVERNED instructions. Report discussion/inspection-only authority and answer the requested question without entering a lifecycle skill.
@@ -5764,43 +5164,13 @@ explain why and recommend switching to GOVERNED. Ask for direction if the user
 has not already provided it. Obtain any required mode-transition approval before
 resetting state or doing dependent work.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -5935,43 +5305,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Agent follows the returned procedure**
@@ -6118,7 +5458,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -6130,7 +5470,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -6407,7 +5747,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -6419,7 +5759,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -6659,43 +5999,13 @@ frame change merely because the receiver differs from that entry. Resolve
 concrete contradictions before relying on the frame. Apply restrictions and
 revocations immediately.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the mode, target and authorized workflow; follow the returned initial skill instruction and its independent admission checks. The source skill is reproduced in the appendix.
@@ -6836,7 +6146,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -6848,7 +6158,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -7125,7 +6435,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -7137,7 +6447,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -7351,43 +6661,13 @@ explain why and recommend switching to GOVERNED. Ask for direction if the user
 has not already provided it. Obtain any required mode-transition approval before
 resetting state or doing dependent work.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -7526,7 +6806,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -7538,7 +6818,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -7815,7 +7095,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -7827,7 +7107,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -8047,43 +7327,13 @@ DIRECT does not imply governed planning, review, acceptance or completion.
 Keep scope and user decisions in conversation/action evidence, not a new frame
 or override ledger.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -8222,7 +7472,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -8234,7 +7484,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -8511,7 +7761,7 @@ For steps 3–4 — target acquisition and selected-target entry compatibility. 
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -8523,7 +7773,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-agent-journey-mMfg9v
+/tmp/osgk-agent-journey-cU9Z5Q
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -8735,43 +7985,13 @@ and inspection without mutating files or performing operational effects. If the
 request moves into another mode, obtain transition approval before resetting
 state or doing work dependent on that change.
 
-### Continue or stop
+### Continuation reminder
 
-Once the user authorizes a workflow, continue its authorized work, including
-required handoffs, until the work is complete or a boundary requires additional
-authority. Do not return control while useful work can proceed safely under
-existing authority. A routine checkpoint, completed subtask, unexpected condition
-or uncertainty resolvable through authorized inspection is not a stopping point.
-
-Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
-
-An automatic mutation-to-review handoff is not a control-return point. After
-the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
-
-Return control only when:
-
-- **Complete:** The whole authorized action is finished and no in-scope work
-  remains.
-- **Approval required:** One named owner permission or material decision is
-  the remaining condition, or the user explicitly stopped the work and further
-  progress requires renewed direction.
-- **Blocked:** A concrete safety, access, external-state, or inseparable
-  overlap condition prevents progress and no safe in-scope action can resolve
-  it.
-
-Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
-unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
-Use the [operations standard](operations-and-handoffs.md) for
-overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 ````
 
 **Next required action:** report the working mode and follow the returned instructions for that mode, including the capability or direct action’s own permissions.
@@ -9132,6 +8352,14 @@ execution, review, completion and roadmap development remain workflow phases.
 Supporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,
 Explore and Update create no Governance Kit phase; embedded Change Update
 retains its parent phase.
+
+## Continuation reminder
+
+Continue the authorized work, including required handoffs, until complete.
+Do not stop merely at a checkpoint or completed subtask. Honor user stops
+immediately. Otherwise, stop only for missing authority, an unmet prerequisite
+or a blocker that cannot be resolved within scope. Follow the
+[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).
 
 ## Continue or stop
 

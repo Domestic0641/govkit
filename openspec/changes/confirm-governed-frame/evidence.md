@@ -11218,3 +11218,38 @@ is claimed. This does not reopen the completed user-requested presentation fix.
 The unrelated prepared-journey edit remains untouched. Record this bounded
 preflight result in one linked execute successor; do not amend the relied-upon
 delivery checkpoint, run unapproved live observations or publish.
+
+## Agent journey refresh for owner final review — 2026-10-02
+
+The owner requested an updated agent journey after approving the shorter
+confirmation continuation output. Refreshed `evidence/current-agent-journeys.md`
+and its existing capture manifest from source checkpoint
+`ce5be26a1a4e8cd905a2af3958ae85376db13a5b`. Reused the temporary capture script
+and existing 20 scenarios; no permanent harness, additional fixture framework
+or paid agent run was introduced. The introductory fixture description was
+rewritten for clarity, preserving its branch and source-read meaning. Authored
+dialogue was reconciled against returned procedures; CLI outputs remain verbatim.
+
+All 76 fixture calls exited successfully. All 44 displayed stdout blocks match
+their manifest byte counts and SHA-256 values, and the document hash matches.
+The 26 establishment/healthy-continuation output blocks now contain the short
+canonical continuation reminder, with no expanded Continue or stop section.
+The complete canonical rule remains in the exact-source appendix. All 20
+scenario anchors resolve; six unchanged-mode paths preserve accepted records
+and four branch-reassessment paths preserve prior records until guarded reset.
+The generator checked every final mode and removed its temporary fixture and
+private runtime. Strict OpenSpec validation and structured Doctor pass.
+
+This refresh supports owner review of the instructions actually delivered.
+Illustrative conversation remains explicitly authored, not autonomous behavior
+evidence. It does not execute or discharge the approved five-conversation live
+test regime. No plan, specification, task checkbox or runtime implementation
+changed. The pre-existing prepared-journey edit remains excluded, with SHA-256
+`fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`.
+
+Change Review Preflight for this bounded document delivery: exact runtime and
+placement were qualified before work; refreshed capture integrity and strict
+validation pass. Structured Apply remains 230/242 complete, with 12 remaining
+tasks. Whole-change completeness therefore returns to Execute for pending
+evidence, without full substantive review or acceptance. The requested journey
+refresh is complete and is returned to the owner for final review.
