@@ -2694,3 +2694,18 @@ effects. Prior storage-safety and live-proof claims remain only within their
 unchanged assumptions. Change Update owns the plan correction; its return must
 reconcile all affected deltas and task realization before the already-authorized
 implementation proceeds. No separate live experiment or broad workflow redesign.
+
+### CF-UX-RECOVERY specification coherence return
+
+Execution found legacy clauses in the same delta still requiring an exact-only
+answer exception and repeating all answer branches at every asking step. Stage 2
+accepts a bounded restoration of the already-approved realization: Change Update
+aligns those clauses with material intent change/unrelated direction and shared
+question ownership; preserves scenario titles and explicit informed DIRECT
+choice without an unsolicited offer in OPERATE. Declaration-field consumers and
+the small documentation authoring rule also follow the approved output structure.
+No new consequential decision or authority is introduced. Fresh OpenSpec 1.8.0
+preflight passes; strict validation and accepted-scenario coverage are rechecked
+before this plan-only successor. Plan Review Verification on return confirms
+consistency with CF-UX-RECOVERY and resumes authorized execution. Runtime edits
+and pre-existing journey dirt remain excluded from this checkpoint.
