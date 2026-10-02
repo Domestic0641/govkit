@@ -99,7 +99,7 @@ facts:
     limitation: File presence associates committed content only; it authenticates no governed event.
   - id: target.catalog
     label: Governed target candidates
-    presenter: multiline
+    presenter: target-catalog
     implementation: target.catalog
     valueContract: compact governed target and placement inventory
     supplier: git

@@ -147,12 +147,13 @@ Before any Authoring or review-record mutation, emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with exact values:
 
-- **Phase:** roadmap development
-- **Lifecycle position / gate:** `<Authoring or Review position>`
-- **Approval evidence:** `<exact roadmap or review authority>`
-- **Mode:** roadmap-driven
-- **Change / roadmap:** `<objective and roadmap>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact roadmap or review authority>`
+- **Current workflow / gate:** osgk-roadmap-develop / `<Authoring or Review position>`
 - **Approved scope:** `<exact Authoring or review-record paths and effects>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Authoring procedure

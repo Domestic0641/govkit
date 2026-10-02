@@ -158,7 +158,9 @@ procedure that does not depend on it.
 ### Write agent instructions around decisions
 
 For a new CLI instruction or a wrapper migrating into the CLI, use one title
-and three main sections: Procedure, Facts, Rules. The small
+and the main sections Procedure, decision-relevant Facts and Rules. Omit Facts
+when no visible fact supports a decision. Put post-confirmation continuation
+in a separate After confirmation section when applicable. The small
 [agent instruction authoring aid](../templates/agent-instruction.md) supplies
 the skeleton; it is not a runtime template or another policy owner.
 

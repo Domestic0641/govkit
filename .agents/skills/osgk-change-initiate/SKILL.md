@@ -21,7 +21,7 @@ current-session stop, hold, and no-write directions need no durable copy.
 
 Confirmation qualifies each new owner message before this skill continues,
 including answers to this workflow's own questions. Only unfinished frame
-confirmation can use routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation)
+confirmation can use the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation)
 exception. After normal confirmation, this skill owns how approval, rejection
 or clarification affects its pending workflow decision. Apply stops and
 revocations immediately. No stored mode or frame supplies admission.
@@ -290,14 +290,15 @@ authority never authorizes implementation. Before mutation emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** planning
-- **Lifecycle position / gate:** incomplete first plan under initiation
-- **Approval evidence:** `<exact planning authority>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity>`
+- **Authorized workflow:** `<confirmed entry>`
+- **Authority evidence:** `<frame provenance and exact planning authority>`
+- **Current workflow / gate:** osgk-change-initiate / incomplete first plan under initiation
 - **Approved scope:** `<exact first-plan and support-record paths, plus only
   the selected normally eligible roadmap item's mechanical Ready-to-Active
   status and change-execute pointer>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Create the OpenSpec plan

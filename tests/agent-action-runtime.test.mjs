@@ -8,6 +8,7 @@ import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import test, { after } from 'node:test';
 import { validateFrame, validateWorkingState, validateWorkingStateInput, validateWorkingRecord } from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import { dispatchAction, finiteRegistry } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
+import { renderControlReturnFooter, renderConfirmationHeader } from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 import { resolveRoute } from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import { renderAgentCliResult } from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
 import { loadAction } from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
@@ -57,7 +58,7 @@ test('reset clears semantic state, returns A and fresh note; establishment canno
   const after=api.call(['establish','--state','-'],input('direct'));assert.equal(after.status,0,after.output);assert.equal((await record(api)).state.workingMode,'direct');assert.equal(JSON.parse(await note(api)).generation,(await record(api)).generation);
   // Freshness mechanics permit a sequential transition; they do not exempt workflow answers from confirmation.
   assert.equal(api.call(['reset']).status,0);assert.equal(api.call(['establish','--state','-'],input('governed',frame(null))).status,0);assert.equal((await record(api)).state.frame.authority.authorizedEntry,null);
-  const rendered=api.render(['reset']);assert.ok(rendered.includes('Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.'));assert.ok(rendered.includes((await readFile(join(fixture,'.openspec-kit/config/agent-actions/procedures/governance-establish-state.md'),'utf8')).trim()));
+  const rendered=api.render(['reset']);assert.equal((await record(api)).state,null);assert.equal(JSON.parse(await note(api)).procedure,'A');assert.ok(rendered.includes((await readFile(join(fixture,'.openspec-kit/config/agent-actions/procedures/governance-establish-state.md'),'utf8')).trim()));
 });
 
 test('generation conflicts cover stale reset, stale establishment and absent-present-absent',async()=>{
@@ -77,7 +78,7 @@ test('malformed, missing, unsafe and wrong-bound notes refuse mutation; distinct
 
 test('wrong-bound, malformed and unsafe current records stop without rewriting record or note',async()=>{
   const api=client();establish(api,'direct');const path=sessionPath(api.binding,api.env),original=await readFile(path,'utf8'),priorNote=await note(api);
-  for(const bytes of [JSON.stringify({...JSON.parse(original),binding:{...api.binding,paseoAgent:'foreign'}}),'{bad']){await writeFile(path,bytes);assert.notEqual(api.call().status,0);assert.equal(await readFile(path,'utf8'),bytes);assert.equal(await note(api),priorNote);}
+  for(const bytes of [JSON.stringify({...JSON.parse(original),binding:{...api.binding,paseoAgent:'foreign'}}),JSON.stringify({...JSON.parse(original),core:{...JSON.parse(original).core,worktree:'/foreign'}}),'{bad']){await writeFile(path,bytes);assert.notEqual(api.call().status,0);assert.equal(await readFile(path,'utf8'),bytes);assert.equal(await note(api),priorNote);}
   await writeFile(path,original);await chmod(path,0o644);assert.notEqual(api.call().status,0);assert.equal(await readFile(path,'utf8'),original);assert.equal(await note(api),priorNote);await chmod(path,0o600);
 });
 
@@ -100,7 +101,7 @@ test('post-persistence note refresh failure reports actual state and ordinary co
 });
 
 test('reset output failure preserves cleared state and normal confirmation does not restore the prior frame',async()=>{
-  const api=client();const path=join(fixture,'.openspec-kit/lib/agent-action-runtime/working-confirm.mjs'),original=await readFile(path,'utf8');const boundary='async function render(root, result, facts, selected) {';assert.ok(original.includes(boundary));
+  const api=client();const path=join(fixture,'.openspec-kit/lib/agent-action-runtime/working-confirm.mjs'),original=await readFile(path,'utf8');const boundary='async function render(root, result, facts, selected, presentations) {';assert.ok(original.includes(boundary));
   try{await writeFile(path,original.replace(boundary,`${boundary}\n  if(result.status==='cleared') throw new Error('fixture-reset-render-failure');`));establish(api);const r=api.call(['reset']);assert.notEqual(r.status,0);assert.equal(r.value.code,'working-state-persisted-context-unavailable');assert.equal((await record(api)).state,null);}finally{await writeFile(path,original);}
   const before=await record(api),fresh=api.call();assert.equal(fresh.status,0,fresh.output);assert.equal(fresh.value.procedure,'A');assert.equal(fresh.value.state,null);assert.equal((await record(api)).generation,before.generation);
 });
@@ -110,13 +111,34 @@ test('snapshots project only live governed frame and never revive cleared histor
   assert.equal(api.call(['establish','--state','-'],input()).status,0);const snapshot=api.call(['snapshot']);assert.equal(snapshot.status,0,snapshot.output);const bytes=await readFile(snapshot.value.path);assert.equal(createHash('sha256').update(bytes).digest('hex'),snapshot.value.sha256);assert.deepEqual(parseReadableYaml(bytes.toString()),{schema:'osgk-governed-frame-snapshot/v3',frame:frame()});assert.equal(api.call(['reset']).status,0);assert.notEqual(api.call(['snapshot']).status,0);assert.deepEqual(await readFile(snapshot.value.path),bytes);await rm(join(fixture,'.osgk'),{recursive:true,force:true});
 });
 
-test('actual A–E render complete selected source procedures and titled rule bodies once',async()=>{
+test('actual A–E render complete selected procedures with scoped rules and completion',async()=>{
   const api=client();const cases=[['A',null],['B','governed'],['C','operate'],['D','direct'],['E','read-only']];
   const rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   const definition=parseReadableYaml(await readFile(join(fixture,'.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),'utf8'));
   function section(title){const lines=rules.split('\n'),start=lines.findIndex(line=>/^#+ /u.test(line)&&line.replace(/^#+ /u,'')===title);assert.ok(start>=0,title);const depth=lines[start].match(/^#+/u)[0].length;let end=start+1;while(end<lines.length&&!new RegExp(`^#{1,${depth}} `,'u').test(lines[end]))end++;return lines.slice(start,end).join('\n').trim();}
-  const titles={A:['Determine the current working mode and governed frame','Establish a governed frame'],B:['Determine the current working mode and governed frame'],C:['Determine the current working mode and governed frame'],D:['Determine the current working mode and governed frame'],E:['Determine the current working mode and governed frame']};
-  for(const [letter,mode] of cases){if(mode)assert.equal(api.call(['establish','--state','-'],input(mode)).status,0);const result=api.call();assert.equal(result.status,0,result.output);assert.equal(result.value.procedure,letter);const rendered=api.render();assert.ok(rendered.includes(definition.procedures[letter].factPurpose));assert.deepEqual(JSON.parse(await note(api)).facts.map(fact=>fact.definition),definition.procedures[letter].facts);assert.doesNotMatch(rendered,new RegExp(api.binding.codexThread,'u'));const body=(await readFile(join(fixture,definition.procedures[letter].path),'utf8')).trim();const questions=section('Questions during confirmation').replace(/^## /u,'### ');assert.equal(rendered.split(questions).length-1,1,`${letter}: one shared reminder`);assert.ok(rendered.indexOf(questions)<rendered.indexOf(body),`${letter}: reminder before decisions`);assert.equal(rendered.split(body).length-1,1,`${letter} complete procedure`);for(const title of titles[letter])assert.equal(rendered.split(section(title)).length-1,1,`${letter}: ${title}`);assert.doesNotMatch(rendered,/\{\{[^}]+\}\}/u);if(mode){assert.doesNotMatch(rendered,/target\.catalog/u);assert.equal(api.call(['reset']).status,0);} }
+  for(const [letter,mode] of cases){
+    if(mode)assert.equal(api.call(['establish','--state','-'],input(mode)).status,0);
+    const result=api.call();assert.equal(result.status,0,result.output);assert.equal(result.value.procedure,letter);
+    const rendered=api.render();
+    assert.deepEqual(JSON.parse(await note(api)).facts.map(fact=>fact.definition),definition.procedures[letter].facts);
+    assert.doesNotMatch(rendered,new RegExp(api.binding.codexThread,'u'));
+    const body=(await readFile(join(fixture,definition.procedures[letter].path),'utf8')).trim();
+    const intro=section('Confirmation procedure introduction').replace(/^## [^\n]+\n+/u,'');
+    assert.equal(rendered.split(intro).length-1,1);assert.ok(rendered.indexOf(intro)<rendered.indexOf(body));
+    assert.equal(rendered.split(body).length-1,1);
+    const titles=mode?[`${mode.toUpperCase()} working mode`,'Working-mode transition approval']:['Determine the current working mode and governed frame','Establish a governed frame'];
+    for(const title of titles){const slice=section(title),depth=slice.match(/^#+/u)[0].length;assert.equal(rendered.split(slice.replace(/^(#{2,6}) /gmu,(_match,hashes)=>`${'#'.repeat(Math.min(6,hashes.length+3-depth))} `)).length-1,1,title);}
+    assert.doesNotMatch(rendered,/\{\{[^}]+\}\}/u);
+    if(mode){
+      assert.doesNotMatch(rendered,/## Facts|target\.catalog/u);
+      assert.ok(rendered.indexOf('## After confirmation')>rendered.indexOf('## Rules'));
+      assert.equal(api.call(['reset']).status,0);
+    }else{
+      assert.ok(rendered.includes(definition.procedures.A.factPurpose));
+      assert.match(rendered,/\| kind \| identity \| status \| path \| source/u);
+      assert.ok(!rendered.includes('## After confirmation'));
+    }
+  }
 });
 
  test('acquisition covers target kinds without hint and rejects incompatible entry before persistence',async()=>{
@@ -157,7 +179,7 @@ test('changed source procedure invalidates prior observation before establishmen
 });
 
 test('shared clarification source guards both establishment and continuing-mode reset',async()=>{
-  const path=join(fixture,'.openspec-kit/standards/governed-routing.md');
+  const path=join(fixture,'.openspec-kit/standards/workflow-rules.md');
   const original=await readFile(path,'utf8');
   for(const mode of [null,'direct']){
     const api=client();if(mode)establish(api,mode);else api.call();
@@ -323,4 +345,105 @@ test('mode instruction changes refuse stale establishment and continuing reset',
       assert.deepEqual(await record(api),before);
     }finally{await writeFile(path,original);}
   }
+});
+
+
+test('branch drift returns reassessment without clearing authority, then guarded reset establishes',async()=>{
+  const originalBranch='change/confirm-governed-frame';
+  for(const mode of ['governed','operate','direct','read-only']){
+    const api=client();establish(api,mode);const path=sessionPath(api.binding,api.env);
+    const before=await readFile(path);const saved=await record(api);
+    try{
+      execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});
+      // The old continuation observation cannot authorize recovery reset.
+      const premature=api.call(['reset']);assert.equal(premature.value.code,'stale-working-observation');
+      assert.deepEqual(await readFile(path),before);
+      const reassess=api.call();assert.equal(reassess.status,0,reassess.output);
+      assert.equal(reassess.value.status,'reassessment-required');assert.equal(reassess.value.procedure,'A');
+      assert.deepEqual(reassess.value.state,saved.state);
+      assert.deepEqual(reassess.value.recovery,{previousBranch:originalBranch,currentBranch:'change/branch-only'});
+      assert.deepEqual(await readFile(path),before);
+      assert.equal(JSON.parse(await note(api)).procedure,'A');
+      assert.equal(renderAgentCliResult(reassess.value),reassess.value.renderedAgent);
+      assert.equal(api.render(),reassess.value.renderedAgent);
+      assert.equal(api.call(['snapshot']).value.code,'working-context-reassessment-required');
+      assert.equal(api.call(['establish','--state','-'],input('direct')).value.code,'working-context-reassessment-required');
+      assert.deepEqual(await readFile(path),before);
+      const reset=api.call(['reset']);assert.equal(reset.status,0,reset.output);
+      assert.equal(reset.value.state,null);assert.equal(reset.value.procedure,'A');
+      assert.equal((await record(api)).core.branch,'change/branch-only');
+      assert.equal((await record(api)).generation,saved.generation+1);
+      const established=api.call(['establish','--state','-'],input('direct'));
+      assert.equal(established.status,0,established.output);assert.equal(api.call().value.procedure,'D');
+    }finally{execFileSync('git',['checkout',originalBranch],{cwd:fixture,stdio:'pipe'});}
+  }
+});
+
+test('reassessment refuses branch reversal, generation drift and changed recovery instructions',async()=>{
+  const api=client();establish(api);const path=sessionPath(api.binding,api.env),before=await readFile(path);
+  const rulesPath=join(fixture,'.openspec-kit/standards/governed-routing.md'),rules=await readFile(rulesPath,'utf8');
+  try{
+    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});api.call();
+    execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});
+    assert.equal(api.call(['reset']).value.code,'stale-working-observation');assert.deepEqual(await readFile(path),before);
+    assert.equal(api.call().value.procedure,'B');
+    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});api.call();
+    await writeFile(path,JSON.stringify({...await record(api),generation:(await record(api)).generation+1}));
+    assert.equal(api.call(['reset']).value.code,'stale-working-observation');api.call();
+    await writeFile(rulesPath,rules.replace('## Reassess changed branch context','## Reassess changed branch context\n\nFixture recovery revision.'));
+    assert.equal(api.call(['reset']).value.code,'working-source-context-changed');
+    assert.deepEqual((await record(api)).state,JSON.parse(before).state);
+  }finally{await writeFile(rulesPath,rules);execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
+});
+
+test('empty recorded state can reconcile branch drift without inventing previous authority',async()=>{
+  const api=client();establish(api,'operate');api.call(['reset']);
+  try{
+    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});
+    const result=api.call();assert.equal(result.value.status,'reassessment-required');assert.equal(result.value.state,null);
+    assert.equal(api.call(['reset']).status,0);assert.equal(api.call(['establish','--state','-'],input('read-only')).status,0);
+  }finally{execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
+});
+
+test('mode-aligned footer and header require truthful frame and authority inputs',()=>{
+  assert.throws(()=>renderConfirmationHeader({result:{status:'reassessment-required',state:validateWorkingStateInput(input())}}),/working-context-reassessment-required/u);
+  for(const mode of ['governed','operate','direct','read-only']){
+    const state=validateWorkingStateInput(input(mode));const disposition={kind:'Complete',workingMode:mode,authorityEvidence:'Approved bounded action.',recommendedNextAction:'None',reason:'Requested result delivered.'};
+    const rendered=renderControlReturnFooter({frame:state.frame,disposition});
+    assert.match(rendered,new RegExp(`Working mode:\\*\\* ${mode.toUpperCase()}`));
+    assert.equal(rendered.includes('**Target:**'),mode==='governed');
+    assert.equal(rendered.includes('**Authorized workflow:**'),mode==='governed');
+    if(mode==='governed')assert.ok(rendered.includes('Owner.'));
+    assert.ok(renderConfirmationHeader({result:{state}}).includes(mode.toUpperCase()));
+    assert.doesNotMatch(rendered,/Approved scope|Phase:|Change \/ roadmap|prompt-driven/u);
+    assert.throws(()=>renderControlReturnFooter({frame:mode==='governed'?null:frame(),disposition}));
+  }
+  assert.throws(()=>renderControlReturnFooter({disposition:{kind:'Complete',workingMode:'direct',recommendedNextAction:'None',reason:'Done'}}));
+  assert.throws(()=>renderControlReturnFooter({frame:frame(),disposition:{kind:'Complete',workingMode:'change-driven',recommendedNextAction:'None',reason:'Done'}}));
+});
+
+
+test('public footer accepts null frame for non-governed modes and rejects conflicting frame',async()=>{
+  const api=client(),framePath=join(runtime,'footer-frame.json'),dispositionPath=join(runtime,'footer-disposition.json');
+  const disposition={kind:'Complete',workingMode:'operate',authorityEvidence:'Owner requested the operation.',recommendedNextAction:'None',reason:'Operation completed.'};
+  await writeFile(framePath,'null');await writeFile(dispositionPath,JSON.stringify(disposition));
+  const result=api.call(['render-footer','--frame',framePath,'--disposition',dispositionPath]);
+  assert.equal(result.status,0,result.output);assert.equal(result.value.rendered,renderControlReturnFooter({disposition}));
+  assert.equal(await record(api),null);
+  await writeFile(framePath,JSON.stringify(frame()));
+  assert.notEqual(api.call(['render-footer','--frame',framePath,'--disposition',dispositionPath]).status,0);
+});
+
+test('reset rechecks branch under lock after selected-source validation',async()=>{
+  const api=client(),path=join(fixture,'.openspec-kit/lib/agent-action-runtime/working-confirm.mjs'),original=await readFile(path,'utf8');
+  const boundary="if (priorObservation.sourceIdentity !== await sourceIdentity(root, priorSelected)) fail('working-source-context-changed', STALE);";
+  assert.ok(original.includes(boundary));
+  try{
+    const injected="\n      if(operation==='reset') { const {execFileSync}=await import('node:child_process'); execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:root,stdio:'pipe'}); }";
+    await writeFile(path,original.replace(boundary,boundary+injected));establish(api);
+    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});api.call();
+    const before=await readFile(sessionPath(api.binding,api.env));
+    assert.equal(api.call(['reset']).value.code,'stale-working-observation');
+    assert.deepEqual(await readFile(sessionPath(api.binding,api.env)),before);
+  }finally{await writeFile(path,original);execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
 });

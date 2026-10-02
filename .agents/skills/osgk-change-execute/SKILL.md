@@ -18,7 +18,7 @@ or repeat confirmation solely for a same-turn handoff.
 
 Confirmation qualifies each new owner message before this skill continues,
 including answers to this workflow's own questions. Only unfinished frame
-confirmation can use routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation)
+confirmation can use the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation)
 exception. After normal confirmation, this skill owns how approval, rejection
 or clarification affects its pending workflow decision. Apply stops and
 revocations immediately. No stored mode or frame supplies admission.
@@ -95,7 +95,7 @@ not load it merely because it is listed.
   [publication and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
   [harness workspace adapters](../../../.openspec-kit/standards/harness-workspaces.md),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
-  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):
   records, working commit, finalization, and exact return.
 - Installed `openspec-apply-change`: status, context discovery, task execution,
   and ledger mechanics.
@@ -116,12 +116,13 @@ and overlap are safe. Before mutation emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** execution
-- **Lifecycle position / gate:** stable reviewed plan under execution
-- **Approval evidence:** `<exact execution authority>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact execution authority>`
+- **Current workflow / gate:** osgk-change-execute / stable reviewed plan under execution
 - **Approved scope:** `<exact implementation, documentation, evidence, and record paths>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted reviewed-plan base and current status>`
 
 Before this gate, use the shared lineage procedure to distinguish initial

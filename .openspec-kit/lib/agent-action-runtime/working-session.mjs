@@ -33,6 +33,7 @@ export async function readWorkingSession(binding, env = process.env) {
   if (!record) return null;
   if (record.schema !== 'osgk-working-state-record/v1') fail('unsupported-private-schema', { fix: FRESH_SESSION });
   validateWorkingRecord(record);
+  if (record.core.repository !== binding.repository || record.core.worktree !== binding.worktree) fail('working-core-invalid', { fix: FRESH_SESSION });
   if (!same(record.binding, binding)) fail('wrong-session');
   return record;
 }
@@ -110,9 +111,16 @@ export async function withWorkingSession({ binding, env = process.env, run }) {
   }
 }
 
+// Only branch drift within the same validated repository/worktree is recoverable.
+export function branchContextChanged(record, core) {
+  return Boolean(record && record.core.repository === core.repository &&
+    record.core.worktree === core.worktree && record.core.branch !== core.branch);
+}
+
 export function verifyWorkingObservation(note, record, core) {
-  const currentProcedure = record?.state === null || !record ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[record.state.workingMode];
-  if (!same(note.core, core) || !same(record?.core ?? core, core) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
+  const recovery = branchContextChanged(record, core);
+  const currentProcedure = recovery || record?.state === null || !record ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[record.state.workingMode];
+  if (!same(note.core, core) || (!recovery && !same(record?.core ?? core, core)) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
     fail('stale-working-observation', { fix: STALE });
   }
 }

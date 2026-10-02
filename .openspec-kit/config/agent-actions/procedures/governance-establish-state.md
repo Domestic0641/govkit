@@ -3,18 +3,19 @@
 Follow this procedure to determine the working mode from the user's intent and,
 if GOVERNED applies, identify its target and authorized workflow.
 
-1. Read the latest message in context, including relevant earlier direction and
-   an answer when resuming a pending confirmation question.
+1. Read the latest message in the context of the whole conversation, including
+   relevant earlier direction, to understand the user's current intent.
 
 2. Determine whether GOVERNED is intended or recommended using the mode rules.
    A referenced target, lifecycle workflow or change branch supports governed
-   intent but is neither required nor conclusive. Use any clear, applicable mode
-   direction already given by the user. If unclear, ask and stop here. If GOVERNED
-   applies, continue at step 3; otherwise go to step 6.
+   intent but is neither required nor conclusive. Assess earlier mode direction
+   in the full conversation and follow it when it still applies to the current
+   request. If unclear, ask and stop here. If GOVERNED applies, continue at
+   step 3; otherwise go to step 6.
 
 3. Identify one new or existing roadmap, change or improvement using the
-   conversation, current branch and target catalog. Follow Governed target below;
-   resolve missing coverage with a narrow read before claiming an identity is new.
+   conversation, current branch and Facts → `target.catalog`. Follow Governed
+   target below; resolve missing coverage with a narrow read before claiming an identity is new.
    If the intended target is unclear, ask and stop here.
 
 4. Identify the workflow authorized by the user using Entry routes below and

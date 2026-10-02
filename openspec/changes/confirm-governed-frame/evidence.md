@@ -10412,3 +10412,115 @@ OpenSpec 1.8.0 preflight, 16 expected final modes, 56 zero exit statuses, 32 exa
 stdout blocks, six unchanged records, current AGENTS source inclusion and
 `git diff --check`. This refresh adds no autonomous-agent or lifecycle proof and
 discharges none of the remaining live-probe, smoke or acceptance obligations.
+
+
+## CF-UX-RECOVERY delivery and feedback checklist — 2026-10-02
+
+Authority: the owner's approval recorded in findings and Plan Review covers this
+bounded correction and its required review. Task 31 implements the controlling
+“Approved intent, output and recovery correction” design at plan checkpoint
+`1c0cee4e09cfb30c176dcd422c93f5ef8e78e91f`. Earlier captures remain evidence of
+their recorded checkpoints, not the revised output.
+
+The checklist preserves every requested change, question and retraction. Its
+rows group repeated comments about the same instruction; none supplies a new
+authority or a separate workflow redesign.
+
+| Feedback or question | Delivered disposition |
+| --- | --- |
+| Resume a pending confirmation question after the answer; do not recursively confirm | Kernel, procedure introduction and shared rule use the same exception; continue at the pending step. |
+| Rerun for material intent changes or unrelated direction | The short exception names both conditions; ordinary workflow answers still confirm normally. |
+| Give shared rules enough detail because they apply throughout work | Shared rules cover unclear answers, rejection, revocation, lost pending context and authorized continuation. AGENTS references their standing scope. |
+| Decide whether shared rules should be in CLI output or AGENTS | Both have a bounded role: AGENTS provides the standing reference; CLI includes only selected canonical sections, including Continue or stop after confirmation. The entire file is not repeated. |
+| Remove “updated the private confirmation record” from ordinary output | Removed routine bookkeeping narration; structured effects and runtime documentation retain accurate effect disclosure. |
+| Replace the long confirmation-question preamble with one procedure paragraph | The procedure begins with the requested confirm-or-establish purpose and short clarification rule. Longer details live in shared rules. |
+| Use identical exception phrasing in kernel and procedure | Both use the same wording for resumption and the material-change/unrelated-direction exception. |
+| Remove the redundant step-1 instruction to answer/resume a question | All five procedures have a single holistic intent-reading step, without restarting a pending confirmation. |
+| Tie step 1 to intent and relevant earlier direction | Each procedure reads the latest message in the whole conversation to understand current intent. |
+| Consider earlier mode direction without letting one past response mechanically decide | Establishment assesses prior direction in full context and follows it when still applicable. |
+| Add a catalog option to step 4; then withdraw that addition | No extra step-4 catalog option was added. Target discovery remains at its consuming step. |
+| Explain how Governed target can see the full catalog | Governed target and step 3 explicitly point to Facts → target.catalog, including limits and narrow follow-up reads for gaps. |
+| Include potential targets among establishment facts | A includes readable candidate and coverage tables, source and placement. The catalog describes inspected local sources, not every possible remote target. |
+| Clarify invocation and admission after new governed establishment | Successful non-null entry tells the agent to invoke the selected skill and follow its own entry/admission checks. |
+| Explain where initial skill instructions come from | The result supplies the invocation instruction, not the complete skill body; the agent reads the selected skill. |
+| Distinguish establishing GOVERNED from continuing GOVERNED | New entry invokes admission; healthy continuation resumes the active workflow at its current point. |
+| Preserve governance through authorized successor workflows | Governed instructions allow workflow-owned routing through receiving gates without changing the frame solely because the skill name changes. |
+| OPERATE should report only the working mode | Common completion reports mode; target and entry reporting belong to GOVERNED instructions. No null governed-frame narration is printed for OPERATE. |
+| If operation requires behavior change, recommend GOVERNED; remove the proactive DIRECT alternative | OPERATE recommends GOVERNED and asks for direction when needed. Explicit informed DIRECT choice remains available in selection. |
+| Are facts needed on READ-ONLY, DIRECT and OPERATE continuation? | Healthy B–E output omits mechanical facts; internal binding/freshness checks remain. A and branch reassessment show decision-serving acquisition facts. |
+| Remove Finish confirmation/READ-ONLY instructions; then retract | Retained both, under the separate After confirmation heading. |
+| READ-ONLY step 2 should name its mode and boundary with the other work contexts | The step names READ-ONLY and references its definition and transition rules. Holistic intent and clarification apply from step 1 and the procedure introduction. |
+| Separate mode determination from post-confirmation continuation | Output has a distinct After confirmation section containing completion, mode instructions and continuation rules. |
+| OPERATE step 2 should name and define OPERATE | It names OPERATE and references its accepted-purpose capability definition and transitions. |
+| Must every continuation print all four definitions? | Selection prints all modes; continuation prints the current definition and relevant transition rules. |
+| Itemize all feedback and apply the underlying pattern overall | This checklist and the controlling design cover both substance and placement: instructions appear at the decision they support, while canonical owners remain shared. |
+| Continue an authorized workflow until a real authority or blocker boundary | Continue or stop forbids stopping for checkpoints, completed subtasks or resolvable unexpected conditions, while preserving user stops and receiving gates. |
+| Simplify complete-state permutations for current modes | Shared declarations and skill consumers use GOVERNED, OPERATE, DIRECT and READ-ONLY; legacy prompt/change/roadmap-driven presentation is removed. Workflow phases retain their existing ownership. |
+| Align pre-mutation declaration and footer, including target, authority, provenance and next action | Both use the same mode/frame/evidence fields. Declaration adds approved scope; footer adds next action and control-return reason. Relevant gate/branch/checkpoint fields are conditional. Renderer and CLI enforce mode/frame compatibility. |
+| Keep unrelated workflow-rule changes out of scope | Changes are limited to confirmation handling, continuation, presentation and directly affected consumers; admission, placement, permissions, checkpoint/publication and handoff gates remain. |
+| Besides absent state, what facts require establishment? Is recovery immediately routed there? | Absent/cleared state selects A. Same-session branch drift immediately selects A for reassessment, preserving the prior state for comparison. Healthy stored modes select B–E; a semantic mode/target change uses the existing approved reset then A. Unsafe or incompatible state is a blocker, not automatic establishment. |
+| What changes are proposed for recovery pathways? | Branch drift uses prior-state comparison, fresh A observation, guarded reset updating core, then establishment. Stale observation/source refreshes confirmation. Lost results inspect actual persisted state. Invalid binding/storage/schema keeps its existing recovery boundary. No new command, history or recovery store. |
+| Approval to apply all updates and subsequent continue | Implemented the approved batch without asking again; no new live-model, roadmap, publication, acceptance or archive effect was inferred. |
+
+Implementation uses the existing session lock, observation, reset and establish
+operations. Branch reassessment preserves accepted record bytes and supplies a
+public `reassessment-required` result plus old/current branch context. Reset
+checks source identity, binding, generation and current core, then re-observes
+binding/core immediately before writing. Reversal, another branch change and
+stale notes refuse recovery writes. Snapshot and confirmation-header rendering
+refuse unresolved reassessment; nonempty establishment remains prohibited.
+Malformed, unsafe and inconsistent repository/worktree records remain failures.
+
+Validation:
+
+- `node --test tests/agent-action-runtime.test.mjs`: 37/37 passed. Existing
+  repository-shaped fixtures now cover four-mode recovery/output, source
+  freshness, reset races, malformed core, mode-aligned footer/header and CLI
+  non-governed rendering. No new test harness was introduced.
+- `node --test tests/governance-fact-catalog.test.mjs tests/distribution-boundary.test.mjs tests/documentation-target-review.test.mjs`:
+  7/7 passed.
+- After final clarification/diagnostic edits, the affected source-delivery,
+  invalid-core and recovery selection passed 6/6; after adding the recovery
+  header refusal, the pure/public renderer selection passed 2/2. These are
+  targeted rechecks, not extra independent proof claims.
+- Generated action catalog check, AGENTS/template managed-block parity, 335
+  changed-document links/anchors and scoped whitespace checks passed. Two
+  directly touched skill consumers had obsolete handoff anchors; these now
+  resolve to the existing canonical section.
+- Exact OpenSpec 1.8.0 preflight, healthy Doctor, complete planning artifacts,
+  strict validation and registered non-primary branch/worktree placement passed.
+  Actual process cwd and Paseo agent cwd identify this worktree.
+- Delta archive-applicability inspection retained every accepted scenario under
+  the four modified governed-work requirements, with new behavior represented
+  explicitly; no accepted specification was changed or archive performed.
+
+Initial tests exposed obsolete prose assertions and target.catalog still being
+classified as mechanical despite its new explicit procedure use. Corrected the
+consumer classification and assertions, retained state/effect checks, and ran
+the passing suite above. No failed observation was relabelled as a pass.
+
+Direct output inspection used a disposable Git fixture and ten actual captures:
+empty selection, each of four establishment and continuation results, and branch
+reassessment. Inspection confirmed readable catalog coverage, selected definitions,
+separate continuation, truthful recovery ordering and no routine private-note
+narration. The fixture was removed. These are deterministic CLI observations and
+source review, not autonomous-agent adherence, reliability or Human Acceptance.
+Older live probes, integration smoke, reconciliation and HA1–HA3 remain pending.
+
+Same-context rewrite inventory: kernel/template; A–E procedures; shared workflow
+and routing sections; directly affected skill declaration consumers; runtime,
+getting-started and testing guidance; approved planning summary; and this evidence.
+Reconciliation moved details to the consuming decision, shortened repeated
+questions/bookkeeping and aligned mode terminology. It preserved exact commands,
+field names, authority/provenance, transition approval, immediate stops, skill
+admission, checkpoint ownership and recovery refusal. Both owner retractions
+are retained above. No unresolved substantive meaning was silently chosen.
+
+Frozen delivery scope: the 32 implementation files in this run's scoped Git
+change, plus tasks.md and this evidence record, layered on the three approved
+plan/checkpoint commits ending at `1c0cee4e`. The pre-existing modification to
+`evidence/cws-prepared-agent-journey.md` is excluded and unchanged. Historical
+captures, generated upstream OpenSpec skills, accepted specifications and roadmap
+records are preserved. Checkpoint the correction with its governed-frame blob
+and immediately enter Change Review Preflight. The enclosing change still has
+12 earlier incomplete tasks; this delivery does not claim acceptance readiness.

@@ -1,8 +1,26 @@
 # Shared workflow rules
 
-Apply these rules after frame confirmation. The receiving skill owns admission,
-scope, work, evidence and handoffs. Confirmation does not establish lifecycle
+Apply these rules throughout confirmation and the authorized work that follows.
+The receiving skill owns admission, scope, work, evidence and handoffs. Confirmation does not establish lifecycle
 readiness or permission for an effect.
+
+## Questions during confirmation
+
+At any step, ask for clarification if the user's intent or authorization is
+unclear. If you ask a question or request clarification during frame confirmation,
+continue that confirmation when the user responds. Do not run
+`governance.confirm-frame` again unless their response materially changes their
+intent or introduces direction unrelated to the pending question.
+
+Continue at the pending step. Approval permits the proposed step; rejection
+preserves state and forbids the rejected change. An unclear answer leaves the
+decision pending. Apply stops and revocations immediately. While state is empty,
+only authorized clarification or inspection needed for establishment may precede it.
+
+The exception ends when confirmation finishes, the question is resolved or
+superseded, or control passes to another activity. Answers to workflow questions
+confirm normally. If the pending question cannot be recovered, confirm normally.
+A new invocation supersedes the previous confirmation; never resume the older one.
 
 ## Declare the complete state before mutation
 
@@ -17,42 +35,45 @@ also identify that workspace; a command-specific cwd is not session placement.
 Provision or reuse the exact workspace and return an owner-started handoff when
 that check fails. Native operation remains independent of Paseo.
 
-After exact skill qualification and before state-changing work, emit this
-declaration. For a prompt-driven direct mutation, emit it after repository
-instructions and applicable standards establish scope, permission, overlap,
-safety, and evidence needs. Render it as the point-form list below, with every
-field on its own line; do not collapse the fields into a prose paragraph.
+After the receiving workflow qualifies the action, declare the state before
+mutation. For DIRECT or OPERATE, first establish the action's scope, permission
+and applicable safeguards. Use the fields below in this order, one bullet per
+field. Omit conditional fields when they do not apply.
 
-- **Phase:** `<current phase; None outside a formal phase>`
-- **Lifecycle position / gate:** `<current lifecycle position or gate>`
-- **Approval evidence:** `<exact owner instruction, approved artifact, or recorded approval>`
-- **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
-- **Change / roadmap:** `<selected change or roadmap item; None when none>`
+- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`
+- **Target:** `<kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<entry; none — discussion/inspection only for null; GOVERNED only>`
+- **Authority evidence:** `<concise frame provenance and applicable action approval; user permission outside GOVERNED>`
+- **Current workflow / gate:** `<current workflow and gate, when applicable>`
 - **Approved scope:** `<authorized effects and exact paths or areas>`
-- **Checkpoint / commit:** `<trusted starting checkpoint and current status>`
+- **Branch:** `<actual branch, when applicable>`
+- **Checkpoint / commit:** `<trusted starting checkpoint and relevant worktree state, when applicable>`
 
-This declaration reports the action's qualified lifecycle state, authority evidence, and exact mutation scope. It neither replaces the target/authority frame nor grants permission. The admitted workflow supplies these values from its own gate and current evidence.
+Use the confirmed working mode. Target, authorized entry and provenance describe
+the governed frame; the receiving workflow supplies its current gate and action
+scope. An entry can differ from the current workflow after a permitted handoff.
+Do not store workflow progress in the frame or invent a governed frame for other
+modes. This declaration reports qualified authority; it grants none. READ-ONLY
+permits no mutation. A change in action scope still needs the applicable approval.
 
-Use exactly this point-form Markdown presentation: one bullet per field, bold
-labels, the listed order, and one lifecycle-specific value per line. Do not
-replace it with prose or a comma-separated summary. A declaration includes
-`Approved scope`; the final footer omits `Approved scope`, adds `Next
-recommended action`, and keeps `Control returned because` as a separate line.
-
-Lifecycle phases are `planning`, `update`, `execution`, `review`, and
-`completion`; Roadmap Develop reports `roadmap development`. Supporting
-actions may use `Phase: None`. Upstream Apply, Verify, Sync, Archive, Explore,
-and Update create no Governance Kit phase; embedded Change Update retains its
-parent phase.
-
-For direct actions, use `Phase: None` and change only approved scope. The
-declaration’s `Mode` values describe the action; they are separate from current
-`workingMode`.
+This presentation does not change lifecycle ownership. Planning, update,
+execution, review, completion and roadmap development remain workflow phases.
+Supporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,
+Explore and Update create no Governance Kit phase; embedded Change Update
+retains its parent phase.
 
 ## Continue or stop
 
-Continue while safe approved work remains. A task, routine checkpoint, or
-uncertainty resolvable by authorized inspection is not a stop.
+Once the user authorizes a workflow, continue its authorized work, including
+required handoffs, until the work is complete or a boundary requires additional
+authority. Do not return control while useful work can proceed safely under
+existing authority. A routine checkpoint, completed subtask, unexpected condition
+or uncertainty resolvable through authorized inspection is not a stopping point.
+
+Apply an explicit user stop immediately. Otherwise, stop only when a required
+decision or permission is missing, or an unmet prerequisite or genuine blocker
+cannot be resolved within existing authority. Explain the concrete boundary and
+what is needed to proceed. Entry authority does not waive admission requirements.
 
 An automatic mutation-to-review handoff is not a control-return point. After
 the mutation owner creates its working commit and frozen scope packet, its
@@ -67,13 +88,15 @@ Return control only when:
 - **Complete:** The whole authorized action is finished and no in-scope work
   remains.
 - **Approval required:** One named owner permission or material decision is
-  the remaining condition.
+  the remaining condition, or the user explicitly stopped the work and further
+  progress requires renewed direction.
 - **Blocked:** A concrete safety, access, external-state, or inseparable
   overlap condition prevents progress and no safe in-scope action can resolve
   it.
 
-Do not expand scope, switch lifecycle owners, begin an unapproved next action,
-push, publish, deploy, perform destructive recovery, or alter unrelated work.
+Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
+unapproved next action, push, publish, deploy, perform destructive recovery, or
+alter unrelated work.
 Use the [operations standard](operations-and-handoffs.md) for
 overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
@@ -82,13 +105,13 @@ overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 Give the detailed handoff required by the selected skill and Operations
 standard. Then add one thematic break and this concise footer:
 
-- **Phase:** `<current phase; None outside a formal phase>`
-- **Lifecycle position / gate:** `<current lifecycle position or gate>`
-- **Approval evidence:** `<concise instruction or approval reference>`
-- **Mode:** `<prompt-driven | change-driven | roadmap-driven>`
-- **Change / roadmap:** `<selected target; None when none>`
-- **Branch:** `<exact current branch name | none (detached HEAD at <commit>) | not applicable outside Git>`
-- **Checkpoint / commit:** `<trusted checkpoint and remaining dirt>`
+- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`
+- **Target:** `<kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<entry; none — discussion/inspection only for null; GOVERNED only>`
+- **Authority evidence:** `<concise provenance and applicable approval reference>`
+- **Current workflow / gate:** `<current workflow and gate, when applicable>`
+- **Branch:** `<actual branch, when applicable>`
+- **Checkpoint / commit:** `<trusted checkpoint and remaining dirt, when applicable>`
 - **Next recommended action:** `<one eligible next action; None when none>`
 
 Then add:
@@ -110,9 +133,9 @@ commentary, trailing prose, or instruction to extract part of the response.
 This changes presentation only; it omits no qualification, transfers no
 authority, and does not waive the receiving workflow's own admission checks.
 
-On the supported Codex-through-Paseo path, supply the qualified frame and
-control-return disposition, including the freshly observed branch, to the pure
-renderer. Place its exact footer in the assistant response. CLI or TUI display
+On the supported Codex-through-Paseo path, supply the working mode, governed
+frame when applicable, and control-return disposition, including the freshly
+observed branch, to the pure renderer. Place its exact footer in the assistant response. CLI or TUI display
 is not response-placement proof.
 
 The footer omits `Approved scope`. Re-read the branch at control return and

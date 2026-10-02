@@ -54,19 +54,26 @@ and effects. Fact definitions own presentation and limitations; suppliers
 observe facts without deciding lifecycle readiness. Healthy continuation
 obtains no target catalog or lifecycle readiness calls.
 
-The renderer places the shared **Questions during confirmation** section before
-each procedure and renders referenced rule sections once. Selection rules stay
-separate from **Working after confirmation**, which owns a common completion
-instruction and one section per mode. Existing-state output includes the current
-mode section; the unchanged branch directs the agent to follow it. Establishment
-returns the same section directly. Empty/reset output supplies selection only.
+The renderer puts one short canonical paragraph above the procedure. It includes
+holistic intent and confirmation-question continuity; detailed reply handling
+belongs to [shared workflow rules](../standards/workflow-rules.md#questions-during-confirmation).
+Selection prints all four mode definitions. Healthy continuation prints only the
+current definition and transition rules, without mechanical identity Facts blocks.
+Acquisition and branch reassessment show the readable target catalog with sources
+and coverage limits. Fact definitions own its presenter.
 
-Source identity covers the shared reminder, referenced rules and applicable
-mode instructions. Empty-state observations cover all possible mode instructions
-because establishment has not selected one yet. Changes invalidate an earlier
-observation before reset/establishment. No second instruction inventory, command
-or persisted mode-instruction field is introduced. Native text reports private
-writes plainly; structured effect identifiers retain their existing contract.
+A separate **After confirmation** section contains common completion, the selected
+mode's canonical instructions and the applicable Continue or stop rule. It is
+included after successful establishment and for unchanged continuation. The
+kernel keeps the standing shared-rules reference; the CLI does not print the
+whole shared document. OPERATE results carry no governed-only reporting duties.
+
+Source identity covers the introduction, shared question and continuation rules,
+recovery instructions, referenced rules and applicable mode instructions. Empty
+observations cover all possible mode instructions. Changed sources invalidate
+pending reset/establishment. Normal text omits routine private-record bookkeeping;
+structured effect identifiers and the Private effects section below retain the
+truthful mutation contract. No second instruction inventory is introduced.
 
 Successful GOVERNED establishment resolves the entry table from that same
 standard. `routes.mjs` checks the identifier, safe repository skill path and
@@ -78,13 +85,13 @@ Later workflow progression follows the workflow's own rules.
 
 | Starting state | Procedure source |
 | --- | --- |
-| None | [`governance-establish-state`](../config/agent-actions/procedures/governance-establish-state.md) |
+| None, or verified same-session branch reassessment | [`governance-establish-state`](../config/agent-actions/procedures/governance-establish-state.md) |
 | GOVERNED | [`governance-confirm-governed`](../config/agent-actions/procedures/governance-confirm-governed.md) |
 | OPERATE | [`governance-confirm-operate`](../config/agent-actions/procedures/governance-confirm-operate.md) |
 | DIRECT | [`governance-confirm-direct`](../config/agent-actions/procedures/governance-confirm-direct.md) |
 | READ-ONLY | [`governance-confirm-read-only`](../config/agent-actions/procedures/governance-confirm-read-only.md) |
 
-Internal A–E selectors remain unchanged for result/private-note compatibility.
+Internal A–E selectors remain. Reassessment selects A while preserving prior state in the result; only reset clears that state.
 Generated fact references come from their source catalog. Use command help for
 current options; do not hand-edit generated references.
 
@@ -100,11 +107,48 @@ Current private storage is `osgk-working-state-record/v1`; the wrapper is `osgk-
 
 Only an authorized workflow checkpoint of live GOVERNED state calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` using `osgk-governed-frame-snapshot/v3` and returns path and SHA-256. It does not stage or commit. The workflow follows [Operations checkpoint rules](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run) to stage authorized paths and verify the committed blob.
 
-Snapshot refuses absent and non-governed state. Legitimate DIRECT or operational checkpoints do not fabricate a frame or snapshot. A tracked historical snapshot remains unchanged evidence and never revives cleared state, supplies current permission or proves acceptance. Existing declaration/footer `Mode` fields describe prompt-driven, change-driven or roadmap-driven action; they are separate from `workingMode` and remain unchanged.
+Snapshot refuses absent and non-governed state. Legitimate DIRECT or operational checkpoints do not fabricate a frame or snapshot. A tracked historical snapshot remains unchanged evidence and never revives cleared state, supplies current permission or proves acceptance.
+
+## Render declarations and control return
+
+[Shared workflow rules](../standards/workflow-rules.md#declare-the-complete-state-before-mutation)
+own the common Working mode, governed Target/Authorized workflow, Authority
+evidence, applicable Current workflow / gate, Branch and Checkpoint fields.
+Declarations add Approved scope; footers add Next recommended action and Control
+returned because. No competing prompt/change/roadmap-driven mode is displayed.
+
+The pure `render-header --result <path>` accepts a confirmation result with
+`state`, including non-governed modes. It refuses unresolved branch-reassessment
+results rather than presenting their preserved record as a current frame. `render-footer --frame <path>
+--disposition <path>` accepts a validated governed frame, or JSON `null` for a
+non-governed mode. Disposition requires `kind` (Complete, Approval required or
+Blocked), lowercase `workingMode`, `recommendedNextAction` and `reason`.
+`authorityEvidence` is required outside GOVERNED; governed provenance is always
+rendered and optional additional action approval may be supplied. Optional
+`workflowGate`, `branch` and `trustedCheckpoint` provide applicable context.
+Unknown legacy fields, missing authority and mode/frame contradictions refuse.
+The renderer reads or writes no session state and grants no permission.
 
 ## Recover from failure
 
-Command failure stops dependent work. Malformed input, unsupported modes/entries, incomplete selected evidence, changed source facts, wrong binding/core/schema, stale observations and nonempty establishment cannot change accepted state. For changed state, the recovery is: “Current governance state changed. Run `./osgk governance.confirm-frame` again.”
+A branch change in an otherwise valid bound session returns
+`reassessment-required`, Procedure A, prior state and previous/current branches.
+It preserves accepted record bytes, refreshes only the existing observation and
+returns the canonical reassessment instructions. Resolve current intent and
+compare against the previous mode/target before any approved reset; the old
+frame supplies no current authority. Existing explicit direction needs no repeat
+approval. The existing guarded reset verifies observation, current branch,
+generation and sources under lock, clears state and updates core, then returns
+normal A for establishment. Another branch change, branch reversal or stale note
+refuses the old reset. Snapshot refuses unresolved drift; establish still refuses
+nonempty state. A core inconsistent with repository/worktree binding is a blocker,
+not branch recovery. No new command or recovery history is stored.
+
+Command failures stop dependent work. Malformed input, unsupported modes/entries,
+incomplete selected evidence, changed source facts, invalid binding/core/schema,
+stale observations and nonempty establishment cannot change accepted state.
+For stale observations or changed sources, rerun ordinary confirmation and follow
+the procedure for actual state; do not clear valid state solely to refresh it.
 
 After a lost or truncated result, confirm actual state normally. Do not replay establishment or revive an old frame. If reset cleared state but context/note refresh or rendering failed, report cleared state separately from unavailable establishment context. If establishment persisted state but note refresh or rendering failed, report established state separately from unavailable continuation context. Stop dependent transitions; ordinary confirmation reads actual state and refreshes the note. Never roll back successful state writes or use a consumed empty-state note. During an empty interval, permit only authorized clarification/inspection needed for establishment. Revocations apply even when storage reconciliation fails.
 

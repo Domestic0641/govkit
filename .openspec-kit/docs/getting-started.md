@@ -48,10 +48,20 @@ For example, “Why does this plan need that test?” continues the current work
 “Implement the reviewed plan” can authorize execution; asking about execution
 does not. “Stop editing” takes effect immediately.
 
-The agent may ask a question to finish confirmation. Your direct answer resumes
-that decision. Once confirmation is complete, answers to workflow questions
-receive the normal intent check. A reply that adds a separate request must be
-considered as a whole, rather than treating its first “yes” as blanket approval.
+If the agent asks a question or requests clarification during confirmation,
+your response continues that confirmation. It checks again only if your reply
+materially changes intent or introduces unrelated direction. After confirmation
+finishes, answers to workflow questions receive the normal intent check.
+
+Once you authorize a workflow, the agent continues its work and required handoffs
+until complete or a concrete boundary requires your decision or more authority.
+Routine checkpoints and completed subtasks do not require another prompt.
+
+If the branch changes within the same verified session, the agent reassesses the
+working state while retaining the previous mode and target for comparison. It
+asks only for missing direction or transition approval, then resets and establishes
+the resolved state. Invalid or incompatible private state has a separate recovery
+path; it is never silently treated as absent.
 
 Work affecting accepted behavior, policy or architecture normally uses GOVERNED.
 You may knowingly choose a bounded DIRECT edit after the agent explains the

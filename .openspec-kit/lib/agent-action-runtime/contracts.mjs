@@ -140,7 +140,9 @@ export function validateWorkingRecord(value) {
 
 export function validateWorkingResult(value) {
   validatePublicSchemaValue(value, schemaMap['working-confirmation-result']);
-  const expected = value.state === null ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[value.state.workingMode];
+  const recovery = value.status === 'reassessment-required';
+  if (recovery !== Object.hasOwn(value, 'recovery') || (recovery && value.recovery.previousBranch === value.recovery.currentBranch)) fail('confirmation-result-invalid');
+  const expected = recovery || value.state === null ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[value.state.workingMode];
   if (value.procedure !== expected || (value.status === 'established' && value.state === null) || (['cleared', 'no-op'].includes(value.status) && value.state !== null)) fail('confirmation-result-invalid');
   return value;
 }

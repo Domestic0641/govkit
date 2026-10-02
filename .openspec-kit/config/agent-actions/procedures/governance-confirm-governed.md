@@ -1,9 +1,10 @@
 ### Governance: confirm governed work
 
 Follow this procedure to decide whether the current mode, target and authority
-still apply. Ask whenever intent is unclear, using Questions during confirmation.
+still apply. Ask for clarification when intent is unclear.
 
-1. Read the latest message in the context of the current governed work.
+1. Read the latest message in the context of the whole conversation, including
+   relevant earlier direction, to understand the user's current intent.
 
 2. Check whether the user requests a different mode or governed target.
    Related questions, inspection and using an established capability within the
@@ -29,4 +30,4 @@ still apply. Ask whenever intent is unclear, using Questions during confirmation
    establishment procedure. On failure, stop dependent work and follow recovery.
    Apply revocations even if reconciliation fails.
 
-Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame).
+Canonical references: [GOVERNED working mode](../../../standards/governed-routing.md#governed-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).

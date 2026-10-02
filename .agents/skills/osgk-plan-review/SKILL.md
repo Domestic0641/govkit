@@ -22,7 +22,7 @@ authority. Direct owner invocation needs authentic Plan Review entry authority.
 
 Confirmation qualifies each new owner message before this skill continues,
 including answers to this workflow's own questions. Only unfinished frame
-confirmation can use routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation)
+confirmation can use the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation)
 exception. After normal confirmation, this skill owns how approval, rejection
 or clarification affects its pending workflow decision. Apply stops and
 revocations immediately. No stored mode or frame supplies admission.
@@ -197,12 +197,13 @@ Before any review-record mutation emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** review
-- **Lifecycle position / gate:** complete plan under review
-- **Approval evidence:** `<automatic handoff or exact owner review request>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`
+- **Current workflow / gate:** osgk-plan-review / complete plan under review
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
 ## Preflight

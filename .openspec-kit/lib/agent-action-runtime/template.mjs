@@ -40,6 +40,13 @@ export const factPresenters = Object.freeze({
   fields: (value) => value && typeof value === 'object' && !Array.isArray(value) ? table(value) : scalar(value),
   table,
   multiline: (value) => scalar(value),
+  'target-catalog': (value) => [
+    table(value.candidates.map(({ kind, identity, status, path, source, branch, worktree }) =>
+      ({ kind, identity, status, path, source, ...(branch ? { branch } : {}), ...(worktree ? { worktree } : {}) }))),
+    `Default branch: ${value.defaultBranch ?? 'unknown'}. Default worktree: ${value.defaultWorktree ?? 'unknown'}.`,
+    `Coverage: ${value.coverage.complete ? 'complete for inspected local sources' : 'incomplete'}. ${value.coverage.limitation}`,
+    table(value.coverage.sources),
+  ].join('\n\n'),
   binding: (value) => scalar(value),
   'git-porcelain': (value) => value.length ? `Index/worktree columns and paths (verbatim):\n\n${block(value.join('\n'))}` : 'Clean worktree.',
 });

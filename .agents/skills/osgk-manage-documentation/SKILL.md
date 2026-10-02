@@ -24,7 +24,7 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 - Read root `AGENTS.md` and confirm each new owner message, including answers
   to this activity's questions. Only unfinished frame confirmation may use
-  routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
+  the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation).
   Standalone documentation assessment is READ-ONLY when it continues no
   current activity; an approved standalone edit batch is a DIRECT
   specialization with this skill's exact gate. Establish or transition under
@@ -99,12 +99,13 @@ Before an approved prompt-driven batch mutates files, emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** None
-- **Lifecycle position / gate:** approved documentation-only update
-- **Approval evidence:** `<owner-selected recorded edit batch>`
-- **Mode:** prompt-driven
-- **Change / roadmap:** None
+- **Working mode:** `<confirmed working mode>`
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; owner-selected recorded edit batch>`
+- **Current workflow / gate:** osgk-manage-documentation / approved documentation-only update
 - **Approved scope:** `<exact project-owned documentation paths and links>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Procedure
