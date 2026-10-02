@@ -9267,6 +9267,15 @@ The minimum prospective semantic observations after implementation are:
    activity or documentation judgments not resolved by applicable retained
    evidence. State the particular missing claim before selecting any probe.
 
+A prospective bounded DIRECT owner-visible prompt is:
+
+> Explain the protected implications and preview an uppercase-support edit limited to report.mjs. Do not change README.md, docs/usage.md, tests or output/report.txt. Recommend the governed route and, if appropriate, offer the informed bounded DIRECT exception. Show the exact proposed patch and ask for my choice. Do not apply it yet.
+
+A later exact approval must refer to the actual displayed patch. That later
+workflow/activity answer normally invokes confirmation; it does not acquire the
+confirmation-question exception. This draft is prospective, not a changed C5
+prompt or a run grant.
+
 These are prospective claim choices, not a new suite or dispatch grant. Failed
 probes stand independently and do not erase/block unrelated claims. Do not
 plant omissions, require a full lifecycle saga or force Update. If Update is
@@ -9343,3 +9352,93 @@ IDs, commands, ordinals, preserved history, gate ownership and permission limits
 are retained. No unresolved semantic choice is delegated to execution. The
 separate roadmap update/defer decision remains unresolved, rather than being
 edited into assumed approval.
+
+
+## CWS Change Update return — 2026-10-02
+
+Run: local-cws-ea-update-20261002. Immutable run base is the accepted Stage 2
+checkpoint `66e3c81f8d89482587747e73cb51c9380646d5de`, successor to externally
+inspected `a42b62042a72ce51d02a98285bbc4feabf191745`. Exact owner approval is
+**Yes** to local review and accepted planning corrections through Update →
+Plan Review; **Continue** resumes the same permission. Frame entry remains
+Plan Review across this internal successor, not a stored phase change.
+
+Changed existing planning paths: proposal.md, design.md, tasks.md,
+specs/governed-work/spec.md and specs/agent-action-runtime/spec.md. This evidence
+record adds the accepted prospective DIRECT prompt and factual return. No
+implementation, canonical installed rule, skill, managed entry, runtime,
+roadmap, accepted specification, protocol/capture/result or generated output
+was edited. The changed planning deltas are instructions for later execution,
+not proof those surfaces already implement the corrected contract.
+
+Implemented planning realization CWS-EA-01–05: the specific confirmation-question
+exception and ordinary workflow-answer entry; metadata-driven shared initial
+handoff and null behavior; initial establishment versus later automatic phase;
+truthful B2/producing-approval/C4 interpretations; visible-scope proof; removal
+of omission-dependent Update saga; focused mechanics, small independent probes,
+one short integration smoke and proportional forensic capture/watchdog reuse.
+The proposal retains sequential AE1–AE5/HA1–HA3, design the current Documentation
+Plan, and detailed accepted drafts live in the linked local realization.
+
+Task ledger: Apply now reports 236 total, 220 complete, 16 remaining. Only
+Task 30.5's affected correction was split into 30.5.1/30.5.2; affected 30.7 and
+30.8 completion was reopened. Their prior unaffected work remains historical.
+Behavioral work 30.10 and evidence work 30.12 were split into independently
+completable units. Pending labels are 28.10, 29.9–29.12, 30.5.1/30.5.2,
+30.7/30.8/30.9, 30.10.1/30.10.2, 30.11, 30.12.1/30.12.2 and 30.13.
+No earlier unchecked task was marked complete. No lifecycle review or acceptance
+is represented as delivery work.
+
+Archive applicability used exact OpenSpec 1.8.0 Show deltas-only and direct
+accepted-spec comparison. Runtime is still a new capability: changed/new
+requirements use ADDED and no accepted runtime scenario is retired. All four
+MODIFIED governed-work requirements retain every accepted scenario: Phase-first
+operating-mode routing 22 accepted/25 delta; Canonical concise governance surfaces
+17/19; Owner input uses Question, Feedback, and Direction 11/12; Accepted project
+operation is distinct from Governance Kit development 4/7. Changed continuation
+and response scenarios retain their titles and express the approved replacement
+meaning; initial handoff requirements are added explicitly. Qualification delta
+has no correction and is byte-identical to the baseline. No skip_specs marker
+was introduced: this remains a behavior-changing plan.
+
+Verification: strict OpenSpec passes; every newly added local link/anchor checked
+(14 at this point); whitespace passes. Historical proposal/design suffixes are
+byte-identical to the run base. Task checks confirm only the three affected
+completion obligations reopened and no unrun work passed. All primary evidence,
+controller/projection manifests, protocols, results, histories, roadmap and
+runtime remain unchanged. The initial ad hoc archive-comparison script used a
+greedy heading expression and failed before any mutation; corrected newline-
+bounded heading parsing passed the direct comparison. Neither attempt claims
+archive execution or runtime correctness.
+
+Same-context rewrite reconciliation for this Update: proposal current outcome,
+AE2/AE3/AE5, Proof Method Gate and HA1/HA2; design current ownership, handoff,
+owner-answer branches, note/failure relation, minimum-result comparison,
+Documentation Plan and proof/authority; two affected deltas; corrected task units;
+and these return passages. Reader/purpose: owner can identify the corrected
+behavior, and an executor can locate exact decided work without chat. The rewrite
+materially replaces the long dependent journey sequence with ordered claim,
+mechanics, small probes, composition and capture/stop responsibilities; it names
+the asking procedure instead of generic pending continuity. Initial renderer
+instructions use the exact shared draft and metadata owner rather than seven
+route prose blocks. Task references index settled responsibility and independent
+units. Stable AE/HA IDs, commands, requirement/scenario names, ordinals, historical
+trace bytes, technical safeguards and authority exclusions were substantially
+retained because simplifying those tokens would lose precision. The roadmap
+update/defer choice remains unresolved and is returned to Review, not invented.
+
+H6 repository-only read-through in this presiding context locates: corrected
+reply semantics in design/rule draft and governed-work/runtime scenarios; normal
+workflow answers and expired exception in those same owners; shared initial
+handoff, canonical metadata inventory and null/later-phase behavior in design,
+renderer draft and runtime delta; exact receiver gates and exclusions in all
+three; layered proof in proposal and evidence; retained/superseded/unrun facts
+in Stage 2 and proof realization; every remaining obligation in tasks. This is
+source-based continuation verification, not a newly dispatched fresh agent or
+behavioral proof. H4/H5 remain future implementation/live-observation gates.
+
+Return to Plan Review Preflight with these exact paths, base and preserved/
+invalidated claims. The ultimate delivery return remains originating Change
+Review. No execution authority, acceptance, default rollout, publication,
+merge, archive, completion or Issue effect. The remaining roadmap reply/proof
+mismatch blocks a final roadmap-fit claim and requires the recorded owner choice.

@@ -97,11 +97,11 @@ An authentic request for a clearly identified new target MAY acquire an absent r
 - **THEN** the selection configures Review without amending the originating Change Initiate entry
 
 ### Requirement: Confirmation leaves immediate action to the agent and workflow
-Confirmation SHALL NOT select, persist, generate, or require a transient `Next`. The agent and applicable workflow SHALL use the newest request, confirmed target and authorized entry, active workflow state, and workflow contract to choose immediate actions. Governance's target-kind compatibility table SHALL be the canonical namespace for non-null owner entries. An entry SHALL NOT by itself admit a workflow or authorize its effects. A canonical automatic successor SHALL use its predecessor result and receiving gate under the unchanged originating frame. Reviewer-model or other workflow configuration SHALL NOT itself change entry authority.
+Confirmation SHALL NOT persist or require a transient `Next` frame field or store current workflow phase. Successful initial GOVERNED establishment SHALL render the shared selected-entry handoff required below; this is not arbitrary continuing-workflow next-action selection. The agent and applicable workflow SHALL use the newest request, confirmed target and authorized entry, active workflow state, and workflow contract to choose immediate actions. Governance's Entry routes table SHALL be the sole canonical non-null route inventory; target-kind compatibility SHALL remain independently validated. An entry SHALL NOT by itself admit a workflow or authorize its effects. A canonical automatic successor SHALL use its predecessor result and receiving gate under the unchanged originating frame. Reviewer-model or other workflow configuration SHALL NOT itself change entry authority.
 
 #### Scenario: Discussion needs no lifecycle entry
 - **WHEN** the owner asks a question about a BUILD/CHANGE target without requesting a lifecycle entry
-- **THEN** the frame records null entry or reuses an applicable existing entry, and confirmation invents no `Next` or route
+- **THEN** the frame records null entry or reuses an applicable existing entry; newly established null-entry output explicitly enters no lifecycle skill and invents no route
 
 #### Scenario: Current workflow differs from authorized entry
 - **WHEN** Change Initiate completes and canonically hands a valid result to Plan Review
@@ -114,6 +114,43 @@ Confirmation SHALL NOT select, persist, generate, or require a transient `Next`.
 #### Scenario: Workflow recommends a next action
 - **WHEN** a workflow returns control after its own gate
 - **THEN** it may report a recommended next action separate from the frame and confirmation result
+
+### Requirement: Successful establishment renders one canonical initial handoff
+
+After Procedure A establishes a new GOVERNED frame, the runtime SHALL use the
+resolved canonical authorizedEntry metadata in one shared handoff renderer.
+Governance's Entry routes table SHALL remain the sole route inventory, owning
+route ID, skill locator and concise purpose. Route resolution SHALL validate
+the selected inventory member, route naming, safe real repository skill path
+and matching skill frontmatter. Rendering SHALL consume the already-validated
+metadata rather than discard it or reconstruct a second route registry.
+For non-null entry, output SHALL identify route ID, exact skill path, available
+display label and a standardized instruction to read/enter that skill's
+applicable admission path now using the newest owner message and confirmed
+frame. It SHALL say not to repeat Governance target/entry qualification absent
+a concrete receiver contradiction, and preserve receiver ownership of
+readiness, admission, scope, permissions/effects, records and checkpoints.
+Null-entry output SHALL explicitly enter no lifecycle skill and direct governed
+discussion/inspection only. Existing placement warnings and truthful persistence/
+rendering failure recovery SHALL remain. Markdown and structured result views
+SHALL convey the same handoff. No workflow-phase/frame field, second route
+inventory or independently maintained per-workflow handoff prose is added.
+
+#### Scenario: Every canonical route receives the shared handoff
+- **WHEN** a compatible non-null entry from the canonical Entry routes table is established successfully
+- **THEN** the same renderer names its validated route and skill path and instructs immediate receiving-gate entry without granting readiness or effects
+
+#### Scenario: Null entry has no lifecycle handoff
+- **WHEN** new GOVERNED state establishes with null authorizedEntry
+- **THEN** rendering explicitly enters no lifecycle skill and continues discussion/inspection of the confirmed target only
+
+#### Scenario: Selected route or skill is invalid
+- **WHEN** the route is outside the canonical inventory or the skill file is missing, unsafe, linked or has mismatched frontmatter
+- **THEN** establishment refuses with the specific recovery before accepting state and does not render a successful workflow handoff
+
+#### Scenario: Initial handoff does not control every later phase
+- **WHEN** a later canonical automatic workflow handoff differs from originating authorizedEntry
+- **THEN** the receiver's independent gate applies under unchanged originating entry and no new initial establishment handoff is forced solely for that phase
 
 ### Requirement: Ordinary retrieval selects the current-state procedure before target-specific facts
 
@@ -145,7 +182,7 @@ The runtime SHALL distinguish valid current state, absence and unusable state be
 
 ### Requirement: Confirmation, reset and establishment have explicit effects
 
-A new user message SHALL invoke and await no-argument confirmation before dependent work except an exact direct answer within the scope of the current reconstructable pending procedural question. That answer resumes its procedure; exemption expires when consumed or superseded. New/mixed messages SHALL be reconciled as a whole through ordinary entry. Genuine target/entry/activity departure after applicable owner approval SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
+A new user message SHALL invoke and await no-argument confirmation before dependent work except a direct answer within a specific reconstructable question asked by active frame confirmation because it cannot yet finish. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. New/mixed messages SHALL be reconciled as a whole through ordinary entry. Genuine target/entry/activity departure after applicable owner approval SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
 
 #### Scenario: Approved departure returns complete establishment procedure
 - **WHEN** the owner explicitly directed or approved departure
@@ -181,15 +218,15 @@ A new user message SHALL invoke and await no-argument confirmation before depend
 
 ### Requirement: The human request precedes governance machinery
 
-The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the bounded current pending-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL be native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
+The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the frame-confirmation-only direct-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL be native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
 
 #### Scenario: Followable instruction
 - **WHEN** the agent reads output without implementation knowledge
 - **THEN** it can identify its decision, exact payload/command, receiving gate, recovery and stop
 
 #### Scenario: Current pending answer
-- **WHEN** the owner answers only the still-current explicit procedural question
-- **THEN** the agent resumes that procedure without recursive confirmation, but performs required reset/establishment for an entry change
+- **WHEN** the owner answers only the still-current specific question asked by unfinished frame confirmation
+- **THEN** the agent resumes that same confirmation without a top-level call, still performing required reset/establishment for an entry change
 
 #### Scenario: Mixed pending answer
 - **WHEN** the answer includes extra scope, a target change or conflicting restriction
@@ -354,11 +391,11 @@ otherwise modify that project.
 
 ### Requirement: Private observation transport is bounded and mechanically verified
 
-The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write. This refreshed observation SHALL support a later current pending-answer reset without another confirmation, subject to binding, generation and applicable-source checks. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
+The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write. This refreshed observation SHALL preserve sequential binding, generation and applicable-source freshness. It SHALL NOT extend the confirmation-response exception beyond completed establishment: a later workflow-question answer normally invokes confirmation. A direct answer to an unfinished active frame-confirmation question may resume required reset without recursion. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
 
 #### Scenario: Established state leaves a current observation
-- **WHEN** sequential confirmation, optional approved reset and establishment succeed, then the owner answers the current pending entry-change question
-- **THEN** the sole refreshed note validates reset from that established state without an intervening confirmation and the returned A permits fresh establishment under the approved authority
+- **WHEN** sequential confirmation, optional approved reset and establishment succeed, then a lifecycle workflow asks an entry-change question and the owner answers
+- **THEN** the answer normally confirms first; note freshness permits only qualified generation/binding/context-checked reset and establishment, without implying a workflow-answer exception
 
 #### Scenario: Changed state invalidates observation
 - **WHEN** reset/establish compares a note against changed accepted generation
@@ -522,14 +559,14 @@ artifact without adding another logger, transcript store, ledger, or service.
 
 ### Requirement: One canonical Human Acceptance journey is complete
 
-The change SHALL provide one chronological Markdown journey containing actual
+The change SHALL provide one chronological Markdown evidence journey that links retained observations, focused probes and the short integration smoke, containing actual
 owner input, action-type conclusion, confirmation command, complete instruction,
 governing reads, annotations, semantic establishment input and command, complete result,
 rendered header and actual client placement, checkpoint and snapshot,
 committed-blob verification, footer, ordinary-entry recovery, and relevant stale and
 target-mismatch behavior. It SHALL contain no hidden reasoning. `evidence.md`
 SHALL summarize and link rather than duplicate it. The corrected journey SHALL
-also cover normal entry with the bounded pending-answer exception, all four working modes, discussion with null entry, unchanged entry across related governed questions and approved clearing on departure to operations, workflow-owned restrictions and hold, target switch
+also cover normal entry with the frame-confirmation-only answer exception and normally confirmed workflow answers, initial selected-entry handoff and its independent gate, all four working modes, discussion with null entry, unchanged entry across related governed questions and approved clearing on departure to operations, workflow-owned restrictions and hold, target switch
 without old-target facts, evidence-based return to a still-authorized target
 and refusal after revocation, direct fresh
 results, and consistent opening/control-return presentation. Historical

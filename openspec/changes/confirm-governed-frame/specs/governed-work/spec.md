@@ -22,7 +22,7 @@ The frame standard SHALL own strict current working-state structure and GOVERNED
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-New messages SHALL await normal confirmation except exact answers to the current reconstructable pending procedural question. GOVERNED continuation compares target then entry; unchanged continuation terminates without accepted-state/provenance write. Genuine owner-approved departure/entry change SHALL reset and follow the returned A for complete establishment. Automatic successors and reviewer choices SHALL not change originating entry merely to name current phase. Receivers consume exact predecessor handoff/current restrictions and own gates, not require name equality. The pending-answer exception is bounded and expires when consumed/superseded; entry-changing answers still reset/establish, new/mixed answers use whole-message ordinary entry. No future production lifecycle transition action is shipped here.
+New messages SHALL await normal confirmation except a direct answer within a specific reconstructable question asked by active frame confirmation because its current decision cannot yet finish. GOVERNED continuation compares target then entry; unchanged continuation terminates without accepted-state/provenance write. Genuine owner-approved departure/entry change SHALL reset and follow the returned A for complete establishment. Automatic successors and reviewer choices SHALL not change originating entry merely to name current phase. Receivers consume exact predecessor handoff/current restrictions and own gates, not require name equality. The confirmation-answer exception expires when consumed, superseded, confirmation completes or control passes to another workflow/activity. Questions from lifecycle workflows, operations, DIRECT or ordinary discussion do not qualify; their owner answers SHALL confirm normally. Entry-changing confirmation answers still reset/establish; new/mixed answers use whole-message ordinary entry. No future production lifecycle transition action is shipped here.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** exact authorized predecessor handoff is valid and Plan Review Preflight passes
@@ -45,12 +45,47 @@ New messages SHALL await normal confirmation except exact answers to the current
 - **THEN** receiver uses exact handoff and own gate without phase-driven state write
 
 #### Scenario: Reviewer-choice pending answer
-- **WHEN** the owner answers only a current explicit reviewer-choice question
-- **THEN** that procedure resumes without normal confirmation or frame change solely for the choice
+- **WHEN** a lifecycle review workflow asks a reviewer-choice question and the owner answers it
+- **THEN** the answer invokes ordinary confirmation before workflow continuation, without changing the frame solely for reviewer choice
 
 #### Scenario: Entry-changing pending answer
-- **WHEN** the owner answers a current authority question by granting Execute
-- **THEN** procedure resumes without recursive entry but reset/A/establish Execute precedes admission
+- **WHEN** active frame confirmation asks which lifecycle entry the owner authorizes because it cannot finish, and the direct answer grants Execute within that question
+- **THEN** that same confirmation resumes without recursion, and any required reset/A/establish Execute precedes receiving admission
+
+### Requirement: Initial authorized-entry handoff uses the confirmed frame
+
+Immediately after Procedure A successfully establishes a new GOVERNED frame,
+a non-null authorizedEntry SHALL produce one shared managed handoff to that
+selected lifecycle skill. The agent SHALL read the exact selected skill now and
+enter its applicable admission path using the newest owner message and confirmed
+target/entry. Governance qualification SHALL NOT repeat absent a concrete
+contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
+readiness, exact admission, scope, permission/effects, records, checkpoints,
+review/acceptance and downstream handoffs. Selection alone admits no workflow
+and authorizes no effect. Null entry SHALL enter no lifecycle skill and continue
+only governed discussion/inspection. This initial rule SHALL NOT force later
+workflow phase to equal originating authorizedEntry or rewrite it for an
+automatic canonical successor.
+
+#### Scenario: Frame confirmation clarification receives a direct answer
+- **WHEN** active frame confirmation cannot select between two governed targets and asks that exact distinction, then the owner answers only that question
+- **THEN** the same confirmation resumes without a new top-level call, performing its required establishment and handling failure truthfully
+
+#### Scenario: Workflow question receives an owner answer
+- **WHEN** confirmation has finished and Change Initiate or another lifecycle workflow asks an authoring, approval, rejection or clarification question
+- **THEN** the next owner answer invokes ordinary governance.confirm-frame before that workflow consumes the answer
+
+#### Scenario: New governed establishment selects a non-null entry
+- **WHEN** Procedure A successfully establishes a GOVERNED frame with an owner-authorized compatible non-null entry
+- **THEN** the shared handoff names the exact selected skill and the agent enters its applicable gate with confirmed meaning rather than repeating Governance qualification
+
+#### Scenario: New governed establishment has no lifecycle entry
+- **WHEN** Procedure A establishes a GOVERNED frame with null authorizedEntry
+- **THEN** the initial instruction enters no lifecycle skill and answers/discusses/inspects only the confirmed target
+
+#### Scenario: Later automatic successor differs from the original entry
+- **WHEN** an admitted Change Initiate or Change Execute workflow later reaches Plan Review or Change Review through a qualified canonical handoff
+- **THEN** the receiver applies its own gate under unchanged originating entry without rerouting back to the original skill solely because phase changed
 
 ### Requirement: Non-governed working modes retain continuity without a frame
 
@@ -145,7 +180,7 @@ Only a current GOVERNED frame SHALL supply reusable target/entry/provenance inpu
 
 ### Requirement: Current-input applicability is checked proportionately
 
-Current-input interpretation SHALL consider authentic owner messages and consequential evidence before reliance. Normal confirmation uses cheap repository/worktree/branch/session/current-state facts; A/reset selects compact acquisition context and establish rechecks only selected relevant facts. HEAD, dirt, task progress and source-wide digests are not automatic normal-turn invalidators. Missing/unusable context requires truthful reconstruction or bounded stop. Current pending answers resume their procedure; new/mixed messages reconfirm whole-message meaning. Confirmation's bounded private note is disclosed and unchanged continuation writes no accepted state.
+Current-input interpretation SHALL consider authentic owner messages and consequential evidence before reliance. Normal confirmation uses cheap repository/worktree/branch/session/current-state facts; A/reset selects compact acquisition context and establish rechecks only selected relevant facts. HEAD, dirt, task progress and source-wide digests are not automatic normal-turn invalidators. Missing/unusable context requires truthful reconstruction or bounded stop. Only current direct answers within a question asked by unfinished frame confirmation resume without recursion; answers to later workflow/activity questions confirm normally. New/mixed messages reconfirm whole-message meaning. Confirmation's bounded private note is disclosed and unchanged continuation writes no accepted state.
 
 #### Scenario: Unchanged ordinary turn
 - **WHEN** the agent invokes confirmation at the beginning of a governed response and the current input is related with no relevant binding or action-relevant observation changed
@@ -157,7 +192,7 @@ Current-input interpretation SHALL consider authentic owner messages and consequ
 
 #### Scenario: Agent knows when to invoke confirmation
 - **WHEN** root instructions or an applicable lifecycle skill governs the response
-- **THEN** the managed trigger requires awaited no-argument confirmation except a direct current pending answer, with whole-message entry for new/mixed input
+- **THEN** the managed trigger requires awaited no-argument confirmation except a direct current frame-confirmation answer within its exact question, with whole-message entry for new/mixed input
 
 #### Scenario: Workflow is entered during a response
 - **WHEN** the agent enters another governed workflow after confirming the frame in the same response
@@ -241,7 +276,7 @@ DIRECT SHALL have no governed target/entry/scope object, but its concrete activi
 
 ### Requirement: Owner-directed transitions and procedural replies preserve current permission
 
-Inference SHALL yield a recommendation and reason before transition-dependent effects. Owner approval is required for inferred departure and explicitly for leaving GOVERNED; clear current Direction can already supply it. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. An exact direct answer to the current explicit reconstructable pending question resumes it; consumption/new confirmation ends that exemption. New/mixed replies use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission. Each returned asking step SHALL state affirmative, rejection, unclear and new/mixed outcomes: exact approval continues the named approved step and performs reset only when departure/entry changes require it; rejection preserves state and forbids the rejected effect; unclear asks and remains pending; new/mixed uses whole-message ordinary confirmation with immediate restrictions. Additional owner-approved scope within the same DIRECT task SHALL continue without mode reset, subject to protected-implication warning and informed choice where applicable. A different direct activity still resets after approval. OPERATE instructions offering DIRECT SHALL include its complete scope/warning/exception rules before the owner chooses.
+Inference SHALL yield a recommendation and reason before transition-dependent effects. Owner approval is required for inferred departure and explicitly for leaving GOVERNED; clear current Direction can already supply it. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. Only an exact direct answer to a specific reconstructable question asked by active unfinished frame confirmation resumes it without a top-level call; consumption, supersession, confirmation completion or handing control elsewhere ends that exemption. Later workflow/activity answers SHALL invoke ordinary confirmation. New/mixed replies use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission. Each returned asking step SHALL state affirmative, rejection, unclear and new/mixed outcomes: exact approval continues the named approved step and performs reset only when departure/entry changes require it; rejection preserves state and forbids the rejected effect; unclear asks and remains pending; new/mixed uses whole-message ordinary confirmation with immediate restrictions. Additional owner-approved scope within the same DIRECT task SHALL continue without mode reset, subject to protected-implication warning and informed choice where applicable. A different direct activity still resets after approval. OPERATE instructions offering DIRECT SHALL include its complete scope/warning/exception rules before the owner chooses.
 
 #### Scenario: Inferred departure pending
 - **WHEN** the agent infers an unrelated activity from GOVERNED
@@ -256,8 +291,8 @@ Inference SHALL yield a recommendation and reason before transition-dependent ef
 - **THEN** no duplicate approval ceremony is required; reset/A precedes the new activity
 
 #### Scenario: Current exact answer
-- **WHEN** owner answers only the current pending question
-- **THEN** resume its procedure without recursive entry and apply any required state transition
+- **WHEN** owner answers only the current question asked by unfinished frame confirmation
+- **THEN** resume that same confirmation without recursive entry and apply any required state transition
 
 #### Scenario: Mixed or superseded answer
 - **WHEN** reply includes new scope/restriction or refers to a superseded question
@@ -395,9 +430,9 @@ Private state SHALL use one current working state or explicit empty, small core,
 
 ### Requirement: Canonical concise governance surfaces
 
-The kit SHALL give each meaning/procedure one canonical owner: managed root/template short invocation trigger with current pending-answer exception; frame standard strict state/applicability; routing complete titled semantic hierarchy; Governance shared authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; inert A–E sources instruction order; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
+The kit SHALL give each meaning/procedure one canonical owner: managed root/template short invocation trigger with frame-confirmation-only answer exception; frame standard strict state/applicability; routing complete titled semantic hierarchy; Governance shared authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; inert A–E sources instruction order; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
 
-Ordinary new messages SHALL await confirmation; exact answers within a still-current reconstructable pending procedural question resume it, and the exception expires when consumed/superseded. New/mixed messages require whole-message entry. State/labels/facts/display never grant authority. Only GOVERNED has a current frame. Unchanged continuation writes no accepted state; an explicitly allowed private observation note is disclosed. Missing/failed confirmation stops dependent work without a renamed immutable-source fallback. Remote-only external advisors follow exact advisory handoff and gain no local mutation/runtime authority; qualified local advisors follow installed entry.
+Ordinary new messages SHALL await confirmation. The sole exception is a direct answer within a specific reconstructable question asked by unfinished frame confirmation. It resumes that same confirmation and expires on consumption, supersession, completion or control passing elsewhere. Lifecycle, operational, DIRECT and ordinary discussion answers SHALL confirm normally. New/mixed messages require whole-message entry. State/labels/facts/display never grant authority. Only GOVERNED has a current frame. Unchanged continuation writes no accepted state; an explicitly allowed private observation note is disclosed. Missing/failed confirmation stops dependent work without a renamed immutable-source fallback. Remote-only external advisors follow exact advisory handoff and gain no local mutation/runtime authority; qualified local advisors follow installed entry.
 
 Every distributed skill SHALL stay followable from eligibility through stop, retain its gate/authority and conditional source use, and avoid unrelated wrapper changes. Shared interface changes identify canonical owners and all directly affected consumers/intentional copies/links. Clear communication precedes metadata and preserves conditions/safeguards. Templates are not duplicate policy owners, READMEs orient humans and generated projections are generated. Broader platform/default qualification remains separate.
 
