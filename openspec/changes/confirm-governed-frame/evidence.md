@@ -10524,3 +10524,27 @@ captures, generated upstream OpenSpec skills, accepted specifications and roadma
 records are preserved. Checkpoint the correction with its governed-frame blob
 and immediately enter Change Review Preflight. The enclosing change still has
 12 earlier incomplete tasks; this delivery does not claim acceptance readiness.
+
+
+### CF-UX-RECOVERY checkpoint and automatic review return
+
+Delivery checkpoint: `3d3d4adb23ba5470c6e2178258102f7931218f35`, 34 scoped files.
+Its committed `.osgk/governed-frame.yaml` exactly matches the qualified snapshot
+SHA-256 `d3bab605c1e6f5441055b0426e22c4a354d1bf9f83def9ac9cf34f721c9fbcc0`.
+Only the pre-existing prepared-journey edit remained outside the checkpoint;
+its original 86-added/1666-deleted diff was unchanged. No push occurred.
+
+Automatic Change Review Preflight reused this frozen scope and passed fresh
+OpenSpec 1.8.0/Doctor, structured Status, Apply context, branch/worktree and
+actual Paseo session-placement checks. CLI progress is 230 complete / 242 total,
+12 remaining; Task 31 is complete. The skill requires incomplete enclosing
+delivery to return to Execute, so no full review or Human Acceptance request was
+performed. Findings records the exact outstanding task identities and proof
+boundary. Review did not alter implementation, protected planning or tasks.
+
+This preflight record is a linked successor to the relied-upon delivery commit;
+it preserves that checkpoint and its evidence. Same-context rewrite clarified
+the distinction between completion of the approved correction, mechanical proof,
+review admission and whole-change acceptance, retaining all limitations. The
+remaining live-probe/smoke authority and final reconciliation belong to the
+existing proof plan, outside the approved correction batch.

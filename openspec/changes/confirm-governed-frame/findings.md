@@ -4643,3 +4643,30 @@ Stage 2 accepts this exact packet. The simpler prose-only approach cannot fix
 the runtime mismatch guard or footer contract. Reuse existing procedures,
 private observation and locks; no additional coordination mechanism is needed.
 Return the corrected complete plan to Plan Review before execution.
+
+
+### CF-UX-RECOVERY Execute return and Change Review Preflight
+
+Automatic return from frozen correction checkpoint
+`3d3d4adb23ba5470c6e2178258102f7931218f35`. Coverage is bounded: Task 31 implements
+the exact approved correction at plan checkpoint `1c0cee4e`, with the affected
+source/consumer/test/document scope and evidence checklist recorded in evidence.
+The authorized review entry is independent of the originating stored entry name.
+No new or effectively new delivery, isolated dispatch or outside advice is claimed.
+
+Fresh exact-version preflight/Doctor, structured Status and Apply context confirm
+canonical branch/worktree/session placement, complete planning artifacts and
+230/242 completed tasks. Task 31's four items are complete. The 12 remaining
+items are 28.10, 29.9–29.12, 30.9, 30.10.1–30.10.2, 30.11,
+30.12.1–30.12.2 and 30.13. Under Change Review's completeness gate, the enclosing
+delivery remains incomplete and returns to Execute. No full Stage 1/Stage 2
+success, Human Acceptance readiness or acceptance is asserted.
+
+The correction's execution checks cover the revised mechanical contracts and
+instruction delivery. They do not discharge the earlier live-behavior and
+composition claims. Later work must use the existing claim-level proof plan and
+its separately qualified live-run authority, preserving prior terminal results.
+This return does not reopen or require fresh approval for the completed Task 31
+implementation. No correction defect was identified by its scoped checks; that
+is an execution result, not an independent review verdict. No roadmap,
+publication, archive or acceptance effect occurs.
