@@ -4484,3 +4484,27 @@ Status: pending owner decision. Prefer update now because the active roadmap
 then describes the owner-approved product/proof while preserving Item 1 and
 all later strategic boundaries. This approval would still exclude implementation,
 live observation, HA, default rollout, publication, merge, archive and completion.
+
+## Owner roadmap deferral and standalone stable return — 2026-10-02
+
+The owner explicitly answered: “Defer roadmap update.” This consumes the
+pending CWS-EA-RM-01 decision and selects defer/skip under the canonical roadmap
+impact rule. Preserve the previous assessment and proposed correction as history;
+their pending status is superseded by this disposition. The roadmap and its
+architecture brief are unchanged. Their broad response exception and long-canary
+proof passages remain a recorded divergence.
+
+Treat confirm-governed-frame as standalone for this correction and downstream
+lifecycle disposition. Historical cli-agent-actions Item 1 provenance and links
+remain locators, not a claim of current roadmap fit. Apply no roadmap pointer,
+status, dependency, completion or later-item effect. The established change
+target and Plan Review entry remain unchanged; mode for lifecycle presentation
+is now change-driven. No plan requirements, tasks or implementation scope change
+as a result of this deferral.
+
+Stage 2 accepts the owner disposition. The corrected complete plan reviewed at
+cfd29ed351026eda7a9f0af6410dea44f61a9d0a is stable as a standalone change, with
+CWS-EA-01–05 incorporated, unchanged AE1–AE5/HA1–HA3 acceptance preview, and
+implementation/proof still incomplete. The roadmap divergence does not block
+standalone stability. Stop before Change Execute: exact authority for implementing
+the corrected meaning or dispatching live observations has not been supplied.

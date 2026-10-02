@@ -9529,3 +9529,33 @@ and permission exclusions. Review metadata, IDs, hashes and evidence counts are
 retained outside the owner explanation for traceability. The roadmap question
 is unresolved because this approval covered change-local planning only; it is
 not answered by elapsed time or the plan's existing roadmap link.
+
+## Roadmap deferral receipt and final planning disposition — 2026-10-02
+
+Source: current owner message, “Defer roadmap update.” Ordinary standalone
+governance.confirm-frame retained the existing GOVERNED change target and
+osgk-plan-review entry without accepted-state writes. The supplied answer
+qualifies Stage 2 disposition only, not Execute or live-run authority.
+
+Fresh exact OpenSpec 1.8.0 preflight passed Doctor, Status, Apply/Archive context
+and registered non-primary placement at 19e659db905ce98576b9d3b9dd2933a925bb3c94.
+Status reports the complete schema plan. Review-record-only scope preserves the
+reviewed substantive plan, earlier delta/link/task checks, historical evidence
+and 220/236 delivery progress with 16 remaining tasks. No repeated cognitive
+review, runtime suite, live observation or roadmap mutation is needed for this
+choice. Strict validation and diff checks qualify this record successor.
+
+CWS-EA-RM-01 is dispositioned defer/skip. The change proceeds as standalone,
+claims no current roadmap fit, and grants no roadmap pointer/status/dependency/
+completion/later-item effect. The proposed roadmap correction remains available
+for separately authorized future Roadmap Develop work, with no scheduled or
+automatic follow-up. Earlier pending-decision passages are historical and are
+superseded by this receipt. Standalone plan stability is established; delivery,
+HA1–HA3, default rollout, publication, merge, archive and completion remain open
+and separately governed. Implementation and live observations remain excluded.
+
+Same-context rewrite: the owner return leads with the recorded deferral and
+standalone stable plan, then states delivery's open authority boundary. Compare
+with the owner's exact choice: no roadmap action or new work is added, and no
+acceptance or execution is inferred. Required state and checkpoint metadata
+remain in the footer.
