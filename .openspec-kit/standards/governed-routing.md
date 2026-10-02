@@ -54,8 +54,8 @@ repository evidence and is not stored in the frame.
 | Kind | Meaning and evidence |
 | --- | --- |
 | Roadmap | A strategic objective owned by Roadmap Develop: strategy, sequence, dependencies or coordinated changes. Look under `roadmaps/<identity>/`. |
-| Change | A bounded planning and implementation unit owned by the OpenSpec change lifecycle. Look under `openspec/changes/<identity>/` and inspect its canonical branch evidence. |
-| Improvement | An opportunity owned by Improvement Capture. Use the project's actual packet paths under `improvements/`. A new opportunity need not yet have enough evidence for adoption; Capture investigates it. |
+| Change | A named, bounded project modification, such as adding a capability, fixing a defect or revising a workflow. Its plan defines scope, implementation tasks and completion criteria. Look under `openspec/changes/<identity>/` and inspect its canonical branch evidence. |
+| Improvement | An opportunity, such as a new feature, enhancement or bug fix, owned by Improvement Capture. Use the project's actual packet paths under `improvements/`. A new opportunity need not yet have enough evidence for adoption; Capture investigates it. |
 
 Explicit owner meaning outranks branch/workspace names. Use the current conversation, named target, current frame when applicable, and the supplied catalog with its source and coverage. A branch is evidence, never an instruction to adopt that target.
 
@@ -66,14 +66,8 @@ When governed work is indicated but more than one target remains plausible, ask 
 #### Owner-authorized lifecycle entry
 
 `authority.authorizedEntry` records the workflow the user authorized entering.
-It does not name the current phase. Use this compatibility table:
-
-| Target | Non-null owner-authorized entry |
-| --- | --- |
-| New or existing roadmap | `osgk-roadmap-develop` |
-| New change | `osgk-change-initiate` |
-| Existing active change | `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-execute`, `osgk-change-review`, `osgk-change-complete` |
-| New or existing improvement | `osgk-improvement-capture` |
+It does not name the current phase. Select a compatible entry from the user's
+intent using [Entry routes](#entry-routes).
 
 For any clear governed target with no clear lifecycle-entry grant, use JSON `null` for `authorizedEntry`. This supports questions/advice without admitting a lifecycle workflow. Null is not another route and does not replace resolution of an ambiguous request for consequential lifecycle action.
 
@@ -83,18 +77,50 @@ A newly authorized entry or genuine revocation requires state reconciliation. A 
 
 ##### Entry routes
 
-These are the supported entries, their skill locations and purposes. The
-selected skill checks its own prerequisites and permitted work.
+Use this table to identify the requested workflow and compatible target. The
+intent descriptions explain what each workflow handles; they do not certify
+the target's readiness. The receiving skill checks prerequisites and permitted
+work after frame establishment.
 
-| Route | Use when |
-| --- | --- |
-| [`osgk-roadmap-develop`](../../.agents/skills/osgk-roadmap-develop/SKILL.md) | Develop or revise roadmap strategy |
-| [`osgk-improvement-capture`](../../.agents/skills/osgk-improvement-capture/SKILL.md) | Investigate and record an improvement opportunity |
-| [`osgk-change-initiate`](../../.agents/skills/osgk-change-initiate/SKILL.md) | Create a first complete change plan |
-| [`osgk-plan-review`](../../.agents/skills/osgk-plan-review/SKILL.md) | Review a complete plan |
-| [`osgk-change-execute`](../../.agents/skills/osgk-change-execute/SKILL.md) | Deliver a stable reviewed plan |
-| [`osgk-change-review`](../../.agents/skills/osgk-change-review/SKILL.md) | Review delivered work |
-| [`osgk-change-complete`](../../.agents/skills/osgk-change-complete/SKILL.md) | Complete reviewed, accepted work |
+| User intent | Compatible target | Authorized workflow |
+| --- | --- | --- |
+| Develop or revise project strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
+| Investigate and record an improvement opportunity, such as a new feature, enhancement or bug fix | New or existing improvement | [`osgk-improvement-capture`](../../.agents/skills/osgk-improvement-capture/SKILL.md) |
+| Create or finish the first complete plan for a specific project modification | New or existing active change | [`osgk-change-initiate`](../../.agents/skills/osgk-change-initiate/SKILL.md) |
+| Review or provide feedback on a complete plan, including proposed revisions after implementation has started | Existing active change | [`osgk-plan-review`](../../.agents/skills/osgk-plan-review/SKILL.md) |
+| Implement or resume a reviewed plan, or address implementation feedback while delivery is incomplete | Existing active change | [`osgk-change-execute`](../../.agents/skills/osgk-change-execute/SKILL.md) |
+| Review or provide feedback on completed implementation and its supporting evidence | Existing active change | [`osgk-change-review`](../../.agents/skills/osgk-change-review/SKILL.md) |
+| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../.agents/skills/osgk-change-complete/SKILL.md) |
+
+Plan Review concerns the plan, whether implementation is unstarted, partial or
+complete. An unfinished first plan returns to Change Initiate. Feedback on
+unfinished implementation stays with Change Execute; proposed plan revisions
+pass through Plan Review before execution resumes. Completed delivery is ready
+for Change Review, not necessarily accepted. Feedback alone does not authorize
+every suggested modification; explanatory questions need not enter formal review.
+
+##### When target status helps interpret intent
+
+Use reliable conversation and workflow evidence first. If the requested entry
+is clear, establish it and let the receiving skill assess readiness. Do not run
+lifecycle checks on every confirmation or withhold a clear entry merely because
+its prerequisites have not yet been checked.
+
+If status is needed to distinguish plausible intents, inspect only the missing
+fact. For an OpenSpec change, use `openspec status --change <identity> --json`
+for schema-reported artifacts and `openspec instructions apply --change
+<identity> --json` for task progress and context-file paths. Follow the
+[OpenSpec diagnostic guidance](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
+Apply readiness alone does not prove a complete plan, and checked tasks alone
+do not prove completed delivery, stable review or acceptance. Read the relevant
+plan, delivery evidence and review/acceptance records identified by the linked
+skill. For roadmaps and improvements, consult their owning skill and target
+records. Resolve missing or conflicting evidence; ask the user only for intent
+or a decision that the available evidence cannot establish.
+
+This inspection helps interpret the request; it does not admit a workflow.
+Keep completion state out of the frame. The receiving skill independently
+checks admission and handles unmet prerequisites under its own procedure.
 
 ##### Supporting evidence
 

@@ -10257,3 +10257,52 @@ Task 30.14 is complete; the twelve previous outstanding tasks, live-proof
 permissions, HA1–HA3 and completed-delivery Change Review remain pending.
 No live probe, external reviewer, publication, roadmap mutation or acceptance
 was performed. This checkpoint completes the approved documentation work only.
+
+## Entry intent table and status guidance — 2026-10-02
+
+Owner direction: implement the consolidated intent/target/route table, name new
+features, enhancements and bug fixes as improvement examples, and explain how
+agents obtain target-status evidence without moving lifecycle admission into
+frame establishment. This is a bounded continuation of Task 30.14 under the
+reviewed documentation consolidation, not a new completion or acceptance gate.
+
+Run: `entry-intent-table-20261002`; workflow: Change Execute; target:
+`confirm-governed-frame`; session: current bound Paseo worktree. Immutable base
+and predecessor: `07c86e76a01b644e00914d3e13daf72439c85003`. The successor is
+this record's containing `execute:` checkpoint; expected tree is that base plus
+the routing standard, route parser, existing route tests and this record.
+The unrelated prepared-agent-journey edits are excluded.
+
+The standard now defines a change concretely and combines the compatibility
+and route inventories into one table. It distinguishes complete-plan feedback
+from unfinished-implementation feedback and completed-delivery feedback.
+Compatible target kinds remain unchanged. Completion descriptions explain
+intent; they are not confirmation gates. The receiving skill owns prerequisite
+checks and handling of unmet prerequisites. Null authority and automatic
+handoffs retain their existing meaning.
+
+Status guidance first reuses reliable context, then permits a narrow read when
+needed to distinguish plausible intents. It references OpenSpec Status/Apply
+and owning-skill evidence, preserving the distinctions between artifact
+existence, plan completeness, task progress, delivery proof, stable review and
+acceptance. No lifecycle supplier was added to confirmation, no readiness check
+was added to establishment, and no status was added to the frame.
+
+Same-context rewrite targets were the target definitions, combined entry table
+and conditional evidence guidance, for agents interpreting user intent. The
+rewrite replaces vague outcome wording, removes the separate compatibility
+table and keeps readiness out of its target column. Compared with the previous
+rules and Plan Review/Execute/Change Review eligibility, it preserves target
+compatibility, assessment versus effect authority, null entry, independent gates
+and later handoffs. Route identifiers and linked skill paths are retained as
+machine-consumed metadata. No unresolved meaning remains in this bounded edit.
+
+Validation: the existing acquisition/compatibility, seven-route metadata and
+handoff parity, null-entry and unsafe-source tests passed (4 tests). Documentation
+and generated fact-catalog checks passed (5 tests). OpenSpec 1.8.0 preflight,
+actual Paseo/worktree placement and strict change validation passed. The route
+parser consumes the new three-column table while preserving identifier, path
+and frontmatter checks. Tests use the existing disposable fixture; no new proof
+apparatus is needed. These checks establish mechanical delivery, not agent
+judgment. The twelve outstanding tasks, live-proof permissions and Human
+Acceptance remain pending; this edit does not complete the enclosing change.

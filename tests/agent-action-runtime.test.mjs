@@ -233,11 +233,12 @@ test('owner-entry compatibility is exact for every target state', () => {
 test('every canonical entry resolves metadata and establishes one initial handoff with JSON/agent parity',async()=>{
   const governance=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   const table=governance.split('##### Entry routes\n')[1].split(/^#{1,5} /mu)[0];
-  const rows=table.split('\n').filter(line=>line.startsWith('| [`osgk-'));
-  assert.ok(rows.length>0);
+  const rows=table.split('\n').filter(line=>line.includes('| [`osgk-'));
+  assert.equal(rows.length,7);
   for(const row of rows){
-    const [cell,purpose]=row.split('|').slice(1,-1).map(value=>value.trim());
+    const [purpose,target,cell]=row.split('|').slice(1,-1).map(value=>value.trim());
     const [,id,locator]=cell.match(/^\[`([^`]+)`\]\(([^)]+)\)$/u);
+    assert.ok(target);
     const route=await resolveRoute(fixture,id);
     assert.equal(route.route,id);assert.equal(route.path,locator.slice(6));assert.equal(route.purpose,purpose.trim());assert.ok(route.displayName);
     const kind=id==='osgk-roadmap-develop'?'roadmap':id==='osgk-improvement-capture'?'improvement':'change';
