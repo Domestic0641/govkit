@@ -2,7 +2,7 @@ frame:
   authority:
     authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner requests further simplification of the current confirmation contract, shared-rule placement, Governance and managed kernel, and descriptive governance procedure names."
+      - "User approved proceeding with the discussed confirmation simplification, mode definitions, mode instructions and approval-rule corrections: ok please proceed with the latest updates."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

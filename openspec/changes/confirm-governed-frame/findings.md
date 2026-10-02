@@ -4566,3 +4566,29 @@ no semantic task is passed. Pending live authority is deferred until owner-first
 review and the requested subsequent external review. No external agent, paid
 subject, remote write or publication is dispatched. Return the concrete document
 for owner inspection, preserving the completed implementation checkpoint.
+
+## Owner confirmation simplification — Stage 2 — 2026-10-02
+
+Source: current owner feedback and final “ok please proceed with the latest
+updates.” Accepted Direction CWS-SIMPLIFY: apply the exact definitions, approval
+rules and instruction delivery described in proposal/design “Approved
+confirmation simplification”. This is a local plan correction within the same
+current-state outcome, not an independent feature. Before: activity-based resets,
+unclear authority approval, selection/execution prose mixed and incomplete
+non-governed establishment instructions. After: reset only for mode/target/entry
+changes, approval for mode/target changes only, and shared mode instructions at
+both continuation points. Retain schema, storage, recovery, independent workflow
+and effect gates, historical evidence and pending live/HA tasks. No current
+roadmap-fit claim or roadmap effects; the previously recorded divergence stays.
+
+Minimum-sufficiency challenge: editing definitions alone leaves incomplete CLI
+instructions. The smallest complete correction reuses canonical sections and the
+existing renderer; no new state, command, registry, agent run or proof platform.
+Affected paths: proposal/design/tasks, agent-action-runtime and governed-work
+deltas, findings/plan-review; delivery paths are named in the design correction.
+Authority is the owner's detailed revisions and explicit proceed instruction;
+no repeat permission is needed. Route Change Update → Plan Review → already
+requested Execute. Validate deltas/strict OpenSpec, instruction composition and
+freshness, managed parity and actual output reading. Earlier same-mode-reset
+expectations are superseded, never relabelled passed. Existing journey-file dirt
+is excluded from this correction and its checkpoints.

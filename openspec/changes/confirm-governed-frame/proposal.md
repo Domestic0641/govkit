@@ -1,5 +1,20 @@
 ## Current CWS correction — 2026-10-01
 
+### Approved confirmation simplification — 2026-10-02
+
+The owner approved clearer mode definitions, a local definition of protected
+project meaning, and approval only for changing an established mode or governed
+target during confirmation. Initial establishment and authority reconciliation
+need no additional approval; explicit direction supplies transition approval.
+Different activities within the same mode no longer reset state. Separate mode
+selection from shared instructions delivered after establishment and unchanged
+continuation. Simplify the kernel, procedures and effect disclosure. The
+[design correction](design.md#approved-confirmation-simplification--2026-10-02)
+owns exact definitions, source placement, delivery and proof obligations.
+Historical evidence, pending live/HA tasks, and independent workflow/effect gates
+remain. This correction grants no roadmap or publication effects.
+
+
 ### Why
 
 The predecessor keeps a frame as memory even when the owner leaves governed work, repeats broad classification, and requires separate authority-amendment mechanics. The approved outcome is one small **current working state**, with instructions tailored to continuing that state. It remains Item 1 of the [reviewed roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits).

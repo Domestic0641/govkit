@@ -2592,3 +2592,45 @@ Resume the already-authorized Execute consolidation. Existing HA1–HA3,
 remaining live probes/smoke, final reconciliation and acceptance preview stay
 unchanged and pending. This review grants no new live-run, roadmap,
 publication, acceptance or completion authority.
+
+## Confirmation simplification correction — 2026-10-02
+
+Human Direction CWS-SIMPLIFY is preserved in findings. Source/base is
+`59786bbbe4789fe5d6ca2125785c58dc5fdd49e8`; the excluded pre-existing
+`evidence/cws-prepared-agent-journey.md` edit is not a dependency of this correction.
+OpenSpec 1.8.0 preflight, canonical worktree/startup/PASEO_AGENT_CWD and complete
+schema-reported planning status qualify the correction. The owner explicitly
+approved the presented definitions, transition rules and coordinated update.
+This is Change Update under active Execute, returning here before delivery.
+
+Preflight: bounded correction, Focused context-integrated review of known
+instruction and permission surfaces, human provenance. The four-mode semantic
+union, commands, storage/locks, target acquisition and independent lifecycle
+gates remain. Risk is lost approval/stop meaning or mode instructions delivered
+at the wrong time. No new external effect or apparatus is introduced. The
+existing renderer, five procedures and canonical standard permit direct proof;
+Git rollback remains available. Earlier activity-reset and output-layout claims
+are superseded; historical captures and pending live proof remain truthful.
+
+Stage 1 inspected changed proposal/design/deltas/tasks and the source procedure
+and renderer paths against all owner corrections. The complete design now owns
+realization and documentation/evidence treatment; proposal references it. A
+wording-only edit would leave the instruction-delivery gap. Adding a registry,
+state field or command is unnecessary. One canonical section per mode plus the
+existing renderer is sufficient. Protected meaning is explicitly defined; DIRECT
+has no governed target; authority updates reflect user instructions without
+inventing permission. Same-mode activity changes do not reset. Mode and target
+changes need approval; explicit direction already supplies it.
+
+Archive applicability: all current accepted scenario titles in modified
+requirements remain present. New runtime capability has no accepted counterpart.
+Changed scenarios explicitly replace same-mode reset and unclear header timing;
+no scenario is silently dropped. `skip_specs` remains absent. Strict validation
+passes. No accepted spec, roadmap or historical capture is edited.
+
+Stage 2: corrected plan stable for Task 30.15. Resume the owner's requested
+implementation. This result does not discharge the older live-probe/smoke,
+roadmap-alignment or human-acceptance obligations. Same-context rewrite covered
+the correction explanation, proposal summary, design, delta requirements,
+task and this record: simplified sequence/terms, retained exact commands and
+schema boundaries; no unresolved wording authority was inferred.

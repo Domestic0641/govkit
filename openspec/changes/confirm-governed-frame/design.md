@@ -1,5 +1,54 @@
 ## Current CWS design — 2026-10-01
 
+### Approved confirmation simplification — 2026-10-02
+
+The owner approved the conversation's coordinated revision, including the final
+DIRECT wording. This section supersedes earlier current-plan wording where it
+requires same-mode activity resets, extra authority-change approval, or mixes
+selection rules with instructions for working in a mode.
+
+GOVERNED develops or changes project capabilities or protected project meaning
+through governed lifecycle workflows with a roadmap, change or improvement
+target, including related discussion/inspection. OPERATE uses established
+project capabilities for their accepted purposes and intended effects. DIRECT
+develops or changes those capabilities or protected meaning outside GOVERNED,
+through actions directly instructed and approved by the user within the session;
+it has no governed target or lifecycle workflow. READ-ONLY covers standalone
+questions/information requests without file mutation outside the context of the
+other three modes. Define protected project meaning beside the definitions as
+agreed requirements, behavior, architecture, policies and workflow rules;
+substantive documentation changes count. Capability examples omit APIs.
+
+Confirmation requires user approval for changing an established mode or governed
+target; an explicit instruction already supplies it. Initial establishment,
+unchanged confirmation and reflecting user-granted/revoked entry authority need
+no additional approval. Apply revocations immediately. Clarify uncertainty and
+preserve state while a transition decision is pending. Different activities in
+the same non-governed mode do not reset state; action permissions remain with
+their existing owners. No lifecycle/effect approval checklist is added here.
+
+Separate selection/continuity decisions from instructions for working in each
+mode. Store each mode's instructions once in governed-routing and include the
+same section in establishment results and the unchanged-continuation path.
+Continuation must not restart the originating lifecycle entry. Establishment
+retains the initial selected-entry handoff and null-entry boundary. Include these
+sections in source freshness checks and preserve structured/native output meaning.
+Keep the empty-state output to selection rules, relevant facts and payload
+instructions; include target/status/JSON guidance at its consuming step. State
+absence once, introduce the task, shorten the confirmation-question reminder,
+state the step-5 stop explicitly, and disclose private writes in plain language.
+The kernel keeps invocation and a short reply exception; returned completion
+instructions require reporting mode and GOVERNED target/authorized workflow.
+
+Documentation scope: root/template kernel, governed-routing, five procedure
+sources, renderer/action selection metadata, runtime/getting-started guidance,
+and the existing testing guide. Reuse the current section renderer and tests;
+add no state fields, commands, registry or proof platform. Review actual output
+and approval paths; deterministic tests prove section delivery/parity/freshness,
+not agent judgment. Historical captures and pending live evidence/HA remain
+unchanged. No roadmap, publication, acceptance or completion effect is granted.
+
+
 ### Context and controlling realization
 
 See [proposal — Why](proposal.md#why). This design controls Task 30 and the three deltas. Historical designs below record delivered predecessor choices; their statements about dormant frames, requalify/amend/submit, zero private writes or unconditional turn entry do not control CWS delivery. Checked Task 29.1–29.8 remain truthful predecessor completion. The full [CWS packet](evidence/cws-stage1-packet.md) is local execution-fidelity support, qualified by the [six Stage 2 dispositions](findings.md#current-working-state-packet--plan-review-stage-2-2026-10-01) and [approved sequential-session divergence](findings.md#sequential-session-transport--owner-approved-correction-and-roadmap-handoff-2026-10-01). Reviewed roadmap source is `c65df4a241a78afecd335fd1c64ca107ac39a939`, adopted without deleting Issue #95/#98 history. Where packet §8 and its concurrency proof demand stronger per-decision identity, this design explicitly replaces only that demand with the approved sequential-session contract. The owner-approved [closure corrections](plan-review.md#cws-closure-corrections--owner-approved-stage-2-2026-10-01) and the complete correction instructions below qualify packet §§5–8 and §12. All other accepted realization remains controlling.
