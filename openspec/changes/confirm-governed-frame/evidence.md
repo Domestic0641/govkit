@@ -11196,3 +11196,25 @@ prepared-journey modification is excluded and its SHA-256 remains
 The correction introduces no roadmap/default/publication/HA effect and does not
 discharge pending live proof. Checkpoint this exact result and enter originating
 Change Review Preflight immediately; whole-change completion remains separate.
+
+### CF-CONTINUE-SHORT Change Review Preflight return
+
+Automatic entry from Execute checkpoint
+`2bcd2550238a6e57638b4eada61b2b1c7f9c24f9`, tree
+`840d13dd5e5455aca59842df11b5c5c02c281032`, against immutable base `13b1927d`.
+Coverage is bounded: one shared section selection/freshness addition, canonical
+reminder, two existing affected tests, guidance and owning records. No behavior,
+state contract, phase ownership or effect permission changed. Existing mechanical
+storage/isolation/history proof remains applicable; old full-body output captures
+remain historical rather than current rendering proof. The new focused checks
+and actual CLI read-through cover the changed delivery claim only.
+
+Fresh exact OpenSpec 1.8.0/Doctor and registered canonical placement pass. The
+committed governed snapshot matches the expected SHA-256. Structured Apply still
+reports 230/242 complete. The same 12 outstanding live-proof/reconciliation tasks
+mean whole-change delivery remains incomplete and returns to Execute under its
+later authority. No full substantive Change Review, HA readiness or acceptance
+is claimed. This does not reopen the completed user-requested presentation fix.
+The unrelated prepared-journey edit remains untouched. Record this bounded
+preflight result in one linked execute successor; do not amend the relied-upon
+delivery checkpoint, run unapproved live observations or publish.
