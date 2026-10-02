@@ -6,13 +6,45 @@ canonical [install-or-upgrade guide](install-or-upgrade.md).
 
 ## Ask for the outcome you need
 
-Describe the result in ordinary language. The agent first decides whether you
-are asking a question, providing feedback, operating an accepted project
-capability, or changing the project.
+Describe the result in ordinary language. The agent checks your intent before
+continuing and asks when a missing decision affects what it may do.
 
-Questions and ordinary operations do not create an OSGK development phase.
-Work that changes source, architecture, specifications, governing policy,
-workflows, or deployment contracts enters the governed lifecycle.
+## Understand confirmation
+
+Confirmation keeps the agent working on what you currently intend. It identifies
+one working mode:
+
+- **GOVERNED:** plan, discuss, deliver or review a roadmap, OpenSpec change or
+  improvement through its workflow.
+- **OPERATE:** use an existing capability for its accepted purpose.
+- **DIRECT:** make an approved, bounded project edit outside that lifecycle.
+- **READ-ONLY:** answer a standalone question or inspect information.
+
+For governed work, the agent also confirms the **target** and the **workflow you
+authorized entering**. Together these are the governed frame. The frame does
+not track task progress or make a workflow ready to run. Each workflow checks
+its own prerequisites and permissions.
+
+The agent establishes this state when none exists. On later messages, it checks
+whether the current state still fits. Related questions usually preserve it.
+Selecting another target, leaving governed work, or granting or revoking entry
+authority may require clearing it and establishing the newly intended state.
+You do not need to run the commands or supply JSON yourself.
+
+For example, “Why does this plan need that test?” continues the current work.
+“Work on the reporting change instead” selects a different target.
+“Implement the reviewed plan” can authorize execution; asking about execution
+does not. “Stop editing” takes effect immediately.
+
+The agent may ask a question to finish confirmation. Your direct answer resumes
+that decision. Once confirmation is complete, answers to workflow questions
+receive the normal intent check. A reply that adds a separate request must be
+considered as a whole, rather than treating its first “yes” as blanket approval.
+
+Work affecting accepted behavior, policy or architecture normally uses GOVERNED.
+You may knowingly choose a bounded DIRECT edit after the agent explains the
+implications and recommends the governed route. That choice still needs exact
+scope and cannot waive unrelated permissions or safeguards.
 
 ## Follow the lifecycle
 
@@ -56,8 +88,8 @@ active phase or granting new authority.
 ## Find detailed guidance
 
 - [Kit overview](../README.md) — owner workflow and primary references.
-- [Governance](../GOVERNANCE.md) — authority, routing, declarations, stops, and
-  handoffs.
+- [Governance rules](../standards/governed-routing.md) — the decision rules used
+  by the agent, for readers who need the exact contract.
 - [Install or upgrade](install-or-upgrade.md) — the single user procedure for
   setup, upgrade, recovery, compatible harnesses, and the Pi extension.
 - [Improvement proposals](improvement-proposals.md) — capture and disposition

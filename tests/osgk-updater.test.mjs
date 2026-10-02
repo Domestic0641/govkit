@@ -260,7 +260,7 @@ test('instruction migration installs the authored sources and removes only retir
   const target = join(root, 'target'); const bundle = join(root, 'bundle');
   const action = parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml', 'utf8'));
   const paths = Object.values(action.procedures).map(procedure => procedure.path);
-  paths.push('.openspec-kit/templates/agent-instruction.md');
+  paths.push('.openspec-kit/templates/agent-instruction.md', '.openspec-kit/standards/governed-routing.md');
   const files = [];
   for (const path of paths) {
     const content = await readFile(path, 'utf8'); await put(bundle, path, content);
@@ -268,6 +268,7 @@ test('instruction migration installs the authored sources and removes only retir
   }
   await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
   const retired = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
+  retired.push('.openspec-kit/GOVERNANCE.md', '.openspec-kit/standards/governed-frame.md');
   for (const path of retired) await put(target, path, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched');
   const old = state(retired.map(path => ({ path, type: 'regular-file', sha256: digest('old'), executable: false })));
   await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(files), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });

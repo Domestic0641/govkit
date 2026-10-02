@@ -24,14 +24,14 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 - Read root `AGENTS.md` and confirm each new owner message, including answers
   to this activity's questions. Only unfinished frame confirmation may use
-  routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
   Standalone documentation assessment is READ-ONLY when it continues no
   current activity; an approved standalone edit batch is a DIRECT
   specialization with this skill's exact gate. Establish or transition under
   the returned procedure; create no fake target, documentation entry or scope
   ledger. A mode label does not authorize edits. Additional approved scope in
   the same DIRECT task needs no reset. Governed documentation retains its
-  target and lifecycle owner. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md)
+  target and lifecycle owner. Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md)
   when meaning or exact scope is conflicting or untrusted.
 - Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one

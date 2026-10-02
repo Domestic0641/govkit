@@ -8,8 +8,7 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 ## Governed-frame input
 
 Use the current confirmed target and authority under the shared
-[frame](../../../.openspec-kit/standards/governed-frame.md) and
-[routing](../../../.openspec-kit/standards/governed-routing.md) standards.
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
 Require `target.kind = change` and the exact existing change identity.
 Routing to this skill does not admit it. This skill owns its exact prerequisites,
 permitted effects, scope, records, checkpoint, and handoff. Reuse settled
@@ -19,7 +18,7 @@ or repeat confirmation solely for a same-turn handoff.
 
 Confirmation qualifies each new owner message before this skill continues,
 including answers to this workflow's own questions. Only unfinished frame
-confirmation can use routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity)
+confirmation can use routing's [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation)
 exception. After normal confirmation, this skill owns how approval, rejection
 or clarification affects its pending workflow decision. Apply stops and
 revocations immediately. No stored mode or frame supplies admission.
@@ -37,7 +36,7 @@ external-advisory standard; it does not use this local runtime.
 ## Required context
 
 - Read root `AGENTS.md` and use the current confirmed target and authority.
-  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
   meaning is missing, stale, changed, conflicting, or untrusted, or when this
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's

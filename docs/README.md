@@ -48,7 +48,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Need | Start here |
 | --- | --- |
 | Use the installed kit | [Kit README](../.openspec-kit/README.md) |
-| Understand the confirmation contract and workflow entries | [Governance contract](../.openspec-kit/GOVERNANCE.md) |
+| Find agent rules for confirmation, frame meaning and workflow entries | [Governance rules](../.openspec-kit/standards/governed-routing.md) |
 | Apply workflow declarations, safeguards, communication and control return | [Shared workflow rules](../.openspec-kit/standards/workflow-rules.md) |
 | Improve documentation | [Documentation-management guide](../.openspec-kit/docs/documentation-management.md) |
 | Research and preserve an evidence-backed project or Governance Kit improvement | [Owner-facing improvement proposal guide](../.openspec-kit/docs/improvement-proposals.md) and [flexible proposal template](../.openspec-kit/docs/templates/improvement-proposal.md) |
@@ -59,8 +59,6 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owning workflow skills](../.openspec-kit/README.md#use-the-primary-actions) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
-| Understand the governed-frame semantic contract | [Governed-frame standard](../.openspec-kit/standards/governed-frame.md) |
-| Apply contextual governed routing and successor entry | [Governed-routing standard](../.openspec-kit/standards/governed-routing.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect frame-confirmation facts without granting authority | [Generated agent-action fact catalog](../.openspec-kit/docs/generated/agent-action-facts.md) |
 | Use or maintain the supported Codex-through-Paseo current working-state action | [Agent-action runtime guide](../.openspec-kit/docs/agent-action-runtime.md) |

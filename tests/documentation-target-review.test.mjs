@@ -7,7 +7,7 @@ import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yam
 const read = path => readFile(path, 'utf8');
 const slug = heading => heading.toLowerCase().trim().replace(/[`*_]/g, '').replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 const documentationConsumers = [
-  'AGENTS.md', '.openspec-kit/GOVERNANCE.md', '.openspec-kit/templates/agents-block.md',
+  'AGENTS.md', '.openspec-kit/standards/governed-routing.md', '.openspec-kit/templates/agents-block.md',
   '.openspec-kit/standards/documentation-map.md', '.openspec-kit/standards/planning-and-exploration.md',
   '.openspec-kit/standards/review-and-response.md', '.openspec-kit/README.md', 'docs/README.md',
   '.openspec-kit/docs/documentation-management.md',

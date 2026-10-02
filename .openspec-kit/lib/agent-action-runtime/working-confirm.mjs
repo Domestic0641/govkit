@@ -60,7 +60,6 @@ async function sourceIdentity(root, selected) {
     ...(selected.facts.includes('target.catalog') ? [
       '.openspec-kit/lib/agent-action-runtime/targets.mjs',
       '.openspec-kit/lib/agent-action-runtime/routes.mjs',
-      '.openspec-kit/GOVERNANCE.md',
     ] : []),
   ];
   const digest = createHash('sha256');
@@ -68,7 +67,7 @@ async function sourceIdentity(root, selected) {
   const body = await readFile(join(root, selected.path), 'utf8');
   const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const titles = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
-  for (const title of titles) digest.update(title).update(section(rules, title)).update('\0');
+  for (const title of ['Questions during confirmation', ...titles]) digest.update(title).update(section(rules, title)).update('\0');
   return digest.digest('hex');
 }
 function visibleFacts(facts) {
@@ -82,6 +81,7 @@ async function render(root, result, facts, selected) {
   const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const body = await readFile(join(root, selected.path), 'utf8');
   const referenced = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
+  const questions = section(rules, 'Questions during confirmation').replace(/^## /u, '### ');
   const slices = referenced.map(title => section(rules, title));
   // Parent sections already contain their children; render each full body once.
   const uniqueSlices = slices.filter((slice, index) => !slices.some((parent, other) => other !== index && parent.length > slice.length && parent.includes(slice)));
@@ -91,7 +91,7 @@ async function render(root, result, facts, selected) {
   const reset = result.status === 'cleared'
     ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the Governance establishment procedure below from step 1.\n\n'
     : result.status === 'no-op' ? 'Current governance state was already empty; no accepted-state write occurred.\n\n' : '';
-  return `# Confirm current working state\n\n${reset}Current stored state: ${mode}. Applicability must be judged against the current message.${stored}\n\nEffect: ${result.effects.join('; ')}. This result grants no effect permission.\n\n## Procedure\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\nRules referenced\n\n${uniqueSlices.join('\n\n')}\n`;
+  return `# Confirm current working state\n\n${reset}Current stored state: ${mode}. Applicability must be judged against the current message.${stored}\n\nEffect: ${result.effects.join('; ')}. This result grants no effect permission.\n\n## Procedure\n\n${questions}\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\nRules referenced\n\n${uniqueSlices.join('\n\n')}\n`;
 }
 function observation(bound, record, currentCore, facts, selected, identity) {
   return {
@@ -104,8 +104,8 @@ function establishmentText(state, placement, route) {
   const governed = state.frame;
   const meaning = governed
     ? `Target: ${governed.target.kind} / ${governed.target.identity}\n${route
-      ? `Authorized workflow: ${route.displayName} (${route.route})\nPurpose: ${route.purpose}\n\nInitial next action: ${route.instruction}\nReuse the confirmed target and owner-authorized entry. Do not repeat Governance qualification unless the receiving workflow identifies a concrete contradiction.\nThis handoff does not itself admit the workflow or authorize its effects. The receiving workflow owns prerequisites, readiness, admission, scope, permissions, records, checkpoints, review, acceptance and downstream handoffs.`
-      : `Authorized workflow: none — discussion/inspection only\n\nInitial next action: do not enter a lifecycle workflow. Address the owner's governed question or inspection request using this confirmed target.\nNo lifecycle effect is authorized by this frame.`}`
+      ? `Authorized workflow: ${route.displayName} (${route.route})\nPurpose: ${route.purpose}\n\nInitial next action: ${route.instruction}\nThe skill checks readiness and permissions. Reconsider the frame only if it identifies a contradiction.`
+      : `Authorized workflow: none — discussion/inspection only\n\nInitial next action: do not enter a lifecycle workflow. Continue only the requested discussion or inspection of this target.`}`
     : `Governed frame: none.\nThis mode records continuity context, not permission for ${state.workingMode === 'operate' ? 'an operation' : state.workingMode === 'direct' ? 'an additional direct effect' : 'effects beyond read-only retrieval'}.`;
   const warning = placement?.status === 'mismatch'
     ? `\nPlacement mismatch: current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.`

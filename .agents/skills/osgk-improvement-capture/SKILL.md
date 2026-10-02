@@ -7,7 +7,7 @@ description: Investigate, research, recommend, and after exact approval preserve
 
 For qualified local governed work, confirm each new owner message, including
 answers to this workflow's questions. Only unfinished frame confirmation may
-use the shared [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity)
+use the shared [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation)
 exception. Apply stops and revocations immediately. Require
 `target.kind = improvement` with the exact proposed or existing improvement
 identity. The frame's compatible owner entry names this skill; it does not

@@ -31,7 +31,7 @@ project work to edit an installed copy.
 
 | Need | Entry points | Audience and owner |
 | --- | --- | --- |
-| Reusable governance and standards | `.openspec-kit/GOVERNANCE.md` and `.openspec-kit/standards/` | Kit source maintainers and installed agents; governance-kit source maintenance owns changes |
+| Reusable governance and standards | `.openspec-kit/standards/` | Kit source maintainers and installed agents; governance-kit source maintenance owns changes |
 | Reusable human orientation and guides | `.openspec-kit/README.md` and `.openspec-kit/docs/` | Kit source maintainers and installed project owners |
 | Reusable workflow procedures | The kit-delivered `.agents/skills/osgk-*/` directories | Kit source maintainers and installed agents |
 

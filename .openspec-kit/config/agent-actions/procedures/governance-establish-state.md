@@ -35,11 +35,8 @@ No governed frame is current.
      ./osgk governance.confirm-frame establish --state -
 
    Send the governed JSON shape shown below on standard input.
-   Read the complete result. On success, terminate this confirmation and
-   follow the shared [Initial authorized-entry handoff](../../../standards/governed-routing.md#initial-authorized-entry-handoff):
-   non-null entry reads and enters the selected skill's admission path now;
-   null entry answers or inspects the governed target without entering a
-   lifecycle workflow. On failure, follow its exact recovery instruction;
+   Read the complete result. On success, confirmation is complete: follow
+   the returned next action. On failure, follow its recovery instruction;
    do not claim establishment or proceed with dependent effects.
 
 6. Determine the non-governed mode.
@@ -61,8 +58,6 @@ No governed frame is current.
    Read the result. On success, terminate this procedure and continue under
    the selected capability, direct-action procedure, or informational request.
    The mode itself supplies no effect permission.
-
-At every pending question asked by this unfinished frame-confirmation procedure: exact approval continues the named next step through independent gates; rejection preserves current state and forbids the proposed effect; unclear answers preserve state and the pending decision and ask the missing clarification; new or mixed scope, target, request or restriction requires ordinary confirmation of the whole message. Apply holds and revocations immediately. Unknown, consumed or superseded pending context cannot use the procedural-response exception.
 
 Standard input means pass the complete JSON object to --state -. Governed example: {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":null,"provenance":["Current owner requests discussion of this change."]}}}
 

@@ -27,8 +27,8 @@ distributed into projects that use OSGK.
 
 - [Maintainer documentation index](docs/README.md) — find source architecture,
   release, testing, and maintenance guidance.
-- [Governance contract](.openspec-kit/GOVERNANCE.md) — understand authority,
-  lifecycle, and handoff rules shared with installed projects.
+- [Governance rules](.openspec-kit/standards/governed-routing.md) — agent rules
+  for working modes, targets and authorized workflow entries.
 
 Maintainer documentation belongs under `docs/`. It explains this source
 repository and is not a second installation manual.

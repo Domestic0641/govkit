@@ -29,11 +29,14 @@ owner-facing behavior and recovery rules.
 
 ## How the agent activates the kit
 
-The agent confirms current working state before answering or doing task work for a new message. Only a direct answer to a reconstructable question asked by unfinished frame confirmation resumes that confirmation; answers to workflow or activity questions confirm normally, and new/mixed requests reconfirm the whole message. Stops and revocations apply immediately. Describe your outcome in ordinary language.
+Describe your outcome in ordinary language. The agent checks your current intent
+and uses the appropriate working mode. For governed work, it confirms the
+target and the workflow you authorized, then follows that workflow's checks.
 
-The [routing rules](standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) define four working modes: GOVERNED for protected meaning and related lifecycle activity, OPERATE for accepted capability use, DIRECT for bounded owner-approved project changes, and READ-ONLY for standalone information. Governed work acquires a target and compatible authorized entry; other modes store only their marker. No mode grants permission. Protected DIRECT work requires an explained implication, GOVERNED recommendation and informed bounded owner choice.
-
-Confirmation replaces one private observation note and writes no accepted state or project files. Approved departures reset and establish complete state; unchanged continuation does neither. Support one active decision per session: new confirmation cancels the old decision. Overlapping decisions with unchanged generation are unsupported. The [runtime guide](docs/agent-action-runtime.md) explains exact commands, effects, checkpoints and owner-started fresh-session recovery.
+See [Understand confirmation](docs/getting-started.md#understand-confirmation)
+for the four modes, establishment, clarification and examples. The
+[runtime reference](docs/agent-action-runtime.md) is for maintainers inspecting
+commands, storage and recovery.
 
 ## Use the primary owner actions
 
@@ -101,14 +104,10 @@ setup or repair.
 
 ## Use focused reference material
 
-- [Governance](GOVERNANCE.md) — request interpretation, target and authority
-  confirmation, entry routing, declarations, stops, and handoffs.
-- [Review and response](standards/review-and-response.md) — Preflight, Stage 1,
-  Stage 2, review scope, corrections, proof, acceptance, and convergence.
-- [Governed frame](standards/governed-frame.md) — target and authority meaning,
-  evidence, persistence, and display boundaries.
-- [Governed routing](standards/governed-routing.md) — contextual input,
-  mode meaning, transition approval, pending replies, and receiving gates.
+- [Governance rules](standards/governed-routing.md) — agent criteria for modes,
+  targets, authorized entries, clarification and workflow progression.
+- [Shared workflow rules](standards/workflow-rules.md) — declarations,
+  safeguards, communication and control return after confirmation.
 - [Change boundaries](standards/change-boundaries.md) — minimum sufficient
   roadmap, outcome, plan, and implementation decisions.
 - [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle

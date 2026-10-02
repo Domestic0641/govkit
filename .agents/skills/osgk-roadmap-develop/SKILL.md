@@ -19,11 +19,11 @@ description: Research, author, maintain, and internally review one strategic roa
 - Read root `AGENTS.md` and use the current confirmed target and authority.
   Each new owner message, including answers to this workflow's questions,
   confirms normally. Only unfinished frame confirmation may use routing's
-  [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
   Apply stops and revocations immediately.
   Require `target.kind = roadmap` and the exact roadmap identity for local
   governed work; a new roadmap still passes this skill's own creation gate.
-  Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when either
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
   meaning is missing, stale, changed, conflicting, or untrusted, or when this
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's

@@ -10171,3 +10171,89 @@ judgment. Task progress remains 224/236. Existing live-probe/smoke authority and
 owner-first journey review remain pending; this cleanup dispatches no reviewer,
 paid subject or external action and grants no acceptance. Completed-delivery
 Change Review waits for the remaining delivery evidence as already recorded.
+
+## CF-DOC-01 — consolidated agent, user and maintainer guidance, 2026-10-02
+
+The owner approved the preceding documentation assessment. This delivery starts
+from `68886c4d`, uses the source-ownership plan correction at `d43381b8` and its
+bounded context-integrated Plan Review at `98a9b42e`, and completes Task 30.14.
+The pre-existing `evidence/cws-prepared-agent-journey.md` edit remains excluded.
+The plan correction reconciles the obsolete mandatory root-Governance locator;
+it does not authorize any new state, permission, roadmap or external effect.
+
+### Delivered ownership and consumers
+
+- Agent decision rules and the canonical entry table now live together in
+  `.openspec-kit/standards/governed-routing.md`. Removed root `GOVERNANCE.md`
+  and `standards/governed-frame.md`; frame meaning remains in the shared rules,
+  while shapes, storage and recovery remain in schemas/runtime reference.
+- Kernel invocation and its narrow reply exception remain intentionally visible
+  before CLI entry. The renderer includes the complete shared “Questions during
+  confirmation” section once above all five procedures. Removed their repeated
+  trailing answer paragraphs. The shared section participates in source guards
+  for both establishment and continuing-mode reset.
+- Entry resolution reads the same shared standard, preserving identifier,
+  safe-path and frontmatter checks. Establishment emits a short selected-skill
+  admission instruction or null-entry discussion/inspection instruction.
+  Later workflow progression has one concise shared rule; receiving skills
+  retain their own gates. No new registry, state field or schema was introduced.
+- The governed continuation procedure names different target, departure from
+  GOVERNED, and new/revoked entry authority explicitly. Clarification cannot be
+  mistaken for an instruction to create an OpenSpec change. The operational
+  procedure now places its DIRECT explanation at the step where it is offered.
+- Getting-started guidance explains the four modes, establishment, questions,
+  user control and informed DIRECT choice with examples. The runtime reference
+  addresses maintainers and covers command effects, strict state, instruction
+  assembly, concurrency, snapshots and recovery instead of repeating an agent
+  procedure. READMEs and documentation indexes route readers accordingly.
+- Affected custom skill links, the managed root/template pair, documentation
+  map, roadmap-standard link, test guidance and current test configuration now
+  reference the actual owners. Historical packets/captures are unchanged.
+  Upgrade coverage verifies installation of the new rule source and removal of
+  the two retired documents as well as previously retired procedure names.
+
+### Same-context rewrite reconciliation
+
+Targets and audiences: the shared governance standard, kernel and five
+procedures serve executing agents; getting-started and README guidance serve
+users; the runtime reference and test guidance serve maintainers. Current
+consumer links/indexes serve navigation. Proposal, design, the four delta
+scenario references, Task 30.14 and review/evidence records serve future
+executors and reviewers.
+
+Materially simplified the shared reminder, handoff instructions, continuation
+wording and audience-specific guidance. Compared the rewrites against the
+source conditions: pending direct answers, separate/mixed requests, rejection,
+uncertainty, immediate restrictions, completed-confirmation boundary, independent
+admission and null entry all remain. Reorganized target definitions as a table
+so general target fields no longer appear under the Improvement subsection.
+Moved operational DIRECT conditions into step 5. Retained precise mode rules,
+recovery restrictions, schema identifiers and compatibility tables where their
+conditions remain necessary. Link-only consumers retain their workflow-specific
+instructions. Planning reconciliation names the new canonical owners without
+rewriting historical realization. No unresolved meaning was inferred or omitted.
+
+### Evidence and limits
+
+OpenSpec 1.8.0 preflight and actual Paseo session/worktree checks passed. The
+runtime, documentation, distribution, catalog and updater selection passed all
+54 tests. Added one bounded shared-reminder freshness check for empty/direct
+states and extended the existing all-mode rendering and updater tests. After
+final procedure/table and handoff tightening, reran the five directly affected
+rendering, source-guard, canonical-route and null/unsafe-route checks: all passed.
+The existing apparatus is reused; no paid agent or new proof platform is added.
+
+Generated catalog check, strict OpenSpec validation, 28 changed local link
+targets, root/template parity and diff checks passed. Current distributed
+source/consumer searches found no stale retired-document links; retirement
+fixtures and historical evidence intentionally retain old names. The changed
+MODIFIED delta was compared directly with its accepted counterpart: all 17
+accepted scenario titles remain represented among 19 delta scenarios, with
+only the four approved owner/reading references revised. Plan Review separately
+recorded applicability and preserved the enclosing change's absent skip_specs.
+
+Mechanical rendering proves delivery of instructions, not agent judgment.
+Task 30.14 is complete; the twelve previous outstanding tasks, live-proof
+permissions, HA1–HA3 and completed-delivery Change Review remain pending.
+No live probe, external reviewer, publication, roadmap mutation or acceptance
+was performed. This checkpoint completes the approved documentation work only.
