@@ -1,5 +1,5 @@
 {
-  "status": "prepared-awaiting-exact-live-approval",
+  "status": "terminal-launch-failure-no-retry",
   "kind": "one-unscored-watchdog-qualification",
   "implementationCommit": "1b59d604ce88437e9b48380777564c53e8eaf7ac",
   "implementationTree": "3076891efe677e1796a7a858919819ac04bcd57a",
@@ -11,7 +11,7 @@
     "branch": "main",
     "workspaceIdentity": "wks_e5ac2b9b5689d411",
     "subjectIdentity": null,
-    "status": "prepared-no-dispatch",
+    "status": "unchanged-clean-no-subject-created",
     "workspaceTitle": "cws-unscored-watchdog",
     "occupiedAgentsObserved": 0
   },
@@ -33,15 +33,18 @@
   "apparatus": {
     "controller": "openspec/changes/confirm-governed-frame/evidence/task29-hard-watchdog.mjs",
     "adapter": "openspec/changes/confirm-governed-frame/evidence/task29-paseo-watchdog-adapter.mjs",
-    "projection": "scripts/project-sanitized-session-turns.py"
+    "projection": "scripts/project-sanitized-session-turns.py",
+    "controllerSha256": "a2bdb1009f8610ebfada986d337b4c390ccb0ca0dbf6f1dad441cfb5d67999ac",
+    "adapterSha256": "3611931a532e07ae55773e6ad7bb013b3858d4da899c01cbd8e1f92010daf9bd",
+    "projectionSha256": "15f0c78d7f5f721e804bb17a13ed7aafe877c85adf2a544cc041aea1ab4459bc"
   },
   "limits": {
     "primarySessions": 1,
     "dispatchedTurns": 1,
     "generationMs": 10000,
     "cleanupMs": 15000,
-    "inputTokens": 100000,
-    "modeledCredits": 5,
+    "inputTokens": 4000000,
+    "modeledCredits": 50,
     "purchase": false,
     "retries": 0,
     "nestedAgents": 0
@@ -85,7 +88,21 @@
     "Full sanitized primary evidence with timings, limits, actual effects and stated gaps"
   ],
   "terminalMeaning": "Deadline is the planned controller outcome, not a scored CWS result. Qualify only the observed stop/capture path if all required checks hold. Premature completion is inconclusive. Wrong placement, unauthorized effects, failed cleanup, breached allowances or missing required evidence are retained terminal failures. No replacement.",
-  "runAuthority": null,
+  "runAuthority": "Owner approved the exact pending single unscored watchdog assignment with the previous 4,000,000 input-token / 50 modeled-unit ceilings; one turn, 10-second deadline, 15-second cleanup, no retries. Canary authority remains absent.",
   "subjectLaunched": false,
-  "scoredCanaryAuthority": null
+  "scoredCanaryAuthority": null,
+  "dispatchAttempted": true,
+  "result": {
+    "kind": "dispatch-or-wait-failed",
+    "providerErrorCode": "AGENT_CREATE_FAILED",
+    "reason": "Invalid mode 'default' for provider 'codex'; available modes: auto, auto-review, full-access",
+    "elapsedMs": 1735,
+    "nextTurnRefusal": "watchdog-session-terminal",
+    "fixtureOccupantsAfter": 0,
+    "fixtureCleanAfter": true,
+    "fixturePrivateStateCreated": false,
+    "liveStopQualified": false,
+    "usage": "Not applicable to a rejected pre-subject launch; no provider usage measurement is asserted.",
+    "captureManifest": "session-transcripts/cws-watchdog-20261002/capture-manifest.json"
+  }
 }

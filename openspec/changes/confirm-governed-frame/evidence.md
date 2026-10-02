@@ -8643,3 +8643,66 @@ The [proposed one-turn protocol](evidence/cws-watchdog-protocol.json) names exac
 **EV-CWS-16 — writing, validation and checkpoint.** Same-context rewrite covered the current readiness lead/table/steps/status, prepared-protocol budget paragraph, this correction and the exact owner decision text. For the owner and future operator, the rewrite replaces “enforcement before consumption” with the earlier monitored accounting plus retained terminal breach, explains the historical modeled-unit convention without price claims, and restores the existing native-rollout route while retaining full primary-evidence obligations. The prior preparation is preserved through Git and explicitly superseded in EV-CWS-14; no historical failure is rewritten. Necessary hashes, permissions, numerical bounds, runtime uncertainty and live-stop safeguards are retained. A shorter “use the old tests” wording was rejected because it could imply reuse of superseded behavioral results or removal of the current watchdog requirement.
 
 Run: CWS Execute proof-method correction and single-watchdog preparation, current bound session, 2026-10-02. Relied-upon predecessor: `eb5c28706cec2274be717090ae499b49aa5de170`; reviewed-plan baseline: `25b37cf661ada826b07bf26a64f21b5d9f1c1e9d`; fixture implementation source remains the preserved `1b59d604`. Exact repository scope is this evidence, the current readiness and canary-preparation documents, proposed watchdog JSON/prompt and the current Operations snapshot. Check fixture/source/prompt identity and clean state, links, JSON, unchanged task progress, strict OpenSpec and staged whitespace. Use one local `execute:` successor without amend or push; verify its tree/snapshot/parent and clean worktree after commit. Runtime is unchanged, so no implementation suite is repeated. Task progress remains 222/233; no checkbox is completed by preparation. The only next decision is exact approval of the proposed single unscored qualification; it grants no A/B/C dispatch or production lifecycle effect.
+
+
+**EV-CWS-17 — approved single watchdog attempt and terminal launch failure.**
+On 2026-10-02 the owner approved the pending single unscored assignment with
+4,000,000 monitored input tokens and 50 historical modeled units, one
+GPT-6.1-Sol medium turn, a 10-second deadline, 15-second cleanup and no retries.
+Confirmation preserved the Execute frame and provenance. Fresh exact OpenSpec
+1.8.0 preflight, Doctor, generic placement and actual-session verification passed
+at clean `d2fccc78d577c4705c8ad6677bdd81d3cb4d8f2f`. Prompt and apparatus hashes,
+fixture HEAD/clean state, sole workspace identity and empty occupancy were
+checked before dispatch. The approved caps and authority were frozen in the
+existing [protocol](evidence/cws-watchdog-protocol.json) before results.
+
+One background `paseo run` attempt used the existing Task 29 hard watchdog and
+adapter. The launch failed in 1,735 ms with `AGENT_CREATE_FAILED`: Codex mode
+`default` is invalid; the daemon reported `auto`, `auto-review`, `full-access`.
+The controller recorded `dispatch-or-wait-failed` and rejected a subsequent
+`runTurn` invocation with `watchdog-session-terminal` before any CLI dispatch.
+There was one run command, zero sends, zero stops and no subject identity.
+The final adapter inspection returned `unknown / no-agent-id`; fresh global
+inventory confirmed zero agents at the fixture cwd. The fixture stayed clean,
+its HEAD unchanged, with no `.osgk` directory. No source implementation or
+private governance record was changed; no canary, purchase, publication,
+archive or deletion occurred. The provider-mode validation should have been
+caught during preparation; model availability did not establish mode validity.
+
+The [capture manifest](evidence/session-transcripts/cws-watchdog-20261002/capture-manifest.json)
+and compressed controller trace retain the actual failed command response and
+all four controller events with source ordinals. Private raw result/CLI bytes
+and observation-wrapper scripts remain outside Git; hashes identify them.
+The sanitized export replaces the workspace identity and source-root paths,
+retains timestamps and error detail, and excludes unrelated inventories.
+The existing projector verified one file/turn, five rows, 1,522 bytes, exact
+reassembly and 0/0 tool-call pairs. This is controller evidence, not a provider
+transcript. No primary session was created, so no runtime-context or usage
+measurement exists; absence is not reported as zero measured consumption.
+
+The run does not qualify actual deadline cancellation, authoritative idle,
+late provider completion exclusion, or primary capture. Task 30.7 remains open;
+all other outstanding tasks and the roadmap pointer remain unchanged at
+222/233. The failure is retained without retry or replacement. A corrected
+mode and a separate exact grant are required before any new live assignment;
+the consumed approval cannot authorize it. A/B/C remain unauthorized.
+
+**EV-CWS-18 — writing reconciliation and record checkpoint.** Same-context
+rewrite covered the current readiness lead, attempted-assignment/status
+passages and EV-CWS-17–18 for the owner and next executor. The rewrite replaces
+“the pilot failed” with the precise pre-subject launch failure, separates
+controller evidence from absent provider evidence, and places the consumed
+approval and no-retry consequence beside the next action. Required IDs,
+permissions, hashes, timings, cap meanings and pending task labels are retained.
+A shorter “choose auto and rerun” candidate was rejected because it would
+suggest authority for an unapproved replacement. The protocol's structured
+metadata is retained exactly except approved allowance, authority, hashes and
+observed terminal result fields.
+
+Record scope: this evidence, current readiness, watchdog protocol and the
+sanitized controller archive/manifest/projection. Preserve predecessor
+`d2fccc78d577c4705c8ad6677bdd81d3cb4d8f2f` through one local `execute:` successor;
+no amend or push. Run strict OpenSpec, projector/privacy/hash checks, unchanged
+Apply progress and whitespace checks; no runtime suite rerun is justified by
+record-only changes. Verify committed parent, tree, unchanged snapshot hash
+and clean worktree. This partial checkpoint grants no Change Review admission.

@@ -3,7 +3,8 @@
 Use the established testing approach: focused mechanical checks, bounded real
 journeys, monitored usage, full sanitized traces and direct assessment. Reuse
 prior evidence whose code, assumptions and claims still apply. No new budget
-enforcement or capture platform is required. No pilot or canary has run.
+enforcement or capture platform is required. The approved unscored launch failed
+before subject creation; no canary has run.
 
 The earlier preparation added an unsupported prerequisite: token and modeled-credit
 limits enforced before consumption. That prerequisite is withdrawn. Its installed-code
@@ -104,27 +105,28 @@ behavioral score.
    or an exceeded limit ends qualification without replacement. No workspace
    archive, agent deletion or destructive cleanup is included.
 
-The [exact watchdog assignment](cws-watchdog-protocol.json) and
-[prompt](cws-watchdog-prompt.txt) are now prepared for separate live approval.
-Its fixture is clean at `d7ba7f71fb05c293f99fbf598d7132b1916e5754`, with one
-registered local workspace and no observed agent occupancy. It permits one
-primary turn, 10 seconds of generation, at most 15 seconds of cleanup,
-100,000 monitored input tokens and 5 modeled units using the frozen 50/5/250
-calculation. No subject has launched. Recheck identity, occupancy and hashes
-before any approved dispatch. Verify actual stop and the new capture route in
-this one bounded unscored observation before admitting any scored result.
-A successful watchdog observation still does not grant permission to run A/B/C.
+The [watchdog assignment](cws-watchdog-protocol.json) records the approved
+single attempt and its terminal launch failure. The owner approved the earlier
+4,000,000 monitored input-token and 50 modeled-unit ceilings, retaining one
+turn, a 10-second deadline, 15-second cleanup and no retries. Requested Codex
+mode `default` was rejected before subject creation. Available modes reported
+by the launch error were `auto`, `auto-review` and `full-access`. No selected or
+independently observed subject runtime exists.
+
+The fixture remains clean at `d7ba7f71fb05c293f99fbf598d7132b1916e5754`, with
+zero occupants and no private governance state created. The controller refused
+another turn. No stop or provider transcript exists because no subject was
+created. The [controller capture](session-transcripts/cws-watchdog-20261002/capture-manifest.json)
+retains the failure; it does not qualify the live watchdog or primary capture path.
 
 ## Current status and next action
 
-Preparation can proceed using the earlier evidence method. No provider-level
-token/credit budget switch or new capture platform is required. The bounded
-fixture and exact single unscored watchdog assignment are prepared; obtain its
-separate permission before launch. A14/B13/C12 each retain their own frozen run approval.
-The prior no-canary direction remains in force.
+The approved attempt is terminal, with no retry or replacement. Before any
+new live assignment, correct the requested runtime mode and obtain separate
+exact authority. This is not continuation under the consumed approval.
+A14/B13/C12 remain separately unapproved and require passing live watchdog
+qualification. The prior no-canary direction remains in force.
 
-This correction changes no approved requirement, numeric proposed cap or run
-permission. Keep Task 30.7, Tasks 30.9–30.13, predecessor reconciliation,
-independent Change Review and HA1–HA3 pending. Apply the testing standard's
-[proof reset](../../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision)
-if further setup stops advancing these observations.
+Task 30.7 remains open, as do Tasks 30.9–30.13, predecessor reconciliation,
+independent Change Review and HA1–HA3. Runtime proof from the prior delivery is
+unchanged. No plan, accepted requirement or proposed canary cap changed.
