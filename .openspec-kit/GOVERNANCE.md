@@ -11,40 +11,16 @@ authority model. The [routing standard](standards/governed-routing.md) defines
 current-input interpretation and workflow-owned handoffs.
 Neither stored bytes nor a rendered declaration grants permission.
 
-## Establish the frame for each turn
+## Establish current working state
 
-1. Begin with `./osgk governance.confirm-frame` as the
-   [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) explains.
-   Entry is a read-only candidate lookup. Then interpret the newest human
-   request, including mixed development restrictions, without requiring labels.
-2. Decide OPERATE versus BUILD/CHANGE, target kind and identity, and owner-authorized lifecycle
-   entry. A candidate frame is evidence, not automatic permission. A question,
-   operation, phase progression, stop, hold, no-write direction, or automatic
-   handoff does not itself change target or entry. For BUILD/CHANGE discussion
-   without lifecycle entry, use null. When both frame fields remain applicable,
-   make no write. A same-target entry change uses `amend-authority`; changed
-   target, missing state, or material uncertainty uses `requalify` and `submit`.
-   Full requalification acquires the target from the newest owner request and
-   repository candidates without a required `--change` preselection.
-3. Present Target and Authorized workflow. A non-null entry comes from the
-   [entry routes](#entry-routes). Null admits no workflow or mutation. An
-   automatic receiver may differ from the originating entry under the exact
-   predecessor handoff and its independent gate.
-4. A selected owner verifies its own artifacts, checkpoint, overlap,
-   prerequisites, authority, evidence, and effects. Its ordinary authorized
-   handoffs reuse applicable frame meaning without restarting turn entry.
-   New consequences, expanded permission, or a missing owner decision still
-   require the existing gate.
+1. Run and await `./osgk governance.confirm-frame` before answering or doing task work for a new user message. A reconstructable direct answer to a current pending question resumes its owning procedure under [Procedural-response continuity](standards/governed-routing.md#procedural-response-continuity). New or mixed requests reconfirm the whole message. Stops and revocations apply immediately.
+2. Follow the returned no-state or mode-specific procedure. Use the routing standard's [complete mode rules](standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), including transition approval and informed bounded DIRECT choices. A stored mode or frame is evidence requiring applicability judgment, not permission. Confirmation writes at most one private observation note; unchanged continuation writes no accepted state, frame, provenance or project file.
+3. Establish complete state only when empty. A qualified departure or changed governed entry resets first and follows the returned establishment procedure. An inferred transition needs a reasoned recommendation and approval; leaving GOVERNED needs explicit approval. Preserve stored state while a decision is pending or rejected. Additional approved scope in the same DIRECT task needs no reset.
+4. For GOVERNED, present Target and Authorized workflow before substantive governed content. Null entry admits no lifecycle workflow. A receiving skill independently verifies prerequisites, artifacts, checkpoint, overlap, authority, scope and effects. Automatic handoffs reuse the originating entry under their exact predecessor result and independent receiving gate.
 
-On successful confirmation, place a short faithful frame header before the
-substantive governed response, then address the human's actual request.
-Keep technical verification out of that header. At control return, report
-workflow-qualified state through the existing footer rules; those fields are
-not additions to the stored frame.
+Support one active decision per bound session. New confirmation supersedes the previous decision. An older command can consume a newer note when overlapping decisions have unchanged generation; do not claim mechanical protection for that unsupported case. The [runtime guide](docs/agent-action-runtime.md#begin-a-governed-turn) owns commands, effects and recovery.
 
-If the command fails, report the failure and stop work that depends on a
-confirmed frame. No alternate success path is created by a historical
-checkpoint or a candidate diagnostic.
+On command failure, report the actual state and stop dependent work. Neither a historical checkpoint nor a candidate diagnostic creates an alternate success path. At control return, report workflow-qualified state through the footer below; those fields are not stored state.
 
 ### 7. Declare the complete state before mutation
 
@@ -117,20 +93,11 @@ Every selected skill reads root `AGENTS.md`, uses the current target and authori
 
 #### Supporting paths
 
-After awaited ordinary entry, a qualified prompt-driven direct request or
-standalone documentation request can follow its own procedure on qualified
-default/main. Neither path creates a frame, requalifies, submits a semantic
-judgment, or changes an existing frame. Each request supplies fresh permission
-and exact scope. [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md)
-owns standalone documentation admission; documentation inside a governed
-entity stays with that entity's owner. Direct work cannot bypass the owner of
-a governed behavior or artifact.
+A qualified DIRECT activity or standalone documentation activity follows its own procedure on the qualified actual default branch, subject to placement and overlap rules. It stores only the DIRECT marker, never a fake target, documentation entry or scope ledger. [Manage Documentation](../.agents/skills/osgk-manage-documentation/SKILL.md) owns its exact assessment and edit gates; documentation inside a governed entity stays with that entity's owner.
 
-For a qualified prompt-driven direct action, follow repository instructions
-and applicable standards, mutate only the declared scope, and retain
-`Phase: None`. Use Change Initiate for durable core, public, architectural,
-integration, migration, or security outcomes and Roadmap Develop for
-multi-change strategy. Prompt-driven work is not a planning bypass.
+Before direct mutation, obtain concrete scope approval; an exact bounded request may already supply it. For protected behavior, policy, architecture or workflow meaning, explain the effect, recommend GOVERNED and obtain an informed bounded owner choice under the canonical [DIRECT rule](standards/governed-routing.md#direct-working-mode). Resolve applicable authority and canonical rule conflicts before effects. The choice does not update, accept or complete a governed plan or waive independent safety, publication, placement or other-owner safeguards.
+
+For direct actions, emit the full declaration, change only approved scope and retain `Phase: None`. The declaration's existing `Mode` values describe the action; they are separate from current `workingMode` and remain unchanged.
 
 Apply linked standards when needed. Keep exact skill qualification, artifact
 mechanics, correction analysis, overlap, and checkpoint procedures with their

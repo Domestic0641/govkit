@@ -1,6 +1,33 @@
 # Human Acceptance journey: target and authority frame
 
-## Current v5 inspection path — pending HA1–HA3
+## Current CWS inspection path — pending HA1–HA3
+
+Begin with [EV-CWS-01–06 and the continuation evidence](../evidence.md#cws-implementation-preparation-and-current-only-cutover--2026-10-02),
+the [current runtime guide](../../../../.openspec-kit/docs/agent-action-runtime.md),
+and the [prepared A/B/C protocols](cws-canary-protocols.md). Protocol preparation
+and deterministic checks do not establish behavioral results or Human Acceptance.
+
+For HA1, inspect absence plus the four working modes, complete A establishment,
+tailored B–E continuation, target acquisition and READ-ONLY fallback. For HA2,
+inspect approved and denied transitions, informed bounded DIRECT scope, current
+pending answers, mixed replies, immediate revocation and recovery. Only GOVERNED
+carries a frame; mode labels and stored bytes supply no effect permission.
+
+For HA3, inspect canonical rule ownership, the declared private-note effect,
+zero accepted-state/project writes during unchanged continuation, live-GOVERNED
+snapshots and preserved historical captures. Reset and establishment refresh the
+sole note. A new confirmation cancels the previous decision; overlapping decisions
+in the same session with unchanged generation remain unsupported. Incompatible
+old private records require an owner-started fresh supported session, without
+repair or transfer of private authority.
+
+Use full primary traces and their independent assessment when the separately
+authorized journeys exist. The actual fresh-session confirmation and A
+establishment recorded in this continuation support that one path only. They do
+not replace A14/B13/C12, independent Change Review or the owner's HA1–HA3 decisions.
+The sections below preserve observations of predecessor contracts.
+
+## Historical v5 inspection path — predecessor HA guidance
 
 Begin with the Task 29 delivery evidence and, when available, the separately
 authorized A/B/C canary captures. The current frame has

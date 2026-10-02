@@ -507,8 +507,13 @@ presiding context, and at most one newly introduced-defect follow-up finalize
 as one durable commit while amendment remains safe. Reliance preserves that
 checkpoint; later authorized work follows the linked-batch rule above.
 
-Every governed checkpoint requires the applicable confirmed governed frame as
-input. With a supported session, run `./osgk governance.confirm-frame snapshot`
+Every governed checkpoint requires live current GOVERNED state with its
+applicable confirmed frame as input. Snapshot refuses absent, OPERATE, DIRECT
+and READ-ONLY state. A tracked historical snapshot never supplies live state.
+Legitimate direct or operational checkpoints do not call snapshot or fabricate
+a frame; preserve any historical tracked snapshot unchanged.
+
+With a supported session, run `./osgk governance.confirm-frame snapshot`
 before staging.
 Before staging, write `.osgk/governed-frame.yaml`, include that exact
 path in the scoped commit, and after commit verify its expected blob with `git

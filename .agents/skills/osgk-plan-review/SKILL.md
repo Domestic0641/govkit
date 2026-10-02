@@ -21,7 +21,13 @@ directions under the unchanged originating entry; apply this skill's own gate.
 Do not treat the receiver name differing from `authorizedEntry` as stale
 authority. Direct owner invocation needs authentic Plan Review entry authority.
 
-The turn-entry command establishes the current frame before this skill starts.
+Confirmation qualifies current state before this skill starts, except for a
+current pending answer under routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+Exact approval, rejection and clarification resume that decision; unclear
+answers ask and stop dependent effects. New/mixed requests reconfirm the whole
+message. Apply stops and revocations immediately. An entry-changing answer
+resets and establishes before this skill's gate; reviewer choice alone does
+not change entry. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 
@@ -348,7 +354,7 @@ with these exact values:
   Update return re-enters Plan Review Preflight. Preflight records `new`,
   `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
-  1, or Governance requalification under the target-specific mode rules.
+  1, or Governance current-state confirmation under the target-specific mode rules.
 - Allow one newly introduced/exposed-defect batch, then stop.
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.

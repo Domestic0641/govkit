@@ -22,11 +22,16 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md` and await ordinary frame entry. Standalone
-  documentation uses Governance's supporting path and current-request scope;
-  it does not acquire a fake governed target, requalify, submit, or change an
-  earlier frame. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md)
-  when the supporting-path meaning or exact scope is conflicting or untrusted.
+- Read root `AGENTS.md` and follow current-state confirmation, including
+  routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  Standalone documentation assessment is READ-ONLY when it continues no
+  current activity; an approved standalone edit batch is a DIRECT
+  specialization with this skill's exact gate. Establish or transition under
+  the returned procedure; create no fake target, documentation entry or scope
+  ledger. A mode label does not authorize edits. Additional approved scope in
+  the same DIRECT task needs no reset. Governed documentation retains its
+  target and lifecycle owner. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md)
+  when meaning or exact scope is conflicting or untrusted.
 - Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
   bounded documentation area, or an explicitly named whole-repository

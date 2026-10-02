@@ -257,14 +257,15 @@ test('instruction migration installs the authored sources and removes only retir
   const root = await mkdtemp(join(tmpdir(), 'osgk-instruction-install-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const target = join(root, 'target'); const bundle = join(root, 'bundle');
-  const paths = ['.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md', '.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md', '.openspec-kit/templates/agent-instruction.md'];
+  const paths = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
+  paths.push('.openspec-kit/templates/agent-instruction.md');
   const files = [];
   for (const path of paths) {
     const content = await readFile(path, 'utf8'); await put(bundle, path, content);
     files.push({ path, source: path, type: 'regular-file', sha256: digest(content), executable: false });
   }
   await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
-  const retired = '.openspec-kit/config/agent-actions/templates/governance.confirm-frame.stage1.md';
+  const retired = '.openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md';
   await put(target, retired, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched');
   const old = state([{ path: retired, type: 'regular-file', sha256: digest('old'), executable: false }]);
   await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(files), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });

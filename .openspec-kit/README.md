@@ -29,23 +29,11 @@ owner-facing behavior and recovery rules.
 
 ## How the agent activates the kit
 
-The agent awaits the read-only confirmation entry at the start of each turn,
-then interprets your newest request. You can describe the outcome in ordinary
-language. Governed roadmap, improvement and change work acquires an exact
-target kind, identity and compatible owner-authorized workflow entry. Direct
-work and standalone documentation use their own current-request procedures
-without a persisted frame target.
+The agent confirms current working state before answering or doing task work for a new message. A direct answer within a reconstructable pending question resumes that procedure; new/mixed requests reconfirm the whole message. Stops and revocations apply immediately. Describe your outcome in ordinary language.
 
-Ordinary use of an accepted project capability is OPERATE, even when it
-changes data, calls an API, sends an intended notification, or produces
-output. OPERATE creates no Governance Kit phase or development mode; the
-project's own authority and safety rules control.
+The [routing rules](standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) define four working modes: GOVERNED for protected meaning and related lifecycle activity, OPERATE for accepted capability use, DIRECT for bounded owner-approved project changes, and READ-ONLY for standalone information. Governed work acquires a target and compatible authorized entry; other modes store only their marker. No mode grants permission. Protected DIRECT work requires an explained implication, GOVERNED recommendation and informed bounded owner choice.
 
-Work that changes source, architecture, governed behavior, defining
-configuration, specifications, workflows, governing policy, or deployment
-contracts is BUILD/CHANGE and enters the governed lifecycle. This distinction
-never grants authority. If an operation needs its contract changed, it becomes
-BUILD/CHANGE before mutation.
+Confirmation replaces one private observation note and writes no accepted state or project files. Approved departures reset and establish complete state; unchanged continuation does neither. Support one active decision per session: new confirmation cancels the old decision. Overlapping decisions with unchanged generation are unsupported. The [runtime guide](docs/agent-action-runtime.md) explains exact commands, effects, checkpoints and owner-started fresh-session recovery.
 
 ## Use the primary owner actions
 
@@ -120,7 +108,7 @@ setup or repair.
 - [Governed frame](standards/governed-frame.md) — target and authority meaning,
   evidence, persistence, and display boundaries.
 - [Governed routing](standards/governed-routing.md) — contextual input,
-  continuation, requalification, and receiving-action entry.
+  mode meaning, transition approval, pending replies, and receiving gates.
 - [Change boundaries](standards/change-boundaries.md) — minimum sufficient
   roadmap, outcome, plan, and implementation decisions.
 - [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle
@@ -140,7 +128,7 @@ setup or repair.
 - [Agent-action fact catalog](docs/generated/agent-action-facts.md) — inspect
   shared structural observations and their limits; there is no separate Plan
   Review fact command or authority-bearing consumer.
-- [Governed frame confirmation](docs/agent-action-runtime.md) — use the
+- [Current working-state confirmation](docs/agent-action-runtime.md) — use the
   supported agent-invoked Codex-through-Paseo continuity, checkpoint, header,
   footer, privacy, and recovery path.
 - [Documentation](standards/documentation.md) and [documentation

@@ -39,8 +39,8 @@ after the project installation is applied.
 Installation and upgrade project the governed-frame action files but do not
 create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
 credentials, or global harness settings. The supported Codex-through-Paseo
-adapter creates private temporary state only for a qualification or amendment,
-not for read-only turn entry. The managed template's universal entry sentence
+adapter replaces one private observation note during confirmation. Reset and
+establishment write current state; installation itself creates neither. The managed template's universal entry sentence
 does not qualify other clients or enable default rollout. Client/platform
 qualification and the paired pre-default gate remain separate. See [governed
 frame confirmation](agent-action-runtime.md) for runtime and recovery limits.

@@ -1,5 +1,13 @@
 # Governed frame
 
+## Current working state
+
+The current state uses `osgk-working-state/v1`. GOVERNED stores `schema`, `workingMode: governed`, and `frame`; OPERATE, DIRECT and READ-ONLY store only `schema` and their `workingMode` value (`operate`, `direct`, `read-only`). The CLI supplies schema identifiers. Non-governed states reject frame, target, task, scope and authority fields. Absence is `state: null` in the private record, not a fifth working mode.
+
+The marker supplies continuity context, never permission. Approved activity, scope, restrictions and pending decisions remain in authentic conversation and workflow evidence, not this record. The [routing standard](governed-routing.md#determine-the-current-working-mode-and-governed-frame) owns mode meaning and informed owner choices. Only GOVERNED has the inner `osgk-governed-frame/v5` frame described below.
+
+## Governed frame
+
 A governed frame preserves the target and the owner's applicable authority
 across related work. It does not record lifecycle state or admit an action.
 
@@ -62,15 +70,13 @@ to keep the frame synchronized with a workflow.
 
 ## Persistence and display
 
-The private session record holds the accepted frame, genuine binding, small
-core baseline, one internal generation, and at most one unfinished current
-qualification packet. An incompatible installed change updates the private
-record schema identifier or shape; old state then fails validation and must be
-reconstructed from current owner input and applicable historical evidence.
-Ordinary retrieval reads it without writing. A display is not storage. The root checkpoint
-projection is historical evidence of exact committed bytes, not fresh
-permission, a governed event, or an acceptance record. Current qualification
-is required before relying on either stored source.
+The private `osgk-working-state-record/v1` record holds current state or explicit empty state, genuine binding, a small core baseline and a monotonic generation. At most one private observation note belongs to that bound session. Confirmation replaces the note but does not write accepted state, frame, provenance or project files. Reset and establishment compare the note under a short lock and refresh it after writing state. No lock spans an owner decision.
+
+A new confirmation cancels the preceding pending decision. Overlapping semantic decisions in one session with unchanged generation are unsupported: an older command may consume the newer note. Distinct bound sessions have separate state; project overlap rules still govern shared effects.
+
+Unsupported old private schemas are unusable. Leave their record and note untouched. Return an owner-started fresh supported session handoff in the same qualified workspace; do not repair, migrate, delete or overwrite them or invent a session identifier. The receiver confirms normally and reconstructs applicable meaning from authentic current evidence. See [recovery](../docs/agent-action-runtime.md#recover-from-failure).
+
+The root checkpoint projection is historical evidence of committed bytes, never live state or permission. Only an authorized checkpoint of current GOVERNED state can write it. A tracked snapshot cannot revive a cleared frame or justify a snapshot in a non-governed mode.
 
 The frame schema version is mechanical. The semantic content is exactly
 `target` and `authority`. See the routing standard for invocation and handoff

@@ -10,11 +10,6 @@ export function resolveInstructionTemplate(template, values) {
   return rendered.endsWith('\n') ? rendered : `${rendered}\n`;
 }
 
-export function submissionCommand(operation) {
-  if (operation !== 'submit') throw new Error('submission-operation-invalid');
-  return './osgk governance.confirm-frame submit --judgment <private-file>';
-}
-
 export function fenced(value) { return block(JSON.stringify(value, null, 2), 'json'); }
 function block(text, language = '') {
   const runs = String(text).match(/`+/gu) ?? [];

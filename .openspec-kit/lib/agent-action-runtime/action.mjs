@@ -5,6 +5,7 @@ import { parseReadableYaml } from './yaml.mjs';
 import { factValueIsFresh, validateFactDefinition, validateFactValue, supplierImplementations } from './facts.mjs';
 import { factPresenters } from './template.mjs';
 import { actionRegistry as defaultActionRegistry } from './interfaces.mjs';
+import { validateSchemaDefinition } from './contracts.mjs';
 
 const SUPPLIERS = new Set(['git','environment','caller','osgk-preflight','openspec','openspec-status','openspec-apply']);
 const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','status plus nullable Codex-thread and Paseo-agent identifiers','repository/worktree and nullable Codex-thread/Paseo-agent object','qualified absent status or committed UTF-8 snapshot content','compact governed target and placement inventory','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
@@ -19,6 +20,15 @@ const STAGE_ANCHORS = {
   stage2: ['submission', 'target-candidate', 'accepted-frame', 'facts', 'rules', 'completion-marker'],
 };
 async function loadProcedures(root, action) {
+  if (action.procedures) {
+    const result = {};
+    for (const [name, definition] of Object.entries(action.procedures)) {
+      const path = definition.path;
+      const text = await readFile(await containedFile(root, path), 'utf8');
+      result[name] = { path, text, anchors: [], sha256: createHash('sha256').update(text).digest('hex') };
+    }
+    return result;
+  }
   if (action.procedureSource) {
     const path = action.procedureSource;
     const text = await readFile(await containedFile(root, path), 'utf8');
@@ -92,13 +102,13 @@ async function referencedInstructions(root, procedures, catalog, action) {
   return { stages, rules: [...allRules.values()] };
 }
 
-async function localSchemaClosure(root, entryPaths) {
+async function localSchemaClosure(root, entryPaths, validate = false) {
   const pending = [...entryPaths]; const result = {};
   while (pending.length) {
     const schemaPath = pending.shift();
     if (result[schemaPath]) continue;
     const bytes = await readFile(await containedFile(root, schemaPath), 'utf8');
-    const schema = JSON.parse(bytes); result[schemaPath] = { path: schemaPath, sha256: createHash('sha256').update(bytes).digest('hex') };
+    const schema = JSON.parse(bytes); if (validate) validateSchemaDefinition(schema); result[schemaPath] = { path: schemaPath, sha256: createHash('sha256').update(bytes).digest('hex') };
     const refs = JSON.stringify(schema).match(/[^"\\]+\.schema\.json/g) ?? [];
     for (const ref of refs) {
       if (ref.includes('/') || ref.includes('\\')) throw new Error('unsupported-schema-reference');
@@ -136,7 +146,19 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
-  if (id === 'governance.confirm-frame' && (!action.retrieveProcedure || !(await readFile(await containedFile(root, action.retrieveProcedure), 'utf8')).trim())) throw new Error('retrieve-procedure-invalid');
+  if (id === 'governance.confirm-frame' && (!action.procedures || Object.keys(action.procedures).join('') !== 'ABCDE')) throw new Error('working-procedures-invalid');
+  if (id === 'governance.confirm-frame') {
+    const expectedModes = { A: 'none', B: 'governed', C: 'operate', D: 'direct', E: 'read-only' };
+    for (const [letter, procedure] of Object.entries(action.procedures)) {
+      const keys = ['path', 'workingMode', 'facts', 'factPurpose'];
+      if (!procedure || keys.some(key => !Object.hasOwn(procedure, key)) || Object.keys(procedure).some(key => !keys.includes(key)) ||
+          procedure.workingMode !== expectedModes[letter] || typeof procedure.path !== 'string' ||
+          !procedure.path.startsWith('.openspec-kit/config/agent-actions/procedures/') || procedure.path.split('/').includes('..') ||
+          !Array.isArray(procedure.facts) || new Set(procedure.facts).size !== procedure.facts.length ||
+          procedure.facts.some(fact => !action.facts.includes(fact)) ||
+          typeof procedure.factPurpose !== 'string' || !procedure.factPurpose.trim()) throw new Error('working-procedure-declaration-invalid');
+    }
+  }
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
   if (!action.operations || typeof action.operations !== 'object' || !action.failureFixes || typeof action.failureFixes !== 'object') throw new Error('action-operation-contract-invalid');
   if (Object.entries(action.failureFixes).some(([code, fix]) => !/^[a-z]+(?:-[a-z]+)*$/u.test(code) || typeof fix !== 'string' || !fix.trim())) throw new Error('action-fix-contract-invalid');
@@ -147,6 +169,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   }
   if (action.operations.snapshot && !action.operations.snapshot.effects.includes('checkpoint-projection-write')) throw new Error('snapshot-effect-missing');
   if (action.operations.requalify && !action.operations.requalify.effects.includes('qualification-packet-write')) throw new Error('qualification-packet-effect-missing');
+  if (id === 'governance.confirm-frame') await localSchemaClosure(root, contract.schemaPaths, true);
   const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
   const factIds = new Set(catalog.facts.map(({ id: fact }) => fact));
   if (factIds.size !== catalog.facts.length) throw new Error('duplicate-fact-identity');

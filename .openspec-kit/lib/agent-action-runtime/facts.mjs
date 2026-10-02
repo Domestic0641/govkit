@@ -21,7 +21,22 @@ const validators = {
     'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
     'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
     'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null) && (value.status !== 'error' || text(value.diagnostic)),
-    'target.catalog': (value) => object(value) && value.schema === 'osgk-target-catalog/v1' && Array.isArray(value.candidates) && value.candidates.every((item) => object(item) && ['roadmap','improvement','change'].includes(item.kind) && text(item.identity) && item.existing === true && (item.kind !== 'improvement' || text(item.path)) && (item.kind !== 'change' || text(item.branch) && typeof item.branchExists === 'boolean' && (item.worktree === null || text(item.worktree)))) && (value.defaultBranch === null || text(value.defaultBranch)) && (value.defaultWorktree === null || text(value.defaultWorktree)),
+    'target.catalog': (value) => object(value) && value.schema === 'osgk-target-catalog/v1'
+      && Array.isArray(value.candidates) && value.candidates.every(item => object(item)
+        && ['roadmap', 'improvement', 'change'].includes(item.kind) && text(item.identity)
+        && item.existing === true && ['active', 'archived', 'branch-only'].includes(item.status)
+        && text(item.path) && text(item.source) && Array.isArray(item.sources)
+        && item.sources.every(source => object(source) && text(source.path) && text(source.source)
+          && ['active', 'archived', 'branch-only'].includes(source.status))
+        && (item.kind !== 'change' || text(item.branch) && typeof item.branchExists === 'boolean'
+          && (item.worktree === null || text(item.worktree))))
+      && (value.defaultBranch === null || text(value.defaultBranch))
+      && (value.defaultWorktree === null || text(value.defaultWorktree))
+      && object(value.coverage) && typeof value.coverage.complete === 'boolean'
+      && text(value.coverage.limitation) && Array.isArray(value.coverage.sources)
+      && value.coverage.sources.every(source => object(source) && text(source.source)
+        && ['absent', 'inspected', 'partial', 'unavailable'].includes(source.status)
+        && (source.diagnostic === null || text(source.diagnostic))),
     'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version) && text(value.requiredVersion) && ['ready','unsupported'].includes(value.status) && typeof value.compatible === 'boolean',
     'openspec.health': (value) => object(value) && typeof value.healthy === 'boolean' && Array.isArray(value.status),
     'openspec.schema': (value) => object(value) && ['identity','source','preflight','status','apply'].every((key) => text(value[key])) && value.identity === value.preflight && value.identity === value.status && value.identity === value.apply,

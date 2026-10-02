@@ -21,7 +21,11 @@
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": ["roadmap", "improvement", "change"]
+          "enum": [
+            "roadmap",
+            "improvement",
+            "change"
+          ]
         },
         "identity": {
           "type": "string",
@@ -50,9 +54,15 @@
           }
         },
         "authorizedEntry": {
-          "type": [
-            "string",
-            "null"
+          "enum": [
+            null,
+            "osgk-roadmap-develop",
+            "osgk-improvement-capture",
+            "osgk-change-initiate",
+            "osgk-plan-review",
+            "osgk-change-execute",
+            "osgk-change-review",
+            "osgk-change-complete"
           ]
         }
       }

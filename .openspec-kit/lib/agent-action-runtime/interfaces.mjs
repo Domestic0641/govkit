@@ -1,6 +1,6 @@
-import { validateFrame, validateJudgment, validateResult } from './contracts.mjs';
+import { validateFrame, validateWorkingStateInput, validateWorkingResult } from './contracts.mjs';
 import { parseReadableYaml } from './yaml.mjs';
-import { formatFrame, renderConfirmationHeader, renderControlReturnFooter, renderUnresolvedHeader } from './render.mjs';
+import { formatFrame, renderConfirmationHeader, renderControlReturnFooter } from './render.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -13,28 +13,21 @@ export function finiteRegistry(entries, label) {
 
 export const frameActionContract = Object.freeze({
   id: 'governance.confirm-frame',
-  inputSchema: 'osgk-governed-frame-record/v6',
-  resultSchema: 'osgk-frame-confirmation-result/v6',
+  inputSchema: 'osgk-working-state-input/v1',
+  resultSchema: 'osgk-working-confirmation-result/v1',
   failureRoute: 'governance-requalification',
-  permittedEffects: ['session-read', 'session-compare-and-swap', 'qualification-packet-write', 'checkpoint-projection-write'],
+  permittedEffects: ['session-read', 'session-compare-and-swap', 'observation-note-write', 'checkpoint-projection-write'],
   requireBaseSelection: true,
-  schemaPaths: [
-    '.openspec-kit/config/agent-actions/schemas/record.schema.json',
-    '.openspec-kit/config/agent-actions/schemas/authority-amendment.schema.json',
-    '.openspec-kit/config/agent-actions/schemas/confirmation-result.schema.json',
-    '.openspec-kit/config/agent-actions/schemas/judgment.schema.json',
-  ],
-  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','stage2Procedure','retrieveProcedure','mechanicalFacts','operations','obsoleteOptions','failureFixes'],
+  schemaPaths: ['.openspec-kit/config/agent-actions/schemas/working-state-record.schema.json','.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json','.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json'],
+  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','procedures','mechanicalFacts','operations','obsoleteOptions','failureFixes'],
   listDefinitionKeys: ['facts','permittedEffects','mechanicalFacts'],
-  buildSubmission: (action, schemas) => ({ interface: 'Submit semantic target and authorized entry, an operation, or an unresolved result for the current private packet', schemas }),
+  buildSubmission: (action, schemas) => ({ interface: 'Establish a complete semantic working state from the current empty observation', schemas }),
   contextSchema: 'osgk-agent-context/v1',
-  completionMarker: 'OSGK_CONFIRM_FRAME_PACKET_COMPLETE',
-  validateInput: validateJudgment,
-  validateResult,
+  validateInput: validateWorkingStateInput,
+  validateResult: validateWorkingResult,
   render: Object.freeze({
     confirmation: renderConfirmationHeader,
     controlReturn: renderControlReturnFooter,
-    unresolved: renderUnresolvedHeader,
   }),
   governedRecord: {
     schema: 'osgk-governed-frame-snapshot/v3',
@@ -115,10 +108,6 @@ export async function writeActionCliFailure(error, root, id, stream = process.st
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
   if (value.rendered && !value.schema) return `${value.rendered}\n`;
-  if (value.schema === 'osgk-frame-retrieval/v5') throw new Error('retrieve-procedure-render-missing');
-  if (value.schema === 'osgk-authority-amendment-result/v4') return `Governed Frame\n${formatFrame(value.frame).join('\n')}\n${value.placement?.status === 'mismatch' ? `\nPlacement mismatch: current branch ${value.placement.currentBranch ?? 'detached'}, required ${value.placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.\n` : ''}`;
-  if (value.schema === 'osgk-frame-confirmation-submission/v6' && value.rendered) return `${value.rendered}\n`;
-  if (value.stage === 2 && value.delivery) return `# Governed-frame Stage 2 required\n\nReason: ${value.reason}\nCandidate hint: ${value.candidate ?? 'none'}\n\nRead the whole instruction file (${value.delivery.bytes} bytes; it ends with OSGK_CONFIRM_FRAME_PACKET_COMPLETE):\n\n\`${value.delivery.path}\`\n\n- Diagnostics: \`${value.delivery.diagnosticPath}\`\n- SHA-256: \`${value.delivery.sha256}\`\n\nThen submit semantic JSON with ./osgk governance.confirm-frame submit --judgment -.\n`;
   return `${JSON.stringify(value, null, 2)}\n`;
 }
 export function writeAgentCliSuccess(value, stream = process.stdout) { stream.write(renderAgentCliResult(value)); }

@@ -1,6 +1,7 @@
 import { readdir, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { projectFile } from './safe-files.mjs';
+import { execFileSync } from 'node:child_process';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
 const ENTRIES = Object.freeze({
@@ -10,73 +11,164 @@ const ENTRIES = Object.freeze({
   'existing-change': ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review', 'osgk-change-complete'],
 });
 
-async function directories(root, relative, marker = null) {
-  const path = join(root, relative);
-  const entries = await readdir(path, { withFileTypes: true }).catch((error) => {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  });
-  const names = entries.filter((entry) => SLUG.test(entry.name) && entry.isDirectory() && entry.name !== 'archive').map((entry) => entry.name);
-  if (!marker) return names.sort();
-  const admitted = await Promise.all(names.map(async (name) => (await lstat(join(path, name, marker)).then((item) => item.isFile(), () => false)) ? name : null));
-  return admitted.filter(Boolean).sort();
-}
+function coded(code) { return Object.assign(new Error(code), { code }); }
+function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
+function identityOf(name) { return name.replace(/^\d{4}-\d{2}-\d{2}-/u, ''); }
+const SOURCES = [
+  { kind: 'roadmap', directory: 'roadmaps', marker: 'roadmap.md' },
+  { kind: 'change', directory: 'openspec/changes', marker: '.openspec.yaml' },
+  { kind: 'improvement', directory: 'improvements/features', marker: 'improvement.md' },
+  { kind: 'improvement', directory: 'improvements/bugs', marker: 'improvement.md' },
+];
+const ARCHIVES = [
+  { kind: 'roadmap', directory: 'roadmaps/archive', marker: 'roadmap.md' },
+  { kind: 'change', directory: 'openspec/changes/archive', marker: '.openspec.yaml' },
+  { kind: 'improvement', directory: 'improvements/archive', marker: 'improvement.md' },
+];
 
-async function improvements(root) {
-  const candidates = [];
-  for (const category of ['features', 'bugs']) {
-    const names = await directories(root, `improvements/${category}`, 'improvement.md');
-    candidates.push(...names.map((identity) => ({ kind: 'improvement', identity, existing: true, path: `improvements/${category}/${identity}/improvement.md` })));
+async function sourceRows(root, source, archived = false) {
+  const path = join(root, source.directory);
+  let entries;
+  try {
+    let directory = root;
+    for (const component of source.directory.split('/')) {
+      directory = join(directory, component);
+      const info = await lstat(directory);
+      if (!info.isDirectory() || info.isSymbolicLink()) throw coded('unsafe-target-source');
+    }
+    entries = await readdir(path, { withFileTypes: true });
   }
-  const identities = candidates.map((item) => item.identity);
-  if (new Set(identities).size !== identities.length) throw new Error('duplicate-improvement-identity');
-  return candidates.sort((left, right) => left.identity.localeCompare(right.identity));
+  catch (error) {
+    if (error.code === 'ENOENT') return { rows: [], coverage: { source: source.directory, status: 'absent', diagnostic: null } };
+    return { rows: [], coverage: { source: source.directory, status: 'unavailable', diagnostic: error.code ?? 'read-failed' } };
+  }
+  const rows = []; let failure = null;
+  for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.name === 'archive' || !SLUG.test(entry.name)) continue;
+    if (entry.isSymbolicLink()) { failure = 'symbolic-target-directory'; continue; }
+    if (!entry.isDirectory()) continue;
+    const candidatePath = `${source.directory}/${entry.name}/${source.marker}`;
+    try {
+      await projectFile(root, join(root, candidatePath), 'unsafe-target-source');
+      const info = await lstat(join(root, candidatePath));
+      if (!info.isFile() || info.isSymbolicLink()) { failure = 'invalid-target-marker'; continue; }
+      rows.push({ kind: source.kind, identity: archived ? identityOf(entry.name) : entry.name, existing: true, status: archived ? 'archived' : 'active', path: candidatePath, source: 'current worktree' });
+    } catch (error) { if (error.code !== 'ENOENT') failure = error.code ?? 'marker-unavailable'; }
+  }
+  return { rows, coverage: { source: source.directory, status: failure ? 'partial' : 'inspected', diagnostic: failure } };
 }
 
-export async function targetCatalog(root) {
-  const [roadmaps, improvementNames, changes] = await Promise.all([
-    directories(root, 'roadmaps', 'roadmap.md'), improvements(root), directories(root, 'openspec/changes', '.openspec.yaml'),
-  ]);
-  const worktrees = execFileSync('git', ['-C', root, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
-  const branchMap = new Map();
+function placementFacts(root) {
+  const worktrees = git(root, ['worktree', 'list', '--porcelain']); const branchMap = new Map();
   let path = null; let primary = null;
   for (const line of worktrees.split('\n')) {
     if (line.startsWith('worktree ')) { path = line.slice(9); primary ??= path; }
     if (line.startsWith('branch refs/heads/')) branchMap.set(line.slice(18), path);
   }
-  const primaryBranch = (() => {
-    if (!primary) return null;
-    try { return execFileSync('git', ['-C', primary, 'symbolic-ref', '--quiet', '--short', 'HEAD'], { encoding: 'utf8' }).trim() || null; }
-    catch { return null; }
-  })();
-  const remoteHead = (() => {
-    try { return execFileSync('git', ['-C', root, 'symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], { encoding: 'utf8' }).trim().replace(/^origin\//u, '') || null; }
-    catch { return null; }
-  })();
-  const defaultBranch = primaryBranch && (['main', 'master'].includes(primaryBranch) || remoteHead === primaryBranch) ? primaryBranch : null;
-  return {
-    schema: 'osgk-target-catalog/v1',
-    candidates: [
-      ...roadmaps.map((identity) => ({ kind: 'roadmap', identity, existing: true })),
-      ...improvementNames,
-      ...changes.map((identity) => {
-        const branch = `change/${identity}`;
-        const probe = spawnSync('git', ['-C', root, 'show-ref', '--verify', '--quiet', `refs/heads/${branch}`], { encoding: 'utf8' });
-        if (![0, 1].includes(probe.status)) throw new Error('target-branch-probe-failed');
-        return { kind: 'change', identity, existing: true, branch, branchExists: probe.status === 0, worktree: branchMap.get(branch) ?? null };
-      }),
-    ],
-    defaultBranch,
-    defaultWorktree: defaultBranch ? branchMap.get(defaultBranch) ?? null : null,
-  };
+  let remoteDefault = null;
+  try { remoteDefault = git(root, ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD']).replace(/^origin\//u, ''); } catch { /* Optional remote default. */ }
+  const defaultBranch = remoteDefault; // A familiar primary branch name is not proof of the repository default.
+  const refs = git(root, ['for-each-ref', '--format=%(refname)', 'refs/heads']).split('\n').filter(Boolean);
+  return { branchMap, defaultBranch, defaultWorktree: defaultBranch ? branchMap.get(defaultBranch) ?? null : null, refs };
+}
+
+function branchRows(root, ref, source, targetIdentity = null) {
+  const directory = targetIdentity ? `${source.directory}/${targetIdentity}` : source.directory;
+  const output = git(root, ['ls-tree', '-r', '--name-only', ref, '--', directory]);
+  const pattern = new RegExp(`^${source.directory.replaceAll('.', '\\.')}\/([^/]+)\/${source.marker.replaceAll('.', '\\.')}$$`, 'u');
+  return output.split('\n').flatMap(path => {
+    const match = pattern.exec(path);
+    return match && SLUG.test(match[1]) && match[1] !== 'archive' ? [{ kind: source.kind, identity: match[1], existing: true, status: 'branch-only', path, source: ref }] : [];
+  });
+}
+
+export async function targetCatalog(root) {
+  const inspected = await Promise.all([...SOURCES.map(source => sourceRows(root, source)), ...ARCHIVES.map(source => sourceRows(root, source, true))]);
+  const rows = inspected.flatMap(item => item.rows); const coverage = inspected.map(item => item.coverage);
+  const placement = placementFacts(root);
+  // Inspect active canonical markers on the default and named governed branches;
+  // retain source references without reading plans or lifecycle readiness.
+  for (const ref of placement.refs) {
+    try {
+      const found = SOURCES.flatMap(source => branchRows(root, ref, source));
+      for (const source of ARCHIVES) {
+        const paths = git(root, ['ls-tree', '-r', '--name-only', ref, '--', source.directory]).split('\n');
+        for (const path of paths) {
+          const parts = path.split('/');
+          if (parts.length === source.directory.split('/').length + 2 && parts.at(-1) === source.marker && SLUG.test(parts.at(-2))) found.push({kind: source.kind, identity: identityOf(parts.at(-2)), existing: true, status: 'archived', path, source: ref});
+        }
+      }
+      rows.push(...found); coverage.push({ source: ref, status: 'inspected', diagnostic: null });
+    } catch (error) { coverage.push({ source: ref, status: 'unavailable', diagnostic: error.code ?? 'branch-read-failed' }); }
+  }
+  const candidates = [];
+  for (const row of rows) {
+    const existing = candidates.find(item => item.kind === row.kind && item.identity === row.identity);
+    if (!existing) candidates.push({ ...row, sources: [{ source: row.source, path: row.path, status: row.status }] });
+    else {
+      existing.sources.push({ source: row.source, path: row.path, status: row.status });
+      if (row.status === 'active' || existing.status === 'branch-only' && row.status === 'archived') Object.assign(existing, row);
+    }
+  }
+  for (const row of candidates.filter(row => row.kind === 'change')) {
+    row.branch = `change/${row.identity}`; row.branchExists = placement.refs.includes(`refs/heads/${row.branch}`); row.worktree = placement.branchMap.get(row.branch) ?? null;
+  }
+  return { schema: 'osgk-target-catalog/v1', candidates: candidates.sort((a, b) => a.kind.localeCompare(b.kind) || a.identity.localeCompare(b.identity)), defaultBranch: placement.defaultBranch, defaultWorktree: placement.defaultWorktree,
+    coverage: { sources: coverage, complete: coverage.every(item => ['absent', 'inspected'].includes(item.status)), limitation: 'Local canonical markers and local branch canonical marker trees were inspected. Before claiming a selected identity is new, use its narrow selected-target check across local branches. Remote-only objects are not inspected.' } };
+}
+
+// Establishment rechecks only the selected identity. Changes to an unrelated
+// plan, archive or branch tip do not invalidate that decision.
+export async function selectedTargetEvidence(root, target) {
+  if (!target || !ENTRIES[target.kind === 'change' ? 'new-change' : target.kind] || !SLUG.test(target.identity)) throw coded('frame-target-invalid');
+  const placement = placementFacts(root); const sources = SOURCES.filter(source => source.kind === target.kind);
+  const active = []; const archived = [];
+  for (const source of sources) {
+    const path = `${source.directory}/${target.identity}/${source.marker}`;
+    try {
+      await projectFile(root, join(root, path), 'unsafe-target-source');
+      const info = await lstat(join(root, path));
+      if (!info.isFile() || info.isSymbolicLink()) throw coded('selected-target-source-unavailable');
+      active.push({ source: 'current worktree', path });
+    } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
+  for (const source of ARCHIVES.filter(source => source.kind === target.kind)) {
+    const result = await sourceRows(root, source, true);
+    if (['partial', 'unavailable'].includes(result.coverage.status)) throw coded('selected-target-source-unavailable');
+    archived.push(...result.rows.filter(row => row.identity === target.identity).map(({ path }) => ({ source: 'current worktree', path })));
+  }
+  for (const ref of placement.refs) {
+    for (const source of sources) active.push(...branchRows(root, ref, source, target.identity).map(({ source, path }) => ({ source, path })));
+    for (const source of ARCHIVES.filter(source => source.kind === target.kind)) {
+      const names = git(root, ['ls-tree', '-r', '--name-only', ref, '--', source.directory]).split('\n').map(path => path.split('/')[source.directory.split('/').length]).filter(Boolean);
+      for (const name of [...new Set(names)].filter(name => identityOf(name) === target.identity)) {
+        const path = `${source.directory}/${name}/${source.marker}`;
+        if (git(root, ['ls-tree', '-r', '--name-only', ref, '--', path]) === path) archived.push({ source: ref, path });
+      }
+    }
+  }
+  return targetEvidence(target, active, archived);
+}
+
+function targetEvidence(target, active, archives) {
+  const sorted = rows => [...new Map(rows.map(row => [`${row.source}:${row.path}`, row])).values()].sort((a,b) => `${a.source}:${a.path}`.localeCompare(`${b.source}:${b.path}`));
+  return { kind: target.kind, identity: target.identity, existing: active.length > 0, archived: archives.length > 0, active: sorted(active), archives: sorted(archives) };
+}
+export function selectedTargetEvidenceFromCatalog(target, catalog) {
+  const rows = catalog.candidates.filter(row => row.kind === target.kind && row.identity === target.identity);
+  const sources = rows.flatMap(row => row.sources ?? [{ source: row.source, path: row.path, status: row.status }]);
+  return targetEvidence(target, sources.filter(row => row.status !== 'archived').map(({source,path}) => ({source,path})), sources.filter(row => row.status === 'archived').map(({source,path}) => ({source,path})));
 }
 
 export function qualifyTarget(target, catalog, entry) {
-  if (!catalog || catalog.schema !== 'osgk-target-catalog/v1' || !Array.isArray(catalog.candidates)) throw Object.assign(new Error('target-catalog-unavailable'), { code: 'target-catalog-unavailable' });
-  if (!target || !['roadmap', 'improvement', 'change'].includes(target.kind) || !SLUG.test(target.identity)) throw Object.assign(new Error('frame-target-invalid'), { code: 'frame-target-invalid' });
-  const existing = catalog.candidates.some((item) => item.kind === target.kind && item.identity === target.identity);
+  if (!catalog || catalog.schema !== 'osgk-target-catalog/v1' || !Array.isArray(catalog.candidates)) throw coded('target-catalog-unavailable');
+  if (!target || !['roadmap', 'improvement', 'change'].includes(target.kind) || !SLUG.test(target.identity)) throw coded('frame-target-invalid');
+  const matches = catalog.candidates.filter(item => item.kind === target.kind && item.identity === target.identity);
+  if (matches.length && matches.every(item => item.status === 'archived')) throw coded('archived-target-requires-owning-route');
+  const existing = matches.some(item => item.status !== 'archived');
+  if (!existing && catalog.coverage?.complete === false) throw coded('target-source-coverage-incomplete');
   const key = target.kind === 'change' ? `${existing ? 'existing' : 'new'}-change` : target.kind;
-  if (entry !== null && !ENTRIES[key].includes(entry)) throw Object.assign(new Error('target-entry-incompatible'), { code: 'target-entry-incompatible' });
+  if (entry !== null && !ENTRIES[key].includes(entry)) throw coded('target-entry-incompatible');
   return { existing, requiredBranch: target.kind === 'change' && existing ? `change/${target.identity}` : target.kind === 'roadmap' ? catalog.defaultBranch : null };
 }
 

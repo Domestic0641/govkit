@@ -1,88 +1,14 @@
-schema: osgk-agent-action/v1
-id: governance.confirm-frame
-purpose: Confirm the governed frame before a governed response.
-inputSchema: osgk-governed-frame-record/v6
-resultSchema: osgk-frame-confirmation-result/v6
-consumer: frame-confirmation
-facts:
-  - repository.identity
-  - worktree.identity
-  - git.branch
-  - runtime.codex-paseo
-  - session.binding
-  - checkpoint.frame
-  - target.catalog
-mechanicalFacts:
-  - repository.identity
-  - worktree.identity
-  - git.branch
-  - git.head
-  - git.changes
-  - runtime.codex-paseo
-  - session.binding
-  - openspec.runtime
-  - openspec.health
-  - openspec.schema
-  - change.identity
-  - plan.artifacts
-  - target.catalog
-permittedEffects:
-  - session-read
-  - session-compare-and-swap
-  - qualification-packet-write
-  - checkpoint-projection-write
-operations:
-  retrieve: {"options":[],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  requalify: {"options":["--change","--reason"],"effects":["session-read","qualification-packet-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame","target.catalog"]}
-  amend-authority: {"options":["--if-generation","--amendment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","target.catalog"]}
-  submit: {"options":["--judgment"],"effects":["session-read","session-compare-and-swap"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding","checkpoint.frame","target.catalog"]}
-  inspect: {"options":["--request"],"effects":["session-read"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-  render-header: {"options":["--result"],"effects":[],"facts":[]}
-  render-footer: {"options":["--frame","--disposition"],"effects":[],"facts":[]}
-  snapshot: {"options":[],"effects":["session-read","checkpoint-projection-write"],"facts":["repository.identity","worktree.identity","git.branch","runtime.codex-paseo","session.binding"]}
-obsoleteOptions:
-  --owner-override: obsolete-rule-option
-  --substantial-communication: obsolete-rule-option
-  --safety: obsolete-confirm-frame-option
-failureFixes:
-  obsolete-confirm-frame-operation: "Use ordinary entry, amend-authority for a changed same-target authorized entry, or requalify for a changed target or uncertainty."
-  authority-amendment-requires-requalification: "Run requalify and read the complete current instruction."
-  stale-frame-generation: "Run ordinary entry, reassess the newest request, and use its current generation if amendment is still needed."
-  generation-invalid: "Pass the nonnegative current generation from read-only entry with --if-generation."
-  invalid-amendment-json: "Correct the authorizedEntry/provenance JSON; run ordinary entry before retrying."
-  amendment-file-unreadable: "Use a readable JSON file or --amendment - with JSON on standard input."
-  missing-amendment: "Pass --amendment <file> or --amendment - with JSON on standard input."
-  missing-if-generation: "Pass --if-generation N from current read-only entry."
-  judgment-schema-invalid: "Submit only the semantic fields in the current private instruction."
-  judgment-file-unreadable: "Use a readable JSON file or --judgment - with JSON on standard input."
-  missing-judgment: "Pass --judgment <file> or --judgment - with JSON on standard input."
-  missing-change: "Pass an optional --change <id> hint or omit it and let requalification acquire the target."
-  missing-request: "Pass a current private request to inspect."
-  missing-result: "Pass --result <file> with the confirmation result."
-  missing-frame: "Pass --frame <file> with the accepted frame."
-  missing-disposition: "Pass --disposition <value> with the control-return disposition."
-  request-reference-invalid: "Run requalify for a fresh current packet."
-  request-unissued: "Run requalify for a fresh current packet."
-  request-integrity-mismatch: "The current packet changed. Requalify and reread its instruction."
-  current-qualification-unavailable: "Run ordinary entry, then requalify for the newest request."
-  frame-target-invalid: "Requalify, then choose one exact roadmap, improvement, or change target."
-  target-entry-incompatible: "Choose an entry compatible with the target kind and current new/existing state, or submit unresolved."
-  target-catalog-unavailable: "Target candidates could not be verified. Stop dependent work and repair the supplier before requalification."
-  route-source-invalid: "The selected authorized entry's skill is missing or invalid. Stop and report it."
-  snapshot-frame-unavailable: "Confirm the frame in this session before an authorized checkpoint."
-  obsolete-confirm-frame-option: "Remove the obsolete option and run ordinary entry again."
-  unsupported-session-binding: "This client is not qualified for local confirmation. Stop dependent governed work."
-  accepted-frame-unavailable: "Requalify and confirm the frame before an authorized checkpoint."
-  frame-target-conflicts-with-request: "Requalify for the intended target and reread its instruction."
-  route-unsupported: "Choose a authorized entry from Governance's entry routes."
-  obsolete-rule-option: "Remove the obsolete option and run ordinary entry again."
-  invalid-judgment-json: "Correct JSON, then submit for the still-current packet."
-  unknown-or-invalid-agent-action-option: "Use --help for current options."
-  duplicate-agent-action-option: "Remove the repeated option and retry."
-  unsupported-agent-action-operation: "Use --help for supported operations."
-  confirmation-context-changed: "Requalify for the newest request and current context."
-  coded-error: "Report this code and stop dependent work."
-  internal-error: "Report this failure and stop dependent work."
-failureRoute: governance-requalification
-stage2Procedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md
-retrieveProcedure: .openspec-kit/config/agent-actions/procedures/confirm-frame-retrieve.md
+schema: "osgk-agent-action/v1"
+id: "governance.confirm-frame"
+purpose: "Confirm current working state and return its source-owned procedure."
+inputSchema: "osgk-working-state-input/v1"
+resultSchema: "osgk-working-confirmation-result/v1"
+consumer: "working-state-confirmation"
+facts: ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"]
+mechanicalFacts: ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"]
+permittedEffects: ["session-read", "session-compare-and-swap", "observation-note-write", "checkpoint-projection-write"]
+operations: {"retrieve": {"options": [], "effects": ["session-read", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "reset": {"options": [], "effects": ["session-read", "session-compare-and-swap", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"]}, "establish": {"options": ["--state"], "effects": ["session-read", "session-compare-and-swap", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "snapshot": {"options": [], "effects": ["session-read", "checkpoint-projection-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "render-header": {"options": ["--result"], "effects": [], "facts": []}, "render-footer": {"options": ["--frame", "--disposition"], "effects": [], "facts": []}}
+failureFixes: {"stale-working-observation": "Current governance state changed. Run `./osgk governance.confirm-frame` again.", "coded-error": "Stop dependent work and report the code. Run ./osgk governance.confirm-frame for current state unless the failure requires a fresh owner-started session.", "internal-error": "Stop dependent work and report this failure. Run ./osgk governance.confirm-frame to observe actual state; do not replay establishment."}
+failureRoute: "governance-requalification"
+procedures: {"A": {"path": ".openspec-kit/config/agent-actions/procedures/working-a.md", "workingMode": "none", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"], "factPurpose": "For steps 3\u20134 \u2014 target acquisition and selected-target entry compatibility. Catalog coverage limits cannot prove absence; branch/worktree support subsequent placement."}, "B": {"path": ".openspec-kit/config/agent-actions/procedures/working-b.md", "workingMode": "governed", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Approved scope comes from conversation; no non-governed task scope is stored."}, "C": {"path": ".openspec-kit/config/agent-actions/procedures/working-c.md", "workingMode": "operate", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Approved scope comes from conversation; no non-governed task scope is stored."}, "D": {"path": ".openspec-kit/config/agent-actions/procedures/working-d.md", "workingMode": "direct", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Approved scope comes from conversation; no non-governed task scope is stored."}, "E": {"path": ".openspec-kit/config/agent-actions/procedures/working-e.md", "workingMode": "read-only", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Approved scope comes from conversation; no non-governed task scope is stored."}}
+obsoleteOptions: {}

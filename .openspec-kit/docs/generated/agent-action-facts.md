@@ -1,7 +1,7 @@
 <!-- Generated from .openspec-kit/config/agent-actions/facts.yaml; do not edit. -->
 # Agent-action fact catalog
 
-This catalog supplies observations, not authority or readiness. The action definition selects facts by operation. Normal retrieval uses the small core; full requalification can add target-dependent facts.
+This catalog supplies observations, not authority or readiness. The action definition selects facts by operation. Confirmation selects the current-state procedure. No-state acquisition and reset add the target catalog; healthy continuation uses only its declared facts. Lifecycle diagnostics remain with their workflow owners.
 
 ## Owner view
 
@@ -25,9 +25,9 @@ Use this table to understand what the agent can observe. A fact can inform quali
 | `plan.artifacts` | Planning artifacts | `table` | ordered structured artifact inventory | Status artifact inventory | invocation; openspec-change | unknown | Artifact presence is structural only. |
 | `plan.progress` | Apply progress | `fields` | structured total complete remaining tasks and state | Apply task progress | invocation; openspec-change | unknown | Task state is not proof review or acceptance. |
 
-## Full-qualification base selection
+## Available base facts
 
-Full qualification can include these base facts. Normal retrieval uses only the facts declared for its operation:
+The catalog makes these facts available. Each procedure declares its selection; availability does not require every supplier to run:
 
 - `repository.identity`
 - `worktree.identity`

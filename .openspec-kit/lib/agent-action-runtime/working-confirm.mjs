@@ -1,0 +1,187 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { observeFrameFacts, observationValue } from './facts.mjs';
+import { validateWorkingStateInput, validateWorkingResult } from './contracts.mjs';
+import { withWorkingSession, verifyWorkingObservation, STALE } from './working-session.mjs';
+import { qualifyTarget, classifyPlacement, selectedTargetEvidenceFromCatalog, selectedTargetEvidence } from './targets.mjs';
+import { resolveRoute } from './routes.mjs';
+import { renderFacts } from './template.mjs';
+import { writeSnapshot } from './snapshot.mjs';
+import { loadAction } from './action.mjs';
+
+const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+function fail(code, fix) { throw Object.assign(new Error(code), { code, ...(fix ? { fix } : {}) }); }
+function binding(facts) {
+  const current = observationValue(facts, 'session.binding');
+  if (!current?.codexThread || !current?.paseoAgent) fail('unsupported-session-binding');
+  return { user: process.getuid ? String(process.getuid()) : process.env.USER, ...current };
+}
+function core(facts) {
+  return {
+    repository: observationValue(facts, 'repository.identity'),
+    worktree: observationValue(facts, 'worktree.identity'),
+    branch: observationValue(facts, 'git.branch'),
+  };
+}
+function section(text, title) {
+  const lines = text.split('\n');
+  const start = lines.findIndex(line => /^#{1,6} /u.test(line) && line.replace(/^#+ /u, '') === title);
+  if (start < 0) fail('canonical-rule-section-missing');
+  const depth = lines[start].match(/^#+/u)[0].length;
+  let end = start + 1;
+  while (end < lines.length && !new RegExp(`^#{1,${depth}} `, 'u').test(lines[end])) end++;
+  return lines.slice(start, end).join('\n');
+}
+function selectProcedure(definition, state) {
+  const selector = state?.workingMode ?? 'none';
+  const selected = Object.entries(definition.procedures).find(([, value]) => value.workingMode === selector);
+  if (!selected) fail('working-procedure-selection-invalid');
+  return { letter: selected[0], ...selected[1] };
+}
+async function sourceIdentity(root, selected) {
+  const paths = [
+    '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml',
+    '.openspec-kit/config/agent-actions/facts.yaml',
+    '.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json',
+    '.openspec-kit/config/agent-actions/schemas/working-state.schema.json',
+    '.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json',
+    '.openspec-kit/config/agent-actions/schemas/working-state-record.schema.json',
+    '.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json',
+    '.openspec-kit/lib/agent-action-runtime/facts.mjs',
+    '.openspec-kit/lib/agent-action-runtime/action.mjs',
+    '.openspec-kit/lib/agent-action-runtime/interfaces.mjs',
+    '.openspec-kit/lib/agent-action-runtime/contracts.mjs',
+    '.openspec-kit/lib/agent-action-runtime/working-confirm.mjs',
+    '.openspec-kit/lib/agent-action-runtime/working-session.mjs',
+    '.openspec-kit/lib/agent-action-runtime/safe-files.mjs',
+    '.openspec-kit/lib/agent-action-runtime/template.mjs',
+    selected.path,
+    ...(selected.facts.includes('target.catalog') ? ['.openspec-kit/lib/agent-action-runtime/targets.mjs'] : []),
+  ];
+  const digest = createHash('sha256');
+  for (const path of paths) digest.update(path).update(await readFile(join(root, path))).update('\0');
+  const body = await readFile(join(root, selected.path), 'utf8');
+  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
+  const titles = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
+  for (const title of titles) digest.update(title).update(section(rules, title)).update('\0');
+  return digest.digest('hex');
+}
+function visibleFacts(facts) {
+  return facts.filter(fact => !['runtime.codex-paseo', 'session.binding'].includes(fact.definition)).map(fact => {
+    if (fact.definition !== 'target.catalog' || !fact.value) return fact;
+    const catalog = fact.value;
+    return { ...fact, value: { ...catalog, candidates: catalog.candidates.map(({ kind, identity, status, path, source, branch, worktree }) => ({ kind, identity, status, path, source, ...(branch ? { branch } : {}), ...(worktree ? { worktree } : {}) })) } };
+  });
+}
+async function render(root, result, facts, selected) {
+  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
+  const body = await readFile(join(root, selected.path), 'utf8');
+  const referenced = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
+  const slices = referenced.map(title => section(rules, title));
+  // Parent sections already contain their children; render each full body once.
+  const uniqueSlices = slices.filter((slice, index) => !slices.some((parent, other) => other !== index && parent.length > slice.length && parent.includes(slice)));
+  const mode = result.state?.workingMode?.toUpperCase() ?? 'none';
+  const frame = result.state?.frame;
+  const stored = frame ? `\nTarget: ${frame.target.kind}/${frame.target.identity}\nAuthorized workflow: ${frame.authority.authorizedEntry ?? 'none (discussion only)'}\nProvenance: ${frame.authority.provenance.join('; ')}` : '\nNo governed frame is current.';
+  const reset = result.status === 'cleared'
+    ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the No Current State procedure below from step 1.\n\n'
+    : result.status === 'no-op' ? 'Current governance state was already empty; no accepted-state write occurred.\n\n' : '';
+  return `# Confirm current working state\n\n${reset}Current stored state: ${mode}. Applicability must be judged against the current message.${stored}\n\nEffect: ${result.effects.join('; ')}. This result grants no effect permission.\n\n## Procedure\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\nRules referenced\n\n${uniqueSlices.join('\n\n')}\n`;
+}
+function observation(bound, record, currentCore, facts, selected, identity) {
+  return {
+    schema: 'osgk-working-observation/v1', binding: bound,
+    generation: record?.generation ?? 0, absent: !record, core: currentCore,
+    facts, procedure: selected.letter, sourceIdentity: identity,
+  };
+}
+function establishmentText(state, placement) {
+  const governed = state.frame;
+  const meaning = governed
+    ? `Target: ${governed.target.kind} / ${governed.target.identity}\nAuthorized lifecycle entry: ${governed.authority.authorizedEntry ?? 'None — discussion/inspection only'}\n\nThis frame does not establish workflow admission.\nUse the receiving workflow's own gate.`
+    : `Governed frame: none.\nThis mode records continuity context, not permission for ${state.workingMode === 'operate' ? 'an operation' : state.workingMode === 'direct' ? 'an additional direct effect' : 'effects beyond read-only retrieval'}.`;
+  const warning = placement?.status === 'mismatch'
+    ? `\nPlacement mismatch: current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.`
+    : placement?.status === 'unknown-default' ? '\nDefault branch placement is unknown; resolve it before roadmap mutation.' : '';
+  return `Current governance state established.\nWorking mode: ${state.workingMode.toUpperCase()}\n${meaning}\nNo project file was changed by this command.\nEffect: complete current state established; sole private observation note refreshed.${warning}\n`;
+}
+
+export async function runWorking(args, root, input) {
+  const operation = args[0] ?? 'retrieve';
+  let definition;
+  try { ({ action: definition } = await loadAction(root)); }
+  catch (error) {
+    if (!error.code && /^[a-z]+(?:-[a-z]+)*$/u.test(error.message)) error.code = error.message;
+    error.fix ??= 'The action sources are invalid or unavailable. Stop dependent work and report this diagnostic; no session state or observation note was changed.';
+    throw error;
+  }
+  const declaration = definition.operations?.[operation];
+  if (!declaration) fail('unsupported-confirm-frame-operation');
+  const requiredEffects = operation === 'snapshot' ? ['session-read', 'checkpoint-projection-write'] : ['session-read', 'observation-note-write', ...(['reset', 'establish'].includes(operation) ? ['session-compare-and-swap'] : [])];
+  if (requiredEffects.some(effect => !definition.permittedEffects.includes(effect) || !declaration.effects.includes(effect))) fail('working-effect-undeclared');
+  const coreIds = definition.operations.retrieve.facts;
+  const facts = await observeFrameFacts(root, process.env, {}, coreIds);
+  const bound = binding(facts);
+  const currentCore = core(facts);
+  return withWorkingSession({ binding: bound, run: async io => {
+    let record = io.record;
+    if (record && !same(record.core, currentCore)) fail('working-core-mismatch', STALE);
+    if (operation === 'snapshot') {
+      if (record?.state?.workingMode !== 'governed') fail('accepted-frame-unavailable', 'Snapshot requires current GOVERNED state and an authorized workflow checkpoint.');
+      const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v3', frame: record.state.frame });
+      return { schema: 'osgk-frame-snapshot-result/v1', path, sha256: createHash('sha256').update(await readFile(path)).digest('hex') };
+    }
+    let status = 'observed';
+    let placement;
+    if (operation === 'reset' || operation === 'establish') {
+      const priorObservation = await io.readNote();
+      verifyWorkingObservation(priorObservation, record, currentCore);
+      const priorSelected = selectProcedure(definition, record?.state ?? null);
+      if (priorObservation.sourceIdentity !== await sourceIdentity(root, priorSelected)) fail('working-source-context-changed', STALE);
+      if (operation === 'establish') {
+        if (record?.state !== null && record) fail('establish-requires-empty-state', STALE);
+        const state = validateWorkingStateInput(await input('--state'));
+        if (state.workingMode === 'governed') {
+          const catalog = observationValue(priorObservation.facts, 'target.catalog');
+          if (!catalog) fail('target-catalog-unavailable', STALE);
+          const qualification = qualifyTarget(state.frame.target, catalog, state.frame.authority.authorizedEntry);
+          const frozen = selectedTargetEvidenceFromCatalog(state.frame.target, catalog);
+          const fresh = await selectedTargetEvidence(root, state.frame.target);
+          if (!same(frozen, fresh)) fail('selected-target-source-changed', STALE);
+          if (state.frame.authority.authorizedEntry !== null) await resolveRoute(root, state.frame.authority.authorizedEntry);
+          placement = classifyPlacement(state.frame.target, catalog, currentCore.branch, qualification);
+        }
+        const freshCoreFacts = await observeFrameFacts(root, process.env, {}, coreIds);
+        if (!same(core(freshCoreFacts), currentCore) || !same(binding(freshCoreFacts), bound)) fail('stale-working-observation', STALE);
+        record = { schema: 'osgk-working-state-record/v1', binding: bound, core: currentCore, generation: (record?.generation ?? 0) + 1, state };
+        await io.writeRecord(record);
+        status = 'established';
+      } else if (record?.state) {
+        record = { ...record, state: null, generation: record.generation + 1 };
+        await io.writeRecord(record);
+        status = 'cleared';
+      } else status = 'no-op';
+    } else if (operation !== 'retrieve') fail('unsupported-confirm-frame-operation');
+    try {
+      const selected = selectProcedure(definition, record?.state ?? null);
+      const selectedFacts = selected.facts.length === coreIds.length && selected.facts.every((id, index) => id === coreIds[index])
+        ? facts : await observeFrameFacts(root, process.env, {}, selected.facts);
+      await io.writeNote(observation(bound, record, currentCore, selectedFacts, selected, await sourceIdentity(root, selected)));
+      const result = {
+        schema: 'osgk-working-confirmation-result/v1', status, state: record?.state ?? null, procedure: selected.letter,
+        effects: ['sole private observation note replaced', ...(status === 'established' || status === 'cleared' ? ['accepted current state written'] : ['zero accepted-state/frame/provenance/project writes'])],
+        ...(placement ? { placement } : {}),
+      };
+      const renderedAgent = status === 'established' ? establishmentText(record.state, placement) : await render(root, result, selectedFacts, selected);
+      validateWorkingResult(result);
+      Object.defineProperty(result, 'renderedAgent', { value: renderedAgent });
+      return result;
+    } catch (error) {
+      if (status === 'established' || status === 'cleared') {
+        fail('working-state-persisted-context-unavailable', `Actual current state: ${JSON.stringify(record.state)}. Continuation context or result is unavailable (${error.code ?? error.message}). Stop dependent transitions. Run ./osgk governance.confirm-frame to observe actual state and refresh its sole note; do not replay establishment or roll back.`);
+      }
+      throw error;
+    }
+  } });
+}

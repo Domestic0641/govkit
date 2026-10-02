@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-working-confirmation-result/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "state",
+    "procedure",
+    "effects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "osgk-working-confirmation-result/v1"
+    },
+    "status": {
+      "enum": [
+        "observed",
+        "cleared",
+        "no-op",
+        "established"
+      ]
+    },
+    "state": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "procedure": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "renderedAgent": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "object",
+      "required": [
+        "status",
+        "currentBranch",
+        "requiredBranch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "deferred-improvement-topology",
+            "change-initiate-creation",
+            "unknown-default",
+            "matched",
+            "mismatch"
+          ]
+        },
+        "currentBranch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requiredBranch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

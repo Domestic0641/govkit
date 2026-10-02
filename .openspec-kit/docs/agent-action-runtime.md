@@ -1,58 +1,73 @@
-# Use governed-frame confirmation
+# Agent action runtime
 
-The supported Codex-through-Paseo path carries one governed roadmap, improvement or change target and the workflow the owner authorized entering. The newest authentic human message decides whether those fields still apply. Confirmation does not admit a workflow by itself.
+The runtime confirms one current working state for the supported bound agent session. [Routing](../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) owns mode meaning and approval; the [frame standard](../standards/governed-frame.md) owns structure. Workflows own admission and lifecycle readiness. The command does not read or classify the newest message for the agent.
 
 ## Begin a governed turn
 
-From the repository root, run and await `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) before dependent work on every turn in the qualified local runtime. A remote-only External Advisory actor follows its exact handoff instead of this local command.
+Before answering or doing task work for a new user message, run and await `./osgk governance.confirm-frame` from the repository root (`osgk.cmd` on Windows). Run it as a standalone tool action before dependent commands. A reconstructable direct answer within a current pending question resumes that procedure under [Procedural-response continuity](../standards/governed-routing.md#procedural-response-continuity). New or mixed requests reconfirm the whole message; holds and revocations apply immediately. A remote-only External Advisory actor follows its exact handoff instead.
 
-Entry reads the private session and compares its repository, canonical worktree, branch, and genuine Codex-through-Paseo binding. It is read only and returns a labelled candidate or an unusable-state reason. It does not classify the newest message, invoke OpenSpec, contact Paseo, write a packet, or write a snapshot. An unfinished qualification is reported without making it authority.
+The result selects the numbered no-state procedure A or current-mode procedure B–E. It provides actual facts grouped by their use and complete referenced rule sections once. Read the latest human input in context, judge applicability and follow that procedure. “Terminate this confirmation procedure” means continue the qualified work or answer; it does not end the response. Healthy continuity needs no target catalog or lifecycle readiness calls.
 
-The human-readable result renders the source-owned retrieval instruction in `config/agent-actions/procedures/confirm-frame-retrieve.md`. Its Procedure lists the agent's next steps; Facts shows the candidate and selected core observations with their sources and limits; Rules points to the governing standards. `--json` keeps the compact machine result without this prose.
+GOVERNED is the normal route for protected meaning and related governed activity. OPERATE uses an accepted capability under its contract. DIRECT is bounded owner-approved project-changing work, including an informed exception where protected implications have been explained. READ-ONLY covers standalone information. Missing target or entry meaning does not turn governed work into another mode. No marker supplies permission or stores task/scope authority.
 
-Read the newest request. Pure OPERATE follows its accepted contract; mixed requests retain every development restriction. Qualified direct work and standalone documentation follow [supporting paths](../GOVERNANCE.md#supporting-paths) after awaited entry and leave any earlier frame unchanged. For governed BUILD/CHANGE, decide whether target kind, identity or authorized entry changed. If none changed, make no frame write. A question, operation, phase progression, stop, hold, no-write direction, or automatic handoff does not itself change these fields. Use null entry for discussion without lifecycle entry. Present Target and Authorized workflow before substantive governed content. A non-null [Governance entry](../GOVERNANCE.md#entry-routes) still requires its own gate. An automatic handoff may enter a different receiver under the unchanged originating entry when its exact predecessor result and receiving gate permit it.
+## Reset and establish
 
-## Change authority or requalify
+1. With no current state, follow A to resolve the mode, target evidence where needed, compatible entry and missing owner approval. The supplied catalog identifies sources and actual coverage; absence from an incomplete catalog cannot establish nonexistence.
+2. For an approved departure or changed governed entry, run `./osgk governance.confirm-frame reset`. It clears current state and returns the same complete A, with fresh facts and rules. No second confirmation is needed. An inferred departure needs a reasoned recommendation and approval first; leaving GOVERNED needs explicit approval.
+3. Establish complete state only when empty:
 
-For a changed authorized entry on the same target, obtain the current `generation` with read-only `./osgk governance.confirm-frame --json`. Send a complete replacement authority object containing only `authorizedEntry` and `provenance`:
+   ```sh
+   ./osgk governance.confirm-frame establish --state -
+   ```
 
-```sh
-./osgk governance.confirm-frame amend-authority --if-generation N --amendment -
-```
+   `--state -` reads semantic JSON from standard input. The CLI supplies schema identifiers and private guards; copy no generation, session token or hash. Select one non-governed input:
 
-For example, standard input can be `{"authorizedEntry":"osgk-change-review","provenance":["Current owner direction."]}`. Use null for discussion. The command checks the generation, binding, core facts, current private-record schema, and target/entry compatibility before atomically replacing authority. A stale generation fails. Current-session stop, hold, and no-write directions apply without a frame write; only explicit later-boundary directions are carried in an existing workflow record or handoff.
+   ```json
+   {"workingMode":"operate"}
+   ```
 
-Run `./osgk governance.confirm-frame requalify` when the newest request changes target, state is missing or unusable, core facts differ, or meaning is materially uncertain. Ordinary entry never creates a packet or the full catalog. Requalification supplies compact active roadmap, improvement and change candidates, canonical branch evidence and current/default placement. The agent reads the newest owner message already in its conversation; no raw message is copied into qualification state. A `change/<id>` branch and optional `--change` hint are candidate evidence only. Read the complete private instruction through `OSGK_CONFIRM_FRAME_PACKET_COMPLETE`. A new requalification replaces the unfinished packet. Submit semantic JSON with `submit --judgment -` or a private JSON file: `qualified` carries target kind, identity and authority; `operate` carries only its outcome; `unresolved` carries its reason and optional question. Do not add a separate route or mechanical fields. Malformed input leaves the packet available; stale context refuses persistence. Operate and unresolved consume it without changing the accepted frame. A return to a prior target restores its earlier entry only from trustworthy, still-applicable owner or workflow evidence; revocation or supersession prevents restoration.
+   ```json
+   {"workingMode":"direct"}
+   ```
 
-A successful fresh result presents Target and Authorized workflow without a confirmation `Next`. A workflow control return still states its next recommendation. If meaning is unresolved, identify the missing meaning and request an owner decision only when needed. Command failure stops dependent work. Use `./osgk governance.confirm-frame --help` and `<operation> --help` for options.
+   ```json
+   {"workingMode":"read-only"}
+   ```
 
-## Checkpoint the accepted frame
+   Or supply complete governed meaning:
 
-The private session contains one accepted frame, binding, small core baseline, generation guard, and at most one current qualification packet. It contains no directive registry, replay history, transcript, or lifecycle ledger. The v6 private-record contract rejects incompatible v4 state; reconstruct from current owner input and applicable historical evidence, then requalify. The current durable frame is v5.
+   ```json
+   {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":null,"provenance":["Owner requested discussion of example-change."]}}}
+   ```
 
-Only an authorized workflow checkpoint calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` and returns its path and SHA-256. The workflow stages authorized paths and verifies the committed blob under the [Operations checkpoint rule](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run). Current checkpoints use a v3 envelope containing the v5 frame. Historical snapshots remain Git evidence; current validators need not accept them.
+4. Read the complete result. Successful establishment reports actual mode/frame and effects, then refreshes the sole observation note for later continuation. Enter a receiving workflow only through its own gate. Null entry supports governed discussion and admits no lifecycle workflow.
 
-```yaml
-frame:
-  authority:
-    authorizedEntry: "osgk-change-review"
-    provenance:
-      - "Current owner direction."
-  schema: "osgk-governed-frame/v5"
-  target:
-    kind: "change"
-    identity: "example-change"
-schema: "osgk-governed-frame-snapshot/v3"
-```
+Exact approval continues the proposed next step subject to its independent permissions. Rejection retains stored state and forbids the rejected effect. Unclear answers preserve the pending decision and ask for clarification. New/mixed answers reconfirm the whole message. Additional scope in the same DIRECT task needs concrete approval but no reset; a different activity can require reset even when its eventual mode label stays DIRECT or OPERATE.
 
-This local path does not authorize unsupported clients. Client and platform qualification and the paired pre-default gate remain separate prerequisites for wider rollout.
+## Private effects and sequential use
 
-## Recover safely
+Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset atomically writes empty state with an advanced generation and refreshes the note. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
 
-After a lost or truncated submit or amendment response, run ordinary entry. It reports only state it can reconstruct; an old guarded amendment fails after a successful generation advance. There is no exact mutation replay or revision-recovery command. An old or unsafe private record cannot establish permission. Do not invent session identifiers, delete state as a shortcut, or weaken filesystem protection. A historical snapshot is evidence for reconstruction, not a current grant.
+Use one active governance decision per bound session. A new confirmation supersedes the old pending decision; finish or abandon it, and never use a replacement note for an older answer or queued command. Changed accepted generations, wrong binding and unsafe or missing notes refuse stale effects. Two overlapping decisions with unchanged generation are unsupported: an older command can consume the newer note. This limitation is procedural and voluntary, not mechanical protection. Distinct bound sessions have separate records; project overlap rules still govern shared effects.
 
-## Maintain this runtime
+Current private storage is `osgk-working-state-record/v1`; the wrapper is `osgk-working-state/v1`. Only GOVERNED has the inner `osgk-governed-frame/v5`. Non-governed markers contain no frame, target, scope or authority. Explicit empty state is `state: null`, not a fifth mode. No transcript, directive registry, lifecycle ledger, mode history or supplemental receipt log is stored.
 
-The action definition selects facts before suppliers run. Entry uses only core facts; requalification adds a compact repository candidate catalog and the committed snapshot. Submission rechecks the catalog, binding and packet context under the existing lock. Receiving workflows still perform their own admission and classify canonical placement before mutation. Rendering takes supplied values and performs no observation or write.
+## Checkpoint current GOVERNED state
 
-This is an agent-invoked experiment on the supported Codex-through-Paseo path. Instructions and scripted tests do not prove host-level pre-turn enforcement, Pi support, Human Acceptance, or default-release readiness.
+Only an authorized workflow checkpoint of live GOVERNED state calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` using `osgk-governed-frame-snapshot/v3` and returns path and SHA-256. It does not stage or commit. The workflow follows [Operations checkpoint rules](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run) to stage authorized paths and verify the committed blob.
+
+Snapshot refuses absent and non-governed state. Legitimate DIRECT or operational checkpoints do not fabricate a frame or snapshot. A tracked historical snapshot remains unchanged evidence and never revives cleared state, supplies current permission or proves acceptance. Existing declaration/footer `Mode` fields describe prompt-driven, change-driven or roadmap-driven action; they are separate from `workingMode` and remain unchanged.
+
+## Recover from failure
+
+Command failure stops dependent work. Malformed input, unsupported modes/entries, incomplete selected evidence, changed source facts, wrong binding/core/schema, stale observations and nonempty establishment cannot change accepted state. For changed state, the recovery is: “Current governance state changed. Run `./osgk governance.confirm-frame` again.”
+
+After a lost or truncated result, confirm actual state normally. Do not replay establishment or revive an old frame. If reset cleared state but context/note refresh or rendering failed, report cleared state separately from unavailable establishment context. If establishment persisted state but note refresh or rendering failed, report established state separately from unavailable continuation context. Stop dependent transitions; ordinary confirmation reads actual state and refreshes the note. Never roll back successful state writes or use a consumed empty-state note. During an empty interval, permit only authorized clarification/inspection needed for establishment. Revocations apply even when storage reconciliation fails.
+
+For an incompatible old private schema, leave the record and note untouched. Stop dependent work and return a handoff for the owner to start a genuinely fresh supported session in the same qualified workspace. Include current target/task context, authentic applicable permissions and restrictions, trusted checkpoint, unresolved decision and diagnostic. Transfer no old record, note, private tokens or authority inferred from them. Do not delete, repair, migrate or overwrite state, edit environment variables to invent identity, launch a replacement or monitor one.
+
+The owner starts the fresh session. Its receiver confirms normally, verifies actual workspace/session binding, reconstructs applicable meaning from authentic handoff and repository evidence and follows A. The handoff grants no authority and bypasses no gate. If a fresh supported session is unavailable, report that concrete blocker; there is no same-session escape command or legacy reader.
+
+## Sources and generated references
+
+Procedure sources own numbered A–E. Action YAML selects procedures, facts and declared effects; it does not duplicate semantic rules. Fact definitions own presentation and limitations; finite suppliers observe the selected facts without lifecycle admission calls. Runtime rendering includes complete referenced titled sections once. Generated action/fact references come from those sources, not hand-edited copies. Use `./osgk governance.confirm-frame --help` and operation help for the current command contract.

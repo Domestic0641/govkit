@@ -1,9 +1,7 @@
 const FRAME = 'osgk-governed-frame/v5';
-const RESULT = 'osgk-frame-confirmation-result/v6';
-const RECORD = 'osgk-governed-frame-record/v6';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const schemaMap = Object.fromEntries(['judgment','governed-frame','record'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
+const schemaMap = Object.fromEntries(['governed-frame','working-state','working-state-record','working-state-input','working-confirmation-result'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
 const SCHEMA_KEYS = new Set(['$schema','$id','$ref','title','type','const','enum','minimum','minLength','pattern','required','properties','additionalProperties','items','minItems','maxItems','contains','minContains','maxContains','allOf','oneOf','if','then']);
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
@@ -108,11 +106,6 @@ export function validateFrame(frame) {
   if (!schemaValid(frame, schemaMap['governed-frame'])) fail('frame-invalid');
   return frame;
 }
-export function validateJudgment(value) {
-  admitSchema(schemaMap.judgment);
-  if (!schemaValid(value, schemaMap.judgment)) fail('judgment-schema-invalid');
-  return value;
-}
 export function validateObservation(value) {
   if (value?.schema === 'osgk-observation/v1') {
     keys(value, ['schema','definition','definitionDigest','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid', ['failureResult']);
@@ -128,28 +121,28 @@ export function validateObservation(value) {
   }
   return value;
 }
-export function validateResult(result) {
-  keys(result, ['schema','outcome','frame'], 'confirmation-result-invalid');
-  if (result.schema !== RESULT || result.outcome !== 'qualified') fail('confirmation-result-invalid');
-  validateFrame(result.frame);
-  return result;
+export const schemas = { frame: FRAME, state: 'osgk-working-state/v1', record: 'osgk-working-state-record/v1', result: 'osgk-working-confirmation-result/v1' };
+
+export function validateWorkingState(value) { validatePublicSchemaValue(value, schemaMap['working-state']); return value; }
+export function validateWorkingStateInput(value) {
+  validatePublicSchemaValue(value, schemaMap['working-state-input']);
+  return validateWorkingState({ schema: 'osgk-working-state/v1', ...value, ...(value.workingMode === 'governed' ? {frame: {schema: FRAME, ...value.frame}} : {}) });
 }
-export function validateRecord(record) {
-  admitSchema(schemaMap.record);
-  if (!schemaValid(record, schemaMap.record)) fail('record-invalid');
-  keys(record, ['schema','generation','binding','frame','core','currentPacket'], 'record-invalid');
-  if (record.schema !== RECORD || !Number.isInteger(record.generation) || record.generation < 0) fail('record-invalid');
-  validateBinding(record.binding); if (record.frame !== null) validateFrame(record.frame);
-  if (record.frame === null && record.generation !== 0) fail('record-invalid');
-  keys(record.core, ['repository','worktree','branch'], 'record-invalid');
-  text(record.core.repository, 'record-invalid'); text(record.core.worktree, 'record-invalid');
-  if (record.core.branch !== null) text(record.core.branch, 'record-invalid');
-  if (record.currentPacket !== null) {
-    keys(record.currentPacket, ['identity','path','instructionPath','bytes','sha256','candidateHint','generation','contextDigest'], 'record-invalid');
-    if (!/^[a-f0-9]{64}$/u.test(record.currentPacket.identity) || record.currentPacket.sha256 !== record.currentPacket.identity || !Number.isInteger(record.currentPacket.bytes) || record.currentPacket.bytes < 1 || record.currentPacket.generation !== record.generation || !/^[a-f0-9]{64}$/u.test(record.currentPacket.contextDigest)) fail('record-invalid');
-    text(record.currentPacket.path, 'record-invalid'); text(record.currentPacket.instructionPath, 'record-invalid');
-    if (record.currentPacket.candidateHint !== null) text(record.currentPacket.candidateHint, 'record-invalid');
+export function validateWorkingRecord(value) {
+  try {
+    validatePublicSchemaValue(value, schemaMap['working-state-record']);
+    validateBinding(value.binding);
+    if (!Number.isSafeInteger(value.generation) || (value.state !== null && value.generation < 1)) fail('working-state-record-invalid');
   }
-  return record;
+  catch { fail('working-state-record-invalid'); }
+  return value;
 }
-export const schemas = { frame: FRAME, result: RESULT, record: RECORD };
+
+export function validateWorkingResult(value) {
+  validatePublicSchemaValue(value, schemaMap['working-confirmation-result']);
+  const expected = value.state === null ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[value.state.workingMode];
+  if (value.procedure !== expected || (value.status === 'established' && value.state === null) || (['cleared', 'no-op'].includes(value.status) && value.state !== null)) fail('confirmation-result-invalid');
+  return value;
+}
+
+export function validateSchemaDefinition(schema) { admitSchema(schema); return schema; }

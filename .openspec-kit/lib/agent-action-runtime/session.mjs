@@ -1,14 +1,8 @@
 import { createHash } from 'node:crypto';
-import { open, readFile, stat, unlink } from 'node:fs/promises';
 import { tmpdir, userInfo } from 'node:os';
-import { dirname, join, resolve, sep } from 'node:path';
+import { join, resolve } from 'node:path';
 import process from 'node:process';
-import { validateBinding, validateRecord } from './contracts.mjs';
-import { atomicPrivateWrite, privateDirectory, privateDirectoryIfPresent, privateFile } from './safe-files.mjs';
 
-function coded(code) { return Object.assign(new Error(code), { code }); }
-const unusableRecordCodes = new Set(['record-invalid','frame-invalid','observation-invalid']);
-function isUnusableRecordError(error) { return unusableRecordCodes.has(error.code); }
 function digest(value) { return createHash('sha256').update(value).digest('hex'); }
 export function bindingKey(binding) { return digest([binding.user, binding.repository, binding.worktree, binding.codexThread, binding.paseoAgent].join('\0')); }
 export function runtimeRoot(env = process.env) {
@@ -16,50 +10,3 @@ export function runtimeRoot(env = process.env) {
   return resolve(base, `osgk-${process.getuid?.() ?? userInfo().uid}`, 'sessions');
 }
 export function sessionPath(binding, env = process.env) { return join(runtimeRoot(env), `${bindingKey(binding)}.json`); }
-
-async function readExisting(path) {
-  try {
-    await privateFile(path);
-    return validateRecord(JSON.parse(await readFile(path, 'utf8')));
-  } catch (error) { if (error.code === 'ENOENT') return null; if (error instanceof SyntaxError) throw coded('malformed-session-state'); throw error; }
-}
-
-export async function retrieveSession(binding, env = process.env) {
-  if (!binding.user || !binding.repository || !binding.worktree || !binding.codexThread || !binding.paseoAgent) return { status: 'unsupported', diagnostic: 'complete Codex-through-Paseo binding required', record: null };
-  const path = sessionPath(binding, env);
-  if (!(await privateDirectoryIfPresent(dirname(path), 'unsafe-session-directory'))) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
-  let record;
-  try { record = await readExisting(path); }
-  catch (error) {
-    if (isUnusableRecordError(error)) return { status: 'unusable', diagnostic: `${error.code}; reconstruct from current evidence and committed frame`, record: null, path };
-    throw error;
-  }
-  if (!record) return { status: 'missing', diagnostic: 'reconstruct from current evidence and committed frame', record: null, path };
-  if (JSON.stringify(record.binding) !== JSON.stringify(binding)) return { status: 'wrong-session', diagnostic: 'ordinary inheritance refused; reconstruct from current evidence and historical committed frame', record: null, path };
-  return { status: 'candidate', diagnostic: 'semantic confirmation required before reliance', record, path };
-}
-
-export async function inspectSessionRecord(path, expectedBinding) {
-  const record = await readExisting(path);
-  if (!record) return { status: 'missing', record: null };
-  if (JSON.stringify(record.binding) !== JSON.stringify(expectedBinding)) return { status: 'wrong-session', record: null, diagnostic: 'ordinary inheritance refused; reconstruct from current evidence and historical committed frame' };
-  return { status: 'candidate', record };
-}
-
-export async function updateSession({ binding, env = process.env, update }) {
-  validateBinding(binding);
-  const path = sessionPath(binding, env); await privateDirectory(dirname(path), 'unsafe-session-directory'); const lockPath = `${path}.lock`; let lock;
-  try { lock = await open(lockPath, 'wx', 0o600); } catch (error) { if (error.code === 'EEXIST') throw coded('session-update-in-progress'); throw error; }
-  try {
-    let prior;
-    try { prior = await readExisting(path); } catch (error) { if (!isUnusableRecordError(error)) throw error; prior = null; }
-    const outcome = await update(prior);
-    if (!outcome || !Object.hasOwn(outcome, 'record')) throw coded('session-update-invalid');
-    const { record } = outcome;
-    if (record === null) return { ...outcome, path, record: prior };
-    validateRecord(record); if (JSON.stringify(record.binding) !== JSON.stringify(binding)) throw coded('wrong-session');
-    await atomicPrivateWrite(dirname(path), path, `${JSON.stringify(record, null, 2)}\n`);
-    const mode = (await stat(path)).mode & 0o777; if (mode !== 0o600) throw coded('unsafe-session-file');
-    return { ...outcome, path, record };
-  } finally { await lock.close(); await unlink(lockPath).catch(() => {}); }
-}

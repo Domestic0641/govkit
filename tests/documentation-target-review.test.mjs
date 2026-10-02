@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { resolve, dirname } from 'node:path';
 import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 
 const read = path => readFile(path, 'utf8');
@@ -33,8 +34,19 @@ test('Documentation links and generated locators resolve to the canonical owner'
   const source = parseReadableYaml(sourceText);
   assert.equal(source.schema, 'osgk-fact-catalog/v1');
   for (const id of source.baseSelection) assert.ok(source.facts.some((fact) => fact.id === id), id);
-  assert.match(actionText, /retrieveProcedure: .+confirm-frame-retrieve\.md/u);
-  assert.match(await read('.openspec-kit/config/agent-actions/procedures/confirm-frame-stage-2.md'), /governed-routing\.md#confirm-target-and-authorized-entry/u);
+  const action = parseReadableYaml(actionText);
+  assert.deepEqual(Object.keys(action.procedures), ['A', 'B', 'C', 'D', 'E']);
+  for (const [letter, procedure] of Object.entries(action.procedures)) {
+    assert.equal(procedure.path, `.openspec-kit/config/agent-actions/procedures/working-${letter.toLowerCase()}.md`);
+    const text = await read(procedure.path);
+    const links = [...text.matchAll(/\[[^\]]+\]\(([^)\s]+)#([a-z0-9-]+)\)/gu)];
+    assert.ok(links.length > 0, `${letter}: canonical rule links`);
+    for (const [, target, anchor] of links) {
+      const content = await read(resolve(dirname(procedure.path), target));
+      const headings = new Set([...content.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => slug(match[1])));
+      assert.ok(headings.has(anchor), `${procedure.path}: ${target}#${anchor}`);
+    }
+  }
   assert.match(catalog, /# Agent-action fact catalog/);
   assert.match(catalog, /## Owner view/);
   for (const heading of ['What it tells the agent', 'How obtained', 'When refreshed and included', 'If unavailable', 'What it cannot decide']) assert.match(catalog, new RegExp(heading));

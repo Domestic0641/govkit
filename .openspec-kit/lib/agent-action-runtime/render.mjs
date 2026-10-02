@@ -1,4 +1,4 @@
-import { validateFrame, validateResult } from './contracts.mjs';
+import { validateFrame } from './contracts.mjs';
 
 function line(label, value) { return `- **${label}:** ${value}`; }
 export function formatFrame(frame, { candidate = false } = {}) {
@@ -7,23 +7,11 @@ export function formatFrame(frame, { candidate = false } = {}) {
 }
 
 export function renderConfirmationHeader({ result }) {
-  validateResult(result);
+  validateFrame(result.frame);
   const frame = result.frame;
   return [
     'Governed Frame',
     ...formatFrame(frame),
-  ].join('\n');
-}
-
-export function renderUnresolvedHeader({ reason, question, historicalRecord = null }) {
-  if (typeof reason !== 'string' || !reason) throw new Error('unresolved-render-input-invalid');
-  return [
-    'Governed Frame',
-    line('Confirmation result', 'unresolved; no new authority accepted'),
-    line('Reason', reason),
-    ...(question ? [line('Owner decision', question)] : []),
-    line('Permitted continuation', 'Stop dependent work and resolve the missing meaning.'),
-    line('Historical accepted frame', historicalRecord?.frame ? 'Present; reassess before reliance' : 'None'),
   ].join('\n');
 }
 

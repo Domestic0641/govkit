@@ -19,7 +19,13 @@ meaning; return a concrete target or authority contradiction for Governance
 reconsideration. Do not rewrite the frame merely to reflect this skill's phase
 or repeat confirmation solely for a same-turn handoff.
 
-The turn-entry command establishes the current frame before this skill starts.
+Confirmation qualifies current state before this skill starts, except for a
+current pending answer under routing's [Procedural-response continuity](../../../.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+Exact approval, rejection and clarification resume that decision; unclear
+answers ask and stop dependent effects. New/mixed requests reconfirm the whole
+message. Apply stops and revocations immediately. An entry-changing answer
+resets and establishes before this skill's gate; reviewer choice alone does
+not change entry. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 
@@ -145,7 +151,7 @@ with these exact values:
    meaning, affected paths and consequences, authority, validation and evidence
    dependencies, and Update-to-Plan-Review sequence. If any part is missing,
    fail admission and return it to the presiding Review Stage 2 or Governance
-   requalification without reconstructing or presenting an Update-owned
+   current-state confirmation without reconstructing or presenting an Update-owned
    briefing.
    Do not activate OpenSpec Explore. Load the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)

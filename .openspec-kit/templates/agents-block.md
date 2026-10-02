@@ -3,13 +3,24 @@
 
 [Governance](.openspec-kit/GOVERNANCE.md) confirms target and owner-authorized workflow entry. The [frame standard](.openspec-kit/standards/governed-frame.md) defines the small frame; the [routing standard](.openspec-kit/standards/governed-routing.md) defines current-input interpretation and handoffs. Skills own admission, work, and checkpoints.
 
-- Begin every turn with `./osgk governance.confirm-frame` from the repository
-  root (`osgk.cmd` on Windows). Wait for its result and complete the returned
-  interpretation procedure before dependent work.
-- BUILD/CHANGE changes source, specifications, policy, workflows, or another
-  accepted capability contract. OPERATE uses an accepted capability under its
-  own permission and safety rules. Classification grants no permission, and a
-  mixed request preserves every development restriction.
+- Before answering or doing task work for each new user message, run and await
+  `./osgk governance.confirm-frame` as a standalone tool action from the
+  repository root (`osgk.cmd` on Windows). Follow its returned procedure before
+  dependent work; do not chain or parallelize dependent commands with it.
+- Exception: a direct answer to a reconstructable explicit pending question
+  from the active procedure/action, within that question's scope, resumes that
+  procedure under [Procedural-response continuity](.openspec-kit/standards/governed-routing.md#procedural-response-continuity).
+  The procedure still resets and establishes when the answer changes entry.
+  Unknown, consumed or superseded context grants no exception. New/mixed
+  requests or scope/target changes reconfirm the whole message. Stops and
+  revocations apply immediately.
+- The [routing standard](.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
+  owns GOVERNED, OPERATE, DIRECT and READ-ONLY meaning, transition approval and
+  informed bounded DIRECT choices. Classification grants no permission.
+  Confirmation replaces one private observation note; unchanged continuation
+  writes no accepted state, frame, provenance or project files. One governance
+  decision is active per bound session; new confirmation cancels the prior
+  decision. Overlapping decisions with unchanged generation are unsupported.
 - The frame contains target and authorized workflow entry, not lifecycle status.
   The receiving skill owns exact admission, scope, work, checkpoint, and
   handoff. Entry names no current phase; ordinary authorized handoffs do not
@@ -22,7 +33,8 @@
   to select a compatible receiving workflow for a governed roadmap,
   improvement, or change. Qualified direct work and standalone documentation
   follow [supporting paths](.openspec-kit/GOVERNANCE.md#supporting-paths)
-  after awaited entry, without a frame write.
+  after confirmation and applicable transition/establishment, without a fake
+  governed target or persisted scope.
 - External advisory agents follow [External advisory
   work](.openspec-kit/standards/external-advisory.md) and its five named skills.
   Operations owns generic exact-state transfer and publication mechanics.

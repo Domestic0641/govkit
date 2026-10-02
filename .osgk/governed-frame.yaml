@@ -1,8 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-plan-review"
+    authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner approves the four CWS closure corrections and their Plan Review disposition, bounded plan update, and return to review; no implementation or publication grant."
+      - "Owner requests resuming Execute for confirm-governed-frame, preserving delivery and private records; execution and protocol preparation authorized, canary runs excluded."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

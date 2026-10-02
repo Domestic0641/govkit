@@ -1,14 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-governed-frame-record/v6",
+  "$id": "osgk-working-state-record/v1",
   "type": "object",
   "required": [
     "schema",
     "generation",
     "binding",
-    "frame",
-    "core",
-    "currentPacket"
+    "state",
+    "core"
   ],
   "additionalProperties": false,
   "properties": {
@@ -71,76 +70,19 @@
       }
     },
     "schema": {
-      "const": "osgk-governed-frame-record/v6"
+      "const": "osgk-working-state-record/v1"
     },
     "generation": {
       "type": "integer",
       "minimum": 0
     },
-    "frame": {
+    "state": {
       "oneOf": [
         {
-          "$ref": "governed-frame.schema.json"
+          "$ref": "working-state.schema.json"
         },
         {
           "type": "null"
-        }
-      ]
-    },
-    "currentPacket": {
-      "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "type": "object",
-          "required": [
-            "identity",
-            "path",
-            "instructionPath",
-            "bytes",
-            "sha256",
-            "candidateHint",
-            "generation",
-            "contextDigest"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "identity": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            },
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "instructionPath": {
-              "type": "string",
-              "minLength": 1
-            },
-            "bytes": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "sha256": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            },
-            "candidateHint": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "generation": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "contextDigest": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            }
-          }
         }
       ]
     }

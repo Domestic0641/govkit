@@ -33,7 +33,7 @@ every ordinary case added within an unchanged group.
 
 | Group | Purpose and credible risk | Apparatus and total burden | Trigger, limitation, and reconsideration |
 | --- | --- | --- | --- |
-| `agent-action-runtime` | Protect read-only entry, one current packet, semantic target and authorized entry, null discussion, guarded entry amendment, unknown-entry refusal, recovery, rendering without confirmation `Next`, private-record incompatibility, and current v4/v2 checkpoint snapshots. | Public CLI subprocesses run in a temporary Git repository. A fake OpenSpec executable detects unwanted lifecycle supplier calls; no paid agent runs. | Run for confirmation, agent actions, frame/session state, checkpoint integration, instruction sources, configuration, supplier, or release changes. These checks establish machine behavior, not an agent's judgment of owner meaning, every-turn invocation, or Human Acceptance. |
+| `agent-action-runtime` | Protect strict state for four modes, governed-only frames, complete A–E output and references, semantic establishment, true reset, fresh bound notes, safe recovery, and live GOVERNED snapshots. | Public CLI subprocesses share one bounded disposable Git repository and private runtime root; direct schema and private-state probes use the same apparatus. No paid agents or source-repository mutations. | Run for state, note, command, supplier, renderer, procedure, compatibility or snapshot changes. Reuse unaffected schema, compatibility and fixture proofs; run adjacent groups only for a named risk. Counts and elapsed CLI time describe this fixture, not end-to-end speed. The supported sequential-session contract does not protect overlapping decisions when the generation is unchanged. Rendering checks prove that source text was delivered; they do not prove that an agent understands owner answers or permissions. Separately approved A/B/C journeys cover those claims. Reconsider when a smaller production boundary supplies equivalent state, isolation and recovery proof. |
 | `guidance-evaluation-harness` | Protect the accepted evaluation matrix, provenance, aggregation, adapter arguments, and golden evaluator results. | Registered JSON, temporary projections, subprocess adapters, and golden outputs. Maintenance is material. | Run for evaluation, adapter, aggregation, or release changes. Retire with the capability or when a smaller production boundary covers the calculations. |
 | `openspec-feature-policy` | Protect `skip_specs`, conflicts, nested tasks, and scenario preservation against supported OpenSpec. | Short-lived isolated OpenSpec repositories and the real runtime. Repository shape and setup are necessary. | Run for OpenSpec policy, preflight, runtime, or release changes. Keep outside ordinary fast verification; narrow if OpenSpec exposes a smaller stable policy API. |
 | `openspec-archive-transaction` | Protect synchronization, warnings, collisions, rollback, partial-state recovery, and cross-device failure. | Bounded temporary repositories and the real transaction. Filesystem state is necessary; setup and diagnosis are material. | Run for archive, OpenSpec, transaction, or release changes. Narrow only if upstream supplies equivalent transactional proof. |
@@ -52,6 +52,16 @@ protect mechanical contracts; the governed reviewer and later independent
 Change Review assess the agent's target and authority decisions. The separate
 `confirm-frame-eval` group remains for the historical paired comparison and
 its later pre-default gate.
+
+The current-state canaries retain three groups: acquisition (A1–A14), governed
+lifecycle and authority (B1–B13), and operational/direct owner choices (C1–C12).
+Run only the affected group under its separately approved frozen protocol,
+after deterministic prerequisites and hard-stop qualification. Reuse applicable
+unchanged apparatus evidence; do not repeat a paid run to replace a failure.
+Full primary traces and independent assessment support semantic claims. The
+mechanical suite does not prove that an agent interprets an exact pending answer,
+a rejection, or a mixed reply correctly. Preparing a protocol grants no run
+permission. Old observations remain historical when their assumptions changed.
 
 These groups are current rationale units, not permanent entitlements. Review
 total lifecycle cost when scope or apparatus materially grows. Remove,
