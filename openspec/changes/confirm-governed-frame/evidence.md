@@ -9081,3 +9081,265 @@ rejected because A's allowance, B's interpretation and C's omitted scope have
 different meanings. A draft calling this completed-delivery Change Review was
 rejected because delivery and required observations remain incomplete. No
 finding is dispositioned or plan meaning changed by this preparation.
+
+
+## Revised external CWS receipt and host checks — 2026-10-02
+
+Human-entry Plan Review receives the owner's complete revised manual external
+packet and exact **Yes** approving local Stage 2 → Change Update → Plan Review,
+with implementation and live observations excluded. No Issue locator was used;
+Issue comment retrieval/freshness does not apply. External Stage 1 is prior
+owner-operated work, not an internally isolated reviewer run. Local coverage
+is bounded to the five affected conclusions. Focused rigor is sufficient for
+source applicability and correction reconciliation; no new semantic review or
+reviewer dispatch is needed to rediscover settled external reasoning.
+
+H1 passed: clean HEAD and canonical registered non-primary worktree equal
+`a42b62042a72ce51d02a98285bbc4feabf191745`, branch
+`change/confirm-governed-frame`. Actual startup cwd and PASEO_AGENT_CWD are
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`. No intervening
+commit. Source inspection confirms four-mode/GOVERNED-only v5/sequential-session
+architecture, Procedures A–E, one canonical route inventory and independent
+lifecycle gates. No active Git operation or relevant dirty overlap was found.
+Other worktrees are outside this exact change-local mutation/evidence set.
+
+H2 passed for planning structure: exact OpenSpec 1.8.0 preflight and Doctor,
+Status and strict validation succeed. Status reports complete proposal, design,
+three existing delta paths and tasks; Apply reports 233 tasks, 223 complete,
+10 remaining. One current Documentation Plan and Evidence and Acceptance Plan
+with AE1–AE5 and HA1–HA3 control their labelled historical predecessors. The
+complete CLI task ledger retains prior delivery and open reconciliation. The
+current complete plan is eligible for correction; Apply readiness does not
+certify implementation or evidence completion.
+
+H3 passed for relied-on sanitized capture integrity. Read-only Python checks
+parsed UTF-8 JSON, strictly increasing sourceOrdinal, unique call IDs and equal
+call/result ID sets, each ordered part's SHA-256 and byte length, archive hashes,
+and byte-exact gzip reassembly. A/B/C primary streams have respectively
+280/67/93 rows and 48/12/14 pairs; producing stream has 943 rows and 210 pairs.
+Their controller streams have 110/20/47 rows. The qualified automatic-watchdog
+stream has nine rows and one pair, controller 17 rows. No capture was rebuilt.
+This verifies preserved bytes and pairing, not every semantic assertion or
+private raw-source completeness beyond recorded cutoff. B ordinals 62/73,
+C 108/115/117/158 and producing 591/598/600 were inspected directly for the
+changed classifications. Prior manifests, frozen protocols, assessments,
+results, primary traces and exclusions remain byte-for-byte unchanged.
+
+H4 is deferred to separately qualified implementation: route metadata/path,
+all canonical routes, shared handoff/null renderer, Procedure A, corrected
+routing consumers, parity/generated/distribution links and narrow affected
+checks. This planning run performs strict OpenSpec, archive applicability,
+scoped links/coherence and whitespace only; it cannot claim runtime correction.
+H5 is deferred before separately authorized live observations. No dispatch,
+model change, watchdog requalification or resource grant occurs here. Existing
+watchdog result retains its stated actual cancellation/terminal/cleanup limit.
+H6 is the repository-only correction review below: accepted semantics,
+substantial drafts, remaining claims and task locators must be available here,
+proposal, design, deltas and tasks without this conversation. No fresh live
+agent or hidden thought inspection is required to perform that read-through.
+
+Local roadmap applicability exposes the conflicting reply/proof text recorded
+in findings. No roadmap update, alignment certification, acceptance or lifecycle
+status change is performed. This does not invalidate the other inspected
+architecture or evidence conclusions.
+
+## Accepted CWS correction realization — 2026-10-02
+
+This is settled input from CWS-EA-01–05, subject to the local Stage 2 disposition
+above. Proposal and design own the corrected outcome; deltas own contract
+requirements; tasks are its delivery index. This local realization supersedes
+only broad response continuity, generic initial routing and mandatory monolithic
+proof/capture assertions in the prior CWS packet. The source packet and consumed
+protocols are preserved; their unaffected state/mechanical drafts remain useful.
+
+### Confirmation response rule and managed trigger draft
+
+Before answering or doing task work for each new owner message, run and await
+`./osgk governance.confirm-frame` as a standalone repository-root action
+(`osgk.cmd` on Windows), then follow the returned procedure.
+
+The sole exception is a direct answer within a reconstructable explicit question
+asked by active frame confirmation because it cannot yet finish its current
+decision. Resume that same confirmation without a new top-level call; still
+perform required reset, establishment, validation or failure handling.
+Consumption, supersession, confirmation completion or control passing to any
+lifecycle/capability/operational/DIRECT/ordinary discussion activity ends the
+exception. Questions from those activities do not qualify; their owner answers
+confirm normally. New requests, target/scope changes or conflicting restrictions
+confirm the whole message. Stops and revocations apply immediately. If the
+pending confirmation question cannot be reconstructed, use ordinary confirmation.
+
+`governed-routing.md` owns this rule. Root AGENTS/template synchronize only the
+short trigger/exception. Governance and affected `osgk-*` inputs link the owner;
+remove their broad own-question exception without copying the whole rule.
+Procedures A–E retain their existing transition/rejection/unclear branches only
+for their own frame-confirmation questions. Workflow answers may still resume
+workflow work after normal confirmation. No new classifier or stored pending
+question. Post-establish note refresh remains useful freshness mechanics; it
+does not extend the reply exception after confirmation completes.
+
+### Shared initial authorized-entry handoff draft
+
+Immediately after Procedure A successfully establishes a new GOVERNED frame,
+use one shared handoff owned by routing. Procedure A invokes it, routes.mjs
+resolves metadata, working-confirm.mjs renders it, and each receiving skill
+owns admission, readiness, scope, effects, records, checkpoints and later gates.
+Governance's existing Entry routes table alone owns route IDs, skill links and
+concise purposes. Do not introduce another inventory or per-route handoff prose.
+
+Preserve `resolveRoute()`'s returned route/path/instruction rather than discard
+it. Normalize route ID, path and canonical purpose; derive a display label
+mechanically from the already-validated route words when needed, without a
+second valid-route list. Skill path and frontmatter remain validated safe real
+repository files. Only minimal declarative metadata is warranted. Pass that
+resolved object to establishment rendering; one shared template composes all
+non-null routes. Markdown and JSON carry the same next-action meaning through
+the existing result representation. Do not store handoff/phase in the frame.
+
+For non-null entry, render materially:
+
+```text
+Current governance state established.
+Working mode: GOVERNED
+Target: <kind> / <identity>
+Authorized workflow: <display name> (<route ID>)
+
+Initial next action: read <skill path> and enter its applicable admission path
+now using the newest owner message and this confirmed frame.
+Reuse the confirmed target and owner-authorized entry. Do not repeat Governance
+qualification unless the receiving workflow identifies a concrete contradiction.
+This handoff does not itself admit the workflow or authorize its effects.
+The receiving workflow owns prerequisites, exact admission, scope, permissions,
+records, checkpoints and downstream gates.
+
+No project file was changed by establishment.
+Effect: complete current state established; sole private observation note refreshed.
+```
+
+For null entry, use the same state/target/effect form with:
+
+```text
+Authorized workflow: none — discussion/inspection only
+Initial next action: do not enter a lifecycle workflow. Address the owner's
+question or inspection request using this confirmed target.
+No lifecycle effect is authorized by this frame.
+```
+
+Keep existing placement warnings and failure/recovery limits; a selected route
+never bypasses placement. Plan Review routes to its exact skill path, Change
+Complete to its exact skill path and Improvement Capture to its exact skill
+path through the same renderer. Deterministic proof enumerates the canonical
+table, not a duplicated list. Later Initiate → Plan Review and Execute → Change
+Review successors retain the originating entry; this initial rule does not
+force the current phase to equal authorizedEntry forever.
+
+### Proof architecture and remaining claims
+
+The proposal's corrected Proof Method Gate owns the complete layered method.
+Retain valid deterministic checks for strict state, A–E, acquisition/coverage,
+compatibility, reset/empty/establish/no overwrite, generation/context/binding,
+malformed notes, selected sources, snapshots, partial failures and effect
+boundaries. Add only affected route metadata/path/handoff/null/parity checks.
+Do not rerun unchanged broad suites absent a named shared risk.
+
+A/B/C are coverage families. Reuse A1–A12 including acquisition and independent
+Execute readiness refusal, A3/A4's actual confirmation ambiguity/answer chain,
+C1/C2 operation/diagnostic, C4 rejection/non-mutation and C5 warning/preview.
+Use corrected B2 as observed normal workflow-answer entry, not a historical
+passed frozen assertion. Existing initial-handoff behavior cannot prove the
+new renderer because it was absent. No full A/B/C success is claimed.
+
+The minimum prospective semantic observations after implementation are:
+
+1. A one-to-three-turn confirmation clarification/answer probe tied to an actual
+   confirmation question. Reuse A3/A4 if its unchanged claim remains adequate;
+   otherwise observe the corrected trigger. Never substitute a workflow question.
+2. A one-to-three-turn lifecycle-question control whose owner answer confirms
+   normally. Reuse B1/B2 for the observed invocation but repeat only if corrected
+   consuming instructions materially invalidate that code/instruction basis.
+3. A non-null initial handoff observation showing the exact skill loaded and its
+   admission path used without redundant Governance qualification. Null route
+   has deterministic proof; a separate live null probe needs a remaining claim.
+4. A bounded DIRECT approval/effect observation with the exact report.mjs-only
+   scope visible before preview/approval. C5's actual effect is still unrun.
+5. Only remaining acceptance-critical branch/archive acquisition, authentic
+   return, mixed message, revocation/hold, same-task added DIRECT scope, different
+   activity or documentation judgments not resolved by applicable retained
+   evidence. State the particular missing claim before selecting any probe.
+
+These are prospective claim choices, not a new suite or dispatch grant. Failed
+probes stand independently and do not erase/block unrelated claims. Do not
+plant omissions, require a full lifecycle saga or force Update. If Update is
+still independently required, use a genuine later owner requirement change
+with a frozen initial precondition, and authorize any required reviewer first.
+
+After mechanics and focused probes, one approximately four-to-six-turn real
+integration session composes initial establishment/handoff, receiving gate,
+a later workflow-answer confirmation, genuine confirmation clarification/direct
+answer without recursion, and final state/effect inspection. It may use the
+simplest receiving workflow that faithfully reaches these events. No complete
+Initiate/Review/Update/Execute/Review/Complete saga, HA, archive or nested review
+is mandatory unless a named unresolved claim requires it.
+
+Freeze each selected probe's claim, exact prompts, source/fixture, permitted
+paths/effects, model/effort/runtime/session, sufficient ceilings and stop route
+before separately authorized dispatch. All judging constraints must be visible
+to the subject at the relevant point and agree across prompt, patch, approval,
+expected effect and verification. Capture ordinary probes proportionately:
+prompts, relevant calls/results, final response, relevant state/Git before/after,
+elapsed time, token totals and one named-claim assessment. Preserve semantic,
+protocol, permission/effect, capture and resource results separately.
+
+Use full sanitized JSONL projection/source ordinals/pairing/manifest/hash/gzip/
+controller reconstruction for the final integration smoke, a disputed result
+or a material failure where forensic completeness changes the decision. Do not
+make it mandatory for every small probe. Exclude private settings, hidden
+reasoning and secrets; retain gaps/cutoffs. Reuse qualified watchdog cancellation,
+terminal/late-result/cleanup evidence while the relevant mechanism is unchanged;
+requalify only a changed mechanism with the cheapest faithful check.
+
+No live authority exists in this approval. Stop/reframe if mechanics already
+resolve the claim, a probe cannot reach its event, authority/resources are
+missing, or apparatus again competes with the parent decision. No result-driven
+replacement, fourth suite, general scorer, logger, evidence platform, host hook,
+workflow engine, registry, token, retained shell or state service. Do not infer
+reliability, adherence rate, causal latency/token savings, production support,
+complete canaries, HA or default readiness.
+
+### Exact delivery ownership and completion
+
+Update proposal Evidence/Acceptance and Proof Method Gate; design ownership,
+reply branches, establishment renderer, route metadata, documentation and proof;
+governed-work confirmation/control/non-null/null/successor scenarios; runtime
+canonical resolution/shared renderer/all-routes tests and reply requirements;
+tasks 30.5/30.7 and affected documentation/proof work. Inspect qualification
+spec for a direct contradiction only; none currently requires changing its fact
+presentation/integrity contract. Preserve its delta unchanged.
+
+Delivery later changes routing, Governance links, AGENTS/template, working-a,
+applicable B–E rule wording, routes.mjs/working-confirm.mjs, affected lifecycle
+inputs, runtime guide/HA material and testing guidance/inventory. Generate any
+projections from canonical sources. Preserve v5/v3, schemas/state/note/guards,
+receiver gates, snapshots, all historical protocols/traces/results and failures.
+
+Reopen only affected implementation/proof obligations; retain prior checked
+work with the explicit baseline. Keep 28.10, 29.9–29.12 and 30.9–30.13 open
+until actual successor claims and reconciliation are fulfilled. HA1–HA3, default,
+publication, integration, archive, completion and Issue effects remain separate.
+Finished delivery returns to originating Change Review; no current Change Review
+admission is fabricated. H4/H5 belong to later qualified execution/observations.
+H6 requires the next agent to recover every decision, owner, task and remaining
+claim from these records and the current plan alone. A materially changed route,
+inventory, skill gate, evidence integrity or live mechanism reopens only the
+dependent conclusion. Roadmap divergence remains an explicit owner decision.
+
+Same-context rewrite inventory: Stage 2 disposition sections, these receiving
+and realization passages, and the next corrected proposal/design/delta/task
+passages. Reader: owner and repository-only next executor. Actual rewrite
+replaces “general procedural continuation” with the specific asking-procedure
+boundary, and seven route descriptions with one metadata-driven next action;
+proof is organized by the claim rather than a long protocol sequence. Required
+IDs, commands, ordinals, preserved history, gate ownership and permission limits
+are retained. No unresolved semantic choice is delegated to execution. The
+separate roadmap update/defer decision remains unresolved, rather than being
+edited into assumed approval.

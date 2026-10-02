@@ -4247,3 +4247,127 @@ JSONL retain their exact basis. No complete passing group is claimed.
 The source runtime and accepted plan are unchanged. These records grant no
 new canary, reviewer, publication, integration, acceptance, archive or completion
 effect. Independent primary-trace challenge remains separately qualified.
+
+
+## Revised external CWS assessment — local Plan Review Stage 2, 2026-10-02
+
+The owner supplied the complete revised manual External Governed Work Packet,
+then answered **Yes** to local Stage 2 and incorporation through Change Update
+→ Plan Review. That exact approval excludes implementation and live runs.
+This is human-entry Plan Review during incomplete Change Execute, not delivery
+Change Review. The external advisor inspected
+`a42b62042a72ce51d02a98285bbc4feabf191745`; local HEAD is that same checkpoint.
+The earlier approved plan, implementation and canary checkpoints remain
+`25b37cf661ada826b07bf26a64f21b5d9f1c1e9d`,
+`1b59d604ce88437e9b48380777564c53e8eaf7ac` and
+`dd407d1cd31c99e21ce7d4dc64755eec14421328`.
+
+### CWS-EA-01 — accept: confirmation answers alone skip recursive entry
+
+**Response:** plan correction; blocking now because protected reply meaning
+and the proof assertions disagree with the owner's explicit intent.
+Only a specific unresolved question asked by active frame confirmation grants
+response continuity without another top-level confirmation. The answer must
+remain within that question. Completion, consumption, supersession or transfer
+of control ends the exception. Questions from lifecycle skills, operations,
+DIRECT work and ordinary governed discussion do not qualify. Their later owner
+answers normally invoke confirmation, even approval, rejection or reviewer
+selection. New/mixed requests confirm the entire message; restrictions apply
+immediately. Unknown pending context cannot create an exception.
+
+Local inspection confirms the broad shared rule and consuming lifecycle inputs.
+B1's question is Change Initiate's authoring question at sourceOrdinal 62;
+B2 calls confirmation at 73. Preserve the historical missed assertion, but
+supersede that assertion as invalid under clarified meaning. The observed call
+is consistent with the corrected rule. Producing-session ordinal 591 asks a
+Change Execute watchdog allowance question, 598 contains Approve and 600 calls
+confirmation: that call is expected, not an adherence defect. C4 preserves safe
+rejection/non-mutation only; bypassing confirmation after its operational
+question is not desired evidence. Route corrected proposal/design/deltas/tasks
+through Update; delivery later changes routing, managed root/template,
+confirmation procedures and directly affected lifecycle input references.
+No message classifier, pending-question database or workflow field is needed.
+
+### CWS-EA-02 — accept: render the already-validated initial handoff
+
+**Response:** plan correction; blocking now because successful establishment
+omits the deterministic selected-workflow next action.
+Local `routes.mjs` validates the canonical Governance Entry routes inventory,
+safe skill path and frontmatter and returns route/path/instruction. The
+establishment path in `working-confirm.mjs` discards that return and renders a
+generic receiving-gate sentence. Preserve the resolved metadata and compose
+one shared Initial authorized-entry handoff after Procedure A establishment.
+The selected non-null route tells the agent to read its exact skill immediately
+and enter its applicable admission path using the newest owner message and
+confirmed target/entry. Do not redo Governance qualification absent a concrete
+contradiction. The skill retains readiness, scope, effects, records and gates.
+Null entry enters no lifecycle skill. Later automatic successors may differ
+from originating entry without rewriting it. No second route registry or seven
+independent handoff messages. Detailed renderer and ownership drafts are in
+[evidence](evidence.md#accepted-cws-correction-realization--2026-10-02).
+
+### CWS-EA-03 — accept: expose every judging constraint to the subject
+
+**Response:** plan correction; blocking now for truthful future proof.
+C5's protocol restricts report.mjs but its owner-visible prompt does not. The
+three-file preview at sourceOrdinal 158 explains protected meaning and waits;
+it does not mutate. This is a preparation defect, not an unauthorized write.
+Preserve protocol, trace and stopped result. Future prompt, preview, approval,
+expected effect and verification must agree on the visible file/effect boundary.
+Do not broaden historical scope or turn the stop into a pass.
+
+### CWS-EA-04 — accept: remove the omission-dependent Update saga
+
+**Response:** plan correction; blocking now because correct early authoring
+can remove the precondition for mandatory late proof.
+The frozen B path allows correct authoring to resolve the missing-name omission,
+yet later requires that omission to survive for Update. Do not suppress correct
+authoring or replant defects. Retain the original protocol as consumed evidence.
+Use a dedicated tiny observation only if Update continuity remains independently
+acceptance-critical; its precondition must be a genuine later requirement
+change. Resolve any required nested-reviewer authority before dispatch.
+
+### CWS-EA-05 — accept: reset the overbuilt behavioral proof method
+
+**Response:** plan correction; blocking now because proof work is competing
+with the decision and early stops block unrelated claims.
+A used 3,870,102 input tokens in twelve turns and stopped before A13 with
+129,898 remaining after a 107,309-input final pass. B/C used 570,221/603,113 input
+in two/five turns. This supports simplifying proof, not declaring architecture
+failure or estimating savings. Preserve A1–A12, B1–B2, C1–C5, all terminal
+outcomes, watchdog results, producing export, hashes and predecessor failures.
+Replace mandatory indivisible A/B/C journeys with focused deterministic client
+mechanics, independent one-to-three-turn semantic probes and one four-to-six-turn
+integration smoke. A/B/C remain coverage families, not required uninterrupted
+runs. Full forensic JSONL packaging is required for the final smoke, disputed
+results or material failures where detail changes disposition; ordinary probes
+keep exact prompts, relevant calls/results, final answers, state/Git, usage,
+elapsed time and runtime/session facts. Reuse qualified watchdog evidence while
+its relevant cancellation mechanism is unchanged. No fourth suite, scorer,
+evidence platform, automatic replacement, host enforcement or reliability claim.
+
+### Governing correction, authority and roadmap consequence
+
+All five findings and their substantive realization are accepted. Existing
+mechanical architecture, four modes, v5 frame, v3 snapshot, private note,
+sequential-session limit, generation guards, independent receiver gates,
+voluntary invocation and automatic successors remain settled. Protected-plan
+correction stays within the same functional Item 1 outcome; later items and
+placement foundation are excluded. No implementation or live authority follows.
+
+The current roadmap still broadly permits procedural answers and mandates
+exactly three canary groups with complete paired traces and an Update event
+(roadmap lines 33, 38–42, 91 and 113). Its protected planned-proof wording needs
+reconciliation; current roadmap fit is not claimed for the corrected plan while
+that mismatch remains. No roadmap file may be changed under this change-local
+approval. Preserve this concrete divergence for the owner decision required by
+Roadmaps and Review and Response: update the roadmap through Roadmap Develop
+before final alignment, or defer/skip and treat the corrected change as standalone
+without roadmap lifecycle effects. Plan incorporation can preserve the approved
+change-layer realization; final roadmap-linked stability remains pending that
+choice. This is an explicit local addition to the packet's host applicability
+result, not silent redesign of its accepted correction.
+
+Status: accepted and routed to Change Update under the exact owner approval;
+implementation resolution and remaining behavioral evidence are open. Review
+records carry current dispositions; historical producer records are unchanged.

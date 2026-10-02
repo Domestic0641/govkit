@@ -1,8 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-change-execute"
+    authorizedEntry: "osgk-plan-review"
     provenance:
-      - "Owner requests resuming Execute for confirm-governed-frame, preserving delivery and private records; execution and protocol preparation authorized, canary runs excluded."
+      - "Owner approved local Plan Review Stage 2 and incorporation of accepted external advisory corrections through Change Update and Plan Review; implementation and live runs excluded."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
