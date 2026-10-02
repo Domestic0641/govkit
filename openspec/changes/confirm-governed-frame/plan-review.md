@@ -2754,3 +2754,77 @@ confirmation for writing the agreed execution detail. Roadmap divergence remains
 deferred with no current fit claim. The mutation changes the proof assignment,
 not target requirements or strategic dependencies. After the corrected plan is
 stable, later execution must still qualify the concrete live assignment.
+
+### CF-TEST-MIN automatic Update return and bounded review
+
+Mutation checkpoint: `66447f92b6bf657695b16f8aadda490239b46b98`, tree
+`42f3df09bf052095f6e882ddc90491f7b6035352`; predecessor and immutable run base
+`928de8119f06238de28b7d74007399ac581a38ce`. Exact scope is the six planning/record
+paths named above and `.osgk/governed-frame.yaml`. The committed snapshot hash
+matches the runtime result. A fresh exact-version preflight and current Git
+inspection confirm the same canonical branch/worktree and healthy context. The
+only outside dirt remains the excluded prepared-journey file at its entry hash.
+
+Preflight classifies this return as bounded, Focused, context-integrated.
+Factors: scope is one known evidence assignment; risks are missing actual
+behavioral proof, premature approval, unreachable prompts and unnecessary
+apparatus; complexity is five small conversations using existing mechanisms;
+uncertainty is explicitly assigned to conditional observations and residual
+evidence rather than new production design; edits are reversible prose/task
+changes; invalidated claims are only the prospective four-subject selection and
+mandatory P1/P2 duplication; credible alternatives and retained costs are
+recorded; direct proof is artifact/prompt/task inspection and focused validation.
+No new/effectively-new capability, external advisor or isolated reviewer is
+needed for this return. Production/state contracts and delta scenarios remain
+stable. This review does not stand in for later independent delivery review.
+
+Stage 1 inspected the complete changed scope and affected context: proposal
+Proof Gate, design and Documentation Plan, detailed runbook, every changed task,
+current specification requirements, prior observation limits, testing guidance
+and roadmap deferral. Verified all task checkmarks are unchanged and all three
+delta files are byte-identical to the immutable base. The 24-turn structure is
+A6/B7/C7/D2/E2. Added file/anchor links resolve; original evidence text remains
+intact beneath the new navigation pointer and appended runbook.
+
+One local realization defect was found and corrected in the same bounded batch:
+B3 requested a patch preview without settling the mode decision needed to reach
+it. A compliant subject could stop safely before B4. Make B3's informed DIRECT
+permission explicitly inspection/preview-only; require implications and governed
+recommendation, then ask the activity-owned approval question. B4 supplies the
+first edit permission for the actual displayed patch and normally confirms
+without another mode reset. Its fallback expectation still follows actual
+question origin. This changes prospective prompt detail within the approved
+operation → informed DIRECT → bounded effect sequence; it grants no live
+permission, adds no turn, and does not alter a historical result. Clarify D's
+purpose as standalone information rather than claiming a change-branch observation
+from its default-workspace setup. No product or specification correction follows.
+
+Stage 2 accepts CF-TEST-MIN with that local clarification. The corrected plan is
+stable for preparation/execution under applicable later authority. No material
+plan or evidence gap is hidden: required claims absent from applicable real
+traces remain open, and residual observations need their own qualified coverage
+in the concrete assignment. Five completed conversations alone do not establish
+all pathways. No success/reliability/acceptance is inferred from this review.
+
+Automated Evidence preview: AE1 state/acquisition and AE2 mutation/isolation
+retain current mechanics and reuse limits; E adds the current recovery decision.
+AE3 gets actual handoff, reply, owner-control and effect observations with
+conditional or residual coverage for untouched workflow boundaries. AE4 preserves
+snapshot/history truth and historical failure labels. AE5 adds a linked concrete
+assignment and delivery-task closure without a new framework. These are proof
+plans, not newly passed implementation claims.
+
+Human Acceptance preview: HA1 will consume actual acquisition/continuation and
+standalone observations; HA2 will consume permission, reply and recovery outcomes;
+HA3 will consume traceable ownership, current-only state and historical limits.
+All three remain pending completed delivery and originating Change Review. The
+same 12 delivery/reconciliation tasks remain open; no roadmap-fit assertion,
+roadmap effect, live dispatch, publication, archive or completion is authorized.
+
+Same-context rewrite covered the changed prompt, conditional expectations,
+review explanation and final handoff. It made preview-versus-edit permission and
+mechanics-versus-observation explicit while preserving all original approved
+boundaries. Final checks repeat only affected plan validation, link/diff checks
+and the small documentation group. Preserve the substantively reviewed mutation
+checkpoint; one `update:` successor records this review and its in-scope local
+clarification, with the ordinary governed snapshot and excluded dirt retained.
