@@ -10377,3 +10377,38 @@ The pre-existing `evidence/cws-prepared-agent-journey.md` modification is exclud
 and untouched. No generated upstream skills or accepted specifications changed.
 Return this packet to Change Review Preflight; incomplete enclosing delivery
 must remain with Execute rather than claiming full acceptance readiness.
+
+## Updated current agent journeys — 2026-10-02
+
+Owner request: “can you please generate the updated agent journey document?”
+Refreshed `evidence/current-agent-journeys.md` and its existing capture manifest
+from source checkpoint `58c42773ae08680a7ffa002f9de4fc6f1f8f6406`.
+The document retains complete repository-root CLI outputs and source-reading
+appendices, with authored conversation explicitly distinguished from captures.
+It contains 16 journeys, 56 successful isolated-fixture command calls (including
+setup), and 32 displayed stdout blocks. Independent document verification
+matched every displayed block's byte count and SHA-256 to the manifest; the
+manifest also records the final document hash. Six unchanged paths preserved
+accepted records. Added examples cover authority revocation on the same target
+without extra approval, a different operational activity within OPERATE, and a
+different directly approved activity within DIRECT, both without reset.
+
+Updated authored paths follow the revised procedure step numbers and report
+working mode after confirmation. The clear DIRECT scope request supplies its
+own approval; the old redundant scope question is removed. Initial entry reads
+the selected skill; unchanged governed continuation retains the active workflow
+instead of restarting it; null entry enters no lifecycle skill. Definitions,
+private-effect wording, completion instructions and per-mode sections are
+captured from current sources without rewriting the stdout. Historical versions
+remain in Git. The pre-existing prepared-journey edit is excluded and untouched.
+
+Same-context rewrite covered the document introduction, scenario index,
+decisions, questions, illustrative responses, next actions and capture limits.
+The owner needs to follow the full execution path and see where approval is
+needed. Replaced stale steps and scope-approval narration with concrete current
+conditions; retained exact commands, output bytes and source excerpts unchanged.
+No unresolved authority or approval was invented. Verification: current
+OpenSpec 1.8.0 preflight, 16 expected final modes, 56 zero exit statuses, 32 exact
+stdout blocks, six unchanged records, current AGENTS source inclusion and
+`git diff --check`. This refresh adds no autonomous-agent or lifecycle proof and
+discharges none of the remaining live-probe, smoke or acceptance obligations.

@@ -1,8 +1,8 @@
 {
-  "sourceCheckpoint": "9240067ae6b41a08c7788a6358f57bf5c7fe8771",
-  "fixtureRoot": "/tmp/osgk-agent-journey-mB69O3",
-  "fixtureCommit": "da6bf5f32c47acfbfc2d46c3bdcd03a6782926a6",
-  "capturedAt": "2026-10-02T13:34:57.580Z",
+  "sourceCheckpoint": "58c42773ae08680a7ffa002f9de4fc6f1f8f6406",
+  "fixtureRoot": "/tmp/osgk-agent-journey-PRCE24",
+  "fixtureCommit": "84e19004dcb2a2c0dc066f87c46bf07e33a4f1a7",
+  "capturedAt": "2026-10-02T14:53:49.185Z",
   "kind": "deterministic-cli-captures-with-authored-conversation",
   "scenarios": [
     {
@@ -12,8 +12,8 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -39,8 +39,8 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         }
@@ -55,8 +55,8 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -70,8 +70,8 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
-          "stdoutBytes": 283,
+          "stdoutSha256": "7242fb3e3ec9ddd65db7e47cc25a3fa7b73ba76f871151d5b82fbae28b4d50bd",
+          "stdoutBytes": 1083,
           "stderr": "",
           "exitCode": 0
         }
@@ -86,8 +86,8 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -101,8 +101,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
-          "stdoutBytes": 297,
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
           "stderr": "",
           "exitCode": 0
         }
@@ -117,8 +117,8 @@
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -132,8 +132,8 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
-          "stdoutBytes": 307,
+          "stdoutSha256": "963e17cd73d780e6b478d35f39c24f0a266e06b6bcffbc850b7bef4e87f0b83c",
+          "stdoutBytes": 976,
           "stderr": "",
           "exitCode": 0
         }
@@ -148,8 +148,8 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -163,16 +163,16 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
-          "stdoutBytes": 307,
+          "stdoutSha256": "963e17cd73d780e6b478d35f39c24f0a266e06b6bcffbc850b7bef4e87f0b83c",
+          "stdoutBytes": 976,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "ef0e384d91342cc5108ff309d7024c0a987c53e80eb29efe7bd864f074091abf",
-          "stdoutBytes": 16517,
+          "stdoutSha256": "a34fc5454502a506408c85483011ddf657c0e2f93ae847ec231f6feb55c51bf0",
+          "stdoutBytes": 7358,
           "stderr": "",
           "exitCode": 0
         },
@@ -181,8 +181,8 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
-          "stdoutBytes": 20495,
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
           "stderr": "",
           "exitCode": 0
         },
@@ -208,8 +208,8 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         }
@@ -219,13 +219,13 @@
     },
     {
       "id": 6,
-      "title": "Current READ-ONLY → inherit",
+      "title": "Current READ-ONLY → continue unchanged",
       "calls": [
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -239,16 +239,16 @@
           "input": {
             "workingMode": "read-only"
           },
-          "stdoutSha256": "0e122c011084fdf51e279aea94174d7701941705138af1dd9ee15333265066ff",
-          "stdoutBytes": 307,
+          "stdoutSha256": "963e17cd73d780e6b478d35f39c24f0a266e06b6bcffbc850b7bef4e87f0b83c",
+          "stdoutBytes": 976,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "ef0e384d91342cc5108ff309d7024c0a987c53e80eb29efe7bd864f074091abf",
-          "stdoutBytes": 16517,
+          "stdoutSha256": "a34fc5454502a506408c85483011ddf657c0e2f93ae847ec231f6feb55c51bf0",
+          "stdoutBytes": 7358,
           "stderr": "",
           "exitCode": 0
         }
@@ -263,8 +263,8 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -278,16 +278,16 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
-          "stdoutBytes": 283,
+          "stdoutSha256": "7242fb3e3ec9ddd65db7e47cc25a3fa7b73ba76f871151d5b82fbae28b4d50bd",
+          "stdoutBytes": 1083,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c16f31889868a9a5e3311a7e2d236bccdea1739d86a3e48dd6b80d1466e7bc7b",
-          "stdoutBytes": 16345,
+          "stdoutSha256": "009811bf081dfe2db3df9d21ff68f4b44d7eaea32d3c2ffca327aa4797a5d5fc",
+          "stdoutBytes": 7404,
           "stderr": "",
           "exitCode": 0
         },
@@ -296,8 +296,8 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
-          "stdoutBytes": 20495,
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
           "stderr": "",
           "exitCode": 0
         },
@@ -311,8 +311,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
-          "stdoutBytes": 297,
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
           "stderr": "",
           "exitCode": 0
         }
@@ -322,13 +322,13 @@
     },
     {
       "id": 8,
-      "title": "Current OPERATE → inherit",
+      "title": "Current OPERATE → continue unchanged",
       "calls": [
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -342,16 +342,16 @@
           "input": {
             "workingMode": "operate"
           },
-          "stdoutSha256": "dc380b1f48812c4b67f337b78fd47db2462346434897719c486be1ad9ccbe42f",
-          "stdoutBytes": 283,
+          "stdoutSha256": "7242fb3e3ec9ddd65db7e47cc25a3fa7b73ba76f871151d5b82fbae28b4d50bd",
+          "stdoutBytes": 1083,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "c16f31889868a9a5e3311a7e2d236bccdea1739d86a3e48dd6b80d1466e7bc7b",
-          "stdoutBytes": 16345,
+          "stdoutSha256": "009811bf081dfe2db3df9d21ff68f4b44d7eaea32d3c2ffca327aa4797a5d5fc",
+          "stdoutBytes": 7404,
           "stderr": "",
           "exitCode": 0
         }
@@ -366,8 +366,8 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -381,16 +381,16 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
-          "stdoutBytes": 297,
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "2621e983a2c6ee5327e102f781d75ce6909de3e10faf888e83e3e2ea04a52544",
-          "stdoutBytes": 16556,
+          "stdoutSha256": "878d5cfa2f849ec8a2501217387240542d39eb305a1394471c1e0c79328097f8",
+          "stdoutBytes": 7871,
           "stderr": "",
           "exitCode": 0
         },
@@ -399,8 +399,8 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
-          "stdoutBytes": 20495,
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
           "stderr": "",
           "exitCode": 0
         },
@@ -426,8 +426,8 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         }
@@ -437,13 +437,13 @@
     },
     {
       "id": 10,
-      "title": "Current DIRECT → inherit",
+      "title": "Current DIRECT → continue with directly approved added scope",
       "calls": [
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -457,16 +457,16 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
-          "stdoutBytes": 297,
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "2621e983a2c6ee5327e102f781d75ce6909de3e10faf888e83e3e2ea04a52544",
-          "stdoutBytes": 16556,
+          "stdoutSha256": "878d5cfa2f849ec8a2501217387240542d39eb305a1394471c1e0c79328097f8",
+          "stdoutBytes": 7871,
           "stderr": "",
           "exitCode": 0
         }
@@ -481,8 +481,8 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -508,16 +508,16 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
-          "stdoutBytes": 13819,
+          "stdoutSha256": "ef1c3d805d83728158095918147716278adf9c0f9f176487ab0fa34924cb47a5",
+          "stdoutBytes": 8235,
           "stderr": "",
           "exitCode": 0
         },
@@ -526,8 +526,8 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
-          "stdoutBytes": 20495,
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
           "stderr": "",
           "exitCode": 0
         },
@@ -553,8 +553,8 @@
               }
             }
           },
-          "stdoutSha256": "4978765f524545aa99c3980c026deb71828ff5c29ca295465715d401b218a0fa",
-          "stdoutBytes": 690,
+          "stdoutSha256": "42988c80aa070d4b0e071a99088160575f49995713034ba501a8736996a47e5b",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         }
@@ -569,8 +569,8 @@
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -596,16 +596,16 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
-          "stdoutBytes": 13819,
+          "stdoutSha256": "ef1c3d805d83728158095918147716278adf9c0f9f176487ab0fa34924cb47a5",
+          "stdoutBytes": 8235,
           "stderr": "",
           "exitCode": 0
         },
@@ -614,8 +614,8 @@
           "args": [
             "reset"
           ],
-          "stdoutSha256": "6ed7d0ec6a6d0feb958310e8e63770a11517a92d96565b8e41c8d9f9d92c174a",
-          "stdoutBytes": 20495,
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
           "stderr": "",
           "exitCode": 0
         },
@@ -629,8 +629,8 @@
           "input": {
             "workingMode": "direct"
           },
-          "stdoutSha256": "740c4fa5d60d43f3e14b3799fbf781004f64eb1aa3c47254d83284bb4679c212",
-          "stdoutBytes": 297,
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
           "stderr": "",
           "exitCode": 0
         }
@@ -640,13 +640,13 @@
     },
     {
       "id": 13,
-      "title": "Current GOVERNED → inherit",
+      "title": "Current GOVERNED → continue unchanged",
       "calls": [
         {
           "setup": true,
           "args": [],
-          "stdoutSha256": "1f897becf90761a69f978619759a9fe2861ce36c4b32abeb6fbd25551c999535",
-          "stdoutBytes": 20297,
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
           "stderr": "",
           "exitCode": 0
         },
@@ -672,36 +672,190 @@
               }
             }
           },
-          "stdoutSha256": "f95762c917d38cc9f61cde3a5526e3278a5c0d71f3c1bf8e806a34fcbef52471",
-          "stdoutBytes": 690,
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
           "stderr": "",
           "exitCode": 0
         },
         {
           "setup": false,
           "args": [],
-          "stdoutSha256": "fb552dd23dfbf34e4c56ea44790417ae1d402653d028a66e5b71fe4c09479d35",
-          "stdoutBytes": 13819,
+          "stdoutSha256": "ef1c3d805d83728158095918147716278adf9c0f9f176487ab0fa34924cb47a5",
+          "stdoutBytes": 8235,
           "stderr": "",
           "exitCode": 0
         }
       ],
       "finalMode": "governed",
       "acceptedRecordUnchanged": true
+    },
+    {
+      "id": 14,
+      "title": "Current GOVERNED → update authority on the same target",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-improvement-capture",
+                "provenance": [
+                  "Owner authorized investigation and capture of the export-format improvement."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "904af403e8a6cdb92b47b9d353abd02eb0fb83b8686fd3eb8f507e18cee4e38c",
+          "stdoutBytes": 1877,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "ef1c3d805d83728158095918147716278adf9c0f9f176487ab0fa34924cb47a5",
+          "stdoutBytes": 8235,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "reset"
+          ],
+          "stdoutSha256": "597532de475769864e37945bbefdf5c07dd78ab7f18e25830bdc9778bf9651ae",
+          "stdoutBytes": 14748,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "governed",
+            "frame": {
+              "target": {
+                "kind": "improvement",
+                "identity": "export-format"
+              },
+              "authority": {
+                "authorizedEntry": null,
+                "provenance": [
+                  "User revoked Improvement Capture entry for export-format and requested discussion only."
+                ]
+              }
+            }
+          },
+          "stdoutSha256": "34db783325845d32f2368caa730fef289b64fb93f4587b7777e600abb75bb890",
+          "stdoutBytes": 1597,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "governed",
+      "acceptedRecordUnchanged": false
+    },
+    {
+      "id": 15,
+      "title": "Current OPERATE → different activity in the same mode",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "operate"
+          },
+          "stdoutSha256": "7242fb3e3ec9ddd65db7e47cc25a3fa7b73ba76f871151d5b82fbae28b4d50bd",
+          "stdoutBytes": 1083,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "009811bf081dfe2db3df9d21ff68f4b44d7eaea32d3c2ffca327aa4797a5d5fc",
+          "stdoutBytes": 7404,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "operate",
+      "acceptedRecordUnchanged": true
+    },
+    {
+      "id": 16,
+      "title": "Current DIRECT → different directly approved activity in the same mode",
+      "calls": [
+        {
+          "setup": true,
+          "args": [],
+          "stdoutSha256": "cc141f9191fd64ae264a35013ea858a9ad9084a891f72f5a5c4b42205565f0e7",
+          "stdoutBytes": 14625,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": true,
+          "args": [
+            "establish",
+            "--state",
+            "-"
+          ],
+          "input": {
+            "workingMode": "direct"
+          },
+          "stdoutSha256": "e8c335ea7fc18b9455b5c9af657bbaa48b17b474cb5364506705882423f17349",
+          "stdoutBytes": 1514,
+          "stderr": "",
+          "exitCode": 0
+        },
+        {
+          "setup": false,
+          "args": [],
+          "stdoutSha256": "878d5cfa2f849ec8a2501217387240542d39eb305a1394471c1e0c79328097f8",
+          "stdoutBytes": 7871,
+          "stderr": "",
+          "exitCode": 0
+        }
+      ],
+      "finalMode": "direct",
+      "acceptedRecordUnchanged": true
     }
   ],
-  "authoringReconciliation": {
-    "reader": "Owner reviewing the actual agent instruction path",
-    "targets": [
-      "Introduction and terminology",
-      "Scenario index",
-      "Thirteen user messages, procedure decisions, pending questions and direct answers",
-      "Thirteen illustrative continuation responses",
-      "Capture-check and limit explanation"
-    ],
-    "rewritten": "Organized each example in execution order: user input, standalone confirmation, actual output, decision, pending clarification when needed, reset when needed, establishment, receiving boundary and illustrative message. Replaced clear-command ambiguity with the real reset command and distinguished absent state from absence of a governed frame.",
-    "retained": "AGENTS.md, CLI stdout, receiving skill and shared workflow rules are verbatim source/capture content. Required route names, state payloads, permissions and decision conditions remain precise.",
-    "comparison": "The authored paths were checked against each returned procedure: explicit selection avoids repeated approval; inferred transitions wait; protected DIRECT choice is informed and bounded; direct answers resume only unfinished confirmation; added DIRECT scope can preserve mode; workflow-owned gates remain after establishment.",
-    "unresolved": []
-  }
+  "displayedOutputBlocks": 32,
+  "documentSha256": "e07cbdaabef0ea547f6e873b3e1450b70aa8c3b6134af5793dff4a6cd7ab6ffa"
 }
