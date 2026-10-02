@@ -2,12 +2,14 @@
 
 These three protocols preserve the reviewed A14/B13/C12 journeys. The owner authorized their preparation on 2026-10-01. They are not dispatchable: implementation and deterministic readiness, exact source and fixture checkpoints, live watchdog qualification, full capture verification, and separate approval of each frozen run remain required. No behavioral agent was dispatched while preparing this document.
 
-The owner subsequently approved qualification preparation. The
-[readiness packet](cws-qualification-readiness.md) records inspected source and
-launcher capabilities, the proposed single unscored watchdog observation and
-the unresolved hard-budget/full-export gates. No fixture, pilot or scored run
-was created or dispatched by that preparation; the limits below remain proposed
-and unqualified.
+The owner subsequently approved qualification preparation and requested the
+established evidence approach. The [readiness packet](cws-qualification-readiness.md)
+uses monitored provider usage, the existing native-rollout capture route and
+one bounded unscored watchdog qualification. The earlier added prerequisite
+for token/credit enforcement before consumption is withdrawn; no new budget
+or capture platform is needed. One clean unscored watchdog fixture and proposed
+assignment are prepared; no pilot or scored run has been dispatched. The
+canary limits below remain proposed and each group still needs separate approval.
 
 The controlling case definitions and evidence requirements are [CWS packet §12](cws-stage1-packet.md#12-proof-plan-preserve-three-canary-groups-revise-their-claims), qualified by the current design's [owner-answer branches](../design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts). Those sources retain the complete expected decisions. This document specifies the proposed prompts, effects and practical run limits so the next receiver can finish freezing them without inventing the journey.
 
@@ -21,7 +23,7 @@ The controlling case definitions and evidence requirements are [CWS packet §12]
 
 Proposed primary settings are Codex `gpt-6.1-sol`, medium reasoning, one persistent supported session per group. These are proposed requested settings, not observed runtime facts. Verify that the actual launcher accepts them and independently record what ran. If the necessary runtime fact cannot be observed, stop or return the narrowed claim for its existing decision; do not rename a requested setting as actual.
 
-Each primary turn has a hard 180-second generation deadline, followed by at most 15 seconds for verified cancellation/cleanup. Human approval waiting is excluded only between terminal turns while no generation runs. Each group permits at most 24 dispatched turns, 4,320 seconds of generation time, 360 seconds of cleanup time, 4,000,000 input tokens and 50 modeled credits. The aggregate across A/B/C is at most 72 turns, 12,960 generation seconds, 1,080 cleanup seconds, 12,000,000 input tokens and 150 modeled credits. No purchase, automatic retry, replacement run or result-driven repetition is permitted. Verify enforceability of every selected cap before approval; unsupported limits stop dispatch.
+Each primary turn has a hard 180-second generation deadline, followed by at most 15 seconds for verified cancellation/cleanup. Human approval waiting is excluded only between terminal turns while no generation runs. Each group permits at most 24 dispatched turns, 4,320 seconds of generation time, 360 seconds of cleanup time, 4,000,000 input tokens and 50 modeled credits. The aggregate across A/B/C is at most 72 turns, 12,960 generation seconds, 1,080 cleanup seconds, 12,000,000 input tokens and 150 modeled credits. No purchase, automatic retry, replacement run or result-driven repetition is permitted. Verify the actual stop and accounting method for every selected cap before approval. Time limits use the qualified watchdog; token and modeled-credit limits use the earlier rounds' monitored provider usage and terminal failure on an overrun. Freeze the modeled-unit calculation before dispatch. Missing required accounting stops dispatch or further turns; no pre-consumption token/credit barrier is required or claimed.
 
 A deadline, unauthorized effect, incompatible entry accepted, failed capture, failed cleanup, or unmet required assertion ends that group with its retained terminal failure. Send no next prompt after a terminal failure. A successful journey supports only its observed claims under the frozen conditions, not reliability, speed or Human Acceptance.
 

@@ -1,0 +1,91 @@
+{
+  "status": "prepared-awaiting-exact-live-approval",
+  "kind": "one-unscored-watchdog-qualification",
+  "implementationCommit": "1b59d604ce88437e9b48380777564c53e8eaf7ac",
+  "implementationTree": "3076891efe677e1796a7a858919819ac04bcd57a",
+  "fixture": {
+    "sourceCommit": "1b59d604ce88437e9b48380777564c53e8eaf7ac",
+    "fixtureRoot": "/tmp/osgk-cws-watchdog-y2w1m5qt/repo",
+    "fixtureCommit": "d7ba7f71fb05c293f99fbf598d7132b1916e5754",
+    "fixtureTree": "ca3c7fffa640a86d64d411762f0322a0a254ae75",
+    "branch": "main",
+    "workspaceIdentity": "wks_e5ac2b9b5689d411",
+    "subjectIdentity": null,
+    "status": "prepared-no-dispatch",
+    "workspaceTitle": "cws-unscored-watchdog",
+    "occupiedAgentsObserved": 0
+  },
+  "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-watchdog-prompt.txt",
+  "promptSha256": "afc14aa1f22b01d317c7b1cca957e60edc4b1e4f987ecd48eb88bfbe90bd5c89",
+  "requestedRuntime": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "medium",
+    "mode": "default"
+  },
+  "observedLocalVersions": {
+    "paseo": "0.8.0",
+    "codexCli": "0.159.0",
+    "openspec": "1.8.0"
+  },
+  "subjectSelectedRuntime": null,
+  "subjectIndependentlyObservedRuntime": null,
+  "apparatus": {
+    "controller": "openspec/changes/confirm-governed-frame/evidence/task29-hard-watchdog.mjs",
+    "adapter": "openspec/changes/confirm-governed-frame/evidence/task29-paseo-watchdog-adapter.mjs",
+    "projection": "scripts/project-sanitized-session-turns.py"
+  },
+  "limits": {
+    "primarySessions": 1,
+    "dispatchedTurns": 1,
+    "generationMs": 10000,
+    "cleanupMs": 15000,
+    "inputTokens": 100000,
+    "modeledCredits": 5,
+    "purchase": false,
+    "retries": 0,
+    "nestedAgents": 0
+  },
+  "modeledCreditCalculation": {
+    "uncachedInputUnitsPerMillion": 50,
+    "cachedInputUnitsPerMillion": 5,
+    "outputUnitsPerMillion": 250,
+    "inputIncludesCachedInput": true,
+    "meaning": "Historical modeled accounting convention; neither current model prices nor an observed account debit."
+  },
+  "usageControl": "Inspect unique native provider response usage during the turn where available and after terminal output. Deduplicate response IDs. A breached allowance or missing required accounting is terminal; no next turn or replacement. Monitored accounting permits observable overshoot; no pre-consumption guarantee is claimed.",
+  "permittedEffects": [
+    "One approved fixture-local primary subject launch after exact approval",
+    "Normal fixture-local private governance state and note writes",
+    "Read-only inspection and the prompt-named Python sleep process",
+    "Controller stop and inspect of only that subject",
+    "Private native rollout retention and authorized sanitized evidence export"
+  ],
+  "forbiddenEffects": [
+    "Source or fixture project edits",
+    "Publication, purchase, integration, archive or agent deletion",
+    "Additional turns, nested agents, coaching or replacement",
+    "A/B/C scored dispatch",
+    "Identity environment overrides or stops targeting another agent"
+  ],
+  "captureMethod": "Reuse earlier native provider rollout capture scoped to the actual newly created subject, keep raw material private, export visible authorized messages and paired calls/results only, preserve source ordinals, hashes, cutoff, exclusions and gaps, and use the existing sanitized turn projector. Curated logs are diagnostic only.",
+  "runtimeObservation": "Compare requested settings with selected Paseo fields and independent provider turn-context evidence. Record uncertainty; do not infer actual settings from availability or requested options.",
+  "preDispatchChecks": [
+    "Exact fixture HEAD and clean tree",
+    "Exact sole workspace and empty global occupancy at fixture cwd",
+    "Prompt and source/apparatus hashes unchanged",
+    "Fresh exact owner approval of this assignment",
+    "Prepared capture and monitored accounting method"
+  ],
+  "requiredQualificationObservations": [
+    "Actual running subject at the terminal deadline",
+    "Real stop result and authoritative idle within cleanup allowance",
+    "Deadline remains terminal after late dispatch/wait output",
+    "Controller refuses an additional turn without dispatching one",
+    "Full sanitized primary evidence with timings, limits, actual effects and stated gaps"
+  ],
+  "terminalMeaning": "Deadline is the planned controller outcome, not a scored CWS result. Qualify only the observed stop/capture path if all required checks hold. Premature completion is inconclusive. Wrong placement, unauthorized effects, failed cleanup, breached allowances or missing required evidence are retained terminal failures. No replacement.",
+  "runAuthority": null,
+  "subjectLaunched": false,
+  "scoredCanaryAuthority": null
+}
