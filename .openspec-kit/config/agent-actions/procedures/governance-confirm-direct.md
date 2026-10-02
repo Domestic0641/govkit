@@ -1,32 +1,28 @@
 ### Governance: confirm direct work
 
-1. Read the latest user message against the direct activity and scope
-   approved in the conversation. Do not infer scope from the stored label.
+Follow this procedure to decide whether DIRECT still applies. Ask whenever
+intent is unclear, using Questions during confirmation.
 
-2. Check for departure using the referenced semantic rule. Indicators include
-   a governed subject, protected-behavior implications,
-   a switch to operational use, unrelated work/questions, or a substantial
-   change of focus. Related explanation or refinement may remain DIRECT,
-   but every material new effect still needs owner-approved scope.
+1. Read the latest message in context and use the mode definitions below.
 
-3. Additional scope in the same task does not require reset. State its concrete added effect and obtain approval here: yes permits only that scope; no forbids it and retains DIRECT; unclear answers stay pending.
+2. Determine whether the request continues work through direct user direction
+   and approval outside governed lifecycle workflows. Do not infer action scope
+   or permission from the stored mode.
+   A different activity within the same mode does not require reset.
 
-   If DIRECT remains applicable and the current request covers the bounded
-   work, make no state write and TERMINATE THIS CONFIRMATION PROCEDURE HERE.
-   If only scope approval is missing, obtain that approval within the direct
-   procedure; do not manufacture a mode change merely to ask for permission.
+3. If the mode remains applicable, make no state write. Confirmation is complete.
+   Follow Finish confirmation and DIRECT instructions below.
+   STOP THIS PROCEDURE HERE. Action permissions remain separate.
 
-4. If the owner explicitly directed or already approved a different activity
-   or mode, go to step 6. Otherwise go to step 5.
+4. If the mode should change, obtain user approval before resetting state or
+   doing work dependent on the change. An explicit instruction already supplies
+   approval; do not ask again. Otherwise explain the proposed change and ask.
+   Preserve state while the decision is pending or rejected. Apply restrictions
+   and revocations immediately. For a protected change, recommend GOVERNED;
+   explain the implications before offering an informed bounded DIRECT choice.
 
-5. Explain the proposed transition and its reason. Advise about protected
-   implications and recommend GOVERNED when appropriate. The owner may
-   choose it or approve a bounded informed DIRECT exception. Preserve the
-   current state while awaiting the decision; perform no expanded effect.
-   Follow the clarification rule above.
+5. After approval, run `./osgk governance.confirm-frame reset`. On success,
+   follow the returned establishment procedure. On failure, stop dependent work
+   and follow recovery.
 
-6. Run `./osgk governance.confirm-frame reset` and follow the returned
-   Governance establishment procedure. A materially different approved direct activity
-   may result in DIRECT again; no task identity is persisted for it.
-
-Canonical references: [GOVERNED working mode](../../../standards/governed-routing.md#governed-working-mode), [OPERATE working mode](../../../standards/governed-routing.md#operate-working-mode), [DIRECT working mode](../../../standards/governed-routing.md#direct-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).
+Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame).

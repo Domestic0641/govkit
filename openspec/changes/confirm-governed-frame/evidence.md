@@ -10306,3 +10306,74 @@ and frontmatter checks. Tests use the existing disposable fixture; no new proof
 apparatus is needed. These checks establish mechanical delivery, not agent
 judgment. The twelve outstanding tasks, live-proof permissions and Human
 Acceptance remain pending; this edit does not complete the enclosing change.
+
+## Confirmation simplification delivery — 2026-10-02
+
+Task 30.15 / CWS-SIMPLIFY implements the owner-approved conversation revisions.
+Plan checkpoints: `cc50060d`, followed by `284b2f9f` for the remaining DIRECT
+instruction-placement clause. This execution resumes `284b2f9f`; its outcome is
+the requested bounded update, not completion of the enclosing change.
+
+Delivered: definitions for project capabilities/protected meaning and all four
+modes; session-directed DIRECT without a governed target/workflow; standalone
+non-mutating READ-ONLY; confirmation approval only for mode/target changes;
+no extra approval for reflecting grants/revocations and no same-mode activity
+reset. Kernel/template give the short reply exception. A asks for missing
+mode/target/authority and explicitly stops after governed establishment. B–E
+retain unchanged state and direct the agent to mode instructions. Target fields
+and status inspection appear at the consuming establishment steps.
+
+One standard owns selection rules, frame acquisition rules, a common completion
+instruction and four mode instruction sections. The existing renderer includes
+the same selected section after establishment and in unchanged continuation;
+it does not restart a recorded lifecycle entry. Source identity covers those
+sections, including all potential mode instructions while state is empty.
+Private writes are disclosed plainly in native output; structured effect values,
+state schemas, locking, command interfaces, route resolution and failure recovery
+are unchanged. No command, registry, state field, fixture family or live agent
+was added. Runtime/user guidance and the existing test-group guide were updated.
+
+Validation on the final source:
+- `node --test tests/agent-action-runtime.test.mjs`: 31/31 passed (47.95 seconds).
+  Added section-delivery tests across four establishment/continuation paths and
+  stale-instruction refusal for empty/current states. Existing tests cover all
+  route handoffs, null entry, private-state safety, resets and partial failure.
+- `./osgk-test`: 22/22 passed.
+- `node --test tests/distribution-boundary.test.mjs tests/governance-fact-catalog.test.mjs`:
+  5/5 passed. Distribution scope and catalog/source integration remain valid.
+- Changed instruction Markdown links and heading anchors, root/template managed
+  parity, `git diff --check`, exact OpenSpec 1.8.0 preflight and strict validation
+  passed. Delta read-through preserves accepted scenario inventory; same-mode
+  reset expectations are explicitly replaced, never relabelled historical passes.
+
+Initial runtime testing caught schema fields `target.kind` being interpreted as
+fact references by the existing procedure validator. The procedure now uses the
+full payload paths `frame.target.kind/identity/roadmap`; no validator exception
+was added. One stale fixture mutation was changed to use the stable Entry routes
+heading. Final suite passes after both corrections.
+
+Execution read-through covered absent selection, governed/non-governed success,
+unchanged continuation, rejection/pending decisions, explicit mode/target changes,
+authority grant/revocation, null entry and failure stops. Actual current GOVERNED
+CLI output was inspected; fixture composition proves canonical sections are
+included once for each mode. This is deterministic delivery and source-reading
+evidence, not independent agent-behavior or reliability proof. Earlier live
+probe/smoke tasks, HA1–HA3 and roadmap-alignment decisions remain pending. No new
+live-run, publication, roadmap, acceptance or archive effects were performed.
+
+Same-context rewrite reconciliation: kernel/template, five procedures, governance
+standard, getting-started/runtime guidance, test-guide explanation and this
+evidence were rewritten around the reader's next decision. Mode criteria and
+post-confirmation instructions were separated; internal effect jargon and
+repeated absence/provenance were removed. Exact commands, field names, entry
+metadata, immediate revocation, permission boundaries and recovery were retained.
+No unresolved meaning was guessed. Tests prove delivery, not prose quality.
+
+Frozen scope: the implementation checkpoint contains AGENTS.md, its managed
+source template, governed-routing, five governance procedure files, action YAML,
+working-confirm.mjs, two runtime/user guides, docs/testing.md,
+tests/agent-action-runtime.test.mjs, tasks.md and this evidence record.
+The pre-existing `evidence/cws-prepared-agent-journey.md` modification is excluded
+and untouched. No generated upstream skills or accepted specifications changed.
+Return this packet to Change Review Preflight; incomplete enclosing delivery
+must remain with Execute rather than claiming full acceptance readiness.

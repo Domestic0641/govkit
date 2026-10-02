@@ -1,30 +1,27 @@
 ### Governance: confirm operational work
 
-1. Read the latest user message in the context of the operational activity
-   immediately preceding it. The mode record contains no capability/task scope.
+Follow this procedure to decide whether OPERATE still applies. Ask whenever
+intent is unclear, using Questions during confirmation.
 
-2. Check for departure from that activity using the referenced semantic rule.
-   Indicators include a governed subject, a request to change accepted
-   capability behavior rather than use it, unrelated requested work, or a
-   substantial shift in operational focus. A related question, diagnostic,
-   or another normal operation in the same activity is not a departure.
+1. Read the latest message in context and use the mode definitions below.
 
-3. If the current activity remains OPERATE, make no state write and
-   TERMINATE THIS CONFIRMATION PROCEDURE HERE. Apply the capability's own
-   permissions to the next operation; inheritance is not approval.
+2. Determine whether the request still uses established project capabilities for
+   their accepted purposes, including related questions and diagnostics.
+   A different activity within the same mode does not require reset.
 
-4. If the owner explicitly directed or already approved the departure,
-   go to step 6. If it is inferred, go to step 5.
+3. If the mode remains applicable, make no state write. Confirmation is complete.
+   Follow Finish confirmation and OPERATE instructions below.
+   STOP THIS PROCEDURE HERE. Action permissions remain separate.
 
-5. Recommend the mode transition and explain why. Recommend GOVERNED when
-   accepted behavior/protected meaning would change. The owner may approve
-   it or knowingly choose bounded DIRECT work. Before offering DIRECT, explain
-   the protected implications and concrete proposed scope. Preserve OPERATE
-   and stop dependent effects until the decision is resolved. Approval proceeds
-   to step 6; follow the clarification rule above for other replies.
+4. If the mode should change, obtain user approval before resetting state or
+   doing work dependent on the change. An explicit instruction already supplies
+   approval; do not ask again. Otherwise explain the proposed change and ask.
+   Preserve state while the decision is pending or rejected. Apply restrictions
+   and revocations immediately. For a protected change, recommend GOVERNED;
+   explain the implications before offering an informed bounded DIRECT choice.
 
-6. Run `./osgk governance.confirm-frame reset` and follow the returned
-   Governance establishment procedure. A different operational activity may
-   establish OPERATE again.
+5. After approval, run `./osgk governance.confirm-frame reset`. On success,
+   follow the returned establishment procedure. On failure, stop dependent work
+   and follow recovery.
 
-Canonical references: [GOVERNED working mode](../../../standards/governed-routing.md#governed-working-mode), [OPERATE working mode](../../../standards/governed-routing.md#operate-working-mode), [DIRECT working mode](../../../standards/governed-routing.md#direct-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).
+Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame).

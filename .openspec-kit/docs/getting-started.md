@@ -14,11 +14,20 @@ continuing and asks when a missing decision affects what it may do.
 Confirmation keeps the agent working on what you currently intend. It identifies
 one working mode:
 
-- **GOVERNED:** plan, discuss, deliver or review a roadmap, OpenSpec change or
-  improvement through its workflow.
-- **OPERATE:** use an existing capability for its accepted purpose.
-- **DIRECT:** make an approved, bounded project edit outside that lifecycle.
-- **READ-ONLY:** answer a standalone question or inspect information.
+- **GOVERNED:** develop or change project capabilities or protected project meaning
+  through governed workflows, with a roadmap, change or improvement target.
+  Includes related discussion and inspection.
+- **OPERATE:** use established project capabilities for their accepted purposes.
+- **DIRECT:** develop or change project capabilities or protected project meaning
+  through your direct instructions and approval within the session, without a
+  governed target or lifecycle workflow. Includes related discussion and inspection.
+- **READ-ONLY:** answer standalone questions or information requests without
+  changing files, outside the context of the other modes.
+
+Protected project meaning covers agreed requirements, behavior, architecture,
+policies and workflow rules, including their substance in documentation. The
+[mode definitions](../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
+are the canonical rules.
 
 For governed work, the agent also confirms the **target** and the **workflow you
 authorized entering**. Together these are the governed frame. The frame does
@@ -27,8 +36,11 @@ its own prerequisites and permissions.
 
 The agent establishes this state when none exists. On later messages, it checks
 whether the current state still fits. Related questions usually preserve it.
-Selecting another target, leaving governed work, or granting or revoking entry
-authority may require clearing it and establishing the newly intended state.
+Changing an established mode or governed target requires your approval; an
+explicit instruction already supplies it. Updating authority to reflect your
+instructions needs no additional approval. These changes clear and re-establish
+state. A different activity in the same mode does not. Initial establishment and
+unchanged confirmation also need no additional approval.
 You do not need to run the commands or supply JSON yourself.
 
 For example, “Why does this plan need that test?” continues the current work.

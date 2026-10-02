@@ -1,39 +1,32 @@
 ### Governance: confirm governed work
 
-1. Read the latest user message in the context of the current governed work.
+Follow this procedure to decide whether the current mode, target and authority
+still apply. Ask whenever intent is unclear, using Questions during confirmation.
 
-2. Determine whether the latest message selects a different governed target
-   or directs a departure from GOVERNED mode.
-   Use Rules referenced → GOVERNED working mode → Governed target and
-   Facts referenced → Current frame and branch context.
-   Related questions, inspection, constraints, and discussion are not by
-   themselves departures. An explicit or already-approved selection or departure
-   goes to step 5. An inferred selection or departure goes to step 4.
-   Otherwise go to step 3.
+1. Read the latest message in the context of the current governed work.
 
-3. Determine whether the latest response grants authority for a new lifecycle
-   entry, revokes the existing entry, or leaves it unchanged.
-   Use Rules referenced → GOVERNED working mode → Owner-authorized
-   lifecycle entry and Facts referenced → Current authorized entry.
-   Automatic handoffs, reviewer choices, and routine continuation do not
-   change entry. A hold/no-write instruction is not automatically revocation.
-   If new entry authority is clearly granted or existing authority revoked,
-   go to step 5.
-   If the meaning is uncertain, go to step 4.
-   If target and entry are unchanged, preserve frame and provenance,
-   make no state write, and TERMINATE THIS CONFIRMATION PROCEDURE HERE.
+2. Check whether the user requests a different mode or governed target.
+   Related questions, inspection and using an established capability within the
+   work do not by themselves change either. Use the mode and transition rules.
+   A clear instruction or existing approval permits the change: go to step 5.
+   For a proposed or unclear change, explain it and ask. Preserve state while
+   awaiting approval or after rejection; stop work dependent on that change.
+   If the answer is pending or unclear, stop here. If rejected or no change is
+   requested, continue at step 3 with the current mode and target.
 
-4. Name the proposed target, mode or entry authority and explain why, or ask
-   for the missing clarification.
-   Obtain any required transition approval, including approval to leave
-   GOVERNED. Preserve stored state while awaiting the answer; perform no
-   effects dependent on the proposed transition. Follow the clarification rule
-   above. If the user approves the target, mode or entry authority, go to step 5.
+3. Determine whether the user grants new workflow-entry authority, revokes the
+   current grant or leaves it unchanged. Reflect clear instructions without
+   asking for additional approval. Clarify uncertainty. A hold/no-write direction
+   is not automatically revocation; apply its restriction immediately.
+   Automatic handoffs, reviewer choices and related questions preserve a still-
+   applicable entry. A new grant or revocation goes to step 5.
 
-5. Reset using:
+4. If mode, target and entry remain applicable, preserve frame and provenance
+   without a state write. Confirmation is complete. Follow Finish confirmation
+   and GOVERNED instructions below. STOP THIS PROCEDURE HERE.
 
-     ./osgk governance.confirm-frame reset
+5. Run `./osgk governance.confirm-frame reset`. On success, follow the returned
+   establishment procedure. On failure, stop dependent work and follow recovery.
+   Apply revocations even if reconciliation fails.
 
-   On success, follow the Governance establishment procedure returned by reset.
-
-Canonical references: [GOVERNED working mode](../../../standards/governed-routing.md#governed-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).
+Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame).

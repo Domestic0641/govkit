@@ -12,7 +12,7 @@ user's message for the agent.
 | --- | --- |
 | `./osgk governance.confirm-frame` | Select the current-state procedure, include observed facts and applicable rules, and replace the sole private observation note. No accepted-state or project write. |
 | `./osgk governance.confirm-frame reset` | Clear accepted state under the observation guard and return the full establishment procedure with fresh context. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against empty state and observed evidence; write state and refresh the note. Return the established state and next action. |
+| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against empty state and observed evidence; write state and refresh the note. Return the established state and mode instructions. |
 | `./osgk governance.confirm-frame snapshot` | Project live GOVERNED state for a separately authorized checkpoint. See the checkpoint section below. |
 
 The agent invokes commands according to the returned procedure. Invocation and
@@ -54,12 +54,19 @@ and effects. Fact definitions own presentation and limitations; suppliers
 observe facts without deciding lifecycle readiness. Healthy continuation
 obtains no target catalog or lifecycle readiness calls.
 
-The renderer places the shared **Questions during confirmation** section at the
-top of every returned procedure. It renders the other referenced rule sections
-once, including complete children when a parent section is selected. Source
-identity covers the shared reminder and selected rules, procedures and runtime
-sources, so edits invalidate an earlier observation before reset/establishment.
-The reminder has one source in the governance standard, not five stored copies.
+The renderer places the shared **Questions during confirmation** section before
+each procedure and renders referenced rule sections once. Selection rules stay
+separate from **Working after confirmation**, which owns a common completion
+instruction and one section per mode. Existing-state output includes the current
+mode section; the unchanged branch directs the agent to follow it. Establishment
+returns the same section directly. Empty/reset output supplies selection only.
+
+Source identity covers the shared reminder, referenced rules and applicable
+mode instructions. Empty-state observations cover all possible mode instructions
+because establishment has not selected one yet. Changes invalidate an earlier
+observation before reset/establishment. No second instruction inventory, command
+or persisted mode-instruction field is introduced. Native text reports private
+writes plainly; structured effect identifiers retain their existing contract.
 
 Successful GOVERNED establishment resolves the entry table from that same
 standard. `routes.mjs` checks the identifier, safe repository skill path and

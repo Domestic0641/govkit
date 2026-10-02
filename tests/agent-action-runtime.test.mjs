@@ -57,7 +57,7 @@ test('reset clears semantic state, returns A and fresh note; establishment canno
   const after=api.call(['establish','--state','-'],input('direct'));assert.equal(after.status,0,after.output);assert.equal((await record(api)).state.workingMode,'direct');assert.equal(JSON.parse(await note(api)).generation,(await record(api)).generation);
   // Freshness mechanics permit a sequential transition; they do not exempt workflow answers from confirmation.
   assert.equal(api.call(['reset']).status,0);assert.equal(api.call(['establish','--state','-'],input('governed',frame(null))).status,0);assert.equal((await record(api)).state.frame.authority.authorizedEntry,null);
-  const rendered=api.render(['reset']);assert.ok(rendered.includes('Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the Governance establishment procedure below from step 1.'));assert.ok(rendered.includes((await readFile(join(fixture,'.openspec-kit/config/agent-actions/procedures/governance-establish-state.md'),'utf8')).trim()));
+  const rendered=api.render(['reset']);assert.ok(rendered.includes('Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.'));assert.ok(rendered.includes((await readFile(join(fixture,'.openspec-kit/config/agent-actions/procedures/governance-establish-state.md'),'utf8')).trim()));
 });
 
 test('generation conflicts cover stale reset, stale establishment and absent-present-absent',async()=>{
@@ -115,7 +115,7 @@ test('actual A–E render complete selected source procedures and titled rule bo
   const rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   const definition=parseReadableYaml(await readFile(join(fixture,'.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),'utf8'));
   function section(title){const lines=rules.split('\n'),start=lines.findIndex(line=>/^#+ /u.test(line)&&line.replace(/^#+ /u,'')===title);assert.ok(start>=0,title);const depth=lines[start].match(/^#+/u)[0].length;let end=start+1;while(end<lines.length&&!new RegExp(`^#{1,${depth}} `,'u').test(lines[end]))end++;return lines.slice(start,end).join('\n').trim();}
-  const titles={A:['Determine the current working mode and governed frame'],B:['GOVERNED working mode','Working-mode transition approval'],C:['GOVERNED working mode','OPERATE working mode','DIRECT working mode','Working-mode transition approval'],D:['GOVERNED working mode','OPERATE working mode','DIRECT working mode','Working-mode transition approval'],E:['GOVERNED working mode','OPERATE working mode','DIRECT working mode','READ-ONLY working mode','Working-mode transition approval']};
+  const titles={A:['Determine the current working mode and governed frame','Establish a governed frame'],B:['Determine the current working mode and governed frame'],C:['Determine the current working mode and governed frame'],D:['Determine the current working mode and governed frame'],E:['Determine the current working mode and governed frame']};
   for(const [letter,mode] of cases){if(mode)assert.equal(api.call(['establish','--state','-'],input(mode)).status,0);const result=api.call();assert.equal(result.status,0,result.output);assert.equal(result.value.procedure,letter);const rendered=api.render();assert.ok(rendered.includes(definition.procedures[letter].factPurpose));assert.deepEqual(JSON.parse(await note(api)).facts.map(fact=>fact.definition),definition.procedures[letter].facts);assert.doesNotMatch(rendered,new RegExp(api.binding.codexThread,'u'));const body=(await readFile(join(fixture,definition.procedures[letter].path),'utf8')).trim();const questions=section('Questions during confirmation').replace(/^## /u,'### ');assert.equal(rendered.split(questions).length-1,1,`${letter}: one shared reminder`);assert.ok(rendered.indexOf(questions)<rendered.indexOf(body),`${letter}: reminder before decisions`);assert.equal(rendered.split(body).length-1,1,`${letter} complete procedure`);for(const title of titles[letter])assert.equal(rendered.split(section(title)).length-1,1,`${letter}: ${title}`);assert.doesNotMatch(rendered,/\{\{[^}]+\}\}/u);if(mode){assert.doesNotMatch(rendered,/target\.catalog/u);assert.equal(api.call(['reset']).status,0);} }
 });
 
@@ -189,7 +189,7 @@ test('invalid action declarations fail before public CLI state or note writes',a
 });
 
 test('rule, schema and valid action changes invalidate pending establishment without accepting state',async()=>{
-  const cases=[['.openspec-kit/standards/governed-routing.md',text=>text.replace('## Determine the current working mode and governed frame','## Determine the current working mode and governed frame\n\nFixture source change.')],['.openspec-kit/standards/governed-routing.md',text=>text.replace('Review a complete plan','Review this complete plan')],['.openspec-kit/lib/agent-action-runtime/routes.mjs',text=>text+'\n// Fixture route source change.\n'],['.openspec-kit/config/agent-actions/schemas/working-state.schema.json',text=>JSON.stringify({...JSON.parse(text),title:'Fixture source change'})],['.openspec-kit/config/agent-actions/governance.confirm-frame.yaml',text=>text.replace(/^purpose:.*$/mu,'purpose: "Fixture source change."')]];
+  const cases=[['.openspec-kit/standards/governed-routing.md',text=>text.replace('## Determine the current working mode and governed frame','## Determine the current working mode and governed frame\n\nFixture source change.')],['.openspec-kit/standards/governed-routing.md',text=>text.replace('##### Entry routes\n','##### Entry routes\n\nFixture route-table context.\n')],['.openspec-kit/lib/agent-action-runtime/routes.mjs',text=>text+'\n// Fixture route source change.\n'],['.openspec-kit/config/agent-actions/schemas/working-state.schema.json',text=>JSON.stringify({...JSON.parse(text),title:'Fixture source change'})],['.openspec-kit/config/agent-actions/governance.confirm-frame.yaml',text=>text.replace(/^purpose:.*$/mu,'purpose: "Fixture source change."')]];
   for(const [relative,mutate] of cases){const api=client();assert.equal(api.call().status,0);const path=join(fixture,relative),original=await readFile(path,'utf8'),priorNote=await note(api);try{const changed=mutate(original);assert.notEqual(changed,original);await writeFile(path,changed);const result=api.call(['establish','--state','-'],input('direct'));assert.notEqual(result.status,0);assert.equal(result.value.code,'working-source-context-changed',result.output);assert.equal(await record(api),null);assert.equal(await note(api),priorNote);}finally{await writeFile(path,original);}}
 });
 
@@ -267,7 +267,7 @@ test('null entry emits no lifecycle handoff and non-governed establishment has n
   assert.equal(renderAgentCliResult(result.value),result.value.renderedAgent);
   api.call();assert.equal(api.call(['reset']).status,0);
   const direct=api.call(['establish','--state','-'],input('direct'));assert.equal(direct.status,0,direct.output);
-  assert.doesNotMatch(direct.value.renderedAgent,/Initial next action|\.agents\/skills\//u);
+  assert.doesNotMatch(direct.value.renderedAgent,/Initial next action/u);
 });
 
 test('route resolution refuses unsupported routes, unsafe skill sources and inconsistent canonical locators',async()=>{
@@ -288,4 +288,39 @@ test('route resolution refuses unsupported routes, unsafe skill sources and inco
     const refused=api.call(['establish','--state','-'],input('governed',frame(id)));
     assert.notEqual(refused.status,0);assert.equal(refused.value.code,'route-source-invalid');assert.equal(await record(api),null);
   }finally{await writeFile(governancePath,governance);}
+});
+
+// Delivery/freshness of canonical sections, not a prose-quality assertion.
+test('all modes share canonical completion instructions across establishment and continuation',async()=>{
+  const rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+  const take=title=>rules.split(`### ${title}\n`)[1].split(/^#{1,3} /mu)[0].trim();
+  for(const mode of ['governed','operate','direct','read-only']){
+    const api=client();const initial=establish(api,mode);
+    const before=await readFile(sessionPath(api.binding,api.env));
+    const continued=api.render();
+    for(const body of [take('Finish confirmation'),take(`${mode.toUpperCase()} instructions`)]){
+      assert.equal(initial.value.renderedAgent.split(body).length-1,1);
+      assert.equal(continued.split(body).length-1,1);
+    }
+    for(const other of ['governed','operate','direct','read-only'].filter(value=>value!==mode)){
+      assert.ok(!continued.includes(`### ${other.toUpperCase()} instructions`));
+    }
+    assert.deepEqual(await readFile(sessionPath(api.binding,api.env)),before);
+  }
+});
+
+test('mode instruction changes refuse stale establishment and continuing reset',async()=>{
+  const path=join(fixture,'.openspec-kit/standards/governed-routing.md');
+  const original=await readFile(path,'utf8');
+  for(const mode of [null,'governed','operate','direct','read-only']){
+    const api=client();if(mode)establish(api,mode);else api.call();
+    const before=await record(api);
+    const title=`### ${(mode??'direct').toUpperCase()} instructions`;
+    try{
+      await writeFile(path,original.replace(title,`${title}\n\nFixture instruction revision.`));
+      const result=mode?api.call(['reset']):api.call(['establish','--state','-'],input('direct'));
+      assert.notEqual(result.status,0);assert.equal(result.value.code,'working-source-context-changed');
+      assert.deepEqual(await record(api),before);
+    }finally{await writeFile(path,original);}
+  }
 });

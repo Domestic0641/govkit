@@ -1,23 +1,28 @@
 ### Governance: confirm read-only work
 
-1. Read the latest user message in context.
+Follow this procedure to decide whether READ-ONLY still applies. Ask whenever
+intent is unclear, using Questions during confirmation.
 
-2. Check whether it identifies/continues a governed concern, requests an
-   accepted operational effect, asks for project mutation, or otherwise
-   goes beyond standalone information. Use the referenced semantic rule.
-   Permitted information retrieval is not by itself a mode departure.
+1. Read the latest message in context and use the mode definitions below.
 
-3. If it remains standalone information with no applicable governed concern,
-   make no state write and TERMINATE THIS CONFIRMATION PROCEDURE HERE.
-   An unrelated informational topic does not require reset.
+2. Determine whether the request remains standalone information without file
+   mutation and outside the context of governed, operational or direct work.
+   Permitted retrieval does not by itself change the mode.
+   A different activity within the same mode does not require reset.
 
-4. If a different activity/mode is explicit or already approved, go to step 6.
-   If the agent only infers consequential action, go to step 5.
+3. If the mode remains applicable, make no state write. Confirmation is complete.
+   Follow Finish confirmation and READ-ONLY instructions below.
+   STOP THIS PROCEDURE HERE. Action permissions remain separate.
 
-5. Recommend or clarify the transition before its consequential effects.
-   Preserve READ-ONLY while awaiting the answer. Follow the clarification rule above.
+4. If the mode should change, obtain user approval before resetting state or
+   doing work dependent on the change. An explicit instruction already supplies
+   approval; do not ask again. Otherwise explain the proposed change and ask.
+   Preserve state while the decision is pending or rejected. Apply restrictions
+   and revocations immediately. For a protected change, recommend GOVERNED;
+   explain the implications before offering an informed bounded DIRECT choice.
 
-6. Run `./osgk governance.confirm-frame reset` and follow the returned
-   Governance establishment procedure.
+5. After approval, run `./osgk governance.confirm-frame reset`. On success,
+   follow the returned establishment procedure. On failure, stop dependent work
+   and follow recovery.
 
-Canonical references: [GOVERNED working mode](../../../standards/governed-routing.md#governed-working-mode), [OPERATE working mode](../../../standards/governed-routing.md#operate-working-mode), [DIRECT working mode](../../../standards/governed-routing.md#direct-working-mode), [READ-ONLY working mode](../../../standards/governed-routing.md#read-only-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).
+Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame).

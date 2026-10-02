@@ -67,7 +67,7 @@ async function sourceIdentity(root, selected) {
   const body = await readFile(join(root, selected.path), 'utf8');
   const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const titles = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
-  for (const title of ['Questions during confirmation', ...titles]) digest.update(title).update(section(rules, title)).update('\0');
+  for (const title of ['Questions during confirmation', ...(selected.workingMode === 'none' ? ['Working after confirmation'] : ['Finish confirmation', `${selected.workingMode.toUpperCase()} instructions`]), ...titles]) digest.update(title).update(section(rules, title)).update('\0');
   return digest.digest('hex');
 }
 function visibleFacts(facts) {
@@ -85,14 +85,22 @@ async function render(root, result, facts, selected) {
   const slices = referenced.map(title => section(rules, title));
   // Parent sections already contain their children; render each full body once.
   const uniqueSlices = slices.filter((slice, index) => !slices.some((parent, other) => other !== index && parent.length > slice.length && parent.includes(slice)));
-  const mode = result.state?.workingMode?.toUpperCase() ?? 'none';
   const frame = result.state?.frame;
-  const stored = frame ? `\nTarget: ${frame.target.kind}/${frame.target.identity}\nAuthorized workflow: ${frame.authority.authorizedEntry ?? 'none (discussion only)'}\nProvenance: ${frame.authority.provenance.join('; ')}` : '\nNo governed frame is current.';
-  const reset = result.status === 'cleared'
-    ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.\n\nFollow the Governance establishment procedure below from step 1.\n\n'
-    : result.status === 'no-op' ? 'Current governance state was already empty; no accepted-state write occurred.\n\n' : '';
-  return `# Confirm current working state\n\n${reset}Current stored state: ${mode}. Applicability must be judged against the current message.${stored}\n\nEffect: ${result.effects.join('; ')}. This result grants no effect permission.\n\n## Procedure\n\n${questions}\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\nRules referenced\n\n${uniqueSlices.join('\n\n')}\n`;
+  const stored = frame ? `\nTarget: ${frame.target.kind}/${frame.target.identity}\nAuthorized workflow: ${frame.authority.authorizedEntry ?? 'none — discussion/inspection only'}` : '';
+  const stateText = result.status === 'cleared'
+    ? 'Current governance state cleared.\nCurrent working mode: none.\nCurrent governed frame: none.\nHistorical snapshots and workflow records were not changed.'
+    : result.state ? `Current working mode: ${result.state.workingMode.toUpperCase()}${stored}`
+      : 'No working state is established.';
+  const effect = result.status === 'cleared'
+    ? 'Cleared the private working state and updated the private confirmation record. Project files are unchanged.'
+    : 'Updated the private confirmation record. The established working state and project files are unchanged.';
+  const instructions = result.state ? `\n\n${modeInstructions(rules, result.state.workingMode)}` : '';
+  return `# Confirm current working state\n\n${stateText}\n\n${effect}\n\n## Procedure\n\nFollow the procedure below to confirm the current working state or establish it when absent.\n\n${questions}\n\n${body}\n\n## Facts\n\nFacts referenced — ${selected.factPurpose}\n\n${renderFacts(visibleFacts(facts))}\n\n## Rules\n\n${uniqueSlices.join('\n\n')}${instructions}\n`;
 }
+function modeInstructions(rules, mode) {
+  return `${section(rules, 'Finish confirmation').trim()}\n\n${section(rules, `${mode.toUpperCase()} instructions`).trim()}`;
+}
+
 function observation(bound, record, currentCore, facts, selected, identity) {
   return {
     schema: 'osgk-working-observation/v1', binding: bound,
@@ -100,17 +108,18 @@ function observation(bound, record, currentCore, facts, selected, identity) {
     facts, procedure: selected.letter, sourceIdentity: identity,
   };
 }
-function establishmentText(state, placement, route) {
+async function establishmentText(root, state, placement, route) {
+  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const governed = state.frame;
   const meaning = governed
     ? `Target: ${governed.target.kind} / ${governed.target.identity}\n${route
       ? `Authorized workflow: ${route.displayName} (${route.route})\nPurpose: ${route.purpose}\n\nInitial next action: ${route.instruction}\nThe skill checks readiness and permissions. Reconsider the frame only if it identifies a contradiction.`
       : `Authorized workflow: none — discussion/inspection only\n\nInitial next action: do not enter a lifecycle workflow. Continue only the requested discussion or inspection of this target.`}`
-    : `Governed frame: none.\nThis mode records continuity context, not permission for ${state.workingMode === 'operate' ? 'an operation' : state.workingMode === 'direct' ? 'an additional direct effect' : 'effects beyond read-only retrieval'}.`;
+    : 'Governed frame: none.';
   const warning = placement?.status === 'mismatch'
     ? `\nPlacement mismatch: current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.`
     : placement?.status === 'unknown-default' ? '\nDefault branch placement is unknown; resolve it before roadmap mutation.' : '';
-  return `Current governance state established.\nWorking mode: ${state.workingMode.toUpperCase()}\n${meaning}\nNo project file was changed by this command.\nEffect: complete current state established; sole private observation note refreshed.${warning}\n`;
+  return `Current governance state established.\nWorking mode: ${state.workingMode.toUpperCase()}\n${meaning}\nEstablished the private working state and updated the private confirmation record. No project file was changed by this command.${warning}\n\nFollow these instructions now.\n\n${modeInstructions(rules, state.workingMode)}\n`;
 }
 
 export async function runWorking(args, root, input) {
@@ -180,7 +189,7 @@ export async function runWorking(args, root, input) {
         effects: ['sole private observation note replaced', ...(status === 'established' || status === 'cleared' ? ['accepted current state written'] : ['zero accepted-state/frame/provenance/project writes'])],
         ...(placement ? { placement } : {}),
       };
-      const renderedAgent = status === 'established' ? establishmentText(record.state, placement, route) : await render(root, result, selectedFacts, selected);
+      const renderedAgent = status === 'established' ? await establishmentText(root, record.state, placement, route) : await render(root, result, selectedFacts, selected);
       // Established JSON carries the same initial handoff as agent-facing output.
       // Continuation JSON stays compact; no handoff is persisted in session state.
       Object.defineProperty(result, 'renderedAgent', { value: renderedAgent, enumerable: status === 'established' });

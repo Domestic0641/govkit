@@ -6,12 +6,11 @@ standalone tool action from the repository root (`osgk.cmd` on Windows), before
 answering or doing task work. Follow the returned procedure, facts and rules.
 Command failure stops dependent work. Apply stops and revocations immediately.
 
-Only a direct answer within a reconstructable question from unfinished frame
-confirmation resumes that same procedure under [Questions during confirmation](.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
-New or mixed requests and answers to workflow questions confirm normally.
+If you ask a question to finish frame confirmation, continue that confirmation
+when the user answers it. Confirm again if their message also introduces a new
+request. See [Questions during confirmation](.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
+Answers to workflow questions confirm normally.
 
-For GOVERNED work, show Target and Authorized workflow before
-substantive content; the receiving skill owns admission, scope and work.
 After confirmation, apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md)
 for mutation safeguards, declarations, clear communication and control return.
 
