@@ -2,8 +2,7 @@ frame:
   authority:
     authorizedEntry: "osgk-plan-review"
     provenance:
-      - "User approved all discussed confirmation, continuation, declaration/footer, CLI presentation and bounded recovery updates and instructed implementation."
-      - "Approval authorizes plan reconciliation through Plan Review and Change Update, then execution and required review of these corrections; no publication or archive requested."
+      - "User requested review of the governance CLI improvement plan and a specific minimum viable test regime for a future execution agent, prioritizing lightweight behavioural evidence; no test execution or plan edits requested."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

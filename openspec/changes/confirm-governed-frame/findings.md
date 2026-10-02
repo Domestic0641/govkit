@@ -4670,3 +4670,71 @@ This return does not reopen or require fresh approval for the completed Task 31
 implementation. No correction defect was identified by its scoped checks; that
 is an execution result, not an independent review verdict. No roadmap,
 publication, archive or acceptance effect occurs.
+
+## CF-TEST-MIN — owner-approved minimum viable test regime, 2026-10-02
+
+Source: the owner requested a specific lightweight test regime for the governance
+CLI change, the presiding Plan Review supplied the five-conversation recommendation,
+and the owner approved that update and requested detailed execution instructions
+and rationale. The approving message is quoted in the evidence runbook. Human
+input enters Stage 2; no external or isolated review is represented here.
+
+Disposition: accept / plan correction, within the existing change. The current
+parent decision needs actual evidence that agents follow the CLI at decision
+boundaries. The earlier prepared four-subject/13-turn assignment duplicates its
+P1/P2 behaviors in smoke and lacks explicit coverage for later same-mode and
+branch-recovery corrections. Scripted journeys prove returned commands/output,
+not autonomous choices. This creates a concrete proof gap and unnecessary repeat
+work; preserving only the existing assignment is insufficient.
+
+Changed meaning: keep existing affected mechanical checks and valid historical
+reuse; use five small conversations with 24 planned owner turns. Final A is both
+six-turn composition and component handoff/answer evidence. B covers operation,
+actual informed DIRECT effects, added scope and different same-mode activity;
+C covers unresolved/rejected decisions, hold, mixed revocation and non-revival;
+D covers standalone READ-ONLY continuity; E covers actual same-session branch
+reassessment. The runbook has exact prompts, conditional continuations, visible
+effects, expected actions, evidence/coverage mapping, numeric workload versus
+later runtime-cap distinction, residual-gap rules and finite stop/recovery.
+
+Preserved meaning: four-mode and frame contracts, all current specification
+scenarios, independent admission/effect/placement gates, private-note versus
+accepted-state effects, source freshness and storage safety, snapshots, authentic
+authority and immediate revocation, unsupported overlapping decisions, historical
+failure truth and independent delivery review. No production code or behavior
+changes. No every-route live matrix, fake lifecycle, scorer or new framework.
+
+Minimum-sufficiency comparison: mechanical-only proof is cheaper but cannot
+settle agent decisions. The earlier assignment is smaller in turns but repeats
+four decisions while omitting newer ones. Five conversations isolate different
+preconditions and share related events, so full coverage costs only one small
+fixture template and existing capture/watchdog. Complete lifecycle sagas and
+repeated seeds add burden without proving a required current claim. Full capture
+remains necessary for final composition; ordinary conversations use proportional
+records. Claim closure, not turn count or apparent rigor, decides completion.
+
+Authority: the owner's explicit approval supplies the plan writes and required
+Change Update → Plan Review return. The approved recommendation was already
+concrete; no repeated permission request is needed for recording its prompt and
+assessment detail. This approval does not select a live subject configuration,
+provision live fixtures, approve paid dispatch, waive any remaining claim or
+execute the delivery tasks.
+
+Qualified mutation surfaces: existing proposal.md, design.md, tasks.md,
+evidence.md, findings.md and plan-review.md under this change, plus the normal
+scoped governed snapshot/checkpoint. Detailed realization is canonical in
+[evidence](evidence.md#approved-minimum-viable-test-regime--execution-runbook).
+Current specification deltas remain unchanged because production requirements
+are unchanged. `skip_specs` remains absent/false. Future documentation
+reconciliation is explicitly assigned to Task 30.13, with no new inventory group.
+
+Roadmap consequence: the previously recorded proof/reply alignment divergence
+remains deferred; this correction claims no current roadmap fit and changes no
+roadmap status, dependencies or files. No new strategic outcome or later-item
+scope. Preserve all HA1–HA3, default comparison/rollout, release, publication,
+archive/completion and Issue decisions.
+
+Return: Change Update checks and checkpoints these planning changes, then owning
+Plan Review independently assesses the bounded returned packet. Live/reconciliation
+tasks remain open. Execution resumes only under applicable subsequent authority;
+this record supplies neither actual behavioral evidence nor acceptance.

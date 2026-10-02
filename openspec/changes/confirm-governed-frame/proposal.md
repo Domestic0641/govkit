@@ -1,5 +1,26 @@
 ## Current CWS correction — 2026-10-01
 
+### Approved minimum viable behavioral test regime — 2026-10-02
+
+The owner approved the five-conversation recommendation and requested detailed
+execution instructions and decision rationale. The [execution runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+is the canonical realization for remaining proof. It replaces the prepared
+P1/P2/P3-plus-smoke assignment: combine the duplicated handoff and answer checks
+in one final six-turn conversation, retain bounded operational/DIRECT effects,
+and explicitly observe unclear/rejected/mixed answers, revocation, READ-ONLY,
+same-mode activities and branch reassessment. Five conversations contain 24
+planned owner turns; this is a workload estimate, not a run grant or a passing
+quota. Additional observations require a named uncovered acceptance claim and
+applicable authority. Reuse unchanged mechanical and behavioral evidence.
+
+Record actions, state and effects with pass/fail/not-exercised results. Use one
+small disposable repository template, ordinary capture and existing watchdog;
+full capture remains reserved for final composition and decision-bearing
+disputes/failures. No new fixture framework, scorer or complete lifecycle saga.
+The runbook preserves detailed prompts, conditions, rationale, coverage,
+preparation, stop/recovery and task closure. This approval authorizes planning
+writes and Plan Review, not live dispatch, acceptance or roadmap effects.
+
 ### Approved intent, output and recovery correction — 2026-10-02
 
 The owner approved all itemized confirmation feedback, stronger authorized
@@ -134,8 +155,9 @@ null rendering, managed parity, unchanged-continuation state/project effects,
 private-note effects and relevant failure/recovery. Successful mechanics do
 not prove semantic judgment.
 
-**Semantic proof.** Use independent probes, normally one to three owner turns,
-each with one named decision-bearing claim. Cover only claims unresolved after
+**Semantic proof.** Assess each named agent decision separately. Use the approved
+conversations below for related events requiring real continuity; residual
+probes are normally one to three owner turns. Cover claims unresolved after
 valid evidence reuse. Distinguish a clarification asked by frame confirmation
 whose direct answer resumes without recursion from a lifecycle question whose
 answer invokes ordinary confirmation. Observe the new non-null handoff and
@@ -145,12 +167,27 @@ indivisible journeys. A failure does not erase or block unrelated probes.
 If Update continuity is still decision-bearing, use a genuine later requirement
 change, never an omission that correct earlier authoring must fail to repair.
 
+The approved [five-conversation runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+now supplies the concrete selection. Its short turns may share a conversation
+where real prior authority or a pending question is the subject of the check;
+assess each decision separately. Do not split every decision into a new subject
+or replay whole conversations solely to claim independence. Conversations B–E
+exercise distinct behavior; conversation A combines initial handoff, workflow
+answer, confirmation clarification, null continuation and authentic return.
+Historical A/B/C family names are not the new conversation IDs.
+
 **Integration smoke.** After relevant mechanics and probes, one real session of
 approximately four to six owner turns composes initial establishment, shared
 handoff, receiving gate, later normal workflow-answer confirmation, a genuine
 confirmation clarification/direct answer, and final state/effect inspection.
 No synthetic complete lifecycle saga, defect planting, nested reviewer,
 acceptance, archive or completion is mandatory for this smoke.
+
+Use runbook conversation A as that final smoke. Its six turns also discharge
+the initial-handoff and answer claims formerly assigned to P1/P2. No separate
+P1/P2 repetitions are required. Run B–E and relevant mechanical prerequisites
+first; assess A's component decisions and composition separately. A failure
+retains supported earlier observations but does not pass composition.
 
 **Preparation and watchdog.** Before separately authorized dispatch, freeze the
 selected claim, source/fixture identity, exact prompts, visible file/effect
@@ -183,6 +220,14 @@ suite, generalized scorer, evidence platform, persistent logger, workflow engine
 route registry, retained shell, token, host hook or result-driven replacement.
 No adherence-rate, reliability, causal latency/token, production or default
 claim follows from these observations.
+
+Execution must first reconcile the runbook coverage table against current
+specifications and actual retained traces. All required claims need suitable
+evidence; the planned turn count is neither exhaustive coverage nor permission
+to omit a gap. A script driving CLI commands and an authored agent journey
+remain mechanical/explanatory evidence, not autonomous behavior. Task 30.13
+also reconciles current testing guidance to the approved consolidation without
+adding an executable test group or rewriting historical captures.
 
 #### Human Acceptance 1: Tailored state and acquisition
 

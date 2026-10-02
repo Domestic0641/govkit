@@ -1,5 +1,25 @@
 ## Current CWS design — 2026-10-01
 
+### Approved minimum viable behavioral test regime — 2026-10-02
+
+The [execution runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+owns the detailed five-conversation assignment approved by the owner after
+reviewing the current plan. It supersedes prospective P1/P2/P3-plus-smoke
+instructions and the requirement to observe P1/P2 independently before smoke.
+Use A as final composition and its component evidence; B covers operations,
+informed DIRECT effects and same-mode activity; C covers unresolved/rejected
+answers, holds, mixed revocation and non-revival; D covers standalone READ-ONLY;
+E covers actual same-session branch recovery. There are 24 planned owner turns,
+with conditional continuations, not a mandatory turn-count target.
+
+This is an evidence-plan correction only. Production behavior, runtime/state
+contracts and existing specification scenarios remain unchanged. One minimal
+disposable fixture template and existing capture/watchdog suffice. The runbook
+defines exact prompts, subject-visible effects, observable results, evidence
+reuse and invalidation, residual-claim rules, recovery and completion. Scripted
+CLI captures cannot substitute for agent decisions. No current roadmap-fit,
+live-run, reliability, acceptance or publication claim is added.
+
 ### Approved intent, output and recovery correction — 2026-10-02
 
 CF-UX-RECOVERY implements the owner's approved conversation feedback. This
@@ -323,7 +343,7 @@ Important partial results: schemas or mode labels alone do not deliver the outco
 | Checkpoints and supporting documentation; lifecycle operators | Operations snapshot/checkpoint rules and callers; Manage Documentation skill owns its DIRECT specialization | Remove stale-frame assumptions, preserve checkpoint scope/permissions; retain formal declaration/footer Mode fields | 30.6; live GOVERNED-only snapshots, legitimate direct checkpoint read-through and history bytes |
 | Public orientation, limits and navigation; installed users/owners | `.openspec-kit/docs/agent-action-runtime.md`, installed README/docs index, generated action/fact references, distribution list and directly affected source docs | Explain present state, tokenless commands, note effect and sequential-only limitation; links lead from concise entry to canonical rules/guide; no broad unrelated README rewrite | 30.8; generated/distribution/navigation checks and owner-readable actual journey |
 | Closure paths and recovery; executing agents/owners | Canonical procedure/routing sources and runtime guide, with complete correction drafts in this design | Explain confirmation-only answer continuity and normal workflow-answer entry, initial handoff/gate ownership, same-task DIRECT scope approval, C’s DIRECT rules, fresh note, partial refresh failure and owner-started fresh-session recovery; qualify the original packet by these drafts | 30.1–30.5/30.7–30.8/30.10–30.12; focused mechanical proof, procedure read-through, independent small probes and one short smoke |
-| Proof claims and HA; maintainer/owner | Existing testing guidance/inventory and change-local protocol/capture/assessment/HA sources | Update purpose/risk/trigger/limit/reuse for coverage families and small probes; a chronological evidence index links retained captures and the full final smoke; ordinary probes use proportional capture; historical captures remain intact | 30.7/30.9–30.13; qualified watchdog reuse, named-claim assessment and primary-trace challenge where decision-bearing |
+| Proof claims and HA; maintainer/owner | Existing testing guidance/inventory and change-local protocol/capture/assessment/HA sources; detailed assignment in evidence runbook | Reconcile guidance with five conversations and shared final-smoke/component evidence; remove a mandatory separate P1/P2 prerequisite, retain short residual probes and historical A/B/C families. Record claim-specific reuse, conditional stops and actual effects; no new test group or capture platform. | 30.9–30.13; runbook coverage and task mapping, watchdog reuse, proportional capture and independent challenge through originating Change Review |
 
 The concrete canonical/implementation surface map in packet [§10](evidence/cws-stage1-packet.md#10-concrete-plan-and-canonical-artifact-realization) is incorporated with the transport divergence above. Broaden an adjacent file only for a concrete conflicting caller/rule; do not rename unrelated Mode/outcome terminology. Delivery generates projections, checks installers/navigation and applies documentation writing/rewrite rules to actual materially revised targets. The complete drafts remain local; labels alone do not discharge tasks.
 
@@ -331,10 +351,12 @@ The concrete canonical/implementation surface map in packet [§10](evidence/cws-
 
 The controlling [Evidence and Acceptance Plan](proposal.md#evidence-and-acceptance-plan),
 its corrected [Proof Method Gate](proposal.md#proof-method-gate-focused-mechanics-bounded-semantic-probes-and-one-integration-smoke),
-[remaining-claim realization](evidence.md#proof-architecture-and-remaining-claims)
-and Tasks 30.7/30.9–30.13 replace mandatory A14/B13/C12 journeys. Select the
-minimum unresolved claims after retained evidence reuse, and freeze each small
-probe before separately authorized dispatch. The final four-to-six-turn smoke
+[approved execution runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+and Tasks 30.7/30.9–30.13 replace mandatory A14/B13/C12 journeys and the earlier
+prepared four-subject assignment. Select residual claims after actual retained
+evidence inspection; freeze concrete run facts before separately authorized
+dispatch. Conversations B–E precede final conversation A, which supplies both
+composition and the handoff/answer claims without separate P1/P2 runs. The smoke
 has full forensic capture; tiny probes do not automatically require that stack.
 Use the retained watchdog while its cancellation/terminal/cleanup mechanism
 remains materially unchanged. Scope used for judging must be subject-visible.

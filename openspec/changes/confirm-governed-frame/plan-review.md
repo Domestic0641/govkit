@@ -2709,3 +2709,48 @@ preflight passes; strict validation and accepted-scenario coverage are rechecked
 before this plan-only successor. Plan Review Verification on return confirms
 consistency with CF-UX-RECOVERY and resumes authorized execution. Runtime edits
 and pre-existing journey dirt remain excluded from this checkpoint.
+
+## CF-TEST-MIN — approved testing-plan correction, 2026-10-02
+
+Human entry and Stage 2 source: owner approval of the immediately preceding
+five-conversation recommendation, with an explicit request to preserve detailed
+execution instructions and rationale. The explanation, approval and concrete
+realization are preserved in the [runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+and CF-TEST-MIN findings. This is a complete-plan correction; no live run is
+being assessed or authorized.
+
+Read-only admission at immutable run base
+`928de8119f06238de28b7d74007399ac581a38ce`: supported exact OpenSpec 1.8.0,
+healthy Doctor, complete schema-reported proposal/design/specs/tasks, strict
+validation and registered canonical change branch/worktree. Actual startup cwd
+and PASEO_AGENT_CWD agree. No active merge/rebase/cherry-pick/revert. The preceding
+approved CF-UX-RECOVERY plan and delivered current instructions supply context;
+current scripted journey output is mechanical evidence, not agent observation.
+
+One pre-existing modified path is separable and excluded:
+`evidence/cws-prepared-agent-journey.md`, SHA-256
+`fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`.
+Do not edit, stage or rely on its uncommitted content as new behavioral proof.
+No source, accepted specification, roadmap or historical transcript mutation.
+
+Stage 2 correction packet: accept / plan correction CF-TEST-MIN. Replace the
+prospective four-subject assignment with five conversations and combine P1/P2
+component evidence with final A. Record 24 planned turns, precise prompts,
+conditional answers, setup, authority/effect boundaries, coverage and reuse,
+residual claims, capture, failure/recovery, documentation and closure. Preserve
+all production semantics, current deltas, historical results and independent
+review/acceptance gates. Rationale and simpler alternatives are in findings.
+
+Scope: existing proposal, design, tasks and owning evidence/findings/review
+records only, with ordinary scoped checkpoint. Evidence dependencies: current
+runtime/catalog tests, current instruction sources and scripted journeys,
+retained primary A/B/C traces, the accepted watchdog and prior proof limitations.
+The runbook identifies which old observations need actual inspection before reuse;
+no missing semantic result is invented. No live subjects or new test machinery.
+
+Authorized sequence: Change Update → Plan Review. The user approved this exact
+recommendation; apply the existing approval rather than requesting another
+confirmation for writing the agreed execution detail. Roadmap divergence remains
+deferred with no current fit claim. The mutation changes the proof assignment,
+not target requirements or strategic dependencies. After the corrected plan is
+stable, later execution must still qualify the concrete live assignment.
