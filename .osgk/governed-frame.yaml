@@ -2,7 +2,7 @@ frame:
   authority:
     authorizedEntry: "osgk-plan-review"
     provenance:
-      - "User answered Yes to qualifying and dispositioning CGF-S1-01–07 through the applicable local workflow, preserving detailed realization, and proceeding through Change Update and Plan Review. Implementation and live runs excluded."
+      - "Owner approved local qualification and disposition of CGF-TE-01–13 followed by Change Update and Plan Review; implementation and live trials excluded."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
