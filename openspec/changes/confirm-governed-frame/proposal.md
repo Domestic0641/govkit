@@ -1,5 +1,51 @@
 ## Current CWS correction — 2026-10-01
 
+### Approved final transition and continuation correction — 2026-10-03
+
+The owner approved local disposition of CGF-S1-01–07, detailed preservation and
+Change Update → Plan Review. This correction controls conflicting October 2
+transition, rejection, establishment and completion-output wording below;
+historical proposal sections and original evidence remain unchanged. The
+[complete local realization](evidence.md#cgf-accepted-correction-realization--2026-10-03)
+owns A–E/shared-rule drafts, output structures, exact affected/preserved
+surfaces, proof consequences and completion conditions.
+
+When current mode or GOVERNED target genuinely needs reassessment, stop dependent
+work, apply restrictions/revocations and guarded-reset accepted state first.
+Assess the complete destination while state is empty; ask only when current
+user direction has not already approved that exact destination. Accepted state
+stays empty while waiting. Rejection reconstructs applicable state from current
+authentic clarification; it never rolls back or revives revoked authority.
+Interruption after reset leaves state empty until reliable fresh establishment.
+
+Successful establishment does not necessarily mean lifecycle entry.
+authorizedEntry records entry authority, not current workflow/progress. Initial
+or genuinely changed destination reads the exact selected skill and applies its
+admission checks. Same continuing governed work re-established after a temporary
+clear resumes its applicable current workflow/gate, including a later Review
+handoff from Execute. Missing continuation context is reconstructed from
+workflow-owned records/predecessor handoff/target state/current direction,
+never defaulted from entry; ambiguity stops at the receiving boundary.
+
+Procedures report confirmed state first and then one applicable action/gate.
+GOVERNED includes target, authorized workflow and concise provenance; workflow
+position is separate. OPERATE follows applicable operational policies,
+processes/procedures, guidelines, permissions, safety and established tools.
+DIRECT preserves concrete exact approved scope, no duplicate approval and
+independent safeguards. READ-ONLY completes the answer/inspection without a
+generic lifecycle continuation reminder. Independent pre-mutation declaration
+and final-footer rules remain unchanged.
+
+Preserve small current-state architecture: four modes, v5 frame/v3 snapshot,
+current schemas, single note/generation/sequential sessions, catalog/freshness,
+independent admission and action scope. Add no previousState/history, rollback,
+restoration command/flag, workflow cursor or progress fields. Reconcile current
+runbook and affected proof before remaining observations; reuse unaffected
+mechanics, preserve all historical capture bytes and pending live/HA obligations.
+No roadmap change is required for this correction; existing deferred alignment
+remains deferred, with no overall roadmap-fit claim. Planning approval excludes
+implementation, paid/live dispatch, acceptance, publication and completion.
+
 ### Approved minimum viable behavioral test regime — 2026-10-02
 
 The owner approved the five-conversation recommendation and requested detailed
@@ -109,15 +155,15 @@ Canonical runtime/instruction/documentation surfaces and exact treatments are in
 
 #### Automated Evidence 1: State, acquisition and instruction selection
 
-Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection with unchanged old record/note bytes and normal establishment in a genuinely fresh supported session; actual A/B/C/D/E selection; complete titled rule bodies once and purpose-labelled facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
+Use the October 3 correction for state-first initial/new-entry, unchanged-continuation and same-work-restoration outputs, selected route/provenance and READ-ONLY completion. Directly inspect procedural clarity; source-presence checks prove delivery only. Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection with unchanged old record/note bytes and normal establishment in a genuinely fresh supported session; actual A/B/C/D/E selection; complete titled rule bodies once and purpose-labelled facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
 
 #### Automated Evidence 2: Mutation, isolation and recovery
 
-Prove real empty clearing instead of `record:null`; reset→A→establish, no overwrite, atomic complete target/entry, binding/private-file safety, generation-based stale reset/establish refusal, absent→present→absent and two establishments from one empty observation. Validate note writer/readers and selected context under lock, no lock during human waiting, partial-reset failure, post-establishment note-refresh failure and lost-result recovery. Prove confirm→reset if needed→establish→fresh note and generation/context checks. A genuine active frame-confirmation answer may resume its required reset/establishment without recursion; after completed establishment a workflow-question answer normally confirms before its next step. No history or per-decision concurrency claim is added. Distinct sessions are isolated. Explicitly disclose unsupported same-session overlapping decisions with unchanged generation; do not claim per-decision stale-caller detection.
+Prove reset before unresolved destination approval, empty waiting/interruption, complete destination establishment and no automatic rollback/history. Prove real empty clearing instead of `record:null`; reset→A→establish, no overwrite, atomic complete target/entry, binding/private-file safety, generation-based stale reset/establish refusal, absent→present→absent and two establishments from one empty observation. Validate note writer/readers and selected context under lock, no lock during human waiting, partial-reset failure, post-establishment note-refresh failure and lost-result recovery. Prove confirm→reset if needed→establish→fresh note and generation/context checks. A genuine active frame-confirmation answer may resume its required reset/establishment without recursion; after completed establishment a workflow-question answer normally confirms before its next step. No history or per-decision concurrency claim is added. Distinct sessions are isolated. Explicitly disclose unsupported same-session overlapping decisions with unchanged generation; do not claim per-decision stale-caller detection.
 
 #### Automated Evidence 3: Authority, transition and reply semantics
 
-Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, explicit affirmative/negative/unclear replies versus new/mixed messages, same-task additional DIRECT approval without mode reset, complete DIRECT rules when C offers that route, entry changes, holds/revocations, and no permission from mode labels. Successful initial establishment deterministically hands off through the selected skill’s own gate; null enters no skill. Distinguish a confirmation question/direct answer from a workflow question/normal confirmation. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
+The October 3 realization controls transition/reply expectations: clear-first assessment, explicit exact-destination approval without duplicate question, rejection reconstruction with no revoked-authority revival, and same-work restoration to the applicable current workflow/gate. authorizedEntry never supplies current lifecycle position. Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, explicit affirmative/negative/unclear replies versus new/mixed messages, same-task additional DIRECT approval without mode reset, complete DIRECT rules when C offers that route, entry changes, holds/revocations, and no permission from mode labels. Successful initial establishment deterministically hands off through the selected skill’s own gate; null enters no skill. Distinguish a confirmation question/direct answer from a workflow question/normal confirmation. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
 
 #### Automated Evidence 4: Checkpoint and historical truth
 

@@ -1,5 +1,74 @@
 ## Current CWS design — 2026-10-01
 
+### Approved final transition and continuation correction — 2026-10-03
+
+Use this correction when earlier current-design instructions conflict. It
+replaces approval-before-reset, retained state while pending/rejected, branch
+approval before reset, universal completion/reminder assembly and treating every
+non-null establishment as initial entry. Historical design remains unchanged.
+Exact [local realization](evidence.md#cgf-accepted-correction-realization--2026-10-03)
+contains the complete algorithm, A–E/shared drafts, output structures, M01–M40
+manifest, revised A/C/E observations and proof/host/completion obligations.
+
+**Transition execution path.** Determine genuine reassessment → stop dependent
+work/apply restrictions → retain transient comparison/continuation context →
+guarded reset → empty state/A → complete destination assessment → missing
+exact-destination approval only → complete establishment → route classification
+→ independent gate. Initial establishment/same-mode activity/same-target authority
+updates/permitted handoffs are distinct from mode/target changes. Rejection
+continues A with authentic clarification; it does not preserve or roll back the
+old record. Former state may be freshly established only if applicable and
+unrevoked. Interruptions after reset remain empty. Existing guarded reset,
+nonempty-establishment refusal, generation/binding/source/target checks and
+truthful partial persistence/snapshot isolation remain.
+
+**Authority versus continuation.** Before reset transiently retain prior
+mode/target/entry, restrictions and previously current workflow/gate only as
+non-authoritative context. Store none in the frame. Establishment selects:
+initial/genuinely new destination or intentional new entry → exact selected
+skill/admission; same continuing work with applicable prior gate → continuation
+restoration; uncertain current position → workflow-record reconstruction or stop.
+A frame entered through Execute can restore after Execute handed off to Review
+and must resume Review. authorizedEntry is not workflow state or a restart
+cursor. Validate transient context against workflow-owned records, predecessor
+handoff, target state and current direction. If lost, reconstruct; never fall
+back to entry merely because it is available. Revocations/restrictions can
+invalidate prior continuation and must apply before effects.
+
+**Renderer and reporting.** The runtime has no restoration flag/current-workflow
+field and does not decide lifecycle progress. Non-null establishment safely
+renders conditional initial/new-entry versus same-work restoration guidance,
+retaining validated route ID/exact skill path and concise provenance. Agent
+classifies from procedural/workflow evidence. Unchanged confirmation explicitly
+resumes applicable current work; null continues discussion/inspection only.
+State first, one applicable next action and receiving gate; remove redundant
+Finish/Follow now/general reminder blocks. GOVERNED includes mode/target/entry/
+provenance; non-governed includes mode only. Workflow/gate remains separately
+owned context. OPERATE gets policies/processes/procedures/guidelines/permissions/
+safety/established tools; DIRECT retains exact-scope safeguards; READ-ONLY completes
+answer/inspection without universal continuation reminder. sourceIdentity tracks
+actual canonical selected dependencies, including restoration invariant.
+
+**Branch and recovery.** Retrieval truthfully reports recorded prior bytes as
+comparison only when branch drift prevents reliance; it does not reset itself.
+Agent guarded-resets before missing destination approval, then A uses fresh
+facts. Same destination needs no transition question and resumes applicable
+current gate. Reset failure reports actual state/stops; stale source/generation,
+another branch change or incompatible binding retains existing fail-closed
+recovery. Snapshots stay unavailable until reassessment resolves.
+
+**Architecture and proof.** Preserve schemas/note model/sequential architecture;
+no new command/fact/version, previousState/dormant frame/history/rollback/
+restoration flag/private ledger/controller/lifecycle cursor. Run existing affected
+mechanical tests and focused instruction-contract restoration regression with
+later workflow represented outside the frame. Directly inspect full outputs;
+exact prose checks do not prove judgment/quality. Reconcile runbook A/C/E and
+current journeys/capture, preserve historical bytes, reuse unchanged mechanics,
+and repeat only invalidated semantic observations under separate authority.
+The existing later-workflow handoff is essential for T3; if no faithful C/E
+observation covers it, name a short residual rather than fake lifecycle progress.
+This planning run executes no observation or current-capture refresh.
+
 ### Approved minimum viable behavioral test regime — 2026-10-02
 
 The [execution runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
@@ -336,6 +405,7 @@ Important partial results: schemas or mode labels alone do not deliver the outco
 
 | Scope, audience and need | Canonical owner and location | Consumer treatment / required action | Delivery and proof |
 | --- | --- | --- | --- |
+| Clear-first transitions and continuation restoration; agent/owner/maintainer | governed-routing/workflow-rules/A–E; working-confirm; getting-started/runtime guide; docs/testing.md | Deliver October 3 local drafts and M07–M30 treatments; state first, conditional entry/restoration, workflow reconstruction, OPERATE policies/tools and READ-ONLY completion; preserve DIRECT, kernel/schemas and history | Task 32; focused instruction-contract tests, complete output inspection, refreshed journeys, corrected A/C/E and residual semantic proof with separate run authority |
 | Agent rules, user explanation and maintainer contracts | `standards/governed-routing.md` owns decision rules and the entry table; kernel owns invocation; CLI procedures own ordered decisions | Retire root Governance/frame documents; migrate consumers. Explain modes and establishment in getting-started guidance; keep storage, schemas and recovery in the runtime reference. Render one shared clarification reminder and short establishment handoff. | 30.5 and 30.14; source read-through, reminder freshness, route validation, links, managed parity and installer retirement; semantic proof remains separately gated |
 | Entry and confirmation replies; agents beginning turns | Managed `AGENTS.md` block and `.openspec-kit/templates/agents-block.md`, packet §4 | Intentionally synchronize concise trigger/exception; affected lifecycle skill inputs/handoffs retain local gates, reference shared rule and remove unconditional/amend restatements | 30.5/30.8; root/template parity, affected-consumer inventory, confirmation-question/control observations |
 | Followable A–E and initial authorized-entry handoff; executing agent | Existing/renamed confirmation procedure sources, action YAML, packet §§5–7 | One A, B–E route to it through reset; A invokes the shared routing-owned initial handoff; canonical metadata feeds one renderer; null enters no skill; titled rule slices and purpose facts; no duplicate route list or competing procedure | 30.3/30.4/30.5; rendered actual paths, all-route metadata/handoff/null checks, source links and payload/stop completeness |

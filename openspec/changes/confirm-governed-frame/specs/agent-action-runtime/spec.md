@@ -117,17 +117,14 @@ Confirmation SHALL NOT persist or require a transient `Next` frame field or stor
 
 ### Requirement: Successful establishment renders one canonical initial handoff
 
-After Procedure A establishes a new GOVERNED frame, the runtime SHALL use the
-resolved canonical authorizedEntry metadata in one shared handoff renderer.
+After Procedure A establishes GOVERNED state, the runtime SHALL use resolved canonical authorizedEntry metadata in one shared renderer with safe conditional guidance: initial/genuinely new destination reads the selected skill and applies admission; same continuing governed work after temporary clear resumes applicable current workflow/gate. The agent owns this classification from procedural context and workflow-owned evidence. The runtime SHALL NOT unconditionally invoke entry for every establishment, add restoration flags/current-workflow state or infer progress from authorizedEntry. Uncertain continuation SHALL reconstruct from workflow-owned records, predecessor results, target state and current direction or stop.
 Governance's Entry routes table SHALL remain the sole route inventory, owning
 route ID, skill locator and concise purpose. Route resolution SHALL validate
 the selected inventory member, route naming, safe real repository skill path
 and matching skill frontmatter. Rendering SHALL consume the already-validated
 metadata rather than discard it or reconstruct a second route registry.
 For non-null entry, output SHALL identify route ID, exact skill path, available
-display label and a standardized instruction to read/enter that skill's
-applicable admission path now using the newest owner message and confirmed
-frame. It SHALL say not to repeat Governance target/entry qualification absent
+display label and a conditional instruction to read/enter that skill's applicable admission path for initial/new entry using the newest owner message and confirmed frame; same-work restoration SHALL instead resume the applicable current workflow/gate without restarting authorizedEntry. It SHALL say not to repeat Governance target/entry qualification absent
 a concrete receiver contradiction, and preserve receiver ownership of
 readiness, admission, scope, permissions/effects, records and checkpoints.
 Null-entry output SHALL explicitly enter no lifecycle skill and direct governed
@@ -137,7 +134,7 @@ SHALL convey the same handoff. No workflow-phase/frame field, second route
 inventory or independently maintained per-workflow handoff prose is added.
 
 #### Scenario: Every canonical route receives the shared handoff
-- **WHEN** a compatible non-null entry from the canonical Entry routes table is established successfully
+- **WHEN** an initial or genuinely new GOVERNED destination with compatible non-null entry from the canonical Entry routes table is established successfully
 - **THEN** the same renderer names its validated route and skill path and instructs immediate receiving-gate entry without granting readiness or effects
 
 #### Scenario: Null entry has no lifecycle handoff
@@ -152,11 +149,19 @@ inventory or independently maintained per-workflow handoff prose is added.
 - **WHEN** a later canonical automatic workflow handoff differs from originating authorizedEntry
 - **THEN** the receiver's independent gate applies under unchanged originating entry and no new initial establishment handoff is forced solely for that phase
 
+
+#### Scenario: Identical frame establishment protects later continuation
+- **WHEN** Execute entry has advanced through an authentic handoff to Review outside the frame, then reset and identical-frame establishment occur for the same continuing work
+- **THEN** rendered guidance explicitly resumes the applicable current workflow/gate and does not unconditionally instruct Execute restart; no persistent workflow/restoration/history field is added
+
+#### Scenario: Confirmed state includes provenance before next action
+- **WHEN** GOVERNED establishment or unchanged confirmation renders current state
+- **THEN** mode, target, authorized workflow and concise provenance precede conditional entry/restoration or unchanged resume guidance, with workflow position separately owned
+
 ### Requirement: Mode instructions accompany establishment and confirmed continuation
 
 The governance standard SHALL own one instruction section per working mode,
-separate from selection criteria. Successful establishment SHALL render that
-section directly. Existing-state confirmation SHALL include it and direct the
+separate from selection criteria. Successful establishment SHALL report confirmed state first and render the applicable section with one ordered next-action/gate instruction, without redundant generic completion/reporting blocks. GOVERNED SHALL include target, authorized workflow and concise provenance; non-governed SHALL report mode only. Current workflow/gate SHALL remain separately workflow-owned context. READ-ONLY SHALL complete requested answer/inspection through permitted retrieval without file mutation/operational effects or a generic workflow continuation reminder. Existing-state confirmation SHALL include it and direct the
 agent to follow it only after deciding to retain the state. Reset SHALL return
 selection instructions, followed by the selected mode instructions on successful
 establishment. Source freshness SHALL cover applicable instruction sections.
@@ -166,7 +171,7 @@ mode fields, command or instruction registry SHALL be required.
 
 #### Scenario: Establishment and continuation share instructions
 - **WHEN** any of the four modes is established and later confirmed unchanged
-- **THEN** both outputs include the same canonical mode instructions under After confirmation, with a selected invocation instruction only at new entry, and unchanged continuation writes no accepted state
+- **THEN** both outputs present confirmed semantic state first and applicable canonical mode guidance without overlapping completion instructions; initial/new entry, unchanged continuation and same-work restoration are distinct, and unchanged continuation writes no accepted state
 
 #### Scenario: Selection precedes mode instructions
 - **WHEN** state is absent or reset
@@ -202,7 +207,7 @@ The runtime SHALL distinguish valid current state, absence and unusable state be
 
 ### Requirement: Confirmation, reset and establishment have explicit effects
 
-A new user message SHALL invoke and await no-argument confirmation before dependent work except a response to a reconstructable question or clarification within unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction SHALL be reconciled as a whole through ordinary entry; related clarification alone SHALL resume the pending step. A change of working mode or governed target after user approval, or an authority-entry change reflecting user instructions, SHALL run `./osgk governance.confirm-frame reset`, then the complete canonical no-state Procedure A returned directly by reset. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
+A new user message SHALL invoke and await no-argument confirmation before dependent work except a response to a reconstructable question or clarification within unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction SHALL be reconciled as a whole through ordinary entry; related clarification alone SHALL resume the pending step. A genuine reassessment of established mode or governed target SHALL run guarded `./osgk governance.confirm-frame reset` before full destination assessment and any missing destination approval, then follow the returned complete no-state Procedure A. User approval is required before different destination establishment; exact current direction already supplies it. Same-target authority-entry reconciliation reflecting user instructions uses reset/A without extra mode/target approval. After successful reset, pending decisions and interruption SHALL leave accepted state empty; rejection SHALL reconstruct applicable unrevoked state through A, never automatically roll back. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
 
 #### Scenario: Approved departure returns complete establishment procedure
 - **WHEN** the owner explicitly directed or approved departure
@@ -602,8 +607,7 @@ When only branch context differs within a valid bound repository/worktree/sessio
 confirmation SHALL return establishment Procedure A with status
 `reassessment-required`, prior state and previous/current branches. It SHALL
 preserve accepted bytes and refresh only its existing private observation.
-Reassessment SHALL compare previous mode/target and authentic current authority
-before any required approved reset. Establishment SHALL still refuse nonempty
+The agent SHALL retain previous mode/target and current workflow/gate only as transient non-authoritative comparison/continuation context, guarded-reset first, then use A with fresh facts for full destination assessment and any missing approval. Same-target restoration SHALL resume applicable current workflow/gate without restarting entry. Establishment SHALL still refuse nonempty
 state. Reset SHALL verify current branch, bound observation, generation and
 selected sources under lock before clearing state and adopting current core.
 Snapshots SHALL refuse unresolved drift. Invalid storage, inconsistent core or
@@ -613,7 +617,7 @@ SHALL be introduced.
 
 #### Scenario: Branch drift retains comparison context
 - **WHEN** a supported session changes branch after establishing a mode
-- **THEN** confirmation returns A and prior mode/target without changing accepted state; the agent resolves intent and transition authority before guarded reset and establishment
+- **THEN** confirmation returns A and prior mode/target without changing accepted state; recorded bytes are comparison only; the agent guarded-resets before full destination assessment/missing approval and then establishes applicable state, preserving same-work continuation
 
 #### Scenario: Recovery note becomes stale
 - **WHEN** branch, generation or selected source changes after reassessment

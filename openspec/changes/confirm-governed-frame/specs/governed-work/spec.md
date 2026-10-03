@@ -42,7 +42,7 @@ The frame standard SHALL own strict current working-state structure and GOVERNED
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-New messages SHALL await normal confirmation except a response to a reconstructable question or clarification during unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. GOVERNED continuation compares target then entry; unchanged continuation terminates without accepted-state/provenance write. An approved mode/target change or an entry change reflecting user instructions SHALL reset and follow the returned A for complete establishment. Automatic successors and reviewer choices SHALL not change originating entry merely to name current phase. Receivers consume exact predecessor handoff/current restrictions and own gates, not require name equality. The confirmation-answer exception expires when consumed, superseded, confirmation completes or control passes to another workflow/activity. Questions from lifecycle workflows, operations, DIRECT or ordinary discussion do not qualify; their owner answers SHALL confirm normally. Entry-changing confirmation answers still reset/establish; answers materially changing intent or introducing unrelated direction use whole-message ordinary entry. No future production lifecycle transition action is shipped here.
+New messages SHALL await normal confirmation except a response to a reconstructable question or clarification during unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. GOVERNED continuation compares target then entry; unchanged continuation terminates without accepted-state/provenance write. A genuine mode/target reassessment SHALL guarded-reset before complete destination assessment and missing destination approval; approval is required before that destination is established. An entry change reflecting user instructions SHALL reset/A without an extra same-target mode/target decision. Automatic successors and reviewer choices SHALL not change originating entry merely to name current phase. Receivers consume exact predecessor handoff/current restrictions and own gates, not require name equality. The confirmation-answer exception expires when consumed, superseded, confirmation completes or control passes to another workflow/activity. Questions from lifecycle workflows, operations, DIRECT or ordinary discussion do not qualify; their owner answers SHALL confirm normally. Entry-changing confirmation answers still reset/establish; answers materially changing intent or introducing unrelated direction use whole-message ordinary entry. No future production lifecycle transition action is shipped here.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** exact authorized predecessor handoff is valid and Plan Review Preflight passes
@@ -74,9 +74,7 @@ New messages SHALL await normal confirmation except a response to a reconstructa
 
 ### Requirement: Initial authorized-entry handoff uses the confirmed frame
 
-Immediately after Procedure A successfully establishes a new GOVERNED frame,
-a non-null authorizedEntry SHALL produce one shared managed handoff to that
-selected lifecycle skill. The agent SHALL read the exact selected skill now and
+After Procedure A successfully establishes GOVERNED state, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. Only initial/new entry with non-null authorizedEntry SHALL invoke the shared managed handoff to the selected lifecycle skill. Same continuing governed work restored after temporary clear SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
 enter its applicable admission path using the newest owner message and confirmed
 target/entry. Governance qualification SHALL NOT repeat absent a concrete
 contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
@@ -96,7 +94,7 @@ automatic canonical successor.
 - **THEN** the next owner answer invokes ordinary governance.confirm-frame before that workflow consumes the answer
 
 #### Scenario: New governed establishment selects a non-null entry
-- **WHEN** Procedure A successfully establishes a GOVERNED frame with an owner-authorized compatible non-null entry
+- **WHEN** Procedure A successfully establishes an initial or genuinely new GOVERNED destination with an owner-authorized compatible non-null entry
 - **THEN** the shared handoff names the exact selected skill and the agent enters its applicable gate with confirmed meaning rather than repeating Governance qualification
 
 #### Scenario: New governed establishment has no lifecycle entry
@@ -106,6 +104,27 @@ automatic canonical successor.
 #### Scenario: Later automatic successor differs from the original entry
 - **WHEN** an admitted Change Initiate or Change Execute workflow later reaches Plan Review or Change Review through a qualified canonical handoff
 - **THEN** the receiver applies its own gate under unchanged originating entry without rerouting back to the original skill solely because phase changed
+
+#### Scenario: Same governed work restores its current workflow
+- **WHEN** frame entry is Change Execute, an authentic permitted handoff has advanced current work to Change Review, and target reassessment/reset/rejection resolves back to the same continuing target
+- **THEN** fresh establishment resumes applicable Change Review gates and never restarts Execute solely because authorizedEntry still names it
+
+#### Scenario: Restoration lacks reliable workflow context
+- **WHEN** a temporary clear resolves to the same governed work but transient current workflow/gate cannot be verified
+- **THEN** reconstruct from workflow-owned records, predecessor handoff, target state and current direction; stop if ambiguous rather than defaulting to entry
+
+#### Scenario: Same-mode activity and authority reconciliation stay distinct
+- **WHEN** activity changes within a mode, a permitted lifecycle handoff occurs, or same-target entry authority changes
+- **THEN** the first two do not reset solely for activity/progress, and only necessary persisted authority reconciliation uses reset/A without mode/target transition approval
+
+#### Scenario: Reset interruption remains empty
+- **WHEN** guarded reset succeeds but confirmation is interrupted before establishment
+- **THEN** later confirmation reconstructs from current authentic evidence with accepted state empty and no silent old-state resurrection
+
+#### Scenario: Rejection cannot revive revoked entry
+- **WHEN** rejected destination clarification supports the prior target but earlier lifecycle authority was revoked
+- **THEN** A establishes only authentic unrevoked authority, or remains empty if reliable meaning cannot be determined
+
 
 ### Requirement: Non-governed working modes retain continuity without a frame
 
@@ -272,7 +291,7 @@ scope.
 
 ### Requirement: Supporting direct and documentation paths remain outside governed frame authority
 
-DIRECT SHALL have no governed target/entry/scope object, but its concrete activity/effects require fresh informed owner approval. Explain protected implications and recommend GOVERNED before an owner knowingly selects bounded DIRECT work; absence of informed scope approval cannot be bypassed. Canonical prohibitions SHALL be reconciled to this explicit exception before enabling it. Independent protected-artifact owners, placement, security, publication and other applicable effect gates still apply. Leaving GOVERNED requires explicit departure approval and reset/A; old frame cannot remain dormant. Manage Documentation remains a DIRECT specialization with its own admission/scope on qualified default, not a mode or persisted entry. A previous request grants no later edit.
+DIRECT SHALL have no governed target/entry/scope object, but its concrete activity/effects require fresh informed owner approval. Explain protected implications and recommend GOVERNED before an owner knowingly selects bounded DIRECT work; absence of informed scope approval cannot be bypassed. Canonical prohibitions SHALL be reconciled to this explicit exception before enabling it. Independent protected-artifact owners, placement, security, publication and other applicable effect gates still apply. Genuine departure reassessment clears state through guarded reset/A before complete destination assessment; explicit departure approval is required before the destination is established; old frame cannot remain dormant. Manage Documentation remains a DIRECT specialization with its own admission/scope on qualified default, not a mode or persisted entry. A previous request grants no later edit.
 
 #### Scenario: Two separate direct edits
 - **WHEN** the owner requests one edit then a materially different edit
@@ -296,15 +315,15 @@ DIRECT SHALL have no governed target/entry/scope object, but its concrete activi
 
 ### Requirement: Owner-directed transitions and procedural replies preserve current permission
 
-Inference SHALL yield a recommendation and reason before transition-dependent effects. User approval is required for every change of established working mode or governed target; an explicit instruction to make that change already supplies approval. Initial establishment, unchanged confirmation and updating authority to reflect user instructions need no additional approval. Preserve state while pending and on denial. DIRECT scope approval is separate from mode. A response to a reconstructable question or clarification during unfinished frame confirmation resumes it without a top-level call unless it materially changes intent or introduces unrelated direction; consumption, supersession, confirmation completion or handing control elsewhere ends that exemption. Later workflow/activity answers SHALL invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission. The shared question rule SHALL preserve affirmative, rejection, unclear and material-change/unrelated-direction outcomes; procedure steps SHALL reference that rule without repeating all branches: exact approval continues the named approved step and performs reset only when departure/entry changes require it; rejection preserves state and forbids the rejected effect; unclear asks and remains pending; materially changed intent or unrelated direction uses whole-message ordinary confirmation with immediate restrictions. Additional owner-approved scope within the same DIRECT task SHALL continue without mode reset, subject to protected-implication warning and informed choice where applicable. A different direct activity within DIRECT does not reset state. Before offering DIRECT, confirmation SHALL explain its bounded session direction/approval criteria and protected implications and recommend GOVERNED. Complete action instructions SHALL be supplied after DIRECT establishment or unchanged continuation.
+Inference SHALL yield a recommendation and reason before transition-dependent effects. User approval is required for every change of established working mode or governed target; an explicit instruction to make that change already supplies approval. Initial establishment, unchanged confirmation and updating authority to reflect user instructions need no additional approval. When a genuine mode/target reassessment is needed, stop dependent work and guarded-reset first. Procedure A assesses the complete proposed mode and GOVERNED target/entry/provenance while accepted state is empty, then obtains missing exact-destination approval before establishment. Accepted state remains empty while pending. Rejection forbids the proposal and continues A using current clarification to reconstruct applicable unrevoked state; no automatic rollback or restoration. Interruption after reset remains empty until reliable establishment. DIRECT scope approval is separate from mode. A response to a reconstructable question or clarification during unfinished frame confirmation resumes it without a top-level call unless it materially changes intent or introduces unrelated direction; consumption, supersession, confirmation completion or handing control elsewhere ends that exemption. Later workflow/activity answers SHALL invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction use whole-message ordinary entry and apply restrictions/revocation immediately. Unrecoverable/old pending context cannot grant exception or permission. The shared question rule SHALL preserve affirmative, rejection, unclear and material-change/unrelated-direction outcomes; procedure steps SHALL reference that rule without repeating all branches: exact approval continues the named establishment step through independent gates; rejection forbids the proposal and after reset reconstructs applicable state through A; unclear asks and remains empty when reset already succeeded; materially changed intent or unrelated direction uses whole-message ordinary confirmation with immediate restrictions. Additional owner-approved scope within the same DIRECT task SHALL continue without mode reset, subject to protected-implication warning and informed choice where applicable. A different direct activity within DIRECT does not reset state. Before offering DIRECT, confirmation SHALL explain its bounded session direction/approval criteria and protected implications and recommend GOVERNED. Complete action instructions SHALL be supplied after DIRECT establishment or unchanged continuation.
 
 #### Scenario: Inferred departure pending
 - **WHEN** the agent infers an unrelated activity from GOVERNED
-- **THEN** it recommends/reasons/asks and does not reset or perform dependent effects while waiting
+- **THEN** it stops dependent work, guarded-resets, assesses the complete destination through A, then asks missing destination approval while accepted state is empty
 
 #### Scenario: Denied transition
 - **WHEN** owner rejects proposed departure
-- **THEN** current state remains and the rejected effect is not performed
+- **THEN** the destination is not established; accepted state stays empty while A reconstructs applicable state from rejection/clarification without reviving revoked authority
 
 #### Scenario: Explicit approved departure
 - **WHEN** clear owner Direction approves leaving GOVERNED
@@ -320,7 +339,7 @@ Inference SHALL yield a recommendation and reason before transition-dependent ef
 
 #### Scenario: Unclear current answer
 - **WHEN** an answer to the current pending transition question does not resolve the choice
-- **THEN** the agent asks the missing clarification, retains state and the pending decision, and stops dependent effects
+- **THEN** the agent asks only the missing clarification, retains the pending decision with accepted state empty after reset, and stops dependent effects
 
 #### Scenario: Same-task DIRECT scope approval
 - **WHEN** the owner approves concrete additional scope within the same existing DIRECT task
@@ -328,11 +347,11 @@ Inference SHALL yield a recommendation and reason before transition-dependent ef
 
 #### Scenario: OPERATE offers informed DIRECT
 - **WHEN** the user explicitly requests a bounded DIRECT alternative after Procedure C recommends GOVERNED for changing accepted behavior
-- **THEN** the selection instructions explain bounded DIRECT scope, protected implications and informed choice; exact approval proceeds to reset, rejection retains OPERATE, unclear asks and materially changed intent or unrelated direction uses ordinary confirmation; successful DIRECT establishment supplies its action instructions
+- **THEN** the selection instructions explain bounded DIRECT scope, protected implications and informed choice; after reset/A fully assesses the proposed destination, exact approval permits establishment, rejection reconstructs applicable state rather than mechanically retaining OPERATE, unclear remains empty and asks, and materially changed intent or unrelated direction uses ordinary confirmation; successful DIRECT establishment supplies its action instructions
 
 #### Scenario: READ-ONLY owner-answer outcomes
 - **WHEN** Procedure E awaits a transition answer
-- **THEN** exact approval proceeds to reset/A, rejection retains READ-ONLY and forbids the proposed effect, unclear asks and stays pending, and answers materially changing intent or introducing unrelated direction use whole-message confirmation
+- **THEN** after reset/A fully assesses the proposed destination, exact approval permits establishment, rejection forbids it and reconstructs applicable state, unclear asks and stays empty, and answers materially changing intent or introducing unrelated direction use whole-message confirmation
 
 #### Scenario: Revocation despite storage failure
 - **WHEN** owner revokes authority but reset reconciliation fails
@@ -361,7 +380,7 @@ workflow SHALL retain its independent gates and SHALL NOT expand authority.
 
 Current working mode SHALL be governed, operate, direct or read-only. GOVERNED contains the exact present-tense v5 target/compatible owner-entry/provenance frame; other modes have no frame or reusable scope. Absence is no state. Routing interprets authentic current input before candidate evidence. Current workflow/gate, action scope, progress, checkpoint and handoff remain workflow-owned; display uses the confirmed working mode but stores no lifecycle progress in the frame. Target/entry acquisition and receiving gates remain distinct; no Next or state history is generated.
 
-Unchanged current activity/target/entry SHALL end confirmation without accepted-state/provenance write. Approved departure/entry change SHALL reset and follow the sole complete returned A, then establish full semantic current state. Every mode or governed-target transition requires approval, which an explicit user instruction can supply; authority changes reflecting user instructions need no additional approval. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
+Unchanged current activity/target/entry SHALL end confirmation without accepted-state/provenance write. Genuine mode/target reassessment SHALL guarded-reset first and follow the sole complete A for full destination assessment while empty; missing exact-destination approval precedes establishment, not reset. Same-target entry change reconciles through reset/A without mode/target approval. Rejection reconstructs authentic unrevoked applicable state without rollback; same-work restoration resumes current workflow/gate and never defaults to entry. Every different mode or governed-target destination requires approval, which an explicit user instruction can supply; authority changes reflecting user instructions need no additional approval. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
 
 Private state SHALL use one current working state or explicit empty, small core, bound monotonic generation and at most one private observation note. Confirmation observes current state; reset and establishment refresh that sole note to their resulting state for sequential continuation. Incompatible old record/note bytes remain untouched and recovery uses an owner-started genuinely fresh supported session in the same workspace through normal confirmation/A and independent gates, never migration or private-authority inheritance. Support is sequential decisions per bound agent session; a new confirmation cancels old pending decisions, not mechanically identifies arbitrary overlapping same-session callers. Declaration and footer SHALL use the actual Working mode, GOVERNED-only Target and Authorized workflow, concise Authority evidence/provenance, applicable Current workflow / gate, Branch and Checkpoint / commit. Declaration adds Approved scope; footer omits it and adds Next recommended action and Control returned because. Redundant legacy action-mode and phase fields SHALL be removed without changing workflow gates. None is authority.
 
@@ -407,7 +426,7 @@ Private state SHALL use one current working state or explicit empty, small core,
 
 #### Scenario: Material trigger requalifies the governed frame
 - **WHEN** a related turn changes target or owner-authorized lifecycle entry, or exposes a consequential contradiction affecting reliance
-- **THEN** after applicable owner approval the agent resets changed target/entry and follows returned A; contradictions stop affected reliance and receiver rechecks its gate/checkpoint
+- **THEN** the agent stops affected reliance, guarded-resets for genuine target reassessment or necessary entry reconciliation, follows returned A for full destination assessment and missing destination approval before establishment, and rechecks applicable current receiving gates/checkpoint; same-work restoration preserves current workflow progress
 
 #### Scenario: Repository status does not activate a phase
 - **WHEN** a repository contains an Active roadmap item, existing change, OpenSpec status, or approval record but the current request does not invoke or directly continue its governed workflow
@@ -617,7 +636,7 @@ revoked, or otherwise inapplicable.
 
 ### Requirement: Accepted project operation is distinct from Governance Kit development
 
-OPERATE SHALL use an accepted capability under its own permission/safety contract without a governed frame, including intended data/API/output effects. If current activity is GOVERNED, departure requires explicit owner approval, reset and non-governed establishment; related questions/inspection do not imply departure. Later return to governed work requires fresh establishment from authentic still-applicable evidence and cannot revive a cleared frame or revoked entry from history. Core behavior changes warrant a GOVERNED recommendation or an explicitly informed bounded DIRECT choice under its separate scope and remaining safeguards. Branch/authority contradictions stop affected reliance; HEAD/progress changes alone do not invent frame authority. Mixed revocations apply immediately.
+OPERATE SHALL use established project tools/capabilities for accepted purposes under applicable operational policies, processes, procedures, guidelines, permissions and safety rules without a governed frame. Intended data/API/output effects remain subject to the capability's own contract; the mode itself grants no effect permission. If current activity is GOVERNED, genuine departure reassessment requires guarded reset, complete destination assessment and explicit owner approval before non-governed destination establishment; related questions/inspection do not imply departure. Later return to governed work requires fresh establishment from authentic still-applicable evidence and cannot revive a cleared frame or revoked entry from history. Core behavior changes warrant a GOVERNED recommendation or an explicitly informed bounded DIRECT choice under its separate scope and remaining safeguards. Branch/authority contradictions stop affected reliance; HEAD/progress changes alone do not invent frame authority. Mixed revocations apply immediately.
 
 #### Scenario: Operation leaves development evidence unchanged
 - **WHEN** accepted operational work changes no frame-relevant input and BUILD/CHANGE later resumes

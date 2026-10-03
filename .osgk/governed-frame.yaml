@@ -2,7 +2,7 @@ frame:
   authority:
     authorizedEntry: "osgk-plan-review"
     provenance:
-      - "User requested review of the governance CLI improvement plan and a specific minimum viable test regime for a future execution agent, prioritizing lightweight behavioural evidence; no test execution or plan edits requested."
+      - "User answered Yes to qualifying and dispositioning CGF-S1-01–07 through the applicable local workflow, preserving detailed realization, and proceeding through Change Update and Plan Review. Implementation and live runs excluded."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
