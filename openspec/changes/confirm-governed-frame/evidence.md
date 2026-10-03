@@ -13029,3 +13029,57 @@ occurred after its staging boundary, not before. That ordering is recorded as a
 process deviation, not a passed pre-staging snapshot check. It caused no frame
 content mismatch; this successor observes the required fresh pre-staging order
 and independently verifies its blob. No retroactive authority is inferred.
+
+
+## Complete proposed wording output for owner review — 2026-10-03
+
+The owner requested key action drafts with facts and included/reference rules
+so the entire agent output can be assessed, retaining bounded-family improvements
+while correcting the writing regression. Authority covers draft preparation only
+at this step; adopting canonical text or runtime changes remains unperformed.
+Current source baseline is 887dc929. Exact OpenSpec 1.8.0 preflight is healthy;
+Paseo actual-session placement is qualified against its full checkpoint SHA.
+An initial abbreviated-SHA placement query refused checkpoint equality; it was
+corrected to the exact full SHA before any write, then placed-here was confirmed.
+
+[evidence/proposed-agent-action-outputs.md](evidence/proposed-agent-action-outputs.md)
+is the complete owner-review draft. It contains every action/variant, the full
+establishment assembly with both included shared sections and the original
+captured Facts block, compact healthy outputs, semantic/branch qualification,
+post-establishment variants/placement addition, all five outcome recoveries,
+code-specific declared guidance, delivery mapping and complete referenced-rule
+appendix. Captured factual labels and catalog values are reused verbatim from
+current-agent-journeys.capture.json; the disposed synthetic fixture and source
+6850150e are explicit. Proposed text is not described as new captured output,
+live owner approval or runtime measurement. Local review links are mechanical
+navigation adaptations, not proposed changes to canonical installed paths.
+
+Same-context rewrite targets: all eight action procedures/variants and the
+shared transition, questions, branch, restoration and after-confirmation text;
+audience: owner assessing complete agent instructions before adoption. First
+candidate assembled the earlier plain-language style with current mechanical
+contracts. The second simplified unclear applicability clauses and replaced
+abstract references with concrete directions. Original full mode definitions
+and current target/entry/catalog-coverage guidance were substantially retained
+because their earlier wording and accepted coverage boundaries remain useful;
+workflow progression and Continue or stop are retained canonical rules. Exact
+facts, command/payload identifiers, variants and persistence outcomes were
+retained to preserve their contract. All declared rule references and inclusion
+choices remain explicit; metadata-only references are not falsely described as
+automatically pasted text. No generic reminder/reference layer or new state is
+introduced. Clear-first reassessment, no duplicate destination approval,
+restrictions/revocations, informed DIRECT scope, same-target entry reconciliation,
+conditional current-workflow restoration and independent receiving checks remain.
+No unresolved protected-meaning change is identified; these are unadopted drafts.
+
+Validation: every action/variant and included rule surface was inspected; exact
+captured Facts and example state labels match the source. Internal and local
+owner navigation resolves. An initially retained canonical relative workflow-
+rules link was corrected for the draft's new location, then link checks passed.
+Strict OpenSpec validation passes. Only the draft and this evidence are owned
+by this checkpoint; installed sources, schemas, captures, historical bytes,
+tasks and prepared live assignment are unchanged. The excluded prepared-journey
+hash remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+No runtime tests were repeated for this draft-only write. It completes no
+pending delivery/proof task and grants no live dispatch, Human Acceptance,
+formal completed-delivery review, publication, completion, archive or Issue effect.
