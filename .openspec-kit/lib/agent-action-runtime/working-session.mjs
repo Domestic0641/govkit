@@ -1,3 +1,4 @@
+import { profileFor } from './governance-family.mjs';
 import { open, readFile, unlink } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { sessionPath } from './session.mjs';
@@ -117,9 +118,9 @@ export function branchContextChanged(record, core) {
     record.core.worktree === core.worktree && record.core.branch !== core.branch);
 }
 
-export function verifyWorkingObservation(note, record, core) {
+export function verifyWorkingObservation(note, record, core, definition) {
   const recovery = branchContextChanged(record, core);
-  const currentProcedure = recovery || record?.state === null || !record ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[record.state.workingMode];
+  const currentProcedure = profileFor(definition, record?.state ?? null, recovery).letter;
   if (!same(note.core, core) || (!recovery && !same(record?.core ?? core, core)) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
     fail('stale-working-observation', { fix: STALE });
   }

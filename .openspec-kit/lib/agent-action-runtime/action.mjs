@@ -1,3 +1,4 @@
+import { validateFamily, familyReferences } from './governance-family.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { dirname, resolve, relative, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -150,7 +151,7 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   if (id === 'governance.confirm-frame') {
     const expectedModes = { A: 'none', B: 'governed', C: 'operate', D: 'direct', E: 'read-only' };
     for (const [letter, procedure] of Object.entries(action.procedures)) {
-      const keys = ['path', 'workingMode', 'facts', 'factPurpose'];
+      const keys = ['path', 'workingMode', 'facts', 'factPurpose', 'action'];
       if (!procedure || keys.some(key => !Object.hasOwn(procedure, key)) || Object.keys(procedure).some(key => !keys.includes(key)) ||
           procedure.workingMode !== expectedModes[letter] || typeof procedure.path !== 'string' ||
           !procedure.path.startsWith('.openspec-kit/config/agent-actions/procedures/') || procedure.path.split('/').includes('..') ||
@@ -188,7 +189,8 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   if (action.mechanicalFacts.some((fact) => !factIds.has(fact))) throw new Error('unknown-mechanical-fact');
   for (const details of Object.values(action.operations)) if (details.facts?.some((fact) => !factIds.has(fact))) throw new Error('unknown-or-inapplicable-fact');
   const procedures = await loadProcedures(root, action);
-  const references = await referencedInstructions(root, procedures, catalog, action);
+  if (id === 'governance.confirm-frame') await validateFamily(root, action);
+  const references = id === 'governance.confirm-frame' ? await familyReferences(root, action) : await referencedInstructions(root, procedures, catalog, action);
   return { action, catalog, canonicalRules: references.rules, stages: references.stages, procedures, source: await realpath(path) };
 }
 

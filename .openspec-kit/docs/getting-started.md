@@ -11,62 +11,17 @@ continuing and asks when a missing decision affects what it may do.
 
 ## Understand confirmation
 
-Confirmation keeps the agent working on what you currently intend. It identifies
-one working mode:
+Confirmation keeps the agent working within the mode, target and authority that currently apply. GOVERNED covers capability or protected-meaning change and related work for a target. OPERATE uses accepted capabilities for their accepted purposes. DIRECT is explicitly instructed and approved project-changing work outside the governed lifecycle. READ-ONLY is standalone information/inspection without mutation or operational effects and outside active work in the other modes.
 
-- **GOVERNED:** develop or change project capabilities or protected project meaning
-  through governed workflows, with a roadmap, change or improvement target.
-  Includes related discussion and inspection.
-- **OPERATE:** use established project capabilities for their accepted purposes.
-- **DIRECT:** develop or change project capabilities or protected project meaning
-  through your direct instructions and approval within the session, without a
-  governed target or lifecycle workflow. Includes related discussion and inspection.
-- **READ-ONLY:** answer standalone questions or information requests without
-  changing files, outside the context of the other modes.
+Ordinary later confirmation is intentionally small: current state, the meaning of its mode, the important boundaries and what to do next. It does not repeat the full Governance decision tree. When your request changes a relevant assumption, the agent uses the complete applicable qualification procedure.
 
-Protected project meaning covers agreed requirements, behavior, architecture,
-policies and workflow rules, including their substance in documentation. The
-[mode definitions](../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-are the canonical rules.
+Related questions stay with their work. Different accepted operations can stay OPERATE. Additional DIRECT scope may need approval without requiring another mode. New protected implications still receive an explanation and an informed choice about DIRECT versus GOVERNED.
 
-For governed work, the agent also confirms the **target** and the **workflow you
-authorized entering**. Together these are the governed frame. The frame does
-not track task progress or make a workflow ready to run. Each workflow checks
-its own prerequisites and permissions.
+A genuine mode/target reassessment clears the old accepted state before asking about an unresolved new destination. Your existing approval of the exact destination avoids a duplicate question. Rejecting a destination does not silently roll stored authority back.
 
-The agent establishes this state when none exists. On later messages, it checks
-whether the current state still fits. Related questions usually preserve it.
-Changing an established mode or governed target requires your approval; an
-explicit instruction already supplies it. Updating authority to reflect your
-instructions needs no additional approval. These changes clear and re-establish
-state. A different activity in the same mode does not. Initial establishment and
-unchanged confirmation also need no additional approval.
-You do not need to run the commands or supply JSON yourself.
+A GOVERNED frame records entry authority, not current workflow progress. Restoring the same continuing work resumes its applicable workflow/gate rather than restarting the original entry. Restrictions and revocations apply immediately, and every receiving workflow keeps its own gate.
 
-For example, “Why does this plan need that test?” continues the current work.
-“Work on the reporting change instead” selects a different target.
-“Implement the reviewed plan” can authorize execution; asking about execution
-does not. “Stop editing” takes effect immediately.
-
-If the agent asks a question or requests clarification during confirmation,
-your response continues that confirmation. It checks again only if your reply
-materially changes intent or introduces unrelated direction. After confirmation
-finishes, answers to workflow questions receive the normal intent check.
-
-Once you authorize a workflow, the agent continues its work and required handoffs
-until complete or a concrete boundary requires your decision or more authority.
-Routine checkpoints and completed subtasks do not require another prompt.
-
-If the branch changes within the same verified session, the agent reassesses the
-working state while retaining the previous mode and target for comparison. It
-asks only for missing direction or transition approval, then resets and establishes
-the resolved state. Invalid or incompatible private state has a separate recovery
-path; it is never silently treated as absent.
-
-Work affecting accepted behavior, policy or architecture normally uses GOVERNED.
-You may knowingly choose a bounded DIRECT edit after the agent explains the
-implications and recommends the governed route. That choice still needs exact
-scope and cannot waive unrelated permissions or safeguards.
+The individual instructions, their command triggers and their session-state effects can be inspected in the Governance family catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
 
 ## Follow the lifecycle
 

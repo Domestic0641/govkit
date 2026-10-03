@@ -10,9 +10,9 @@ user's message for the agent.
 
 | Command | Result and permitted effect |
 | --- | --- |
-| `./osgk governance.confirm-frame` | Select the current-state procedure, include observed facts and applicable rules, and replace the sole private observation note. No accepted-state or project write. |
+| `./osgk governance.confirm-frame` | Select the current-state procedure, deliver its declared instructions and any acquisition facts, and replace the sole private observation note. No accepted-state or project write. |
 | `./osgk governance.confirm-frame reset` | Clear accepted state under the observation guard and return the full establishment procedure with fresh context. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against empty state and observed evidence; write state and refresh the note. Return the established state and mode instructions. |
+| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against empty state and observed evidence; write state and refresh the note. Return established state and conditional post-establishment instructions. |
 | `./osgk governance.confirm-frame snapshot` | Project live GOVERNED state for a separately authorized checkpoint. See the checkpoint section below. |
 
 The agent invokes commands according to the returned procedure. Invocation and
@@ -49,58 +49,47 @@ mechanical comparison does not establish that user intent is unchanged.
 
 ## Instruction assembly
 
-Procedure files own ordered decisions. Action YAML selects procedures, facts
-and effects. Fact definitions own presentation and limitations; suppliers
-observe facts without deciding lifecycle readiness. Healthy continuation
-obtains no target catalog or lifecycle readiness calls.
+Governance is one command family containing several semantic instruction actions. A command performs its declared mechanical operation and selects an action from the family manifest. The selected action supplies a complete source-owned procedure, typed inputs, applicable rule references and any bounded source variant.
 
-The renderer puts one short canonical paragraph above the procedure. It includes
-holistic intent and confirmation-question continuity; detailed reply handling
-belongs to [shared workflow rules](../standards/workflow-rules.md#questions-during-confirmation).
-Selection prints all four mode definitions. Healthy continuation prints only the
-current definition and transition rules, without mechanical identity Facts blocks.
-Acquisition and branch reassessment show the readable target catalog with sources
-and coverage limits. Fact definitions own its presenter.
+The family manifest is `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml`. It is the authoritative inventory of command routes, action relationships and session effects. Inspect it directly or use the family catalog operation. Reverse “selected by” views are derived, not independently maintained.
 
-A separate **After confirmation** section contains common completion, the selected
-mode's canonical instructions and a short continuation reminder. It is
-included after successful establishment and for unchanged continuation. The
-reminder links to the full [Continue or stop rule](../standards/workflow-rules.md#continue-or-stop),
-which remains authoritative without being repeated in each result. The kernel
-keeps the standing shared-rules reference. OPERATE results carry no governed-only
-reporting duties.
+Ordinary confirmation mechanically observes and validates stored state/context. It does not decide whether the latest authentic user message still fits that state. The selected healthy action contains the mode meaning and boundaries the agent must assess. Healthy confirmation prints no all-mode selection, target catalog or generic completion layer.
 
-Source identity covers the introduction, shared question rule, continuation
-reminder and full continuation rule,
-recovery instructions, referenced rules and applicable mode instructions. Empty
-observations cover all possible mode instructions. Changed sources invalidate
-pending reset/establishment. Normal text omits routine private-record bookkeeping;
-structured effect identifiers and the Private effects section below retain the
-truthful mutation contract. No second instruction inventory is introduced.
+Acquisition, fuller qualification, successful establishment and recovery have separate declared instruction actions. Reset returns acquisition directly. Successful establishment returns post-establishment guidance directly; no extra command is needed to obtain it. Post-establishment mode/entry variants are selected from validated results, but initial-versus-restored workflow meaning is qualified by the agent from workflow evidence.
 
-Successful GOVERNED establishment resolves the entry table from that same
-standard. `routes.mjs` checks the identifier, safe repository skill path and
-matching frontmatter, then returns the identifier, path, purpose and derived
-display name. One renderer supplies the selected skill's admission instruction;
-null entry supplies discussion/inspection only. Established JSON carries the
-same output in `renderedAgent`. No handoff or phase is stored in the frame.
-Later workflow progression follows the workflow's own rules.
+Canonical definitions remain in the Governance/shared-workflow standards. Action procedures make their ordered application explicit. Rule references do not automatically imply full-body inclusion. Substantive guidance is not assembled ad hoc in JavaScript; code validates, selects declared sources, interpolates facts and performs known storage operations.
 
-| Starting state | Procedure source |
-| --- | --- |
-| None, or verified same-session branch reassessment | [`governance-establish-state`](../config/agent-actions/procedures/governance-establish-state.md) |
-| GOVERNED | [`governance-confirm-governed`](../config/agent-actions/procedures/governance-confirm-governed.md) |
-| OPERATE | [`governance-confirm-operate`](../config/agent-actions/procedures/governance-confirm-operate.md) |
-| DIRECT | [`governance-confirm-direct`](../config/agent-actions/procedures/governance-confirm-direct.md) |
-| READ-ONLY | [`governance-confirm-read-only`](../config/agent-actions/procedures/governance-confirm-read-only.md) |
+Parameters carry facts, not policies or permission. Bounded variants avoid duplicated actions where the job is unchanged. The runtime does not accept an arbitrary action, restoration or workflow-progress override from a caller.
 
-Internal A–E selectors remain. Reassessment selects A while preserving prior state in the result; only reset clears that state.
-Generated fact references come from their source catalog. Use command help for
-current options; do not hand-edit generated references.
+Accepted state, observation note and checkpoint snapshot are different surfaces. The catalog reports their exact effects and implementation locations. State and note writes are individually atomic, not one multi-file transaction. Partial-success output identifies actual persisted state and never invents rollback.
+
+Governance rules are stable during a supported session. This is not a hot-reload rule engine. Valid source references and an existing bounded integrity check are separate from generation, binding, branch and target-evidence safeguards. Adopt changed runtime sources through the supported qualified session boundary.
+
+A–E may remain private observation-profile identifiers for compatibility; they are not the complete semantic action catalog. Current workflow/gate, scope, restrictions and decisions remain with their workflow/conversation owners rather than new frame fields.
+
+Inspect without session effects:
+
+```sh
+./osgk governance.confirm-frame catalog
+./osgk governance.confirm-frame catalog --action governance.after-establishment
+```
+
+Use `--json` for structured catalog data. Ordinary continuation JSON preserves
+state and its A–E profile; its `renderedAgent` is non-enumerable. Readable CLI
+output delivers the procedure. Establishment and branch reassessment JSON include
+`renderedAgent`. A typed state alone is not a complete instruction consumer.
+
+The catalog includes complete editable section sources, finite variants, input
+provenance, include/reference rules, command routes, derived incoming edges,
+possible outgoing edges, effect contracts and exact implementation locators.
+Reading a procedure creates no write; obtaining it through confirmation replaces
+the sole observation note and may initialize private directory/lock infrastructure.
+Catalog and pure header/footer rendering open no session storage.
+
 
 ## Private effects and sequential use
 
-Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset atomically writes empty state with an advanced generation and refreshes the note. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
+Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset writes empty state with an advanced generation only for nonempty state or valid branch-core adoption, then refreshes the note. Already-empty reset without drift creates no accepted record and advances no generation. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
 
 Use one active governance decision per bound session. A new confirmation supersedes the old pending decision; finish or abandon it, and never use a replacement note for an older answer or queued command. Changed accepted generations, wrong binding and unsafe or missing notes refuse stale effects. Two overlapping decisions with unchanged generation are unsupported: an older command can consume the newer note. This limitation is procedural and voluntary, not mechanical protection. Distinct bound sessions have separate records; project overlap rules still govern shared effects.
 
@@ -137,10 +126,7 @@ The renderer reads or writes no session state and grants no permission.
 A branch change in an otherwise valid bound session returns
 `reassessment-required`, Procedure A, prior state and previous/current branches.
 It preserves accepted record bytes, refreshes only the existing observation and
-returns the canonical reassessment instructions. Resolve current intent and
-compare against the previous mode/target before any approved reset; the old
-frame supplies no current authority. Existing explicit direction needs no repeat
-approval. The existing guarded reset verifies observation, current branch,
+returns the canonical reassessment instructions. Guarded-reset before classifying the destination or asking for missing destination approval. Prior meaning is comparison only; existing explicit destination direction needs no repeat approval. The existing guarded reset verifies observation, current branch,
 generation and sources under lock, clears state and updates core, then returns
 normal A for establishment. Another branch change, branch reversal or stale note
 refuses the old reset. Snapshot refuses unresolved drift; establish still refuses

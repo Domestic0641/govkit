@@ -4,11 +4,726 @@ purpose: "Confirm current working state and return its source-owned procedure."
 inputSchema: "osgk-working-state-input/v1"
 resultSchema: "osgk-working-confirmation-result/v1"
 consumer: "working-state-confirmation"
-facts: ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"]
-mechanicalFacts: ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]
-permittedEffects: ["session-read", "session-compare-and-swap", "observation-note-write", "checkpoint-projection-write"]
-operations: {"retrieve": {"options": [], "effects": ["session-read", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "reset": {"options": [], "effects": ["session-read", "session-compare-and-swap", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"]}, "establish": {"options": ["--state"], "effects": ["session-read", "session-compare-and-swap", "observation-note-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "snapshot": {"options": [], "effects": ["session-read", "checkpoint-projection-write"], "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"]}, "render-header": {"options": ["--result"], "effects": [], "facts": []}, "render-footer": {"options": ["--frame", "--disposition"], "effects": [], "facts": []}}
-failureFixes: {"stale-working-observation": "Current governance state changed. Run `./osgk governance.confirm-frame` again.", "coded-error": "Stop dependent work and report the code. Run ./osgk governance.confirm-frame for current state unless the failure requires a fresh owner-started session.", "internal-error": "Stop dependent work and report this failure. Run ./osgk governance.confirm-frame to observe actual state; do not replay establishment."}
+facts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "runtime.codex-paseo"
+  - "session.binding"
+  - "target.catalog"
+mechanicalFacts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "runtime.codex-paseo"
+  - "session.binding"
+permittedEffects:
+  - "session-read"
+  - "session-compare-and-swap"
+  - "observation-note-write"
+  - "checkpoint-projection-write"
+operations:
+  retrieve:
+    options: []
+    effects:
+      - "session-read"
+      - "observation-note-write"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    effectContract: "retrieve"
+  reset:
+    options: []
+    effects:
+      - "session-read"
+      - "session-compare-and-swap"
+      - "observation-note-write"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+      - "target.catalog"
+    effectContract: "reset"
+  establish:
+    options:
+      - "--state"
+    effects:
+      - "session-read"
+      - "session-compare-and-swap"
+      - "observation-note-write"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    effectContract: "establish"
+  snapshot:
+    options: []
+    effects:
+      - "session-read"
+      - "checkpoint-projection-write"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    effectContract: "snapshot"
+  render-header:
+    options:
+      - "--result"
+    effects: []
+    facts: []
+    effectContract: "pure"
+  render-footer:
+    options:
+      - "--frame"
+      - "--disposition"
+    effects: []
+    facts: []
+    effectContract: "pure"
+  catalog:
+    options:
+      - "--action"
+    effects: []
+    facts: []
+    effectContract: "pure"
+failureFixes:
+  stale-working-observation: "Current governance state changed. Run `./osgk governance.confirm-frame` again."
+  coded-error: "Stop dependent work and report the code. Run ./osgk governance.confirm-frame for current state unless the failure requires a fresh owner-started session."
+  internal-error: "Stop dependent work and report this failure. Run ./osgk governance.confirm-frame to observe actual state; do not replay establishment."
 failureRoute: "governance-requalification"
-procedures: {"A": {"path": ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md", "workingMode": "none", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding", "target.catalog"], "factPurpose": "For steps 3\u20134 \u2014 target acquisition and selected-target entry compatibility. Catalog coverage limits cannot prove absence; branch/worktree support subsequent placement."}, "B": {"path": ".openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md", "workingMode": "governed", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."}, "C": {"path": ".openspec-kit/config/agent-actions/procedures/governance-confirm-operate.md", "workingMode": "operate", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."}, "D": {"path": ".openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md", "workingMode": "direct", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."}, "E": {"path": ".openspec-kit/config/agent-actions/procedures/governance-confirm-read-only.md", "workingMode": "read-only", "facts": ["repository.identity", "worktree.identity", "git.branch", "runtime.codex-paseo", "session.binding"], "factPurpose": "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."}}
+procedures:
+  A:
+    path: ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md"
+    workingMode: "none"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+      - "target.catalog"
+    factPurpose: "For steps 3–4 — target acquisition and selected-target entry compatibility. Catalog coverage limits cannot prove absence; branch/worktree support subsequent placement."
+    action: "governance.establish-frame"
+  B:
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md"
+    workingMode: "governed"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    factPurpose: "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."
+    action: "governance.continue-governed"
+  C:
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-operate.md"
+    workingMode: "operate"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    factPurpose: "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."
+    action: "governance.continue-operate"
+  D:
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md"
+    workingMode: "direct"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    factPurpose: "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."
+    action: "governance.continue-direct"
+  E:
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-read-only.md"
+    workingMode: "read-only"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    factPurpose: "Current mode and branch/worktree context. Interpret intent and authority from the conversation; stored state grants no permission."
+    action: "governance.continue-read-only"
 obsoleteOptions: {}
+actions:
+  governance.establish-frame:
+    purpose: "Qualify complete mode, target and entry from empty accepted state."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md"
+    sections:
+      - "Common"
+    variants:
+      default:
+        - "Common"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "include"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "establish-a-governed-frame"
+        delivery: "include"
+    visibleFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "target.catalog"
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Complete destination reliably qualified"
+        destination: "establish"
+      - condition: "Missing meaning or approval"
+        destination: "owner-question"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.continue-governed:
+    purpose: "Assess continued applicability and resume current governed work."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md"
+    sections:
+      - "Entry"
+      - "Discussion"
+    variants:
+      entry:
+        - "Entry"
+      discussion:
+        - "Discussion"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Applicability safely retained"
+        destination: "current-workflow-or-discussion"
+      - condition: "Material boundary, contradiction or materially uncertain applicability"
+        destination: "governance.qualify-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.continue-operate:
+    purpose: "Continue accepted-purpose operations."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-operate.md"
+    sections:
+      - "Common"
+    variants:
+      default:
+        - "Common"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Applicability safely retained"
+        destination: "current-workflow-or-discussion"
+      - condition: "Material boundary, contradiction or materially uncertain applicability"
+        destination: "governance.qualify-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.continue-direct:
+    purpose: "Continue concrete directly approved scope."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md"
+    sections:
+      - "Common"
+    variants:
+      default:
+        - "Common"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Applicability safely retained"
+        destination: "current-workflow-or-discussion"
+      - condition: "Material boundary, contradiction or materially uncertain applicability"
+        destination: "governance.qualify-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.continue-read-only:
+    purpose: "Complete standalone effect-free information or inspection."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-read-only.md"
+    sections:
+      - "Common"
+    variants:
+      default:
+        - "Common"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Applicability safely retained"
+        destination: "current-workflow-or-discussion"
+      - condition: "Material boundary, contradiction or materially uncertain applicability"
+        destination: "governance.qualify-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.qualify-continuation:
+    purpose: "Resolve the affected decision without inferring authority or workflow progress."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md"
+    sections:
+      - "Common"
+    variants:
+      semantic:
+        - "Common"
+      branch:
+        - "Common"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      intent:
+        type: "agent-context"
+        provenance: "latest authentic message; never caller input"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      scope:
+        type: "agent-context"
+        provenance: "authentic direction; never caller input"
+      branch:
+        type: "nullable-string"
+        provenance: "git.branch observation"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "preserve-lifecycle-continuation-across-frame-re-establishment"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "reassess-changed-branch-context"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "questions-during-confirmation"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Genuine mode or target reassessment, branch drift or persisted same-target entry reconciliation"
+        destination: "reset"
+      - condition: "Scope or workflow gate only"
+        destination: "current-workflow-or-discussion"
+      - condition: "Unchanged applicability"
+        destination: "healthy-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.after-establishment:
+    purpose: "Qualify initial entry versus current-workflow restoration after actual persistence."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-after-establishment.md"
+    sections:
+      - "Governed entry"
+      - "Governed discussion"
+      - "Operate"
+      - "Direct"
+      - "Read-only"
+      - "Placement"
+    variants:
+      governed-entry:
+        - "Governed entry"
+      governed-discussion:
+        - "Governed discussion"
+      operate:
+        - "Operate"
+      direct:
+        - "Direct"
+      read-only:
+        - "Read-only"
+    inputs:
+      state:
+        type: "validated-working-state-or-null"
+        provenance: "validated result"
+      placement:
+        type: "string"
+        provenance: "actual placement result"
+      workflow:
+        type: "agent-context"
+        provenance: "owning workflow evidence; never caller input"
+      entrySkill:
+        type: "safe-skill-path-or-null"
+        provenance: "validated route metadata"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Genuine initial or new governed non-null entry"
+        destination: "selected-entry-skill"
+      - condition: "Same continuing work restored"
+        destination: "current-workflow-or-discussion"
+      - condition: "Null entry"
+        destination: "target-discussion-only"
+      - condition: "Material boundary, contradiction or materially uncertain applicability"
+        destination: "governance.qualify-continuation"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+  governance.recover-result:
+    purpose: "Recover according to actual known write outcome."
+    path: ".openspec-kit/config/agent-actions/procedures/governance-recover-result.md"
+    sections:
+      - "Common"
+      - "Unchanged"
+      - "Cleared"
+      - "Established"
+      - "Uncertain"
+      - "Incompatible"
+    variants:
+      unchanged:
+        - "Common"
+        - "Unchanged"
+      cleared:
+        - "Common"
+        - "Cleared"
+      established:
+        - "Common"
+        - "Established"
+      uncertain:
+        - "Common"
+        - "Uncertain"
+      incompatible:
+        - "Common"
+        - "Incompatible"
+    inputs:
+      diagnostic:
+        type: "string"
+        provenance: "actual handler error"
+      outcome:
+        type: "finite-result"
+        provenance: "actual persistence stage"
+    rules:
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "determine-the-current-working-mode-and-governed-frame"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "continue-or-stop"
+        delivery: "reference"
+    visibleFacts: []
+    mechanicalFacts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.codex-paseo"
+      - "session.binding"
+    outgoing:
+      - condition: "Supported actual-state observation needed"
+        destination: "retrieve"
+      - condition: "Incompatible private record or note"
+        destination: "owner-started-fresh-session"
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+predicates:
+  unusable:
+    criteria: "Schema, binding, safe storage or record validation failed; never absent/healthy."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-session.mjs#withWorkingSession"
+  branch:
+    criteria: "Valid same binding with branch drift, before mode reuse."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-session.mjs#branchContextChanged"
+  empty:
+    criteria: "Absent or explicitly null state and no drift."
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#classifyResult"
+  established:
+    criteria: "Complete submitted state actually persisted."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  healthy:
+    criteria: "Validated state, same binding, no branch drift; mode and nullability only."
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#classifyResult"
+  failure:
+    criteria: "Actual pre-write or post-write outcome, never inferred from label alone."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+routes:
+  branch:
+    operation: "retrieve"
+    predicate: "branch"
+    action: "governance.qualify-continuation"
+    variant: "branch"
+  empty:
+    operation: "retrieve/reset"
+    predicate: "empty"
+    action: "governance.establish-frame"
+    variant: "default"
+  governed-entry:
+    operation: "retrieve"
+    predicate: "healthy"
+    action: "governance.continue-governed"
+    variant: "entry"
+  governed-discussion:
+    operation: "retrieve"
+    predicate: "healthy"
+    action: "governance.continue-governed"
+    variant: "discussion"
+  operate:
+    operation: "retrieve"
+    predicate: "healthy"
+    action: "governance.continue-operate"
+    variant: "default"
+  direct:
+    operation: "retrieve"
+    predicate: "healthy"
+    action: "governance.continue-direct"
+    variant: "default"
+  read-only:
+    operation: "retrieve"
+    predicate: "healthy"
+    action: "governance.continue-read-only"
+    variant: "default"
+  established-governed-entry:
+    operation: "establish"
+    predicate: "established"
+    action: "governance.after-establishment"
+    variant: "governed-entry"
+  established-governed-discussion:
+    operation: "establish"
+    predicate: "established"
+    action: "governance.after-establishment"
+    variant: "governed-discussion"
+  established-operate:
+    operation: "establish"
+    predicate: "established"
+    action: "governance.after-establishment"
+    variant: "operate"
+  established-direct:
+    operation: "establish"
+    predicate: "established"
+    action: "governance.after-establishment"
+    variant: "direct"
+  established-read-only:
+    operation: "establish"
+    predicate: "established"
+    action: "governance.after-establishment"
+    variant: "read-only"
+  failure-unchanged:
+    operation: "retrieve/reset/establish/snapshot"
+    predicate: "failure"
+    action: "governance.recover-result"
+    variant: "unchanged"
+  failure-cleared:
+    operation: "retrieve/reset/establish/snapshot"
+    predicate: "failure"
+    action: "governance.recover-result"
+    variant: "cleared"
+  failure-established:
+    operation: "retrieve/reset/establish/snapshot"
+    predicate: "failure"
+    action: "governance.recover-result"
+    variant: "established"
+  failure-uncertain:
+    operation: "retrieve/reset/establish/snapshot"
+    predicate: "failure"
+    action: "governance.recover-result"
+    variant: "uncertain"
+  failure-incompatible:
+    operation: "retrieve/reset/establish/snapshot"
+    predicate: "unusable"
+    action: "governance.recover-result"
+    variant: "incompatible"
+effectContracts:
+  retrieve:
+    preconditions: "Validated binding and safe private storage; actual core comparison."
+    reads:
+      - "record"
+      - "observation note"
+      - "core facts"
+      - "declared sources"
+    writes:
+      - "sole observation note"
+    fields: "Accepted record/core/generation/provenance unchanged."
+    noOp: "No accepted-state write, including absent record."
+    postconditions: "Fresh validated note; selected complete procedure."
+    failure: "No accepted-state write; note may have been replaced before output failure."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  reset:
+    preconditions: "Current binding/branch/generation/source observation; recheck under short lock."
+    reads:
+      - "record"
+      - "note"
+      - "core facts"
+      - "sources"
+    writes:
+      - "accepted record only for nonempty state or branch-core adoption"
+      - "sole note"
+    fields: "state:null; generation+1; current core for valid branch adoption."
+    noOp: "Absent/empty without drift: no record creation/rewrite/generation increment."
+    postconditions: "Actually empty state and full acquisition."
+    failure: "Individual record write may succeed before note/output failure; never rollback."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  establish:
+    preconditions: "Validated empty-state observation, strict input, current target evidence, entry compatibility and core."
+    reads:
+      - "record"
+      - "note"
+      - "target evidence"
+      - "core facts"
+      - "sources"
+    writes:
+      - "complete accepted record"
+      - "sole note"
+    fields: "Complete validated state/binding/core; next generation."
+    noOp: "No overwrite of nonempty state."
+    postconditions: "Persisted state and conditional post-establishment guidance."
+    failure: "Individual record write may succeed before note/output failure; never replay."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  snapshot:
+    preconditions: "Live qualified GOVERNED without branch drift; separate checkpoint authority."
+    reads:
+      - "record"
+    writes:
+      - ".osgk/governed-frame.yaml"
+    fields: "Historical frame projection only."
+    noOp: "No session/note replacement."
+    postconditions: "Actual snapshot path/hash; no staging or commit."
+    failure: "Report actual snapshot outcome."
+    handler: ".openspec-kit/lib/agent-action-runtime/snapshot.mjs#writeSnapshot"
+  pure:
+    preconditions: "Valid sources for catalog; valid supplied data for renderer."
+    reads:
+      - "declared sources or supplied renderer data"
+    writes: []
+    fields: "None."
+    noOp: "No session directory/lock/record/note; no model/daemon/target requirement."
+    postconditions: "Inspectable declarations or validated rendering."
+    failure: "Fail closed; no private or project effects."
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#familyCatalog"

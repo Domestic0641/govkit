@@ -1,8 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-plan-review"
+    authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner approved local qualification and disposition of CGF-TE-01–13 followed by Change Update and Plan Review; implementation and live trials excluded."
+      - "User requested: Execute change/confirm-governed-frame."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

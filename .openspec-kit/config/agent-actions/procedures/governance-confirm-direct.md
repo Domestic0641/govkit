@@ -1,29 +1,11 @@
-### Governance: confirm direct work
+## Common
 
-Follow this procedure to decide whether DIRECT still applies. Ask for clarification
-when intent is unclear.
+DIRECT develops/changes capabilities or protected meaning outside governed lifecycle workflows through concrete user direction and approval. Related discussion/inspection and different directly approved activities may remain DIRECT.
 
-1. Read the latest message in the context of the whole conversation, including
-   relevant earlier direction, to understand the user's current intent.
+Assess the latest authentic message in conversation context. Apply restrictions and revocations immediately; stored DIRECT grants no action scope. If another mode is requested or a contradiction or uncertainty makes applicability unreliable, stop affected work and use qualification below.
 
-2. Determine whether the request continues work through direct user direction
-   and approval outside governed lifecycle workflows. Do not infer action scope
-   or permission from the stored mode.
-   A different activity within the same mode does not require reset.
+Continue only concrete approved scope. Material added scope needs approval, which clear exact direction may already supply; scope expansion alone does not reset DIRECT. For new protected implications, use qualification before the effect to explain them, recommend GOVERNED and obtain an informed bounded DIRECT choice unless already supplied.
 
-3. If the mode remains applicable, make no state write. Confirmation is complete.
-   Follow Finish confirmation and DIRECT instructions below.
-   STOP THIS PROCEDURE HERE. Action permissions remain separate.
+Preserve placement, overlap, security, publication and artifact-owner safeguards.
 
-4. If the mode should change, obtain user approval before resetting state or
-   doing work dependent on the change. An explicit instruction already supplies
-   approval; do not ask again. Otherwise explain the proposed change and ask.
-   Preserve state while the decision is pending or rejected. Apply restrictions
-   and revocations immediately. For a protected change, recommend GOVERNED. Follow the selection rules
-   if the user explicitly chooses DIRECT.
-
-5. After approval, run `./osgk governance.confirm-frame reset`. On success,
-   follow the returned establishment procedure. On failure, stop dependent work
-   and follow recovery.
-
-Canonical references: [DIRECT working mode](../../../standards/governed-routing.md#direct-working-mode), [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval).
+Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md

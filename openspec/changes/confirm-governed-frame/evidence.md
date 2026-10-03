@@ -12677,3 +12677,85 @@ HA1–HA3, roadmap alignment, publication, completion/archive and Issue effects 
 separate. Preserve reviewed c0d5f314; put final review records in one linked update:
 successor, verify unchanged current Plan Review snapshot blob, and leave the sole
 unrelated prepared-journey dirty file untouched at its recorded hash.
+
+## Bounded Governance family execution — 2026-10-03
+
+**EV-CGF-FAMILY-01 — authority, source and overlap.** The owner requested
+“Execute change/confirm-governed-frame”. Stable Plan Review checkpoint is
+47612a89b2c94657d4e682c3f91602e6d3c81310; its preceding review and local realization
+supply the Task 33 implementation contract. Exact OpenSpec 1.8.0, healthy Doctor,
+canonical registered non-primary worktree and actual startup/PASEO_AGENT_CWD
+placement passed. The prepared-journey edit remains excluded and byte-preserved
+(SHA-256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c).
+The frame confirms Change Execute; task status is not acceptance. Live subjects,
+reviewers, publication, HA, roadmap alignment and completion remain separately
+owned. No subagent or paid subject was launched.
+
+**EV-CGF-FAMILY-02 — implementation and source ownership.** The existing family
+manifest declares eight instruction actions, fixed sections/variants, typed
+input provenance, explicit included/referenced rules, finite mechanical routes,
+possible outgoing edges, derived incoming views, predicates and effect contracts.
+The finite helper validates sources/anchors/sections/input types/edges/handlers,
+selects declared text and supplies pure catalog inspection. Existing loader,
+launcher, profile, observation, target and storage boundaries remain in use.
+A–E remain compatible private profiles; one manifest mapping supplies mode/profile
+selection and note verification. Readable healthy output has one selected compact
+source, with no catalog or automatic completion/reminder body. Establishment
+has conditional initial/new, restored-current-gate and uncertain-position branches;
+route resolution supplies only validated metadata. Clear-first transition and
+branch ordering, same-target entry reconciliation and DIRECT scope remain explicit.
+
+**EV-CGF-FAMILY-03 — effects and proof.** Retrieval leaves accepted record bytes
+and mtime unchanged; absent/empty reset advances no generation and creates no
+bookkeeping record. Catalog dispatch precedes runWorking and needs no session
+binding, directory, lock, record, note, model, daemon or target. State and note
+writes remain individually atomic. Known successful reset/establishment followed
+by note/output failure preserves actual state. A write attempt with uncertain
+completion reports uncertainty, rather than asserting unchanged state. Existing
+schema/binding/generation/nonempty/target/safe-file/branch/snapshot guards remain.
+The runtime suite passed 38/38; adjacent distribution/catalog checks passed 4/4.
+Final affected checks passed 6/6 after the recovery-stage correction. These are
+mechanical/source-delivery observations, not agent comprehension or live restoration.
+Strict OpenSpec validation passed; direct applicability found 61 ADDED, four
+MODIFIED with every accepted scenario preserved, and eight explicit REMOVED.
+Generated fact projection and managed AGENTS parity pass; 51 changed/new local
+Markdown links/anchors resolve. Diff whitespace passes. No accepted spec changed.
+
+**EV-CGF-FAMILY-04 — simplicity and writing.** Baseline was repeated rule/completion
+assembly and a hidden entry instruction. Renderer-only compaction would leave
+post-establishment/recovery ownership and inspection incomplete. The selected
+implementation uses one manifest, fixed source sections and one finite helper;
+no executor, DSL, scheduler, workflow cursor, history, migration, hot reload or
+transaction/retry controller was added. Source identity uses whole canonical files
+and declared sources with the existing opaque guard. Repeated per-hidden-heading
+freshness tests were removed; operational/context and one coarse source refusal
+remain. Installer/updater inventory already includes the entire kit root, so new
+sources/helper need no payload-boundary change. No generated upstream skill,
+release, unrelated README or test-group membership changed.
+
+Rewrite targets were all eight procedure sources, both canonical standards,
+runtime instruction-assembly/recovery guidance, getting-started confirmation,
+project runtime-testing guidance and this execution explanation. Audience/purpose:
+agents need ordered decisions and stops; owners need mode/effect/approval meaning;
+maintainers need source/route/storage inspection; reviewers need actual proof/limits.
+An attempted replacement of “same continuing governed work restored” with “restart
+previous work” was rejected because it loses current-gate restoration and suggests
+entry restart. Approved procedure drafts and canonical replacements were therefore
+substantially retained with section/link adaptation. The owner explanation was
+simplified to “confirmation supplies instructions and observed state; each workflow
+still owns permission and readiness.” Maintainer/testing prose retains action,
+operation, profile and effect distinctions because collapsing them into “procedure”
+would misstate selection and write contracts. Commands, identifiers, schemas and
+historical evidence were preserved. No ambiguity or new protected choice was added.
+
+**EV-CGF-FAMILY-05 — source checkpoint and continuation.** This is an incomplete
+execution checkpoint, not completed-delivery Change Review admission. Preserve
+47612a89 and create an explicit-path execute successor with source, tests, guidance,
+this evidence, Tasks 33.1–33.4 and the current confirmed snapshot. Current captures
+must name the actual implementation commit. That evidence reliance preserves its
+identity; capture/runbook records then use a linked execute successor under
+Operations. Continue preparation in this run. Task 33.5 waits for complete
+current-output inspection; 33.6/33.7/33.8 and twelve independent proof tasks remain
+open. Future source adoption uses a supported fresh-session boundary; no existing
+private record was migrated and this session's governing instructions were not
+silently replaced. The prior governed records retain earlier contribution attribution.

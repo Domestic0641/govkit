@@ -23,6 +23,5 @@ export async function resolveRoute(root, route) {
   const displayName = route.slice('osgk-'.length).split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
   return {
     route, path, displayName, purpose: selected[1].trim(),
-    instruction: `Read \`${path}\` now and follow its admission checks using the current user request, confirmed target and authorized entry.`,
   };
 }

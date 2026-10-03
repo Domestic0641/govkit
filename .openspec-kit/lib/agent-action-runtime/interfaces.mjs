@@ -19,7 +19,7 @@ export const frameActionContract = Object.freeze({
   permittedEffects: ['session-read', 'session-compare-and-swap', 'observation-note-write', 'checkpoint-projection-write'],
   requireBaseSelection: true,
   schemaPaths: ['.openspec-kit/config/agent-actions/schemas/working-state-record.schema.json','.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json','.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json'],
-  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','procedures','mechanicalFacts','operations','obsoleteOptions','failureFixes'],
+  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','procedures','mechanicalFacts','operations','obsoleteOptions','failureFixes','actions','routes','predicates','effectContracts'],
   listDefinitionKeys: ['facts','permittedEffects','mechanicalFacts'],
   buildSubmission: (action, schemas) => ({ interface: 'Establish a complete semantic working state from the current empty observation', schemas }),
   contextSchema: 'osgk-agent-context/v1',

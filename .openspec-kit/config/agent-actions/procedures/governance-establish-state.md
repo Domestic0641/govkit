@@ -1,61 +1,30 @@
-### Governance: establish current working state
+## Common
 
-Follow this procedure to determine the working mode from the user's intent and,
-if GOVERNED applies, identify its target and authorized workflow.
+**Establish current working state**
 
-1. Read the latest message in the context of the whole conversation, including
-   relevant earlier direction, to understand the user's current intent.
+Use this action when no accepted working state exists. If reached with `reassessment-required` while prior state remains recorded, do not classify a destination: treat that state as comparison only, perform guarded reset through the branch-reassessment route, and resume here only after state is empty.
 
-2. Determine whether GOVERNED is intended or recommended using the mode rules.
-   A referenced target, lifecycle workflow or change branch supports governed
-   intent but is neither required nor conclusive. Assess earlier mode direction
-   in the full conversation and follow it when it still applies to the current
-   request. If unclear, ask and stop here. If GOVERNED applies, continue at
-   step 3; otherwise go to step 6.
+1. Read the latest authentic message in conversation context. Apply current holds, restrictions and revocations.
+2. Determine intended working mode from the full canonical mode definitions. Missing target or entry information is not a reason to choose another mode. Ask the smallest necessary clarification if intent cannot be determined safely; accepted state remains empty.
+3. For GOVERNED, identify one roadmap, change or improvement using authentic direction and the supplied `target.catalog`. Branch and repository evidence support identity/placement; they do not choose owner intent. Resolve ambiguous names and coverage limitations before claiming an identity is new. Do not recreate an existing/archived identity or silently revive historical authority.
+4. Identify the owner-authorized lifecycle entry through the canonical Entry routes table and record concise authentic provenance. Use null only for clear target discussion/inspection without entry authority; do not convert ambiguous consequential work into null as a convenience. The receiving skill owns readiness and admission.
+5. Keep target-derived new/existing status, placement, current workflow and task progress outside the frame. Inspect selected target records only where necessary; task checkmarks do not prove acceptance.
+6. After a reset, compare the resolved destination with the earlier mode/target only as non-authoritative context. Initial establishment or the same resolved mode/target needs no new transition approval. Explicit current direction approving the exact changed destination needs no duplicate question. Otherwise state the complete proposed mode/target/entry and ask one direct destination-approval question.
+7. While destination approval/clarification is unresolved, accepted state remains empty. Permit only authorized clarification/inspection needed for establishment; no destination-dependent work proceeds.
+8. If the owner rejects a destination, do not establish it. Apply the answer as current information and continue qualification. Re-establish previous meaning only if it still applies and any required authority remains authentic and unrevoked. There is no rollback command or automatic restoration of old stored bytes.
+9. For DIRECT protected changes, explain implications, recommend GOVERNED and respect the owner's informed bounded choice. Keep exact effect scope separate from the stored mode.
+10. Submit the complete existing semantic JSON contract to `./osgk governance.confirm-frame establish --state -`. GOVERNED carries `workingMode` and complete target/entry/provenance; non-governed modes carry only `workingMode`. Do not add workflow position, restoration state, scope, route flags or an action ID to the frame.
+11. Read the complete result. On success, follow the declared `governance.after-establishment` procedure returned by that same command. Do not run another confirmation solely to obtain post-establishment instructions.
+12. On failure, follow the actual declared recovery outcome. Do not claim establishment, replay a possibly successful write, overwrite nonempty state or invent rollback.
 
-3. Identify one new or existing roadmap, change or improvement using the
-   conversation, current branch and Facts → `target.catalog`. Follow Governed
-   target below; resolve missing coverage with a narrow read before claiming an identity is new.
-   If the intended target is unclear, ask and stop here.
+```json
+{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"foo"},"authority":{"authorizedEntry":null,"provenance":["Owner requested discussion of foo."]}}}
+```
 
-4. Identify the workflow authorized by the user using Entry routes below and
-   record supporting direction. Use `null` only for clear discussion/inspection
-   without workflow authorization. If authority is unclear, ask and stop here.
-   Inspect target status only when needed to distinguish plausible intent:
-   `openspec status --change <identity> --json` and, for task progress,
-   `openspec instructions apply --change <identity> --json`, following the
-   [diagnostic guidance](../../../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy).
-   Read the relevant target records; task checkmarks do not prove acceptance.
-   Leave workflow readiness checks to the receiving skill.
+```json
+{"workingMode":"operate"}
+```
 
-5. Establish the complete governed state using:
+Equivalent non-governed inputs use direct/read-only. The CLI supplies schema identity and strict shape.
 
-     ./osgk governance.confirm-frame establish --state -
-
-   Send the complete JSON object below on standard input. `frame.target.kind` is
-   roadmap, change or improvement; `frame.target.identity` names it. Optional
-   `frame.target.roadmap` records an already-qualified roadmap relationship; its absence
-   does not prove no relationship exists. New/existing status is not stored.
-
-   {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":null,"provenance":["User requested discussion of example-change."]}}}
-
-   Read the complete result. On success, follow its completion and mode
-   instructions. STOP THIS PROCEDURE HERE; do not continue to step 6.
-   On failure, follow recovery and stop dependent work; do not claim establishment.
-
-6. Select OPERATE, DIRECT or READ-ONLY using the mode rules and the user's intent.
-   Respect an informed bounded DIRECT choice. If intent is unclear, ask and stop
-   here. Initial establishment needs no additional mode approval; any pending
-   change from a previously established mode or target still needs user approval.
-
-7. Establish the selected state using the same command, sending exactly one of:
-
-     {"workingMode":"operate"}
-     {"workingMode":"direct"}
-     {"workingMode":"read-only"}
-
-   Read the complete result. On success, stop this procedure and follow its
-   completion and mode instructions. On failure, follow recovery and stop
-   dependent work. The mode itself supplies no effect permission.
-
-Canonical references: [Determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Establish a governed frame](../../../standards/governed-routing.md#establish-a-governed-frame).
+Inspect Facts → `target.catalog` for target acquisition and coverage.

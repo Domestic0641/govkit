@@ -1,3 +1,4 @@
+import { profileFor, classifyResult, renderFamilyAction } from './governance-family.mjs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -24,21 +25,7 @@ function core(facts) {
     branch: observationValue(facts, 'git.branch'),
   };
 }
-function section(text, title) {
-  const lines = text.split('\n');
-  const start = lines.findIndex(line => /^#{1,6} /u.test(line) && line.replace(/^#+ /u, '') === title);
-  if (start < 0) fail('canonical-rule-section-missing');
-  const depth = lines[start].match(/^#+/u)[0].length;
-  let end = start + 1;
-  while (end < lines.length && !new RegExp(`^#{1,${depth}} `, 'u').test(lines[end])) end++;
-  return lines.slice(start, end).join('\n');
-}
-function selectProcedure(definition, state) {
-  const selector = state?.workingMode ?? 'none';
-  const selected = Object.entries(definition.procedures).find(([, value]) => value.workingMode === selector);
-  if (!selected) fail('working-procedure-selection-invalid');
-  return { letter: selected[0], ...selected[1] };
-}
+function selectProcedure(definition, state) { return { ...profileFor(definition, state), definition }; }
 async function sourceIdentity(root, selected) {
   const paths = [
     '.openspec-kit/config/agent-actions/governance.confirm-frame.yaml',
@@ -56,7 +43,10 @@ async function sourceIdentity(root, selected) {
     '.openspec-kit/lib/agent-action-runtime/working-session.mjs',
     '.openspec-kit/lib/agent-action-runtime/safe-files.mjs',
     '.openspec-kit/lib/agent-action-runtime/template.mjs',
-    selected.path,
+    '.openspec-kit/lib/agent-action-runtime/governance-family.mjs',
+    '.openspec-kit/standards/governed-routing.md',
+    '.openspec-kit/standards/workflow-rules.md',
+    ...Object.values(selected.definition.actions).map(action => action.path),
     ...(selected.facts.includes('target.catalog') ? [
       '.openspec-kit/lib/agent-action-runtime/targets.mjs',
       '.openspec-kit/lib/agent-action-runtime/routes.mjs',
@@ -64,49 +54,28 @@ async function sourceIdentity(root, selected) {
   ];
   const digest = createHash('sha256');
   for (const path of paths) digest.update(path).update(await readFile(join(root, path))).update('\0');
-  const body = await readFile(join(root, selected.path), 'utf8');
-  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
-  const titles = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
-  const shared = await readFile(join(root, '.openspec-kit/standards/workflow-rules.md'), 'utf8');
-  for (const title of ['Questions during confirmation', 'Continuation reminder', 'Continue or stop']) digest.update(title).update(section(shared, title)).update('\0');
-  for (const title of ['Confirmation procedure introduction', 'Reassess changed branch context', ...(selected.workingMode === 'none' ? ['Working after confirmation'] : ['Finish confirmation', `${selected.workingMode.toUpperCase()} instructions`]), ...titles]) digest.update(title).update(section(rules, title)).update('\0');
   return digest.digest('hex');
 }
 function visibleFacts(facts, selected) {
-  return selected.workingMode === 'none'
-    ? facts.filter(fact => !['runtime.codex-paseo', 'session.binding'].includes(fact.definition))
-    : [];
+  const visible = selected.definition.actions[selected.action].visibleFacts;
+  return facts.filter(fact => visible.includes(fact.definition));
+}
+
+function stateLabel(result, route) {
+  const frame = result.state?.frame;
+  const heading = result.status === 'established' ? 'Current governance state established.'
+    : result.status === 'reassessment-required' ? `Branch context changed: ${result.recovery.previousBranch ?? 'detached HEAD'} → ${result.recovery.currentBranch ?? 'detached HEAD'}. Recorded state is comparison only.`
+    : result.status === 'cleared' ? 'Current working state cleared.' : '';
+  const state = result.state ? `Working mode: ${result.state.workingMode.toUpperCase()}` : 'No working state is established.';
+  const meaning = frame ? `\nTarget: ${frame.target.kind} / ${frame.target.identity}\nAuthorized entry: ${frame.authority.authorizedEntry ?? 'none — discussion/inspection only'}\nAuthority evidence: ${frame.authority.provenance.join('\n')}\n${route ? `Selected entry skill: ${route.path}\n` : ''}` : '';
+  return `${heading ? heading + '\n' : ''}${state}${meaning}`;
 }
 async function render(root, result, facts, selected, presentations) {
-  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
-  const shared = await readFile(join(root, '.openspec-kit/standards/workflow-rules.md'), 'utf8');
-  const body = await readFile(join(root, selected.path), 'utf8');
-  const referenced = [...new Set([...body.matchAll(/\[([^\]]+)\]\(\.\.\/\.\.\/\.\.\/standards\/governed-routing\.md#[^)]+\)/gu)].map(match => match[1]))];
-  const slices = referenced.map(title => section(rules, title));
-  const uniqueSlices = slices.filter((slice, index) => !slices.some((parent, other) => other !== index && parent.length > slice.length && parent.includes(slice)));
-  const frame = result.state?.frame;
-  const stored = frame ? `\nTarget: ${frame.target.kind}/${frame.target.identity}\nAuthorized workflow: ${frame.authority.authorizedEntry ?? 'none — discussion/inspection only'}` : '';
-  const recovery = result.status === 'reassessment-required';
-  const stateText = recovery
-    ? `Branch context changed: ${result.recovery.previousBranch ?? 'detached HEAD'} → ${result.recovery.currentBranch ?? 'detached HEAD'}.\nRecorded working mode: ${result.state?.workingMode.toUpperCase() ?? 'none'}${stored}\nRecorded state is preserved for comparison; reassessment is required before work continues.`
-    : result.status === 'cleared'
-      ? 'Current working state cleared. No working state is established.'
-      : result.state ? `Current working mode: ${result.state.workingMode.toUpperCase()}${stored}`
-        : 'No working state is established.';
-  const intro = section(rules, 'Confirmation procedure introduction').replace(/^## [^\n]+\n+/u, '').trim();
-  const recoveryInstructions = recovery ? `${section(rules, 'Reassess changed branch context').replace(/^## /u, '### ')}\n\n` : '';
-  const visible = visibleFacts(facts, selected);
-  const factText = visible.length ? `\n\n## Facts\n\n${selected.factPurpose}\n\n${renderFacts(visible, [], presentations)}` : '';
-  const instructions = result.state && !recovery ? `\n\n${modeInstructions(rules, shared, result.state.workingMode)}` : '';
-  // Nest selected canonical rule sections beneath Rules, not above continuation.
-  const ruleText = uniqueSlices.map(slice => {
-    const depth = slice.match(/^#+/u)[0].length;
-    return slice.replace(/^(#{2,6}) /gmu, (_match, hashes) => `${'#'.repeat(Math.min(6, hashes.length + 3 - depth))} `);
-  }).join('\n\n');
-  return `# Confirm current working state\n\n${stateText}\n\n## Procedure\n\n${intro}\n\n${recoveryInstructions}${body}${factText}\n\n## Rules\n\n${ruleText}${instructions}\n`;
-}
-function modeInstructions(rules, shared, mode) {
-  return `## After confirmation\n\n${section(rules, 'Finish confirmation').trim()}\n\n${section(rules, `${mode.toUpperCase()} instructions`).trim()}\n\n${section(shared, 'Continuation reminder').replace(/^## /u, '### ').trim()}`;
+  const definition = selected.definition;
+  const body = await renderFamilyAction(root, definition, classifyResult(result));
+  const visible = result.status !== 'reassessment-required' ? visibleFacts(facts, selected) : [];
+  const factText = visible.length ? `\n## Facts\n\n${selected.factPurpose}\n\n${renderFacts(visible, [], presentations)}` : '';
+  return `${stateLabel(result)}\n\n${body}${factText}\n`;
 }
 
 function observation(bound, record, currentCore, facts, selected, identity) {
@@ -116,19 +85,12 @@ function observation(bound, record, currentCore, facts, selected, identity) {
     facts, procedure: selected.letter, sourceIdentity: identity,
   };
 }
-async function establishmentText(root, state, placement, route) {
-  const rules = await readFile(join(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
-  const shared = await readFile(join(root, '.openspec-kit/standards/workflow-rules.md'), 'utf8');
-  const governed = state.frame;
-  const meaning = governed
-    ? `Target: ${governed.target.kind} / ${governed.target.identity}\n${route
-      ? `Authorized workflow: ${route.displayName} (${route.route})\nPurpose: ${route.purpose}\n\nInitial next action: ${route.instruction}\nThe skill checks readiness and permissions. Reconsider the frame only if it identifies a contradiction.`
-      : `Authorized workflow: none — discussion/inspection only\n\nInitial next action: do not enter a lifecycle workflow. Continue only the requested discussion or inspection of this target.`}`
-    : '';
-  const warning = placement?.status === 'mismatch'
-    ? `\nPlacement mismatch: current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}. Stop lifecycle mutation here; use only an already qualified handoff.`
-    : placement?.status === 'unknown-default' ? '\nDefault branch placement is unknown; resolve it before roadmap mutation.' : '';
-  return `Current governance state established.\nWorking mode: ${state.workingMode.toUpperCase()}\n${meaning}${warning}\n\nFollow these instructions now.\n\n${modeInstructions(rules, shared, state.workingMode)}\n`;
+async function establishmentText(root, state, placement, route, definition) {
+  const warning = placement?.status === 'mismatch' ? `current branch ${placement.currentBranch ?? 'detached'}, required ${placement.requiredBranch}`
+    : placement?.status === 'unknown-default' ? 'default branch placement is unknown' : '';
+  const result = { status: 'established', state };
+  const body = await renderFamilyAction(root, definition, classifyResult(result), { placement: warning });
+  return `${stateLabel(result, route)}\n\n${body}`;
 }
 
 export async function runWorking(args, root, input) {
@@ -145,10 +107,20 @@ export async function runWorking(args, root, input) {
   const requiredEffects = operation === 'snapshot' ? ['session-read', 'checkpoint-projection-write'] : ['session-read', 'observation-note-write', ...(['reset', 'establish'].includes(operation) ? ['session-compare-and-swap'] : [])];
   if (requiredEffects.some(effect => !definition.permittedEffects.includes(effect) || !declaration.effects.includes(effect))) fail('working-effect-undeclared');
   const coreIds = definition.operations.retrieve.facts;
-  const facts = await observeFrameFacts(root, process.env, {}, coreIds);
-  const bound = binding(facts);
-  const currentCore = core(facts);
-  return withWorkingSession({ binding: bound, run: async io => {
+  let facts, bound, currentCore;
+  try {
+    facts = await observeFrameFacts(root, process.env, {}, coreIds);
+    bound = binding(facts);
+    currentCore = core(facts);
+  } catch (error) {
+    error.fix = `Diagnostic: ${error.code ?? error.message}. No session operation was entered.\n${await renderFamilyAction(root, definition, 'failure-uncertain')}`;
+    throw error;
+  }
+  let persisted = null;
+  let writeAttempted = false;
+  let entered = false;
+  try { return await withWorkingSession({ binding: bound, run: async io => {
+    entered = true;
     let record = io.record;
     const recovery = branchContextChanged(record, currentCore);
     if (record && !same(record.core, currentCore) && !recovery) fail('working-core-mismatch', 'Stop dependent work: the recorded repository/worktree does not match this verified session. Restore qualified placement or use the supported fresh-session recovery.');
@@ -163,7 +135,7 @@ export async function runWorking(args, root, input) {
     let route;
     if (operation === 'reset' || operation === 'establish') {
       const priorObservation = await io.readNote();
-      verifyWorkingObservation(priorObservation, record, currentCore);
+      verifyWorkingObservation(priorObservation, record, currentCore, definition);
       const priorSelected = selectProcedure(definition, recovery ? null : record?.state ?? null);
       if (priorObservation.sourceIdentity !== await sourceIdentity(root, priorSelected)) fail('working-source-context-changed', STALE);
       if (operation === 'establish') {
@@ -183,13 +155,17 @@ export async function runWorking(args, root, input) {
         const freshCoreFacts = await observeFrameFacts(root, process.env, {}, coreIds);
         if (!same(core(freshCoreFacts), currentCore) || !same(binding(freshCoreFacts), bound)) fail('stale-working-observation', STALE);
         record = { schema: 'osgk-working-state-record/v1', binding: bound, core: currentCore, generation: (record?.generation ?? 0) + 1, state };
+        writeAttempted = true;
         await io.writeRecord(record);
+        persisted = record.state === null ? 'cleared' : 'established';
         status = 'established';
       } else if (record?.state || recovery) {
         const freshCoreFacts = await observeFrameFacts(root, process.env, {}, coreIds);
         if (!same(core(freshCoreFacts), currentCore) || !same(binding(freshCoreFacts), bound)) fail('stale-working-observation', STALE);
         record = { ...record, core: currentCore, state: null, generation: record.generation + 1 };
+        writeAttempted = true;
         await io.writeRecord(record);
+        persisted = record.state === null ? 'cleared' : 'established';
         status = 'cleared';
       } else status = 'no-op';
     } else if (operation !== 'retrieve') fail('unsupported-confirm-frame-operation');
@@ -204,7 +180,7 @@ export async function runWorking(args, root, input) {
         ...(placement ? { placement } : {}),
         ...(status === 'reassessment-required' ? { recovery: { previousBranch: record.core.branch, currentBranch: currentCore.branch } } : {}),
       };
-      const renderedAgent = status === 'established' ? await establishmentText(root, record.state, placement, route) : await render(root, result, selectedFacts, selected, Object.fromEntries(catalog.facts.map(({ id, label, presenter, limitation, source, freshness }) => [id, { label, presenter, limitation, source, freshness }])));
+      const renderedAgent = status === 'established' ? await establishmentText(root, record.state, placement, route, definition) : await render(root, result, selectedFacts, selected, Object.fromEntries(catalog.facts.map(({ id, label, presenter, limitation, source, freshness }) => [id, { label, presenter, limitation, source, freshness }])));
       // Established JSON carries the same initial handoff as agent-facing output.
       // Continuation JSON stays compact; no handoff is persisted in session state.
       Object.defineProperty(result, 'renderedAgent', { value: renderedAgent, enumerable: ['established', 'reassessment-required'].includes(status) });
@@ -212,9 +188,17 @@ export async function runWorking(args, root, input) {
       return result;
     } catch (error) {
       if (status === 'established' || status === 'cleared') {
-        fail('working-state-persisted-context-unavailable', `Actual current state: ${JSON.stringify(record.state)}. Continuation context or result is unavailable (${error.code ?? error.message}). Stop dependent transitions. Run ./osgk governance.confirm-frame to observe actual state and refresh its sole note; do not replay establishment or roll back.`);
+        fail('working-state-persisted-context-unavailable', `Actual current state: ${JSON.stringify(record.state)}. Continuation context is unavailable (${error.code ?? error.message}).`);
       }
       throw error;
     }
-  } });
+  } }); } catch (error) {
+    const incompatible = !entered && ['unsupported-private-schema','malformed-session-state','observation-note-invalid','wrong-session','working-core-invalid','unsafe-session-directory','unsafe-file','unsafe-directory','unsafe-file-path','unsafe-directory-path'].includes(error.code);
+    const outcome = persisted ?? (incompatible ? 'incompatible' : entered && !writeAttempted ? 'unchanged' : 'uncertain');
+    try {
+      const instructions = await renderFamilyAction(root, definition, `failure-${outcome}`);
+      error.fix = `Diagnostic: ${error.code ?? error.message}. Known outcome: ${outcome}.\n${error.fix ?? error.message}\n\n${instructions}`;
+    } catch { /* Broken source bootstrap preserves the actual diagnostic and known write stage. */ }
+    throw error;
+  }
 }

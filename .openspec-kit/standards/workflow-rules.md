@@ -6,21 +6,9 @@ readiness or permission for an effect.
 
 ## Questions during confirmation
 
-At any step, ask for clarification if the user's intent or authorization is
-unclear. If you ask a question or request clarification during frame confirmation,
-continue that confirmation when the user responds. Do not run
-`governance.confirm-frame` again unless their response materially changes their
-intent or introduces direction unrelated to the pending question.
+A direct answer to a reconstructable question asked by unfinished frame confirmation continues the pending procedure unless it materially changes intent or introduces unrelated direction. Apply the reply as current authentic information. Approval permits only the qualified proposed step; rejection forbids the rejected destination and does not restore cleared state. An unclear answer leaves the decision pending.
 
-Continue at the pending step. Approval permits the proposed step; rejection
-preserves state and forbids the rejected change. An unclear answer leaves the
-decision pending. Apply stops and revocations immediately. While state is empty,
-only authorized clarification or inspection needed for establishment may precede it.
-
-The exception ends when confirmation finishes, the question is resolved or
-superseded, or control passes to another activity. Answers to workflow questions
-confirm normally. If the pending question cannot be recovered, confirm normally.
-A new invocation supersedes the previous confirmation; never resume the older one.
+Apply stops and revocations immediately. While accepted state is empty, permit only authorized clarification/inspection needed for establishment. The exception ends when consumed, superseded, confirmation completes or control passes to another activity. Workflow questions confirm normally; an unreconstructable pending confirmation requires ordinary entry.
 
 ## Declare the complete state before mutation
 
