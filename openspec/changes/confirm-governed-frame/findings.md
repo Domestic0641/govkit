@@ -4799,3 +4799,16 @@ paid test of this prose edit.
 **Minimum sufficient result.** This preserves standalone Item 1's small truthful current state and independent workflow gates. A prose-only change without plan/spec/runbook reconciliation would leave contradictory protected requirements and invalid proof; a renderer-only change would leave canonical transition procedures wrong. Reset plus establishment and transient comparison context are the simplest complete correction. Persistent previous state/history, automatic rollback/restoration command or lifecycle cursor would add a second authority/progress owner without a concrete need. No new outcome, dependency, schema version or infrastructure is justified.
 
 **Downstream realization.** [CGF accepted correction realization](evidence.md#cgf-accepted-correction-realization--2026-10-03) contains the complete transition algorithm, A–E replacement drafts, shared rule/output structures, artifact manifest, host dependencies, proof reconciliation and completion conditions. Those drafts remain planning input until Execute. The owner approval adopts all seven findings and this realization, with the receiving-route and delivery-ledger qualifications stated here. Task 32 separates planning already completed from future delivery; independent reviews/acceptance remain workflow effects outside its checkboxes.
+
+
+## CGF final correction planning disposition — 2026-10-03
+
+Bounded corrected-plan review at `64c435d6` finds no further material defect;
+Plan Review Stage 2 marks the corrected plan stable. CGF-S1-01–07 are accepted
+and preserved in proposal/design/two deltas/Task 32/current runbook and complete
+local realization. This resolves their planning reconciliation only, not their
+delivery remedies or invalidated semantic proof. Full review/validation and
+checkpoint attribution are in plan-review.md “CGF corrected-plan review return”.
+The original 12 open tasks plus six Task 32 delivery units remain open.
+Owner-approved work ends after this planning review; implementation/live runs,
+HA/acceptance/publication/completion/archive/Issue effects remain separate.

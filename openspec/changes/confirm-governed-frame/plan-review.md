@@ -2877,3 +2877,117 @@ Review Preflight; no new review configuration or live run is authorized here.
 **Minimum sufficient result.** This preserves standalone Item 1's small truthful current state and independent workflow gates. A prose-only change without plan/spec/runbook reconciliation would leave contradictory protected requirements and invalid proof; a renderer-only change would leave canonical transition procedures wrong. Reset plus establishment and transient comparison context are the simplest complete correction. Persistent previous state/history, automatic rollback/restoration command or lifecycle cursor would add a second authority/progress owner without a concrete need. No new outcome, dependency, schema version or infrastructure is justified.
 
 **Downstream realization.** [CGF accepted correction realization](evidence.md#cgf-accepted-correction-realization--2026-10-03) contains the complete transition algorithm, A–E replacement drafts, shared rule/output structures, artifact manifest, host dependencies, proof reconciliation and completion conditions. Those drafts remain planning input until Execute. The owner approval adopts all seven findings and this realization, with the receiving-route and delivery-ledger qualifications stated here. Task 32 separates planning already completed from future delivery; independent reviews/acceptance remain workflow effects outside its checkboxes.
+
+
+## CGF corrected-plan review return — 2026-10-03
+
+**Preflight and baseline.** Automatic return from Change Update working commit
+`64c435d6abbe5eb0aa39f654b2fb1456b6b7562c`, tree
+`48b595d394736af342e36e6eff9a3c630c275c44`, immutable base/advisor-inspected
+checkpoint `7088318cbfd6fc48e7bd840e169c2ac102325558`. Stage 2's owner-approved
+changed meaning and explicit standalone/deferred-roadmap boundary are the
+controlling correction baseline; no prior full delivery review is fabricated.
+Exact OpenSpec 1.8.0/healthy Doctor and canonical actual-session placement pass.
+Snapshot committed SHA-256 is `94db1a6e64f46391ad5df0a81976065314a7b5293d01f74d60881b480512bb9d`.
+Only excluded journey dirt remains, unchanged at its recorded SHA-256.
+
+**Complete-plan readiness: ready.** Status reports complete spec-driven proposal,
+specs (the three exact existing capability paths), design and tasks. The current
+proposal owns one active Evidence and Acceptance Plan with AE1–AE5/HA1–HA3; the
+current design owns one active Documentation Plan. Historical similarly named
+sections are explicitly historical, not competing active owners. Direct reading
+finds the controlling October 3 outcome/design/deltas coherent, with local
+realization and preserved/repeated proof clearly located. Apply reports 230/248,
+18 remaining: 12 earlier open units plus six Task 32 delivery units. Existing
+checked historical tasks retain original bytes and are qualified by explicit
+supersession rather than retroactively failed or passed. New units separate
+canonical procedures, renderer/guidance, focused proof, illustrative capture,
+claim reconciliation and delivery finalization. Reviews/acceptance are not
+independent delivery checkboxes. Missing live evidence blocks delivery, not
+planning readiness.
+
+**Coverage and method.** Bounded; Focused challenge; context-integrated Stage 1.
+Known effects are transition-order/rejection/continuation/output/proof correction
+inside the existing small state architecture; no new target/state model or
+infrastructure. Risk is stale authority/lifecycle restart, not new external
+operations. Scope/affected consumers/local drafts and invalidated claims are
+explicit, edits reversible and uncertainty limited to later autonomous behavior.
+No new/effectively-new framing or unresolved consequential alternative requires
+isolation or Deep/Adversarial Explore. No reviewer dispatched; no external
+reasoning repeated merely to test hidden thought.
+
+**Substantive Stage 1 recheck.** Proposal/design/deltas now require reset before
+complete destination assessment and any missing approval; empty waiting and
+interruption; authentic rejection reconstruction with no rollback/revoked-entry
+revival. Initial/new non-null entry retains exact route/skill/admission; same-work
+restoration resumes applicable current workflow/gate, with an explicit
+Execute-entry→later-Review example. The agent determines current lifecycle
+position from workflow-owned records/handoff/target state/direction, not a
+runtime frame cursor; conditional runtime guidance protects both routes without
+new persistent flags. Null remains discussion-only. Changed branch retrieval
+remains observation-only; subsequent guarded reset precedes destination approval,
+with original stale-source/binding/generation/snapshot guards preserved. Mode
+guidance preserves DIRECT exact scope and independent permissions, strengthens
+OPERATE policies/tools and removes READ-ONLY's generic lifecycle ceremony.
+
+Credible simpler alternative: canonical prose alone would leave contradictory
+protected specs and current runbook; renderer alone would omit authoritative
+procedures. Existing reset/establish plus transient context and a shared
+conditional renderer is the complete small correction. Automatic rollback or
+stored workflow/history adds authority/progress ownership without a named need.
+M01–M40 locates affected/preserved surfaces; task references carry actual local
+A–E/shared drafts, output structures, exact regression, host and proof obligations.
+No executor must retrieve the external packet or redesign a settled choice.
+
+The proof plan distinguishes instruction-source/contract assertions and actual
+qualitative read-through from autonomous adherence. Existing apparatus suffices;
+no scorer/new group/full matrix required. T3 cannot be counted from the authored
+journey or a fake handoff: use faithful current C/E context or one separately
+qualified residual observation. Current A/C/E expectations and affected coverage
+rows no longer claim retained state while awaiting or rejecting a destination.
+Unaffected historical mechanics/cancellation remain reusable only under recorded
+assumptions; invalidated semantics/output stay open. Historical captures remain
+unchanged. Documentation Plan owns all named canonical/user/maintainer consumers,
+including docs/testing.md, with no broad README/kernel/schema expansion.
+
+**Independent archive applicability and validation.** Re-read the actual delta
+requirements against accepted owners and complete scenario sets; Show reports
+66 operations (54 ADDED, 8 REMOVED, 4 MODIFIED). All four MODIFIED requirements
+preserve applicable accepted scenarios: Phase-first routing 22→25, canonical
+surfaces 17→19, owner input 11→12, operation 4→7. The corrected material-trigger
+scenario explicitly resets before assessment/approval, while its receiver-gate
+and current-restriction protection remains. Operation now explicitly places
+approval before destination establishment, retains operational effect contracts
+and no independent grant from mode. No added-name collision or absent removed/
+modified owner. Strict OpenSpec passes after direct comparison. Scoped links
+5/5, documentation/distribution tests 4/4, generated catalog --check and diff
+checks pass. No runtime test run is misrepresented as proof of undelivered
+behavior. Qualification delta/schema/state modules are unchanged.
+
+**Stage 2 disposition: stable corrected plan.** CGF-S1-01–07 are accepted and
+fully carried into planning; their delivery remedies and changed semantic proof
+are unresolved. No new material finding or further correction batch. Preserve
+all previously deferred roadmap alignment: this correction adds no roadmap
+change or overall fit claim. The external receiving label was qualified to Plan
+Review during incomplete Execute; future complete correction/delivery returns to
+originating Change Review through its own gate. Human Acceptance remains later.
+
+**Checkpoint and return.** Substantive review has now relied on 64c435d6: preserve
+it. Record this bounded automatic review in one linked `update:` successor,
+not an automatic standalone review commit or an unsafe amendment with unrelated
+dirt. Successor owns only these review/evidence records and the normal snapshot.
+The final commit/tree is obtained from Git; predecessor 64c435d6 remains exact.
+The authorized planning/disposition/preservation/review work is complete.
+Implementation and live runs are excluded by the owner's exact approval, so no
+Execute handoff is activated. Eligible next action is separately authorized
+bounded Change Execute of Task 32 and its retained evidence obligations; live
+runs still require their exact later qualification. No acceptance, default
+rollout, publication, merge, completion, archive or Issue closure is inferred.
+
+Same-context rewrite reconciliation: final explanation leads with seven
+findings dispositioned and stable local plan, then names planning-only completion,
+validation and pending delivery. Substituting “implemented the packet” was
+rejected as falsely expanding outcome. Review record retains exact checkpoints,
+counts, findings, source/route divergence, proof limitations and authority stops
+because shorter alternatives concealed the distinction between plan stability
+and behavior/live acceptance. No protected meaning changed during review.
