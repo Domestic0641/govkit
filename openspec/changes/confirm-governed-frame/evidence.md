@@ -12957,3 +12957,75 @@ Source checkpoint uses an explicit-path linked `execute:` successor to published
 this boundary and is refreshed immediately from this frozen corrected runtime;
 no final-current-capture claim is made yet. Excluded prepared-journey SHA-256
 remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+
+
+**EV-CGF-IR-05 — final-source captures and owner journey.** Runtime source is
+`6850150e761b6b9eb3fda5f904444f136c2d7e6a`; no kit/skill/launcher dirt differs from that
+checkpoint. The current pair was actually recaptured in one disposed Git fixture
+with independent synthetic sessions: 28 scenarios, 122 CLI invocations, plus one
+separately captured qualification-source read. All prior 25 scenario IDs remain;
+three additional sequences provide representative owner review. No live subject,
+real owner approval or lifecycle transition was observed. Exact command argv,
+stdin values, full stdout/stderr, byte hashes and exits remain in
+[evidence/current-agent-journeys.capture.json](evidence/current-agent-journeys.capture.json).
+Its SHA-256 is `60638346ec4bb73cc0d03836d1a5bcc45e056c313c8bf26593d3dfd083af2a69`; it binds the Markdown through
+its documentSha256. Prior bytes are recoverable at 6850150e and unchanged at
+701e2d3f. Every displayed stdout/stderr/source-read block was compared verbatim
+with the capture; all 16 match. Full source hashes, expected refusals and previous
+artifact hashes pass. The prepared live fixture remains clean; its proposal is
+still prepared-not-authorized-not-dispatched. Excluded prepared journey hash
+remains unchanged.
+
+The [revised owner journey](evidence/current-agent-journeys.md) leads with the
+eight actions and three coherent sequences: READ-ONLY → GOVERNED capture → same-
+target discussion-only entry; OPERATE → clear-first informed DIRECT → added
+bounded scope; changed branch → guarded reset → same-work restoration guidance
+→ actual nonempty-establishment replay refusal. Dialogue is explicitly authored;
+source read is explicitly captured separately and placed where it would be used.
+Actual placement restrictions block dependent effects; the authored later gate
+does not fabricate Review admission. Exact compact continuation/handoff/error
+outputs and initial acquisition are shown. Repeated large reset/acquisition
+outputs link to their complete JSON fields. Pure full catalog remains in the
+JSON and available on demand. Markdown shrank from 445,051 to 59,853 UTF-8 bytes
+(86.6%), without shortening machine evidence. Current healthy historical-context
+counts remain 1,188 / 962 / 1,107 / 861 bytes and null discussion 946; differing
+provenance in new dialogue produces separately recorded counts, not a substituted
+comparison. Raw bytes establish no tokens, billing, caching or comprehension.
+
+**EV-CGF-IR-06 — rewrite, scope and final disposition.** Actual rewrite inventory:
+manifest code-specific failure guidance; findings/evidence explanatory passages;
+current journey structure and dialogue. Manifest instructions were rewritten from
+code-owned compound fixes into concise declared decisions, retaining exact CLI,
+branch ordering, malformed-note preservation and authorized snapshot conditions.
+Required codes, command identifiers and captured outputs were substantially
+retained because rewriting them would destroy the source/diagnostic contract.
+The journey's first structural candidate removed the exhaustive scenario layout;
+its second removed repeated reset acquisitions from the main path while keeping
+exact JSON locators. Comparison with the original confirms all eight actions,
+prior coverage, authority/persistence/placement boundaries and proof limits are
+preserved. Unresolved protected meaning: none. Additional all-variant narratives
+were rejected as contrary to the owner's requested shorter presentation. No
+normative procedure becomes owned by the illustrative journey.
+
+CGF-IR-01 is corrected and locally verified; CGF-IR-02 is delivered for owner
+review; CGF-IR-03 remains open proof, not an implementation defect. Reuse unchanged
+strict schemas, target mechanics, routes, distribution, snapshot and delta
+applicability evidence. Changes invalidate former current source identities and
+failure output assembly only, now refreshed. The stable plan/architecture and
+remaining semantic obligations are unchanged; no new roadmap effect is selected.
+No formal completed-delivery review, Human Acceptance, live dispatch, merge,
+archive, completion or Issue closure occurs. Apply remains 237/250 with 13 open,
+including Task 33.8; this documentation correction does not complete them.
+The immediate owner-facing result is the requested journey review artifact.
+
+**Checkpoint boundary.** Corrected runtime checkpoint 6850150e is relied upon by
+the capture and must be preserved. One linked execute successor owns only the
+paired presentation/capture and this final evidence. A fresh current GOVERNED
+snapshot before this successor returns SHA-256
+7d93c117f2bde79d6ab6eb9b4a80a2b2e9218739741215dc4b97db6a2e21d350;
+it equals the already committed source-checkpoint blob. The source-only
+checkpoint retained that existing same-frame blob; its fresh snapshot invocation
+occurred after its staging boundary, not before. That ordering is recorded as a
+process deviation, not a passed pre-staging snapshot check. It caused no frame
+content mismatch; this successor observes the required fresh pre-staging order
+and independently verifies its blob. No retroactive authority is inferred.
