@@ -12658,3 +12658,22 @@ Plan Review Preflight, which alone selects review scope/method and decides stabl
 meaning. Future complete delivery returns to originating Change Review. This
 Update has not implemented behavior, accepted work, provisioned live sessions or
 published anything.
+
+## CGF bounded family — stable planning return, 2026-10-03
+
+The corrected plan at c0d5f314/tree d96953a3b64037bee8d9478692c8b24ab55d665a passed
+context-integrated Focused Plan Review against the accepted exact Stage 2 correction
+at f4e79de9. Full assessment/readiness/applicability/fidelity/evidence and HA preview
+are in plan-review.md “CGF bounded family corrected-plan review”. No new defect
+batch or reviewer dispatch. Exact runtime/Doctor/placement and complete Status
+were requalified; direct accepted-owner/scenario and affected-link/excluded-file
+checks passed again independently. Unchanged code-basis documentation/distribution
+4/4 and generated checks are reused from Update, not rerun for ceremony.
+
+This closes planning incorporation only. Twenty delivery units remain open (230/250).
+Canonical runtime/procedure/guide/test/capture files and historical evaluation bytes
+remain unchanged. Implementation and paid observations are expressly excluded;
+HA1–HA3, roadmap alignment, publication, completion/archive and Issue effects remain
+separate. Preserve reviewed c0d5f314; put final review records in one linked update:
+successor, verify unchanged current Plan Review snapshot blob, and leave the sole
+unrelated prepared-journey dirty file untouched at its recorded hash.

@@ -2991,3 +2991,162 @@ rejected as falsely expanding outcome. Review record retains exact checkpoints,
 counts, findings, source/route divergence, proof limitations and authority stops
 because shorter alternatives concealed the distinction between plan stability
 and behavior/live acceptance. No protected meaning changed during review.
+
+## CGF bounded family corrected-plan review — 2026-10-03
+
+**Result.** The corrected plan is stable for its selected bounded Governance family
+and compact-continuation outcome. CGF-TE-01–13 are dispositioned and preserved in
+local sources. This is planning completion, not implementation or Human Acceptance.
+Execute and live trials remain excluded by the owner's exact approval.
+
+**Automatic Preflight and baseline.** Change Update returns exact commit
+`c0d5f314fe2afc7210fd0226453dd9db35a8dba5`, tree
+`d96953a3b64037bee8d9478692c8b24ab55d665a`. Immutable owner-invocation base
+`b50d21f0d554c3e10aed2282581383cdfb37d267`; Stage 2 selected-correction checkpoint
+`f4e79de9` contains the complete accepted realization and dispositions. Original
+external inspected checkpoint remains 7088318, with its two planning successors
+qualified before receipt. Exact-version OpenSpec 1.8.0 and healthy Doctor passed;
+Status reports complete spec-driven planning and the four schema-reported artifacts
+(three existing delta files). Canonical non-primary worktree, branch and actual
+startup/current/PASEO_AGENT_CWD match. Only excluded prepared-journey dirt remains,
+SHA-256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+
+**Complete-plan readiness: ready.** Re-read proposal outcome/active AE1–AE5/HA1–HA3,
+design architecture/Documentation Plan, all three deltas, full CLI-tracked ledger,
+accepted local instruction/map/docs/proof drafts, current runbook correction and
+Stage 2 source. There is one active Evidence and Acceptance Plan in proposal and
+one Documentation Plan in design; historical episodes do not create competing
+current owners. Seven added requirements plus reconciled existing blocks express
+selected contract coherently. Task 33's eight units point to exact local sections
+and F01–F37 targets, preserving semantic safeguards/exclusions/proof. Checked task
+lines are byte-identical; six unexecuted Task 32 units are historical planned text,
+not falsely completed. Apply is 230/250, 20 open: 12 prior independent proof units
+and eight current delivery units. Reviews/HA/completion stay outside delivery
+checkboxes. Missing runtime/semantic proof blocks delivery, not plan readiness.
+
+**Coverage and method.** Bounded against f4e79de9's accepted exact correction,
+with b50d21f as the prior full-plan context; Focused challenge, context-integrated
+Stage 1. Scope comprises the seven existing plan/support paths and known direct
+future Governance consumers. The owner deliberately changes instruction ownership
+and adds catalog; this is not described as “no architecture change”. However it
+retains the same command/loader/fact/state/storage boundaries and current outcome;
+no unrelated subsystem or state/permission model is replaced. The selected exact
+family direction and safeguards remain stable through Update, every changed
+surface/effect is declared, and prior proof can be rechecked claim-by-claim.
+That makes this a finite correction rather than a new general action-engine plan.
+Risk is compact boundary omission, untrusted selectors, wrong write knowledge and
+entry/progress confusion; complexity is finite configuration/source selection;
+uncertainty is later runtime consumer fit and autonomous adherence; planning edits
+are reversible. Credible simpler renderer-only/canonical-prose-only alternatives
+fail the combined inspectability and small-output outcome. No Deep/Adversarial
+premise exploration or automatic isolated Stage 1 is needed; no reviewer dispatched.
+
+**Stage 1 substantive challenge.** All required contracts are locally available:
+family vs action/operation/source-section, observed/result data vs agent semantic
+qualification, obtaining-result effects vs outgoing possible commands, A–E private
+profiles vs semantic IDs, stable rules vs changing operational evidence, individual
+atomic writes vs truthful partial persistence. Family manifest is the sole map;
+reverse incoming views derive from forward routes/edges. Optional single helper
+is implementation organization only, not another registry. Pure catalog runs
+before session initialization and exposes every section/variant/input/rule/edge/
+effect/handler. No generic run/graph scheduler, expression language or action override.
+
+Compact drafts preserve current mode meaning, authentic-message assessment,
+immediate restrictions, uncertainty stops, mode/target/authority/scope/gate
+separation and exact real qualifier. GOVERNED non-null resumes applicable current
+gate rather than recorded entry; null permits requested target inspection only.
+OPERATE behavior/contract departure and READ-ONLY effects/active-context boundaries
+are explicit. DIRECT scope needs only missing concrete approval; new protected
+implications retain explanation/GOVERNED recommendation/informed bounded choice.
+Full qualifier distinguishes false concern, genuine reset-before-destination,
+same-target reconciliation and workflow gate. Branch drift cannot classify before
+reset. Acquisition handles empty pending/rejection with authentic reconstruction,
+not rollback. Post-establishment presents conditional initial/restored/uncertain
+branches; runtime selects mode/entry only, not workflow truth. Recovery selects
+known persistence from actual handler evidence and leaves incompatible files alone.
+
+The source map includes the actual routes.mjs instruction property, loader ABCDE
+inventory guard, working-confirm assembly/digest, shared working-session profile
+consumer and interfaces dispatch/JSON behavior. It preserves strict schemas and
+renderedAgent availability rather than assuming every JSON result carries a full
+procedure. Existing opaque identity/equality remains modest compatibility;
+whole rule files may be hashed without visible full-body delivery. No live-rule
+update or new pinning state. Self-hosted cutover is tested/adopted in fresh qualified
+sessions; editing future sources cannot silently upgrade this session.
+
+Active requirements no longer require full titled bodies on healthy turns,
+universal same-mode sections/completion/reminder or branch acquisition before
+reset. Prior episode text is explicitly historical; canonical active sections
+and scenarios were replaced. Qualification delta changes only two evidenced
+contradictions, preserving fact ownership/cheap core/no lifecycle readiness.
+No roadmap text is changed; prior owner-deferred alignment remains explicit and
+no overall-fit claim is made. Four-mode/frame/entry/scope/progress and independent
+permissions remain intact.
+
+**Documentation and repository-only fidelity.** Documentation Plan assigns
+canonical instruction/standards, pure catalog/maintainer contract, owner orientation,
+testing guidance, generated/install/navigation and current/historical evidence.
+Complete section drafts and every action procedure are preserved in evidence.md;
+tasks specify adaptation boundaries and comparison/return conditions. Main path
+is selected small procedure → real qualifier when necessary → guarded operation
+→ source-owned result; catalog is optional inspection rather than normal context.
+No substantial accepted draft lives only in chat, and no task requires rediscovery
+of action inventory, route/effect architecture, conditional restoration or proof.
+Kernel stays small and parity preserved. No broad unrelated README/skill/generated
+OpenSpec integration change is required.
+
+**Evidence-method challenge and acceptance preview.** AE1 covers routes/sources/
+variants/valid references/profile compatibility/pure catalog; AE2 actual guards/
+record/note/no-op/partial persistence; AE3 authentic semantic decisions/restrictions/
+clear-first/restoration/scope; AE4 historical snapshot truth; AE5 reference/generated/
+distribution/coherence. Existing fixture group protects finite command/state risks;
+no new platform/scorer/benchmark. Exact source-delivery assertions and complete
+qualitative read-through are distinct from autonomous proof. Coarse integrity
+refusal replaces hidden-paragraph matrix; no broad live-rule experiment survives.
+Retained historical source bytes/failures stay exact and are reused only under
+matching claims. Six changed decisions may share a few existing conversations;
+only real remaining gaps receive separately authorized observations. Later-gate
+restoration needs authentic workflow history, not a fabricated frame or authored
+journey. Measured local literal samples match 1137/941/967/1112/866 bytes; output,
+tokenization/cache/billing/reliability remain separate claims.
+
+HA1 will review small understandable mode/target/entry instructions, catalog and
+initial/restored/null behaviors; HA2 informed scope, clear-first rejection/answer/
+revocation and actual recovery; HA3 source ownership/effect truth/history/documentation.
+All remain pending after legitimate delivery review. No stable-plan label waives
+runtime tests, residual semantic proof, owner acceptance or later admission.
+
+**Independent applicability and checks.** Show inventory: 73 (61 ADDED, 4 MODIFIED,
+8 REMOVED), matched to actual blocks and accepted requirement owners. All accepted
+MODIFIED scenarios remain: Phase-first 22→25, canonical surfaces 17→19, owner input
+11→12, operation 4→7. Changes deliberately qualify old routing/authority meanings
+without silent scenario omission. No added-title collision or missing modified/
+removed owner. Direct comparison and strict validator agree. New/affected local
+links and anchors resolve (233 link occurrences inspected with unchanged historical
+drafts kept historical); completed-task equality, eight-unit ledger and exact
+local draft/map/plan labels were checked. Update's unchanged documentation/
+distribution 4/4 and generated catalog checks are reusable at this identical code
+basis. Scoped diff passes. No test result is attributed to unimplemented behavior.
+
+**Stage 2 disposition.** Accept corrected plan as stable; no new material finding
+or follow-up correction batch. CGF-TE-01–13 dispositions and D1–D10 realization are
+faithfully incorporated with the recorded incomplete-delivery receiving route,
+Task 32→33 delivery-only adaptation and limited qualification-delta changes.
+The authorized qualification, planning correction and review work is complete.
+Implementation/live runs, Human Acceptance, publication/merge, completion/archive
+and Issue effects remain separately owned. Eligible next action is owner-authorized
+bounded Change Execute for Task 33 and existing residual obligations; this run
+cannot auto-enter it because exact authority expressly excludes implementation.
+
+**Checkpoint.** Substantive review relies on c0d5f314; preserve it. Review records
+use one linked update-prefixed successor under Operations, not amendment with
+unrelated dirt or automatic standalone review commit. Snapshot remains the same
+qualified Plan Review frame; verify committed bytes before return. Final identity
+and remaining dirt are obtained from Git after this review record checkpoint.
+
+Rewrite reconciliation: final owner explanation was simplified to “all 13
+findings incorporated; corrected plan stable; implementation remains excluded”,
+then validation and next eligible work. Review record preserves exact artifact/
+checkpoint/authority, profile/source distinctions, effect failures and proof gaps;
+shortening those to “passed” would wrongly equate planning with delivery/acceptance.
+No new protected meaning, permission or unresolved ambiguity was introduced.

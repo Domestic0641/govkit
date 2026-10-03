@@ -4842,3 +4842,19 @@ HA/acceptance/publication/completion/archive/Issue effects remain separate.
 **Protected correction and exact authority.** Adopt D1–D10 and the detailed local realization in [evidence.md](evidence.md#cgf-bounded-governance-family-realization--2026-10-03). Change existing proposal, design, tasks and all three existing deltas only where required, plus lifecycle records and normal snapshot/checkpoints. Replace renderer-centric architecture with source-owned eight-action inventory, single operational map, pure catalog, bounded variants, retained A–E compatibility and stable-rule assumption. Preserve four modes, v5 frame/v3 snapshot, strict input/result/private shapes, entry/scope/progress distinction, null discussion, independent receiving gates, stops/revocations, historical evidence and kernel parity. Reset remains guarded and clear-first; restoration conditional from workflow evidence, never a trusted argument. Qualification delta requires only its literal branch/integrity contradictions to change; no new supplier or readiness judgment.
 
 **Consequences and route.** Existing canonical runtime sources/tests/guides/distribution will need later delivery under separately qualified Execute; no such file is changed now. No new session migration, persistent source version, raw-message supplier, automatic execution, transaction/history/retry ledger or unrelated release/platform work. Existing roadmap reply/proof divergence remains owner-deferred; this correction has no additional strategic effect and claims no overall roadmap fit. Reuse unaffected mechanics/history; invalidate only changed presentation, source contract and semantic claims. HA1–HA3 stay pending after delivery review. Planning correction → automatic Plan Review; eventual complete Execute → originating Change Review. No implementation, live dispatch, publication, Human Acceptance, completion, archive or Issue effect in this run.
+
+## CGF bounded family planning disposition — 2026-10-03
+
+Plan Review at c0d5f314 marks the corrected plan **stable**, with CGF-TE-01–13 and
+D1–D10 faithfully preserved in proposal/design/three deltas/Task 33/current runbook
+and complete local realization. The action-family change is deliberate and bounded,
+not a claim that architecture is unchanged. See plan-review.md “CGF bounded family
+corrected-plan review” for readiness, focused assessment, fidelity, direct
+applicability, evidence/HA preview and remaining limitations.
+
+The owner-approved planning sequence is complete. Apply remains 230/250, 20 open;
+no implementation, live observation or Human Acceptance is completed. Prior
+transition/restoration decisions are retained; per-section live-rule invalidation
+and healthy full-body assembly are superseded. Existing roadmap alignment remains
+deferred. Future Execute requires separate authority and completed delivery returns
+to originating Change Review; no publication/completion/archive/Issue effect.
