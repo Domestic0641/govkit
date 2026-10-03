@@ -22,7 +22,7 @@ not permission or a reason to bypass governed qualification.
 
 ### Requirement: Governed frame meaning has one canonical shared owner
 
-The frame standard SHALL own strict current working-state structure and GOVERNED-only v5 target/entry/provenance; routing SHALL own the titled hierarchy for mode semantics, transitions, scope and replies. Governance/managed entry SHALL reference those owners. Only GOVERNED has a present-tense frame; no non-governed mode stores target/scope/authority. Absence is no state, not a mode. Derived existence/placement, phase, action, readiness, workflow directives, history, sequence, checkpoint/disposition and Next remain outside the frame. Entry compatibility and independent receiving gates remain canonical. Facts/stored bytes/display grant no authority.
+Governed-routing SHALL own current working-state meaning and GOVERNED-only v5 target/entry/provenance while strict schemas own shape; its canonical routing sections SHALL own the titled hierarchy for mode semantics, transitions, scope and replies. Governance/managed entry SHALL reference those owners. Only GOVERNED has a present-tense frame; no non-governed mode stores target/scope/authority. Absence is no state, not a mode. Derived existence/placement, phase, action, readiness, workflow directives, history, sequence, checkpoint/disposition and Next remain outside the frame. Entry compatibility and independent receiving gates remain canonical. Facts/stored bytes/display grant no authority.
 
 #### Scenario: New owner input revokes lifecycle entry without a Git delta
 - **WHEN** authentic owner input withdraws entry while Git evidence is unchanged
@@ -74,7 +74,7 @@ New messages SHALL await normal confirmation except a response to a reconstructa
 
 ### Requirement: Initial authorized-entry handoff uses the confirmed frame
 
-After Procedure A successfully establishes GOVERNED state, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. Only initial/new entry with non-null authorizedEntry SHALL invoke the shared managed handoff to the selected lifecycle skill. Same continuing governed work restored after temporary clear SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
+After Procedure A successfully establishes GOVERNED state, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. The declared post-establishment source SHALL provide conditional initial/new versus restored/uncertain guidance; only genuinely initial/new non-null entry invokes the validated selected skill admission path. Runtime result variants SHALL not mechanically infer that semantic distinction. Same continuing governed work restored after temporary clear SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
 enter its applicable admission path using the newest owner message and confirmed
 target/entry. Governance qualification SHALL NOT repeat absent a concrete
 contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
@@ -152,9 +152,13 @@ OPERATE, DIRECT and READ-ONLY SHALL persist only a descriptive current mode, nev
 
 ### Requirement: Complete canonical procedure and conditional consumers
 
-Select the complete canonical confirmation/routing procedure. Account for every original and new instruction unit. Retrieve the selected lifecycle skill and triggered shared standards before use; do not import every downstream document on every turn.
-The action SHALL supply these instructions and SHALL require the identified
-consumer to retrieve applicable sources before relying on them.
+Confirmation SHALL supply the complete selected action procedure and actual
+applicable values, not all Governance bodies on every turn. Full canonical mode/
+workflow rules remain authoritative. Healthy actions SHALL contain enough mode
+meaning/restrictions/boundaries to assess latest authentic input, safe continuation
+and a precise separate qualification source. Agent SHALL retrieve the applicable
+receiving skill/triggered standards when needed; no unrelated downstream loading.
+Stored state and selected action grant no permission or semantic applicability.
 
 #### Scenario: A lifecycle skill becomes applicable
 - **WHEN** current-request interpretation and route qualification select a candidate skill
@@ -243,10 +247,19 @@ Current-input interpretation SHALL consider authentic owner messages and consequ
 
 ### Requirement: Canonical governance surfaces support rendered projections
 
-The frame and routing standards SHALL own target/authorized-entry meaning and current-input interpretation. Governance SHALL own common authority, declaration, stop, and footer rules. The managed kernel SHALL own the invocation trigger; the selected workflow SHALL own exact admission, status, effects, checkpoint, and handoff; inert templates SHALL own confirmation display. These surfaces SHALL agree without duplicating frame state or requiring a Question/Feedback/Direction label. After confirmation completes, the assistant SHALL report mode and the applicable governed target/authorized workflow, then follow the returned mode instructions. The workflow's qualified disposition and fresh observations SHALL supply its existing footer; neither display is authority.
-One lightweight formatter SHALL own target-and-authorized-entry text for candidate, fresh accepted result, ordinary opening, and control return. A workflow MAY compose its own return reason and next recommendation around that text without ordinary revision, core-pass, provenance-array, or workspace diagnostic noise. Formatting SHALL have no qualification, state, or admission effect. The assistant SHALL report established mode and GOVERNED Target and Authorized workflow after confirmation and before continuing work; CLI output in a tool call alone SHALL NOT count. Confirmation SHALL NOT generate `Next`. Pure OPERATE SHALL display its operation
-without fabricating a BUILD/CHANGE frame. Existing lifecycle-specific footer
-and declaration fields remain where required.
+Governed-routing SHALL own full mode/target/entry/transition/restoration meaning;
+workflow-rules SHALL own shared scope/authority/questions/stops/declaration/footer.
+The managed kernel owns invocation. One Governance family manifest SHALL declare
+instruction actions, finite routes/variants/inputs/rules/edges/effects; individual
+Markdown actions SHALL own full ordered instructions. Runtime validates/observes/
+selects/interpolates/performs guarded effects and SHALL NOT invent substantive
+normal-path composition. Receiving workflow owns admission/current position/
+scope/progress/checkpoint/handoff. Source variants and formatting grant no authority.
+After semantic confirmation, assistant SHALL report qualified mode and applicable
+GOVERNED target/entry and follow selected continuation/post-establishment guidance;
+tool display alone is not reporting. Pure formatter SHALL preserve validated state/
+workflow disposition/fresh location without qualification, mutation or stored Next.
+No duplicated frame/progress or mandatory message labels.
 
 #### Scenario: Supported agent prepares its final response
 - **WHEN** the selected workflow reaches a control-return point on the supported path
@@ -266,20 +279,16 @@ and declaration fields remain where required.
 
 ### Requirement: Shared instruction authoring has one documentation owner
 
-The documentation standard SHALL own general writing requirements for clear
-agent instructions. Each confirmation stage SHALL use one self-contained,
-templated Markdown source with one title and Procedure, Facts, and Rules
-sections. Numbered procedure steps SHALL place decisions, conditions,
-submission, recovery, handoff, and stops where needed. The finite action
-definition SHALL select the source and observed facts; procedure references
-SHALL select displayed facts and rules; the generic
-runtime SHALL validate substitution and typed input/output. Neither separate
-layout copies, YAML prose/order controls, nor renderer-authored instructions
-SHALL compete with that source. Static skills identify inputs and authoritative
-sources; generated instructions supply actual observations and an exact
-executable submission. Other wrappers adopt the authoring pattern only during
-their own CLI migration. The reusable template/runtime capability remains in
-scope.
+Documentation SHALL own general writing rules. Each Governance action SHALL
+have a complete editable Markdown source and any declared fixed named sections;
+source owns decision order, boundaries, submission/recovery/stop and explicit
+rule inclusion or references. Finite manifest selects action/sections/typed facts;
+runtime validates substitution/input/output, without competing procedure prose.
+Compact continuation needs only its full current-mode procedure/values/qualification
+locator; acquisition/qualification include necessary fuller context when consumed.
+No universal three-section/completion wrapper or general template language is
+required by this bounded family. Other wrappers change only during their own
+migration; no broad framework expansion follows.
 
 #### Scenario: Author prepares a static or generated instruction
 - **WHEN** a maintainer follows the documentation standard and the selected confirmation instruction source
@@ -287,7 +296,7 @@ scope.
 
 #### Scenario: A stage changes its presentation order
 - **WHEN** an authorized revision changes the order within its single declared Markdown instruction source
-- **THEN** the public output follows that source, preserves the required three-section structure and complete submission instructions, and requires no competing YAML or renderer procedure edit
+- **THEN** the public output follows that source, preserves the complete selected decision contract and necessary submission instructions, and requires no competing YAML or renderer procedure edit
 
 ### Requirement: Supporting direct and documentation paths remain outside governed frame authority
 
@@ -373,6 +382,43 @@ workflow SHALL retain its independent gates and SHALL NOT expand authority.
 #### Scenario: Necessary authority is missing
 - **WHEN** further useful work depends on a decision or effect outside current authority
 - **THEN** the agent explains that concrete boundary and requests only the missing direction or permission
+
+
+### Requirement: Minimum-sufficient healthy continuation
+
+For mechanically reusable state, confirmation SHALL deliver the complete selected
+compact action and current state values. Preserve substantive mode meaning,
+latest-message applicability assessment, immediate holds/restrictions/revocations,
+separate scope/entry/target/gate decisions, safe next continuation and precise full
+qualification route. Healthy output SHALL not automatically include acquisition,
+other-mode definitions, full transition/reset/restoration/Continue or stop,
+initial-entry or duplicate completion/reminder. GOVERNED null admits only target
+discussion/inspection. Uncertainty stops dependent effects, not authorized
+investigation that can resolve it. Tool output is not owner-facing reporting.
+
+#### Scenario: Same-target related work continues
+- **WHEN** governed follow-up is related and still authorized
+- **THEN** compact instruction resumes current workflow/discussion without resetting or restarting entry
+
+#### Scenario: Different governed target escalates
+- **WHEN** authentic input requires a different governed target
+- **THEN** agent reads full qualifier then uses guarded clear-first destination assessment
+
+#### Scenario: OPERATE capability change
+- **WHEN** operational request changes capability behavior/contract/protected meaning
+- **THEN** stop those effects and qualify another mode rather than ordinary use
+
+#### Scenario: DIRECT scope qualification
+- **WHEN** concrete added scope leaves DIRECT applicable
+- **THEN** obtain only missing approval; new protected implications get explanation/GOVERNED recommendation/informed bounded choice without automatic reset
+
+#### Scenario: READ-ONLY effects or active work
+- **WHEN** standalone follow-up requires effects or belongs to active work
+- **THEN** qualify before dependent effects and retain active context where applicable
+
+#### Scenario: Material uncertainty
+- **WHEN** stored frame applicability or current workflow/gate is materially uncertain
+- **THEN** stop affected effects, reconstruct with the owning sources and permit bounded authorized investigation
 
 ## MODIFIED Requirements
 
@@ -486,7 +532,7 @@ Private state SHALL use one current working state or explicit empty, small core,
 
 ### Requirement: Canonical concise governance surfaces
 
-The kit SHALL give each meaning/procedure one canonical owner: managed root/template short invocation trigger with frame-confirmation-only answer exception; governed-routing frame semantics, mode definitions, entry selection and ordered-rule references; workflow-rules shared clarification/authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; inert A–E sources instruction order; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
+The kit SHALL give each meaning/procedure one canonical owner: managed root/template short invocation trigger with frame-confirmation-only answer exception; governed-routing frame semantics, mode definitions, entry selection and ordered-rule references; workflow-rules shared clarification/authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; complete individually inspectable action sources for instruction order, single family operational map, retained A–E observation profiles; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
 
 Ordinary new messages SHALL await confirmation. The sole exception is a response to a reconstructable question or clarification during unfinished frame confirmation that does not materially change intent or introduce unrelated direction. It resumes that same confirmation and expires on consumption, supersession, completion or control passing elsewhere. Lifecycle, operational, DIRECT and ordinary discussion answers SHALL confirm normally. Replies materially changing intent or introducing unrelated direction require whole-message entry; related clarification resumes the pending step. State/labels/facts/display never grant authority. Only GOVERNED has a current frame. Unchanged continuation writes no accepted state; an explicitly allowed private observation note is disclosed in structured effects and maintainer guidance. Missing/failed confirmation stops dependent work without a renamed immutable-source fallback. Remote-only external advisors follow exact advisory handoff and gain no local mutation/runtime authority; qualified local advisors follow installed entry.
 

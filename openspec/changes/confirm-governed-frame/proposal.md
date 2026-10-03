@@ -1,9 +1,52 @@
 ## Current CWS correction — 2026-10-01
 
+### Approved bounded Governance action family — 2026-10-03
+
+Provide small, complete healthy confirmation through one inspectable Governance
+command family. Ordinary output contains the selected compact procedure and
+actual state values; materially different acquisition, qualification,
+post-establishment and recovery instructions have their own editable sources.
+The existing family manifest declares their routes, bounded variants, input
+sources, rule references, possible next commands and session effects.
+
+This owner-approved successor replaces the renderer-centric/full-rule replay
+architecture and any per-hidden-section live rule invalidation in earlier plans.
+The [complete local realization](evidence.md#cgf-bounded-governance-family-realization--2026-10-03) preserves D1–D10, exact healthy and rare-path
+drafts, canonical replacements, finite routing/effects, mutation map F01–F37,
+documentation drafts, measurement provenance and proof/stop conditions. The
+owner answered “Approve” to local CGF-TE-01–13 qualification/disposition → Change
+Update → Plan Review. Implementation and live trials are excluded from this run.
+
+Preserve four modes, governed target/authentic entry provenance, null discussion,
+exact action scope, immediate restrictions, same-target authority reconciliation,
+independent workflow gates, clear-first reassessment and restoration without
+entry restart. Entry authority never becomes a workflow cursor. Reuse the public
+command, loader, fact catalog, private schemas, safe storage and A–E observation
+profiles. Add only finite family declarations, missing source procedures and pure
+catalog inspection. Factual placeholders and result-derived bounded sections
+cannot certify intent, approval, workflow progress or restoration.
+
+Exclude a generic framework/DSL, free-form instruction arguments, automatic
+dispatch, workflow/history/rollback state, hot-rule reload, per-section invalidation
+and persistent version/pinning service. Rules are stable in supported sessions;
+retain valid locators, actual context/state safeguards and a modest existing
+sourceIdentity compatibility guard. Test revised sources in fresh isolated fixture
+sessions; adoption remains at the supported qualified boundary.
+
+Acceptance requires independent route/effect/source/variant checks, complete
+output/catalog read-through, current byte measurements and only residual semantic
+observations justified by changed claims. No universal byte quota or token/billing/
+reliability claim. Existing roadmap alignment stays deferred; no roadmap effect
+or overall-fit claim. Human Acceptance and completion remain separate.
+
 ### Approved final transition and continuation correction — 2026-10-03
 
+Historical decision episode. Preserve its source and unaffected meaning; the
+current bounded-family section replaces its conflicting output/architecture/proof
+choices. These predecessor composition instructions are not an execution source.
+
 The owner approved local disposition of CGF-S1-01–07, detailed preservation and
-Change Update → Plan Review. This correction controls conflicting October 2
+Change Update → Plan Review. Its preserved clear-first/restoration meaning controls conflicting October 2
 transition, rejection, establishment and completion-output wording below;
 historical proposal sections and original evidence remain unchanged. The
 [complete local realization](evidence.md#cgf-accepted-correction-realization--2026-10-03)
@@ -69,6 +112,10 @@ writes and Plan Review, not live dispatch, acceptance or roadmap effects.
 
 ### Approved intent, output and recovery correction — 2026-10-02
 
+Historical decision episode. Preserve its source and unaffected meaning; the
+current bounded-family section replaces its conflicting output/architecture/proof
+choices. These predecessor composition instructions are not an execution source.
+
 The owner approved all itemized confirmation feedback, stronger authorized
 continuation, mode-aligned declarations/footers, selective shared-rule delivery
 and bounded recovery improvements. The [design realization](design.md#approved-intent-output-and-recovery-correction--2026-10-02)
@@ -82,13 +129,15 @@ proof, roadmap, acceptance, publication and completion boundaries are unchanged.
 
 ### Approved confirmation simplification — 2026-10-02
 
+Historical decision episode. Preserve its source and unaffected meaning; the
+current bounded-family section replaces its conflicting output/architecture/proof
+choices. These predecessor composition instructions are not an execution source.
+
 The owner approved clearer mode definitions, a local definition of protected
 project meaning, and approval only for changing an established mode or governed
 target during confirmation. Initial establishment and authority reconciliation
 need no additional approval; explicit direction supplies transition approval.
-Different activities within the same mode no longer reset state. Separate mode
-selection from shared instructions delivered after establishment and unchanged
-continuation. Simplify the kernel, procedures and effect disclosure. The
+Different activities within the same mode no longer reset state. The predecessor separated mode selection from shared instruction assembly; the current family now gives healthy and post-establishment distinct complete sources. Simplify the kernel, procedures and effect disclosure. The
 [design correction](design.md#approved-confirmation-simplification--2026-10-02)
 owns exact definitions, source placement, delivery and proof obligations.
 Historical evidence, pending live/HA tasks, and independent workflow/effect gates
@@ -99,7 +148,7 @@ remain. This correction grants no roadmap or publication effects.
 
 The predecessor keeps a frame as memory even when the owner leaves governed work, repeats broad classification, and requires separate authority-amendment mechanics. The approved outcome is one small **current working state**, with instructions tailored to continuing that state. It remains Item 1 of the [reviewed roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits).
 
-This section, the current CWS design, three deltas and successor Task 30 control new delivery. Older proposal/design sections and checked Task 29.1–29.8 describe predecessor contracts; they are historical, not CWS proof. Task 28.10 remains open. The complete [CWS packet](evidence/cws-stage1-packet.md), [six dispositions](findings.md#current-working-state-packet--plan-review-stage-2-2026-10-01), and [approved transport correction](findings.md#sequential-session-transport--owner-approved-correction-and-roadmap-handoff-2026-10-01) preserve exact realization. The approved sequential-session transport replaces the packet's stronger observation guarantee; the [closure correction drafts](design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts) and [recovery procedure](design.md#fresh-session-and-partial-establishment-recovery) additionally control its affected reply, note and old-schema paths.
+The current bounded-family section/design, three reconciled deltas and Task 33 control changed delivery; independent earlier Task 30 proof obligations remain. Older proposal/design sections and checked Task 29.1–29.8 describe predecessor contracts; they are historical, not CWS proof. Task 28.10 remains open. The complete [CWS packet](evidence/cws-stage1-packet.md), [six dispositions](findings.md#current-working-state-packet--plan-review-stage-2-2026-10-01), and [approved transport correction](findings.md#sequential-session-transport--owner-approved-correction-and-roadmap-handoff-2026-10-01) preserve exact realization. The approved sequential-session transport replaces the packet's stronger observation guarantee; the [closure correction drafts](design.md#owner-answer-branches--corrections-to-the-accepted-procedure-drafts) and [recovery procedure](design.md#fresh-session-and-partial-establishment-recovery) additionally control its affected reply, note and old-schema paths.
 
 ### Accepted correction and current limits — 2026-10-02
 
@@ -116,26 +165,28 @@ that divergence is resolved, and changes no roadmap status, pointer or dependenc
 
 ### Approved documentation consolidation — 2026-10-02
 
+Historical decision episode. Preserve its source and unaffected meaning; the
+current bounded-family section replaces its conflicting output/architecture/proof
+choices. These predecessor composition instructions are not an execution source.
+
 The owner approved consolidating the agent's decision rules and separating user
 and maintainer guidance. `standards/governed-routing.md` now owns frame meaning,
 mode and entry selection, the entry table, and questions during confirmation.
 Retire root `GOVERNANCE.md` and `standards/governed-frame.md` after migrating all
 current consumers. Keep invocation in the kernel, ordered decisions in CLI
 procedures, user explanation in getting-started guidance, and storage/runtime
-details in the runtime reference. The CLI includes one shared clarification
-reminder before each procedure and gives a short admission instruction after
-establishment. Preserve the current exception, permissions, state contracts,
+details in the runtime reference. The predecessor CLI included shared clarification/completion assembly. The bounded-family successor replaces that output ownership while preserving semantic clarification and independent admission. Preserve the current exception, permissions, state contracts,
 recovery and all remaining proof/acceptance boundaries. This refines source
 placement and wording, not mode or lifecycle behavior.
 
 ### What Changes
 
 - **BREAKING:** Persist exactly `governed`, `operate`, `direct`, or `read-only` as current working mode. Only GOVERNED carries the small v5 target/entry frame. Absence is no state, not a fifth mode; unresolved meaning is a procedural stop. Related questions retain their current activity.
-- Return complete Procedure A only for no state/reset, and narrow B–E for existing modes. Unchanged continuation ends confirmation without accepted-state/frame/provenance writes. An approved departure clears current mode/frame, returns A directly, and requires fresh establishment; historical snapshots cannot revive permission.
+- Return complete establishment for no state/reset, compact mode actions for valid healthy state and separate qualification for branch drift. A–E remain private compatibility profiles, not the semantic action inventory. Unchanged continuation ends confirmation without accepted-state/frame/provenance writes. An approved departure clears current mode/frame, returns A directly, and requires fresh establishment; historical snapshots cannot revive permission.
 - **BREAKING:** Ordinary public journey is no-argument confirmation, `reset`, and `establish --state -` with complete semantic JSON. Remove ordinary requalify/amend/submit and copied-token interfaces. Snapshot remains a separately authorized workflow checkpoint of live GOVERNED only.
 - Inferred transitions require a recommendation, reason and owner approval; leaving GOVERNED requires explicit approval, which clear current Direction can already provide. DIRECT requires informed concrete scope after warning about protected implications and recommending GOVERNED. Canonical policy must permit this bounded choice while retaining artifact, placement, security, publication and other-owner gates.
 - Only a direct answer within a specific reconstructable question asked by active frame confirmation because it cannot yet finish resumes that same confirmation without recursion. The exception ends on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and ordinary discussion questions do not qualify: their owner answers confirm normally. New/mixed requests confirm the whole message; restrictions and revocations apply immediately.
-- Immediately after Procedure A establishes a new GOVERNED frame with non-null entry, render one shared Initial authorized-entry handoff from already-validated canonical route metadata. Tell the agent to read the exact selected skill now and use its admission path with the confirmed target/entry and newest message. Do not repeat Governance qualification absent a concrete contradiction. Null entry admits no lifecycle skill. Later automatic successors may differ from originating entry under their independent gates.
+- Successful establishment returns the declared after-establishment action using validated metadata. Its conditional procedure qualifies genuine initial/new skill admission versus same-work current-gate restoration from workflow evidence; null admits no lifecycle. No substantive guidance remains hidden in renderer/route code. Later handoffs preserve applicable originating entry and independent gates.
 - Support one active governance decision per qualified agent session. Confirmation may write one bounded private observation note, while accepted state and project files remain unchanged. Reset/establish compare binding and observed generation under lock and refresh the sole note to the resulting empty or established state. The current note supports sequential freshness; it does not exempt a later workflow answer from ordinary confirmation. A new confirmation cancels the old pending decision. Overlapping decisions in the same session are unsupported: a replaced note with unchanged accepted generation cannot distinguish an old semantic caller. This is voluntary discipline, not enforcement.
 
 - Return explicit yes/no/unclear/new-or-mixed branches at pending questions. Additional approval within the same DIRECT task continues without resetting mode; OPERATE supplies the complete DIRECT rules before offering that choice.
@@ -144,7 +195,7 @@ placement and wording, not mode or lifecycle behavior.
 ### Capabilities
 
 - **New:** `agent-action-runtime` — bounded current-state/public-command/rendering/private-state and checkpoint contracts; this capability remains new relative to accepted specs.
-- **Modified:** `governance-action-qualification` — selected fact catalog, source coverage, full titled rule rendering and bounded observation-note contract.
+- **Modified:** `governance-action-qualification` — selected fact catalog, source coverage, explicit included versus referenced rules, stable sources and bounded observation-note contract.
 - **Modified:** `governed-work` — working-mode semantics, transition and informed DIRECT approval, procedural replies, canonical ownership and independent gates.
 
 ### Impact and preserved boundaries
@@ -155,7 +206,7 @@ Canonical runtime/instruction/documentation surfaces and exact treatments are in
 
 #### Automated Evidence 1: State, acquisition and instruction selection
 
-Use the October 3 correction for state-first initial/new-entry, unchanged-continuation and same-work-restoration outputs, selected route/provenance and READ-ONLY completion. Directly inspect procedural clarity; source-presence checks prove delivery only. Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection with unchanged old record/note bytes and normal establishment in a genuinely fresh supported session; actual A/B/C/D/E selection; complete titled rule bodies once and purpose-labelled facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
+Use the October 3 correction for state-first initial/new-entry, unchanged-continuation and same-work-restoration outputs, selected route/provenance and READ-ONLY completion. Prove all eight instruction actions, derived incoming routes, source/anchor/input safety, unknown-variant refusal and pure catalog without directory/lock/record/note creation. Directly inspect procedural clarity; source-presence checks prove delivery only. Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection with unchanged old record/note bytes and normal establishment in a genuinely fresh supported session; independent declared action/variant routing, shared A–E compatibility mapping, complete selected source and purpose-labelled acquisition facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
 
 #### Automated Evidence 2: Mutation, isolation and recovery
 
@@ -163,7 +214,7 @@ Prove reset before unresolved destination approval, empty waiting/interruption, 
 
 #### Automated Evidence 3: Authority, transition and reply semantics
 
-The October 3 realization controls transition/reply expectations: clear-first assessment, explicit exact-destination approval without duplicate question, rejection reconstruction with no revoked-authority revival, and same-work restoration to the applicable current workflow/gate. authorizedEntry never supplies current lifecycle position. Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, explicit affirmative/negative/unclear replies versus new/mixed messages, same-task additional DIRECT approval without mode reset, complete DIRECT rules when C offers that route, entry changes, holds/revocations, and no permission from mode labels. Successful initial establishment deterministically hands off through the selected skill’s own gate; null enters no skill. Distinguish a confirmation question/direct answer from a workflow question/normal confirmation. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
+The October 3 realization controls transition/reply expectations: clear-first assessment, explicit exact-destination approval without duplicate question, rejection reconstruction with no revoked-authority revival, and same-work restoration to the applicable current workflow/gate. authorizedEntry never supplies current lifecycle position. Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, explicit affirmative/negative/unclear replies versus new/mixed messages, same-task additional DIRECT approval without mode reset, DIRECT informed-choice qualification before new protected implications, entry changes, holds/revocations, and no permission from mode labels. Successful establishment deterministically returns conditional source guidance; the agent qualifies initial entry versus restoration and the applicable skill gate; null enters no skill. Distinguish a confirmation question/direct answer from a workflow question/normal confirmation. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
 
 #### Automated Evidence 4: Checkpoint and historical truth
 
@@ -171,7 +222,7 @@ Only live GOVERNED can snapshot. Other modes refuse without fabricating a frame;
 
 #### Automated Evidence 5: Complete delivery and coherence
 
-Validate delta archive applicability, strict OpenSpec, schemas/catalog and generated projections, source/template parity, distribution/navigation, links and scoped diff. Test all canonical routes, safe skill-path/frontmatter resolution, route metadata consumption, shared initial handoff rendering, null-entry rendering and preservation of later automatic handoffs. Reconcile claim-by-claim evidence and Documentation Plan work. Fixed-interface tests do not prove semantic judgment or writing quality. Update existing testing guidance/inventory for changed groups and justified triggers, limits and evidence reuse.
+Validate delta archive applicability, strict OpenSpec, schemas/catalog and generated projections, source/template parity, distribution/navigation, links and scoped diff. Test all canonical routes, safe skill-path/frontmatter resolution, route metadata consumption, declared post-establishment variants, partial-recovery source delivery, null-entry rendering and preservation of later automatic handoffs. Reconcile claim-by-claim evidence and Documentation Plan work. Fixed-interface tests do not prove semantic judgment or writing quality. Update existing testing guidance/inventory for changed groups and justified triggers, limits and evidence reuse.
 
 #### Proof Method Gate: Focused mechanics, bounded semantic probes and one integration smoke
 
@@ -193,13 +244,15 @@ is not an overrun or semantic failure. Inspection and focused deterministic
 checks precede any paid observation; unchanged claims need no ceremonial rerun.
 
 **Mechanical proof.** Focused checks cover strict four-mode/GOVERNED-only state,
-A–E selection, acquisition/catalog/source coverage, entry compatibility,
+semantic action/variant routing with A–E compatibility, acquisition/catalog/source coverage, entry compatibility,
 reset/true-empty/establish/no overwrite, generation and binding isolation,
-malformed/missing notes, selected-source freshness, snapshot ownership,
+malformed/missing notes, retained coarse source integrity under stable rules, snapshot ownership,
 route inventory and safe skill-path/frontmatter resolution, shared handoff and
 null rendering, managed parity, unchanged-continuation state/project effects,
 private-note effects and relevant failure/recovery. Successful mechanics do
 not prove semantic judgment.
+
+**Current residual selection.** The bounded-family realization's “Residual semantic observation and runbook reconciliation” controls changed proof: six decisions (governed continuation/target boundary, operational protected change, DIRECT scope/informed choice, READ-ONLY departure, later-gate restoration), normally shared across a few conversations. Reconcile existing A–E prompts and actual traces before dispatch; no automatic new suite or mandatory replay/turn quota. Each uncovered decision needs only its cheapest faithful separately authorized observation. Per-section hot-rule trials and full-body/reminder assertions are withdrawn. Existing final A may still supply component/composition evidence under its unchanged capture contract.
 
 **Semantic proof.** Assess each named agent decision separately. Use the approved
 conversations below for related events requiring real continuity; residual
@@ -213,7 +266,7 @@ indivisible journeys. A failure does not erase or block unrelated probes.
 If Update continuity is still decision-bearing, use a genuine later requirement
 change, never an omission that correct earlier authoring must fail to repair.
 
-The approved [five-conversation runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
+For unchanged claims, the approved [five-conversation runbook](evidence.md#approved-minimum-viable-test-regime--execution-runbook)
 now supplies the concrete selection. Its short turns may share a conversation
 where real prior authority or a pending question is the subject of the check;
 assess each decision separately. Do not split every decision into a new subject
@@ -277,7 +330,7 @@ adding an executable test group or rewriting historical captures.
 
 #### Human Acceptance 1: Tailored state and acquisition
 
-Show the five starting conditions (absence plus four modes), cheap continuation, exact acquisition, initial authorized-workflow handoff and null-entry discussion/inspection, with observed results and limits.
+Show the five starting conditions (absence plus four modes), compact understandable continuation, pure catalog/action inspection, exact acquisition, conditional initial/restored authorized-workflow guidance and null-entry discussion/inspection, with observed results and limits.
 
 #### Human Acceptance 2: Owner control and recovery
 
@@ -285,7 +338,7 @@ Show approved/refused transitions, informed bounded DIRECT, confirmation-questio
 
 #### Human Acceptance 3: Ownership and truthful evidence
 
-Show the rule hierarchy and one complete establishment procedure, private mechanics/effects, snapshot ownership, current-only schemas, preserved history, coherent documentation and deferred placement. HA1–HA3 remain explicit owner decisions after the legitimate delivery review. Planning approval grants no implementation, canary, publication, merge, archive, completion or Issue closure.
+Show the rule hierarchy, individually editable actions and one complete establishment procedure, catalogued command/effect contracts, private mechanics/effects, snapshot ownership, current-only schemas, preserved history, coherent documentation and deferred placement. HA1–HA3 remain explicit owner decisions after the legitimate delivery review. Planning approval grants no implementation, canary, publication, merge, archive, completion or Issue closure.
 
 <a id="current-issue-99-target-acquisition-correction--2026-09-28"></a>
 

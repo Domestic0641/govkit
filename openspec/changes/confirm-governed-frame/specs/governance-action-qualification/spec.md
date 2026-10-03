@@ -2,7 +2,7 @@
 
 ### Requirement: No-state acquisition receives a compact governed-target catalog
 
-Procedure A/no-state/reset SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy B–E SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Procedure A SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Valid same-session branch reassessment also selects A and its catalog.
+Procedure A/no-state/reset SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy B–E SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Procedure A SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Valid same-session branch reassessment uses A-compatible observations but selects the branch qualification action; any internally retained catalog cannot instruct destination classification before guarded reset. Empty-state acquisition follows reset.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
@@ -58,11 +58,20 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation participates in current qualification integrity
 
-Selected decision-bearing procedure/rule/schema/fact presentation identity SHALL be bound into the sole private observation context. Establishment SHALL recheck relevant selected sources, binding, current schema and privately observed generation under lock; stale context refuses before accepted-state write. No public generation/request/hash argument SHALL be required. Confirmation SHALL not hash all Governance sources or construct a dependency graph. One active decision per session is supported; a new confirmation cancels prior pending meaning voluntarily, and unchanged-generation overlapping decisions are explicitly unsupported.
+The sole private observation SHALL retain opaque sourceIdentity and the existing
+bounded compatibility equality check. Relevant binding/schema/observed generation
+and selected target evidence SHALL be rechecked under lock before writes; stale
+operational context refuses without public hash/generation/request arguments.
+Canonical Governance/action rules are stable in supported sessions. Bounded
+integrity MAY use declared family/procedure files, mechanical sources and whole
+canonical routing/shared-rule files without per-section/transitive invalidation,
+hot reload or persistent version service. Source integrity does not imply rule
+body delivery. One active sequential decision remains supported; new confirmation
+abandons prior pending meaning and unchanged-generation overlap is unsupported.
 
-#### Scenario: Fact presentation changes after observation
-- **WHEN** selected decision-bearing source changed before establishment
-- **THEN** establishment refuses without changing state and directs ordinary confirmation
+#### Scenario: Bounded source integrity differs before write
+- **WHEN** the retained opaque compatibility identity differs before establishment
+- **THEN** establishment refuses without changing accepted state; this supplies no supported live-rule update or per-section dependency system
 
 #### Scenario: Observed generation is stale
 - **WHEN** accepted generation changed before reset or establishment

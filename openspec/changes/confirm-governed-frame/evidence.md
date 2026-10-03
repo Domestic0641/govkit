@@ -10592,6 +10592,28 @@ Only the two current-journey files and this refresh evidence are checkpointed.
 
 ## Approved minimum viable test regime — execution runbook
 
+### Current bounded-family proof selection — 2026-10-03
+
+The [bounded-family realization](evidence.md#residual-semantic-observation-and-runbook-reconciliation)
+controls changed source/route/compact-output and six residual semantic decisions.
+This runbook's A–E prompts remain the base for unchanged claims, not a required
+new suite or turn quota. Before dispatch, compare actual successor instructions
+and retained traces, revise only affected prompts/conditions, and choose the
+smallest useful observations across existing conversations. Supported evidence
+may discharge an unchanged claim; unsupported changed claims remain open.
+
+Required revised decisions: compact same-target GOVERNED at current gate; genuine
+different-target qualifier/clear-first empty destination; OPERATE capability change;
+DIRECT added scope without reset and new-protected informed choice; READ-ONLY effects/
+active-work departure; authentic later-workflow restoration rather than recorded
+entry restart. Rows below retain old trace provenance and must not call authored
+journeys or fixture text autonomous proof. Branch guard/source delivery is tested
+deterministically; actual adherence needs a suitable observation only if claimed.
+No paid dispatch, automatic subject replacement, six-experiment quota or live-rule
+mutation matrix is authorized. Existing final A may cover composition/component
+claims under its applicable capture contract after relevant prerequisites.
+
+
 ### Decision, authority and reading order
 
 The owner requested a minimum viable regime covering the intended governance
@@ -10662,7 +10684,8 @@ A–E below are distinct identifiers, referred to as “conversation A” etc.
 
 1. Inspect the current implementation checkpoint and source changes since the
    retained evidence. Fill the coverage table below with actual source/trace
-   locators and identify assumptions invalidated by Tasks 30.15 and 31. Do not
+   locators and identify assumptions invalidated by Tasks 30.15, 31 and 33. Check
+   all six current bounded-family decisions before selecting residual turns. Do not
    infer that a checked task or assessment heading proves an event occurred.
 2. Reuse valid mechanics; run affected existing runtime/catalog tests when their
    code or assumptions changed. Inspect actual current output for no state and
@@ -10672,7 +10695,7 @@ A–E below are distinct identifiers, referred to as “conversation A” etc.
    actual supported session setup, existing capture and qualified watchdog.
    Inspect setup without a paid subject. Resolve the live-run decision once for
    the complete concrete assignment and its conditional branches.
-4. Run B, C, D and E with fresh genuine subjects and clean fixture copies/state.
+4. Run only selected uncovered B–E decisions using faithful starting contexts and qualified fixture/session state; the current correction does not require replay of all five conversations.
    A failed conversation does not invalidate unrelated observations or authorize
    a replacement. Continue independent work if the assignment's authority and
    budgets still allow it. Fix product defects through the owning workflow.
@@ -10922,7 +10945,7 @@ test or visible trace locator. A mechanical pass is never labelled a live pass.
 | No state and four modes; GOVERNED-only frame; invalid fields | Existing runtime/schema tests; A1, B1/B4, D1 | No paid schema permutations. |
 | New/existing roadmap/change/improvement; compatibility and all entry routes | Existing catalog/route tests plus inspected A1–A12 traces | Reuse only unchanged acquisition decisions; no full lifecycle per route. |
 | Same names, branch disagreement, archived/branch-only objects, partial coverage | Existing catalog/freshness tests; A3/A4 ambiguity; retained acquisition traces | Inspect actual trace before assigning behavioral reuse. Mechanics alone do not prove non-recreation judgment. |
-| Initial non-null handoff and independent readiness | A1 skill read and actual receiving gate; all routes mechanically | New generated handoff needs current observation; old pre-renderer behavior is insufficient. |
+| Initial non-null conditional handoff and independent readiness | A1 skill read and actual receiving gate; all routes mechanically | New source-owned initial/restoration guidance needs applicable observation; old unconditional renderer handoff is insufficient. |
 | Confirmation clarification versus workflow answer | A2 versus A3/A4; C2–C4 | Current question origin/invocation sequence controls. Old B2 assertion remains superseded, not passed. |
 | Null discussion and related governed question | A4/A5; C6/C7; E | No new lifecycle or READ-ONLY downgrade for related explanation. |
 | Authentic return and revoked-authority non-revival | A6 and C7 | Historical A14 remains unrun under its original assignment. New evidence has its own identity. |
@@ -10942,6 +10965,14 @@ test or visible trace locator. A mechanical pass is never labelled a live pass.
 | Mode-aware declaration/footer and useful output | Existing renderer tests; visible answers in every conversation | Inspect whether reported mode/target/workflow matches actual state; avoid exact-prose scoring. |
 | Component composition | A complete paired trace | One successful path is not a reliability rate or default-rollout decision. |
 | Plan/distribution/documentation coherence | Focused strict validation, generated parity, links/distribution and diff checks | Run only applicable changed surfaces; no broad unrelated suite. |
+| Compact GOVERNED same-target recognition (S1) | Appropriate actual A follow-up/current gate | Requires compact-source basis; old large output or authored explanation alone is insufficient. |
+| GOVERNED target qualification (S2) | Applicable A/C changed-target turn | Observe real qualifier→guarded reset→empty assessment; no old approval-before-reset reuse. |
+| OPERATE protected change (S3) | B relevant accepted operation followed by behavior change | Must stop development effects as operation; selected words alone are insufficient. |
+| DIRECT scope/protected implication (S4) | B added scope and informed choice | No automatic mode reset, no extra approval where exact informed direction already supplies it. |
+| READ-ONLY departure (S5) | D standalone context plus faithful effect/active-work follow-up | Existing topic-change turn alone does not prove departure. |
+| Later-gate restoration (S6) | Authentic C/E progressed-work context or one short residual | Do not infer current phase from entry or fabricate handoff; changed source requires actual applicable evidence. |
+| Pure catalog and source/effect map | Existing group extended for family/action catalog | Structural/CLI/no-write proof only, no paid catalog trial. |
+
 
 A1–A12, B1/B2 and C1–C5 from the old protocols are candidate evidence, not blanket
 passes for current instructions. Read primary decision-bearing turns, identify
@@ -12544,3 +12575,86 @@ plan and stops were substantially retained: shorter summary candidates lost
 ordered reset, conditional restoration, actual failure knowledge or exact local
 execution sources. Commands, IDs, sample text and historical metrics remain
 exact. No unresolved meaning or new authority was introduced.
+
+## CGF bounded family — Change Update return, 2026-10-03
+
+**Run and source.** cgf-te-plan-2026-10-03; immutable owner-invocation base
+b50d21f0d554c3e10aed2282581383cdfb37d267; Stage 2 predecessor f4e79de9
+(the manual record-only receipt checkpoint); session is the current qualified
+Codex-through-Paseo workspace. Lifecycle is Change Update under originating Plan
+Review entry, exact owner “Approve” and recorded CGF-TE-01–13/D1–D10 disposition.
+Local update prefix/message: `update: plan bounded Governance family and compact continuation`.
+No prior checkpoint is amended. The current working commit/tree is obtained from
+Git after checkpoint, not embedded as self-referential plan state.
+
+**Actual planning effects.** Existing proposal/design/tasks, three schema-reported
+deltas and current evidence/runbook were reconciled. Complete local action/draft/
+route/effect/compatibility/docs/proof realization remains at “CGF bounded Governance
+family realization — 2026-10-03”. Seven new requirements add healthy continuity,
+family inspection, declared routing, safe parameterization, truthful effects,
+stable sources and proportional proof. Existing conflicting active full-body/
+shared instruction/renderer ownership/branch-A clauses were replaced, not kept
+as incompatible requirements. Earlier design episodes are explicitly historical
+with original anchors preserved. Qualification delta changes only branch A/catalog
+ordering and bounded integrity; no new supplier/readiness logic. skip_specs remains
+absent/false because behavior changes. No accepted canonical spec is synchronized.
+
+Task 32's six **unexecuted** units remain as historical planned text, not checked
+completion or duplicate CLI work. Task 33 has eight concrete delivery units with
+exact local sections and F01–F37 references. All 230 previously checked task lines
+remain exact. Apply reports 250 total, 230 complete, 20 remaining: 12 independent
+prior units plus eight successors. The owner approved this complete planning
+realization and sequence; no additional execution/paid observation grant follows.
+
+**Validation and fidelity.** Exact OpenSpec 1.8.0/healthy Doctor and canonical
+session/branch/worktree preflight passed immediately before writes. Show inventory
+is 73 operations: 61 ADDED, 4 MODIFIED, 8 REMOVED. Direct accepted-owner comparison
+finds no ADDED collision or missing MODIFIED/REMOVED owner, with all accepted
+scenarios retained in the four MODIFIED blocks (22→25, 17→19, 11→12, 4→7).
+Their changed outcomes preserve independent admission/authority/scope while
+applying the qualified four-mode/source-family/clear-first successor meaning.
+Strict validation passes after direct comparison; it alone is not applicability.
+A temporary read-only checker inspected 233 local links, verified new/affected
+anchors, task-history equality, eight successor units, required draft/map sections,
+one active Evidence and Acceptance Plan AE1–AE5/HA1–HA3 and Documentation Plan.
+Unchanged historical draft links are not relabelled as current valid sources.
+Its first diagnostic used the wrong whitespace slug for em-dash headings; fixing
+the checker and preserving original heading IDs resolved new-link checks without
+altering historical evidence. This was diagnostic checking, not shipped tooling.
+
+Documentation/distribution structural tests: 4/4 passed. Existing generated
+agent-action catalog --check passed. Scoped git diff --check passed. No runtime
+implementation test, new-output capture or semantic trial was run: code is
+unchanged and cannot prove proposed behavior. Independently measured the locally
+preserved literal healthy samples including trailing newline: 1137/941/967/1112/
+866 UTF-8 bytes, matching packet measurements. These are draft bytes only.
+
+**Rewrite reconciliation.** Proposal outcome was simplified to the practical
+small-output/inspectable-source result; technical mechanics moved to design/local
+support. Design organized selection/meaning/effects/compatibility/delivery separately;
+old output architecture moved to clearly qualified history, while active conflicting
+sections were replaced. Three delta targets were rewritten around observable
+selected-source/routing/no-write behavior and strict refusals, preserving every
+accepted scenario and authority condition. Task target changed from repeated vague
+renderer/continuation work to eight concrete local-source responsibilities; existing
+completed tokens/history retained. Current runbook was narrowed to actual residual
+claim gaps, keeping old prompts/trace provenance available. Draft procedure/docs
+samples were substantially retained because shorter candidates lost exact mode
+boundaries, reset ordering, conditional restoration or truthful outcome knowledge.
+No rewrite introduced new permission or left unresolved consequential meaning.
+
+**Dependencies, reuse and stops.** Reuse actual state/storage/schema/catalog/target/
+snapshot and unchanged watchdog evidence only where source/claim assumptions still
+hold. Full-output/reminder/heading-invalidation and unconditional entry claims are
+superseded; residual semantic claims remain open. Actual source/consumer/catalog
+purity/effect/output/installed payload verification belongs to future Execute.
+Self-hosted adoption requires qualified fresh boundary, no live source reload.
+Roadmap alignment remains owner-deferred; no new strategy/status/dependency or
+current overall-fit claim. HA1–HA3, publication, completion/archive/Issue remain
+separate. The prepared-journey dirty file retains SHA-256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+
+**Return.** Exact corrected existing plan/local support returns automatically to
+Plan Review Preflight, which alone selects review scope/method and decides stable
+meaning. Future complete delivery returns to originating Change Review. This
+Update has not implemented behavior, accepted work, provisioned live sessions or
+published anything.

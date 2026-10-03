@@ -117,25 +117,24 @@ Confirmation SHALL NOT persist or require a transient `Next` frame field or stor
 
 ### Requirement: Successful establishment renders one canonical initial handoff
 
-After Procedure A establishes GOVERNED state, the runtime SHALL use resolved canonical authorizedEntry metadata in one shared renderer with safe conditional guidance: initial/genuinely new destination reads the selected skill and applies admission; same continuing governed work after temporary clear resumes applicable current workflow/gate. The agent owns this classification from procedural context and workflow-owned evidence. The runtime SHALL NOT unconditionally invoke entry for every establishment, add restoration flags/current-workflow state or infer progress from authorizedEntry. Uncertain continuation SHALL reconstruct from workflow-owned records, predecessor results, target state and current direction or stop.
-Governance's Entry routes table SHALL remain the sole route inventory, owning
-route ID, skill locator and concise purpose. Route resolution SHALL validate
-the selected inventory member, route naming, safe real repository skill path
-and matching skill frontmatter. Rendering SHALL consume the already-validated
-metadata rather than discard it or reconstruct a second route registry.
-For non-null entry, output SHALL identify route ID, exact skill path, available
-display label and a conditional instruction to read/enter that skill's applicable admission path for initial/new entry using the newest owner message and confirmed frame; same-work restoration SHALL instead resume the applicable current workflow/gate without restarting authorizedEntry. It SHALL say not to repeat Governance target/entry qualification absent
-a concrete receiver contradiction, and preserve receiver ownership of
-readiness, admission, scope, permissions/effects, records and checkpoints.
-Null-entry output SHALL explicitly enter no lifecycle skill and direct governed
-discussion/inspection only. Existing placement warnings and truthful persistence/
-rendering failure recovery SHALL remain. Markdown and structured result views
-SHALL convey the same handoff. No workflow-phase/frame field, second route
-inventory or independently maintained per-workflow handoff prose is added.
+Successful establishment SHALL select the declared governance.after-establishment
+procedure, with mode/entry/qualified placement sections derived from validated
+results. Its complete source-owned guidance SHALL present conditional genuine
+initial/new skill admission, same-continuing-work current-gate restoration and
+uncertain-position reconstruction. The agent SHALL qualify these branches from
+authentic conversation and workflow-owned records/predecessor results/direction;
+the runtime SHALL NOT infer them from entry or accept a trusted restoration flag.
+Entry routes SHALL remain the sole inventory; resolution SHALL validate member,
+route naming, safe real skill path/file/frontmatter and return route/path/display/
+purpose metadata. Substantive receiving instructions SHALL belong to the declared
+procedure, not resolver code. Non-null output SHALL show validated entry/skill,
+target/provenance and independent receiver gate; null SHALL admit no lifecycle.
+Preserve current structured/readable values/effects and truthful actual placement/
+partial-persistence recovery without new frame/action/workflow state.
 
 #### Scenario: Every canonical route receives the shared handoff
 - **WHEN** an initial or genuinely new GOVERNED destination with compatible non-null entry from the canonical Entry routes table is established successfully
-- **THEN** the same renderer names its validated route and skill path and instructs immediate receiving-gate entry without granting readiness or effects
+- **THEN** the declared post-establishment procedure names the validated route/skill and conditionally instructs initial admission without granting readiness or effects
 
 #### Scenario: Null entry has no lifecycle handoff
 - **WHEN** new GOVERNED state establishes with null authorizedEntry
@@ -160,18 +159,23 @@ inventory or independently maintained per-workflow handoff prose is added.
 
 ### Requirement: Mode instructions accompany establishment and confirmed continuation
 
-The governance standard SHALL own one instruction section per working mode,
-separate from selection criteria. Successful establishment SHALL report confirmed state first and render the applicable section with one ordered next-action/gate instruction, without redundant generic completion/reporting blocks. GOVERNED SHALL include target, authorized workflow and concise provenance; non-governed SHALL report mode only. Current workflow/gate SHALL remain separately workflow-owned context. READ-ONLY SHALL complete requested answer/inspection through permitted retrieval without file mutation/operational effects or a generic workflow continuation reminder. Existing-state confirmation SHALL include it and direct the
-agent to follow it only after deciding to retain the state. Reset SHALL return
-selection instructions, followed by the selected mode instructions on successful
-establishment. Source freshness SHALL cover applicable instruction sections.
-GOVERNED continuation SHALL preserve active workflow progress and SHALL NOT
-restart the original entry solely because it is still recorded. No additional
-mode fields, command or instruction registry SHALL be required.
+Every supported healthy mode SHALL have a complete compact action procedure;
+successful establishment SHALL have its distinct complete after-establishment
+procedure. Full canonical mode/workflow rules remain authoritative, but neither
+result SHALL require universal shared-rule/completion/reminder assembly. Output
+SHALL include applicable actual mode and GOVERNED target/entry/provenance, current
+mode meaning, immediate restrictions, safe continuation and precise qualification
+route. GOVERNED entry is not workflow position; READ-ONLY completes standalone
+inspection without effects; DIRECT exact scope/protected implications remain
+separate; OPERATE preserves accepted-purpose boundary. Agent judgment qualifies
+applicability, not action selection. Reset returns full acquisition directly;
+no extra confirmation is required for post-establishment guidance. Rules/sources
+SHALL be safe/resolvable under stable-session integrity compatibility, not live
+per-section invalidation. No semantic workflow/restoration field is added.
 
-#### Scenario: Establishment and continuation share instructions
+#### Scenario: Establishment and continuation have complete distinct instructions
 - **WHEN** any of the four modes is established and later confirmed unchanged
-- **THEN** both outputs present confirmed semantic state first and applicable canonical mode guidance without overlapping completion instructions; initial/new entry, unchanged continuation and same-work restoration are distinct, and unchanged continuation writes no accepted state
+- **THEN** both outputs deliver their distinct full selected source with actual state and applicable mode boundaries, without overlapping completion instructions; initial/new entry, unchanged continuation and same-work restoration are distinct, and unchanged continuation writes no accepted state
 
 #### Scenario: Selection precedes mode instructions
 - **WHEN** state is absent or reset
@@ -179,11 +183,11 @@ mode fields, command or instruction registry SHALL be required.
 
 ### Requirement: Ordinary retrieval selects the current-state procedure before target-specific facts
 
-The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL return complete Procedure A for absence, or the applicable narrow B/GOVERNED, C/OPERATE, D/DIRECT or E/READ-ONLY continuity procedure. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note; structured effects and maintainer documentation SHALL disclose it without routine bookkeeping in normal text. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
+The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL use declared finite routes to select establish-frame for absence/empty, qualify-continuation for valid branch drift, recover-result for unusable state, or the corresponding compact continue action for healthy mode. A–E remain internal observation-profile/result compatibility identifiers, separate from semantic actions. One shared declared mapping SHALL serve observation selection and validation. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note; structured effects and maintainer documentation SHALL disclose it without routine bookkeeping in normal text. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
 
 #### Scenario: Each starting condition selects its procedure
 - **WHEN** state is absent, GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** the output selects A, B, C, D or E respectively with actual applicable facts and complete titled rule sections
+- **THEN** the output selects establishment or the corresponding complete compact mode action with actual applicable values, while retaining A, B, C, D or E observation compatibility respectively
 
 #### Scenario: Unchanged continuation
 - **WHEN** the current activity, target and entry as applicable remain unchanged
@@ -243,7 +247,17 @@ A new user message SHALL invoke and await no-argument confirmation before depend
 
 ### Requirement: The human request precedes governance machinery
 
-The managed trigger SHALL invoke and await ordinary confirmation after a new authentic user message before dependent operations, with only the frame-confirmation-only direct-answer exception. The agent SHALL interpret the whole message in context; the CLI SHALL NOT assert it read the message or require a raw-message transport. Default output SHALL use one short Procedure introduction, a separate After confirmation section, and native readable Markdown with runnable commands, complete semantic examples, actual state and fixed failure recovery. Procedures reference complete titled rule sections and purpose-labelled facts, and render each required rule once. Internal IDs, locks, generation and hashes SHALL remain private/diagnostic unless a specific failure needs them.
+The managed trigger SHALL await ordinary confirmation before dependent work,
+except the bounded unfinished-confirmation answer exception. Agent interpretation
+uses authentic messages in conversation; runtime SHALL NOT claim to read them
+or add raw-message transport. Default output SHALL be readable full selected
+action instructions with actual values, necessary commands/examples on the
+consuming path, and exact qualification/recovery. Its source SHALL own order
+and explicit rule inclusion/reference; canonical links SHALL not automatically
+inject bodies. Healthy output SHALL have no universal introduction/completion/
+reminder layer, unrelated modes or acquisition facts. Action ID may be visible;
+private generation/binding/hash/lock details remain diagnostic only. Standing
+owner reporting remains independent of tool presentation.
 
 #### Scenario: Followable instruction
 - **WHEN** the agent reads output without implementation knowledge
@@ -324,7 +338,15 @@ Ordinary confirmation SHALL leave accepted state/frame/provenance, tracked proje
 
 ### Requirement: Instructions contain only referenced facts and rules
 
-Each A–E procedure SHALL render only facts actually used and complete titled rule sections referenced by its steps, once. Every visible fact SHALL have a consuming-step purpose and provenance/coverage limitation. Mechanical-only facts stay private. Actual unavailable/failed context SHALL be explicit, not placeholder or invented value. Missing/duplicate headings, unknown fact/presenter/source or unsafe references SHALL fail source validation and rendering rather than issue incomplete instructions. Healthy B–E SHALL not obtain the catalog or readiness; A/reset includes qualified catalog and selected existence facts.
+Each selected action SHALL deliver its complete declared source/section, only
+visible facts with an actual decision purpose, and explicitly included rule bodies
+once. Reference-only links SHALL resolve without body injection. Healthy mode
+actions SHALL not acquire catalog/readiness or append full qualification/transition/
+Continue or stop/initial-entry/completion/reminder. Acquisition SHALL expose
+qualified target catalog/coverage; branch qualification SHALL guard reset before
+acquisition even if A-compatible facts exist internally. Unsafe paths, unknown
+facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
+Unavailable/failed context SHALL be truthful, never an invented placeholder.
 
 #### Scenario: Unavailable catalog source
 - **WHEN** a selected target source cannot be inspected
@@ -336,12 +358,11 @@ Each A–E procedure SHALL render only facts actually used and complete titled r
 
 #### Scenario: Narrow mode continuation
 - **WHEN** B–E is selected
-- **THEN** only its required complete rule slice and purpose-labelled facts render; no full establishment seminar
+- **THEN** only the complete compact action, actual values and declared references render; no catalog, other-mode or full qualification/completion bodies
 
 ### Requirement: Every failure states its fix
 Every failure the CLI prints SHALL include a `fix` line naming the exact next
-command or decision. The owning action SHALL define fixes for its
-agent-facing failure codes. Any other coded failure SHALL keep its code and
+command or decision. The declared recovery action SHALL own prescriptive fixes and finite known-outcome sections for agent-facing failures; diagnostic codes/details may remain factual runtime output. A broken-manifest bootstrap SHALL stop dependent work and state only actual known effects. Any other coded failure SHALL keep its code and
 receive a general fix that says to report it and not to retry blindly or
 loosen file protections; an uncoded exception SHALL be reported as
 `internal-error` with that general fix. Every operation SHALL accept `--help`,
@@ -416,7 +437,7 @@ otherwise modify that project.
 
 ### Requirement: Private observation transport is bounded and mechanically verified
 
-The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and finite decision-bearing procedure/rule/schema/fact context; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write in structured effects. This refreshed observation SHALL preserve sequential binding, generation and applicable-source freshness. It SHALL NOT extend the confirmation-response exception beyond completed establishment: a later workflow-question answer normally invokes confirmation. A direct answer to an unfinished active frame-confirmation question may resume required reset without recursion. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
+The supported runtime SHALL use at most one private observation note per exact qualified session. The note SHALL bind observed accepted generation/core and bounded sourceIdentity compatibility context; stable canonical rules do not require per-section live invalidation; no model-authored request ID/hash/generation is accepted. Confirmation SHALL atomically write/replace it with private-file protections. Reset/establish SHALL validate its binding, current schema/integrity and relevant selected sources under lock. Reset SHALL refresh the sole note to empty-state A context; successful establishment SHALL replace consumed empty context with a fresh observation of the established generation/core and finite continuation context, disclosing that private write in structured effects. This refreshed observation SHALL preserve sequential binding, generation and applicable-source freshness. It SHALL NOT extend the confirmation-response exception beyond completed establishment: a later workflow-question answer normally invokes confirmation. A direct answer to an unfinished active frame-confirmation question may resume required reset without recursion. New confirmation cancels previous pending decisions procedurally. Mechanical protection SHALL be generation-based within the sequential-session contract, not guaranteed identity of overlapping same-session decisions. There SHALL be no receipt/replay history, raw-message ingestion or parallel event store.
 
 #### Scenario: Established state leaves a current observation
 - **WHEN** sequential confirmation, optional approved reset and establishment succeed, then a lifecycle workflow asks an entry-change question and the owner answers
@@ -430,9 +451,9 @@ The supported runtime SHALL use at most one private observation note per exact q
 - **WHEN** binding, schema, integrity or private-path safety fails
 - **THEN** accepted state is unchanged and exact recovery is reported; another session is not cleared
 
-#### Scenario: Decision-bearing source changes
-- **WHEN** selected relevant rule/procedure/schema/fact source differs at establishment
-- **THEN** establishment refuses stale context rather than silently regenerating the decision
+#### Scenario: Bounded source integrity differs
+- **WHEN** the existing bounded sourceIdentity compatibility check differs at establishment
+- **THEN** the guarded command refuses stale context without source hot reload, new version state or silent decision regeneration
 
 #### Scenario: Single session overlap limitation
 - **WHEN** a newer confirmation replaced the same-session note without generation change
@@ -444,7 +465,7 @@ Markdown and explicit bounded JSON SHALL derive from one typed result and agree 
 
 #### Scenario: Default output is readable
 - **WHEN** ordinary confirmation renders the applicable procedure
-- **THEN** actual mode, complete relevant instructions, facts/rules and effects are readable Markdown
+- **THEN** actual mode and complete selected action instructions with declared values/inclusions/references are readable Markdown; private effects remain truthfully disclosed in structured output and maintainer guidance
 
 #### Scenario: Representation parity
 - **WHEN** explicit JSON and Markdown report establishment
@@ -464,26 +485,25 @@ Markdown and explicit bounded JSON SHALL derive from one typed result and agree 
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
-The kit SHALL define the supported frame-confirmation action and the shared
-fact catalog in human-readable YAML. The action SHALL have a stable action
-identity, purpose, operation-selected effects and fact declarations, a state-selected B–E procedures and one complete no-state A source, input contract, result contract, and failure boundary.
-Rule sections SHALL be selected only by heading links in those sources; the
-kit SHALL NOT keep a separate rule catalog. Runtime code SHALL assemble the
-action from the definition and its sources, SHALL reject unknown or unsafe
-definition entries, and SHALL NOT treat YAML or Markdown as executable shell
-or a general expression language.
-
-Each source SHALL own that stage's procedure, visible order, and shown facts
-and rules. YAML SHALL select sources and observed facts without copying
-procedural prose or maintaining a competing layout.
+One owner-readable YAML Governance family and the shared fact catalog SHALL
+remain authoritative. The family SHALL declare operations, finite result routes,
+semantic instruction actions, typed inputs, bounded sections, explicit rule
+inclusions/references, outgoing edges, named effect contracts, supported input/
+result contracts and failure boundaries. Markdown sources SHALL own full ordered
+procedure text and visible presentation. A–E SHALL remain compatibility profiles,
+not the complete instruction inventory. Loading SHALL reject unknown/unsafe
+entries and executable configuration; it SHALL not become a general expression
+or workflow language. Healthy retrieval obtains cheap core facts with no target
+catalog/readiness; necessary bounded source integrity is independent of visible
+instruction delivery. Catalog inspection SHALL require only source reads.
 
 #### Scenario: Supported action is assembled
 - **WHEN** the agent requests healthy retrieval of the admitted frame-confirmation action
-- **THEN** the runtime resolves only the lightweight contract, core comparison, and short referenced procedure without full rule/schema/source-identity assembly, OpenSpec, or unreferenced facts
+- **THEN** the runtime resolves the finite family route, cheap core comparison and complete compact source without full canonical-body rendering, target acquisition, OpenSpec or unrelated suppliers; any retained bounded integrity calculation does not append text
 
 #### Scenario: Full action context is assembled conditionally
 - **WHEN** the agent or runtime requires no-state/reset acquisition
-- **THEN** the runtime resolves only selected additional suppliers and each rule section the qualification source links, and returns the complete readable instruction with source identities and limitations
+- **THEN** the runtime resolves only applicable acquisition suppliers and explicitly included rule sections, and returns the complete acquisition procedure with actual values/limitations; links alone do not imply inclusion
 
 #### Scenario: Owner inspects definitions
 - **WHEN** an owner reviews the action, fact, or committed-frame definition
@@ -604,20 +624,20 @@ grant-based captures SHALL remain clearly labelled historical.
 ### Requirement: Valid branch drift returns guarded reassessment
 
 When only branch context differs within a valid bound repository/worktree/session,
-confirmation SHALL return establishment Procedure A with status
-`reassessment-required`, prior state and previous/current branches. It SHALL
+confirmation SHALL select governance.qualify-continuation branch-drift guidance with status
+`reassessment-required` and internal A observation profile, prior state and previous/current branches. It SHALL
 preserve accepted bytes and refresh only its existing private observation.
 The agent SHALL retain previous mode/target and current workflow/gate only as transient non-authoritative comparison/continuation context, guarded-reset first, then use A with fresh facts for full destination assessment and any missing approval. Same-target restoration SHALL resume applicable current workflow/gate without restarting entry. Establishment SHALL still refuse nonempty
 state. Reset SHALL verify current branch, bound observation, generation and
 selected sources under lock before clearing state and adopting current core.
 Snapshots SHALL refuse unresolved drift. Invalid storage, inconsistent core or
 unverifiable binding SHALL retain their concrete blocker/recovery paths.
-No recovery history, new command or automatic accepted-state write on retrieval
+No recovery history, new recovery command or automatic accepted-state write on retrieval
 SHALL be introduced.
 
 #### Scenario: Branch drift retains comparison context
 - **WHEN** a supported session changes branch after establishing a mode
-- **THEN** confirmation returns A and prior mode/target without changing accepted state; recorded bytes are comparison only; the agent guarded-resets before full destination assessment/missing approval and then establishes applicable state, preserving same-work continuation
+- **THEN** confirmation returns branch qualification and prior mode/target with A-compatible observation, without changing accepted state; recorded bytes are comparison only; the agent guarded-resets before full destination assessment/missing approval and then establishes applicable state, preserving same-work continuation
 
 #### Scenario: Recovery note becomes stale
 - **WHEN** branch, generation or selected source changes after reassessment
@@ -630,3 +650,159 @@ SHALL be introduced.
 #### Scenario: Branch returns before reset
 - **WHEN** the branch returns to the recorded context after a recovery observation
 - **THEN** pending reset refuses its stale observation and fresh confirmation selects normal continuation
+
+
+### Requirement: Individually inspectable Governance action family
+
+One authoritative family definition SHALL identify every materially distinct
+Governance instruction contract: acquisition, healthy modes, qualification,
+post-establishment and recovery. Each SHALL resolve to complete editable source,
+declared inputs/rules and finite variants. Runtime SHALL NOT solely own substantive
+normal-path or prescriptive recovery instructions, except minimal manifest-unavailable
+stop. Catalog SHALL expose inventory, complete sections, inputs/provenance, rules,
+command routes/edges, effect contracts and implementation locators without session,
+lock, record, note, model, daemon or target qualification. No new public executable
+is required per semantic action.
+
+#### Scenario: Owner inspects post-establishment guidance
+- **WHEN** an owner uses catalog --action governance.after-establishment
+- **THEN** every instruction variant and validated-input provenance is available without reading JavaScript or creating session state
+
+#### Scenario: Resolver is metadata only
+- **WHEN** a compatible entry resolves to a skill
+- **THEN** validated route/path/display/purpose feed declared source guidance and no hidden receiving-skill sentence is appended
+
+#### Scenario: No undeclared completion
+- **WHEN** a healthy selected source renders
+- **THEN** no undeclared completion or reminder follows it
+
+
+### Requirement: Routing and command relationships are declared
+
+The family SHALL map named finite validated mechanical outcomes to action IDs/
+variants and declare possible semantic outgoing command/action edges. Incoming
+views SHALL derive from those routes/edges. Mechanical selection SHALL not certify
+intent/approval/progress/admission. Invalid/unknown state cannot fall through to
+healthy action. Validation failure precedes healthy routing, branch drift precedes
+recorded-mode reuse, and successful establishment selects after-establishment.
+Reading an action executes no edge and grants no permission.
+
+#### Scenario: Branch route precedence
+- **WHEN** valid same-binding state has branch drift
+- **THEN** qualifier requires guarded reset before destination classification; no healthy mode reuse
+
+#### Scenario: Establishment route precedence
+- **WHEN** complete validated state actually persists
+- **THEN** after-establishment is returned rather than ordinary healthy continuation
+
+#### Scenario: Absent state and invalid state differ
+- **WHEN** one result is absent and another is invalid
+- **THEN** absent selects acquisition while invalid selects truthful recovery
+
+#### Scenario: DIRECT semantic scope question
+- **WHEN** added DIRECT scope is not a mode change
+- **THEN** scope qualification has no automatic reset edge
+
+
+### Requirement: Parameterization preserves the decision contract
+
+Actions MAY use typed factual scalars and declared finite source sections.
+Runtime selectors SHALL use validated actual state/result. Unknown, missing,
+unsafe or contradictory combinations SHALL fail closed. Parameters SHALL NOT
+carry arbitrary replacement instructions, authority, caller-selected state/action,
+inferred restoration or workflow progress. A new action requires a materially
+different decision/effect contract, not wording or target identity alone.
+
+#### Scenario: Target values share instructions
+- **WHEN** different validated target identities use the same mode and entry kind
+- **THEN** the same action renders actual values without another action definition
+
+#### Scenario: Governed entry variants
+- **WHEN** validated governed entry is null or non-null
+- **THEN** only the declared discussion or entry section is selected
+
+#### Scenario: Untrusted restoration override
+- **WHEN** a caller supplies restoration/current-workflow/action override
+- **THEN** strict input rejects it and cannot bypass initial admission
+
+#### Scenario: Unknown variant refuses
+- **WHEN** selector is unsupported or contradicts validated state
+- **THEN** rendering fails closed rather than permissive fallback
+
+
+### Requirement: Session effects are explicit and truthful
+
+Every operation SHALL declare relevant state surfaces, reads/writes/guards,
+field changes, no-op, failure boundary and implementation locators. Effects SHALL
+conform: retrieval never writes accepted frame/provenance; reset clears only under
+guard and no-op absent/empty without drift preserves absence/generation; establish
+requires empty complete input; note refresh is separate. Snapshot writes only
+historical projection. Catalog/header/footer create no session state. Accepted
+record/note writes remain individually atomic, not a multi-file transaction.
+Partial-success recovery SHALL preserve actual successful state, never rollback.
+
+#### Scenario: Empty reset has no write
+- **WHEN** state is already absent/empty without branch adoption
+- **THEN** reset preserves accepted generation/absence and creates no bookkeeping record
+
+#### Scenario: Actual reset advances generation
+- **WHEN** nonempty accepted state is guarded-cleared
+- **THEN** state becomes null and generation advances; note refresh remains a separate effect
+
+#### Scenario: Pre-write refusal
+- **WHEN** establishment fails before accepted-state write
+- **THEN** accepted bytes are unchanged and recovery reports only qualified knowledge
+
+#### Scenario: Post-write failure
+- **WHEN** state persists before note/context/output failure
+- **THEN** known cleared or established recovery reports partial success without rollback or replay
+
+#### Scenario: Catalog is pure
+- **WHEN** family or action catalog is inspected
+- **THEN** no session directory/lock/record/note is created or replaced
+
+
+### Requirement: Stable session rules and valid sources
+
+Supported active sessions SHALL use stable canonical Governance/action rules.
+This correction SHALL NOT introduce semantic hot reload, per-section invalidation
+or persistent source-version management. Safe unique source/anchor locators SHALL
+remain resolvable. Existing opaque sourceIdentity schema/equality guard MAY remain
+with bounded mechanical/family/procedure and whole canonical rule files; it is
+compatibility integrity, not live-update orchestration. Binding, branch, state
+generation and relevant target-evidence safeguards SHALL remain effective.
+
+#### Scenario: Qualification source is real
+- **WHEN** healthy action supplies a fuller qualification locator
+- **THEN** it resolves to a different complete source without circular pointer or extra confirmation requirement
+
+#### Scenario: Operational context still changes
+- **WHEN** branch or accepted generation differs at a guarded command
+- **THEN** the stale decision refuses despite stable rules
+
+#### Scenario: Integrity does not enlarge output
+- **WHEN** a whole canonical file participates in the bounded digest
+- **THEN** its bodies are not rendered merely because they were hashed
+
+
+### Requirement: Proportional delivery and proof
+
+Implementation SHALL remain a finite Governance extension of existing command,
+loader/sources/facts/storage. A generic engine, unrelated migration or new private
+state architecture dependency SHALL stop that portion for separate disposition
+without abandoning useful bounded work. Evidence SHALL distinguish actual bytes,
+estimated tokenization, fixture output, semantic observation and Human Acceptance.
+Structural tests SHALL NOT alone prove model understanding; required residual
+semantic decisions need actual applicable separately authorized observations.
+
+#### Scenario: General engine dependency
+- **WHEN** a required implementation choice would need arbitrary expression/graph execution or persistent workflow/version state
+- **THEN** stop that expansion, state exact dependency and completed bounded work, and return separate scope
+
+#### Scenario: Draft output measurements
+- **WHEN** literal proposed instructions are measured
+- **THEN** record draft bytes and provenance without claiming implemented tokens, billing or semantic reliability
+
+#### Scenario: Residual semantic proof
+- **WHEN** deterministic routing/source checks pass but boundary recognition lacks applicable real-agent evidence
+- **THEN** the claim remains open until its smallest separately authorized observation
