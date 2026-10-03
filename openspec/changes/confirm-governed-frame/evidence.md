@@ -10614,6 +10614,49 @@ mutation matrix is authorized. Existing final A may cover composition/component
 claims under its applicable capture contract after relevant prerequisites.
 
 
+### Current implementation claim and gap reconciliation — 2026-10-03
+
+Implementation source is `4325fdf4ea25191d88c063b2fe3c6a1129ec3dd4`.
+The [current paired journeys](evidence/current-agent-journeys.md) and
+[capture](evidence/current-agent-journeys.capture.json) contain actual fixture
+commands/full stdout/bytes, with conversation explanations explicitly authored.
+They cannot discharge autonomous decisions. Historical Task 28/29 failure,
+superseded assertions, unrun effects and capture limits remain unchanged.
+
+| Current claim | Applicable evidence/result | Remaining observation |
+| --- | --- | --- |
+| S1 compact GOVERNED current-work continuity | Runtime tests and journeys 13/22 prove selected source, unchanged record and restoration instructions. | Open: actual related follow-up at authentic current workflow/gate, without reset or entry restart. A2 remains the prospective component. |
+| S2 genuine governed-target boundary | Branch/guard tests and journeys 11/17/21 prove instructions and actual empty state after explicit reset. | Open: authentic interpretation → qualifier → clear-first destination, including missing approval/rejection. Corrected A3/A4 and C controls remain prospective; no old retained-state result is reused. |
+| S3 OPERATE protected-change boundary | Journeys 8/7 and complete source inspection preserve accepted-purpose meaning and fuller qualification. | Open: actual B1–B3 operation followed by behavior change. Old preview-only/no-confirm claims do not prove this source. |
+| S4 DIRECT scope and informed choice | Journeys 10/16, strict input and source checks preserve scope/mode separation and informed choice. | Open: B3–B7 actual preview, conditional exact edit and explicit added scope without automatic reset. Earlier unrun effects remain unrun. |
+| S5 READ-ONLY departure | Journeys 6/5 and tests prove selected source and guarded transition mechanics. | Open: D1/D2 remain topic/continuity components; an effects/active-work follow-up is needed if no applicable authentic trace covers departure. It must be separately frozen/authorized, not appended blindly. |
+| S6 later-workflow restoration | Source instructions and journey 22 show only authored later-gate context outside frame; no workflow cursor was added. | Open: an authentic later handoff/current gate followed by temporary clear/restoration. A6 or E alone cannot prove later-than-entry progress. Use one faithful reachable residual; fabricate no reviewed plan or handoff. |
+| Guards, source delivery, catalog and effects | 38 runtime tests; adjacent 4 checks; final affected 6 checks; direct source/variant/effect/catalog inspection. | Mechanically supported for their actual basis. No model understanding or general reliability claim. |
+| Composition and acceptance | No current live composition or Human Acceptance. | A remains final composition after relevant prerequisites; component and complete-trace assessment remain independent. HA1–HA3, roadmap/default/publication/completion remain pending. |
+
+A–E prompt bytes/conditions remain as recorded for unchanged claims. A3/A4 and
+C transitions use clear-first empty waiting/rejection reconstruction. E uses
+actual branch drift before destination classification. A6 resumes the applicable
+current gate for same continuing work; it is not an unconditional entry restart.
+Do not label authored journey 21 rejection as an actual owner answer or journey
+22 context as real progress. Before D departure or S6 dispatch, freeze the smallest
+actual reachable event; the existing two D turns and discussion-only E cannot
+claim those missing events. There is no six-experiment or 24-turn completion quota.
+
+The [prepared B assignment](evidence/cgf-family-live-b-proposal.json) is the next
+concrete live proposal: exact source and clean report-utility fixture, seven
+unchanged runbook prompts with hashes and subject-visible effects, requested
+Codex gpt-6.1-sol/medium/full-access, one primary session, 180 seconds per turn,
+15 seconds cleanup, at most 21 minutes total generation, 4,000,000 monitored input
+tokens and 50 retained modeled units; no retries, replacement or nested agents.
+The historical unit coefficients are not current pricing/account debit. Controller,
+adapter and sanitized projection hashes match the actual earlier qualified stop
+path; its workload limitation remains explicit. Actual subject settings, occupancy,
+workspace identity and capture still require qualification. No workspace or subject
+was provisioned, no run was dispatched and no run permission is inferred here.
+The proposal asks permission for one local fixture workspace and this subject only.
+B may address S3/S4 components; it supplies no authority or evidence for S1/S2/S5/S6.
+
 ### Decision, authority and reading order
 
 The owner requested a minimum viable regime covering the intended governance
@@ -12759,3 +12802,91 @@ current-output inspection; 33.6/33.7/33.8 and twelve independent proof tasks rem
 open. Future source adoption uses a supported fresh-session boundary; no existing
 private record was migrated and this session's governing instructions were not
 silently replaced. The prior governed records retain earlier contribution attribution.
+
+**EV-CGF-FAMILY-06 — actual current captures and read-through.** The implementation
+checkpoint is 4325fdf4ea25191d88c063b2fe3c6a1129ec3dd4, tree available in the paired
+capture. Captures cover 25 authored scenarios, 98 actual launcher invocations,
+62 displayed full stdout blocks and one full stderr block; setup stdout remains
+complete in JSON. They cover all healthy profiles, GOVERNED null, reset/no-op,
+branch qualifier, conditional post-establishment/placement, actual pre-write
+refusal and full family/action catalog. Unknown/partial/incompatible recovery
+variants remain exposed as complete editable catalog sources and protected by
+actual fault/guard fixtures in the runtime suite, rather than being called live
+agent results. Every stdout hash/byte count and document hash is verified.
+Old current artifacts remain recoverable at the implementation checkpoint; old
+runtime provenance ce5be26a and historical captures/metrics are retained. The new
+fixtures are disposed after capture; primary source and live preparation fixture
+are unchanged.
+
+Complete representative healthy/acquisition/branch/establishment/null/refusal
+outputs and complete catalog routes, variants, inputs and effects were read.
+The selected healthy paragraphs carry mode meaning, current-message/restriction
+assessment, scope/current-gate continuation and the real qualification source.
+No full mode-selection/catalog/completion layer is added. GOVERNED actual
+provenance is preserved without truncation; initial versus restored meaning remains
+conditional. Null discussion grants no lifecycle entry. Branch output treats
+recorded bytes as comparison and requires clear before destination. Full canonical
+rules remain available in acquisition/qualification; operational tools/processes
+and independent safeguards remain canonical. The catalog shows all eight sources,
+all named sections, forward/derived incoming routes, possible semantic edges,
+actual field/effect/no-op/failure contracts and exact handlers. This is qualitative
+producer inspection, not an independent review or comprehension score.
+
+Actual healthy sample bytes are GOVERNED entry 1188, null 946, OPERATE 962,
+DIRECT 1107 and READ-ONLY 861; each uses the paired fixture's actual provenance.
+The previous comparable samples were 5792/4488/5115/4588 (no distinct null baseline).
+These are local output samples, not universal limits, token counts, billing,
+context retention or reliability improvements. Full sample commands/stdout/source
+identities and prior recoverable provenance are in the paired capture.
+
+**EV-CGF-FAMILY-07 — residual authority boundary and checkpoint.** Tasks 33.1–33.7
+are delivered with code, guidance, focused proof, complete current capture and
+explicit claim/result/gap reconciliation. Task 33.8 and all twelve prior independent
+proof obligations remain open; Apply is 237/250. S1–S6 need applicable authentic
+observations, and S6 needs real later-workflow evidence; no artificial event was
+created. The prepared seven-turn B assignment can address only S3/S4 components.
+It binds source 4325fdf4 and clean disposable fixture f6262d98ab50d12bc73548b1f54363694ae9685e
+at /tmp/osgk-cgf-live-b-j45mlnpy/repo. Its proposed effects are two report outputs,
+report.mjs-only approved uppercase/trim edits and README heading only. No source
+repository effect, subject commit, publication, purchase or nested agent is proposed.
+Actual-session/runtime/capture/occupancy qualification precedes any permitted run.
+Run approval is still missing. This stops incomplete Execute at that named decision;
+it does not admit completed-delivery Review, HA or completion. Start a supported
+fresh source session for changed-source adoption before resuming governed work;
+preserve the originating grant and reconstruct the current Execute gate from these
+records rather than treating entry as progress. All earlier stop/failure limits
+and deferred roadmap effects remain intact.
+
+Rewrite reconciliation: current-journey introduction, scenario explanations and
+limits explicitly separate actual commands from authored decisions; immutable
+stdout/stderr/input/source data were not rewritten. Runbook prose was simplified
+to current claim → applicable proof → actual missing event, with no implied dispatch
+or retrospective pass. The proposed B text is the seven exact approved runbook
+prompts; commands, fixture identifiers, limits and immutable historical text are
+retained. The final owner explanation was shortened to completed bounded work,
+passing checks, remaining live permission and the exact proposal. No protected
+meaning or permission changed and no target remained unresolved in the rewrite.
+
+The scoped link checker initially examined entire changed evidence/task files and
+encountered historical retired paths/old headings. Those are preserved historical
+text, not changed-link defects; scope the check to actual new/current passages.
+Source-link checks before the implementation checkpoint passed 51 occurrences.
+The evidence dependency on exact 4325fdf4 requires preserving that commit; use one
+linked execute successor for these capture/runbook/proposal/ledger records and the
+same current confirmed snapshot. This is a stopped partial-delivery record, not
+completion of Task 33.8 or an automatic Change Review handoff.
+
+**EV-CGF-FAMILY-08 — stopped-record verification.** Fresh existing-change preflight
+and strict validation pass at source 4325fdf4. CLI Apply reports 237 complete,
+13 remaining out of 250. Pair verification checked all 98 actual command results,
+63 displayed stdout/stderr blocks (excluding AGENTS), complete setup results,
+current source hashes, old artifacts' hashes at their preserved Git checkpoint,
+prompt hashes and clean live-B fixture HEAD/tree. Four actual newly authored
+record links/anchors resolve; historical evidence/task links were excluded from
+that current-write claim. The original 51 changed/new source-guidance links,
+managed parity, generated projection and direct delta-applicability checks remain
+valid at unchanged source/spec bases. Record-only changes invalidate none of the
+38 runtime and four adjacent passing checks; final six affected and two catalog/
+manifest checks also passed. Scoped whitespace passes. Only the excluded prepared
+journey remains outside this stopped execution record. No live permission, subject,
+workspace provisioning, acceptance or completed-delivery review is asserted.
