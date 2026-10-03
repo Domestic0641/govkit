@@ -97,13 +97,13 @@ test('post-persistence note refresh failure reports actual state and ordinary co
   const api=client();api.call();const path=join(fixture,'.openspec-kit/lib/agent-action-runtime/working-confirm.mjs'),original=await readFile(path,'utf8');
   // Fault only this disposable copy at the real post-persist write boundary.
   assert.ok(original.includes('await io.writeNote('));
-  try{await writeFile(path,original.replace('await io.writeNote(',"if(status==='established') throw Object.assign(new Error('fixture-note-write-failure'),{code:'fixture-note-write-failure'}); await io.writeNote("));api.call();const r=api.call(['establish','--state','-'],input('operate'));assert.notEqual(r.status,0);assert.equal(r.value.code,'working-state-persisted-context-unavailable');assert.equal((await record(api)).state.workingMode,'operate');assert.equal(JSON.parse(await note(api)).generation,0);}finally{await writeFile(path,original);}
+  try{await writeFile(path,original.replace('await io.writeNote(',"if(status==='established') throw Object.assign(new Error('fixture-note-write-failure'),{code:'fixture-note-write-failure'}); await io.writeNote("));api.call();const r=api.call(['establish','--state','-'],input('operate'));assert.notEqual(r.status,0);assert.equal(r.value.code,'working-state-persisted-context-unavailable');assert.match(r.value.fix,/Known outcome: established/u);assert.ok(r.value.fix.endsWith(await renderFamilyAction(fixture,(await loadAction(fixture)).action,'failure-established')));assert.equal((await record(api)).state.workingMode,'operate');assert.equal(JSON.parse(await note(api)).generation,0);}finally{await writeFile(path,original);}
   const fresh=api.call();assert.equal(fresh.status,0,fresh.output);assert.equal(fresh.value.state.workingMode,'operate');assert.equal(JSON.parse(await note(api)).generation,(await record(api)).generation);assert.equal(api.call(['reset']).status,0);
 });
 
 test('reset output failure preserves cleared state and normal confirmation does not restore the prior frame',async()=>{
   const api=client();const path=join(fixture,'.openspec-kit/lib/agent-action-runtime/working-confirm.mjs'),original=await readFile(path,'utf8');const boundary='async function render(root, result, facts, selected, presentations) {';assert.ok(original.includes(boundary));
-  try{await writeFile(path,original.replace(boundary,`${boundary}\n  if(result.status==='cleared') throw new Error('fixture-reset-render-failure');`));establish(api);const r=api.call(['reset']);assert.notEqual(r.status,0);assert.equal(r.value.code,'working-state-persisted-context-unavailable');assert.equal((await record(api)).state,null);}finally{await writeFile(path,original);}
+  try{await writeFile(path,original.replace(boundary,`${boundary}\n  if(result.status==='cleared') throw new Error('fixture-reset-render-failure');`));establish(api);const r=api.call(['reset']);assert.notEqual(r.status,0);assert.equal(r.value.code,'working-state-persisted-context-unavailable');assert.match(r.value.fix,/Known outcome: cleared/u);assert.ok(r.value.fix.endsWith(await renderFamilyAction(fixture,(await loadAction(fixture)).action,'failure-cleared')));assert.equal((await record(api)).state,null);}finally{await writeFile(path,original);}
   const before=await record(api),fresh=api.call();assert.equal(fresh.status,0,fresh.output);assert.equal(fresh.value.procedure,'A');assert.equal(fresh.value.state,null);assert.equal((await record(api)).generation,before.generation);
 });
 
@@ -451,4 +451,34 @@ test('a write attempt with uncertain completion never reports known unchanged',a
     assert.doesNotMatch(result.value.fix,/Known outcome: unchanged/u);
     assert.equal((await record(api)).state.workingMode,'operate');
   }finally{await writeFile(path,original);}
+});
+
+
+test('recovery instructions come only from declared sources and preserve diagnostic outcomes',async()=>{
+  const {action}=await loadAction(fixture);
+  const check=async(result,code,outcome)=>{
+    assert.notEqual(result.status,0);assert.equal(result.value.code,code);
+    const body=await renderFamilyAction(fixture,action,`failure-${outcome}`);
+    const specific=action.failureFixes[code];
+    assert.ok(result.value.fix.endsWith(body));
+    assert.equal(result.value.fix.split('Action: governance.recover-result').length,2);
+    const prefix=result.value.fix.slice(0,-body.length);
+    assert.ok(prefix.startsWith(`Diagnostic: ${code}.`));
+    assert.ok(prefix.includes(`Known outcome: ${outcome}.`));
+    if(specific)assert.ok(prefix.endsWith(specific+'\n\n'));
+    else assert.equal(prefix.split('\n').length,2);
+  };
+  const api=client();establish(api,'operate');
+  await check(api.call(['establish','--state','-'],input('direct')),'establish-requires-empty-state','unchanged');
+  const path=sessionPath(api.binding,api.env),original=await readFile(path,'utf8'),priorNote=await note(api);
+  await writeFile(path,JSON.stringify({...JSON.parse(original),generation:JSON.parse(original).generation+1}));
+  await check(api.call(['reset']),'stale-working-observation','unchanged');await writeFile(path,original);
+  await check(api.call(['missing-operation']),'unsupported-agent-action-operation','unchanged');
+  await writeFile(path,JSON.stringify({...JSON.parse(original),schema:'osgk-governed-frame-record/v6'}));
+  await check(api.call(),'unsupported-private-schema','incompatible');
+  assert.equal(await note(api),priorNote);await writeFile(path,original);
+  await assert.rejects(resolveRoute(fixture,'missing-route'),error=>error.code==='route-unsupported'&&!error.fix);
+  for(const name of ['working-session','routes'])assert.doesNotMatch(await readFile(join(source,`.openspec-kit/lib/agent-action-runtime/${name}.mjs`),'utf8'),/\bfix:|Run .*governance\.confirm-frame|Stop dependent/u);
+  const manifest=join(fixture,'.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),bytes=await readFile(manifest,'utf8');
+  try{await writeFile(manifest,'invalid fixture source');const failed=api.call();assert.notEqual(failed.status,0);assert.doesNotMatch(failed.value.fix,/Action: governance.recover-result/u);assert.match(failed.value.fix,/[Nn]o session state or observation note was changed/u);assert.equal(await readFile(path,'utf8'),original);assert.equal(await note(api),priorNote);}finally{await writeFile(manifest,bytes);}
 });

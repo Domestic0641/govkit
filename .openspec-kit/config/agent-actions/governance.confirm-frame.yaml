@@ -95,6 +95,12 @@ operations:
     facts: []
     effectContract: "pure"
 failureFixes:
+  observation-note-invalid: "Preserve the malformed observation note. Return this concrete blocker; ordinary confirmation cannot safely repair it in this session. Do not delete it or loosen protections."
+  working-context-reassessment-required: "Run ./osgk governance.confirm-frame and complete its clear-first branch reassessment before snapshot or establishment."
+  establish-requires-empty-state: "Do not establish over accepted state. If a genuine transition is authorized, follow qualification and guarded reset first; otherwise continue the existing state."
+  accepted-frame-unavailable: "Snapshot only current GOVERNED state at an authorized workflow checkpoint."
+  route-unsupported: "Choose only a qualified entry from .openspec-kit/standards/governed-routing.md#entry-routes, then follow fresh confirmation."
+  unsupported-confirm-frame-operation: "Use an operation declared by this family; catalog inspection shows the supported commands."
   stale-working-observation: "Current governance state changed. Run `./osgk governance.confirm-frame` again."
   coded-error: "Stop dependent work and report the code. Run ./osgk governance.confirm-frame for current state unless the failure requires a fresh owner-started session."
   internal-error: "Stop dependent work and report this failure. Run ./osgk governance.confirm-frame to observe actual state; do not replay establishment."

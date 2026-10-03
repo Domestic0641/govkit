@@ -4858,3 +4858,65 @@ transition/restoration decisions are retained; per-section live-rule invalidatio
 and healthy full-body assembly are superseded. Existing roadmap alignment remains
 deferred. Future Execute requires separate authority and completed delivery returns
 to originating Change Review; no publication/completion/archive/Issue effect.
+
+
+## Current implementation advisory disposition — 2026-10-03
+
+Source: owner-supplied manual External Governed Work Packet inspecting
+`701e2d3f1e2c72b39fc42526004121d19dc5134b`, with reviewed-plan base
+`47612a89b2c94657d4e682c3f91602e6d3c81310`. This receives advice during
+incomplete Execute, not formal completed-delivery Change Review Stage 2.
+Local HEAD and canonical Paseo session placement match the inspected checkpoint;
+exact OpenSpec 1.8.0 preflight is healthy; Apply reports 237/250, 13 open.
+The excluded prepared-journey edit remains outside the assignment. The packet
+contains no Issue locator; no Issue retrieval/publication/closure is involved.
+
+**CGF-IR-01 — accepted implementation defect.** Session/storage, branch,
+snapshot and route error paths still contained JavaScript prescriptions before
+the declared recovery body. The approved recovery source-ownership contract
+already requires their removal. Correct within Execute: retain codes, factual
+details, actual entered/write-attempt/persisted outcome; render the existing
+five outcome variants; put necessary code-specific guidance in the manifest's
+existing failureFixes. The public dispatcher also needs the same source-owned
+failure handling before handler entry. Keep only the minimal unavailable-source
+bootstrap in code. Do not introduce another action, state field, parser,
+expression engine, scheduler, migration or recovery history. Preserve private
+record/note safety, generation/binding guards, finite routes and partial-write
+truth. Focused checks must prove source delivery, no duplicate legacy fix,
+unchanged/incompatible/uncertain/cleared/established outcomes and safe bootstrap.
+Regenerate current captures after the final runtime source checkpoint; historical
+captures stay recoverable at 701e2d3f. Completion evidence is in evidence.md,
+“Current implementation advisory correction”.
+
+**CGF-IR-02 — accepted with presentation narrowed to owner direction.** The
+current Markdown repeats large acquisition/catalog outputs and hides the
+family's actions. Rewrite it around all eight actions and a few coherent,
+representative sequences with exact commands/inputs/outputs and realistic
+explicitly authored dialogue. Keep full existing scenario coverage in the paired
+JSON and a compact Markdown locator table. The packet's proposal to reproduce
+all unique instruction variants plus every high-risk narrative would expand the
+owner's requested shorter document; use canonical source/catalog locators for
+those variants instead. Preserve provenance, source identity, limitations and
+historical bytes. Cover initial establishment, healthy modes, semantic
+qualification, same-target authority reconciliation, branch clear-first,
+post-establishment and actual refusal recovery. Later-workflow restoration and
+informed DIRECT dialogue remain authored examples, not actual observations.
+
+**CGF-IR-03 — accepted known open proof.** Preparation is not dispatch or
+semantic evidence. Keep all 13 pending delivery/proof units open until their
+actual criteria are met. The B proposal remains prepared-not-authorized-not-
+dispatched. Live judgment, authentic later-workflow restoration, outcome claims
+and Human Acceptance are separate obligations. No mode-pair matrix, seeds,
+hot-reload experiment or generic adherence benchmark is justified here.
+
+**Preserved advisory conclusions and boundaries.** The eight-action family,
+bounded variants, one manifest/helper, pure catalog, private A–E compatibility,
+compact continuation and existing state shape are proportionate. No protected
+plan or additional roadmap change is indicated. Preserve independent receiving
+gates, entry versus workflow position, clear-first reassessment, same-target
+entry reconciliation, DIRECT informed bounded scope, OPERATE accepted purpose,
+READ-ONLY standalone/effect limits, stable-session rules, coarse integrity and
+truthful atomic partial persistence. Deterministic raw-byte reductions do not
+establish tokens, billing, cache behavior, reliability or comprehension. The
+remote advisor did not rerun host checks; local correction validates only the
+affected claims and does not replay the architecture review.

@@ -7,9 +7,9 @@ import { atomicPrivateWrite, privateDirectory, privateDirectoryIfPresent, privat
 
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 function fail(code, details = {}) { throw Object.assign(new Error(code), { code, ...details }); }
-export const STALE = 'Current governance state changed. Run `./osgk governance.confirm-frame` again.';
-const INVALID_NOTE = 'The private observation note is malformed or inconsistent. Stop dependent transitions and report this concrete blocker; ordinary confirmation cannot safely repair this note in the current session. Do not delete it or loosen protections.';
-const FRESH_SESSION = 'Stop dependent work. The owner must start a genuinely fresh supported agent session in this same qualified workspace; preserve this record and its note untouched.';
+export const STALE = 'Current governance observation no longer matches state or source.';
+const INVALID_NOTE = 'The private observation note is malformed or inconsistent.';
+const INCOMPATIBLE = 'The private session record or note is incompatible with this session.';
 
 export function observationPath(binding, env = process.env) {
   return `${sessionPath(binding, env)}.observation.json`;
@@ -32,9 +32,9 @@ export async function readWorkingSession(binding, env = process.env) {
   if (!await privateDirectoryIfPresent(dirname(path), 'unsafe-session-directory')) return null;
   const record = await read(path);
   if (!record) return null;
-  if (record.schema !== 'osgk-working-state-record/v1') fail('unsupported-private-schema', { fix: FRESH_SESSION });
+  if (record.schema !== 'osgk-working-state-record/v1') fail('unsupported-private-schema', { detail: INCOMPATIBLE });
   validateWorkingRecord(record);
-  if (record.core.repository !== binding.repository || record.core.worktree !== binding.worktree) fail('working-core-invalid', { fix: FRESH_SESSION });
+  if (record.core.repository !== binding.repository || record.core.worktree !== binding.worktree) fail('working-core-invalid', { detail: INCOMPATIBLE });
   if (!same(record.binding, binding)) fail('wrong-session');
   return record;
 }
@@ -42,27 +42,27 @@ export async function readWorkingSession(binding, env = process.env) {
 export function validateWorkingObservation(note, binding) {
   const required = ['schema', 'binding', 'generation', 'absent', 'core', 'facts', 'procedure', 'sourceIdentity'];
   if (!note || required.some(key => !Object.hasOwn(note, key)) || Object.keys(note).some(key => !required.includes(key))) {
-    fail('observation-note-invalid', { fix: INVALID_NOTE });
+    fail('observation-note-invalid', { detail: INVALID_NOTE });
   }
-  if (note.schema !== 'osgk-working-observation/v1') fail('unsupported-private-schema', { fix: FRESH_SESSION });
+  if (note.schema !== 'osgk-working-observation/v1') fail('unsupported-private-schema', { detail: INCOMPATIBLE });
   validateBinding(note.binding);
   if (!same(note.binding, binding) || !Number.isSafeInteger(note.generation) || note.generation < 0 || typeof note.absent !== 'boolean') {
-    fail('observation-note-invalid', { fix: INVALID_NOTE });
+    fail('observation-note-invalid', { detail: INVALID_NOTE });
   }
   const core = note.core;
   if (!core || Object.keys(core).length !== 3 || !['repository', 'worktree', 'branch'].every(key => Object.hasOwn(core, key)) ||
       core.repository !== binding.repository || core.worktree !== binding.worktree ||
-      !(core.branch === null || typeof core.branch === 'string')) fail('observation-note-invalid', { fix: INVALID_NOTE });
-  if (!/^[a-f0-9]{64}$/u.test(note.sourceIdentity) || !['A', 'B', 'C', 'D', 'E'].includes(note.procedure) || !Array.isArray(note.facts)) fail('observation-note-invalid', { fix: INVALID_NOTE });
+      !(core.branch === null || typeof core.branch === 'string')) fail('observation-note-invalid', { detail: INVALID_NOTE });
+  if (!/^[a-f0-9]{64}$/u.test(note.sourceIdentity) || !['A', 'B', 'C', 'D', 'E'].includes(note.procedure) || !Array.isArray(note.facts)) fail('observation-note-invalid', { detail: INVALID_NOTE });
   const allowed = ['repository.identity', 'worktree.identity', 'git.branch', 'runtime.codex-paseo', 'session.binding', 'target.catalog'];
   const ids = note.facts.map(fact => fact.definition);
   if (new Set(ids).size !== ids.length || ids.some(id => !allowed.includes(id)) || allowed.slice(0, 5).some(id => !ids.includes(id)) ||
-      (note.procedure === 'A') !== ids.includes('target.catalog')) fail('observation-note-invalid', { fix: INVALID_NOTE });
+      (note.procedure === 'A') !== ids.includes('target.catalog')) fail('observation-note-invalid', { detail: INVALID_NOTE });
   for (const fact of note.facts) validateObservation(fact);
   const factValue = id => note.facts.find(fact => fact.definition === id)?.value;
   if (factValue('repository.identity') !== core.repository || factValue('worktree.identity') !== core.worktree || factValue('git.branch') !== core.branch ||
       !same(factValue('session.binding'), { repository: binding.repository, worktree: binding.worktree, codexThread: binding.codexThread, paseoAgent: binding.paseoAgent })) {
-    fail('observation-note-invalid', { fix: INVALID_NOTE });
+    fail('observation-note-invalid', { detail: INVALID_NOTE });
   }
   return note;
 }
@@ -93,7 +93,7 @@ export async function withWorkingSession({ binding, env = process.env, run }) {
       record,
       readNote: async () => {
         const current = await read(notePath);
-        if (!current) fail('observation-note-missing', { fix: STALE });
+        if (!current) fail('observation-note-missing', { detail: STALE });
         return validateWorkingObservation(current, binding);
       },
       writeRecord: async value => {
@@ -122,6 +122,6 @@ export function verifyWorkingObservation(note, record, core, definition) {
   const recovery = branchContextChanged(record, core);
   const currentProcedure = profileFor(definition, record?.state ?? null, recovery).letter;
   if (!same(note.core, core) || (!recovery && !same(record?.core ?? core, core)) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
-    fail('stale-working-observation', { fix: STALE });
+    fail('stale-working-observation', { detail: STALE });
   }
 }

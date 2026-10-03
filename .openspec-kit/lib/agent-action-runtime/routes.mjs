@@ -6,7 +6,7 @@ export async function resolveRoute(root, route) {
   const section = governance.split('##### Entry routes\n')[1];
   const table = section?.split(/^#{1,5} /mu)[0] ?? '';
   const selected = [...table.matchAll(/^\| ([^|]+) \| [^|]+ \| \[`([^`]+)`\]\(([^)]+)\) \|$/gmu)].find(match => match[2] === route);
-  if (!selected) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported', fix: 'Choose a route from .openspec-kit/standards/governed-routing.md#entry-routes, then follow fresh confirmation.' });
+  if (!selected) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' });
   if (typeof route !== 'string' || !/^osgk-[a-z]+(?:-[a-z]+)*$/u.test(route)) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' });
   const path = `.agents/skills/${route}/SKILL.md`;
   if (selected[3] !== `../../${path}`) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });

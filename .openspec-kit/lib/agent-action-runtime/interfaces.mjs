@@ -99,11 +99,23 @@ export async function readStructuredInput({ args, name, stdin = process.stdin, r
 export function writeCliSuccess(value, stream = process.stdout) { stream.write(`${JSON.stringify(value, null, 2)}\n`); }
 export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'internal-error', fix: error.fix ?? 'Report the failure and stop. Do not retry blindly, delete the session, or loosen file protections.' })}\n`); }
 export async function writeActionCliFailure(error, root, id, stream = process.stderr) {
-  let fixes = {};
-  try { fixes = parseReadableYaml(await readFile(resolve(root, `.openspec-kit/config/agent-actions/${id}.yaml`), 'utf8')).failureFixes ?? {}; }
-  catch { /* A broken action source still gets a usable generic fix. */ }
   const code = error.code ?? 'internal-error';
-  stream.write(`${JSON.stringify({ status: 'failed', code, fix: error.fix ?? fixes[code] ?? (error.code ? fixes['coded-error'] : fixes['internal-error']) ?? 'Report the failure and stop. Do not retry blindly, delete the session, or loosen file protections.' })}\n`);
+  let fix = error.fix;
+  if (!fix) {
+    try {
+      const { loadAction } = await import('./action.mjs');
+      const { renderFamilyAction } = await import('./governance-family.mjs');
+      const { action } = await loadAction(root);
+      if (id !== action.id) throw new Error('action-identity-mismatch');
+      // Dispatcher/catalog/pure-render failures precede any accepted-state write.
+      const instructions = await renderFamilyAction(root, action, 'failure-unchanged');
+      const specific = action.failureFixes[code];
+      fix = `Diagnostic: ${code}. Known outcome: unchanged.\n${specific ? specific + '\n\n' : ''}${instructions}`;
+    } catch {
+      fix = 'Declared action sources are invalid or unavailable. No session state or observation note was changed. Stop dependent work.';
+    }
+  }
+  stream.write(`${JSON.stringify({ status: 'failed', code, fix })}\n`);
 }
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;

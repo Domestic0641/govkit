@@ -12,7 +12,7 @@ import { writeSnapshot } from './snapshot.mjs';
 import { loadAction } from './action.mjs';
 
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-function fail(code, fix) { throw Object.assign(new Error(code), { code, ...(fix ? { fix } : {}) }); }
+function fail(code, detail) { throw Object.assign(new Error(code), { code, ...(detail ? { detail } : {}) }); }
 function binding(facts) {
   const current = observationValue(facts, 'session.binding');
   if (!current?.codexThread || !current?.paseoAgent) fail('unsupported-session-binding');
@@ -93,6 +93,18 @@ async function establishmentText(root, state, placement, route, definition) {
   return `${stateLabel(result, route)}\n\n${body}`;
 }
 
+async function recoveryFix(root, definition, error, outcome) {
+  const diagnostic = `Diagnostic: ${error.code ?? error.message}.${error.detail ? ` ${error.detail}` : ''} Known outcome: ${outcome}.`;
+  try {
+    const instructions = await renderFamilyAction(root, definition, `failure-${outcome}`);
+    const specific = definition.failureFixes[error.code];
+    return `${diagnostic}\n${specific ? specific + '\n\n' : ''}${instructions}`;
+  } catch {
+    // Only unavailable declared sources require an implementation-owned bootstrap.
+    return `${diagnostic} Declared action sources are unavailable. Stop dependent work.`;
+  }
+}
+
 export async function runWorking(args, root, input) {
   const operation = args[0] ?? 'retrieve';
   let definition, catalog;
@@ -103,9 +115,9 @@ export async function runWorking(args, root, input) {
     throw error;
   }
   const declaration = definition.operations?.[operation];
-  if (!declaration) fail('unsupported-confirm-frame-operation');
+  if (!declaration) { const error = Object.assign(new Error('unsupported-confirm-frame-operation'), { code: 'unsupported-confirm-frame-operation' }); error.fix = await recoveryFix(root, definition, error, 'unchanged'); throw error; }
   const requiredEffects = operation === 'snapshot' ? ['session-read', 'checkpoint-projection-write'] : ['session-read', 'observation-note-write', ...(['reset', 'establish'].includes(operation) ? ['session-compare-and-swap'] : [])];
-  if (requiredEffects.some(effect => !definition.permittedEffects.includes(effect) || !declaration.effects.includes(effect))) fail('working-effect-undeclared');
+  if (requiredEffects.some(effect => !definition.permittedEffects.includes(effect) || !declaration.effects.includes(effect))) { const error = Object.assign(new Error('working-effect-undeclared'), { code: 'working-effect-undeclared' }); error.fix = await recoveryFix(root, definition, error, 'unchanged'); throw error; }
   const coreIds = definition.operations.retrieve.facts;
   let facts, bound, currentCore;
   try {
@@ -113,7 +125,8 @@ export async function runWorking(args, root, input) {
     bound = binding(facts);
     currentCore = core(facts);
   } catch (error) {
-    error.fix = `Diagnostic: ${error.code ?? error.message}. No session operation was entered.\n${await renderFamilyAction(root, definition, 'failure-uncertain')}`;
+    error.detail ??= 'No session operation was entered.';
+    error.fix = await recoveryFix(root, definition, error, 'uncertain');
     throw error;
   }
   let persisted = null;
@@ -123,9 +136,9 @@ export async function runWorking(args, root, input) {
     entered = true;
     let record = io.record;
     const recovery = branchContextChanged(record, currentCore);
-    if (record && !same(record.core, currentCore) && !recovery) fail('working-core-mismatch', 'Stop dependent work: the recorded repository/worktree does not match this verified session. Restore qualified placement or use the supported fresh-session recovery.');
+    if (record && !same(record.core, currentCore) && !recovery) fail('working-core-mismatch', 'The recorded repository/worktree does not match this verified session.');
     if (operation === 'snapshot') {
-      if (recovery) fail('working-context-reassessment-required', 'Recorded state is preserved. Run ./osgk governance.confirm-frame and complete branch reassessment before snapshotting.');
+      if (recovery) fail('working-context-reassessment-required', 'Recorded branch context differs from current branch context; snapshot was not written.');
       if (record?.state?.workingMode !== 'governed') fail('accepted-frame-unavailable', 'Snapshot requires current GOVERNED state and an authorized workflow checkpoint.');
       const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v3', frame: record.state.frame });
       return { schema: 'osgk-frame-snapshot-result/v1', path, sha256: createHash('sha256').update(await readFile(path)).digest('hex') };
@@ -139,7 +152,7 @@ export async function runWorking(args, root, input) {
       const priorSelected = selectProcedure(definition, recovery ? null : record?.state ?? null);
       if (priorObservation.sourceIdentity !== await sourceIdentity(root, priorSelected)) fail('working-source-context-changed', STALE);
       if (operation === 'establish') {
-        if (recovery) fail('working-context-reassessment-required', 'Recorded state is preserved. Complete the returned reassessment and guarded reset before establishment.');
+        if (recovery) fail('working-context-reassessment-required', 'Recorded branch context differs from current branch context; establishment was not attempted.');
         if (record?.state !== null && record) fail('establish-requires-empty-state', STALE);
         const state = validateWorkingStateInput(await input('--state'));
         if (state.workingMode === 'governed') {
@@ -195,10 +208,7 @@ export async function runWorking(args, root, input) {
   } }); } catch (error) {
     const incompatible = !entered && ['unsupported-private-schema','malformed-session-state','observation-note-invalid','wrong-session','working-core-invalid','unsafe-session-directory','unsafe-file','unsafe-directory','unsafe-file-path','unsafe-directory-path'].includes(error.code);
     const outcome = persisted ?? (incompatible ? 'incompatible' : entered && !writeAttempted ? 'unchanged' : 'uncertain');
-    try {
-      const instructions = await renderFamilyAction(root, definition, `failure-${outcome}`);
-      error.fix = `Diagnostic: ${error.code ?? error.message}. Known outcome: ${outcome}.\n${error.fix ?? error.message}\n\n${instructions}`;
-    } catch { /* Broken source bootstrap preserves the actual diagnostic and known write stage. */ }
+    error.fix = await recoveryFix(root, definition, error, outcome);
     throw error;
   }
 }

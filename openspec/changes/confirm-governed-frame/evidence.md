@@ -12890,3 +12890,70 @@ valid at unchanged source/spec bases. Record-only changes invalidate none of the
 manifest checks also passed. Scoped whitespace passes. Only the excluded prepared
 journey remains outside this stopped execution record. No live permission, subject,
 workspace provisioning, acceptance or completed-delivery review is asserted.
+
+
+## Current implementation advisory correction — 2026-10-03
+
+**EV-CGF-IR-01 — receipt, applicability and authority.** The owner supplied the
+complete manual advisory packet for exact checkpoint 701e2d3f. Git confirms that
+baseline remains current before correction. Fresh exact-version preflight
+reports OpenSpec 1.8.0 healthy; supported Apply reports 237/250, 13 pending;
+Paseo --verify-session confirms the canonical branch/worktree and actual startup
+cwd. The original Execute grant covers the implementation-only recovery fix
+and approved documentation/evidence work. The latest instructions prioritize
+external assessment, then the shorter action-oriented journey before live tests.
+No formal completed-delivery review admission, owner acceptance or live authority
+comes from the packet. Findings CGF-IR-01–03 are dispositioned in findings.md.
+
+**EV-CGF-IR-02 — smallest complete correction.** Baseline: code-owned fixes plus
+source-owned common recovery duplicated instructions. Challenge: deleting the
+fix alone would lose the malformed-note blocker and exact route/branch decisions;
+a new recovery engine or per-error semantic actions would add unnecessary scope.
+Reconciliation: storage/session/route layers emit factual codes/details;
+working-confirm selects the existing five outcome variants from actual write
+stages and includes only a declared code-specific fix when needed. The existing
+manifest owns six added code-specific fixes. interfaces.mjs handles pre-handler
+public-dispatch/catalog/pure-render failures using declared unchanged recovery;
+when sources cannot load it emits only the minimal known-no-write bootstrap.
+Normal loaded-family failures have no competing JavaScript recovery procedure.
+All eight actions, existing result schemas and command interfaces remain intact.
+No protected-plan edit, additional roadmap effect or new framework is needed.
+
+**EV-CGF-IR-03 — proof selection and limits.** Existing runtime tests exercise
+unchanged/incompatible state, branch/stale guards, actual cleared/established
+partial success and uncertain write-return loss. A focused ownership test checks
+exact declared recovery suffix, one recovery action, factual/declared prefix,
+original failure codes, untouched records/notes and minimal broken-source
+bootstrap. Source-ownership assertions are bounded to the two mechanical modules;
+no generic prose lint or comprehension assertion is added. Existing post-write
+fault tests now compare the delivered declared recovery source. The first new
+bootstrap assertion exposed dispatcher fallback; its correction then exposed
+only an assertion capitalization mismatch. The assertion accepts the factual
+“No/no” casing; final results are recorded below after the completed run.
+Strict OpenSpec validation passes. Distribution/fact-catalog checks pass 5/5.
+Historical evidence, unaffected mechanical claims and excluded prepared-journey
+bytes are preserved. No new live observation is required to prove source ownership.
+
+**Writing reconciliation.** Targets: this advisory disposition/evidence and the
+current journey document; readers: future Execute/review receivers and the owner
+reviewing actions before live testing. The record draft was rewritten to lead
+with concrete applicability, accepted remedies and independent proof boundaries,
+consolidating the packet's repeated inventories. Exact IDs/checkpoints, scope,
+necessary remediation, preserved architecture and reopen/stop conditions remain.
+The journey's actual structural rewrite and final paired capture are recorded
+below when generated. The copied advisory packet itself is not a new universal
+archive or a substitute for these local execution sources.
+
+
+**EV-CGF-IR-04 — corrected runtime checkpoint qualification.** Final
+`node --test tests/agent-action-runtime.test.mjs` passes 39/39, including source
+ownership and the existing storage/fault/route contracts. Strict OpenSpec
+validation passes; distribution and generated fact-catalog tests pass 5/5;
+scoped diff check passes. The original focused bootstrap assertion failed on
+capitalization after the dispatcher defect was fixed; it was corrected and the
+complete current suite rerun successfully. No failed observation is promoted.
+Source checkpoint uses an explicit-path linked `execute:` successor to published
+701e2d3f. The paired current capture still identifies the previous source at
+this boundary and is refreshed immediately from this frozen corrected runtime;
+no final-current-capture claim is made yet. Excluded prepared-journey SHA-256
+remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
