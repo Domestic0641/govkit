@@ -399,8 +399,8 @@ latest-message applicability assessment, immediate holds/restrictions/revocation
 separate scope/entry/target/gate decisions, safe next continuation and precise full
 establishment command and canonical rule references. Healthy output SHALL not automatically include acquisition,
 other-mode definitions, full transition/reset/restoration/Continue or stop,
-initial-entry or duplicate completion/reminder. The declared original clarification
-reminder is included once above the body. A legacy nullable frame grants no lifecycle
+initial-entry or duplicate completion/reminder. The original clarification reminder belongs in establishment after its opening
+paragraph; healthy actions route unclear mode/target/entry to establishment. A legacy nullable frame grants no lifecycle
 entry and directs standalone discussion to READ-ONLY. Uncertainty stops dependent effects, not authorized
 investigation that can resolve it. Tool output is not owner-facing reporting.
 

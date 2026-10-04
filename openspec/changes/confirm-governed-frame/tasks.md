@@ -709,3 +709,7 @@ contains settled decisions/drafts/map/proof; no external conversation needed.
 
 - [x] 34.1 Implement every consolidated revision and realization in design “Owner-approved instruction and confirmation simplification — 2026-10-04”, including readable shared/action sources, reminder inclusion, branch-neutral continuation, establishment preparation and guarded replacement, explicit scope permission, READ-ONLY standalone discussion, approval provenance, recovery and distribution/docs reconciliation.
 - [x] 34.2 Verify the affected mechanical contracts using the existing test group, inspect complete outputs, refresh the exact checkpointed action-oriented capture/document/draft, reconcile changed semantic-proof assumptions, run strict validation, archive applicability and scoped link/generated/distribution/diff checks. Preserve all historical/excluded evidence and pending live/HA obligations.
+
+## 35. Owner-directed instruction placement and rule cleanup
+
+- [ ] 35.1 Apply design “Owner-directed instruction placement correction — 2026-10-04” to action/shared/managed-entry sources and renderer; retain mechanical state, compatibility, reset and recovery contracts. Verify affected source assembly, links/parity, strict validation and exact captures; omit legacy nullable examples from the owner projection and explain failure-only recovery without treating it as normal qualification.

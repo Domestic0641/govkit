@@ -1,3 +1,39 @@
+## Owner-directed instruction placement correction — 2026-10-04
+
+The owner's follow-up narrows the earlier blanket reminder inclusion: retain the
+original reminder only within establishment, immediately after its opening
+paragraph. Healthy continuations route unclear mode/target/entry directly to
+establishment; post-establishment/recovery need no repeated reminder.
+
+Establishment step 2 routes GOVERNED through steps 3–4 and other modes to step 5.
+Step 3 explains incomplete target-list checks in ordinary language. Step 5 only
+references the shared approval rule. Step 6 supplies the exact input/submission
+without repeating CLI-versus-approval implementation commentary. The shared
+approval rule owns the comparison and sufficient existing approval; remove its
+references to an unexplained deliberate reset and general pending-work/handoff
+paragraphs. Shared workflow guidance and the managed AGENTS/template entry own
+waiting for completed confirmation and no parallel dependent task work, allowing
+only the clarification/inspection needed to resolve confirmation. Continuations
+retain related-question/handoff guidance and GOVERNED has brief examples of
+leaving for accepted-purpose OPERATE or changes outside governance in DIRECT.
+Existing work after establishment continues its actual workflow without reference
+to a deliberate reset. The owner journey omits legacy nullable-state demonstrations;
+strict shape/compatibility support and its machine evidence are not removed.
+
+No normal confirmation instruction invokes reset. The explicit guarded clear
+command remains an operator capability with truthful cleared recovery; remove it
+from ordinary establishment/approval explanations, retaining it in the command
+reference and mechanical evidence. Recovery remains failure-only guidance to
+avoid replaying a possibly successful write and preserve incompatible files.
+
+Implement this exact presentation/ownership correction using the existing source
+sections and renderer, not a new action, template engine or rule subsystem.
+The establishment source separates its introduction from its steps; the sole
+included reminder follows that introduction. Other actions have no included
+reminder. Reconcile the affected delta clauses, managed parity, runtime/source
+assembly tests and complete checkpointed capture/projection. Reuse unaffected
+mechanics and historical captures; no live dispatch/acceptance is authorized.
+
 ## Owner-approved instruction and confirmation simplification — 2026-10-04
 
 The owner requested consolidation and immediate implementation of the conversation's

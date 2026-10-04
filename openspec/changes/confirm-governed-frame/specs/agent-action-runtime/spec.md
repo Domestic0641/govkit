@@ -346,8 +346,8 @@ Each selected action SHALL deliver its complete declared source/section, only
 visible facts with an actual decision purpose, and explicitly included rule bodies
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
-Continue or stop/initial-entry/completion bodies. The declared original clarification
-reminder SHALL appear once before each action body. Acquisition and establishment
+Continue or stop/initial-entry/completion bodies. The original clarification reminder SHALL appear once after the establishment
+opening paragraph, not in healthy, after-establishment or recovery output. Acquisition and establishment
 preparation SHALL expose qualified target catalog/coverage; preparation retains
 accepted state for comparison. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
