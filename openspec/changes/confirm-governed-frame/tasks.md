@@ -713,3 +713,7 @@ contains settled decisions/drafts/map/proof; no external conversation needed.
 ## 35. Owner-directed instruction placement and rule cleanup
 
 - [x] 35.1 Apply design “Owner-directed instruction placement correction — 2026-10-04” to action/shared/managed-entry sources and renderer; retain mechanical state, compatibility, reset and recovery contracts. Verify affected source assembly, links/parity, strict validation and exact captures; omit legacy nullable examples from the owner projection and explain failure-only recovery without treating it as normal qualification.
+
+## 36. Owner action review projection
+
+- [x] 36.1 Provide a source-grounded per-action inspection projection of exact captured agent output beside declarations, variants, included/referenced rules, facts, family operations/effects and underlying schemas; retain historical and live-evidence boundaries, verify exact content/source hashes and links, and preserve the current runtime architecture.
