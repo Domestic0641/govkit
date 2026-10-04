@@ -13145,3 +13145,12 @@ Context-integrated Stage 1 and presiding Stage 2 inspected owner-directed correc
 ## Owner follow-up implementation — 2026-10-04
 
 Implemented the stable placement correction: original reminder only after the establishment opening paragraph; explicit GOVERNED steps 3–4 and other-mode skip to 5; plain incomplete-target-list guidance; approval comparison only in its shared rule; removed normal deliberate-reset references and redundant CLI approval detail; general pending/no-parallel dependent work in shared workflow rules and the managed entry; healthy unclear-mode/frame routing to establishment, separate scope questions preserved; after-establishment and recovery omit the reminder. Seven actions and storage/replacement/partial-outcome mechanics are preserved. Runtime source delivery assertion verifies reminder order and healthy exclusions. Affected deterministic group passed 46/46; family/catalog validation and generated parity passed. The owner review projection will omit legacy nullable examples while machine compatibility evidence remains. No live observation or lifecycle acceptance occurred.
+
+## Owner follow-up final capture — 2026-10-04
+
+Corrected runtime source checkpoint: `b587d2294e7251e25c93d9080a46f311e1f49213`. Fresh disposable deterministic capture retains 32 scenarios and 132 actual calls. Owner projection shows 14 normal/recovery output surfaces and five exact shared-source reads, omitting the two legacy nullable output examples and corresponding table row while retaining machine compatibility evidence. All stdout/stderr byte counts and hashes, source identities (including managed AGENTS), historical predecessor hashes, Markdown projection hash, scoped links and managed-template parity passed verification. Excluded owner edit remains byte-identical; live B remains prepared-not-authorized-not-dispatched. Strict OpenSpec validation, archive applicability and scoped diff checks passed.
+
+- `current-agent-journeys.capture.json`: SHA-256 `6cb47e2f6698ca89f741477429a0b8ea68848da7882db29bbdd8d59fe45790c5`
+- `current-agent-journeys.md`: SHA-256 `f03ac462099a1b9ba26a88e7a67da6095ab859a4e0106bc78a1d5de1632bcbeb`
+
+Task 35.1 is complete for this owner correction. Prior semantic/live/Human Acceptance obligations remain open; no completed-delivery Review admission is claimed.
