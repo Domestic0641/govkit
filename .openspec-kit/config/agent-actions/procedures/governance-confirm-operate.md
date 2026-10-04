@@ -1,9 +1,9 @@
 ## Common
 
-OPERATE uses established capabilities for their accepted purposes, including intended operational effects and related questions, diagnostics and inspection. Different accepted operations may remain OPERATE. Changing capability behavior, contract or protected meaning requires another mode.
+OPERATE uses established capabilities for their accepted purposes, including related questions, diagnostics and inspection.
 
-Assess the latest authentic message in conversation context. Apply restrictions and revocations immediately; stored mode grants no action permission. If another mode is requested, the accepted-purpose boundary is crossed, or a contradiction or uncertainty makes continuation unreliable, stop affected work and read the qualification procedure below. Do not guess.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or needs another mode, stop affected work and run `./osgk governance.confirm-frame establish`.
 
-Otherwise use the established capability's applicable project procedures, permissions and safety rules to perform the requested accepted operation.
+Otherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).

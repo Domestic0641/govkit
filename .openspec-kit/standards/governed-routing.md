@@ -6,12 +6,8 @@ context; stored state and tool observations do not grant permission.
 
 ## Confirmation procedure introduction
 
-Follow the procedure below to confirm the current working state or establish it
-when absent. At any step, ask for clarification if the user's intent or
-authorization is unclear. If you ask a question or request clarification during
-frame confirmation, continue that confirmation when the user responds. Do not run
-`governance.confirm-frame` again unless their response materially changes their
-intent or introduces direction unrelated to the pending question.
+The returned instructions begin with the shared
+[clarification reminder](workflow-rules.md#clarification-reminder).
 
 ## Questions during confirmation
 
@@ -36,7 +32,8 @@ GOVERNED is the normal route for this work; the user may knowingly choose DIRECT
 Governed intent can be clear before the target or workflow is known. Resolve
 missing information rather than selecting another mode to avoid clarification.
 Using an established project capability within governed work remains part of
-that work. Related questions or inspection do not change its mode.
+that work. Related questions or inspection, including questions about another
+target, do not change its mode or target unless the user directs work there.
 
 ### OPERATE working mode
 
@@ -53,25 +50,49 @@ user within the session. It has no governed target and does not follow governed
 lifecycle workflows. Related discussion and inspection remain DIRECT. A clear
 instruction can supply both direction and approval without a second confirmation.
 
-Before choosing DIRECT for protected changes, explain the implications and
-recommend GOVERNED. The user may knowingly choose bounded DIRECT work.
+For protected changes, follow the shared transition-approval rule below.
 
 ### READ-ONLY working mode
 
 READ-ONLY covers standalone questions or information requests that do not mutate
 files and are outside the context of GOVERNED, OPERATE or DIRECT work. Permitted
-retrieval or inspection may support the answer. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)
+retrieval or inspection may support the answer. This includes discussion of
+protected meaning or named targets before workflow authorization. Reuse that
+understanding when the user later directs governed work. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)
 for GOVERNED, OPERATE and DIRECT. A question about ongoing work retains that work's mode; unrelated standalone questions may remain READ-ONLY.
 
 ### Working-mode transition approval
 
-A genuine reassessment of established working mode or governed target uses clear-first qualification. Stop dependent work and run guarded reset before any unresolved destination-approval question. From empty accepted state, the establishment action determines the complete proposed destination.
+Use establishment to resolve the proposed working mode and, for GOVERNED, the
+intended target and authorized entry. Compare with recorded state, or with the
+previous mode/target if this follows a deliberate reset.
 
-Explicit authentic direction already approving that exact changed destination supplies approval; do not ask again. Otherwise explain the completed destination and ask one direct question. Initial establishment and the same resolved mode/target require no additional transition approval.
+- Initial establishment or the same mode/target needs no additional transition
+  approval. Same-target entry changes need the user's direction for that entry,
+  not another target-approval question.
+- For a changed mode/target, explicit user direction approving that exact change
+  is sufficient. Otherwise explain the proposed mode, target and entry, why the
+  change is needed, and ask the user to approve it before submitting state.
+- For DIRECT protected work, explain the implications of proceeding outside
+  governed planning, review and acceptance, recommend GOVERNED, and confirm the
+  user's informed bounded choice unless current direction already supplies it.
+  Apply this again only when added scope introduces new protected implications.
+- OPERATE and DIRECT require explicit user direction or approval for the actual
+  action scope. Use approval already given when it remains sufficient; ask when
+  scope or permission is missing or unclear.
 
-Rejection forbids the rejected destination. It does not roll cleared state back. Apply the answer as current information and establish only currently applicable meaning supported by authentic unrevoked authority.
+While approval or clarification is pending, retain the recorded state and stop
+work affected by the unresolved decision. Approval permits only the proposed
+step. Rejection forbids that proposal and leaves state unchanged; it does not
+restore withdrawn permission. An unclear answer keeps the decision pending.
+Apply user stops, limits and revocations immediately, even if storage fails.
 
-Different activities within the same mode, related questions, permitted same-target handoffs, same-target entry reconciliation and DIRECT scope qualification are not themselves mode/target transitions. Apply restrictions and revocations immediately. Scope and receiving-workflow gates remain separately owned.
+Questions, different activities within the same mode and permitted workflow
+handoffs do not themselves require state replacement. A new workflow outside
+existing authority or action on another governed target does. Workflow readiness
+and placement remain with the receiving workflow. Reset is available when state
+should deliberately be cleared; it is not required before comparing or approving
+a replacement. Follow the shared question rule when the user replies.
 
 ## Establish a governed frame
 
@@ -102,9 +123,10 @@ remain historical unless their owning workflow supplies an applicable route.
 #### Owner-authorized lifecycle entry
 
 Select the workflow authorized by the user's request using Entry routes below.
-It records entry authority, not current phase. Use `null` for clear target
-questions or inspection without workflow authorization. Clarify ambiguous
-requests for consequential work rather than treating missing authority as null.
+It records entry authority, not current phase. Standalone questions or inspection
+without workflow authorization use READ-ONLY, including questions about a target.
+Clarify ambiguous requests for consequential work. Nullable entry shape remains
+readable legacy compatibility, not a recommended second discussion mode.
 Receiving workflows independently check readiness, scope and permission.
 
 ##### Entry routes
@@ -134,24 +156,24 @@ every suggested modification; explanatory questions need not enter formal review
 ##### Supporting evidence
 
 `authority.provenance` records the user direction and decisions supporting the
-target and entry. Keep enough to reconstruct permission, not a transcript.
-Generated text, quotations, tool results and stored state are not user approval.
+target and entry. Keep the relevant direction and append any additional user approval used for
+the mode, target or entry. Keep enough to reconstruct permission, not a transcript.
+Generated text, quotations, tool results, CLI establishment success and stored
+state are not user approval.
 
 ## Working after confirmation
 
-After applying the selected action's confirmation procedure, report the qualified working mode and applicable governed target/entry as required by shared reporting rules. Then follow that action's applicable continuation or post-establishment instructions.
-
-The family manifest identifies the instruction source and rule references for each result. Healthy continuation uses its complete compact action procedure; establishment, qualification and recovery use their separately declared procedures. Do not require a universal completion/reminder layer in every output.
-
-Full canonical mode and workflow rules remain authoritative. The selected action must contain enough current-mode meaning and boundaries to recognize when fuller qualification is needed. Stored state, presentation and action selection grant no effect permission.
+Follow the selected action's continuation or after-establishment instructions.
+Report working mode and, for GOVERNED, target and entry under the shared reporting
+rules. The family manifest identifies each instruction source and its included or
+referenced rules. Stored state and selected instructions do not grant permission.
 
 ### DIRECT safeguards
 
 Apply placement, overlap, security, publication and artifact-owner rules. Use the
 qualified actual default branch for DIRECT work. Standalone documentation follows
 [Manage Documentation](../../.agents/skills/osgk-manage-documentation/SKILL.md).
-DIRECT does not imply governed planning, review, acceptance or completion. Keep
-scope and user decisions in conversation/action evidence, not a frame or override ledger.
+Keep scope and user decisions in conversation/action evidence, not a frame.
 
 ## Workflow progression
 
@@ -171,15 +193,17 @@ with the owning workflow; do not store lifecycle status in the frame.
 
 ## Reassess changed branch context
 
-Prior state retained after valid branch drift is non-authoritative comparison context. The branch-reassessment action performs guarded reset before destination classification or missing destination approval. Reset verifies current binding, branch and observation under the existing guard, clears accepted state and adopts current core as permitted, then returns the establishment action.
-
-A repeated branch change, branch reversal, invalid binding or stale observation refuses the prior guarded decision. Do not establish against nonempty state or snapshot unresolved drift. Same-work restoration preserves applicable workflow continuation, not an entry restart.
-
+Branch and worktree facts help identify targets and determine placement. They do
+not choose the user's intended mode, target or workflow. A branch change alone
+retains the working state; the receiving workflow checks checkout placement.
+Repository/worktree/session identity still must match. A branch change after an
+observation makes that guarded decision stale; obtain a fresh observation before
+writing. No branch-reassessment procedure or automatic reset is required.
 
 ## Preserve lifecycle continuation across frame re-establishment
 
 `authorizedEntry` records the lifecycle entry authorized by the owner. It does not record current workflow, progress, action scope, readiness or acceptance. A permitted handoff may move work to another workflow without changing the target or original entry.
 
-Re-establishment of the same continuing governed work after a temporary clear resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
+Re-establishment of the same continuing governed work after replacement or a deliberate clear resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
 
-Null entry authorizes no lifecycle admission and is used only for clear target discussion/inspection. Same-target entry grants/revocations are reconciled separately from target change.
+A legacy null entry authorizes no lifecycle admission. Standalone discussion uses READ-ONLY. Same-target entry grants/revocations are reconciled separately from target change.

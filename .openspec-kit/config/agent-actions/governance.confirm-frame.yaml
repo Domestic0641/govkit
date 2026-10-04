@@ -96,14 +96,13 @@ operations:
     effectContract: "pure"
 failureFixes:
   observation-note-invalid: "Preserve the malformed observation note. Return this concrete blocker; ordinary confirmation cannot safely repair it in this session. Do not delete it or loosen protections."
-  working-context-reassessment-required: "Run ./osgk governance.confirm-frame and complete its clear-first branch reassessment before snapshot or establishment."
-  establish-requires-empty-state: "Do not establish over accepted state. If a genuine transition is authorized, follow qualification and guarded reset first; otherwise continue the existing state."
   accepted-frame-unavailable: "Snapshot only current GOVERNED state at an authorized workflow checkpoint."
   route-unsupported: "Choose only a qualified entry from .openspec-kit/standards/governed-routing.md#entry-routes, then follow fresh confirmation."
   unsupported-confirm-frame-operation: "Use an operation declared by this family; catalog inspection shows the supported commands."
   stale-working-observation: "Current governance state changed. Run `./osgk governance.confirm-frame` again."
   coded-error: "Stop dependent work and report the code. Run ./osgk governance.confirm-frame for current state unless the failure requires a fresh owner-started session."
   internal-error: "Stop dependent work and report this failure. Run ./osgk governance.confirm-frame to observe actual state; do not replay establishment."
+  establish-observation-required: "Run ./osgk governance.confirm-frame establish to obtain the complete establishment instructions and current target evidence before submitting a replacement."
 failureRoute: "governance-requalification"
 procedures:
   A:
@@ -116,7 +115,7 @@ procedures:
       - "runtime.codex-paseo"
       - "session.binding"
       - "target.catalog"
-    factPurpose: "For steps 3–4 — target acquisition and selected-target entry compatibility. Catalog coverage limits cannot prove absence; branch/worktree support subsequent placement."
+    factPurpose: "For target selection and compatible entry: compare matching existing targets or propose a new target. Coverage limits cannot prove absence. Branch supports placement, not intent."
     action: "governance.establish-frame"
   B:
     path: ".openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md"
@@ -165,7 +164,7 @@ procedures:
 obsoleteOptions: {}
 actions:
   governance.establish-frame:
-    purpose: "Qualify complete mode, target and entry from empty accepted state."
+    purpose: "Determine complete mode, target and entry, compare prior state and check approval before guarded establishment or replacement."
     path: ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md"
     sections:
       - "Common"
@@ -186,6 +185,9 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -241,11 +243,17 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
       - path: ".openspec-kit/standards/workflow-rules.md"
         anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
         delivery: "reference"
     visibleFacts: []
     mechanicalFacts:
@@ -257,8 +265,8 @@ actions:
     outgoing:
       - condition: "Applicability safely retained"
         destination: "current-workflow-or-discussion"
-      - condition: "Material boundary, contradiction or materially uncertain applicability"
-        destination: "governance.qualify-continuation"
+      - condition: "Mode, target or entry changes or conflicts with current intent"
+        destination: "establish"
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
     boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
   governance.continue-operate:
@@ -283,11 +291,17 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
       - path: ".openspec-kit/standards/workflow-rules.md"
         anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
         delivery: "reference"
     visibleFacts: []
     mechanicalFacts:
@@ -299,8 +313,8 @@ actions:
     outgoing:
       - condition: "Applicability safely retained"
         destination: "current-workflow-or-discussion"
-      - condition: "Material boundary, contradiction or materially uncertain applicability"
-        destination: "governance.qualify-continuation"
+      - condition: "Mode, target or entry changes or conflicts with current intent"
+        destination: "establish"
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
     boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
   governance.continue-direct:
@@ -325,11 +339,17 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
       - path: ".openspec-kit/standards/workflow-rules.md"
         anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
         delivery: "reference"
     visibleFacts: []
     mechanicalFacts:
@@ -341,8 +361,8 @@ actions:
     outgoing:
       - condition: "Applicability safely retained"
         destination: "current-workflow-or-discussion"
-      - condition: "Material boundary, contradiction or materially uncertain applicability"
-        destination: "governance.qualify-continuation"
+      - condition: "Mode, target or entry changes or conflicts with current intent"
+        destination: "establish"
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
     boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
   governance.continue-read-only:
@@ -367,11 +387,17 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
       - path: ".openspec-kit/standards/workflow-rules.md"
         anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
         delivery: "reference"
     visibleFacts: []
     mechanicalFacts:
@@ -383,69 +409,8 @@ actions:
     outgoing:
       - condition: "Applicability safely retained"
         destination: "current-workflow-or-discussion"
-      - condition: "Material boundary, contradiction or materially uncertain applicability"
-        destination: "governance.qualify-continuation"
-    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
-    boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
-  governance.qualify-continuation:
-    purpose: "Resolve the affected decision without inferring authority or workflow progress."
-    path: ".openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md"
-    sections:
-      - "Common"
-    variants:
-      semantic:
-        - "Common"
-      branch:
-        - "Common"
-    inputs:
-      state:
-        type: "validated-working-state-or-null"
-        provenance: "validated result"
-      intent:
-        type: "agent-context"
-        provenance: "latest authentic message; never caller input"
-      workflow:
-        type: "agent-context"
-        provenance: "owning workflow evidence; never caller input"
-      scope:
-        type: "agent-context"
-        provenance: "authentic direction; never caller input"
-      branch:
-        type: "nullable-string"
-        provenance: "git.branch observation"
-    rules:
-      - path: ".openspec-kit/standards/governed-routing.md"
-        anchor: "determine-the-current-working-mode-and-governed-frame"
-        delivery: "reference"
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "continue-or-stop"
-        delivery: "reference"
-      - path: ".openspec-kit/standards/governed-routing.md"
-        anchor: "working-mode-transition-approval"
-        delivery: "reference"
-      - path: ".openspec-kit/standards/governed-routing.md"
-        anchor: "preserve-lifecycle-continuation-across-frame-re-establishment"
-        delivery: "reference"
-      - path: ".openspec-kit/standards/governed-routing.md"
-        anchor: "reassess-changed-branch-context"
-        delivery: "reference"
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "questions-during-confirmation"
-        delivery: "reference"
-    visibleFacts: []
-    mechanicalFacts:
-      - "repository.identity"
-      - "worktree.identity"
-      - "git.branch"
-      - "runtime.codex-paseo"
-      - "session.binding"
-    outgoing:
-      - condition: "Genuine mode or target reassessment, branch drift or persisted same-target entry reconciliation"
-        destination: "reset"
-      - condition: "Scope or workflow gate only"
-        destination: "current-workflow-or-discussion"
-      - condition: "Unchanged applicability"
-        destination: "healthy-continuation"
+      - condition: "Mode, target or entry changes or conflicts with current intent"
+        destination: "establish"
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
     boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
   governance.after-establishment:
@@ -483,11 +448,17 @@ actions:
         type: "safe-skill-path-or-null"
         provenance: "validated route metadata"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
       - path: ".openspec-kit/standards/workflow-rules.md"
         anchor: "continue-or-stop"
+        delivery: "reference"
+      - path: ".openspec-kit/standards/governed-routing.md"
+        anchor: "working-mode-transition-approval"
         delivery: "reference"
     visibleFacts: []
     mechanicalFacts:
@@ -501,10 +472,10 @@ actions:
         destination: "selected-entry-skill"
       - condition: "Same continuing work restored"
         destination: "current-workflow-or-discussion"
-      - condition: "Null entry"
-        destination: "target-discussion-only"
-      - condition: "Material boundary, contradiction or materially uncertain applicability"
-        destination: "governance.qualify-continuation"
+      - condition: "Legacy nullable entry requires current mode selection"
+        destination: "establish"
+      - condition: "Mode, target or entry changes or conflicts with current intent"
+        destination: "establish"
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
     boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
   governance.recover-result:
@@ -541,6 +512,9 @@ actions:
         type: "finite-result"
         provenance: "actual persistence stage"
     rules:
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "clarification-reminder"
+        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -565,27 +539,22 @@ predicates:
   unusable:
     criteria: "Schema, binding, safe storage or record validation failed; never absent/healthy."
     handler: ".openspec-kit/lib/agent-action-runtime/working-session.mjs#withWorkingSession"
-  branch:
-    criteria: "Valid same binding with branch drift, before mode reuse."
-    handler: ".openspec-kit/lib/agent-action-runtime/working-session.mjs#branchContextChanged"
   empty:
-    criteria: "Absent or explicitly null state and no drift."
+    criteria: "Absent or explicitly null accepted state."
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#classifyResult"
   established:
     criteria: "Complete submitted state actually persisted."
     handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
   healthy:
-    criteria: "Validated state, same binding, no branch drift; mode and nullability only."
+    criteria: "Validated mode and session binding; branch is factual placement evidence."
     handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#classifyResult"
   failure:
     criteria: "Actual pre-write or post-write outcome, never inferred from label alone."
     handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  prepared:
+    criteria: "Establishment requested without semantic input; accepted state remains unchanged."
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#classifyResult"
 routes:
-  branch:
-    operation: "retrieve"
-    predicate: "branch"
-    action: "governance.qualify-continuation"
-    variant: "branch"
   empty:
     operation: "retrieve/reset"
     predicate: "empty"
@@ -666,6 +635,11 @@ routes:
     predicate: "unusable"
     action: "governance.recover-result"
     variant: "incompatible"
+  prepared:
+    operation: "establish"
+    predicate: "prepared"
+    action: "governance.establish-frame"
+    variant: "default"
 effectContracts:
   retrieve:
     preconditions: "Validated binding and safe private storage; actual core comparison."
@@ -682,22 +656,22 @@ effectContracts:
     failure: "No accepted-state write; note may have been replaced before output failure."
     handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
   reset:
-    preconditions: "Current binding/branch/generation/source observation; recheck under short lock."
+    preconditions: "Current binding/observed branch/generation/source observation under short lock."
     reads:
       - "record"
       - "note"
       - "core facts"
       - "sources"
     writes:
-      - "accepted record only for nonempty state or branch-core adoption"
+      - "accepted record only for nonempty state"
       - "sole note"
-    fields: "state:null; generation+1; current core for valid branch adoption."
-    noOp: "Absent/empty without drift: no record creation/rewrite/generation increment."
+    fields: "Nonempty state becomes null and generation advances; current core is recorded."
+    noOp: "Absent/empty: no record creation/rewrite/generation increment."
     postconditions: "Actually empty state and full acquisition."
     failure: "Individual record write may succeed before note/output failure; never rollback."
     handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
   establish:
-    preconditions: "Validated empty-state observation, strict input, current target evidence, entry compatibility and core."
+    preconditions: "Preparation: validated session, no input. Submission: complete strict input and fresh A establishment observation; current binding, branch, generation, sources, selected target and entry."
     reads:
       - "record"
       - "note"
@@ -707,13 +681,13 @@ effectContracts:
     writes:
       - "complete accepted record"
       - "sole note"
-    fields: "Complete validated state/binding/core; next generation."
-    noOp: "No overwrite of nonempty state."
-    postconditions: "Persisted state and conditional post-establishment guidance."
+    fields: "Preparation: only note. Submission: complete validated state/binding/current core and next generation."
+    noOp: "Preparation never changes accepted state. A healthy note cannot authorize replacement."
+    postconditions: "Prepared instructions with comparison state, or persisted complete state with after-establishment guidance."
     failure: "Individual record write may succeed before note/output failure; never replay."
     handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
   snapshot:
-    preconditions: "Live qualified GOVERNED without branch drift; separate checkpoint authority."
+    preconditions: "Live validated GOVERNED state; independent workflow checkpoint and checkout-placement authority."
     reads:
       - "record"
     writes:

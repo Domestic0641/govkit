@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { observeFrameFacts, observationValue } from './facts.mjs';
 import { validateWorkingStateInput, validateWorkingResult } from './contracts.mjs';
-import { withWorkingSession, verifyWorkingObservation, branchContextChanged, STALE } from './working-session.mjs';
+import { withWorkingSession, verifyWorkingObservation, STALE } from './working-session.mjs';
 import { qualifyTarget, classifyPlacement, selectedTargetEvidenceFromCatalog, selectedTargetEvidence } from './targets.mjs';
 import { resolveRoute } from './routes.mjs';
 import { renderFacts } from './template.mjs';
@@ -64,7 +64,7 @@ function visibleFacts(facts, selected) {
 function stateLabel(result, route) {
   const frame = result.state?.frame;
   const heading = result.status === 'established' ? 'Current governance state established.'
-    : result.status === 'reassessment-required' ? `Branch context changed: ${result.recovery.previousBranch ?? 'detached HEAD'} → ${result.recovery.currentBranch ?? 'detached HEAD'}. Recorded state is comparison only.`
+    : result.status === 'prepared' ? 'Current state retained for comparison; no replacement has been written.'
     : result.status === 'cleared' ? 'Current working state cleared.' : '';
   const state = result.state ? `Working mode: ${result.state.workingMode.toUpperCase()}` : 'No working state is established.';
   const meaning = frame ? `\nTarget: ${frame.target.kind} / ${frame.target.identity}\nAuthorized entry: ${frame.authority.authorizedEntry ?? 'none — discussion/inspection only'}\nAuthority evidence: ${frame.authority.provenance.join('\n')}\n${route ? `Selected entry skill: ${route.path}\n` : ''}` : '';
@@ -73,7 +73,7 @@ function stateLabel(result, route) {
 async function render(root, result, facts, selected, presentations) {
   const definition = selected.definition;
   const body = await renderFamilyAction(root, definition, classifyResult(result));
-  const visible = result.status !== 'reassessment-required' ? visibleFacts(facts, selected) : [];
+  const visible = visibleFacts(facts, selected);
   const factText = visible.length ? `\n## Facts\n\n${selected.factPurpose}\n\n${renderFacts(visible, [], presentations)}` : '';
   return `${stateLabel(result)}\n\n${body}${factText}\n`;
 }
@@ -107,6 +107,7 @@ async function recoveryFix(root, definition, error, outcome) {
 
 export async function runWorking(args, root, input) {
   const operation = args[0] ?? 'retrieve';
+  const preparing = operation === 'establish' && !args.includes('--state');
   let definition, catalog;
   try { ({ action: definition, catalog } = await loadAction(root)); }
   catch (error) {
@@ -135,25 +136,22 @@ export async function runWorking(args, root, input) {
   try { return await withWorkingSession({ binding: bound, run: async io => {
     entered = true;
     let record = io.record;
-    const recovery = branchContextChanged(record, currentCore);
-    if (record && !same(record.core, currentCore) && !recovery) fail('working-core-mismatch', 'The recorded repository/worktree does not match this verified session.');
+    if (record && (record.core.repository !== currentCore.repository || record.core.worktree !== currentCore.worktree)) fail('working-core-mismatch', 'The recorded repository/worktree does not match this verified session.');
     if (operation === 'snapshot') {
-      if (recovery) fail('working-context-reassessment-required', 'Recorded branch context differs from current branch context; snapshot was not written.');
       if (record?.state?.workingMode !== 'governed') fail('accepted-frame-unavailable', 'Snapshot requires current GOVERNED state and an authorized workflow checkpoint.');
       const path = await writeSnapshot(root, { schema: 'osgk-governed-frame-snapshot/v3', frame: record.state.frame });
       return { schema: 'osgk-frame-snapshot-result/v1', path, sha256: createHash('sha256').update(await readFile(path)).digest('hex') };
     }
-    let status = recovery ? 'reassessment-required' : 'observed';
+    let status = preparing ? 'prepared' : 'observed';
     let placement;
     let route;
-    if (operation === 'reset' || operation === 'establish') {
+    if (operation === 'reset' || (operation === 'establish' && !preparing)) {
       const priorObservation = await io.readNote();
       verifyWorkingObservation(priorObservation, record, currentCore, definition);
-      const priorSelected = selectProcedure(definition, recovery ? null : record?.state ?? null);
+      const priorSelected = selectProcedure(definition, priorObservation.procedure === 'A' ? null : record?.state ?? null);
       if (priorObservation.sourceIdentity !== await sourceIdentity(root, priorSelected)) fail('working-source-context-changed', STALE);
       if (operation === 'establish') {
-        if (recovery) fail('working-context-reassessment-required', 'Recorded branch context differs from current branch context; establishment was not attempted.');
-        if (record?.state !== null && record) fail('establish-requires-empty-state', STALE);
+        if (priorObservation.procedure !== 'A') fail('establish-observation-required', 'The current note is a continuation observation, not establishment context.');
         const state = validateWorkingStateInput(await input('--state'));
         if (state.workingMode === 'governed') {
           const catalog = observationValue(priorObservation.facts, 'target.catalog');
@@ -172,7 +170,7 @@ export async function runWorking(args, root, input) {
         await io.writeRecord(record);
         persisted = record.state === null ? 'cleared' : 'established';
         status = 'established';
-      } else if (record?.state || recovery) {
+      } else if (record?.state) {
         const freshCoreFacts = await observeFrameFacts(root, process.env, {}, coreIds);
         if (!same(core(freshCoreFacts), currentCore) || !same(binding(freshCoreFacts), bound)) fail('stale-working-observation', STALE);
         record = { ...record, core: currentCore, state: null, generation: record.generation + 1 };
@@ -181,9 +179,9 @@ export async function runWorking(args, root, input) {
         persisted = record.state === null ? 'cleared' : 'established';
         status = 'cleared';
       } else status = 'no-op';
-    } else if (operation !== 'retrieve') fail('unsupported-confirm-frame-operation');
+    } else if (operation !== 'retrieve' && !preparing) fail('unsupported-confirm-frame-operation');
     try {
-      const selected = selectProcedure(definition, status === 'reassessment-required' ? null : record?.state ?? null);
+      const selected = selectProcedure(definition, preparing ? null : record?.state ?? null);
       const selectedFacts = selected.facts.length === coreIds.length && selected.facts.every((id, index) => id === coreIds[index])
         ? facts : await observeFrameFacts(root, process.env, {}, selected.facts);
       await io.writeNote(observation(bound, record, currentCore, selectedFacts, selected, await sourceIdentity(root, selected)));
@@ -191,12 +189,11 @@ export async function runWorking(args, root, input) {
         schema: 'osgk-working-confirmation-result/v1', status, state: record?.state ?? null, procedure: selected.letter,
         effects: ['sole private observation note replaced', ...(status === 'established' || status === 'cleared' ? ['accepted current state written'] : ['zero accepted-state/frame/provenance/project writes'])],
         ...(placement ? { placement } : {}),
-        ...(status === 'reassessment-required' ? { recovery: { previousBranch: record.core.branch, currentBranch: currentCore.branch } } : {}),
       };
       const renderedAgent = status === 'established' ? await establishmentText(root, record.state, placement, route, definition) : await render(root, result, selectedFacts, selected, Object.fromEntries(catalog.facts.map(({ id, label, presenter, limitation, source, freshness }) => [id, { label, presenter, limitation, source, freshness }])));
       // Established JSON carries the same initial handoff as agent-facing output.
       // Continuation JSON stays compact; no handoff is persisted in session state.
-      Object.defineProperty(result, 'renderedAgent', { value: renderedAgent, enumerable: ['established', 'reassessment-required'].includes(status) });
+      Object.defineProperty(result, 'renderedAgent', { value: renderedAgent, enumerable: ['established', 'prepared'].includes(status) });
       validateWorkingResult(result);
       return result;
     } catch (error) {

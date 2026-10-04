@@ -13,11 +13,11 @@ continuing and asks when a missing decision affects what it may do.
 
 Confirmation keeps the agent working within the mode, target and authority that currently apply. GOVERNED covers capability or protected-meaning change and related work for a target. OPERATE uses accepted capabilities for their accepted purposes. DIRECT is explicitly instructed and approved project-changing work outside the governed lifecycle. READ-ONLY is standalone information/inspection without mutation or operational effects and outside active work in the other modes.
 
-Ordinary later confirmation is intentionally small: current state, the meaning of its mode, the important boundaries and what to do next. It does not repeat the full Governance decision tree. When your request changes a relevant assumption, the agent uses the complete applicable qualification procedure.
+Ordinary later confirmation is intentionally small: current state, the meaning of its mode, the important boundaries and what to do next. It does not repeat the full Governance decision tree. When your request changes a relevant assumption, the agent uses the establishment procedure to compare proposed state, check any missing approval, and update it.
 
 Related questions stay with their work. Different accepted operations can stay OPERATE. Additional DIRECT scope may need approval without requiring another mode. New protected implications still receive an explanation and an informed choice about DIRECT versus GOVERNED.
 
-A genuine mode/target reassessment clears the old accepted state before asking about an unresolved new destination. Your existing approval of the exact destination avoids a duplicate question. Rejecting a destination does not silently roll stored authority back.
+When mode or target changes, the agent compares the proposal with current state and checks approval before replacing it. Your existing approval of the exact destination avoids a duplicate question. Rejection leaves recorded state unchanged, while withdrawn permission stays withdrawn. Reset is only for deliberate clearing. Standalone discussion of a target or protected meaning uses READ-ONLY until you authorize work.
 
 A GOVERNED frame records entry authority, not current workflow progress. Restoring the same continuing work resumes its applicable workflow/gate rather than restarting the original entry. Restrictions and revocations apply immediately, and every receiving workflow keeps its own gate.
 

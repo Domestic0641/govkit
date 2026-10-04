@@ -21,7 +21,7 @@ export const frameActionContract = Object.freeze({
   schemaPaths: ['.openspec-kit/config/agent-actions/schemas/working-state-record.schema.json','.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json','.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json'],
   definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','procedures','mechanicalFacts','operations','obsoleteOptions','failureFixes','actions','routes','predicates','effectContracts'],
   listDefinitionKeys: ['facts','permittedEffects','mechanicalFacts'],
-  buildSubmission: (action, schemas) => ({ interface: 'Establish a complete semantic working state from the current empty observation', schemas }),
+  buildSubmission: (action, schemas) => ({ interface: 'Establish or replace a complete semantic working state from the current establishment observation', schemas }),
   contextSchema: 'osgk-agent-context/v1',
   validateInput: validateWorkingStateInput,
   validateResult: validateWorkingResult,
@@ -59,7 +59,7 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
       const details = definition.operations[operation];
       if (!details) throw Object.assign(new Error('unsupported-agent-action-operation'), { code: 'unsupported-agent-action-operation' });
       const effect = operation === 'snapshot' ? '\nEffect: Writes .osgk/governed-frame.yaml only for an authorized workflow checkpoint. The result contains the path and SHA-256.\n' : '';
-      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'requalify' && ['--change', '--reason'].includes(option) ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n${effect}` };
+      return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'establish' && option === '--state' ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n${effect}` };
     }
     const operationOptions = Object.fromEntries(Object.entries(definition.operations).map(([key, details]) => [key, details.options]));
     const flagOptions = new Set(['--json']);

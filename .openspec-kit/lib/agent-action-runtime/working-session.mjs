@@ -112,16 +112,9 @@ export async function withWorkingSession({ binding, env = process.env, run }) {
   }
 }
 
-// Only branch drift within the same validated repository/worktree is recoverable.
-export function branchContextChanged(record, core) {
-  return Boolean(record && record.core.repository === core.repository &&
-    record.core.worktree === core.worktree && record.core.branch !== core.branch);
-}
-
 export function verifyWorkingObservation(note, record, core, definition) {
-  const recovery = branchContextChanged(record, core);
-  const currentProcedure = profileFor(definition, record?.state ?? null, recovery).letter;
-  if (!same(note.core, core) || (!recovery && !same(record?.core ?? core, core)) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
+  const currentProcedure = note.procedure === 'A' ? 'A' : profileFor(definition, record?.state ?? null).letter;
+  if (!same(note.core, core) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
     fail('stale-working-observation', { detail: STALE });
   }
 }

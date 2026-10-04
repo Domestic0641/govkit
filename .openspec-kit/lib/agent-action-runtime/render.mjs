@@ -7,7 +7,6 @@ export function formatFrame(frame, { candidate = false } = {}) {
 }
 
 export function renderConfirmationHeader({ result }) {
-  if (result.status === 'reassessment-required') throw new Error('working-context-reassessment-required');
   const state = result.state ?? { schema: 'osgk-working-state/v1', workingMode: 'governed', frame: result.frame };
   validateWorkingState(state);
   return [line('Working mode', state.workingMode.toUpperCase()), ...(state.frame ? formatFrame(state.frame) : [])].join('\n');

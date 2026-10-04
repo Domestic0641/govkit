@@ -5,8 +5,8 @@ function fail(detail) { throw Object.assign(new Error(`governance-family-invalid
 function keys(value, expected, label) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !expected.includes(key)) || expected.some(key => !Object.hasOwn(value, key))) fail(label);
 }
-export function profileFor(definition, state, drift = false) {
-  const mode = drift ? 'none' : state?.workingMode ?? 'none';
+export function profileFor(definition, state) {
+  const mode = state?.workingMode ?? 'none';
   const matches = Object.entries(definition.procedures).filter(([, item]) => item.workingMode === mode);
   if (matches.length !== 1) fail('profile');
   return { letter: matches[0][0], ...matches[0][1] };
@@ -17,7 +17,7 @@ function stateVariant(state) {
 }
 // Finite mechanical classification only: no intent, scope or workflow judgment.
 export function classifyResult(result) {
-  if (result.status === 'reassessment-required') return 'branch';
+  if (result.status === 'prepared') return 'prepared';
   if (result.status === 'established') return `established-${stateVariant(result.state)}`;
   if (!['observed', 'cleared', 'no-op'].includes(result.status)) fail('result-status');
   return result.state === null ? 'empty' : stateVariant(result.state);
@@ -102,8 +102,13 @@ export async function renderFamilyAction(root, definition, routeName, values = {
   });
   const bodies = sections.map(name=>interpolate(slice(text,name)));
   const included = action.rules.filter(rule=>rule.delivery==='include');
-  for (const rule of included) bodies.push(slice(await safeSource(root,rule.path),rule.anchor,true));
-  return `Action: ${route.action}\n\n${bodies.join('\n\n')}\n`;
+  let introduction = '';
+  for (const rule of included) {
+    const body = slice(await safeSource(root,rule.path),rule.anchor,true);
+    if (rule.anchor === 'clarification-reminder') introduction = body.split('\n').slice(1).join('\n').trim();
+    else bodies.push(body);
+  }
+  return `Action: ${route.action}\n\n${introduction ? introduction + '\n\n' : ''}${bodies.join('\n\n')}\n`;
 }
 export async function familyCatalog(root, definition, selected = null) {
   const sources = await validateFamily(root,definition);

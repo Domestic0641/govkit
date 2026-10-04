@@ -20,7 +20,7 @@
         "cleared",
         "no-op",
         "established",
-        "reassessment-required"
+        "prepared"
       ]
     },
     "state": {
@@ -76,28 +76,6 @@
           ]
         },
         "requiredBranch": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      }
-    },
-    "recovery": {
-      "type": "object",
-      "required": [
-        "previousBranch",
-        "currentBranch"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "previousBranch": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "currentBranch": {
           "type": [
             "string",
             "null"

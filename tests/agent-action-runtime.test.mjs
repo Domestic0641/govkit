@@ -54,8 +54,8 @@ test('confirmation writes only declared note; inheritance leaves accepted record
   assert.ok(inherited.value.effects);t.diagnostic(JSON.stringify({cliCalls:5,renderedBytes:Buffer.byteLength(api.render()),elapsedMs:inherited.elapsedMs}));
 });
 
-test('reset clears semantic state, returns A and fresh note; establishment cannot overwrite nonempty state',async()=>{
-  const api=client();establish(api);const before=await record(api);assert.notEqual(api.call(['establish','--state','-'],input('operate')).status,0);const cleared=api.call(['reset']);assert.equal(cleared.status,0,cleared.output);assert.equal(cleared.value.procedure,'A');const empty=await record(api);assert.equal(empty.state,null);assert.ok(empty.generation>before.generation);validateWorkingRecord(empty);
+test('reset clears semantic state, returns A and fresh note; replacement requires establishment context',async()=>{
+  const api=client();establish(api);const before=await record(api);assert.equal(api.call(['establish','--state','-'],input('operate')).value.code,'establish-observation-required');const cleared=api.call(['reset']);assert.equal(cleared.status,0,cleared.output);assert.equal(cleared.value.procedure,'A');const empty=await record(api);assert.equal(empty.state,null);assert.ok(empty.generation>before.generation);validateWorkingRecord(empty);
   const after=api.call(['establish','--state','-'],input('direct'));assert.equal(after.status,0,after.output);assert.equal((await record(api)).state.workingMode,'direct');assert.equal(JSON.parse(await note(api)).generation,(await record(api)).generation);
   // Freshness mechanics permit a sequential transition; they do not exempt workflow answers from confirmation.
   assert.equal(api.call(['reset']).status,0);assert.equal(api.call(['establish','--state','-'],input('governed',frame(null))).status,0);assert.equal((await record(api)).state.frame.authority.authorizedEntry,null);
@@ -121,7 +121,7 @@ test('actual A–E profiles deliver declared sections and compact healthy exclus
     assert.ok(output.includes(await renderFamilyAction(fixture,definition,route)));
     assert.deepEqual(JSON.parse(await note(api)).facts.map(fact=>fact.definition),definition.procedures[letter].facts);
     assert.doesNotMatch(output,/\{\{[^}]+\}\}|After confirmation|Continuation reminder/u);
-    if(mode)assert.doesNotMatch(output,/## Facts|target\.catalog|Working-mode transition approval|## Continue or stop/u);
+    if(mode)assert.doesNotMatch(output,/## Facts|target\.catalog|### Working-mode transition approval|## Continue or stop/u);
     else assert.match(output,/\| kind \| identity \| status \| path \| source/u);
   }
 });
@@ -245,7 +245,7 @@ test('every canonical entry resolves metadata and establishes one initial handof
 test('null entry emits no lifecycle handoff and non-governed establishment has no route',async()=>{
   const api=client();const result=establish(api,'governed',frame(null));
   assert.ok(result.value.renderedAgent.includes('Authorized entry: none'));
-  assert.ok(result.value.renderedAgent.includes('not admission to a lifecycle workflow'));
+  assert.ok(result.value.renderedAgent.includes('No workflow entry is authorized'));
   assert.doesNotMatch(result.value.renderedAgent,/\.agents\/skills\//u);
   assert.equal(renderAgentCliResult(result.value),result.value.renderedAgent);
   api.call();assert.equal(api.call(['reset']).status,0);
@@ -288,8 +288,7 @@ test('establishment and healthy continuation use different source actions; resto
     assert.equal(restored.status,0,restored.output);
     assert.equal(laterWorkflow.workflow,'osgk-change-review');
     if(mode==='governed'){
-      assert.match(restored.value.renderedAgent,/same continuing governed work restored/u);
-      assert.match(restored.value.renderedAgent,/Do not restart the recorded entry/u);
+      assert.ok(restored.value.renderedAgent.includes(await renderFamilyAction(fixture,definition,'established-governed-entry')));
       assert.equal(restored.value.state.frame.authority.authorizedEntry,'osgk-change-execute');
       assert.deepEqual(Object.keys(restored.value.state.frame).sort(),['authority','schema','target']);
     }
@@ -297,65 +296,56 @@ test('establishment and healthy continuation use different source actions; resto
   }
 });
 
-test('branch drift returns reassessment without clearing authority, then guarded reset establishes',async()=>{
+test('branch facts retain healthy state; fresh establishment guards approved replacement',async()=>{
   const originalBranch='change/confirm-governed-frame';
   for(const mode of ['governed','operate','direct','read-only']){
-    const api=client();establish(api,mode);const path=sessionPath(api.binding,api.env);
-    const before=await readFile(path);const saved=await record(api);
+    const api=client();establish(api,mode);const path=sessionPath(api.binding,api.env),before=await readFile(path),saved=await record(api);
     try{
       execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});
-      // The old continuation observation cannot authorize recovery reset.
-      const premature=api.call(['reset']);assert.equal(premature.value.code,'stale-working-observation');
-      assert.deepEqual(await readFile(path),before);
-      const reassess=api.call();assert.equal(reassess.status,0,reassess.output);
-      assert.equal(reassess.value.status,'reassessment-required');assert.equal(reassess.value.procedure,'A');
-      assert.deepEqual(reassess.value.state,saved.state);
-      assert.deepEqual(reassess.value.recovery,{previousBranch:originalBranch,currentBranch:'change/branch-only'});
-      assert.deepEqual(await readFile(path),before);
-      assert.equal(JSON.parse(await note(api)).procedure,'A');
-      assert.equal(renderAgentCliResult(reassess.value),reassess.value.renderedAgent);
-      assert.equal(api.render(),reassess.value.renderedAgent);
-      assert.equal(api.call(['snapshot']).value.code,'working-context-reassessment-required');
-      assert.equal(api.call(['establish','--state','-'],input('direct')).value.code,'working-context-reassessment-required');
-      assert.deepEqual(await readFile(path),before);
-      const reset=api.call(['reset']);assert.equal(reset.status,0,reset.output);
-      assert.equal(reset.value.state,null);assert.equal(reset.value.procedure,'A');
-      assert.equal((await record(api)).core.branch,'change/branch-only');
-      assert.equal((await record(api)).generation,saved.generation+1);
-      const established=api.call(['establish','--state','-'],input('direct'));
-      assert.equal(established.status,0,established.output);assert.equal(api.call().value.procedure,'D');
+      assert.equal(api.call(['reset']).value.code,'stale-working-observation');
+      const result=api.call();assert.equal(result.status,0,result.output);assert.equal(result.value.status,'observed');
+      assert.equal(result.value.procedure,{governed:'B',operate:'C',direct:'D','read-only':'E'}[mode]);
+      assert.deepEqual(result.value.state,saved.state);assert.equal(result.value.recovery,undefined);assert.deepEqual(await readFile(path),before);
+      const prepared=api.call(['establish']);assert.equal(prepared.status,0,prepared.output);assert.equal(prepared.value.status,'prepared');assert.equal(prepared.value.procedure,'A');
+      assert.deepEqual(await readFile(path),before);assert.deepEqual(prepared.value.state,saved.state);
+      assert.equal(renderAgentCliResult(prepared.value),prepared.value.renderedAgent);
+      const replacement=api.call(['establish','--state','-'],input('direct'));assert.equal(replacement.status,0,replacement.output);
+      assert.equal((await record(api)).generation,saved.generation+1);assert.equal((await record(api)).core.branch,'change/branch-only');
     }finally{execFileSync('git',['checkout',originalBranch],{cwd:fixture,stdio:'pipe'});}
   }
 });
 
-test('reassessment refuses branch reversal, generation drift and changed recovery instructions',async()=>{
+test('prepared replacement refuses stale branch, generation and source; same-target approval provenance persists',async()=>{
   const api=client();establish(api);const path=sessionPath(api.binding,api.env),before=await readFile(path);
-  const rulesPath=join(fixture,'.openspec-kit/standards/governed-routing.md'),rules=await readFile(rulesPath,'utf8');
-  try{
-    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});api.call();
-    execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});
-    assert.equal(api.call(['reset']).value.code,'stale-working-observation');assert.deepEqual(await readFile(path),before);
-    assert.equal(api.call().value.procedure,'B');
-    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});api.call();
-    await writeFile(path,JSON.stringify({...await record(api),generation:(await record(api)).generation+1}));
-    assert.equal(api.call(['reset']).value.code,'stale-working-observation');api.call();
-    await writeFile(rulesPath,rules.replace('## Reassess changed branch context','## Reassess changed branch context\n\nFixture recovery revision.'));
-    assert.equal(api.call(['reset']).value.code,'working-source-context-changed');
-    assert.deepEqual((await record(api)).state,JSON.parse(before).state);
-  }finally{await writeFile(rulesPath,rules);execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
-});
-
-test('empty recorded state can reconcile branch drift without inventing previous authority',async()=>{
-  const api=client();establish(api,'operate');api.call(['reset']);
+  api.call(['establish']);const old=await note(api);
   try{
     execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});
-    const result=api.call();assert.equal(result.value.status,'reassessment-required');assert.equal(result.value.state,null);
-    assert.equal(api.call(['reset']).status,0);assert.equal(api.call(['establish','--state','-'],input('read-only')).status,0);
+    assert.equal(api.call(['establish','--state','-'],input('direct')).value.code,'stale-working-observation');assert.deepEqual(await readFile(path),before);
+  }finally{execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
+  // Restoring the observed context cannot restore a consumed generation.
+  api.call(['establish']);const next=frame('osgk-change-execute');next.authority.provenance=['User requested review.','User confirmed execution for this target.'];
+  const result=api.call(['establish','--state','-'],input('governed',next));assert.equal(result.status,0,result.output);
+  assert.deepEqual(result.value.state.frame.authority.provenance,next.authority.provenance);
+  await writeFile(observationPath(api.binding,api.env),old);
+  assert.equal(api.call(['establish','--state','-'],input('operate')).value.code,'stale-working-observation');
+  const rulesPath=join(fixture,'.openspec-kit/standards/governed-routing.md'),rules=await readFile(rulesPath,'utf8');
+  api.call(['establish']);
+  try{await writeFile(rulesPath,rules+'\nFixture source revision.\n');assert.equal(api.call(['establish','--state','-'],input('direct')).value.code,'working-source-context-changed');}
+  finally{await writeFile(rulesPath,rules);}
+  assert.deepEqual((await record(api)).state.frame,next);
+});
+
+test('empty recorded state obtains current branch facts without an accepted-state write',async()=>{
+  const api=client();establish(api,'operate');api.call(['reset']);const path=sessionPath(api.binding,api.env),before=await readFile(path);
+  try{
+    execFileSync('git',['checkout','change/branch-only'],{cwd:fixture,stdio:'pipe'});
+    const result=api.call();assert.equal(result.value.status,'observed');assert.equal(result.value.state,null);assert.equal(result.value.procedure,'A');assert.deepEqual(await readFile(path),before);
+    assert.equal(api.call(['reset']).status,0);assert.deepEqual(await readFile(path),before);
+    assert.equal(api.call(['establish','--state','-'],input('read-only')).status,0);
   }finally{execFileSync('git',['checkout','change/confirm-governed-frame'],{cwd:fixture,stdio:'pipe'});}
 });
 
 test('mode-aligned footer and header require truthful frame and authority inputs',()=>{
-  assert.throws(()=>renderConfirmationHeader({result:{status:'reassessment-required',state:validateWorkingStateInput(input())}}),/working-context-reassessment-required/u);
   for(const mode of ['governed','operate','direct','read-only']){
     const state=validateWorkingStateInput(input(mode));const disposition={kind:'Complete',workingMode:mode,authorityEvidence:'Approved bounded action.',recommendedNextAction:'None',reason:'Requested result delivered.'};
     const rendered=renderControlReturnFooter({frame:state.frame,disposition});
@@ -399,7 +389,8 @@ test('reset rechecks branch under lock after selected-source validation',async()
 
 test('finite routes independently preserve precedence, mode/nullability and established result selection',()=>{
   const state=mode=>validateWorkingStateInput(input(mode));
-  assert.equal(classifyResult({status:'reassessment-required',state:state('governed')}),'branch');
+  assert.equal(classifyResult({status:'prepared',state:state('governed')}),'prepared');
+  assert.throws(()=>classifyResult({status:'reassessment-required',state:state('governed')}));
   assert.equal(classifyResult({status:'observed',state:null}),'empty');
   assert.equal(classifyResult({status:'cleared',state:null}),'empty');
   assert.equal(classifyResult({status:'no-op',state:null}),'empty');
@@ -415,7 +406,7 @@ test('catalog is actual CLI source inspection without binding or any private sto
   const env={...process.env,XDG_RUNTIME_DIR:privateRoot};delete env.CODEX_THREAD_ID;delete env.PASEO_AGENT_ID;
   const invoke=args=>spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame','catalog',...args],{cwd:fixture,env,encoding:'utf8'});
   const all=invoke(['--json']);assert.equal(all.status,0,all.stderr);const result=JSON.parse(all.stdout);
-  assert.deepEqual(Object.keys(result.actions),['governance.establish-frame','governance.continue-governed','governance.continue-operate','governance.continue-direct','governance.continue-read-only','governance.qualify-continuation','governance.after-establishment','governance.recover-result']);
+  assert.deepEqual(Object.keys(result.actions),['governance.establish-frame','governance.continue-governed','governance.continue-operate','governance.continue-direct','governance.continue-read-only','governance.after-establishment','governance.recover-result']);
   assert.deepEqual(result.operations.catalog.effects,[]);assert.deepEqual(result.effectContracts.pure.writes,[]);
   for(const id of Object.keys(result.actions)){
     const one=invoke(['--action',id,'--json']);assert.equal(one.status,0,one.stderr);const selected=JSON.parse(one.stdout);
@@ -469,7 +460,7 @@ test('recovery instructions come only from declared sources and preserve diagnos
     else assert.equal(prefix.split('\n').length,2);
   };
   const api=client();establish(api,'operate');
-  await check(api.call(['establish','--state','-'],input('direct')),'establish-requires-empty-state','unchanged');
+  await check(api.call(['establish','--state','-'],input('direct')),'establish-observation-required','unchanged');
   const path=sessionPath(api.binding,api.env),original=await readFile(path,'utf8'),priorNote=await note(api);
   await writeFile(path,JSON.stringify({...JSON.parse(original),generation:JSON.parse(original).generation+1}));
   await check(api.call(['reset']),'stale-working-observation','unchanged');await writeFile(path,original);

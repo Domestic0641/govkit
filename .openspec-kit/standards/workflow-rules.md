@@ -6,9 +6,29 @@ readiness or permission for an effect.
 
 ## Questions during confirmation
 
-A direct answer to a reconstructable question asked by unfinished frame confirmation continues the pending procedure unless it materially changes intent or introduces unrelated direction. Apply the reply as current authentic information. Approval permits only the qualified proposed step; rejection forbids the rejected destination and does not restore cleared state. An unclear answer leaves the decision pending.
+### Clarification reminder
 
-Apply stops and revocations immediately. While accepted state is empty, permit only authorized clarification/inspection needed for establishment. The exception ends when consumed, superseded, confirmation completes or control passes to another activity. Workflow questions confirm normally; an unreconstructable pending confirmation requires ordinary entry.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+### Reply outcomes
+
+This applies through subsequent Governance confirmation procedures needed to
+resolve that decision.
+
+Approval continues only the proposed step. Rejection leaves recorded state
+unchanged and forbids the rejected change; it does not restore withdrawn
+permission. An unclear answer keeps the decision pending. Apply stops and
+revocations immediately. If state was deliberately cleared, only authorized
+clarification or inspection needed for establishment may precede it.
+
+The exception ends when the question is resolved, superseded, confirmation
+finishes or control passes to another activity. Answers to independent workflow
+questions confirm normally. If the pending question cannot be recovered, confirm
+normally. A new invocation replaces the previous confirmation; never resume the
+older one.
 
 ## Declare the complete state before mutation
 

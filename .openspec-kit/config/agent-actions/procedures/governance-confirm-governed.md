@@ -1,19 +1,15 @@
 ## Entry
 
-GOVERNED covers development/change to project capabilities or protected meaning through governed work on this target, including related planning, discussion, inspection, review and operations serving that work.
+GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
 
-Assess the latest authentic message in conversation context. Apply holds, restrictions and revocations immediately; stored state grants no action permission. If mode, target or entry authority no longer fits, a concrete contradiction affects the frame, or safe workflow continuation is materially uncertain, stop affected work and read the qualification procedure below. Do not guess.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, changes mode or entry authority, or the frame conflicts with their intent, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
 
-Related questions and permitted handoffs do not themselves change the target. Entry authority is not current workflow position. Otherwise resume the applicable current workflow/gate under its own scope and effect checks; do not restart authorizedEntry.
+Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ## Discussion
 
-GOVERNED covers capability/protected-meaning work on this target and related planning, discussion, inspection and review; related questions do not become standalone READ-ONLY.
+This recorded GOVERNED frame has no authorized workflow entry. It grants no lifecycle permission. For standalone questions or inspection, including discussion of this target, use `./osgk governance.confirm-frame establish` to select READ-ONLY. If the user authorizes governed work, use that procedure to establish the appropriate entry. Apply any stop or withdrawn permission immediately.
 
-Assess the latest authentic message in conversation context. Apply holds, restrictions and revocations immediately; stored state grants no action permission. Changed mode/target, new lifecycle-entry direction, a concrete frame contradiction or materially uncertain applicability requires qualification before dependent work. Do not guess.
-
-Otherwise continue only the requested target discussion/inspection. Do not enter a lifecycle workflow from this null entry.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).

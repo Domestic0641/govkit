@@ -12,7 +12,8 @@ user's message for the agent.
 | --- | --- |
 | `./osgk governance.confirm-frame` | Select the current-state procedure, deliver its declared instructions and any acquisition facts, and replace the sole private observation note. No accepted-state or project write. |
 | `./osgk governance.confirm-frame reset` | Clear accepted state under the observation guard and return the full establishment procedure with fresh context. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against empty state and observed evidence; write state and refresh the note. Return established state and conditional post-establishment instructions. |
+| `./osgk governance.confirm-frame establish` | Return establishment instructions, full relevant rules and target facts. Retain accepted state for comparison; replace only the observation note. |
+| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against that fresh establishment observation; establish or replace state and refresh the note. Return after-establishment instructions. User approval is checked by the agent. |
 | `./osgk governance.confirm-frame snapshot` | Project live GOVERNED state for a separately authorized checkpoint. See the checkpoint section below. |
 
 The agent invokes commands according to the returned procedure. Invocation and
@@ -37,15 +38,16 @@ Non-governed example:
 Governed example:
 
 ```json
-{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":null,"provenance":["User requested discussion of example-change."]}}}
+{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan example-change."]}}}
 ```
 
 The inner frame uses `osgk-governed-frame/v5`. Its semantic fields are `target`
 and `authority`; their meaning belongs to the governance rules. JSON schemas
 under `config/agent-actions/schemas/` define accepted shapes. Activity, approved
 scope, restrictions and pending decisions remain in conversation or workflow
-records. Branch or binding mismatch prevents ordinary state reuse; a passing
-mechanical comparison does not establish that user intent is unchanged.
+records. Repository/worktree/session binding mismatch prevents reuse. Branch is factual
+placement evidence; it does not change the user's intent or mode. Standalone
+discussion uses READ-ONLY; nullable entry remains readable legacy compatibility.
 
 ## Instruction assembly
 
@@ -55,7 +57,7 @@ The family manifest is `.openspec-kit/config/agent-actions/governance.confirm-fr
 
 Ordinary confirmation mechanically observes and validates stored state/context. It does not decide whether the latest authentic user message still fits that state. The selected healthy action contains the mode meaning and boundaries the agent must assess. Healthy confirmation prints no all-mode selection, target catalog or generic completion layer.
 
-Acquisition, fuller qualification, successful establishment and recovery have separate declared instruction actions. Reset returns acquisition directly. Successful establishment returns post-establishment guidance directly; no extra command is needed to obtain it. Post-establishment mode/entry variants are selected from validated results, but initial-versus-restored workflow meaning is qualified by the agent from workflow evidence.
+Establishment, four healthy modes, after-establishment and recovery have seven declared instruction actions. Establishment handles both initial selection and changes; there is no separate qualification action. Reset returns acquisition directly. Successful establishment returns post-establishment guidance directly; no extra command is needed to obtain it. Post-establishment mode/entry variants are selected from validated results, but initial-versus-restored workflow meaning is qualified by the agent from workflow evidence.
 
 Canonical definitions remain in the Governance/shared-workflow standards. Action procedures make their ordered application explicit. Rule references do not automatically imply full-body inclusion. Substantive guidance is not assembled ad hoc in JavaScript; code validates, selects declared sources, interpolates facts and performs known storage operations.
 
@@ -76,7 +78,7 @@ Inspect without session effects:
 
 Use `--json` for structured catalog data. Ordinary continuation JSON preserves
 state and its A–E profile; its `renderedAgent` is non-enumerable. Readable CLI
-output delivers the procedure. Establishment and branch reassessment JSON include
+output delivers the procedure. Establishment and preparation JSON include
 `renderedAgent`. A typed state alone is not a complete instruction consumer.
 
 The catalog includes complete editable section sources, finite variants, input
@@ -89,7 +91,7 @@ Catalog and pure header/footer rendering open no session storage.
 
 ## Private effects and sequential use
 
-Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset writes empty state with an advanced generation only for nonempty state or valid branch-core adoption, then refreshes the note. Already-empty reset without drift creates no accepted record and advances no generation. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
+Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset writes empty state with an advanced generation only for nonempty state, then refreshes the note. Already-empty reset creates no accepted record and advances no generation. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
 
 Use one active governance decision per bound session. A new confirmation supersedes the old pending decision; finish or abandon it, and never use a replacement note for an older answer or queued command. Changed accepted generations, wrong binding and unsafe or missing notes refuse stale effects. Two overlapping decisions with unchanged generation are unsupported: an older command can consume the newer note. This limitation is procedural and voluntary, not mechanical protection. Distinct bound sessions have separate records; project overlap rules still govern shared effects.
 
@@ -110,8 +112,8 @@ Declarations add Approved scope; footers add Next recommended action and Control
 returned because. No competing prompt/change/roadmap-driven mode is displayed.
 
 The pure `render-header --result <path>` accepts a confirmation result with
-`state`, including non-governed modes. It refuses unresolved branch-reassessment
-results rather than presenting their preserved record as a current frame. `render-footer --frame <path>
+`state`, including non-governed modes. It renders the supplied validated state;
+prepared state is still the recorded comparison state, not an approved replacement. `render-footer --frame <path>
 --disposition <path>` accepts a validated governed frame, or JSON `null` for a
 non-governed mode. Disposition requires `kind` (Complete, Approval required or
 Blocked), lowercase `workingMode`, `recommendedNextAction` and `reason`.
@@ -123,23 +125,26 @@ The renderer reads or writes no session state and grants no permission.
 
 ## Recover from failure
 
-A branch change in an otherwise valid bound session returns
-`reassessment-required`, Procedure A, prior state and previous/current branches.
-It preserves accepted record bytes, refreshes only the existing observation and
-returns the canonical reassessment instructions. Guarded-reset before classifying the destination or asking for missing destination approval. Prior meaning is comparison only; existing explicit destination direction needs no repeat approval. The existing guarded reset verifies observation, current branch,
-generation and sources under lock, clears state and updates core, then returns
-normal A for establishment. Another branch change, branch reversal or stale note
-refuses the old reset. Snapshot refuses unresolved drift; establish still refuses
-nonempty state. A core inconsistent with repository/worktree binding is a blocker,
-not branch recovery. No new command or recovery history is stored.
+A branch change alone retains the current mode. The receiving workflow checks
+checkout placement before effects. A branch change after an observation makes its
+guarded write stale; obtain fresh establishment instructions before submitting a
+replacement. Repository/worktree/session mismatches remain blockers.
+
+For a changed mode, target or entry, obtain `establish` instructions without
+input. Compare the proposed state with current state and verify user approval
+where required. Existing exact direction is sufficient; do not ask again. Only
+then submit complete state with `establish --state -`. Pending or rejected
+proposals leave accepted state unchanged, while stops and revocations apply
+immediately. A healthy note cannot authorize replacement. No reset is required;
+use reset only for deliberate clearing.
 
 Command failures stop dependent work. Malformed input, unsupported modes/entries,
 incomplete selected evidence, changed source facts, invalid binding/core/schema,
-stale observations and nonempty establishment cannot change accepted state.
+stale observations and submission without establishment context cannot change accepted state.
 For stale observations or changed sources, rerun ordinary confirmation and follow
 the procedure for actual state; do not clear valid state solely to refresh it.
 
-After a lost or truncated result, confirm actual state normally. Do not replay establishment or revive an old frame. If reset cleared state but context/note refresh or rendering failed, report cleared state separately from unavailable establishment context. If establishment persisted state but note refresh or rendering failed, report established state separately from unavailable continuation context. Stop dependent transitions; ordinary confirmation reads actual state and refreshes the note. Never roll back successful state writes or use a consumed empty-state note. During an empty interval, permit only authorized clarification/inspection needed for establishment. Revocations apply even when storage reconciliation fails.
+After a lost or truncated result, confirm actual state normally. Do not replay establishment or revive an old frame. If reset cleared state but context/note refresh or rendering failed, report cleared state separately from unavailable establishment context. If establishment persisted state but note refresh or rendering failed, report established state separately from unavailable continuation context. Stop dependent transitions; ordinary confirmation reads actual state and refreshes the note. Never roll back successful state writes or use a consumed establishment note. During an empty interval, permit only authorized clarification/inspection needed for establishment. Revocations apply even when storage reconciliation fails.
 
 For an incompatible old private schema, leave the record and note untouched. Stop dependent work and return a handoff for the owner to start a genuinely fresh supported session in the same qualified workspace. Include current target/task context, authentic applicable permissions and restrictions, trusted checkpoint, unresolved decision and diagnostic. Transfer no old record, note, private tokens or authority inferred from them. Do not delete, repair, migrate or overwrite state, edit environment variables to invent identity, launch a replacement or monitor one.
 

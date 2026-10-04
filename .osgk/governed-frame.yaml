@@ -3,6 +3,7 @@ frame:
     authorizedEntry: "osgk-change-execute"
     provenance:
       - "User requested: Execute change/confirm-governed-frame."
+      - "User requested: Consolidate and immediately implement the discussed instruction and confirmation revisions; restore the earlier clarification reminder."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
