@@ -13170,3 +13170,7 @@ Projection SHA-256: `71b1156fe1f596b401bd586c813e97ccf3b2daff90e628edd9c0a1dde0d
 ## Stage 2 — owner source-layout and operation-ownership correction
 
 Accepted exact owner direction as a bounded maintainability correction to the current incomplete Execute delivery. Per-action definitions and separate mechanics/profile files preserve the family, existing runtime behavior and semantic state boundaries. This replaces single-file packaging only. A general workflow-state engine is a distinct design question and is not implicitly included. Return: Change Update → bounded Plan Review → Execute. Current delivery remains ineligible for completed-delivery Review.
+
+## Bounded Plan Review — separate action definitions
+
+Context-integrated Stage 1 inspected the exact correction, existing loader/render/storage boundaries and family contracts. Presiding Stage 2 accepts the file composition as the smallest complete maintainability correction: individual definitions, one explicit family index, no second action registry or generic workflow engine. Shared operation mechanisms and family policy are distinguished without treating future workflow progress as current Governance state. Strict validation and delta archive applicability passed. Stable correction returns to Execute; no live/HA/completed-delivery admission.
