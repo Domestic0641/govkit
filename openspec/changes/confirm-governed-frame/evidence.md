@@ -13178,3 +13178,31 @@ Context-integrated Stage 1 inspected the exact correction, existing loader/rende
 ## Owner invocation-log proposal and external planning assignment — 2026-10-04
 
 Owner requested a detailed proposal consolidating per-action YAML, invocation/effect ownership, a simple session invocation/input/output log, latest-outcome working-state lookup, workflow reuse, telemetry seam, mutation-attribution receipt and source-grounded review projection, followed by external sequencing advice. Preserve this as prospective planning input in [the owner proposal](evidence/action-framework-owner-proposal.md). It supersedes the assistant event-taxonomy suggestion as the preferred starting point; it does not yet change accepted runtime/state/receipt contracts. Task 37.1 and implementation remain pending while the owner plans. External Plan Review Stage 1 is focused on current-plan challenge and correction/sequence realization; local Stage 2, protected-plan update, implementation and acceptance remain local. The external handoff is transient and is not committed.
+
+## Active telemetry alignment addendum — 2026-10-04
+
+Owner directed incorporation of the active telemetry plan and refreshed external
+assignment after the initial proposal used only older session-provenance context.
+[Alignment assessment](evidence/telemetry-alignment-assessment.md) compares planning
+contracts at telemetry `95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd` with the action
+proposal. The [nine-file exact source snapshot](evidence/telemetry-plan-95b2b28d/README.md)
+and manifest make its complete latest change-local plan remotely inspectable in
+this assignment; original source paths, hashes and Git blobs are preserved.
+The telemetry remote was `31ac29856ecbe38e5a858be62a363157f476d496`, two successors
+behind the clean local tip. No telemetry branch, worktree, canonical plan or
+accepted contract is mutated, published or merged by this addendum.
+
+The updated proposal and advisor assignment require operational-state versus
+optional-capture boundaries, native identity/source provenance, pre-copy filtering,
+raw factual commit creation versus authoritative receipt interpretation,
+many-to-many contribution intervals, finite retention, bounded ownership and
+independent sequencing. They authorize planning advice, not code or live capture.
+Runtime and tasks are unchanged; current incomplete delivery is not admitted to
+formal completed-delivery Review. The external handoff remains transient.
+
+Validation: exact-version preflight and canonical session placement passed. Strict
+OpenSpec validation passed. All nine snapshot files matched their source bytes,
+SHA-256 hashes and Git blobs at the telemetry checkpoint. Snapshot/addendum links
+and the existing journey/source/history/managed-parity checks passed; excluded
+owner edit remained byte-identical and live B remained undispatched. No runtime
+code changed, so runtime tests and captures were not repeated for this addendum.

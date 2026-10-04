@@ -290,13 +290,25 @@ already a separately invokable runtime action. Do not turn the example into a
 project-wide conversion, stored scheduler cursor, arbitrary action graph or a
 requirement to persist all current phases in the Governance frame.
 
+The active `change/collect-agent-session-telemetry` plan, inspected at
+`95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd`, is now primary integration context.
+Read the [alignment assessment](telemetry-alignment-assessment.md) and the
+[byte-exact complete change-local planning snapshot](telemetry-plan-95b2b28d/README.md).
+The source branch's older published tip does not contain its latest corrections.
+The snapshot supplies those corrections without merging or changing that branch.
+
+Preserve telemetry's optional project-policy boundary, credential filtering before
+copies/sends, native source IDs/cutoffs, factual Git creation independent of
+Governance meaning, later authoritative interval-bounded interpretation, finite
+retention and bounded collector ownership. Framework logs can supply structured
+metadata but do not replace native evidence or create a mandatory telemetry
+dependency. Operational state and optional telemetry failure behavior differ.
+
 The [durable session provenance opportunity](../../../../improvements/features/durable-agent-session-provenance/improvement.md)
-explores retaining native sessions outside Git and mapping finalized checkpoints
-to native session points. It is related advisory context, not an accepted telemetry
-change or authorization to capture/export sessions. Identify the exact future
-telemetry owner if available; otherwise state the gap and design a thin prospective
-record-consumer seam. Do not re-research harness APIs unless the proposed sequence
-actually depends on them. No hidden reasoning or deterministic replay claim.
+remains historical related advisory context, not the current telemetry plan.
+No hidden reasoning/replay claim, capture/export authority, new collector platform
+or telemetry implementation follows from this proposal. The external advisor must
+recommend exact cross-change owners, compatible seams and independent sequencing.
 
 ## Commit receipt: a bounded projection, not a full session dump
 

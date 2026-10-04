@@ -1,0 +1,74 @@
+{
+  "kind": "read-only source snapshot; not an adopted change or merged branch",
+  "repository": "Domestic0641/openspec-governance-kit",
+  "sourceBranch": "change/collect-agent-session-telemetry",
+  "sourceCheckpoint": "95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd",
+  "publishedSourceRefAtPreparation": "31ac29856ecbe38e5a858be62a363157f476d496",
+  "sourceCommitsAhead": 2,
+  "scope": "complete change-local telemetry planning target and metadata; no runtime implementation or source-session data",
+  "files": [
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/.openspec.yaml",
+      "copyPath": "source/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "5d113f7d56015df3c7cad21b6f5da445ffbc4edc2785a2391465abec93ac5afc",
+      "gitBlob": "ad94badaebbeccfcdbac45bd293bd1e956290d6c"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/design.md",
+      "copyPath": "source/design.md",
+      "bytes": 45742,
+      "sha256": "c78ec1d5e9802fbbc8569e18f3beffd643f966540b95a81fd947a8b44d9feaac",
+      "gitBlob": "73f38de132bf17d2f7ab411b3aba69eed9b218a0"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/plan-review.md",
+      "copyPath": "source/plan-review.md",
+      "bytes": 68360,
+      "sha256": "7f6e4fb408ab8e3c0f0f5653b97f9a609bd921eff21dc4a642b997d4e0352531",
+      "gitBlob": "785ec4577594b9e4a3bc6a2e30199e47306e2dd5"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/planning-basis.md",
+      "copyPath": "source/planning-basis.md",
+      "bytes": 26430,
+      "sha256": "9f53fecfd1e799f7e5bc93593e3b78b82d8b28a41cb0c3c0dc3b58c96e913a3b",
+      "gitBlob": "78fbeadd10e414be3aaa6034a6100f7983e9d1f5"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/planning-checks.md",
+      "copyPath": "source/planning-checks.md",
+      "bytes": 24686,
+      "sha256": "d982edae666699ebe93211707e96680941e743bf747bee1c28af02d86dd799c7",
+      "gitBlob": "c60806ac38deee37906ab623606c9b89b9c01c70"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/proposal.md",
+      "copyPath": "source/proposal.md",
+      "bytes": 17759,
+      "sha256": "8a1840b31d1e170ff1635d01e12f7d0bbb5115d8ee5ce80a28ae1e966a653f4b",
+      "gitBlob": "bcb23d5e8e267ac055e36230a9f463a3ab98605a"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/specs/agent-session-telemetry/spec.md",
+      "copyPath": "source/specs/agent-session-telemetry/spec.md",
+      "bytes": 16911,
+      "sha256": "f856fb6b53df45898f6d6cee2336a78e0bf9dca552fc14cf3576ac168cc948e8",
+      "gitBlob": "db9fd493701ba13c4838b619b9f9d92b4e241b4f"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/specs/self-hosted-telemetry-operations/spec.md",
+      "copyPath": "source/specs/self-hosted-telemetry-operations/spec.md",
+      "bytes": 10173,
+      "sha256": "87831683669a916ce1ced9c9171effa45e397a8b51cfb885d2d9dec1c69b2e32",
+      "gitBlob": "fc06c4e26c58791054ac419147a84934e4ff9e0f"
+    },
+    {
+      "originalPath": "openspec/changes/collect-agent-session-telemetry/tasks.md",
+      "copyPath": "source/tasks.md",
+      "bytes": 14054,
+      "sha256": "70651ff2d21aa3f1f1ccc625ed6d90ea90128f9e927d03432ee2c3ce687e7749",
+      "gitBlob": "16cab2df048e1fcff89401598158c889f8842be4"
+    }
+  ]
+}
