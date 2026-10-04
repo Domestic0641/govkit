@@ -15,3 +15,7 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [Issue #95 Item 1 `Next` alignment review](2026-09-27-issue-95-next-alignment.md) — bounded Verification of Authoring checkpoint `52480a6352dc7d68e7ba953f468781931ac236cf`, replacing route-always wording while preserving the four-item strategy and later gates.
 
 - [Issue #98 Item 1 authorized-entry correction](2026-09-28-issue-98-authorized-entry.md) — bounded Verification of Authoring checkpoint `6da9ece7`, replacing transient `Next` with owner-authorized entry and moving the later target-enrichment frame version to v5.
+
+- [October 4 session-history/Pi strategy review](2026-10-04-session-history-pi-strategy-review.md) — external Stage 1 at `f1dcf51f8fed5c66df83ab001d12474d901ac314`, local R1–R3 disposition and bounded recheck of corrected Authoring `45758530699f983fe59064240a318cf0cd113636`; stable strategy only, with separately qualified change-lineage adoption.
+
+- [Default-promotion rule review](2026-10-04-default-promotion-review.md) — owner-approved restoration of the Items 1–4 promotion criterion at Authoring `6867c0635f66c93d43bf5c32688e2bcfc766596a`, bounded recheck, and explicit correction of telemetry source ordering. Earlier closed episodes remain intact.
