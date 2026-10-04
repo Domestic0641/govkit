@@ -119,6 +119,9 @@ test('actual A–E profiles deliver declared sections and compact healthy exclus
     const result=api.call();assert.equal(result.status,0,result.output);assert.equal(result.value.procedure,letter);
     const output=api.render();const route=classifyResult(result.value);
     assert.ok(output.includes(await renderFamilyAction(fixture,definition,route)));
+    const reminder="At any step, ask if the user's intent or permission is unclear.";
+    if(letter==='A'){assert.equal(output.split(reminder).length,2);assert.ok(output.indexOf('Use this procedure when starting work')<output.indexOf(reminder));assert.ok(output.indexOf(reminder)<output.indexOf('1. Read the user'));}
+    else assert.ok(!output.includes(reminder));
     assert.deepEqual(JSON.parse(await note(api)).facts.map(fact=>fact.definition),definition.procedures[letter].facts);
     assert.doesNotMatch(output,/\{\{[^}]+\}\}|After confirmation|Continuation reminder/u);
     if(mode)assert.doesNotMatch(output,/## Facts|target\.catalog|### Working-mode transition approval|## Continue or stop/u);

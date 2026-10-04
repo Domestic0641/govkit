@@ -108,7 +108,8 @@ export async function renderFamilyAction(root, definition, routeName, values = {
     if (rule.anchor === 'clarification-reminder') introduction = body.split('\n').slice(1).join('\n').trim();
     else bodies.push(body);
   }
-  return `Action: ${route.action}\n\n${introduction ? introduction + '\n\n' : ''}${bodies.join('\n\n')}\n`;
+  if (introduction) bodies.splice(1, 0, introduction);
+  return `Action: ${route.action}\n\n${bodies.join('\n\n')}\n`;
 }
 export async function familyCatalog(root, definition, selected = null) {
   const sources = await validateFamily(root,definition);

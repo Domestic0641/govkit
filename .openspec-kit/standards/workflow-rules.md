@@ -21,14 +21,21 @@ resolve that decision.
 Approval continues only the proposed step. Rejection leaves recorded state
 unchanged and forbids the rejected change; it does not restore withdrawn
 permission. An unclear answer keeps the decision pending. Apply stops and
-revocations immediately. If state was deliberately cleared, only authorized
-clarification or inspection needed for establishment may precede it.
+revocations immediately.
 
 The exception ends when the question is resolved, superseded, confirmation
 finishes or control passes to another activity. Answers to independent workflow
 questions confirm normally. If the pending question cannot be recovered, confirm
 normally. A new invocation replaces the previous confirmation; never resume the
 older one.
+
+## Work during confirmation
+
+Finish confirmation before starting dependent task work. While intent or approval
+is unresolved, retain any recorded state and pause work affected by that decision.
+Do not perform that work in parallel with confirmation. Authorized clarification
+and inspection needed to finish confirmation may continue. Apply stops, limits
+and revocations immediately, even if recording state fails.
 
 ## Declare the complete state before mutation
 

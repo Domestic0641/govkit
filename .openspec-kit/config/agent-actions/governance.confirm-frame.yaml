@@ -167,9 +167,11 @@ actions:
     purpose: "Determine complete mode, target and entry, compare prior state and check approval before guarded establishment or replacement."
     path: ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md"
     sections:
+      - "Introduction"
       - "Common"
     variants:
       default:
+        - "Introduction"
         - "Common"
     inputs:
       state:
@@ -200,6 +202,9 @@ actions:
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "establish-a-governed-frame"
         delivery: "include"
+      - path: ".openspec-kit/standards/workflow-rules.md"
+        anchor: "work-during-confirmation"
+        delivery: "reference"
     visibleFacts:
       - "repository.identity"
       - "worktree.identity"
@@ -243,9 +248,6 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -291,9 +293,6 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -339,9 +338,6 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -387,9 +383,6 @@ actions:
         type: "agent-context"
         provenance: "authentic direction; never caller input"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -448,9 +441,6 @@ actions:
         type: "safe-skill-path-or-null"
         provenance: "validated route metadata"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"
@@ -512,9 +502,6 @@ actions:
         type: "finite-result"
         provenance: "actual persistence stage"
     rules:
-      - path: ".openspec-kit/standards/workflow-rules.md"
-        anchor: "clarification-reminder"
-        delivery: "include"
       - path: ".openspec-kit/standards/governed-routing.md"
         anchor: "determine-the-current-working-mode-and-governed-frame"
         delivery: "reference"

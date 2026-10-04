@@ -5,6 +5,8 @@ For each new user message, run and await `./osgk governance.confirm-frame` as a
 standalone tool action from the repository root (`osgk.cmd` on Windows), before
 answering or doing task work. Follow the returned procedure, facts and rules.
 Command failure stops dependent work. Apply stops and revocations immediately.
+Finish confirmation before starting dependent task work; see
+[work during confirmation](.openspec-kit/standards/workflow-rules.md#work-during-confirmation).
 
 If you ask a question or request clarification during frame confirmation,
 continue that confirmation when the user responds. Do not run

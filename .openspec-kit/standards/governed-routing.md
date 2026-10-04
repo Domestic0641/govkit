@@ -64,8 +64,7 @@ for GOVERNED, OPERATE and DIRECT. A question about ongoing work retains that wor
 ### Working-mode transition approval
 
 Use establishment to resolve the proposed working mode and, for GOVERNED, the
-intended target and authorized entry. Compare with recorded state, or with the
-previous mode/target if this follows a deliberate reset.
+intended target and authorized entry. Compare the proposed mode and target with any recorded state.
 
 - Initial establishment or the same mode/target needs no additional transition
   approval. Same-target entry changes need the user's direction for that entry,
@@ -80,19 +79,6 @@ previous mode/target if this follows a deliberate reset.
 - OPERATE and DIRECT require explicit user direction or approval for the actual
   action scope. Use approval already given when it remains sufficient; ask when
   scope or permission is missing or unclear.
-
-While approval or clarification is pending, retain the recorded state and stop
-work affected by the unresolved decision. Approval permits only the proposed
-step. Rejection forbids that proposal and leaves state unchanged; it does not
-restore withdrawn permission. An unclear answer keeps the decision pending.
-Apply user stops, limits and revocations immediately, even if storage fails.
-
-Questions, different activities within the same mode and permitted workflow
-handoffs do not themselves require state replacement. A new workflow outside
-existing authority or action on another governed target does. Workflow readiness
-and placement remain with the receiving workflow. Reset is available when state
-should deliberately be cleared; it is not required before comparing or approving
-a replacement. Follow the shared question rule when the user replies.
 
 ## Establish a governed frame
 
@@ -204,6 +190,6 @@ writing. No branch-reassessment procedure or automatic reset is required.
 
 `authorizedEntry` records the lifecycle entry authorized by the owner. It does not record current workflow, progress, action scope, readiness or acceptance. A permitted handoff may move work to another workflow without changing the target or original entry.
 
-Re-establishment of the same continuing governed work after replacement or a deliberate clear resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
+Re-establishment of the same continuing governed work resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
 
 A legacy null entry authorizes no lifecycle admission. Standalone discussion uses READ-ONLY. Same-target entry grants/revocations are reconciled separately from target change.
