@@ -13137,3 +13137,7 @@ Final verification: 80 scoped documentation/source links resolve; all displayed 
 ## Owner follow-up placement correction — Stage 2, 2026-10-04
 
 Exact source: owner's feedback on reminder placement, establishment branching/repetition, general rule ownership, mode examples, legacy-fixture omission and recovery explanation. Disposition: accept / plan correction for the reminder-output contract; remaining edits preserve current semantics. Changed/preserved realization is in design “Owner-directed instruction placement correction — 2026-10-04”. Current behavior at `cd3ccd74` remains the predecessor; excluded prepared-journey dirt remains untouched. Authority: owner-directed correction under ongoing execution, with Update → Plan Review → Execute. No new runtime mechanism, state shape, live dispatch or acceptance is authorized.
+
+## Bounded Plan Review — instruction placement correction
+
+Context-integrated Stage 1 and presiding Stage 2 inspected owner-directed correction at 4e602661 against the accepted implementation and shared-source contracts. No contradiction or additional scope found. The original reminder remains canonical, now establishment-only after its opening paragraph; general pending-work safeguards move to shared workflow rules and the managed entry. Compatibility and explicit reset mechanics remain intact. Strict validation and archive-applicability checks passed. Stable bounded correction is approved for Change Execute; completed-delivery Review admission remains unavailable.
