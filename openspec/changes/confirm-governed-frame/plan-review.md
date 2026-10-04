@@ -3150,3 +3150,7 @@ then validation and next eligible work. Review record preserves exact artifact/
 checkpoint/authority, profile/source distinctions, effect failures and proof gaps;
 shortening those to “passed” would wrongly equate planning with delivery/acceptance.
 No new protected meaning, permission or unresolved ambiguity was introduced.
+
+## Owner instruction revisions — Plan Review Stage 2, 2026-10-04
+
+Source: owner requested consolidation and immediate implementation of all discussed revisions, then restoration of the earlier clarification reminder. Disposition: accept / plan correction, blocking now because the previous clear-first/branch/qualification semantics conflict with current owner direction. Exact realization and changed/preserved meaning are in design “Owner-approved instruction and confirmation simplification — 2026-10-04”. Route: Change Update → context-integrated Plan Review → Change Execute under existing execution authority; no live dispatch or acceptance. Existing reviewed checkpoints and excluded prepared-journey edit are preserved. This is a bounded correction to the existing outcome, without roadmap mutation or a generic engine.

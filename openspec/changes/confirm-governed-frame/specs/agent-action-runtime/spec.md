@@ -5,7 +5,7 @@ Provide a bounded current working-state interface with four modes, a governed fr
 
 ### Requirement: Current working state has a strict four-mode union
 
-Current semantic working state SHALL have exactly workingMode governed, operate, direct or read-only, with CLI-owned schema. Only governed contains a current v5 frame. Non-governed records SHALL reject frame, target, task, scope and authority fields. No current state is absence, not a fifth mode; unresolved meaning is procedural stop. Only current GOVERNED frame may be inherited; approved departure clears it and returning requires fresh authentic establishment. Modes are continuity labels, not effect permission.
+Current semantic working state SHALL have exactly workingMode governed, operate, direct or read-only, with CLI-owned schema. Only governed contains a current v5 frame. Non-governed records SHALL reject frame, target, task, scope and authority fields. No current state is absence, not a fifth mode; unresolved meaning is procedural stop. Only current GOVERNED frame may be inherited; approved departure replaces it and returning requires fresh authentic establishment. Modes are continuity labels, not effect permission.
 
 #### Scenario: Each mode can be initially established
 - **WHEN** current state is absent and owner meaning/approval qualifies a mode
@@ -21,7 +21,7 @@ Current semantic working state SHALL have exactly workingMode governed, operate,
 
 #### Scenario: Leaving governed clears current frame
 - **WHEN** the owner approves departure to a qualified non-governed activity
-- **THEN** reset clears mode/frame and fresh establishment carries no frame
+- **THEN** guarded establishment replaces mode/frame with a non-governed state carrying no frame
 
 #### Scenario: Returning after departure
 - **WHEN** the owner returns to former governed work
@@ -29,7 +29,7 @@ Current semantic working state SHALL have exactly workingMode governed, operate,
 
 
 ### Requirement: The governed frame contains target and owner-authorized entry
-The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL be null for discussion/inspection without lifecycle entry or a non-null identifier compatible with the target kind and derived new/existing state. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
+The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL identify the authorized compatible workflow. Nullable shape remains legacy compatibility only; standalone discussion without workflow authorization SHALL use READ-ONLY rather than establishing governed-null state. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
 
 #### Scenario: Owner authorizes workflow entry
 - **WHEN** the owner authorizes Change Initiate for target X
@@ -37,7 +37,7 @@ The v5 frame SHALL contain only schema identity, exact governed target with requ
 
 #### Scenario: Discussion authorizes no lifecycle entry
 - **WHEN** the owner requests only discussion of target X
-- **THEN** the frame records target X with `authorizedEntry = null` and does not admit a workflow
+- **THEN** standalone discussion uses READ-ONLY with no frame and does not admit a workflow
 
 #### Scenario: A legacy lifecycle field is supplied
 - **WHEN** a v5 frame includes currentAction, status, route, authorizedSequence, grant, directive, placement, new/existing state, or Next
@@ -58,6 +58,10 @@ The v5 frame SHALL contain only schema identity, exact governed target with requ
 #### Scenario: Prior target authority was revoked
 - **WHEN** target A previously had lifecycle-entry authority but authentic owner input revoked or superseded it before or during another target
 - **THEN** returning to A SHALL NOT revive that old entry authority
+
+#### Scenario: Additional Governance approval supports the frame
+- **WHEN** the user supplies additional approval needed for the selected mode, target or entry
+- **THEN** the agent preserves relevant authentic direction and appends that actual approval to authority.provenance; CLI success and authored examples are not approval
 
 ### Requirement: Target acquisition enforces owner-entry compatibility without workflow admission
 Governance SHALL derive target kind and new/existing state from current evidence and validate the owner-facing entry against one canonical table: roadmap permits Roadmap Develop; improvement permits Improvement Capture; new change permits Change Initiate; existing change permits Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Each governed target permits null discussion. Change Update SHALL remain a workflow-internal correction successor. Direct work and standalone Manage Documentation SHALL remain non-frame paths. Governance SHALL NOT decide plan readiness or delivery status to determine semantic compatibility.
@@ -183,7 +187,7 @@ per-section invalidation. No semantic workflow/restoration field is added.
 
 ### Requirement: Ordinary retrieval selects the current-state procedure before target-specific facts
 
-The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL use declared finite routes to select establish-frame for absence/empty, qualify-continuation for valid branch drift, recover-result for unusable state, or the corresponding compact continue action for healthy mode. A–E remain internal observation-profile/result compatibility identifiers, separate from semantic actions. One shared declared mapping SHALL serve observation selection and validation. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note; structured effects and maintainer documentation SHALL disclose it without routine bookkeeping in normal text. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
+The runtime SHALL distinguish valid current state, absence and unusable state before selecting instructions. No-argument confirmation SHALL use declared finite routes to select establish-frame for absence/empty, recover-result for unusable state, or the corresponding compact continue action for healthy mode. A–E remain internal observation-profile/result compatibility identifiers, separate from semantic actions. One shared declared mapping SHALL serve observation selection and validation. Unchanged continuation SHALL terminate with no accepted-state/frame/provenance or project write. Confirmation MAY write the owner-approved sole private observation note; structured effects and maintainer documentation SHALL disclose it without routine bookkeeping in normal text. Unusable old/schema/binding state SHALL not be inherited or called absent without truthful recovery. A branch is candidate evidence only. A/reset/establishment preparation obtains the compact qualified target/source/coverage catalog; B–E SHALL not fetch a full catalog or lifecycle readiness. The agent interprets the authentic message already in its conversation; the runtime SHALL NOT ingest raw user messages. No mandatory target argument, invented absence or branch-selected intent is allowed.
 
 #### Scenario: Each starting condition selects its procedure
 - **WHEN** state is absent, GOVERNED, OPERATE, DIRECT or READ-ONLY
@@ -211,19 +215,19 @@ The runtime SHALL distinguish valid current state, absence and unusable state be
 
 ### Requirement: Confirmation, reset and establishment have explicit effects
 
-A new user message SHALL invoke and await no-argument confirmation before dependent work except a response to a reconstructable question or clarification within unfinished frame confirmation that neither materially changes intent nor introduces unrelated direction. That answer resumes the same confirmation; exemption expires on consumption, supersession, confirmation completion or control passing elsewhere. Lifecycle, operational, DIRECT and other non-confirmation questions SHALL NOT qualify: their owner answers invoke ordinary confirmation. Replies materially changing intent or introducing unrelated direction SHALL be reconciled as a whole through ordinary entry; related clarification alone SHALL resume the pending step. A genuine reassessment of established mode or governed target SHALL run guarded `./osgk governance.confirm-frame reset` before full destination assessment and any missing destination approval, then follow the returned complete no-state Procedure A. User approval is required before different destination establishment; exact current direction already supplies it. Same-target authority-entry reconciliation reflecting user instructions uses reset/A without extra mode/target approval. After successful reset, pending decisions and interruption SHALL leave accepted state empty; rejection SHALL reconstruct applicable unrevoked state through A, never automatically roll back. Reset SHALL really clear semantic state under lock; returning record:null from the existing helper is not clearing. Complete semantic JSON SHALL be submitted only to `./osgk governance.confirm-frame establish --state -` while state is absent. GOVERNED input contains workingMode and complete frame target/authority; non-governed input contains only workingMode. The CLI supplies schema identity and rejects unknown fields/tokens. Establishment SHALL refuse nonempty state and validate binding, privately observed generation, selected context/evidence and entry compatibility under lock before atomic complete persistence. No normal requalify/amend/submit/retarget or copied-token journey SHALL remain. No speculative legacy alias SHALL be retained without a named supported consumer and qualified retirement plan. Snapshot is separate and checkpoint-owned. No task effect is permitted in the empty interval except authorized clarification/inspection needed for establishment.
+A new user message SHALL await ordinary confirmation, except a reply needed to finish a reconstructable pending Governance confirmation question without a new request or context beyond that question. The same confirmation continues through subsequent Governance confirmation steps; independent workflow questions confirm normally. Stops and revocations apply immediately. Establish without --state SHALL return the establishment action, full target facts and applicable rules, refreshing only its A observation note and retaining existing accepted state for comparison. After the agent verifies any required user approval, establish --state - SHALL accept complete semantic JSON from that fresh A observation and atomically establish or replace state under binding, current observed branch, generation, source, selected-target and entry-compatibility guards. The command validates mechanics, not user approval. A healthy continuation note SHALL NOT authorize replacement. Initial empty acquisition supplies a valid A note. No mandatory reset-before-approval or new pending-state mechanism SHALL exist. Reset SHALL remain an explicit guarded clear and return acquisition; already empty reset is a no-op. Pending or rejected replacement SHALL not change accepted bytes or restore revoked authority. Non-governed input has only workingMode; GOVERNED input has complete target/entry/provenance. Snapshot remains workflow-owned. Actual partial persistence SHALL be reported without rollback or blind replay.
 
 #### Scenario: Approved departure returns complete establishment procedure
 - **WHEN** the owner explicitly directed or approved departure
-- **THEN** reset clears mode/frame and returns the same complete A with actual facts/rules, without requiring a second call
+- **THEN** establish without input returns complete A with facts/rules and retained prior state; approved complete input then replaces it
 
 #### Scenario: Entry changes on the same target
 - **WHEN** the owner grants or revokes lifecycle entry
-- **THEN** after reset the agent follows A and establishes the complete target/entry, applying revocation immediately even if reconciliation fails
+- **THEN** the agent uses establishment and records applicable target/entry/provenance without an extra target approval; revocation applies immediately even if storage fails
 
 #### Scenario: No nonempty overwrite
 - **WHEN** establishment is submitted while accepted current state exists
-- **THEN** it refuses without changing state and directs ordinary confirmation
+- **THEN** a fresh A establishment observation permits complete guarded replacement; a healthy or stale observation refuses without changing state
 
 #### Scenario: Malformed semantic input
 - **WHEN** JSON is malformed, has unknown fields, invalid mode/frame or unsupported entry
@@ -286,7 +290,7 @@ unsafe paths, or executable configuration SHALL fail before effects.
 
 ### Requirement: Accepted session updates are isolated and conflict-safe
 
-The private session SHALL contain one current strict working state or explicit empty semantic state, small core, qualified binding and monotonic generation, with at most one current observation context. It SHALL NOT contain target/mode/workflow histories, scopes, directive ledger, consumed-request/replay history or transcript. Support SHALL be restricted to one active governance decision per qualified agent session with ordinary separate CLI calls. Confirmation writes the sole note; reset/establish compare its binding and observed generation/context under the existing short lock before atomic state write, then refresh that same note to the resulting empty or established generation/core and finite continuation context. Establishment consumes the prior empty context without leaving the session without a current observation. New confirmation supersedes the prior pending decision; the agent SHALL finish/abandon it before another decision. No lock or authorization lease spans human waiting. Overlapping decisions within one session with unchanged accepted generation are unsupported and SHALL be disclosed: an older semantic command can consume a replacement note, so the runtime SHALL NOT claim per-decision stale-caller detection. Distinct qualified sessions remain isolated. Unsupported private schemas SHALL be unusable. Their record and note SHALL remain untouched: no reset, deletion, repair, migration, overwrite or inheritance. Recovery SHALL return an owner-started genuinely fresh supported-session handoff in the same qualified workspace. The receiver SHALL independently confirm actual session binding and current context, then follow A and normal gates to establish. The current agent SHALL NOT launch a replacement or spoof session identity. Unavailable fresh-session recovery SHALL stop dependent work.
+The private session SHALL contain one current strict working state or explicit empty semantic state, small core, qualified binding and monotonic generation, with at most one current observation context. It SHALL NOT contain target/mode/workflow histories, scopes, directive ledger, consumed-request/replay history or transcript. Support SHALL be restricted to one active governance decision per qualified agent session with ordinary separate CLI calls. Confirmation writes the sole note; reset/establish compare its binding and observed generation/context under the existing short lock before atomic state write, then refresh that same note to the resulting empty or established generation/core and finite continuation context. Establishment consumes the prior establishment context without leaving the session without a current observation. New confirmation supersedes the prior pending decision; the agent SHALL finish/abandon it before another decision. No lock or authorization lease spans human waiting. Overlapping decisions within one session with unchanged accepted generation are unsupported and SHALL be disclosed: an older semantic command can consume a replacement note, so the runtime SHALL NOT claim per-decision stale-caller detection. Distinct qualified sessions remain isolated. Unsupported private schemas SHALL be unusable. Their record and note SHALL remain untouched: no reset, deletion, repair, migration, overwrite or inheritance. Recovery SHALL return an owner-started genuinely fresh supported-session handoff in the same qualified workspace. The receiver SHALL independently confirm actual session binding and current context, then follow A and normal gates to establish. The current agent SHALL NOT launch a replacement or spoof session identity. Unavailable fresh-session recovery SHALL stop dependent work.
 
 #### Scenario: Two writers race from one empty observation
 - **WHEN** two establishment writers depend on the same observed empty generation
@@ -343,7 +347,7 @@ visible facts with an actual decision purpose, and explicitly included rule bodi
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
 Continue or stop/initial-entry/completion/reminder. Acquisition SHALL expose
-qualified target catalog/coverage; branch qualification SHALL guard reset before
+qualified target catalog/coverage; establishment preparation SHALL retain prior state during
 acquisition even if A-compatible facts exist internally. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
 Unavailable/failed context SHALL be truthful, never an invented placeholder.
@@ -623,39 +627,29 @@ grant-based captures SHALL remain clearly labelled historical.
 
 ### Requirement: Valid branch drift returns guarded reassessment
 
-When only branch context differs within a valid bound repository/worktree/session,
-confirmation SHALL select governance.qualify-continuation branch-drift guidance with status
-`reassessment-required` and internal A observation profile, prior state and previous/current branches. It SHALL
-preserve accepted bytes and refresh only its existing private observation.
-The agent SHALL retain previous mode/target and current workflow/gate only as transient non-authoritative comparison/continuation context, guarded-reset first, then use A with fresh facts for full destination assessment and any missing approval. Same-target restoration SHALL resume applicable current workflow/gate without restarting entry. Establishment SHALL still refuse nonempty
-state. Reset SHALL verify current branch, bound observation, generation and
-selected sources under lock before clearing state and adopting current core.
-Snapshots SHALL refuse unresolved drift. Invalid storage, inconsistent core or
-unverifiable binding SHALL retain their concrete blocker/recovery paths.
-No recovery history, new recovery command or automatic accepted-state write on retrieval
-SHALL be introduced.
+Branch context SHALL remain factual identity/placement evidence, not a semantic mode or target selector. A branch change alone SHALL retain the healthy mode and accepted record without automatic reset or qualification action. The owning workflow SHALL qualify checkout placement before effects. Repository/worktree/session binding remains strict; a branch change after an observation SHALL invalidate that guarded decision. Fresh establishment instructions can support guarded replacement at the currently observed branch. Snapshot SHALL use valid live GOVERNED state with independent workflow checkpoint authority; branch comparison alone SHALL not invent semantic reassessment.
 
 #### Scenario: Branch drift retains comparison context
 - **WHEN** a supported session changes branch after establishing a mode
-- **THEN** confirmation returns branch qualification and prior mode/target with A-compatible observation, without changing accepted state; recorded bytes are comparison only; the agent guarded-resets before full destination assessment/missing approval and then establishes applicable state, preserving same-work continuation
+- **THEN** healthy mode continues without accepted-state write or semantic reassessment; the owning workflow checks placement
 
 #### Scenario: Recovery note becomes stale
 - **WHEN** branch, generation or selected source changes after reassessment
-- **THEN** reset refuses without clearing state and directs fresh confirmation
+- **THEN** a guarded operation refuses without changing state when branch, generation or source changed after its observation
 
 #### Scenario: Drift cannot checkpoint or overwrite authority
 - **WHEN** snapshot or nonempty establishment is attempted before branch recovery
-- **THEN** the operation refuses without changing accepted state or the historical snapshot
+- **THEN** no branch-driven semantic reassessment is imposed; stale observed context still refuses a write and independent workflow placement gates govern checkpoints
 
 #### Scenario: Branch returns before reset
 - **WHEN** the branch returns to the recorded context after a recovery observation
-- **THEN** pending reset refuses its stale observation and fresh confirmation selects normal continuation
+- **THEN** the guarded decision refuses because its observation is stale, and fresh confirmation returns the unchanged healthy mode
 
 
 ### Requirement: Individually inspectable Governance action family
 
 One authoritative family definition SHALL identify every materially distinct
-Governance instruction contract: acquisition, healthy modes, qualification,
+Governance instruction contract: establishment, healthy modes,
 post-establishment and recovery. Each SHALL resolve to complete editable source,
 declared inputs/rules and finite variants. Runtime SHALL NOT solely own substantive
 normal-path or prescriptive recovery instructions, except minimal manifest-unavailable
@@ -683,13 +677,13 @@ The family SHALL map named finite validated mechanical outcomes to action IDs/
 variants and declare possible semantic outgoing command/action edges. Incoming
 views SHALL derive from those routes/edges. Mechanical selection SHALL not certify
 intent/approval/progress/admission. Invalid/unknown state cannot fall through to
-healthy action. Validation failure precedes healthy routing, branch drift precedes
+healthy action. Validation failure precedes healthy routing; branch facts do not replace
 recorded-mode reuse, and successful establishment selects after-establishment.
 Reading an action executes no edge and grants no permission.
 
 #### Scenario: Branch route precedence
 - **WHEN** valid same-binding state has branch drift
-- **THEN** qualifier requires guarded reset before destination classification; no healthy mode reuse
+- **THEN** the recorded healthy mode is selected; branch alone grants no target or action authority
 
 #### Scenario: Establishment route precedence
 - **WHEN** complete validated state actually persists
@@ -735,14 +729,14 @@ different decision/effect contract, not wording or target identity alone.
 Every operation SHALL declare relevant state surfaces, reads/writes/guards,
 field changes, no-op, failure boundary and implementation locators. Effects SHALL
 conform: retrieval never writes accepted frame/provenance; reset clears only under
-guard and no-op absent/empty without drift preserves absence/generation; establish
-requires empty complete input; note refresh is separate. Snapshot writes only
+guard and no-op absent/empty preserves absence/generation; establish
+requires complete input and a fresh A establishment observation; note refresh is separate. Snapshot writes only
 historical projection. Catalog/header/footer create no session state. Accepted
 record/note writes remain individually atomic, not a multi-file transaction.
 Partial-success recovery SHALL preserve actual successful state, never rollback.
 
 #### Scenario: Empty reset has no write
-- **WHEN** state is already absent/empty without branch adoption
+- **WHEN** state is already absent/empty
 - **THEN** reset preserves accepted generation/absence and creates no bookkeeping record
 
 #### Scenario: Actual reset advances generation
@@ -769,12 +763,12 @@ This correction SHALL NOT introduce semantic hot reload, per-section invalidatio
 or persistent source-version management. Safe unique source/anchor locators SHALL
 remain resolvable. Existing opaque sourceIdentity schema/equality guard MAY remain
 with bounded mechanical/family/procedure and whole canonical rule files; it is
-compatibility integrity, not live-update orchestration. Binding, branch, state
+compatibility integrity, not live-update orchestration. Binding, observed branch, state
 generation and relevant target-evidence safeguards SHALL remain effective.
 
 #### Scenario: Qualification source is real
-- **WHEN** healthy action supplies a fuller qualification locator
-- **THEN** it resolves to a different complete source without circular pointer or extra confirmation requirement
+- **WHEN** healthy action supplies a establishment command and shared rule locators
+- **THEN** the command returns the source-owned establishment action without clearing state or recursively confirming
 
 #### Scenario: Operational context still changes
 - **WHEN** branch or accepted generation differs at a guarded command

@@ -1,3 +1,100 @@
+## Owner-approved instruction and confirmation simplification — 2026-10-04
+
+The owner requested consolidation and immediate implementation of the conversation's
+revisions, then specifically requested the earlier clarification reminder. This
+correction supersedes the prior clear-first, branch-reassessment, separate
+qualification-action and standalone governed-null discussion choices. It preserves
+the bounded source-owned family and compact ordinary continuation.
+
+### Consolidated revisions and intent
+
+1. Restore direct, human-readable instructions and affected shared rules. Start
+   from the clearer pre-family wording at `58c42773`; explain conditions in the
+   order an agent encounters them. Preserve necessary safeguards, not dense phrasing.
+2. Restore the original reminder above returned confirmation instructions:
+   “At any step, ask if the user's intent or permission is unclear. Questions and
+   replies needed to finish this confirmation continue the same procedure; do not
+   rerun confirmation unless the message also introduces a new request or changes
+   context beyond the pending question.” Apply it through subsequent Governance
+   confirmation steps; independent lifecycle questions still confirm normally.
+3. One shared transition-approval rule owns initial/changed/same-target decisions,
+   approval, rejection, unclear replies and informed DIRECT choice. Actions refer
+   to it where needed instead of copying the conditional branches.
+4. Identify the intended target from the user and matching existing targets. A
+   target can be new: propose it when nothing matches or the user requests new
+   work, resolve catalog limits, and confirm only when current direction is insufficient.
+5. Inspect selected records only to resolve target identity or compatible entry.
+   New/existing status is derived; readiness, placement and progress belong to the
+   receiving workflow. Remove the dense frame-exclusion step from establishment.
+6. Standalone effect-free discussion, including protected meaning or named targets,
+   uses READ-ONLY until the user authorizes governed work. Reuse that discussion
+   when entering a workflow. Questions during authorized work, including about
+   another target, do not retarget it; action on another target or an unauthorized
+   workflow requires new confirmation. Existing nullable entry schema/legacy
+   variants remain readable compatibility, not a second recommended discussion mode.
+7. Healthy instructions say continue. OPERATE and DIRECT require explicit user
+   direction or approval for the actual action scope. Existing sufficient approval
+   needs no repeated question; missing or unclear scope needs clarification/approval.
+8. For DIRECT protected changes, explain the consequences of bypassing governed
+   planning/review/acceptance, recommend GOVERNED and obtain an informed bounded
+   choice unless authentic current direction already provides it. Repeat this only
+   when added scope has new protected implications, not each turn.
+9. Remove branch-driven semantic reassessment and governance.qualify-continuation.
+   Branch is evidence for identity/placement, not user intent. Workflows own placement.
+   Preserve repository/worktree/session binding and stale observed-branch guards.
+10. `establish` without --state returns the establishment action, full relevant rules
+    and target facts with existing state as comparison, replacing only the note.
+    After required approval, `establish --state -` atomically establishes or replaces
+    the complete state from that observation. No prior reset is needed. An ordinary
+    healthy note cannot authorize replacement: obtain establishment instructions first.
+    Initial empty-state acquisition already provides that note. No new pending state,
+    approval token, user-message parser, history, replacement flag or action selector.
+11. Keep applicable authentic direction in GOVERNED authority.provenance and append
+    additional user approvals for mode/target/entry. CLI success is not approval.
+    Scope evidence for non-governed work remains with conversation/action records.
+12. Holds and revocations apply immediately while a proposed replacement is pending.
+    No affected work proceeds. Rejection leaves stored state unchanged but never
+    restores revoked permission. Reset remains an explicit guarded clear, not a
+    mandatory transition step. Same-target authority updates follow establishment
+    without redundant target approval. Same-work re-establishment resumes the actual
+    workflow from its evidence, not the recorded entry. Recovery reports actual writes.
+13. Present every key action with its facts, included rules and source references in
+    the owner journey. Use realistic authored user/agent dialogue and exact captured
+    calls/output in representative sequences; avoid repeating acquisition output.
+    Preserve history, excluded edits and genuine pending semantic/HA obligations.
+
+### Realization, documentation and evidence
+
+Seven instruction actions remain: establish-frame, four healthy continuations,
+after-establishment and recover-result. The single family manifest still owns
+finite routes, variants, rule inclusion/references and effects. Add one mechanical
+`prepared` result for establish without input; A remains its observation profile.
+Replacement uses a current A note with catalog, binding, generation, source and
+selected-target checks under the existing lock. No state shape or persistent-field
+change is needed. Retrieval never changes accepted state; branch changes alone
+retain its mode. A stale note after branch reversal/change still refuses a write.
+Snapshot relies on validated live GOVERNED state; the owning workflow independently
+qualifies actual checkout placement. Partial record/note success stays truthful.
+
+Rewrite all seven procedure sources and directly affected canonical routing/question
+rules. Include the reminder from one canonical section before confirmation/post-
+establishment bodies. Establishment includes mode/frame/transition rules once;
+healthy actions carry compact meaning and reference fuller rules only on a change.
+Retire the qualifier source and distribution entry. Update runtime guidance,
+getting-started/testing instructions and the owner action-output draft/journey.
+
+Use the existing runtime fixture/group to verify preparation without state mutation,
+approved replacement mechanics, same-target provenance updates, stale/concurrent
+refusal, branch-neutral retrieval, valid source routing and all actual recovery
+outcomes. Tests cannot certify approval judgment. Reuse unaffected storage/schema/
+platform proof. Run affected runtime/fact/distribution/link/generated checks, strict
+OpenSpec validation and accepted-scenario archive applicability. Capture current
+journeys from the implementation checkpoint and preserve earlier evidence in Git.
+
+No live subject, dispatch, Human Acceptance, publication, merge, completion, archive
+or Issue closure is authorized. Revised semantic observations remain pending and
+must be requalified against this source before any separately authorized dispatch.
+
 ## Current CWS design — 2026-10-01
 
 ### Approved bounded Governance action family — 2026-10-03

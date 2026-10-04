@@ -13083,3 +13083,7 @@ hash remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
 No runtime tests were repeated for this draft-only write. It completes no
 pending delivery/proof task and grants no live dispatch, Human Acceptance,
 formal completed-delivery review, publication, completion, archive or Issue effect.
+
+## Owner instruction revisions — Plan Review Stage 2, 2026-10-04
+
+Source: owner requested consolidation and immediate implementation of all discussed revisions, then restoration of the earlier clarification reminder. Disposition: accept / plan correction, blocking now because the previous clear-first/branch/qualification semantics conflict with current owner direction. Exact realization and changed/preserved meaning are in design “Owner-approved instruction and confirmation simplification — 2026-10-04”. Route: Change Update → context-integrated Plan Review → Change Execute under existing execution authority; no live dispatch or acceptance. Existing reviewed checkpoints and excluded prepared-journey edit are preserved. This is a bounded correction to the existing outcome, without roadmap mutation or a generic engine.
