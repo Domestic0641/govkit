@@ -717,3 +717,7 @@ contains settled decisions/drafts/map/proof; no external conversation needed.
 ## 36. Owner action review projection
 
 - [x] 36.1 Provide a source-grounded per-action inspection projection of exact captured agent output beside declarations, variants, included/referenced rules, facts, family operations/effects and underlying schemas; retain historical and live-evidence boundaries, verify exact content/source hashes and links, and preserve the current runtime architecture.
+
+## 37. Owner action definition split and operation ownership
+
+- [ ] 37.1 Implement the exact source-layout and ownership correction in the top section of design.md: seven individual action YAMLs, small family index, separate mechanics and compatibility profiles; safe finite loading and integrity; catalog/projection source fidelity; documented invocation versus effects and shared mechanisms versus family policy; affected checks and final-source recapture. Preserve current state/approval/recovery/Git contracts and exclude unqualified generic workflow state.

@@ -3180,3 +3180,7 @@ Exact source: owner's feedback on reminder placement, establishment branching/re
 ## Bounded Plan Review — instruction placement correction
 
 Context-integrated Stage 1 and presiding Stage 2 inspected owner-directed correction at 4e602661 against the accepted implementation and shared-source contracts. No contradiction or additional scope found. The original reminder remains canonical, now establishment-only after its opening paragraph; general pending-work safeguards move to shared workflow rules and the managed entry. Compatibility and explicit reset mechanics remain intact. Strict validation and archive-applicability checks passed. Stable bounded correction is approved for Change Execute; completed-delivery Review admission remains unavailable.
+
+## Stage 2 — owner source-layout and operation-ownership correction
+
+Accepted exact owner direction as a bounded maintainability correction to the current incomplete Execute delivery. Per-action definitions and separate mechanics/profile files preserve the family, existing runtime behavior and semantic state boundaries. This replaces single-file packaging only. A general workflow-state engine is a distinct design question and is not implicitly included. Return: Change Update → bounded Plan Review → Execute. Current delivery remains ineligible for completed-delivery Review.

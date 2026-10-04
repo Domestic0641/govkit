@@ -1,3 +1,51 @@
+## Owner-directed action definition and operation ownership split — 2026-10-04
+
+The owner requires individually manageable YAML action definitions and an explicit
+separation between invocation/presentation and mechanical state effects. This
+supersedes the earlier single-file packaging choice, not the finite family model.
+Keep one public command family and one authoritative index, resolving explicit
+safe local paths to seven separately editable action YAML definitions. Each has
+its own identity, source, variants, inputs/provenance, rules, facts, outgoing
+instructions, renderer locator and boundary; use one shared structural contract,
+not a bespoke schema engine for each action. Markdown still owns instruction text.
+
+Use `.openspec-kit/config/agent-actions/governance/` for seven named action YAML
+files plus `operations.yaml` and `observation-profiles.yaml`. The family index
+retains schemas, permitted facts/effects, finite routes/predicates and explicit
+source references. Operations file owns command interface declarations, effect
+contracts and finite failure fixes. Profiles file retains private A–E mapping,
+not owner action identities. Resolve this finite composition in the existing
+loader, validate identities/paths/contracts before any session effect and include
+all referenced definitions in existing coarse source integrity. Catalog exposes
+resolved definitions and source locations. Preserve single-command interfaces
+and existing strict state/input/result schemas, binding/generation/freshness,
+clear/replacement semantics, actual partial-success outcomes and pure inspection.
+
+Document four ownership levels: shared invocation/rendering/inspection mechanisms;
+shared low-level validated storage and record-writing mechanisms; family-specific
+state schema, transition/effect policy and snapshot payload; per-action semantic
+instructions. Current retrieve and establishment-preparation are invocation paths
+with observation effects; submitted establishment/reset are state effects followed
+by instruction delivery. Their compatibility command wrappers remain, with no
+claim that retrieve is pure rendering. Writes and pure text rendering retain
+separate functions; no new public command, executable graph, arbitrary state path,
+workflow scheduler, DSL or global operation registry is needed for this split.
+
+Generic workflow session state (for example Change Initiate progress) is not
+implemented by this packaging correction. Preserve existing workflow-owned
+records and keep progress out of the Governance frame. Future state consumers
+need their own concrete schema, authority, lifecycle and evidence design before
+implementation. Existing snapshot writes the approved frame projection only;
+staging, committing and verifying the blob remain with Operations/owning workflow.
+Do not claim snapshot itself commits or grants commit authority.
+
+Verification: affected runtime/fact/distribution/docs group; loading/path/identity
+and changed-child integrity tests; catalog purity/source views; strict validation,
+archive applicability, managed/link/generated/diff checks. Regenerate current
+machine capture and owner projections at the final source checkpoint, preserving
+historical bytes and authored/live evidence distinctions. No live dispatch or
+acceptance is authorized. Runtime guide explains the file map and ownership.
+
 ## Owner-directed instruction placement correction — 2026-10-04
 
 The owner's follow-up narrows the earlier blanket reminder inclusion: retain the

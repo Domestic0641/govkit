@@ -490,8 +490,11 @@ Markdown and explicit bounded JSON SHALL derive from one typed result and agree 
 
 ### Requirement: Owner-readable YAML definitions drive context assembly
 
-One owner-readable YAML Governance family and the shared fact catalog SHALL
-remain authoritative. The family SHALL declare operations, finite result routes,
+One owner-readable YAML Governance family index, explicitly referenced per-action
+YAML definitions and the shared fact catalog SHALL remain authoritative. Loading
+SHALL resolve finite safe local source paths and validate action identity and the
+shared action contract before session effects. Mechanical command/effect contracts
+and private compatibility profiles SHALL have separate family-owned sources. The family SHALL declare operations, finite result routes,
 semantic instruction actions, typed inputs, bounded sections, explicit rule
 inclusions/references, outgoing edges, named effect contracts, supported input/
 result contracts and failure boundaries. Markdown sources SHALL own full ordered
@@ -651,7 +654,8 @@ Branch context SHALL remain factual identity/placement evidence, not a semantic 
 
 One authoritative family definition SHALL identify every materially distinct
 Governance instruction contract: establishment, healthy modes,
-post-establishment and recovery. Each SHALL resolve to complete editable source,
+post-establishment and recovery. Each SHALL have a separately editable YAML
+definition resolved by the family index and SHALL resolve to complete editable source,
 declared inputs/rules and finite variants. Runtime SHALL NOT solely own substantive
 normal-path or prescriptive recovery instructions, except minimal manifest-unavailable
 stop. Catalog SHALL expose inventory, complete sections, inputs/provenance, rules,
