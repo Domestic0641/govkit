@@ -141,7 +141,7 @@ partial-persistence recovery without new frame/action/workflow state.
 - **THEN** the declared post-establishment procedure names the validated route/skill and conditionally instructs initial admission without granting readiness or effects
 
 #### Scenario: Null entry has no lifecycle handoff
-- **WHEN** new GOVERNED state establishes with null authorizedEntry
+- **WHEN** legacy-compatible GOVERNED input has null authorizedEntry
 - **THEN** rendering explicitly enters no lifecycle skill and continues discussion/inspection of the confirmed target only
 
 #### Scenario: Selected route or skill is invalid
@@ -346,9 +346,10 @@ Each selected action SHALL deliver its complete declared source/section, only
 visible facts with an actual decision purpose, and explicitly included rule bodies
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
-Continue or stop/initial-entry/completion/reminder. Acquisition SHALL expose
-qualified target catalog/coverage; establishment preparation SHALL retain prior state during
-acquisition even if A-compatible facts exist internally. Unsafe paths, unknown
+Continue or stop/initial-entry/completion bodies. The declared original clarification
+reminder SHALL appear once before each action body. Acquisition and establishment
+preparation SHALL expose qualified target catalog/coverage; preparation retains
+accepted state for comparison. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
 Unavailable/failed context SHALL be truthful, never an invented placeholder.
 
@@ -625,7 +626,7 @@ grant-based captures SHALL remain clearly labelled historical.
 - **WHEN** the owner opens the canonical journey artifact
 - **THEN** the complete supported journey and evidence classifications are inspectable without reading implementation code
 
-### Requirement: Valid branch drift returns guarded reassessment
+### Requirement: Branch context is factual while guarded writes require fresh observations
 
 Branch context SHALL remain factual identity/placement evidence, not a semantic mode or target selector. A branch change alone SHALL retain the healthy mode and accepted record without automatic reset or qualification action. The owning workflow SHALL qualify checkout placement before effects. Repository/worktree/session binding remains strict; a branch change after an observation SHALL invalidate that guarded decision. Fresh establishment instructions can support guarded replacement at the currently observed branch. Snapshot SHALL use valid live GOVERNED state with independent workflow checkpoint authority; branch comparison alone SHALL not invent semantic reassessment.
 

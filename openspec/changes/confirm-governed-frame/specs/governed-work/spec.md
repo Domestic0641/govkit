@@ -397,10 +397,11 @@ For mechanically reusable state, confirmation SHALL deliver the complete selecte
 compact action and current state values. Preserve substantive mode meaning,
 latest-message applicability assessment, immediate holds/restrictions/revocations,
 separate scope/entry/target/gate decisions, safe next continuation and precise full
-qualification route. Healthy output SHALL not automatically include acquisition,
+establishment command and canonical rule references. Healthy output SHALL not automatically include acquisition,
 other-mode definitions, full transition/reset/restoration/Continue or stop,
-initial-entry or duplicate completion/reminder. GOVERNED null admits only target
-discussion/inspection. Uncertainty stops dependent effects, not authorized
+initial-entry or duplicate completion/reminder. The declared original clarification
+reminder is included once above the body. A legacy nullable frame grants no lifecycle
+entry and directs standalone discussion to READ-ONLY. Uncertainty stops dependent effects, not authorized
 investigation that can resolve it. Tool output is not owner-facing reporting.
 
 #### Scenario: Same-target related work continues
