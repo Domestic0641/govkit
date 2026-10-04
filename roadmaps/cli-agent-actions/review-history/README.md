@@ -11,3 +11,7 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [CWS working-state roadmap review](2026-10-01-cws-working-state-review.md) — automatic focused Roadmap Review of immutable Authoring checkpoint `f7a25374575ce7559e798bd062f7cb5b406f1bd6`, one bounded brief wording correction, and the retained transport/placement gates before Change Update.
 
 - [Sequential-session transport review](2026-10-01-sequential-session-transport-review.md) — automatic focused review of immutable Authoring checkpoint `dc80dd2a51af8485225b783303a753a8f8f2660f`, incorporating the approved private-note effect and unsupported same-session overlapping-decision limit.
+
+- [Issue #95 Item 1 `Next` alignment review](https://github.com/Domestic0641/openspec-governance-kit/blob/40984bd52bfd2cd5dae4e502ec83028c9a4bb791/roadmaps/cli-agent-actions/review-history/2026-09-27-issue-95-next-alignment.md) — bounded Verification of Authoring checkpoint `52480a6352dc7d68e7ba953f468781931ac236cf`, replacing route-always wording while preserving the four-item strategy and later gates.
+
+- [Issue #98 Item 1 authorized-entry correction](https://github.com/Domestic0641/openspec-governance-kit/blob/40984bd52bfd2cd5dae4e502ec83028c9a4bb791/roadmaps/cli-agent-actions/review-history/2026-09-28-issue-98-authorized-entry.md) — bounded Verification of Authoring checkpoint `6da9ece7`, replacing transient `Next` with owner-authorized entry and moving the later target-enrichment frame version to v5.
