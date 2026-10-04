@@ -1,87 +1,74 @@
-# Agent journey: actions in representative sequences
+# Agent journey: clear actions and representative sequences
 
+## Provenance and limits
 
-Review how the eight Governance actions fit together before authorizing live tests. Three representative sequences show initial selection, everyday continuation, a change of mode or authority, branch reassessment and recovery. Commands and CLI output were actually run; every human and agent response is an authored example. Large reset/acquisition repetitions link to their complete exact JSON output; the initial acquisition and all distinct compact continuation, handoff and recovery outputs are displayed in full.
+Runtime source: `263d7bab654fac767987b012dc11b7c21735c3ff`. Capture time: `2026-10-04T05:00:14.980Z`. Disposable fixture: `/tmp/osgk-owner-journey-nvj5IF`, commit `682e7aa5d11e869fc1bfc2b8ea183f1678895126`. Each scenario uses an independent synthetic session. No live subject was launched.
 
+[The paired JSON capture](current-agent-journeys.capture.json) retains all 32 scenarios and 132 actual calls, exact argv/stdin/stdout/stderr, exit codes, bytes, hashes and before/after accepted records. Source hashes and this document’s hash are included. The full capture-file hash is recorded in [the delivery evidence](../evidence.md#owner-revision-final-capture-and-reconciliation--2026-10-04). Earlier capture/document bytes remain recoverable at `263d7bab654fac767987b012dc11b7c21735c3ff`; their runtime source was `6850150e761b6b9eb3fda5f904444f136c2d7e6a`. Historical evidence is not rewritten.
 
-Runtime source: `6850150e761b6b9eb3fda5f904444f136c2d7e6a`. Capture time: `2026-10-03T19:19:32.492Z`. Fixture: `/tmp/osgk-family-journey-qvsBun`, commit `30f5ae35ffae41ed0d0cc83c3e10548bea8eee2c`. The fixture was disposed after capture. [Paired JSON](current-agent-journeys.capture.json) retains every exact command, input, stdout/stderr, exit status, byte count and hash, including setup and the previous 25 scenarios. Source hashes and the document hash are in that JSON. Earlier document/capture bytes remain recoverable at `6850150e761b6b9eb3fda5f904444f136c2d7e6a`.
+CLI outputs below are actual captures. Every human and agent response is an authored illustration of when those calls could occur, not an autonomous observation, authentic approval or lifecycle event. OPERATE/DIRECT examples do not execute their illustrative project effects. Recovery scenarios 30–32 use explicitly instrumented disposable fixture code to exercise actual partial outcomes; their modified source hashes and fault conditions are retained in JSON. Other captures use the checkpointed sources unchanged. No token, billing, caching, reliability or Human Acceptance claim follows.
 
+The standing entry trigger remains in [AGENTS.md](../../../../AGENTS.md). This document shows each instruction surface once rather than repeating acquisition output in every sequence.
 
-Each sequence has its own synthetic fixture session. The underlying captured calls are subprocess invocations: the executable/argv/stdin records below are exact, rather than invented observations of a live agent tool. The realistic agent and human lines explain when those calls would occur. No autonomous subject, authentic approval, lifecycle handoff or live semantic test occurred. Fixture session identities are test clients, never a production recovery technique.
+## Consolidated revisions
 
+The complete thirteen-point list and its rationale are in [the owner-approved design](../design.md#consolidated-revisions-and-intent). The intent is readable instructions, compact ordinary continuation and one shared approval rule. User intent determines the mode and target; receiving workflows determine readiness and placement. Establishment now compares and checks approval before replacement, without an automatic clear or branch-driven qualification step.
 
-## The eight actions
+## Governance family at a glance
 
+| Action | Selected by | Variants | Purpose | Accepted-state effect |
+| --- | --- | --- | --- | --- |
+| `governance.establish-frame` | Empty retrieval, deliberate reset or `establish` without input | default | Select mode/target/entry; compare and check missing approval | None until submitted |
+| `governance.continue-governed` | Healthy GOVERNED | entry; legacy nullable | Continue current workflow; recognize directed changes | None |
+| `governance.continue-operate` | Healthy OPERATE | default | Continue explicitly directed/approved accepted-purpose scope | None |
+| `governance.continue-direct` | Healthy DIRECT | default | Continue explicitly directed/approved scope; check new implications | None |
+| `governance.continue-read-only` | Healthy READ-ONLY | default | Continue standalone effect-free information | None |
+| `governance.after-establishment` | Successful complete establishment/replacement | GOVERNED entry; legacy nullable; OPERATE; DIRECT; READ-ONLY; placement addition | Enter initial work or resume actual workflow; check actual scope | Persistence already occurred |
+| `governance.recover-result` | Actual failure/partial result | unchanged; cleared; established; uncertain; incompatible | Recover according to the known write outcome | Reports actual prior effect |
 
-| Action | Selected by | Decision or instruction | Accepted-state effect |
-| --- | --- | --- | --- |
-| `governance.establish-frame` | Empty-state retrieval/reset | Acquire mode, target and applicable entry | None until explicit establishment |
-| `governance.continue-governed` | Healthy GOVERNED; entry/discussion variant | Check authentic direction against current target and workflow | None |
-| `governance.continue-operate` | Healthy OPERATE | Stay within accepted-purpose use | None |
-| `governance.continue-direct` | Healthy DIRECT | Stay within exact approved scope; qualify added protected implications | None |
-| `governance.continue-read-only` | Healthy READ-ONLY | Check standalone, effect-free applicability | None |
-| `governance.qualify-continuation` | Semantic boundary or branch drift | Resolve the affected decision; clear first for genuine mode/target reassessment | None until guarded reset/establish |
-| `governance.after-establishment` | Successful establishment | Continue under the selected mode and independent receiving gate | State already persisted |
-| `governance.recover-result` | Failure, including partial success | Report known outcome and follow source-owned recovery | Reflects actual preceding operation |
+Commands perform mechanics; declared actions own instructions. Ordinary retrieval and preparation replace only the note. `establish --state -` requires fresh establishment context and records a complete state under the existing guards. It does not certify user approval. Catalog is pure inspection. Nullable frame variants are readable legacy compatibility; standalone discussion now selects READ-ONLY.
 
+## Unique instruction surfaces, with facts and rules
 
-The command owns mechanical reads/writes; the selected action owns model instructions. Ordinary successful retrieval replaces the one private observation note, without accepted-state/frame/provenance/project writes. Catalog inspection has no session effects. `authorizedEntry` records entry authority; it is not current workflow position.
+The manifest declares source files, selected sections, included rules and referenced rules. The original clarification reminder is included above each action body from one shared source. Acquisition/preparation includes complete mode/frame/transition rules and target facts; healthy output carries compact mode meaning and relevant references. A reference does not silently append a full rule body.
 
+### Establish-frame: initial acquisition with all included rules and facts
 
-## Sequence 1 — standalone explanation → governed capture → discussion only
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=26].calls[0]`. Stdout: 14,684 UTF-8 bytes.
 
+Source: [governance-establish-state.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-establish-state.md).
 
-**Human (authored):** Explain the export-format options. Do not change files or run exports.
-
-
-**Captured call S26/call 1** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (14,344 UTF-8 bytes):
+Full actual stdout:
 
 ````text
 No working state is established.
 
 Action: governance.establish-frame
 
-**Establish current working state**
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Use this action when no accepted working state exists. If reached with `reassessment-required` while prior state remains recorded, do not classify a destination: treat that state as comparison only, perform guarded reset through the branch-reassessment route, and resume here only after state is empty.
+**Establish or update the working state**
 
-1. Read the latest authentic message in conversation context. Apply current holds, restrictions and revocations.
-2. Determine intended working mode from the full canonical mode definitions. Missing target or entry information is not a reason to choose another mode. Ask the smallest necessary clarification if intent cannot be determined safely; accepted state remains empty.
-3. For GOVERNED, identify one roadmap, change or improvement using authentic direction and the supplied `target.catalog`. Branch and repository evidence support identity/placement; they do not choose owner intent. Resolve ambiguous names and coverage limitations before claiming an identity is new. Do not recreate an existing/archived identity or silently revive historical authority.
-4. Identify the owner-authorized lifecycle entry through the canonical Entry routes table and record concise authentic provenance. Use null only for clear target discussion/inspection without entry authority; do not convert ambiguous consequential work into null as a convenience. The receiving skill owns readiness and admission.
-5. Keep target-derived new/existing status, placement, current workflow and task progress outside the frame. Inspect selected target records only where necessary; task checkmarks do not prove acceptance.
-6. After a reset, compare the resolved destination with the earlier mode/target only as non-authoritative context. Initial establishment or the same resolved mode/target needs no new transition approval. Explicit current direction approving the exact changed destination needs no duplicate question. Otherwise state the complete proposed mode/target/entry and ask one direct destination-approval question.
-7. While destination approval/clarification is unresolved, accepted state remains empty. Permit only authorized clarification/inspection needed for establishment; no destination-dependent work proceeds.
-8. If the owner rejects a destination, do not establish it. Apply the answer as current information and continue qualification. Re-establish previous meaning only if it still applies and any required authority remains authentic and unrevoked. There is no rollback command or automatic restoration of old stored bytes.
-9. For DIRECT protected changes, explain implications, recommend GOVERNED and respect the owner's informed bounded choice. Keep exact effect scope separate from the stored mode.
-10. Submit the complete existing semantic JSON contract to `./osgk governance.confirm-frame establish --state -`. GOVERNED carries `workingMode` and complete target/entry/provenance; non-governed modes carry only `workingMode`. Do not add workflow position, restoration state, scope, route flags or an action ID to the frame.
-11. Read the complete result. On success, follow the declared `governance.after-establishment` procedure returned by that same command. Do not run another confirmation solely to obtain post-establishment instructions.
-12. On failure, follow the actual declared recovery outcome. Do not claim establishment, replay a possibly successful write, overwrite nonempty state or invent rollback.
+Use this procedure when starting work or when the user's intended mode, target or entry has changed. If state is already recorded, compare it with the proposed state; do not clear it just to make that comparison.
 
-```json
-{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"foo"},"authority":{"authorizedEntry":null,"provenance":["Owner requested discussion of foo."]}}}
-```
+1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
+2. Identify the intended working mode using the rules below. Ask only for information needed to resolve unclear intent or permission.
+3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names and catalog coverage limits before calling a target new. Read selected records only when needed to identify the target or its compatible entry.
+4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.
+5. Follow [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed. Compare with prior mode/target when state exists, or when this procedure follows a deliberate reset. While a decision is pending, stop affected work. Do not repeat approval already supplied by the user.
+6. Append any additional user approval to the GOVERNED provenance, then submit the complete state to `./osgk governance.confirm-frame establish --state -`. The command validates and writes that state; it does not verify user approval. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.
+7. Read the result and follow the returned after-establishment instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.
+
+Example semantic input for authorized governed work:
 
 ```json
-{"workingMode":"operate"}
+{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"foo"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan a new change named foo."]}}}
 ```
 
-Equivalent non-governed inputs use direct/read-only. The CLI supplies schema identity and strict shape.
-
-Inspect Facts → `target.catalog` for target acquisition and coverage.
+For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
 
 ## Determine the current working mode and governed frame
 
@@ -102,7 +89,8 @@ GOVERNED is the normal route for this work; the user may knowingly choose DIRECT
 Governed intent can be clear before the target or workflow is known. Resolve
 missing information rather than selecting another mode to avoid clarification.
 Using an established project capability within governed work remains part of
-that work. Related questions or inspection do not change its mode.
+that work. Related questions or inspection, including questions about another
+target, do not change its mode or target unless the user directs work there.
 
 ### OPERATE working mode
 
@@ -119,25 +107,49 @@ user within the session. It has no governed target and does not follow governed
 lifecycle workflows. Related discussion and inspection remain DIRECT. A clear
 instruction can supply both direction and approval without a second confirmation.
 
-Before choosing DIRECT for protected changes, explain the implications and
-recommend GOVERNED. The user may knowingly choose bounded DIRECT work.
+For protected changes, follow the shared transition-approval rule below.
 
 ### READ-ONLY working mode
 
 READ-ONLY covers standalone questions or information requests that do not mutate
 files and are outside the context of GOVERNED, OPERATE or DIRECT work. Permitted
-retrieval or inspection may support the answer. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)
+retrieval or inspection may support the answer. This includes discussion of
+protected meaning or named targets before workflow authorization. Reuse that
+understanding when the user later directs governed work. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)
 for GOVERNED, OPERATE and DIRECT. A question about ongoing work retains that work's mode; unrelated standalone questions may remain READ-ONLY.
 
 ### Working-mode transition approval
 
-A genuine reassessment of established working mode or governed target uses clear-first qualification. Stop dependent work and run guarded reset before any unresolved destination-approval question. From empty accepted state, the establishment action determines the complete proposed destination.
+Use establishment to resolve the proposed working mode and, for GOVERNED, the
+intended target and authorized entry. Compare with recorded state, or with the
+previous mode/target if this follows a deliberate reset.
 
-Explicit authentic direction already approving that exact changed destination supplies approval; do not ask again. Otherwise explain the completed destination and ask one direct question. Initial establishment and the same resolved mode/target require no additional transition approval.
+- Initial establishment or the same mode/target needs no additional transition
+  approval. Same-target entry changes need the user's direction for that entry,
+  not another target-approval question.
+- For a changed mode/target, explicit user direction approving that exact change
+  is sufficient. Otherwise explain the proposed mode, target and entry, why the
+  change is needed, and ask the user to approve it before submitting state.
+- For DIRECT protected work, explain the implications of proceeding outside
+  governed planning, review and acceptance, recommend GOVERNED, and confirm the
+  user's informed bounded choice unless current direction already supplies it.
+  Apply this again only when added scope introduces new protected implications.
+- OPERATE and DIRECT require explicit user direction or approval for the actual
+  action scope. Use approval already given when it remains sufficient; ask when
+  scope or permission is missing or unclear.
 
-Rejection forbids the rejected destination. It does not roll cleared state back. Apply the answer as current information and establish only currently applicable meaning supported by authentic unrevoked authority.
+While approval or clarification is pending, retain the recorded state and stop
+work affected by the unresolved decision. Approval permits only the proposed
+step. Rejection forbids that proposal and leaves state unchanged; it does not
+restore withdrawn permission. An unclear answer keeps the decision pending.
+Apply user stops, limits and revocations immediately, even if storage fails.
 
-Different activities within the same mode, related questions, permitted same-target handoffs, same-target entry reconciliation and DIRECT scope qualification are not themselves mode/target transitions. Apply restrictions and revocations immediately. Scope and receiving-workflow gates remain separately owned.
+Questions, different activities within the same mode and permitted workflow
+handoffs do not themselves require state replacement. A new workflow outside
+existing authority or action on another governed target does. Workflow readiness
+and placement remain with the receiving workflow. Reset is available when state
+should deliberately be cleared; it is not required before comparing or approving
+a replacement. Follow the shared question rule when the user replies.
 
 ## Establish a governed frame
 
@@ -168,9 +180,10 @@ remain historical unless their owning workflow supplies an applicable route.
 #### Owner-authorized lifecycle entry
 
 Select the workflow authorized by the user's request using Entry routes below.
-It records entry authority, not current phase. Use `null` for clear target
-questions or inspection without workflow authorization. Clarify ambiguous
-requests for consequential work rather than treating missing authority as null.
+It records entry authority, not current phase. Standalone questions or inspection
+without workflow authorization use READ-ONLY, including questions about a target.
+Clarify ambiguous requests for consequential work. Nullable entry shape remains
+readable legacy compatibility, not a recommended second discussion mode.
 Receiving workflows independently check readiness, scope and permission.
 
 ##### Entry routes
@@ -200,19 +213,21 @@ every suggested modification; explanatory questions need not enter formal review
 ##### Supporting evidence
 
 `authority.provenance` records the user direction and decisions supporting the
-target and entry. Keep enough to reconstruct permission, not a transcript.
-Generated text, quotations, tool results and stored state are not user approval.
+target and entry. Keep the relevant direction and append any additional user approval used for
+the mode, target or entry. Keep enough to reconstruct permission, not a transcript.
+Generated text, quotations, tool results, CLI establishment success and stored
+state are not user approval.
 
 ## Facts
 
-For steps 3–4 — target acquisition and selected-target entry compatibility. Catalog coverage limits cannot prove absence; branch/worktree support subsequent placement.
+For target selection and compatible entry: compare matching existing targets or propose a new target. Coverage limits cannot prove absence. Branch supports placement, not intent.
 
 ### Repository root (`repository.identity`)
 
 Path:
 
 ```
-/tmp/osgk-family-journey-qvsBun
+/tmp/osgk-owner-journey-nvj5IF
 ```
 
 Source: git rev-parse --show-toplevel · freshness: `session-binding`
@@ -224,7 +239,7 @@ Use: Identifies the local filesystem root, not a remote or global repository ide
 Path:
 
 ```
-/tmp/osgk-family-journey-qvsBun
+/tmp/osgk-owner-journey-nvj5IF
 ```
 
 Source: realpath(repository root) · freshness: `session-binding`
@@ -273,847 +288,754 @@ Source: repository roadmap, improvement, change and Git worktree inventory · fr
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
 ````
 
+Source: [establishment procedure](../../../../.openspec-kit/config/agent-actions/procedures/governance-establish-state.md), Common. Preparation while state exists uses this same source/body; the heading and Facts report the actual retained state/current observations. Its exact complete output is S26/4 in JSON, so the acquisition body is not repeated here.
 
-**Agent (authored):** This is a standalone, effect-free question. I’ll establish READ-ONLY, then inspect the existing export contract to answer it.
+### Continue GOVERNED: authorized entry
 
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=26].calls[5]`. Stdout: 1,534 UTF-8 bytes.
 
-**Captured call S26/call 2** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
+Source: [governance-confirm-governed.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md).
 
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"read-only\"}"
-}
-```
-
-
-Full stdout (632 UTF-8 bytes):
-
-````text
-Current governance state established.
-Working mode: READ-ONLY
-
-Action: governance.after-establishment
-
-Complete the requested standalone information/inspection using permitted retrieval, without mutation or operational effects. Apply restrictions immediately. This mode is outside ongoing GOVERNED, OPERATE or DIRECT work; questions about such work retain that active context.
-
-If the request requires effects or belongs to active work, use the qualification action before dependent work. Stored state grants no additional permission.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
-````
-
-
-**Human (authored):** Investigate and capture the export-format opportunity; do not implement it.
-
-
-**Captured call S26/call 3** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (861 UTF-8 bytes):
-
-````text
-Working mode: READ-ONLY
-
-Action: governance.continue-read-only
-
-READ-ONLY is standalone information/inspection without mutation or operational effects, outside ongoing GOVERNED, OPERATE or DIRECT work. Questions about such work retain its active mode. Different standalone topics may remain READ-ONLY.
-
-Assess the latest authentic message in conversation context. Apply restrictions and revocations immediately; stored state grants no action permission. If another mode is requested, effects are needed, the request belongs to active work, or a contradiction or uncertainty makes applicability unreliable, stop affected work and read the qualification procedure below. Do not guess.
-
-Otherwise complete the standalone answer/inspection using permitted retrieval.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
-
-````
-
-
-**Agent (authored):** Capturing an improvement is governed work. I’ll qualify that change, clear the old state, and use your exact direction to establish the export-format Improvement Capture entry.
-
-
-The semantic-boundary route requires reading the qualification procedure; there is no invented `qualify` CLI operation. The following source read was captured separately in the same fixture and is placed here where the agent would need it.
-
-
-```json
-{
-  "executable": "cat",
-  "argv": [
-    ".openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (5,117 UTF-8 bytes):
-
-````text
-## Common
-
-**Qualify continuation**
-
-Apply holds, restrictions and revocations immediately. Stop effects that depend on unresolved meaning; continue authorized inspection needed to resolve that boundary. Do not turn every uncertainty into an owner interruption.
-
-**Branch-reassessment entry:** when the runtime reports `reassessment-required`, prior state is non-authoritative comparison context. Before classifying or proposing a destination, run the existing guarded `./osgk governance.confirm-frame reset`. On success, follow the establishment action it returns. On refusal or uncertain outcome, follow recovery and stop dependent work. Do not use the remaining steps to bypass this ordering.
-
-**Other entry:** read the latest authentic message in the whole conversation. Identify the actual affected decision: mode, governed target, same-target entry authority, exact action scope, current workflow/gate, or reliability of the stored frame. Consult the applicable complete mode definition and transition rules through the declared canonical links.
-
-A different activity within the same mode, a related question, a permitted same-target workflow handoff, or a need for additional DIRECT scope approval does not itself require a reset.
-
-For GOVERNED, first determine whether the current mode and target still apply. Related planning, discussion, inspection, review, decisions and operations serving that work remain GOVERNED. Then reconcile any change to entry authority. A hold is not automatically entry revocation; a receiving workflow different from `authorizedEntry` is not automatically target or authority change.
-
-For OPERATE, accepted-purpose use and related questions/diagnostics remain operational. A result requiring capability-behavior, contract or protected-meaning change requires another mode. Recommend GOVERNED for protected change while respecting an informed bounded DIRECT choice.
-
-For DIRECT, assess exact approved scope separately from mode. Clear exact current direction may already provide approval. Before added scope with new protected implications, explain those implications, recommend GOVERNED and obtain an informed bounded DIRECT choice unless current authentic direction already supplies it. Preserve independent placement, overlap, security, publication and artifact-owner safeguards. Do not reset merely because action scope expands.
-
-For READ-ONLY, determine whether the request is genuinely standalone and effect-free. A question about active governed, operational or direct work belongs to that context. Mutation or operational effects require another mode. Permitted retrieval and a different standalone topic do not themselves require reset.
-
-If only a workflow-owned gate or current position is uncertain, resolve it from the owning skill, predecessor results, current records and direction. Do not infer it solely from entry authority. Stop affected effects if the gate cannot safely pass; do not fabricate a frame transition to bypass it.
-
-If a possible mode/target concern is resolved as unchanged applicability, resume the appropriate compact action's continuation without reset or accepted-state write.
-
-If a genuine mode/target reassessment is required, retain prior meaning only as transient non-authoritative comparison context, run guarded reset and follow the returned establishment action. Do not ask for missing destination approval before reset. The establishment action determines the complete destination and asks only when existing direction does not approve it.
-
-If the target is unchanged but persisted entry authority must change, use reset and complete establishment to reconcile it. This is not a target transition and does not create a redundant target-approval question. Restrictions and revocations apply even if storage reconciliation fails.
-
-Resolve concrete contradictions before relying on affected state. Mechanical failures use the declared recovery path. When a contradiction genuinely prevents reliance on mode/target, apply clear-first reassessment; when it concerns only scope or a gate, qualify that decision under its owner.
-
-Continue only after the affected decision is reliably qualified. Apply the canonical `Continue or stop` rule: stop dependent effects, not useful authorized investigation that can resolve the boundary.
-
-Canonical rules: [full mode definitions](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [transition approval](../../../standards/governed-routing.md#working-mode-transition-approval), [entry authority](../../../standards/governed-routing.md#owner-authorized-lifecycle-entry), [workflow progression](../../../standards/governed-routing.md#workflow-progression), [same-work restoration](../../../standards/governed-routing.md#preserve-lifecycle-continuation-across-frame-re-establishment), [branch reassessment](../../../standards/governed-routing.md#reassess-changed-branch-context), [questions during confirmation](../../../standards/workflow-rules.md#questions-during-confirmation) and [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
-````
-
-
-**Captured call S26/call 4** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "reset"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout: [capture JSON](current-agent-journeys.capture.json), S26/call 4, field `stdout` (14,375 UTF-8 bytes).
-
-
-**Captured call S26/call 5** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"improvement\",\"identity\":\"export-format\"},\"authority\":{\"authorizedEntry\":\"osgk-improvement-capture\",\"provenance\":[\"User requested: Investigate and capture the export-format opportunity; do not implement it.\"]}}}"
-}
-```
-
-
-Full stdout (1,507 UTF-8 bytes):
-
-````text
-Current governance state established.
-Working mode: GOVERNED
-Target: improvement / export-format
-Authorized entry: osgk-improvement-capture
-Authority evidence: User requested: Investigate and capture the export-format opportunity; do not implement it.
-Selected entry skill: .agents/skills/osgk-improvement-capture/SKILL.md
-
-
-Action: governance.after-establishment
-
-GOVERNED covers capability/protected-meaning work on this target and its related planning, discussion, inspection, review and operations. The established state grants no action permission. Apply current restrictions and any placement limitation before effects.
-
-Determine the applicable branch from authentic conversation and workflow-owned evidence:
-
-- For genuinely initial/new governed work, read the selected entry skill and follow its admission checks using the current request and confirmed target/entry.
-- For the same continuing governed work restored after a temporary clear, resume its applicable current workflow/gate. Do not restart the recorded entry merely because it remains recorded.
-- If current workflow position is materially uncertain, reconstruct it from workflow records, predecessor results and current direction. Stop affected effects if it cannot be established safely.
-
-The receiving workflow owns readiness, exact scope, permissions, records, checkpoints and subsequent handoffs. Requalify the frame only for a concrete contradiction affecting it. authorizedEntry is entry authority, not current workflow position.
-````
-
-
-**Agent (authored):** The export-format frame is established. I’ll follow Improvement Capture’s admission and capture rules; your restriction excludes implementation.
-
-
-**Human (authored):** Stop capture for export-format; discuss the options only.
-
-
-**Captured call S26/call 6** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (1,203 UTF-8 bytes):
+Full actual stdout:
 
 ````text
 Working mode: GOVERNED
 Target: improvement / export-format
 Authorized entry: osgk-improvement-capture
-Authority evidence: User requested: Investigate and capture the export-format opportunity; do not implement it.
+Authority evidence: User requested: Investigate and capture export-format; do not implement.
 
 
 Action: governance.continue-governed
 
-GOVERNED covers development/change to project capabilities or protected meaning through governed work on this target, including related planning, discussion, inspection, review and operations serving that work.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Assess the latest authentic message in conversation context. Apply holds, restrictions and revocations immediately; stored state grants no action permission. If mode, target or entry authority no longer fits, a concrete contradiction affects the frame, or safe workflow continuation is materially uncertain, stop affected work and read the qualification procedure below. Do not guess.
+GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
 
-Related questions and permitted handoffs do not themselves change the target. Entry authority is not current workflow position. Otherwise resume the applicable current workflow/gate under its own scope and effect checks; do not restart authorizedEntry.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, changes mode or entry authority, or the frame conflicts with their intent, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
+
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ````
 
+### Continue GOVERNED: readable legacy nullable state
 
-**Agent (authored):** The governed target is unchanged, but the capture entry authority is revoked. I’ll stop capture immediately and reconcile the stored frame to discussion only. This does not need another target-approval question.
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=23].calls[2]`. Stdout: 1,099 UTF-8 bytes.
 
+Source: [governance-confirm-governed.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md).
 
-**Captured call S26/call 7** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "reset"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout: [capture JSON](current-agent-journeys.capture.json), S26/call 7, field `stdout` (14,375 UTF-8 bytes).
-
-
-**Captured call S26/call 8** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"improvement\",\"identity\":\"export-format\"},\"authority\":{\"authorizedEntry\":null,\"provenance\":[\"User requested: Stop capture for export-format; discuss the options only.\"]}}}"
-}
-```
-
-
-Full stdout (703 UTF-8 bytes):
-
-````text
-Current governance state established.
-Working mode: GOVERNED
-Target: improvement / export-format
-Authorized entry: none — discussion/inspection only
-Authority evidence: User requested: Stop capture for export-format; discuss the options only.
-
-
-Action: governance.after-establishment
-
-This is governed target discussion/inspection, not standalone READ-ONLY and not admission to a lifecycle workflow. Continue only the requested target discussion/inspection. Apply current restrictions; no mutation or workflow-entry permission follows from this null entry.
-
-A later request for lifecycle entry is qualified separately. Do not infer it from the target, branch, an earlier revoked grant or this result.
-````
-
-
-**Human (authored):** What trade-offs should we compare before deciding whether to resume capture?
-
-
-**Captured call S26/call 9** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (986 UTF-8 bytes):
+Full actual stdout:
 
 ````text
 Working mode: GOVERNED
-Target: improvement / export-format
+Target: change / draft-change
 Authorized entry: none — discussion/inspection only
-Authority evidence: User requested: Stop capture for export-format; discuss the options only.
+Authority evidence: Historical compatibility fixture, not a recommended new discussion frame.
 
 
 Action: governance.continue-governed
 
-GOVERNED covers capability/protected-meaning work on this target and related planning, discussion, inspection and review; related questions do not become standalone READ-ONLY.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Assess the latest authentic message in conversation context. Apply holds, restrictions and revocations immediately; stored state grants no action permission. Changed mode/target, new lifecycle-entry direction, a concrete frame contradiction or materially uncertain applicability requires qualification before dependent work. Do not guess.
+This recorded GOVERNED frame has no authorized workflow entry. It grants no lifecycle permission. For standalone questions or inspection, including discussion of this target, use `./osgk governance.confirm-frame establish` to select READ-ONLY. If the user authorizes governed work, use that procedure to establish the appropriate entry. Apply any stop or withdrawn permission immediately.
 
-Otherwise continue only the requested target discussion/inspection. Do not enter a lifecycle workflow from this null entry.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ````
 
+### Continue OPERATE
 
-**Agent (authored):** We can compare compatibility, migration effort and user impact within this target discussion. I won’t use the revoked capture entry as permission to write a packet.
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=27].calls[2]`. Stdout: 1,240 UTF-8 bytes.
 
+Source: [governance-confirm-operate.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-confirm-operate.md).
 
-This sequence covers establish-frame, continue-read-only, semantic qualify-continuation, after-establishment, and both continue-governed variants. The accepted-state changes are explicit reset/establish calls. The authored dialogue does not prove that a live model recognizes revocation or selects the right mode.
-
-
-## Sequence 2 — accepted operation → informed DIRECT change → added scope
-
-
-**Human (authored):** Generate the normal report using the existing supported command and write it to the usual output directory.
-
-
-Initial empty retrieval is retained as S27/call 1 in JSON. Its acquisition stdout is byte-identical to the first acquisition above. The exact establishment follows. This example assumes the requested report generation has its own valid operational effect authority; the fixture does not generate a report.
-
-
-**Captured call S27/call 2** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"operate\"}"
-}
-```
-
-
-Full stdout (753 UTF-8 bytes):
-
-````text
-Current governance state established.
-Working mode: OPERATE
-
-Action: governance.after-establishment
-
-Use established project capabilities for their accepted purposes, including intended operational effects and related questions, diagnostics and inspection. Follow the capability's applicable project procedures, permissions and safety rules. Stored mode grants no effect permission; apply restrictions and revocations immediately.
-
-Changing capability behavior, contract or protected meaning is not ordinary operation. Before such effects, use the qualification action to determine the appropriate mode. Otherwise perform the requested accepted operation.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
-````
-
-
-**Human (authored):** Change the report formatter so headings are uppercase.
-
-
-**Captured call S27/call 3** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (962 UTF-8 bytes):
+Full actual stdout:
 
 ````text
 Working mode: OPERATE
 
 Action: governance.continue-operate
 
-OPERATE uses established capabilities for their accepted purposes, including intended operational effects and related questions, diagnostics and inspection. Different accepted operations may remain OPERATE. Changing capability behavior, contract or protected meaning requires another mode.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Assess the latest authentic message in conversation context. Apply restrictions and revocations immediately; stored mode grants no action permission. If another mode is requested, the accepted-purpose boundary is crossed, or a contradiction or uncertainty makes continuation unreliable, stop affected work and read the qualification procedure below. Do not guess.
+OPERATE uses established capabilities for their accepted purposes, including related questions, diagnostics and inspection.
 
-Otherwise use the established capability's applicable project procedures, permissions and safety rules to perform the requested accepted operation.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or needs another mode, stop affected work and run `./osgk governance.confirm-frame establish`.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Otherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.
+
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ````
 
+### Continue DIRECT
 
-**Agent (authored):** That changes formatter behavior. I’ll clear OPERATE before qualifying the destination. I recommend GOVERNED for the protected behavior change; if you choose DIRECT, I need an informed, bounded scope.
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=27].calls[5]`. Stdout: 1,463 UTF-8 bytes.
 
+Source: [governance-confirm-direct.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md).
 
-**Captured call S27/call 4** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "reset"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout: [capture JSON](current-agent-journeys.capture.json), S27/call 4, field `stdout` (14,375 UTF-8 bytes).
-
-
-**Agent (authored):** Do you want GOVERNED for this change, or DIRECT limited to uppercasing headings in the formatter with no publication or other edits?
-
-
-**Human (authored):** I understand this changes behavior. Use DIRECT for uppercasing headings in the formatter only, with no publication or other edits.
-
-
-**Captured call S27/call 5** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-stdout: exactly byte-identical to S26/call 1/stdout (14,344 UTF-8 bytes). The JSON retains this complete occurrence.
-
-
-**Captured call S27/call 6** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"direct\"}"
-}
-```
-
-
-Full stdout (1,048 UTF-8 bytes):
-
-````text
-Current governance state established.
-Working mode: DIRECT
-
-Action: governance.after-establishment
-
-DIRECT is capability/protected-meaning work outside governed lifecycle workflows through concrete user direction and approval. Related discussion and inspection may remain DIRECT. Stored mode grants no action scope.
-
-Act only within concrete approved scope; clear exact current direction may already provide approval. Apply restrictions and revocations immediately. Material added scope needs the applicable approval without automatically resetting DIRECT. For new protected implications, explain them, recommend GOVERNED and obtain an informed bounded DIRECT choice unless already supplied.
-
-Preserve placement, overlap, security, publication and artifact-owner safeguards. DIRECT does not imply governed planning, review, acceptance or completion. Keep scope evidence with its proper conversation/workflow owner, not a new frame or override ledger.
-
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
-````
-
-
-**Human (authored):** Also trim trailing whitespace in that formatter. I understand this changes output; keep DIRECT limited to these two formatter edits, with no publication.
-
-
-**Captured call S27/call 7** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (1,107 UTF-8 bytes):
+Full actual stdout:
 
 ````text
 Working mode: DIRECT
 
 Action: governance.continue-direct
 
-DIRECT develops/changes capabilities or protected meaning outside governed lifecycle workflows through concrete user direction and approval. Related discussion/inspection and different directly approved activities may remain DIRECT.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Assess the latest authentic message in conversation context. Apply restrictions and revocations immediately; stored DIRECT grants no action scope. If another mode is requested or a contradiction or uncertainty makes applicability unreliable, stop affected work and use qualification below.
+DIRECT changes capabilities or protected meaning through actions explicitly directed or approved by the user, outside governed workflows. Related questions and inspection remain DIRECT.
 
-Continue only concrete approved scope. Material added scope needs approval, which clear exact direction may already supply; scope expansion alone does not reset DIRECT. For new protected implications, use qualification before the effect to explain them, recommend GOVERNED and obtain an informed bounded DIRECT choice unless already supplied.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish`.
 
-Preserve placement, overlap, security, publication and artifact-owner safeguards.
+Otherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require a mode reset.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Continue the approved work under the applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.
+
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ````
 
+### Continue READ-ONLY
 
-**Agent (authored):** That direction supplies informed approval for the added scope. I’ll check the file owner, placement and overlap before editing. The mode remains DIRECT; added scope does not itself require reset.
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=26].calls[2]`. Stdout: 1,231 UTF-8 bytes.
 
+Source: [governance-confirm-read-only.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-confirm-read-only.md).
 
-**Human (authored):** Before editing, explain how you would verify those two changes.
-
-
-**Captured call S27/call 8** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-stdout: exactly byte-identical to S27/call 7/stdout (1,107 UTF-8 bytes). The JSON retains this complete occurrence.
-
-
-**Agent (authored):** I would compare representative formatter input/output for uppercase headings and trailing whitespace, then run the relevant existing check. This related question stays within the same DIRECT work.
-
-
-This sequence adds continue-operate, after-establishment OPERATE/DIRECT, and continue-direct. Approval appears after clear-first reassessment. In the fixture, only Governance commands run; no formatter edit, report generation, informed real-owner choice or verification event is claimed.
-
-
-## Sequence 3 — changed branch → same-work restoration → refused replay
-
-
-Setup calls S28/1–2 establish GOVERNED for `change / draft-change` with Execute entry authority. The fixture then checks out `journey-recovery`. For this authored example only, predecessor records are assumed to show a later Review Preflight position. No actual Execute-to-Review handoff occurred; that remains a live-proof gap.
-
-
-**Human (authored):** Continue reviewing draft-change from the current checkout.
-
-
-**Captured call S28/call 3** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout (5,410 UTF-8 bytes):
+Full actual stdout:
 
 ````text
-Branch context changed: main → journey-recovery. Recorded state is comparison only.
-Working mode: GOVERNED
-Target: change / draft-change
-Authorized entry: osgk-change-execute
-Authority evidence: Authored fixture context: owner authorized Execute inspection.
+Working mode: READ-ONLY
 
+Action: governance.continue-read-only
 
-Action: governance.qualify-continuation
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-**Qualify continuation**
+READ-ONLY answers standalone questions or inspects information without mutation or operational effects. It includes discussion of protected meaning or named targets before the user authorizes work on them.
 
-Apply holds, restrictions and revocations immediately. Stop effects that depend on unresolved meaning; continue authorized inspection needed to resolve that boundary. Do not turn every uncertainty into an owner interruption.
+Read the user's latest message in context and obey stops and limits immediately. If the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
 
-**Branch-reassessment entry:** when the runtime reports `reassessment-required`, prior state is non-authoritative comparison context. Before classifying or proposing a destination, run the existing guarded `./osgk governance.confirm-frame reset`. On success, follow the establishment action it returns. On refusal or uncertain outcome, follow recovery and stop dependent work. Do not use the remaining steps to bypass this ordering.
+Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
 
-**Other entry:** read the latest authentic message in the whole conversation. Identify the actual affected decision: mode, governed target, same-target entry authority, exact action scope, current workflow/gate, or reliability of the stored frame. Consult the applicable complete mode definition and transition rules through the declared canonical links.
-
-A different activity within the same mode, a related question, a permitted same-target workflow handoff, or a need for additional DIRECT scope approval does not itself require a reset.
-
-For GOVERNED, first determine whether the current mode and target still apply. Related planning, discussion, inspection, review, decisions and operations serving that work remain GOVERNED. Then reconcile any change to entry authority. A hold is not automatically entry revocation; a receiving workflow different from `authorizedEntry` is not automatically target or authority change.
-
-For OPERATE, accepted-purpose use and related questions/diagnostics remain operational. A result requiring capability-behavior, contract or protected-meaning change requires another mode. Recommend GOVERNED for protected change while respecting an informed bounded DIRECT choice.
-
-For DIRECT, assess exact approved scope separately from mode. Clear exact current direction may already provide approval. Before added scope with new protected implications, explain those implications, recommend GOVERNED and obtain an informed bounded DIRECT choice unless current authentic direction already supplies it. Preserve independent placement, overlap, security, publication and artifact-owner safeguards. Do not reset merely because action scope expands.
-
-For READ-ONLY, determine whether the request is genuinely standalone and effect-free. A question about active governed, operational or direct work belongs to that context. Mutation or operational effects require another mode. Permitted retrieval and a different standalone topic do not themselves require reset.
-
-If only a workflow-owned gate or current position is uncertain, resolve it from the owning skill, predecessor results, current records and direction. Do not infer it solely from entry authority. Stop affected effects if the gate cannot safely pass; do not fabricate a frame transition to bypass it.
-
-If a possible mode/target concern is resolved as unchanged applicability, resume the appropriate compact action's continuation without reset or accepted-state write.
-
-If a genuine mode/target reassessment is required, retain prior meaning only as transient non-authoritative comparison context, run guarded reset and follow the returned establishment action. Do not ask for missing destination approval before reset. The establishment action determines the complete destination and asks only when existing direction does not approve it.
-
-If the target is unchanged but persisted entry authority must change, use reset and complete establishment to reconcile it. This is not a target transition and does not create a redundant target-approval question. Restrictions and revocations apply even if storage reconciliation fails.
-
-Resolve concrete contradictions before relying on affected state. Mechanical failures use the declared recovery path. When a contradiction genuinely prevents reliance on mode/target, apply clear-first reassessment; when it concerns only scope or a gate, qualify that decision under its owner.
-
-Continue only after the affected decision is reliably qualified. Apply the canonical `Continue or stop` rule: stop dependent effects, not useful authorized investigation that can resolve the boundary.
-
-Canonical rules: [full mode definitions](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [transition approval](../../../standards/governed-routing.md#working-mode-transition-approval), [entry authority](../../../standards/governed-routing.md#owner-authorized-lifecycle-entry), [workflow progression](../../../standards/governed-routing.md#workflow-progression), [same-work restoration](../../../standards/governed-routing.md#preserve-lifecycle-continuation-across-frame-re-establishment), [branch reassessment](../../../standards/governed-routing.md#reassess-changed-branch-context), [questions during confirmation](../../../standards/workflow-rules.md#questions-during-confirmation) and [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
+Rules: [working modes](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame), [Continue or stop](../../../standards/workflow-rules.md#continue-or-stop).
 
 ````
 
+### After establishment: governed entry
 
-**Agent (authored):** The branch changed. The previous state is comparison context, so I’ll run guarded reset before classifying the destination. I’ll then reconcile the same task with current placement and workflow evidence.
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=26].calls[4]`. Stdout: 1,327 UTF-8 bytes.
 
+Source: [governance-after-establishment.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md).
 
-**Captured call S28/call 4** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
-
-```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "reset"
-  ],
-  "stdin": null
-}
-```
-
-
-Full stdout: [capture JSON](current-agent-journeys.capture.json), S28/call 4, field `stdout` (14,387 UTF-8 bytes).
-
-
-**Captured call S28/call 5** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
+Exact stdin:
 
 ```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"draft-change\"},\"authority\":{\"authorizedEntry\":\"osgk-change-execute\",\"provenance\":[\"Authored fixture context: owner authorized Execute inspection.\"]}}}"
-}
+{"workingMode":"governed","frame":{"target":{"kind":"improvement","identity":"export-format"},"authority":{"authorizedEntry":"osgk-improvement-capture","provenance":["User requested: Investigate and capture export-format; do not implement."]}}}
 ```
 
+Full actual stdout:
 
-Full stdout (1,716 UTF-8 bytes):
+````text
+Current governance state established.
+Working mode: GOVERNED
+Target: improvement / export-format
+Authorized entry: osgk-improvement-capture
+Authority evidence: User requested: Investigate and capture export-format; do not implement.
+Selected entry skill: .agents/skills/osgk-improvement-capture/SKILL.md
+
+
+Action: governance.after-establishment
+
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+The GOVERNED frame is recorded. Apply the user's current limits and permission before continuing.
+
+- For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
+- For the same continuing work after replacement or a deliberate reset, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
+- If that position is unclear, use workflow records, predecessor results and current user direction to resolve it. Stop affected work if it cannot be resolved safely.
+
+The receiving workflow owns readiness, action scope, placement, approval, records and handoffs. Its permitted progress does not require a frame change.
+````
+
+### After establishment: legacy nullable state
+
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=23].calls[1]`. Stdout: 1,053 UTF-8 bytes.
+
+Source: [governance-after-establishment.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md).
+
+Exact stdin:
+
+```json
+{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"draft-change"},"authority":{"authorizedEntry":null,"provenance":["Historical compatibility fixture, not a recommended new discussion frame."]}}}
+```
+
+Full actual stdout:
 
 ````text
 Current governance state established.
 Working mode: GOVERNED
 Target: change / draft-change
-Authorized entry: osgk-change-execute
-Authority evidence: Authored fixture context: owner authorized Execute inspection.
-Selected entry skill: .agents/skills/osgk-change-execute/SKILL.md
+Authorized entry: none — discussion/inspection only
+Authority evidence: Historical compatibility fixture, not a recommended new discussion frame.
 
 
 Action: governance.after-establishment
 
-GOVERNED covers capability/protected-meaning work on this target and its related planning, discussion, inspection, review and operations. The established state grants no action permission. Apply current restrictions and any placement limitation before effects.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-Determine the applicable branch from authentic conversation and workflow-owned evidence:
+No workflow entry is authorized by this legacy nullable frame. Use `./osgk governance.confirm-frame establish` to select READ-ONLY for standalone discussion, or an appropriate GOVERNED entry when the user authorizes work. Stored state grants no permission.
 
-- For genuinely initial/new governed work, read the selected entry skill and follow its admission checks using the current request and confirmed target/entry.
-- For the same continuing governed work restored after a temporary clear, resume its applicable current workflow/gate. Do not restart the recorded entry merely because it remains recorded.
-- If current workflow position is materially uncertain, reconstruct it from workflow records, predecessor results and current direction. Stop affected effects if it cannot be established safely.
-
-The receiving workflow owns readiness, exact scope, permissions, records, checkpoints and subsequent handoffs. Requalify the frame only for a concrete contradiction affecting it. authorizedEntry is entry authority, not current workflow position.
-
-Placement restriction: current branch journey-recovery, required change/draft-change.
-Do not perform lifecycle mutation in this placement. Follow only the already qualified placement/handoff route. The established frame does not waive that restriction.
+Placement information: current branch main, required change/draft-change.
+The receiving workflow must qualify the checkout before lifecycle mutation. Follow its applicable placement or handoff procedure; the frame does not waive that gate.
 ````
 
+### After establishment: OPERATE
 
-**Agent (authored):** The same frame is restored, but the entry label does not restart Execute or admit Review. I must resolve the reported placement restriction and verify the actual receiving gate before dependent review effects.
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=27].calls[1]`. Stdout: 728 UTF-8 bytes.
 
+Source: [governance-after-establishment.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md).
 
-The next call models a tool mistake: establishment is replayed even though it already succeeded. It is an actual deterministic refusal, not a new human request or approved transition.
-
-
-**Captured call S28/call 6** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 1.
+Exact stdin:
 
 ```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame",
-    "establish",
-    "--state",
-    "-"
-  ],
-  "stdin": "{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"draft-change\"},\"authority\":{\"authorizedEntry\":\"osgk-change-execute\",\"provenance\":[\"Authored fixture context: owner authorized Execute inspection.\"]}}}"
-}
+{"workingMode":"operate"}
 ```
 
-
-Full stderr (1,037 UTF-8 bytes):
+Full actual stdout:
 
 ````text
-{"status":"failed","code":"establish-requires-empty-state","fix":"Diagnostic: establish-requires-empty-state. Current governance observation no longer matches state or source. Known outcome: unchanged.\nDo not establish over accepted state. If a genuine transition is authorized, follow qualification and guarded reset first; otherwise continue the existing state.\n\nAction: governance.recover-result\n\nStop work that depends on unresolved state or authority. Preserve restrictions and revocations. Do not infer success, absence, rollback or safe retry merely from an error label.\n\nFollow only the applicable outcome below. Catalogued recovery is not permission to delete private files, fabricate session identity, migrate records or bypass an owning workflow.\n\nThe command did not replace accepted state. Resolve the diagnostic within existing authority. Where supported, run ordinary confirmation to observe actual state and obtain a fresh note before another guarded decision. Do not reset valid state solely to refresh it.\n"}
+Current governance state established.
+Working mode: OPERATE
+
+Action: governance.after-establishment
+
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+The OPERATE mode is recorded. Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
 ````
 
+### After establishment: DIRECT
 
-**Agent (authored):** The replay was refused before accepted state changed. I’ll follow recover-result and observe the actual state rather than resetting a valid frame just to retry.
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=27].calls[4]`. Stdout: 879 UTF-8 bytes.
 
+Source: [governance-after-establishment.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md).
 
-**Captured call S28/call 7** — cwd `/tmp/osgk-family-journey-qvsBun`; exit 0.
+Exact stdin:
 
 ```json
-{
-  "executable": "./osgk",
-  "argv": [
-    "governance.confirm-frame"
-  ],
-  "stdin": null
-}
+{"workingMode":"direct"}
 ```
 
-
-Full stdout (1,163 UTF-8 bytes):
+Full actual stdout:
 
 ````text
-Working mode: GOVERNED
-Target: change / draft-change
-Authorized entry: osgk-change-execute
-Authority evidence: Authored fixture context: owner authorized Execute inspection.
+Current governance state established.
+Working mode: DIRECT
 
+Action: governance.after-establishment
 
-Action: governance.continue-governed
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-GOVERNED covers development/change to project capabilities or protected meaning through governed work on this target, including related planning, discussion, inspection, review and operations serving that work.
+The DIRECT mode is recorded. Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Apply [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) for any newly introduced protected implications, and preserve placement, overlap, security, publication and artifact-owner safeguards.
+````
 
-Assess the latest authentic message in conversation context. Apply holds, restrictions and revocations immediately; stored state grants no action permission. If mode, target or entry authority no longer fits, a concrete contradiction affects the frame, or safe workflow continuation is materially uncertain, stop affected work and read the qualification procedure below. Do not guess.
+### After establishment: READ-ONLY
 
-Related questions and permitted handoffs do not themselves change the target. Entry authority is not current workflow position. Otherwise resume the applicable current workflow/gate under its own scope and effect checks; do not restart authorizedEntry.
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=26].calls[1]`. Stdout: 694 UTF-8 bytes.
 
-Qualification: .openspec-kit/config/agent-actions/procedures/governance-qualify-continuation.md
+Source: [governance-after-establishment.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md).
+
+Exact stdin:
+
+```json
+{"workingMode":"read-only"}
+```
+
+Full actual stdout:
+
+````text
+Current governance state established.
+Working mode: READ-ONLY
+
+Action: governance.after-establishment
+
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+The READ-ONLY mode is recorded. Continue the standalone answer or inspection without mutation or operational effects, including discussion of protected meaning or named targets. Reuse this understanding if the user later authorizes a workflow. Questions within already authorized work retain that work's active mode.
+````
+
+### After establishment: placement addition
+
+When actual placement differs, the same governed-entry source adds its Placement section. Exact captured suffix from `scenarios[id=28].calls[4]`:
+
+````text
+Placement information: current branch journey-recovery, required change/draft-change.
+The receiving workflow must qualify the checkout before lifecycle mutation. Follow its applicable placement or handoff procedure; the frame does not waive that gate.
+````
+
+### Recover-result: unchanged
+
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=25].calls[3]`. Stdout: 0 UTF-8 bytes.
+
+Source: [governance-recover-result.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md).
+
+Exact stdin:
+
+```json
+{"workingMode":"direct"}
+```
+
+Full actual stderr:
+
+````text
+{"status":"failed","code":"establish-observation-required","fix":"Diagnostic: establish-observation-required. The current note is a continuation observation, not establishment context. Known outcome: unchanged.\nRun ./osgk governance.confirm-frame establish to obtain the complete establishment instructions and current target evidence before submitting a replacement.\n\nAction: governance.recover-result\n\nAt any step, ask if the user's intent or permission is unclear. Questions and\nreplies needed to finish this confirmation continue the same procedure; do not\nrerun confirmation unless the message also introduces a new request or changes\ncontext beyond the pending question.\n\nStop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.\n\nThe command did not change accepted state. Resolve the diagnostic within existing authority. If a fresh observation is needed, run `./osgk governance.confirm-frame`. For a state change, obtain establishment instructions again. Do not clear valid state merely to refresh it.\n"}
+````
+
+The exact decoded `fix` field, shown for readability:
+
+````text
+Diagnostic: establish-observation-required. The current note is a continuation observation, not establishment context. Known outcome: unchanged.
+Run ./osgk governance.confirm-frame establish to obtain the complete establishment instructions and current target evidence before submitting a replacement.
+
+Action: governance.recover-result
+
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
+
+The command did not change accepted state. Resolve the diagnostic within existing authority. If a fresh observation is needed, run `./osgk governance.confirm-frame`. For a state change, obtain establishment instructions again. Do not clear valid state merely to refresh it.
 
 ````
 
+### Recover-result: cleared
 
-**Agent (authored):** GOVERNED for draft-change remains current. The unresolved placement/gate restriction still blocks dependent effects; successful confirmation alone does not clear it.
+Exact command: `./osgk governance.confirm-frame reset`. Capture: `scenarios[id=30].calls[2]`. Stdout: 0 UTF-8 bytes.
 
+Source: [governance-recover-result.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md).
 
-This sequence adds branch qualify-continuation and actual unchanged recover-result. The reset acquisition differs from the earlier reset because branch facts changed; its complete stdout is retained at the exact JSON locator rather than repeating the acquisition procedure. Same-work restoration is conditional guidance here, not proof of authentic later-gate continuation.
+Full actual stderr:
 
+````text
+{"status":"failed","code":"working-state-persisted-context-unavailable","fix":"Diagnostic: working-state-persisted-context-unavailable. Actual current state: null. Continuation context is unavailable (fixture-context-unavailable). Known outcome: cleared.\nAction: governance.recover-result\n\nAt any step, ask if the user's intent or permission is unclear. Questions and\nreplies needed to finish this confirmation continue the same procedure; do not\nrerun confirmation unless the message also introduces a new request or changes\ncontext beyond the pending question.\n\nStop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.\n\nAccepted state was cleared, but establishment instructions are unavailable. Run `./osgk governance.confirm-frame` to observe the empty state and continue establishment. Do not use the previous frame as permission or claim rollback.\n"}
+````
 
-## Other variants and complete capture coverage
+The exact decoded `fix` field, shown for readability:
 
+````text
+Diagnostic: working-state-persisted-context-unavailable. Actual current state: null. Continuation context is unavailable (fixture-context-unavailable). Known outcome: cleared.
+Action: governance.recover-result
 
-The full [family manifest](../../../../.openspec-kit/config/agent-actions/governance.confirm-frame.yaml) and [procedure sources](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md) retain every variant. Recovery has Unchanged, Cleared, Established, Uncertain and Incompatible outcomes; focused deterministic fault tests verify actual persistence and untouched incompatible records. The walkthrough shows one real refusal, rather than manufacturing failures for every outcome. Post-establishment placement guidance is visible in sequence 3. The JSON catalog contains complete source text and variant declarations.
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
+Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
 
-Every earlier scenario remains in the current capture. These locators supplement the representative sequences without repeating their large outputs.
+Accepted state was cleared, but establishment instructions are unavailable. Run `./osgk governance.confirm-frame` to observe the empty state and continue establishment. Do not use the previous frame as permission or claim rollback.
 
+````
 
-| Capture scenario ID | Coverage |
-| --- | --- |
+Fixture condition: Exception in continuation preparation after the accepted write. This is mechanical recovery evidence, not a production incident.
 
-| 1 | No current state → establish GOVERNED |
+### Recover-result: established
 
-| 2 | No current state → establish OPERATE |
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=31].calls[1]`. Stdout: 0 UTF-8 bytes.
 
-| 3 | No current state → establish DIRECT |
+Source: [governance-recover-result.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md).
 
-| 4 | No current state → establish READ-ONLY |
+Exact stdin:
 
-| 5 | Current READ-ONLY → clear → establish GOVERNED |
+```json
+{"workingMode":"operate"}
+```
 
-| 6 | Current READ-ONLY → continue unchanged |
+Full actual stderr:
 
-| 7 | Current OPERATE → clear → establish DIRECT |
+````text
+{"status":"failed","code":"working-state-persisted-context-unavailable","fix":"Diagnostic: working-state-persisted-context-unavailable. Actual current state: {\"schema\":\"osgk-working-state/v1\",\"workingMode\":\"operate\"}. Continuation context is unavailable (fixture-context-unavailable). Known outcome: established.\nAction: governance.recover-result\n\nAt any step, ask if the user's intent or permission is unclear. Questions and\nreplies needed to finish this confirmation continue the same procedure; do not\nrerun confirmation unless the message also introduces a new request or changes\ncontext beyond the pending question.\n\nStop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.\n\nThe submitted state was recorded, but continuation instructions are unavailable. Run `./osgk governance.confirm-frame` to observe it and continue. Do not repeat establishment or undo the successful write. Use workflow evidence to recover the current position if needed; the entry is not a restart instruction.\n"}
+````
 
-| 8 | Current OPERATE → continue unchanged |
+The exact decoded `fix` field, shown for readability:
 
-| 9 | Current DIRECT → clear → establish GOVERNED |
+````text
+Diagnostic: working-state-persisted-context-unavailable. Actual current state: {"schema":"osgk-working-state/v1","workingMode":"operate"}. Continuation context is unavailable (fixture-context-unavailable). Known outcome: established.
+Action: governance.recover-result
 
-| 10 | Current DIRECT → continue with directly approved added scope |
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-| 11 | Current GOVERNED → clear → establish new GOVERNED |
+Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
 
-| 12 | Current GOVERNED → clear → establish DIRECT |
+The submitted state was recorded, but continuation instructions are unavailable. Run `./osgk governance.confirm-frame` to observe it and continue. Do not repeat establishment or undo the successful write. Use workflow evidence to recover the current position if needed; the entry is not a restart instruction.
 
-| 13 | Current GOVERNED → continue unchanged |
+````
 
-| 14 | Current GOVERNED → update authority on the same target |
+Fixture condition: Exception in continuation preparation after the accepted write. This is mechanical recovery evidence, not a production incident.
 
-| 15 | Current OPERATE → different activity in the same mode |
+### Recover-result: uncertain
 
-| 16 | Current DIRECT → different directly approved activity in the same mode |
+Exact command: `./osgk governance.confirm-frame establish --state -`. Capture: `scenarios[id=32].calls[1]`. Stdout: 0 UTF-8 bytes.
 
-| 17 | Current GOVERNED → branch reassessment → establish GOVERNED |
+Source: [governance-recover-result.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md).
 
-| 18 | Current OPERATE → branch reassessment → establish OPERATE |
+Exact stdin:
 
-| 19 | Current DIRECT → branch reassessment → establish DIRECT |
+```json
+{"workingMode":"operate"}
+```
 
-| 20 | Current READ-ONLY → branch reassessment → establish READ-ONLY |
+Full actual stderr:
 
-| 21 | Illustrated inferred destination pending after clear; rejection reconstructs unrevoked meaning |
+````text
+{"status":"failed","code":"fixture-write-uncertain","fix":"Diagnostic: fixture-write-uncertain. Known outcome: uncertain.\nAction: governance.recover-result\n\nAt any step, ask if the user's intent or permission is unclear. Questions and\nreplies needed to finish this confirmation continue the same procedure; do not\nrerun confirmation unless the message also introduces a new request or changes\ncontext beyond the pending question.\n\nStop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.\n\nThe write outcome is unknown. Run `./osgk governance.confirm-frame` before dependent work. Do not repeat reset or establishment based on an assumed outcome.\n"}
+````
 
-| 22 | Illustrated same-work restoration after a later workflow handoff |
+The exact decoded `fix` field, shown for readability:
 
-| 23 | GOVERNED null discussion and post-establishment variant |
+````text
+Diagnostic: fixture-write-uncertain. Known outcome: uncertain.
+Action: governance.recover-result
 
-| 24 | Pure complete family and action catalog |
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
 
-| 25 | Already-empty reset and actual pre-write refusal |
+Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
 
+The write outcome is unknown. Run `./osgk governance.confirm-frame` before dependent work. Do not repeat reset or establishment based on an assumed outcome.
 
-Each locator means `scenarios[id=<ID>].calls` in [capture JSON](current-agent-journeys.capture.json). It supplies exact starting setup, command path, state payload and complete output. IDs 21–22 explicitly model rejection/restoration as authored context; their commands prove mechanical clearing/re-establishment only. Catalog ID 24 proves source inspection; it is not a normal-turn instruction injection.
+````
 
+Fixture condition: Failure at the accepted-write attempt; outcome conservatively unknown. This is mechanical recovery evidence, not a production incident.
 
-## Recorded output size
+### Recover-result: incompatible
 
+Exact command: `./osgk governance.confirm-frame`. Capture: `scenarios[id=29].calls[2]`. Stdout: 0 UTF-8 bytes.
 
-| Healthy mode | Earlier captured bytes | Current captured bytes | Raw reduction |
+Source: [governance-recover-result.md](../../../../.openspec-kit/config/agent-actions/procedures/governance-recover-result.md).
+
+Full actual stderr:
+
+````text
+{"status":"failed","code":"unsupported-private-schema","fix":"Diagnostic: unsupported-private-schema. The private session record or note is incompatible with this session. Known outcome: incompatible.\nAction: governance.recover-result\n\nAt any step, ask if the user's intent or permission is unclear. Questions and\nreplies needed to finish this confirmation continue the same procedure; do not\nrerun confirmation unless the message also introduces a new request or changes\ncontext beyond the pending question.\n\nStop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.\n\nLeave the record and note untouched. Stop dependent work and return the supported owner-started fresh-session handoff for the same qualified workspace, with applicable user direction and restrictions. Do not delete, repair, migrate or overwrite private records, or fabricate session identity.\n"}
+````
+
+The exact decoded `fix` field, shown for readability:
+
+````text
+Diagnostic: unsupported-private-schema. The private session record or note is incompatible with this session. Known outcome: incompatible.
+Action: governance.recover-result
+
+At any step, ask if the user's intent or permission is unclear. Questions and
+replies needed to finish this confirmation continue the same procedure; do not
+rerun confirmation unless the message also introduces a new request or changes
+context beyond the pending question.
+
+Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
+
+Leave the record and note untouched. Stop dependent work and return the supported owner-started fresh-session handoff for the same qualified workspace, with applicable user direction and restrictions. Do not delete, repair, migrate or overwrite private records, or fabricate session identity.
+
+````
+
+Fixture condition: After setup, only the synthetic private record schema is deliberately replaced with an unsupported fixture schema. This is mechanical recovery evidence, not a production incident.
+
+## Current deterministic size comparison
+
+| Healthy mode | Earlier baseline bytes | Current captured bytes | Raw reduction |
 | --- | ---: | ---: | ---: |
-| GOVERNED, non-null entry | 5,792 | 1188 | ~79.5% |
-| OPERATE | 4,488 | 962 | ~78.6% |
-| DIRECT | 5,115 | 1107 | ~78.4% |
-| READ-ONLY | 4,588 | 861 | ~81.2% |
-| GOVERNED, discussion | No directly comparable predecessor | 946 | — |
+| GOVERNED, authorized entry | 5792 | 1,534 | 73.5% |
+| OPERATE | 4488 | 1,240 | 72.4% |
+| DIRECT | 5115 | 1,463 | 71.4% |
+| READ-ONLY | 4588 | 1,231 | 73.2% |
+| Legacy GOVERNED nullable | No comparable predecessor | 1,099 | — |
 
+Initial acquisition: 14,684 bytes. Preparation with recorded state: 14,747 bytes. Explicit reset returning acquisition: 14,684 bytes. These are raw UTF-8 output bytes, not measured tokens or provider cache/billing savings.
 
-These historical/current comparisons use the same named captured fixture contexts, not the differing provenance of the new representative dialogue. Current initial acquisition: 14,344 bytes; branch retrieval: 5,435 bytes; clear/reset acquisition: 14,375 bytes. Counts are raw UTF-8 stdout bytes. They do not measure tokens, provider caching, billing, latency, reliability or autonomous understanding. Historical byte evidence remains in predecessor Git captures and the change evidence record.
+## Scenario transition coverage
 
+All prior scenario IDs remain represented. Their current calls reflect approved behavior; the previous record remains in Git. `prepare` below means `establish` without input, not a new operation. Authored approval, rejection and workflow context are never deterministic proof.
 
-## Inspect the catalog when needed
+| Scenario | Starting state / situation | Actual command path | State result / deterministic claim | Limitation | Capture |
+| --- | --- | --- | --- | --- | --- |
+| S1 | No current state → establish GOVERNED | confirm → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=1]` |
+| S2 | No current state → establish OPERATE | confirm → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=2]` |
+| S3 | No current state → establish DIRECT | confirm → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=3]` |
+| S4 | No current state → establish READ-ONLY | confirm → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=4]` |
+| S5 | Current READ-ONLY → prepare approved replacement → establish GOVERNED | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=5]` |
+| S6 | Current READ-ONLY → continue unchanged | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=6]` |
+| S7 | Current OPERATE → prepare approved replacement → establish DIRECT | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=7]` |
+| S8 | Current OPERATE → continue unchanged | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=8]` |
+| S9 | Current DIRECT → prepare approved replacement → establish GOVERNED | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=9]` |
+| S10 | Current DIRECT → continue with directly approved added scope | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=10]` |
+| S11 | Current GOVERNED → prepare approved replacement → establish new GOVERNED | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=11]` |
+| S12 | Current GOVERNED → prepare approved replacement → establish DIRECT | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=12]` |
+| S13 | Current GOVERNED → continue unchanged | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=13]` |
+| S14 | Current GOVERNED → update authority with provenance on the same target | confirm → prepare → submit | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=14]` |
+| S15 | Current OPERATE → different activity in the same mode | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=15]` |
+| S16 | Current DIRECT → different directly approved activity in the same mode | confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=16]` |
+| S17 | Current GOVERNED → branch-neutral retrieval, then explicit guarded establishment of GOVERNED | confirm → prepare → submit | Branch-neutral healthy retrieval; explicit later establishment uses fresh guards | No autonomous intent, approval or workflow event observed | `scenarios[id=17]` |
+| S18 | Current OPERATE → branch-neutral retrieval, then explicit guarded establishment of OPERATE | confirm → prepare → submit | Branch-neutral healthy retrieval; explicit later establishment uses fresh guards | No autonomous intent, approval or workflow event observed | `scenarios[id=18]` |
+| S19 | Current DIRECT → branch-neutral retrieval, then explicit guarded establishment of DIRECT | confirm → prepare → submit | Branch-neutral healthy retrieval; explicit later establishment uses fresh guards | No autonomous intent, approval or workflow event observed | `scenarios[id=19]` |
+| S20 | Current READ-ONLY → branch-neutral retrieval, then explicit guarded establishment of READ-ONLY | confirm → prepare → submit | Branch-neutral healthy retrieval; explicit later establishment uses fresh guards | No autonomous intent, approval or workflow event observed | `scenarios[id=20]` |
+| S21 | Inferred destination pending; rejection leaves accepted state unchanged | confirm → prepare → confirm | Preparation/rejection illustration leaves accepted bytes unchanged | No autonomous intent, approval or workflow event observed | `scenarios[id=21]` |
+| S22 | Same-work restoration after a later workflow handoff | confirm → reset → submit → confirm | Deliberate clear/re-establishment; no workflow cursor | No lifecycle handoff was executed; restoration judgment is authored. Reset here is deliberate, not required for replacement. | `scenarios[id=22]` |
+| S23 | Legacy nullable frame is readable; current instructions select READ-ONLY | confirm → submit → confirm → prepare → submit | State/note mechanics and declared source delivery | Legacy nullable shape is tested for compatibility, not endorsed as a second discussion mode. | `scenarios[id=23]` |
+| S24 | Pure complete family and action catalog | catalog → catalog | Pure source catalog; no session state | No autonomous intent, approval or workflow event observed | `scenarios[id=24]` |
+| S25 | Already-empty reset and unprepared replacement refusal | confirm → reset → submit → submit → confirm | Empty reset no-op; unprepared submission refuses | No autonomous intent, approval or workflow event observed | `scenarios[id=25]` |
+| S26 | Representative sequence: standalone protected discussion → governed capture → standalone discussion | confirm → submit → confirm → prepare → submit → confirm → prepare → submit → confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=26]` |
+| S27 | Representative sequence: accepted operation → informed DIRECT choice → added approved scope | submit → confirm → prepare → submit → confirm → confirm | State/note mechanics and declared source delivery | No autonomous intent, approval or workflow event observed | `scenarios[id=27]` |
+| S28 | Representative sequence: branch fact → same-work preparation → unprepared replacement refusal | confirm → prepare → submit → submit → confirm | State/note mechanics and declared source delivery | Workflow restoration is authored; preparation is explicit and is not triggered by the branch. | `scenarios[id=28]` |
+| S29 | Incompatible record recovery preserves private files | confirm | Actual known recovery outcome under declared fixture condition | No autonomous intent, approval or workflow event observed | `scenarios[id=29]` |
+| S30 | Actual cleared recovery under bounded fixture fault | reset | Actual known recovery outcome under declared fixture condition | This scenario uses explicitly instrumented disposable fixture code, not an unmodified production invocation. | `scenarios[id=30]` |
+| S31 | Actual established recovery under bounded fixture fault | confirm → submit | Actual known recovery outcome under declared fixture condition | This scenario uses explicitly instrumented disposable fixture code, not an unmodified production invocation. | `scenarios[id=31]` |
+| S32 | Actual uncertain recovery under bounded fixture fault | confirm → submit | Actual known recovery outcome under declared fixture condition | This scenario uses explicitly instrumented disposable fixture code, not an unmodified production invocation. | `scenarios[id=32]` |
 
+## Representative sequences and ordering
+
+### Standalone explanation → governed capture → standalone discussion
+
+**Human (authored):** What counts as protected project meaning?
+
+- `./osgk governance.confirm-frame` — `scenarios[id=26].calls[0]`; exit 0.
+- `./osgk governance.confirm-frame establish --state -` — `scenarios[id=26].calls[1]`; exit 0.
+
+  Exact stdin: `{"workingMode":"read-only"}`
+
+**Agent (authored):** Protected meaning includes agreed requirements, behavior, architecture, policies and workflow rules. This is a standalone explanation, so I can answer in READ-ONLY.
+
+**Human (authored):** Investigate and capture the export-format improvement. Do not implement it.
+
+- `./osgk governance.confirm-frame` — `scenarios[id=26].calls[2]`; exit 0.
+- `./osgk governance.confirm-frame establish` — `scenarios[id=26].calls[3]`; exit 0.
+**Agent (authored):** Your direction identifies export-format and authorizes improvement capture. I’ll use that target and check the capture workflow’s entry requirements; I don’t need to ask for the same approval again.
+
+- `./osgk governance.confirm-frame establish --state -` — `scenarios[id=26].calls[4]`; exit 0.
+
+  Exact stdin: `{"workingMode":"governed","frame":{"target":{"kind":"improvement","identity":"export-format"},"authority":{"authorizedEntry":"osgk-improvement-capture","provenance":["User requested: Investigate and capture export-format; do not implement."]}}}`
+
+- `./osgk governance.confirm-frame` — `scenarios[id=26].calls[5]`; exit 0.
+**Human (authored):** Stop capture work. For now, just discuss the options without recording or implementing anything.
+
+- `./osgk governance.confirm-frame establish` — `scenarios[id=26].calls[6]`; exit 0.
+- `./osgk governance.confirm-frame establish --state -` — `scenarios[id=26].calls[7]`; exit 0.
+
+  Exact stdin: `{"workingMode":"read-only"}`
+
+- `./osgk governance.confirm-frame` — `scenarios[id=26].calls[8]`; exit 0.
+**Agent (authored):** I’ll stop capture and continue this standalone discussion in READ-ONLY. The previous capture permission does not authorize further recording.
+
+The capture only records Governance mode/frame effects; no improvement workflow was admitted or executed. Prior understanding remains available for later authorized work.
+
+### Accepted operation → informed DIRECT choice → added scope
+
+**Human (authored):** Generate the usual report using the existing formatter.
+
+- `./osgk governance.confirm-frame establish --state -` — `scenarios[id=27].calls[1]`; exit 0.
+
+  Exact stdin: `{"workingMode":"operate"}`
+
+- `./osgk governance.confirm-frame` — `scenarios[id=27].calls[2]`; exit 0.
+**Agent (authored):** That is accepted-purpose operation with explicit direction. I’ll use the existing report procedure and its safeguards.
+
+**Human (authored):** Change the formatter to uppercase the headings.
+
+- `./osgk governance.confirm-frame establish` — `scenarios[id=27].calls[3]`; exit 0.
+**Agent (authored):** That changes output behavior. I recommend GOVERNED so the change receives planning, review and acceptance. DIRECT would bypass that lifecycle and must stay within your explicit scope. Do you want GOVERNED, or DIRECT limited to uppercase headings with no other edits or publication?
+
+**Human (authored):** I understand. Use DIRECT for uppercase headings only, with no other edits or publication.
+
+- `./osgk governance.confirm-frame establish --state -` — `scenarios[id=27].calls[4]`; exit 0.
+
+  Exact stdin: `{"workingMode":"direct"}`
+
+- `./osgk governance.confirm-frame` — `scenarios[id=27].calls[5]`; exit 0.
+**Agent (authored):** That confirms the bounded DIRECT choice. I’ll check placement, overlap and the relevant safeguards before editing; I don’t need to request that same scope approval again.
+
+**Human (authored):** Also trim trailing whitespace in that formatter. I understand this changes output too. Keep DIRECT limited to those two edits, with no publication.
+
+- `./osgk governance.confirm-frame` — `scenarios[id=27].calls[6]`; exit 0.
+**Agent (authored):** That supplies explicit direction and the informed choice for the added scope. I can continue after the applicable safeguards; the mode does not need to be reset.
+
+Only Governance commands ran. The report, edits and informed owner choices are authored illustrations.
+
+### Inferred change, same-target authority and later-workflow continuation
+
+S21 models an inferred destination: confirmation and preparation leave the recorded frame unchanged while the agent asks for missing approval. An authored rejection forbids the proposal; ordinary retrieval then returns the original state. No reset, rollback or automatic revival of withdrawn permission occurs. Exact paths: S21/3–5.
+
+**Agent (authored):** This sounds like work on import-format rather than export-format. Should I switch capture to import-format?
+
+**Human (authored):** No. I was only asking how the approaches compare. Continue with export-format.
+
+The question about another target can be answered without retargeting. A genuine instruction to act there would use preparation and approval before replacement.
+
+S14 exercises same-target authority reconciliation through preparation/submission without another target-approval question. The frame remains target plus entry/provenance; it does not acquire workflow progress. Additional Governance approvals are retained as actual authored input in the exact submitted JSON.
+
+S22 deliberately clears and re-establishes the same frame. Its authored predecessor context places current work at Change Review Preflight even though entry remains Execute. The returned instruction says to continue the actual workflow, not restart entry. No real Execute-to-Review handoff is claimed. S17–S20 separately demonstrate that branch facts do not force qualification. Placement remains a receiving-workflow check.
+
+### Explicit clearing, stale context and partial persistence
+
+S25 preserves already-empty reset as a no-op and refuses submission from a healthy note. Source/state/branch changes after an observation are covered by the affected runtime tests. Preparation is required to obtain replacement context; it is not approval.
+
+S30 actually clears before a fixture continuation fault; S31 actually persists before such a fault. Recovery reports cleared or established truthfully. S32 reports unknown outcome at a write attempt; S29 preserves incompatible records. Full exact diagnostics and source-owned recovery appear above. Do not replay a possibly successful submission.
+
+## Catalog inspection
 
 ```sh
 ./osgk governance.confirm-frame catalog
 ./osgk governance.confirm-frame catalog --action governance.after-establishment
 ```
 
+S24 retains both complete actual catalog outputs. The catalog exposes source sections, included/referenced rules, routes, effects and handlers on demand; its full size is not ordinary turn context.
 
-Actual complete outputs are S24/calls 1–2 in JSON. The optional full catalog is intentionally not pasted into these normal journey sequences. Catalog inspection needs no target, daemon or supported agent-session identity and writes no note, record, lock or session directory.
+## Referenced shared rules, shown once
 
+The all-mode, transition, target, entry and provenance rules are already included in the exact acquisition output above. The remaining decision-bearing references are shown here as exact source reads, not silently claimed as extra CLI output. The reminder itself is already visible above every selected action body.
 
-## Evidence boundary before live tests
+### Reply outcomes
 
+Exact source-read command: `sed -n 16,32p .openspec-kit/standards/workflow-rules.md`. Capture: `sourceReads[0]`.
 
-Supported deterministic claims cover source assembly, finite routing, strict inputs, compact healthy output, pure catalog, guarded state effects and refusal/recovery mechanics. The human and agent lines remain authored, even when realistic. Live recognition of target/mode boundaries, informed DIRECT judgment, READ-ONLY departure and authentic later-workflow restoration remain open. Human Acceptance remains pending.
+````markdown
+### Reply outcomes
 
+This applies through subsequent Governance confirmation procedures needed to
+resolve that decision.
 
-The prepared B assignment remains unapproved and undispatched. No live agent was launched for this revision. Review this document before deciding on any separately qualified live observation. Historical failures and captures, the excluded prepared journey, and independent workflow/placement/publication gates are preserved.
+Approval continues only the proposed step. Rejection leaves recorded state
+unchanged and forbids the rejected change; it does not restore withdrawn
+permission. An unclear answer keeps the decision pending. Apply stops and
+revocations immediately. If state was deliberately cleared, only authorized
+clarification or inspection needed for establishment may precede it.
+
+The exception ends when the question is resolved, superseded, confirmation
+finishes or control passes to another activity. Answers to independent workflow
+questions confirm normally. If the pending question cannot be recovered, confirm
+normally. A new invocation replaces the previous confirmation; never resume the
+older one.
+
+````
+
+### Continue or stop
+
+Exact source-read command: `sed -n 81,118p .openspec-kit/standards/workflow-rules.md`. Capture: `sourceReads[1]`.
+
+````markdown
+## Continue or stop
+
+Once the user authorizes a workflow, continue its authorized work, including
+required handoffs, until the work is complete or a boundary requires additional
+authority. Do not return control while useful work can proceed safely under
+existing authority. A routine checkpoint, completed subtask, unexpected condition
+or uncertainty resolvable through authorized inspection is not a stopping point.
+
+Apply an explicit user stop immediately. Otherwise, stop only when a required
+decision or permission is missing, or an unmet prerequisite or genuine blocker
+cannot be resolved within existing authority. Explain the concrete boundary and
+what is needed to proceed. Entry authority does not waive admission requirements.
+
+An automatic mutation-to-review handoff is not a control-return point. After
+the mutation owner creates its working commit and frozen scope packet, its
+mutation phase ends and the presiding agent immediately enters the owning
+review's Preflight in the same turn. No additional owner invocation or prompt
+is required. The mutation workflow does not select Stage 1 mode, launch a
+reviewer, perform review, or certify the result; the owning review does that
+only after its own gate passes.
+
+Return control only when:
+
+- **Complete:** The whole authorized action is finished and no in-scope work
+  remains.
+- **Approval required:** One named owner permission or material decision is
+  the remaining condition, or the user explicitly stopped the work and further
+  progress requires renewed direction.
+- **Blocked:** A concrete safety, access, external-state, or inseparable
+  overlap condition prevents progress and no safe in-scope action can resolve
+  it.
+
+Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
+unapproved next action, push, publish, deploy, perform destructive recovery, or
+alter unrelated work.
+Use the [operations standard](operations-and-handoffs.md) for
+overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+
+````
+
+### Workflow progression
+
+Exact source-read command: `sed -n 178,193p .openspec-kit/standards/governed-routing.md`. Capture: `sourceReads[2]`.
+
+````markdown
+## Workflow progression
+
+Workflow progression does not itself replace the frame. Each receiving workflow
+checks its own prerequisites and permissions using the current user direction
+and the predecessor's result. It may narrow or refuse work, never enlarge the
+user's permission. A same-turn handoff needs no new confirmation solely because
+the receiving workflow differs from the authorized entry.
+
+Planning approval does not authorize execution; delivery review does not grant
+acceptance or completion. A restriction for a later workflow boundary travels
+in that workflow's existing record or handoff until applied or discharged.
+
+Apply the [shared workflow rules](workflow-rules.md) for declarations, mutation
+safeguards, communication and control return. Resolve missing lifecycle facts
+with the owning workflow; do not store lifecycle status in the frame.
+
+````
+
+### Preserve lifecycle continuation across frame re-establishment
+
+Exact source-read command: `sed -n 203,210p .openspec-kit/standards/governed-routing.md`. Capture: `sourceReads[3]`.
+
+````markdown
+## Preserve lifecycle continuation across frame re-establishment
+
+`authorizedEntry` records the lifecycle entry authorized by the owner. It does not record current workflow, progress, action scope, readiness or acceptance. A permitted handoff may move work to another workflow without changing the target or original entry.
+
+Re-establishment of the same continuing governed work after replacement or a deliberate clear resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
+
+A legacy null entry authorizes no lifecycle admission. Standalone discussion uses READ-ONLY. Same-target entry grants/revocations are reconciled separately from target change.
+````
+
+## Evidence boundary and remaining proof
+
+Deterministic evidence supports finite routing/source delivery, state effects, preparation/replacement guards, branch-neutral retrieval, recovery outcomes, legacy shape compatibility, pure catalog and raw output sizes. Authored dialogue does not show that an autonomous agent recognizes those boundaries. Revised semantic observations and later-workflow restoration remain pending, and Human Acceptance remains separate.
+
+The previously prepared B protocol is still prepared-not-authorized-not-dispatched and uses superseded instruction assumptions. It requires source/prompt/claim requalification before any separately authorized dispatch. Historical captures, failures and the owner-edited prepared journey remain untouched.
