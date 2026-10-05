@@ -1,8 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-plan-review"
+    authorizedEntry: "osgk-change-execute"
     provenance:
-      - "Owner packet 02 authorizes Plan Review Stage 2 qualification of the material correction, Change Update, and return to Plan Review after reviewed packet 01 roadmap correction is available; stop at stable corrected plan and explicit delivery/proof/cutover scope; no implementation, live experiments, telemetry, acceptance, archive or replacement change."
+      - "User packet 04 authorizes execution of the stable corrected packet 02 plan after exact local checkpoint and roadmap verification; local delivery and normal checkpoints only, no live agents, publication, merge, archive or acceptance."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"
