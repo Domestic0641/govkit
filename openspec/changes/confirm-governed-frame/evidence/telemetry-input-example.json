@@ -1,0 +1,389 @@
+{
+  "inputSchema": "osgk-action-invocation/v1",
+  "nativeCustomType": "osgk.action",
+  "sourceCheckpoint": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+  "input": {
+    "schema": "osgk-action-invocation/v1",
+    "invocationId": "4b3bfdb7-d475-493e-ae30-26ea94f90e60",
+    "family": "governance.confirm-frame",
+    "operation": "establish",
+    "action": "governance.after-establishment",
+    "variant": "governed-entry",
+    "sourceIdentity": "fe5f1ecd0295c9470541130fda96e822d35cece9b1159bd879fec848d3312ffe",
+    "startedAt": "2026-10-05T02:21:22.633Z",
+    "completedAt": "2026-10-05T02:21:22.801Z",
+    "native": {
+      "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+      "toolCallId": "native-fixture-call-3",
+      "resultRef": {
+        "toolCallId": "native-fixture-call-3"
+      }
+    },
+    "paseoAgent": "ea1b997c-b901-4034-b6b9-299c8da1df75",
+    "worktree": "/tmp/cgf-native-3znJu9",
+    "inputs": {
+      "determination": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "governed",
+        "frame": {
+          "schema": "osgk-governed-frame/v5",
+          "target": {
+            "kind": "change",
+            "identity": "confirm-governed-frame"
+          },
+          "authority": {
+            "authorizedEntry": "osgk-change-execute",
+            "provenance": [
+              "Synthetic fixture owner direction; not authentic approval."
+            ]
+          }
+        }
+      }
+    },
+    "facts": [
+      {
+        "definition": "repository.identity",
+        "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+        "source": "git rev-parse --show-toplevel",
+        "supplier": "git",
+        "observedAt": "2026-10-05T02:21:22.751Z",
+        "capture": "inline",
+        "value": "/tmp/cgf-native-3znJu9",
+        "bytes": 24,
+        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8"
+      },
+      {
+        "definition": "worktree.identity",
+        "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+        "source": "realpath(repository root)",
+        "supplier": "git",
+        "observedAt": "2026-10-05T02:21:22.752Z",
+        "capture": "inline",
+        "value": "/tmp/cgf-native-3znJu9",
+        "bytes": 24,
+        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8"
+      },
+      {
+        "definition": "git.branch",
+        "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+        "source": "git branch --show-current",
+        "supplier": "git",
+        "observedAt": "2026-10-05T02:21:22.752Z",
+        "capture": "inline",
+        "value": "change/confirm-governed-frame",
+        "bytes": 31,
+        "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+      },
+      {
+        "definition": "runtime.pi-paseo",
+        "definitionDigest": "8ce54dfd960d011656fbd78c6ea790f359a7501a0b05e83cbb995f30fbaac9f1",
+        "source": "project-trusted pinned Pi bash context and separately observed Paseo identity",
+        "supplier": "environment",
+        "observedAt": "2026-10-05T02:21:22.752Z",
+        "capture": "inline",
+        "value": {
+          "status": "supported",
+          "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+          "toolCallId": "native-fixture-call-3"
+        },
+        "bytes": 110,
+        "sha256": "3e4b9d820d7742681f3036af1d9b8cad8486a43d0a85c1adc7b149b6a1cb4f84"
+      },
+      {
+        "definition": "session.binding",
+        "definitionDigest": "ef9d5c1565383e03fb888cfa83660218584f15fa3a2affbdea5abdb4f1ebbaf9",
+        "source": "repository, worktree and qualified native Pi session/call metadata",
+        "supplier": "caller",
+        "observedAt": "2026-10-05T02:21:22.752Z",
+        "capture": "inline",
+        "value": {
+          "repository": "/tmp/cgf-native-3znJu9",
+          "worktree": "/tmp/cgf-native-3znJu9",
+          "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+          "toolCallId": "native-fixture-call-3"
+        },
+        "bytes": 163,
+        "sha256": "8b95d72a0fd73c1e0cf7c0471700352f1dfe8ffe998d646ab0a6192c5e6ded8f"
+      },
+      {
+        "definition": "target.catalog",
+        "definitionDigest": "cef3288e843caddcc3c347e23401e91e3d15b9c9709b8471e5891288907b1248",
+        "source": "repository roadmap, improvement, change and Git worktree inventory",
+        "supplier": "git",
+        "observedAt": "2026-10-05T02:21:22.752Z",
+        "capture": "inline",
+        "value": {
+          "schema": "osgk-target-catalog/v1",
+          "candidates": [
+            {
+              "kind": "change",
+              "identity": "confirm-governed-frame",
+              "existing": true,
+              "status": "active",
+              "path": "openspec/changes/confirm-governed-frame/.openspec.yaml",
+              "source": "current worktree",
+              "sources": [
+                {
+                  "source": "current worktree",
+                  "path": "openspec/changes/confirm-governed-frame/.openspec.yaml",
+                  "status": "active"
+                },
+                {
+                  "source": "refs/heads/change/confirm-governed-frame",
+                  "path": "openspec/changes/confirm-governed-frame/.openspec.yaml",
+                  "status": "branch-only"
+                }
+              ],
+              "branch": "change/confirm-governed-frame",
+              "branchExists": true,
+              "worktree": "/tmp/cgf-native-3znJu9"
+            },
+            {
+              "kind": "change",
+              "identity": "target-a",
+              "existing": true,
+              "status": "active",
+              "path": "openspec/changes/target-a/.openspec.yaml",
+              "source": "current worktree",
+              "sources": [
+                {
+                  "source": "current worktree",
+                  "path": "openspec/changes/target-a/.openspec.yaml",
+                  "status": "active"
+                },
+                {
+                  "source": "refs/heads/change/confirm-governed-frame",
+                  "path": "openspec/changes/target-a/.openspec.yaml",
+                  "status": "branch-only"
+                }
+              ],
+              "branch": "change/target-a",
+              "branchExists": false,
+              "worktree": null
+            },
+            {
+              "kind": "improvement",
+              "identity": "opportunity",
+              "existing": true,
+              "status": "active",
+              "path": "improvements/features/opportunity/improvement.md",
+              "source": "current worktree",
+              "sources": [
+                {
+                  "source": "current worktree",
+                  "path": "improvements/features/opportunity/improvement.md",
+                  "status": "active"
+                },
+                {
+                  "source": "refs/heads/change/confirm-governed-frame",
+                  "path": "improvements/features/opportunity/improvement.md",
+                  "status": "branch-only"
+                }
+              ]
+            },
+            {
+              "kind": "roadmap",
+              "identity": "strategy",
+              "existing": true,
+              "status": "active",
+              "path": "roadmaps/strategy/roadmap.md",
+              "source": "current worktree",
+              "sources": [
+                {
+                  "source": "current worktree",
+                  "path": "roadmaps/strategy/roadmap.md",
+                  "status": "active"
+                },
+                {
+                  "source": "refs/heads/change/confirm-governed-frame",
+                  "path": "roadmaps/strategy/roadmap.md",
+                  "status": "branch-only"
+                }
+              ]
+            }
+          ],
+          "defaultBranch": null,
+          "defaultWorktree": null,
+          "coverage": {
+            "sources": [
+              {
+                "source": "roadmaps",
+                "status": "inspected",
+                "diagnostic": null
+              },
+              {
+                "source": "openspec/changes",
+                "status": "inspected",
+                "diagnostic": null
+              },
+              {
+                "source": "improvements/features",
+                "status": "inspected",
+                "diagnostic": null
+              },
+              {
+                "source": "improvements/bugs",
+                "status": "absent",
+                "diagnostic": null
+              },
+              {
+                "source": "roadmaps/archive",
+                "status": "absent",
+                "diagnostic": null
+              },
+              {
+                "source": "openspec/changes/archive",
+                "status": "absent",
+                "diagnostic": null
+              },
+              {
+                "source": "improvements/archive",
+                "status": "absent",
+                "diagnostic": null
+              },
+              {
+                "source": "refs/heads/change/confirm-governed-frame",
+                "status": "inspected",
+                "diagnostic": null
+              }
+            ],
+            "complete": true,
+            "limitation": "Local canonical markers and local branch canonical marker trees were inspected. Before claiming a selected identity is new, use its narrow selected-target check across local branches. Remote-only objects are not inspected."
+          }
+        },
+        "bytes": 2717,
+        "sha256": "81d9a8861d69c91b29f80fdc87d40990cb4fb6bd9bc4c90c2753961339f96b77"
+      }
+    ],
+    "priorDeterminationRef": null,
+    "result": {
+      "schema": "osgk-working-confirmation-result/v2",
+      "status": "established",
+      "kind": "determination-validated",
+      "state": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "governed",
+        "frame": {
+          "schema": "osgk-governed-frame/v5",
+          "target": {
+            "kind": "change",
+            "identity": "confirm-governed-frame"
+          },
+          "authority": {
+            "authorizedEntry": "osgk-change-execute",
+            "provenance": [
+              "Synthetic fixture owner direction; not authentic approval."
+            ]
+          }
+        }
+      },
+      "determination": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "governed",
+        "frame": {
+          "schema": "osgk-governed-frame/v5",
+          "target": {
+            "kind": "change",
+            "identity": "confirm-governed-frame"
+          },
+          "authority": {
+            "authorizedEntry": "osgk-change-execute",
+            "provenance": [
+              "Synthetic fixture owner direction; not authentic approval."
+            ]
+          }
+        }
+      },
+      "candidateMode": "governed",
+      "semanticApplicability": "agent-determination",
+      "effects": [],
+      "historyRecorded": "unknown",
+      "historyReason": "Native append pending; disk durability is not established.",
+      "historyDurability": "unknown",
+      "placement": {
+        "status": "matched",
+        "currentBranch": "change/confirm-governed-frame",
+        "requiredBranch": "change/confirm-governed-frame"
+      }
+    },
+    "output": {
+      "bytes": 1116,
+      "sha256": "28c07225c1227055855f7d553c4025ab9d089747d96391f58c46ac2e2a44297a",
+      "capture": "digest-only",
+      "scope": "runtime-rendered-instructions"
+    },
+    "effects": [],
+    "recording": {
+      "historyRecorded": "unknown",
+      "reason": "Native append pending; disk durability is not established.",
+      "durability": "unknown"
+    }
+  },
+  "sanitizedProjection": {
+    "schema": "osgk-action-telemetry/v1",
+    "available": true,
+    "invocationId": "4b3bfdb7-d475-493e-ae30-26ea94f90e60",
+    "family": "governance.confirm-frame",
+    "operation": "establish",
+    "action": "governance.after-establishment",
+    "variant": "governed-entry",
+    "sourceIdentity": "fe5f1ecd0295c9470541130fda96e822d35cece9b1159bd879fec848d3312ffe",
+    "startedAt": "2026-10-05T02:21:22.633Z",
+    "completedAt": "2026-10-05T02:21:22.801Z",
+    "correlation": {
+      "session": "fe1c8c7b9dd41f44eac0f2acc3aad8d55e066ecaeecc95ba0a72a5f4496879d3",
+      "toolCall": "native-fixture-call-3",
+      "worktree": "71013d55f35be642ed0fe519da7960834465ae2755b869589f0173a4eac35126",
+      "paseo": "640191cf44735a5f78c95b401869be4c13965ace6aa0de01b24d34b61dcffb5a"
+    },
+    "result": {
+      "kind": "determination-validated",
+      "mode": "governed",
+      "semanticApplicability": "agent-determination"
+    },
+    "output": {
+      "bytes": 1116,
+      "sha256": "28c07225c1227055855f7d553c4025ab9d089747d96391f58c46ac2e2a44297a",
+      "capture": "digest-only",
+      "scope": "runtime-rendered-instructions"
+    },
+    "recording": {
+      "historyRecorded": "unknown",
+      "reason": "Native append pending; disk durability is not established.",
+      "durability": "unknown"
+    },
+    "facts": [
+      {
+        "definition": "repository.identity",
+        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8",
+        "capture": "inline"
+      },
+      {
+        "definition": "worktree.identity",
+        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8",
+        "capture": "inline"
+      },
+      {
+        "definition": "git.branch",
+        "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+        "capture": "inline"
+      },
+      {
+        "definition": "runtime.pi-paseo",
+        "sha256": "3e4b9d820d7742681f3036af1d9b8cad8486a43d0a85c1adc7b149b6a1cb4f84",
+        "capture": "inline"
+      },
+      {
+        "definition": "session.binding",
+        "sha256": "8b95d72a0fd73c1e0cf7c0471700352f1dfe8ffe998d646ab0a6192c5e6ded8f",
+        "capture": "inline"
+      },
+      {
+        "definition": "target.catalog",
+        "sha256": "81d9a8861d69c91b29f80fdc87d40990cb4fb6bd9bc4c90c2753961339f96b77",
+        "capture": "inline"
+      }
+    ]
+  },
+  "consumerBoundary": "Separately owned collection only; no network IO or runtime dependency."
+}

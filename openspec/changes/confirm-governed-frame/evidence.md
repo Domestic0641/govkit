@@ -1,6 +1,8 @@
 # Delivery evidence
 
-Current prospective test assignment: [Approved minimum viable test regime — execution runbook](#approved-minimum-viable-test-regime--execution-runbook). It supersedes the older prepared P1/P2/P3-plus-smoke assignment without changing historical results.
+Current candidate: [Packet 04 bounded native candidate](#packet-04-bounded-native-candidate--2026-10-05). Earlier assignments and results below are historical unless explicitly reused by that record.
+
+Historical prospective test assignment: [Approved minimum viable test regime — execution runbook](#approved-minimum-viable-test-regime--execution-runbook). It supersedes the older prepared P1/P2/P3-plus-smoke assignment without changing historical results.
 
 ## Task 29 v5 implementation and deterministic proof in progress — 2026-09-28
 
@@ -13281,3 +13283,166 @@ The separate journal's quota/expiry/aggregate-lock/crash-finalization obligation
 are superseded, never labelled passed. Historical captures, failures and excluded
 journey remain intact. No implementation, model call, telemetry, acceptance, rollout
 or archive occurred.
+
+## Packet 04 bounded native candidate — 2026-10-05
+
+**Disposition and authority.** Read the entire manually returned packet and
+qualified it against the current schema-reported artifacts, corrected realization,
+passage/proof maps and Stage 2 at `8ae6ca9afd395f72e9fec3854901705a5351cd38`.
+The reviewed roadmap basis is `1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec`.
+The owner's subsequent explicit bounded maintenance-transition direction resolves
+only the old governing-runtime cutover stop. It authorizes preserving that exact
+runtime, disposable non-model Pi fixtures and switching source/rules together;
+it grants no live dispatch, Codex support promise or later acceptance. The packet's
+older separate action-store/quota/expiry suggestions are superseded by the exact
+Stage 2 native-entry disposition; they were not implemented as a competing plan.
+All material accepted decisions are in corrected support and Tasks 38–44, mapped
+CGF-D01–D07. No replacement coding session was started.
+
+**Lineage and preservation.** Source candidate
+`9138b10bfdd0581d95e9de7808d8a59b5227cc61` follows old-route baseline
+`87e578a3` and stable plan `8ae6ca9a`; the baseline descends from `40984bd5`.
+No reset, force, publication, merge or reconstruction from main occurred.
+The qualified source/source-output inventory is in [delivery-baseline.json](evidence/delivery-baseline.json).
+Published main was `a78eeff78fee987cce610a730775bcf48774a460` and the
+CGF remote `7bc2c3431d1c4692a57f34494e6f08718492c546` when inspected.
+Canonical telemetry local/remote tip is now
+`7344fb1fd5c300f5e98f842daa7bc6ae84641bc9`, a successor of retained
+`95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd`. The packet's earlier `31ac2985`
+remote observation is historical. That newer lineage is receiving evidence,
+not an adopted telemetry plan or a source mutation. The owner-modified
+`evidence/cws-prepared-agent-journey.md` remains excluded, SHA256
+`fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`.
+Former current capture/projection bytes are preserved by lossless gzip and the
+[reconstruction manifest](evidence/pre-native-capture-preservation.json);
+other historical capture bytes remain untouched.
+
+**Implementation and actual interface.** One existing shared loader/validator/
+renderer owns serving, source assembly and typed results. The sole family index
+references seven finite child YAMLs and operations; Governance retains semantic
+mode/target/entry judgment. No second engine or generic public executor was added.
+The candidate existing Pi extension uses pinned public `createBashTool`/execute/
+spawnHook, SessionManager header/session/getBranch and `appendEntry('osgk.action',
+record)`. Native session and tool-call identities are observed through those APIs;
+Paseo identity is separately observed, never manufactured in Codex variables.
+An explicit `osgk-action-transport/v1` envelope bridges ordinary bash output in
+one invocation. SDK output truncation and nonzero-exit behavior are handled from
+actual public SDK results. Current valid determination and history recording
+status remain separate, including oversized/refused/ambiguous append outcomes.
+The source pins are Pi 0.84.4, Paseo 0.8.0, OpenSpec 1.8.0. These prove the
+non-model public SDK mechanics, not ordinary Paseo launch/trust qualification.
+
+**History contract.** `osgk-action-invocation/v1` records invocation/action/source
+identity, native session/call/result correlation, worktree, compact inputs/facts,
+prior-determination reference, typed immediate result, output digest, effects and
+honest recording state. Pi alone owns location/persistence of native session
+custom entries. OSGK creates no history directory/store or accepted-state/note.
+Both an entry and relevant branch projection are bounded to 64 KiB; compact facts
+are inline up to 4096 bytes or explicitly digest-only. Latest actual determination
+plus preparation and later uncertainty is selected from active native ancestry;
+no skip past DIRECT/read-only, cross-session/fork/tree/worktree inheritance or
+semantic approval inferred from instruction serving. Missing/unverified/malformed
+history forces fresh current determination. Relevant anchors/result visibility,
+duplicates, interruption and source drift suppress stale reuse. One active bash
+call is supported; overlap is explicitly refused. Pi deferred disk persistence
+remains unknown even when in-memory append is observed. No OSGK expiry/quota,
+cleanup lock, accepted-frame cache or fallback write path exists.
+
+**Retired and migrated paths.** Deleted active runtime `snapshot.mjs`,
+`working-state-record.schema.json`, and tracked `.osgk/governed-frame.yaml` at the
+approved coherent source/rules checkpoint. Removed reset/snapshot verification
+operations, record exports and checkpoint-frame fact; obsolete calls fail clearly.
+Historical snapshots remain Git history. Generic record/safe-file writers remain
+unchanged. The updater preserves unrelated and owner-modified snapshot files;
+install/upgrade creates no history. The old Codex paired-run launcher is explicitly
+retired and cannot dispatch; its preparation preflight points at the new bounded
+handoff. Historical evaluation arithmetic/security tests remain labeled historical,
+not current Pi proof. No telemetry server, queue, model settings or installed
+user-global extension was changed.
+
+**Protected writing and reconciliation.** Same Context Rewrite was applied to
+the actual scoped writing before this checkpoint. Four continuation procedures,
+mode/target/entry/approval decisions, root AGENTS and managed agents-block remain
+preserved. [Exact output comparison](evidence/protected-output-comparison.json)
+shows five continuation variants byte-identical to stable plan source: governed
+entry/discussion, operate, direct, read-only. Establishment, after-establishment,
+recovery and the small prior-session-context/routing passages reconcile only the
+approved removal of state/note/reset/snapshot and distinction between contextual
+history, current determination and recorded status. Operations retains ordinary
+scope/evidence/checkpoint/attribution/review/acceptance duties without a mandatory
+frame file. Current source/runtime/install/testing guidance now describes native
+ownership and pending support qualification. Output remains unchanged merely
+because declarations moved. The generated catalog and review pair actual fixture
+outputs with exact YAML/Markdown/rules, distinguishing included and referenced
+rules, suppliers and synthetic previews. No unrelated Governance prose rewrite
+or standing Codex compatibility promise was introduced.
+
+**Deterministic evidence.** The relevant runtime, fact catalog, updater, Pi
+extension, distribution, workspace and historical evaluation groups returned
+87 passed, zero failed, one skipped Windows-native cmd test on this Linux host:
+[candidate-mechanical.tap.gz](evidence/candidate-mechanical.tap.gz).
+After removing an unused import, final source-sensitive native/extension groups
+returned 38/38: [candidate-final-native.tap.gz](evidence/candidate-final-native.tap.gz).
+Clean disposable clone of exact source candidate passed 13/13 release-bundle
+checks: [candidate-release.tap.gz](evidence/candidate-release.tap.gz).
+An initial dirty-source release check correctly refused the source worktree;
+the clean clone qualifies the actual frozen source without staging owner dirt
+or weakening release checks. No release was published. The minimal extra direct
+consumer `tests/pi-isolated-review.test.mjs` changes only expected registered bash
+presence, indispensable to the existing extension owner; catalog generator and
+fixture bundle/evidence are scoped C19/support consequences, not generic platform
+scope expansion.
+
+Pinned actual public SDK non-model fixtures exercise fresh/resume/new/fork/tree/
+worktree partitions, ordering and duplicate IDs, latest non-governed decisions,
+source/stale preparation, missing/malformed/lost terminal results, append failures
+including actual ENOTDIR/deferred persistence, post-append ambiguity, oversize and
+valid-current-result preservation, one-call continuation, overlap, all target
+kinds/compatible entries, pure no-effect inspection, generic disposable shared
+serving and telemetry-disabled/privacy isolation. A disposable child is actually
+terminated through native Bash AbortSignal, with no surviving PID; no model
+response stop is claimed. [Fixture source bundle](evidence/native-fixture-source.bundle)
+retains exact authored fixture commit `c63c15abeca88f2c26330eb93eb4c788744b0f44`;
+its synthetic markers/terminal messages never establish authentic admission.
+
+Fresh [exact-version preflight](evidence/candidate-preflight.json) is ready.
+Strict `openspec validate confirm-governed-frame --strict` passed.
+[Direct delta applicability](evidence/corrected-delta-applicability.json) checks
+64 operations (52 added, four modified, eight removed), owning accepted
+requirements, collision/removal availability and preserved modified scenario
+inventory. Unchanged stable-plan semantic dispositions remain applicable;
+this mechanical check is not new semantic agent proof. Generated catalog,
+distribution/update/release checks, managed-block byte parity and 85 changed
+Markdown local path links passed; see [link evidence](evidence/candidate-links.json).
+Existing anchored links were retained. Scoped diff/whitespace checks passed.
+
+**Proof disposition and remaining boundary.** Old strict four-mode union,
+target/entry validation, pure inspection, generic serving and distribution claims
+are reused only with unchanged assumptions or re-exercised current fixtures.
+State/note/snapshot/reset/cross-Codex parity algorithms and old green totals are
+superseded, not carried forward as corrected proof. Current native recording and
+migration mechanics have the current deterministic evidence above. Authentic
+approval, pending-answer handling, durable grant absence/revocation/restoration,
+ordinary Paseo trusted wrapper/launch placement, actual resume/fork and whole
+response stop remain pending actual-route/semantic observations. Tasks 38.1,
+39.1–39.2, 40.2, 41.1, 42.1, 43.1 and 44.1–44.2 are locally complete (9/13).
+40.1, 40.3, 42.2 remain open solely at their native route qualification boundary;
+43.2 is prepared, unrun. The Active roadmap pointer is preserved because delivery
+is unfinished; no completed-delivery Change Review, Human Acceptance, rollout or
+archive is admitted.
+
+**Cutover status and handoff.** Exact old runtime/source/output was preserved
+before mutation and remains at the trusted old-route checkpoint. Source and
+managed rules switched together under explicit transition authority. No temporary
+maintenance adapter, fake Pi identity or bypass flag was created; the temporary
+extracted old source used for comparison is retired after evidence preservation.
+The actual supported Pi/Paseo installed route is not yet qualified, and this Codex
+maintenance session supplies no such promise. [Versioned telemetry example](evidence/telemetry-input-example.json)
+exposes sanitized `osgk-action-telemetry/v1` without network IO or runtime reliance.
+It is an input/example for separately owned canonical telemetry collection only.
+[Bounded Pi/evaluation handoff](evidence/pi-evaluation-handoff.json) freezes source/
+fixture identities, exact prompts and proposed numeric ceilings, permitted effects,
+observed native tool cancellation and the remaining full-run stop qualification.
+It selects no model and authorizes no dispatch. The next action is packet 05
+collector qualification against this source, followed by packet 06 protocol
+freezing and separately qualified real-use/evaluation readiness.

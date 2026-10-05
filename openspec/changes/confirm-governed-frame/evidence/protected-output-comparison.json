@@ -1,0 +1,35 @@
+{
+  "baseline": "8ae6ca9afd395f72e9fec3854901705a5351cd38",
+  "comparisons": [
+    {
+      "route": "governed-entry",
+      "byteIdentical": true,
+      "beforeSha256": "ea34ef3586d7380267b112574c4e77e02a6d122bbdc4b61b2150d33067f5522a",
+      "afterSha256": "ea34ef3586d7380267b112574c4e77e02a6d122bbdc4b61b2150d33067f5522a"
+    },
+    {
+      "route": "governed-discussion",
+      "byteIdentical": true,
+      "beforeSha256": "4885b63dcb6c32fa0ab3ea0e084b0d46822e6973f096d1ec56868a54f11c4708",
+      "afterSha256": "4885b63dcb6c32fa0ab3ea0e084b0d46822e6973f096d1ec56868a54f11c4708"
+    },
+    {
+      "route": "operate",
+      "byteIdentical": true,
+      "beforeSha256": "f3dd9d364e5645a3cb9b75647a22ed3fcab7e23b6a29b6458861a47c202d7952",
+      "afterSha256": "f3dd9d364e5645a3cb9b75647a22ed3fcab7e23b6a29b6458861a47c202d7952"
+    },
+    {
+      "route": "direct",
+      "byteIdentical": true,
+      "beforeSha256": "c89e902ec578b76ae0784a1c7a9f8f41bff6bd82cd170c1e6369356238845902",
+      "afterSha256": "c89e902ec578b76ae0784a1c7a9f8f41bff6bd82cd170c1e6369356238845902"
+    },
+    {
+      "route": "read-only",
+      "byteIdentical": true,
+      "beforeSha256": "7c9bc3a3a54f6b88d69b74154c917725a61675290455b2b600856e94fb0816c8",
+      "afterSha256": "7c9bc3a3a54f6b88d69b74154c917725a61675290455b2b600856e94fb0816c8"
+    }
+  ]
+}
