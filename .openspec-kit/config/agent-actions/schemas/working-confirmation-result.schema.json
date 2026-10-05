@@ -1,26 +1,37 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "osgk-working-confirmation-result/v1",
+  "$id": "osgk-working-confirmation-result/v2",
   "type": "object",
   "required": [
     "schema",
     "status",
+    "kind",
     "state",
-    "procedure",
-    "effects"
+    "determination",
+    "candidateMode",
+    "semanticApplicability",
+    "effects",
+    "historyRecorded",
+    "historyReason",
+    "historyDurability"
   ],
   "additionalProperties": false,
   "properties": {
     "schema": {
-      "const": "osgk-working-confirmation-result/v1"
+      "const": "osgk-working-confirmation-result/v2"
     },
     "status": {
       "enum": [
         "observed",
-        "cleared",
-        "no-op",
-        "established",
-        "prepared"
+        "prepared",
+        "established"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "instructions-served",
+        "determination-validated",
+        "determination-recorded"
       ]
     },
     "state": {
@@ -33,13 +44,29 @@
         }
       ]
     },
-    "procedure": {
+    "determination": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidateMode": {
       "enum": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
+        null,
+        "governed",
+        "operate",
+        "direct",
+        "read-only"
+      ]
+    },
+    "semanticApplicability": {
+      "enum": [
+        "not-recorded",
+        "agent-determination"
       ]
     },
     "effects": {
@@ -47,6 +74,23 @@
       "items": {
         "type": "string"
       }
+    },
+    "historyRecorded": {
+      "enum": [
+        true,
+        false,
+        "unknown"
+      ]
+    },
+    "historyReason": {
+      "type": "string"
+    },
+    "historyDurability": {
+      "enum": [
+        "unavailable",
+        "unknown",
+        "native-owned"
+      ]
     },
     "renderedAgent": {
       "type": "string"

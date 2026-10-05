@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Historical Codex capture parser only. It is not a Pi collector or current-session proof.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';

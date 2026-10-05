@@ -1,3 +1,5 @@
+import { readFile as instructionReadFile, realpath as instructionRealpath } from 'node:fs/promises';
+import { resolve as instructionResolve, relative as instructionRelative, isAbsolute as instructionIsAbsolute } from 'node:path';
 const TOKEN = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
 export function resolveInstructionTemplate(template, values) {
@@ -93,4 +95,44 @@ export function renderRules(contract, { referencesOnly = false, stage = null } =
     : `### ${rule.id}\n\nSource: \`${rule.path}\` · condition: ${rule.applicability}\n\n${rule.text.replace(/^(#{1,6}) /gmu, (_match, hashes) => `${'#'.repeat(Math.min(6, hashes.length + 3))} `)}`);
   for (const rule of contract.conditionalRules) parts.push(`- Conditional rule \`${rule.id}\` (${rule.applicability}): applicability is unknown. If this condition affects the response, read \`${rule.path}\` (${rule.anchor}) before relying on it; otherwise no rule body is needed.`);
   return parts.join('\n\n');
+}
+
+// Source-owned instruction rendering shared by finite action families.
+function instructionFailure(detail) { throw new Error('action-instruction-invalid:'+detail); }
+export async function readInstructionSource(root, path) {
+  if (typeof path !== 'string' || instructionIsAbsolute(path) || path.includes('\\') || path.includes('\0') || path.split('/').includes('..') || !path.startsWith('.openspec-kit/')) instructionFailure('source-path');
+  const actualRoot = await instructionRealpath(root), actual = await instructionRealpath(instructionResolve(root, path)), rel = instructionRelative(actualRoot, actual);
+  if (rel === '..' || rel.startsWith('../')) instructionFailure('source-path');
+  return instructionReadFile(actual, 'utf8');
+}
+function headings(text) {
+  let fence = false;
+  return text.split('\n').flatMap((line, index) => {
+    if (/^\s*```/u.test(line)) { fence = !fence; return []; }
+    const match = !fence && /^(#{1,6}) (.+)$/u.exec(line);
+    return match ? [{ level: match[1].length, title: match[2], index }] : [];
+  });
+}
+const slug = title => title.toLowerCase().replace(/<[^>]*>/gu, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/gu, '-');
+export function instructionSection(text, title, anchor = false) {
+  const list = headings(text), found = list.filter(item => (anchor ? slug(item.title) : item.title) === title);
+  if (found.length !== 1) instructionFailure(`section:${title}`);
+  const start = found[0], end = list.find(item => item.index > start.index && item.level <= start.level);
+  return text.split('\n').slice(start.index + (anchor ? 0 : 1), end?.index).join('\n').trim();
+}
+
+export async function renderDeclaredAction(root, action, id, sections, values = {}) {
+  const text = await readInstructionSource(root,action.path);
+  const bodies = sections.map(name=>instructionSection(text,name).replace(/\{\{([^}]+)\}\}/gu,(_whole,name)=>{
+    if (!Object.hasOwn(action.inputs,name) || typeof values[name] !== 'string') instructionFailure('input-value');
+    return values[name];
+  }));
+  let introduction='';
+  for (const rule of action.rules.filter(rule=>rule.delivery==='include')) {
+    const body=instructionSection(await readInstructionSource(root,rule.path),rule.anchor,true);
+    if (rule.anchor==='clarification-reminder') introduction=body.split('\n').slice(1).join('\n').trim();
+    else bodies.push(body);
+  }
+  if (introduction) bodies.splice(1,0,introduction);
+  return `Action: ${id}\n\n${bodies.join('\n\n')}\n`;
 }

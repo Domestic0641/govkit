@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
+import { nativeContext } from './session.mjs';
 import { targetCatalog } from './targets.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
@@ -18,9 +19,8 @@ const validators = {
     'git.branch': (value) => value === null || text(value),
     'git.head': (value) => typeof value === 'string' && /^[a-f0-9]{40}$/u.test(value),
     'git.changes': (value) => Array.isArray(value) && value.every((line) => typeof line === 'string' && line.length >= 3),
-    'runtime.codex-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
-    'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['codexThread','paseoAgent'].every((key) => value[key] === null || text(value[key])),
-    'checkpoint.frame': (value) => object(value) && ['fact','absent','error'].includes(value.status) && (value.status === 'fact' ? typeof value.value === 'string' : value.value === null) && (value.status !== 'error' || text(value.diagnostic)),
+    'runtime.pi-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['sessionId','toolCallId'].every((key) => value[key] === null || text(value[key])),
+    'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['sessionId','toolCallId'].every((key) => value[key] === null || text(value[key])),
     'target.catalog': (value) => object(value) && value.schema === 'osgk-target-catalog/v1'
       && Array.isArray(value.candidates) && value.candidates.every(item => object(item)
         && ['roadmap', 'improvement', 'change'].includes(item.kind) && text(item.identity)
@@ -56,9 +56,8 @@ const provenanceContracts = {
   'git.branch': ['git branch --show-current', 'Branch identity does not activate a phase.'],
   'git.head': ['git rev-parse HEAD', 'Observed HEAD is distinct from the trusted checkpoint.'],
   'git.changes': ['git status --porcelain=v1 --untracked-files=all', 'Dirt requires semantic attribution; presence alone proves no authority.'],
-  'runtime.codex-paseo': ['CODEX_THREAD_ID and PASEO_AGENT_ID', 'Environment bindings identify only the supported development adapter.'],
-  'session.binding': ['current user, repository, worktree, Codex thread, Paseo agent', 'A matching binding permits lookup, not inheritance or authority.'],
-  'checkpoint.frame': ['git show observed HEAD root governed-frame snapshot', 'File presence associates committed content only; it authenticates no governed event.'],
+  'runtime.pi-paseo': ['project-trusted pinned Pi bash context and separately observed Paseo identity', 'Native identity permits correlation only; no support or authority is inferred from environment IDs.'],
+  'session.binding': ['repository, worktree and qualified native Pi session/call metadata', 'A matching binding permits lookup, not inheritance or authority.'],
   'target.catalog': ['repository roadmap, improvement, change and Git worktree inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
   'openspec.runtime': ['OpenSpec compatibility preflight', 'Runtime identity does not establish plan quality.'],
   'openspec.health': ['OpenSpec Doctor', 'Health does not establish readiness.'],
@@ -98,9 +97,8 @@ export const factRegistry = new Map([
   entry('git.branch','git','branch-name string or null for detached HEAD','every-confirmation','unknown','always','base'),
   entry('git.head','git','40-character lowercase hexadecimal commit ID','every-confirmation','blocker','always','base'),
   entry('git.changes','git','array of Git porcelain-v1 status lines','every-confirmation','blocker','always','base'),
-  entry('runtime.codex-paseo','environment','status plus nullable Codex-thread and Paseo-agent identifiers','every-confirmation','unsupported','always','base'),
-  entry('session.binding','caller','repository/worktree and nullable Codex-thread/Paseo-agent object','every-confirmation','blocker','always','base'),
-  entry('checkpoint.frame','git','qualified absent status or committed UTF-8 snapshot content','head-bound','qualified-absence','always','base'),
+  entry('runtime.pi-paseo','environment','qualified Pi adapter status and nullable native session/call identities','every-confirmation','unsupported','always','base'),
+  entry('session.binding','caller','repository/worktree and nullable native Pi session/call object','every-confirmation','blocker','always','base'),
   entry('target.catalog','git','compact governed target and placement inventory','invocation','blocker','always','base'),
   entry('openspec.runtime','osgk-preflight','structured OpenSpec version and compatibility status','invocation','unknown','openspec-target','target'),
   entry('openspec.health','osgk-preflight','structured Doctor health status','invocation','blocker','openspec-target','target'),
@@ -160,7 +158,7 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     };
   }));
 }
-const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.codex-paseo','session.binding','checkpoint.frame','target.catalog']);
+const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog']);
 const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
 
 async function collectBaseSources(root, env, collectors, ids) {
@@ -176,9 +174,10 @@ async function collectBaseSources(root, env, collectors, ids) {
   const repository = () => repositoryPromise ??= collect('repository.identity', () => git(root, ['rev-parse','--show-toplevel']));
   const worktree = () => worktreePromise ??= collect('worktree.identity', async () => realpath(await repository()));
   const head = () => headPromise ??= collect('git.head', () => git(root, ['rev-parse','HEAD']));
-  const codexThread = env.CODEX_THREAD_ID ?? env.CODEX_THREAD ?? null;
-  const paseoAgent = env.PASEO_AGENT_ID ?? env.PASEO_AGENT ?? null;
-  const runtime = codexThread && paseoAgent ? { status: 'supported', codexThread, paseoAgent } : { status: 'unsupported', codexThread, paseoAgent };
+  const native = await nativeContext(root,env);
+  const sessionId = native.verified ? native.sessionId : null;
+  const toolCallId = native.verified ? native.toolCallId : null;
+  const runtime = { status: native.verified ? 'supported' : 'unsupported', sessionId, toolCallId };
   const supplied = {};
   for (const id of ids.filter((item) => baseFactIds.has(item))) {
     if (id === 'repository.identity') { const value = await repository(); supplied[id] = [value, { repository: value }]; }
@@ -186,13 +185,8 @@ async function collectBaseSources(root, env, collectors, ids) {
     if (id === 'git.branch') supplied[id] = [(await collect(id, () => git(root, ['branch','--show-current']))) || null, { worktree: root }];
     if (id === 'git.head') supplied[id] = [await head(), { worktree: root }];
     if (id === 'git.changes') { const headValue = await head(); supplied[id] = [await collect(id, () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all'])), { worktree: root, head: headValue }]; }
-    if (id === 'runtime.codex-paseo') supplied[id] = [runtime, { worktree: root }];
-    if (id === 'session.binding') { const repositoryValue = await repository(); const worktreeValue = await worktree(); supplied[id] = [{ repository: repositoryValue, worktree: worktreeValue, codexThread, paseoAgent }, { repository: repositoryValue, worktree: worktreeValue }]; }
-    if (id === 'checkpoint.frame') {
-      const headValue = await head(); const snapshotRead = spawnSync('git', ['-C', root, 'show', `${headValue}:.osgk/governed-frame.yaml`], { encoding: 'utf8' });
-      const checkpoint = snapshotRead.status === 0 ? { status: 'fact', value: snapshotRead.stdout } : /does not exist|exists on disk, but not in|path .* not in/u.test(snapshotRead.stderr) ? { status: 'absent', value: null } : { status: 'error', value: null, diagnostic: snapshotRead.stderr.trim() || `git show exited ${snapshotRead.status}` };
-      supplied[id] = [checkpoint, { repository: await repository(), head: headValue }];
-    }
+    if (id === 'runtime.pi-paseo') supplied[id] = [runtime, { worktree: root }];
+    if (id === 'session.binding') { const repositoryValue = await repository(); const worktreeValue = await worktree(); supplied[id] = [{ repository: repositoryValue, worktree: worktreeValue, sessionId, toolCallId }, { repository: repositoryValue, worktree: worktreeValue }]; }
     if (id === 'target.catalog') supplied[id] = [await collect(id, () => targetCatalog(root)), { repository: await repository(), worktree: await worktree() }];
   }
   return supplied;

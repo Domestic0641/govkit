@@ -1,4 +1,4 @@
-import { validateFrame, validateWorkingStateInput, validateWorkingResult } from './contracts.mjs';
+import { validateWorkingStateInput, validateWorkingResult } from './contracts.mjs';
 import { parseReadableYaml } from './yaml.mjs';
 import { formatFrame, renderConfirmationHeader, renderControlReturnFooter } from './render.mjs';
 import { readFile } from 'node:fs/promises';
@@ -14,12 +14,12 @@ export function finiteRegistry(entries, label) {
 export const frameActionContract = Object.freeze({
   id: 'governance.confirm-frame',
   inputSchema: 'osgk-working-state-input/v1',
-  resultSchema: 'osgk-working-confirmation-result/v1',
+  resultSchema: 'osgk-working-confirmation-result/v2',
   failureRoute: 'governance-requalification',
-  permittedEffects: ['session-read', 'session-compare-and-swap', 'observation-note-write', 'checkpoint-projection-write'],
+  permittedEffects: ['session-history-read', 'native-action-entry-append'],
   requireBaseSelection: true,
-  schemaPaths: ['.openspec-kit/config/agent-actions/schemas/working-state-record.schema.json','.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json','.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json'],
-  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','procedures','mechanicalFacts','operations','obsoleteOptions','failureFixes','actions','routes','predicates','effectContracts'],
+  schemaPaths: ['.openspec-kit/config/agent-actions/schemas/action-invocation.schema.json','.openspec-kit/config/agent-actions/schemas/action-history-context.schema.json','.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json','.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json'],
+  definitionKeys: ['schema','id','purpose','inputSchema','resultSchema','consumer','facts','permittedEffects','failureRoute','mechanicalFacts','operationSource','actions','routes','predicates'],
   listDefinitionKeys: ['facts','permittedEffects','mechanicalFacts'],
   buildSubmission: (action, schemas) => ({ interface: 'Establish or replace a complete semantic working state from the current establishment observation', schemas }),
   contextSchema: 'osgk-agent-context/v1',
@@ -29,18 +29,7 @@ export const frameActionContract = Object.freeze({
     confirmation: renderConfirmationHeader,
     controlReturn: renderControlReturnFooter,
   }),
-  governedRecord: {
-    schema: 'osgk-governed-frame-snapshot/v3',
-    path: '.osgk/governed-frame.yaml',
-    errorCode: 'unsafe-snapshot-path',
-    validate(content) {
-      const snapshot = parseReadableYaml(Buffer.isBuffer(content) ? content.toString('utf8') : content);
-      if (!snapshot || snapshot.schema !== 'osgk-governed-frame-snapshot/v3') throw new Error('snapshot-invalid');
-      validateFrame(snapshot.frame);
-      if ('sessionStatus' in snapshot || 'containingCommit' in snapshot) throw new Error('transient-or-unknown-snapshot-field');
-      return snapshot;
-    },
-  },
+
 });
 
 export const actionRegistry = finiteRegistry([frameActionContract], 'action');
@@ -51,14 +40,15 @@ export async function dispatchAction(argv, registry, handlers, root = process.cw
   const contract = registry.get(id);
   if (!contract) throw Object.assign(new Error('unknown-agent-action'), { code: 'unknown-agent-action' });
   {
-    const definition = parseReadableYaml(await readFile(resolve(root, `.openspec-kit/config/agent-actions/${id}.yaml`), 'utf8'));
+    const { loadAction } = await import('./action.mjs');
+    const { action: definition } = await loadAction(root, id, { actionRegistry: registry });
     const operation = args[0] ?? 'retrieve';
-    if (operation === 'decide') throw Object.assign(new Error('obsolete-confirm-frame-operation'), { code: 'obsolete-confirm-frame-operation' });
+    if (['decide','reset','snapshot','verify-snapshot'].includes(operation)) throw Object.assign(new Error('obsolete-confirm-frame-operation'), { code: 'obsolete-confirm-frame-operation' });
     if (operation === '--help' || operation === 'help') return { renderedAgent: `Usage: ./osgk ${id} [operation] [options]\n\nOperations: ${Object.keys(definition.operations).join(', ')}\nRun ./osgk ${id} <operation> --help for its options.\n` };
     if (args.includes('--help')) {
       const details = definition.operations[operation];
       if (!details) throw Object.assign(new Error('unsupported-agent-action-operation'), { code: 'unsupported-agent-action-operation' });
-      const effect = operation === 'snapshot' ? '\nEffect: Writes .osgk/governed-frame.yaml only for an authorized workflow checkpoint. The result contains the path and SHA-256.\n' : '';
+      const effect = '';
       return { renderedAgent: `Usage: ./osgk ${id} ${operation}${details.options.length ? ` ${details.options.map((option) => `${operation === 'establish' && option === '--state' ? `[${option} <value>]` : `${option} <value>`}`).join(' ')}` : ''}\n\nOptions: ${details.options.join(', ') || 'none'}\n${effect}` };
     }
     const operationOptions = Object.fromEntries(Object.entries(definition.operations).map(([key, details]) => [key, details.options]));
@@ -96,7 +86,10 @@ export async function readStructuredInput({ args, name, stdin = process.stdin, r
   return { source, raw, value };
 }
 
-export function writeCliSuccess(value, stream = process.stdout) { stream.write(`${JSON.stringify(value, null, 2)}\n`); }
+export function writeCliSuccess(value, stream = process.stdout) {
+  if (value.kind && process.env.OSGK_PI_ACTION_CONTEXT) return writeAgentCliSuccess(value, stream);
+  stream.write(`${JSON.stringify(value, null, 2)}\n`);
+}
 export function writeCliFailure(error, stream = process.stderr) { stream.write(`${JSON.stringify({ status: 'failed', code: error.code ?? 'internal-error', fix: error.fix ?? 'Report the failure and stop. Do not retry blindly, delete the session, or loosen file protections.' })}\n`); }
 export async function writeActionCliFailure(error, root, id, stream = process.stderr) {
   const code = error.code ?? 'internal-error';
@@ -107,19 +100,27 @@ export async function writeActionCliFailure(error, root, id, stream = process.st
       const { renderFamilyAction } = await import('./governance-family.mjs');
       const { action } = await loadAction(root);
       if (id !== action.id) throw new Error('action-identity-mismatch');
-      // Dispatcher/catalog/pure-render failures precede any accepted-state write.
+      // Dispatcher/catalog/pure-render failures precede semantic determination.
       const instructions = await renderFamilyAction(root, action, 'failure-unchanged');
       const specific = action.failureFixes[code];
       fix = `Diagnostic: ${code}. Known outcome: unchanged.\n${specific ? specific + '\n\n' : ''}${instructions}`;
     } catch {
-      fix = 'Declared action sources are invalid or unavailable. No session state or observation note was changed. Stop dependent work.';
+      fix = 'Declared action sources are invalid or unavailable. No semantic determination was made. Stop dependent work.';
     }
   }
-  stream.write(`${JSON.stringify({ status: 'failed', code, fix })}\n`);
+  if (error.invocation && process.env.OSGK_PI_ACTION_CONTEXT) {
+    stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:error.invocation,renderedAgent:fix})+'\n');
+  } else stream.write(`${JSON.stringify({ status: 'failed', code, fix })}\n`);
 }
 export function renderAgentCliResult(value) {
   if (value.renderedAgent) return value.renderedAgent;
   if (value.rendered && !value.schema) return `${value.rendered}\n`;
   return `${JSON.stringify(value, null, 2)}\n`;
 }
-export function writeAgentCliSuccess(value, stream = process.stdout) { stream.write(renderAgentCliResult(value)); }
+export function writeAgentCliSuccess(value, stream = process.stdout) {
+  if (value.kind && process.env.OSGK_PI_ACTION_CONTEXT) {
+    // Typed transport through the existing stdout channel, decoded by the native
+    // wrapper before presenting instructions. No prose scraping or second call.
+    stream.write(JSON.stringify({ schema: 'osgk-action-transport/v1', invocation: value.invocation??null, ...(value.invocation?{}:{result: Object.fromEntries(Object.entries(value).filter(([key])=>!['renderedAgent','invocation'].includes(key)))}), renderedAgent: renderAgentCliResult(value) }) + '\n');
+  } else stream.write(renderAgentCliResult(value));
+}

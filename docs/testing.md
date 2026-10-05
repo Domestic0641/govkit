@@ -33,7 +33,7 @@ every ordinary case added within an unchanged group.
 
 | Group | Purpose and credible risk | Apparatus and total burden | Trigger, limitation, and reconsideration |
 | --- | --- | --- | --- |
-| `agent-action-runtime` | Protect finite Governance action/variant/source routing, strict state and parameters, deliberate reset, establishment preparation and guarded replacement, binding/generation/target guards, safe recovery, snapshots, truthful partial persistence and pure catalog inspection. | Public CLI subprocesses share one disposable Git repository and private runtime root; direct schemas and state probes reuse it. No paid agent or source-repository mutation. | Run for family, source, command, state, note, supplier, renderer or compatibility changes. Keep one coarse source-integrity check, with unchanged schema/target/storage proofs. Exact source delivery and qualitative output inspection do not prove agent comprehension or governed behavior. Residual real-agent observations require separate qualified run authority. Narrow if a smaller production boundary covers these risks. |
+| `agent-action-runtime` | Protect finite source/variant routing, four-mode inputs, native typed transport, current-branch history, fresh context, truthful failures and pure inspection. | One disposable Git fixture plus pinned Pi public bash/SessionManager; synthetic native results and append-failure injection, no model. | Run for action/source/adapter/history/result changes. SDK fixtures do not prove authentic approval or ordinary Paseo launch/trust; those claims require separate bounded qualification. No state/note/reset/snapshot, OSGK quota/expiry or cleanup subsystem remains. |
 | `guidance-evaluation-harness` | Protect the accepted evaluation matrix, provenance, aggregation, adapter arguments, and golden evaluator results. | Registered JSON, temporary projections, subprocess adapters, and golden outputs. Maintenance is material. | Run for evaluation, adapter, aggregation, or release changes. Retire with the capability or when a smaller production boundary covers the calculations. |
 | `openspec-feature-policy` | Protect `skip_specs`, conflicts, nested tasks, and scenario preservation against supported OpenSpec. | Short-lived isolated OpenSpec repositories and the real runtime. Repository shape and setup are necessary. | Run for OpenSpec policy, preflight, runtime, or release changes. Keep outside ordinary fast verification; narrow if OpenSpec exposes a smaller stable policy API. |
 | `openspec-archive-transaction` | Protect synchronization, warnings, collisions, rollback, partial-state recovery, and cross-device failure. | Bounded temporary repositories and the real transaction. Filesystem state is necessary; setup and diagnosis are material. | Run for archive, OpenSpec, transaction, or release changes. Narrow only if upstream supplies equivalent transactional proof. |
@@ -42,7 +42,12 @@ every ordinary case added within an unchanged group.
 | `osgk-updater` | Protect acquisition, manifest safety, installation, upgrade, user-content preservation, collision refusal, and recovery. | Temporary targets, bundles, archives, and one isolated Git project. Repository shape is required; setup and diagnosis are material. | Run for installer, updater, predecessor, platform, or release changes. Consolidate when supported predecessor and platform paths shrink. |
 | `osgk-release-bundle` | Protect predecessor identities, bundle contents, publication stops, tag selection, launchers, and Pi release binding. | Temporary bundles and release candidates. Packaging and identity diagnosis are material. | Run for payload, packaging, predecessor, publication, Pi binding, or release changes. Reconsider if packaging gains a smaller accepted boundary. |
 
-The Governance runtime tests prove selected action/variant routing, declared source assembly, exact state/result values, valid references, allowed input combinations and conforming session effects. Healthy output excludes acquisition-only and generic completion bodies. Separate checks preserve branch-neutral continuation, prepared replacement and initial establishment, binding/generation guards and truthful partial success.
+The Governance runtime tests prove finite action routing, source assembly,
+four-mode result contracts and bounded native entry/context behavior. They
+separate current semantic validation from recording availability and instruction
+delivery from agent compliance. Historical state/note/generation/reset/snapshot
+cases are superseded. Authentic authority handling and the ordinary Pi/Paseo
+route remain separately qualified claims.
 
 Catalog inspection is tested as pure source inspection. Current action records and A–E compatibility profiles are not conflated. Exact text comparison may prove delivery of a chosen source, but ordinary wording presence does not prove semantic comprehension or governed behavior.
 
@@ -59,13 +64,12 @@ Change Review assess the agent's target and authority decisions. The separate
 `confirm-frame-eval` group remains for the historical paired comparison and
 its later pre-default gate.
 
-Current-state behavioral evidence retains acquisition (A), governed continuation
-(B) and operational/direct owner choices (C) as coverage families. Reuse valid
-observations and deterministic mechanics before choosing the minimum unresolved
-semantic claims. Use independent probes, usually one to three owner turns, each
-for one named claim, then one short four-to-six-turn integration smoke for
-composition. A/B/C need not be uninterrupted journeys. A failure does not block
-unrelated probes or turn historical unrun cases into passes.
+The corrected proof uses one bounded integrated actual Pi/Paseo journey and
+uncovered critical residual claims. The predecessor A/B/C protocols remain
+historical. Do not revive them or the Codex paired runner as current obligations.
+Qualify the ordinary route and collector, then freeze candidate, prompts,
+permitted effects, ceilings and verified stop before separately authorized
+dispatch. Fixture output is not approval or restoration evidence.
 
 Prepare each separately authorized observation with exact source/prompts,
 subject-visible effect boundaries, runtime, sufficient ceilings, stop and capture.

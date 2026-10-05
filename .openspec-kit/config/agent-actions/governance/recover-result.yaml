@@ -1,0 +1,51 @@
+id: "governance.recover-result"
+purpose: "Recover according to actual known write outcome."
+sections:
+  - "Common"
+  - "Unchanged"
+  - "Established"
+  - "Uncertain"
+  - "Incompatible"
+variants:
+  unchanged:
+    - "Common"
+    - "Unchanged"
+  established:
+    - "Common"
+    - "Established"
+  uncertain:
+    - "Common"
+    - "Uncertain"
+  incompatible:
+    - "Common"
+    - "Incompatible"
+inputs:
+  diagnostic:
+    type: "string"
+    provenance: "actual handler error"
+  outcome:
+    type: "finite-result"
+    provenance: "actual handler result"
+rules:
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "continue-or-stop"
+    delivery: "reference"
+visibleFacts: []
+mechanicalFacts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "runtime.pi-paseo"
+  - "session.binding"
+outgoing:
+  - condition: "Supported actual-state observation needed"
+    destination: "retrieve"
+  - condition: "Unavailable or incompatible native context"
+    destination: "owner-started-fresh-session"
+handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+instructionSource: ".openspec-kit/config/agent-actions/procedures/governance-recover-result.md"
+resultSchema: "osgk-working-confirmation-result/v2"

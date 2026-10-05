@@ -1,120 +1,59 @@
-import { profileFor } from './governance-family.mjs';
-import { open, readFile, unlink } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { sessionPath } from './session.mjs';
-import { validateBinding, validateObservation, validateWorkingRecord } from './contracts.mjs';
-import { atomicPrivateWrite, privateDirectory, privateDirectoryIfPresent, privateFile } from './safe-files.mjs';
+import { validateActionInvocation, validateWorkingState } from './contracts.mjs';
+import { CONTEXT_LIMIT } from './session.mjs';
 
-const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-function fail(code, details = {}) { throw Object.assign(new Error(code), { code, ...details }); }
-export const STALE = 'Current governance observation no longer matches state or source.';
-const INVALID_NOTE = 'The private observation note is malformed or inconsistent.';
-const INCOMPATIBLE = 'The private session record or note is incompatible with this session.';
-
-export function observationPath(binding, env = process.env) {
-  return `${sessionPath(binding, env)}.observation.json`;
-}
-
-async function read(path) {
+// Context only. Pi owns ordering, branch selection, persistence and lifetime.
+export function projectHistory(entries, { sessionId, worktree, resultCallIds, sourceIdentity, ancestorIds = null, forceFreshContext = false } = {}) {
+  const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, preparation: null, priorDeterminationRef: null });
+  if (!Array.isArray(entries) || !Array.isArray(resultCallIds)) return empty('Native branch history unavailable.');
+  let determination = null, preparation = null, priorDeterminationRef = null, priorAnchor = -1;
+  const invocations = new Set(), calls = new Set(), ids = new Set();
   try {
-    await privateFile(path);
-    return JSON.parse(await readFile(path, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    if (error instanceof SyntaxError) fail('malformed-session-state');
-    throw error;
-  }
+    for (const entry of entries) {
+      if (!entry || typeof entry.id !== 'string' || ids.has(entry.id)) return empty('Ambiguous native entry order.');
+      ids.add(entry.id);
+      if (ancestorIds) {
+        const anchor=ancestorIds.indexOf(entry.id);
+        if (anchor<0 || anchor<=priorAnchor) return empty('Missing or unordered current-branch anchor.');
+        priorAnchor=anchor;
+      }
+      const record = validateActionInvocation(entry.data);
+      if (invocations.has(record.invocationId) || calls.has(record.native.toolCallId)) return empty('Duplicate native invocation or call identity.');
+      invocations.add(record.invocationId); calls.add(record.native.toolCallId);
+      if (record.native.sessionId !== sessionId || record.worktree !== worktree) return empty('Cross-session/worktree history excluded.');
+      if (record.family !== 'governance.confirm-frame') continue;
+      if (!resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal tool result.');
+      if (record.sourceIdentity !== sourceIdentity && record.result.status !== 'prepared') return empty('History source changed; establish fresh.');
+      if (record.result.kind === 'error' || record.result.kind === 'incomplete') return empty('Later invocation is uncertain; establish fresh.');
+      if (record.result.status === 'prepared') preparation = { sourceIdentity: record.sourceIdentity, facts: record.facts, invocationId: record.invocationId };
+      if (record.result.determination !== null) {
+        validateWorkingState(record.result.determination);
+        determination = forceFreshContext ? null : record.result.determination;
+        priorDeterminationRef = forceFreshContext ? null : { entryId: entry.id, invocationId: record.invocationId };
+        preparation = null;
+      }
+    }
+    const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, preparation, priorDeterminationRef };
+    if (Buffer.byteLength(JSON.stringify(projection)) > CONTEXT_LIMIT) return empty('Relevant projection exceeds 64 KiB; no truncated reuse.');
+    return projection;
+  } catch { return empty('Malformed native history; establish fresh.'); }
 }
 
-export async function readWorkingSession(binding, env = process.env) {
-  validateBinding(binding);
-  const path = sessionPath(binding, env);
-  if (!await privateDirectoryIfPresent(dirname(path), 'unsafe-session-directory')) return null;
-  const record = await read(path);
-  if (!record) return null;
-  if (record.schema !== 'osgk-working-state-record/v1') fail('unsupported-private-schema', { detail: INCOMPATIBLE });
-  validateWorkingRecord(record);
-  if (record.core.repository !== binding.repository || record.core.worktree !== binding.worktree) fail('working-core-invalid', { detail: INCOMPATIBLE });
-  if (!same(record.binding, binding)) fail('wrong-session');
-  return record;
-}
-
-export function validateWorkingObservation(note, binding) {
-  const required = ['schema', 'binding', 'generation', 'absent', 'core', 'facts', 'procedure', 'sourceIdentity'];
-  if (!note || required.some(key => !Object.hasOwn(note, key)) || Object.keys(note).some(key => !required.includes(key))) {
-    fail('observation-note-invalid', { detail: INVALID_NOTE });
+// Keep the latest determination, preparation and served result, plus every
+// later uncertainty. Older served instructions do not attest agent compliance.
+export function relevantNativeEntries(entries, resultCallIds) {
+  const last=entries.findLastIndex(entry=>entry.data?.family==='governance.confirm-frame' && entry.data?.result?.determination);
+  const tail=entries.slice(Math.max(0,last));
+  const keep=new Set(tail.length?(last>=0?[0,tail.length-1]:[tail.length-1]):[]);
+  const prepared=tail.findLastIndex(entry=>entry.data?.result?.status==='prepared');
+  if(prepared>=0)keep.add(prepared);
+  const seen=new Map();
+  for(const [index,entry] of tail.entries()) {
+    try { validateActionInvocation(entry.data); } catch {keep.add(index);}
+    const record=entry.data;
+    if (!resultCallIds.includes(record?.native?.toolCallId) || ['error','incomplete'].includes(record?.result?.kind)) keep.add(index);
+    const identity=record?.invocationId;
+    if(seen.has(identity)){keep.add(seen.get(identity));keep.add(index);}
+    seen.set(identity,index);
   }
-  if (note.schema !== 'osgk-working-observation/v1') fail('unsupported-private-schema', { detail: INCOMPATIBLE });
-  validateBinding(note.binding);
-  if (!same(note.binding, binding) || !Number.isSafeInteger(note.generation) || note.generation < 0 || typeof note.absent !== 'boolean') {
-    fail('observation-note-invalid', { detail: INVALID_NOTE });
-  }
-  const core = note.core;
-  if (!core || Object.keys(core).length !== 3 || !['repository', 'worktree', 'branch'].every(key => Object.hasOwn(core, key)) ||
-      core.repository !== binding.repository || core.worktree !== binding.worktree ||
-      !(core.branch === null || typeof core.branch === 'string')) fail('observation-note-invalid', { detail: INVALID_NOTE });
-  if (!/^[a-f0-9]{64}$/u.test(note.sourceIdentity) || !['A', 'B', 'C', 'D', 'E'].includes(note.procedure) || !Array.isArray(note.facts)) fail('observation-note-invalid', { detail: INVALID_NOTE });
-  const allowed = ['repository.identity', 'worktree.identity', 'git.branch', 'runtime.codex-paseo', 'session.binding', 'target.catalog'];
-  const ids = note.facts.map(fact => fact.definition);
-  if (new Set(ids).size !== ids.length || ids.some(id => !allowed.includes(id)) || allowed.slice(0, 5).some(id => !ids.includes(id)) ||
-      (note.procedure === 'A') !== ids.includes('target.catalog')) fail('observation-note-invalid', { detail: INVALID_NOTE });
-  for (const fact of note.facts) validateObservation(fact);
-  const factValue = id => note.facts.find(fact => fact.definition === id)?.value;
-  if (factValue('repository.identity') !== core.repository || factValue('worktree.identity') !== core.worktree || factValue('git.branch') !== core.branch ||
-      !same(factValue('session.binding'), { repository: binding.repository, worktree: binding.worktree, codexThread: binding.codexThread, paseoAgent: binding.paseoAgent })) {
-    fail('observation-note-invalid', { detail: INVALID_NOTE });
-  }
-  return note;
-}
-
-export async function withWorkingSession({ binding, env = process.env, run }) {
-  validateBinding(binding);
-  const path = sessionPath(binding, env);
-  // Diagnose incompatible record/note before creating any storage or lock.
-  await readWorkingSession(binding, env);
-  const notePath = observationPath(binding, env);
-  if (await privateDirectoryIfPresent(dirname(path), 'unsafe-session-directory')) {
-    const existing = await read(notePath);
-    if (existing) validateWorkingObservation(existing, binding);
-  }
-  await privateDirectory(dirname(path), 'unsafe-session-directory');
-  const lockPath = `${path}.lock`;
-  let lock;
-  try { lock = await open(lockPath, 'wx', 0o600); }
-  catch (error) {
-    if (error.code === 'EEXIST') fail('session-update-in-progress');
-    throw error;
-  }
-  try {
-    const record = await readWorkingSession(binding, env);
-    const existing = await read(notePath);
-    if (existing) validateWorkingObservation(existing, binding);
-    return await run({
-      record,
-      readNote: async () => {
-        const current = await read(notePath);
-        if (!current) fail('observation-note-missing', { detail: STALE });
-        return validateWorkingObservation(current, binding);
-      },
-      writeRecord: async value => {
-        validateWorkingRecord(value);
-        if (!same(value.binding, binding)) fail('wrong-session');
-        await atomicPrivateWrite(dirname(path), path, `${JSON.stringify(value, null, 2)}\n`);
-      },
-      writeNote: async value => {
-        validateWorkingObservation(value, binding);
-        await atomicPrivateWrite(dirname(path), notePath, `${JSON.stringify(value, null, 2)}\n`);
-      },
-    });
-  } finally {
-    await lock.close();
-    await unlink(lockPath).catch(() => {});
-  }
-}
-
-export function verifyWorkingObservation(note, record, core, definition) {
-  const currentProcedure = note.procedure === 'A' ? 'A' : profileFor(definition, record?.state ?? null).letter;
-  if (!same(note.core, core) || note.generation !== (record?.generation ?? 0) || note.absent !== !record || note.procedure !== currentProcedure) {
-    fail('stale-working-observation', { detail: STALE });
-  }
+  return tail.filter((_entry,index)=>keep.has(index));
 }

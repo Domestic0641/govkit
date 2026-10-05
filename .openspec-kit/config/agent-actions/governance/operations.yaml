@@ -1,0 +1,87 @@
+operations:
+  retrieve:
+    options: []
+    effects:
+      - "session-history-read"
+      - "native-action-entry-append"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.pi-paseo"
+      - "session.binding"
+    effectContract: "retrieve"
+  establish:
+    options:
+      - "--state"
+    effects:
+      - "session-history-read"
+      - "native-action-entry-append"
+    facts:
+      - "repository.identity"
+      - "worktree.identity"
+      - "git.branch"
+      - "runtime.pi-paseo"
+      - "session.binding"
+    effectContract: "establish"
+  render-header:
+    options:
+      - "--result"
+    effects: []
+    facts: []
+    effectContract: "pure"
+  render-footer:
+    options:
+      - "--frame"
+      - "--disposition"
+    effects: []
+    facts: []
+    effectContract: "pure"
+  catalog:
+    options:
+      - "--action"
+    effects: []
+    facts: []
+    effectContract: "pure"
+obsoleteOptions: {}
+failureFixes:
+  route-unsupported: "Use a qualified canonical entry; establish fresh."
+  working-source-context-changed: "Sources changed since available preparation; prepare again before submission."
+  unsupported-confirm-frame-operation: "Use catalog to inspect current commands. Reset and snapshot are retired."
+effectContracts:
+  retrieve:
+    preconditions: "Current required facts and source integrity; history is optional."
+    reads:
+      - "declared sources"
+      - "current facts"
+      - "bounded native history projection"
+    writes:
+      - "native compact custom entry through Pi adapter, when available"
+    fields: "No accepted-state or observation-note write."
+    noOp: "No project, model or network effects."
+    postconditions: "Instructions served; no semantic compliance inferred."
+    failure: "Disclose actual result and unavailable recording; never replay effects."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  establish:
+    preconditions: "Current required facts and source integrity; history is optional."
+    reads:
+      - "declared sources"
+      - "current facts"
+      - "bounded native history projection"
+    writes:
+      - "native compact custom entry through Pi adapter, when available"
+    fields: "No accepted-state or observation-note write."
+    noOp: "No project, model or network effects."
+    postconditions: "Validated current determination or preparation, with separate recording status."
+    failure: "Disclose actual result and unavailable recording; never replay effects."
+    handler: ".openspec-kit/lib/agent-action-runtime/working-confirm.mjs#runWorking"
+  pure:
+    preconditions: "Valid supplied data and safe declared sources."
+    reads:
+      - "declared sources"
+    writes: []
+    fields: "No accepted-state or observation-note write."
+    noOp: "No project, model or network effects."
+    postconditions: "Instructions served; no semantic compliance inferred."
+    failure: "Disclose actual result and unavailable recording; never replay effects."
+    handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#familyCatalog"

@@ -1,3 +1,4 @@
+import { readInstructionSource as safeSource, instructionSection as slice, renderDeclaredAction } from './template.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { resolve, relative, isAbsolute } from 'node:path';
 
@@ -6,10 +7,9 @@ function keys(value, expected, label) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !expected.includes(key)) || expected.some(key => !Object.hasOwn(value, key))) fail(label);
 }
 export function profileFor(definition, state) {
-  const mode = state?.workingMode ?? 'none';
-  const matches = Object.entries(definition.procedures).filter(([, item]) => item.workingMode === mode);
-  if (matches.length !== 1) fail('profile');
-  return { letter: matches[0][0], ...matches[0][1] };
+  const routeName = state ? stateVariant(state) : 'empty';
+  const action = definition.actions[definition.routes[routeName].action];
+  return { action: definition.routes[routeName].action, facts: [...new Set([...action.mechanicalFacts,...action.visibleFacts])], factPurpose: state ? 'Prior determination is context, not permission.' : 'For target selection and compatible entry: compare matching existing targets or propose a new target. Coverage limits cannot prove absence. Branch supports placement, not intent.' };
 }
 function stateVariant(state) {
   if (!state) fail('state');
@@ -22,27 +22,6 @@ export function classifyResult(result) {
   if (!['observed', 'cleared', 'no-op'].includes(result.status)) fail('result-status');
   return result.state === null ? 'empty' : stateVariant(result.state);
 }
-async function safeSource(root, path) {
-  if (typeof path !== 'string' || isAbsolute(path) || path.includes('\\') || path.includes('\0') || path.split('/').includes('..') || !path.startsWith('.openspec-kit/')) fail('source-path');
-  const actualRoot = await realpath(root), actual = await realpath(resolve(root, path)), rel = relative(actualRoot, actual);
-  if (rel === '..' || rel.startsWith('../')) fail('source-path');
-  return readFile(actual, 'utf8');
-}
-function headings(text) {
-  let fence = false;
-  return text.split('\n').flatMap((line, index) => {
-    if (/^\s*```/u.test(line)) { fence = !fence; return []; }
-    const match = !fence && /^(#{1,6}) (.+)$/u.exec(line);
-    return match ? [{ level: match[1].length, title: match[2], index }] : [];
-  });
-}
-const slug = title => title.toLowerCase().replace(/<[^>]*>/gu, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/gu, '-');
-function slice(text, title, anchor = false) {
-  const list = headings(text), found = list.filter(item => (anchor ? slug(item.title) : item.title) === title);
-  if (found.length !== 1) fail(`section:${title}`);
-  const start = found[0], end = list.find(item => item.index > start.index && item.level <= start.level);
-  return text.split('\n').slice(start.index + (anchor ? 0 : 1), end?.index).join('\n').trim();
-}
 export async function validateFamily(root, definition) {
   for (const key of ['actions','routes','predicates','effectContracts']) if (!definition[key] || typeof definition[key] !== 'object' || Array.isArray(definition[key])) fail(key);
   const destinations = new Set([...Object.keys(definition.actions), ...Object.keys(definition.operations), 'current-workflow-or-discussion','owner-question','healthy-continuation','selected-entry-skill','target-discussion-only','owner-started-fresh-session']);
@@ -54,14 +33,14 @@ export async function validateFamily(root, definition) {
     for (const field of ['sections','rules','visibleFacts','mechanicalFacts','outgoing']) if (!Array.isArray(action[field])) fail(`${id}:${field}`);
     for (const field of ['inputs','variants']) if (!action[field] || typeof action[field] !== 'object' || Array.isArray(action[field])) fail(`${id}:${field}`);
     const text = await safeSource(root, action.path);
-    if (!Array.isArray(action.sections) || new Set(action.sections).size !== action.sections.length || JSON.stringify(headings(text).filter(h=>h.level===2).map(h=>h.title)) !== JSON.stringify(action.sections)) fail(`${id}:sections`);
+    if (!Array.isArray(action.sections) || new Set(action.sections).size !== action.sections.length || JSON.stringify(text.split('\n').flatMap(line=>/^## (.+)$/u.exec(line)?.slice(1)??[])) !== JSON.stringify(action.sections)) fail(`${id}:sections`);
     for (const name of action.sections) slice(text, name);
     for (const [variant, sections] of Object.entries(action.variants)) if (!/^[a-z]+(?:-[a-z]+)*$/u.test(variant) || !Array.isArray(sections) || !sections.length || new Set(sections).size !== sections.length || sections.some(name=>!action.sections.includes(name))) fail(`${id}:variant`);
     const placeholders = [...text.matchAll(/\{\{([^}]+)\}\}/gu)].map(m=>m[1]);
     if (placeholders.some(name => !Object.hasOwn(action.inputs, name) || action.inputs[name].type === 'agent-context')) fail(`${id}:placeholder`);
     for (const [name, input] of Object.entries(action.inputs)) {
       keys(input,['type','provenance'],`${id}:input:${name}`);
-      if (!['validated-working-state-or-null','nullable-string','safe-skill-path-or-null','string','finite-result','agent-context'].includes(input.type) || !['validated result','git.branch observation','validated route metadata','actual placement result','actual handler error','actual persistence stage','latest authentic message; never caller input','owning workflow evidence; never caller input','authentic direction; never caller input'].includes(input.provenance)) fail(`${id}:input`);
+      if (!['validated-working-state-or-null','nullable-string','safe-skill-path-or-null','string','finite-result','agent-context'].includes(input.type) || !['validated result','git.branch observation','validated route metadata','actual placement result','actual handler error','actual handler result','latest authentic message; never caller input','owning workflow evidence; never caller input','authentic direction; never caller input'].includes(input.provenance)) fail(`${id}:input`);
     }
     for (const rule of action.rules) {
       keys(rule,['path','anchor','delivery'],`${id}:rule`);
@@ -86,7 +65,6 @@ export async function validateFamily(root, definition) {
     const [path,symbol] = effect.handler.split('#'); if (!symbol || !(await safeSource(root,path)).includes(`function ${symbol}(`) || !Array.isArray(effect.reads) || !Array.isArray(effect.writes) || ['preconditions','fields','noOp','postconditions','failure'].some(k=>typeof effect[k] !== 'string' || !effect[k])) fail(`effect:${name}`);
   }
   for (const [name, operation] of Object.entries(definition.operations)) if (!Object.hasOwn(definition.effectContracts,operation.effectContract)) fail(`operation:${name}:effect-contract`);
-  for (const profile of Object.values(definition.procedures)) if (definition.actions[profile.action]?.path !== profile.path) fail('profile-source');
   return sources;
 }
 export async function renderFamilyAction(root, definition, routeName, values = {}) {
@@ -96,34 +74,20 @@ export async function renderFamilyAction(root, definition, routeName, values = {
   const text = await safeSource(root,action.path);
   const sections = [...action.variants[route.variant]];
   if (values.placement && route.action === 'governance.after-establishment') sections.push('Placement');
-  const interpolate = text => text.replace(/\{\{([^}]+)\}\}/gu, (_whole,name)=>{
-    if (!Object.hasOwn(action.inputs,name) || !Object.hasOwn(values,name) || typeof values[name] !== 'string') fail('input-value');
-    return values[name];
-  });
-  const bodies = sections.map(name=>interpolate(slice(text,name)));
-  const included = action.rules.filter(rule=>rule.delivery==='include');
-  let introduction = '';
-  for (const rule of included) {
-    const body = slice(await safeSource(root,rule.path),rule.anchor,true);
-    if (rule.anchor === 'clarification-reminder') introduction = body.split('\n').slice(1).join('\n').trim();
-    else bodies.push(body);
-  }
-  if (introduction) bodies.splice(1, 0, introduction);
-  return `Action: ${route.action}\n\n${bodies.join('\n\n')}\n`;
+  return renderDeclaredAction(root,action,route.action,sections,values);
 }
-export async function familyCatalog(root, definition, selected = null) {
+export async function familyCatalog(root, definition, selected = null, factCatalog = null) {
   const sources = await validateFamily(root,definition);
   if (selected !== null && !Object.hasOwn(definition.actions,selected)) fail('catalog-action');
   const actions = Object.fromEntries(Object.entries(definition.actions).filter(([id])=>selected===null||id===selected).map(([id,action])=>[id,{...action,source:sources[id],incoming:Object.entries(definition.routes).filter(([,route])=>route.action===id).map(([name,route])=>({name,...route})),incomingActions:Object.entries(definition.actions).flatMap(([from,value])=>value.outgoing.filter(edge=>edge.destination===id).map(edge=>({from,...edge})))}]));
-  const result = {family:definition.id,actions,operations:definition.operations,routes:definition.routes,predicates:definition.predicates,effectContracts:definition.effectContracts,profiles:definition.procedures};
+  const result = {family:definition.id,inputSchema:definition.inputSchema,resultSchema:definition.resultSchema,factCatalog,actions,operations:definition.operations,routes:definition.routes,predicates:definition.predicates,effectContracts:definition.effectContracts,sourcePaths:definition.sourcePaths};
   Object.defineProperty(result,'renderedAgent',{value:`# Governance family catalog\n\n${JSON.stringify(result,null,2)}\n`,enumerable:false});
   return result;
 }
 
 export async function familyReferences(root, definition) {
   const stages = {}, rules = new Map();
-  for (const [letter, profile] of Object.entries(definition.procedures)) {
-    const action = definition.actions[profile.action];
+  for (const [letter, action] of Object.entries(definition.actions)) {
     const selected = [];
     for (const reference of action.rules) {
       const id = `${reference.path}#${reference.anchor}`;

@@ -1,0 +1,61 @@
+id: "governance.establish-frame"
+purpose: "Determine complete mode, target and entry, compare prior state and check approval before guarded establishment or replacement."
+sections:
+  - "Introduction"
+  - "Common"
+variants:
+  default:
+    - "Introduction"
+    - "Common"
+inputs:
+  state:
+    type: "validated-working-state-or-null"
+    provenance: "validated result"
+  intent:
+    type: "agent-context"
+    provenance: "latest authentic message; never caller input"
+  workflow:
+    type: "agent-context"
+    provenance: "owning workflow evidence; never caller input"
+  scope:
+    type: "agent-context"
+    provenance: "authentic direction; never caller input"
+rules:
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "clarification-reminder"
+    delivery: "include"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "continue-or-stop"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "include"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "establish-a-governed-frame"
+    delivery: "include"
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "work-during-confirmation"
+    delivery: "reference"
+visibleFacts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "target.catalog"
+mechanicalFacts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "runtime.pi-paseo"
+  - "session.binding"
+outgoing:
+  - condition: "Complete destination reliably qualified"
+    destination: "establish"
+  - condition: "Missing meaning or approval"
+    destination: "owner-question"
+handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+instructionSource: ".openspec-kit/config/agent-actions/procedures/governance-establish-state.md"
+resultSchema: "osgk-working-confirmation-result/v2"

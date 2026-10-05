@@ -7,7 +7,7 @@ worktree; they do not change the active branch.
 
 ## Check the prerequisites
 
-OSGK supports Codex and Pi on Linux and Windows. Before you begin, install and
+The corrected confirmation candidate targets Pi through Paseo; route qualification remains a delivery gate. Before you begin, install and
 configure:
 
 - Git;
@@ -38,9 +38,10 @@ after the project installation is applied.
 
 Installation and upgrade project the governed-frame action files but do not
 create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
-credentials, or global harness settings. The supported Codex-through-Paseo
-adapter replaces one private observation note during confirmation. Reset and
-establishment write current state; installation itself creates neither. The managed template's universal entry sentence
+credentials, or global harness settings. The Pi adapter appends compact native action entries only during qualified
+operational calls. Installation creates no action history, changes no global
+trust or authentication, and does not purge owner snapshots or old private files.
+The managed template's universal entry sentence
 does not qualify other clients or enable default rollout. Client/platform
 qualification and the paired pre-default gate remain separate. See [governed
 frame confirmation](agent-action-runtime.md) for runtime and recovery limits.

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-action-invocation/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "invocationId",
+    "family",
+    "operation",
+    "action",
+    "variant",
+    "sourceIdentity",
+    "startedAt",
+    "completedAt",
+    "worktree",
+    "native",
+    "paseoAgent",
+    "inputs",
+    "facts",
+    "priorDeterminationRef",
+    "result",
+    "output",
+    "effects",
+    "recording"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "osgk-action-invocation/v1"
+    },
+    "invocationId": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "sourceIdentity": {
+      "type": "string"
+    },
+    "startedAt": {
+      "type": "string"
+    },
+    "completedAt": {
+      "type": "string"
+    },
+    "worktree": {
+      "type": "string"
+    },
+    "native": {
+      "type": "object"
+    },
+    "paseoAgent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "facts": {
+      "type": "array"
+    },
+    "priorDeterminationRef": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "result": {
+      "$ref": "action-invocation-result.schema.json"
+    },
+    "output": {
+      "type": "object"
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recording": {
+      "type": "object"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ## Governed entry
 
-The GOVERNED frame is recorded. Apply the user's current limits and permission before continuing.
+The GOVERNED determination is validated. Apply the user's current limits and permission before continuing.
 
 - For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
 - For the same continuing work, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
@@ -14,15 +14,15 @@ No workflow entry is authorized by this legacy nullable frame. Use `./osgk gover
 
 ## Operate
 
-The OPERATE mode is recorded. Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
+The OPERATE determination is validated. Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
 
 ## Direct
 
-The DIRECT mode is recorded. Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Apply [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) for any newly introduced protected implications, and preserve placement, overlap, security, publication and artifact-owner safeguards.
+The DIRECT determination is validated. Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Apply [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) for any newly introduced protected implications, and preserve placement, overlap, security, publication and artifact-owner safeguards.
 
 ## Read-only
 
-The READ-ONLY mode is recorded. Continue the standalone answer or inspection without mutation or operational effects, including discussion of protected meaning or named targets. Reuse this understanding if the user later authorizes a workflow. Questions within already authorized work retain that work's active mode.
+The READ-ONLY determination is validated. Continue the standalone answer or inspection without mutation or operational effects, including discussion of protected meaning or named targets. Reuse this understanding if the user later authorizes a workflow. Questions within already authorized work retain that work's active mode.
 
 ## Placement
 

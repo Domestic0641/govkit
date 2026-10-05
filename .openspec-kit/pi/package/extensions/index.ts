@@ -2,8 +2,11 @@ import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-age
 import { searchWithCurrentModelOpenAI } from "pi-web-access/openai-search.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import {
   createAgentSession,
+  createBashTool,
+  VERSION,
   DefaultResourceLoader,
   getAgentDir,
   ModelRuntime,
@@ -190,6 +193,7 @@ export function createOsgkIsolatedReview(
   timeoutMs = TIMEOUT_MS,
 ) {
   return function osgkIsolatedReview(pi: ExtensionAPI) {
+  registerActionBash(pi);
   registerMainWebTools(pi, dependencies);
   registerMainProgressGuidance(pi);
   let active = false;
@@ -320,6 +324,109 @@ export function createOsgkIsolatedReview(
     },
   });
   };
+}
+
+// Public Pi tool bridge. No confirmation hook, shell-command parser, model call,
+// second executor, transcript copy or persistent OSGK store.
+export function registerActionBash(pi: ExtensionAPI) {
+  const version = VERSION;
+  let forceFresh = true;
+  let eventReason = "startup";
+  let active = false;
+  let historyUncertain = false;
+  for (const event of ["session_start", "session_tree"] as const) pi.on(event, (event: any) => {
+    forceFresh = true;
+    historyUncertain = false;
+    eventReason = event.reason ?? "tree";
+  });
+  // Also cover fork/switch requests before the matching session_start arrives.
+  for (const event of ["session_before_fork", "session_before_switch"] as const) pi.on(event, () => {
+    forceFresh = true; eventReason = event;
+  });
+  const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number())});
+  pi.registerTool({
+    name: "bash",
+    label: "Bash",
+    description: "Execute bash commands through Pi's native bash tool.",
+    parameters,
+    async execute(toolCallId, params, signal, onUpdate, ctx) {
+      if (active) throw new Error("osgk-native-bash-overlap-unsupported");
+      active = true;
+      try {
+        const manager = ctx.sessionManager;
+        const branch = manager.getBranch();
+        const resultCallIds = branch.flatMap((entry: any) =>
+          entry.type === "message" && entry.message?.role === "toolResult" ? [entry.message.toolCallId] : []);
+        let entries = branch.filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action")
+          .map((entry: any) => ({id: entry.id, data: entry.data}));
+        let bridgeAvailable=true;
+        if(entries.length) {
+          try {
+          const {relevantNativeEntries}=await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/working-session.mjs")).href);
+          entries=relevantNativeEntries(entries,resultCallIds);
+          } catch {bridgeAvailable=false;}
+        }
+        const relevantIds=new Set(entries.map((entry:any)=>entry.id));
+        for(const entry of branch as any[]) if(entry.type==="message" && entry.message?.role==="toolResult" && entries.some((record:any)=>record.data?.native?.toolCallId===entry.message.toolCallId)) relevantIds.add(entry.id);
+        if(manager.getLeafId()) relevantIds.add(manager.getLeafId());
+        const envelope = {
+          schema: "osgk-pi-action-context/v1", piVersion: version,
+          sessionId: manager.getSessionId(), sessionFile: manager.getSessionFile() ?? null,
+          headerId: manager.getHeader()?.id ?? null, toolCallId, cwd: ctx.cwd,
+          leafId: manager.getLeafId(), ancestors: branch.filter((entry:any)=>relevantIds.has(entry.id)).map((entry: any) => entry.id),
+          eventReason, forceFreshContext: forceFresh || historyUncertain,
+          history: historyUncertain ? null : {entries, resultCallIds},
+          paseoAgent: process.env.PASEO_AGENT_ID ?? null,
+        };
+        const bounded = bridgeAvailable && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && version === "0.84.4";
+        const native = createBashTool(ctx.cwd, {spawnHook: spawn => {
+          const env = {...spawn.env};
+          delete env.OSGK_PI_ACTION_CONTEXT;
+          if (bounded) env.OSGK_PI_ACTION_CONTEXT = JSON.stringify(envelope);
+          return {...spawn, env};
+        }});
+        let toolResult: any, nativeError: any;
+        try { toolResult = await native.execute(toolCallId, params, signal, onUpdate); }
+        catch (error) { nativeError = error; }
+        let output = toolResult?.content?.map((item: any) => item.type === "text" ? item.text : "").join("") ?? nativeError?.message ?? "";
+        // Pi owns overflow output. Decode the explicit typed JSON, never infer a
+        // result by scraping rendered Governance instructions.
+        if (toolResult?.details?.fullOutputPath) output = readFileSync(toolResult.details.fullOutputPath, "utf8");
+        if (nativeError) output = output.replace(/\n\nCommand exited with code [0-9]+\s*$/u, "");
+        let transport: any;
+        try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK bash output. */ }
+        if (bounded && transport?.schema === "osgk-action-transport/v1") {
+          if (transport.invocation === null) {
+            const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
+            const result = validateWorkingResult(transport.result);
+            historyUncertain = true;
+            return {...toolResult,content:[{type:"text",text:transport.renderedAgent+"\nHistory recorded: false. "+result.historyReason+"\n"}],details:{...toolResult?.details,osgk:result}};
+          }
+          const {validateActionInvocation} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
+          const record = validateActionInvocation(transport.invocation);
+          if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd) throw new Error("osgk-native-result-context-mismatch");
+          let historyRecorded: boolean | "unknown" = false;
+          let reason = "Native append unavailable.";
+          try {
+            pi.appendEntry("osgk.action", record);
+            const visible = manager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action" && entry.data?.invocationId === record.invocationId);
+            historyRecorded = visible.length === 1 ? true : "unknown";
+            reason = historyRecorded === true ? "Entry visible in native memory; Pi may defer disk persistence." : "Append returned without one visible native entry.";
+          } catch {
+            historyRecorded = "unknown";
+            reason = "Append failed or listener threw; memory/disk outcome is ambiguous. No automatic retry.";
+          }
+          if (historyRecorded !== true) historyUncertain = true;
+          if (record.result.determination && historyRecorded === true) forceFresh = false;
+          const rendered = transport.renderedAgent + "\nHistory recorded: " + historyRecorded + ". " + reason + "\n";
+          if (nativeError) throw new Error(rendered);
+          return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
+        }
+        if (nativeError) { historyUncertain = true; throw nativeError; }
+        return toolResult;
+      } finally { active = false; }
+    },
+  });
 }
 
 export default createOsgkIsolatedReview();

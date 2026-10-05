@@ -1,0 +1,22 @@
+{
+  "openspec/changes/confirm-governed-frame/evidence/current-agent-journeys.capture.json": {
+    "archive": "openspec/changes/confirm-governed-frame/evidence/current-agent-journeys.pre-native.capture.json.gz",
+    "sha256": "6cb47e2f6698ca89f741477429a0b8ea68848da7882db29bbdd8d59fe45790c5",
+    "bytes": 1105724
+  },
+  "openspec/changes/confirm-governed-frame/evidence/current-agent-journeys.md": {
+    "archive": "openspec/changes/confirm-governed-frame/evidence/current-agent-journeys.md.pre-native.gz",
+    "sha256": "f03ac462099a1b9ba26a88e7a67da6095ab859a4e0106bc78a1d5de1632bcbeb",
+    "bytes": 63052
+  },
+  "openspec/changes/confirm-governed-frame/evidence/current-action-review.html": {
+    "archive": "openspec/changes/confirm-governed-frame/evidence/current-action-review.html.pre-native.gz",
+    "sha256": "71b1156fe1f596b401bd586c813e97ccf3b2daff90e628edd9c0a1dde0dff062",
+    "bytes": 291848
+  },
+  "openspec/changes/confirm-governed-frame/evidence/current-action-review.sources.json": {
+    "archive": "openspec/changes/confirm-governed-frame/evidence/current-action-review.sources.json.pre-native.gz",
+    "sha256": "e72bf7de61fbce48fd884488cee99068e35fcf709063e3cf199831af29bd7fb5",
+    "bytes": 3830
+  }
+}

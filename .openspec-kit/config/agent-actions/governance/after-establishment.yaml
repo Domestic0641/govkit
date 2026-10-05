@@ -1,0 +1,63 @@
+id: "governance.after-establishment"
+purpose: "Qualify initial entry versus current-workflow restoration after actual persistence."
+sections:
+  - "Governed entry"
+  - "Governed discussion"
+  - "Operate"
+  - "Direct"
+  - "Read-only"
+  - "Placement"
+variants:
+  governed-entry:
+    - "Governed entry"
+  governed-discussion:
+    - "Governed discussion"
+  operate:
+    - "Operate"
+  direct:
+    - "Direct"
+  read-only:
+    - "Read-only"
+inputs:
+  state:
+    type: "validated-working-state-or-null"
+    provenance: "validated result"
+  placement:
+    type: "string"
+    provenance: "actual placement result"
+  workflow:
+    type: "agent-context"
+    provenance: "owning workflow evidence; never caller input"
+  entrySkill:
+    type: "safe-skill-path-or-null"
+    provenance: "validated route metadata"
+rules:
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "continue-or-stop"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "working-mode-transition-approval"
+    delivery: "reference"
+visibleFacts: []
+mechanicalFacts:
+  - "repository.identity"
+  - "worktree.identity"
+  - "git.branch"
+  - "runtime.pi-paseo"
+  - "session.binding"
+outgoing:
+  - condition: "Genuine initial or new governed non-null entry"
+    destination: "selected-entry-skill"
+  - condition: "Same continuing work restored"
+    destination: "current-workflow-or-discussion"
+  - condition: "Legacy nullable entry requires current mode selection"
+    destination: "establish"
+  - condition: "Mode, target or entry changes or conflicts with current intent"
+    destination: "establish"
+handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
+boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
+instructionSource: ".openspec-kit/config/agent-actions/procedures/governance-after-establishment.md"
+resultSchema: "osgk-working-confirmation-result/v2"

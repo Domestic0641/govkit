@@ -9,7 +9,7 @@ import { actionRegistry as defaultActionRegistry } from './interfaces.mjs';
 import { validateSchemaDefinition } from './contracts.mjs';
 
 const SUPPLIERS = new Set(['git','environment','caller','osgk-preflight','openspec','openspec-status','openspec-apply']);
-const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','status plus nullable Codex-thread and Paseo-agent identifiers','repository/worktree and nullable Codex-thread/Paseo-agent object','qualified absent status or committed UTF-8 snapshot content','compact governed target and placement inventory','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
+const VALUE_CONTRACTS = new Set(['absolute repository-root path string','canonical absolute worktree path string','branch-name string or null for detached HEAD','40-character lowercase hexadecimal commit ID','array of Git porcelain-v1 status lines','qualified Pi adapter status and nullable native session/call identities','repository/worktree and nullable native Pi session/call object','compact governed target and placement inventory','structured OpenSpec version and compatibility status','structured Doctor health status','selected schema identity and source','matching selected change identity and root','ordered structured artifact inventory','structured total complete remaining tasks and state']);
 const FRESHNESS = new Set(['session-binding','every-confirmation','head-bound','invocation']);
 const FAILURES = new Set(['unknown','blocker','unsupported','qualified-absence','conflict']);
 const APPLICABILITY = new Set(['always','openspec-target','openspec-change']);
@@ -134,7 +134,7 @@ async function contained(root, path) {
   if (rel === '..' || rel.startsWith('../')) throw new Error('unsafe-canonical-rule-path');
   return full;
 }
-async function containedFile(root, path) {
+export async function containedFile(root, path) {
   const full = await contained(root, path); const [actualRoot, actual] = await Promise.all([realpath(root), realpath(full)]); const rel = relative(actualRoot, actual);
   if (rel === '..' || rel.startsWith('../')) throw new Error('unsafe-canonical-rule-path');
   return actual;
@@ -147,17 +147,21 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const path = await containedFile(root, `.openspec-kit/config/agent-actions/${id}.yaml`);
   const action = parseActionYaml(await readFile(path, 'utf8'), contract);
   if (action.schema !== 'osgk-agent-action/v1' || action.id !== id || action.inputSchema !== contract.inputSchema || action.resultSchema !== contract.resultSchema || action.failureRoute !== contract.failureRoute) throw new Error('unsupported-action-contract');
-  if (id === 'governance.confirm-frame' && (!action.procedures || Object.keys(action.procedures).join('') !== 'ABCDE')) throw new Error('working-procedures-invalid');
+  const sourcePaths = [`.openspec-kit/config/agent-actions/${id}.yaml`];
   if (id === 'governance.confirm-frame') {
-    const expectedModes = { A: 'none', B: 'governed', C: 'operate', D: 'direct', E: 'read-only' };
-    for (const [letter, procedure] of Object.entries(action.procedures)) {
-      const keys = ['path', 'workingMode', 'facts', 'factPurpose', 'action'];
-      if (!procedure || keys.some(key => !Object.hasOwn(procedure, key)) || Object.keys(procedure).some(key => !keys.includes(key)) ||
-          procedure.workingMode !== expectedModes[letter] || typeof procedure.path !== 'string' ||
-          !procedure.path.startsWith('.openspec-kit/config/agent-actions/procedures/') || procedure.path.split('/').includes('..') ||
-          !Array.isArray(procedure.facts) || new Set(procedure.facts).size !== procedure.facts.length ||
-          procedure.facts.some(fact => !action.facts.includes(fact)) ||
-          typeof procedure.factPurpose !== 'string' || !procedure.factPurpose.trim()) throw new Error('working-procedure-declaration-invalid');
+    const operationSource = action.operationSource;
+    if (operationSource !== '.openspec-kit/config/agent-actions/governance/operations.yaml') throw new Error('unsafe-operation-source');
+    const declarations = parseReadableYaml(await readFile(await containedFile(root, operationSource), 'utf8'));
+    if (Object.keys(declarations).sort().join(',') !== 'effectContracts,failureFixes,obsoleteOptions,operations') throw new Error('action-operation-contract-invalid');
+    Object.assign(action, declarations);
+    sourcePaths.push(operationSource);
+    for (const [childId, childPath] of Object.entries(action.actions)) {
+      if (!childPath.startsWith('.openspec-kit/config/agent-actions/governance/') || !childPath.endsWith('.yaml')) throw new Error('unsafe-action-child');
+      const child = parseReadableYaml(await readFile(await containedFile(root, childPath), 'utf8'));
+      if (child.id !== childId || child.resultSchema !== action.resultSchema) throw new Error('action-child-family-mismatch');
+      const { id: ignored, instructionSource, resultSchema, ...declaration } = child;
+      action.actions[childId] = { ...declaration, path: instructionSource };
+      sourcePaths.push(childPath);
     }
   }
   if (action.permittedEffects.some((effect) => !contract.permittedEffects.includes(effect))) throw new Error('unsupported-action-effect');
@@ -165,10 +169,8 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   if (Object.entries(action.failureFixes).some(([code, fix]) => !/^[a-z]+(?:-[a-z]+)*$/u.test(code) || typeof fix !== 'string' || !fix.trim())) throw new Error('action-fix-contract-invalid');
   for (const [operation, details] of Object.entries(action.operations)) {
     if (!/^[a-z]+(?:-[a-z]+)*$/u.test(operation) || !Array.isArray(details.options) || details.options.some((option) => typeof option !== 'string' || !/^--[a-z]+(?:-[a-z]+)*$/u.test(option)) || new Set(details.options).size !== details.options.length || !Array.isArray(details.effects) || details.effects.some((effect) => !action.permittedEffects.includes(effect)) || (details.facts !== undefined && (!Array.isArray(details.facts) || details.facts.some((fact) => typeof fact !== 'string')))) throw new Error('action-operation-contract-invalid');
-    if (operation !== 'snapshot' && details.effects.includes('checkpoint-projection-write')) throw new Error('undeclared-checkpoint-projection-write');
     if (operation !== 'requalify' && details.effects.includes('qualification-packet-write')) throw new Error('undeclared-qualification-packet-write');
   }
-  if (action.operations.snapshot && !action.operations.snapshot.effects.includes('checkpoint-projection-write')) throw new Error('snapshot-effect-missing');
   if (action.operations.requalify && !action.operations.requalify.effects.includes('qualification-packet-write')) throw new Error('qualification-packet-effect-missing');
   if (id === 'governance.confirm-frame') await localSchemaClosure(root, contract.schemaPaths, true);
   const catalog = parseReadableYaml(await readFile(await containedFile(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
@@ -191,7 +193,8 @@ export async function loadAction(root, id = 'governance.confirm-frame', options 
   const procedures = await loadProcedures(root, action);
   if (id === 'governance.confirm-frame') await validateFamily(root, action);
   const references = id === 'governance.confirm-frame' ? await familyReferences(root, action) : await referencedInstructions(root, procedures, catalog, action);
-  return { action, catalog, canonicalRules: references.rules, stages: references.stages, procedures, source: await realpath(path) };
+  Object.defineProperty(action,'sourcePaths',{value:sourcePaths,enumerable:false});
+  return { action, catalog, canonicalRules: references.rules, stages: references.stages, procedures, source: await realpath(path), sourcePaths };
 }
 
 export async function assembleContext({ root, priorRecord = null, observations, targetFacts = [], candidateHint = null, actionId = 'governance.confirm-frame', actionRegistry, factRegistry }) {
@@ -225,4 +228,80 @@ export async function assembleContext({ root, priorRecord = null, observations, 
   const qualificationInput = { presentationSource, action: loaded.action, procedures: procedureIdentity, presentations, applicability, canonicalRules: loaded.canonicalRules.map(({ text, ...identity }) => identity), submission: boundSubmission };
   const digestInput = { ...qualificationInput, candidateHint, priorGeneration: priorRecord?.generation ?? 0, observations: observations.map(({ observedAt, ...observation }) => observation) };
   return { schema: contract.contextSchema, action: loaded.action.id, candidateHint, order, sections, instructionContract, qualificationDigest: createHash('sha256').update(JSON.stringify(qualificationInput)).digest('hex'), contextDigest: createHash('sha256').update(JSON.stringify(digestInput)).digest('hex'), complete: true, completionMarker: contract.completionMarker };
+}
+
+// One serving boundary for finite families. Policy and semantic determination
+// stay with the family callback; native persistence stays with the host adapter.
+export async function serveAction({ root, loaded, operation, native, resolveResult, renderFailure }) {
+  const { randomUUID } = await import('node:crypto');
+  const startedAt = new Date().toISOString();
+  const sourceIdentity = await actionSourceIdentity(root,loaded);
+  const invocationId = randomUUID();
+  const recording = { historyRecorded: native.verified ? 'unknown' : false, reason: native.verified ? 'Native append pending; disk durability is not established.' : native.reason, durability: native.verified ? 'unknown' : 'unavailable' };
+  const { validateActionInvocation } = await import('./contracts.mjs');
+  const makeRecord = ({ result, renderedAgent, action, variant, facts = [], inputs = {}, priorDeterminationRef = null }) => validateActionInvocation({
+    schema:'osgk-action-invocation/v1',invocationId,family:loaded.action.id,operation,action,variant,sourceIdentity,startedAt,completedAt:new Date().toISOString(),
+    native:{sessionId:native.verified?native.sessionId:null,toolCallId:native.verified?native.toolCallId:null,resultRef:native.verified?{toolCallId:native.toolCallId}:null},
+    paseoAgent:native.paseoAgent??null,worktree:root,inputs,
+    facts:facts.map(fact=>{
+      const raw=JSON.stringify(fact.value), inline=Buffer.byteLength(raw)<=4096;
+      return {definition:fact.definition,definitionDigest:fact.definitionDigest,source:fact.source,supplier:fact.supplier,observedAt:fact.observedAt,capture:inline?'inline':'digest-only',value:inline?fact.value:null,bytes:Buffer.byteLength(raw),sha256:createHash('sha256').update(raw).digest('hex')};
+    }),priorDeterminationRef,result,
+    output:{bytes:Buffer.byteLength(renderedAgent),sha256:createHash('sha256').update(renderedAgent).digest('hex'),capture:'digest-only',scope:'runtime-rendered-instructions'},
+    effects:result.effects??[],recording,
+  });
+  try {
+    const resolved = await resolveResult({ sourceIdentity, recording });
+    let invocation;
+    try { invocation = makeRecord(resolved); }
+    catch (error) {
+      if (error.code !== 'action-entry-too-large') throw error;
+      resolved.result.historyRecorded=false;
+      resolved.result.historyReason='Compact entry exceeds its contract or 64 KiB limit; current determination remains valid.';
+      resolved.result.historyDurability='unavailable';
+    }
+    Object.defineProperty(resolved.result,'renderedAgent',{value:resolved.renderedAgent,enumerable:false});
+    return { ...resolved.result, renderedAgent:resolved.renderedAgent, invocation };
+  } catch (error) {
+    const renderedAgent = error.fix ?? (renderFailure ? await renderFailure(error) : `Diagnostic: ${error.code??error.message}. Stop dependent work; no semantic determination was made.`);
+    error.fix = renderedAgent;
+    error.invocation = makeRecord({ result:{kind:'error',code:error.code??error.message,determination:null},renderedAgent,action:'governance.recover-result',variant:'unchanged' });
+    throw error;
+  }
+}
+function frameSchemaPaths() {
+  return ['working-state-input','working-confirmation-result'].map(name=>`.openspec-kit/config/agent-actions/schemas/${name}.schema.json`);
+}
+
+// Optional outward observation only. No service, queue or current-context input.
+export async function telemetryProjection(record) {
+  try {
+    const {validateActionInvocation}=await import('./contracts.mjs');
+    validateActionInvocation(record);
+    const hash=value=>createHash('sha256').update(String(value)).digest('hex');
+    return {
+      schema:'osgk-action-telemetry/v1',available:true,invocationId:record.invocationId,
+      family:record.family,operation:record.operation,action:record.action,variant:record.variant,
+      sourceIdentity:record.sourceIdentity,startedAt:record.startedAt,completedAt:record.completedAt,
+      correlation:{session:record.native.sessionId?hash(record.native.sessionId):null,toolCall:record.native.toolCallId,worktree:hash(record.worktree),paseo:record.paseoAgent?hash(record.paseoAgent):null},
+      result:{kind:record.result.kind,mode:record.result.determination?.workingMode??null,semanticApplicability:record.result.semanticApplicability??'not-recorded'},
+      output:record.output,recording:record.recording,
+      facts:record.facts.map(fact=>({definition:fact.definition,sha256:fact.sha256,capture:fact.capture})),
+    };
+  } catch { return {schema:'osgk-action-telemetry/v1',available:false,reason:'Invocation projection unavailable.'}; }
+}
+
+export async function actionSourceIdentity(root,loaded) {
+  const paths = [...new Set([
+    ...loaded.sourcePaths,
+    '.openspec-kit/config/agent-actions/facts.yaml',
+    ...Object.values(loaded.action.actions).map(action => action.path),
+    ...Object.values(loaded.action.actions).flatMap(action => action.rules.map(rule => rule.path)),
+    ...['action','contracts','facts','interfaces','template','render','governance-family','working-confirm','working-session','session','routes','targets'].map(name => `.openspec-kit/lib/agent-action-runtime/${name}.mjs`),
+    '.openspec-kit/pi/package/extensions/index.ts',
+    ...Object.values(await localSchemaClosure(root, [...frameSchemaPaths(),'.openspec-kit/config/agent-actions/schemas/action-invocation.schema.json','.openspec-kit/config/agent-actions/schemas/action-history-context.schema.json'])).map(item => item.path),
+  ])].sort();
+  const digest = createHash('sha256');
+  for (const path of paths) digest.update(path).update(await readFile(await containedFile(root,path))).update('\0');
+  return digest.digest('hex');
 }

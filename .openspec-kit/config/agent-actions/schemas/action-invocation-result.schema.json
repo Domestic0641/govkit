@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-action-invocation-result/v1",
+  "type": "object",
+  "required": [
+    "kind",
+    "determination"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "kind": {
+      "enum": [
+        "instructions-served",
+        "determination-validated",
+        "determination-recorded",
+        "error",
+        "incomplete"
+      ]
+    },
+    "determination": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

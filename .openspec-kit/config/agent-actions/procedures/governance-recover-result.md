@@ -1,23 +1,19 @@
 ## Common
 
-Stop work that depends on unresolved state or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; an error does not by itself show whether a write succeeded.
+Stop work that depends on unresolved determination or permission. Obey the user's restrictions and withdrawn permission. Use the actual outcome below; unavailable history does not establish semantic success.
 
 ## Unchanged
 
-The command did not change accepted state. Resolve the diagnostic within existing authority. If a fresh observation is needed, run `./osgk governance.confirm-frame`. For a state change, obtain establishment instructions again. Do not clear valid state merely to refresh it.
-
-## Cleared
-
-Accepted state was cleared, but establishment instructions are unavailable. Run `./osgk governance.confirm-frame` to observe the empty state and continue establishment. Do not use the previous frame as permission or claim rollback.
+The command refused the determination. Resolve the diagnostic within existing authority and establish fresh from current input, required facts and canonical evidence. Do not restore prior permission from history.
 
 ## Established
 
-The submitted state was recorded, but continuation instructions are unavailable. Run `./osgk governance.confirm-frame` to observe it and continue. Do not repeat establishment or undo the successful write. Use workflow evidence to recover the current position if needed; the entry is not a restart instruction.
+The current determination was validated, but output or history may be unavailable. Inspect an actually available matching native result, or establish fresh. Do not automatically repeat submission or replay effects. Use workflow evidence to recover the current position if needed; the entry is not a restart instruction.
 
 ## Uncertain
 
-The write outcome is unknown. Run `./osgk governance.confirm-frame` before dependent work. Do not repeat reset or establishment based on an assumed outcome.
+The invocation result is unknown. Establish fresh before dependent work. Do not replay effects or assume a determination succeeded.
 
 ## Incompatible
 
-Leave the record and note untouched. Stop dependent work and return the supported owner-started fresh-session handoff for the same qualified workspace, with applicable user direction and restrictions. Do not delete, repair, migrate or overwrite private records, or fabricate session identity.
+Preserve old state, note and historical snapshot bytes. Use the supported owner-started Pi route in the same qualified workspace, with applicable user direction and restrictions. Establish fresh; do not migrate old records into permission or fabricate session identity.

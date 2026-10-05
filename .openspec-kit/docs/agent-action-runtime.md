@@ -1,151 +1,133 @@
 # Confirmation runtime reference
 
-This reference is for maintainers of the confirmation command. User guidance is
-in [Get started](getting-started.md#understand-confirmation). Agent decisions
-come from the [governance rules](../standards/governed-routing.md) and returned
-procedures. The runtime observes and validates state; it does not interpret the
-user's message for the agent.
+The command serves canonical instructions and current facts. The agent qualifies
+owner direction and records a changed determination when needed. Prior Pi session
+history is context; it supplies no permission and proves no later agent work.
+See [Get started](getting-started.md#understand-confirmation) and the
+[Governance rules](../standards/governed-routing.md).
 
-## Commands and outputs
+## Commands and effects
 
-| Command | Result and permitted effect |
+| Command | Immediate result |
 | --- | --- |
-| `./osgk governance.confirm-frame` | Select the current-state procedure, deliver its declared instructions and any acquisition facts, and replace the sole private observation note. No accepted-state or project write. |
-| `./osgk governance.confirm-frame reset` | Clear accepted state under the observation guard and return the full establishment procedure with fresh context. |
-| `./osgk governance.confirm-frame establish` | Return establishment instructions, full relevant rules and target facts. Retain accepted state for comparison; replace only the observation note. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input against that fresh establishment observation; establish or replace state and refresh the note. Return after-establishment instructions. User approval is checked by the agent. |
-| `./osgk governance.confirm-frame snapshot` | Project live GOVERNED state for a separately authorized checkpoint. See the checkpoint section below. |
+| `./osgk governance.confirm-frame` | Serve the applicable procedure using optional current-branch context. No semantic applicability is attested. |
+| `./osgk governance.confirm-frame establish` | Serve acquisition instructions and current target facts; retain the prior determination for comparison. |
+| `./osgk governance.confirm-frame establish --state -` | Validate complete current semantic input, required facts, target/entry compatibility and source; return the determination and after-establishment instructions together. |
+| `./osgk governance.confirm-frame catalog --json` | Inspect declarations, exact instruction sources, variants, rule inclusion/reference, suppliers and effects without session or project effects. |
+| `render-header --result <path>` / `render-footer --frame <path> --disposition <path>` | Pure presentation of supplied validated data. |
 
-The agent invokes commands according to the returned procedure. Invocation and
-its clarification exception are defined in the managed `AGENTS.md` block; this
-reference is not a second agent procedure. Windows uses `osgk.cmd`.
+Windows uses `osgk.cmd`. Reset, snapshot and verify-snapshot are retired commands
+and fail clearly. There is no tracked-frame checkpoint prerequisite.
 
-## State and input contracts
+Ordinary confirmation is one native bash tool call. Serving continuation records
+`kind: instructions-served`, `determination: null` and
+`semanticApplicability: not-recorded`. An actual submission validates a full
+determination. Recording availability is separate from that semantic result.
+Input validity never authenticates approval; the agent owns that judgment.
 
-`osgk-working-state/v1` is a strict union. GOVERNED has `schema`, `workingMode`
-and `frame`. Other modes have only `schema` and `workingMode`, with values
-`operate`, `direct` or `read-only`. They reject target, scope and authority.
-Private absence is `state: null`, not another mode. The CLI supplies schema
-identifiers; establishment accepts semantic JSON without binding, generation,
-session token or hash.
+## Semantic input
 
-Non-governed example:
-
-```json
-{"workingMode":"operate"}
-```
-
-Governed example:
+The CLI accepts the existing four-mode union without mechanical IDs or tokens.
+GOVERNED carries only target, authorized entry and provenance:
 
 ```json
 {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan example-change."]}}}
 ```
 
-The inner frame uses `osgk-governed-frame/v5`. Its semantic fields are `target`
-and `authority`; their meaning belongs to the governance rules. JSON schemas
-under `config/agent-actions/schemas/` define accepted shapes. Activity, approved
-scope, restrictions and pending decisions remain in conversation or workflow
-records. Repository/worktree/session binding mismatch prevents reuse. Branch is factual
-placement evidence; it does not change the user's intent or mode. Standalone
-discussion uses READ-ONLY; nullable entry remains readable legacy compatibility.
+Other modes accept only `workingMode`, for example `{"workingMode":"operate"}`.
+Binding, generation, scope, hashes and native IDs are not semantic inputs. The
+CLI supplies `osgk-working-state/v1` and `osgk-governed-frame/v5` identities.
+Complete current checks permit fresh determination when preparation is missing.
+An available stale preparation rejects submission; it is a diagnostic context,
+not an authority token. Pending proposals never authorize affected work.
 
-## Instruction assembly
+## Source ownership
 
-Governance is one command family containing several semantic instruction actions. A command performs its declared mechanical operation and selects an action from the family manifest. The selected action supplies a complete source-owned procedure, typed inputs, applicable rule references and any bounded source variant.
+The sole family index is
+`config/agent-actions/governance.confirm-frame.yaml`. Seven explicit
+`governance/*.yaml` action children and `governance/operations.yaml` declare
+finite routes and effects. Markdown owns instructions. Every child, schema and
+relevant rule/runtime source participates in source integrity.
 
-The family manifest is `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml`. It is the authoritative inventory of command routes, action relationships and session effects. Inspect it directly or use the family catalog operation. Reverse “selected by” views are derived, not independently maintained.
+Shared `action.mjs` loads, validates and serves; `template.mjs` renders declared
+sources; `interfaces.mjs` dispatches and carries typed CLI results.
+`governance-family.mjs` selects finite Governance variants. There is no dynamic
+executor or second registry. Catalog distinguishes included rule text from
+reference-only dependencies. No action-selection result admits a workflow.
 
-Ordinary confirmation mechanically observes and validates stored state/context. It does not decide whether the latest authentic user message still fits that state. The selected healthy action contains the mode meaning and boundaries the agent must assess. Healthy confirmation prints no all-mode selection, target catalog or generic completion layer.
+## Pi adapter and context
 
-Establishment, four healthy modes, after-establishment and recovery have seven declared instruction actions. Establishment handles both initial selection and changes; there is no separate qualification action. Reset returns acquisition directly. Successful establishment returns post-establishment guidance directly; no extra command is needed to obtain it. Post-establishment mode/entry variants are selected from validated results, but initial-versus-restored workflow meaning is qualified by the agent from workflow evidence.
+The candidate targets pinned Pi 0.84.4 through Paseo 0.8.0 on the qualified host.
+The existing project-trusted extension wraps public `createBashTool`, preserving
+parameters, cancellation, updates and upstream execution. Its spawn hook replaces
+inherited `OSGK_PI_ACTION_CONTEXT` with native session/header/call/branch metadata,
+canonical cwd and separately observed Paseo identity. It never fabricates Codex
+or Pi IDs. The same-user trusted tool is the boundary, not protection against
+hostile code that can replace that user's extension.
 
-Canonical definitions remain in the Governance/shared-workflow standards. Action procedures make their ordered application explicit. Rule references do not automatically imply full-body inclusion. Substantive guidance is not assembled ad hoc in JavaScript; code validates, selects declared sources, interpolates facts and performs known storage operations.
+For bridged operational invocations, the CLI carries an explicit
+`osgk-action-transport/v1` JSON envelope through stdout. The wrapper decodes it,
+returns rendered instructions and appends a compact native entry within that
+same tool call. It does not scrape prose, parse shell commands or run a second
+command. Upstream native output owns full output; the custom entry carries its
+digest and call reference. Native overflow output remains upstream-owned.
 
-Parameters carry facts, not policies or permission. Bounded variants avoid duplicated actions where the job is unchanged. The runtime does not accept an arbitrary action, restoration or workflow-progress override from a caller.
+The non-model SDK fixture proves this wrapper round trip and native
+append/read/reopen behavior. Actual project-trust loading and the ordinary
+Paseo launch/resume route remain separately gated qualification. These fixture
+results do not certify product support or a Codex compatibility promise.
 
-Accepted state, observation note and checkpoint snapshot are different surfaces. The catalog reports their exact effects and implementation locations. State and note writes are individually atomic, not one multi-file transaction. Partial-success output identifies actual persisted state and never invents rollback.
+## History and limits
 
-Governance rules are stable during a supported session. This is not a hot-reload rule engine. Valid source references and an existing bounded integrity check are separate from generation, binding, branch and target-evidence safeguards. Adopt changed runtime sources through the supported qualified session boundary.
+Pi `appendEntry("osgk.action", record)` and `getBranch()` own persistence, ordering
+and lifetime. The shared schema is `osgk-action-invocation/v1`. It contains
+invocation/action/source identity, times, native correlation, bounded declared
+inputs/facts, prior determination reference, structured immediate result,
+digest-only output and recording status. Large fact values are explicitly
+digest-only; they are not exact captures. No raw dialogue, shell command,
+credentials, reasoning or transcript copy enters the custom entry.
 
-A–E may remain private observation-profile identifiers for compatibility; they are not the complete semantic action catalog. Current workflow/gate, scope, restrictions and decisions remain with their workflow/conversation owners rather than new frame fields.
+Each entry and relevant projection is at most 64 KiB of serialized UTF-8.
+Oversize or incomplete context is unusable, never silently truncated into
+reusable history. There is no OSGK history directory, accepted-state/note store,
+quota, expiry, cleanup lock, sequence allocator or transaction guarantee.
 
-Inspect without session effects:
+Only a matching current-branch determination with a visible terminal native tool
+result can inform continuation. A later non-governed determination replaces
+earlier governed context. Missing, malformed, duplicate, uncertain or mismatched
+history requires fresh determination. New/fork/tree/process-start/session-start
+resume establishes fresh; still-live pause/reattach may retain verified branch
+context. Branch location remains evidence, not owner intent.
 
-```sh
-./osgk governance.confirm-frame catalog
-./osgk governance.confirm-frame catalog --action governance.after-establishment
-```
+Append return proves neither disk durability nor exactly-once completion.
+`historyRecorded` is true, false or unknown, with a reason and durability
+qualification. Pi may defer persistence; a failure can leave an in-memory entry
+or occur after persistence. A valid current determination remains usable despite
+recording failure. The next invocation suppresses uncertain reuse. The wrapper supports one active
+bash execution per native session; overlap refuses visibly instead of selecting
+an arbitrary latest result. Lost output
+is recoverable only from an actually available matching native result. Unknown
+results are never replayed and old permission is never restored.
 
-Use `--json` for structured catalog data. Ordinary continuation JSON preserves
-state and its A–E profile; its `renderedAgent` is non-enumerable. Readable CLI
-output delivers the procedure. Establishment and preparation JSON include
-`renderedAgent`. A typed state alone is not a complete instruction consumer.
+## Lifecycle checkpoints and optional telemetry
 
-The catalog includes complete editable section sources, finite variants, input
-provenance, include/reference rules, command routes, derived incoming edges,
-possible outgoing edges, effect contracts and exact implementation locators.
-Reading a procedure creates no write; obtaining it through confirmation replaces
-the sole observation note and may initialize private directory/lock infrastructure.
-Catalog and pure header/footer rendering open no session storage.
+Lifecycle owners retain canonical scope, plans, reviews, evidence, trusted
+checkpoints and acceptance responsibilities. Historical snapshots remain Git
+evidence. Installation neither starts history nor purges owner snapshots or old
+private files.
 
+`telemetryProjection(record)` exposes sanitized
+`osgk-action-telemetry/v1` data to a separately authorized consumer. It performs no
+network IO and cannot affect runtime correctness. Telemetry owns collection,
+filtering and any outward service; it is never confirmation input.
 
-## Private effects and sequential use
-
-Confirmation writes or replaces at most one declared private observation note. It does not write accepted state, frame, provenance or project files. Reset writes empty state with an advanced generation only for nonempty state, then refreshes the note. Already-empty reset creates no accepted record and advances no generation. Establishment validates selected decision-bearing evidence, atomically writes complete state and refreshes the note. Short locks protect each comparison/write; no lock or authorization lease spans human waiting.
-
-Use one active governance decision per bound session. A new confirmation supersedes the old pending decision; finish or abandon it, and never use a replacement note for an older answer or queued command. Changed accepted generations, wrong binding and unsafe or missing notes refuse stale effects. Two overlapping decisions with unchanged generation are unsupported: an older command can consume the newer note. This limitation is procedural and voluntary, not mechanical protection. Distinct bound sessions have separate records; project overlap rules still govern shared effects.
-
-Current private storage is `osgk-working-state-record/v1`; the wrapper is `osgk-working-state/v1`. Only GOVERNED has the inner `osgk-governed-frame/v5`. Non-governed markers contain no frame, target, scope or authority. Explicit empty state is `state: null`, not a fifth mode. No transcript, directive registry, lifecycle ledger, mode history or supplemental receipt log is stored.
-
-## Checkpoint current GOVERNED state
-
-Only an authorized workflow checkpoint of live GOVERNED state calls `./osgk governance.confirm-frame snapshot`. It writes `.osgk/governed-frame.yaml` using `osgk-governed-frame-snapshot/v3` and returns path and SHA-256. It does not stage or commit. The workflow follows [Operations checkpoint rules](../standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run) to stage authorized paths and verify the committed blob.
-
-Snapshot refuses absent and non-governed state. Legitimate DIRECT or operational checkpoints do not fabricate a frame or snapshot. A tracked historical snapshot remains unchanged evidence and never revives cleared state, supplies current permission or proves acceptance.
-
-## Render declarations and control return
+## Declarations and control return
 
 [Shared workflow rules](../standards/workflow-rules.md#declare-the-complete-state-before-mutation)
-own the common Working mode, governed Target/Authorized workflow, Authority
-evidence, applicable Current workflow / gate, Branch and Checkpoint fields.
-Declarations add Approved scope; footers add Next recommended action and Control
-returned because. No competing prompt/change/roadmap-driven mode is displayed.
-
-The pure `render-header --result <path>` accepts a confirmation result with
-`state`, including non-governed modes. It renders the supplied validated state;
-prepared state is still the recorded comparison state, not an approved replacement. `render-footer --frame <path>
---disposition <path>` accepts a validated governed frame, or JSON `null` for a
-non-governed mode. Disposition requires `kind` (Complete, Approval required or
-Blocked), lowercase `workingMode`, `recommendedNextAction` and `reason`.
-`authorityEvidence` is required outside GOVERNED; governed provenance is always
-rendered and optional additional action approval may be supplied. Optional
-`workflowGate`, `branch` and `trustedCheckpoint` provide applicable context.
-Unknown legacy fields, missing authority and mode/frame contradictions refuse.
-The renderer reads or writes no session state and grants no permission.
-
-## Recover from failure
-
-A branch change alone retains the current mode. The receiving workflow checks
-checkout placement before effects. A branch change after an observation makes its
-guarded write stale; obtain fresh establishment instructions before submitting a
-replacement. Repository/worktree/session mismatches remain blockers.
-
-For a changed mode, target or entry, obtain `establish` instructions without
-input. Compare the proposed state with current state and verify user approval
-where required. Existing exact direction is sufficient; do not ask again. Only
-then submit complete state with `establish --state -`. Pending or rejected
-proposals leave accepted state unchanged, while stops and revocations apply
-immediately. A healthy note cannot authorize replacement. No reset is required;
-use reset only for deliberate clearing.
-
-Command failures stop dependent work. Malformed input, unsupported modes/entries,
-incomplete selected evidence, changed source facts, invalid binding/core/schema,
-stale observations and submission without establishment context cannot change accepted state.
-For stale observations or changed sources, rerun ordinary confirmation and follow
-the procedure for actual state; do not clear valid state solely to refresh it.
-
-After a lost or truncated result, confirm actual state normally. Do not replay establishment or revive an old frame. If reset cleared state but context/note refresh or rendering failed, report cleared state separately from unavailable establishment context. If establishment persisted state but note refresh or rendering failed, report established state separately from unavailable continuation context. Stop dependent transitions; ordinary confirmation reads actual state and refreshes the note. Never roll back successful state writes or use a consumed establishment note. During an empty interval, permit only authorized clarification/inspection needed for establishment. Revocations apply even when storage reconciliation fails.
-
-For an incompatible old private schema, leave the record and note untouched. Stop dependent work and return a handoff for the owner to start a genuinely fresh supported session in the same qualified workspace. Include current target/task context, authentic applicable permissions and restrictions, trusted checkpoint, unresolved decision and diagnostic. Transfer no old record, note, private tokens or authority inferred from them. Do not delete, repair, migrate or overwrite state, edit environment variables to invent identity, launch a replacement or monitor one.
-
-The owner starts the fresh session. Its receiver confirms normally, verifies actual workspace/session binding, reconstructs applicable meaning from authentic handoff and repository evidence and follows Governance establishment. The handoff grants no authority and bypasses no gate. If a fresh supported session is unavailable, report that concrete blocker; there is no same-session escape command or legacy reader.
+own the declaration/footer fields. The pure renderer changes no authority,
+workflow phase or session history. Header input contains `state`; footer input
+contains a validated governed frame or JSON `null` for non-governed work.
+Disposition requires `kind`, lowercase `workingMode`, `recommendedNextAction`
+and `reason`, plus authority evidence outside GOVERNED. Optional workflow gate,
+branch and trusted checkpoint are presentation context. Unknown fields and
+mode/frame contradictions refuse.

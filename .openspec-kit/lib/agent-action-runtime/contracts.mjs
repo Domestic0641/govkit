@@ -1,7 +1,7 @@
 const FRAME = 'osgk-governed-frame/v5';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const schemaMap = Object.fromEntries(['governed-frame','working-state','working-state-record','working-state-input','working-confirmation-result'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
+const schemaMap = Object.fromEntries(['governed-frame','working-state','working-state-input','working-confirmation-result','action-invocation','action-invocation-result','action-history-context'].map((name) => [name, require(`../../config/agent-actions/schemas/${name}.schema.json`)]));
 const SCHEMA_KEYS = new Set(['$schema','$id','$ref','title','type','const','enum','minimum','minLength','pattern','required','properties','additionalProperties','items','minItems','maxItems','contains','minContains','maxContains','allOf','oneOf','if','then']);
 
 function fail(code, details = {}) { const error = new Error(code); error.code = code; Object.assign(error, details); throw error; }
@@ -96,11 +96,6 @@ export function validatePublicSchemaValue(value, schema) {
   if (!schemaValid(value, schema)) fail('judgment-schema-invalid');
   return value;
 }
-export function validateBinding(binding) {
-  keys(binding, ['user','repository','worktree','codexThread','paseoAgent'], 'binding-invalid');
-  for (const value of Object.values(binding)) text(value, 'binding-invalid');
-  return binding;
-}
 export function validateFrame(frame) {
   admitSchema(schemaMap['governed-frame']);
   if (!schemaValid(frame, schemaMap['governed-frame'])) fail('frame-invalid');
@@ -121,27 +116,54 @@ export function validateObservation(value) {
   }
   return value;
 }
-export const schemas = { frame: FRAME, state: 'osgk-working-state/v1', record: 'osgk-working-state-record/v1', result: 'osgk-working-confirmation-result/v1' };
+export const schemas = { frame: FRAME, state: 'osgk-working-state/v1', invocation: 'osgk-action-invocation/v1', result: 'osgk-working-confirmation-result/v2' };
 
 export function validateWorkingState(value) { validatePublicSchemaValue(value, schemaMap['working-state']); return value; }
 export function validateWorkingStateInput(value) {
   validatePublicSchemaValue(value, schemaMap['working-state-input']);
   return validateWorkingState({ schema: 'osgk-working-state/v1', ...value, ...(value.workingMode === 'governed' ? {frame: {schema: FRAME, ...value.frame}} : {}) });
 }
-export function validateWorkingRecord(value) {
-  try {
-    validatePublicSchemaValue(value, schemaMap['working-state-record']);
-    validateBinding(value.binding);
-    if (!Number.isSafeInteger(value.generation) || (value.state !== null && value.generation < 1)) fail('working-state-record-invalid');
-  }
-  catch { fail('working-state-record-invalid'); }
+export function validateWorkingResult(value) {
+  validatePublicSchemaValue(value, schemaMap['working-confirmation-result']);
+  if (value.determination !== null) validateWorkingState(value.determination);
+  if (value.state !== null) validateWorkingState(value.state);
+  if (value.status === 'established' && (value.determination === null || !schemaEqual(value.state,value.determination))) fail('confirmation-result-invalid');
+  if (value.status !== 'established' && value.determination !== null) fail('confirmation-result-invalid');
+  if (value.candidateMode !== (value.state?.workingMode??null) || (value.status==='established' ? !['determination-validated','determination-recorded'].includes(value.kind) || value.semanticApplicability!=='agent-determination' : value.kind!=='instructions-served' || value.semanticApplicability!=='not-recorded')) fail('confirmation-result-invalid');
   return value;
 }
 
-export function validateWorkingResult(value) {
-  validatePublicSchemaValue(value, schemaMap['working-confirmation-result']);
-  const expected = value.status === 'prepared' || value.state === null ? 'A' : { governed: 'B', operate: 'C', direct: 'D', 'read-only': 'E' }[value.state.workingMode];
-  if (value.procedure !== expected || (value.status === 'established' && value.state === null) || (['cleared', 'no-op'].includes(value.status) && value.state !== null)) fail('confirmation-result-invalid');
+export function validateActionInvocation(value) {
+  keys(value, ['schema','invocationId','family','operation','action','variant','sourceIdentity','startedAt','completedAt','native','paseoAgent','worktree','inputs','facts','priorDeterminationRef','result','output','effects','recording'], 'action-invocation-invalid');
+  if (value.schema !== 'osgk-action-invocation/v1') fail('action-invocation-invalid');
+  if (Buffer.byteLength(JSON.stringify(value)) > 64*1024) fail('action-entry-too-large');
+  for (const k of ['invocationId','family','operation','action','variant','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
+  if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !value.worktree.startsWith('/') || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
+  keys(value.native, ['sessionId','toolCallId','resultRef'], 'action-invocation-invalid');
+  for (const k of ['sessionId','toolCallId']) if (value.native[k] !== null) text(value.native[k], 'action-invocation-invalid');
+  if (value.native.resultRef !== null) keys(value.native.resultRef,['toolCallId'],'action-invocation-invalid');
+  if (value.native.resultRef && value.native.resultRef.toolCallId !== value.native.toolCallId) fail('action-invocation-invalid');
+  if (value.paseoAgent !== null) text(value.paseoAgent,'action-invocation-invalid');
+  object(value.inputs,'action-invocation-invalid'); if (Object.keys(value.inputs).some(k=>k!=='determination')) fail('action-invocation-invalid');
+  if (value.inputs.determination) validateWorkingState(value.inputs.determination);
+  if (!Array.isArray(value.facts)) fail('action-invocation-invalid');
+  for (const fact of value.facts) {
+    keys(fact,['definition','definitionDigest','source','supplier','observedAt','capture','value','bytes','sha256'],'action-invocation-invalid');
+    for (const k of ['definition','source','supplier','observedAt']) text(fact[k],'action-invocation-invalid');
+    if (!['inline','digest-only'].includes(fact.capture) || !/^[a-f0-9]{64}$/u.test(fact.sha256) || !/^[a-f0-9]{64}$/u.test(fact.definitionDigest) || !Number.isSafeInteger(fact.bytes) || fact.bytes<0 || fact.capture==='digest-only' && fact.value!==null) fail('action-invocation-invalid');
+  }
+  strings(value.effects,'action-invocation-invalid');
+  if (value.priorDeterminationRef !== null) { keys(value.priorDeterminationRef,['entryId','invocationId'],'action-invocation-invalid'); for (const v of Object.values(value.priorDeterminationRef)) text(v,'action-invocation-invalid'); }
+  keys(value.output,['bytes','sha256','capture','scope'],'action-invocation-invalid');
+  if (!Number.isSafeInteger(value.output.bytes) || value.output.bytes<0 || !/^[a-f0-9]{64}$/u.test(value.output.sha256) || value.output.capture !== 'digest-only' || value.output.scope !== 'runtime-rendered-instructions') fail('action-invocation-invalid');
+  keys(value.recording,['historyRecorded','reason','durability'],'action-invocation-invalid');
+  if (![true,false,'unknown'].includes(value.recording.historyRecorded) || typeof value.recording.reason !== 'string' || !['unavailable','unknown','native-owned'].includes(value.recording.durability)) fail('action-invocation-invalid');
+  if (['error','incomplete'].includes(value.result?.kind)) { keys(value.result,['kind','code','determination'],'action-invocation-invalid'); if (value.result.determination !== null) fail('action-invocation-invalid'); text(value.result.code,'action-invocation-invalid'); }
+  else if (value.result?.schema === 'osgk-action-invocation-result/v1') {
+    keys(value.result,['schema','kind','determination','effects'],'action-invocation-invalid');
+    if (value.result.kind !== 'instructions-served' || value.result.determination !== null) fail('action-invocation-invalid');
+    strings(value.result.effects,'action-invocation-invalid');
+  } else validateWorkingResult(value.result);
   return value;
 }
 

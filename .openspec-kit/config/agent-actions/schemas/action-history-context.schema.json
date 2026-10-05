@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-action-history-context/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "available",
+    "reason",
+    "determination",
+    "preparation",
+    "priorDeterminationRef"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "osgk-action-history-context/v1"
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "determination": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preparation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "priorDeterminationRef": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

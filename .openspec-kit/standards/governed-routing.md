@@ -80,6 +80,16 @@ intended target and authorized entry. Compare the proposed mode and target with 
   action scope. Use approval already given when it remains sufficient; ask when
   scope or permission is missing or unclear.
 
+## Use prior session context
+
+A prior determination is contextual evidence from the actual Pi session and
+active branch. It supplies no permission. The agent qualifies the latest owner
+direction, restrictions and canonical workflow evidence each turn. A changed
+determination becomes a new result; there is no reset or separate accepted-state
+store. Unavailable history requires fresh determination from current input and
+required facts. Recording failure does not invalidate a valid current result.
+New, forked, switched-tree and process-start contexts establish fresh.
+
 ## Establish a governed frame
 
 The frame contains only the target and authority to enter a workflow. It does

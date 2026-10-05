@@ -156,7 +156,7 @@ commentary, trailing prose, or instruction to extract part of the response.
 This changes presentation only; it omits no qualification, transfers no
 authority, and does not waive the receiving workflow's own admission checks.
 
-On the supported Codex-through-Paseo path, supply the working mode, governed
+On the qualified Pi-through-Paseo path, supply the working mode, governed
 frame when applicable, and control-return disposition, including the freshly
 observed branch, to the pure renderer. Place its exact footer in the assistant response. CLI or TUI display
 is not response-placement proof.

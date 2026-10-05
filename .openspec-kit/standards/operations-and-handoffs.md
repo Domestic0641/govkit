@@ -507,25 +507,20 @@ presiding context, and at most one newly introduced-defect follow-up finalize
 as one durable commit while amendment remains safe. Reliance preserves that
 checkpoint; later authorized work follows the linked-batch rule above.
 
-Every governed checkpoint requires live current GOVERNED state with its
-applicable confirmed frame as input. Snapshot refuses absent, OPERATE, DIRECT
-and READ-ONLY state. A tracked historical snapshot never supplies live state.
-Legitimate direct or operational checkpoints do not call snapshot or fabricate
-a frame; preserve any historical tracked snapshot unchanged.
+Every governed checkpoint requires the current applicable owner direction,
+confirmed determination and workflow scope. Prior session context and historical
+snapshots supply no permission. No tracked frame file, snapshot command or
+replacement receipt is required.
 
-With a supported session, run `./osgk governance.confirm-frame snapshot`
-before staging.
-Before staging, write `.osgk/governed-frame.yaml`, include that exact
-path in the scoped commit, and after commit verify its expected blob with `git
-show HEAD:.osgk/governed-frame.yaml`. The snapshot describes the frame for the
-current checkpoint. When a batch contains materially different earlier
-planning, review, or correction contributions, reference their existing
-governed records so attribution remains reconstructable; stop if attribution is
-missing or conflicting. Preserve predecessor snapshots through successors.
-Neither a successor nor an amendment retroactively authorizes predecessor
-effects. Git provides only commit/tree/blob content association: file presence
-does not authenticate Governance, review, or acceptance. Add no sidecar,
-trailer, note, extra ref, receipt, ledger, or commit-per-action mechanism.
+Stage only the workflow's exact authorized paths and preserve canonical plans,
+review records and evidence. When a batch contains materially different earlier
+planning, review or correction contributions, reference their existing governed
+records so attribution remains reconstructable; stop if attribution is missing
+or conflicting. Preserve relied-upon predecessor commits. Neither a successor
+nor an amendment retroactively authorizes predecessor effects. Git provides only
+commit/tree/blob content association: file presence does not authenticate
+Governance, review or acceptance. Add no sidecar, trailer, note, extra ref,
+receipt, ledger or commit-per-action mechanism.
 
 ### Choose the checkpoint action
 

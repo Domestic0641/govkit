@@ -11,7 +11,7 @@ This copy is already installed in the current project.
 ## Choose what you need
 
 - [Install, upgrade, or recover OSGK](docs/install-or-upgrade.md) — check every
-  prerequisite, choose Codex or Pi, and follow the procedure for your target's
+  prerequisite, qualify the Pi/Paseo route, and follow the procedure for your target's
   current state.
 - [Get started using OSGK](docs/getting-started.md) — begin governed work after
   installation.
@@ -128,7 +128,7 @@ setup or repair.
   shared structural observations and their limits; there is no separate Plan
   Review fact command or authority-bearing consumer.
 - [Current working-state confirmation](docs/agent-action-runtime.md) — use the
-  supported agent-invoked Codex-through-Paseo continuity, checkpoint, header,
+  Pi session context, lifecycle checkpoint, header,
   footer, privacy, and recovery path.
 - [Documentation](standards/documentation.md) and [documentation
   map](standards/documentation-map.md) — prospective understandable-document

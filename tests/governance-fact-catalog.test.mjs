@@ -7,7 +7,7 @@ import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yam
 test('one catalog has explicit non-overclaiming consumer selections', async () => {
   const catalog = parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml', 'utf8'));
   assert.equal(catalog.schema, 'osgk-fact-catalog/v1');
-  assert.equal(catalog.baseSelection.length, 9);
+  assert.equal(catalog.baseSelection.length, 8);
   assert(catalog.baseSelection.includes('target.catalog'));
   const ids = new Set(catalog.facts.map(({ id }) => id)); assert.equal(ids.size, catalog.facts.length);
   for (const id of catalog.baseSelection) assert(ids.has(id), id);

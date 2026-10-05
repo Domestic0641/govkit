@@ -1,7 +1,7 @@
 <!-- Generated from .openspec-kit/config/agent-actions/facts.yaml; do not edit. -->
 # Agent-action fact catalog
 
-This catalog supplies observations, not authority or readiness. The action definition selects facts by operation. Confirmation selects the current-state procedure. No-state acquisition and reset add the target catalog; healthy continuation uses only its declared facts. Lifecycle diagnostics remain with their workflow owners.
+This catalog supplies observations, not authority or readiness. The action definition selects facts by operation. Confirmation selects instructions using optional native session context. Fresh acquisition and preparation add the target catalog; continuation uses only its declared facts. Lifecycle diagnostics remain with their workflow owners.
 
 ## Owner view
 
@@ -14,9 +14,8 @@ Use this table to understand what the agent can observe. A fact can inform quali
 | `git.branch` | Git branch | `branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
 | `git.head` | Observed commit | `scalar` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
 | `git.changes` | Worktree changes | `git-porcelain` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
-| `runtime.codex-paseo` | Codex through Paseo adapter | `fields` | status plus nullable Codex-thread and Paseo-agent identifiers | CODEX_THREAD_ID and PASEO_AGENT_ID | every-confirmation; always | unsupported | Environment bindings identify only the supported development adapter. |
-| `session.binding` | Session binding | `binding` | repository/worktree and nullable Codex-thread/Paseo-agent object | current user, repository, worktree, Codex thread, Paseo agent | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
-| `checkpoint.frame` | Historical committed frame snapshot | `multiline` | qualified absent status or committed UTF-8 snapshot content | git show observed HEAD root governed-frame snapshot | head-bound; always | qualified-absence | File presence associates committed content only; it authenticates no governed event. |
+| `runtime.pi-paseo` | Pi through Paseo adapter | `fields` | qualified Pi adapter status and nullable native session/call identities | project-trusted pinned Pi bash context and separately observed Paseo identity | every-confirmation; always | unsupported | Native identity permits correlation only; no support or authority is inferred from environment IDs. |
+| `session.binding` | Session binding | `binding` | repository/worktree and nullable native Pi session/call object | repository, worktree and qualified native Pi session/call metadata | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
 | `target.catalog` | Governed target candidates | `target-catalog` | compact governed target and placement inventory | repository roadmap, improvement, change and Git worktree inventory | invocation; always | blocker | Candidate identities and placement are evidence, not owner meaning or workflow readiness. |
 | `openspec.runtime` | OpenSpec runtime | `fields` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
 | `openspec.health` | OpenSpec health | `fields` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
@@ -34,9 +33,8 @@ The catalog makes these facts available. Each procedure declares its selection; 
 - `git.branch`
 - `git.head`
 - `git.changes`
-- `runtime.codex-paseo`
+- `runtime.pi-paseo`
 - `session.binding`
-- `checkpoint.frame`
 - `target.catalog`
 
 ## Maintainer details
@@ -133,29 +131,29 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.changes.selector:always`
 - Limitation: Dirt requires semantic attribution; presence alone proves no authority.
 
-### `runtime.codex-paseo`
+### `runtime.pi-paseo`
 
-- Label: Codex through Paseo adapter
+- Label: Pi through Paseo adapter
 - Presenter: `fields`
-- Value contract: status plus nullable Codex-thread and Paseo-agent identifiers
+- Value contract: qualified Pi adapter status and nullable native session/call identities
 - Supplier: `environment`
-- Implementation: `runtime.codex-paseo`
+- Implementation: `runtime.pi-paseo`
 - Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts`
-- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.selector:always`
-- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.projector`
-- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.validator`
-- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.provenance`
-- Source: CODEX_THREAD_ID and PASEO_AGENT_ID
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.freshnessHandler:every-confirmation`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.failureHandler:unsupported`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.codex-paseo.selector:always`
-- Limitation: Environment bindings identify only the supported development adapter.
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.provenance`
+- Source: project-trusted pinned Pi bash context and separately observed Paseo identity
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.failureHandler:unsupported`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.runtime.pi-paseo.selector:always`
+- Limitation: Native identity permits correlation only; no support or authority is inferred from environment IDs.
 
 ### `session.binding`
 
 - Label: Session binding
 - Presenter: `binding`
-- Value contract: repository/worktree and nullable Codex-thread/Paseo-agent object
+- Value contract: repository/worktree and nullable native Pi session/call object
 - Supplier: `caller`
 - Implementation: `session.binding`
 - Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts`
@@ -163,29 +161,11 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.provenance`
-- Source: current user, repository, worktree, Codex thread, Paseo agent
+- Source: repository, worktree and qualified native Pi session/call metadata
 - Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.freshnessHandler:every-confirmation`
 - Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.failureHandler:blocker`
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.session.binding.selector:always`
 - Limitation: A matching binding permits lookup, not inheritance or authority.
-
-### `checkpoint.frame`
-
-- Label: Historical committed frame snapshot
-- Presenter: `multiline`
-- Value contract: qualified absent status or committed UTF-8 snapshot content
-- Supplier: `git`
-- Implementation: `checkpoint.frame`
-- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts`
-- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
-- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.projector`
-- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.validator`
-- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.provenance`
-- Source: git show observed HEAD root governed-frame snapshot
-- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.freshnessHandler:head-bound`
-- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.failureHandler:qualified-absence`
-- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.checkpoint.frame.selector:always`
-- Limitation: File presence associates committed content only; it authenticates no governed event.
 
 ### `target.catalog`
 

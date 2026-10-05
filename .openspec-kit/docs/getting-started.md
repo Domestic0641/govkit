@@ -1,7 +1,7 @@
 # Get started using OSGK
 
 This guide begins after OSGK is installed in your project. For prerequisites,
-compatible Codex and Pi harnesses, installation, upgrade, or recovery, use the
+the qualified Pi/Paseo route, installation, upgrade, or recovery, use the
 canonical [install-or-upgrade guide](install-or-upgrade.md).
 
 ## Ask for the outcome you need
@@ -17,11 +17,11 @@ Ordinary later confirmation is intentionally small: current state, the meaning o
 
 Related questions stay with their work. Different accepted operations can stay OPERATE. Additional DIRECT scope may need approval without requiring another mode. New protected implications still receive an explanation and an informed choice about DIRECT versus GOVERNED.
 
-When mode or target changes, the agent compares the proposal with current state and checks approval before replacing it. Your existing approval of the exact destination avoids a duplicate question. Rejection leaves recorded state unchanged, while withdrawn permission stays withdrawn. Reset is only for deliberate clearing. Standalone discussion of a target or protected meaning uses READ-ONLY until you authorize work.
+When mode or target changes, the agent compares the proposal with current state and checks approval before submitting a new determination. Your existing approval of the exact destination avoids a duplicate question. Rejection leaves the prior determination as context, while withdrawn permission stays withdrawn. A changed determination is recorded as a new result; no reset is required. Standalone discussion of a target or protected meaning uses READ-ONLY until you authorize work.
 
 A GOVERNED frame records entry authority, not current workflow progress. Restoring the same continuing work resumes its applicable workflow/gate rather than restarting the original entry. Restrictions and revocations apply immediately, and every receiving workflow keeps its own gate.
 
-The individual instructions, their command triggers and their session-state effects can be inspected in the Governance family catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
+The individual instructions, their command triggers and their native session-history effects can be inspected in the Governance family catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
 
 ## Follow the lifecycle
 

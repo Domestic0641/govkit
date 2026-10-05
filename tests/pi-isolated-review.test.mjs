@@ -129,7 +129,7 @@ test('Pi exposes only the canonical Stage 1 selector matrix', () => {
 
 test('Pi registers bounded main-agent web tools and isolated review', async () => {
   const runtime = harness();
-  assert.deepEqual(runtime.toolNames(), ['web_search', 'web_read', 'osgk_isolated_review']);
+  assert.deepEqual(runtime.toolNames(), ['bash', 'web_search', 'web_read', 'osgk_isolated_review']);
   const searched = await runtime.main('web_search', { query: 'current evidence' });
   assert.equal(searched.details.model, 'gpt-5.6-sol');
   await runtime.main('web_read', { url: 'https://example.com/' });
