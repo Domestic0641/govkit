@@ -24,9 +24,11 @@ settled Governance writing while replacing those conflicting mechanisms.
   changed determination as a new result; history is context, never permission.
 - Reuse the common finite loader/validation/render/serving path; split seven
   manageable declarations under the existing family index, without another engine.
-- Keep one private JSON record per actual invocation, started then atomically
-  terminal, with truthful inputs/output/results/effects and bounded failure,
-  ordering, privacy and cleanup. Healthy unchanged work uses one ordinary call.
+- Use compact versioned OSGK custom entries in the active Pi session/branch,
+  behind the harness-neutral action contract. Pi owns persistence and lifetime;
+  no second OSGK durable store is selected. Missing or failed history disables
+  reuse/recovery and requires fresh determination, not an authority failure.
+  Healthy unchanged work uses one ordinary call with truthful recording status.
 - **BREAKING:** Retire separate accepted-state/note/generation/reset/clear and
   active snapshot/verification/receipt requirements. Historical records remain
   evidence; canonical workflows keep normal scope, checkpoints and independent gates.
@@ -77,12 +79,15 @@ not comprehension. Tasks 39.1–39.2; R5, R6, R9.
 
 ### Automated Evidence 2: Session history and native binding are safe and bounded
 
-Focused deterministic IO/adapter cases cover genuine partitioning, sequence and
-atomic terminal writes, missing/started/malformed records, stale preparation,
-unsafe paths, capacity/expiry/cleanup, lost stdout and refused overlap. Qualify
-actual supported-host storage and native non-model session/call/resume/fork/tree/
-worktree behavior separately before Pi support claims. Tasks 38.1, 40.1–40.3;
-R1, R3, R6, R7, R10. Native source inspection is design evidence only.
+Focused native adapter fixtures prove compact schema/source identity, custom-entry
+append/read, exclusion from model context, current-branch lookup, reload/resume,
+fork/tree fresh policy, missing/unavailable history and truthful write-failure
+outcomes. A native tool-result reference plus output byte length/digest avoids
+copying complete instructions already in native history. Qualify the actual
+ordinary Paseo launch/trusted wrapper/result path before claiming Pi support;
+local SDK fixtures are narrower evidence. Tasks 38.1, 40.1–40.3; R1, R3, R6, R7,
+R10. No OSGK expiry, aggregate quota, lock or cleanup suite is required. A separate
+store can be proposed only after a named native-route gap returns to Stage 2.
 
 ### Automated Evidence 3: Actual semantic continuation preserves owner authority
 
@@ -115,7 +120,7 @@ without exporting/queuing/capturing native content. Tasks 43.1, 44.1–44.2; R11
 The parent decision is whether the corrected runtime provides safe useful
 per-turn confirmation on the actual Pi/Paseo route. Reuse unchanged accepted
 source/mechanical evidence first. Existing focused fixtures are justified by
-filesystem/order/failure and finite-loader risks; use the current test group and
+native branch/result/failure and finite-loader risks; use the current test group and
 update its guide/inventory. Changed installer/schema/shared boundaries justify
 only their affected integration cases. No new test/evaluation platform is needed.
 A native non-model fixture earns its cost by checking IDs/tree/transport/storage
@@ -159,7 +164,7 @@ shifted to the owner. Historical HA2 remains under its original limitations.
 
 ### Human Acceptance 3: Ownership, migration and evidence are truthful
 
-Inspect privacy/limits/cleanup, permitted versus actual effects, shared serving
+Inspect compact-entry privacy/bounds and native lifetime ownership, permitted versus actual effects, shared serving
 versus family policy, preservation map and qualified cutover. Canonical workflow
 records persist normally; no snapshot/receipt/telemetry becomes permission. Review
 remaining proof and route restrictions; actual acceptance is owner-recorded only.

@@ -3367,3 +3367,146 @@ coverage/rigor and the owner-selected external Stage 1 assignment. Do not treat
 this packet as a review result or label the plan stable before external return
 and local Stage 2. Ultimate boundary remains owner's packet 04 for separately
 authorized Execute, not automatic live experiment or acceptance.
+
+
+## PR-01 and PR-02 external return — Stage 2 and bounded recheck, 2026-10-05
+
+### Source, applicability and authority
+
+The owner manually returned the complete external Stage 1 packet against
+`7bc2c3431d1c4692a57f34494e6f08718492c546`, successor of reviewed roadmap checkpoint
+`1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec`. That exact plan remains the run base;
+no reset, replacement change, roadmap edit or telemetry adoption is selected.
+The external reviewer was owner-selected. No internal model/reasoning identity
+or observed external model identity is invented. Advice is not acceptance.
+
+Stage 2 recommended: use compact Pi-native action entries, remove the separate
+file-store lifecycle, and make unavailable history trigger fresh determination.
+Current facts, source integrity and semantic validation remain mandatory. Preserve
+four modes, authority rules, seven actions, writing preservation and independent
+workflow gates. The disclosed scope was proposal/design/affected deltas/tasks,
+realization support and lifecycle records through Change Update → bounded Plan
+Review recheck, with a fallback store requiring a demonstrated native gap and
+another disposition. No implementation or live experiment followed. The owner
+answered **“Approve”** to that exact explanation on October 5. This is the protected-
+meaning confirmation source, not Human Acceptance or Execute authority.
+
+### Local evidence H1–H4 and limitations
+
+| Check | Observation and conclusion | Limit |
+| --- | --- | --- |
+| H1 | Local `pi --version` and Paseo provider diagnostic report 0.84.4/Ready; installed public ExtensionAPI has appendEntry, SessionManager has getBranch/custom entries | Ready/package inspection is not a live Pi session or final wrapper-loading proof |
+| H2 | Public createBashTool executed existing pure `./osgk governance.confirm-frame catalog --json`; its result parsed as structured JSON and a compact custom entry was appended in memory with no second tool call | The project confirmation wrapper is not implemented. This proves public result/append feasibility, not final ordinary Paseo reverse transport. Task 40.3 must prove that exact path; a concrete gap returns to Stage 2 before any side-channel/fallback store choice |
+| H3 | Disposable native SessionManager fixture appended two custom entries, re-opened the persisted session, branched to the first entry and excluded the later entry; buildSessionContext omitted custom data | Authored assistant fixture enabled persistence; no model was called. SDK branch/reload proof does not claim Paseo restart/fork integration |
+| H4 | Before an assistant entry no session file was created; forcing persistence failure caused throw while the entry remained in memory. Source updates memory before _persist and emits entry_appended after append | Recording status/durability can be deferred or ambiguous; no exactly-once/transaction promise, no automatic retry |
+
+Fixtures used disposable temporary paths outside the repository and removed them.
+No Pi/Paseo agent process, paid model, telemetry collector or implementation was
+launched. Installed source inspected: dist/core/extensions/types.d.ts,
+session-manager.js/.d.ts, agent-session.js, tools/bash.js. Public pinned release:
+[Pi v0.84.4](https://github.com/earendil-works/pi/releases/tag/v0.84.4), commit
+b79e4cc. [Extension documentation](https://pi.dev/docs/latest/extensions) identifies
+appendEntry as durable data excluded from model context; installed pinned source,
+not current-main documentation alone, supplies the local failure conclusions.
+
+### Dispositions and minimum sufficiency
+
+**PR-01: accepted, blocking correction addressed in plan.** Primary history owner
+is Pi's native active-branch custom entries. The compact generic record remains
+harness-neutral. Full native tool output is referenced rather than duplicated.
+Remove OSGK directories, started/terminal replacement, sequence allocator,
+30-day expiry, 64 MiB/session and 256 MiB/user accounting, aggregate locks and
+cleanup. Retain 64 KiB custom-entry and relevant-projection bounds, current-branch
+lookup, source identity and actual integration proof. Local checks demonstrate
+native feasibility with narrower limits above. No fallback is selected; an exact
+ordinary-route transport incompatibility stops that delivery prerequisite for
+Stage 2, rather than silently adding a store.
+
+**PR-02: accepted, blocking correction addressed in plan.** History failure omits
+reuse/recovery and discloses false/unknown recording status. It cannot invalidate
+an otherwise valid current-turn determination. Submission directly validates
+complete current input, required facts, target/entry compatibility and source.
+Available stale preparation still rejects a stale result; absent preparation is
+not an authority token. Unverified identity disables resume/correlation; missing
+facts actually required for confirmation still stop dependent work. No old frame
+is restored and lost effects are never replayed.
+
+OBJECTIVE: preserve useful per-turn semantic confirmation. BASELINE: generic
+serving plus compact native extension data and optional history. CHALLENGE: the
+separate journal duplicated an existing public native abstraction and gave context
+availability control over confirmation. RECONCILE: remove that machinery and its
+proof suites; retain typed result/source validation, branch/freshness, compact
+bounds, truthful status, surgical writing and coherent cutover. This is a smaller
+realization of the same Item 1 outcome, not a new roadmap item or free cleanup.
+No roadmap/dependency/default-promotion/acceptance meaning changes.
+
+### Change Update scope and realization fidelity
+
+Exact plan writes: proposal.md, design.md, tasks.md; specs/agent-action-runtime/
+spec.md, specs/governance-action-qualification/spec.md, specs/governed-work/spec.md;
+evidence/action-framework-owner-proposal.md; plan-review.md, evidence.md,
+findings.md. Current old-rule checkpoint additionally writes only
+.osgk/governed-frame.yaml. No implementation, accepted specs, roadmap or telemetry
+paths are admitted. The excluded prepared journey remains unchanged at SHA-256
+fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+
+The accepted realization's R7/R10/R11, Record/lookup/submission, Pi binding,
+Failure/limits/cleanup, C11/C13/C18 and proof/cutover sections now carry the detailed
+correction. Tasks 40.2–40.3 own native append/read/branch and exact route/bounds/
+failure qualification; 41.1 owns optional preparation and direct current checks;
+43.1 replaces file-store proof; 44.2 exposes the same native entry projection to
+optional telemetry. Proposal AE2, Proof Method Gate and HA observations and design
+architecture/alternatives/risk/Documentation Plan match. Historical 7bc2c343
+file-store proof prescriptions are superseded, not passed or deleted from Git.
+Unchanged deterministic claims require exact unchanged assumptions before reuse.
+
+Same-context rewrite covered the owner correction explanation and materially
+revised proposal/design/deltas/tasks/support. Initial journal-oriented phrasing was
+rewritten around the ordinary native invocation, optional context and fresh recovery;
+reconciliation separately checked every target for retained modes, restrictions,
+source checks, independence, stop conditions, host uncertainty and no execution
+permission. The passage map was narrowed only for concrete persistence contradictions;
+seven actual procedure files and their frozen hashes were not changed.
+
+### Plan Review return and result
+
+Automatic return from Change Update; Preflight coverage **bounded**, rigor
+**Focused**, context-integrated Stage 1. The prior external whole-architecture
+review remains applicable; this recheck challenges only native storage, failure
+semantics and their plan/delta/task/proof consumers. No second isolated reviewer
+or live experiment is needed for this bounded correction. Stage 1 checked actual
+requirements against the realization and task locators, current-result vs history
+availability, no old-authority fallback, no second store, pure inspection, writing
+freeze, snapshot retirement and independent telemetry. Stage 2 found no additional
+material plan defect. Final validation/result is recorded below before checkpoint.
+
+Delivery is still 13 open units across Tasks 38–44. AE1–AE5 and HA1–HA3 remain
+prospective obligations, not passes or acceptance. Native integration qualification,
+actual semantic Pi/Paseo journey and independent cutover are delivery prerequisites;
+SDK fixtures do not replace them. The plan is architecture-complete without
+executor discretion to add a store. No default rollout, publication or archive is
+authorized. Next eligible work is separately admitted packet 04, not automatic
+execution or telemetry collection.
+
+### Final bounded result
+
+**Stable corrected plan; PR-01 and PR-02 resolved as planning findings.**
+Exact-version preflight passed with OpenSpec 1.8.0; actual Paseo workspace/branch
+placement passed. Status isPlanningComplete=true, apply progress 0/13. Show
+reports 64 operations: 52 ADDED, 4 MODIFIED, 8 REMOVED across the three capabilities.
+Direct accepted-owner comparison finds no ADDED collision, missing MODIFIED/
+REMOVED owner or omitted accepted scenario. Current retirement/migration reasons
+remain explicit. Strict validation, current-plan local links and diff checks pass.
+Seven procedure source bytes match 7bc2c343 and the excluded journey hash matches
+the receipt. No runtime test suite was rerun for plan-only changes; earlier native
+qualification fixtures retain their stated narrower limits. No accepted-spec sync.
+
+The immutable run base is 7bc2c343; preserve it and create one `update:` successor
+for this approved coherent batch. The current old-rule snapshot was refreshed and
+remains byte-identical at SHA-256
+9f24c2017cde646523e3f1b32cfb1c03271777d7b2442929e9535b96c231c653; verify the
+committed blob after checkpoint. No push/publication follows from this approval.
+The final commit reported at control return is the exact stable plan checkpoint;
+this record contains no self-referential fabricated commit ID. Delivery/proof/
+cutover scope remains Tasks 38–44 and the accepted realization C01–C20/runbook.
+Next is packet 04 with independent Execute admission; plan stability grants none.

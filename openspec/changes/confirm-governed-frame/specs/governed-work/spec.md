@@ -34,7 +34,7 @@ Governed-routing SHALL own current determination meaning and GOVERNED-only v5 ta
 
 #### Scenario: New owner input revokes lifecycle entry without a Git delta
 - **WHEN** authentic owner input withdraws entry while Git evidence is unchanged
-- **THEN** revocation applies immediately; establishment records the newly applicable determination before lifecycle reliance
+- **THEN** revocation applies immediately; establishment validates the newly applicable current determination before lifecycle reliance; native history recording status is separate
 
 #### Scenario: Owner pre-authorizes a journey and its return
 - **WHEN** the owner grants Initiate and a bounded later continuation
@@ -50,7 +50,7 @@ Governed-routing SHALL own current determination meaning and GOVERNED-only v5 ta
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-New messages SHALL await ordinary confirmation except reconstructable pending Governance confirmation replies without a new request or context beyond the question. That exception continues through subsequent Governance confirmation steps and expires when resolved, superseded, confirmation finishes or control passes to independent work; lifecycle questions confirm normally. Unchanged continuation SHALL record its immediate served output without recording a new semantic determination. Changes in mode, target or same-target entry SHALL use the establishment action with prior determination as context for comparison; any required approval precedes validated complete new determination. Stops/revocations apply while pending. Automatic successors/reviewer choices SHALL not rewrite originating entry. Receiving workflows own readiness, scope and placement. Related questions, including questions about another target, do not themselves change an active frame; action on a new target or unauthorized workflow requires confirmation. No production workflow engine is added.
+New messages SHALL await ordinary confirmation except reconstructable pending Governance confirmation replies without a new request or context beyond the question. That exception continues through subsequent Governance confirmation steps and expires when resolved, superseded, confirmation finishes or control passes to independent work; lifecycle questions confirm normally. Unchanged continuation SHALL expose its immediate served-result metadata for native contextual recording without asserting a new semantic determination. Missing or failed history SHALL require fresh determination, not invalidate otherwise sufficient current confirmation. Changes in mode, target or same-target entry SHALL use the establishment action with safely available prior determination as optional context for comparison; any required approval precedes validated complete new determination. Stops/revocations apply while pending. Automatic successors/reviewer choices SHALL not rewrite originating entry. Receiving workflows own readiness, scope and placement. Related questions, including questions about another target, do not themselves change an active frame; action on a new target or unauthorized workflow requires confirmation. No production workflow engine is added.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** exact authorized predecessor handoff is valid and Plan Review Preflight passes

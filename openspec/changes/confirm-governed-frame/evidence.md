@@ -13266,3 +13266,18 @@ necessary normative/scenario/command identifiers and preserved authority meaning
 Historical procedure prose was not rewritten; only old plan headings were marked
 historical with inbound anchors retained. Comparing each target found no added
 permission or missing safeguard. This is writing reconciliation, not stable review.
+
+
+## PR-01/PR-02 approved plan correction — 2026-10-05
+
+The external review of 7bc2c343 was received and dispositioned by local Stage 2;
+the owner approved the exact native-entry/history-availability correction through
+Change Update → bounded Plan Review. See the complete [receipt and recheck](plan-review.md#pr-01-and-pr-02-external-return--stage-2-and-bounded-recheck-2026-10-05)
+and current [accepted realization](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization).
+PR-01/PR-02 plan defects are corrected; native integration and live semantic proof
+remain delivery gaps. Native SDK authored fixtures demonstrate append/read/reload/
+branch/model-context exclusion and ambiguous failure, not actual model compliance.
+The separate journal's quota/expiry/aggregate-lock/crash-finalization obligations
+are superseded, never labelled passed. Historical captures, failures and excluded
+journey remain intact. No implementation, model call, telemetry, acceptance, rollout
+or archive occurred.

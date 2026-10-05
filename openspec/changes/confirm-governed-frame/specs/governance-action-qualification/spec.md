@@ -58,9 +58,12 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation participates in current qualification integrity
 
-Actual preparation records SHALL retain loaded source identity and declared
-bounded supplied facts. Relevant native session/repository/worktree/branch,
-selected target/entry and source integrity SHALL be rechecked before submission.
+Preparation SHALL expose loaded source identity and declared bounded facts for
+optional recording. Submission SHALL directly validate complete current input,
+required repository/worktree/branch and selected target/entry facts and source
+integrity. Native identity qualifies history reuse, not owner authority. Missing
+preparation/history SHALL cause fresh preparation or complete current checks, not
+a history-token requirement or failure of otherwise valid current confirmation.
 Stale or conflicting preparation SHALL refuse without public model-copied
 hash/generation tokens. There SHALL be no separate observation note or semantic
 generation. Canonical rules remain stable within supported sessions; every loaded

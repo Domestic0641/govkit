@@ -179,14 +179,14 @@ For each new owner message the runtime SHALL serve applicable bounded confirmati
 
 ### Requirement: History is session context rather than authority
 
-The shared runtime SHALL retain bounded private session-scoped records of registered action invocations and their immediate results. It SHALL NOT maintain a separate accepted-frame database, mutable current-state cache, observation note, semantic generation, cross-session registry or authority replay engine. On-demand projections SHALL distinguish submitted determinations from instructions, observations, errors and missing results. No repository, task or log status or content digest SHALL certify permission, applicability, execution, review or acceptance. Lookup SHALL use the latest relevant determination with later relevant uncertainty, not search backward past non-governed determinations for a GOVERNED frame.
+The supported harness adapter SHALL make bounded OSGK invocation/result records available as context on the current native session/branch. The generic action contract SHALL remain harness-neutral. Pi SHALL use its qualified extension custom-entry mechanism unless a concrete incompatibility is dispositioned by Stage 2; no separate OSGK store is selected. It SHALL NOT maintain a separate accepted-frame database, mutable current-state cache, observation note, semantic generation, cross-session registry or authority replay engine. On-demand projections SHALL distinguish submitted determinations from instructions, observations, errors and missing results. No repository, task or log status or content digest SHALL certify permission, applicability, execution, review or acceptance. Lookup SHALL use the latest relevant determination with later relevant uncertainty, not search backward past non-governed determinations for a GOVERNED frame.
 
 #### Scenario: Later non-governed result
 - **WHEN** GOVERNED is followed by a successful READ-ONLY determination
 - **THEN** lookup presents READ-ONLY and cannot resurrect the old frame
 
 #### Scenario: Unrelated action and incomplete relevant result
-- **WHEN** an unrelated action and a later started-only Governance call exist
+- **WHEN** an unrelated action and a later interrupted Governance call exist
 - **THEN** unrelated action does not replace Governance context; incomplete relevant result remains uncertainty, not old permission
 
 #### Scenario: Projection is requested
@@ -195,7 +195,7 @@ The shared runtime SHALL retain bounded private session-scoped records of regist
 
 ### Requirement: Ordinary healthy confirmation uses one actual invocation
 
-An unchanged healthy continuation SHALL remain one normal command invocation recording requested command, resolved action and immediate output. There SHALL be no logging-only confirm/complete/acknowledge/result/receipt call on each turn. Absence of later establishment SHALL NOT prove inheritance, compliance, work or workflow completion. Initial or changed determinations MAY use separate preparation and submission; each actual invocation has its own record. After-establishment instructions SHALL be part of the submission result, not require another logging invocation. Direct clarification answers continuing unfinished confirmation SHALL NOT create synthetic invocations.
+An unchanged healthy continuation SHALL remain one normal command invocation producing requested-command, resolved-action and immediate-result metadata for native recording, with disclosed recording availability. There SHALL be no logging-only confirm/complete/acknowledge/result/receipt call on each turn. Absence of later establishment SHALL NOT prove inheritance, compliance, work or workflow completion. Initial or changed determinations MAY use separate preparation and submission; each actual invocation has its own result and separately disclosed recording status. After-establishment instructions SHALL be part of the submission result, not require another logging invocation. Direct clarification answers continuing unfinished confirmation SHALL NOT create synthetic invocations.
 
 #### Scenario: Healthy continuation
 - **WHEN** prior context is healthy and the agent judges current input unchanged
@@ -203,7 +203,7 @@ An unchanged healthy continuation SHALL remain one normal command invocation rec
 
 #### Scenario: Changed determination
 - **WHEN** the agent prepares and submits a qualified new determination
-- **THEN** two actual calls are recorded with their immediate results and no second accepted-state write
+- **THEN** two actual calls produce their immediate results and truthful native recording status and no second accepted-state write
 
 #### Scenario: Pending clarification answer
 - **WHEN** a direct answer properly continues unfinished confirmation
@@ -211,7 +211,7 @@ An unchanged healthy continuation SHALL remain one normal command invocation rec
 
 ### Requirement: Reuse a finite declarative action foundation
 
-One common runtime SHALL load finite safe definitions, validate supported input/result contracts, resolve declared facts/rules, render readable and structured results, assign local invocation identity and record immediate outcomes. Governance SHALL own finite selection policy, mode/frame semantics, payload validation and source-owned procedures. Instruction delivery SHALL NOT require a second Governance-owned serving engine. The existing public family MAY remain the front door; no public generic executor, dynamic plugin loader or executable YAML is required.
+One common runtime SHALL load finite safe definitions, validate supported input/result contracts, resolve declared facts/rules, render readable and structured results, assign local invocation identity and expose immediate outcomes to the supported adapter for contextual recording. Governance SHALL own finite selection policy, mode/frame semantics, payload validation and source-owned procedures. Instruction delivery SHALL NOT require a second Governance-owned serving engine. The existing public family MAY remain the front door; no public generic executor, dynamic plugin loader or executable YAML is required.
 
 #### Scenario: Disposable alternate action
 - **WHEN** a bounded test-only action uses the shared structural contract and renderer
@@ -234,40 +234,72 @@ Pure rendering of supplied context SHALL have no operational effects. An ordinar
 - **THEN** only source reads/pure rendering occur and no operational storage/lock is created
 
 #### Scenario: Partial effect
-- **WHEN** record creation succeeded but terminal finalization failed
-- **THEN** the result reports actual partial IO and unknown result, not permitted effects as accomplished work
+- **WHEN** native entry append throws after partial IO
+- **THEN** the result reports actual partial IO and unknown history availability separately from a valid current semantic result, not permitted effects as accomplished work
 
 ### Requirement: Session history is bounded safe and sequential
 
-Supported same-session calls SHALL have explicit sequential ordering and short actual-IO serialization, never a lock spanning human/model waiting. Started-only/unrecorded results SHALL remain unknown and SHALL NOT revive prior permission. Private path containment, ownership/types/permissions and atomic replacement/durability SHALL apply. Retention, malformed/truncated records, exhaustion, lost stdout and unsupported concurrency SHALL have finite disclosed refusal/recovery. Successful recorded determinations SHALL require a durable complete terminal record. No telemetry service, daemon, permanent archive or dependency pinning is required. The retired confirmFrameAudit/OSGK_CONFIRM_FRAME_AUDIT supplemental JSONL facility SHALL remain absent; bounded required invocation history SHALL NOT duplicate native transcripts or become a second audit store.
+The supported adapter SHALL use Pi custom entries with native IDs/parent ordering
+under sequential invocation. It SHALL append only bounded declared OSGK data and
+retrieve only OSGK custom entries from the active branch, not arbitrary native
+transcript bodies. Each serialized entry and relevant projection SHALL be at most
+64 KiB. An oversize or incomplete projection SHALL be disclosed as unusable, not
+silently truncated into complete context. Pi SHALL own persistence/session lifetime;
+OSGK SHALL NOT add history expiry, aggregate quotas, cleanup locks or a second
+session file without a separately dispositioned concrete native gap. The retired
+confirmFrameAudit/OSGK_CONFIRM_FRAME_AUDIT facility SHALL remain absent.
 
-#### Scenario: Lost stdout after terminal result
-- **WHEN** a terminal determination is durably recorded but stdout is lost
-- **THEN** explicit recovery may read the actual prior result without replaying establishment or effects
+History availability SHALL NOT be permission or a prerequisite to fresh semantic
+confirmation. Missing, malformed, unavailable, unrecorded or ambiguous history SHALL
+disable reuse/recovery and require fresh determination from current input, required
+facts and canonical evidence. If current semantic/fact/source checks succeed,
+history-write failure SHALL NOT invalidate that determination. Recording status,
+including unknown or deferred durability, SHALL be disclosed; later calls SHALL NOT
+claim reuse from an unavailable result. No automatic effect replay is permitted.
 
-#### Scenario: Only started record
-- **WHEN** invocation is interrupted before durable terminal replacement
-- **THEN** result remains unknown and later lookup discloses it rather than inheriting old authority
+#### Scenario: Lost stdout with available native result
+- **WHEN** stdout is lost but a matching structured result exists on the current branch
+- **THEN** explicit recovery may inspect it without replay; if no result is available recovery is unknown and confirmation establishes fresh
 
-#### Scenario: Malformed full expired or unsafe history
-- **WHEN** history is malformed, truncated, full, expired or unsafe
-- **THEN** bounded policy reports the condition; expired/missing context needs fresh determination, unsafe/full store refuses without silent truncation or protection weakening
+#### Scenario: Interrupted invocation
+- **WHEN** an invocation has no safely recoverable immediate result
+- **THEN** its outcome remains unknown, history reuse is omitted and fresh confirmation never revives prior authority
+
+#### Scenario: Malformed full or unavailable history
+- **WHEN** history is malformed, unavailable, oversize or cannot safely be associated
+- **THEN** the condition is disclosed and otherwise sufficient current facts/input permit fresh determination without history
+
+#### Scenario: Native write fails after valid determination
+- **WHEN** current semantic/input/fact/source validation succeeds but append fails or durability is ambiguous
+- **THEN** the valid current result is returned with false/unknown recording status and no guaranteed later recovery
 
 #### Scenario: Unsupported overlap
-- **WHEN** two same-session calls overlap a pending determination
-- **THEN** the supported discipline visibly refuses/rejects overlap and claims no stronger stale-caller guarantee than proved
+- **WHEN** same-session calls overlap a pending determination
+- **THEN** association is disclosed as unsupported and no concurrency or exactly-once protection is claimed; current confirmation uses complete fresh checks or stops for an actually missing required fact
 
 ### Requirement: Preparation and submission reuse actual records with fresh facts
 
-Preparation SHALL capture supplied facts/source identity in its own invocation record. Submission SHALL resolve the compatible preparation through the verified same-session sequential/native route without routine model-copied generation/hash tokens. It SHALL validate current repository/worktree/branch and relevant selected target/entry facts and loaded source integrity; conflicting/intervening pending determination or unsupported overlap SHALL be rejected or explicitly unverified. Log lookup SHALL NOT become approval or workflow scheduling.
+Preparation SHOULD expose declared facts/source identity for optional native
+recording. Submission SHALL validate complete current semantic input, repository/
+worktree/branch facts, selected target/entry compatibility and loaded source
+integrity directly. An available preparation reference MAY aid diagnostics and
+stale comparisons, but SHALL NOT be an authority or transaction token. Known stale
+or conflicting preparation SHALL be rejected without silent rebase. Missing or
+unverified preparation SHALL cause fresh preparation or full current validation,
+not a claim of absent owner authority. No model-copied generation/hash token,
+separate observation note, semantic cache or log-driven workflow scheduling is added.
 
 #### Scenario: Preparation becomes stale
-- **WHEN** a relevant binding, source, target or observed branch changes before submission
-- **THEN** submission refuses a successful determination without silent rebasing
+- **WHEN** available preparation demonstrates changed relevant facts/source/target
+- **THEN** stale submission refuses and fresh confirmation can re-establish from current facts
 
 #### Scenario: Competing pending preparations
-- **WHEN** same-session preparation overlaps or conflicts with another unresolved determination
-- **THEN** submission refuses or reports unverified association rather than consuming an arbitrary latest record
+- **WHEN** pending preparation references conflict or cannot safely be associated
+- **THEN** the receiver does not choose an arbitrary latest record; it serves fresh preparation or performs complete current checks
+
+#### Scenario: Preparation record unavailable
+- **WHEN** no safely associated preparation entry exists
+- **THEN** fresh preparation or complete current validation can establish a valid determination without a durable history token
 
 ### Requirement: Confirmation and checkpoints have different owners
 
@@ -283,7 +315,7 @@ Confirmation SHALL NOT write, require, verify, refresh or discover .osgk/governe
 
 ### Requirement: Pi through Paseo is the sole initial qualification target
 
-The supported target harness SHALL be pinned Pi, initially through the owner’s actual Paseo route. Native session/call/active-branch identity SHALL be supplied and verified through the pinned public interface, distinguished from orchestration/process and runtime invocation identities. Restart alone SHALL NOT invent a session or prove resume. Unsupported identities SHALL fail visibly. Semantic contracts SHALL remain harness-neutral; private adapter data MAY name Pi. No Codex parity, standalone-Pi or platform matrix is introduced; maintenance under old qualified rules is not Pi proof.
+The supported target harness SHALL be pinned Pi, initially through the owner’s actual Paseo route. Native session/call/active-branch identity SHALL be supplied and verified through the pinned public interface, distinguished from orchestration/process and runtime invocation identities. Restart alone SHALL NOT invent a session or prove resume. Unverified native identity SHALL visibly disable same-session reuse/correlation and require fresh context. Only inability to establish a fact required for current confirmation SHALL stop it; no unsupported route is thereby qualified. Semantic contracts SHALL remain harness-neutral; private adapter data MAY name Pi. No Codex parity, standalone-Pi or platform matrix is introduced; maintenance under old qualified rules is not Pi proof.
 
 #### Scenario: Orchestrator restart
 - **WHEN** Paseo restarts while a genuine same-Pi-session resume is verified
@@ -291,7 +323,7 @@ The supported target harness SHALL be pinned Pi, initially through the owner’s
 
 #### Scenario: Unsupported identity
 - **WHEN** a direct call has only fabricated or unverified harness/environment identity
-- **THEN** it fails visibly and cannot pass by writing Pi IDs into Codex variables
+- **THEN** history reuse is visibly unavailable and fresh current confirmation is permitted only with sufficient required facts; it cannot fabricate Pi IDs or claim qualified resume/support
 
 #### Scenario: Native tree changes
 - **WHEN** the public native interface exposes fork or tree navigation
@@ -299,15 +331,15 @@ The supported target harness SHALL be pinned Pi, initially through the owner’s
 
 ### Requirement: Optional telemetry consumes a versioned observational seam
 
-The runtime SHALL expose its versioned structured invocation/result projection to separately owned optional telemetry, without exporting, network queueing or duplicating native transcripts. Projection failure SHALL NOT invalidate a successful operational action; failure of required local recording SHALL have its distinct truthful outcome. Private determination/invocation reference is observational correlation; digest equality SHALL NOT equate approval, validity or anonymity. The runtime SHALL never read Phoenix to select a frame.
+The runtime SHALL expose its versioned structured invocation/result projection to separately owned optional telemetry, without exporting, network queueing or duplicating native transcripts. Projection failure SHALL NOT invalidate a successful operational action; native history-write failure SHALL be reported separately without invalidating a valid current determination. Private determination/invocation reference is observational correlation; digest equality SHALL NOT equate approval, validity or anonymity. The runtime SHALL never read Phoenix to select a frame.
 
 #### Scenario: Telemetry is unavailable
 - **WHEN** local recording/action succeed but telemetry projection or consumer fails
 - **THEN** operational success remains valid and observational availability is reported separately
 
 #### Scenario: Local recording fails
-- **WHEN** required terminal record cannot be durably finalized
-- **THEN** the runtime does not claim a successful recorded determination merely because telemetry or stdout exists
+- **WHEN** native contextual recording fails or is ambiguous
+- **THEN** a valid current determination is returned with false/unknown recording availability; stdout/telemetry do not prove durable history
 
 ### Requirement: Instructions contain only referenced facts and rules
 

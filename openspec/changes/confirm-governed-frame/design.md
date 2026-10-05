@@ -36,27 +36,31 @@ text. Retire A–E profiles unless a live consumer demonstrates need. Every chil
 is validated and included in source integrity. No second registry, public generic
 executor or blanket runtime rewrite. Exact surfaces are C08–C13 in support.
 
-### One JSON record per invocation, no semantic cache
+### Native session entries, no second history store
 
-Use started/terminal JSON records under qualified private same-user session paths.
-working-session.mjs owns history IO, session.mjs binding/path, safe-files.mjs and
-records.mjs reusable mechanics. Short aggregate/session locks enforce fixed order
-and bounded sequential invocation; terminal replacement is atomic and durable
-before a recorded determination is claimed. Rendering supplied context remains
-pure. Operational invocation is not wholly read-only merely because it serves
-READ-ONLY instructions. The result reports actual effects separately from allowed
-ones; the shared envelope distinguishes instructions-served from determination-
-recorded, missing/unknown from success, and invocation completion from semantic
-work. Exact retained output omissions/redactions disclose why and measured bytes.
+The harness-neutral `osgk-action-invocation/v1` contract describes each actual
+OSGK invocation and immediate structured result. The Pi adapter appends compact
+`osgk.action` custom entries using public appendEntry(), and reads only these
+entries on getBranch(). Pi owns IDs, parent order, persistence and session lifetime.
+There is no OSGK history directory, sequence allocator, started/terminal replacement,
+aggregate lock, quota accounting, expiry or cleanup. Preserve generic safe-file
+mechanics for other existing owners; retire old state/note helpers only after caller
+inventory. The existing native bash/tool result owns full output; custom entries
+hold structured results, exact source identity, byte length/digest and native result
+reference when available. Do not label a digest or reference an exact captured copy.
 
-On-demand lookup selects the latest same-session Governance determination and
-relevant later calls. A later non-governed determination supersedes GOVERNED;
-unrelated actions do not. Incomplete/conflicting relevant results disclose
-uncertainty, never revive old authority. Preparation and submission are actual
-separate calls using their recorded facts/source identity and native sequential
-association; no second observation note or model-copied generation/hash token.
-Submission rechecks relevant facts, compatible target/entry and source integrity.
-No extra submission/acknowledgment is required on healthy unchanged turns.
+Lookup projects the latest applicable determination and relevant later uncertainty
+on the verified current branch, never skipping a later non-governed determination.
+New/fork/tree/reload contexts establish fresh under the conservative policy below.
+History is optional assistance: missing, malformed, unavailable or ambiguous entries
+disable reuse/recovery, disclose the condition and establish fresh from current owner
+input, current required facts and canonical evidence. A valid current result remains
+valid when appending fails; recording status is separate from semantic success.
+Preparation references are optional diagnostics/stale comparisons, not transaction
+tokens. Submission validates complete current input, relevant facts, target/entry
+compatibility and source integrity directly. A known stale preparation is rejected;
+missing preparation requires fresh preparation or full current checks. No healthy
+turn adds an acknowledgment merely to log semantic applicability.
 
 ### Pi identity comes from the pinned native tool
 
@@ -75,18 +79,24 @@ or session-start resume conservatively establishes fresh while retained history
 remains context; no persistent branch-epoch cache is introduced.
 Authentic durable grants may be sufficient but files themselves grant nothing.
 
-### Finite retention and truthful failures
+### Bounded contextual entries and truthful failures
 
-Choose JSON rather than JSONL because started/terminal recovery and malformed-file
-isolation are simpler without tail reconstruction. Retain 30 days inactive,
-64 MiB/session, 256 MiB/user and 1 MiB/invocation on the qualified local private
-host, not measured guaranteed budgets. Opportunistic bounded cleanup reuses
-existing mechanics; no daemon/permanent archive/pinning. Quota/unsafe/IO failures
-stop affected history-dependent calls with specific recovery, without silent
-truncation or chmod/erase of foreign entries. Expired/missing history requires
-fresh determination. Started-only is unknown. Lost output after terminal flush
-can recover that result without replay. Future actual mutations need their own
-partial-effect/idempotency contracts; history is not a multi-file transaction.
+Use one compact custom-entry ceiling of 64 KiB of serialized UTF-8 data. The
+adapter's relevant projection is also at most 64 KiB; reject an oversize entry or
+mark an incomplete projection unusable, never silently truncate into reusable
+history. Pi owns session retention and on-disk storage; no OSGK user/session quota,
+expiry policy, cleanup service or second session file is introduced.
+
+Report historyRecorded as true, false or unknown with a reason and persistence
+qualification; append return alone does not prove disk durability. Pinned Pi may
+defer persistence before an assistant entry; failed persistence can leave an
+in-memory entry, and a post-append listener can throw after a write. Such ambiguity
+never changes owner authority. Return a valid current semantic result if required
+facts/source/input checks succeeded; omit reuse of uncertain history and determine
+fresh next time. Lost output can be recovered only from an actually available
+matching result. If neither result nor history is available, recovery is unknown;
+never replay effects or restore old permission. Unsupported overlap is disclosed
+and no exactly-once/transaction guarantee is claimed.
 
 ### Remove snapshots through one qualified cutover
 
@@ -106,33 +116,36 @@ spoofing, future-rule bypass or unqualified trusted-runtime substitution.
 Expose osgk-action-invocation/v1 and its versioned sanitized result projection;
 telemetry owns authorized filtering/copy/native capture/export/retention/views.
 Private determination/invocation references are primary correlation; digest equality
-is byte identity only, never approval/anonymity. Projection failure does not turn
-local success into failure; required local recording failure still matters.
+is byte identity only, never approval/anonymity. Projection or native history-write failure does not invalidate a valid current
+semantic result; each observational availability is disclosed separately.
 CGF neither reads Phoenix for context nor operates a collector. Telemetry is
 separately required for paired comparison/default decision, not runtime availability.
 
 ## Minimum sufficient result and alternatives
 
 OBJECTIVE: useful safe per-turn confirmation under current owner direction.
-BASELINE: retain the current serving path/procedures and replace only conflicting
-persistence, snapshot and harness boundaries. CHALLENGE: adding an observational
-log beside mutable state is cheaper initially but leaves two competing context
-owners and violates the owner decision; using native logs alone does not supply
-bounded typed OSGK results/order; JSONL is viable but complicates interrupted tails;
-a new generic engine or cross-client matrix enlarges cost without needed value.
-RECONCILE: one shared engine, JSON invocation records, small Pi bridge and surgical
-source corrections deliver the full current outcome. Privacy/IO/locks/migration/
-proof remain necessary costs, not a cost-free cleanup. Later workflow actions,
-telemetry and optional receipts remain separately owned/conditional.
+BASELINE: retain the shared serving path/procedures and use native Pi custom session
+entries for optional structured context. CHALLENGE: the separate JSON journal at
+7bc2c343 duplicated Pi persistence, branch ordering, retention, quotas, locks and
+recovery without a demonstrated unmet requirement. Plain native transcript parsing
+would expose unnecessary content; custom entries supply typed non-context data.
+RECONCILE: keep one shared engine, a compact typed record and the small public Pi
+adapter. Remove the second store and its proof burden. Keep source/input validation,
+branch/fresh-context qualification, truthful failures and coherent migration because
+those protect the actual outcome. If the ordinary pinned route cannot transport a
+required result, record the exact gap and compare a minimal bounded result side-channel
+with native entries before proposing a fallback store through Stage 2. No fallback
+store or authority-by-availability is pre-authorized.
 
 ## Risks / Trade-offs
 
 - History may be mistaken for authority → record result types/unknowns explicitly,
   keep agent judgment and receiving gates, test new-session/revocation negatives.
 - Same-session native tree navigation can rewind context → pinned events/anchors,
-  fresh determination and refusal when unverified, actual native fixture before support.
-- IO/quota failure can hide a partial result → durable terminal boundary, started-
-  only unknown, bounded cleanup and recovery; no automatic effect replay.
+  fresh determination when history identity is unverified; refusal only for missing required current facts, actual native fixture before support.
+- Native append failure or deferred write can hide a prior result → disclose
+  recording uncertainty, disable reuse/recovery and establish fresh; current valid
+  confirmation is independent of history availability and no effect is replayed.
 - Source changes can invalidate the current maintenance route → last qualified old
   checkpoint, coherent switch and explicit stop for unsupported transition.
 - Writing drift can erase refined owner decisions → exact passage/hash freeze,
@@ -146,7 +159,7 @@ telemetry and optional receipts remain separately owned/conditional.
 | --- | --- | --- |
 | Owner inspects an action | Seven YAMLs and Markdown procedures; source-grounded current-action-review projection | Exact source/output/rule/fact/schema/effect visibility, labelled preview/capture; Tasks 39.1–39.2 |
 | Agent confirms and continues safely | governed-routing mode/entry/approval; workflow-rules questions/declaration/stop/footer; managed AGENTS/agents-block parity | Only listed contradictory passages change; preserve healthy bytes, gates, sufficient approval and no-parallel wait; Task 41.1 |
-| Maintainer operates/recover history | docs/agent-action-runtime.md, facts YAML/generated view; getting-started/kit README links | Exact command/file map, native identity, new/resume/fork and bounded IO/cleanup/unknown effects; Tasks 40–42 |
+| Maintainer operates/recover history | docs/agent-action-runtime.md, facts YAML/generated view; getting-started/kit README links | Exact command/file map, native identity, new/resume/fork and native entry bounds/lifetime/unknown effects; Tasks 40–42 |
 | Workflow makes trusted checkpoint | operations-and-handoffs.md; governed-git-lineage.md direct consumer | Remove snapshot/receipt dependency, retain scope/lineage/evidence/review; Task 42.1 |
 | Installer upgrades managed payload | docs/install-or-upgrade.md; bin/osgk-updater.mjs and release enumeration | No operational record on install, safe managed removals, owner files preserved; Task 42.2 |
 | Maintainer chooses verification | docs/testing.md and scripts/test-inventory.mjs | Revised group claim/risk/burden/trigger/limits, obsolete case dispositions; Task 43.1 |
