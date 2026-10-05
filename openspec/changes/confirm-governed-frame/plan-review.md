@@ -3510,3 +3510,32 @@ The final commit reported at control return is the exact stable plan checkpoint;
 this record contains no self-referential fabricated commit ID. Delivery/proof/
 cutover scope remains Tasks 38–44 and the accepted realization C01–C20/runbook.
 Next is packet 04 with independent Execute admission; plan stability grants none.
+
+
+<a id="owner-action-model-simplification--stage-2-and-change-update-2026-10-05"></a>
+
+## Owner action-model simplification — Stage 2 and Change Update, 2026-10-05
+
+### Entry, authority and baseline
+
+Human Plan Review entry from the producing conversation, preserving OF01–OF22 in [owner feedback and audit](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05). Immutable run base / prior candidate: dab8eaf965c09ce603d2892cd2def57f455bc01b; earlier stable plan 8ae6ca9a and packet 02 evidence retain their original claims. OpenSpec 1.8.0 exact preflight/Doctor and canonical registered non-primary change worktree passed; actual PASEO_AGENT_CWD matches startup cwd. One pre-existing dirty evidence/cws-prepared-agent-journey.md has SHA-256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c, is outside mutation/checkpoint scope and remains untouched. It is excluded from current proof and remote handoff; committed predecessor evidence is the remote source. No staged changes or active Git operation was adopted.
+
+### Disposition and correction authority
+
+All OF01–OF22 are accepted into this plan correction: explicit owner decisions are constraints; questions drive explanation/documentation and source checks; assistant suggestions are the proposed realization for external challenge. Response class: plan correction; value: blocking now for owner-manageability and truthful current routing/effect claims. Correction remains Item 1's confirmation/action foundation, not a new outcome or roadmap strategy; no roadmap write/acceptance/default effect. User's final request explicitly authorizes capture, revision with discussed changes and external-advisor review. It supplies the correction-and-review sequence without asking again for unchanged feedback. No Execute/live permission is inferred.
+
+Before/after: elaborate family/variants/pseudo-inputs and scattered helpers become a small adjacent command/action model; implicit repeat observation becomes shared invocation observations plus explicit rechecks; effect metadata gains one catalog and truthful adapter outcomes; nullable/obsolete formats lose execution support; inspection exposes actual routing and owner edit path. Preserved: four modes, authentic authority/revocations, pending-answer distinction, initial/new entry versus workflow restoration, receiver gates, source integrity, private bounded optional Pi history, privacy and qualified native proof, telemetry independence.
+
+OBJECTIVE: safe confirmation the owner can independently manage. BASELINE: existing shared engine plus small fixed command router and action-owned procedure/facts/rules. CHALLENGE: prose-only clarification leaves demonstrated confusion and duplicated collection; a wholesale engine rewrite reopens unaffected native persistence/privacy. RECONCILE: only affected command/action/observation/effect/utility/legacy surfaces change. Shared schemas, explicit current-state checks, native qualification and history bounds remain for named correctness/privacy risks; no new DSL/store/service/test platform. Exact detail lives in current design and Tasks 45–51.
+
+### Exact correction packet and sequence
+
+Target: confirm-governed-frame. Scope: proposal.md, design.md, tasks.md, three schema-reported specs/*/spec.md, evidence/action-framework-owner-proposal.md, plan-review.md, findings.md, evidence.md. No runtime, accepted spec, roadmap, generated integration or excluded evidence mutation. Change Update reconciles current controlling sections and keeps predecessor history; skip_specs remains absent/false. Tasks 45–51 replace current delivery tracking while predecessor checks remain immutable Git evidence. Delta archive applicability and strict validation precede checkpoint. One update: successor preserves relied-upon dab8eaf9. Return to Plan Review Preflight, then owner-operated external Stage 1 assignment at the published exact checkpoint. External advisor may recommend concrete edits; local Stage 2 retains disposition and final stability. No outbound Issue or internal reviewer dispatch.
+
+### Rewrite and evidence reconciliation
+
+Same-context rewrite applied to current proposal, design, task ledger, added/changed delta prose, owner receipt, correction explanation and external assignment. Candidate family/handler/variant terminology was rewritten around execution and owner editing; all targets materially simplified while identifiers, authority/history/gate/privacy/recheck and proof limits remained. No unresolved substantive wording is silently decided. Current file layout/names are attributed proposed realization and remain challengeable by advisor. Source inspection proves current repeat collection/unreachable recovery/helper separation, not delivered correction. Seven-action/procedure-byte/nullable/variant/old utility claims are superseded; unaffected native storage/privacy proof is reusable only by named unchanged assumption. Live route and authentic semantic proof remain pending.
+
+### Return to Plan Review Preflight
+
+Coverage: bounded but material architecture correction; rigor: Focused on owner-manageability, routing reachability, shared observations/effects and strict state, with expansion only for a concrete consequential defect. Human entry stays context-integrated; requested external Stage 1 is owner-operated advisory, not an internally isolated run. Structurally complete current plan and nine pending delivery units, no implementation. External review and local Stage 2 result remain pending; no stable-plan or completed-delivery claim. Advisor must inspect all owner feedback against the whole controlling plan and provide supportable realization, not merely labels. Checkpoint and validation outcomes are recorded in evidence.md before handoff.

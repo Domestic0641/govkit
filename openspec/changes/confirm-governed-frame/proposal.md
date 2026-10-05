@@ -1,182 +1,78 @@
-# Current plan — session-scoped confirmation, packet 02
+# Current plan — owner-manageable commands and actions
 
-This is the sole active proposal for the existing `confirm-governed-frame`
-change, under reviewed [roadmap Item 1](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-context-within-an-agent-session).
-The complete [accepted realization](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization)
-and [Stage 2 receipt](plan-review.md#packet-02-receipt-and-plan-review-stage-2--2026-10-04)
-carry owner direction, exact surfaces, preservation and cutover. Predecessor
-sections below are historical; they neither control Execute nor supply corrected
-proof. Packet 02 authorizes planning and review only.
+This is the controlling proposal for `confirm-governed-frame`, revised from owner feedback on 2026-10-05. Read the complete [owner feedback and source audit](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) and [design](design.md). Earlier proposals below are historical. The revision is ready for external Plan Review; it does not authorize implementation or live tests.
 
 ## Why
 
-The present runtime remembers a mutable working state plus an observation note
-and requires a tracked frame snapshot. The owner now wants each turn judged from
-authentic direction and bounded private session action results, with Pi through
-Paseo as the supported route. This correction keeps the existing change and
-settled Governance writing while replacing those conflicting mechanisms.
+The owner cannot confidently understand and manage the current elaborate family YAML. It mixes command routing, instruction variants, agent judgment pseudo-inputs, repeated fact collection and inspection/formatting helpers. Source inspection also found declared recovery variants without runtime selection paths and incomplete effect reporting. Useful confirmation must be both safe and independently manageable by its owner.
 
 ## What Changes
 
-- Serve bounded context each ordinary new turn, preserving the unfinished-
-  confirmation question exception. The agent freshly judges applicability.
-- Keep four modes and a GOVERNED-only target/entry/provenance payload. Record a
-  changed determination as a new result; history is context, never permission.
-- Reuse the common finite loader/validation/render/serving path; split seven
-  manageable declarations under the existing family index, without another engine.
-- Use compact versioned OSGK custom entries in the active Pi session/branch,
-  behind the harness-neutral action contract. Pi owns persistence and lifetime;
-  no second OSGK durable store is selected. Missing or failed history disables
-  reuse/recovery and requires fresh determination, not an authority failure.
-  Healthy unchanged work uses one ordinary call with truthful recording status.
-- **BREAKING:** Retire separate accepted-state/note/generation/reset/clear and
-  active snapshot/verification/receipt requirements. Historical records remain
-  evidence; canonical workflows keep normal scope, checkpoints and independent gates.
-- **BREAKING:** Qualify Pi 0.84.4 through the actual Paseo 0.8.0 route on the
-  supported Ubuntu host; no Codex or standalone/platform parity promise.
-  New/fork/tree/worktree/unverified contexts freshly establish; a genuine matching
-  resume may use its own history without automatically repeating sufficient grants.
-- Provide pure source-grounded inspection and a versioned optional telemetry
-  projection; CGF owns neither native transcript collection nor network delivery.
+- A governance command uses current mechanical observations and validated native history to deterministically select an action. Its definition, implementation and actions are adjacent; routing has a source-backed readable projection.
+- Each action owns a small declaration of procedure, facts, rules and actual required data. Materially different instructions are separate actions; shared content is reused without a variant matrix. Remove intent/workflow/scope pseudo-inputs.
+- The shared engine collects declared facts through reusable catalog suppliers. Routing and delivery reuse one invocation observation set; deliberate rechecks are explicit and retain their purpose and earlier/later values.
+- Keep a small family index for grouping and command location. Move common validation/host context to shared owners and remove repeated schemas, facts, handlers and descriptive edges without consumers.
+- Separate operational command routing/submission from pure catalog and formatting utilities. Retire the redundant standalone partial-header route; preserve complete declarations and footers under their canonical workflow rules.
+- Define one shared mechanical-effect catalog. Distinguish allowed effects from attempted and observed outcomes, including unavailability and uncertainty. Effects never grant later agent authority.
+- **BREAKING:** Require non-null GOVERNED entry; remove legacy discussion variants and obsolete-state compatibility/migration. Unsupported records cause fresh establishment. Historical evidence and owner files remain preserved.
+- Retain optional bounded native Pi session history, authentic permission, independent workflow gates, qualified Pi/Paseo integration and independent telemetry/default-promotion boundaries.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `agent-action-runtime`: bounded shared action serving, private session history,
-  strict four-mode determinations, Pi binding, pure inspection and truthful results.
+- `agent-action-runtime`: shared serving, adjacent finite command routing, simple action assembly, observation reuse, effect catalog and source-backed inspection.
 
 ### Modified Capabilities
 
-- `governance-action-qualification`: one neutral fact catalog, selected source
-  freshness, genuine Pi binding and history context, no duplicate lifecycle admission.
-- `governed-work`: per-turn/new-session authority meaning and removal of mandatory
-  frame snapshots; preserve independently owned approval, scope, review and acceptance.
+- `governance-action-qualification`: shared selected collectors and explicit recheck provenance.
+- `governed-work`: strict non-null GOVERNED entry and clear separation of operational confirmation from presentation utilities.
 
 ## Impact
 
-The [resolved C01–C20 manifest](evidence/action-framework-owner-proposal.md#resolved-mutation-manifest-c01c20)
-identifies exact runtime, schema, procedure, Pi extension, managed rules,
-documentation, installer, test and projection consumers. Current implementation
-and installed rules remain governing until qualified cutover. This correction
-adds no production workflow action, generic public executor, daemon, transcript
-store, permanent benchmark, telemetry service or accepted-spec synchronization.
-
-A stable mechanically reviewed candidate may precede telemetry. Paired evaluation
-and default promotion require separately qualified telemetry and exact dispatch
-authority; telemetry does not block ordinary action availability or correctness
-acceptance. No reciprocal cross-change acceptance dependency is introduced.
+This remains roadmap Item 1's owner-readable session confirmation outcome. No strategic sequencing, telemetry scope or roadmap allocation changes. Exact prospective implementation and documentation surfaces are in design; only current change planning and records are written now. No new generic executable DSL, registry, service, history store, model hook or production workflow family is selected. `skip_specs` remains absent/false because behavior contracts change.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Shared serving and inspectable exact output
+### Automated Evidence 1: Deterministic routing and owner projection
 
-Existing focused loader/render fixtures must prove finite child identities, safe
-paths, source integrity, one shared contract/engine and pure catalog/preview.
-Inspect final complete outputs against frozen passage bytes; distinguish generated,
-fixture-captured and actual native output. Byte comparison protects delivery only,
-not comprehension. Tasks 39.1–39.2; R5, R6, R9.
+Use focused existing runtime fixtures to exercise every actual routing condition, priority and guard, then compare projection destinations to executable dispatch. Remove unreachable declared branches. A captured route names inputs, implementing source, selected action and outcome; synthetic previews remain separately labelled. Pure inspection has only source reads.
 
-### Automated Evidence 2: Session history and native binding are safe and bounded
+### Automated Evidence 2: Observation reuse and explicit rechecks
 
-Focused native adapter fixtures prove compact schema/source identity, custom-entry
-append/read, exclusion from model context, current-branch lookup, reload/resume,
-fork/tree fresh policy, missing/unavailable history and truthful write-failure
-outcomes. A native tool-result reference plus output byte length/digest avoids
-copying complete instructions already in native history. Qualify the actual
-ordinary Paseo launch/trusted wrapper/result path before claiming Pi support;
-local SDK fixtures are narrower evidence. Tasks 38.1, 40.1–40.3; R1, R3, R6, R7,
-R10. No OSGK expiry, aggregate quota, lock or cleanup suite is required. A separate
-store can be proposed only after a named native-route gap returns to Stage 2.
+Counting collectors prove one collection per requested fact in the ordinary invocation, shared reuse in routing/record/output and additional-fact collection only after selection. Submission rechecks name the protected boundary, earlier/later observations and failure on changes. Unchanged values cannot be relabelled as fresh. A bounded alternate fixture proves reuse without a second collector implementation.
 
-### Automated Evidence 3: Actual semantic continuation preserves owner authority
+### Automated Evidence 3: Effects and strict state
 
-Plan and separately authorize one integrated Pi-through-Paseo journey with focused
-residual observations for critical uncovered claims. Observe one-call healthy
-continuation, changed determination, pending-confirmation versus workflow answers,
-new/fork/resume contexts, existing sufficient durable grant, absent/revoked grant,
-holds, informed DIRECT and actual later-gate restoration. Action output alone
-cannot prove applicability, agent work or completion. Tasks 41.1, 43.2; R1, R2, R4.
-No live run is authorized by this plan correction. Missing observations stay open.
+Exercise unavailable history, append success/failure/unknown durability and transport failure; compare allowed effects with actual outcomes. Null entry/obsolete record input rejects or establishes fresh without migration/authority import. Maintain critical native branch, privacy, revocation and independent-gate proof.
 
-### Automated Evidence 4: Snapshot retirement and coherent managed cutover
+### Automated Evidence 4: Coherent source and documentation
 
-Prove no active reset/snapshot route, current-frame lookup or mandatory tracked
-receipt remains in operational consumers. Preserve historical bytes and owner
-files. Verify normal canonical scope/checkpoint/review duties, safe managed
-install/upgrade and the old-route-to-Pi source/rule switch. Tasks 42.1–42.2; R8.
-The current planning checkpoint still obeys old rules.
+Run affected schemas, distribution/managed parity, source/link checks and direct delta archive applicability. Refresh action/routing/effect projections from final source through existing tooling. Historical captures stay immutable; source changes invalidate only dependent claims.
 
-### Automated Evidence 5: Complete plan, delivery and optional telemetry seam
+### Automated Evidence 5: Actual supported route
 
-Verify structured OpenSpec/direct accepted-scenario applicability, generated facts,
-distribution/managed parity/links and exact scope. Refresh final source-grounded
-journey/capture/review projection and record each preserved, superseded and pending
-claim. Verify versioned sanitized local telemetry projection and failure isolation,
-without exporting/queuing/capturing native content. Tasks 43.1, 44.1–44.2; R11.
+After revised-plan review and separate execution/run readiness, qualify actual trusted Pi/Paseo launch/resume and authentic continuation with the smallest integrated journey and uncovered critical observations. No live dispatch is authorized here; native SDK fixtures cannot prove owner approval or live support. Telemetry comparison/default promotion remain independently gated.
 
 ### Proof Method Gate
 
-The parent decision is whether the corrected runtime provides safe useful
-per-turn confirmation on the actual Pi/Paseo route. Reuse unchanged accepted
-source/mechanical evidence first. Existing focused fixtures are justified by
-native branch/result/failure and finite-loader risks; use the current test group and
-update its guide/inventory. Changed installer/schema/shared boundaries justify
-only their affected integration cases. No new test/evaluation platform is needed.
-A native non-model fixture earns its cost by checking IDs/tree/transport/storage
-before a model run. One integrated actual Pi journey plus uncovered critical
-observations is cheaper than the obsolete three-canary or modes/targets/platform
-matrix and can prove real authority handling; authored dialogue cannot.
+Source inspection already supports the duplication and reachability findings. Focused existing fixtures and collector counts are the cheapest faithful mechanical proof; no new test platform or full modes/targets/platform matrix. Owner comprehension requires a human observation, not exact prose tests. Reuse only unaffected privacy/native-storage/gate evidence with named unchanged assumptions. Reframe if proposed tooling becomes another framework or if a required host capability is unavailable.
 
-Freeze the current journey claims, expected support/contradiction/inconclusive
-outcomes, exact prompts/source/model/settings, resource/call/time limits, privacy,
-permissions and stop/recovery rules before any dispatch. None of those numeric
-run permissions follows from packet 02. Failed qualification is terminal for the
-attempt; no repair/retry/new live subject is automatic. Return discoveries through
-existing review rather than widening apparatus. Stop evidence once claims are
-resolved. Update docs/testing.md and scripts/test-inventory.mjs for changed group
-purpose/risks/triggers; do not retain obsolete generation/snapshot checks as new
-proof or add ordinary prose assertions.
+### Human Acceptance 1: Owner can manage the model
 
-Paired comparison/default selection is a later separately gated decision. Freeze
-baseline/treatment in the same qualified Pi/Paseo environment and model/settings;
-a harness migration cannot be called a Governance-only improvement. Measure whole
-outcomes/authority, instruction bytes, model usage, calls, failures, elapsed time,
-owner interventions and cost. Preserve missing data and variation. Only no-worse
-correctness, authority handling and cost supports default selection. Worse or
-inconclusive results cannot establish improvement. Keep comparison separate from
-correctness review and Human Acceptance; no permanent scoring platform is adopted.
+The owner independently explains command versus action versus utility, follows the routing projection, locates an effect definition, and changes a bounded action's requested fact or rule using the documented edit path. No runtime-code reading is required for these management tasks; comprehension is observed, never inferred from projection generation.
 
-### Human Acceptance 1: Session context and instructions are understandable
+### Human Acceptance 2: Authority and recovery
 
-After complete corrected delivery review, the owner inspects the final canonical
-journey and actual supported Pi outputs, seven declarations and pure projection.
-Confirm useful compact per-turn instructions, fresh versus resumed context,
-existing sufficient grants and included/reference-only rule distinctions without
-reading runtime code. Historical HA1 observations are not current acceptance.
+Actual supported observations show holds/revocations, pending-answer handling, appropriate fresh context, non-null entry and independent admission. No compatibility state, history or effect declaration activates authority.
 
-### Human Acceptance 2: Owner direction and recovery remain safe
+### Human Acceptance 3: Truthful inspection
 
-Observe actual scope, holds/revocations, informed bounded DIRECT, pending-question
-continuation, independent workflow gates, lost/interrupted/unavailable history and
-fresh determination. No old history activates authority; no extra logging call is
-shifted to the owner. Historical HA2 remains under its original limitations.
+Owner distinguishes synthetic previews, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
 
-### Human Acceptance 3: Ownership, migration and evidence are truthful
+## Current delivery and review boundary
 
-Inspect compact-entry privacy/bounds and native lifetime ownership, permitted versus actual effects, shared serving
-versus family policy, preservation map and qualified cutover. Canonical workflow
-records persist normally; no snapshot/receipt/telemetry becomes permission. Review
-remaining proof and route restrictions; actual acceptance is owner-recorded only.
-
-## Current delivery and proof boundary
-
-[Tasks 38–44](tasks.md) are the sole current delivery ledger. Older 1–37 checks,
-241/255 counts, captures, failed runs and labels are historical, with explicit
-[proof disposition](evidence/action-framework-owner-proposal.md#proof-map-and-historical-supersession).
-A stable candidate checkpoint can support later telemetry comparison; it is not
-completed delivery while actual corrected obligations remain open. Packet 04 is
-the next eligible owner instruction, not automatic Execute, live testing or rollout.
+The predecessor candidate at dab8eaf965c09ce603d2892cd2def57f455bc01b is historical implementation evidence. Tasks 45–51 replace the active Tasks 38–44 ledger for this revision; no historical checkbox is relabelled. External Plan Review follows the owner-requested update. No stable-plan, completed-delivery, implementation, live-test, acceptance or archive claim is made by writing this revision.
 
 ## Historical predecessor proposals — not current instructions
 

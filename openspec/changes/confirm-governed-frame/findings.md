@@ -4960,3 +4960,8 @@ The separate journal's quota/expiry/aggregate-lock/crash-finalization obligation
 are superseded, never labelled passed. Historical captures, failures and excluded
 journey remain intact. No implementation, model call, telemetry, acceptance, rollout
 or archive occurred.
+
+
+## Owner simplification plan correction — 2026-10-05
+
+Owner feedback OF01–OF22, attribution, current source audit and correction realization are preserved in [owner support](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) and [Stage 2 / Update record](plan-review.md#owner-action-model-simplification--stage-2-and-change-update-2026-10-05). Current proposal/design and Tasks 45–51 supersede conflicting seven-action/variant/null-entry/helper/repeated-collection claims. This is planning-only; runtime correction, regenerated projections, actual host tests and external Stage 1/local stability remain pending. Prior candidate and historical evidence remain truthful under their original scope.

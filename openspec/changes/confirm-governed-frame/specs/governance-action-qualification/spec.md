@@ -1,5 +1,26 @@
 ## ADDED Requirements
 
+### Requirement: Invocation observations are collected once and explicitly rechecked
+
+The shared engine SHALL resolve requested fact IDs through the existing fact catalog and reusable collectors. It SHALL create one invocation observation set, obtain routing dependencies, then collect only missing selected-action facts and reuse the same values/provenance in routing, invocation records and output. Governance commands SHALL NOT duplicate fact collectors or implicitly recollect all facts after action selection. A necessary consistency recheck SHALL identify its purpose, baseline and later observations; changed relevant values SHALL refuse before a successful protected result. Host binding SHALL belong to shared execution context rather than repeated owner-facing action metadata. Target catalog SHALL be selected for acquisition/target checks, not unconditional healthy continuation. Source/input/selected-target integrity and privacy bounds SHALL remain.
+
+#### Scenario: Routing and output share a fact
+- **WHEN** both command routing and selected action require git.branch
+- **THEN** the ordinary invocation collects it once and uses the same observation in routing, record and output
+
+#### Scenario: Selected action needs an additional fact
+- **WHEN** routing did not need target.catalog but the selected action does
+- **THEN** only that missing observation and its necessary dependencies are collected through shared suppliers
+
+#### Scenario: Consistency recheck detects a change
+- **WHEN** a named submission-boundary recheck finds relevant repository/worktree/branch/source or selected-target evidence changed
+- **THEN** it records the earlier/later distinction and refuses success rather than silently substituting a second observation
+
+#### Scenario: Another finite action uses the same fact
+- **WHEN** a bounded alternate action selects an existing catalog fact
+- **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
+
+
 ### Requirement: No-state acquisition receives a compact governed-target catalog
 
 Initial or changed-determination preparation SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy mode continuations SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Establishment preparation SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Establish without --state also supplies compatible target facts for replacement assessment while presenting prior determination context. Branch changes alone do not select acquisition or a qualification action.

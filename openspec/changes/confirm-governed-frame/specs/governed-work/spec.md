@@ -88,7 +88,7 @@ target/entry. Governance qualification SHALL NOT repeat absent a concrete
 contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
 readiness, exact admission, scope, permission/effects, records, checkpoints,
 review/acceptance and downstream handoffs. Selection alone admits no workflow
-and authorizes no effect. A legacy null entry SHALL enter no lifecycle skill; standalone discussion SHALL use READ-ONLY. Nullable schema/legacy source variants remain compatibility, not a recommended second discussion mode. This initial rule SHALL NOT force later
+and authorizes no effect. A null entry SHALL be invalid and SHALL enter no lifecycle skill; standalone discussion SHALL use READ-ONLY. No nullable schema or legacy source variant is supported. This initial rule SHALL NOT force later
 workflow phase to equal originating authorizedEntry or rewrite it for an
 automatic canonical successor.
 
@@ -105,8 +105,8 @@ automatic canonical successor.
 - **THEN** the shared handoff names the exact selected skill and the agent enters its applicable gate with confirmed meaning rather than repeating Governance qualification
 
 #### Scenario: New governed establishment has no lifecycle entry
-- **WHEN** Procedure A establishes a GOVERNED frame with null authorizedEntry
-- **THEN** legacy nullable state grants no lifecycle entry; standalone target discussion is READ-ONLY and no new governed-null discussion frame is recommended
+- **WHEN** a submitted GOVERNED frame has null authorizedEntry
+- **THEN** validation rejects it; standalone target discussion uses READ-ONLY and no compatibility action is served
 
 #### Scenario: Later automatic successor differs from the original entry
 - **WHEN** an admitted Change Initiate or Change Execute workflow later reaches Plan Review or Change Review through a qualified canonical handoff
@@ -400,8 +400,7 @@ separate scope/entry/target/gate decisions, safe next continuation and precise f
 establishment command and canonical rule references. Healthy output SHALL not automatically include acquisition,
 other-mode definitions, full transition/restoration/Continue or stop,
 initial-entry or duplicate completion/reminder. The original clarification reminder belongs in establishment after its opening
-paragraph; healthy actions route unclear mode/target/entry to establishment. A legacy nullable frame grants no lifecycle
-entry and directs standalone discussion to READ-ONLY. Uncertainty stops dependent effects, not authorized
+paragraph; healthy actions route unclear mode/target/entry to establishment. An invalid null-entry frame is rejected and grants no lifecycle entry; standalone discussion uses READ-ONLY. Uncertainty stops dependent effects, not authorized
 investigation that can resolve it. Tool output is not owner-facing reporting.
 
 #### Scenario: Same-target related work continues
@@ -450,14 +449,7 @@ records and independent gates SHALL still apply.
 
 ### Requirement: Correction preserves settled Governance writing
 
-Delivery SHALL freeze the seven current procedure sources and relevant shared
-mode/target/entry/approval/clarification text at the qualified baseline and inventory
-permitted passage changes. Only removal/storage/Pi contradictions SHALL be corrected.
-Preserve standalone READ-ONLY, informed bounded DIRECT, accepted-purpose OPERATE,
-current-workflow restoration, independent gates, sufficient approval, immediate
-holds/revocations and the pending-confirmation answer exception. No universal
-healthy reminder, global state substitution, renamed action inventory, broad
-procedure reorder or style rewrite is authorized by the persistence correction.
+Delivery SHALL inventory the current procedure sources and relevant shared mode/target/entry/approval/clarification meaning at the qualified baseline. The owner-authorized command/action simplification MAY split materially different instructions, remove null-entry compatibility and pseudo-inputs, separate utilities, and clarify routing/observations/effects. Unaffected accurate passages SHALL retain their practical source wording. Preserve standalone READ-ONLY, informed bounded DIRECT, accepted-purpose OPERATE, current-workflow restoration, independent gates, sufficient approval, immediate holds/revocations and the pending-confirmation answer exception. No global style rewrite or universal healthy reminder is authorized. Fixed seven-procedure/variant-count constraints are superseded; changed passages SHALL carry a retained-meaning and proof-disposition explanation.
 
 #### Scenario: Passage remains accurate
 - **WHEN** a frozen Governance passage has no correction-caused factual contradiction

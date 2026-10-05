@@ -882,3 +882,72 @@ Hashes identify bytes, never authority or semantic applicability.
 | `scripts/confirm-frame-review-projection.mjs` | `5b052c7503908e5a477a5cd1c3cd1f5be237b47006a696ad32a300ac8ead76eb` |
 
 Excluded owner file SHA-256 at entry: `fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`. This is preservation evidence, not plan content.
+
+
+<a id="owner-feedback-and-simplified-action-plan--2026-10-05"></a>
+
+## Owner feedback and simplified action plan — 2026-10-05
+
+### Source, authority and attribution
+
+This receipt preserves the producing conversation's owner feedback before live tests. The owner first requested a walkthrough of the agent action engine and management projection; then questioned the declarations, observation collection, routing, variants, effects and helpers; then explicitly rejected legacy compatibility; finally directed: “please ensure that all of my feedback and our discussion is captured”, “all of the owner feedback and direction that I've given you is recorded”, “Update the plan with all of these changes”, and “then we'll route to an external advisor” to review the feedback and revised plan and make recommendations. The interrupted legacy-compatibility message was repeated with the same substance; it is one direction, not two independent approvals.
+
+The owner authorized this existing-plan correction and subsequent external assignment, not implementation, live tests, acceptance, default promotion or archive. Assistant explanations and recommendations below are attributed as such; they are not independent owner instructions or proven results. The current plan contains a proposed concrete realization for external challenge, not completed delivery or an accepted external review.
+
+### Complete owner feedback inventory
+
+| ID | Owner feedback, question or direction | Plan response / attribution |
+| --- | --- | --- |
+| OF01 | Explain the engine and how the action representation pulls together procedure, facts, rules and mechanical operations when a CLI command fires; explain the management projection before live tests. | Describe one execution path in design and show it in the generated management view. |
+| OF02 | “what are predicates?” and “what are handlers?”; unfamiliar terms impede ownership. | Conditions choose destinations; implementation functions perform work. Keep function and internal contract details in expandable inspection, not required action authoring. |
+| OF03 | Why custom JavaScript retrieves action facts when the action lists IDs and the fact catalog defines them; automatically match and compile them. | Shared engine resolves declared fact IDs to catalog collectors, validation and presentation. Governance code retains semantic compatibility checks, not duplicate collection. |
+| OF04 | Future families must reuse repository/worktree/branch collectors without duplicate code. | One shared collector per fact; prove bounded alternate-action reuse without shipping a new production family. |
+| OF05 | Resolve command, route to action, load it and identify its observations before attaching them. | Distinguish minimal routing observations from additional selected-action observations; load safely, route deterministically, assemble through shared engine. |
+| OF06 | Variants add complexity; materially different instructions should be separate actions; shared content should be shared rules where appropriate. | Separate mode-specific continuation and post-establishment actions. Reuse actual rules and ordinary shared content without a variant matrix or turning all prose into policy. |
+| OF07 | Family declaration has too much schema/mechanics/metadata; devolve information to actions and prove any retained family complexity is needed. | Small family/command index, action-owned procedure/facts/rules, shared engine contracts. Retained fields require a concrete current consumer. |
+| OF08 | Why repository identity, worktree identity, branch, runtime and session binding are required at the outset; these are observations. | Explain every routing dependency; host binding is shared execution context; action evidence is requested only where used. |
+| OF09 | Define effects and their role; provide a systematized catalog explaining their meaning. | One shared effect catalog, operation-level allowed references, actual outcome reporting; no sandbox claim. |
+| OF10 | Explain inputs and how the owner manages them; minimize elaborate YAML. | Actual supplied data only. Remove intent/workflow/scope agent-context pseudo-inputs; procedures own agent judgment. |
+| OF11 | Explain retrieve, establish preparation, establish submission, catalog JSON and header command differences. | Owner-readable command table, separation of runtime operations from inspection/presentation helpers. |
+| OF12 | Essential requirement: a mental model the owner can independently assimilate, own and manage; schema is “extremely elaborate” and hard to follow. | Human Acceptance requires independent explanation and a bounded action edit, not code-reading or byte equality as comprehension proof. |
+| OF13 | Commands plus mechanical facts must deterministically identify the correct action. | Finite code-owned routing conditions; no intent inference or executable YAML DSL. |
+| OF14 | Command definitions and code should be adjacent to the actions they route to; governance family groups command and routing. | Colocated governance command module/declaration, action declarations and procedures; generic collectors/engine stay shared. |
+| OF15 | Routing code must have an inspectable projection; audit exact current governance routing now. | Preserve source audit below; generate conditions, precedence, guards, destinations and captured route traces from the actual implementation. |
+| OF16 | Are observations gathered once for routing and reused in invocation/output, or collected twice? | One invocation observation set extended for additional action facts; explicit rechecks retain before/after identity and purpose. Audit confirms repeated collection today. |
+| OF17 | Intent/workflow/scope in YAML duplicates judgment already prompted by procedures. | Remove these runtime input declarations and preserve judgment obligations in procedures/rules. |
+| OF18 | Effects might describe what actually happens, rather than permission; distinguish these meanings. | Allowed capability, attempted action and observed outcome remain separate; append uncertainty never becomes an accomplished-write claim. |
+| OF19 | Is catalog JSON for humans or agents? When does an agent invoke the header? | JSON supports tools/diagnostics; human projection is primary owner view. Header is not automatic; standalone redundant header utility is retired; full declaration/footer duties remain. |
+| OF20 | Action-selection helper differs completely from catalog/header/footer helpers. | Separate command routing/submission from shared inspection/presentation utilities in code, commands and management view. |
+| OF21 | “We don't need to have legacy compatibility”; never deployed to production; legacy GOVERNED state is confusing. | Reject null entry/obsolete state, remove discussion compatibility branches, establish fresh instead of migrating. Preserve historical bytes without executing old formats. |
+| OF22 | Record all feedback, revise the plan, then route to external advisor for review and further recommendations. | This receipt, coherent proposal/design/deltas/tasks and checkpointed external Stage 1 assignment. No implementation/live test follows automatically. |
+
+### Current implementation audit at predecessor
+
+Inspected source: working-confirm.mjs, governance-family.mjs, working-session.mjs, session.mjs, interfaces.mjs, bin/governance-confirm-frame.mjs, facts.mjs, render.mjs, governance/operations.yaml and the Pi extension. These are source-inspection findings, not a new runtime experiment.
+
+| Command/outcome | Current destination |
+| --- | --- |
+| Bare command / --json | retrieve → runWorking |
+| establish without --state | prepared result → establish-frame/default |
+| establish with valid --state | established result → after-establishment/mode variant |
+| retrieve without reusable determination | establish-frame/default |
+| retrieve GOVERNED with entry | continue-governed/entry |
+| retrieve legacy GOVERNED with null entry | continue-governed/discussion; owner rejects this compatibility |
+| retrieve other three modes | matching continue action/default |
+| caught runtime failure | recover-result/unchanged |
+| catalog | familyCatalog, no determination |
+| render-header / render-footer | explicit pure formatter, no action selection |
+
+YAML predicate criteria are descriptive; JavaScript selects route keys. Declared failure-established, failure-uncertain and failure-incompatible variants have no current runtime selection path. Unusable history ordinarily causes fresh establishment. Native conversation branch is not Git branch. History checks native identity/current ancestry/order, duplicate IDs, visible terminal results, source identity, uncertain results and bounded valid determinations. Entry routing resolves a skill locator; it does not admit the workflow.
+
+Retrieve and prepare collect five base facts, then collect the selected action set including those facts again. Submission collects base facts, then base plus target.catalog, then base again. Per-call collector caching does not span calls. Invocation and visible output use the second collection; history qualification and placement use first-pass values; final submission checks repository/worktree/branch against the first pass. The revised plan removes implicit repeat collection while retaining explicit current-source/fact checks.
+
+Allowed effects are session-history-read and native-action-entry-append. They are declared in code and YAML; contracts describe behavior but do not sandbox JavaScript. runWorking sets effects=[] while append/recording status is separately reported. The revised model must report actual effects, including skipped, failed and uncertain outcomes. The current header is explicitly invoked only, prints mode/target/entry, is not the full pre-mutation declaration, and has no automatic confirmation consumer. Catalog is a machine-readable inspection interface usable by tools, humans and agents, not an ordinary-turn requirement.
+
+Existing action review: 34 non-model fixture calls, 16 synthetic renderer previews, source checkpoint 9138b10b. At the conversation audit, all manifest-listed source hashes matched the working tree despite newer HEAD. That evidence does not prove authentic permission, agent compliance or actual Paseo launch/resume. Projection's route declarations do not establish code path reachability.
+
+### Proposed realization and retained boundaries
+
+The design's current sections are the controlling realization. Choices of internal names/layout are proposed engineering realization for advisor challenge, not quotations from owner direction. The external advisor must check coverage of every OF item, retained complexity, actual reachability, evidence fit and fresh-executor usability, and return artifact-ready recommendations where supported. Owner direction rejects legacy compatibility; advisor recommendations cannot silently reintroduce it.
+
+Preserve four modes, authentic user authority and revocations, per-message confirmation/pending-answer distinction, independent workflow gates, source integrity, optional bounded native Pi history, privacy, qualified Pi/Paseo host proof, no second store, and telemetry independence. Corrected content supersedes packet 02 only where it conflicts. Frozen seven-procedure and exact seven-action/variant-count constraints are superseded; meaningful unchanged instruction obligations remain. No accepted specs, roadmap strategy, production code or live subject is changed by this planning run.

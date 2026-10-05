@@ -13446,3 +13446,19 @@ observed native tool cancellation and the remaining full-run stop qualification.
 It selects no model and authorizes no dispatch. The next action is packet 05
 collector qualification against this source, followed by packet 06 protocol
 freezing and separately qualified real-use/evaluation readiness.
+
+
+## Owner simplification plan correction — 2026-10-05
+
+Owner feedback OF01–OF22, attribution, current source audit and correction realization are preserved in [owner support](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) and [Stage 2 / Update record](plan-review.md#owner-action-model-simplification--stage-2-and-change-update-2026-10-05). Current proposal/design and Tasks 45–51 supersede conflicting seven-action/variant/null-entry/helper/repeated-collection claims. This is planning-only; runtime correction, regenerated projections, actual host tests and external Stage 1/local stability remain pending. Prior candidate and historical evidence remain truthful under their original scope.
+
+
+### Planning verification and external-review readiness
+
+Complete-plan readiness: ready for the requested external Plan Review, not stable or accepted. OpenSpec 1.8.0 Status reports all schema artifacts done and isPlanningComplete=true; Apply reports 9 delivery units, 0 complete, 9 pending. Current controlling design has one Documentation Plan; proposal has one Evidence and Acceptance Plan with sequential Automated Evidence 1–5 and Human Acceptance 1–3. Historical sections remain explicitly non-controlling. Tasks point to local settled realization and prepare acceptance evidence without claiming acceptance.
+
+Direct archive applicability compared all 69 parsed delta operations to accepted specification owners: 57 ADDED with no collision, 4 MODIFIED with complete applicable accepted scenario titles preserved, 8 REMOVED with matching accepted owners. Strict validation passes with no issues; no accepted-spec synchronization or archive occurred. Current proposal/design local paths and anchors pass. Focused source/readability/coherence inspection covers all OF01–OF22, routing and collector audit, effect timing, no null-entry compatibility, command/utility distinction, preserved authority/history/native/telemetry boundaries and nine pending tasks. git diff --check passes. No runtime suite was rerun for planning-only edits, and no live test was dispatched.
+
+Pre-existing prepared-journey dirt remains byte-identical at fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c; it is unstaged and excluded from the ten-path update checkpoint and all current proof. The remote advisor sees its committed predecessor bytes only. No production code, accepted specs, roadmap, generated integration or runtime projection was edited.
+
+Outbound assignment qualification: owner requested revised plan then external advisor. External Advisory's governed-agent-first route authorizes one ordinary non-force publication attempt for the exact corrected checkpoint if needed; repository policy is balanced. Unique destination is origin, matching fetch/push repository Domestic0641/openspec-governance-kit, same-named change/confirm-governed-frame branch. Observed remote predecessor is 7bc2c3431d1c4692a57f34494e6f08718492c546, an ancestor of the relied-upon local run base. Newly reachable predecessor history consists of four CGF plan/candidate commits, inspected as source/fixture/evidence work for this same target; no new raw session transcript or unrelated branch is included. Publication must verify the exact resulting remote object before handoff; failure stops without retry. No outbound Issue, merge, tag or default-branch update is authorized. Final handoff records the observed outcome rather than predicting it here.

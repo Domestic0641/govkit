@@ -1,197 +1,86 @@
-# Current design — session-scoped action history, packet 02
+# Current design — simple commands, actions and shared mechanics
 
-This is the sole controlling design. See [proposal](proposal.md#why) for the
-problem and [accepted realization](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization)
-for R1–R11, detailed record/lookup/host/passage/manifest/proof/cutover contracts.
-Earlier design sections below are historical, not coequal implementation instructions.
+This is the sole controlling design for the 2026-10-05 owner correction. [Owner feedback, direction and audit](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) distinguish owner requests from assistant realization. [Proposal](proposal.md) owns the outcome and evidence plan. Historical designs below are not current instructions.
 
-## Context
+## Context and objective
 
-The current code already provides finite definition loading, fact selection,
-rendering, safe IO and seven source procedures, but still uses accepted-state and
-note records, reset and mandatory snapshots. Reuse that code where accurate;
-replace its persistence and adapter boundary. The reviewed roadmap available at
-1934a5cf assigns this corrected result to Item 1, preserving this change identity.
-Pi source 0.84.4 and Paseo 0.8.0 are locally inspectable; source inspection and
-provider Ready are not native qualification or corrected delivery evidence.
+Preserve useful safe session confirmation while making the system understandable and manageable by its owner. Current candidate code implements shared collectors but repeats observations, uses an elaborate family/variant model, carries null-entry compatibility and mixes routing with inspection/presentation utilities. This correction stays in roadmap Item 1 and introduces no strategic or telemetry change.
 
-## Goals / Non-Goals
+## Command, action and utility ownership
 
-Deliver bounded private session memory of actual action calls, compact per-turn
-agent judgment, inspectable declarations and a qualified Pi/Paseo route. Preserve
-settled four-mode/entry/approval/restoration/question semantics and normal lifecycle
-owners. No accepted-frame cache, observation note, semantic generation, reset,
-receipt, native transcript copy, dynamic DSL, scheduler, telemetry service, general
-workflow state or Codex/standalone/platform support matrix is introduced.
+A command is executable code that obtains mechanical routing inputs and selects a finite action. An action declares its procedure, requested facts, rules and actual data values. The shared engine loads and validates sources, resolves catalog collectors, assembles instructions and exposes immediate results to the adapter. The agent judges intent, scope, permission and current workflow by following procedure/rules; code never turns those judgments into inferred facts.
 
-## Decisions
+Keep the existing public `./osgk governance.confirm-frame` command. Its supported operations are retrieval (default), establishment preparation and establishment submission via --state. The public family index becomes a small identifier/member list/command locator, without repeating child facts, procedure sections, schema names, handler references or prose route edges. No executable YAML or configurable expression language is introduced.
 
-### One shared engine and seven finite declarations
+Prospective file placement: retain `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml` as the small index; place `command.mjs` and `command.yaml` beside the governance action YAMLs under `.openspec-kit/config/agent-actions/governance/`, with adjacent `procedures/`. `command.yaml` declares operation names/options and effect references; `command.mjs` owns fixed conditions and checks. Existing bin entry delegates here; shared action/facts/template/contracts/session/adapter owners remain shared. Move only affected files and update exact consumers/distribution/source integrity; no broad folder rewrite. This placement is a concrete proposed realization for external review.
 
-Keep the existing governance.confirm-frame family index, seven explicit action
-YAML children and operations.yaml. action.mjs owns shared loading/serving;
-governance-family.mjs owns finite Governance policy; template/render are pure;
-interfaces/routes retain transport and entry resolution. Markdown owns procedure
-text. Retire A–E profiles unless a live consumer demonstrates need. Every child
-is validated and included in source integrity. No second registry, public generic
-executor or blanket runtime rewrite. Exact surfaces are C08–C13 in support.
+Catalog and formatter helpers belong to shared inspection/presentation tooling, not the governance operation list. Preserve a pure family-filtered JSON catalog and owner HTML view via existing tooling. Retire standalone render-header: it supplies only mode/target/entry, has no automatic consumer, and duplicates state-summary output. Reuse shared summary rendering internally. Retain pure footer formatting and applicable qualified Pi response-placement rule through shared presentation tooling. Canonical full pre-mutation declarations still require authority, workflow/gate, scope, branch and checkpoint; neither summary nor footer qualifies those facts. Exact utility CLI spelling is mechanical naming, not a new architectural choice; document it and retire obsolete routes clearly without compatibility execution.
 
-### Native session entries, no second history store
+## Action declarations and shared text
 
-The harness-neutral `osgk-action-invocation/v1` contract describes each actual
-OSGK invocation and immediate structured result. The Pi adapter appends compact
-`osgk.action` custom entries using public appendEntry(), and reads only these
-entries on getBranch(). Pi owns IDs, parent order, persistence and session lifetime.
-There is no OSGK history directory, sequence allocator, started/terminal replacement,
-aggregate lock, quota accounting, expiry or cleanup. Preserve generic safe-file
-mechanics for other existing owners; retire old state/note helpers only after caller
-inventory. The existing native bash/tool result owns full output; custom entries
-hold structured results, exact source identity, byte length/digest and native result
-reference when available. Do not label a digest or reference an exact captured copy.
+Finite instruction actions: establish-frame; continue-governed, continue-operate, continue-direct, continue-read-only; after-establishment-governed, after-establishment-operate, after-establishment-direct, after-establishment-read-only; recover-result. Each has one editable procedure. Recovery consumes an actual typed result to state known outcome and necessary next step; never claim validated state from an error or replay effects. Remove unsupported recovery branches rather than representing non-existent executions.
 
-Lookup projects the latest applicable determination and relevant later uncertainty
-on the verified current branch, never skipping a later non-governed determination.
-New/fork/tree/reload contexts establish fresh under the conservative policy below.
-History is optional assistance: missing, malformed, unavailable or ambiguous entries
-disable reuse/recovery, disclose the condition and establish fresh from current owner
-input, current required facts and canonical evidence. A valid current result remains
-valid when appending fails; recording status is separate from semantic success.
-Preparation references are optional diagnostics/stale comparisons, not transaction
-tokens. Submission validates complete current input, relevant facts, target/entry
-compatibility and source integrity directly. A known stale preparation is rejected;
-missing preparation requires fresh preparation or full current checks. No healthy
-turn adds an acknowledgment merely to log semantic applicability.
+Each action declares id, procedure source, requested fact IDs with visible/internal use where necessary, actual typed data inputs only when supplied, and canonical rule references with include/reference delivery. Shared engine owns common schemas and validation. Remove variants/section matrices, duplicated handler/source metadata and intent/workflow/scope pseudo-inputs. Target identity alone is a factual parameter, not another action. The governed post-establishment procedure retains initial/new entry versus same-work restoration as agent judgment, not a mechanical variant. Shared governance obligations remain canonical rules; ordinary repeated content may use direct shared source references without inventing a governance rule or general template language.
 
-### Pi identity comes from the pinned native tool
+## Invocation observations and deterministic routing
 
-Use the existing Pi extension's public createBashTool/execute/context/session events
-as the small metadata bridge, passing the settled bounded private adapter envelope
-at the native spawn boundary. Delegate upstream shell execution unchanged; no
-automatic confirmation or model hook. Native session/call/branch and runtime
-invocation identity remain distinct from Paseo agent/process. The support section
-[Pi binding](evidence/action-framework-owner-proposal.md#pi-binding-and-host-boundary)
-settles API, envelope and resume/fork/tree policy, including bounded ancestry and
-refusal/fresh handling. Plain environment identity and process restart cannot
-prove resume. New/fork/tree/worktree/unverified contexts establish fresh;
-compaction/pause/reattach in the still-live matching native session may retain
-context under verified anchors and call-result metadata. Process startup/reload
-or session-start resume conservatively establishes fresh while retained history
-remains context; no persistent branch-epoch cache is introduced.
-Authentic durable grants may be sufficient but files themselves grant nothing.
+1. Load and validate the command and finite member definitions through the shared engine.
+2. Create one invocation observation context. Shared host adapter qualifies native identity, current worktree and available history. Request only current mechanical observations consumed by routing/required checks.
+3. Apply history checks and fixed routing in code. Unsupported/malformed/uncertain/foreign history disables reuse and establishes fresh; no authority fallback.
+4. Load the selected action and request only missing declared facts from the shared catalog. Reuse earlier observations unchanged in routing, structured invocation and visible output.
+5. For a submission, validate complete semantic input, source integrity, target/entry compatibility and relevant fresh target evidence. Perform explicit rechecks immediately before the protected result boundary when a change during processing matters. A recheck names its reason, baseline and current observation; changed relevant values refuse. There is no hidden repeat full collection or freshness-by-relabeling.
+6. Render procedure, included rules and visible observations. Return structured immediate result and allow the qualified adapter to report actual recording outcome.
 
-### Bounded contextual entries and truthful failures
+Repository/worktree/session identities are execution context where the host/history boundary consumes them, not repeated action-authoring fields. Git branch is evidence for placement and an action-visible fact where requested; it cannot choose owner target or workflow. Target catalog is collected for acquisition and target qualification, not every healthy continuation. Shared collectors and their dependency observations execute once per observation generation; explicit rechecks open a named later generation. Invocation captures preserve enough provenance to distinguish reused and rechecked facts within existing size/privacy limits, without a new observation store.
 
-Use one compact custom-entry ceiling of 64 KiB of serialized UTF-8 data. The
-adapter's relevant projection is also at most 64 KiB; reject an oversize entry or
-mark an incomplete projection unusable, never silently truncate into reusable
-history. Pi owns session retention and on-disk storage; no OSGK user/session quota,
-expiry policy, cleanup service or second session file is introduced.
+### Routing conditions and precedence
 
-Report historyRecorded as true, false or unknown with a reason and persistence
-qualification; append return alone does not prove disk durability. Pinned Pi may
-defer persistence before an assistant entry; failed persistence can leave an
-in-memory entry, and a post-append listener can throw after a write. Such ambiguity
-never changes owner authority. Return a valid current semantic result if required
-facts/source/input checks succeeded; omit reuse of uncertain history and determine
-fresh next time. Lost output can be recovered only from an actually available
-matching result. If neither result nor history is available, recovery is unknown;
-never replay effects or restore old permission. Unsupported overlap is disclosed
-and no exactly-once/transaction guarantee is claimed.
+| Operation and mechanical condition | Action / outcome |
+| --- | --- |
+| retrieval with unusable or absent determination | establish-frame |
+| retrieval with strict GOVERNED state | continue-governed |
+| retrieval with OPERATE / DIRECT / READ-ONLY | matching continue action |
+| establish without supplied state | establish-frame; prior determination remains optional comparison context |
+| establish with valid strict submitted mode | matching after-establishment action |
+| required input/source/fact/compatibility check fails | actual failure and recover-result if sources can render; otherwise minimal stop |
 
-### Remove snapshots through one qualified cutover
+First qualify native context/history; then choose retrieval/preparation/submission; submission validates before selecting successful follow-up. Fresh-context policy suppresses reuse even when history is present. Native conversation ancestry is not Git branch. All strict GOVERNED states require a compatible non-null entry. No null-entry discussion route, legacy schema migration, retired operation executor or old-format import remains. Standalone discussion is READ-ONLY; questions in authorized work keep its mode. Placement mismatch is disclosed and receiving workflow still gates mutation. No routing result certifies readiness or current user permission.
 
-Retire active snapshot CLI/export/fact/verification consumers and source tracked
-frame only in the coherent correction cutover. Installed owner files are not
-purged and historical Git bytes remain evidence. Canonical scope, durable results,
-trusted checkpoints, contribution attribution, review and acceptance remain with
-their existing owners. Old installed rules govern maintenance until qualified
-switch; this planning run still performs their snapshot checkpoint. The full
-[cutover runbook](evidence/action-framework-owner-proposal.md#cutover-runbook-and-stop-conditions)
-requires old trusted route/checkpoint, source/rule/schema/adapter switch together,
-finite maintenance-adapter retirement if needed and a stop for any identity
-spoofing, future-rule bypass or unqualified trusted-runtime substitution.
+### Routing management projection
 
-### Optional telemetry consumes an observational copy
+Extend the existing catalog/review generator to show command options, current routing observations, exact conditions in execution order, refusal/fresh-establishment guards, destinations, actual implementation locators/checkpoint and captured selected-route evidence. Use fixed code-owned routing descriptions adjacent to executable branches and focused parity tests; do not create a second authoritative decision table. Include all reachable routes, reject/document unreachable declarations, and distinguish declaration previews from fixture/live execution. Readable projection explains why a route was taken and which observations are shared or explicitly rechecked. Source reads only: no session writes, model, network or project qualification on inspection.
 
-Expose osgk-action-invocation/v1 and its versioned sanitized result projection;
-telemetry owns authorized filtering/copy/native capture/export/retention/views.
-Private determination/invocation references are primary correlation; digest equality
-is byte identity only, never approval/anonymity. Projection or native history-write failure does not invalidate a valid current
-semantic result; each observational availability is disclosed separately.
-CGF neither reads Phoenix for context nor operates a collector. Telemetry is
-separately required for paired comparison/default decision, not runtime availability.
+## Mechanical effect catalog and outcome reporting
+
+One shared catalog at `.openspec-kit/config/agent-actions/effects.yaml` defines each finite effect's ID, plain meaning, responsible implementation, applicability and outcome evidence. Initial definitions are source/fact reads, native-history read and native-action-entry append; avoid an open-ended effect taxonomy. Operation declarations reference allowed effects once. Code checks known IDs and supported capabilities; declarations do not sandbox JavaScript or authorize subsequent agent actions.
+
+Report attempted and observed effects independently of allowed capability: performed, skipped/unavailable, failed or uncertain with reason and durability limitation where applicable. Pure helpers report source reads and no operational writes. The Pi adapter owns append outcome and updates its returned tool details; CLI result cannot report future append as completed. Invocation record may truthfully contain append-pending/unknown because it precedes append; native tool result owns later outcome. Do not claim self-attested disk durability or rewrite entries to manufacture a transaction. Replace ambiguous effects=[] for operational invocations. Keep semantic validation, recording availability and disk durability distinct.
+
+## Preserved architecture and safety
+
+Retain four modes, authentic approval/provenance/revocation, confirmation-before-dependent-work and pending-question exception, initial entry versus real workflow restoration, independent workflow admission, strict source integrity, canonical checkpoints and review/acceptance ownership. Optional bounded Pi custom entries retain 64 KiB limits, source/native result correlation, fresh new/fork/tree/start policies, privacy and valid-result-on-recording-failure behavior. No second accepted-state/note/history store, general workflow engine, dynamic executor, scheduler, model hook or telemetry service. Qualified Pi 0.84.4/Paseo 0.8.0 route and Ubuntu host proof remain required before support claims. Historical snapshots/records remain evidence; owner files are not purged. Undeployed predecessor formats are rejected, not migrated. Historical maintenance cutover duties are not converted into a permanent compatibility promise.
 
 ## Minimum sufficient result and alternatives
 
-OBJECTIVE: useful safe per-turn confirmation under current owner direction.
-BASELINE: retain the shared serving path/procedures and use native Pi custom session
-entries for optional structured context. CHALLENGE: the separate JSON journal at
-7bc2c343 duplicated Pi persistence, branch ordering, retention, quotas, locks and
-recovery without a demonstrated unmet requirement. Plain native transcript parsing
-would expose unnecessary content; custom entries supply typed non-context data.
-RECONCILE: keep one shared engine, a compact typed record and the small public Pi
-adapter. Remove the second store and its proof burden. Keep source/input validation,
-branch/fresh-context qualification, truthful failures and coherent migration because
-those protect the actual outcome. If the ordinary pinned route cannot transport a
-required result, record the exact gap and compare a minimal bounded result side-channel
-with native entries before proposing a fallback store through Stage 2. No fallback
-store or authority-by-availability is pre-authorized.
-
-## Risks / Trade-offs
-
-- History may be mistaken for authority → record result types/unknowns explicitly,
-  keep agent judgment and receiving gates, test new-session/revocation negatives.
-- Same-session native tree navigation can rewind context → pinned events/anchors,
-  fresh determination when history identity is unverified; refusal only for missing required current facts, actual native fixture before support.
-- Native append failure or deferred write can hide a prior result → disclose
-  recording uncertainty, disable reuse/recovery and establish fresh; current valid
-  confirmation is independent of history availability and no effect is replayed.
-- Source changes can invalidate the current maintenance route → last qualified old
-  checkpoint, coherent switch and explicit stop for unsupported transition.
-- Writing drift can erase refined owner decisions → exact passage/hash freeze,
-  minimal replacements and final complete-output/source review; no global rewrite.
-- Native/tool capture may be confused with compliance → distinguish source,
-  authored, fixture and actual semantic observations; leave proof gaps open.
+OBJECTIVE: owner-manageable safe confirmation. BASELINE: one small command router, action declarations, shared collectors/rendering and optional native history. CHALLENGE: retaining variants and simplifying only the explanation leaves the demonstrated owner-comprehension failure and repeated collection intact; replacing all runtime code would unnecessarily reopen storage/adapter and authority boundaries. RECONCILE: reorganize affected command/action ownership, remove pseudo-inputs/legacy/unreachable routes, reuse observations and expose routing/effects through the existing projection. Retain explicit rechecks, schemas, history bounds and independent gates because their concrete consistency/privacy/authority risks remain. No new projection service, test harness or production family is needed.
 
 ## Documentation Plan
 
-| Audience / task | Canonical owner and affected consumers | Required result / proof |
+| Reader and task | Canonical sources / affected consumers | Required result |
 | --- | --- | --- |
-| Owner inspects an action | Seven YAMLs and Markdown procedures; source-grounded current-action-review projection | Exact source/output/rule/fact/schema/effect visibility, labelled preview/capture; Tasks 39.1–39.2 |
-| Agent confirms and continues safely | governed-routing mode/entry/approval; workflow-rules questions/declaration/stop/footer; managed AGENTS/agents-block parity | Only listed contradictory passages change; preserve healthy bytes, gates, sufficient approval and no-parallel wait; Task 41.1 |
-| Maintainer operates/recover history | docs/agent-action-runtime.md, facts YAML/generated view; getting-started/kit README links | Exact command/file map, native identity, new/resume/fork and native entry bounds/lifetime/unknown effects; Tasks 40–42 |
-| Workflow makes trusted checkpoint | operations-and-handoffs.md; governed-git-lineage.md direct consumer | Remove snapshot/receipt dependency, retain scope/lineage/evidence/review; Task 42.1 |
-| Installer upgrades managed payload | docs/install-or-upgrade.md; bin/osgk-updater.mjs and release enumeration | No operational record on install, safe managed removals, owner files preserved; Task 42.2 |
-| Maintainer chooses verification | docs/testing.md and scripts/test-inventory.mjs | Revised group claim/risk/burden/trigger/limits, obsolete case dispositions; Task 43.1 |
-| Owner/reviewer evaluates evidence | Existing current-agent-journeys.md/capture JSON/review HTML/source manifest; evidence/findings | Current source provenance, authored versus actual proof, explicit historical supersession and gaps; Task 44.1 |
-| Telemetry owner consumes seam | Versioned runtime envelope and receiving reference in evidence | Sanitized observational association, isolation and independent baseline, no telemetry mutation; Task 44.2 |
+| Owner manages actions | governance declarations/procedures, kit runtime guide, existing HTML/catalog generator | Small action editing example; command/action/utility distinction; facts/rules/effects and source-grounded route view |
+| Agent confirms and declares | managed AGENTS/template, governed-routing/workflow-rules, actual procedures | Preserve judgment/permission/gates; remove null-entry compatibility; full declaration separate from summary |
+| Maintainer operates | command source/options, shared facts/effects catalog, generated fact/effect views, getting-started | Collection reuse/recheck semantics, effect outcome/durability, rejected obsolete input and exact utility usage |
+| Installer and verifier | existing distribution/updater/generator consumers, docs/testing.md, scripts/test-inventory.mjs | Resolve moved payload paths, correct test purposes and retire obsolete route/variant cases |
+| Reviewer and telemetry consumer | existing evidence/capture/manifest, native result schema/telemetry projection | Honest provenance, pending versus actual append, affected receiving contract only; no telemetry-plan mutation |
 
-Keep reusable meaning with its single owner and local trigger/safety consequences
-with consumers. No full Governance rewrite, new documentation platform or renamed
-instruction inventory. Existing support holds the exact passage table and C01–C20
-filenames. Update only factual contradictions; links alone do not prove usefulness.
+## Evidence, acceptance and proof consequences
 
-## Migration Plan
+Proposal AE1–AE5/HA1–HA3 and Tasks 45–51 control current proof. Preserve prior evidence only for unchanged assumptions. Invalidate exact seven-action/variant/nullable schema/old utility routing and repeated-collection projections; recapture affected outputs after implementation. Existing source audit is sufficient evidence of the present problems, not proof of the correction. Preserve non-model versus actual-native distinctions, deferred live readiness, independent telemetry comparison and default/acceptance gates. Do not hand-edit generated HTML or relabel old fixtures as current passes.
 
-Follow the support cutover runbook. Execute is separately authorized by packet 04,
-not this correction. Test the candidate deterministically before native support;
-qualify actual ordinary Pi/Paseo/trusted-extension route before live proof or
-cutover. Keep old state/note files untouched and never import authority; new route
-establishes fresh. Preserve owner files and historical snapshots. A temporary
-maintenance adapter must have a demonstrated need, bounded permission and finite
-retirement, with no ongoing dual support promise. Stop rather than bypass a failed
-confirmation or fabricate identity. Reversal needs its own qualified direction;
-restoring old files never restores permission automatically.
+## Plan Review and external assignment
 
-## Review and delivery boundary
-
-No isolated reviewer choice is inferred from superseded plan/history/producer.
-Plan Review resolves its required owner model/reasoning choice when applicable.
-A stable candidate can precede optional telemetry comparison. Complete delivery
-requires all corrected obligations and actual proof; then originating Change Review
-owns acceptance readiness. HA/default rollout/publication/archive remain distinct.
-There is no remaining executor architecture choice; host qualification can reopen
-only the affected adapter/storage/migration conclusion through Review.
+Owner's complete OF01–OF22 inventory and source audit accompany this corrected plan at one exact checkpoint. Return from Change Update to Plan Review Preflight; human-entry external Stage 1 is read-only and owner-operated, not an internally isolated reviewer. Scope is Focused architecture/owner-manageability review of affected command/action/observation/effect/compatibility surfaces, expanded only for a material consequence. Advisor checks completeness, simplest faithful realization, actual route reachability, documentation and evidence, returning concrete artifact edits/recommendations. Local Stage 2 dispositions advice and resolves any protected changes; no Execute or live test begins from this packet.
 
 ## Historical predecessor designs — not current instructions
 

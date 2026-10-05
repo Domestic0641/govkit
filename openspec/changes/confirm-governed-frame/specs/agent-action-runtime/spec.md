@@ -25,7 +25,7 @@ A successfully resolved agent determination SHALL contain exactly governed, oper
 - **THEN** new establishment uses still-applicable authentic grants and never revives revoked permission from history
 
 ### Requirement: The governed frame contains target and owner-authorized entry
-The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL identify the authorized compatible workflow. Nullable shape remains legacy compatibility only; standalone discussion without workflow authorization SHALL use READ-ONLY rather than establishing governed-null state. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
+The v5 frame SHALL contain only schema identity, exact governed target with required kind (`roadmap`, `improvement`, or `change`) and identity plus optional qualified roadmap relationship, and authority consisting of `authorizedEntry` and authentic provenance. `authorizedEntry` SHALL identify the authorized compatible workflow. Null or absent authorizedEntry SHALL be rejected; standalone discussion without workflow authorization SHALL use READ-ONLY. No legacy nullable compatibility is supported. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`. Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
 
 #### Scenario: Owner authorizes workflow entry
 - **WHEN** the owner authorizes Change Initiate for target X
@@ -60,7 +60,7 @@ The v5 frame SHALL contain only schema identity, exact governed target with requ
 - **THEN** the agent preserves relevant authentic direction and appends that actual approval to authority.provenance; CLI success and authored examples are not approval
 
 ### Requirement: Target acquisition enforces owner-entry compatibility without workflow admission
-Governance SHALL derive target kind and new/existing state from current evidence and validate the owner-facing entry against one canonical table: roadmap permits Roadmap Develop; improvement permits Improvement Capture; new change permits Change Initiate; existing change permits Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Legacy nullable entry remains readable compatibility only; standalone discussion SHALL use READ-ONLY. Change Update SHALL remain a workflow-internal correction successor. Direct work and standalone Manage Documentation SHALL remain non-frame paths. Governance SHALL NOT decide plan readiness or delivery status to determine semantic compatibility.
+Governance SHALL derive target kind and new/existing state from current evidence and validate the owner-facing entry against one canonical table: roadmap permits Roadmap Develop; improvement permits Improvement Capture; new change permits Change Initiate; existing change permits Change Initiate, Plan Review, Change Execute, Change Review or Change Complete. Null entry SHALL be rejected; standalone discussion SHALL use READ-ONLY. No obsolete-state migration is supported. Change Update SHALL remain a workflow-internal correction successor. Direct work and standalone Manage Documentation SHALL remain non-frame paths. Governance SHALL NOT decide plan readiness or delivery status to determine semantic compatibility.
 
 An authentic request for a clearly identified new target MAY acquire an absent roadmap, improvement or change when its compatible owner-facing creation workflow is respectively Roadmap Develop, Improvement Capture or Change Initiate. Catalog absence alone SHALL NOT make that request unresolved; a matching canonical existing target SHALL NOT be reinvented as new.
 
@@ -101,7 +101,7 @@ Confirmation SHALL NOT persist or require a transient `Next` frame field or stor
 
 #### Scenario: Discussion needs no lifecycle entry
 - **WHEN** the owner asks a question about a BUILD/CHANGE target without requesting a lifecycle entry
-- **THEN** standalone discussion uses READ-ONLY, while related ongoing work retains an applicable authorized entry; legacy nullable input enters no lifecycle skill
+- **THEN** standalone discussion uses READ-ONLY, while related ongoing work retains an applicable authorized entry; null entry is rejected rather than accepted as compatibility state
 
 #### Scenario: Current workflow differs from authorized entry
 - **WHEN** Change Initiate completes and canonically hands a valid result to Plan Review
@@ -397,19 +397,15 @@ the current result as established.
 
 ### Requirement: Individually inspectable Governance action family
 
-One authoritative family definition SHALL identify every materially distinct
-Governance instruction contract: establishment, healthy modes,
-post-establishment and recovery. Each SHALL have a separately editable YAML
-definition resolved by the family index and SHALL resolve to complete editable source,
-declared inputs/rules and finite variants. Runtime SHALL NOT solely own substantive
+A small authoritative family index SHALL identify its command and member actions. Each materially distinct Governance instruction contract SHALL have a separately editable action declaration and procedure. Mode-specific continuation and post-establishment SHALL use separate actions, not finite section variants. Actions SHALL own requested facts, actual supplied data and canonical rule references; agent intent/workflow/scope SHALL remain procedure judgment, not runtime pseudo-inputs. Runtime SHALL NOT solely own substantive
 normal-path or prescriptive recovery instructions, except minimal manifest-unavailable
 stop. Catalog SHALL expose inventory, complete sections, inputs/provenance, rules,
 command routes/edges, effect contracts and implementation locators without operational session, lock, history, model, daemon or target qualification. No new public executable
 is required per semantic action.
 
 #### Scenario: Owner inspects post-establishment guidance
-- **WHEN** an owner uses catalog --action governance.after-establishment
-- **THEN** every instruction variant and validated-input provenance is available without reading JavaScript or creating session state
+- **WHEN** an owner inspects a mode-specific post-establishment action in the shared catalog
+- **THEN** its complete procedure and actual-data provenance are available without evaluating a variant matrix or creating session state
 
 #### Scenario: Resolver is metadata only
 - **WHEN** a compatible entry resolves to a skill
@@ -421,7 +417,7 @@ is required per semantic action.
 
 ### Requirement: Parameterization preserves the decision contract
 
-Actions MAY use typed factual scalars and declared finite source sections.
+Actions MAY use typed factual scalars and direct shared source references. Materially distinct instruction contracts SHALL use separate actions, not a variant/section matrix.
 Runtime selectors SHALL use validated actual state/result. Unknown, missing,
 unsafe or contradictory combinations SHALL fail closed. Parameters SHALL NOT
 carry arbitrary replacement instructions, authority, caller-selected state/action,
@@ -432,17 +428,17 @@ different decision/effect contract, not wording or target identity alone.
 - **WHEN** different validated target identities use the same mode and entry kind
 - **THEN** the same action renders actual values without another action definition
 
-#### Scenario: Governed entry variants
-- **WHEN** validated governed entry is null or non-null
-- **THEN** only the declared discussion or entry section is selected
+#### Scenario: Null governed entry is invalid
+- **WHEN** submitted governed state has a null entry
+- **THEN** it is rejected and no compatibility discussion action is served
 
 #### Scenario: Untrusted restoration override
 - **WHEN** a caller supplies restoration/current-workflow/action override
 - **THEN** strict input rejects it and cannot bypass initial admission
 
-#### Scenario: Unknown variant refuses
-- **WHEN** selector is unsupported or contradicts validated state
-- **THEN** rendering fails closed rather than permissive fallback
+#### Scenario: Unknown action selection refuses
+- **WHEN** a command selects an unknown action or contradicts validated state
+- **THEN** serving fails closed rather than permissive fallback
 
 ### Requirement: Preserve YAML meaning
 
@@ -466,7 +462,7 @@ Supported sessions SHALL use stable canonical rules and safe resolvable source/a
 
 ### Requirement: Owner inspection preserves writing and proof distinctions
 
-Each of the seven semantic actions SHALL have one manageable YAML declaration under one finite index, with shared schema/fact/rule ownership. The pure review projection SHALL expose exact produced/captured instructions, declared/actual inputs/results, sources, fact suppliers, included/reference-only rules and actual/permitted effects. Synthetic previews SHALL never be labelled live captures. Settled procedure text SHALL be preserved except exact listed storage/removal/Pi contradictions. Exact-output regression SHALL NOT prove comprehension. Historical authored/live evidence and failures SHALL retain original labels; changed Pi/history/removal claims require new applicable proof.
+Each materially distinct semantic action SHALL have one manageable declaration and procedure under a small family index, with shared schema/fact/rule ownership. No fixed seven-action or variant-count constraint remains. The pure review projection SHALL expose exact produced/captured instructions, declared/actual inputs/results, sources, fact suppliers, included/reference-only rules and actual/permitted effects. Synthetic previews SHALL never be labelled live captures. Settled instruction obligations SHALL be preserved; owner-authorized action splitting, utility separation, routing clarity and null-entry removal MAY reorganize affected text without changing permission or workflow safeguards. Exact-output regression SHALL NOT prove comprehension. Historical authored/live evidence and failures SHALL retain original labels; changed Pi/history/removal claims require new applicable proof.
 
 #### Scenario: Owner inspects a result
 - **WHEN** an owner opens the source-grounded review projection
@@ -479,3 +475,48 @@ Each of the seven semantic actions SHALL have one manageable YAML declaration un
 #### Scenario: Changed proof claim
 - **WHEN** an old state/note/reset/snapshot/Codex result is considered for new history/Pi delivery
 - **THEN** it is historical/superseded unless an exact unchanged-assumption explanation supports the reused claim
+
+
+### Requirement: Commands and actions are adjacent and routing is auditable
+
+Governance command definitions and implementing code SHALL be adjacent to the actions they route to. Shared machinery SHALL own fact collection, assembly, validation and host integration. Routing SHALL depend only on validated mechanical observations/result context, not inferred owner intent, workflow readiness or permission. The owner projection SHALL expose exact conditions in execution order, guards, destinations, inputs, implementation locators/source identity and captured route evidence. Descriptive declarations SHALL NOT be presented as proof of executable reachability. Catalog and formatting utilities SHALL remain distinct from operational governance routing; the redundant standalone partial-header operation SHALL be retired while complete declaration/footer obligations remain.
+
+#### Scenario: Owner audits a route
+- **WHEN** an owner inspects confirmation routing
+- **THEN** the projection explains conditions, precedence and the actual destination and links the code/checkpoint without requiring interpretation of an elaborate family schema
+
+#### Scenario: Unreachable declaration is discovered
+- **WHEN** a declared recovery route has no runtime selection path
+- **THEN** it is removed or implemented under reviewed scope and is not labelled exercised from a synthetic preview
+
+#### Scenario: Utility is inspected
+- **WHEN** catalog or supplied-data formatting is invoked
+- **THEN** it performs no determination, session recording or workflow admission
+
+### Requirement: Mechanical effects have one catalog and truthful outcomes
+
+One shared finite effect catalog SHALL define each effect's meaning, implementation owner, applicability and outcome evidence. Operations SHALL reference allowed capabilities; actual invocation/adapter results SHALL separately report attempts and performed, skipped/unavailable, failed or uncertain outcomes. Native append pending, memory visibility and disk durability SHALL remain distinct. An effect declaration SHALL NOT claim a sandbox or authorize later agent work. Source-only inspection SHALL distinguish its source reads from operational writes. Empty effect metadata SHALL NOT obscure actual operational IO.
+
+#### Scenario: Append is unavailable
+- **WHEN** invocation validates a determination without a qualified native append route
+- **THEN** allowed append capability is not reported as a performed write and semantic validation remains separately described
+
+#### Scenario: Append result is uncertain
+- **WHEN** append throws or persistence is not established
+- **THEN** adapter result reports the actual uncertainty and no exactly-once or durable-write claim is made
+
+### Requirement: Undeployed formats receive no legacy execution support
+
+Strict GOVERNED state SHALL require a compatible non-null entry with provenance. Null-entry discussion actions, variants and old-state migration SHALL be absent. Unsupported historical session records SHALL disable reuse and require fresh establishment; historical evidence and owner files SHALL remain preserved without importing permission.
+
+#### Scenario: Old record is encountered
+- **WHEN** a history record carries an obsolete/null-entry state
+- **THEN** reuse is disabled and current authority is freshly qualified without a compatibility action
+
+### Requirement: The owner can manage the essential action model
+
+Documentation and management projection SHALL explain commands, actions and pure utilities, show a bounded fact/rule edit and route/effect inspection, and expose internal implementation detail on demand. Owner comprehension SHALL be demonstrated through independent explanation and management, not inferred from source-byte equality or successful generation. Agent-context responsibilities SHALL be expressed in procedures/rules rather than fictitious data-input declarations.
+
+#### Scenario: Owner manages an action
+- **WHEN** the owner follows the documented bounded editing example
+- **THEN** required procedure/fact/rule owners and validation steps are discoverable without reading runtime code to reconstruct the model
