@@ -4965,3 +4965,100 @@ or archive occurred.
 ## Owner simplification plan correction — 2026-10-05
 
 Owner feedback OF01–OF22, attribution, current source audit and correction realization are preserved in [owner support](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) and [Stage 2 / Update record](plan-review.md#owner-action-model-simplification--stage-2-and-change-update-2026-10-05). Current proposal/design and Tasks 45–51 supersede conflicting seven-action/variant/null-entry/helper/repeated-collection claims. This is planning-only; runtime correction, regenerated projections, actual host tests and external Stage 1/local stability remain pending. Prior candidate and historical evidence remain truthful under their original scope.
+
+
+<a id="external-s1-simplification-return-2026-10-05"></a>
+
+## External Stage 1 simplification return — 2026-10-05
+
+### Receipt, applicability and authority
+
+Source: complete manual Executive Summary and External Governed Work Packet supplied in the owner's message after the external handoff. Advisor identity/model/settings are not supplied and are not inferred. Advisor reports read-only inspection of repository Domestic0641/openspec-governance-kit, target confirm-governed-frame, exact checkpoint e1190bb43029f89264497c315b2110de32974fdf and same-named remote branch. No Issue publication occurred; there is no Issue locator/comment set to fetch. This is owner-operated external Stage 1, not internal isolated review or implementation proof. The packet's supported detailed realization is preserved below for repository-only downstream use.
+
+Local Preflight: exact current HEAD and remote branch match the inspected checkpoint; OpenSpec 1.8.0 preflight and Doctor pass; Status reports complete required proposal/design/three deltas/tasks; strict validation passes. Canonical non-primary branch/worktree and actual Paseo startup placement remain qualified. Existing excluded evidence/cws-prepared-agent-journey.md dirt is separable, unchanged at SHA-256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c, and not current proof. Stage 1 checked OF01–OF22, implementation audit, current plan and task/spec coherence without executing runtime/model/live Pi work. Local Stage 2 reopens only the material boundary qualification noted under S1-04; it does not repeat external cognitive review.
+
+The prior owner direction authorized plan correction and external recommendations. Supplying advisory text is receipt, not approval of new protected architecture. Stage 2 recommends the four corrections below as blocking plan corrections; new protected writes and Update→Review sequence remain pending exact owner confirmation. Existing plan is not stable. No roadmap, implementation, live test, acceptance, archive or publication authority is acquired from advice.
+
+### CGF-S1-01 — Current plan should contain only current planning
+
+Source/evidence: advisor counts proposal 1,574 and design 2,321 lines; local newline counts are 1,573/2,320, a one-line counting convention difference, not a contradictory conclusion. Controlling content precedes Historical predecessor headings; thousands of obsolete lines remain inline. Tasks already use an immutable predecessor link. This obstructs OF12 even when historical labels prevent normative ambiguity.
+
+Stage 2: accept substantive recommendation; response class plan correction; blocking now for owner-manageability; mutation pending owner confirmation. Keep current proposal/design and replace embedded history with a compact immutable index. Link candidate dab8eaf965c09ce603d2892cd2def57f455bc01b, prior stable plan 8ae6ca9a, review records and evidence/action-framework-owner-proposal.md. Preserve all Git/history evidence; do not amend/purge predecessor commits. No new predecessor-history artifact is needed absent an actual consumer requiring a working-tree copy. Inspect links into removed historical sections and ensure all current tasks/specs rely on retained current sections or exact evidence locators; no current requirement may exist only in removed inline history. Strict validation, current links and repository-only fresh-executor reading suffice; no runtime test.
+
+### CGF-S1-02 — One authoritative command module
+
+Source/evidence: current design proposes adjacent command.mjs and command.yaml, despite executable routing being code-owned. This adds another authoritative description/parity burden contrary to OF07/13/14/15.
+
+Stage 2: accept; response class plan correction; blocking now for smallest complete architecture; mutation pending confirmation. Remove proposed command.yaml. Keep one adjacent command.mjs that exports supported operations/options/effect references, finite routing entries and finite failure/fix descriptions. Each route entry has ID, plain-language condition, executable match function and destination action; execution and pure projection consume the same entries in the same order. Shared host/source/input guards still run where required and are described by the same command-owned descriptor, not another YAML authority. Do not infer predicates by parsing JavaScript or add a DSL.
+
+Family index contains family ID, command module path and member action paths. Shared runtime owns common schema identities and mechanics. Action declarations do not duplicate command routing, handler/outgoing/result-schema/boundary metadata or mechanical observations owned by host/command. Retain actual procedure parameters only when interpolated from command-produced data. Minimal action has id, procedure, requested visible/internal facts and rule source/anchor/delivery. Facts already acquired as host/routing context are reused rather than repeated merely to satisfy action metadata.
+
+Correction surfaces: proposal What Changes, design ownership/action/routing inspection, Task 45.1 and runtime delta's inspectable family/routing requirements. Replacement requirement: family identifies single command module and members; module owns operations/options/precedence/guards/destinations; its finite route descriptions feed projection; second YAML command/routing description is not required; actions do not duplicate routing. Replace command-YAML/code parity proof with executing focused route fixtures and projecting those same entries; selected route ID/destination must match projection; unreachable entries are removed or deliberately rejected with reasons. No new registry/service/runtime rewrite.
+
+### CGF-S1-03 — Observations are reads; effects are side effects
+
+Source/evidence: design includes source/fact/native-history reads in effect catalog although observation model already explains what was read. OF09/18 distinguish observed information from actions changing state.
+
+Stage 2: accept; response class plan correction; blocking now for truthful owner-visible mechanics; mutation pending confirmation. Observation/source/history reads belong in observation catalog/context, route/recheck traces or inspection IO diagnostics. Effect catalog is finite state-changing session/external capabilities only, initially native-action-entry-append. Add another only for a real side effect. Command operation declares allowed effects once. Results separately report attempted yes/no, outcome performed/failed/unavailable/uncertain, evidence/reason and relevant durability. Pure inspection reports effects none and source reads separately. Catalog does not sandbox code or grant downstream authority.
+
+Correction surfaces: proposal effect statement, design effect/report section, Task 48.1 and runtime effect requirement. Replacement meaning: finite effects may change session/external state; reads are observations/inspection IO; capability does not prove an attempt/outcome; actual append and durability are separate from semantic validation. The compact pre-append invocation entry can report pending/unknown; adapter's terminal tool result records later append observation. No transaction, rewrite or durable-write claim is introduced.
+
+### CGF-S1-04 — Typed command failures and post-validation actions
+
+Source/evidence: current proposal retains recover-result, current audit found unreachable recovery variants, and after-establishment names obscure validation-before-native-recording. Existing action.mjs and Pi extension preserve validated semantic results when entry recording is unavailable/unknown.
+
+Stage 2: accept with explicit boundary qualification; response class plan correction; blocking now for simple routing/truthful outcomes; mutation pending confirmation. Remove recover-result from semantic inventory. A failed routing/input/source/validation/serving operation returns typed status:error, code, diagnostic, knownOutcome, fix/next safe step and effect outcomes through a finite command-owned failure table/shared renderer. Do not select a recovery action merely to render text or claim successful action delivery from an error. Preserve every failure's actionable fix and minimal manifest-unavailable stop.
+
+Rename four after-establishment actions after-validation-governed/operate/direct/read-only. Procedures state semantic validation and separately reported session-history recording. Current genuine instruction inventory is establish-frame, four continuation and four after-validation actions; nine is a consequence of present semantics, not a frozen universal count.
+
+Qualification/divergence: advisor's “every failure returns ... without an action-selection claim” applies to failed semantic routing/validation/serving, not recording failure after successful validation/action delivery. Do not erase a valid determination or already served semantic action solely because append failed or durability is unknown. Keep attempted/selected action evidence where truthful, without presenting a failed delivery as successful. If output itself is lost, return actual known/unknown outcome; never replay effects or revive permission. This preserves the advisor's own semantic/effect separation and existing valid-result-on-recording-failure safeguard.
+
+Correction surfaces: proposal/design inventory/routing, Tasks 45.1/47.1/48.1, runtime inspectability/routing/failure-fix/post-validation requirements and prospective result/effect-schema consumers. Proof: all successful routes deliver a genuine instruction action; semantic failure has typed fix without recovery selection; append failure/unknown remains separate from valid determination; no unreachable recovery declaration. No legacy/null compatibility returns.
+
+### Compact owner projection — retained advisory realization
+
+Adopt as part of the same proposed correction, not a separate service or additional task. Default view contains four surfaces:
+
+1. Command: name, purpose and retrieve / establish preparation / establish submission operations.
+2. Routing: plain condition → action in actual precedence order; expandable route ID, observations, source and fixture/live trace.
+3. Actions: name/purpose, full procedure, requested observations and rule references. Advanced panel exposes actual parameters, internal-only facts, supplier/provenance/schema contracts, hashes/locators and raw JSON. Do not require these internals to understand or edit a bounded action.
+4. Effects: initially native-action-entry-append, plain meaning, allowed capability and latest attempted/outcome/durability, if actually captured. No synthetic default pretending a latest result happened.
+
+Machine JSON may retain complete validated contracts. The default view and machine projection originate from the same command/action sources. Existing catalog/review tooling is sufficient; no web service. Owner edit touches one action YAML and/or procedure/fact/rule reference unless intentionally changing routing. HA1 must observe independent use of ordinary view/documentation, not infer understanding immediately after coaching: identify healthy governed action, find requested observations/rules, explain current write effect and perform a bounded reference edit without touching routing.
+
+### OF01–OF22 advisory coverage preserved
+
+Advisor classifies OF03/04/05/08/10/11/13/16/17/19/20/21 as covered, OF01 as covered with compact-view strengthening, OF02/07/09/14/18 as partially covered, OF06 as mostly covered pending recovery-action removal, OF12 as not fully satisfied due to historical bulk, OF15 as covered in concept pending a single executable route source, and OF22 as satisfied by the external review return. Local assessment preserves those judgments; OF22's later local correction/stability obligations remain pending. S1-01 addresses OF12; S1-02 addresses OF07/13/14/15; S1-03 addresses OF09/18; S1-04 addresses OF06/15/18; layered owner view addresses OF01/02/12/15/19. No owner request is discarded or converted to permission by this coverage map.
+
+### Correction-ready artifact/task realization
+
+Proposal: single small family index/adjacent module, no parallel command YAML; observations versus side effects; typed failure not recovery action; post-validation validity versus recording; compact predecessor index. Design: same module route descriptor, nine present instruction contracts, minimum action shape, write-only effects, default/advanced view, compact history. No governance semantic change except authorized simplification after confirmation.
+
+Runtime delta: split comprehensive machine contracts from simple default owner view; authoritative executable routing source; state-changing effect catalog; typed failed command must not claim successful semantic action solely for recovery text; post-validation validity distinct from recording. Qualification delta keeps shared observation architecture, clarifies reads as observations and recheck as in-memory before/after evidence, not persistent generation framework. Governed-work delta retains modes/entry/history/permission/gates/writing and corrects persistence-implying terminology only where needed.
+
+Tasks remain nine units:
+- 45.1: one family/module and nine current semantic actions; no command YAML/recover-result/variants/pseudo-inputs/duplicate metadata; post-validation names.
+- 46.1: one in-memory observation map, missing facts only, consequential named before/after rechecks; no general generation framework.
+- 47.1: successful real-action routing and typed semantic-failure fix; same route entries supply projection.
+- 48.1: state-changing effects only; reads remain observations/inspection IO; append/durability truthful.
+- 49.1: compact four-surface owner view, expandable detail; one routing source.
+- 49.2: bounded owner edit/documentation and independent HA1 preparation.
+- 50.1: current-plan history/link/applicability coherence, preserve original proof labels; record this planning-history correction now rather than leave current planning cleanup to runtime Execute.
+- 50.2: unchanged separately authorized actual Pi/Paseo proof.
+- 51.1: final owner and machine projections from same current sources; existing delivery-review gate.
+
+No new delivery unit, broad runtime rewrite, framework, DSL, store or strategic roadmap effect is needed. Minimum-sufficiency alternative of merely labelling existing bulk/duplicates leaves the demonstrated manageability failure; chosen correction removes unsupported conceptual layers while retaining safeguards. Proposal/design/specs/tasks and existing support/records form one bounded correction batch after approval.
+
+### Proof disposition and host gaps
+
+Preserve source audit of repeated observations/unreachable recovery and unchanged Pi/history/privacy/source/gate/authority/telemetry boundaries by exact assumption. After implementation invalidate/recapture action inventory, route/variant/null-entry/effect/utility captures, moved-source identities, owner HTML/JSON and recover-result fixture expectations; historical proofs are not deleted or relabelled.
+
+Smallest mechanical proof: route-entry reachability; collector counts; explicit recheck before/after; minimal action validation; append effect outcomes; pure inspection no writes; old/null history fresh rejection; generated owner/machine same-source view. No new evaluation framework. Planning-only correction needs strict validation, direct delta applicability and focused links/structure/diff checks, not runtime/model reruns.
+
+H1: proposed module does not exist. During Execute inspect/fixture one finite shared route shape; if awkward, reopen only its implementation realization, not a YAML DSL. H2: final owner view does not exist; generate static view and observe HA1, no service. H3: exact post-append adapter evidence must be qualified; unknown remains unknown, preserving semantic validity; no transaction/rewrite fallback. None is a prerequisite to receiving or dispositioning this source-supported advice.
+
+### Owner confirmation scope and return route
+
+Recommended planning mutation paths: proposal.md, design.md, tasks.md; specs/agent-action-runtime/spec.md, specs/governance-action-qualification/spec.md, specs/governed-work/spec.md; evidence/action-framework-owner-proposal.md; applicable findings.md/evidence.md records. Preserve review/history links and all predecessor commits. No new history artifact is required. Retain no legacy/null support and all named safety/privacy/native/telemetry gates. No roadmap change. Once owner approves exact corrected meaning and sequence: one bounded Change Update → automatic context-integrated Plan Review. Separate Execute/live/acceptance/publication authority remains absent. Local review receipt checkpoint is permitted now; protected plan correction is pending.
+
+Same-context rewrite reconciliation: source advisor substance/realization and owner correction explanation were rewritten around practical command/observation/action/effect distinctions; substantive recommendations and affected artifact/task/proof/host details preserved. All receipt passages materially simplified except exact IDs/checkpoint/requirement terms retained for traceability. S1-04 boundary ambiguity resolved explicitly above rather than silently collapsing semantic and recording failures. No recommendation is treated as owner approval.
