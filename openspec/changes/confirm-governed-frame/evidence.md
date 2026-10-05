@@ -13206,3 +13206,63 @@ SHA-256 hashes and Git blobs at the telemetry checkpoint. Snapshot/addendum link
 and the existing journey/source/history/managed-parity checks passed; excluded
 owner edit remained byte-identical and live B remained undispatched. No runtime
 code changed, so runtime tests and captures were not repeated for this addendum.
+
+## Packet 02 corrected planning evidence — 2026-10-04
+
+Source: owner manual packet 02, advisor basis 40984bd52bfd2cd5dae4e502ec83028c9a4bb791;
+immutable local run base 1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec. Reviewed roadmap
+propagation is available; no branch reset or wholesale main merge. Full accepted
+realization, exact passage hashes, resolved C01–C20/D01–D07 implementation/proof
+map and qualified cutover stops are in
+[evidence/action-framework-owner-proposal.md](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization).
+
+Current planning checks: OpenSpec 1.8.0 exact preflight/healthy Doctor and Status
+pass; canonical registered non-primary worktree, actual session cwd/PASEO_AGENT_CWD
+and expected HEAD pass. Strict validation passes with zero issues. Show reports
+64 delta requirements: 52 ADDED, 4 MODIFIED, 8 REMOVED. Direct accepted comparison
+finds no ADDED collisions, missing MODIFIED/REMOVED owners or missing retirement
+reason/migration. Accepted scenarios are complete: Phase-first 22→25, canonical
+surfaces 17→19, owner-input 11→12, accepted-operation 4→7; changed semantic
+content reflects reviewed mode/entry/independent-gate direction rather than
+silent scenario loss. No accepted spec is synchronized or archived.
+
+The current proposal has one Evidence and Acceptance Plan, design one
+Documentation Plan. Full stable AE1–AE5/HA1–HA3 labels are current and sequential;
+old planning sections/labels are explicitly historical with old anchors retained.
+CLI Apply now reports 13 current units, 0 complete/13 remaining. These are coherent
+delivery-only units with precise local realization/proof references, not new gates
+or an estimate from old 241/255 progress. Tasks 1–37 remain intact at the immutable
+predecessor Git object, with current supersession mapping rather than new checks.
+
+Twelve newly introduced/current planning links resolve. Focused patch hygiene
+passes. Runtime, seven procedures, managed rules, tests, installer and generated
+fact code are unchanged, so their old mechanical existence/source results are
+not rerun as if this planning correction implemented behavior. Source hashes are
+frozen; old state/note/CAS/reset/snapshot/Codex tests are explicitly superseded
+for the new claims. Native source inspection and Paseo Pi-provider Ready support
+only the chosen adapter design, not native qualification. No live experiment,
+telemetry, actor launch, acceptance or external effect was performed by this Update.
+
+The excluded owner-prepared journey remains byte-identical at SHA-256
+fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+Current planning mutations are proposal/design/tasks, three deltas, existing
+support and lifecycle evidence/review/findings. The old governing checkpoint rule
+still adds .osgk/governed-frame.yaml to this planning commit; that file is not
+retired or treated as Pi/current-runtime proof here. Packet 04 must qualify the
+later coherent removal/cutover; no advisory waiver applies.
+
+Historical Task 29, Task 28 missed entry and T10 timeout, invalidated-before-dispatch
+Canary A, three-canary/state-note/snapshot protocols, captures and failure labels
+retain their original meaning. AE3 native semantic observations, HA1–HA3, Pi
+route/storage proof and telemetry-backed paired/default decisions remain pending.
+A mechanically stable candidate is distinct from completed corrected delivery.
+
+Rewrite reconciliation: proposal current outcome/proof was rewritten around the
+owner's practical per-turn result and separate correctness/default decisions;
+design around shared serving → record → native binding → recovery/cutover;
+tasks around concrete delivery responsibilities/completion. Support retains exact
+contract values, source IDs, passage replacements and host limits. Deltas retain
+necessary normative/scenario/command identifiers and preserved authority meaning.
+Historical procedure prose was not rewritten; only old plan headings were marked
+historical with inbound anchors retained. Comparing each target found no added
+permission or missing safeguard. This is writing reconciliation, not stable review.

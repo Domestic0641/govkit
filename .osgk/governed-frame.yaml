@@ -1,9 +1,8 @@
 frame:
   authority:
-    authorizedEntry: "osgk-change-execute"
+    authorizedEntry: "osgk-plan-review"
     provenance:
-      - "User requested: Execute change/confirm-governed-frame."
-      - "User requested: Consolidate and immediately implement the discussed instruction and confirmation revisions; restore the earlier clarification reminder."
+      - "Owner packet 02 authorizes Plan Review Stage 2 qualification of the material correction, Change Update, and return to Plan Review after reviewed packet 01 roadmap correction is available; stop at stable corrected plan and explicit delivery/proof/cutover scope; no implementation, live experiments, telemetry, acceptance, archive or replacement change."
   schema: "osgk-governed-frame/v5"
   target:
     identity: "confirm-governed-frame"

@@ -1,3 +1,191 @@
+# Current design — session-scoped action history, packet 02
+
+This is the sole controlling design. See [proposal](proposal.md#why) for the
+problem and [accepted realization](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization)
+for R1–R11, detailed record/lookup/host/passage/manifest/proof/cutover contracts.
+Earlier design sections below are historical, not coequal implementation instructions.
+
+## Context
+
+The current code already provides finite definition loading, fact selection,
+rendering, safe IO and seven source procedures, but still uses accepted-state and
+note records, reset and mandatory snapshots. Reuse that code where accurate;
+replace its persistence and adapter boundary. The reviewed roadmap available at
+1934a5cf assigns this corrected result to Item 1, preserving this change identity.
+Pi source 0.84.4 and Paseo 0.8.0 are locally inspectable; source inspection and
+provider Ready are not native qualification or corrected delivery evidence.
+
+## Goals / Non-Goals
+
+Deliver bounded private session memory of actual action calls, compact per-turn
+agent judgment, inspectable declarations and a qualified Pi/Paseo route. Preserve
+settled four-mode/entry/approval/restoration/question semantics and normal lifecycle
+owners. No accepted-frame cache, observation note, semantic generation, reset,
+receipt, native transcript copy, dynamic DSL, scheduler, telemetry service, general
+workflow state or Codex/standalone/platform support matrix is introduced.
+
+## Decisions
+
+### One shared engine and seven finite declarations
+
+Keep the existing governance.confirm-frame family index, seven explicit action
+YAML children and operations.yaml. action.mjs owns shared loading/serving;
+governance-family.mjs owns finite Governance policy; template/render are pure;
+interfaces/routes retain transport and entry resolution. Markdown owns procedure
+text. Retire A–E profiles unless a live consumer demonstrates need. Every child
+is validated and included in source integrity. No second registry, public generic
+executor or blanket runtime rewrite. Exact surfaces are C08–C13 in support.
+
+### One JSON record per invocation, no semantic cache
+
+Use started/terminal JSON records under qualified private same-user session paths.
+working-session.mjs owns history IO, session.mjs binding/path, safe-files.mjs and
+records.mjs reusable mechanics. Short aggregate/session locks enforce fixed order
+and bounded sequential invocation; terminal replacement is atomic and durable
+before a recorded determination is claimed. Rendering supplied context remains
+pure. Operational invocation is not wholly read-only merely because it serves
+READ-ONLY instructions. The result reports actual effects separately from allowed
+ones; the shared envelope distinguishes instructions-served from determination-
+recorded, missing/unknown from success, and invocation completion from semantic
+work. Exact retained output omissions/redactions disclose why and measured bytes.
+
+On-demand lookup selects the latest same-session Governance determination and
+relevant later calls. A later non-governed determination supersedes GOVERNED;
+unrelated actions do not. Incomplete/conflicting relevant results disclose
+uncertainty, never revive old authority. Preparation and submission are actual
+separate calls using their recorded facts/source identity and native sequential
+association; no second observation note or model-copied generation/hash token.
+Submission rechecks relevant facts, compatible target/entry and source integrity.
+No extra submission/acknowledgment is required on healthy unchanged turns.
+
+### Pi identity comes from the pinned native tool
+
+Use the existing Pi extension's public createBashTool/execute/context/session events
+as the small metadata bridge, passing the settled bounded private adapter envelope
+at the native spawn boundary. Delegate upstream shell execution unchanged; no
+automatic confirmation or model hook. Native session/call/branch and runtime
+invocation identity remain distinct from Paseo agent/process. The support section
+[Pi binding](evidence/action-framework-owner-proposal.md#pi-binding-and-host-boundary)
+settles API, envelope and resume/fork/tree policy, including bounded ancestry and
+refusal/fresh handling. Plain environment identity and process restart cannot
+prove resume. New/fork/tree/worktree/unverified contexts establish fresh;
+compaction/pause/reattach in the still-live matching native session may retain
+context under verified anchors and call-result metadata. Process startup/reload
+or session-start resume conservatively establishes fresh while retained history
+remains context; no persistent branch-epoch cache is introduced.
+Authentic durable grants may be sufficient but files themselves grant nothing.
+
+### Finite retention and truthful failures
+
+Choose JSON rather than JSONL because started/terminal recovery and malformed-file
+isolation are simpler without tail reconstruction. Retain 30 days inactive,
+64 MiB/session, 256 MiB/user and 1 MiB/invocation on the qualified local private
+host, not measured guaranteed budgets. Opportunistic bounded cleanup reuses
+existing mechanics; no daemon/permanent archive/pinning. Quota/unsafe/IO failures
+stop affected history-dependent calls with specific recovery, without silent
+truncation or chmod/erase of foreign entries. Expired/missing history requires
+fresh determination. Started-only is unknown. Lost output after terminal flush
+can recover that result without replay. Future actual mutations need their own
+partial-effect/idempotency contracts; history is not a multi-file transaction.
+
+### Remove snapshots through one qualified cutover
+
+Retire active snapshot CLI/export/fact/verification consumers and source tracked
+frame only in the coherent correction cutover. Installed owner files are not
+purged and historical Git bytes remain evidence. Canonical scope, durable results,
+trusted checkpoints, contribution attribution, review and acceptance remain with
+their existing owners. Old installed rules govern maintenance until qualified
+switch; this planning run still performs their snapshot checkpoint. The full
+[cutover runbook](evidence/action-framework-owner-proposal.md#cutover-runbook-and-stop-conditions)
+requires old trusted route/checkpoint, source/rule/schema/adapter switch together,
+finite maintenance-adapter retirement if needed and a stop for any identity
+spoofing, future-rule bypass or unqualified trusted-runtime substitution.
+
+### Optional telemetry consumes an observational copy
+
+Expose osgk-action-invocation/v1 and its versioned sanitized result projection;
+telemetry owns authorized filtering/copy/native capture/export/retention/views.
+Private determination/invocation references are primary correlation; digest equality
+is byte identity only, never approval/anonymity. Projection failure does not turn
+local success into failure; required local recording failure still matters.
+CGF neither reads Phoenix for context nor operates a collector. Telemetry is
+separately required for paired comparison/default decision, not runtime availability.
+
+## Minimum sufficient result and alternatives
+
+OBJECTIVE: useful safe per-turn confirmation under current owner direction.
+BASELINE: retain the current serving path/procedures and replace only conflicting
+persistence, snapshot and harness boundaries. CHALLENGE: adding an observational
+log beside mutable state is cheaper initially but leaves two competing context
+owners and violates the owner decision; using native logs alone does not supply
+bounded typed OSGK results/order; JSONL is viable but complicates interrupted tails;
+a new generic engine or cross-client matrix enlarges cost without needed value.
+RECONCILE: one shared engine, JSON invocation records, small Pi bridge and surgical
+source corrections deliver the full current outcome. Privacy/IO/locks/migration/
+proof remain necessary costs, not a cost-free cleanup. Later workflow actions,
+telemetry and optional receipts remain separately owned/conditional.
+
+## Risks / Trade-offs
+
+- History may be mistaken for authority → record result types/unknowns explicitly,
+  keep agent judgment and receiving gates, test new-session/revocation negatives.
+- Same-session native tree navigation can rewind context → pinned events/anchors,
+  fresh determination and refusal when unverified, actual native fixture before support.
+- IO/quota failure can hide a partial result → durable terminal boundary, started-
+  only unknown, bounded cleanup and recovery; no automatic effect replay.
+- Source changes can invalidate the current maintenance route → last qualified old
+  checkpoint, coherent switch and explicit stop for unsupported transition.
+- Writing drift can erase refined owner decisions → exact passage/hash freeze,
+  minimal replacements and final complete-output/source review; no global rewrite.
+- Native/tool capture may be confused with compliance → distinguish source,
+  authored, fixture and actual semantic observations; leave proof gaps open.
+
+## Documentation Plan
+
+| Audience / task | Canonical owner and affected consumers | Required result / proof |
+| --- | --- | --- |
+| Owner inspects an action | Seven YAMLs and Markdown procedures; source-grounded current-action-review projection | Exact source/output/rule/fact/schema/effect visibility, labelled preview/capture; Tasks 39.1–39.2 |
+| Agent confirms and continues safely | governed-routing mode/entry/approval; workflow-rules questions/declaration/stop/footer; managed AGENTS/agents-block parity | Only listed contradictory passages change; preserve healthy bytes, gates, sufficient approval and no-parallel wait; Task 41.1 |
+| Maintainer operates/recover history | docs/agent-action-runtime.md, facts YAML/generated view; getting-started/kit README links | Exact command/file map, native identity, new/resume/fork and bounded IO/cleanup/unknown effects; Tasks 40–42 |
+| Workflow makes trusted checkpoint | operations-and-handoffs.md; governed-git-lineage.md direct consumer | Remove snapshot/receipt dependency, retain scope/lineage/evidence/review; Task 42.1 |
+| Installer upgrades managed payload | docs/install-or-upgrade.md; bin/osgk-updater.mjs and release enumeration | No operational record on install, safe managed removals, owner files preserved; Task 42.2 |
+| Maintainer chooses verification | docs/testing.md and scripts/test-inventory.mjs | Revised group claim/risk/burden/trigger/limits, obsolete case dispositions; Task 43.1 |
+| Owner/reviewer evaluates evidence | Existing current-agent-journeys.md/capture JSON/review HTML/source manifest; evidence/findings | Current source provenance, authored versus actual proof, explicit historical supersession and gaps; Task 44.1 |
+| Telemetry owner consumes seam | Versioned runtime envelope and receiving reference in evidence | Sanitized observational association, isolation and independent baseline, no telemetry mutation; Task 44.2 |
+
+Keep reusable meaning with its single owner and local trigger/safety consequences
+with consumers. No full Governance rewrite, new documentation platform or renamed
+instruction inventory. Existing support holds the exact passage table and C01–C20
+filenames. Update only factual contradictions; links alone do not prove usefulness.
+
+## Migration Plan
+
+Follow the support cutover runbook. Execute is separately authorized by packet 04,
+not this correction. Test the candidate deterministically before native support;
+qualify actual ordinary Pi/Paseo/trusted-extension route before live proof or
+cutover. Keep old state/note files untouched and never import authority; new route
+establishes fresh. Preserve owner files and historical snapshots. A temporary
+maintenance adapter must have a demonstrated need, bounded permission and finite
+retirement, with no ongoing dual support promise. Stop rather than bypass a failed
+confirmation or fabricate identity. Reversal needs its own qualified direction;
+restoring old files never restores permission automatically.
+
+## Review and delivery boundary
+
+No isolated reviewer choice is inferred from superseded plan/history/producer.
+Plan Review resolves its required owner model/reasoning choice when applicable.
+A stable candidate can precede optional telemetry comparison. Complete delivery
+requires all corrected obligations and actual proof; then originating Change Review
+owns acceptance readiness. HA/default rollout/publication/archive remain distinct.
+There is no remaining executor architecture choice; host qualification can reopen
+only the affected adapter/storage/migration conclusion through Review.
+
+## Historical predecessor designs — not current instructions
+
+Everything below is retained historical rationale and evidence. In particular,
+older state/note/reset/snapshot/Codex and accumulated proof protocols are superseded;
+only unchanged decision-bearing meaning remains useful under the current contract.
+
 ## Owner-directed action definition and operation ownership split — 2026-10-04
 
 The owner requires individually manageable YAML action definitions and an explicit
@@ -636,7 +824,8 @@ success does not authorize dispatch or acceptance. Follow the complete bounded-
 family realization and Task 33; preserve pending independent proof and historical
 failures. Adoption uses qualified fresh-session boundary, not mixed live sources.
 
-## Documentation Plan
+<a id="documentation-plan"></a>
+## Historical — Documentation Plan
 
 | Audience / need | Canonical owner and required treatment | Exact local drafts / delivery / proof |
 | --- | --- | --- |
@@ -713,7 +902,8 @@ Classify the selected target's canonical placement after acquisition and before 
 
 The incompatible target/entry contract is `osgk-governed-frame/v5`. Bump the current private-record contract so v4 records cannot silently confer old entries; reconstruct from authentic owner input and historical evidence. Use current snapshot envelope v3 for v5 and validate only current-format writes; preserve every historical committed snapshot byte. Operations alone requests snapshot before a scoped checkpoint and verifies the committed blob. Ordinary entry has no Git effect. Preserve packet protection, generation CAS, atomic replacement, selected fact discipline and readable Markdown/JSON parity.
 
-### Documentation Plan
+<a id="documentation-plan"></a>
+### Historical — Documentation Plan
 
 | Reader | Current source and change |
 | --- | --- |
@@ -846,7 +1036,8 @@ The unconditional managed trigger belongs to a qualified repository-local govern
 
 Changing the distributable managed template in Item 1 does not authorize broader client/platform support or make the command the installed default for unqualified clients. The existing client/platform qualification and paired pre-default gate remain prerequisites. Task 26 adds documentation and read-through proof for this boundary, not a remote-advisor harness or new cross-platform suite.
 
-### Documentation Plan
+<a id="documentation-plan"></a>
+### Historical — Documentation Plan
 
 | Reader path | Canonical work |
 | --- | --- |
@@ -966,7 +1157,8 @@ Then prove normal retrieval has no OSGK write and no OpenSpec/daemon/network col
 
 Use one versioned bounded paired protocol with exact starting checkpoint and overlays, treatment/control differences, ordered prompts, actual supported client/model/settings, outcome and authority rubric, finite sessions/turns/time/usage/retries, disposable locations, and permitted effects. The instruction-only control may batch and reuse context. The treatment includes all CLI, instruction, and downstream costs. Validate genuine persistent Codex-through-Paseo session identity, startup cwd, continuation, terminal events, cancellation, and export before scoring. Test parser/redactor/aggregator with independently known successful and failed turns, duplicate/cumulative usage, nested intervals, missing/truncated output, malformed stream, changed identity, sensitive diagnostic, and missing arm. Capture active time, calls and child processes, OSGK writes, bytes, provider-defined usage, failures, interventions, outcomes, authority, and setup/maintenance burden. Retain invalid runs and a sanitized reviewer bundle; do not publish raw sensitive captures. A faster unauthorized result fails, and inconclusive results establish no default release. A public-client feasibility gap is an exact blocker, not fixture proof. Only separately qualified run authority permits scored dispatch.
 
-### Documentation Plan
+<a id="documentation-plan"></a>
+### Historical — Documentation Plan
 
 | Reader need | Canonical owner and planned change | Proof |
 | --- | --- | --- |
@@ -1077,7 +1269,8 @@ no frame exists. It does not stage or commit. The owning workflow decides when t
 checkpoint and verifies the exact committed blob. Operations gains only
 D9's command sentence; its checkpoint policy remains unchanged.
 
-## Historical Documentation Plan (PRF6C baseline)
+<a id="historical-documentation-plan-prf6c-baseline"></a>
+## Historical — Historical Documentation Plan (PRF6C baseline)
 
 | Reader need | Canonical owner and affected surface | Draft | Proof |
 | --- | --- | --- | --- |
@@ -1154,7 +1347,8 @@ When candidate confirmation or its governing source is untrusted, read a qualifi
 
 The supported path remains voluntary Codex-through-Paseo invocation. The experiment does not claim host-level newest-message detection, mandatory hooks, Windows/Pi production support, or universal invocation. Observe the real supported client and record gaps honestly. A missed or late call is evidence, not automatic permission to build enforcement.
 
-## Historical Documentation Plan (superseded by the current CRB3 plan)
+<a id="historical-documentation-plan-superseded-by-the-current-crb3-plan"></a>
+## Historical — Historical Documentation Plan (superseded by the current CRB3 plan)
 
 | Audience and need | Canonical owner, treatment, and affected consumers | Draft source | Delivery proof |
 | --- | --- | --- | --- |
@@ -1779,7 +1973,8 @@ The project-root snapshot is created only by an authorized governed checkpoint.
    blob, and preserve unsupported or inconclusive observations without adding
    receipts, hooks, another logger, or later-roadmap behavior.
 
-## Historical: Historical Documentation Plan (superseded by the canonical plan above)
+<a id="historical-historical-documentation-plan-superseded-by-the-canonical-plan-above"></a>
+## Historical — Historical: Historical Documentation Plan (superseded by the canonical plan above)
 
 The runtime guide at `.openspec-kit/docs/agent-action-runtime.md` is the
 canonical owner/agent path. It explains Prepare context → compact inheritance
@@ -2035,7 +2230,8 @@ source operation
 No dependency DSL, executable YAML, dynamic import, generic cache, or dataflow
 engine is added.
 
-### Documentation Plan and proof
+<a id="documentation-plan-and-proof"></a>
+### Historical — Documentation Plan and proof
 
 - **Owner/agent:** the runtime guide owns Prepare context, Confirm meaning,
   Governed action, Checkpoint, and OPERATE continuity; prove followability from

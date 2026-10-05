@@ -2,7 +2,7 @@
 
 ### Requirement: No-state acquisition receives a compact governed-target catalog
 
-Procedure A/no-state/reset SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy B–E SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Procedure A SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Establish without --state also supplies A-compatible target facts for replacement assessment while retaining current state. Branch changes alone do not select acquisition or a qualification action.
+Initial or changed-determination preparation SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy mode continuations SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Establishment preparation SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Establish without --state also supplies compatible target facts for replacement assessment while presenting prior determination context. Branch changes alone do not select acquisition or a qualification action.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
@@ -58,28 +58,27 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation participates in current qualification integrity
 
-The sole private observation SHALL retain opaque sourceIdentity and the existing
-bounded compatibility equality check. Relevant binding/schema/observed generation
-and selected target evidence SHALL be rechecked under lock before writes; stale
-operational context refuses without public hash/generation/request arguments.
-Canonical Governance/action rules are stable in supported sessions. Bounded
-integrity MAY use declared family/procedure files, mechanical sources and whole
-canonical routing/shared-rule files without per-section/transitive invalidation,
-hot reload or persistent version service. Source integrity does not imply rule
-body delivery. One active sequential decision remains supported; new confirmation
-abandons prior pending meaning and unchanged-generation overlap is unsupported.
+Actual preparation records SHALL retain loaded source identity and declared
+bounded supplied facts. Relevant native session/repository/worktree/branch,
+selected target/entry and source integrity SHALL be rechecked before submission.
+Stale or conflicting preparation SHALL refuse without public model-copied
+hash/generation tokens. There SHALL be no separate observation note or semantic
+generation. Canonical rules remain stable within supported sessions; every loaded
+child participates in source integrity without hot reload, transitive rule-body
+injection or version service. Sequential pending association SHALL be explicit;
+unsupported overlap SHALL be disclosed/refused without claiming unproved protection.
 
 #### Scenario: Bounded source integrity differs before write
-- **WHEN** the retained opaque compatibility identity differs before establishment
-- **THEN** establishment refuses without changing accepted state; this supplies no supported live-rule update or per-section dependency system
+- **WHEN** loaded definition/source identity changes after preparation
+- **THEN** successful determination recording refuses without silent rebase or live-rule orchestration
 
-#### Scenario: Observed generation is stale
-- **WHEN** accepted generation changed before reset or establishment
-- **THEN** the locked private comparison refuses with no silent rebase
+#### Scenario: Preparation context is stale
+- **WHEN** native binding or relevant selected facts changed before submission
+- **THEN** submission refuses rather than projecting stale facts as current authority
 
-#### Scenario: Current observation is replaced
-- **WHEN** a new confirmation starts a new sequential decision
-- **THEN** the prior pending decision is abandoned; replacement does not claim per-decision mechanical identity
+#### Scenario: Current preparation conflicts
+- **WHEN** another same-session unresolved determination or conflicting preparation intervenes
+- **THEN** native sequential association is unverified or rejected rather than an arbitrary latest-log authorization
 
 ### Requirement: Make fact declarations enforceable
 
@@ -91,7 +90,7 @@ The fact runtime SHALL implement this contract (ER-05): Use one finite per-fact 
 
 ### Requirement: Preserve applicable facts and diagnostics
 
-The fact runtime SHALL implement this contract (ER-06): Disposition all 17 former fields individually against the 14 current facts. Preserve useful collected structure, source failures and typed conflicts; identify exact workflow invocation for retained facts. Preserve Git porcelain leading spaces and distinguish absent snapshot blobs from read failures.
+The fact runtime SHALL implement this contract (ER-06): Disposition all 17 former fields individually against the 14 current facts. Preserve useful collected structure, source failures and typed conflicts; identify exact workflow invocation for retained facts. Preserve Git porcelain leading spaces and distinguish unavailable historical evidence from read failures; retire checkpoint.frame from current confirmation context, retaining historical source failures with their actual owner.
 
 #### Scenario: Declared fact contract disagrees with execution
 - **WHEN** a selected declaration has an unknown implementation, invalid value or conflicting source identity
@@ -206,8 +205,8 @@ that require it. Each fact SHALL retain its own projection, validation,
 provenance, freshness, applicability, and typed failure contract. The mapping
 SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
 generic cache, or a dataflow engine.
-Applicability SHALL NOT imply selection. Frame confirmation, reset,
-establishment, and rendering SHALL each declare and honor their
+Applicability SHALL NOT imply selection. Frame confirmation, establishment preparation/submission,
+and pure rendering SHALL each declare and honor their
 own exact selection before suppliers run. Governance SHALL NOT select full
 OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
 or workflow readiness. The receiving lifecycle SHALL retain those checks.
@@ -228,21 +227,46 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 - **WHEN** the newest request concerns target B while the bound candidate and
   stored target-specific observations concern target A
 - **THEN** the runtime selects no A-specific fact for B, issues or validates a
-  fresh no-state/reset acquisition context, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
+  fresh establishment preparation context, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
 
 #### Scenario: Governance does not perform lifecycle admission
-- **WHEN** confirmation, reset, establishment, or rendering needs no
+- **WHEN** confirmation, establishment, or rendering needs no
   OpenSpec lifecycle readiness result
 - **THEN** Preflight, Status, Apply, Archive, templates, and unrelated facts are
   not invoked, while a later selected lifecycle performs its required checks
 
 #### Scenario: Branch changes while HEAD or progress is irrelevant
-- **WHEN** the actual branch differs from the stored core baseline
-- **THEN** ordinary inheritance is blocked; a HEAD, task-progress, or unrelated-file change alone does not have that automatic effect
+- **WHEN** the actual branch differs from a preparation’s recorded factual context
+- **THEN** stale submission refuses, while branch alone does not choose mode/target; a changed worktree or native conversation branch requires fresh determination, and HEAD/task-progress/unrelated-file change alone does not invent authority
 
 #### Scenario: A workflow selects downstream facts
 - **WHEN** Change Review requires OpenSpec Status, Apply, or project health
 - **THEN** that workflow invokes the necessary qualified source operations at its own boundary while owner-authorized entry remains a separate semantic determination
+
+
+
+### Requirement: Native Pi facts distinguish session and orchestration identity
+
+Native Pi session/call/active-branch context SHALL come from the pinned public
+interface and qualified actual Pi/Paseo route, separately from runtime invocation
+and Paseo agent/process identity. Facts SHALL preserve source/freshness and
+unverified/unavailable distinctions and SHALL NOT certify consent or applicability.
+Native transcript bodies, Codex identity substitutions and Phoenix context lookup
+SHALL NOT be supplied as Governance facts. Historical tracked frames SHALL NOT
+be selected as current determination context. A projected relevant prior result
+SHALL retain its actual submitted/instructions/error/unknown classification.
+
+#### Scenario: Session identity cannot be established
+- **WHEN** native interface or actual binding is unsupported or unverified
+- **THEN** the supplier fails visibly or reports the declared unavailable condition, never fabricated identity or cross-session permission
+
+#### Scenario: Paseo process changes
+- **WHEN** native Pi context matches but orchestration identity changes
+- **THEN** the actual separate orchestration value is supplied and process restart alone proves neither resume nor a new session
+
+#### Scenario: Historical frame exists
+- **WHEN** a tracked snapshot or Phoenix record contains a prior frame
+- **THEN** current fact selection does not activate it or use it as a substitute native/history binding
 
 ## REMOVED Requirements
 

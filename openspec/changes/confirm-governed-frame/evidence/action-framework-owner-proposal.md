@@ -1,3 +1,9 @@
+# Current support status — packet 02
+
+The accepted session-scoped realization below controls this support file. Earlier
+proposal sections remain historical inputs, including the unadopted receipt idea.
+No earlier execution authority survives packet 02’s explicit planning stop.
+
 # Owner proposal: manageable actions, invocation logging and commit provenance
 
 ## Status and purpose
@@ -399,3 +405,475 @@ Historical captures remain evidence, not claims about a revised runtime. Current
 live-proof obligations stay open; preparation is not execution. The uncommitted
 `evidence/cws-prepared-agent-journey.md` owner edit is excluded from this proposal
 and from the external inspected checkpoint.
+
+## Packet 02 accepted session-scoped realization
+
+This section is the executable planning source for the October 4 owner packet
+02 correction. Earlier proposal sections are historical where they conflict.
+Proposal owns outcome/proof; design owns architecture/documentation; deltas own
+requirements; tasks own delivery index. This support carries detailed realization,
+source inventory, passage map and cutover, not another specification owner.
+Advisor inspected CGF 40984bd52bfd2cd5dae4e502ec83028c9a4bb791, published main
+a78eeff78fee987cce610a730775bcf48774a460 and telemetry planning snapshot
+95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd. Current owner direction controls
+conflicting earlier advice. This is planned work; no corrected runtime exists yet.
+
+### Accepted contract R1–R11
+
+1. **R1 — Per-turn judgment and sessions.** Serve applicable bounded confirmation
+   context for every new owner message except a direct answer properly continuing
+   unfinished frame confirmation. The agent judges current authentic direction,
+   restrictions and evidence. Verified same-native-session/repository/worktree
+   resume may use matching history as context. New sessions, forks/tree branches,
+   changed worktrees or unverified bindings establish their own determination.
+   Neither repository files, old logs nor Phoenix activate a frame. Authentic
+   durable direction can evidence an already sufficient grant; do not require
+   repeated owner permission merely because the session is new.
+2. **R2 — Four modes, no reset.** Successful determinations have only GOVERNED,
+   OPERATE, DIRECT or READ-ONLY; GOVERNED alone carries target/entry/provenance.
+   Other modes have no arbitrary scope/authority/frame. Changed meaning is a new
+   determination. No clear/reset transition, cleared state or automatic old-frame
+   restoration exists. Missing history, pending questions and interruptions are
+   knowledge conditions, not a fifth mode or permission to continue.
+3. **R3 — History is context.** Keep bounded private session action invocations and
+   immediate results, not a mutable accepted-frame database/cache, observation
+   note, semantic generation, cross-session registry or authority replay engine.
+   On-demand projection distinguishes submitted determinations, served
+   instructions, observations, errors and missing outcomes. Repository/task/log
+   status and digests prove neither consent, applicability, work nor acceptance.
+4. **R4 — One healthy call.** Record each actual command, selected action and
+   immediate output. A healthy unchanged turn needs one ordinary invocation,
+   without logging-only acknowledgment/result/receipt calls. No later submission
+   is not evidence of inheritance, compliance, work or workflow completion.
+   Preparation and changed/initial submission remain separate real invocations.
+   Direct pending-question answers create no synthetic invocation.
+5. **R5 — One shared serving path.** Reuse/extract finite safe loading, validation,
+   declared fact/rule resolution, readable/structured rendering, local invocation
+   identity and immediate recording. Governance owns selection, four-mode/frame
+   meaning, its payload validation and source-owned instructions. Instructions in
+   a result do not justify a second engine. Keep the existing public family;
+   introduce no dynamic loader, executable YAML or generic public executor.
+6. **R6 — Truthful effects.** Rendering supplied context is pure; ordinary serving
+   may read facts/history and write its invocation. Report actual/partial effects,
+   separately from permitted effects and possible later agent actions. Catalog
+   and preview have no session directory/history/lock/model/network/project
+   effects. A READ-ONLY determination does not make record IO itself pure.
+7. **R7 — Bounded safe history.** Support sequential calls with explicit local
+   ordering, a short IO lock and atomic terminal replacement. Interrupted/missing
+   results stay unknown and cannot revive prior permission. Malformed/truncated,
+   expired, full, unsafe, lost-output and concurrent conditions have finite
+   disclosed outcomes. Keep private containment, native call identity and
+   effect-justified freshness safeguards. No telemetry service is needed.
+8. **R8 — No mandatory checkpoint file.** Confirmation does not discover, require,
+   write, refresh or verify .osgk/governed-frame.yaml or a replacement receipt.
+   Canonical lifecycle scope/evidence/checkpoint/review/acceptance duties remain.
+   Historical Git snapshots stay historical; durable relied-upon results belong
+   to their lifecycle owner rather than indefinite private-history retention.
+9. **R9 — Inspection and preservation.** Seven manageable action YAMLs, one small
+   index and one owner per schema/catalog. Pure review shows exact produced or
+   captured instructions, declared/actual inputs/results, sources, included versus
+   referenced rules, fact suppliers and actual versus permitted effects. Label
+   synthetic previews explicitly. Preserve settled instructions except the
+   passage contradictions listed below; exact-output checks do not prove reading
+   or semantic comprehension.
+10. **R10 — Pi through Paseo.** Pi is the only qualified product target, initially
+    the owner's actual Paseo route. Pin native session/call/tree public interface
+    separately from Paseo process/agent identity. Restart alone proves neither a
+    new Pi session nor resume. Unsupported identity fails visibly. Semantic
+    contracts remain harness-neutral; private adapter context may name Pi. Codex
+    maintenance is neither parity support nor Pi proof; never spoof Pi identity.
+11. **R11 — Telemetry seam.** Expose a versioned sanitized invocation/result
+    projection to separately owned optional telemetry; CGF neither exports nor
+    queues network content nor duplicates native transcripts. Telemetry projection
+    failure cannot invalidate a successful action; required local recording
+    failure has a different explicit result. Phoenix is never current-context input.
+
+### Shared serving and definitions
+
+Retain `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml` as the
+sole family index. Its children are governance/establish-frame.yaml,
+continue-governed.yaml, continue-operate.yaml, continue-direct.yaml,
+continue-read-only.yaml, after-establishment.yaml and recover-result.yaml, plus
+operations.yaml for actual finite command/effect contracts. Retire observation-
+profiles.yaml from the planned layout unless inventory proves an actual remaining
+consumer; A–E alone are not semantic action identities and earn no second owner.
+Each declaration gives purpose, instructionSource, allowed finite variants,
+input/result contract, visible/mechanical facts, included/referenced rules, allowed
+actual-effect handler and readable source locator. Validate safe ordinary local
+paths, duplicate IDs, child/family agreement, supported fields, finite handlers,
+known schemas/facts/rules and every child source identity before operational IO.
+
+Keep action.mjs loader and structural contract, template.mjs substitution and
+render.mjs pure presentation as shared owners. Extract generic serving from
+working-confirm.mjs into action.mjs orchestration; governance-family.mjs owns only
+family selection/variants. interfaces.mjs owns finite dispatch and interchange,
+routes.mjs existing entry-route validation; no second registry/engine. Reuse
+safe-files.mjs and records.mjs low-level mechanics; do not force unrelated record
+consumers to adopt Governance history. Use working-session.mjs as the history IO
+owner and session.mjs as private path/binding owner instead of adding duplicate
+modules. Runtime invocation/history schemas are shared; frame/working-state/input
+schemas keep the four-mode semantic payload where accurate. Rename only obsolete
+private record/result contracts after all direct callers are reconciled.
+
+### Record, lookup and submission
+
+Choose one JSON file per actual invocation. Required envelope:
+`osgk-action-invocation/v1`, opaque runtime invocationId, positive sessionSequence,
+verified context (harness/nativeSessionId/nativeToolCallId and reason if unavailable,
+orchestrator/orchestratorAgentId and reason, canonical private repository/worktree
+binding and native branch anchor), requested family/operation, resolved action and
+finite variant/source identity, observed start/finish timestamps, status,
+bounded declared input facts and priorDeterminationRef, rendered output with
+measured bytes and any explicit omission/redaction reason, typed result and
+actualEffects. `osgk-action-invocation-result/v1` is the shared terminal result
+contract; `osgk-action-history-context/v1` describes the computed bounded lookup.
+Do not store arbitrary shell commands, environment dumps, raw messages,
+conversation/transcript bodies, credentials or reasoning. Record only the exact
+OSGK invocation command and declared inputs/output. A sanitized output is not an
+exact byte copy; measure/label both source and retained representation if different.
+
+Under a short private session lock, validate existing records/order and reserve a
+unique next sequence using the greatest validated sequence; create started record
+exclusively, perform finite operation and atomically replace it with terminal
+record. This number is observed invocation order, not semantic generation. Never
+hold the lock over a human/model turn. Unsupported overlap refuses rather than
+waiting indefinitely or claiming safe parallel decisions. A started entry without
+terminal result is unknown, not failed or successful. Final record and containing
+directory must be flushed at the qualified local filesystem boundary before
+claiming a recorded determination. Record-only operations have no project effects.
+Post-finalization lost stdout permits explicit result recovery, never replay.
+No automatic retry or multi-file transaction is implied.
+
+Lookup validates current partition and retained record sequence, locates the
+latest Governance determination plus relevant later invocations, and computes
+context on demand; it writes no cache. A later DIRECT/OPERATE/READ-ONLY determination
+supersedes GOVERNED; do not search backward for a non-null frame. An unrelated
+action does not replace Governance context. Later incomplete/conflicting Governance
+invocations disclose uncertainty and stop old-authority reliance. Fresh bindings
+have no current prior determination. Imported historical records cannot activate
+one. Authentic canonical workflow evidence may support new establishment.
+
+Healthy retrieve returns `kind: instructions-served`, candidateMode if available,
+`determination: null`, `semanticApplicability: not-recorded`; completed means the
+invocation completed. Preparation captures actual facts/source identity in its
+own record. Semantic submission validates the full four-mode result and returns
+`kind: determination-recorded`; that terminal record is the remembered result,
+with no second state write. After-establishment instruction delivery belongs to
+that same submission's immediate result, not an extra mandatory invocation.
+Resolve preparation through the latest compatible same-session sequential actual
+invocation/native identity, not model-copied hash/generation tokens. Recheck
+repository/worktree/branch, relevant selected target/entry facts and full loaded
+source integrity at submission. Reject an intervening conflicting/pending
+preparation or unsupported overlap; do not claim unproved stale-caller detection.
+Pending clarification remains agent procedure, not log-driven workflow scheduling.
+
+### Pi binding and host boundary
+
+Pinned inspected Pi is `@earendil-works/pi-coding-agent` 0.84.4. Public declarations
+are dist/core/extensions/types.d.ts and dist/core/session-manager.d.ts in that
+installed package; docs/environment-variables.md and docs/extensions.md describe
+native shell metadata. `session_start.reason` distinguishes startup/reload/new/
+resume/fork; session_tree reports old/new leaf IDs. Readonly session manager
+exposes getSessionId/getSessionFile/getLeafId/getBranch. Tool execute receives
+native toolCallId and context. Native shell injects PI_SESSION_ID/PI_SESSION_FILE
+but not native call/tree identity. This source inspection supports adapter design,
+not actual route qualification or permission to read transcripts.
+
+Use the existing `.openspec-kit/pi/package/extensions/index.ts` integration to
+wrap Pi's existing `bash` tool without changing its command semantics. Register
+one bounded wrapper using the public `createBashTool(ctx.cwd, {spawnHook})` API;
+its execute(nativeToolCallId, parameters, signal, onUpdate, ctx) delegates to that
+same upstream tool with the same parameters/cancellation/updates. At spawnHook,
+remove any inherited OSGK adapter value and inject one bounded
+`OSGK_PI_ACTION_CONTEXT` envelope derived from ctx.sessionManager and current
+session events, not model parameters. The ordinary CLI consumes this private
+adapter envelope with selected Pi source/version/launch validation. It is not
+written as a note or accepted-state file. The envelope holds schema
+`osgk-pi-action-context/v1`, native session ID/file/header ID, call ID, cwd,
+leaf/branch ancestor IDs (IDs only), event reason and forceFreshContext flag.
+Native source and invocation context must agree; raw conversation contents are
+not read or logged. The bridge never writes Codex variables or takes IDs from
+semantic input. The trust boundary is the qualified same-user native Pi tool,
+not cryptographic authentication against hostile code that can replace that
+user's extension or process; IDs and envelope validity grant no owner authority.
+
+Maintain session event classification in the live native adapter; new/fork/tree
+sets forceFreshContext until a successful fresh determination result on that
+branch. On every Pi process startup/reload or session-start resume event, require a
+fresh determination while retaining matching history as inspectable context.
+This conservative initial policy avoids claiming an undetected pre-restart tree
+transition is safe. Same live native session after a pause/reattach may reuse
+matching context only when no new/fork/tree/session-start event intervened and
+the branch anchors remain verified. A future relaxation requires reviewed native
+proof, not an extra adapter epoch/cache/note store.
+No persistent adapter cache/epoch store is added. The optional native file path
+must be genuine and contained at the qualified Pi boundary; unsupported ephemeral
+contexts are visibly refused. The bridge adds no automatic confirmation hook,
+model invocation, command parser, second executor or raw transcript capture.
+Native branch metadata exceeding the bounded envelope is unverified and requires
+fresh determination. Keep the envelope at most 64 KiB; never truncate ancestry
+and claim a verified resume. Runtime invocation identity stays separate.
+
+Preserve the ordinary `./osgk governance.confirm-frame` command and one native
+bash tool call per healthy turn. Plain unbridged CLI does not invent native call
+identity. Supported operational entry requires the project-trusted wrapper and
+pinned Pi source, with a specific Pi-route fix when unavailable. This wrapper's
+transport and finite envelope are settled here, rather than left to Execute.
+On fork/new/tree switch, require fresh determination. On native pause/reattach within the still-live same session, reuse only verified
+matching session file/header ID, canonical cwd/worktree and native branch ancestry
+of the relevant recorded anchor; process-start or session-start resume takes the
+fresh-determination path above. Inspect native IDs/parent
+relationships only; do not copy message bodies. Missing anchor, rewind, ephemeral session or unverifiable source uses fresh
+determination/refusal as appropriate. Verify that the recorded native call result
+is on the active branch using only tool-result identity metadata, never copied
+message bodies; a pre-call leaf anchor alone does not prove result visibility.
+Compaction alone may preserve matching context when the branch link is verified;
+otherwise establish fresh. No fork propagation or epoch authority registry.
+A Paseo restart is not a Pi event. Paseo agent/process may change on verified
+resume: record actual orchestration identity separately instead of forcing new
+semantic session. Unsupported direct CLI identity returns a specific Pi-route
+fix; it does not infer identity from repository files or historical runs.
+
+Current-host read-only facts: Paseo 0.8.0 reports Pi provider Ready, binary pi,
+version 0.84.4; the receiving session is actually Codex in the canonical CGF cwd.
+This does not qualify a native Pi call. Initial target remains that existing Paseo
+Pi provider with project-trusted canonical extension, on this Ubuntu host.
+The native one-session fixture must verify actual ordinary launch/RPC, wrapper
+loading, compatible extension generation and branch/call transport before product
+support is claimed. A contradiction reopens adapter/cutover through Stage 2 only;
+it does not authorize a fallback engine, standalone matrix or identity spoofing.
+These are qualification observations, not unsettled architecture choices or an
+instruction to launch a session merely to receive this packet.
+
+### Failure, limits and cleanup
+
+Initial supported host: current Ubuntu user-private local filesystem, not NFS or
+hostile same-user storage. `/run/user/1000` is owned by ubuntu mode 0700; /tmp is
+shared 1777 and only a contained 0700 user directory qualifies there. Available
+local disk at planning was about 98 GiB; it is not a durable quota guarantee.
+Retain matching session history across process calls/compaction/resume. Adopt
+30 days of inactivity, 64 MiB per session, 256 MiB per user and 1 MiB per invocation
+record, counting retained UTF-8 bytes including schema/metadata. These are finite
+operating limits to verify, not measured budgets. Read at most 64 MiB of validated
+history per context request; per-record and aggregate bounds also constrain scans.
+Context renders only the selected determination and relevant later summaries,
+not the whole history. Reject oversize input/output truthfully before semantic
+record success; no silent truncated record can become usable history.
+
+Opportunistic cleanup uses existing runtime cleanup mechanics at invocation,
+with a short aggregate IO lock for quota/expired-directory accounting, then the
+session lock in fixed aggregate-before-session order. Remove only validated,
+inactive, expired, same-user OSGK history partitions after containment/ownership
+checks; never current/locked/unsafe sessions or unknown entries. No daemon,
+backup, permanent archive, dependency-pinning or telemetry service is added.
+If eligible expiry cannot free enough space, refuse the affected invocation with
+`history-capacity-exceeded`: owner may use bounded private cleanup after inspecting
+eligible history, or start a fresh qualified session only if aggregate capacity
+exists. Do not tell an agent to erase an unsafe store or bypass recording.
+Expired/missing history requires fresh determination; no indefinite dependency.
+
+Malformed/truncated record/order conflicts make relevant context unavailable;
+preserve bytes, stop history-dependent work and report a bounded owner recovery.
+Unsafe ownership/links/permissions refuse before IO; never chmod foreign objects.
+Storage failure before any effect is refusal with no semantic success. Failure to
+finalize after started creation reports record-started/result-unknown and actual
+IO; failed rendering after a durably recorded determination reports that known
+result separately. Lost stdout after terminal flush can recover the exact prior
+result. A later read is a new invocation. Future project mutations need their own
+partial-effect/idempotency contracts; generic history supplies no transaction.
+
+### Telemetry projection and correlation
+
+Expose the shared versioned terminal envelope at a local consumer boundary.
+Telemetry owns authorized copying/filtering/native capture/export/queue/server,
+retention and product views. CGF provides private same-session invocation and
+determination references plus exact available source association; optional
+canonical-content digest denotes equal bytes only. Full-frame hashes and paths
+are not automatically anonymous and must be filtered by the telemetry owner.
+No telemetry endpoint/config/storage is written by CGF. Projection failure is
+observationally unavailable, not action failure after local success. Local record
+failure still refuses success. Never query Phoenix for a frame.
+
+### Passage preservation map
+
+Freeze all seven procedure sources and the selected shared sections at the run
+base, with exact SHA-256 table below. Outside these contradictions, preserve bytes
+where practical; any newly discovered contradiction reopens only its passage.
+No global substitution of state, renamed action inventory, style cleanup,
+full-document rewrite or universal healthy reminder is authorized.
+
+| Old source / passage | Concrete contradiction | Smallest replacement | Preserved decision-bearing meaning |
+| --- | --- | --- | --- |
+| governance-establish-state.md / Introduction, “Keep any recorded state…” | Implies a separately mutable state owner | “Keep the prior determination as context while resolving the proposed update.” | Pending resolution never authorizes affected work; approval still comes first |
+| Same / step 6 “complete state” | Submission now records a result | “complete determination”; keep exact semantic JSON and establish --state command | Mode/target/entry/provenance shape and sufficient existing approval |
+| governance-confirm-governed.md / Entry | NONE: current frame may describe last determination as context | Preserve entire Entry section | Related questions, restrictions, entry versus actual workflow and independent gates |
+| Same / Discussion legacy nullable | No storage contradiction in compatibility prose | Preserve; omit legacy example from owner normal journey | Standalone READ-ONLY and no legacy workflow permission |
+| governance-confirm-operate.md / Common | NONE | Preserve all text | Actual accepted-purpose scope and permission, no repeated approval |
+| governance-confirm-direct.md / Common “recorded mode” / “Stored mode” | Could imply mutable cache | “previously determined mode” / “The mode” only if presentation claims cache authority | Informed bounded choice, added protected implications and all effect/placement safeguards |
+| governance-confirm-read-only.md / Common | NONE | Preserve all text | Standalone discussion, related-work mode and no project effects |
+| governance-after-establishment.md / mode sections “recorded” | NONE when “recorded” means terminal result | Preserve conditional initial/current/uncertain branches and mode sections | No unconditional entry restart; current restrictions and sufficient approval |
+| governance-recover-result.md / Common, Unchanged | State-write outcomes are obsolete | Distinguish refused/no terminal result from known terminal result; recover actual invocation result | Stops, truthful effects and no blind retry |
+| Same / Cleared | Removed operation/outcome | Delete this section and its variants/routes | No resurrection or rollback; uncertainty stops reliance |
+| Same / Established | Separate state/note refresh no longer exists | Determination durably recorded but continuation output unavailable; inspect terminal result, never resubmit automatically | Known partial outcome and workflow-owned restoration |
+| Same / Uncertain | Reset/state write outcome obsolete | Started or missing terminal result is unknown; explicit record inspection/fresh determination, no replay | Uncertainty does not prove success or permission |
+| Same / Incompatible | Old record/note are not new history | Preserve old bytes; fresh supported Pi binding/context; no migration/identity spoofing | Owner-started recovery, safety and immediate restrictions |
+| governed-routing.md / mode/target/entry/approval sections | Mutable state wording only where it implies current authority | Explain prior determination as context and changed result as new history record; no reset/clear route | Four modes, independent gates, authentic sufficient approval, holds/revocations |
+| workflow-rules.md / declarations/footer | Codex-through-Paseo renderer claim becomes false product route | Pi qualified route, same pure renderer/fields; leave declaration/footer semantics | Every-turn wait, no parallel dependent work and pending-confirmation exception |
+| operations-and-handoffs.md / Checkpoint one governed workflow run, snapshot paragraphs | Mandatory snapshot/verification/successor dependency removed | Current applicable owner scope and canonical workflow evidence; ordinary explicit-path checkpoint, no frame receipt | Trusted lineage, contribution evidence, review/acceptance/publishing and reliance immutability |
+| harness-workspaces.md / actual-session check | Paseo placement is still independent; no frame transfer | Correct only supported Pi/Paseo fact references if necessary | Actual cwd/worktree gates; no agent launch or automatic frame transplant |
+| AGENTS.md + templates/agents-block.md managed block | NONE in current per-message trigger | Preserve synchronized trigger and exception; update only actual changed runtime references | Confirmation awaited before dependent work; failures stop |
+| docs/agent-action-runtime.md / Commands, storage, checkpoint, recovery | Old note/state/reset/snapshot/Codex contract | Exact new commands/effects/history/Pi path and bounded recovery | Inspectable ownership, safeguards and honest evidence limits |
+| docs/install-or-upgrade.md / runtime activation paragraph | Installation must not create history; old note/reset text false | Installation effects versus first qualified Pi operational record; no owner-file purge | Safe managed projection, no global trust/package/auth effects |
+
+### Resolved mutation manifest C01–C20
+
+All implementation paths below are planned, not authorized writes in packet 02.
+Recursive directory mentions grant no extra scope. Exact task locators are in the
+current tasks.md 38–44; all children use the stable D01–D07 obligations.
+
+| ID | Exact surfaces / treatment | Task |
+| --- | --- | --- |
+| C01 | proposal.md current outcome and sole Evidence and Acceptance Plan; mark predecessor sections historical | 38.1, 43.1 |
+| C02 | design.md current controlling architecture and sole Documentation Plan; retain predecessor text historically | 38.1, 44.1 |
+| C03 | specs/agent-action-runtime/spec.md state/history/serving/record/purity/Pi/proof requirements; no native transcript duplication | 38.1, 39–43 |
+| C04 | specs/governance-action-qualification/spec.md selected suppliers/binding/source contract; keep lifecycle admission outside facts | 38.1, 40–41 |
+| C05 | specs/governed-work/spec.md session/new-session/snapshot changes; preserve accepted scenario sets and refined semantic boundaries | 38.1, 41–42 |
+| C06 | tasks.md, plan-review.md, evidence.md, findings.md ledger/supersession/disposition/proof, no historical pass relabeling | 38.1, 43.1, 44.1 |
+| C07 | existing evidence/action-framework-owner-proposal.md, this section including passage/hash/host/manifest/proof/cutover detail | 38.1, 44.1 |
+| C08 | config/agent-actions/governance.confirm-frame.yaml; eight explicit governance/*.yaml children listed above, optional profiles excluded without a consumer | 39.1 |
+| C09 | seven config/agent-actions/procedures/governance-*.md paths in freeze below, only permitted passage changes | 41.1 |
+| C10 | lib/agent-action-runtime/action.mjs, governance-family.mjs, interfaces.mjs, template.mjs, render.mjs, routes.mjs; bin/governance-confirm-frame.mjs, bin/osgk.mjs; pi/package/extensions/index.ts metadata bridge | 39.1, 39.2, 40.1 |
+| C11 | lib/agent-action-runtime/working-confirm.mjs, working-session.mjs, session.mjs, safe-files.mjs; records.mjs retained low-level owner, no blanket rewrite | 40.1–40.3, 41.1 |
+| C12 | lib/agent-action-runtime/facts.mjs, config/agent-actions/facts.yaml, docs/generated/agent-action-facts.md; retire checkpoint.frame as confirmation input, runtime.codex-paseo → qualified Pi supplier | 40.1, 41.1 |
+| C13 | config/agent-actions/schemas/governed-frame.schema.json, working-state.schema.json, working-state-input.schema.json keep semantic shape; retire working-state-record.schema.json; reconcile working-confirmation-result.schema.json and observation.schema.json; add action-invocation.schema.json, action-invocation-result.schema.json, action-history-context.schema.json; contracts.mjs | 39.1, 40.2 |
+| C14 | lib/agent-action-runtime/snapshot.mjs and exclusively owned snapshot exports/contract in interfaces.mjs/facts.mjs/working-confirm.mjs/action.mjs; delete source .osgk/governed-frame.yaml only at qualified correction cutover | 42.1 |
+| C15 | standards/operations-and-handoffs.md checkpoint section; docs/governed-git-lineage.md only if direct references become false | 42.1 |
+| C16 | standards/governed-routing.md, workflow-rules.md, harness-workspaces.md; AGENTS.md, templates/agents-block.md managed parity only for actual contradictions | 41.1, 42.2 |
+| C17 | docs/agent-action-runtime.md, docs/getting-started.md, docs/install-or-upgrade.md, .openspec-kit/README.md, docs/README.md kit map, distribution.txt (recursive payload boundary unchanged), bin/osgk-updater.mjs managed enumeration/removal only if fixtures expose a needed correction; bin/osgk-upgrade.mjs delegates unchanged; scripts/osgk-release-bundle.mjs enumeration remains source-owned | 42.2, 44.1 |
+| C18 | tests/agent-action-runtime.test.mjs, governance-fact-catalog.test.mjs, confirm-frame-eval.test.mjs, distribution-boundary.test.mjs, osgk-updater.test.mjs, osgk-release-bundle.test.mjs, governed-workspace.test.mjs; scripts/confirm-frame-eval.mjs, confirm-frame-paired-run.mjs, test-inventory.mjs; docs/testing.md | 43.1–43.2 |
+| C19 | evidence/current-agent-journeys.md, current-agent-journeys.capture.json, current-action-review.html, current-action-review.sources.json; scripts/confirm-frame-review-projection.mjs | 39.2, 44.1 |
+| C20 | Telemetry 95b2b28d lineage and copied snapshot read-only; no server/downstream production-action writes | 44.2 |
+
+C17 inventory resolves the managed owner to bin/osgk-updater.mjs and release
+enumeration to scripts/osgk-release-bundle.mjs. No lib/payload.mjs, lib/install.mjs
+or lib/updater.mjs exists; no helper addition is planned. Recursive distribution
+already includes children; no distribution boundary change is needed. The
+updater rejects .osgk paths as outside its managed namespace, so an installed
+owner frame file is not a managed deletion target. Reuse that safeguard. No installed owner file,
+telemetry file, accepted spec, roadmap, upstream generated skill, credential,
+provider/model configuration or general workspace system enters this manifest.
+The native adapter signature is settled above; actual ordinary launch and
+installed trust are bounded qualification prerequisites, with contradicted facts
+returning only their affected conclusions to Stage 2.
+
+### Proof map and historical supersession
+
+| Obligations / claims | Current proof source and planned completion | Historical disposition |
+| --- | --- | --- |
+| R1, R2, R4; D04 | AE3 integrated actual Pi journey plus focused residual observations; deterministic records never prove agent compliance | Previous algorithm/approval discussions useful only for unchanged semantics; no old canary count adopted |
+| R3, R6, R7; D03 | AE2 focused ordering/containment/atomic-final/lost-output/unsafe/full/malformed/expiry fixtures and real host IO qualification | State/note generation/CAS/cleared-state proofs superseded, not passed for history |
+| R5, R9; D02 | AE1 finite child/source/schema loader and existing shared renderer; final complete output review and pure projection | Unchanged parser/path/render facts reusable only with exact code/assumption match |
+| R8; D05 | AE4 removal/consumer/install review and coherent cutover; historic blobs remain inspectable | Snapshot verification and successor-frame dependencies superseded; old Git safety remains useful |
+| R10; D01 | AE2 deterministic adapter fixtures then AE3 separately authorized one native Pi/Paseo journey | Codex-only output cannot qualify Pi; source inspection cannot prove actual route |
+| R11; D07 | AE5 versioned sanitized seam, unavailable consumer isolation and telemetry receiving reference | Copied telemetry plan is evidence, not adopted production capture |
+| D06, D07 | AE5 OpenSpec/direct deltas, distribution/generated/link/scope checks; final evidence gap map and stable candidate | 241/255 and prior green totals are no corrected completion estimate |
+
+Task 1–37 ledger at the immutable run base remains historical. Checked units retain
+their original delivered meanings; unchecked 28.10, 29.9–29.12, 30–33 residue,
+33.8 and 37.1 are superseded/reconciled by current 38–44 obligations where their
+underlying claim remains needed. Nothing is retrospectively checked. Task 29
+history, Task 28 missed entry/T10 timeout, invalidated-before-dispatch Canary A,
+old three-canary/private-generation/snapshot protocols, captures and failure labels
+remain intact in Git and evidence.md. Later authentic workflow restoration remains
+an actual observation gap, not an authored conversation success. HA1–HA3 retain
+history but their prospective observations use the current proposal; no acceptance.
+
+Use one integrated current Pi journey, covering actual ordinary one-call
+continuation, changed determination, genuine resume, fresh/fork/tree/worktree
+contexts, sufficient durable grant versus absence/revocation, pending-confirmation
+answer versus independent workflow answer, lost/unavailable history and real
+scope/effects. Add only critical residual observations the journey misses. Freeze
+claims/prompts/conditions/outcomes/resources/stop rules before dispatch; reuse one
+actual observation across justified claim rows. No modes × targets × harnesses ×
+platform matrix, permanent benchmark, scorer or artificial later workflow is added.
+No live authority comes from packet 02. A stable candidate and deterministic/source
+review can precede telemetry. Paired evaluation/default decision waits for separately
+qualified telemetry and exact model/task/settings/numeric dispatch authority.
+Both arms use the same qualified Pi/Paseo environment. Compare complete outcomes
+and authority handling, instruction bytes, usage, calls, failures, elapsed time,
+owner interventions and cost; missing/variable data remains visible. Only no-worse
+correctness, authority handling and cost supports default promotion; worse or
+inconclusive cannot establish improvement. Correctness review, acceptance,
+comparison and rollout stay distinct.
+
+### Cutover runbook and stop conditions
+
+1. Packet 02 ends with a corrected plan checkpoint; it changes no runtime.
+   Packet 04 must independently admit Execute and verify the settled native
+   bridge transport, launch/RPC/version/trust and actual installed ownership facts
+   before support/cutover is claimed. Record exact old maintenance runtime/source and qualified Pi candidate
+   artifacts. Current Codex maintenance is not a supported Pi product path.
+2. While old rules govern, confirm normally and perform their required exact
+   governed-frame snapshot checkpoint. Preserve the trusted old source/runtime and
+   the old-route final checkpoint. Do not make future rules effective by prose.
+3. Build and inspect the candidate through bounded deterministic fixture/pure
+   routes; candidate code or a snapshot cannot certify its own authority. No live
+   model, telemetry or parallel replacement coding session follows automatically.
+   Required code/source edits that would invalidate live old confirmation need a
+   separately qualified maintenance transition before that edit, not a bypass.
+4. Switch shared serving, history, schemas, facts, commands, managed rules/docs and
+   package enumeration together at one qualified boundary. New/forked contexts
+   establish fresh; never convert old accepted state/note into new permission.
+   Delete only source checkout's obsolete tracked frame in that qualified commit;
+   preserve historical blobs. Installed owner files are not silently purged.
+5. If safe old-route checkpoint and coherent source/rule switch require running an
+   invalid binding, adopting future rules early or a trusted-runtime bypass the
+   current workflow does not permit, stop at that precise prerequisite for bounded
+   owner transition direction. A temporary maintenance adapter, only if separately
+   necessary/qualified, has finite removal in 44.1 and no Codex parity promise.
+6. Verify native route and storage without a live model first, under separate
+   fixture permission where needed. Then one independently authorized live Pi
+   journey/critical residual observation may provide actual semantic proof. No
+   telemetry service is an operational prerequisite. Keep remaining gaps open.
+7. Freeze a stable mechanically reviewed candidate for telemetry comparison, or
+   complete delivery only when every actual corrected obligation is satisfied.
+   Completed delivery automatically returns to its originating Change Review;
+   Human Acceptance, default rollout, publication and archive require their own
+   decisions. Do not call the comparison candidate completed delivery.
+
+### Host reopen boundaries
+
+Only adapter/cutover reopens for contradicted pinned native session/tree/Paseo
+launch facts. Only managed deletion/migration paths reopen for install ownership
+contradictions. Only IO/retention limits reopen for storage proof failure. Only
+ledger/evidence reuse reopens for current task/source discrepancies. Only cross-
+change source references reopen for telemetry lineage differences. None of these
+reopens settled four-mode/approval prose or the reviewed roadmap by default.
+
+### Exact writing and test baseline
+
+All bytes below are frozen at `1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec`.
+The seven procedures are unchanged from the advisor’s inspected checkpoint.
+Hashes identify bytes, never authority or semantic applicability.
+
+| Source | SHA-256 |
+| --- | --- |
+| `.openspec-kit/config/agent-actions/procedures/governance-after-establishment.md` | `e0ffe6525baf7005147e3594217431ce24ace7286982d81c46d1852b248e626d` |
+| `.openspec-kit/config/agent-actions/procedures/governance-confirm-direct.md` | `1e860ed2ae7da7be44189430c3c20a7802a50b06491da0b3421817c45796647e` |
+| `.openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md` | `22bff563c565a04042bad6d75f6194c9c251d35c5984301aed78d583454076d1` |
+| `.openspec-kit/config/agent-actions/procedures/governance-confirm-operate.md` | `27a027a8e7de33477dfc27986b11027348ca9bc12419cd70dc0128730ae4a713` |
+| `.openspec-kit/config/agent-actions/procedures/governance-confirm-read-only.md` | `643739ad933995b94a13c9c6d1dec606b405a33d4bd7f7ed68d4d1f2846dc87e` |
+| `.openspec-kit/config/agent-actions/procedures/governance-establish-state.md` | `73bb673d1cfe2899d1f35be1e771c1fdb4f6d8d5b4bd73e9e59051798451acad` |
+| `.openspec-kit/config/agent-actions/procedures/governance-recover-result.md` | `1b567816b447f0c4a1c9f7669e6d63624202127922b076ccd085ee1bc7bcd757` |
+| `.openspec-kit/standards/governed-routing.md` | `7e8e1899922f56dcdde84b23d078e736381a3b56377a1565aa25a5d5e20cf3e0` |
+| `.openspec-kit/standards/workflow-rules.md` | `b867070b8f081c7e06e46629f93ed9dfa8141d161a9b4dca530d409d0c72019a` |
+| `.openspec-kit/standards/operations-and-handoffs.md` | `747845114802d4f8329d9050b50e6c4aa3085d9192d6948b679efd7f89008022` |
+| `.openspec-kit/standards/harness-workspaces.md` | `e9ca684b98d00cb0d0562a78df5166223d80aeba24b629416d213d77ccf43fd8` |
+| `AGENTS.md` | `97d404645c59e5b3831b98c14d9bfe52151ab5ab27f4fec4235f48b89d131ed2` |
+| `.openspec-kit/templates/agents-block.md` | `cb1b82d6e615a9eeab218ae4f2857e96039f42c61909e78943c732bfc332bb95` |
+| `tests/agent-action-runtime.test.mjs` | `af4269546b71649aab5b2be9ed07e08c133c14aa34eee56fdf303b4dc2bc9dd6` |
+| `tests/governance-fact-catalog.test.mjs` | `df37f214482bf398bd3cf6df58768443a7619bb359676ed21abb1f09ab8bbf11` |
+| `scripts/confirm-frame-eval.mjs` | `95e5a7432e387704d42aae4e91a93f28bca277be7ca4d2128b916b71fa2cd801` |
+| `scripts/confirm-frame-review-projection.mjs` | `5b052c7503908e5a477a5cd1c3cd1f5be237b47006a696ad32a300ac8ead76eb` |
+
+Excluded owner file SHA-256 at entry: `fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`. This is preservation evidence, not plan content.

@@ -3213,3 +3213,157 @@ many-to-many contribution intervals, finite retention, bounded ownership and
 independent sequencing. They authorize planning advice, not code or live capture.
 Runtime and tasks are unchanged; current incomplete delivery is not admitted to
 formal completed-delivery Review. The external handoff remains transient.
+
+## Packet 02 receipt and Plan Review Stage 2 — 2026-10-04
+
+Human entry: owner manually supplied the complete External Governed Work Packet
+with exact direction to qualify, correct this existing plan and return to Review.
+The advisory packet is prospective source analysis, not local work, acceptance,
+an internal isolated review or live Pi proof. Inspected advisor basis is
+40984bd52bfd2cd5dae4e502ec83028c9a4bb791; local immutable run base is
+1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec. Its parent is the inspected CGF basis.
+Reviewed packet 01 is available here through that roadmap-only successor.
+The receipt in roadmaps/cli-agent-actions/review.md qualifies the earlier source
+availability statement. Telemetry 31ac29856ecbe38e5a858be62a363157f476d496 is an
+older ancestor of local 95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd; reject the
+packet's implication of a newer remote successor. No telemetry mutation follows.
+
+Preflight: exact OpenSpec 1.8.0, healthy Doctor, canonical registered non-primary
+branch/worktree, actual-session placement and strict validation pass. Status
+reports proposal, design, three delta files and tasks complete. This is planning
+completeness, not corrected readiness: the old ledger and active plan still
+require state/note/reset/snapshot/Codex mechanisms the owner now removes.
+Complete-plan readiness for the proposed corrected outcome is therefore
+**not ready — Change Update**, with canonical evidence/documentation placement,
+full ledger and accepted-scenario reconciliation to be repeated after correction.
+No stability, rigor selection or reviewer dispatch is inferred from artifact
+existence. Excluded dirt: evidence/cws-prepared-agent-journey.md, retained exactly.
+
+### Direction and dispositions
+
+CGF-R1–R11: accept as replacement protected-plan direction within the same change.
+Preserve four-mode/frame/entry/approval/question/restoration semantics, seven
+source procedures, authentic authority and independent gates. Session history
+replaces separate accepted-state, observation-note, semantic generation and reset;
+no tracked snapshot or replacement receipt is required after qualified cutover.
+One invocation records immediate output, never subsequent semantic compliance.
+Reuse/extract the current shared serving engine; no second registry or engine.
+Pi through Paseo is the sole initial qualification target. Telemetry is separately
+owned and operationally optional, with a versioned observational seam.
+
+Realization §§3.1–3.5: accept with local narrowing. Use one JSON file per actual
+invocation, started then atomically terminal, not JSONL. Retire A–E profiles unless
+an actual remaining consumer justifies finite compatibility; no redundant profile
+file is prescribed. Use 30-day inactivity, 64 MiB/session and 256 MiB/user history
+limits as explicit proposed operating limits, subject to deterministic IO/cleanup
+proof and actual supported-host qualification before delivery claims; these are
+not measured budgets. Keep native identity distinct from runtime invocation and
+Paseo identity. Ordinary Pi shell metadata alone cannot prove call or fork/tree
+binding: the existing Pi extension requires a small public-API metadata bridge.
+No ID fabrication, raw native transcript copying or new session service is allowed.
+The later one-session native fixture is not authorized by this planning packet.
+
+Writing contract §4, C01–C20, D01–D07, evidence §7, checks §8 and cutover §9:
+accept with exact local manifest/task/proof mapping in existing
+[evidence/action-framework-owner-proposal.md](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization).
+The old implementation stays governing until a separately qualified switch.
+Planning does not waive its current snapshot requirement. No implementation,
+live experiment, collection, acceptance, publication, archive or replacement
+change is authorized. New support is placed in an existing change-local file
+rather than creating a parallel design owner. C20 is receiving-reference only.
+
+### Qualified correction packet and return
+
+Effect: material architecture/proof correction, not extension of Task 37.1 and
+not completed-delivery review. Roadmap Item 1 now explicitly owns this outcome;
+no further roadmap write or independent production outcome is introduced.
+Change Update may revise proposal.md, design.md, tasks.md, the three existing
+delta specs and plan-review.md/evidence.md/findings.md; existing support above
+carries complete accepted realization and exact implementation inventory.
+Historical checkpoints and proof labels/failures remain immutable historical
+sources; the owner-edited prepared journey remains excluded.
+
+The correction replaces the active delivery ledger, current Documentation Plan
+and Evidence and Acceptance Plan, reconciles every delta operation against its
+accepted owner/scenarios and preserves unchanged instruction passages. Corrected
+history/identity/removal tests and separately gated Pi proof replace invalidated
+state/note/CAS/reset/snapshot/Codex claims. Versioned seam permits telemetry
+comparison after separately qualified collection without reciprocal acceptance.
+Route: Change Update → Plan Review Preflight; stop at stable corrected plan and
+explicit delivery/proof/cutover scope. Entry authority stays Plan Review. Owner
+packet 02 supplies exact prior approval for these planning fields and sequence;
+do not request the same approval again or inherit older execution grants against
+this packet's express stop.
+
+Rewrite reconciliation: the owner-facing correction explanation was rewritten
+to lead with the unchanged identity, concrete replaced mechanisms and planned
+Pi bridge, then exact surfaces and exclusions. Required identifiers, gates,
+source limitations and correction sequence were retained. No unresolved meaning
+was filled by invented permission.
+
+### Local realization refinement and reviewer direction
+
+The bridge signature is now settled in support “Pi binding and host boundary”: the
+existing public createBashTool execute/spawnHook wrapper injects one bounded
+private OSGK_PI_ACTION_CONTEXT envelope, delegates upstream bash unchanged and
+uses native session events/branch anchors. No second engine, observation-note
+store, model-copied ID or automatic confirmation hook. Actual native launch/trust
+and fixture behavior remain qualification proof, not an unresolved executor
+architecture choice. Read-only Paseo provider diagnostic reports Pi Ready, binary
+pi, version 0.84.4; actual receiver inspection reports Codex in this CGF cwd.
+Maintenance identity is not Pi proof. The source pin and support limits remain
+prospective; no native session or live subject was launched.
+
+Owner answered the reviewer-selection question with “External reviewer”. Preserve
+that as owner-operated external Plan Review routing, not an internal model/reasoning
+selection. Do not dispatch a subagent, select a model or fabricate an isolated
+review run. Finish the corrected plan, direct applicability and checkpoint before
+preparing an exact externally inspectable review assignment. Stability requires
+the returned external challenge and local presiding Stage 2, not this Update.
+
+### Resume-policy narrowing from native source inspection
+
+Accept R1's optional same-session context reuse with a conservative initial route:
+process startup/reload and native session-start resume require fresh determination;
+still-live same-session pause/reattach and compaction can reuse verified matching
+context if no fork/tree/start event intervened. Retain history across genuine
+resume for inspection/evidence; fresh determination does not force repeated
+sufficient owner grants. Check active native tool-result identity, not only the
+pre-call leaf anchor. This avoids unproved detection of a pre-restart tree switch
+or adding a separate persisted branch-epoch/note/cache. Any later relaxation
+requires bounded native proof and Review. This narrows advisory optional resume
+reuse; it preserves the four-mode/approval contract and needs no live experiment.
+
+## Packet 02 Change Update scope packet — 2026-10-04
+
+Immutable run base and preserved predecessor: 1934a5cffa46b7a03aa2d285f6062d8b8d5b72ec
+(parent 40984bd52bfd2cd5dae4e502ec83028c9a4bb791). The new update-prefixed checkpoint
+contains only qualified packet 02 planning/evidence and the currently required
+snapshot. Exact changed paths: proposal.md, design.md, tasks.md,
+specs/agent-action-runtime/spec.md, specs/governance-action-qualification/spec.md,
+specs/governed-work/spec.md, evidence/action-framework-owner-proposal.md,
+plan-review.md, evidence.md, findings.md, plus repository .osgk/governed-frame.yaml.
+Excluded dirt is evidence/cws-prepared-agent-journey.md, exact entry hash preserved.
+No implementation, roadmap, telemetry, accepted-spec or generated-integration edit.
+
+Implemented planning labels: R1–R11/C01–C07 and D01–D07 task realization; C08–C19
+are future resolved delivery surfaces, C20 receiving-reference only. Current code
+is not relabelled delivered. Supersession/proof/permission/privacy/failure/migration/
+dependency risks and host limits are in the support and current canonical sections.
+The settled native bridge retains upstream shell and existing engine, bounded
+private IDs only and conservative process-start qualification. No model experiment
+or transcript collection is needed to perform this correction.
+
+Validation/direct delta comparison/section labels/current links/full tracked ledger
+and excluded bytes are recorded in evidence.md's packet 02 section. skip_specs
+remains absent: behavior changes and three deltas are required. No false
+behavior-preserving classification or accepted-spec synchronization. One new
+successor preserves every reviewed checkpoint; no amendment/reset/force.
+
+Immediate return: Plan Review Preflight verifies this exact working checkpoint,
+complete-plan readiness and scope. Architecture/history/removal/harness changes
+make the corrected plan effectively new; the presiding review, not Update, owns
+coverage/rigor and the owner-selected external Stage 1 assignment. Do not treat
+this packet as a review result or label the plan stable before external return
+and local Stage 2. Ultimate boundary remains owner's packet 04 for separately
+authorized Execute, not automatic live experiment or acceptance.

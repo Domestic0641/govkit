@@ -4924,3 +4924,24 @@ affected claims and does not replay the architecture review.
 ## Owner instruction revisions — Plan Review Stage 2, 2026-10-04
 
 Source: owner requested consolidation and immediate implementation of all discussed revisions, then restoration of the earlier clarification reminder. Disposition: accept / plan correction, blocking now because the previous clear-first/branch/qualification semantics conflict with current owner direction. Exact realization and changed/preserved meaning are in design “Owner-approved instruction and confirmation simplification — 2026-10-04”. Route: Change Update → context-integrated Plan Review → Change Execute under existing execution authority; no live dispatch or acceptance. Existing reviewed checkpoints and excluded prepared-journey edit are preserved. This is a bounded correction to the existing outcome, without roadmap mutation or a generic engine.
+
+## Packet 02 material correction disposition — 2026-10-04
+
+CGF-R1–R11 and C01–C20/D01–D07 are accepted owner planning direction, with the
+explicit Stage 2 divergences in plan-review.md: actual telemetry ancestry;
+JSON-only history; redundant profiles retired absent a real consumer; finite
+history limits; conservative process-start/resume fresh determination; no new
+support owner or internal reviewer dispatch. Full accepted substance/task locators
+are in the existing action-framework support and corrected canonical artifacts.
+No suggestion is an acceptance record or implementation authority.
+
+This supersedes the former protected state/note/reset/snapshot/Codex realization
+within the same change and the old Task 37.1-only scope. Checked predecessor work
+stays historical; unimplemented new obligations stay open. Every preserved
+semantic boundary and writing passage is indexed; no roadmap/telemetry/accepted-
+spec or excluded owner-file mutation is admitted. The former mandatory snapshot
+still governs the planning checkpoint until separately qualified runtime cutover.
+
+Owner-selected external reviewer remains a read-only Stage 1 source. Corrected
+plan stability waits for that external challenge and local Stage 2; no internal
+model or runtime identity is invented and no completed-delivery Review is entered.

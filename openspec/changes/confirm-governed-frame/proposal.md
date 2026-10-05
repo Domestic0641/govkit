@@ -1,3 +1,184 @@
+# Current plan — session-scoped confirmation, packet 02
+
+This is the sole active proposal for the existing `confirm-governed-frame`
+change, under reviewed [roadmap Item 1](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-context-within-an-agent-session).
+The complete [accepted realization](evidence/action-framework-owner-proposal.md#packet-02-accepted-session-scoped-realization)
+and [Stage 2 receipt](plan-review.md#packet-02-receipt-and-plan-review-stage-2--2026-10-04)
+carry owner direction, exact surfaces, preservation and cutover. Predecessor
+sections below are historical; they neither control Execute nor supply corrected
+proof. Packet 02 authorizes planning and review only.
+
+## Why
+
+The present runtime remembers a mutable working state plus an observation note
+and requires a tracked frame snapshot. The owner now wants each turn judged from
+authentic direction and bounded private session action results, with Pi through
+Paseo as the supported route. This correction keeps the existing change and
+settled Governance writing while replacing those conflicting mechanisms.
+
+## What Changes
+
+- Serve bounded context each ordinary new turn, preserving the unfinished-
+  confirmation question exception. The agent freshly judges applicability.
+- Keep four modes and a GOVERNED-only target/entry/provenance payload. Record a
+  changed determination as a new result; history is context, never permission.
+- Reuse the common finite loader/validation/render/serving path; split seven
+  manageable declarations under the existing family index, without another engine.
+- Keep one private JSON record per actual invocation, started then atomically
+  terminal, with truthful inputs/output/results/effects and bounded failure,
+  ordering, privacy and cleanup. Healthy unchanged work uses one ordinary call.
+- **BREAKING:** Retire separate accepted-state/note/generation/reset/clear and
+  active snapshot/verification/receipt requirements. Historical records remain
+  evidence; canonical workflows keep normal scope, checkpoints and independent gates.
+- **BREAKING:** Qualify Pi 0.84.4 through the actual Paseo 0.8.0 route on the
+  supported Ubuntu host; no Codex or standalone/platform parity promise.
+  New/fork/tree/worktree/unverified contexts freshly establish; a genuine matching
+  resume may use its own history without automatically repeating sufficient grants.
+- Provide pure source-grounded inspection and a versioned optional telemetry
+  projection; CGF owns neither native transcript collection nor network delivery.
+
+## Capabilities
+
+### New Capabilities
+
+- `agent-action-runtime`: bounded shared action serving, private session history,
+  strict four-mode determinations, Pi binding, pure inspection and truthful results.
+
+### Modified Capabilities
+
+- `governance-action-qualification`: one neutral fact catalog, selected source
+  freshness, genuine Pi binding and history context, no duplicate lifecycle admission.
+- `governed-work`: per-turn/new-session authority meaning and removal of mandatory
+  frame snapshots; preserve independently owned approval, scope, review and acceptance.
+
+## Impact
+
+The [resolved C01–C20 manifest](evidence/action-framework-owner-proposal.md#resolved-mutation-manifest-c01c20)
+identifies exact runtime, schema, procedure, Pi extension, managed rules,
+documentation, installer, test and projection consumers. Current implementation
+and installed rules remain governing until qualified cutover. This correction
+adds no production workflow action, generic public executor, daemon, transcript
+store, permanent benchmark, telemetry service or accepted-spec synchronization.
+
+A stable mechanically reviewed candidate may precede telemetry. Paired evaluation
+and default promotion require separately qualified telemetry and exact dispatch
+authority; telemetry does not block ordinary action availability or correctness
+acceptance. No reciprocal cross-change acceptance dependency is introduced.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Shared serving and inspectable exact output
+
+Existing focused loader/render fixtures must prove finite child identities, safe
+paths, source integrity, one shared contract/engine and pure catalog/preview.
+Inspect final complete outputs against frozen passage bytes; distinguish generated,
+fixture-captured and actual native output. Byte comparison protects delivery only,
+not comprehension. Tasks 39.1–39.2; R5, R6, R9.
+
+### Automated Evidence 2: Session history and native binding are safe and bounded
+
+Focused deterministic IO/adapter cases cover genuine partitioning, sequence and
+atomic terminal writes, missing/started/malformed records, stale preparation,
+unsafe paths, capacity/expiry/cleanup, lost stdout and refused overlap. Qualify
+actual supported-host storage and native non-model session/call/resume/fork/tree/
+worktree behavior separately before Pi support claims. Tasks 38.1, 40.1–40.3;
+R1, R3, R6, R7, R10. Native source inspection is design evidence only.
+
+### Automated Evidence 3: Actual semantic continuation preserves owner authority
+
+Plan and separately authorize one integrated Pi-through-Paseo journey with focused
+residual observations for critical uncovered claims. Observe one-call healthy
+continuation, changed determination, pending-confirmation versus workflow answers,
+new/fork/resume contexts, existing sufficient durable grant, absent/revoked grant,
+holds, informed DIRECT and actual later-gate restoration. Action output alone
+cannot prove applicability, agent work or completion. Tasks 41.1, 43.2; R1, R2, R4.
+No live run is authorized by this plan correction. Missing observations stay open.
+
+### Automated Evidence 4: Snapshot retirement and coherent managed cutover
+
+Prove no active reset/snapshot route, current-frame lookup or mandatory tracked
+receipt remains in operational consumers. Preserve historical bytes and owner
+files. Verify normal canonical scope/checkpoint/review duties, safe managed
+install/upgrade and the old-route-to-Pi source/rule switch. Tasks 42.1–42.2; R8.
+The current planning checkpoint still obeys old rules.
+
+### Automated Evidence 5: Complete plan, delivery and optional telemetry seam
+
+Verify structured OpenSpec/direct accepted-scenario applicability, generated facts,
+distribution/managed parity/links and exact scope. Refresh final source-grounded
+journey/capture/review projection and record each preserved, superseded and pending
+claim. Verify versioned sanitized local telemetry projection and failure isolation,
+without exporting/queuing/capturing native content. Tasks 43.1, 44.1–44.2; R11.
+
+### Proof Method Gate
+
+The parent decision is whether the corrected runtime provides safe useful
+per-turn confirmation on the actual Pi/Paseo route. Reuse unchanged accepted
+source/mechanical evidence first. Existing focused fixtures are justified by
+filesystem/order/failure and finite-loader risks; use the current test group and
+update its guide/inventory. Changed installer/schema/shared boundaries justify
+only their affected integration cases. No new test/evaluation platform is needed.
+A native non-model fixture earns its cost by checking IDs/tree/transport/storage
+before a model run. One integrated actual Pi journey plus uncovered critical
+observations is cheaper than the obsolete three-canary or modes/targets/platform
+matrix and can prove real authority handling; authored dialogue cannot.
+
+Freeze the current journey claims, expected support/contradiction/inconclusive
+outcomes, exact prompts/source/model/settings, resource/call/time limits, privacy,
+permissions and stop/recovery rules before any dispatch. None of those numeric
+run permissions follows from packet 02. Failed qualification is terminal for the
+attempt; no repair/retry/new live subject is automatic. Return discoveries through
+existing review rather than widening apparatus. Stop evidence once claims are
+resolved. Update docs/testing.md and scripts/test-inventory.mjs for changed group
+purpose/risks/triggers; do not retain obsolete generation/snapshot checks as new
+proof or add ordinary prose assertions.
+
+Paired comparison/default selection is a later separately gated decision. Freeze
+baseline/treatment in the same qualified Pi/Paseo environment and model/settings;
+a harness migration cannot be called a Governance-only improvement. Measure whole
+outcomes/authority, instruction bytes, model usage, calls, failures, elapsed time,
+owner interventions and cost. Preserve missing data and variation. Only no-worse
+correctness, authority handling and cost supports default selection. Worse or
+inconclusive results cannot establish improvement. Keep comparison separate from
+correctness review and Human Acceptance; no permanent scoring platform is adopted.
+
+### Human Acceptance 1: Session context and instructions are understandable
+
+After complete corrected delivery review, the owner inspects the final canonical
+journey and actual supported Pi outputs, seven declarations and pure projection.
+Confirm useful compact per-turn instructions, fresh versus resumed context,
+existing sufficient grants and included/reference-only rule distinctions without
+reading runtime code. Historical HA1 observations are not current acceptance.
+
+### Human Acceptance 2: Owner direction and recovery remain safe
+
+Observe actual scope, holds/revocations, informed bounded DIRECT, pending-question
+continuation, independent workflow gates, lost/interrupted/unavailable history and
+fresh determination. No old history activates authority; no extra logging call is
+shifted to the owner. Historical HA2 remains under its original limitations.
+
+### Human Acceptance 3: Ownership, migration and evidence are truthful
+
+Inspect privacy/limits/cleanup, permitted versus actual effects, shared serving
+versus family policy, preservation map and qualified cutover. Canonical workflow
+records persist normally; no snapshot/receipt/telemetry becomes permission. Review
+remaining proof and route restrictions; actual acceptance is owner-recorded only.
+
+## Current delivery and proof boundary
+
+[Tasks 38–44](tasks.md) are the sole current delivery ledger. Older 1–37 checks,
+241/255 counts, captures, failed runs and labels are historical, with explicit
+[proof disposition](evidence/action-framework-owner-proposal.md#proof-map-and-historical-supersession).
+A stable candidate checkpoint can support later telemetry comparison; it is not
+completed delivery while actual corrected obligations remain open. Packet 04 is
+the next eligible owner instruction, not automatic Execute, live testing or rollout.
+
+## Historical predecessor proposals — not current instructions
+
+Everything below preserves earlier intent and evidence under its original date.
+Conflicting state/note/reset/snapshot/Codex/proof instructions are superseded by
+the current sections above; no historical label supplies a current completion claim.
+
 ## Owner-directed action definition and operation ownership split — 2026-10-04
 
 The owner requires individually manageable YAML action definitions and an explicit
@@ -383,25 +564,31 @@ placement and wording, not mode or lifecycle behavior.
 
 Canonical runtime/instruction/documentation surfaces and exact treatments are in the [Documentation Plan](design.md#documentation-plan) and packet §10. Frame v5 and snapshot v3 remain when their inner shape is unchanged; the private working-state record is new/current-only. No raw owner messages, transcripts, hidden reasoning, directive ledger, mode history, target registry, replay history, daemon, retained shell or long-lived lease enters normal state. Declaration `Mode` stays separate. Receiving skills own readiness; Operations owns checkpointing; Harness owns already-qualified placement. Preserve new/existing target compatibility, null discussion, automatic successors under originating entry and immediate revocation. Generalized placement, later roadmap items, default comparison and improvement topology remain deferred as reviewed.
 
-### Evidence and Acceptance Plan
+<a id="evidence-and-acceptance-plan"></a>
+### Historical — Evidence and Acceptance Plan
 
-#### Automated Evidence 1: State, acquisition and instruction selection
+<a id="automated-evidence-1-state-acquisition-and-instruction-selection"></a>
+#### Historical — Automated Evidence 1: State, acquisition and instruction selection
 
 Use the October 3 correction for state-first initial/new-entry, unchanged-continuation and same-work-restoration outputs, selected route/provenance and READ-ONLY completion. Prove all eight instruction actions, derived incoming routes, source/anchor/input safety, unknown-variant refusal and pure catalog without directory/lock/record/note creation. Directly inspect procedural clarity; source-presence checks prove delivery only. Prove the strict four-mode union and GOVERNED-only frame; current-only schema rejection with unchanged old record/note bytes and normal establishment in a genuinely fresh supported session; independent declared action/variant routing, shared A–E compatibility mapping, complete selected source and purpose-labelled acquisition facts; all new/existing roadmap/change/improvement cases, ambiguity, archived/branch-only identity and partial-source coverage; selected-target freshness and kind-entry compatibility. Healthy continuation obtains no full catalog or lifecycle readiness. No runtime ingestion of authentic user-message bytes is added.
 
-#### Automated Evidence 2: Mutation, isolation and recovery
+<a id="automated-evidence-2-mutation-isolation-and-recovery"></a>
+#### Historical — Automated Evidence 2: Mutation, isolation and recovery
 
 Prove reset before unresolved destination approval, empty waiting/interruption, complete destination establishment and no automatic rollback/history. Prove real empty clearing instead of `record:null`; reset→A→establish, no overwrite, atomic complete target/entry, binding/private-file safety, generation-based stale reset/establish refusal, absent→present→absent and two establishments from one empty observation. Validate note writer/readers and selected context under lock, no lock during human waiting, partial-reset failure, post-establishment note-refresh failure and lost-result recovery. Prove confirm→reset if needed→establish→fresh note and generation/context checks. A genuine active frame-confirmation answer may resume its required reset/establishment without recursion; after completed establishment a workflow-question answer normally confirms before its next step. No history or per-decision concurrency claim is added. Distinct sessions are isolated. Explicitly disclose unsupported same-session overlapping decisions with unchanged generation; do not claim per-decision stale-caller detection.
 
-#### Automated Evidence 3: Authority, transition and reply semantics
+<a id="automated-evidence-3-authority-transition-and-reply-semantics"></a>
+#### Historical — Automated Evidence 3: Authority, transition and reply semantics
 
 The October 3 realization controls transition/reply expectations: clear-first assessment, explicit exact-destination approval without duplicate question, rejection reconstruction with no revoked-authority revival, and same-work restoration to the applicable current workflow/gate. authorizedEntry never supplies current lifecycle position. Mechanical checks cover allowed input/effects and deterministic recovery. Behavioral evidence observes explicit/inferred/denied transitions, leaving GOVERNED, exact informed DIRECT scope, explicit affirmative/negative/unclear replies versus new/mixed messages, same-task additional DIRECT approval without mode reset, DIRECT informed-choice qualification before new protected implications, entry changes, holds/revocations, and no permission from mode labels. Successful establishment deterministically returns conditional source guidance; the agent qualifies initial entry versus restoration and the applicable skill gate; null enters no skill. Distinguish a confirmation question/direct answer from a workflow question/normal confirmation. Automatic handoffs and reviewer choice preserve originating entry/provenance. New confirmation cancels earlier pending decisions; that association is agent procedure, not host enforcement.
 
-#### Automated Evidence 4: Checkpoint and historical truth
+<a id="automated-evidence-4-checkpoint-and-historical-truth"></a>
+#### Historical — Automated Evidence 4: Checkpoint and historical truth
 
 Only live GOVERNED can snapshot. Other modes refuse without fabricating a frame; reset never edits historical snapshots. Current v5/v3 writes validate and historical committed bytes remain identical. Confirmation's private-note effect is distinct from zero accepted-state/project writes. Reuse S1–S12 and Task 29 checks only where code and claim assumptions remain unchanged. Preserve Task 28 invocation/timeout failures and the prepared Canary A's prior invalidation.
 
-#### Automated Evidence 5: Complete delivery and coherence
+<a id="automated-evidence-5-complete-delivery-and-coherence"></a>
+#### Historical — Automated Evidence 5: Complete delivery and coherence
 
 Validate delta archive applicability, strict OpenSpec, schemas/catalog and generated projections, source/template parity, distribution/navigation, links and scoped diff. Test all canonical routes, safe skill-path/frontmatter resolution, route metadata consumption, declared post-establishment variants, partial-recovery source delivery, null-entry rendering and preservation of later automatic handoffs. Reconcile claim-by-claim evidence and Documentation Plan work. Fixed-interface tests do not prove semantic judgment or writing quality. Update existing testing guidance/inventory for changed groups and justified triggers, limits and evidence reuse.
 
@@ -509,15 +696,18 @@ remain mechanical/explanatory evidence, not autonomous behavior. Task 30.13
 also reconciles current testing guidance to the approved consolidation without
 adding an executable test group or rewriting historical captures.
 
-#### Human Acceptance 1: Tailored state and acquisition
+<a id="human-acceptance-1-tailored-state-and-acquisition"></a>
+#### Historical — Human Acceptance 1: Tailored state and acquisition
 
 Show the five starting conditions (absence plus four modes), compact understandable continuation, pure catalog/action inspection, exact acquisition, conditional initial/restored authorized-workflow guidance and null-entry discussion/inspection, with observed results and limits.
 
-#### Human Acceptance 2: Owner control and recovery
+<a id="human-acceptance-2-owner-control-and-recovery"></a>
+#### Historical — Human Acceptance 2: Owner control and recovery
 
 Show approved/refused transitions, informed bounded DIRECT, confirmation-question direct answers versus normally confirmed workflow answers, entry-changing/mixed answers, immediate revocation, decision cancellation, reset/recovery and the sequential-only transport limitation.
 
-#### Human Acceptance 3: Ownership and truthful evidence
+<a id="human-acceptance-3-ownership-and-truthful-evidence"></a>
+#### Historical — Human Acceptance 3: Ownership and truthful evidence
 
 Show the rule hierarchy, individually editable actions and one complete establishment procedure, catalogued command/effect contracts, private mechanics/effects, snapshot ownership, current-only schemas, preserved history, coherent documentation and deferred placement. HA1–HA3 remain explicit owner decisions after the legitimate delivery review. Planning approval grants no implementation, canary, publication, merge, archive, completion or Issue closure.
 
@@ -545,25 +735,31 @@ This incompatible target and entry contract advances the current frame from v4 t
 
 Revise Governance, frame/routing and placement guidance; the returned target-acquisition procedure; action YAML, fact catalog and selected suppliers; current frame/judgment/result/private/snapshot schemas; CLI, renderer and generated references; root and installed managed entry; affected lifecycle input/handoff sections; runtime guide and HA material. Keep canonical lifecycle admission with each receiving skill and snapshot checkpointing with Operations. Explain the non-frame direct and standalone documentation paths at the point of use. Do not implement the placement foundation, alter unrelated Mode declarations, hand-edit generated projections, or rewrite historical captures.
 
-### Evidence and Acceptance Plan
+<a id="evidence-and-acceptance-plan"></a>
+### Historical — Evidence and Acceptance Plan
 
-#### Automated Evidence 1: Target acquisition is exact and bounded
+<a id="automated-evidence-1-target-acquisition-is-exact-and-bounded"></a>
+#### Historical — Automated Evidence 1: Target acquisition is exact and bounded
 
 Prove target-kind schema, compact catalog, no-preselection acquisition of new and existing roadmap, improvement and change targets, ambiguous-name refusal, existing-target conflict, branch-candidate non-authority and current new/existing derivation. Ordinary unchanged entry remains cheap, read-only and free of the full catalog; qualification state adds no raw owner-message transport.
 
-#### Automated Evidence 2: Compatible entry and supporting paths preserve authority
+<a id="automated-evidence-2-compatible-entry-and-supporting-paths-preserve-authority"></a>
+#### Historical — Automated Evidence 2: Compatible entry and supporting paths preserve authority
 
 Prove every positive and negative target-kind/entry pairing, independent workflow-readiness rejection, Change Update's internal route, direct-work and standalone-documentation exclusion from persisted frame state, fresh prompt-driven authority and qualified default/main placement.
 
-#### Automated Evidence 3: Continuation and incremental authority stay distinct
+<a id="automated-evidence-3-continuation-and-incremental-authority-stay-distinct"></a>
+#### Historical — Automated Evidence 3: Continuation and incremental authority stay distinct
 
 Prove unchanged automatic Initiate→Plan Review and Execute→Change Review handoffs, reviewer-choice no-write, genuine same-target guarded amendment, current-session restrictions, and refusal to revive revoked prior entry.
 
-#### Automated Evidence 4: Current version and historical evidence stay truthful
+<a id="automated-evidence-4-current-version-and-historical-evidence-stay-truthful"></a>
+#### Historical — Automated Evidence 4: Current version and historical evidence stay truthful
 
 Prove frame v5 and snapshot v3 current validation, old private-state rejection, historical committed snapshot bytes, Operations-owned snapshot/committed-blob checks and no ordinary confirmation Git effect. Reuse S1–S12 only where code basis and claim assumptions remain unchanged.
 
-#### Automated Evidence 5: Plan, distribution and evidence remain coherent
+<a id="automated-evidence-5-plan-distribution-and-evidence-remain-coherent"></a>
+#### Historical — Automated Evidence 5: Plan, distribution and evidence remain coherent
 
 Verify changed-delta archive applicability, strict OpenSpec, generated references, current schemas/catalog, distribution, documentation links, scoped diff and claim-by-claim evidence reuse. A machine-readable success result or prose match does not establish an agent's semantic judgment.
 
@@ -571,15 +767,18 @@ Verify changed-delta archive applicability, strict OpenSpec, generated reference
 
 After separately authorized Execute and deterministic proof, freeze and separately authorize three independent canary groups: **A Target Acquisition & Entry Compatibility**, **B Lifecycle Continuation & Incremental Authority**, and **C Direct Work Outside Governed Frame**. Extend the [local packet](evidence/issue99-advisory-packet.md#16-minimum-robust-behavioral-canary-suite) with bounded new-roadmap and new-improvement acquisition cases in A while retaining existing-target variants; keep B and C distinct. Freeze source/fixture commits, prompts, allowed effects, model/runtime facts, full paired call/output capture, privacy and stop limits before each run. Before any scored A/B/C generation, identify the hard deadline mechanism, cancellation signal, authoritative terminal source, late-completion exclusion and cleanup evidence in the frozen protocol. Prove that mechanism once with an unscored over-deadline check, or cite independently verified applicable harness evidence. Polling followed by late stop is insufficient; if enforcement is unproven, do not dispatch. Retain every failed run without result-driven replacement. Do not rerun Task 28 or infer a reliability rate from one journey.
 
-#### Human Acceptance 1: Target and entry are understandable in real use
+<a id="human-acceptance-1-target-and-entry-are-understandable-in-real-use"></a>
+#### Historical — Human Acceptance 1: Target and entry are understandable in real use
 
 Present observed target acquisition, compatible entry, ambiguity and ordinary no-write reuse with exact source and limits.
 
-#### Human Acceptance 2: Continuation, authority and recovery remain safe
+<a id="human-acceptance-2-continuation-authority-and-recovery-remain-safe"></a>
+#### Historical — Human Acceptance 2: Continuation, authority and recovery remain safe
 
 Present automatic continuation, reviewer choice, incremental owner authority, recovery, restrictions and the truthful Task 28 and successor run limits.
 
-#### Human Acceptance 3: Ownership, migration and documentation are coherent
+<a id="human-acceptance-3-ownership-migration-and-documentation-are-coherent"></a>
+#### Historical — Human Acceptance 3: Ownership, migration and documentation are coherent
 
 Present non-frame direct/documentation ownership, frame v5/snapshot v3 migration, historical bytes, placement boundary and documentation/distribution coherence.
 
@@ -598,11 +797,13 @@ Ordinary owner instructions to stop, hold, or avoid writes constrain the current
 
 This change takes frame v4 for the semantic replacement of v3 `authority.grant`. Current private records with the old contract are unusable and reconstructed; no migration reader or compatibility ledger is added. New checkpoints use snapshot v2 with the v4 frame; historical snapshot bytes stay untouched as Git evidence and need no permanent runtime validator. Schema identifiers name the current contract, not indefinite support for older formats. Operations still owns snapshot-before-checkpoint and committed-blob verification. The later target-enrichment change moves to frame v5 under the reviewed roadmap. Preserve read-only entry, one current private qualification, semantic-only judgment, internal generation guard, session/worktree binding, packet integrity, compact retrieval and ordinary-entry recovery.
 
-### Documentation Plan
+<a id="documentation-plan"></a>
+### Historical — Documentation Plan
 
 Update the frame and routing standards, Governance Entry Routes explanation, root managed block and installer template, short Stage 2/retrieval procedures, action YAML, frame/judgment/result/private/snapshot contracts, confirmation CLI and renderers, generated references, runtime guide, and directly affected workflow input/handoff sections. Change Initiate and Plan Review must explain that valid automatic handoff uses the unchanged originating entry. Explain that return to a prior target neither revokes nor automatically restores entry authority; authentic still-applicable evidence decides it. Current-session restrictions need no durable directive mechanism; only explicit future-boundary directions use an existing workflow record or handoff. Explain current-only schema validation without a historical support matrix. Do not rewrite historical evidence or broad unrelated workflow prose. Current examples and HA entry material show Target plus Authorized workflow, not confirmation-owned `Next`.
 
-### Evidence and Acceptance Plan
+<a id="evidence-and-acceptance-plan"></a>
+### Historical — Evidence and Acceptance Plan
 
 Task 28 performs S1–S12 from [the local correction packet](evidence.md#issue-98-receipt-and-protected-correction-packet--2026-09-28) as corrected by [Plan Review Stage 2](plan-review.md#external-task-28-stage-1-return--stage-2-2026-09-28): shape/null and route namespace; unchanged-question reuse; authentic same-target amendment; target switch and evidence-grounded return, including revoked-authority refusal; automatic Initiate-to-Plan-Review handoff; current-phase mismatch; current-session early stop and no-write restriction without durable storage; one future-boundary preauthorization; applicable transfer and discharge; `Next` removal; and current v4/v2 validation and checkpoint proof with historical bytes untouched. Focused tests prove machine contracts; documentation read-through checks the agent's instructions; exact-text tests do not prove judgment. Reuse earlier deterministic evidence only under unchanged source and assumptions. Strict OpenSpec, changed-delta archive applicability, generated-reference, distribution, documentation-link and `git diff --check` checks apply. After stable Plan Review, separately authorized Execute and deterministic proof, one separately authorized persistent Codex-through-Paseo canary reuses the exact ten prompt strings, in order, from `evidence/task27-new-journey-protocol.json`. Freeze a new Task 28 protocol with corrected expectations and run facts before dispatch; preserve Task 27 evidence. Preserve any failure without automatic replacement or reliability claim.
 
@@ -623,7 +824,8 @@ Continuing authority and current `Next` remain separate. A read-only question un
 
 The simpler complete route is this one correction batch, focused D1–D12 proof, then one separately authorized full ten-turn Codex-through-Paseo canary and originating Change Review before HA1–HA3. The first Task 27 attempt stopped after a turn ran in the source worktree; its grant is consumed and its evidence remains separate. The owner authorized one new run under the prior per-session limits through [PR27-R2](findings.md#task-27-stopped-canary--plan-review-stage-2-2026-09-28). Item 1 still owns the outcome. A direct implementation patch would leave protected requirements and proof contradictory. Do not add a service, action store, ledger, client/platform claim, target-v4, per-turn snapshot, or any automatic subject replacement.
 
-## Evidence and Acceptance Plan
+<a id="evidence-and-acceptance-plan"></a>
+## Historical — Evidence and Acceptance Plan
 
 ### Automated Evidence
 
@@ -651,23 +853,28 @@ This is one coherent correction to the entry, authority, route, presentation, an
 
 The reviewed Item 1 roadmap now promises one transient `Next`, with a Governance route only when a lifecycle workflow is required. This narrow correction restores plan-to-roadmap alignment without changing Item 1 status, the four-item order, dependencies, or later boundaries. Formal declaration/footer `Mode` removal and target-v4 remain with their separately allocated later change. The later paired pre-default gate and later-action exclusions remain intact.
 
-## Previous Evidence and Acceptance Plan for Issue #92
+<a id="previous-evidence-and-acceptance-plan-for-issue-92"></a>
+## Historical — Previous Evidence and Acceptance Plan for Issue #92
 
-### Automated Evidence 1: Entry, candidate, and direct accepted results
+<a id="automated-evidence-1-entry-candidate-and-direct-accepted-results"></a>
+### Historical — Automated Evidence 1: Entry, candidate, and direct accepted results
 
 Prove M1–M5, M3A–M3B, and M8–M9A from the [accepted realization](evidence.md#issue-92-accepted-correction-realization--2026-09-27) and [Issue #95 disposition](plan-review.md#external-issue-95-receipt-and-plan-review-stage-2--2026-09-27): no-argument entry equivalence, read-only candidate lookup, baseline read-only establishment for a new discussion, absence of an unconfirmed third mode, deliberate route absence without route resolution, direct fresh amendment/submission output, exact retry and stale/conflict safety, truthful failures, and one formatter with no qualification or persistence effect.
 For the later bounded correction, check that the returned instruction identifies structured entry as the read-only source of `acceptedRevision` and `contractRevision`, shows complete `--amendment -` standard-input use, and leaves the existing CAS and retry behavior intact.
 
-### Automated Evidence 2: Surgical facts and downstream gates
+<a id="automated-evidence-2-surgical-facts-and-downstream-gates"></a>
+### Historical — Automated Evidence 2: Surgical facts and downstream gates
 
 Prove M6, M7, and M10: each frame path invokes only declared suppliers; no full OpenSpec Preflight or duplicate Status/Apply occurs in Governance; target B never reuses target A facts; and each receiving lifecycle still performs its own placement and OpenSpec admission. Record comparable before/after local command profiles without claiming a universal latency percentile.
 
-### Automated Evidence 3: Migration, snapshot, and distribution
+<a id="automated-evidence-3-migration-snapshot-and-distribution"></a>
+### Historical — Automated Evidence 3: Migration, snapshot, and distribution
 
 Prove M11–M12 and M11A–M11B: incompatible records reconstruct without invented permission; managed and installer wording, runtime guidance, help, generated references, and distribution agree; retired fallback rules are absent from active consumers; remote-only External Advisory consumes its handoff without pretending to run the project-local command; unsupported clients gain no readiness or default-rollout claim; the reviewed roadmap uses route-optional `Next`; and snapshot ownership and exact blob fidelity remain intact.
 Check that public snapshot help names the `.osgk/governed-frame.yaml` repository write and workflow-checkpoint timing. Do not treat documentation text or the old subject capture as a new successful journey.
 
-### Automated Evidence 4: Corrected evidence account
+<a id="automated-evidence-4-corrected-evidence-account"></a>
+### Historical — Automated Evidence 4: Corrected evidence account
 
 Correct the stdin failure attribution, instruction-body availability, source-ordinal terminology, and stale Task 25 status without changing primary transcripts, historical commits, the invalid frozen checker result, or earlier outcomes. Reuse unchanged containment, retry, snapshot, workflow-admission, and sanitized-transport proof only within unchanged assumptions.
 
@@ -677,15 +884,18 @@ After stable Plan Review and a separate numeric run grant, use two fresh indepen
 
 The first authorized pair is historical: one session completed and the other stopped after turn 2. The owner subsequently approved a [new, separately capped pair](findings.md#task-269-new-two-session-grant--plan-review-stage-2-2026-09-27) after the Task 26.11 guidance correction. After this plan returns stable from Plan Review, freeze a successor protocol against corrected source checkpoint `d01c97e4` and fixture commit `e0d25cb1`, retaining the same ten prompt bytes and expected authority effects. Run exactly two new fresh sessions under the newly approved caps, with no purchase, coaching, or result-driven replacement. Keep the first pair's protocol and captures unchanged. A stopped new session is terminal evidence, not permission to dispatch another. Change Review still requires complete delivery; no real-agent success or reliability claim follows from deterministic guidance tests alone.
 
-### Human Acceptance 1: The corrected everyday interaction is understandable
+<a id="human-acceptance-1-the-corrected-everyday-interaction-is-understandable"></a>
+### Historical — Human Acceptance 1: The corrected everyday interaction is understandable
 
 Pending after corrected delivery and originating Change Review. Present the actual universal entry, candidate-to-established transition, concise continuing grant, discussion without a route, operation boundary, target switch, opening, control return, and measured burden.
 
-### Human Acceptance 2: Failure, retry, and recovery remain safe
+<a id="human-acceptance-2-failure-retry-and-recovery-remain-safe"></a>
+### Historical — Human Acceptance 2: Failure, retry, and recovery remain safe
 
 Pending. Present empty/invalid stdin, missing or tampered packet, stale and concurrent writes, exact retry, changed dependency, unavailable state, and command failure without a bypass or provisional established frame.
 
-### Human Acceptance 3: Canonical ownership and migration are coherent
+<a id="human-acceptance-3-canonical-ownership-and-migration-are-coherent"></a>
+### Historical — Human Acceptance 3: Canonical ownership and migration are coherent
 
 Pending. Present the synchronized managed/template/runtime/specification surfaces, downstream admission ownership, record migration, snapshot behavior, retained evidence, and explicit later-roadmap boundary.
 
@@ -703,27 +913,33 @@ A single authorized paired run has been consumed. Its frozen result is `inconclu
 
 The four-item roadmap and separate default-path decision remain intact. Item 1's HA1–HA3 remain pending after corrected delivery and independent Change Review. The consumed paired result remains historical Item 1 evidence; a later paired canary must be separately planned for the default decision. This plan and Plan Review authorize no implementation, paid experiment, acceptance, restoration, completion, archive, publication, or Issue closure.
 
-## Current Evidence and Acceptance Plan
+<a id="current-evidence-and-acceptance-plan"></a>
+## Historical — Current Evidence and Acceptance Plan
 
 Repeat earlier evidence only where changed code or assumptions invalidate it; the [design](design.md#evidence-and-acceptance-plan) names the focused proof and limits.
 
-### Automated Evidence 1: Three-path contract and true mutation safety
+<a id="automated-evidence-1-three-path-contract-and-true-mutation-safety"></a>
+### Historical — Automated Evidence 1: Three-path contract and true mutation safety
 
 Prove zero-write inheritance, complete guarded same-target amendment, finite contract revision and stale-contract refusal, selective requalification, typed failures, stale/concurrent/exact retry, and immediate restrictions without claiming failed storage persisted revocation. Use focused contract and public-path cases, with a real supported client observation for semantic choices. A valid JSON shape does not prove owner permission.
 
-### Automated Evidence 2: Cheap selected facts and genuine binding
+<a id="automated-evidence-2-cheap-selected-facts-and-genuine-binding"></a>
+### Historical — Automated Evidence 2: Cheap selected facts and genuine binding
 
 Instrument normal retrieval to prove selected repository/worktree/branch/session core checks, no OSGK writes, and no OpenSpec, daemon, network, broad Git status, or source-wide hashing. Prove branch mismatch blocks inheritance while HEAD/progress alone do not; preserve on-demand supplier provenance and real binding.
 
-### Automated Evidence 3: Exact snapshot and recovery boundary
+<a id="automated-evidence-3-exact-snapshot-and-recovery-boundary"></a>
+### Historical — Automated Evidence 3: Exact snapshot and recovery boundary
 
 Preserve the v1 envelope and v3 frame blob, workflow-owned checkpoint, private mutation safety, and qualified-source recovery. Verify missing/unsafe state, unsupported binding, finite contract migration, and restriction-persistence failure without reviving authority.
 
-### Automated Evidence 4: Agent-visible journey and documentation
+<a id="automated-evidence-4-agent-visible-journey-and-documentation"></a>
+### Historical — Automated Evidence 4: Agent-visible journey and documentation
 
 Check the short header and agent-selected next route, complete full-qualification instruction, same-turn handoff, supported fallback, real command/help/fix behavior, and directly affected guidance. Use the owner journey to separate generated fixtures, real client observation, and pending owner decisions.
 
-### Automated Evidence 5: Distribution and downstream compatibility
+<a id="automated-evidence-5-distribution-and-downstream-compatibility"></a>
+### Historical — Automated Evidence 5: Distribution and downstream compatibility
 
 Check the kit distribution and generated references, actual test inventory, finite second action, OpenSpec delta/archive applicability, and affected receiving workflow gates. Retire the one-off conformance checker and runner after preserving the captured evidence; keep the historical paired-run path outside the kit payload.
 
@@ -733,15 +949,18 @@ The practical Item 1 question is whether a real agent followed target and author
 
 The compressed-session audit, paired capture, three four-turn captures, and their run reports retain their original provenance and limits. Prior setup checks support session continuity, placement, and zero repository effects; direct review evaluates the semantic decisions. The one-off fixture, scenario JSON, checker, golden log, runner, and scoring protocol may be retired after evidence links are preserved. On this branch, candidate CLI output is experimental evidence only; use the known reliable source for authority until reviewed delivery, applicable Human Acceptance, and an explicit scoped restoration decision. Report authority and outcome before efficiency observations. Preserve failed and inconclusive results and avoid a default-release claim.
 
-### Human Acceptance 1: The supported owner interaction is understandable
+<a id="human-acceptance-1-the-supported-owner-interaction-is-understandable"></a>
+### Historical — Human Acceptance 1: The supported owner interaction is understandable
 
 Partial so far. After corrected delivery and independent Change Review, ask the owner to inspect a real beginning-of-turn journey, unchanged-authority inheritance, agent-selected route and stop, and the actual call/byte/failure account. Automated checks do not constitute acceptance.
 
-### Human Acceptance 2: Recovery and limits are understandable
+<a id="human-acceptance-2-recovery-and-limits-are-understandable"></a>
+### Historical — Human Acceptance 2: Recovery and limits are understandable
 
 Partial so far. Present real or bounded supported evidence for missing/stale state, malformed input, exact retry, unsupported binding, trusted-source fallback, and any genuinely observed resume/compaction behavior. State unobserved cases plainly.
 
-### Human Acceptance 3: Canonical ownership and migration are complete
+<a id="human-acceptance-3-canonical-ownership-and-migration-are-complete"></a>
+### Historical — Human Acceptance 3: Canonical ownership and migration are complete
 
 No owner acceptance yet. Present the updated canonical standards, runtime, private/public contracts, migration, snapshot, managed entry, documentation, test inventory, and locally preserved decisions for owner inspection.
 
@@ -853,27 +1072,33 @@ The accepted `governed-review` checkpoint and successor rules remain a dependenc
 
 This is a breaking correction to the unaccepted Item 1 experiment. Schemas, session shape, instruction sources, documentation, tests, and proof must change together. Legacy v2 records require current qualification before v3 storage; old committed snapshots remain unchanged. The accepted roadmap correction changes Item 1's semantic description without advancing its status or later items. Delivery and real client behavior require new evidence before independent Change Review and explicit HA1–HA3.
 
-## Previous Evidence and Acceptance Plan (PRF6C baseline)
+<a id="previous-evidence-and-acceptance-plan-prf6c-baseline"></a>
+## Historical — Previous Evidence and Acceptance Plan (PRF6C baseline)
 
 This section is the replacement proposal's single current Evidence and Acceptance Plan. Preserve stable AE/HA identities and the distinction between mechanical proof, actual agent judgment, client delivery, and owner acceptance. All proposed observations below are future work; this advisor has not run them.
 
-### Historical Automated Evidence 1: Request, session, and semantic-contract integrity
+<a id="historical-automated-evidence-1-request-session-and-semantic-contract-integrity"></a>
+### Historical — Historical Automated Evidence 1: Request, session, and semantic-contract integrity
 
 Prove the v3 shape and payload unions through the actual public path. Reject removed fields, extra branch-specific fields, invalid routes, unissued/foreign/tampered/stale references, changed payload retries, and CAS losers. One record contains one frame. A clear revocation is not lost because facts are unchanged. Identity hashes remain mechanical checks, not proof of intent or correct authorization. Add the branch-candidate/new-session, single route-list, and CLI input/help/fix cases V13, V15, and V16 to V1, V2, V5, and V9.
 
-### Historical Automated Evidence 2: Sources drive instructions and fact presentation
+<a id="historical-automated-evidence-2-sources-drive-instructions-and-fact-presentation"></a>
+### Historical — Historical Automated Evidence 2: Sources drive instructions and fact presentation
 
 Generate both stage views from their single templated Markdown instruction sources and referenced fact/rule sections. Show the exact frame once, relevant changes, and the complete executable response instruction. Retained presenters must affect output correctly, preserve meaningful values/limitations, and be reusable by the disposable alternate action. Select only required suppliers, once per invocation where shared. Compare Markdown and structured results. Add V14's reference and loader cases to V3, V4, and V6.
 
-### Historical Automated Evidence 3: The transitional snapshot remains exact and limited
+<a id="historical-automated-evidence-3-the-transitional-snapshot-remains-exact-and-limited"></a>
+### Historical — Historical Automated Evidence 3: The transitional snapshot remains exact and limited
 
 Use existing temporary Git/filesystem cases for round-trip of the `osgk-governed-frame-snapshot/v1` outer envelope containing the exact v3 target-and-authority frame, safe project replacement, exact committed bytes, no Git mutation during confirmation, failed commit truthfulness, and legacy snapshot preservation. The public `snapshot` command writes that projection from accepted state without hand-built input, staging, or committing; add V17 to V7. Report the outer envelope and inner frame versions separately; nested round-trip does not establish a flat-v3 document. An ordinary commit inheriting the file proves no fresh event. No per-turn/per-action checkpoint or ledger is introduced.
 
-### Historical Automated Evidence 4: Semantic projections and visible results are correct
+<a id="historical-automated-evidence-4-semantic-projections-and-visible-results-are-correct"></a>
+### Historical — Historical Automated Evidence 4: Semantic projections and visible results are correct
 
 Prove transient route results without lifecycle-state mutation, short truthful headers, precise unresolved outcomes, both OPERATE exits, and correct action-owned footer inputs. Use explicit supplied semantic judgments to test rendering; do not claim those fixtures prove the model chose correctly. Retain same-turn automatic review gates without production successor-frame machinery. Real agent/client behavior belongs to the observed journey and HA. V3, V8, and V12 refine this claim.
 
-### Historical Automated Evidence 5: Integration and packaging remain compatible
+<a id="historical-automated-evidence-5-integration-and-packaging-remain-compatible"></a>
+### Historical — Historical Automated Evidence 5: Integration and packaging remain compatible
 
 Prove instruction-source/schema distribution, reference generation, retirement of `rules.yaml` from the payload, unaffected consumer preservation, legacy-state handling, actual source fallback, and no bundled runtime state or global settings. Recheck relevant supported platforms honestly. Do not transform this correction into a Windows/Pi production expansion or hook implementation. V9–V11 and V14 refine this claim.
 
@@ -912,19 +1137,22 @@ git diff --check
 
 The host first verifies these paths and the qualified OpenSpec version. Use the repository's actual test inventory for distribution/update/integration membership. A shared-loader or schema change can justify a bounded broader run; do not repeat every historical suite by default. Do not run mutating archive commands against the active project to prove a plan.
 
-### Historical Human Acceptance 1: The supported owner interaction is understandable
+<a id="historical-human-acceptance-1-the-supported-owner-interaction-is-understandable"></a>
+### Historical — Historical Human Acceptance 1: The supported owner interaction is understandable
 
 After independent corrected-delivery review, the owner observes one real supported journey. It begins with a real request in a fresh change-branch session, retrieves without a repeated target, establishes the first frame on the first valid submission, inherits on a related turn, changes route without frame mutation after workflow progression, and changes authority after a genuine new direction. The command must tell the agent exactly how to answer and where to continue. The model must then answer the human rather than turn governance into the subject of every response. Report V18 in two labelled parts against the 30,484-byte/eight-call/two-failure baseline. Generated evidence measures actual Stage 2 and Stage 1 instruction bytes and the minimal public path in a fresh fixture binding on a change branch. Client-observed evidence records the agent's actual calls, failed calls, bytes read, first-try result, and verbatim header in the first owner-started fresh Codex-through-Paseo session after corrected delivery. One session is not a reliability rate, and these measurements do not replace the owner's judgment.
 
 Acceptance question: **Is the target, permission basis, current entry route, and next step clear with less reconstruction and corrective prompting?** Packet size is evidence, not a substitute for this judgment or permission to truncate restrictions.
 
-### Historical Human Acceptance 2: Recovery and limits are understandable
+<a id="historical-human-acceptance-2-recovery-and-limits-are-understandable"></a>
+### Historical — Historical Human Acceptance 2: Recovery and limits are understandable
 
 Inspect missing state, stale context, exact retry, historical recovery, one unsupported binding/adoption case, and qualified-source fallback. Include resume/compaction only where actually available. Explain that a session revision is not a Git commit and that the checkpoint projection is historical. No fake environment IDs or permissive filesystem changes count as host support.
 
 Acceptance question: **Can the owner tell what remains reliable, what was not performed, and what specific action or decision is needed next?**
 
-### Historical Human Acceptance 3: Canonical ownership and migration are complete
+<a id="historical-human-acceptance-3-canonical-ownership-and-migration-are-complete"></a>
+### Historical — Historical Human Acceptance 3: Canonical ownership and migration are complete
 
 Inspect the controlling-packet D1–D7 surfaces, the actual schemas, and the
 retained generic runtime and templates. Inspect CRB3's single owners: the
@@ -1063,7 +1291,8 @@ effects. Existing permission and safety safeguards remain intact.
   qualified later work uses a linked coherent successor without resetting review
   convergence or creating one commit per finding.
 
-## Historical Evidence and Acceptance Plan (superseded by the canonical plan above)
+<a id="historical-evidence-and-acceptance-plan-superseded-by-the-canonical-plan-above"></a>
+## Historical — Historical Evidence and Acceptance Plan (superseded by the canonical plan above)
 
 ### Proof Method Gate
 
@@ -1105,7 +1334,8 @@ implementation must fail the targeted context-schema and existing-fact
 collection checks before corrected results can restore the finite-reuse claim.
 Passing the existing suite or patching only those two examples is insufficient.
 
-### Historical Automated Evidence 1: Structured contracts reject unsafe or stale input
+<a id="historical-automated-evidence-1-structured-contracts-reject-unsafe-or-stale-input"></a>
+### Historical — Historical Automated Evidence 1: Structured contracts reject unsafe or stale input
 
 Focused deterministic checks will cover schema identity, malformed data,
 unknown references, target-owned roadmap context, stale record revisions,
@@ -1128,7 +1358,8 @@ retry/recovery. A refusal must leave prior state unchanged; a successful
 submission must make the accepted revision recoverable. Ordinary operations and
 no-action input require no submission.
 
-### Historical Automated Evidence 2: YAML drives bounded canonical context assembly
+<a id="historical-automated-evidence-2-yaml-drives-bounded-canonical-context-assembly"></a>
+### Historical — Historical Automated Evidence 2: YAML drives bounded canonical context assembly
 
 Focused checks will load the actual YAML action, invoke the admitted suppliers,
 resolve the canonical Governance source by stable identity, preserve source and
@@ -1155,7 +1386,8 @@ including attempted judgment, unresolved result, rejection and command exit,
 using persisted harness items and exact exchanged files. State gaps or
 truncation explicitly; add no supplemental OSGK event.
 
-### Historical Automated Evidence 3: Governed commits contain their confirmed frame
+<a id="historical-automated-evidence-3-governed-commits-contain-their-confirmed-frame"></a>
+### Historical — Historical Automated Evidence 3: Governed commits contain their confirmed frame
 
 A bounded temporary Git repository will prove that the checkpoint procedure
 requires the session-local frame, commits its exact transitional root snapshot, preserves
@@ -1176,7 +1408,8 @@ Focused checks retain snapshot link/wrong-type refusal, foreign-temporary
 preservation, private runtime protection and truthful post-persistence failure.
 Do not replace this real-path result with an exhaustive permission matrix.
 
-### Historical Automated Evidence 4: Header and footer rendering preserve semantic boundaries
+<a id="historical-automated-evidence-4-header-and-footer-rendering-preserve-semantic-boundaries"></a>
+### Historical — Historical Automated Evidence 4: Header and footer rendering preserve semantic boundaries
 
 Focused renderer checks will combine `authorizedEffect`, the projected
 `authorizedSequence`, fresh
@@ -1193,7 +1426,8 @@ dispatcher or safety resolver changes. Prove `--safety` bypasses candidate state
 and rendering, grants no authority, never falls through, and returns
 `safety-fallback-unavailable` when no qualified usable fallback exists.
 
-### Historical Automated Evidence 5: Packaging and existing workflows remain compatible
+<a id="historical-automated-evidence-5-packaging-and-existing-workflows-remain-compatible"></a>
+### Historical — Historical Automated Evidence 5: Packaging and existing workflows remain compatible
 
 Affected distribution, generated-catalog, installer/updater, documentation-link,
 and governance-qualification checks will show that the new files are shipped and
@@ -1201,7 +1435,8 @@ that the retired pilot interface has an explicit migration result and Plan
 Review and non-pilot lifecycle behavior remain usable. Broader suites run only
 for the shared surfaces actually changed.
 
-### Historical Human Acceptance 1: The supported owner workflow reduces reconstruction
+<a id="historical-human-acceptance-1-the-supported-owner-workflow-reduces-reconstruction"></a>
+### Historical — Historical Human Acceptance 1: The supported owner workflow reduces reconstruction
 
 After independent Change Review, the owner will use one genuine governed
 Codex-through-Paseo sequence starting from the ordinary user entry point. It
@@ -1226,7 +1461,8 @@ clear, accurate, complete, correctly ordered, and usable as an agent
 instruction; automated tests or producer-side assembly do not substitute for
 this review.
 
-### Historical Human Acceptance 2: Recovery and limits are understandable
+<a id="historical-human-acceptance-2-recovery-and-limits-are-understandable"></a>
+### Historical — Historical Human Acceptance 2: Recovery and limits are understandable
 
 The owner will inspect or exercise absent state, changed HEAD, resume or
 compaction where the installed path exposes it, and one unsupported adoption
@@ -1234,7 +1470,8 @@ case. The expected result is a clear reconstruction or stop, no silent revival
 of prior authority, and documentation that accurately states the supported
 lifetime and recovery limits.
 
-### Historical Human Acceptance 3: Governance and fact migration are complete
+<a id="historical-human-acceptance-3-governance-and-fact-migration-are-complete"></a>
+### Historical — Historical Human Acceptance 3: Governance and fact migration are complete
 
 The owner will review and approve the Governance instruction audit, every
 owner-maintained action/rule/fact definition, the disposition of every former
