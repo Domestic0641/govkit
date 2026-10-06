@@ -344,8 +344,7 @@ Each selected action SHALL deliver its complete declared source/section, only
 visible facts with an actual decision purpose, and explicitly included rule bodies
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
-Continue or stop/initial-entry/completion bodies. The original clarification reminder SHALL appear once after the establishment
-opening paragraph, not in healthy, after-validation or typed failure output. Acquisition and establishment
+Continue or stop/initial-entry/completion bodies. The compact clarification/pending-work block SHALL appear literally once after establishment orientation, not in healthy, after-validation or typed failure output. Managed AGENTS SHALL own normal invocation and its reconstructable unfinished-question exception; establishment SHALL own asking, proposed-step approval, rejection, unclear answers, necessary inspection, dependent-work pause and immediate stops independent of recording. Renderer-specific clarification insertion and shared confirmation chapters SHALL be absent; direct consumers SHALL resolve to the proper owner. Acquisition and establishment
 preparation SHALL expose qualified target catalog/coverage; preparation supplies prior determinations as comparison context. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
 Unavailable/failed context SHALL be truthful, never an invented placeholder.
@@ -539,3 +538,11 @@ The common engine SHALL present Command result, Selected action and Agent instru
 #### Scenario: Owner edits requested facts
 - **WHEN** an action requests a catalog fact through its flat facts list
 - **THEN** that fact is delivered to the agent using the invocation observation map, without an unused internal action-fact category or routing-code edit
+
+#### Scenario: Pending-answer invocation boundary
+- **WHEN** a message only answers a reconstructable still-pending frame-confirmation question
+- **THEN** managed entry continues that confirmation without another invocation; new/unrelated direction, ended/superseded confirmation or unrecoverable question receives normal confirmation
+
+#### Scenario: Literal pending-work instructions
+- **WHEN** establishment instructions are served
+- **THEN** their source visibly contains the clarification block once, approval covers only proposed scope, rejection grants none, unclear answers remain pending, narrow resolving inspection is allowed and dependent edits/dispatch pause
