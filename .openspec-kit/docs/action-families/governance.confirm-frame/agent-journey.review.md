@@ -37,7 +37,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 | Ingredient | Source / delivery |
 | --- | --- |
-| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
 | Facts shown | `git.branch`, `target.catalog` Collected through the shared catalog only if missing. |
 | Additional unprinted action facts | None requested by this action. |
@@ -304,7 +304,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 | Ingredient | Source / delivery |
 | --- | --- |
-| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
 | Additional unprinted action facts | None requested by this action. |
@@ -380,7 +380,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 | Ingredient | Source / delivery |
 | --- | --- |
-| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-governed.md](../../../config/agent-actions/governance/procedures/continue-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
 | Additional unprinted action facts | None requested by this action. |
