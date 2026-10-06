@@ -14061,3 +14061,161 @@ Scope is findings.md/evidence.md only; no publication. Pre-existing journey,
 to their entry hashes. The correction-and-Plan-Review action is complete;
 any preparation of a runner/operating binding or live dispatch needs its own
 qualified scope and authority before Change Execute resumes.
+
+
+## CGF-CR-05 bounded tree runner and operating-packet preparation
+
+**Result:** change-local runner/capture sources, non-model known-answer checks
+and [operating packet v1](evidence/native-tree-operating-packet-v1.md) are
+prepared. No live subject, observer setup, model dispatch, tree operation,
+telemetry, cleanup or acceptance was performed. Actual tree proof is still
+unresolved; this is not dispatch readiness.
+
+### Authority, placement and scope
+
+Owner direction: “Authorize bounded tree-runner and operating-packet preparation
+under Change Execute”, clarified to this branch by “check your branch”, followed
+by “continue until you are done” and “continue.” These authorize this preparation
+and its required review, not the later protocol operating envelope. The same
+GOVERNED change/confirm-governed-frame / osgk-change-execute determination was
+qualified; when later native retrieval returned no state, fresh establishment
+reused that authentic current direction without restarting work or expanding it.
+
+Immutable base/predecessor is 84d7f4ee16acc1e575b775519b10e7562f09ce06, the
+CGF-CR-07 stable corrected-plan return. Current protocol v1 was already reviewed
+as prepared only. Task 50.2's conditional fork/tree obligation, CGF-CR-05's
+accepted local correction and the native-tree protocol supply settled meaning.
+Structured OpenSpec Status/Apply retain complete spec-driven planning and 9/9
+nested units. That historical completion does not close the later review proof
+gap. No task, plan, delta or strategic meaning was changed.
+
+Git root/common-dir and NUL-delimited worktree records identify the sole canonical
+registered non-primary change/confirm-governed-frame worktree at this base.
+Actual startup cwd and PASEO_AGENT_CWD match. Fresh exact OpenSpec 1.8.0
+preflight/Doctor/--verify-session passed before mutation and on continuation.
+There was no staged entry content. Four unrelated paths are excluded; their
+entry hashes in the operating packet match the prior owning record.
+
+Run-owned paths: evidence/native-tree-runner-v1.mjs,
+evidence/native-tree-runner-v1.test.mjs, evidence/native-tree-observer-v1.sh,
+evidence/native-tree-envelope-capture-v1.mjs,
+evidence/native-tree-operating-packet-v1.md and this evidence.md. Automatic
+Review owns only findings.md/evidence.md and its linked local checkpoint.
+Product/runtime, .pi settings, unrelated improvement/journey files, roadmap,
+planning artifacts, generated views and distribution remain unchanged.
+
+### Realization and proportionality
+
+OBJECTIVE: prepare the smallest faithful one-tree retained-history observation
+needed for CGF-CR-05, not another journey or telemetry experiment. BASELINE:
+existing public DaemonClient rewind, native IDs/envelope and production history
+validator, a disposable sequential runner, private selected capture and known
+answers. CHALLENGE: copying the old polling-only replacement runner would allow
+hung dispatch to evade its next timeout check and would not prove the retained
+parent tree; a general controller/service would add unrelated architecture.
+RECONCILE: one imported change-local runner, one short BASH_ENV source and
+allowlisted capture helper, tests and one operating document. The small capture
+split preserves source-owned metadata-only privacy and avoids production adapter
+mutation. Timers race hanging operations; cancellation is one-shot, late success
+is excluded, result creation is exclusive and cleanup is separately owned after
+freeze/idle. Asynchronous Git integrity reads avoid blocking deadline timers on
+Git subprocesses. No permanent group, registry, plugin, public command, model
+hook or extra native store is introduced.
+
+The runner joins complete actual invocation records to native tool results and
+checks ordered ancestor/result IDs, current source/session/worktree, initial
+fresh/null plus baseline establishment, healthy continuation, genuine tree
+freshness and retained otherwise-eligible history via projectHistory without
+fresh override. It retains all dedicated non-thinking messages/calls/results on
+complete attempts. Missing data remains missing; safe failure metadata retains
+attribution while unvalidated content stays in the owned native source for later
+authorized Review. Mechanical output cannot certify semantic inspection-only
+compliance; the operator must inspect all arguments/results and terminal texts.
+
+Public rewind success provides no native leaf field. The exact captured Turn 2
+parent is verified before rewind from native IDs; Turn 3's actual envelope then
+checks retained ancestry and exclusion of the old leaf. The packet explicitly
+does not claim an independently observed immediate post-rewind leaf. This
+attribution limit and actual route/capture/stop readiness remain live gates,
+not a silently manufactured event. No separate fork claim follows. Node timers
+are not crash-proof or hard realtime; the later operator must qualify its
+external stop/recovery path before live reliance. No new paid pilot is implied.
+
+The operator, not the owner, observes IDs, resolves exact private paths, computes
+hashes, connects/creates only under separate authority and performs setup and
+cleanup. The packet supplies concrete order without copying the protocol's
+prompt bodies. Later boolean gate inputs are not owner authority. Subject IDs,
+session/native file, absolute cutoff, private copy/destination and actual runtime
+are deliberately unbound now, since obtaining them would cross preparation's
+permission boundary.
+
+### Automated Evidence 5: preparation mechanics, not actual tree proof
+
+Commands actually run:
+
+- `pi --version` -> 0.84.4; `paseo --version` -> 0.8.0. No daemon call.
+- Production loadAction/actionSourceIdentity recomputation ->
+  d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863,
+  identical to protocol v1. The new evidence files do not change this digest.
+- `node --test openspec/changes/confirm-governed-frame/evidence/native-tree-runner-v1.test.mjs`
+  -> 9/9 pass in the final development check. It uses synthetic entries with the
+  production action validator, serving function and history projector, never a
+  model, native session append, real client or tree event. The callbacks' private
+  temporary parser/result fixture is removed after its own check.
+- Known answers cover correct three-turn sequence/retained parent, contradicted
+  old-state reuse, missing/wrong tree event, missing result, source mismatch,
+  no-op/lost anchor, incomplete response, observer ownership/privacy and identical/conflicting inherited BASH_ENV
+  duplicates, missing run authority, hung operation, cancellation/late-success exclusion, ownership
+  loss, failed-safety project effect, partial JSONL and no result overwrite.
+- `node --check` for the runner/capture modules and `bash -n` for the observer
+  source pass. Strict OpenSpec validation and whitespace checks pass.
+- Read-only pinned package source confirms public rewindAgent conversation mode,
+  server summarize:false native navigateTree and Pi session_tree behavior. The
+  relevant complete Pi docs and SessionManager example were read before coding.
+  This is installed-source support, not a live capability observation.
+
+Development initially had two failed checks because the fixture supplied a
+state object rather than runConfirmFrame's input callback; correcting that
+fixture and repeating the checks yielded the final result. These are non-model
+development failures, not a live generation or a retroactive protocol pass.
+No historical capture/result was overwritten or rescored.
+
+AE1–AE4 and Generation 2 reuse their unchanged code/source/semantic basis;
+no broad product test replay or generated-view refresh is warranted for these
+change-local evidence sources. AE5's actual tree claim remains pending, as do
+HA1–HA3. Current proof support is fixture-qualified preparation only. Stop
+hardening after this scoped preparation review; actual readiness and exact
+permission own the next useful boundary. No roadmap pointer/state effect occurs.
+
+### Writing and frozen Execute handoff
+
+Writing targets: the complete operating packet, this preparation record and
+owner-facing result. Audience: the owner and repository-only operator/reviewer
+who must distinguish preparation from live authority and observe the exact next
+boundary. Same-context rewrite attempted clearer execution-path wording against
+the actual text: “imported function, not an auto-running CLI” became “no
+auto-running entry point”; “all observations and reproducible binding work”
+became “the governed agent obtains the IDs, computes the hashes and performs
+routine setup”; capture prose was rewritten as what each actual record includes.
+Those targets are materially simplified. Protocol prompt bytes, identifiers,
+hashes, source pins, caps, authority conditions, failure classes, privacy,
+cleanup ordering and the tree/fork distinction are substantially retained for
+precision. Code and immutable protocol/history are not rewrite targets. No
+protected meaning, guessed permission, live support or acceptance was added.
+
+Execute scope packet: immutable base 84d7f4ee; exactly the five new support files
+plus evidence.md; effects are repository-only preparation and local checkpoint.
+The prepared protocol and production sources are unchanged. New proof concerns
+only the prospective runner/capture/control mechanics; actual tree integration,
+owner run-envelope approval and live binding are absent. The complete bounded
+preparation returns immediately to originating Change Review after its working
+checkpoint. Review alone classifies scope, selects Stage 1 and dispositions it.
+
+Final preparation checks also verified the three runner prompts byte-for-byte
+against protocol v1's quoted prompts, every prepared source SHA-256 in the
+packet, and all of its local links. The existing documentation-target-review
+checks passed 2/2. Protected product/planning/roadmap paths are Git-identical to
+84d7f4ee; all four excluded path hashes remain identical. This named reuse
+boundary preserves the existing delta/archive applicability result rather than
+claiming a new whole-target acceptance pass. Publication policy is balanced;
+this local preparation/review has no remote reliance and performs no push.
