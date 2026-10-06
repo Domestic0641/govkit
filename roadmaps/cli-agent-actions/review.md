@@ -1,6 +1,31 @@
 # CLI agent actions roadmap review baseline
 
-## Current host-conditional proof reconciliation
+## Current initial CGF evaluation dependency correction
+
+Owner Packet 01 replaces the blanket telemetry prerequisite for the initial CGF
+comparison with a decision-specific observation requirement. Sufficient native
+Pi evidence may establish model usage, tool/action calls, elapsed time and
+semantic outcomes. Phoenix may supplement it and remains required for
+telemetry-specific claims. Missing necessary observations leave the affected
+decision unresolved; missing Phoenix records alone do not invalidate an
+otherwise interpretable comparison. Full telemetry qualification remains
+separately owned. No source sufficiency or runtime qualification is claimed.
+
+The [evaluation-dependency episode](review-history/2026-10-06-evaluation-dependency-review.md)
+preserves the owner direction, changed and preserved meaning, rewrite
+reconciliation, scope packet and exact downstream directions. Authoring changes
+only Item 1 observation wording, the evaluation dependency, directly dependent
+minimum-sufficiency rationale and the brief's observational-copy paragraph.
+Items 2–4, CGF architecture, privacy, authority, read-only containment, common
+Pi/Paseo/model/settings and the promotion rule remain unchanged. Automatic
+Roadmap Review is pending the committed Authoring target.
+
+Earlier receiving tips below are historical facts, not current change tips or
+new permission. Both plan owners must qualify exact-state adoption and their
+own correction route under separate direction; this run stops at reviewed
+roadmap completion and grants no implementation, experiment or acceptance.
+
+## Preserved host-conditional proof reconciliation
 
 The [October 6 fork-proof review](review-history/2026-10-06-host-conditional-fork-proof-review.md)
 records the owner-approved correction from main base

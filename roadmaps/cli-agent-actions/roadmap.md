@@ -42,7 +42,7 @@ The same checkpoint preserves the owner's `balanced` publication-policy selectio
 
 ### Item 1 proof and rollout
 
-Keep correctness review, Human Acceptance, comparative evaluation and default rollout distinct. Qualify observation before paired model runs; freeze baseline, treatment, tasks, settings, resource limits and stop rules. No comparison may confuse an old harness/new harness change with a Governance-only improvement. The baseline and treatment must use the same qualified Pi/Paseo environment, model and settings.
+Keep correctness review, Human Acceptance, comparative evaluation and default rollout distinct. Qualify the observations needed for the decision before paired model runs. Full telemetry qualification is not a blanket prerequisite for the initial CGF comparison. Freeze baseline, treatment, tasks, settings, resource limits and stop rules. No comparison may confuse an old harness/new harness change with a Governance-only improvement. The baseline and treatment must use the same qualified Pi/Paseo environment, model and settings.
 
 For Items 1–4, assess paired results as better, no worse, worse or inconclusive within the tested conditions. Compare complete task outcomes and authority handling alongside instruction size, model usage, calls, failures, elapsed time, owner interventions and cost; preserve missing data and variation. Only results showing no worse correctness, authority handling and cost support making an action the default. A worse or inconclusive result does not justify an improvement claim or default promotion. Keep correctness acceptance separate, and return any proposed change to this promotion rule to the owner. Exact measures and the smallest sufficient protocol remain with the owning change and evidence plan.
 
@@ -50,9 +50,13 @@ Retain completed Task 29 history, historical failures and their original limitat
 
 ### Evaluation dependency — separately owned telemetry
 
-Deliver the corrected `collect-agent-session-telemetry` capability before the planned CGF paired evaluation and before the measured Change Initiate experiment. Telemetry preserves authorized native Pi activity and structured OSGK action observations, while remaining optional in operation. A stable CGF candidate can be built and mechanically reviewed without Phoenix; comparative/default-path decisions requiring measured usage wait for qualified collection. An unavailable collector is an evaluation blocker, not a loss of Governance authority. No reciprocal acceptance dependency is introduced.
+A supporting observation capability blocks a dependent decision only when the missing observation is necessary to answer that decision. Incomplete qualification of the supporting capability does not by itself block the dependent experiment.
 
-Telemetry owns policy/filtering, native capture, one retained source store, product views and structured observational copies. It depends on qualified Pi/Paseo/public collector interfaces. It does not own runtime authority, current-context lookup or a second action-state store. This roadmap schedules the evaluation dependency without adopting or rewriting the telemetry plan.
+For the initial CGF paired comparison, sufficient native Pi evidence may establish model usage, tool/action calls, elapsed time and semantic outcomes. Qualify those sources and their interpretation for the intended claims before dispatch; permission to use native evidence is not proof that it is sufficient. Phoenix/telemetry evidence may supplement these observations and remains required for any telemetry-specific claim. A missing Phoenix record must not automatically invalidate an otherwise interpretable CGF comparison. If a necessary observation is missing or unreliable, leave the affected decision unresolved; report missing data, limits and variation honestly. Do not infer compliance from action-result text alone or promote an action without the evidence required by the unchanged default-promotion rule.
+
+Keep privacy, authority boundaries and read-only experiment containment intact. Baseline and treatment still use the same qualified Pi/Paseo environment, model and settings. This correction does not qualify evidence, authorize dispatch or change the measured Change Initiate dependencies in Items 2–4. Telemetry remains optional in operation; unavailable collection never removes Governance authority or runtime availability. No reciprocal acceptance dependency is introduced.
+
+Telemetry owns policy/filtering, native capture, one retained source store, product views and structured observational copies. It depends on qualified Pi/Paseo/public collector interfaces. It does not own runtime authority, current-context lookup or a second action-state store. Full telemetry qualification remains separately owned by `collect-agent-session-telemetry`. This roadmap corrects the initial CGF evaluation dependency without adopting or rewriting either change plan.
 
 ### 2. Support Change Initiate proposed meaning
 
@@ -98,7 +102,7 @@ Combining the two Change Initiate actions would reduce lifecycle overhead but co
 
 The simpler sequence uses existing placement/manual handoff and introduces no mandatory placement foundation. Promote bounded placement only when that route fails a useful consumer. Generic serving/history remains inside CGF because it is needed for the first useful per-turn confirmation result; schemas, loading, suppliers and rendering have no separate owner-facing outcome.
 
-Keep telemetry separately owned because policy, native capture, retention, product views and public collector qualification have a distinct delivery boundary. Require it for measured evaluation, not CGF correctness acceptance or runtime availability. A/B work owns its exact protocol, paired evidence and comparison, depending on a stable candidate, qualified observation and specific dispatch authority. It grants neither product acceptance nor a permanent benchmark platform.
+Keep telemetry separately owned because policy, native capture, retention, product views and public collector qualification have a distinct delivery boundary. Require qualified telemetry evidence for telemetry-specific claims, not every initial CGF comparison, CGF correctness acceptance or runtime availability. For that comparison, require the observations necessary to answer the decision, whether sufficient native Pi evidence or supplementary telemetry; incomplete telemetry qualification alone is not a blocker. A/B work owns its exact protocol, paired evidence and comparison, depending on a stable candidate, qualified observation and specific dispatch authority. It grants neither product acceptance nor a permanent benchmark platform.
 
 ## Conditional horizon
 
