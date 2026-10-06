@@ -41,3 +41,8 @@ Immediate correction reclosed after owner-action-focused/native/package/docs evi
 Scope A reopens 45.1/49.2/50.1 only for design “Scope A confirmation instruction consolidation — WR-S1-01/02” and exact advisor receipt. Source owners, thirteen preserved conditions, managed synchronization, removed-anchor consumers and affected evidence must close before rechecking those units. The separate deferred WR-S1-03–08 packet is not a CGF delivery or completion task.
 
 Scope A 45.1/49.2/50.1 reclosed at source 18b916f2 with 30 focused checks, 25 native SDK checks, 33 packaging checks and fresh source-bound evidence. WR-S1-03–08 is deliberately deferred Improvement Capture input, not completion work. 50.2/51.1 remain pending.
+
+## 52. Concise targets and auditable real facts
+
+- [ ] 52.1 Implement design “Concise target acquisition and actual-fact review” in shared targets/qualification/presenter and canonical acquisition guidance: current/local/already-fetched remote refs, same-revision existing titles, grouped deduplication, useful locations, archive/conflict/coverage safeguards; no fetch, summary generation or mandatory metadata. Prove branch-only/dedup/title/archive/incomplete behavior with focused existing fixtures and update testing guidance.
+- [ ] 52.2 Extend existing catalog/review projection with prominent exact delivered facts, purpose/source/selection/counts/sizes and collected-but-not-delivered observations; regenerate source views and preserve prior captures. Produce a checkpoint-bound actual repository capture with current collectors/shared renderer, review all actual facts and prepare owner inspection under HA3. No model dispatch, comparison, acceptance or promotion.

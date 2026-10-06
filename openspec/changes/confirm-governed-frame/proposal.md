@@ -19,6 +19,8 @@ The owner cannot confidently understand and manage the current elaborate family 
 - **BREAKING:** Require non-null GOVERNED entry; remove legacy discussion variants and obsolete-state compatibility/migration. Unsupported records cause fresh establishment. Historical evidence and owner files remain preserved.
 - Retain optional bounded native Pi session history, authentic permission, independent workflow gates, qualified Pi/Paseo integration and independent telemetry/default-promotion boundaries.
 
+- Acquisition lists deduplicated unarchived targets by kind, reuses existing descriptive titles and discovers local/already-fetched branch targets without fetching. Named-target archive checks and conflict/coverage safeguards remain. Owner review exposes exact repository-sized delivered facts separately from illustrative previews.
+
 ## Capabilities
 
 ### New Capabilities
@@ -39,6 +41,8 @@ This remains roadmap Item 1's owner-readable session confirmation outcome. No st
 ### Automated Evidence 1: Deterministic routing and owner projection
 
 Use focused existing runtime fixtures to execute every finite route entry and relevant guard; execution and projection consume the same command-owned entries. Verify captured route IDs/destinations match their projected rows, without a second command-YAML/code parity relationship. Remove unreachable declared branches. A captured route names observations, implementing source, selected action and outcome; semantic failures report a typed failure/fix without a recovery-action claim; synthetic previews remain separately labelled. Pure inspection has only source reads.
+
+Capture actual repository-sized delivered facts with current collectors and the shared renderer, pinned to source checkpoint and scan refs; show row selection, counts/sizes and collected-but-not-delivered facts. Check branch-only discovery, deduplication, title source and archive/conflict/incomplete-scan safety with focused fixtures.
 
 ### Automated Evidence 2: Observation reuse and explicit rechecks
 
@@ -72,7 +76,7 @@ Actual supported observations show holds/revocations, pending-answer handling, a
 
 ### Human Acceptance 3: Truthful inspection
 
-Owner distinguishes synthetic previews, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
+Owner inspects the actual repository-sized Facts delivered to the agent surface, including exact rendered values, purpose/source/selection, counts/sizes and omitted observations. Owner distinguishes that capture from illustrative samples, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
 
 ## Current delivery and review boundary
 

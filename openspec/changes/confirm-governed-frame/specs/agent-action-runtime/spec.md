@@ -549,3 +549,11 @@ The common engine SHALL present Command result, Selected action and Agent instru
 #### Scenario: Literal pending-work instructions
 - **WHEN** establishment instructions are served
 - **THEN** their source visibly contains the clarification block once, approval covers only proposed scope, rejection grants none, unclear answers remain pending, narrow resolving inspection is allowed and dependent edits/dispatch pause
+
+### Requirement: Owner reviews actual delivered facts
+
+The existing review projection SHALL prominently expose Facts delivered to the agent with purpose/source/selection, exact rendered values, counts/sizes and collected-but-not-delivered observations. Sample previews SHALL remain distinct from a source-checkpoint-bound actual repository capture using current collectors and the same fact renderer. Owner review SHALL inspect actual repository-sized values before a revised comparison is proposed. Capture SHALL create no model dispatch or authority claim and SHALL preserve prior evidence.
+
+#### Scenario: Tiny preview differs from actual repository scale
+- **WHEN** illustrative preview data contains fewer targets than actual collectors return
+- **THEN** owner review separately exposes exact actual delivered values and omitted structured evidence, not the sample as scale proof

@@ -23,7 +23,7 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 
 ### Requirement: No-state acquisition receives a compact governed-target catalog
 
-Initial or changed-determination preparation SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy mode continuations SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Establishment preparation SHALL point explicitly to Facts → target.catalog; its readable candidate table SHALL preserve paths, source, placement and coverage limitations. Establish without --state also supplies compatible target facts for replacement assessment while presenting prior determination context. Branch changes alone do not select acquisition or a qualification action.
+Initial or changed-determination preparation SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy mode continuations SHALL collect required core/current-state facts internally and display only decision-relevant facts, not a catalog or repeated mechanical identity blocks. Establishment preparation SHALL point explicitly to Facts → target.catalog; its concise grouped list SHALL retain identity, optional existing descriptive title, useful branch-only locations and conflict/coverage warnings; complete paths/source/placement evidence SHALL remain available in structured observations and the owner audit. Establish without --state also supplies compatible target facts for replacement assessment while presenting prior determination context. Branch changes alone do not select acquisition or a qualification action.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
@@ -291,6 +291,22 @@ SHALL retain its actual submitted/instructions/error/unknown classification.
 #### Scenario: Historical frame exists
 - **WHEN** a tracked snapshot or Phoenix record contains a prior frame
 - **THEN** current fact selection does not activate it or use it as a substitute native/history binding
+
+### Requirement: Target acquisition is concise and branch-aware
+
+Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect current canonical markers and local/already-fetched remote-tracking branch trees without fetching. Existing descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit archive-only rows and successful per-source coverage tables. Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL be explicit and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
+
+#### Scenario: Target exists only on a fetched branch
+- **WHEN** a canonical marker exists only in an already-fetched remote-tracking tree
+- **THEN** acquisition lists it once with its location and title from that revision, without network access
+
+#### Scenario: Stale branch contains an archived identity
+- **WHEN** active branch evidence conflicts with archive evidence
+- **THEN** the conflict is visible and narrow qualification preserves the archive restriction rather than treating the identity as new
+
+#### Scenario: Ordinary acquisition contains many archives
+- **WHEN** repository archive markers greatly outnumber active targets
+- **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
 
 ## REMOVED Requirements
 
