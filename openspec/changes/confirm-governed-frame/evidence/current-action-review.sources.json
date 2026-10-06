@@ -1,8 +1,8 @@
 {
-  "sourceCheckpoint": "51fefd375de46567ecdbe3251709d186ba6b00c4",
-  "sourceIdentity": "e9fa94c9d1eb1aadbdec79933d4a7d27bd341052642bb1d83195aa600443d520",
+  "sourceCheckpoint": "30c368af1197e21e15fa28a9ebbab619631b7220",
+  "sourceIdentity": "5e30a4e0d9021b055604a00e0dd2921e3d03c3efdd431640abc89c996d0e5f34",
   "sources": {
-    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "13829f3473ab9fd21126e13c6ced0854dd77465dc4d35d7f54cd9086868e68eb",
+    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "719ce1ece2d0b20b0ba73e7b7c0f6433533f8861494f54fd67e3ffa1c4abc53c",
     ".openspec-kit/config/agent-actions/effects.yaml": "cf6ee4f87d0717a44f920e14fc66308669a85419039ababc1ba0f50babd75bdb",
     ".openspec-kit/config/agent-actions/facts.yaml": "36f43af9a3c841a639486f6fa08834359fe289045d6ba8f6aac6d81aa6c83e08",
     ".openspec-kit/config/agent-actions/governance.confirm-frame.yaml": "b3b550702cdc0ec1d444f456fc386f9b6692919129981f91079ed1c126225a7b",
@@ -10,7 +10,7 @@
     ".openspec-kit/config/agent-actions/governance/after-validation-governed.yaml": "eed184f4ef3dcc89030feec45944144dfda921478e943e36cea9c301ea5951cd",
     ".openspec-kit/config/agent-actions/governance/after-validation-operate.yaml": "170e3aa56e92b160fe4aa49812faa0826e861a460c1690cdde86eb1953618ffe",
     ".openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml": "762a186931424876f60778569459870cab8e05d9e90e999a3fd34490a75978f1",
-    ".openspec-kit/config/agent-actions/governance/command.mjs": "3e7c6dfb7e63772a78b557848e3538c01892c37b6f5c1f3a2031c8e46ca8f01a",
+    ".openspec-kit/config/agent-actions/governance/command.mjs": "9c8451d442b2a1b8d2ef940b4c2fc88a49bf09d1f8f6101d9841bea5aa661c59",
     ".openspec-kit/config/agent-actions/governance/continue-direct.yaml": "cfd0d3e1a08bfda771ada6c26b9e75b09734bdb74c87b15b3e7266459c246afd",
     ".openspec-kit/config/agent-actions/governance/continue-governed.yaml": "bf2997a231a9eb632405c1e3d84ede47e76175f6fe3465d6e03c866e89645349",
     ".openspec-kit/config/agent-actions/governance/continue-operate.yaml": "692c1f1f9d76abfd1554909f3f7d656c6251dfc2825d2af5e30f736da15eaf82",
@@ -47,9 +47,9 @@
     ".openspec-kit/standards/governed-routing.md": "e562e4d0104ee622d92ed281a4b3dd4c6898c252d0d252d8a36e8a9bae0da68c",
     ".openspec-kit/standards/workflow-rules.md": "7f5f08d19f0c6e98e718486d35713ef40ef3ff0d713746d67ad14e8f35d63de5"
   },
-  "captureSha256": "e4a0ab3f4f7f5e05357616b1d7368c3b189345bff644aaf08808c74799c8481f",
-  "htmlSha256": "14de378ea4073d2ddc8ba52f89557bc4301a75ebf968c488b7275300f8aeea1f",
-  "generatorSha256": "462e439309658b8a97fc6f630811a6cfbf9e2af1471c205870dd34fbb8b491fb",
+  "captureSha256": "f2bd2c6183c368dece8bdc5e5302cd4c89e757b1ec3b4e08d3336da6a78fdb86",
+  "htmlSha256": "5c6edc09ab00a69d0648e7788673d3f9a78f9b030dc4b65acee7b63c04a6e277",
+  "generatorSha256": "d538a2a8bde73fb87aa176680cd2e9a43548e899fea546ac0ef074b6674169de",
   "syntheticPreviewCount": 9,
   "nativeFixtureCallCount": 54
 }
