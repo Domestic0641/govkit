@@ -11,7 +11,9 @@ const root=resolve('.'),home='openspec/changes/confirm-governed-frame/evidence/'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 if (process.argv.includes('--repository-facts')) {
   const loaded = await loadAction(root), checkpoint = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-  for (const path of loaded.sourcePaths) if (!Buffer.from(await readFile(path)).equals(execFileSync('git',['show',checkpoint+':'+path],{maxBuffer:8*1024*1024}))) throw Error('Uncommitted source: '+path);
+  const paths = [...new Set([...loaded.sourcePaths, ...['action','contracts','facts','interfaces','working-session','session','governance-family','template','render','routes','targets'].map(name=>`.openspec-kit/lib/agent-action-runtime/${name}.mjs`), '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/bin/generate-agent-action-catalog.mjs', 'scripts/confirm-frame-review-projection.mjs'])].sort();
+  const sources = {};
+  for (const path of paths) {const bytes=await readFile(path); if (!bytes.equals(execFileSync('git',['show',checkpoint+':'+path],{maxBuffer:8*1024*1024}))) throw Error('Uncommitted source: '+path); sources[path]=hash(bytes);}
   let fullCatalog;
   const result = await runConfirmFrame(['establish'],root,async()=>null,{native:{verified:false,reason:'Read-only actual repository capture; no native session append or model.'},collectors:{'target.catalog':async()=>{fullCatalog=await targetCatalog(root);return fullCatalog;}}});
   const invocation = result.invocation && {...result.invocation, facts:result.invocation.facts.map(fact=>fact.definition==='target.catalog'?{...fact,value:fullCatalog,capture:'audit-full-value'}:fact)};
@@ -21,14 +23,15 @@ if (process.argv.includes('--repository-facts')) {
   const capture = {kind:'Actual repository collector capture; non-model, no native append',sourceCheckpoint:checkpoint,sourceIdentity:await actionSourceIdentity(root,loaded),
     branch:execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim(),
     workingTreeStatus:execFileSync('git',['status','--short'],{encoding:'utf8'}),
-    calls:[{toolCallId:'repository-facts',invocationRecord:invocation,stdout:result.renderedAgent}],audit};
-  const text=JSON.stringify(capture,null,2)+'\n';
-  await writeFile(home+'actual-repository-facts.capture.json',text);
-  await writeFile(home+'actual-repository-facts.html',await renderReview(root,loaded,capture));
+    sources, calls:[{toolCallId:'repository-facts',invocationRecord:invocation,stdout:result.renderedAgent}],audit};
+  const text=JSON.stringify(capture,null,2)+'\n', stem='actual-repository-facts-'+checkpoint.slice(0,8);
+  await writeFile(home+stem+'.capture.json',text);
+  await writeFile(home+stem+'.html',await renderReview(root,loaded,capture));
   let page = '# Facts delivered to the agent — actual repository capture\n\nSource checkpoint: `'+checkpoint+'`. This read-only capture uses current collectors and the same fact renderer, without a model or native history append. Branch trees are already-fetched observations, not remote freshness proof. Dirty/untracked local targets are included as observed; this is not a clean-checkout claim. [Full capture](actual-repository-facts.capture.json) contains omitted rows, title paths/ref commits and coverage; [HTML view](actual-repository-facts.html) shows the same facts. Historical fixture captures remain unchanged.\n\n';
+  page = page.replaceAll('actual-repository-facts.capture.json',stem+'.capture.json').replaceAll('actual-repository-facts.html',stem+'.html');
   for (const fact of audit.delivered) page += '## '+fact.id+'\n\nPurpose: '+fact.purpose+'\n\nSource: '+fact.source+'\n\nSelection: '+fact.selection+'\n\nCharacters: '+fact.characters+'; UTF-8 bytes: '+fact.utf8Bytes+'.'+(fact.counts?' Counts: '+JSON.stringify(fact.counts)+'.':'')+'\n\n'+fact.rendered+'\n\n';
   page += '## Collected but not delivered\n\n'+audit.collectedButNotDelivered.map(id=>'- `'+id+'`').join('\n')+'\n\n## Owner inspection\n\nInspect the actual list, branch-only locations, descriptive titles, conflicts and coverage above. Compare omitted/provenance rows in the capture where needed. This observation does not establish burden reduction, agent decisions or Human Acceptance; a revised paired run needs its own pinned protocol and approval.\n';
-  await writeFile(home+'actual-repository-facts.md',page);
+  await writeFile(home+stem+'.md',page);
   console.log(JSON.stringify({checkpoint,audit:audit.delivered.map(({id,characters,utf8Bytes,counts})=>({id,characters,utf8Bytes,counts})),captureSha256:hash(text)}));
   process.exit(0);
 }
