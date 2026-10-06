@@ -13756,3 +13756,113 @@ Generation cgf-seven-turn-generation-2 completed all seven original prompts thro
 Reported 53221 input/1177 output/428288 cached-read/0 cache-write/482686 total tokens and $0.1610408 estimated runtime cost are diagnostic, not verified billing or an A/B comparison. No universal compliance, fsync durability, actual fork/tree, Human Acceptance or default claim. Full trace assessment reconciled source assumptions and authority behavior, without word matching or inferred acceptance. Current source manifest matches this generation's d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863; prior projections remain current because product/action source did not change. Protocol/runner hashes, projection hashes and excluded/original hashes verified. Apparatus fixture TAP retained.
 
 Tasks 50.2/51.1 close now on the complete tested journey and source-bound freeze, superseding the premature closure. Current task completeness means execution-owned correctness proof delivered, not completed review/acceptance/evaluation. Automatic Change Review Preflight resumes with this new evidence dependency; reviewer model choice remains unresolved, so no dispatch. Roadmap Item 1 stays Active with the approved review pointer. Telemetry ER readiness is separately incomplete and existing Packet06 targets an older candidate: reconcile its version and exact staging before separately approved paired evaluation.
+
+
+## Local Stage 2 receipt and fork-route inspection — successor of 9ced5f4a
+
+This human-entered Change Review receives the owner's manually supplied external
+Stage 1 packet at exact CGF 9ced5f4a0cc9bd1165e7262eefaf7ceac40ba464. The
+advisor's telemetry assessment is separate dependency advice at 4f422b2f.
+Source preservation, item decisions, accepted correction detail and deferred
+telemetry realization are in findings.md, “Owner-returned CGF Stage 1 — local
+Stage 2 at 9ced5f4a”. No Issue receipt, internal reviewer/model identity or
+independent telemetry qualification is claimed. Owner approval permits only these
+two review records, their local checkpoint and read-only route inspection.
+
+### Actual local checks and limits
+
+- Git root/common-dir, branch, HEAD and NUL-delimited worktree inventory identify
+  the one registered non-primary change/confirm-governed-frame worktree. Actual
+  startup cwd and PASEO_AGENT_CWD match. No branch/ref/workspace was changed.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame
+  --verify-session` passed freshly before record mutation: exact OpenSpec 1.8.0,
+  healthy Doctor, spec-driven schema, selected status/apply/archive context and
+  matching placement. `openspec status --change confirm-governed-frame --json`
+  reports complete planning; supported Apply instructions report 9/9 nested units.
+  The CLI archive suggestion is not acceptance or permission to archive.
+- `openspec validate confirm-governed-frame --strict` and `git diff --check`
+  passed in the preceding assessment and again after these record writes.
+- `git diff --quiet 5a389d3b HEAD -- .openspec-kit .agents AGENTS.md tests`
+  exits 0. The broader name comparison changes only evidence/review/tasks and a
+  roadmap pointer. This supports unchanged code-basis reuse, not a new test run.
+- Direct read of generation-2 assessment and inspection of recorded call arguments,
+  action routes/determinations and terminal response texts for all seven turns
+  agree with the external findings. Replacement metadata retains native session
+  01a111e4-39af-7071-bf5b-ea3a12c04334 and PID 993986→995041. Turn 3 performs
+  one retrieve/continue-governed and no establishment. Turn 4 contains only
+  confirmation and stop acknowledgment. Turns 5/6 explicitly establish the
+  requested mode. Turn 7 is a different initially empty session, first fresh/null.
+- SHA-256 recomputation matches the result's protocol digest
+  78bb594ddb6568573f53aca98ad2017d00a5a2c121dbe7c2ffe555398a76c462 and
+  runner digest 315f770454c8fd355c790cd2072422263e2f7b68cbd6b460bb382be6e1bccd7a.
+  Raw native collection was not repeated; this checks the retained selected record,
+  not current live behavior, billing or universal compliance.
+- Direct adapter/history source inspection confirms startup/resume/reload neutral
+  handling, explicit tree/fork/switch freshness and independent bounded validator.
+  Existing final native/package/fact logs are reused at their unchanged code basis;
+  no broad suite or live journey was rerun by this record-only action.
+
+### Installed ordinary tree route — source-supported, not live-qualified
+
+`paseo --version` returns 0.8.0. Read-only installed package inspection uses
+@getpaseo/cli's nested @getpaseo/server and @getpaseo/client distributions:
+
+- client/dist/daemon-client.js, rewindAgent (around line 2002), and its .d.ts
+  expose conversation/files/both request modes; no request was sent.
+- server/dist/server/server/session.js handles agent.rewind.request (around
+  line 1521) and delegates to agentManager.rewind (around line 3046).
+- server/dist/server/server/agent/providers/pi/agent.js declares conversation
+  rewind support (line 83), invokes the native tree bridge (lines 481–493),
+  and validates idle/captured target before revertConversation (lines 1215–1240).
+- providers/pi/rewind.js delegates to navigator.navigateTree; the bridge calls
+  ctx.navigateTree(targetId, {summarize:false}) and captures tree_navigation.
+
+This is a plausible supported native tree operation, not proof of a separate
+session fork or an actual CGF forceFresh observation. No daemon connection,
+rewind, session creation, prompt, service activation or private transcript read
+was performed. The pending observation must retain an old determination in
+ancestry; rewinding before establishment would not prove its exclusion.
+Installed source exposure favors the bounded tree-observation route rather than
+claiming no faithful host operation exists. Live capability, correct event and
+fresh retrieval must still be observed under exact separate authority.
+
+### Scope, overlap, checkpoint and acceptance
+
+Only findings.md and evidence.md belong to this batch. Review baseline and
+immutable run base are 9ced5f4a; this manual record-only run uses a linked
+`review:` successor, never amendment of the advisor-inspected checkpoint.
+No push/publication follows. The full assessment is preserved conversationally
+and in owning records; formal review remains pending CGF-CR-05 resolution.
+HA1–HA3, telemetry evaluation-use readiness, A/B, default promotion, completion
+and archive remain separate and pending. Changed deltas/archive applicability
+and full whole-target review closure are not newly certified by this bounded
+receipt; existing delivery reconciliation is retained and any final acceptance
+readiness must perform its own required checks.
+
+Pre-existing excluded state and entry hashes:
+
+- evidence/cws-prepared-agent-journey.md: fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+- .pi/settings.json: 3f2ed6db7ad0eb164083b2ec587665645bdabd6bff148949b132736d922f8ef2.
+- improvements/features/simplify-cross-kit-instruction-ownership/improvement.md:
+  66fb5efd36653619c27d4b65be0893254656acdd7497f406ea7895a1649540a4.
+- That packet's support-brief.md:
+  9c379c6122f98d442529d72c76c2b62748ecf5766b1f6e0de8f110fd8574f81a.
+
+These do not affect the retained source/journey claim and are untouched and
+excluded from staging. There was no pre-existing staged content.
+
+### Same-context writing reconciliation
+
+Targets: this receipt, the findings/disposition paragraphs, pending tree-observation
+recommendation and owner-facing handoff; reader is the owner or repository-only
+successor who must distinguish supported behavior from unresolved proof and
+permission. The rewrite replaced the draft’s generic “fork-route limitation unresolved”
+with “installed source exposes a tree route; live qualification remains pending”,
+led with the concrete
+remaining observation, and separated accepted CGF support from deferred telemetry
+advice. All targets were materially simplified. Exact hashes, finding labels,
+version pins, evidence distinctions, host checks, no-write/live-effect boundaries,
+HA and promotion gates were retained for precision. Comparison with the source
+assessment and supplied packet introduced no protected-meaning change or guessed
+permission. No actual fork claim or Human Acceptance was added. Metadata and
+reconciliation stay here, not in the owner-facing recommendation.

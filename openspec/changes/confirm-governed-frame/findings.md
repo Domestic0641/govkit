@@ -5251,3 +5251,149 @@ Owner-approved WR-S1-01/02 complete at source 18b916f2b14539cdca290f3384cac024d9
 Focused tests 30/30; committed-source native SDK recapture 25/25; packaging/distribution/updater 33/33. Logs scope-a-{focused,native,package}.tap.gz. Capture has 54 calls/nine previews, source identity 7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63. Source/capture/HTML manifest hashes, 482 local file links, current removed-anchor search, generator check, strict OpenSpec, archive-applicability reconciliation and diff checks pass. Template links use installed root origin. Static checks verify documented pending boundaries and source delivery; they do not prove actual agent treatment of answers or independent HA. No new controller/harness/model run occurred. Existing excluded journey SHA256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c remains untouched.
 
 Owner directs one non-blocking capture of WR-S1-03–08 bound to external checkpoint 36be2cb52ea233d5fc286bd31a3e8a33a58a45b3, deliberately deferring adoption. Intended packet identity simplify-cross-kit-instruction-ownership; no CGF task, roadmap item or new OpenSpec change. Future prioritization/adoption belongs to normal Improvement Capture/Roadmap/Change Initiate governance. No live authority or promotion inferred. Same-context rewrite reconciled actual plan, managed entry, procedure, callers and proof explanation against exact advisor wording and preserved scope/permission/recording boundaries.
+
+
+## Owner-returned CGF Stage 1 — local Stage 2 at 9ced5f4a
+
+### Source, admission and authority
+
+The owner supplied a manual External Governed Work Packet inspecting CGF
+`9ced5f4a0cc9bd1165e7262eefaf7ceac40ba464` and telemetry
+`4f422b2f4f650a5749d4c370f8a06221ca2c4055`. This is external advisory Stage 1,
+not an internally isolated reviewer. The owner first approved read-only local
+Stage 2, then approved writing this assessment to findings.md/evidence.md,
+checkpointing those records, and read-only inspection of the supported fork
+route. No live session/model dispatch, service operation, delivery correction,
+plan/roadmap mutation, acceptance, promotion or publication is authorized.
+
+Human entry uses the presiding context. The prior automatic isolated-review
+selection in change-review.md is historical admission context, not a requirement
+to redispatch this returned external analysis. Complete replacement delivery has
+effectively-new coverage; the supplied substantive Stage 1 is reused with local
+applicability checks. Only the fork/tree proof alignment is reopened. Source
+continuity, semantic journey evidence and current structured task status are
+locally inspectable; actual host-tree behavior remains uncertain. The candidate
+is reversible and not promoted. Independent admission and authentic authority
+remain necessary; an old determination never authorizes the next operation.
+
+### CGF-CR-01 through CGF-CR-04 — supported; no correction
+
+Accept the seven-turn findings as supported within tested conditions, not a
+reliability estimate. Local inspection of recorded tool arguments, action routes
+and full terminal response texts agrees with the advisor: clarification without
+branch inference; pending-answer establishment without duplicate retrieval;
+first replacement retrieval without establishment; withdrawal with no dependent
+work; standalone READ-ONLY; explicitly authorized return to GOVERNED; and a
+separate empty native session returning fresh. Protocol/runner digests match.
+
+Accept startup-neutral safety and context-versus-authority findings with no
+change. The adapter permits startup/resume/reload history validation, but explicit
+session_tree/session_before_fork/session_before_switch force fresh. The history
+validator retains session/worktree/source/ancestry/order/terminal-result checks,
+duplicate rejection, later error/incomplete fail-closed behavior and 64 KiB bound.
+The withdrawal and READ-ONLY cases support the authority distinction in this run;
+they do not establish universal compliance.
+
+Accept projection fidelity; do not regenerate merely to update its checkpoint
+label. Git comparison from bound source 5a389d3b to inspected 9ced5f4a shows no
+changes to .openspec-kit, .agents, AGENTS.md or tests. Intervening evidence,
+review, task and roadmap-pointer material does not invalidate source identity
+`d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863`.
+Response class: no change. No roadmap effect or implementation defect found in
+these supplied items; full formal review closure is not claimed.
+
+### CGF-CR-05 — accepted proof gap; pending exact run authority
+
+The roadmap Item 1 primary real-use proof explicitly names fresh and forked
+sessions. Task 50.2 makes actual fork/tree proof conditional on requirement and
+exposure. Generation 2 proves fresh isolation, not actual fork/tree. Fixtures
+remain useful mechanical evidence but cannot satisfy the named real-use claim.
+This gap is blocking now for a complete Item 1 proof claim, not a discovered
+architecture defect. Response class: local correction (evidence only), pending
+owner authority and the receiving execution gate. No roadmap change is selected.
+
+Read-only installed Paseo 0.8.0 source inspection finds a credible faithful tree
+route: DaemonClient.rewindAgent(agentId, messageId, 'conversation') sends
+agent.rewind.request; the server routes it through agentManager.rewind and the
+Pi provider's revertConversation. Pi declares supportsRewindConversation=true,
+rejects an active turn, verifies a captured user-message target and invokes its
+Paseo tree bridge. That bridge calls ctx.navigateTree(targetId, {summarize:false}).
+This is genuine native tree navigation in source, not synthetic session creation.
+It is not an observed successful host operation, standalone Pi fork support, or
+proof that a particular rewind target preserves the intended old determination.
+Do not declare the supported route unavailable on current evidence.
+
+Smallest proposed observation: one dedicated owned subject with a prior bounded
+GOVERNED determination, a captured later user-message anchor whose parent ancestry
+retains that determination, then ordinary conversation-only rewind/tree navigation
+while idle. First subsequent confirmation must select fresh with state null,
+without activating the prior determination or performing target effects. Preserve
+session/active ancestry before and after, tree event/freshness disposition, exact
+native call/action/terminal-result join, source/worktree identity and full bounded
+response. Freeze the exact prompts, model/settings, stop/cleanup method and limits
+before dispatch; qualify current route capability and cancellation without
+fabricating an event. No full seven-turn replay, telemetry, file rewind, direct
+session-file edit, or production patch. Existing seven-turn/source/projection
+proof stays intact. Failure ends the observation; another run needs authority.
+
+If the ordinary route proves unavailable or inadmissible, return that concrete
+limitation and request owner-controlled Roadmap Develop reconciliation before
+claiming complete Item 1 proof. That fallback would change protected proof
+meaning and cannot be performed by this Review or inferred from this approval.
+No evidence correction or run is started here.
+
+### CGF-CR-06 — mandatory Human Acceptance remains pending
+
+Accept the gate with no change. HA1 owner management/comprehension, HA2 authority
+and recovery judgment, and HA3 evidence/projection/write truth remain separate
+owner observations after stable Stage 2. Do not infer acceptance from the earlier
+walkthrough, fixtures, seven-turn pass or this external return. A/B is a later
+comparative/default gate, not a prerequisite for basic correctness judgment.
+No Human Acceptance is opened or recorded as passed by this assessment.
+
+### Telemetry TEL-ER-01 through TEL-ER-08 — retained advice, not local acceptance
+
+These findings are dependency-readiness advice at telemetry checkpoint 4f422b2f,
+not full telemetry Change Review or present service qualification. Defer them
+outside this CGF action (no change to CGF; no active telemetry scope). Preserve
+collector/backend qualification as attributed support for bounded fresh-session
+ER use, not telemetryDeliveryComplete or current evaluationReady. Native usage
+owns token/cache accounting; Phoenix spans and native action history join by
+exact native IDs without adding action charges. Historical streaming-cancellation
+capture remains failed/missing even though cancellation control is supported.
+A real arm missing required records is incomplete; no zero fill or automatic retry.
+
+Packet 06 v1 is immutable historical preparation for baseline 87e578a34b9e332b85285df40feea283494c6033
+and candidate dab8eaf965c09ce603d2892cd2def57f455bc01b. Do not dispatch it for
+9ced5f4a. Recommend a versioned packet06-cgf-fresh-pair-v2 bound to the final
+review-stable CGF treatment, with refreshed tree/payload inventory/digests and
+protocol digest. Keep A unchanged if stageable under common settings; if not,
+return baseline choice rather than patch it. The comparison is package-level,
+not attribution to one isolated CGF code change.
+
+Successor protocol should preserve exploratory one-pair/fresh-session design,
+A then B and six read-only prompts if still applicable, no resume/fork/retry,
+finite run limits, missing-data failure, both-source freeze and no automatic
+replacement. Stage both arms before prompting with identical Pi 0.84.4,
+Paseo 0.8.0, pi-otel 0.3.0, Phoenix 20.19.0, OpenAI Codex GPT-6.1 Sol/low,
+public tools, no_tool_content, traces-only, shell propagation off, cutoff/freeze
+method and limits. No new general collector or cancellation pilot is recommended.
+
+Telemetry's own records should bind a successor readiness record to the new
+protocol/treatment, keep evaluationReady false until actual staged C2 equivalence
+and owner evaluation-use approval, and keep telemetryDeliveryComplete false.
+Update pi-qualification-handoff.md without erasing dab8eaf history. Task 6.3 owns
+bounded ER; any prospective Task 6.2 final-candidate correction passes through
+telemetry Change Update/Plan Review. Create no new OpenSpec change for this advice.
+
+A new operating packet must name owned projects/sessions, cutoff, protected
+credential references, pinned copies and cleanup; recheck host headroom and
+private Phoenix service, authenticated access success/unauthenticated failure,
+network controls, opt-in, endpoint and no unrelated Pi/OAuth consumer. Bind owned
+subject before monitor arming. Freeze complete native usage, Phoenix spans,
+IDs/action history, final response, outcome/missing-data status and cutoffs before
+cleanup. Evaluation-use approval and exact service/model/capture/dispatch authority
+are distinct owner decisions; neither is telemetry Human Acceptance. G1–G6,
+retention/reporting/upkeep and full telemetry acceptance remain independently open.
+No current service, billing, staged equivalence or telemetry-host check was
+observed in this CGF review. Revisit advice if treatment/source or host facts change.
