@@ -8,8 +8,8 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {loadAction,serveAction,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
-import {instructionSection} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
-import {targetCatalog} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
+import {instructionSection,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
+import {targetCatalog,qualifyTarget,selectedTargetEvidence} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
 import {familyCatalog,renderAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
@@ -443,4 +443,37 @@ test('confirmation entry and literal procedure have one owner with no retired-an
  const paths=['AGENTS.md','.openspec-kit/templates/agents-block.md','.openspec-kit/standards/workflow-rules.md','.openspec-kit/standards/governed-routing.md','.openspec-kit/lib/agent-action-runtime/governance-family.mjs'];
  for(const name of await readdir(join(root,'.agents/skills')))if(name.startsWith('osgk-'))paths.push('.agents/skills/'+name+'/SKILL.md');
  for(const path of paths)assert.doesNotMatch(await readFile(join(root,path),'utf8'),/questions-during-confirmation|clarification-reminder|work-during-confirmation|none — discussion\/inspection only/);
+});
+
+
+test('concise catalog discovers fetched targets, pins titles, deduplicates and preserves archive/coverage safety',async()=>{
+ const repo=await mkdtemp(join(tmpdir(),'cgf-target-list-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const file=async(path,text)=>{await mkdir(dirname(join(repo,path)),{recursive:true});await writeFile(join(repo,path),text);};
+ try {
+  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  await file('openspec/changes/fetched/.openspec.yaml','schema: spec-driven\n');
+  await file('openspec/changes/fetched/proposal.md','# Fetched <title> | safe\n');
+  await file('openspec/changes/remote-only/.openspec.yaml','schema: spec-driven\n');
+  await file('openspec/changes/remote-only/proposal.md','# Remote-only title\n');
+  await file('roadmaps/strategy/roadmap.md','# Strategy title\n');
+  git('add','.');git('commit','-m','branch markers');
+  const before=git('rev-parse','HEAD');git('update-ref','refs/remotes/example/topic',before);git('branch','duplicate',before);
+  await rm(join(repo,'openspec/changes/fetched'),{recursive:true});
+  await rm(join(repo,'openspec/changes/remote-only'),{recursive:true});
+  await file('openspec/changes/archive/2026-10-01-fetched/.openspec.yaml','schema: spec-driven\n');
+  await file('openspec/changes/archive/2026-10-01-archive-only/.openspec.yaml','schema: spec-driven\n');
+  git('add','-A');git('commit','-m','archive');
+  const catalog=await targetCatalog(repo),row=catalog.candidates.find(row=>row.identity==='fetched');
+  assert.equal(catalog.candidates.filter(row=>row.identity==='fetched').length,1);
+  assert.equal(row.conflict,true);assert(row.sources.some(source=>source.source==='refs/remotes/example/topic'&&source.title==='Fetched <title> | safe'&&source.sourceCommit===before));
+  const rendered=factPresenters['target-catalog'](catalog);
+  assert(!rendered.includes('archive-only'));assert(rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(rendered.includes('Strategy title'));assert(rendered.includes('remote-only — Remote-only title'));assert(rendered.includes('example/topic'));assert(!rendered.includes('<title>'));
+  assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
+  assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
+  await file('improvements/features/local/improvement.md','# Local title\n');
+  await symlink('missing',join(repo,'improvements/features/unsafe'),'dir');
+  const incomplete=await targetCatalog(repo);assert.equal(incomplete.coverage.complete,false);
+  assert.throws(()=>qualifyTarget({kind:'change',identity:'unknown'},incomplete,'osgk-change-initiate'),{code:'target-source-coverage-incomplete'});
+ } finally {await rm(repo,{recursive:true,force:true});}
 });

@@ -130,3 +130,7 @@ owner comprehension. SDK captures include operate and read-only continuations.
 Actual ordinary Pi/Paseo resume, trust/loading and agent decisions remain live
 qualification work. The accepted same-user bash boundary is documented in the
 [runtime reference](../.openspec-kit/docs/agent-action-runtime.md#pi-adapter-and-context).
+
+### Concise target discovery and actual-fact review
+
+The existing runtime fixture group protects fetched branch-only discovery, same-revision title provenance, identity deduplication, archive conflicts and incomplete-scan absence refusal. A small disposable Git tree is needed because these claims depend on ref/tree and archive topology; it performs no fetch or model run. Run it when target collection/qualification/presentation changes. The generated source preview is not scale proof: use the existing projection script with `--repository-facts` from committed source for exact current repository values and omitted evidence. This capture is local read-only collection plus evidence-file output, not native append, owner comprehension or burden-reduction proof. Preserve previous captures; narrow these checks if an equivalent smaller production boundary becomes available.

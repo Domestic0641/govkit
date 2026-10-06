@@ -100,9 +100,11 @@ A target can be a new or existing roadmap, change or improvement. Explicit user
 meaning outranks branch names. Consider the conversation, branch/worktree and
 catalog together; a branch is evidence, not an instruction to select its target.
 The establishment procedure supplies the candidate list under Facts →
-`target.catalog`, including local active, archived and branch-only targets,
-source paths and coverage limits. Inspect that list before a narrow selected-
-target read. It does not enumerate unknown remote-only targets.
+`target.catalog`, as a concise list grouped by kind, with existing titles, branch-only locations,
+conflicts and coverage limits. It inspects current markers and local/already-fetched
+remote-tracking trees without fetching. Archive-only rows are omitted from the
+ordinary list but remain in structured evidence for narrow named-target checks. Inspect that list before a narrow selected-
+target read. It does not enumerate unknown remote-only targets. Titles are descriptive evidence, not authority. Active/archive conflicts must be resolved narrowly; stale branches do not revive archived identities.
 
 | Kind | Meaning and evidence |
 | --- | --- |

@@ -4,9 +4,34 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {loadAction,actionSourceIdentity,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {renderAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
-import {renderReview,rebaseInstructionLinks} from '../.openspec-kit/bin/generate-agent-action-catalog.mjs';
+import {renderReview,rebaseInstructionLinks,deliveredFactAudit} from '../.openspec-kit/bin/generate-agent-action-catalog.mjs';
+import {targetCatalog} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
+import {runConfirmFrame} from '../.openspec-kit/config/agent-actions/governance/command.mjs';
 const root=resolve('.'),home='openspec/changes/confirm-governed-frame/evidence/';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+if (process.argv.includes('--repository-facts')) {
+  const loaded = await loadAction(root), checkpoint = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  for (const path of loaded.sourcePaths) if (!Buffer.from(await readFile(path)).equals(execFileSync('git',['show',checkpoint+':'+path],{maxBuffer:8*1024*1024}))) throw Error('Uncommitted source: '+path);
+  let fullCatalog;
+  const result = await runConfirmFrame(['establish'],root,async()=>null,{native:{verified:false,reason:'Read-only actual repository capture; no native session append or model.'},collectors:{'target.catalog':async()=>{fullCatalog=await targetCatalog(root);return fullCatalog;}}});
+  const invocation = result.invocation && {...result.invocation, facts:result.invocation.facts.map(fact=>fact.definition==='target.catalog'?{...fact,value:fullCatalog,capture:'audit-full-value'}:fact)};
+  if (!invocation?.action) throw Error('Repository fact capture failed');
+  const audit = deliveredFactAudit(loaded,invocation);
+  for (const fact of audit.delivered) if (!result.renderedAgent.includes(fact.rendered)) throw Error('Audit differs from delivered stdout: '+fact.id);
+  const capture = {kind:'Actual repository collector capture; non-model, no native append',sourceCheckpoint:checkpoint,sourceIdentity:await actionSourceIdentity(root,loaded),
+    branch:execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim(),
+    workingTreeStatus:execFileSync('git',['status','--short'],{encoding:'utf8'}),
+    calls:[{toolCallId:'repository-facts',invocationRecord:invocation,stdout:result.renderedAgent}],audit};
+  const text=JSON.stringify(capture,null,2)+'\n';
+  await writeFile(home+'actual-repository-facts.capture.json',text);
+  await writeFile(home+'actual-repository-facts.html',await renderReview(root,loaded,capture));
+  let page = '# Facts delivered to the agent — actual repository capture\n\nSource checkpoint: `'+checkpoint+'`. This read-only capture uses current collectors and the same fact renderer, without a model or native history append. Branch trees are already-fetched observations, not remote freshness proof. Dirty/untracked local targets are included as observed; this is not a clean-checkout claim. [Full capture](actual-repository-facts.capture.json) contains omitted rows, title paths/ref commits and coverage; [HTML view](actual-repository-facts.html) shows the same facts. Historical fixture captures remain unchanged.\n\n';
+  for (const fact of audit.delivered) page += '## '+fact.id+'\n\nPurpose: '+fact.purpose+'\n\nSource: '+fact.source+'\n\nSelection: '+fact.selection+'\n\nCharacters: '+fact.characters+'; UTF-8 bytes: '+fact.utf8Bytes+'.'+(fact.counts?' Counts: '+JSON.stringify(fact.counts)+'.':'')+'\n\n'+fact.rendered+'\n\n';
+  page += '## Collected but not delivered\n\n'+audit.collectedButNotDelivered.map(id=>'- `'+id+'`').join('\n')+'\n\n## Owner inspection\n\nInspect the actual list, branch-only locations, descriptive titles, conflicts and coverage above. Compare omitted/provenance rows in the capture where needed. This observation does not establish burden reduction, agent decisions or Human Acceptance; a revised paired run needs its own pinned protocol and approval.\n';
+  await writeFile(home+'actual-repository-facts.md',page);
+  console.log(JSON.stringify({checkpoint,audit:audit.delivered.map(({id,characters,utf8Bytes,counts})=>({id,characters,utf8Bytes,counts})),captureSha256:hash(text)}));
+  process.exit(0);
+}
 if(!process.argv[2])throw Error('Supply the non-model CGF fixture capture path.');
 const native=JSON.parse(await readFile(process.argv[2],'utf8'));
 if(native.schema!=='cgf-native-fixture-capture/v1')throw Error('Unknown capture contract.');

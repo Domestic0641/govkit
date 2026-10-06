@@ -42,13 +42,23 @@ export const factPresenters = Object.freeze({
   fields: (value) => value && typeof value === 'object' && !Array.isArray(value) ? table(value) : scalar(value),
   table,
   multiline: (value) => scalar(value),
-  'target-catalog': (value) => [
-    table(value.candidates.map(({ kind, identity, status, path, source, branch, worktree }) =>
-      ({ kind, identity, status, path, source, ...(branch ? { branch } : {}), ...(worktree ? { worktree } : {}) }))),
-    `Default branch: ${value.defaultBranch ?? 'unknown'}. Default worktree: ${value.defaultWorktree ?? 'unknown'}.`,
-    `Coverage: ${value.coverage.complete ? 'complete for inspected local sources' : 'incomplete'}. ${value.coverage.limitation}`,
-    table(value.coverage.sources),
-  ].join('\n\n'),
+  'target-catalog': (value) => {
+    const plain = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/[\r\n]/gu, ' ').replace(/([\\`*_[\]{}|])/gu, '\\$1');
+    const sections = ['change', 'improvement', 'roadmap'].map(kind => {
+      const rows = value.candidates.filter(row => row.kind === kind && (row.status !== 'archived' || row.conflict));
+      return `#### ${{change:'Changes', improvement:'Improvements', roadmap:'Roadmaps'}[kind]}\n\n` + (rows.length ? rows.map(row => {
+        const refs = [...new Set((row.sources ?? [{source:row.source,status:row.status}]).filter(source => source.status !== 'archived' && source.source !== 'current worktree').map(source => source.source))];
+        const preferred = refs.filter(ref => ref.endsWith(`/change/${row.identity}`) || ref.endsWith(`/improvement/${row.identity}`) || ref.endsWith(`/roadmap/${row.identity}`));
+        const shown = (preferred.length ? preferred : refs).slice(0, 2);
+        const location = row.status !== 'active' && refs.length ? ` (branches: ${shown.map(ref => plain(ref.replace(/^refs\/heads\//u, '').replace(/^refs\/remotes\//u, ''))).join(', ')}${refs.length > shown.length ? `; +${refs.length-shown.length} locations in structured evidence` : ''})` : '';
+        return `- ${plain(row.identity)}${row.title ? ' — '+plain(row.title) : ''}${location}${row.conflict ? ' — ACTIVE/ARCHIVE CONFLICT: resolve by named-target check' : ''}`;
+      }).join('\n') : 'None found.');
+    });
+    const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status));
+    sections.push(`Coverage: ${value.coverage.complete ? 'complete for inspected sources' : 'incomplete; do not infer absence'}. ${value.coverage.limitation}`);
+    if (failures.length) sections.push(table(failures));
+    return sections.join('\n\n');
+  },
   binding: (value) => scalar(value),
   'git-porcelain': (value) => value.length ? `Index/worktree columns and paths (verbatim):\n\n${block(value.join('\n'))}` : 'Clean worktree.',
 });

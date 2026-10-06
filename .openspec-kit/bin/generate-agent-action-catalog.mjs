@@ -7,6 +7,7 @@ import {loadAction,actionSourceIdentity} from '../lib/agent-action-runtime/actio
 import {familyCatalog,renderAction} from '../lib/agent-action-runtime/governance-family.mjs';
 import {renderConfirmationInstructions} from '../config/agent-actions/governance/command.mjs';
 import {validateWorkingStateInput} from '../lib/agent-action-runtime/contracts.mjs';
+import { renderFacts } from '../lib/agent-action-runtime/template.mjs';
 import { factExecutionTrace } from '../lib/agent-action-runtime/facts.mjs';
 
 export function render(catalog) {
@@ -20,6 +21,29 @@ const block=value=>'<pre>'+escape(typeof value==='string'?value:JSON.stringify(v
 export function renderEffects(effects) {
   return '<!-- Generated from effects.yaml; do not edit. -->\n# Agent-action effect catalog\n\nEffects change session or external state. Reads are observations or inspection IO.\n\n'+effects.map(effect=>`## ${effect.id}\n\n${effect.meaning}\n\nOwner: ${effect.owner}\n\nWhen available: ${effect.applicability}\n\nEvidence: ${effect.evidence}\n`).join('\n');
 }
+export function deliveredFactAudit(loaded, invocation) {
+  const action = loaded.action.actions[invocation.action];
+  if (!action) throw Error('audit-action-unavailable');
+  const presentations = Object.fromEntries(loaded.catalog.facts.map(fact => [fact.id, fact]));
+  const delivered = action.facts.map(id => {
+    const observation = invocation.facts.find(fact => fact.definition === id);
+    if (!observation) throw Error('audit-fact-unavailable:'+id);
+    const retained = observation.capture !== 'digest-only' || observation.value !== null;
+    const rendered = retained ? renderFacts([observation], [], presentations) : 'Full value was not retained inline in this bounded native record. Inspect original captured stdout; no reconstructed value is claimed.';
+    const value = observation.value;
+    return { id, purpose: presentations[id].limitation, source: presentations[id].source,
+      selection: id === 'target.catalog' ? 'Unarchived candidates and active/archive conflicts, grouped by kind; archive-only rows and successful coverage details retained only in structured evidence.' : 'Declared action fact; complete fact-owned rendering.',
+      rendered, characters: rendered.length, utf8Bytes: Buffer.byteLength(rendered),
+      ...(id === 'target.catalog' && retained ? { counts: { collected: value.candidates.length,
+        delivered: value.candidates.filter(row => row.status !== 'archived' || row.conflict).length,
+        archiveOnlyOmitted: value.candidates.filter(row => row.status === 'archived' && !row.conflict).length,
+        conflicts: value.candidates.filter(row => row.conflict).length } } : {}) };
+  });
+  return { action: action.id, delivered, collectedButNotDelivered: invocation.facts.filter(fact => !action.facts.includes(fact.definition)).map(fact => fact.definition) };
+}
+function auditHtml(audit) {
+  return audit.delivered.map(fact => '<h4>'+escape(fact.id)+'</h4>'+block({purpose:fact.purpose,source:fact.source,selection:fact.selection,characters:fact.characters,utf8Bytes:fact.utf8Bytes,counts:fact.counts})+block(fact.rendered)).join('') + '<p>Collected but not delivered: '+escape(audit.collectedButNotDelivered.join(', ') || 'none')+'</p>';
+}
 export async function renderReview(root,loaded,capture=null) {
   const catalog=await familyCatalog(root,loaded.action,null,loaded.catalog,loaded.effects);
   const sourceIdentity=await actionSourceIdentity(root,loaded);
@@ -29,6 +53,9 @@ export async function renderReview(root,loaded,capture=null) {
   content+='<details><summary>Failure diagnostics and mechanical guards</summary>'+block({guards:command.guards,failures:command.failures})+'</details>';
   content+='<h2>Routing</h2>';
   for(const route of command.routes)content+='<p>'+escape(route.description)+' → <a href="#'+escape(route.action)+'">'+escape(route.action)+'</a></p><details><summary>Route evidence and implementation</summary>'+block({...route,source:command.path,capturedCalls:(capture?.calls??[]).filter(c=>c.invocationRecord?.route?.id===route.id).map(c=>({toolCallId:c.toolCallId,kind:'non-model SDK fixture',result:c.structuredResult}))})+'</details>';
+  content+='<h2>Facts delivered to the agent</h2><p>Exact fact-owned rendering is shown separately from sample instruction previews. This view cannot infer owner comprehension or agent compliance.</p>';
+  if (!capture) content+='<p>No actual repository capture supplied. The previews below use illustrative data, not repository-scale collector output.</p>';
+  for (const call of capture?.calls ?? []) if (call.invocationRecord?.action && !call.error) content+='<h3>'+escape(capture.kind ?? 'Non-model SDK fixture')+' — '+escape(call.toolCallId)+'</h3>'+auditHtml(deliveredFactAudit(loaded,call.invocationRecord))+'<details><summary>Collected structured evidence, including omitted rows</summary>'+block(call.invocationRecord.facts)+'</details>';
   content+='<h2>Actions</h2>';
   for(const [id,action] of Object.entries(catalog.actions)) {
     const preview=await markdownPreview(root,loaded.action.actions[id],action.procedure,loaded);
