@@ -5465,3 +5465,61 @@ MODIFIED requirement, direct cross-delta/plan coherence and strict validation.
 Retain all unchanged runtime/native/projection evidence; no live rerun is needed
 for this prose-only correction. The follow-on delivery/review gate retains its
 independent authority; this record grants no correction or live-run permission.
+
+
+## CGF-CR-07 corrected-plan return — bounded Plan Review
+
+Owner approved the exact three-clause correction and owning records with
+“proceed”; originating Review checkpoint 0f1882f4 and Update
+3aea3dab8bf2999e890a49ca7cb7a23051fb8d3b remain immutable. Automatic Plan Review
+admits the complete corrected plan from that Update scope packet. Fresh exact
+OpenSpec 1.8.0/Doctor/session-placement checks pass; Status reports complete
+spec-driven planning and Apply reports 9/9 nested units. Required Documentation
+Plan, AE1–AE5 and HA1–HA3 are single canonical sections with sequential labels.
+Complete-plan readiness is ready for this bounded correction, not live-run ready.
+
+Coverage: bounded; rigor: Verification; Stage 1: presiding context-integrated.
+Three known clauses and their direct semantic consumers are affected, all other
+plan/runtime/native/projection proof remains unchanged. Risk is contradictory
+prospective contract text; direct source/accepted-scenario comparison resolves it.
+No new state, architecture, permission, task, dependency or operating burden is
+introduced. Uncertainty remains only in separate actual tree readiness/proof,
+HA and evaluation gates. Correction is reversible and has no roadmap-layer effect.
+Prior valid Scope A and replacement Plan Review outcomes are retained; this
+review does not reopen the complete redesigned delivery or redispatch Stage 1.
+
+Independent Stage 1 compares the actual diff with current proposal/design/runtime
+delta and the owner-approved correction: standalone discussion is READ-ONLY/no
+frame, ongoing questions preserve their applicable entry, command descriptor
+owns code-derived finite membership and separate genuine actions, establishment
+owns literal clarification/pending steps, and shared scope/authority duties stay
+with their owners. The unchanged clauses around each edit retain restrictions,
+authentic direction, receiving gates, write-effect truth and workflow-owned
+progress. Removing only the null-entry clause would leave two source-owner
+contradictions; replacing the entire requirement or runtime would exceed the
+smallest complete correction. No proposal/design/task or product edit is needed.
+
+Independent archive-applicability check retains every applicable accepted
+scenario: four MODIFIED blocks cover 22/25, 17/19, 11/12 and 4/7 accepted/delta
+scenario counts. All delta scenario bodies are byte-identical to 0f1882f4; only
+the changed MODIFIED block's clarification owner clause differs. Complete direct
+accepted-owner reading and unchanged-scenario comparison support preservation;
+the already-reviewed other MODIFIED bodies have no changed assumption. The two
+changed ADDED titles have no accepted collision. Show remains 71 operations
+(59 ADDED, 8 REMOVED, 4 MODIFIED); strict validation and whitespace pass.
+Skip_specs remains absent/false because CGF changes accepted behavior; no delta
+or accepted-spec removal/archive occurred.
+
+Stage 2: CGF-CR-07's stale-clause plan correction is resolved at this corrected
+plan, with no new blocking item from the bounded return. Corrected plan is stable
+for this exact planning scope. This does not certify completed-delivery review,
+CGF acceptance or a live tree result. CGF-CR-05 remains unresolved; native-tree
+protocol v1 remains prepared only. AE1–AE4 reuse unchanged source-based proof;
+AE5 still needs actual tree disposition. HA1–HA3 remain explicit owner observations
+after stable delivery Review. No comparative/default or telemetry decision is made.
+
+Ultimate route remains Plan Review → separately authorized Change Execute
+readiness/remediation → originating Change Review. Current approval ends at
+plan correction/review; stop before Execute or live subject/model/capture/tree
+effects. A repository-only successor can use the corrected delta, CGF-CR-05
+realization and native-tree protocol without rediscovering the settled meaning.

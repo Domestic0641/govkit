@@ -14026,3 +14026,38 @@ byte-identical to 0f1882f4, all 17 accepted scenario titles survive in the chang
 accepted owner. Direct reading of the full accepted Canonical concise governance
 surfaces block and changed clause/context confirms preserved scenario meaning.
 This is plan/archive-applicability evidence, not runtime or Human Acceptance.
+
+
+## CGF-CR-07 Plan Review result and permission boundary
+
+Reviewed Update checkpoint 3aea3dab8bf2999e890a49ca7cb7a23051fb8d3b against
+immutable correction base 0f1882f4. The exact changed plan is one existing delta,
+with evidence.md as its preparation record. The automatic bounded Verification
+review and disposition are preserved in findings.md. No isolated reviewer,
+model run, observer or service was used.
+
+Actual independent checks: structured Status complete/spec-driven/current root;
+supported Apply instructions 9/9 with all_done; one Documentation Plan and
+sequential AE1–AE5/HA1–HA3; accepted scenario-title subsets 22/25, 17/19, 11/12,
+4/7 for all four MODIFIED governed-work blocks; every delta scenario body
+unchanged against 0f1882f4; no ADDED title collision for the two touched blocks;
+no .openspec-kit/.agents/AGENTS.md/tests change; strict validation and
+git diff --check pass. Fresh exact-version preflight/Doctor/--verify-session
+passed before Review records. These checks support plan coherence/archive
+applicability, not runtime judgment, actual tree proof or HA.
+
+Owner-facing assessment and disposition were rewritten from a generic “all
+passed” to “three clauses corrected and Plan Review stable; actual tree proof
+and exact live authority remain pending”. The corrected clause meanings and
+route were compared with the disclosed approval; all writing targets are accounted
+for by the Update reconciliation plus this materially simplified Review result.
+Necessary IDs, scenario counts, pins, scope, gates and stops were retained.
+No hidden owner acceptance or execution authority is inferred.
+
+Substantive Review relies on 3aea3dab, so preserve it and put these two owning
+Review records in one linked successor retaining the update: prefix/message.
+Scope is findings.md/evidence.md only; no publication. Pre-existing journey,
+.pi settings and deferred improvement files remain excluded and byte-identical
+to their entry hashes. The correction-and-Plan-Review action is complete;
+any preparation of a runner/operating binding or live dispatch needs its own
+qualified scope and authority before Change Execute resumes.
