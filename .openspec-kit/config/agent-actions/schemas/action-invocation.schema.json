@@ -30,58 +30,226 @@
       "const": "osgk-action-invocation/v1"
     },
     "invocationId": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "family": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "operation": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "action": {
-      "type": [
-        "string",
-        "null"
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "sourceIdentity": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     },
     "startedAt": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "completedAt": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1
     },
     "worktree": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^/"
     },
     "native": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "sessionId",
+        "toolCallId",
+        "resultRef"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolCallId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resultRef": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "toolCallId"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "toolCallId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
     },
     "paseoAgent": {
-      "type": [
-        "string",
-        "null"
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "inputs": {
-      "type": "object"
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "determination": {
+          "$ref": "working-state.schema.json"
+        }
+      }
     },
     "facts": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "definition",
+          "definitionDigest",
+          "source",
+          "supplier",
+          "observedAt",
+          "capture",
+          "value",
+          "bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "definitionDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supplier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capture": {
+            "enum": [
+              "inline",
+              "digest-only"
+            ]
+          },
+          "value": {},
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
     },
     "priorDeterminationRef": {
-      "type": [
-        "object",
-        "null"
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "entryId",
+            "invocationId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "entryId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "invocationId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "result": {
       "$ref": "action-invocation-result.schema.json"
     },
     "output": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "bytes",
+        "sha256",
+        "capture",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "capture": {
+          "const": "digest-only"
+        },
+        "scope": {
+          "const": "runtime-rendered-instructions"
+        }
+      }
     },
     "effects": {
       "type": "array",
@@ -123,16 +291,106 @@
       }
     },
     "recording": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "historyRecorded",
+        "reason",
+        "durability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "historyRecorded": {
+          "enum": [
+            true,
+            false,
+            "unknown"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "durability": {
+          "enum": [
+            "unavailable",
+            "unknown",
+            "native-owned"
+          ]
+        }
+      }
     },
     "route": {
-      "type": [
-        "object",
-        "null"
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "action",
+            "observations"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "rechecks": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "definition",
+          "reason",
+          "before",
+          "after",
+          "beforeObservedAt",
+          "afterObservedAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "after": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "beforeObservedAt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "afterObservedAt": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

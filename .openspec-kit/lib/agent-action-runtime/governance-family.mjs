@@ -1,3 +1,4 @@
+import {posix} from 'node:path';
 import {readInstructionSource, instructionSection} from './template.mjs';
 
 export async function renderAction(root, action, values={}) {
@@ -13,6 +14,11 @@ export async function renderAction(root, action, values={}) {
       const paragraphs=body.trim().split('\n\n');paragraphs.splice(2,0,text.split('\n').slice(1).join('\n').trim());body=paragraphs.join('\n\n');
     } else body+='\n\n'+text;
   }
+  const references = [...new Map(action.rules.filter(rule => rule.delivery === 'reference')
+    .map(rule => [rule.path+'#'+rule.anchor, rule])).values()]
+    .map(rule => ({label: rule.anchor.replaceAll('-', ' '), locator: posix.relative(posix.dirname(action.procedure), rule.path)+'#'+rule.anchor}))
+    .filter(rule => !body.includes(']('+rule.locator+')'));
+  if (references.length) body += '\n\nReferenced rules:\n'+references.map(rule => `- [${rule.label}](${rule.locator})`).join('\n');
   return `Action: ${action.id}\n\n${body.trim()}\n`;
 }
 export async function familyCatalog(root, definition, selected=null, factCatalog=null, effects=[]) {

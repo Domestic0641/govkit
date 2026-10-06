@@ -101,21 +101,6 @@ export function validateFrame(frame) {
   if (!schemaValid(frame, schemaMap['governed-frame'])) fail('frame-invalid');
   return frame;
 }
-export function validateObservation(value) {
-  if (value?.schema === 'osgk-observation/v1') {
-    keys(value, ['schema','definition','definitionDigest','value','supplier','source','freshness','failure','applicability','observedAt','dependencies','limitation'], 'observation-invalid', ['failureResult']);
-    if (!/^[a-f0-9]{64}$/u.test(value.definitionDigest)) fail('observation-invalid');
-    return value;
-  }
-  keys(value, ['schema','definition','definitionDigest','value','dependencies'], 'observation-invalid', ['failureResult']);
-  if (value.schema !== 'osgk-observation/v2' || !/^[a-f0-9]{64}$/u.test(value.definitionDigest)) fail('observation-invalid');
-  text(value.definition, 'observation-invalid'); object(value.dependencies, 'observation-invalid');
-  if ('failureResult' in value) {
-    keys(value.failureResult, ['kind','diagnostic'], 'observation-invalid');
-    if (!['unknown','blocker','unsupported','qualified-absence','conflict'].includes(value.failureResult.kind) || value.value !== null) fail('observation-invalid');
-  }
-  return value;
-}
 export const schemas = { frame: FRAME, state: 'osgk-working-state/v1', invocation: 'osgk-action-invocation/v1', result: 'osgk-working-confirmation-result/v2' };
 
 export function validateWorkingState(value) { validatePublicSchemaValue(value, schemaMap['working-state']); return value; }
@@ -137,6 +122,10 @@ export function validateActionInvocation(value) {
   keys(value, ['schema','invocationId','family','operation','action','route','rechecks','sourceIdentity','startedAt','completedAt','native','paseoAgent','worktree','inputs','facts','priorDeterminationRef','result','output','effects','recording'], 'action-invocation-invalid');
   if (value.schema !== 'osgk-action-invocation/v1') fail('action-invocation-invalid');
   if (Buffer.byteLength(JSON.stringify(value)) > 64*1024) fail('action-entry-too-large');
+  // JSON Schema owns structural shape; the remaining checks enforce identity,
+  // timestamps, byte limits and relationships between fields.
+  admitSchema(schemaMap['action-invocation']);
+  if (!schemaValid(value, schemaMap['action-invocation'])) fail('action-invocation-invalid');
   for (const k of ['invocationId','family','operation','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
   if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !value.worktree.startsWith('/') || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
   keys(value.native, ['sessionId','toolCallId','resultRef'], 'action-invocation-invalid');

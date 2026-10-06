@@ -1,4 +1,6 @@
-import { validateActionInvocation, validateWorkingState } from './contracts.mjs';
+import {createRequire} from 'node:module';
+const historySchema=createRequire(import.meta.url)('../../config/agent-actions/schemas/action-history-context.schema.json');
+import { validateActionInvocation, validateWorkingState, validatePublicSchemaValue } from './contracts.mjs';
 import { CONTEXT_LIMIT } from './session.mjs';
 
 // Context only. Pi owns ordering, branch selection, persistence and lifetime.
@@ -34,7 +36,7 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, so
     }
     const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, preparation, priorDeterminationRef };
     if (Buffer.byteLength(JSON.stringify(projection)) > CONTEXT_LIMIT) return empty('Relevant projection exceeds 64 KiB; no truncated reuse.');
-    return projection;
+    return validatePublicSchemaValue(projection,historySchema);
   } catch { return empty('Malformed native history; establish fresh.'); }
 }
 

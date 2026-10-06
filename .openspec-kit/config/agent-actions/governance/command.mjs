@@ -11,7 +11,7 @@ import {createHash} from 'node:crypto';
 import {renderConfirmationHeader} from '../../../lib/agent-action-runtime/render.mjs';
 
 const modes = ['governed', 'operate', 'direct', 'read-only'];
-const baseFacts = ['repository.identity', 'worktree.identity', 'git.branch', 'runtime.pi-paseo', 'session.binding'];
+const baseFacts = ['repository.identity', 'worktree.identity', 'git.branch'];
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const fail = code => { throw Object.assign(new Error(code), {code}); };
 const route = (id, description, match, action) => ({id, description, match, action});
@@ -44,7 +44,7 @@ export const command = Object.freeze({
     'selected-target-source-changed':'Retrieve current target evidence before submitting again.',
     'target-entry-incompatible':'Resolve the compatible target and authorized workflow with the owner.',
     'required-fact-unavailable':'Resolve the reported repository/worktree/branch observation before dependent work.',
-    'judgment-schema-invalid':'Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.',
+    'establishment-schema-invalid':'Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.',
     'obsolete-confirm-frame-operation':'Use retrieve or establish; old operations and compatibility are retired.',
     'unsupported-agent-action-operation':'Use ./osgk governance.confirm-frame --help; inspection is ./osgk actions catalog --json and formatting is ./osgk presentation render-footer.',
   },
@@ -70,7 +70,13 @@ export async function runConfirmFrame(args, root, input, options={}) {
     const prior=native.verified&&native.history?projectHistory(native.history.entries,{sessionId:native.sessionId,worktree:observationValue(core,'worktree.identity'),resultCallIds:native.history.resultCallIds,ancestorIds:native.ancestors,sourceIdentity,forceFreshContext:native.forceFreshContext}):projectHistory(null);
     let state=prior.determination,determination=null,placement,entry;
     if(operation==='establish'&&!preparing) {
-      determination=validateWorkingStateInput(await input('--state'));
+      try { determination=validateWorkingStateInput(await input('--state')); }
+      catch(error) {
+        if(['judgment-schema-invalid','invalid-state-json'].includes(error.code)) {
+          error.code='establishment-schema-invalid';error.message=error.code;
+        }
+        throw error;
+      }
       // A preparation catalog needs rechecking; otherwise only a governed submission needs it.
       if(determination.workingMode==='governed'||prior.preparation?.facts.some(f=>f.definition==='target.catalog'))await observations.ensure(['target.catalog']);
       if(prior.preparation) {
@@ -81,7 +87,10 @@ export async function runConfirmFrame(args, root, input, options={}) {
       if(determination.workingMode==='governed') {
         const catalog=observations.get('target.catalog')?.value;
         const qualification=qualifyTarget(determination.frame.target,catalog,determination.frame.authority.authorizedEntry);
-        if(hash(selectedTargetEvidenceFromCatalog(determination.frame.target,catalog))!==hash(await selectedTargetEvidence(root,determination.frame.target)))fail('selected-target-source-changed');
+        const before=selectedTargetEvidenceFromCatalog(determination.frame.target,catalog);
+        const after=await selectedTargetEvidence(root,determination.frame.target);
+        observations.rechecks.push({definition:'target.catalog',reason:'Selected target sources must remain stable before semantic validation.',before:hash(before),after:hash(after),beforeObservedAt:observations.get('target.catalog').observedAt,afterObservedAt:new Date().toISOString()});
+        if(hash(before)!==hash(after))throw Object.assign(new Error('selected-target-source-changed'),{code:'selected-target-source-changed',rechecks:[...observations.rechecks]});
         entry=await resolveRoute(root,determination.frame.authority.authorizedEntry);
         placement=classifyPlacement(determination.frame.target,catalog,observations.get('git.branch').value,qualification);
       }

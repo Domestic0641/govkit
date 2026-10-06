@@ -43,6 +43,9 @@ invocation map. Additional action facts reuse existing observations. A necessary
 submission recheck explicitly records baseline/current identity and purpose;
 a changed relevant value refuses validation. It is not another state store.
 Native conversation branch is distinct from Git branch; location grants no authority.
+Native session binding comes from the Pi host context, not a second mandatory
+runtime/session fact collection. Establishment displays branch and target
+candidates; repository/worktree identities remain internal safety observations.
 
 ## Semantic input
 
@@ -90,8 +93,11 @@ rules:
 ```
 
 Keep the action's other applicable rules when making that bounded edit. The
-catalog validates safe sources and known fact/rule IDs. Edit the procedure for
-its instruction text; edit routing code only when intentionally changing routing.
+catalog validates safe sources and known fact/rule IDs. Every declared rule
+is delivered: include inserts its body, while reference supplies a canonical
+link without the body. Contextual links already in the procedure are reused
+rather than repeated. Edit the procedure for its instruction text; edit routing
+code only when intentionally changing routing.
 Actual scalar inputs are declared only when a procedure interpolates a
 command-produced value. Intent/workflow/scope judgments belong in the procedure,
 not pseudo-input fields. Regenerate views with
@@ -170,9 +176,12 @@ quota, expiry, cleanup lock, sequence allocator or transaction guarantee.
 Only a matching current-branch determination with a visible terminal native tool
 result can inform continuation. A later non-governed determination replaces
 earlier governed context. Missing, malformed, duplicate, uncertain or mismatched
-history requires fresh determination. New/fork/tree/process-start/session-start
-resume establishes fresh; still-live pause/reattach may retain verified branch
-context. Branch location remains evidence, not owner intent.
+history requires fresh determination. New sessions, forks, tree changes and
+unverified startup establish fresh. A native resume or extension reload permits
+the existing history checks to evaluate matching session/worktree/branch/source
+context; it does not make history valid by itself or clear a known uncertain
+recording outcome. Still-live pause/reattach may retain verified branch context.
+Branch location remains evidence, not owner intent.
 
 Append return proves neither disk durability nor exactly-once completion.
 `historyRecorded` is true, false or unknown, with a reason and durability
@@ -195,6 +204,30 @@ private files.
 `osgk-action-telemetry/v1` data to a separately authorized consumer. It performs no
 network IO and cannot affect runtime correctness. Telemetry owns collection,
 filtering and any outward service; it is never confirmation input.
+
+## Machine contracts (advanced)
+
+The JSON Schemas in `config/agent-actions/schemas/` describe the structural
+contracts below. The runtime uses them to validate accepted shapes; JavaScript
+also enforces relationships between fields, valid timestamps, matching native
+identities, source checks and byte limits.
+
+| Schema file | Contract |
+| --- | --- |
+| `governed-frame.schema.json` | GOVERNED target, non-null entry and provenance. |
+| `working-state.schema.json` | Internal four-mode determination. |
+| `working-state-input.schema.json` | Semantic submission; CLI supplies schema identities. |
+| `working-confirmation-result.schema.json` | Immediate semantic result and recording status. |
+| `action-invocation.schema.json` | Native action-history record: identity, route, fact captures, rechecks, output digest, effects and recording. |
+| `action-invocation-result.schema.json` | Allowed working-confirmation, generic instruction or typed failure result inside an invocation. |
+| `action-history-context.schema.json` | Selected native-history context, including preparation facts and prior determination reference. |
+
+For example, schemas require a string tool-call ID; JavaScript also requires
+its result reference to name that same call. Schemas describe shape, not owner
+authority or proof of agent compliance. Collected observations use the internal
+`osgk-observation/v1` representation; the unused parallel v2 schema is retired.
+Malformed `establish --state` data returns the public
+`establishment-schema-invalid` code and its submission fix.
 
 ## Declarations and control return
 

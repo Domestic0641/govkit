@@ -115,3 +115,18 @@ stream hash and verifies that the ordered text files concatenate to the exact
 decompressed archive bytes. Check the existing packet's redaction and exclusion
 rules before publication. A projection does not reopen a frozen source cutoff,
 recover truncated tool output, or authorize a new agent run.
+
+
+### Focused external-review corrections
+
+The current runtime group checks matching resume/reload through the existing
+history validator, fresh new/fork/tree contexts and preserved mismatch refusal.
+It verifies declared include/reference delivery, structural-schema agreement
+with runtime checks, named successful/refused location and selected-target
+rechecks, and omitted duplicate native-binding facts. A disposable action YAML
+edit makes branch visible while preserving the continuation route and command
+source; source is restored afterward. This proves mechanical editability, not
+owner comprehension. SDK captures include operate and read-only continuations.
+Actual ordinary Pi/Paseo resume, trust/loading and agent decisions remain live
+qualification work. The accepted same-user bash boundary is documented in the
+[runtime reference](../.openspec-kit/docs/agent-action-runtime.md#pi-adapter-and-context).

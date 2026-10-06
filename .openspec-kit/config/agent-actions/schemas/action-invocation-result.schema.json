@@ -1,31 +1,93 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "osgk-action-invocation-result/v1",
-  "type": "object",
-  "required": [
-    "kind",
-    "determination"
-  ],
-  "additionalProperties": true,
-  "properties": {
-    "kind": {
-      "enum": [
-        "instructions-served",
-        "determination-validated",
-        "determination-recorded",
-        "error",
-        "incomplete"
-      ]
+  "oneOf": [
+    {
+      "$ref": "working-confirmation-result.schema.json"
     },
-    "determination": {
-      "oneOf": [
-        {
-          "$ref": "working-state.schema.json"
+    {
+      "type": "object",
+      "required": [
+        "kind",
+        "code",
+        "determination"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "error",
+            "incomplete"
+          ]
         },
-        {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "determination": {
           "type": "null"
         }
-      ]
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "determination",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "osgk-action-invocation-result/v1"
+        },
+        "kind": {
+          "const": "instructions-served"
+        },
+        "determination": {
+          "type": "null"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "attempted",
+              "outcome",
+              "durability",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "const": "native-action-entry-append"
+              },
+              "attempted": {
+                "type": "boolean"
+              },
+              "outcome": {
+                "enum": [
+                  "performed",
+                  "failed",
+                  "unavailable",
+                  "uncertain"
+                ]
+              },
+              "durability": {
+                "enum": [
+                  "known",
+                  "unknown"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     }
-  }
+  ]
 }

@@ -334,10 +334,17 @@ export function registerActionBash(pi: ExtensionAPI) {
   let eventReason = "startup";
   let active = false;
   let historyUncertain = false;
-  for (const event of ["session_start", "session_tree"] as const) pi.on(event, (event: any) => {
+  pi.on("session_start", (event: any) => {
+    // Resume/reload may reuse context only if the existing history validator
+    // confirms the native session, worktree, branch, sources and terminal result.
+    forceFresh = !["resume", "reload"].includes(event.reason);
+    if (forceFresh) historyUncertain = false;
+    eventReason = event.reason ?? "startup";
+  });
+  pi.on("session_tree", () => {
     forceFresh = true;
     historyUncertain = false;
-    eventReason = event.reason ?? "tree";
+    eventReason = "tree";
   });
   // Also cover fork/switch requests before the matching session_start arrives.
   for (const event of ["session_before_fork", "session_before_switch"] as const) pi.on(event, () => {
