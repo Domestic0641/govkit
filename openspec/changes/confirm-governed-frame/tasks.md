@@ -30,7 +30,7 @@ Tasks 45–51 are the sole active CLI-tracked delivery for this correction. The 
 
 ## 51. Freeze corrected delivery and receiving seam
 
-- [ ] 51.1 Freeze final compact owner view and full machine action/routing/write-effect projection from the same current command/action sources and exact delivery evidence with telemetry seam association and unresolved host claims. Return complete delivery to originating Change Review only when all execution-owned obligations are met. External plan advice/HA/default/publication/archive remain independent gates; no fabricated completed-delivery claim.
+- [x] 51.1 Freeze final compact owner view and full machine action/routing/write-effect projection from the same current command/action sources and exact delivery evidence with telemetry seam association and unresolved host claims. Return complete delivery to originating Change Review only when all execution-owned obligations are met. External plan advice/HA/default/publication/archive remain independent gates; no fabricated completed-delivery claim.
 
 ## Owner correction realization — 2026-10-06
 
