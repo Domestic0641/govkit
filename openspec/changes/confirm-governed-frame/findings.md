@@ -5199,3 +5199,10 @@ Owner clarified the journey format during this correction: show what the agent d
 
 
 Complete-output and causal-journey correction is mechanically delivered and verified: full confirmed mode/frame appears in continued/after-validation previews; initial establishment correctly reports no prior frame. The reusable walkthrough and realistic SDK transcript follow invocation → observations/checks → route → procedure/facts/rules → output → next step, with raw SDK stdout preserved separately. Owner review remains unresolved; neither simulation nor readable projection counts as HA. Rule consolidation remains the exact scoped recommendation above; no permission/confirmation/footer policy has changed.
+
+
+## Owner follow-up OF23–OF49 receipt — 2026-10-06
+
+The complete owner source, twenty-seven numbered question/feedback responses, inspected-source corrections, proposed responsibilities and actionable themes are preserved in evidence/action-framework-owner-proposal.md under “Owner follow-up: action boundaries and always-on rule ownership”. The owner hold remains: recommendations only, no organization/rule/procedure/AGENTS/runtime/plan edits. Current code facts: internal action requests all empty; no applicable-state label remains; non-governed semantic inputs omit frame; clarification is still injected from shared source, not literal procedure text; continuation prints three references; membership is explicit index; command validation/current checks and native append are distinct; real withdrawal of permission remains effective despite absence of a revoke operation. No suggestion is dispositioned as approved merely because it was asked.
+
+Theme: one owner per behavior, short always-on AGENTS triggers, complete confirmation procedures, command-result versus action-instruction separation, receiving-workflow checks and primary realistic journey. Current plan/roadmap remain controlling. General kit-wide AGENTS/footer/override/rewrite/standards redesign may require separately scoped ownership if it exceeds CGF; no new engine/framework is recommended. Owner comprehension and live qualification remain pending.

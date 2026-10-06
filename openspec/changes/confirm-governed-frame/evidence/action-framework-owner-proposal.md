@@ -962,3 +962,207 @@ The owner answered “Ok approve” to the four-finding correction and Change Up
 Current proposal/design contain only current planning plus compact immutable predecessor indexes. The sole command module owns operations/options, ordered executable predicates/descriptions/destinations, guards, allowed write references and finite failure fixes. Small family index identifies module/members; no command.yaml. Current genuine instruction set is establishment, four continuation and four after-validation actions; no semantic recovery action. Action count is not a general contract. Source/history/fact reads are observations; native-action-entry-append is the initial state-changing effect. Validation/serving errors return typed diagnostics/fix; later append failure preserves valid semantic result and reports write uncertainty separately.
 
 Execution/projection share the finite descriptor. Owner view defaults to Command/Routing/Actions/Effects, with advanced detail expandable; machine contracts remain comprehensive. One in-memory observation map plus explicit consequential rechecks suffices. HA1 observes independent ordinary-view use and bounded action/reference editing, not coached recall. Tasks 45–51 retain nine pending units, with exact detailed advisory locators and corrected proof/host gaps. No roadmap cycle, compatibility revival, new framework/store/service or live dispatch is introduced. All original OF01–OF22 remain applicable and captured; advisor-specific details are local rather than chat-only.
+
+
+## Owner follow-up: action boundaries and always-on rule ownership — 2026-10-06
+
+Source: complete latest owner message in the ongoing walkthrough at candidate `6b6cbf02e86bc6d7c335f66aa78a416d84a6457f`. This extends OF01–OF22 with OF23–OF49. The owner's preceding hold on organization changes remains in effect. This receipt authorizes record capture/assessment only, not plan/procedure/rule/runtime/AGENTS mutation or live testing. “agents.ai” is interpreted as the existing AGENTS.md entry point; no filename/platform change is assumed. Questions/assumptions are distinguished from assistant recommendations; none of these recommendations is already approved.
+
+### Exact owner source
+
+> I still don't understand why you would have unprinted action facts in an action. Instead of no applicable priority determination is available, would it make more sense to say action governance established frame and then current working mode none established? Just so that it's a bit clearer. Is it clear that for operate direct and read only, what the semantic input is? That you basically drop the frame? I don't see the reference to... I don't see the reference to the clarification reminder or the continue and stop reminder in the established governed frame action. Why are you saying that those are referenced where they are repeated in the mode? And what is the rationale for showing it really came back to the established working frame and working mode rule from the establishment or validated output? Because it's already reasoned over that rule, selected the mode and frame, and that's why it's seeking that message. I wonder if the maybe for this engine, this action engine, I wonder if the effects of the operations with the effects of the command that happened before the agent receives the rules, if those should be in their own section and not be part of the action. So, for example, it will say frame updated to X, and then action governed after validation governed. Instead of saying the governed determination is semantically validated in the action, because that's already happened and that's prior to the rules being rendered or the procedure being rendered. I think stuff about the placement information and the receiving workflow must qualify as a checkout. I mean, I wonder if that belongs in the receiving workflow, not in the verification. Does the agent journey have different information than the documents, the review documents for each action? Because maybe the individual ones aren't useful or needed. I'm a bit confused when it says reference rules. I don't in the continuation action, I'm not seeing the references. And where did we land with the parent family? Why do we need to declare all the underlying actions? Explain that. And doesn't the underlying actions already define the command? Anyway, explain that please. So what I'm seeing is that the clarification reminder doesn't appear to be merged from workflow rules. Doesn't appear to be merged into the govern frame action outputs. It's introduced in the procedures. I think the clarification reminder in workflow rules is not needed. I don't think reply outcomes is relevant anymore. We don't have revocations anymore. And I think the rule that human responses to questions that come during governance confirmation do not re-trigger governance, I think that's already written in the procedure. So I don't think we need that. Work during confirmation, I believe there's some... This is basically saying pause all work and don't do parallel work during frame confirmation. That's already in the agents.md, I think. And I'm not sure if it's in any procedures. Declare the complete state permutation. This is a different workflow rule. This applies during govern workflows, or during any mutation. So that doesn't... It's not about governance, and it certainly doesn't apply to updating the governance action ledger. And then I'm seeing continuation reminder is overlapping with the next paragraph under continue or stop. I think that should be in agents.md because the agent often does stop randomly. So maybe we keep the full continue or stop rule, and then we have a thin reference to it, which kind of covers what's in the first paragraph, and that's general, under Agents.md. You know, once the... It can just be something like once the governance frame is established, or once the governance frame is established, then the agent should continue and only stop when it needs more authority, B, has it is genuinely blocked, or C, there's a genuine safety risk, or complete. And then the handoff and final footer. I don't know what that's referring to in terms of handoff, but the footer should be emitted whenever it returns control. That should be referenced in agents.md because it's always on. I also think the footer that's returned when the agent returns control, can't this be simplified? Because it's just something the agent should always be doing. I'm not sure why it's so long. And then the owner overrides, I think should also be in Agents.md. I think the role should be these always on rules should be in Agents.md, should be as concise as possible. And if there's workflow-specific applications of those rules, then that needs to be elsewhere. So come back with some recommendation. Regarding clear communication. This is important. What should be in agents.ai versus elsewhere? Also compare or rewrite. Isn't that part of the in-context rewrite skill? Why is that in the shared rule? And then use shared standards. Should those be referenced with a table if they actually need to be outed and used by the agent? Should those be in agents.ai anyway? Give me some thoughts about that.
+>
+> Please capture all my questions and feedback and address them one by one as well as identify any overarching themes or strategic alignments that can be actioned.
+
+### One-by-one inventory and response
+
+#### OF23 — Unprinted action facts: why would an action have them?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** No current governance action requests internal facts. Command routing/safety observations precede selection and are separate. Recommend removing the unused internal selection from the current declaration surface; facts should mean information delivered to the agent. Do not preserve speculative knobs without a current consumer.
+
+#### OF24 — Replace the opaque no-prior-determination message with selected action and no established working mode.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree on presentation. Show selected governance.establish-frame and Current working mode: not established; frame: none established. This represents absence, not a fifth machine working mode. A usable prior mode in explicit preparation should remain visible as prior context.
+
+#### OF25 — Make non-governed semantic input explicit: OPERATE/DIRECT/READ-ONLY drop the frame.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Already enforced: input is {workingMode:operate}, {workingMode:direct} or {workingMode:read-only}; frame and other extra semantic fields reject. Recommend showing all three exact JSON examples next to GOVERNED, instead of requiring schema reading.
+
+#### OF26 — Where are clarification/continue-stop references in establishment or established GOVERNED output?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Distinguish action IDs. establish-frame includes clarification text and links Continue or stop/Work during confirmation. after-validation-governed and continue-governed link mode definition/Continue or stop/transition approval and do not include the clarification reminder. Continuation reminder is not separately declared. Included rules appear as text, not reference links.
+
+#### OF27 — Why repeat rules already in mode definitions/procedures?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Initial establishment includes full mode/approval meaning. Healthy/post-validation actions carry links and some short repeated orientation prose, not full mode bodies. Recommend one canonical statement and conditionally relevant references; remove redundant orientation prose once the command result already shows the mode.
+
+#### OF28 — Why return working-mode/frame rules after the agent already reasoned and submitted?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Do not require routine re-reasoning after successful submission. Post-validation instructions should move to actual workflow admission/continuation; retain access to transition rules for changed or unclear subsequent direction. Present applicable references as conditional consultation, not mandatory rereading.
+
+#### OF29 — Separate command operations/outcomes/effects from semantic action instructions.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree. Command result should own selected action, validated current determination, mechanical check outcomes and actual write status. Action procedure owns next agent behavior. Observations/validation are not state-changing effects; session append is the current write effect.
+
+#### OF30 — Show frame updated to X before after-validation action; remove semantically validated sentence from procedure.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Recommend moving submission-validation reporting to the command-result block. Use Submission validated/current mode/frame rather than an unqualified Frame updated, because validation can succeed while session recording fails or remains unknown. Pi append result becomes available after CLI rendering but before final tool output; preserve that actual outcome boundary.
+
+#### OF31 — Placement/check-out qualification should belong to receiving workflow, not verification instructions.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree on ownership. Receiving workflow already owns exact worktree/checkpoint/mutation admission. Existing command branch check is evidence, not admission. Put mechanical branch-check outcome in command result and keep one minimal handoff instruction; remove duplicated checkout policy and placement parameter from procedure if no remaining instruction needs it.
+
+#### OF32 — Journey versus individual action reviews: are individual pages necessary?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Journey explains invocation/observations/routing/assembly/timing across calls. Action page is a static source/edit view. Recommend journey as primary and one compact family action reference, with per-action pages optional only where independently useful; avoid maintaining the same walkthrough twice. All views remain generated.
+
+#### OF33 — Reference rules in continuation are not visible/clear.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Current rendered output prints Referenced rules followed by three canonical links; the Markdown continuation review contains them. Rename this to Applicable rule references, show Include = body / Reference = link in management metadata, and clarify that links do not imply rereading every body on every call.
+
+#### OF34 — Why parent-family membership duplicates action files/routes?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Current index explicitly enrolls nine members; file presence does not enroll them. No independent need for a second action inventory is demonstrated now that every action is a route destination. Recommend assessing deriving inventory from authoritative command route destinations plus controlled source paths, retaining validation/source integrity and excluding stray files; do not replace it with an elaborate registry or DSL.
+
+#### OF35 — Do actions already define commands?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** No. Action YAML currently defines id/procedure/facts/rules/optional scalar rendering parameters. Only command.mjs owns public operations, options, guards and routes. Preserve this separation; actions should not duplicate command definitions.
+
+#### OF36 — Clarification reminder appears to come from procedure rather than shared rule; remove shared duplication.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Current source remains unchanged after owner hold: the renderer injects clarification-reminder from workflow-rules into the delivered establishment body and strips its heading. It is not literal text in procedure file. If relocated, preserve exact once-only delivered meaning and remove special insertion/old references coherently; this source-owner change is a proposed plan correction, not already applied.
+
+#### OF37 — Reply outcomes irrelevant because there are no revocations.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** There is no revoke command/legacy revocation state protocol. Actual user withdrawal or restriction of permission remains applicable and is explicitly handled in continuation. Recommend plain current-owner-direction language; retain only unique approval/rejection/unclear-answer and exception-expiry behavior. Do not infer that withdrawn permission can be restored from history or silently delete user-stop handling.
+
+#### OF38 — Question-answer exception is already in procedures; remove redundant shared version.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Core ask-if-unclear/no-rerun-for-related-pending-answer text is already delivered via include; managed AGENTS also carries the entry exception. Shared reply section additionally defines expiry, unrelated workflow answers, unrecoverable questions and supersession. Make action procedure own the complete compact confirmation behavior and AGENTS own the thin pre-invocation exception; remove shared duplicates only after clause-level coverage and consumer updates.
+
+#### OF39 — Work during confirmation: AGENTS already pauses work/parallel work; is it in procedures?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** AGENTS explicitly says finish confirmation before dependent work and references the fuller section. Procedure handles unclear decisions and stops, but does not fully restate the no-dependent-parallel-work/allowed-clarification-inspection/recording-failure conditions. Recommend concise always-on ordering in AGENTS and compact pending-confirmation behavior in the procedure, preserving authorized clarification inspection rather than prohibiting all work.
+
+#### OF40 — Pre-mutation declaration is general, not confirmation or automatic governance-history append.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Correct. Applies to qualified project/action mutations in governed and applicable other modes, not a full agent declaration for each routine native action-history append. There is no separate governance ledger; Pi owns bounded invocation recording. Keep declaration trigger always on and detailed action scope/worktree/checkpoint duties with receiving workflow/Operations.
+
+#### OF41 — Continuation reminder overlaps Continue or stop.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Source confirms direct restatement. Recommend one canonical Continue or stop and remove redundant reminder after source/anchor consumer check. No confirmation-specific reminder should be repeated as another policy owner.
+
+#### OF42 — Put concise continue/only-stop rule and reference in AGENTS because agents stop prematurely.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree. Phrase After confirmation, continue authorized work and required handoffs until complete; stop for explicit user stop, missing authority/decision, or genuine blocker/safety boundary not resolvable within scope. Use working state/confirmation rather than GOVERNED frame so all four modes are covered. Checkpoints/subtasks/uncertainty resolvable by inspection do not justify control return. Preserve independent workflow admission.
+
+#### OF43 — What is handoff, and footer should always appear on control return via AGENTS.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Handoff transfers work/context to another workflow or agent/environment; it is not every response. Put ordinary control-return footer trigger in AGENTS. Workflow owns detailed handoff packet. Current exact whole-response External Advisory/Paseo handoff exceptions need an explicit concise carve-out until owner deliberately changes those transport contracts.
+
+#### OF44 — Simplify lengthy footer.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Recommend a small normal footer: mode/target when relevant, current position or hold, next step, and control-return reason. Add branch/checkpoint/authority detail at mutation, transfer, review or changed-authority boundaries. Treat displayed summary separately from complete required handoff/declaration records; preserve truthful stop explanation and non-governed mode rules.
+
+#### OF45 — Owner overrides belong in AGENTS.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree for always-on trigger: obey exact owner direction/qualified waivers, preserve truth and higher-priority limits, do not re-ask settled approval. Keep detailed waiver-target/result/prerequisite applicability and factual waived-vs-passed handling with applicable policy/workflow; ordinary direction is not a waiver of every prerequisite.
+
+#### OF46 — Always-on rules concise in AGENTS; workflow-specific applications elsewhere.
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree. AGENTS = short invariants/triggers. Confirmation action = how to resolve mode/target/entry and pending answers. Workflow = admission/scope/evidence/handoff/completion. Shared standards = reusable mechanics/definitions. Keep root managed block and template intentionally synchronized; not two policy owners.
+
+#### OF47 — Clear communication: what belongs in AGENTS versus elsewhere?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** AGENTS should carry short duty: explain plainly, lead with practical point, explain necessary terms, preserve owner meaning and material conditions. Detailed durable-writing method belongs in Documentation; full rewrite procedure belongs in same-context rewrite skill, with a short material-communication trigger where appropriate.
+
+#### OF48 — Compare/rewrite already belongs to same-context rewrite skill; why duplicated in shared rule?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Source confirms substantial method duplication. Recommend retaining trigger/reference outside skill, keeping steps/source comparison/reconciliation only in skill, and avoiding another rewrite mini-procedure in workflow-rules. Basic clear writing applies even when formal rewrite is not triggered.
+
+#### OF49 — Shared standards should have a when-to-use table; should that be in AGENTS?
+
+**Source type:** owner question/feedback/proposed direction.
+
+**Current-source assessment and recommendation (not applied):** Agree on trigger-based navigation. AGENTS should have a short pointer or a few core triggers, not all standards bodies. A compact table outside AGENTS should identify activity, applicable standard and owning workflow; skills point to needed rows/sections. Read applicable standards, not every standard on every turn. Current full list lacks those explicit triggers.
+
+### Overarching themes and actionable alignment
+
+1. **One owner per instruction.** Put only always-on invariants/triggers in managed AGENTS; confirmation behavior in complete action procedures; workflow admission/scope/checkout/evidence/handoff with their workflows; reusable mechanical standards and detailed rewrite method with their existing owners. Remove full copies and speculative configuration surfaces.
+2. **Mechanical result before semantic instructions.** Display command operation, selected route/action, current mode/frame, relevant check outcomes and actual append result separately from the procedure telling the agent what to do next. Show none-established clearly without a new machine mode; distinguish observations/validation from writes and validity from persistence.
+3. **Owner audit begins with received-output journey.** Primary view follows invocation → facts/history/checks → route → procedure/facts/rules → full output → next agent step. Use realistic explicitly labelled samples and exact non-model capture alongside raw provenance. Static per-action pages should earn independent editing/navigation value or be collapsed into a compact family reference. Generated docs remain under the dedicated documentation home.
+4. **Explicit generic versus governance responsibilities.** Command owns selection, not the semantic agent decision; action owns instruction/fact/rule delivery, not routing facts or completed command effects; native Pi owns session identity/history; real user/workflow authority remains independent. A code-derived finite action inventory may remove the redundant index while retaining safe loading; no new registry/DSL/store is warranted.
+5. **Short always-on entry, conditional detail.** Continuation, control return, owner direction and clear communication deserve concise AGENTS triggers, not long competing shared-policy chapters. Conditional tables guide standards/skill reads. Avoid hiding unique permission/pending-answer/transport conditions simply to shorten text.
+
+Strategic alignment: these directions serve roadmap cli-agent-actions Item 1's small owner-manageable CLI actions and reduced repeated reconstruction while preserving authority, bounded native context and independent gates. No roadmap objective/sequence change is selected. Actual owner comprehension remains unresolved; a readable/generator-checked view is not HA1. Telemetry comparison/default/live qualification boundaries remain independent.
+
+Proposed sequencing, not authorized implementation:
+- First owner reviews the bounded recommendations and source ownership.
+- Current CGF corrections can cover output/result/action distinction, input examples, unused fact selection, conditional rule references, code-derived membership and journey/reference simplification if approved and plan-coherent.
+- General AGENTS/footer/override/communication/standards ownership changes must be assessed across all skills, managed template and standalone modes; if that independently useful scope exceeds CGF, route it as a separately owned kit simplification rather than silently enlarging this change.
+- A qualified Change Update/Plan Review must reconcile affected design/spec/tasks/Documentation Plan and exact consumer links before protected meaning/source ownership changes. Then Execute implements and regenerates only affected views/captures; no broad canary or new harness.
+- Retain authentic stop/withdrawal, reply outcomes where unique, source/path/identity checks, truthful write reporting, strict four modes/non-null GOVERNED, receiving-workflow admission, native history as context and exact transport exceptions. Revisit only dependent conclusions if an approved stronger/different policy contradicts them.
+
+### Source locators inspected
+
+- .openspec-kit/config/agent-actions/governance/command.mjs and governance.confirm-frame.yaml
+- governance establishment/continuation/after-validation declarations and procedures
+- .openspec-kit/lib/agent-action-runtime/governance-family.mjs and render.mjs
+- .openspec-kit/standards/workflow-rules.md, governed-routing.md, managed AGENTS.md/template
+- dedicated family Markdown review files and actual SDK journey capture
+- .agents/skills/osgk-same-context-rewrite/SKILL.md
+- roadmaps/cli-agent-actions/roadmap.md and current change plan/specs
+
+No organizational deletion/relocation was made after the owner hold. The attempted reminder-source relocation discussed in the interrupted turn never executed. The renderer's special insertion case and existing source ownership are still present at this receipt.
