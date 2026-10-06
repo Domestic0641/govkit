@@ -1166,3 +1166,90 @@ Proposed sequencing, not authorized implementation:
 - roadmaps/cli-agent-actions/roadmap.md and current change plan/specs
 
 No organizational deletion/relocation was made after the owner hold. The attempted reminder-source relocation discussed in the interrupted turn never executed. The renderer's special insertion case and existing source ownership are still present at this receipt.
+
+
+## Owner refinements OF50–OF62: rule context, output and resource ownership — 2026-10-06
+
+Source: latest owner follow-up at receipt f1396d7a; underlying runtime candidate remains 6b6cbf02. Decisions below refine OF23–OF49. Prior hold on organization changes remains; this is record/assessment only. Agreement to recommendations does not supply live-run/acceptance/publication authority or silently lift the hold.
+
+### Exact owner source
+
+> The verify the continuation actions they need are linked to their Rules. And the after-validation doesn't because those the rules are already in context from. during the establishment phase. Yeah, I think that's important. Command results, selected action, and then agent instructions should be separate sections, and that should just be part of the command engine so that it's clear at every step. The command should only output things that need to be visible to the user or auditable. I agree. The action under a projection shouldn't continue just in case I have to troubleshoot a specific action. But the overall journey is what's intended to be the primary review surface for humans. I agree. The action under a projection shouldn't continue just in case I have to troubleshoot a specific action. But the overall journey is what's intended to be the primary review surface for humans. No, I think in the first sentence of established governance frame, it says, If you need clarification, then stop and ask, and that should not re-trigger governance. Literally, isn't that in the first paragraph? This is about number 14. I believe that for number 15, I believe that it's already in governance, isn't it? In one of the action, in the action definition procedures, like if the user revokes permission, you can stop immediately. So again, I'm just wondering if it's an agents.MD and if it's in governance, does it need to be in a shared role? For number 16, explain those specific exceptions, like exception expiring, unrelated answer, and unrecoverable context. Explain for number 17 what is the prohibited dependent work. I'm just generally feeling skeptical that we need all these. We need more detail for these general rules in the workflow rules. But so just for each of them, explain what should be in agents.MD, what exists in the governance procedures already, and then where there's additional detail that needs to be included in workflow rules and why. All right, I agree with your other recommendations. So with for 27, it sounds like there should be routing to key resources in agents.MD, and standard should be referenced in skills and governance actions when needed, but it sounds like we don't need a standards table in the workflow rules. For example, that's what human acceptance should focus on.
+
+### Refined decisions and answers
+
+#### OF50 — Verify continuation action rule links
+
+Read-only renderer check confirms all four continuation actions deliver all three declared reference destinations. continue-direct embeds transition approval contextually and the renderer supplies the other links without duplication. This verifies declared-link delivery, not a claim of complete future policy coverage.
+
+#### OF51 — After-validation should not repeat rules already supplied during establishment
+
+Owner selects no repeated rule-reference list for the normal establishment-to-submission path. Current after-validation declarations still contain three references each; none removed under the hold. Realization must preserve actual scope/admission instructions. Direct --state submission without a preparation is currently supported, so prior rule delivery is not mechanically guaranteed on every API path. Qualify ordinary agent entry/context assumptions; do not add a read-receipt store or imply prior exposure merely from valid JSON.
+
+#### OF52 — Command result / selected action / agent instructions as engine-wide sections
+
+Owner agrees to this as common output structure, not hand-authored per-action prose. Command result owns mechanical facts/checks and actual outcome; selected-action section owns destination; procedure owns next agent behavior. Native append result timing/durability remains separately truthful.
+
+#### OF53 — Output only material visible or auditable information
+
+Owner agrees to minimize displayed information. Show mode/frame, meaningful checks, selected action, visible action facts, relevant rule references and actual write status; advanced provenance/contracts can remain inspectable without dumping them in every agent output. Do not remove required failure evidence or fabricate persistence.
+
+#### OF54 — Journey primary; individual projections for troubleshooting
+
+Owner repeats a phrase transcribed as action projection should not continue, followed by just in case troubleshooting. Contextual reading is retain secondary individual action views for troubleshooting while journey is primary. Preserve exact source wording; no page deletion/addition is authorized on that ambiguous wording. Existing secondary views are unchanged.
+
+#### OF55 — Clarification is literally near beginning of establishment output
+
+Yes: rendered establishment text contains ask-if-unclear/pending-answer no-rerun immediately after opening. The source-file ownership distinction does not imply the agent lacks those instructions. Current renderer still injects from shared source; relocation did not happen. Source duplication can be removed coherently, with full rendered behavior preserved.
+
+#### OF56 — Permission withdrawal already handled in AGENTS/governance; does shared rule add anything?
+
+AGENTS says obey stops/revocations immediately; establishment and continuation procedures say obey stops/limits/withdrawn permission. This basic behavior needs no third repeated shared paragraph. Generic approval-only-for-proposed-step, rejection-not-approval and unclear-answer-pending remain unique conditions to place compactly with owner authority or confirmation handling if not already covered.
+
+#### OF57 — Explain exception expiry, unrelated answer and unrecoverable context
+
+These describe when a message is actually an answer to a still-pending confirmation question. Expiry: after consuming/finishing/superseding that question or moving into workflow work, later replies use normal confirmation. Unrelated: answer A plus a new deploy request is whole-message direction, not just pending-question continuation. Unrecoverable: if the actual question/choices cannot be reconstructed after context loss, do normal confirmation instead of guessing. Cover these in one compact AGENTS entry condition and compact procedure wording; no elaborate separate exception system is justified.
+
+#### OF58 — Explain prohibited dependent work
+
+Work relying on the unresolved mode/target/entry/scope/permission: editing target A before owner chooses A/B, implementation while permission is only planning, or a child agent running those edits before answer. Clarification and narrow inspection needed to identify choices can proceed. Applies explicit stops immediately; does not mean prohibit necessary confirmation inspection or assume a mandatory parallel-work controller. Current AGENTS states ordering; shared section currently supplies these extra distinctions.
+
+#### OF59 — Map every general rule to AGENTS / existing procedures / genuinely needed detail
+
+Proposed map: AGENTS short per-message entry/answer exception, immediate owner stops, continuation, declaration/footer triggers, owner-direction/waiver trigger, clear writing and resource routing. Procedures own actual confirmation question/answer/mode-target-entry steps and complete compact pending-work behavior. Workflow/Operations own mutation scope/checkout/checkpoint and detailed handoffs. Same-context rewrite skill owns rewrite method. Shared standards only retain reusable unique detail not already covered by those owners; no duplicate long questions/reminder/pending-work chapters if covered in the consolidated owners.
+
+#### OF60 — Owner agrees with other recommendations
+
+Preserve agreement to OF23–OF49 recommendation substance subject to the explicit refinements above and remaining explanation/review. Do not treat it as blanket operational authority, automatic plan stability, or lifting prior organizational hold. No source/layout/rule/runtime/plan modifications in this receipt.
+
+#### OF61 — Resource routing in AGENTS; conditional standards references in skills/actions; no standards table in workflow-rules
+
+Owner selects this distribution. AGENTS should point to key resource owners concisely. Skills/actions cite relevant standards only at their actual triggers. Do not build a second resource-routing table or mandatory read-all-standards instruction inside workflow-rules.
+
+#### OF62 — Human Acceptance should focus on usable ownership/navigation
+
+Owner emphasizes practical HA: from the main journey identify invocation/check/route/assembly/output, distinguish result from next-agent instruction/write outcome, locate action source and relevant rules/resources, and troubleshoot/edit bounded reference without runtime-code reading. Keep current HA1 independent/no immediate answer coaching and HA2/HA3 authority/truthfulness meaning. Explanation and source-link proof do not count as acceptance.
+
+### Compact confirmation wording for owner review (draft, not applied)
+
+AGENTS entry: Before each new message, confirm the working state. A response that only resolves a reconstructable question from unfinished confirmation continues that confirmation without another invocation. A new/unrelated request, a reply after that confirmation has ended, or a question that cannot be reconstructed gets normal confirmation. Obey explicit stops and limits immediately.
+
+Procedure: If meaning or permission is unclear, ask and pause work that depends on the answer. Continue the same pending confirmation for a related answer. Keep an unclear answer pending; approval covers the proposed step, rejection does not permit it. Inspect only what is needed to resolve confirmation; no dependent edits/dispatch run in parallel. Current owner direction always controls.
+
+These clauses are candidate consolidation text, not an accepted final rule or changed source. Exact approval/rejection/expiry/supersession behavior must be reconciled against existing canonical meaning before deleting shared sections. No software timer, exception tracker, permission store or additional per-turn command is recommended.
+
+### Rule ownership rationale
+
+- Clarification/reminder: always-on entry exception in AGENTS, step-level asking in procedure. Basic text already delivered. Shared block adds no independent need if relocated without omissions.
+- Owner stop/withdrawal: short AGENTS invariant, procedural consequence where relevant. Existing third shared copy need not remain solely to repeat it.
+- Reply outcomes: compact generic permission rule and confirmation decision handling; unique rejection/unclear/limited-approval meaning still matters even without a revoke operation.
+- Pending-answer boundary: AGENTS must decide whether to invoke before an action is served; procedure guides already-running confirmation. Their local roles differ, so concise coordination is warranted, not copied full policy.
+- Pending work: AGENTS requires ordering; procedure pauses unresolved dependent effects and allows necessary clarification inspection. Detailed shared chapter can go if those constraints are completely retained.
+- Declaration: AGENTS trigger; receiving workflow/Operations current action scope, checkout and checkpoint. Automatic native history append does not require a project mutation declaration.
+- Continue/stop: AGENTS concise persistence/stop trigger; one detailed reusable continuation standard where lifecycle-specific automatic handoff/control-return boundaries require it. Remove duplicate Continuation reminder.
+- Footer versus handoff: AGENTS ordinary footer trigger; workflows/Operations full transfer packet and exact whole-response exceptions. Do not conflate routine status footer with lifecycle/agent transfer.
+- Overrides: AGENTS concise exact-owner-direction trigger; conditional waiver applicability/truthfulness detail in the relevant owner.
+- Communication/rewrite: AGENTS plain-writing invariant and material-writing skill trigger; supporting skill owns comparison/reconciliation method; Documentation owns durable writing rules.
+- Resource routing: AGENTS key entry points; skills/actions conditional links. No separate standards table in workflow-rules is selected.
+
+No confirmation-specific shared chapter should survive merely because it existed. Retain only unique applicable behavior at the appropriate owner; exact source coverage and entry-order requirements determine what is still needed. This supports roadmap Item 1's small owner-manageable model without another engine rewrite.
