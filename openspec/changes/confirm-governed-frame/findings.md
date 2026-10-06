@@ -5649,3 +5649,43 @@ The bounded readiness result itself is stable and reviewed: source-qualified
 inconclusive, zero prompts/tools/tree operations, exact owned-idle archive,
 closed status and exact private-file cleanup. It does not close CGF-CR-05/AE5,
 fork proof, HA1–HA3 or the change. No unresolved live activity remains.
+
+
+### CGF-TR-02 owner-approved correction return — resolved
+
+Owner “yes” approves the concrete capture correction and required review, not
+a live rerun. Execute returns 756d28494512b383290f6881e8ba179df512e792 from
+b9564019 with exactly runner/test/operating packet/evidence changes. Automatic
+Preflight is **bounded**: known change-local runtime-evidence effects, unchanged
+protected meaning and source identities, reversible apparatus, directly
+provable checks and an explicit actual-integration uncertainty. Focused
+context-integrated Stage 1 dispatches no reviewer. It inspects every changed
+surface and the related capture/protocol/historical-readiness boundary.
+
+Stage 1 verifies the proposed realization was delivered: null shell metadata
+stays null; every normal owned public snapshot checks Pi/model/reasoning and
+subject/session; native messages retain independent provider/model validation;
+complete turns identify before/terminal public observations separately from
+envelope evidence. Missing/changed public data and conflicting reported shell
+or native model data refuse proof. Ownership-only recovery still works after
+runtime drift. The installed native Bash `true` check faithfully reproduces
+four-argument no-context delegation without a model or environment injection.
+No production hook, adapter or diagnostic system was added.
+
+Review independently reran the affected sequence/runtime/delegate checks:
+3/3 pass. Execute's full 11/11 run remains applicable to unchanged ancillary
+safety/ancestry/freeze checks. Documentation is followable and preserves
+operator-owned setup/recovery, accurate historical cleanup, original permission
+and the correction-only boundary. Machine prompt/hash matches prove only the
+fixed interfaces; prose quality was inspected separately. Combined corrections
+remain tied to the existing conditional tree observation, with no new product,
+architecture, plan or strategic outcome. No material new finding is exposed.
+
+Stage 2 marks CGF-TR-02 **resolved / local correction**, with **no roadmap
+change**. Stable result is reviewed preparation mechanics only. Historical
+zero-turn readiness remains inconclusive and immutable; actual AE5/CGF-CR-05
+and fork proof are unresolved. HA1–HA3 and whole-change acceptance remain closed.
+Stop further preparation. The next eligible boundary is exact permission for
+one fresh setup/live observation using these reviewed sources, preserving the
+already accepted envelope and no-spend-ceiling decision and requiring actual
+readiness before prompting. This correction performs no subject or model use.

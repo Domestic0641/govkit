@@ -14497,3 +14497,44 @@ all prepared-source hashes, packet links, unchanged action digest and fresh
 checkpoint placement/runtime preflight pass. Protected product/planning/history
 paths are Git-identical to b9564019; all four excluded entry hashes match.
 No generated view or broad product test rerun is justified by these effects.
+
+
+### CGF-TR-02 final originating Change Review
+
+Declaration: GOVERNED / change/confirm-governed-frame / osgk-change-execute;
+authority is owner-approved correction and frozen automatic handoff; current
+workflow osgk-change-review / bounded correction return; approved record writes
+findings.md/evidence.md only; branch change/confirm-governed-frame; immutable
+reviewed delivery 756d28494512b383290f6881e8ba179df512e792. Fresh exact-version
+session/placement preflight, Status and Apply pass. Pi/Paseo versions are
+rechecked as 0.84.4/0.8.0. This Review remains context-integrated and read-only
+for delivery; no daemon or model operation occurs.
+
+Review inspected the complete four-path effect against CGF-TR-02's accepted
+realization, unchanged protocol and parent outcome. It independently ran
+`node --test --test-name-pattern='same runner|public runtime|installed Pi'
+openspec/changes/confirm-governed-frame/evidence/native-tree-runner-v1.test.mjs`:
+3/3 affected checks pass, including preserved null capture, independent native
+model validation, missing public reasoning before any prompt, mid-turn drift
+refusal and actual installed four-argument Bash delegation. Complete Execute
+11/11 evidence is reused for its unchanged source/risk basis. Strict validation
+and whitespace checks pass. Packet source hashes, prompt bytes, local links
+and unchanged action digest were checked after correction. Product/planning,
+roadmap, immutable protocol/capture/history and all four unrelated exclusions
+remain unchanged; no broader replay or generated-view effect is warranted.
+
+Claim-relative result: correction mechanics **supported within tested
+conditions**; actual native-tree observation **inconclusive**, not retried or
+rescored. No live capability or effective reasoning claim is inferred beyond
+what the later public/native sources can actually report. Existing Generation 2,
+AE1–AE4, archive-applicability basis and reviewed alignment are preserved.
+CGF-TR-02 is resolved, with no material remaining correction finding. The
+bounded preparation result is stable, not the whole change or its acceptance.
+
+Same-context rewrite of the complete assessment/handoff puts the useful result
+first (“capture correction is complete and reviewed”), then separates 11-test
+mechanics from absent live proof. All paths, test counts, source distinctions,
+original grants, no-rerun limit, acceptance gates and the exact next approval
+remain unchanged. No protected ambiguity or added permission arose. Preserve
+b9564019 -> 756d2849 and use one Execute-message record successor; no amendment
+or push. Control returns Complete for correction and required Review only.
