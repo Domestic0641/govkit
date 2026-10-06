@@ -1,7 +1,7 @@
 {
   "inputSchema": "osgk-action-invocation/v1",
   "nativeCustomType": "osgk.action",
-  "sourceCheckpoint": "b5cd9fa0b85e70a6022dcde6d648dd8f8643edad",
+  "sourceCheckpoint": "51fefd375de46567ecdbe3251709d186ba6b00c4",
   "input": {
     "schema": "osgk-action-invocation/v1",
     "invocationId": "1556a0c1-2b9a-4344-8de9-023dda398b10",

@@ -1,8 +1,8 @@
 {
-  "sourceCheckpoint": "b5cd9fa0b85e70a6022dcde6d648dd8f8643edad",
+  "sourceCheckpoint": "51fefd375de46567ecdbe3251709d186ba6b00c4",
   "sourceIdentity": "e9fa94c9d1eb1aadbdec79933d4a7d27bd341052642bb1d83195aa600443d520",
   "sources": {
-    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "3f3fe95dea4a0a7a5948a7a878e5cb682f4007c0213d3de555c7b878713e5cf9",
+    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "13829f3473ab9fd21126e13c6ced0854dd77465dc4d35d7f54cd9086868e68eb",
     ".openspec-kit/config/agent-actions/effects.yaml": "cf6ee4f87d0717a44f920e14fc66308669a85419039ababc1ba0f50babd75bdb",
     ".openspec-kit/config/agent-actions/facts.yaml": "36f43af9a3c841a639486f6fa08834359fe289045d6ba8f6aac6d81aa6c83e08",
     ".openspec-kit/config/agent-actions/governance.confirm-frame.yaml": "b3b550702cdc0ec1d444f456fc386f9b6692919129981f91079ed1c126225a7b",
@@ -47,7 +47,7 @@
     ".openspec-kit/standards/governed-routing.md": "e562e4d0104ee622d92ed281a4b3dd4c6898c252d0d252d8a36e8a9bae0da68c",
     ".openspec-kit/standards/workflow-rules.md": "7f5f08d19f0c6e98e718486d35713ef40ef3ff0d713746d67ad14e8f35d63de5"
   },
-  "captureSha256": "89d9cb26c1a8bc70e8d50afc2505d29e0cb27af7b260af7ffd58834c37c3607b",
+  "captureSha256": "e4a0ab3f4f7f5e05357616b1d7368c3b189345bff644aaf08808c74799c8481f",
   "htmlSha256": "14de378ea4073d2ddc8ba52f89557bc4301a75ebf968c488b7275300f8aeea1f",
   "generatorSha256": "462e439309658b8a97fc6f630811a6cfbf9e2af1471c205870dd34fbb8b491fb",
   "syntheticPreviewCount": 9,
