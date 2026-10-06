@@ -45,7 +45,10 @@ live model, Human Acceptance or telemetry comparison was performed.
 
 The [supporting brief](support-brief.md) preserves the advisor's replacement
 text, destinations, alternatives, affected consumers and proof consequences so
-future governance need not reopen the investigation from chat history.
+future governance need not reopen the investigation from chat history. Its
+verbatim supplement includes all Scope B wording drafts and the complete
+proposed eventual managed AGENTS block; the surrounding rationale remains
+separate from those exact quotations.
 
 ## Owner decision and boundaries
 
