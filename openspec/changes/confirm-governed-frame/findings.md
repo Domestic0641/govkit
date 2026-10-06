@@ -5600,3 +5600,52 @@ is not satisfied by tree proof. HA1–HA3 and whole-change acceptance remain
 closed; no completion, archive, roadmap or publication effect is authorized.
 Next eligible boundary is the owner's exact protocol/packet operating-envelope
 permission, followed by mandatory readiness checks before any dispatch.
+
+
+## Native-tree v1 readiness Review — 196ae8fc
+
+Automatic entry receives the frozen bounded readiness result at
+196ae8fc09555f6c392ddc82bc64edb38350d511 against preparation Review 0544839e.
+Three exact evidence paths changed; no executable/product/plan/roadmap effect.
+Known setup/privacy/recovery risks were contained and reversed by exact idle
+cleanup. Direct source evidence invalidates only shell-runtime-capture
+qualification; actual tree proof was never claimed. Context-integrated focused
+Stage 1 inspected binding, result, source composition and cleanup. No reviewer
+or model was dispatched. Structured planning/progress and prior alignment are
+preserved; no whole-change acceptance is opened.
+
+### CGF-TR-02 — prepared capture requires unavailable shell runtime metadata
+
+Detection source is Execute's pre-prompt installed-source inspection, preserved
+in evidence.md, not an observed model failure. Review independently verifies
+that createBashTool has no context factory, the bridge invokes native.execute
+without ctx, and resolveSpawnContext clears the runtime variables without that
+context. captureEnvelope therefore records null while inspectTurn requires
+exact values. The synthetic fixture injects those values and cannot qualify
+this composition. Confidence is high for that mismatch; actual tree behavior
+is still unknown.
+
+Stage 2: **accept / local correction / blocking now** for truthful readiness.
+No roadmap change or protected plan change is required by this limited defect.
+A credible smallest correction uses the owned public runtime snapshot for
+selected reasoning/model plus actual native assistant provider/model, while
+preserving unknown shell variables as null; it must not fabricate environment
+or change the production bridge merely to support this observer. Qualify these
+checks before every applicable prompt/terminal observation, retain exact
+subject/session joins, add the actual missing-context known answer, update
+runner/capture tests and the operating packet/source hashes as required, and
+repeat scoped checks followed by originating Review. Protocol prompts, caps,
+one-shot cancellation, tree/ancestry/result claims and privacy stay unchanged.
+A general metadata adapter or new diagnostic framework is rejected as unrelated.
+
+Disposition is accepted defect, **pending exact owner authority** for revised
+preparation. Current grant covers the original frozen operating sources, not a
+new correction or replacement subject. Stop without a patch or another run.
+One new-subject setup was consumed; later live use needs explicitly authorized
+fresh setup after the corrected sources are reviewed. Preserve the existing
+owner envelope/spend decision; do not ask for it again as if absent.
+
+The bounded readiness result itself is stable and reviewed: source-qualified
+inconclusive, zero prompts/tools/tree operations, exact owned-idle archive,
+closed status and exact private-file cleanup. It does not close CGF-CR-05/AE5,
+fork proof, HA1–HA3 or the change. No unresolved live activity remains.

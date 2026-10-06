@@ -14394,3 +14394,35 @@ this bounded readiness result against 0544839e, two new JSON files plus this
 record; dependent shell-runtime-capture qualification is invalidated, while
 all unrelated Generation 2, AE1–AE4, product and plan proof stay preserved.
 Return automatically to originating Review before reporting the blocker.
+
+
+### Originating Review return for the readiness blocker
+
+Declaration: GOVERNED / change/confirm-governed-frame / osgk-change-execute;
+authority is the exact owner-approved operating envelope and automatic frozen
+readiness handoff; current workflow osgk-change-review / bounded terminal
+readiness result; approved writes findings.md/evidence.md only; branch
+change/confirm-governed-frame; relied-on result 196ae8fc09555f6c392ddc82bc64edb38350d511.
+Fresh runtime/session preflight passed. Review checks the three-path effect,
+actual binding/result joins, direct source explanation, the unstarted model
+boundary and archive/closed cleanup result. Coverage is bounded; no isolation.
+CGF-TR-02 carries the exact source observation and proposed minimum correction.
+No implementation or protected meaning is modified by this record.
+
+Nine non-model checks remain supported on their synthetic basis, but not as
+actual bridge/capture qualification. Public selected runtime/capability and
+owned-idle cleanup are locally observed. The missing-context composition is
+installed-source proof, not a model result. Actual tree freshness is inconclusive.
+Generation 2 and AE1–AE4 bases, reviewed deltas and archive-applicability,
+planning/progress and roadmap alignment are unchanged. HA1–HA3 remain closed.
+Strict OpenSpec validation and whitespace checks pass; no generated-view update
+or broad product replay is warranted. Final exclusions/source continuity are
+checked before checkpoint.
+
+The final assessment was rewritten to state the consequence first: no model
+prompt, capture mismatch, idle subject archived, permission retained. Concrete
+source/IDs, limits, unknown actual tree result and the exact correction-only
+owner choice are preserved. There is no permission expansion, hidden diagnosis,
+new replacement run, product patch or acceptance inference. This reviewed
+terminal readiness result stops for revised-source authority. Preserve
+0544839e -> 196ae8fc and add one Execute-message record successor; no push.
