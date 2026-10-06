@@ -1,5 +1,31 @@
 # CLI agent actions roadmap review baseline
 
+## Current host-conditional proof reconciliation
+
+The [October 6 fork-proof review](review-history/2026-10-06-host-conditional-fork-proof-review.md)
+records the owner-approved correction from main base
+`9dc4cd6722d4a77b826cc6f4bf6db797c81acb59`. Live native-fork proof is required
+only where the pinned supported host exposes native forking. Paseo chat-history
+transfer, Pi native forking and same-session tree navigation are distinct.
+History supplies no inherited authority; every destination qualifies itself.
+
+CGF findings and evidence at `91d2b8e5d4f420409e303c143c3c1e22e562a9af`
+support retained-history tree freshness within their tested conditions, not a
+separate native fork. Their original claims and historical failures remain
+unchanged. This roadmap correction neither asserts fork support nor proves its
+absence. Item 1 remains Active; HA1–HA3, comparative/default decisions and
+completion remain gated.
+
+Return the affected prospective proof obligations to CGF's owning Review for
+impact assessment, then any necessary Change Update -> Plan Review. That owner
+must qualify pinned host exposure, reconcile Task 50.2/AE5 and the CGF-CR-05
+whole-Item proof boundary, preserve tree evidence, and assess any related
+acceptance obligations. No plan correction, execution or acceptance is granted
+by this roadmap run. Earlier receiving locators and exact-state statements below
+are historical October 4 facts, not current change tips or new permission.
+
+## Prior reviewed strategy
+
 The [default-promotion review](review-history/2026-10-04-default-promotion-review.md) closes the owner-approved correction at immutable Authoring checkpoint `6867c0635f66c93d43bf5c32688e2bcfc766596a`. The [shared promotion rule](roadmap.md#item-1-proof-and-rollout) applies to Items 1–4: only results showing no worse correctness, authority handling and cost support default selection; worse or inconclusive results do not justify an improvement claim or promotion. Correctness acceptance remains separate. Second-packet R1 was already resolved; R2 is now resolved. Structure/link checks and bounded semantic recheck passed without runtime or model experiments.
 
 The latest episode also corrects earlier telemetry-ordering assertions: remote `31ac29856ecbe38e5a858be62a363157f476d496` is an older ancestor of local `95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd`, not its successor. Both exact objects are available locally; packet 03 must qualify the actual baseline without replacing local history with the older remote. Earlier closed records remain unchanged as history.
