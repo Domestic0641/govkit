@@ -1,7 +1,7 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
 # Available facts
 
-[Overview](README.md) · [Catalog source](facts.yaml)
+[Overview](README.md) · [Catalog source](../../config/agent-actions/facts.yaml)
 
 A fact ID names reusable collection code. The command selects routing/safety observations; the action selects additional observations. A value already collected in the invocation is reused. Catalog availability does not cause collection.
 
@@ -22,4 +22,4 @@ A fact ID names reusable collection code. The command selects routing/safety obs
 | `plan.artifacts` | Planning artifacts: ordered structured artifact inventory | Status artifact inventory | Artifact presence is structural only. |
 | `plan.progress` | Apply progress: structured total complete remaining tasks and state | Apply task progress | Task state is not proof review or acceptance. |
 
-[Supplier and provenance details](../../docs/generated/agent-action-facts.md) are available separately. Facts are evidence, not permission.
+[Supplier and provenance details](../generated/agent-action-facts.md) are available separately. Facts are evidence, not permission.

@@ -1,11 +1,11 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: continue-operate
+# Action: after-validation-operate
 
-[Overview](../README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
+[Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
-- Reusable OPERATE determination is available as context. Route: `continue-operate`.
+- Submitted OPERATE determination passed current checks. Route: `validated-operate`.
 
 ## What this action requests
 
@@ -26,13 +26,9 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
 
-Action: governance.continue-operate
+Action: governance.after-validation-operate
 
-OPERATE uses established capabilities for their accepted purposes, including related questions, diagnostics and inspection.
-
-Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and run `./osgk governance.confirm-frame establish`.
-
-Otherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.
+The OPERATE determination is semantically validated. Session-history recording is reported separately. Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
 
 
 Referenced rules:
@@ -42,7 +38,7 @@ Referenced rules:
 
 ## Editable sources
 
-- [Action YAML](continue-operate.yaml): requested facts, rules and parameter declarations.
-- [Procedure Markdown](procedures/continue-operate.md): instructions.
+- [Action YAML](../../../config/agent-actions/governance/after-validation-operate.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/after-validation-operate.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

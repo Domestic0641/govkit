@@ -1,7 +1,7 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
 # Write effects
 
-[Overview](README.md) · [Catalog source](effects.yaml)
+[Overview](README.md) · [Catalog source](../../config/agent-actions/effects.yaml)
 
 Reads are observations. Effects can change session or external state.
 

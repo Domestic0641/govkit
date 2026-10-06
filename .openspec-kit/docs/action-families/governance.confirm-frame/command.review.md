@@ -3,7 +3,7 @@
 
 Select confirmation instructions from current observations and optional native context.
 
-[Overview](../README.md) · [Agent journey](agent-journey.review.md) · [Executable definition](command.mjs)
+[Overview](README.md) · [Agent journey](agent-journey.review.md) · [Executable definition](../../../config/agent-actions/governance/command.mjs)
 
 ## Operations
 

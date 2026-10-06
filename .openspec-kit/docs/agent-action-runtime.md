@@ -66,10 +66,10 @@ proof of agent compliance. Receiving workflows retain their independent gates.
 
 ## Inspect and edit an action
 
-Start at the [adjacent Markdown overview](../config/agent-actions/README.md).
-Its [agent journey](../config/agent-actions/governance/agent-journey.review.md)
-shows when instructions arrive; the command and per-action review pages sit
-beside their editable sources and display formatted Markdown previews.
+Start at the [family documentation overview](action-families/README.md).
+Its [agent journey](action-families/governance.confirm-frame/agent-journey.review.md)
+shows when instructions arrive; the command and per-action review pages live in a dedicated documentation
+folder and link to their editable sources. Previews use formatted Markdown.
 The [HTML source view](generated/governance-actions.html) also shows Command,
 Routing, Actions and Effects. Expand advanced details for schemas, source
 hashes, suppliers, raw JSON or captured fixture outputs. Synthetic previews and

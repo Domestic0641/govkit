@@ -17,6 +17,8 @@ This copy is already installed in the current project.
   installation.
 - [Use governed branches and worktrees](docs/governed-git-lineage.md) — understand
   routine workspace mechanics, publication choices, integration, and recovery.
+- [Review command/action families](docs/action-families/README.md) — inspect
+  commands, action definitions and when instructions arrive.
 - [Pi package guide](pi/package/README.md) — understand the separately
   installed Pi extension and its bounded tools.
 

@@ -1,11 +1,11 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: after-validation-direct
+# Action: continue-direct
 
-[Overview](../README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
+[Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
-- Submitted DIRECT determination passed current checks. Route: `validated-direct`.
+- Reusable DIRECT determination is available as context. Route: `continue-direct`.
 
 ## What this action requests
 
@@ -26,9 +26,15 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
 
-Action: governance.after-validation-direct
+Action: governance.continue-direct
 
-The DIRECT determination is semantically validated. Session-history recording is reported separately. Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Apply [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) for any newly introduced protected implications, and preserve placement, overlap, security, publication and artifact-owner safeguards.
+DIRECT changes capabilities or protected meaning through actions explicitly directed or approved by the user, outside governed workflows. Related questions and inspection remain DIRECT.
+
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish`.
+
+Otherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require changing the recorded mode.
+
+Continue the approved work under the applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.
 
 
 Referenced rules:
@@ -37,7 +43,7 @@ Referenced rules:
 
 ## Editable sources
 
-- [Action YAML](after-validation-direct.yaml): requested facts, rules and parameter declarations.
-- [Procedure Markdown](procedures/after-validation-direct.md): instructions.
+- [Action YAML](../../../config/agent-actions/governance/continue-direct.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/continue-direct.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

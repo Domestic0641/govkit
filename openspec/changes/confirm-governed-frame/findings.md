@@ -5163,3 +5163,12 @@ Current owner sequence remains walkthrough before live testing; existing same-us
 
 
 Adjacent projection realization is complete mechanically: fourteen generated Markdown files, source/links/drift checks and dependent captures refreshed. Command observations and action-requested facts are now separately displayed; no current action requests internal facts. Actual owner understanding is unresolved until owner review, not asserted from generated files or passing tests. The existing family index remains unchanged as explicit membership. Accepted same-user bash trust, authentic authority, native history as context and separate live/default gates are preserved.
+
+
+## Owner supersedes adjacent projection placement — 2026-10-06
+
+Owner direction: projections mixed with real configuration/procedures are messy; use a special documentation folder for reviewing each family, and explain how it stays current. This supersedes only the prior adjacency realization, not rendered Markdown, instruction journey, source derivation or command/action observation separation.
+
+Implemented presentation correction: .openspec-kit/docs/action-families/README.md is the review entry, with shared facts/effects pages and governance.confirm-frame/ containing family overview, command/journey and nine action pages. Removed all fourteen prior generated review files from config/agent-actions; runtime YAML/code/procedures remain there unchanged. Links to editable sources, canonical rules and schemas are rebased. Runtime guide and installed-user README navigate to the documentation home. Required HTML/JSON and candidate-specific captures retain their roles.
+
+Maintenance is explicit generation after source changes, plus generator --check reporting missing/stale outputs. Existing fact-catalog fixture now also demonstrates drift refusal/restoration on the journey Markdown page. No background watcher, CI automation, new service, duplicate routing declaration or generic family loader is introduced. Source pages are not hand-edited. Actual owner comprehension and live gates remain pending; no task/spec/roadmap/authority change is selected.

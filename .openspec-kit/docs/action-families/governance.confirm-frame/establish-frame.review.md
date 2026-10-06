@@ -1,31 +1,33 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Agent instruction journey
+# Action: establish-frame
 
-[Overview](../README.md) · [Command routes](command.review.md)
+[Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
-This is a source-derived example of when instructions arrive, not a live-agent transcript. It shows a GOVERNED journey; [other modes](../README.md#action-pages) use their own continuation and after-validation actions. Formal Human Acceptance and actual Pi/Paseo qualification remain separate.
+## When delivered
 
-## What starts each turn
+- Establishment requested without a submitted state. Route: `prepared`.
+- No reusable current determination; establish fresh. Route: `fresh`.
 
-The project's managed AGENTS entry tells the agent to run confirmation before answering or dependent work. A fresh result supplies establishment instructions; a reusable result supplies continuation instructions. Only the agent interprets new user direction. If confirmation itself asks a question, its answer continues that pending confirmation under the shared exception; ordinary workflow answers confirm normally.
+## What this action requests
 
-## Timing overview
+- **Facts shown to the agent:** `git.branch`, `target.catalog`
+- **Additional action facts used without printing:** None requested by this action.
+- **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
-| When | Call | Instructions delivered |
-| --- | --- | --- |
-| Fresh/unusable context | Default retrieve | establish-frame |
-| Agent has resolved determination | establish --state | Matching after-validation action |
-| Next turn with usable context | Default retrieve | Matching continuation action |
-| Continuation detects changed mode/target/entry | Explicit establish | Establishment instructions, retaining prior context for comparison |
-| Checks/input fail | Failed command | Typed diagnostic/fix; no selected action |
 
-Fresh retrieval already supplies establishment instructions; no second prepare call is required merely to receive them again. Validation and native recording are reported separately after each operational invocation.
+Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
 
-## 1. Fresh turn: retrieve
+## Rules
 
-No usable prior determination. The default command returns establishment instructions.
+- [clarification reminder](../../../standards/workflow-rules.md#clarification-reminder) — section body included in instructions.
+- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop) — reference link delivered without its body.
+- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) — section body included in instructions.
+- [establish a governed frame](../../../standards/governed-routing.md#establish-a-governed-frame) — section body included in instructions.
+- [work during confirmation](../../../standards/workflow-rules.md#work-during-confirmation) — reference link delivered without its body.
 
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
+## Instruction preview — formatted Markdown
+
+Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
 
 Action: governance.establish-frame
 
@@ -192,55 +194,9 @@ Referenced rules:
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [work during confirmation](../../../standards/workflow-rules.md#work-during-confirmation)
 
-## 2. Submit the determination
+## Editable sources
 
-After the agent resolves current owner direction and any required confirmation, it submits mode/target/entry/provenance. The example here assumes GOVERNED and successful current checks.
+- [Action YAML](../../../config/agent-actions/governance/establish-frame.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/establish-frame.md): instructions.
 
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
-
-Action: governance.after-validation-governed
-
-The GOVERNED determination is semantically validated. Session-history recording is reported separately. Apply the user's current limits and permission before continuing.
-
-- For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
-- For the same continuing work, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
-- If that position is unclear, use workflow records, predecessor results and current user direction to resolve it. Stop affected work if it cannot be resolved safely.
-
-The receiving workflow owns readiness, action scope, placement, approval, records and handoffs. Its permitted progress does not require a frame change.
-
-Placement information: SAMPLE: matched; current and required branch change/example-change. This is not a current placement check..
-The receiving workflow must qualify the checkout before lifecycle mutation. Follow its applicable placement or handoff procedure; the frame does not waive that gate.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
-
-## 3. Next unchanged turn: retrieve
-
-Verified reusable GOVERNED history selects continuation instructions. The agent must still inspect the latest message for changed direction, restrictions or revocation.
-
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
-
-Action: governance.continue-governed
-
-GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
-
-Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
-
-Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
-
-## Changes, holds, revocation and failure
-
-Continuation is not approval to ignore the new message. The delivered procedure requires immediate obedience to stops/restrictions and establishment when meaning changes. The command never makes that semantic judgment merely from prior history. A new/fork/tree or unusable-history context returns establishment instead. A command failure stops dependent work and supplies its fix without another semantic action.
-
-## Reviewing the actual received output
-
-The pages above show current-source instruction previews. Candidate evidence separately contains SDK stdout/tool results, including variable state/fact summaries and write outcomes; those are synthetic non-model observations, not actual agent compliance. Neither view proves that the agent followed instructions. Actual Pi/Paseo observation remains required before support claims.
+Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

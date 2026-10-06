@@ -1,11 +1,11 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: continue-governed
+# Action: after-validation-read-only
 
-[Overview](../README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
+[Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
-- Reusable GOVERNED determination is available as context. Route: `continue-governed`.
+- Submitted READ-ONLY determination passed current checks. Route: `validated-read-only`.
 
 ## What this action requests
 
@@ -26,13 +26,9 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
 
-Action: governance.continue-governed
+Action: governance.after-validation-read-only
 
-GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
-
-Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
-
-Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
+The READ-ONLY determination is semantically validated. Session-history recording is reported separately. Continue the standalone answer or inspection without mutation or operational effects, including discussion of protected meaning or named targets. Reuse this understanding if the user later authorizes a workflow. Questions within already authorized work retain that work's active mode.
 
 
 Referenced rules:
@@ -42,7 +38,7 @@ Referenced rules:
 
 ## Editable sources
 
-- [Action YAML](continue-governed.yaml): requested facts, rules and parameter declarations.
-- [Procedure Markdown](procedures/continue-governed.md): instructions.
+- [Action YAML](../../../config/agent-actions/governance/after-validation-read-only.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/after-validation-read-only.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

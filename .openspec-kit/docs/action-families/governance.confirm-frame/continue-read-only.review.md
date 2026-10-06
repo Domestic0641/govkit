@@ -1,11 +1,11 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: after-validation-operate
+# Action: continue-read-only
 
-[Overview](../README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
+[Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
-- Submitted OPERATE determination passed current checks. Route: `validated-operate`.
+- Reusable READ-ONLY determination is available as context. Route: `continue-read-only`.
 
 ## What this action requests
 
@@ -26,9 +26,13 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
 
-Action: governance.after-validation-operate
+Action: governance.continue-read-only
 
-The OPERATE determination is semantically validated. Session-history recording is reported separately. Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
+READ-ONLY answers standalone questions or inspects information without mutation or operational effects. It includes discussion of protected meaning or named targets before the user authorizes work on them.
+
+Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
+
+Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
 
 
 Referenced rules:
@@ -38,7 +42,7 @@ Referenced rules:
 
 ## Editable sources
 
-- [Action YAML](after-validation-operate.yaml): requested facts, rules and parameter declarations.
-- [Procedure Markdown](procedures/after-validation-operate.md): instructions.
+- [Action YAML](../../../config/agent-actions/governance/continue-read-only.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/continue-read-only.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

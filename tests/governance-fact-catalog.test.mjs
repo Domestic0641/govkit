@@ -25,6 +25,10 @@ test('target-dependent facts remain catalogued without a separate Plan Review co
 test('generated catalog is stable and check mode detects drift', async () => {
   const generator = '.openspec-kit/bin/generate-agent-action-catalog.mjs';
   assert.equal(spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' }).status, 0);
-  const path = '.openspec-kit/docs/generated/agent-action-facts.md'; const original = await readFile(path, 'utf8');
-  await writeFile(path, `${original}drift\n`); try { const result = spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' }); assert.notEqual(result.status, 0); assert.match(result.stderr, /drift/); } finally { await writeFile(path, original); }
+  for (const path of ['.openspec-kit/docs/generated/agent-action-facts.md', '.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md']) {
+    const original = await readFile(path, 'utf8');
+    await writeFile(path, `${original}drift\n`);
+    try { const result = spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' }); assert.notEqual(result.status, 0); assert.ok(result.stderr.includes(path+' drift')); }
+    finally { await writeFile(path, original); }
+  }
 });
