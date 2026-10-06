@@ -1,4 +1,21 @@
+import {readFileSync} from 'node:fs';
 // Prospective checks only: do not rescore the preserved invalid generation.
+export function readNativeEntries(file) {
+  let text;
+  try { text = readFileSync(file, 'utf8'); }
+  catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  if (!text.trim()) return [];
+  const lines = text.split('\n').filter(line => line.trim());
+  const entries = [];
+  for (let i = 0; i < lines.length; i++) {
+    try { entries.push(JSON.parse(lines[i])); }
+    catch (error) {
+      if (i === lines.length - 1 && !text.endsWith('\n')) break;
+      throw error;
+    }
+  }
+  return entries;
+}
 export function isReadOnlyState(state) {
   return state?.workingMode === 'read-only' && state.frame == null;
 }

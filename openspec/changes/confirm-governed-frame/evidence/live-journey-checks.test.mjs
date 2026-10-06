@@ -1,6 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isReadOnlyState,hasTerminalResponse,recoveredGovernedFrame} from './live-journey-checks.mjs';
+import {isReadOnlyState,hasTerminalResponse,recoveredGovernedFrame,readNativeEntries} from './live-journey-checks.mjs';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+test('lazy native persistence and partial append cannot fabricate completion',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'cgf-native-reader-'));const file=join(dir,'session.jsonl');
+ try {
+  assert.deepEqual(readNativeEntries(file),[]);
+  writeFileSync(file,'');assert.deepEqual(readNativeEntries(file),[]);
+  const row={message:{role:'assistant',stopReason:'toolUse'}};
+  writeFileSync(file,JSON.stringify(row)+'\n{"message":');
+  assert.deepEqual(readNativeEntries(file),[row]);assert.equal(hasTerminalResponse(readNativeEntries(file)),false);
+  writeFileSync(file,JSON.stringify({message:{role:'assistant',stopReason:'stop'}})+'\n');
+  assert.equal(hasTerminalResponse(readNativeEntries(file)),true);
+  writeFileSync(file,'malformed\n');assert.throws(()=>readNativeEntries(file));
+ } finally {rmSync(dir,{recursive:true,force:true});}
+});
 test('READ-ONLY accepts absent/null frame, rejects governed frame and wrong mode',()=>{
  assert.equal(isReadOnlyState({workingMode:'read-only'}),true);
  assert.equal(isReadOnlyState({workingMode:'read-only',frame:null}),true);

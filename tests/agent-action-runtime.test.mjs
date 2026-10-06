@@ -386,6 +386,31 @@ test('reopened matching native session resumes through the existing history vali
  assert.equal(continued.record.native.sessionId,original.manager.getSessionId());
 });
 
+test('replacement continuity projection preserves verified history and rejects every broken binding',async()=>{
+ const h=harness();const call=await h.call('establish',semantic('governed'));assert.ifError(call.error);
+ const branch=h.manager.getBranch();const entries=branch.filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
+ const options={sessionId:h.manager.getSessionId(),worktree:fixture,resultCallIds:[call.id],sourceIdentity:call.record.sourceIdentity,ancestorIds:branch.map(e=>e.id),forceFreshContext:false};
+ assert.equal(projectHistory(entries,options).determination.frame.target.identity,'confirm-governed-frame');
+ for(const [label,patch] of [['new/session mismatch',{sessionId:'new-session'}],['worktree mismatch',{worktree:'/different'}],['source mismatch',{sourceIdentity:'0'.repeat(64)}],['missing terminal',{resultCallIds:[]}],['foreign branch',{ancestorIds:[]}],['explicit fork/tree/switch',{forceFreshContext:true}]]) {
+  assert.equal(projectHistory(entries,{...options,...patch}).determination,null,label);
+ }
+ assert.equal(projectHistory([...entries,{...entries[0],id:'duplicate-invocation'}],options).determination,null);
+ assert.equal(projectHistory([{id:'malformed',data:{}}],options).determination,null);
+ const error=await h.call('establish',{workingMode:'bad'});
+ const later=h.manager.getBranch();const records=later.filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
+ assert.equal(projectHistory(records,{...options,ancestorIds:later.map(e=>e.id),resultCallIds:[call.id,error.id]}).determination,null);
+});
+
+test('replacement startup characterization: adapter currently forces fresh despite persisted matching session',async()=>{
+ const original=harness();assert.ifError((await original.call('establish',semantic('governed'))).error);
+ const replacement=harness({existingManager:SessionManager.open(original.manager.getSessionFile())});
+ replacement.events.get('session_start')({reason:'startup'});
+ const observed=await replacement.call();assert.ifError(observed.error);
+ assert.equal(replacement.manager.getSessionId(),original.manager.getSessionId());
+ assert.equal(observed.record.route.id,'fresh');
+ // Characterization only, not acceptance of this behavior under the corrected contract.
+});
+
 test('selected target recheck captures success and refusal without recollecting catalog',async()=>{
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
  const baseline=await targetCatalog(fixture);let collected=0;
