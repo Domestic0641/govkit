@@ -28,6 +28,7 @@ The adjacent `config/agent-actions/governance/command.mjs` is the single command
 definition. Its ordered route entries contain the condition, executable predicate
 and selected action; execution and owner inspection consume the same entries.
 The small family index contains only ID, command module and member declarations.
+It explicitly enrolls actions; files merely present in the folder are not members.
 There is no parallel command YAML, variant matrix or configurable routing DSL.
 
 | Condition | Action |
@@ -45,7 +46,7 @@ a changed relevant value refuses validation. It is not another state store.
 Native conversation branch is distinct from Git branch; location grants no authority.
 Native session binding comes from the Pi host context, not a second mandatory
 runtime/session fact collection. Establishment displays branch and target
-candidates; repository/worktree identities remain internal safety observations.
+candidates; repository/worktree identities are command safety observations.
 
 ## Semantic input
 
@@ -65,8 +66,12 @@ proof of agent compliance. Receiving workflows retain their independent gates.
 
 ## Inspect and edit an action
 
-Open the [owner view](generated/governance-actions.html). It shows Command,
-Routing, Actions and Effects first. Expand advanced details for schemas, source
+Start at the [adjacent Markdown overview](../config/agent-actions/README.md).
+Its [agent journey](../config/agent-actions/governance/agent-journey.review.md)
+shows when instructions arrive; the command and per-action review pages sit
+beside their editable sources and display formatted Markdown previews.
+The [HTML source view](generated/governance-actions.html) also shows Command,
+Routing, Actions and Effects. Expand advanced details for schemas, source
 hashes, suppliers, raw JSON or captured fixture outputs. Synthetic previews and
 non-model SDK captures are not live agent proof. The machine JSON is comprehensive.
 

@@ -1,0 +1,48 @@
+<!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
+# Action: continue-read-only
+
+[Overview](../README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
+
+## When delivered
+
+- Reusable READ-ONLY determination is available as context. Route: `continue-read-only`.
+
+## What this action requests
+
+- **Facts shown to the agent:** None requested by this action.
+- **Additional action facts used without printing:** None requested by this action.
+- **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
+
+
+Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
+
+## Rules
+
+- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) — reference link delivered without its body.
+- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop) — reference link delivered without its body.
+- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) — reference link delivered without its body.
+
+## Instruction preview — formatted Markdown
+
+Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
+
+Action: governance.continue-read-only
+
+READ-ONLY answers standalone questions or inspects information without mutation or operational effects. It includes discussion of protected meaning or named targets before the user authorizes work on them.
+
+Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
+
+Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
+
+
+Referenced rules:
+- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
+- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
+- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
+
+## Editable sources
+
+- [Action YAML](continue-read-only.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](procedures/continue-read-only.md): instructions.
+
+Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

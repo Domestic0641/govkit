@@ -4,9 +4,7 @@ facts:
   visible:
     - "git.branch"
     - "target.catalog"
-  internal:
-    - "repository.identity"
-    - "worktree.identity"
+  internal: []
 rules:
   - path: ".openspec-kit/standards/workflow-rules.md"
     anchor: "clarification-reminder"

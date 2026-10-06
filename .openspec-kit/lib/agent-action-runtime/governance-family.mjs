@@ -25,8 +25,8 @@ export async function familyCatalog(root, definition, selected=null, factCatalog
   if(selected!==null&&!Object.hasOwn(definition.actions,selected))throw Error('catalog-action');
   const actions={};
   for(const [id,action] of Object.entries(definition.actions))if(selected===null||selected===id)actions[id]={...action,source:await readInstructionSource(root,action.procedure)};
-  const {routes,operations,guards,failures,purpose}=definition.command;
-  const result={family:definition.id,command:{path:definition.commandPath,purpose,operations,guards,failures,routes:routes.map(({id,description,action})=>({id,description,action}))},actions,factCatalog,effects,sourcePaths:definition.sourcePaths};
+  const {routes,operations,observations,guards,failures,purpose}=definition.command;
+  const result={family:definition.id,command:{path:definition.commandPath,purpose,operations,observations,guards,failures,routes:routes.map(({id,description,action})=>({id,description,action}))},actions,factCatalog,effects,sourcePaths:definition.sourcePaths};
   Object.defineProperty(result,'renderedAgent',{value:JSON.stringify(result,null,2)+'\n',enumerable:false});
   return result;
 }
