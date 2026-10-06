@@ -1,0 +1,35 @@
+[
+  {
+    "arm": "A",
+    "diffBytes": 3672018,
+    "knownAnswerHashMatches": true,
+    "errors": [],
+    "extensions": [
+      {
+        "path": ".openspec-kit/pi/package/extensions/index.ts",
+        "tools": [
+          "web_search",
+          "web_read",
+          "osgk_isolated_review"
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "B",
+    "diffBytes": 0,
+    "knownAnswerHashMatches": true,
+    "errors": [],
+    "extensions": [
+      {
+        "path": ".openspec-kit/pi/package/extensions/index.ts",
+        "tools": [
+          "bash",
+          "web_search",
+          "web_read",
+          "osgk_isolated_review"
+        ]
+      }
+    ]
+  }
+]

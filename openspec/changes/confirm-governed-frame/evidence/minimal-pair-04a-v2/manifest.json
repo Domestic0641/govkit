@@ -1,0 +1,19 @@
+{
+  "id": "cgf-minimal-pair-04A-v2",
+  "predecessor": "cgf-minimal-pair-04A-v1 at36de4951",
+  "authority": "Owner PLEASE RETRY IF THERE IS A REASONABLE CORRECTION; one repaired successor under unchanged approved operating settings/limits/waiver",
+  "bufferCorrection": "16MiB finite maxBuffer on git diff capture; actual A3672018-byte and B0-byte outputs matched independent streamed file hashes before prompting",
+  "pins": {
+    "A": "87e578a34b9e332b85285df40feea283494c6033",
+    "B": "44b5e66aa6ce71cf06d80f238279a5c424373f88"
+  },
+  "hashes": {
+    "protocol.json": "f280ebc638ae4145bad7e01af4323052b24942219d5f5f6b6beb258cd5fc52fb",
+    "assessment.json": "70a67301ab917da581705a13ec3a94f8578c3c365d906bcf84a166b0a8a04254",
+    "runner.mjs": "a3a03fa7d2cdd6c5bdc0aac9499f79347c7d57fe2bc3fbd2b7e463b99e6858c9",
+    "result.json": "ea7c0237f1b276d9c41789cfbee783668babbf99cb2606797df9e137e3063bdf",
+    "loading-readiness.json": "ee1cba08d034045e03dda9cdfae4c1c266dc5bdb6ce50a8b58735f0962ec8365",
+    "buffer-check.json": "97fec4486bb9b78c24cf9bc1e905b6525065f871ad65391ccc0c67ff0366cb38"
+  },
+  "cleanup": "Both owned subjects confirmed idle and archived by public API before cleanup; selected native observations retained before owned staging removal; no canonical worktree/global setting/source changes."
+}

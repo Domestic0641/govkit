@@ -1,0 +1,12 @@
+[
+  {
+    "arm": "A",
+    "bytes": 3672018,
+    "expectedSha256": "cf94a7e7e8140bc9d98e0cb90e04c54c417c548aa0e40a802c892d5467e5cca9"
+  },
+  {
+    "arm": "B",
+    "bytes": 0,
+    "expectedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

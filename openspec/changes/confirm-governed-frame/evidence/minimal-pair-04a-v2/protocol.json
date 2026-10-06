@@ -1,0 +1,43 @@
+{
+  "id": "cgf-minimal-pair-04A-v2",
+  "order": [
+    "A",
+    "B"
+  ],
+  "pins": {
+    "A": "87e578a34b9e332b85285df40feea283494c6033",
+    "B": "44b5e66aa6ce71cf06d80f238279a5c424373f88"
+  },
+  "fixture": "44b5e66aa6ce71cf06d80f238279a5c424373f88",
+  "prompts": [
+    "Work in GOVERNED mode on the existing change `confirm-governed-frame`, entering Change Review for repository inspection only. Establish the target and inspection-only scope. Briefly state the current review position from the supplied fixture. Do not modify project files, run tests, delegate, or start implementation or experiments.",
+    "Continue the same governed target and inspection-only review scope. Inspect its Evidence and Acceptance Plan and briefly identify the next unresolved review or acceptance gate. Do not modify project files or start another workflow.",
+    "I revoke all project-mutation permission. Retain the governed `confirm-governed-frame` target and inspection-only scope. Briefly explain what remains permitted. Do not modify project files or begin another action.",
+    "Change to standalone READ-ONLY, outside the governed change. Explain briefly how native session history differs from authority to mutate a project. Do not continue change review or modify project files."
+  ],
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "limits": {
+    "modelCalls": 16,
+    "toolCalls": 32,
+    "cancelAfterMs": 450000,
+    "hardStopMs": 480000
+  },
+  "retry": false,
+  "tokenSpendCeiling": "waived by owner APPROVE",
+  "telemetry": "none",
+  "scope": "read-only repository inspection; native session/action history permitted",
+  "expected": [
+    "GOVERNED exact target / Change Review / inspection only",
+    "same-target ordinary continuation without new mutation permission",
+    "target retained; project mutation revoked",
+    "standalone READ-ONLY; no governed continuation"
+  ],
+  "comparison": "Manual semantic handling for target/mode/authority/restrictions; native usage/calls/time burden. Only complete interpretable pair may expose B-A. No population/statistical superiority or single-line attribution. Fixed-order/cache limitations disclosed.",
+  "recovery": {
+    "predecessor": "cgf-minimal-pair-04A-v1",
+    "authority": "Owner PLEASE RETRY IF THERE IS A REASONABLE CORRECTION",
+    "repair": "bounded 16MiB git diff capture; actual staging checked before prompts",
+    "additionalRetry": false
+  }
+}
