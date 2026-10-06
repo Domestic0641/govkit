@@ -14933,3 +14933,25 @@ that exactly findings.md/evidence.md were committed, predecessor record bytes
 were preserved and the index was empty. This successor records the procedure
 failure and uses fail-fast explicit-path checkpointing. It does not authorize
 settings repair, change any experiment outcome, or relax dispatch readiness.
+
+
+## Packet 03 — no CGF plan correction required
+
+Result A: native-only evidence is permitted by the existing stable plan. Source baseline `215311c5`; human bounded context-integrated dependency review, no reviewer dispatch. Scope/effects are known and record-only; risk is overstating native sufficiency or product acceptance. Source comparison directly resolves the dependency question, while actual evidence/staging remains uncertain. Existing correctness proof is not invalidated; no alternative architecture or new lasting apparatus is selected. Complete Apply ledger reports 9/9, all_done; this is not Human Acceptance.
+
+Exact existing clauses, proposal.md:
+- AE5: “Reuse preserved live observations only for the exact narrower claims they directly establish.”
+- AE5: “Model runs, telemetry comparison and default promotion remain separately gated.”
+- Proof Method Gate: “Focused existing fixtures and collector counts are the cheapest faithful mechanical proof; no new test platform or full modes/targets/platform matrix.”
+- HA2: “Actual supported observations show holds/revocations, pending-answer handling, appropriate fresh context, non-null entry and independent admission.”
+- HA3: “Owner distinguishes synthetic previews, non-model fixtures, actual native results, allowed effects and observed outcomes.”
+
+These clauses support native evidence and separate correctness/comparison/promotion; they do not certify a future pair as sufficient. Reviewed roadmap lines 45/55/105 expressly remove full telemetry as a blanket initial-comparison dependency. Telemetry Packet 02 stable review confirms native-only admission, required usage/identity/outcomes, unknown-data rejection and optional claim-specific supplements; current-route review and operation gates remain open. Received checkpoint `695198fe020a94b411302a382067438e627d6de6`, not a telemetry-delivery pass.
+
+Preparation handoff is specified in findings.md#packet-03--reduced-evaluation-dependency-reconciliation. Replace only the earlier proposed mandatory Phoenix qualification/history arithmetic dependency in the new prospective protocol. Preserve historical protocols and failed attempts. Keep matched environment/model/reasoning, fresh sessions, identical fixture, read-only prompts, no retries/replacements, native usage/tool/time and manual semantics, finite hard stop. Phoenix absence alone cannot invalidate an interpretable pair; required missing data still can. No run, settings edit, source change, service operation, acceptance or default promotion occurred.
+
+Fresh exact-version preflight passed OpenSpec 1.8.0/healthy Doctor/canonical non-primary placement. Actual startup cwd and PASEO_AGENT_CWD match the exact registered CGF workspace. Status reports complete planning; Apply reports 9/9. Existing tracked journey dirt and untracked settings/improvement files are excluded, not repaired. Validation is record-only strict OpenSpec and whitespace; runtime reruns would add no evidence to this source-contract decision.
+
+Same-context rewrite targets: this return and the owner-facing handoff, for the owner/protocol preparer. Actual rewrite changed “dependency reconciliation admits the reduced route” to “native-only evidence is permitted; the future pair still needs qualified observations.” Retained exact clauses/pins and all staging/permission/unknown-data stops for precision. Findings explanation simplified to no plan change and one preparation handoff. No unresolved protected meaning; rewrite does not establish evaluation readiness.
+
+Checkpoint: one manual record-only review successor to relied-upon `215311c5`, exact findings.md/evidence.md only; no amendment or publication. CGF candidate and plan stay byte-identical.

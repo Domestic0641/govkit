@@ -5839,3 +5839,14 @@ default promotion are distinct outstanding decisions. The prior receipt's
 next Human Acceptance step was not an exhaustive list of remaining roadmap
 gates. CGF-CR-07 remains open until the exact comparison route is qualified and
 its evidence assessed; neither acceptance nor improvement is inferred here.
+
+
+## Packet 03 — reduced evaluation dependency reconciliation
+
+Source: owner Packet 03, human entry directly to Stage 2. Review baseline/run base: `215311c5b38b4d35db8227a1a24fb9805c77f1a4`; prior paired proposal `b09503e4`. Received reviewed roadmap `01a13beda7cef7544a881d6e1470f708bf17162f` and telemetry Packet 02 stable return at `695198fe020a94b411302a382067438e627d6de6`, preserving its substantive Update `90b68e91`. Sources inspected locally without branch integration.
+
+Disposition: accept, no change to CGF plan. Proposal AE5 permits actual native supported-route observations and claim-specific reuse; its separate telemetry-comparison gate is not a mandatory Phoenix source. Proof Method Gate chooses cheapest faithful proof; HA2 requires actual authority/recovery observations and HA3 distinguishes native results from other evidence. Design lines 78 and 96 retain separate telemetry/service boundaries, not full qualification as CGF correctness proof. No current proposal/design clause requires Phoenix. The earlier Review paired proposal's Phoenix requirements are superseded only for the initial CGF comparison; immutable protocols and prior results are not rewritten.
+
+No new roadmap-layer effect: receive the already reviewed dependency correction. Architecture, implementation, settled Governance writing, AE/HA requirements and existing correctness dispositions remain unchanged. No Change Update for symmetry. Phoenix can supplement evidence when available; telemetry-specific claims still need their own qualified sources. Missing or ambiguous necessary native observations leave the affected comparison inconclusive, never zero-filled or reconstructed.
+
+Next handoff: prepare a minimal versioned paired-evaluation successor, not dispatch. Question: does the current candidate materially reduce ordinary governed-continuation burden while no worse on target, mode, authority and restrictions? Match Pi/Paseo/model/reasoning, target fixture and read-only prompts; fresh session per arm; no retries/replacements; finite hard stop; native usage/tool/time measures plus direct manual semantic assessment. Statistical superiority, general telemetry correctness and single-line causal attribution are not claims. Preserve current candidate; any genuine correctness defect returns through normal Review/correction. Exact staging, observation qualification and dispatch authority remain independent gates. Known settings-hash mismatch remains uncorrected and cannot supply staging proof.
