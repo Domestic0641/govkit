@@ -5689,3 +5689,58 @@ Stop further preparation. The next eligible boundary is exact permission for
 one fresh setup/live observation using these reviewed sources, preserving the
 already accepted envelope and no-spend-ceiling decision and requiring actual
 readiness before prompting. This correction performs no subject or model use.
+
+
+## Actual native-tree observation Review — d4d19b62
+
+Automatic entry receives Execute d4d19b62dce6b828bf74559b5b941ea92a1b85eb
+against stable apparatus Review bd16dc0b. Coverage is **bounded**: four exact
+evidence paths, one authorized owned session, three prompts/one rewind, known
+append/capture/cleanup effects and unchanged product/plan/roadmap. Actual host
+interaction merits focused challenge, not a new whole-target implementation
+review. Its remaining uncertainty is standalone fork proof, explicitly excluded
+from the frozen claim. Reversibility and terminal ownership are demonstrated by
+idle archive/closed state. Context-integrated Stage 1 dispatches no reviewer.
+
+Stage 1 inspects the full bounded source-role/claim map, call arguments/results,
+terminal texts, runtime snapshots, native action/result joins, tree anchor and
+retained ancestry, pure eligibility cross-check, integrity and cleanup. The
+first post-tree actual envelope reports tree/freshness on the same session;
+old eligible determination/result remain ancestors while the old leaf is not.
+Actual retrieval is fresh/null and the model stops without establishment or
+implementation. Independent inspection of the archived owned native file
+reproduces every exact terminal-prefix join and retained-history eligibility;
+source/result hashes, runtime/caps, exclusion hashes and private cleanup pass.
+No hidden reasoning or unrelated source is copied. Unknown durability flags
+remain truthful; observed disk entries are not promoted to a universal fsync
+claim. Tests alone or final phrases are not the basis of this real-use result.
+
+### CGF-CR-05 actual tree correction — fulfilled within its frozen scope
+
+Stage 2 **accept / no change**: the authorized native-tree evidence correction
+is delivered and **supported within tested conditions**. It closes the actual
+supported-tree/retained-history freshness component of AE5 and Task 50.2.
+There is no discovered implementation defect, invalidated product assumption,
+new infrastructure or need for another automatic generation. The single
+observation cannot establish reliability, cost savings or default promotion.
+Generation 2, AE1–AE4 and earlier unchanged claims retain their named bases.
+The historical failed readiness and correction records remain intact.
+
+**CGF-CR-05 whole-Item fork-proof status remains open.** This was a genuine
+conversation-only tree branch in the same session, not creation of a separate
+forked session. Roadmap Item 1 explicitly names forked sessions; a successful
+tree operation cannot silently rewrite that wording. Current classification
+is **no roadmap change**: the desired proof is still pending, not satisfied.
+A proposal to change that requirement would be a roadmap-layer effect owned
+by Roadmap Develop, then any necessary Change Update/Plan Review/execution
+return. Review neither changes it nor declares unsupported ordinary fork
+capability absent merely because this protocol did not exercise it.
+
+Next owner decision: retain the separate fork-session obligation and qualify
+its smallest supported observation under separate exact permission, or
+approve Roadmap Develop reconciliation of the proof expectation. No extra run,
+new subject, roadmap/plan mutation or default/telemetry effect follows here.
+HA1–HA3 remain pending; whole-change acceptance/completion is not ready while
+that proof boundary is unresolved. The authorized observation and its bounded
+Review are complete and stable; no active owned subject/temporary observer
+remains. Return this result without further apparatus hardening.

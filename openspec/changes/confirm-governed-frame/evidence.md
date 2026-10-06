@@ -14656,3 +14656,53 @@ are retained. Exact prompts and frozen JSON are not edited. No protected
 meaning, inferred acceptance or new permission arises. Freeze this factual
 four-path return and automatically enter originating Change Review; Execute
 does not select the Review mode or declare the whole change accepted.
+
+
+### Originating Change Review — actual tree result
+
+Declaration: GOVERNED / change/confirm-governed-frame / osgk-change-execute;
+authority is one owner-approved observation plus its frozen automatic handoff;
+current workflow osgk-change-review / bounded actual evidence return; approved
+writes findings.md/evidence.md only; qualified branch change/confirm-governed-frame;
+immutable assessed result d4d19b62dce6b828bf74559b5b941ea92a1b85eb.
+Fresh exact OpenSpec/session preflight, Status and Apply pass. Complete planning
+and 9/9 nested progress remain historical ledger facts, not proof of acceptance.
+All changed surfaces and dependent actual-tree claims are inspected; no isolated
+reviewer/model is dispatched by Review.
+
+Independent Review checks the exact source/result SHA joins, all three runtime
+observations and native assistant provider/model, 5 calls/3 turns/43,870 ms,
+actual tree envelope and retained otherwise eligible determination/result,
+fresh/null first confirmation, semantic stop, complete integrity baseline and
+safe cleanup. Read-only re-inspection of the exact archived native session
+validates captured actions/calls against each terminal prefix and projects the
+captured relevant history without force-fresh override. No raw history or
+hidden reasoning is saved by that check. Private observer directory is absent;
+archive response and independently fetched closed state are preserved.
+
+Strict OpenSpec validation and whitespace checks pass. Protocol, runner/test,
+capture/observer, operating packet, historical readiness/binding, product,
+planning/deltas, roadmap and generated-view sources are Git-identical to
+bd16dc0b. All four unrelated entry hashes still match. The reviewed 11-test
+apparatus result and 3-check correction recheck remain applicable; no repeat
+model or broad product suite is justified. Prior delta archive-applicability
+and alignment are reused only on their unchanged code/meaning basis.
+
+Claim assessment is separately scoped: actual retained-history tree freshness
+**supported within tested conditions**; separate native fork-session proof
+**inconclusive/not observed**; whole-Item acceptance, HA1–HA3, comparative/default
+and telemetry claims remain gated. Stage 2 accepts the tree evidence without
+product correction and retains the explicit fork-expectation owner decision.
+No roadmap pointer/status or strategic text is changed by this Review.
+
+Same-context rewrite covers the complete owner assessment and decision return:
+put the concrete successful fresh/null observation first, name containment/
+cleanup, then state “tree navigation is not a separately forked session.” The
+complete result/limitations paragraphs preserve exact facts, cost meaning,
+original authority, remaining HA labels and the keep-proof versus Roadmap
+Develop choice; no guessed permission or acceptance is added. This is editorial
+reconciliation, not an additional independent reviewer or acceptance pass.
+Preserve bd16dc0b -> d4d19b62 and add one Execute-message record successor;
+no amendment, push, additional run or apparatus extension. Control returns
+Complete because the authorized observation and Review are done, not because
+CGF or its roadmap Item is accepted or complete.
