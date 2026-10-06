@@ -17,3 +17,17 @@ Example semantic input for authorized governed work:
 ```
 
 For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+
+For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+
+```json
+{"workingMode":"operate"}
+```
+
+```json
+{"workingMode":"direct"}
+```
+
+```json
+{"workingMode":"read-only"}
+```

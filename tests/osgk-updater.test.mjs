@@ -258,12 +258,10 @@ test('instruction migration installs the authored sources and removes only retir
   const root = await mkdtemp(join(tmpdir(), 'osgk-instruction-install-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const target = join(root, 'target'); const bundle = join(root, 'bundle');
-  const action = parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml', 'utf8'));
-  const paths = Object.values(action.actions);
-  paths.push('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml',action.command,'.openspec-kit/config/agent-actions/effects.yaml');
-  for (const path of Object.values(action.actions)) {
-    const child=parseReadableYaml(await readFile(path,'utf8'));paths.push(child.procedure);
-  }
+  const {loadAction}=await import('../.openspec-kit/lib/agent-action-runtime/action.mjs');
+  const {action}=await loadAction(process.cwd());
+  const paths=[action.commandPath,'.openspec-kit/config/agent-actions/effects.yaml'];
+  for(const child of Object.values(action.actions))paths.push(child.declaration,child.procedure);
   paths.push('.openspec-kit/templates/agent-instruction.md', '.openspec-kit/standards/governed-routing.md');
   const files = [];
   for (const path of paths) {

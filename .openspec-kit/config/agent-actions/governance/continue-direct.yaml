@@ -1,8 +1,6 @@
 id: "governance.continue-direct"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-direct.md"
-facts:
-  visible: []
-  internal: []
+facts: []
 rules:
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "determine-the-current-working-mode-and-governed-frame"

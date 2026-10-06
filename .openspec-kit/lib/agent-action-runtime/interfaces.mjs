@@ -33,7 +33,7 @@ export async function readStructuredInput({args,name,stdin=process.stdin,readFil
 }
 export function renderAgentCliResult(value) {return value.renderedAgent??(value.rendered?value.rendered+'\n':JSON.stringify(value,null,2)+'\n');}
 export function writeAgentCliSuccess(value,stream=process.stdout) {
-  if(value.kind&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:value.invocation??null,...(value.invocation?{}:{result:Object.fromEntries(Object.entries(value).filter(([k])=>!['renderedAgent','invocation'].includes(k)))}),renderedAgent:renderAgentCliResult(value)})+'\n');
+  if(value.kind&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:value.invocation??null,...(value.invocation?{}:{result:Object.fromEntries(Object.entries(value).filter(([k])=>!['renderedAgent','presentation','invocation'].includes(k)))}),presentation:value.presentation,renderedAgent:renderAgentCliResult(value)})+'\n');
   else stream.write(renderAgentCliResult(value));
 }
 export function writeCliSuccess(value,stream=process.stdout) {

@@ -77,7 +77,13 @@ test('four-mode semantic union rejects scope, frame leaks and approval tokens',(
 test('minimal definitions and safe sources share one pure renderer',async()=>{
  const {action,sourcePaths}=await loadAction(fixture);
  assert.equal(Object.keys(action.actions).length,9);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
- for(const child of Object.values(action.actions))assert.match(await renderAction(fixture,child,child.inputs?{placement:'Fixture placement'}:{}),/^Action: governance\./);
+ for(const child of Object.values(action.actions)) {
+  assert.ok(Array.isArray(child.facts));
+  const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
+  if(child.id.startsWith('governance.after-validation-')) {assert.deepEqual(child.rules,[]);assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
+  if(child.id.startsWith('governance.continue-'))for(const rule of child.rules)assert.ok(text.includes(rule.anchor));
+ }
+ assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
  assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,9);
  const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-direct.yaml'),original=await readFile(child,'utf8');
  try {await writeFile(child,original.replace('governance.continue-direct','governance.continue-operate'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
@@ -89,12 +95,20 @@ test('ordinary native bash round trip records typed result and one-call continua
  const h=harness();
  const initial=await h.call();assert.ifError(initial.error);assert.equal(initial.result.details.osgk.kind,'instructions-served');
  assert.equal(initial.record.result.determination,null);
+ assert.match(initial.result.content[0].text,/Working mode:\*\* not established/);
  const establish=await h.call('establish',semantic('governed'));assert.ifError(establish.error);
  assert.equal(establish.result.details.osgk.historyRecorded,true);
+ const output=establish.result.content[0].text;
+ assert.ok(output.indexOf('## Command result')<output.indexOf('## Selected action'));
+ assert.ok(output.indexOf('## Selected action')<output.indexOf('## Agent instructions'));
+ assert.ok(output.indexOf('History recorded: true')<output.indexOf('## Selected action'));
+ assert.ok(output.indexOf('semantically validated')<output.indexOf('## Selected action'));
+ assert.ok(!output.slice(output.indexOf('## Agent instructions')).includes('Referenced rules:'));
+ assert.ok(!output.includes('Authority evidence:'));
  assert.equal(establish.record.result.determination.workingMode,'governed');
  assert.ok(Buffer.byteLength(JSON.stringify(establish.record))<=64*1024);
  const continued=await h.call();assert.ifError(continued.error);
- assert.match(continued.result.content[0].text,/Action: governance.continue-governed/);
+ assert.match(continued.result.content[0].text,/## Selected action\n\ngovernance.continue-governed/);
  assert.equal(continued.record.result.kind,'instructions-served');
  assert.equal(continued.record.result.semanticApplicability,'not-recorded');
  assert.equal(continued.record.result.determination,null);
@@ -106,24 +120,24 @@ test('ordinary native bash round trip records typed result and one-call continua
 });
 test('matching resume/reload can continue; new/fork/tree remain fresh',async()=>{
  const h=harness();await h.call('establish',semantic('governed'));await h.call('establish',semantic('direct'));
- const direct=await h.call();assert.match(direct.result.content[0].text,/Action: governance.continue-direct/);
- h.events.get('session_tree')({});const tree=await h.call();assert.match(tree.result.content[0].text,/Action: governance.establish-frame/);
+ const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-direct/);
+ h.events.get('session_tree')({});const tree=await h.call();assert.match(tree.result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'resume'});
- assert.match((await h.call()).result.content[0].text,/Action: governance.continue-operate/);
- h.events.get('session_start')({reason:'reload'});assert.match((await h.call()).result.content[0].text,/Action: governance.continue-operate/);
- h.events.get('session_start')({reason:'new'});assert.match((await h.call()).result.content[0].text,/Action: governance.establish-frame/);
- await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'fork'});assert.match((await h.call()).result.content[0].text,/Action: governance.establish-frame/);
- h.events.get('session_before_fork')({});assert.match((await h.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-operate/);
+ h.events.get('session_start')({reason:'reload'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-operate/);
+ h.events.get('session_start')({reason:'new'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'fork'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ h.events.get('session_before_fork')({});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
 test('missing or failed native history does not refuse a valid current determination',async()=>{
  const failed=harness({appendFailure:true});
  const result=await failed.call('establish',semantic('read-only'));assert.ifError(result.error);
  assert.equal(result.result.details.osgk.determination.workingMode,'read-only');
  assert.equal(result.result.details.osgk.historyRecorded,'unknown');
- assert.match((await failed.call()).result.content[0].text,/Action: governance.establish-frame/);
- failed.events.get('session_start')({reason:'resume'});assert.match((await failed.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await failed.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ failed.events.get('session_start')({reason:'resume'});assert.match((await failed.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  const ephemeral=harness({ephemeral:true});assert.ifError((await ephemeral.call('establish',semantic('operate'))).error);
- assert.match((await ephemeral.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await ephemeral.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
 test('lost native result, duplicate identity, source drift, malformed records and cross-worktree exclude reuse',async()=>{
  const h=harness();const established=await h.call('establish',semantic('governed'));
@@ -135,7 +149,7 @@ test('lost native result, duplicate identity, source drift, malformed records an
  assert.equal(projectHistory([{id:'torn',data:{schema:'osgk-action-invocation/v1'}}],options).available,false);
  assert.throws(()=>validateActionInvocation({...established.record,inputs:{rawCommand:'secret'}}));
  const lost=await h.call('',undefined,{lostResult:true});assert.ifError(lost.error);
- assert.match((await h.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
 test('retired operations fail clearly and pure inspection has no session effects',()=>{
  for(const op of ['reset','snapshot','verify-snapshot']) {
@@ -157,7 +171,7 @@ test('current determination survives post-append ambiguity, and stale preparatio
  const good=await ambiguous.call('establish',semantic('operate'));assert.ifError(good.error);
  assert.equal(good.result.details.osgk.historyRecorded,'unknown');
  assert.ok(ambiguous.manager.getBranch().some(e=>e.customType==='osgk.action'));
- assert.match((await ambiguous.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await ambiguous.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  const h=harness();await h.call('establish');
  const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-direct.yaml'),original=await readFile(path,'utf8');
  try {
@@ -196,7 +210,7 @@ test('native disk failure and deferred persistence disclose ambiguity without in
  assert.ifError(result.error);
  assert.equal(result.result.details.osgk.determination.workingMode,'operate');
  assert.equal(result.result.details.osgk.historyRecorded,'unknown');
- assert.match((await h.call()).result.content[0].text,/Action: governance.establish-frame/);
+ assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  const deferredManager=SessionManager.create(fixture,join(fixture,'deferred-native'));
  deferredManager.appendCustomEntry('osgk.fixture',{synthetic:true});
  await assert.rejects(access(deferredManager.getSessionFile()),/ENOENT/);
@@ -326,7 +340,7 @@ test('owner branch visibility edit preserves continuation route without command 
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replace('visible: []','visible:\n    - "git.branch"'));
+  await writeFile(path,original.replace('facts: []','facts:\n  - "git.branch"'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);

@@ -27,7 +27,7 @@ Reset, snapshot and old formats have no execution compatibility.
 The adjacent `config/agent-actions/governance/command.mjs` is the single command
 definition. Its ordered route entries contain the condition, executable predicate
 and selected action; execution and owner inspection consume the same entries.
-The small family index contains only ID, command module and member declarations.
+The command module’s finite route destinations define family membership; no second YAML index is maintained.
 It explicitly enrolls actions; files merely present in the folder are not members.
 There is no parallel command YAML, variant matrix or configurable routing DSL.
 
@@ -71,7 +71,7 @@ Its [agent journey](action-families/governance.confirm-frame/agent-journey.revie
 shows when instructions arrive; the command and per-action review pages live in a dedicated documentation
 folder and link to their editable sources. Previews use formatted Markdown and
 the same complete CLI instruction formatter as execution: mode/frame summary,
-action instructions, visible facts and pre-append recording information. Values
+Command result, Selected action, then Agent instructions with requested facts and rules. The native adapter updates the result section after append. Values
 are labelled samples; Pi adds its actual append status after execution.
 The [HTML source view](generated/governance-actions.html) also shows Command,
 Routing, Actions and Effects. Expand advanced details for schemas, source
@@ -91,9 +91,7 @@ To show the already available branch observation, change only its visible facts:
 id: governance.continue-governed
 procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-governed.md
 facts:
-  visible:
-    - git.branch
-  internal: []
+  - git.branch
 rules:
   - path: .openspec-kit/standards/workflow-rules.md
     anchor: continue-or-stop

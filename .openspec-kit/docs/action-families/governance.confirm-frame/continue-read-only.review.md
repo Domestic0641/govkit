@@ -10,11 +10,10 @@
 ## What this action requests
 
 - **Facts shown to the agent:** None requested by this action.
-- **Additional action facts used without printing:** None requested by this action.
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
-Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
+Every action fact is delivered to the agent. Command observations precede selection and remain separate.
 
 ## Rules
 
@@ -24,13 +23,18 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 ## Instruction preview — formatted Markdown
 
-The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+The following is the full CLI instruction output assembled by the same formatter the command uses: Command result (mode/frame and recording status), Selected action, then Agent instructions with requested facts and rules. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently updates the result section with its actual append outcome. Links are rebased for this review file.
+
+## Command result
 
 - **Working mode:** READ-ONLY
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Action: governance.continue-read-only
+## Selected action
 
-READ-ONLY answers standalone questions or inspects information without mutation or operational effects. It includes discussion of protected meaning or named targets before the user authorizes work on them.
+governance.continue-read-only
+
+## Agent instructions
 
 Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
 
@@ -41,8 +45,6 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
-
-History context: available. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Editable sources
 

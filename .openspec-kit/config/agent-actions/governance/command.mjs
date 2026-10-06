@@ -8,7 +8,7 @@ import {qualifyTarget, classifyPlacement, selectedTargetEvidenceFromCatalog, sel
 import {resolveRoute} from '../../../lib/agent-action-runtime/routes.mjs';
 import {renderFacts} from '../../../lib/agent-action-runtime/template.mjs';
 import {createHash} from 'node:crypto';
-import {renderConfirmationHeader} from '../../../lib/agent-action-runtime/render.mjs';
+import {renderConfirmationHeader, renderActionDelivery} from '../../../lib/agent-action-runtime/render.mjs';
 
 const modes = ['governed', 'operate', 'direct', 'read-only'];
 const baseFacts = ['repository.identity', 'worktree.identity', 'git.branch'];
@@ -58,10 +58,13 @@ export function commandFailure(error) {
   const code=error.code??'internal-error';
   return {status:'error',code,diagnostic:error.message??code,knownOutcome:'No new semantic determination was validated or successfully served.',fix:error.fix??command.failures[code]??'Report the failure and stop dependent work. Do not retry blindly, replay effects or loosen file protections.',effects:error.effects??[]};
 }
-export function renderConfirmationInstructions({state,entry,body,visible,presentations,prior,recording}) {
-  const label=state?renderConfirmationHeader({result:{state}})+(state.frame?`\nAuthority evidence: ${state.frame.authority.provenance.join('\n')}\nSelected entry skill: ${entry?.path??'resolve through the current workflow'}`:''):'No applicable prior determination is available.';
-  return `${label}\n\n${body}${visible.length?`\n## Facts\n\n${renderFacts(visible,[],presentations)}`:''}\nHistory context: ${prior.available?'available':prior.reason}. Recording: ${recording.historyRecorded}; ${recording.reason}\n`;
+export function confirmationPresentation({state,body,visible,presentations,recording,action,validated=false,placement}) {
+  const summary=state?renderConfirmationHeader({result:{state}}):'- **Working mode:** not established';
+  const checks=validated?'\nDetermination semantically validated; session recording is separate.':'';
+  const location=placement?`\nPlacement check: ${placement.status}; current branch ${placement.currentBranch??'detached'}, expected ${placement.requiredBranch??'workflow-qualified'}. Checkout admission belongs to the receiving workflow.`:'';
+  return {commandResult:summary+checks+location,action,instructions:body+(visible.length?`\n## Facts\n\n${renderFacts(visible,[],presentations)}`:''),recording:{historyRecorded:recording.historyRecorded,reason:recording.reason}};
 }
+export function renderConfirmationInstructions(options) {return renderActionDelivery(confirmationPresentation(options));}
 
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
@@ -105,13 +108,13 @@ export async function runConfirmFrame(args, root, input, options={}) {
     const status=determination?'established':preparing?'prepared':'observed';
     const selected=selectRoute({status,state});
     const action=loaded.action.actions[selected.action];
-    await observations.ensure([...action.facts.visible,...action.facts.internal]);
+    await observations.ensure(action.facts);
     const result=validateWorkingResult({schema:'osgk-working-confirmation-result/v2',status,kind:determination?'determination-validated':'instructions-served',state,determination,candidateMode:state?.workingMode??null,semanticApplicability:determination?'agent-determination':'not-recorded',effects,historyRecorded:recording.historyRecorded,historyReason:recording.reason,historyDurability:recording.durability,...(placement?{placement}:{})});
-    const values=selected.action==='governance.after-validation-governed'?{placement:`${placement.status}; current branch ${placement.currentBranch??'detached'}, required ${placement.requiredBranch??'workflow-qualified'}`} : {};
-    const body=await renderAction(root,action,values);
-    const visible=observations.values().filter(f=>action.facts.visible.includes(f.definition));
+    const body=await renderAction(root,action);
+    const visible=observations.values().filter(f=>action.facts.includes(f.definition));
     const presentations=Object.fromEntries(loaded.catalog.facts.map(f=>[f.id,f]));
-    const renderedAgent=renderConfirmationInstructions({state,entry,body,visible,presentations,prior,recording});
-    return {result,renderedAgent,action:selected.action,route:{id:selected.id,action:selected.action,observations:observations.values().map(f=>f.definition)},rechecks:observations.rechecks,facts:observations.values(),inputs:determination?{determination}:{},priorDeterminationRef:prior.priorDeterminationRef};
+    const presentation=confirmationPresentation({state,body,visible,presentations,recording,action:selected.action,validated:!!determination,placement});
+    const renderedAgent=renderActionDelivery(presentation);
+    return {result,renderedAgent,presentation,action:selected.action,route:{id:selected.id,action:selected.action,observations:observations.values().map(f=>f.definition)},rechecks:observations.rechecks,facts:observations.values(),inputs:determination?{determination}:{},priorDeterminationRef:prior.priorDeterminationRef};
   },renderFailure:error=>JSON.stringify(commandFailure(error),null,2)+'\n'});
 }

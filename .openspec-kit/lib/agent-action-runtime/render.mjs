@@ -34,3 +34,10 @@ export function renderControlReturnFooter({ frame = null, disposition }) {
     `**Control returned because:** ${disposition.kind} — ${disposition.reason}`,
   ].join('\n');
 }
+
+// Typed presentation is separate from persisted invocation contracts. The adapter
+// replaces recording metadata after append; it never scrapes procedure text.
+export function renderActionDelivery(presentation, recording=presentation.recording) {
+  if(!presentation||typeof presentation.commandResult!=='string'||typeof presentation.instructions!=='string'||!/^governance\.[a-z]+(?:-[a-z]+)*$/u.test(presentation.action)||!recording||![true,false,'unknown'].includes(recording.historyRecorded)||typeof recording.reason!=='string')throw Error('action-presentation-invalid');
+  return `## Command result\n\n${presentation.commandResult}\nHistory recorded: ${recording.historyRecorded}. ${recording.reason}\n\n## Selected action\n\n${presentation.action}\n\n## Agent instructions\n\n${presentation.instructions.trim()}\n`;
+}

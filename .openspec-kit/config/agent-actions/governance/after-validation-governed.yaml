@@ -1,19 +1,4 @@
 id: "governance.after-validation-governed"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md"
-facts:
-  visible: []
-  internal: []
-rules:
-  - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "determine-the-current-working-mode-and-governed-frame"
-    delivery: "reference"
-  - path: ".openspec-kit/standards/workflow-rules.md"
-    anchor: "continue-or-stop"
-    delivery: "reference"
-  - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "working-mode-transition-approval"
-    delivery: "reference"
-inputs:
-  placement:
-    type: "string"
-    provenance: "actual placement result"
+facts: []
+rules: []

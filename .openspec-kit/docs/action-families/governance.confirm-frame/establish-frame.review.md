@@ -11,11 +11,10 @@
 ## What this action requests
 
 - **Facts shown to the agent:** `git.branch`, `target.catalog`
-- **Additional action facts used without printing:** None requested by this action.
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
-Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
+Every action fact is delivered to the agent. Command observations precede selection and remain separate.
 
 ## Rules
 
@@ -27,11 +26,18 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 ## Instruction preview — formatted Markdown
 
-The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+The following is the full CLI instruction output assembled by the same formatter the command uses: Command result (mode/frame and recording status), Selected action, then Agent instructions with requested facts and rules. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently updates the result section with its actual append outcome. Links are rebased for this review file.
 
-No applicable prior determination is available.
+## Command result
 
-Action: governance.establish-frame
+- **Working mode:** not established
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+## Selected action
+
+governance.establish-frame
+
+## Agent instructions
 
 **Establish or update the working state**
 
@@ -57,6 +63,20 @@ Example semantic input for authorized governed work:
 ```
 
 For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+
+For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+
+```json
+{"workingMode":"operate"}
+```
+
+```json
+{"workingMode":"direct"}
+```
+
+```json
+{"workingMode":"read-only"}
+```
 
 ## Determine the current working mode and governed frame
 
@@ -225,7 +245,6 @@ Coverage: complete for inspected local sources. SAMPLE catalog for the preview; 
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
-History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Editable sources
 

@@ -1253,3 +1253,7 @@ These clauses are candidate consolidation text, not an accepted final rule or ch
 - Resource routing: AGENTS key entry points; skills/actions conditional links. No separate standards table in workflow-rules is selected.
 
 No confirmation-specific shared chapter should survive merely because it existed. Retain only unique applicable behavior at the appropriate owner; exact source coverage and entry-order requirements determine what is still needed. This supports roadmap Item 1's small owner-manageable model without another engine rewrite.
+
+## OF63 — Immediate action refinement and external-only rule review — 2026-10-06
+
+Owner lifts the organizational hold only for the agreed framework/governance-action bucket and requests comprehensive external advisory of shared-rule recommendations. The exact latest source and bucket/rule-by-rule coverage are preserved in [workflow-rule-owner-advisory.md](workflow-rule-owner-advisory.md). OF23–OF62 earlier “not applied” receipts remain historical truth; this successor records their immediate-bucket disposition, not retroactive permission. OF61 supersedes the tentative shared-standards-table idea. No shared rules, AGENTS/template or clarification-source relocation is applied; no live/HA/telemetry authority is inferred.

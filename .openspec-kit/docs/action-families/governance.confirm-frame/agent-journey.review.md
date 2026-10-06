@@ -40,7 +40,6 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
 | Facts shown | `git.branch`, `target.catalog` Collected through the shared catalog only if missing. |
-| Additional unprinted action facts | None requested by this action. |
 | Rule: clarification reminder | [Canonical section](../../../standards/workflow-rules.md#clarification-reminder); body inserted. |
 | Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
 | Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); body inserted. |
@@ -54,9 +53,16 @@ Complete CLI instructions are below, including sample frame/facts and pre-append
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
 
-No applicable prior determination is available.
+## Command result
 
-Action: governance.establish-frame
+- **Working mode:** not established
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+## Selected action
+
+governance.establish-frame
+
+## Agent instructions
 
 **Establish or update the working state**
 
@@ -82,6 +88,20 @@ Example semantic input for authorized governed work:
 ```
 
 For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+
+For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+
+```json
+{"workingMode":"operate"}
+```
+
+```json
+{"workingMode":"direct"}
+```
+
+```json
+{"workingMode":"read-only"}
+```
 
 ## Determine the current working mode and governed frame
 
@@ -250,7 +270,6 @@ Coverage: complete for inspected local sources. SAMPLE catalog for the preview; 
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
-History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 </details>
 
@@ -307,12 +326,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Additional unprinted action facts | None requested by this action. |
-| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
-| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
-| Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
 
-The command also supplies its placement-check string. The renderer replaces `{{placement}}` before delivery; the agent never fills this placeholder itself.
 
 ### What the agent receives
 
@@ -321,32 +335,27 @@ Complete CLI instructions are below, including sample frame/facts and pre-append
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
 
+## Command result
+
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
 - **Authorized workflow:** osgk-change-execute
-Authority evidence: SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.
-Selected entry skill: .agents/skills/osgk-change-execute/SKILL.md
+Determination semantically validated; session recording is separate.
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Action: governance.after-validation-governed
+## Selected action
 
-The GOVERNED determination is semantically validated. Session-history recording is reported separately. Apply the user's current limits and permission before continuing.
+governance.after-validation-governed
+
+## Agent instructions
+
+Apply the user's current limits and permission before continuing.
 
 - For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
 - For the same continuing work, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
 - If that position is unclear, use workflow records, predecessor results and current user direction to resolve it. Stop affected work if it cannot be resolved safely.
 
 The receiving workflow owns readiness, action scope, placement, approval, records and handoffs. Its permitted progress does not require a frame change.
-
-Placement information: SAMPLE: matched; current and required branch change/example-change. This is not a current placement check..
-The receiving workflow must qualify the checkout before lifecycle mutation. Follow its applicable placement or handoff procedure; the frame does not waive that gate.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
-
-History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 </details>
 
@@ -383,7 +392,6 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-governed.md](../../../config/agent-actions/governance/procedures/continue-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Additional unprinted action facts | None requested by this action. |
 | Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
 | Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
 | Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
@@ -395,15 +403,18 @@ Complete CLI instructions are below, including sample frame/facts and pre-append
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
 
+## Command result
+
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
 - **Authorized workflow:** osgk-change-execute
-Authority evidence: SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.
-Selected entry skill: resolve through the current workflow
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Action: governance.continue-governed
+## Selected action
 
-GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
+governance.continue-governed
+
+## Agent instructions
 
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
 
@@ -414,8 +425,6 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
-
-History context: available. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 </details>
 

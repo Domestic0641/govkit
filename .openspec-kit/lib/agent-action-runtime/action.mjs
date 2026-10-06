@@ -30,11 +30,10 @@ async function schemaSources(root) {
 }
 export async function loadAction(root,id='governance.confirm-frame') {
   if(id!==command.id)throw Error('unknown-action');
-  const indexPath=`.openspec-kit/config/agent-actions/${id}.yaml`;
-  const index=parseReadableYaml(await readFile(await containedFile(root,indexPath),'utf8'));
-  exact(index,['id','command','actions']);
-  if(index.id!==id||index.command!=='.openspec-kit/config/agent-actions/governance/command.mjs'||!Array.isArray(index.actions)||new Set(index.actions).size!==index.actions.length)throw Error('action-index-invalid');
-  await containedFile(root,index.command);
+  const commandPath='.openspec-kit/config/agent-actions/governance/command.mjs';
+  await containedFile(root,commandPath);
+  const members=[...new Set(command.routes.map(route=>route.action))];
+  if(members.some(id=>typeof id!=='string'||!/^governance\.[a-z]+(?:-[a-z]+)*$/u.test(id)))throw Error('unsafe-action-child');
   const catalog=parseReadableYaml(await readFile(await containedFile(root,'.openspec-kit/config/agent-actions/facts.yaml'),'utf8'));
   const known=new Set();
   for(const fact of catalog.facts) {
@@ -48,13 +47,14 @@ export async function loadAction(root,id='governance.confirm-frame') {
     if(effect.id!=='native-action-entry-append'||Object.values(effect).some(v=>typeof v!=='string'||!v))throw Error('effect-catalog-invalid');
     const [path,symbol]=effect.owner.split('#');if(!symbol||!(await readFile(await containedFile(root,path),'utf8')).includes(`function ${symbol}(`))throw Error('effect-owner-invalid');
   }
-  const actions={},sourcePaths=[indexPath,index.command,'.openspec-kit/config/agent-actions/facts.yaml','.openspec-kit/config/agent-actions/effects.yaml',...await schemaSources(root)];
-  for(const path of index.actions) {
+  const actions={},sourcePaths=[commandPath,'.openspec-kit/config/agent-actions/facts.yaml','.openspec-kit/config/agent-actions/effects.yaml',...await schemaSources(root)];
+  for(const member of members) {
+    const path=`.openspec-kit/config/agent-actions/governance/${member.slice(11)}.yaml`;
     if(!path.startsWith('.openspec-kit/config/agent-actions/governance/')||!path.endsWith('.yaml'))throw Error('unsafe-action-child');
     const child=parseReadableYaml(await readFile(await containedFile(root,path),'utf8'));
-    exact(child,['id','procedure','facts','rules'],['inputs']);exact(child.facts,['visible','internal']);
-    if(!/^governance\.[a-z]+(?:-[a-z]+)*$/u.test(child.id)||actions[child.id]||path!==`.openspec-kit/config/agent-actions/governance/${child.id.slice(11)}.yaml`)throw Error('action-child-family-mismatch');
-    for(const ids of Object.values(child.facts))if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!known.has(id)))throw Error('unknown-action-fact');
+    exact(child,['id','procedure','facts','rules'],['inputs']);
+    if(child.id!==member||!/^governance\.[a-z]+(?:-[a-z]+)*$/u.test(child.id)||actions[child.id]||path!==`.openspec-kit/config/agent-actions/governance/${child.id.slice(11)}.yaml`)throw Error('action-child-family-mismatch');
+    if(!Array.isArray(child.facts)||new Set(child.facts).size!==child.facts.length||child.facts.some(id=>!known.has(id)))throw Error('unknown-action-fact');
     if(!Array.isArray(child.rules))throw Error('action-rules-invalid');
     const source=await readInstructionSource(root,child.procedure);
     const ruleIds=new Set();
@@ -72,7 +72,7 @@ export async function loadAction(root,id='governance.confirm-frame') {
   }
   for(const route of command.routes)if(!actions[route.action])throw Error('command-action-missing');
   for(const op of Object.values(command.operations))if(op.effects.some(id=>!effects.some(e=>e.id===id)))throw Error('unknown-command-effect');
-  const action={id,command,commandPath:index.command,actions};
+  const action={id,command,commandPath,actions};
   Object.defineProperty(action,'sourcePaths',{value:[...new Set(sourcePaths)],enumerable:false});
   return {action,catalog,effects,sourcePaths:action.sourcePaths};
 }
@@ -101,7 +101,7 @@ export async function serveAction({root,loaded,operation,native,resolveResult,re
       resolved.result.historyRecorded=false;resolved.result.historyReason='Compact entry exceeds 64 KiB; valid current determination remains valid.';resolved.result.historyDurability='unavailable';
       resolved.result.effects=[{...effects[0],outcome:'unavailable',reason:resolved.result.historyReason}];
     }
-    return {...resolved.result,renderedAgent:resolved.renderedAgent,invocation};
+    return {...resolved.result,renderedAgent:resolved.renderedAgent,presentation:resolved.presentation,invocation};
   } catch(error) {
     error.effects=effects;
     const failure={status:'error',code:error.code??'internal-error',diagnostic:error.message,knownOutcome:'No new semantic determination was successfully served.',fix:error.fix??loaded.action.command?.failures?.[error.code]??'Report the failure and stop dependent work. Do not retry blindly or replay effects.',effects},renderedAgent=renderFailure?await renderFailure(error):JSON.stringify(failure,null,2)+'\n';

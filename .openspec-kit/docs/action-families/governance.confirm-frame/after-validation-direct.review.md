@@ -10,34 +10,32 @@
 ## What this action requests
 
 - **Facts shown to the agent:** None requested by this action.
-- **Additional action facts used without printing:** None requested by this action.
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
-Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
+Every action fact is delivered to the agent. Command observations precede selection and remain separate.
 
 ## Rules
 
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) — reference link delivered without its body.
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop) — reference link delivered without its body.
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) — reference link delivered without its body.
+
 
 ## Instruction preview — formatted Markdown
 
-The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+The following is the full CLI instruction output assembled by the same formatter the command uses: Command result (mode/frame and recording status), Selected action, then Agent instructions with requested facts and rules. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently updates the result section with its actual append outcome. Links are rebased for this review file.
+
+## Command result
 
 - **Working mode:** DIRECT
+Determination semantically validated; session recording is separate.
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Action: governance.after-validation-direct
+## Selected action
 
-The DIRECT determination is semantically validated. Session-history recording is reported separately. Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Apply [Working-mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) for any newly introduced protected implications, and preserve placement, overlap, security, publication and artifact-owner safeguards.
+governance.after-validation-direct
 
+## Agent instructions
 
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-
-History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
+Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Preserve placement, overlap, security, publication and artifact-owner safeguards.
 
 ## Editable sources
 

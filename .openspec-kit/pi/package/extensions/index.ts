@@ -407,7 +407,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);
             historyUncertain = true;
-            return {...toolResult,content:[{type:"text",text:transport.renderedAgent+"\nHistory recorded: false. "+result.historyReason+"\n"}],details:{...toolResult?.details,osgk:result}};
+            return {...toolResult,content:[{type:"text",text:transport.presentation?(await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded:false,reason:result.historyReason}):transport.renderedAgent}],details:{...toolResult?.details,osgk:result}};
           }
           const {validateActionInvocation} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
           const record = validateActionInvocation(transport.invocation);
@@ -426,7 +426,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (historyRecorded !== true) historyUncertain = true;
           if (record.result.determination && historyRecorded === true) forceFresh = false;
           const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
-          const rendered = transport.renderedAgent + "\nHistory recorded: " + historyRecorded + ". " + reason + "\n";
+          const rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
           if (nativeError) {
             const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:"Report the native failure and stop dependent work; do not replay effects."}),effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
             throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});

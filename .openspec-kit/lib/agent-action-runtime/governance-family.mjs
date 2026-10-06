@@ -19,7 +19,7 @@ export async function renderAction(root, action, values={}) {
     .map(rule => ({label: rule.anchor.replaceAll('-', ' '), locator: posix.relative(posix.dirname(action.procedure), rule.path)+'#'+rule.anchor}))
     .filter(rule => !body.includes(']('+rule.locator+')'));
   if (references.length) body += '\n\nReferenced rules:\n'+references.map(rule => `- [${rule.label}](${rule.locator})`).join('\n');
-  return `Action: ${action.id}\n\n${body.trim()}\n`;
+  return `${body.trim()}\n`;
 }
 export async function familyCatalog(root, definition, selected=null, factCatalog=null, effects=[]) {
   if(selected!==null&&!Object.hasOwn(definition.actions,selected))throw Error('catalog-action');

@@ -1,10 +1,8 @@
 id: "governance.establish-frame"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md"
 facts:
-  visible:
-    - "git.branch"
-    - "target.catalog"
-  internal: []
+  - "git.branch"
+  - "target.catalog"
 rules:
   - path: ".openspec-kit/standards/workflow-rules.md"
     anchor: "clarification-reminder"
