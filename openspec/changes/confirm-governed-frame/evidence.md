@@ -13597,3 +13597,14 @@ Same-context rewrite targets: adjacent overview, command observations/conditions
 
 
 Adjacent-projection packaging follow-up: runtime native capture passed 24/24 at 6082464d; package run passed 32/33, with currentReleaseManifest failing in batchBlobs. Independent git cat-file --batch reproduced status null/ENOBUFS at approximately 1.06 MiB captured output: managed source now exceeds Node's default 1 MiB subprocess buffer. The existing release manifest reader receives a finite explicit 16 MiB limit and retains visible failure, adding the native error code to diagnostics. This is a bounded distribution-coherence fix for the added documentation, not a release/publication action or new framework. Repeat the named existing release/package checks before final proof; preserve the failed attempt.
+
+
+## Adjacent Markdown projections — final candidate evidence, 2026-10-06
+
+Projection source checkpoint `6082464d684159d5d1cbac99c5208361e0e374e1`, followed by packaging-limit correction at `b5cd9fa0b85e70a6022dcde6d648dd8f8643edad`. The source manifest and SDK capture bind the latter exact checkpoint with action source identity `e9fa94c9d1eb1aadbdec79933d4a7d27bd341052642bb1d83195aa600443d520`. No action-runtime source changed between projection source commit and packaging correction.
+
+Final evidence: focused runtime/fact-catalog/Pi 50/50, committed-source native recapture 24/24, package/distribution/updater/release 33/33. Logs: evidence/markdown-projections-focused.tap.gz, markdown-projections-native.tap.gz, markdown-projections-package.tap.gz. The earlier 32/33 package failure and independently reproduced ENOBUFS remain recorded above; bounded-reader fix resolved that named failure. No broad unrelated tests, model calls, live route or service was run.
+
+Regenerated SDK evidence has 54 calls/nine previews; all existing manifest source and capture/HTML hashes verify. All fourteen adjacent Markdown files equal the committed source-checkpoint bytes and pass generation drift check. Their 178 local file links resolve, including links rebased from included canonical rules. Strict OpenSpec and whitespace checks pass. Existing prepared-journey SHA256 remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c, excluded and untouched.
+
+The owner overview and agent journey now live beside definitions, outside the change evidence directory. Per-action previews are formatted Markdown, generated from the same renderer, with explicit sample/dynamic-output limits. Change-local captured views remain candidate evidence, not the management home. No HA1 comprehension or authentic behavioral proof is inferred. Owner journey review is the next requested gate; live qualification and final completed-delivery handoff remain Tasks 50.2/51.1.
