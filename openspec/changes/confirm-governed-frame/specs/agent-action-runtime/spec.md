@@ -117,9 +117,7 @@ Confirmation SHALL NOT persist or require a transient `Next` frame field or stor
 
 ### Requirement: Successful establishment renders one canonical initial handoff
 
-Successful establishment SHALL select the declared governance.after-establishment
-procedure, with mode/entry/qualified placement sections derived from validated
-results. Its complete source-owned guidance SHALL present conditional genuine
+Successful semantic validation of a submitted determination SHALL select the applicable declared governance.after-validation-* action and its complete procedure. Mode and qualified placement data SHALL derive from validated results; native history recording SHALL be reported separately, not implied by action naming. Its complete source-owned guidance SHALL present conditional genuine
 initial/new skill admission, same-continuing-work current-gate restoration and
 uncertain-position reconstruction. The agent SHALL qualify these branches from
 authentic conversation and workflow-owned records/predecessor results/direction;
@@ -127,18 +125,17 @@ the runtime SHALL NOT infer them from entry or accept a trusted restoration flag
 Entry routes SHALL remain the sole inventory; resolution SHALL validate member,
 route naming, safe real skill path/file/frontmatter and return route/path/display/
 purpose metadata. Substantive receiving instructions SHALL belong to the declared
-procedure, not resolver code. Non-null output SHALL show validated entry/skill,
-target/provenance and independent receiver gate; null SHALL admit no lifecycle.
+procedure, not resolver code. GOVERNED output SHALL show its validated non-null entry/skill, target/provenance and independent receiver gate; null entry SHALL be rejected before successful validation.
 Preserve current structured/readable values/effects and truthful actual placement/
-partial-persistence recovery without storing workflow progress in the semantic frame.
+partial-recording diagnostics without storing workflow progress in the semantic frame.
 
 #### Scenario: Every canonical route receives the shared handoff
 - **WHEN** an initial or genuinely new GOVERNED destination with compatible non-null entry from the canonical Entry routes table is established successfully
-- **THEN** the declared post-establishment procedure names the validated route/skill and conditionally instructs initial admission without granting readiness or effects
+- **THEN** the declared post-validation procedure names the validated route/skill and conditionally instructs initial admission without granting readiness or effects
 
 #### Scenario: Null entry has no lifecycle handoff
-- **WHEN** legacy-compatible GOVERNED input has null authorizedEntry
-- **THEN** rendering explicitly enters no lifecycle skill and continues discussion/inspection of the confirmed target only
+- **WHEN** submitted GOVERNED input has null authorizedEntry
+- **THEN** validation rejects it with a typed diagnostic/fix and no successful handoff or compatibility discussion action
 
 #### Scenario: Selected route or skill is invalid
 - **WHEN** the route is outside the canonical inventory or the skill file is missing, unsafe, linked or has mismatched frontmatter
@@ -223,7 +220,7 @@ One common runtime SHALL load finite safe definitions, validate supported input/
 
 ### Requirement: Invocation and pure rendering have distinct truthful effects
 
-Pure rendering of supplied context SHALL have no operational effects. An ordinary invocation MAY read facts/history and write its private record; project-read-only effect does not make it wholly read-only. Result effects SHALL identify actual writes/reads/partial outcomes, separately from permitted effects and later agent actions. Catalog and owner preview SHALL have no session-directory/history/lock/model/network/project effects.
+Pure rendering/inspection SHALL have no state-changing effects; source reads SHALL be inspection IO. An ordinary invocation MAY acquire fact/history observations and attempt native action-history append. Observation reads SHALL remain separate from side effects. Result effects SHALL identify actual write attempts/outcomes/uncertainty, separately from allowed capability and later agent actions. Catalog/owner preview SHALL create no session storage/history/lock, model/network or project mutation.
 
 #### Scenario: READ-ONLY context is served
 - **WHEN** an operational invocation serves READ-ONLY instructions
@@ -348,7 +345,7 @@ visible facts with an actual decision purpose, and explicitly included rule bodi
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
 Continue or stop/initial-entry/completion bodies. The original clarification reminder SHALL appear once after the establishment
-opening paragraph, not in healthy, after-establishment or recovery output. Acquisition and establishment
+opening paragraph, not in healthy, after-validation or typed failure output. Acquisition and establishment
 preparation SHALL expose qualified target catalog/coverage; preparation supplies prior determinations as comparison context. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
 Unavailable/failed context SHALL be truthful, never an invented placeholder.
@@ -367,7 +364,7 @@ Unavailable/failed context SHALL be truthful, never an invented placeholder.
 
 ### Requirement: Every failure states its fix
 Every failure the CLI prints SHALL include a `fix` line naming the exact next
-command or decision. The declared recovery action SHALL own prescriptive fixes and finite known-outcome sections for agent-facing failures; diagnostic codes/details may remain factual runtime output. A broken-manifest bootstrap SHALL stop dependent work and state only actual known effects. Any other coded failure SHALL keep its code and
+command or decision. A finite command-owned failure/fix table SHALL supply prescriptive fixes and known-outcome diagnostics through shared rendering. A failed routing, validation or serving operation SHALL return typed status:error, code, diagnostic, knownOutcome, fix and actual write-effect outcomes; it SHALL NOT select a semantic recovery action solely to render failure text or claim successful delivery from an error. A later recording failure SHALL remain a side-effect outcome and SHALL NOT erase a validated determination or successfully served action. A broken-manifest bootstrap SHALL stop dependent work and state only actual known effects. Any other coded failure SHALL keep its code and
 receive a general fix that says to report it and not to retry blindly or
 loosen file protections; an uncoded exception SHALL be reported as
 `internal-error` with that general fix. Every operation SHALL accept `--help`,
@@ -397,14 +394,11 @@ the current result as established.
 
 ### Requirement: Individually inspectable Governance action family
 
-A small authoritative family index SHALL identify its command and member actions. Each materially distinct Governance instruction contract SHALL have a separately editable action declaration and procedure. Mode-specific continuation and post-establishment SHALL use separate actions, not finite section variants. Actions SHALL own requested facts, actual supplied data and canonical rule references; agent intent/workflow/scope SHALL remain procedure judgment, not runtime pseudo-inputs. Runtime SHALL NOT solely own substantive
-normal-path or prescriptive recovery instructions, except minimal manifest-unavailable
-stop. Catalog SHALL expose inventory, complete sections, inputs/provenance, rules,
-command routes/edges, effect contracts and implementation locators without operational session, lock, history, model, daemon or target qualification. No new public executable
+A small authoritative family index SHALL identify its command and member actions. Each materially distinct Governance instruction contract SHALL have a separately editable action declaration and procedure. Mode-specific continuation and post-validation SHALL use separate actions, not finite section variants. Actions SHALL own requested facts, actual supplied data and canonical rule references; agent intent/workflow/scope SHALL remain procedure judgment, not runtime pseudo-inputs. Procedures SHALL own substantive normal-path instructions; the single command descriptor SHALL own finite failure/fix diagnostics, with minimal source-unavailable stop. Machine inspection MAY expose complete validated contracts. Default owner projection SHALL expose command operations, routing, complete procedures, requested observations, rule references and state-changing effects; schemas/supplier/provenance/hash/implementation internals SHALL be expandable rather than necessary to understand the model. Inspection SHALL perform no operational session/history/lock/model/network or target qualification. No new public executable
 is required per semantic action.
 
-#### Scenario: Owner inspects post-establishment guidance
-- **WHEN** an owner inspects a mode-specific post-establishment action in the shared catalog
+#### Scenario: Owner inspects post-validation guidance
+- **WHEN** an owner inspects a mode-specific post-validation action in the shared catalog
 - **THEN** its complete procedure and actual-data provenance are available without evaluating a variant matrix or creating session state
 
 #### Scenario: Resolver is metadata only
@@ -479,15 +473,15 @@ Each materially distinct semantic action SHALL have one manageable declaration a
 
 ### Requirement: Commands and actions are adjacent and routing is auditable
 
-Governance command definitions and implementing code SHALL be adjacent to the actions they route to. Shared machinery SHALL own fact collection, assembly, validation and host integration. Routing SHALL depend only on validated mechanical observations/result context, not inferred owner intent, workflow readiness or permission. The owner projection SHALL expose exact conditions in execution order, guards, destinations, inputs, implementation locators/source identity and captured route evidence. Descriptive declarations SHALL NOT be presented as proof of executable reachability. Catalog and formatting utilities SHALL remain distinct from operational governance routing; the redundant standalone partial-header operation SHALL be retired while complete declaration/footer obligations remain.
+The governance family index SHALL identify the family, its single implementing command module and member action declarations. The command module SHALL be adjacent to those actions and SHALL own operations/options, ordered routing predicates and owner-readable conditions, guards, destinations and failure/fix descriptions. Execution and pure management projection SHALL consume the same finite descriptor; no parallel YAML command/routing authority or executable YAML DSL is required. Shared machinery SHALL own fact collection, assembly, validation and host integration. Routing SHALL use validated mechanical observations/result context, not infer owner intent/readiness/permission. Default view SHALL show plain condition → action; advanced detail exposes exact IDs, observations, code/checkpoint and captured route evidence. Pure catalog/formatting remain separate from operational routing; redundant standalone partial-header is retired while complete declaration/footer duties remain.
 
 #### Scenario: Owner audits a route
 - **WHEN** an owner inspects confirmation routing
 - **THEN** the projection explains conditions, precedence and the actual destination and links the code/checkpoint without requiring interpretation of an elaborate family schema
 
 #### Scenario: Unreachable declaration is discovered
-- **WHEN** a declared recovery route has no runtime selection path
-- **THEN** it is removed or implemented under reviewed scope and is not labelled exercised from a synthetic preview
+- **WHEN** a finite command route has no reachable or deliberately rejected condition
+- **THEN** it is corrected or removed and not labelled exercised from a synthetic preview; failure diagnostics do not add a recovery action
 
 #### Scenario: Utility is inspected
 - **WHEN** catalog or supplied-data formatting is invoked
@@ -495,7 +489,7 @@ Governance command definitions and implementing code SHALL be adjacent to the ac
 
 ### Requirement: Mechanical effects have one catalog and truthful outcomes
 
-One shared finite effect catalog SHALL define each effect's meaning, implementation owner, applicability and outcome evidence. Operations SHALL reference allowed capabilities; actual invocation/adapter results SHALL separately report attempts and performed, skipped/unavailable, failed or uncertain outcomes. Native append pending, memory visibility and disk durability SHALL remain distinct. An effect declaration SHALL NOT claim a sandbox or authorize later agent work. Source-only inspection SHALL distinguish its source reads from operational writes. Empty effect metadata SHALL NOT obscure actual operational IO.
+One shared finite effect catalog SHALL describe mechanical capabilities that may change session/external state, initially native-action-entry-append. Observation/source/history reads SHALL remain observations or inspection IO, not effects. The single command module SHALL declare allowed effects; actual invocation/adapter results SHALL independently report attempted yes/no, outcome performed/failed/unavailable/uncertain, evidence/reason and relevant durability. Native append pending, memory visibility and proven disk durability SHALL remain distinct. Capability declarations SHALL NOT sandbox code or grant later agent authority. Pure inspection SHALL report effects none and source reads separately. Recording failure SHALL NOT invalidate successful semantic validation; metadata SHALL truthfully describe actual write attempts rather than falsely claim every allowed capability was performed.
 
 #### Scenario: Append is unavailable
 - **WHEN** invocation validates a determination without a qualified native append route
@@ -515,8 +509,21 @@ Strict GOVERNED state SHALL require a compatible non-null entry with provenance.
 
 ### Requirement: The owner can manage the essential action model
 
-Documentation and management projection SHALL explain commands, actions and pure utilities, show a bounded fact/rule edit and route/effect inspection, and expose internal implementation detail on demand. Owner comprehension SHALL be demonstrated through independent explanation and management, not inferred from source-byte equality or successful generation. Agent-context responsibilities SHALL be expressed in procedures/rules rather than fictitious data-input declarations.
+Documentation and default management projection SHALL provide Command/Routing/Actions/Effects surfaces, with maintainers' schema/supplier/provenance/hash/source/raw-JSON detail expandable. They SHALL show a bounded fact/rule edit through one action declaration and/or procedure/reference without routing-code changes unless routing is intentionally changed. Owner comprehension SHALL be observed through independent ordinary-view/documentation use without immediate answer coaching, not inferred from source-byte equality or successful generation. Agent-context responsibilities SHALL be expressed in procedures/rules rather than fictitious data-input declarations.
 
 #### Scenario: Owner manages an action
 - **WHEN** the owner follows the documented bounded editing example
 - **THEN** required procedure/fact/rule owners and validation steps are discoverable without reading runtime code to reconstruct the model
+
+
+### Requirement: Post-validation instructions do not imply native persistence
+
+Successful submitted semantic determination SHALL select its mode-specific after-validation action. Native history append availability, outcome and durability SHALL be separate observations of the permitted write. Failure before successful semantic validation/action serving SHALL return typed command diagnostics/fix without a semantic recovery action. A later append failure or unknown durability SHALL leave otherwise valid semantic results valid and disclose recording uncertainty; lost output SHALL never justify effect replay or restored permission.
+
+#### Scenario: Valid determination and failed recording
+- **WHEN** semantic validation/action serving succeeds but native append fails or remains uncertain
+- **THEN** the validated result remains valid, the recording outcome is separately disclosed, and no recovery action or replay is inferred
+
+#### Scenario: Validation fails before action delivery
+- **WHEN** submitted input fails a required current check
+- **THEN** command returns typed failure/known outcome/fix without successful after-validation or recovery selection

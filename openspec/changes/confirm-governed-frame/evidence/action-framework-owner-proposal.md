@@ -1,3 +1,5 @@
+> Current controlling realization: [current design](../design.md), [current proposal](../proposal.md), [delivery tasks](../tasks.md) and the [approved external Stage 1 realization](../findings.md#external-s1-simplification-return-2026-10-05). Earlier conflicting packet/procedure/action-count material in this support is historical. The owner feedback inventory and source audit remain preserved below; they do not override the latest approved correction.
+
 # Current support status — packet 02
 
 The accepted session-scoped realization below controls this support file. Earlier
@@ -951,3 +953,12 @@ Existing action review: 34 non-model fixture calls, 16 synthetic renderer previe
 The design's current sections are the controlling realization. Choices of internal names/layout are proposed engineering realization for advisor challenge, not quotations from owner direction. The external advisor must check coverage of every OF item, retained complexity, actual reachability, evidence fit and fresh-executor usability, and return artifact-ready recommendations where supported. Owner direction rejects legacy compatibility; advisor recommendations cannot silently reintroduce it.
 
 Preserve four modes, authentic user authority and revocations, per-message confirmation/pending-answer distinction, independent workflow gates, source integrity, optional bounded native Pi history, privacy, qualified Pi/Paseo host proof, no second store, and telemetry independence. Corrected content supersedes packet 02 only where it conflicts. Frozen seven-procedure and exact seven-action/variant-count constraints are superseded; meaningful unchanged instruction obligations remain. No accepted specs, roadmap strategy, production code or live subject is changed by this planning run.
+
+
+## Approved external simplification incorporation — 2026-10-06
+
+The owner answered “Ok approve” to the four-finding correction and Change Update→context-integrated Plan Review sequence disclosed after the manual advisory return. The complete [receipt and correction realization](../findings.md#external-s1-simplification-return-2026-10-05) remains repository-local. Current proposal/design/specs/tasks incorporate CGF-S1-01–04 and the layered owner view; conflicting earlier support is superseded, not deleted or relabelled.
+
+Current proposal/design contain only current planning plus compact immutable predecessor indexes. The sole command module owns operations/options, ordered executable predicates/descriptions/destinations, guards, allowed write references and finite failure fixes. Small family index identifies module/members; no command.yaml. Current genuine instruction set is establishment, four continuation and four after-validation actions; no semantic recovery action. Action count is not a general contract. Source/history/fact reads are observations; native-action-entry-append is the initial state-changing effect. Validation/serving errors return typed diagnostics/fix; later append failure preserves valid semantic result and reports write uncertainty separately.
+
+Execution/projection share the finite descriptor. Owner view defaults to Command/Routing/Actions/Effects, with advanced detail expandable; machine contracts remain comprehensive. One in-memory observation map plus explicit consequential rechecks suffices. HA1 observes independent ordinary-view use and bounded action/reference editing, not coached recall. Tasks 45–51 retain nine pending units, with exact detailed advisory locators and corrected proof/host gaps. No roadmap cycle, compatibility revival, new framework/store/service or live dispatch is introduced. All original OF01–OF22 remain applicable and captured; advisor-specific details are local rather than chat-only.

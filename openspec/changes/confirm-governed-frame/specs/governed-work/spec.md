@@ -82,7 +82,7 @@ New messages SHALL await ordinary confirmation except reconstructable pending Go
 
 ### Requirement: Initial authorized-entry handoff uses the confirmed frame
 
-After Procedure A successfully establishes GOVERNED state, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. The declared post-establishment source SHALL provide conditional initial/new versus restored/uncertain guidance; only genuinely initial/new non-null entry invokes the validated selected skill admission path. Runtime result variants SHALL not mechanically infer that semantic distinction. Same continuing governed work restored after fresh same-work establishment SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
+After Procedure A semantically validates a submitted GOVERNED determination, with native recording reported separately, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. The declared post-validation source SHALL provide conditional initial/new versus restored/uncertain guidance; only genuinely initial/new non-null entry invokes the validated selected skill admission path. Runtime result variants SHALL not mechanically infer that semantic distinction. Same continuing governed work restored after fresh same-work establishment SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
 enter its applicable admission path using the newest owner message and confirmed
 target/entry. Governance qualification SHALL NOT repeat absent a concrete
 contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
@@ -263,7 +263,7 @@ selects/interpolates/performs guarded effects and SHALL NOT invent substantive
 normal-path composition. Receiving workflow owns admission/current position/
 scope/progress/checkpoint/handoff. Source variants and formatting grant no authority.
 After semantic confirmation, assistant SHALL report qualified mode and applicable
-GOVERNED target/entry and follow selected continuation/post-establishment guidance;
+GOVERNED target/entry and follow selected continuation/post-validation guidance;
 tool display alone is not reporting. Pure formatter SHALL preserve validated state/
 workflow disposition/fresh location without qualification, mutation or stored Next.
 No duplicated frame/progress or mandatory message labels.
