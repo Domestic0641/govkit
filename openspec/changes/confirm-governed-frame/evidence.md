@@ -13924,3 +13924,36 @@ with automatic Review findings/evidence records in the same qualified batch.
 Effects are evidence preparation only. No prior runtime/journey proof invalidated.
 Tree integration and exact live authority remain unresolved; completed preparation
 returns immediately to context-integrated bounded Change Review, not live Execute.
+
+
+## Native-tree preparation — automatic bounded Change Review
+
+Reviewed preparation checkpoint 81503753d709ae41d60e8db5b5c9f36ff1e4064b and its
+exact two-path scope against 61e5f1ba and CGF-CR-05. Human-supplied Stage 1
+conclusions are preserved; this automatic bounded return uses presiding
+context-integrated Stage 1 with no isolated dispatch. The complete new protocol
+was read after the Execute working commit and checked for exact prompts, limits,
+ancestry/event attribution, fail-closed results and permission boundaries.
+Protocol SHA-256: 9baae19cf9cd10f230682972d27c6d90b4c252ee426132a1d0da3bb483c46bcb.
+It is prepared only; no apparatus/operating binding or live result exists.
+
+Strict validation and diff checks passed after preparation. Fresh exact-version
+preflight/placement passed before these Review record writes. The supplied
+status/Apply context is unchanged at 9/9; it does not override CGF-CR-05 or the
+new direct-spec contradiction CGF-CR-07. The new finding preserves exact source
+clauses and correction/proof consequences in findings.md. No delta was modified
+and no final archive-applicability or whole-target acceptance-ready pass is
+claimed. Code-basis continuity and earlier real-use support remain intact.
+
+The owner-facing rewrite and Review paragraphs replace “ready for the fork test”
+with “protocol prepared; runner/readiness and exact dispatch remain pending”.
+They state the newly exposed stale-spec contradiction separately from tested
+runtime correctness and ask only for its narrow plan correction. This materially
+simplifies those targets while retaining the pending tree/fork distinction,
+protected-plan ownership, exact paths and no-live-operation boundary.
+
+Because substantive Review relies on 81503753, preserve it and create one linked
+record successor with the same execute: prefix/message. The successor changes
+only findings.md/evidence.md; no publication. Unrelated dirt and its previously
+recorded hashes remain unchanged. Control returns at missing correction/run
+authority, not merely at the preparation checkpoint.

@@ -5397,3 +5397,71 @@ are distinct owner decisions; neither is telemetry Human Acceptance. G1–G6,
 retention/reporting/upkeep and full telemetry acceptance remain independently open.
 No current service, billing, staged equivalence or telemetry-host check was
 observed in this CGF review. Revisit advice if treatment/source or host facts change.
+
+
+## CGF native-tree protocol — bounded automatic Review return
+
+Execute preparation checkpoint 81503753d709ae41d60e8db5b5c9f36ff1e4064b returns
+from immutable base 61e5f1ba. Only the new native-tree-observation-protocol-v1.md
+and evidence.md changed. Owner authority covered preparation, not dispatch.
+Coverage is bounded; source, behavior, seven-turn findings and projections are
+unchanged. Scope risk is faithful ancestry/event attribution and containment,
+not architectural reframing. Presiding context-integrated Stage 1 read the
+complete protocol and checked it against the accepted local correction and
+installed navigateTree semantics. No reviewer was dispatched.
+
+Stage 2 accepts the protocol as prepared, not dispatch-ready. The three exact
+prompts, retained-parent anchor, native tree operation without summarization,
+fresh/null first retrieval, source/native join and explicit failure classifications
+preserve CGF-CR-05's intended claim. No added permanent machinery or full replay
+is justified. The runtime/capture/deadline/operating bindings and exact run
+authority remain unmet prerequisites; no model observation is claimed. The
+protocol itself distinguishes actual tree-branch proof from a separate forked
+session, so a successful result cannot silently close the roadmap wording.
+CGF-CR-05 remains unresolved. No roadmap effect is enacted.
+
+### Review Finding CGF-CR-07 — delta contradicts the strict current contract
+
+Detection source: preparation's direct reading of the schema-reported current
+delta, unchanged at 61e5f1ba/81503753; this is a newly exposed existing plan
+defect, not an implementation failure introduced by this preparation.
+
+In specs/governed-work/spec.md, ADDED “Contextual intent judgment includes
+routing” still permits BUILD/CHANGE discussion with null authorized entry and
+requires null entry before presenting the frame. ADDED “Canonical governance
+surfaces support rendered projections” still requires a family YAML index with
+finite variants/edges. MODIFIED “Canonical concise governance surfaces” assigns
+shared clarification to workflow-rules. These conflict respectively with the
+current strict READ-ONLY/no-frame contract, code-derived command membership and
+separate actions, and Scope A's managed-trigger/literal-establishment ownership.
+The same delta and agent-action-runtime delta state the corrected alternatives,
+and current proposal/design and implemented source agree with those alternatives.
+Strict validation passes because syntax validity does not resolve contrary prose.
+
+Stage 2: accept as blocking for formal whole-target review/acceptance readiness;
+response class plan correction, pending exact owner approval. Confidence is high
+from direct contradictory statements. It does not invalidate Generation 2, imply
+null-entry runtime acceptance, or justify changing code/source/projections.
+No roadmap-layer change is proposed: remove stale prospective delta instructions
+to match already-approved protected meaning, rather than selecting new behavior.
+
+Proposed narrow correction: revise those three requirements' conflicting clauses
+in the existing governed-work delta. Use standalone READ-ONLY without a frame
+when workflow entry is absent; retain active-work questions without changing an
+authorized entry. Use one adjacent command descriptor/code-derived finite action
+membership, separate genuine action declarations/procedures and no variant/edge
+index. Put invocation exception in managed entry and literal clarification/pending
+steps in establishment; keep shared permission/scope/stop duties with their
+existing owners. Preserve every applicable accepted MODIFIED scenario and unrelated
+delta meaning, four modes, source/history safeguards and independent gates.
+
+Route via the completed Review checkpoint to Plan Review Stage 2 / Change Update
+→ Plan Review under exact approval. Planning writes are limited to the existing
+delta and owning review/evidence records; change proposal/design/tasks only if
+the owning planning assessment finds a necessary coherence correction and has
+exact authority. Do not silently add task checkboxes or product work. Repeat
+OpenSpec Show inventory, complete accepted-scenario/body comparison for the
+MODIFIED requirement, direct cross-delta/plan coherence and strict validation.
+Retain all unchanged runtime/native/projection evidence; no live rerun is needed
+for this prose-only correction. The follow-on delivery/review gate retains its
+independent authority; this record grants no correction or live-run permission.
