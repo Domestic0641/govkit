@@ -14914,3 +14914,22 @@ specific pending ER route/staging/use/dispatch gates. Only these two records
 are checkpointed as a human record-only review successor; no amendment, push,
 publication, acceptance, archive, telemetry activation/settings change or
 subject/model creation. The old frozen protocol remains byte-identical.
+
+
+### Checkpoint guard disclosure and append-only correction
+
+The old-summary exclusion hash check failed for .pi/settings.json: observed
+SHA-256 2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc
+rather than the historical 3f2ed6db value. Its change time/source is unestablished;
+this review did not edit or restore it and cannot claim historical hash equality.
+The other three excluded hashes still match the earlier record. No current
+settings are borrowed as paired-run configuration; exact staging remains blocked.
+
+The shell sequence was not fail-fast after that Python assertion and committed
+b09503e49d03fec2aa46ee5840a3389b7f083647 despite the failed guard. Preserve
+that relied-upon record-only checkpoint; do not amend or silently claim the
+check passed. Subsequent independent Git scope and append-only checks confirmed
+that exactly findings.md/evidence.md were committed, predecessor record bytes
+were preserved and the index was empty. This successor records the procedure
+failure and uses fail-fast explicit-path checkpointing. It does not authorize
+settings repair, change any experiment outcome, or relax dispatch readiness.
