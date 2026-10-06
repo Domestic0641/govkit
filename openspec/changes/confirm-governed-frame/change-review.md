@@ -1,6 +1,14 @@
 # Change Review — current delivery
 
-## Preflight
+## Current preflight successor — complete journey required and delivered
+
+Owner required a complete seven-turn successor before proceeding. The earlier delivery-ready assessment was suspended and Tasks 50.2/51.1 reopened at `f796df93`. Delivery successor `330e4be7` now contains the complete generation, passing mechanical checks and presiding per-turn full-trace assessment. Original invalid generation remains invalid. Current evidence supports pending-answer continuation, exact establishment, verified replacement retrieval without re-establishment, subsequent same-process confirmation, withdrawal, READ-ONLY transition, explicit return and distinct fresh isolation under the tested conditions.
+
+Fresh exact-version preflight passed; Apply reports 9/9 complete; strict validation and source/protocol/runner/projection/protected-file hash checks pass. No product source changed during the new journey. Prior scope factors still apply to the complete redesigned delivery: automatic, effectively new, Deep isolated Stage 1. Freeze current delivery at `330e4be7`, including evidence/live-journey-assessment-generation-2.md and the exact generation-2 protocol/runner/result. Earlier narrow replacement proof is supplementary, not a substitute for this complete pass.
+
+Reviewer configuration remains absent from the controlling plan/current Direction. No reviewer has been dispatched. Obtain one supported exact model/reasoning choice before Stage 1; do not infer a choice from the tested producer. Human Acceptance, telemetry ER readiness, versioned Packet06 A/B dispatch/evaluation and default promotion remain independent and pending.
+
+## Earlier preflight — superseded delivery-readiness basis
 
 Entry: automatic from completed Change Execute, with owner direction to continue review. Delivered checkpoint: `0dd935db`; correction/source checkpoint `5a389d3b`; final capture checkpoint `f30a99af`. Historical independently challenged delivery: `1f68c0bdbcd3cf9442ce4d9b12c1be59885ba9e5`, with received external review preserved in findings/evidence and successor `6f09c04684c0c17d48e2eabf71c67ddeb286bc7d`. Later Plan Reviews are planning evidence, not independent review of this completed replacement delivery.
 
