@@ -13500,3 +13500,41 @@ Immutable plan base e1684fab is preserved. Freeze the exact source as one execut
 ### Bounded typed-failure write-outcome correction
 
 Source inspection after initial capture found that adapter append during a semantic command failure updated only a prose footer; the typed failure retained pre-append effect status. This contradicted the already approved actual-effect reporting requirement. The bounded implementation correction adds the typed failure to the existing transport envelope and updates its actual append outcome before returning the native tool error. No prose scraping, additional call, record rewrite, state store or new permission is introduced. Valid determination plus later append uncertainty still returns a valid determination. A new assertion parses the returned typed failure and checks attempted/performed/historyRecorded fields, with no recovery action. Recapture all source-dependent outputs after the corrected source checkpoint; the initial deecc535 capture is not final corrected proof.
+
+
+## Owner simplification mechanical delivery — 2026-10-06
+
+Final corrected implementation source: bf234e128b63f9017d08cf56a79759e8348a2a15, preserving source predecessor deecc535 and stable plan e1684fab. Source-dependent capture/projection was regenerated after the typed-failure correction. It contains 37 non-model native SDK calls and nine synthetic procedure previews, with source/output hashes in current-action-review.sources.json. Five predecessor capture/view/manifest/journey/telemetry artifacts are preserved byte-for-byte by gzip reconstruction in their pre-owner-simplification.gz copies; hashes were compared against committed predecessor bytes. This is neither live semantic proof nor Human Acceptance.
+
+Final native fixture run: 18/18 passed, exit 0; source-bound capture saved. The bounded error-outcome correction's runtime/Pi suite: 41/41 passed, exit 0. Distribution/updater/release suite after clean source checkpoint: 33/33 passed, exit 0, resolving the earlier expected release-source-dirty refusal without weakening release checks. TAP files are owner-simplification-native.tap.gz, owner-simplification-pi.tap.gz and owner-simplification-package.tap.gz. Fact-catalog fixtures previously passed 3/3 and generated --check passes on final source; unaffected catalogue/provenance semantics are reused, not an obsolete green total. Affected procedure/doc links pass; all 70 planned delta operations retain direct applicability and strict OpenSpec 1.8.0 validation passes. No accepted-spec sync or roadmap pointer update occurred.
+
+Tasks 45.1/46.1/47.1/48.1/49.1/49.2/50.1 are complete (7/9). H1 single route descriptor and H2 static owner projection are mechanically delivered; independent owner-use HA1 remains pending. H3 pinned SDK append/return boundary is observed in fixtures, not ordinary production-route qualification. Task 50.2 and final delivery/Change Review Task 51.1 remain open. No incomplete candidate enters completed-delivery review or acceptance.
+
+### Predecessor task/proof disposition
+
+| Predecessor unit | Current disposition |
+| --- | --- |
+| 38.1 host/source freeze | Source/Pi API facts reused where unchanged; actual trusted route remains Task 50.2. New source hashes are final manifest-bound. |
+| 39.1 finite definitions | Seven-child/variant layout superseded by Task 45.1's nine simple actions and single command descriptor. No old count is proof. |
+| 39.2 catalog/projection | Old views preserved; Task 49.1's four-surface owner view/full machine view and actual route/effect captures replace affected claims. |
+| 40.1 native bridge | Upstream public bash/identity delegation retained; final SDK source captures cover the changed outcome reporting. Ordinary package/trust/loading is pending. |
+| 40.2 native entries | Storage/order/privacy/bounds retained; old variant-shaped envelopes superseded by source-bound route/recheck/no-action-on-error records. |
+| 40.3 bounds/failure | Compact limits/native failure/cancellation mechanically reused/rechecked by final fixtures; actual host abort/loading remains pending. |
+| 41.1 confirmation/judgment | Strict four modes, optional history and receiver ownership retained; null compatibility, recovery selection and repeated collection superseded. Authentic agent judgment remains pending. |
+| 42.1 snapshot retirement | No snapshot/reset/accepted-state store reintroduced; unchanged retired-mechanism evidence remains under its original scope. |
+| 42.2 managed cutover | New payload paths and removal/install/update preservation mechanically pass; actual current candidate Pi/Paseo loading is not claimed. |
+| 43.1 deterministic proof | Old variant/nullable/utility/read-effect expectations superseded by the final route/count/recheck/effect/null/refusal/source fixtures; guide/inventory updated. |
+| 43.2 authentic semantic journey | No live run performed; remains Task 50.2 under separate readiness/dispatch authority. |
+| 44.1 captures/documentation | Original evidence preserved; final source-bound 37-call/9-preview capture and owner guide now current mechanically. Full delivery still pending. |
+| 44.2 telemetry seam | Sanitized local projection/example rebind route/effect fields to final source; no collector/network/downstream plan mutation. Receiving consumer still qualifies exact producer source. |
+
+### Remaining live boundary
+
+Read-only Pi compatibility preflight reports ready, Pi 0.84.4, cwdQualified=true and no recommendation. This establishes packaged protocol compatibility only, not loading/trust of bf234e12 through ordinary Paseo or authentic agent behavior. Current coding session has no verified native Pi envelope. The predecessor pi-evaluation-handoff.json is explicitly preparation-only/no dispatch: model/settings not selected, collector and actual response abort/cutoff/cleanup qualification pending, separate live authorization required. Its proposed ceilings are one integrated journey, two native contexts, seven owner turns, sixty tool calls, 900 seconds, 48,000 tokens, $10, zero scored retries and two residual probes of two turns; none is current run permission or source freeze.
+
+Execute authorizes implemented code/docs/non-model proof and checkpoints, not an unqualified model dispatch. No installation, provider/model change, new/replacement agent launch, telemetry operation or real agent experiment was performed. The exact next boundary is current-source ordinary Pi/Paseo trust/loading and stop/collector readiness, then owner-qualified model/settings and separately authorized authentic observation. Report it rather than fabricate support or completed delivery. Independent HA/default/telemetry/completion/publication remain separate.
+
+Current source/output manifests, archived predecessor bytes, generated checks and excluded prepared-journey hash were verified. Final candidate evidence is one linked execute: successor to source bf234e12; sources remain unchanged and inspectable. No push. Existing cws-prepared-agent-journey.md dirt remains excluded and unchanged at fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.
+
+
+Final same-context rewrite reconciliation covered the runtime/owner-edit guide, getting-started orientation, moved/split procedure passages, generated fact/effect/view wording, testing guide and candidate/handoff explanations. The execution-path rewrite made command/observations/action/result/write outcome primary and hid implementation contracts behind explicit advanced detail. Exact command/schema IDs and validation-versus-recording statements were substantially retained because shorter alternatives would imply workflow admission or persisted authority. Evidence distinguishes current source-bound SDK captures from actual trust/agent/HA proof; no wording change invents those results. The model/settings clarification for Task 50.2 is pending and does not authorize dispatch.

@@ -5091,3 +5091,8 @@ Production-native Task 50.2 remains a separate gate: predecessor pi-evaluation-h
 ### Within-plan correction: typed error append status
 
 Accepted local implementation correction under existing Execute authority: typed native error response must report actual session append outcome as successful responses do. Transport now carries structured failure data; adapter overrides write outcome/durability after append and preserves semantic error/known outcome/fix. Source snapshot deecc535 is a real prior evidence dependency and remains preserved. Final captures bind the successor source. This is the one newly exposed defect batch, not a protected architecture change or a new test platform.
+
+
+## Mechanical candidate complete; authentic proof pending — 2026-10-06
+
+Seven implementation/mechanical units completed, with corrected source bf234e128b63f9017d08cf56a79759e8348a2a15 and final source-bound captures. Actual ordinary Pi/Paseo candidate trust/loading, model/collector/stop readiness and separately authorized live observation remain Task 50.2; final completed-delivery/Change Review Task 51.1 stays pending. Read-only package compatibility is ready but cannot replace these facts. Existing preparation-only handoff provides no current model/dispatch authority. Continue through the actual native boundary only when qualified; do not classify this partial candidate as full delivered Change Review input or advance roadmap pointer. All settled code/architecture remains implemented; no plan-changing defect or new framework is pending.

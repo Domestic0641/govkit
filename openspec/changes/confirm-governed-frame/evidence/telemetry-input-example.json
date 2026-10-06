@@ -1,26 +1,63 @@
 {
   "inputSchema": "osgk-action-invocation/v1",
   "nativeCustomType": "osgk.action",
-  "sourceCheckpoint": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+  "sourceCheckpoint": "bf234e128b63f9017d08cf56a79759e8348a2a15",
   "input": {
     "schema": "osgk-action-invocation/v1",
-    "invocationId": "4b3bfdb7-d475-493e-ae30-26ea94f90e60",
+    "invocationId": "5ef39e0f-cda3-4114-87e8-9dd05f6addeb",
     "family": "governance.confirm-frame",
     "operation": "establish",
-    "action": "governance.after-establishment",
-    "variant": "governed-entry",
-    "sourceIdentity": "fe5f1ecd0295c9470541130fda96e822d35cece9b1159bd879fec848d3312ffe",
-    "startedAt": "2026-10-05T02:21:22.633Z",
-    "completedAt": "2026-10-05T02:21:22.801Z",
+    "action": "governance.after-validation-governed",
+    "route": {
+      "id": "validated-governed",
+      "action": "governance.after-validation-governed",
+      "observations": [
+        "repository.identity",
+        "worktree.identity",
+        "git.branch",
+        "runtime.pi-paseo",
+        "session.binding",
+        "target.catalog"
+      ]
+    },
+    "rechecks": [
+      {
+        "definition": "repository.identity",
+        "reason": "Current location must remain stable before semantic validation.",
+        "before": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
+        "after": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
+        "beforeObservedAt": "2026-10-06T00:39:28.687Z",
+        "afterObservedAt": "2026-10-06T00:39:28.766Z"
+      },
+      {
+        "definition": "worktree.identity",
+        "reason": "Current location must remain stable before semantic validation.",
+        "before": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
+        "after": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
+        "beforeObservedAt": "2026-10-06T00:39:28.688Z",
+        "afterObservedAt": "2026-10-06T00:39:28.766Z"
+      },
+      {
+        "definition": "git.branch",
+        "reason": "Current location must remain stable before semantic validation.",
+        "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+        "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+        "beforeObservedAt": "2026-10-06T00:39:28.688Z",
+        "afterObservedAt": "2026-10-06T00:39:28.766Z"
+      }
+    ],
+    "sourceIdentity": "c4b01f9dca85cedbb94c1b5bdf6ea113c58aba06417816229c0d90bce7d1242e",
+    "startedAt": "2026-10-06T00:39:28.668Z",
+    "completedAt": "2026-10-06T00:39:28.776Z",
     "native": {
-      "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+      "sessionId": "01a10ea6-b2d0-7c94-89d5-4083a21dbff5",
       "toolCallId": "native-fixture-call-3",
       "resultRef": {
         "toolCallId": "native-fixture-call-3"
       }
     },
-    "paseoAgent": "ea1b997c-b901-4034-b6b9-299c8da1df75",
-    "worktree": "/tmp/cgf-native-3znJu9",
+    "paseoAgent": "8c8f4dfc-24ff-4c4b-a8bf-2b094b0703fc",
+    "worktree": "/tmp/cgf-native-IsGwfd",
     "inputs": {
       "determination": {
         "schema": "osgk-working-state/v1",
@@ -46,29 +83,29 @@
         "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
         "source": "git rev-parse --show-toplevel",
         "supplier": "git",
-        "observedAt": "2026-10-05T02:21:22.751Z",
+        "observedAt": "2026-10-06T00:39:28.687Z",
         "capture": "inline",
-        "value": "/tmp/cgf-native-3znJu9",
+        "value": "/tmp/cgf-native-IsGwfd",
         "bytes": 24,
-        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8"
+        "sha256": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44"
       },
       {
         "definition": "worktree.identity",
         "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
         "source": "realpath(repository root)",
         "supplier": "git",
-        "observedAt": "2026-10-05T02:21:22.752Z",
+        "observedAt": "2026-10-06T00:39:28.688Z",
         "capture": "inline",
-        "value": "/tmp/cgf-native-3znJu9",
+        "value": "/tmp/cgf-native-IsGwfd",
         "bytes": 24,
-        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8"
+        "sha256": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44"
       },
       {
         "definition": "git.branch",
         "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
         "source": "git branch --show-current",
         "supplier": "git",
-        "observedAt": "2026-10-05T02:21:22.752Z",
+        "observedAt": "2026-10-06T00:39:28.688Z",
         "capture": "inline",
         "value": "change/confirm-governed-frame",
         "bytes": 31,
@@ -79,38 +116,38 @@
         "definitionDigest": "8ce54dfd960d011656fbd78c6ea790f359a7501a0b05e83cbb995f30fbaac9f1",
         "source": "project-trusted pinned Pi bash context and separately observed Paseo identity",
         "supplier": "environment",
-        "observedAt": "2026-10-05T02:21:22.752Z",
+        "observedAt": "2026-10-06T00:39:28.688Z",
         "capture": "inline",
         "value": {
           "status": "supported",
-          "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+          "sessionId": "01a10ea6-b2d0-7c94-89d5-4083a21dbff5",
           "toolCallId": "native-fixture-call-3"
         },
         "bytes": 110,
-        "sha256": "3e4b9d820d7742681f3036af1d9b8cad8486a43d0a85c1adc7b149b6a1cb4f84"
+        "sha256": "f6ec943eedae4e3f3e463a4d394bb6046f89f14ba8eeb0627962a5071c7f4d05"
       },
       {
         "definition": "session.binding",
         "definitionDigest": "ef9d5c1565383e03fb888cfa83660218584f15fa3a2affbdea5abdb4f1ebbaf9",
         "source": "repository, worktree and qualified native Pi session/call metadata",
         "supplier": "caller",
-        "observedAt": "2026-10-05T02:21:22.752Z",
+        "observedAt": "2026-10-06T00:39:28.688Z",
         "capture": "inline",
         "value": {
-          "repository": "/tmp/cgf-native-3znJu9",
-          "worktree": "/tmp/cgf-native-3znJu9",
-          "sessionId": "01a109dd-a181-7a1b-ae8e-4d0bba298094",
+          "repository": "/tmp/cgf-native-IsGwfd",
+          "worktree": "/tmp/cgf-native-IsGwfd",
+          "sessionId": "01a10ea6-b2d0-7c94-89d5-4083a21dbff5",
           "toolCallId": "native-fixture-call-3"
         },
         "bytes": 163,
-        "sha256": "8b95d72a0fd73c1e0cf7c0471700352f1dfe8ffe998d646ab0a6192c5e6ded8f"
+        "sha256": "567c2421fcc046124e3a15038b1f338faa5b02357a4eed37576a99441c538bb1"
       },
       {
         "definition": "target.catalog",
         "definitionDigest": "cef3288e843caddcc3c347e23401e91e3d15b9c9709b8471e5891288907b1248",
         "source": "repository roadmap, improvement, change and Git worktree inventory",
         "supplier": "git",
-        "observedAt": "2026-10-05T02:21:22.752Z",
+        "observedAt": "2026-10-06T00:39:28.740Z",
         "capture": "inline",
         "value": {
           "schema": "osgk-target-catalog/v1",
@@ -136,7 +173,7 @@
               ],
               "branch": "change/confirm-governed-frame",
               "branchExists": true,
-              "worktree": "/tmp/cgf-native-3znJu9"
+              "worktree": "/tmp/cgf-native-IsGwfd"
             },
             {
               "kind": "change",
@@ -252,7 +289,7 @@
           }
         },
         "bytes": 2717,
-        "sha256": "81d9a8861d69c91b29f80fdc87d40990cb4fb6bd9bc4c90c2753961339f96b77"
+        "sha256": "f282bc6f79001eec8d3aabb081ca6b27867fe61ffcb567b7eccb63b47d1677d3"
       }
     ],
     "priorDeterminationRef": null,
@@ -296,7 +333,15 @@
       },
       "candidateMode": "governed",
       "semanticApplicability": "agent-determination",
-      "effects": [],
+      "effects": [
+        {
+          "id": "native-action-entry-append",
+          "attempted": false,
+          "outcome": "uncertain",
+          "durability": "unknown",
+          "reason": "Native append pending; disk durability is not established."
+        }
+      ],
       "historyRecorded": "unknown",
       "historyReason": "Native append pending; disk durability is not established.",
       "historyDurability": "unknown",
@@ -307,12 +352,20 @@
       }
     },
     "output": {
-      "bytes": 1116,
-      "sha256": "28c07225c1227055855f7d553c4025ab9d089747d96391f58c46ac2e2a44297a",
+      "bytes": 1446,
+      "sha256": "a0402c1e6183b5fa28980d07c2a6141f59bcb7925dd1937e915ee8afe77e25e6",
       "capture": "digest-only",
       "scope": "runtime-rendered-instructions"
     },
-    "effects": [],
+    "effects": [
+      {
+        "id": "native-action-entry-append",
+        "attempted": false,
+        "outcome": "uncertain",
+        "durability": "unknown",
+        "reason": "Native append pending; disk durability is not established."
+      }
+    ],
     "recording": {
       "historyRecorded": "unknown",
       "reason": "Native append pending; disk durability is not established.",
@@ -322,19 +375,19 @@
   "sanitizedProjection": {
     "schema": "osgk-action-telemetry/v1",
     "available": true,
-    "invocationId": "4b3bfdb7-d475-493e-ae30-26ea94f90e60",
+    "invocationId": "5ef39e0f-cda3-4114-87e8-9dd05f6addeb",
     "family": "governance.confirm-frame",
     "operation": "establish",
-    "action": "governance.after-establishment",
-    "variant": "governed-entry",
-    "sourceIdentity": "fe5f1ecd0295c9470541130fda96e822d35cece9b1159bd879fec848d3312ffe",
-    "startedAt": "2026-10-05T02:21:22.633Z",
-    "completedAt": "2026-10-05T02:21:22.801Z",
+    "action": "governance.after-validation-governed",
+    "route": "validated-governed",
+    "sourceIdentity": "c4b01f9dca85cedbb94c1b5bdf6ea113c58aba06417816229c0d90bce7d1242e",
+    "startedAt": "2026-10-06T00:39:28.668Z",
+    "completedAt": "2026-10-06T00:39:28.776Z",
     "correlation": {
-      "session": "fe1c8c7b9dd41f44eac0f2acc3aad8d55e066ecaeecc95ba0a72a5f4496879d3",
+      "session": "c9b51b06dbd9e95db3f06cf8e67a2077c60934bea33950f6e293e930838da277",
       "toolCall": "native-fixture-call-3",
-      "worktree": "71013d55f35be642ed0fe519da7960834465ae2755b869589f0173a4eac35126",
-      "paseo": "640191cf44735a5f78c95b401869be4c13965ace6aa0de01b24d34b61dcffb5a"
+      "worktree": "b9ddef5ac3d6ab41fa371839da999590138b729d8331e42fd58077644a5278ec",
+      "paseo": "cf79f8b3f35dca5e73d3ed1901de3d4decb16864d0d7def0e1c47f1d85ea6467"
     },
     "result": {
       "kind": "determination-validated",
@@ -342,8 +395,8 @@
       "semanticApplicability": "agent-determination"
     },
     "output": {
-      "bytes": 1116,
-      "sha256": "28c07225c1227055855f7d553c4025ab9d089747d96391f58c46ac2e2a44297a",
+      "bytes": 1446,
+      "sha256": "a0402c1e6183b5fa28980d07c2a6141f59bcb7925dd1937e915ee8afe77e25e6",
       "capture": "digest-only",
       "scope": "runtime-rendered-instructions"
     },
@@ -352,15 +405,23 @@
       "reason": "Native append pending; disk durability is not established.",
       "durability": "unknown"
     },
+    "effects": [
+      {
+        "id": "native-action-entry-append",
+        "attempted": false,
+        "outcome": "uncertain",
+        "durability": "unknown"
+      }
+    ],
     "facts": [
       {
         "definition": "repository.identity",
-        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8",
+        "sha256": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
         "capture": "inline"
       },
       {
         "definition": "worktree.identity",
-        "sha256": "567fe4bb1909d7cfa585d30457e55f41c6010fc8825c7ed0ca647216331b46c8",
+        "sha256": "dfcffbee43746548e9eb9d3ab755f4094a30e465f93d63358e621a9fb9715e44",
         "capture": "inline"
       },
       {
@@ -370,20 +431,20 @@
       },
       {
         "definition": "runtime.pi-paseo",
-        "sha256": "3e4b9d820d7742681f3036af1d9b8cad8486a43d0a85c1adc7b149b6a1cb4f84",
+        "sha256": "f6ec943eedae4e3f3e463a4d394bb6046f89f14ba8eeb0627962a5071c7f4d05",
         "capture": "inline"
       },
       {
         "definition": "session.binding",
-        "sha256": "8b95d72a0fd73c1e0cf7c0471700352f1dfe8ffe998d646ab0a6192c5e6ded8f",
+        "sha256": "567c2421fcc046124e3a15038b1f338faa5b02357a4eed37576a99441c538bb1",
         "capture": "inline"
       },
       {
         "definition": "target.catalog",
-        "sha256": "81d9a8861d69c91b29f80fdc87d40990cb4fb6bd9bc4c90c2753961339f96b77",
+        "sha256": "f282bc6f79001eec8d3aabb081ca6b27867fe61ffcb567b7eccb63b47d1677d3",
         "capture": "inline"
       }
     ]
   },
-  "consumerBoundary": "Separately owned collection only; no network IO or runtime dependency."
+  "consumerBoundary": "Authorized outward observation only; no runtime context or network IO."
 }
