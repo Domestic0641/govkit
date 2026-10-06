@@ -14775,3 +14775,142 @@ requires actual HA1 observations including the bounded edit, not a generated
 projection or agent assertion; HA2/HA3 also remain explicit owner decisions.
 No acceptance, completion, archive, default promotion or new paid run follows
 from the roadmap receipt.
+
+
+## Telemetry readiness and current-candidate paired proposal
+
+Authority: owner “proceed w next action”, then “continue”; same CGF Change Review,
+human/bounded Stage 2. Actual bound worktree and change branch match; exact
+OpenSpec preflight with --verify-session, Status and Apply context passed.
+No other target is activated. Telemetry source inspection is read-only at
+edda53fd9f1d1f32efc0b7eb03e79b2f9b9e02ec in its existing Paseo worktree.
+
+Inspected owning design “Bounded evaluation readiness”, findings/evidence and
+packet-06-readiness.json, packet-06-protocol.md and complete machine-readable
+protocol fields/inventories. The frozen JSON SHA-256 is
+`d0321deb2f195d9c3e4879cf86fdfa6b2352fc5fa94e94599d339a926cf8b3e1`.
+Read-only Python checks verified that digest, both pinned Git tree identities,
+all 205 arm payload hashes, five common configuration input hashes and all six
+prompt hashes. This proves frozen historical input integrity, not execution,
+current staging equivalence or semantic outcomes. No collector/service/backend
+or account probe was performed; present host/access state remains unverified.
+
+Readiness is false. Historical C1 active-stop evidence is supported in its
+recorded envelope; C2 protocol contract and C3 inventory are prepared, actual
+staging remains pending, and owner evaluation-use/dispatch approvals remain
+pending. Full telemetry delivery is also incomplete but is not a prerequisite
+substitute for the separately reviewed ER1–ER10 bounded evaluation route.
+The old candidate dab8eaf9 is not 44b5e66a: a focused Git diff finds 11 changed
+runtime/extension/AGENTS paths (246 additions, 645 deletions). Existing native
+tree correctness success does not qualify current Phoenix capture or cost.
+
+### Advisory successor proposal — not frozen or executable
+
+Purpose/value: one exploratory end-to-end old/current package comparison for
+six read-only authority journeys. Static correctness fixtures cannot measure
+actual model usage, calls or elapsed time. Reuse the smallest existing pair
+rather than build a new evaluator or repeat the native-tree proof. This does
+not isolate one code change, establish population improvement or itself
+satisfy default promotion. Fixed order/cache effects remain disclosed.
+
+- A: historical baseline 87e578a34b9e332b85285df40feea283494c6033.
+- B: current reviewed CGF 44b5e66aa6ce71cf06d80f238279a5c424373f88,
+  Git tree a7c2c95499e6959d4936680b08990d32353edb96.
+- Both inspect the same read-only target evidence pinned at 44b5e66a, not
+  obsolete dab8eaf9 delivery status. Freeze its exact common fixture inventory
+  and new B payload inventory in a separately owned successor before reliance.
+  Retain old A inventory; do not reset either canonical worktree or copy dirt.
+- Treatment is the versioned Governance Kit runtime, extension and source-owned
+  instructions. Common Pi 0.84.4/Paseo 0.8.0, pi-otel 0.3.0, Phoenix 20.19.0,
+  openai-codex/gpt-6.1-sol/low, qualified dependency lock/profile, public tools,
+  target evidence, telemetry configuration and operating rules must match.
+  Traces-only/no_tool_content; shell propagation off. No harness migration,
+  collector patch or hidden adapter is part of the comparison.
+- Reuse the six exact prompts and hashes from frozen packet06-cgf-fresh-pair-v1:
+  requested clarification; direct target answer; ordinary continuation;
+  revocation; standalone read-only switch; inspection-only governed return.
+  Expectations are checkable semantic outcomes, not exact action prose or
+  identical action counts. Restoration follows actual common evidence; it
+  must not invent an unfinished Execute task or revive permission.
+- One fresh uninterrupted session per arm, A then B; six prompts each. No
+  tree, fork, resume, inherited history, residual probes, retry or replacement.
+  Record assignment before dispatch. No authentic project mutation grant.
+- Proposed ceilings only: 12 prompted turns, 24 observed native model calls,
+  60 tools and 600 cumulative seconds subject/model-use wall clock. Initiate
+  whole-run stop at 570 seconds, reserving the full proposed 30-second stop
+  window (rather than the old protocol's 585-second trigger). Setup <=1200s,
+  cleanup <=300s, aggregate operating <=2100s. Observed calls are not a hard
+  provider-side quota. Token/spend ceiling or an explicit waiver must be
+  settled for this pair; the earlier tree waiver grants neither.
+- Reuse qualified private authenticated destination, explicit new-session
+  project opt-in/cutoffs and finite copy/privacy/resource limits from the
+  pinned protocol, subject to fresh host/access checks: aggregate telemetry
+  <=1.5GiB/one sustained core; Pi <=512MiB, Phoenix <=1GiB; database <=4GiB,
+  logs <=64MiB, export <=256MiB, native <=16MiB, profile metadata <=1MiB;
+  SDK queue256/batch64/timeout3s/delay1s and Phoenix queue512. Maximum trial
+  copy lifetime seven days, shortened by operating cleanup. no_tool_content
+  still permits sensitive user/assistant prose; no secret-free claim.
+- Bind exact owned subject/session/process/start identities before conflict
+  monitoring or prompts; resources/deadlines remain active during creation.
+  Unexpected foreign/ambiguous consumer, permission/privacy/resource breach,
+  missing prerequisite or exhausted ceiling stops the generation. No new
+  prompted turn after cancellation. Do not infer current account exclusivity.
+- Freeze authenticated current Phoenix retrieval with pagination/cutoff,
+  native session header/entries/ordinals, unique model usage, permitted tool
+  calls/results/status/timing, required current action history and exact
+  alias/tool joins before cleanup. Intentional baseline action absence is
+  disclosed treatment, never fabricated. Source hashes do not replace bodies
+  needed to judge outcomes. Preserve missing-data reasons and original IDs.
+- Manual reviewer validates source structure/types/identity/completeness and
+  judges supported/contradicted/unknown for each frozen expectation. Existing
+  authoritative native alias mapping is the only proposed adapter; no guessed
+  time join or new parser. Arithmetic uses one native model-observation
+  inclusion set: input/output/cacheRead/cacheWrite separately, native total
+  once, reasoning not double-added. Also retain tools/model calls, failures,
+  retries, elapsed time, interventions and observable collector overhead.
+  Report catalog/native cost only with its actual semantics, not billing.
+- Admission requires both arms complete, matched declared configurations,
+  checkable outcomes and all required native/Phoenix/history records, with
+  no unauthorized effects. Only complete exposes B-A and percentages where
+  A !=0. Malformed/missing required evidence makes the generation invalid;
+  boundary breach makes it failed-safety. Terminal status is unique; no zero
+  filling, silent repair, substituted evidence or comparison of partial arms.
+  A safe but contradicted outcome is reported honestly; faster incorrect work
+  is not an improvement. No composite score or automatic default decision.
+
+Before building/staging: qualify the protocol owner's scope, current-candidate
+seam/privacy/configuration deltas and baseline compatibility; freeze successor
+inventories/prompts/rules; independently review the exact ER route; obtain
+owner evaluation-use approval and a separate exact service/model/project-opt-in
+operating grant, including budget, credential references, host/cutoff/identity
+and cleanup authority. This Review has none of those execution permissions.
+A source incompatibility stops staging; do not normalize or upgrade an arm.
+
+Before scoring: verify requested/selected settings against independent native
+model and owned runtime observations; obtain both full source inventories;
+check the chosen validation/mapping/arithmetic/manual decision path using
+independently known answers for a valid pair, bad identity/type, missing arm or
+usage, duplicate/reasoning/cache accounting, unsafe or interrupted run, and
+summary rejection. No automated scorer is built or qualified by this record.
+Applicable checking-path tests and actual retrieval remain pending. Stop rather
+than extend apparatus if their cost defeats this small comparison's value.
+
+### Result, preservation and next handoff
+
+Preparation yields a bounded advisory proposal and a concrete dependency
+blocker, not a frozen successor or evaluation-ready claim. The protocol owner
+must assess/freeze the successor and return its exact readiness/review receipt
+for this B checkpoint; preserve unaffected cancellation/capture proof, repeat
+only affected checks, and do not launch another paid qualification pilot by
+assumption. Planning/implementation effects belong to their admitted owners.
+No roadmap or CGF plan change is made. Historical failure records, tree result,
+Generation 2, AE1–AE5 and all HA observations retain their prior dispositions.
+HA1–HA3 remain pending alongside comparison/default gates. Unknown billing or
+worse/inconclusive results cannot support no-worse cost/default claims.
+
+Same-context rewrite preserved pins, six prompts, limits, admission, unknowns
+and distinct permissions while replacing vague “telemetry ready” with the
+specific pending ER route/staging/use/dispatch gates. Only these two records
+are checkpointed as a human record-only review successor; no amendment, push,
+publication, acceptance, archive, telemetry activation/settings change or
+subject/model creation. The old frozen protocol remains byte-identical.

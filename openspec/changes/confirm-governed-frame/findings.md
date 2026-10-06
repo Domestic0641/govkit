@@ -5798,3 +5798,44 @@ observation. No further proof apparatus is adopted. CGF-CR-06 remains pending:
 HA1 owner management/comprehension, HA2 authority/recovery judgment and HA3
 truthful evidence/inspection must be explicitly observed and accepted before
 completion. Stable bounded receipt is not whole-change acceptance.
+
+
+## Paired evaluation dependency assessment — CGF-CR-07
+
+Human/bounded, context-integrated Stage 2: owner authorized the next readiness
+inspection and paired-protocol preparation, then said continue. Review writes
+only its two records; no telemetry execution, protocol-owner mutation or paid
+model work is authorized. Baseline is 44b5e66a; separately owned telemetry
+source is edda53fd9f1d1f32efc0b7eb03e79b2f9b9e02ec.
+
+**Supported within recorded tested conditions:** telemetry readiness records
+retain actual fresh-route capture/retrieval and active tool/stream cancellation
+proof. ER9 records stops in 0.604/0.569 seconds; interrupted-stream completeness
+and usage remain unproved, not zero. These are reused owning-workflow evidence,
+not independently rerun observations or full telemetry qualification.
+
+**Blocked / not evaluation-ready:** packet-06-readiness.json explicitly has
+`evaluationReady:false` and `telemetryDeliveryComplete:false`. Exact staging,
+evaluation-use approval and separate dispatch authority remain outstanding.
+Frozen Packet 06 compares baseline 87e578a3 with candidate dab8eaf9 and common
+target dab8eaf9. Current reviewed CGF is 44b5e66a. Runtime, extension and entry
+instructions differ materially; the old candidate's inventory/review cannot
+be relabelled as current-candidate equivalence. This is an evaluation dependency,
+not evidence of a CGF correctness defect or reason to reopen unaffected AE1–AE5.
+
+**Stage 2 disposition:** preserve frozen Packet 06 and its historical sources.
+The current-candidate proposal in evidence.md is advisory preparation, not a
+new frozen protocol, planning-artifact edit, readiness approval or dispatch.
+Recommend a bounded protocol-owner successor and affected ER7/ER5/privacy
+assessment plus independent review for current CGF; preserve unchanged pinned
+capture/cancellation evidence. No broad telemetry completion, additional paid
+pilot, collector repair or new apparatus follows automatically. If assessment
+finds a protected-plan correction necessary, use its qualified Plan Review /
+Change Update route, not a Review-record substitute.
+
+No roadmap change: the existing separately owned telemetry, paired-evaluation
+and no-worse default gates already require this work. HA1–HA3, comparison and
+default promotion are distinct outstanding decisions. The prior receipt's
+next Human Acceptance step was not an exhaustive list of remaining roadmap
+gates. CGF-CR-07 remains open until the exact comparison route is qualified and
+its evidence assessed; neither acceptance nor improvement is inferred here.
