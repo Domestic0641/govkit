@@ -83,7 +83,11 @@ direction, restrictions and canonical workflow evidence each turn. A changed
 determination becomes a new result; there is no reset or separate accepted-state
 store. Unavailable history requires fresh determination from current input and
 required facts. Recording failure does not invalidate a valid current result.
-New, forked, switched-tree and process-start contexts establish fresh.
+New, forked and switched-tree contexts establish fresh. Process replacement
+alone neither grants nor denies reuse: the same native session, canonical
+worktree, active ordered ancestry, compatible source and valid bounded record
+must be verified, with its matching terminal result visible and no later
+uncertainty or explicit discontinuity. Otherwise establish fresh.
 
 ## Establish a governed frame
 

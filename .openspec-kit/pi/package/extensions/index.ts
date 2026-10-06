@@ -335,9 +335,9 @@ export function registerActionBash(pi: ExtensionAPI) {
   let active = false;
   let historyUncertain = false;
   pi.on("session_start", (event: any) => {
-    // Resume/reload may reuse context only if the existing history validator
-    // confirms the native session, worktree, branch, sources and terminal result.
-    forceFresh = !["resume", "reload"].includes(event.reason);
+    // Process startup is neutral: reuse still requires the native history
+    // validator. Explicit discontinuities remain fresh.
+    forceFresh = !["startup", "resume", "reload"].includes(event.reason ?? "startup");
     if (forceFresh) historyUncertain = false;
     eventReason = event.reason ?? "startup";
   });

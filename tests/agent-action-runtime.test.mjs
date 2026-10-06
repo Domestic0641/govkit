@@ -401,14 +401,14 @@ test('replacement continuity projection preserves verified history and rejects e
  assert.equal(projectHistory(records,{...options,ancestorIds:later.map(e=>e.id),resultCallIds:[call.id,error.id]}).determination,null);
 });
 
-test('replacement startup characterization: adapter currently forces fresh despite persisted matching session',async()=>{
+test('replacement startup reuses verified persisted matching session',async()=>{
  const original=harness();assert.ifError((await original.call('establish',semantic('governed'))).error);
  const replacement=harness({existingManager:SessionManager.open(original.manager.getSessionFile())});
  replacement.events.get('session_start')({reason:'startup'});
  const observed=await replacement.call();assert.ifError(observed.error);
  assert.equal(replacement.manager.getSessionId(),original.manager.getSessionId());
- assert.equal(observed.record.route.id,'fresh');
- // Characterization only, not acceptance of this behavior under the corrected contract.
+ assert.notEqual(observed.record.route.id,'fresh');
+ assert.equal(observed.record.result.state.frame.target.identity,'confirm-governed-frame');
 });
 
 test('selected target recheck captures success and refusal without recollecting catalog',async()=>{
