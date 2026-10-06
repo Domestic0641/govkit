@@ -13866,3 +13866,61 @@ HA and promotion gates were retained for precision. Comparison with the source
 assessment and supplied packet introduced no protected-meaning change or guessed
 permission. No actual fork claim or Human Acceptance was added. Metadata and
 reconciliation stay here, not in the owner-facing recommendation.
+
+
+## CGF-CR-05 preparation — native-tree protocol v1
+
+Owner “continue” follows the exact recommendation to prepare one bounded native
+tree observation under Change Execute, with live dispatch separately gated. This
+is an evidence-only correction handoff under unchanged originating Review entry,
+not fresh authority for a model/service operation. Base and predecessor are
+61e5f1baeb0286657081317649c1a255691c9129. The sole new support artifact is
+[evidence/native-tree-observation-protocol-v1.md](evidence/native-tree-observation-protocol-v1.md);
+this record carries authority, limitations and automatic Review return.
+
+Fresh Status/Apply report spec-driven complete planning and 9/9 nested units.
+No checkbox, proposal/design/delta/roadmap or product source was changed. Current
+Task 50.2's conditional actual fork/tree obligation and CGF-CR-05's local evidence
+correction cover preparation without reopening architecture. Generation 2 and
+source identity d381c55b remain unaffected. Root/common-dir and NUL-delimited Git
+worktree inventory identify the canonical non-primary workspace at the exact base;
+actual session cwd matches. Fresh exact OpenSpec 1.8.0 preflight with
+--verify-session passed immediately before preparation writes. Entry dirt is
+unchanged and excluded.
+
+Read-only installed Pi 0.84.4 agent-session.js navigateTree (lines 2464–2617)
+shows that a user-message target selects its parent leaf, rebuilds session
+context and emits session_tree; same-current-leaf navigation returns early.
+This validates choosing Turn 2's captured user anchor after Turn 1 establishes,
+retaining the determination/result in ancestry. Adapter index.ts lines 344–348
+sets forceFresh true and eventReason tree on the actual event. These are source
+facts, not a dispatched host observation. The proposed three-turn sequence adds
+one genuine tree operation to a baseline plus healthy continuation; another
+seven-turn replay, new service or persistent observer would not resolve a distinct
+remaining claim.
+
+The prepared protocol proposes one dedicated subject, three exact prompts, one
+conversation-only rewind, 20 tools, 120 seconds per response, 300 seconds aggregate,
+no retries and a separate 30-second idle verification after cancellation. It
+explicitly proposes no token/spend ceiling, preserving the prior accounting
+distinction, and requires owner acceptance before freeze/dispatch. Settings are
+Pi 0.84.4/Paseo 0.8.0, openai-codex/gpt-6.1-sol/low, no telemetry. Actual runtime,
+route/capture/deadline readiness, runner/digest and owned operating references
+remain required. No runner, subject, observer or operating binding was created.
+No protocol readiness claim is a dispatchReady claim.
+
+Writing targets were the protocol's practical decision/operating sequence, this
+preparation record and the owner handoff. Same-context rewrite replaced “test fork
+inheritance” with the precise retained-history native-tree observation, separated
+preparation permission from run authority, and moved exact prompts beside their
+expected observations. All targets were materially simplified; pins, caps,
+parent-ancestry/event checks, missing-data rules, exclusions and owner gates were
+retained. No changed protected meaning, silent fork equivalence or acceptance was
+introduced. The executable source comparisons and written protocol were inspected
+for fidelity; independent Review still owns admissibility and blocking findings.
+
+Execute scope packet: immutable base 61e5f1ba; protocol plus evidence.md only,
+with automatic Review findings/evidence records in the same qualified batch.
+Effects are evidence preparation only. No prior runtime/journey proof invalidated.
+Tree integration and exact live authority remain unresolved; completed preparation
+returns immediately to context-integrated bounded Change Review, not live Execute.
