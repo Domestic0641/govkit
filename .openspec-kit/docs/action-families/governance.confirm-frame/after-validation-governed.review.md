@@ -12,7 +12,7 @@
 - **Facts shown to the agent:** None requested by this action.
 - **Additional action facts used without printing:** None requested by this action.
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
-- **Parameter `placement`:** actual placement result.
+- **Parameter `placement`:** actual placement result. The procedure token `{{placement}}` is replaced with this command-produced string before delivery; it is not a fact ID or an agent judgment field. Missing/undeclared parameters refuse loading/rendering.
 
 Internal facts, if requested, are explicit action observations omitted from visible output. They are not the pre-selection routing observations. Current governance action declarations request no internal facts.
 
@@ -24,7 +24,13 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 ## Instruction preview — formatted Markdown
 
-Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
+The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized workflow:** osgk-change-execute
+Authority evidence: SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.
+Selected entry skill: .agents/skills/osgk-change-execute/SKILL.md
 
 Action: governance.after-validation-governed
 
@@ -44,6 +50,8 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
+
+History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Editable sources
 

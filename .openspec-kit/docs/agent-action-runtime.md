@@ -69,7 +69,10 @@ proof of agent compliance. Receiving workflows retain their independent gates.
 Start at the [family documentation overview](action-families/README.md).
 Its [agent journey](action-families/governance.confirm-frame/agent-journey.review.md)
 shows when instructions arrive; the command and per-action review pages live in a dedicated documentation
-folder and link to their editable sources. Previews use formatted Markdown.
+folder and link to their editable sources. Previews use formatted Markdown and
+the same complete CLI instruction formatter as execution: mode/frame summary,
+action instructions, visible facts and pre-append recording information. Values
+are labelled samples; Pi adds its actual append status after execution.
 The [HTML source view](generated/governance-actions.html) also shows Command,
 Routing, Actions and Effects. Expand advanced details for schemas, source
 hashes, suppliers, raw JSON or captured fixture outputs. Synthetic previews and
@@ -104,7 +107,11 @@ link without the body. Contextual links already in the procedure are reused
 rather than repeated. Edit the procedure for its instruction text; edit routing
 code only when intentionally changing routing.
 Actual scalar inputs are declared only when a procedure interpolates a
-command-produced value. Intent/workflow/scope judgments belong in the procedure,
+command-produced value. For example, `after-validation-governed` declares
+`placement` as a string. The command supplies its branch-placement result and
+the renderer replaces `{{placement}}` before delivery. Missing or undeclared
+parameters refuse; the agent does not fill them in. This is distinct from
+semantic `establish --state` input. Intent/workflow/scope judgments belong in the procedure,
 not pseudo-input fields. Regenerate views with
 `node .openspec-kit/bin/generate-agent-action-catalog.mjs` after an authorized edit.
 

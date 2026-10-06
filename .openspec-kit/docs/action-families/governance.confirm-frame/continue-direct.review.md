@@ -24,7 +24,9 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 ## Instruction preview — formatted Markdown
 
-Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
+The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+
+- **Working mode:** DIRECT
 
 Action: governance.continue-direct
 
@@ -40,6 +42,8 @@ Continue the approved work under the applicable placement, overlap, security, pu
 Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
+
+History context: available. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Editable sources
 

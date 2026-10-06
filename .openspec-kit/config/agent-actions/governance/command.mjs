@@ -58,6 +58,11 @@ export function commandFailure(error) {
   const code=error.code??'internal-error';
   return {status:'error',code,diagnostic:error.message??code,knownOutcome:'No new semantic determination was validated or successfully served.',fix:error.fix??command.failures[code]??'Report the failure and stop dependent work. Do not retry blindly, replay effects or loosen file protections.',effects:error.effects??[]};
 }
+export function renderConfirmationInstructions({state,entry,body,visible,presentations,prior,recording}) {
+  const label=state?renderConfirmationHeader({result:{state}})+(state.frame?`\nAuthority evidence: ${state.frame.authority.provenance.join('\n')}\nSelected entry skill: ${entry?.path??'resolve through the current workflow'}`:''):'No applicable prior determination is available.';
+  return `${label}\n\n${body}${visible.length?`\n## Facts\n\n${renderFacts(visible,[],presentations)}`:''}\nHistory context: ${prior.available?'available':prior.reason}. Recording: ${recording.historyRecorded}; ${recording.reason}\n`;
+}
+
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
   const preparing=operation==='establish'&&!args.includes('--state');
@@ -106,8 +111,7 @@ export async function runConfirmFrame(args, root, input, options={}) {
     const body=await renderAction(root,action,values);
     const visible=observations.values().filter(f=>action.facts.visible.includes(f.definition));
     const presentations=Object.fromEntries(loaded.catalog.facts.map(f=>[f.id,f]));
-    const label=state?renderConfirmationHeader({result})+(state.frame?`\nAuthority evidence: ${state.frame.authority.provenance.join('\n')}\nSelected entry skill: ${entry?.path??'resolve through the current workflow'}`:''):'No applicable prior determination is available.';
-    const renderedAgent=`${label}\n\n${body}${visible.length?`\n## Facts\n\n${renderFacts(visible,[],presentations)}`:''}\nHistory context: ${prior.available?'available':prior.reason}. Recording: ${recording.historyRecorded}; ${recording.reason}\n`;
+    const renderedAgent=renderConfirmationInstructions({state,entry,body,visible,presentations,prior,recording});
     return {result,renderedAgent,action:selected.action,route:{id:selected.id,action:selected.action,observations:observations.values().map(f=>f.definition)},rechecks:observations.rechecks,facts:observations.values(),inputs:determination?{determination}:{},priorDeterminationRef:prior.priorDeterminationRef};
   },renderFailure:error=>JSON.stringify(commandFailure(error),null,2)+'\n'});
 }

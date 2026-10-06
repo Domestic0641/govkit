@@ -27,7 +27,9 @@ Internal facts, if requested, are explicit action observations omitted from visi
 
 ## Instruction preview — formatted Markdown
 
-Source-derived action instructions follow. This is not a live result: current mode/target/authority summaries, visible fact values and native recording outcomes are added by the command/adapter at invocation time. Any placement value below is explicitly a sample. Links are rebased for this review file; instruction text is otherwise rendered by the same action renderer.
+The following is the full CLI instruction output assembled by the same formatter the command uses: mode/frame summary, action instructions, requested visible facts and pre-append recording status. All state/fact/placement values are illustrative samples; no collectors or native append run. Pi subsequently adds its actual append result. Links are rebased for this review file.
+
+No applicable prior determination is available.
 
 Action: governance.establish-frame
 
@@ -193,6 +195,37 @@ state are not user approval.
 Referenced rules:
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [work during confirmation](../../../standards/workflow-rules.md#work-during-confirmation)
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+
+### Governed target candidates (`target.catalog`)
+
+| kind | identity | status | path | source |
+| --- | --- | --- | --- | --- |
+| "change" | "example-change" | "active" | "openspec/changes/example-change/.openspec.yaml" | "SAMPLE worktree" |
+
+Default branch: main. Default worktree: /SAMPLE/worktree.
+
+Coverage: complete for inspected local sources. SAMPLE catalog for the preview; no real target scan performed.
+
+`[]`
+
+Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
+
+Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
+History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Editable sources
 

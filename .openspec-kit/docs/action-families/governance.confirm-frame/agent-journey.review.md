@@ -3,29 +3,58 @@
 
 [Overview](README.md) · [Command routes](command.review.md)
 
-This is a source-derived example of when instructions arrive, not a live-agent transcript. It shows a GOVERNED journey; [other modes](README.md#action-pages) use their own continuation and after-validation actions. Formal Human Acceptance and actual Pi/Paseo qualification remain separate.
+This is a realistic source-derived walkthrough, not a live-agent transcript. Every stage shows: agent invocation → command observations → selected route → assembled procedure/facts/rules → received instructions → next agent step. Example values are explicitly hypothetical; the actual runtime uses the same output formatter. Other modes have their own [action pages](README.md#action-pages).
 
-## What starts each turn
+## Scenario
 
-The project's managed AGENTS entry tells the agent to run confirmation before answering or dependent work. A fresh result supplies establishment instructions; a reusable result supplies continuation instructions. Only the agent interprets new user direction. If confirmation itself asks a question, its answer continues that pending confirmation under the shared exception; ordinary workflow answers confirm normally.
+An owner wants an agent to Execute an already reviewed change called example-change. The worktree is on change/example-change. First we start with no usable confirmation history, then submit a resolved determination, then continue on a later turn. This example does not grant permission or prove that an agent actually followed the instructions.
 
-## Timing overview
+Managed AGENTS requires confirmation before answers or dependent work. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. A fresh retrieve already supplies establishment instructions, so the agent need not prepare again merely to obtain the same instructions.
 
-| When | Call | Instructions delivered |
-| --- | --- | --- |
-| Fresh/unusable context | Default retrieve | establish-frame |
-| Agent has resolved determination | establish --state | Matching after-validation action |
-| Next turn with usable context | Default retrieve | Matching continuation action |
-| Continuation detects changed mode/target/entry | Explicit establish | Establishment instructions, retaining prior context for comparison |
-| Checks/input fail | Failed command | Typed diagnostic/fix; no selected action |
+## 1. The agent starts confirmation
 
-Fresh retrieval already supplies establishment instructions; no second prepare call is required merely to receive them again. Validation and native recording are reported separately after each operational invocation.
+A new user turn asks for work on an example change. No usable prior determination exists.
 
-## 1. Fresh turn: retrieve
+### Agent invokes
 
-No usable prior determination. The default command returns establishment instructions.
+```sh
+./osgk governance.confirm-frame
+```
 
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
+### Command observes and checks
+
+The command reads repository/worktree/branch and checks the Pi session context. There is no reusable determination. After selection, establishment additionally requests current target candidates.
+
+Command-owned observations: `repository.identity`, `worktree.identity`, `git.branch`. These precede action selection and are not internal action facts.
+
+### Command routes
+
+**Condition:** No reusable current determination; establish fresh.
+
+**Selected route:** `fresh` → **action:** [establish-frame](establish-frame.review.md). The projection reads the same route entry that execution uses.
+
+### Instructions are assembled
+
+| Ingredient | Source / delivery |
+| --- | --- |
+| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
+| Facts shown | `git.branch`, `target.catalog` Collected through the shared catalog only if missing. |
+| Additional unprinted action facts | None requested by this action. |
+| Rule: clarification reminder | [Canonical section](../../../standards/workflow-rules.md#clarification-reminder); body inserted. |
+| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
+| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); body inserted. |
+| Rule: establish a governed frame | [Canonical section](../../../standards/governed-routing.md#establish-a-governed-frame); body inserted. |
+| Rule: work during confirmation | [Canonical section](../../../standards/workflow-rules.md#work-during-confirmation); link delivered, body not inserted. |
+
+### What the agent receives
+
+Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+
+<details>
+<summary>Read the complete rendered instructions for this step</summary>
+
+No applicable prior determination is available.
 
 Action: governance.establish-frame
 
@@ -192,11 +221,111 @@ Referenced rules:
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [work during confirmation](../../../standards/workflow-rules.md#work-during-confirmation)
 
-## 2. Submit the determination
+## Facts
 
-After the agent resolves current owner direction and any required confirmation, it submits mode/target/entry/provenance. The example here assumes GOVERNED and successful current checks.
+### Git branch (`git.branch`)
 
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+
+### Governed target candidates (`target.catalog`)
+
+| kind | identity | status | path | source |
+| --- | --- | --- | --- | --- |
+| "change" | "example-change" | "active" | "openspec/changes/example-change/.openspec.yaml" | "SAMPLE worktree" |
+
+Default branch: main. Default worktree: /SAMPLE/worktree.
+
+Coverage: complete for inspected local sources. SAMPLE catalog for the preview; no real target scan performed.
+
+`[]`
+
+Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
+
+Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
+History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+</details>
+
+### What the agent does next
+
+The agent reads the instructions, determines mode/target/entry from actual owner direction, and resolves any necessary question. It does not start dependent work while confirmation is unfinished.
+
+## 2. The agent submits its determination
+
+The agent has resolved that the owner authorized GOVERNED Execute on example-change. The JSON below illustrates what it submits on stdin; it is not actual permission.
+
+### Agent invokes
+
+```sh
+./osgk governance.confirm-frame establish --state -
+```
+
+Illustrative stdin JSON:
+
+```json
+{
+  "workingMode": "governed",
+  "frame": {
+    "target": {
+      "kind": "change",
+      "identity": "example-change"
+    },
+    "authority": {
+      "authorizedEntry": "osgk-change-execute",
+      "provenance": [
+        "SAMPLE owner direction: execute example-change; illustrative only, not actual authorization."
+      ]
+    }
+  }
+}
+```
+
+### Command observes and checks
+
+The command checks input structure, current source identity, target/entry compatibility and placement. It compares selected-target evidence and checks repository/worktree/branch again before accepting the submission.
+
+Command-owned observations: `repository.identity`, `worktree.identity`, `git.branch`. These precede action selection and are not internal action facts.
+
+### Command routes
+
+**Condition:** Submitted GOVERNED determination passed current checks.
+
+**Selected route:** `validated-governed` → **action:** [after-validation-governed](after-validation-governed.review.md). The projection reads the same route entry that execution uses.
+
+### Instructions are assembled
+
+| Ingredient | Source / delivery |
+| --- | --- |
+| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
+| Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
+| Additional unprinted action facts | None requested by this action. |
+| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
+| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
+| Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
+
+The command also supplies its placement-check string. The renderer replaces `{{placement}}` before delivery; the agent never fills this placeholder itself.
+
+### What the agent receives
+
+Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+
+<details>
+<summary>Read the complete rendered instructions for this step</summary>
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized workflow:** osgk-change-execute
+Authority evidence: SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.
+Selected entry skill: .agents/skills/osgk-change-execute/SKILL.md
 
 Action: governance.after-validation-governed
 
@@ -217,11 +346,60 @@ Referenced rules:
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
 
-## 3. Next unchanged turn: retrieve
+History context: SAMPLE: no usable prior history.. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Verified reusable GOVERNED history selects continuation instructions. The agent must still inspect the latest message for changed direction, restrictions or revocation.
+</details>
 
-Read the following as the action portion of the returned instructions. The command additionally supplies applicable state/authority summaries and visible facts; the Pi adapter reports the actual recording outcome afterward.
+### What the agent does next
+
+The agent follows the selected workflow’s independent admission and action-scope checks. It continues existing workflow progress rather than restarting the recorded entry.
+
+## 3. The agent confirms the next turn
+
+The owner sends another related message. Matching usable Pi history contains the earlier GOVERNED determination.
+
+### Agent invokes
+
+```sh
+./osgk governance.confirm-frame
+```
+
+### Command observes and checks
+
+The command reads its location observations and qualifies matching session/worktree/conversation-branch/source history and visible terminal results. It can reuse the determination as context. It does not interpret the new message.
+
+Command-owned observations: `repository.identity`, `worktree.identity`, `git.branch`. These precede action selection and are not internal action facts.
+
+### Command routes
+
+**Condition:** Reusable GOVERNED determination is available as context.
+
+**Selected route:** `continue-governed` → **action:** [continue-governed](continue-governed.review.md). The projection reads the same route entry that execution uses.
+
+### Instructions are assembled
+
+| Ingredient | Source / delivery |
+| --- | --- |
+| Mode/frame summary | Current validated or reused state; the command supplies this before the action text. |
+| Procedure | [continue-governed.md](../../../config/agent-actions/governance/procedures/continue-governed.md) |
+| Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
+| Additional unprinted action facts | None requested by this action. |
+| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
+| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
+| Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
+
+### What the agent receives
+
+Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+
+<details>
+<summary>Read the complete rendered instructions for this step</summary>
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized workflow:** osgk-change-execute
+Authority evidence: SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.
+Selected entry skill: resolve through the current workflow
 
 Action: governance.continue-governed
 
@@ -237,10 +415,18 @@ Referenced rules:
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
 
-## Changes, holds, revocation and failure
+History context: available. Recording: unknown; SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
-Continuation is not approval to ignore the new message. The delivered procedure requires immediate obedience to stops/restrictions and establishment when meaning changes. The command never makes that semantic judgment merely from prior history. A new/fork/tree or unusable-history context returns establishment instead. A command failure stops dependent work and supplies its fix without another semantic action.
+</details>
 
-## Reviewing the actual received output
+### What the agent does next
 
-The pages above show current-source instruction previews. Candidate evidence separately contains SDK stdout/tool results, including variable state/fact summaries and write outcomes; those are synthetic non-model observations, not actual agent compliance. Neither view proves that the agent followed instructions. Actual Pi/Paseo observation remains required before support claims.
+The agent checks the latest owner message for stops, restrictions, changed mode/target/entry or unclear authority. If unchanged, it continues the actual workflow; if changed, it obeys the stop/limit and establishes the new determination.
+
+## When the path changes
+
+Changed owner direction can cause the agent to call explicit establishment, preserving prior context for comparison. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Related discussion does not itself change the target or mode.
+
+## Auditing real received output
+
+These examples show current-source CLI assembly, not an actual model's behavior. Candidate evidence separately contains a captured SDK journey showing full stdout and post-append status. That non-model evidence proves mechanical serving within its conditions, not authentic permission or actual ordinary Pi/Paseo compliance. Owner comprehension and live qualification remain separate gates.
