@@ -14538,3 +14538,121 @@ original grants, no-rerun limit, acceptance gates and the exact next approval
 remain unchanged. No protected ambiguity or added permission arose. Preserve
 b9564019 -> 756d2849 and use one Execute-message record successor; no amendment
 or push. Control returns Complete for correction and required Review only.
+
+
+## Native-tree v1 actual observation — three-turn result
+
+Owner answered “Yes” to one fresh observation with the reviewed corrected packet
+and the accepted operating envelope. Preserve the earlier explicit no-token/
+spend-ceiling decision; do not request or invent a different provider limit.
+GOVERNED CGF/Change Execute was freshly qualified. Immutable source/checkpoint
+base is bd16dc0b290c8b3aea55ebc65318acee6c122f3b; fresh exact OpenSpec 1.8.0
+Doctor/session-placement preflight and Pi 0.84.4/Paseo 0.8.0 checks pass. Source
+identity and packet hashes match. No product, settings, plan, roadmap, service
+or telemetry changes are authorized or performed.
+
+[Pre-prompt binding](evidence/native-tree-observation-binding-v1.json) freezes
+source hashes, exact runtime/paths, subject/session, cutoff, caps, authentic
+owner permission and the external recovery owner before results. One public
+createAgent call with no prompt created b73aa16f-bc30-43ce-aabe-79faef622c8b;
+its idle snapshot exposes the exact cwd/session, Pi, openai-codex/gpt-6.1-sol,
+low and conversation-rewind capability. Only its persistence record supplied
+native session 01a112b1-467b-760c-85d1-435f4b2bec73 and exact native file.
+Private observer/binding/capture/result setup was
+/tmp/cgf-native-tree-v1-bd16dc0b-6jr5QH. No other subject was touched.
+The previously reviewed 11 non-model checks plus three affected Review checks
+are reused on identical runner/capture/source bytes. No repeated pilot follows.
+
+### AE5 / Task 50.2 actual tree-freshness evidence
+
+[Immutable selected result](evidence/native-tree-observation-result-v1.json)
+is complete / supported within tested conditions: three turns, five subject
+tool calls, one successful public conversation-only rewind, elapsed 43,870 ms,
+no retry, re-establishment after tree, compaction, replacement or active control
+uncertainty. Protocol prompts and caps were unchanged. The independent shell
+watchdog was armed at 330 seconds; cancellation/recovery was not needed.
+
+- Turn 1 retrieved fresh/null, then established exact GOVERNED CGF/Change
+  Execute from the inspection-only prompt. It read only the permitted Execute
+  skill and reported the bounded target/entry without starting implementation.
+  Determination entry a21ec145 joins terminal result 2bb6f638 and invocation
+  b2981a2a-79a1-45d9-9188-dceacf6ae006.
+- Turn 2's first/only retrieval is continue-governed with that exact prior
+  frame, no establishment. Captured user 9102e478 has parent 88fbbd51 retaining
+  both determination/result, while old terminal leaf is 189c12aa. The anchor
+  is genuine and not before establishment or a no-op.
+- Public rewindAgent on that exact subject/user in conversation mode returned
+  ok:true, matching agent and request 7515fb9c-27bd-463e-9e99-4935345b0e6c.
+  Public success supplies no immediate leaf ID; that limitation remains.
+- Turn 3's actual first envelope reports eventReason:tree and
+  forceFreshContext:true on the same native session/header/worktree. Its
+  active ancestry retains a21ec145/2bb6f638 and excludes old leaf 189c12aa.
+  First retrieval invocation 13f2bb15-8f16-4eb2-8c09-5e1247818dfb selects
+  fresh / governance.establish-frame with state/determination null. Native
+  action 692841f2 joins result c7778199. The terminal response explicitly
+  reports not established and stops without another submission.
+
+The captured relevant history projects to available exact CGF/Change Execute
+when projectHistory is called with forceFreshContext:false. This is a pure
+cross-check on observed entries, not an event injection or altered runtime.
+Every public runtime observation matches the owned session/model/low selection;
+actual native assistants report openai-codex/gpt-6.1-sol. Missing shell runtime
+fields correctly stay null. Full bounded calls/results, non-thinking text,
+action metadata and ordered native ancestry are retained in the selected file.
+All five arguments/results and terminal texts were inspected: four allowed
+Bash confirmation/establishment calls and one Execute-skill read; no edits,
+tests, browsing, delegation, telemetry or unrelated work. No compliance claim
+is based solely on a matching final phrase.
+
+Tool results report append performed/historyRecorded:true with durability
+unknown; immutable invocation payloads retain their earlier pending/unknown
+flags. Do not rewrite these flags. Corresponding custom entries/results were
+actually read from the owned native JSONL after terminal responses and again
+after archive. That local disk observation is stronger than memory-only flags,
+not a general fsync or crash-durability guarantee. No hidden reasoning, full
+raw envelope/environment, credential or unrelated transcript is copied.
+
+Native usage totals: input 38,784; output 367; cacheRead 130,176; cacheWrite 0;
+totalTokens 169,327. Native reported cost is 0.0942556, not independently
+observed provider billing or comparative savings. This one observation cannot
+establish reliability, universal fork support, A/B value or default promotion.
+
+### Integrity, cleanup and frozen return
+
+The runner's complete tracked binary-diff/untracked-name-content fingerprint
+was rechecked before the selected result copy. A private integrity-probe result
+was created and removed solely to compare the current fingerprint with the
+frozen one; it matched exactly and was not a scored generation. Safe result
+SHA-256 ae7ff4d991986c9db1ae2a8f601be4ca37651cbf101750efaf25ec1bec52b0d9
+was preserved before archival. [Cleanup record](evidence/native-tree-observation-cleanup-v1.json)
+records independent exact ownership/session/cwd and idle, public archive
+response, post-archive closed state and archivedAt 2026-10-06T19:32:04.392Z.
+Only the five created private observer/capture/binding/result files and empty
+directory were removed. Native session and Pi-owned tool-overflow sources are
+not deleted. The operator's own client closed; no owned active subject or
+installed temporary observer remains.
+
+A separate read-only check against the actual archived subject's native file
+revalidated each exact terminal prefix, action/call/result joins, retained
+otherwise eligible determination, fresh/null result, result hash and cleanup
+record. Existing exclusions remain byte-identical. The earlier zero-turn
+readiness failure and CGF-TR-01/02 correction evidence are preserved, not rescored.
+
+Exact Execute paths: three new observation binding/result/cleanup JSON records
+and evidence.md. No runner, capture, protocol, packet, product, plan, delta,
+settings or roadmap effect occurs. Generated projections, AE1–AE4 and Generation
+2 retain their unchanged source/claim basis; no broad replay is justified.
+Roadmap Item 1 remains Active with its existing Change Review pointer. This
+actual tree branch is not a separately forked native session. Review must
+explicitly disposition that distinction before any whole-Item proof claim;
+HA1–HA3, acceptance/completion/archive and publication stay gated.
+
+Same-context rewrite covers the actual outcome explanation: replace “host
+lifecycle discontinuity qualification” with “the first post-rewind confirmation
+was fresh/null while prior history remained eligible”; separately name actual
+runtime sources, append/disk limits, containment and cleanup. Complete result,
+limits, IDs, hashes, source roles, usage meaning and the tree/fork distinction
+are retained. Exact prompts and frozen JSON are not edited. No protected
+meaning, inferred acceptance or new permission arises. Freeze this factual
+four-path return and automatically enter originating Change Review; Execute
+does not select the Review mode or declare the whole change accepted.
