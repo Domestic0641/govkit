@@ -14315,3 +14315,82 @@ unchanged disposition in one linked record successor retaining Execute's
 message. Publication policy balanced requires no push for this local result.
 Control returns Complete because the authorized preparation and its Review are
 done, not because the full change or live observation is done.
+
+
+## Native-tree v1 authorized readiness — stopped before first prompt
+
+Owner replied “approve.” to the exact operating-envelope recommendation, then
+“that sounds good.” to the explicit no-token/spend-ceiling question. This grants
+the packet's one-subject setup, three turns, one conversation rewind, bounded
+capture/cancellation and owned-idle cleanup; it is not Human Acceptance or a
+service/settings/telemetry permission. Same GOVERNED CGF/Change Execute frame
+was qualified with these grants. Base is reviewed 0544839ee8fbc6119f59a22bee11920c4c0d49d6.
+Canonical branch/worktree/session and exact OpenSpec 1.8.0 preflight/Doctor,
+Status and Apply passed. Pi 0.84.4/Paseo 0.8.0 remain pinned. Current source
+identity matches d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863.
+
+The existing local daemon was connected without starting a service. Existing
+CLI identity was reused, not created. One createAgent call with no prompt made
+subject c6cbb0a5-606b-4ae6-b4f2-954f460f2071; its actual idle snapshot confirms
+canonical cwd, native session 01a11296-9639-792b-bf9d-090641c90eb4,
+openai-codex/gpt-6.1-sol, low and supportsRewindConversation:true. Only this
+subject's persistence record supplied its exact native file. Private setup was
+/tmp/cgf-native-tree-v1-0544839e-lTwpQb with copied observer/capture sources,
+binding.json and readiness.json. No other subject/session was read or changed.
+
+[Operating binding](evidence/native-tree-operating-binding-v1.json) preserves
+the exact pre-prompt record, source hashes, owner grant, finite cutoff, runtime,
+limits, private locations, unchanged exclusion hashes and external recovery
+owner. The nine non-model known answers were repeated successfully; prepared
+hashes and exclusions matched. The binding initially marked preflightQualified
+true after those checks. Subsequent source inspection exposed an invalid
+capture assumption, so qualification was withdrawn before any prompt; the
+original binding is preserved, not silently rewritten as a successful gate.
+
+### Concrete capture blocker, not a paid observation
+
+Installed Pi 0.84.4 core/tools/bash.js resolveSpawnContext removes PI_PROVIDER,
+PI_MODEL and PI_REASONING_LEVEL and supplies them only with execution context.
+Its core/tools/tool-definition-wrapper.js passes supplied context or a context
+factory, otherwise undefined. The unchanged candidate's
+.openspec-kit/pi/package/extensions/index.ts constructs createBashTool without
+a context factory and calls native.execute with four arguments, omitting ctx.
+Consequently the prepared capture reads null runtime variables, but inspectTurn
+requires exact non-null provider/model/reasoning in envelope.selectedRuntime.
+Synthetic known answers supply those variables explicitly; they did not test
+this actual bridge composition. This source-relative contradiction is enough
+to stop readiness; no paid pilot, invented environment, injected tree event,
+production patch or silent capture relaxation was performed. The subject's
+public runtime selection does not make its missing shell metadata exist.
+
+[Readiness result](evidence/native-tree-readiness-result-v1.json) is
+readiness-blocked / inconclusive for actual AE5/CGF-CR-05. Zero model prompts,
+subject tool calls and tree operations occurred. Re-fetch verified exact owned
+idle and native source had no user entries. Safe evidence was saved before
+archiveAgent on that exact subject. Its response and independent post-archive
+fetch show archivedAt 2026-10-06T19:02:56.495Z and closed status. Only the four
+created private files were unlinked and their now-empty directory removed;
+no native session file was edited/deleted. The operator's own client closed.
+There is no active-subject or temporary-observer residue. No cancellation was
+needed for this idle, never-prompted subject.
+
+Current mutation scope is the two new selected JSON records and evidence.md;
+conditional Review records findings.md/evidence.md only. Existing runner,
+capture, protocol, packet, product, settings, plan and roadmap remain unchanged.
+No retry/replacement, global diagnostics or further apparatus hardening is
+adopted. A later correction needs its exact route/authority and review; a new
+subject is not silently authorized after consuming this one-subject setup.
+Existing operating permission and spend acceptance are retained, not converted
+into approval of revised sources or replacement setup. Actual proof, HA1–HA3,
+completion/archive and publication remain pending.
+
+Writing reconciliation: the result explanation was rewritten from “runtime
+context admission unavailable” to the concrete missing Bash variables and the
+runtime source path that removes them. The complete readiness record, source
+roles, zero-turn result, cleanup, preserved grants and next boundary are
+retained for audit; machine IDs/hashes/JSON and unchanged protocol are not
+editorial targets. No claim or permission changes. Frozen Execute handoff is
+this bounded readiness result against 0544839e, two new JSON files plus this
+record; dependent shell-runtime-capture qualification is invalidated, while
+all unrelated Generation 2, AE1–AE4, product and plan proof stay preserved.
+Return automatically to originating Review before reporting the blocker.
