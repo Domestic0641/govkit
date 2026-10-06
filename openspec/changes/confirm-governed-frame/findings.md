@@ -5122,3 +5122,12 @@ Retain unaffected route-table, collector/history mismatch, null/obsolete input, 
 Before live qualification: finish accepted corrections, regenerate source-bound owner/evidence views, run affected focused checks, and disposition HOST-01. An explanatory walkthrough is suitable with defects disclosed; it must not count as HA1. Formal HA1 follows corrected projection, direct bounded-edit fixture and independent owner use. 50.2 actual trust/loading/session/resume/fork/append/stop/model authority and 51.1 completed delivery freeze remain open. No automatic further architecture review is required unless stronger isolation is chosen or correction exposes a plan contradiction.
 
 Local nuance: command.mjs also directly compares selected-target evidence outside observations.recheck. The advisor's positive statement about attached refusal evidence applies to recorded observation rechecks; it must not be generalized to this direct comparison. Preserve this distinction when checking explicit-recheck completeness under the accepted plan; do not claim every consequential comparison is recorded until verified.
+
+
+## CGF-HOST-01 owner disposition — 2026-10-06
+
+Owner direction: “Accept and document existing boundary”, after explanation that a private VPS does not prevent same-user bash programs from reading or transmitting inherited context. **Accepted option A:** preserve the current Pi bash bridge and explicitly trust same-user subprocesses with the bounded native/action envelope. Stronger subprocess isolation is not selected; no Change Update/architecture expansion follows.
+
+The runtime reference now explains that all bridged bash subprocesses, including ordinary non-OSGK commands, can read OSGK_PI_ACTION_CONTEXT, names its native identity/worktree/ancestry/selected-history contents, and discloses read/copy/print/transmit capability. It makes no confidentiality claim against those programs or hostile same-user code. Envelope possession grants no authority; independent workflow gates remain.
+
+This resolves the pending trust decision, not live qualification, Human Acceptance or default promotion. Task 50.2 must qualify actual Pi/Paseo behavior under this accepted boundary; it remains pending along with 51.1. CGF-IMPL-01–04 and CGF-PROOF-01 corrections remain outstanding. Owner sequence remains corrections/owner inspection before live testing; no model dispatch is authorized here.

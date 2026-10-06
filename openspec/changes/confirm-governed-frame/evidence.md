@@ -13547,3 +13547,12 @@ Consumed the owner's complete manual external packet for d768dee8 / source bf234
 Fresh OpenSpec preflight passed exact 1.8.0, healthy root and canonical placement. Apply reports seven complete/two remaining. Local source reads confirm blanket session_start freshness, include-only rule rendering, command's redundant runtime/session facts, observation-v1 versus v2 schema, and reviewed establishment-schema-invalid versus emitted judgment-schema-invalid. Existing excluded prepared-journey bytes remain fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c. No tests/live/model calls or runtime changes occurred in receipt. HOST-01 decision remains pending; no option is accepted by default.
 
 Same-context rewrite reconciliation: the receipt was rewritten around disposition, exact work, preserved meaning, proof and gates; duplicated Executive Summary praise was omitted while severity, source checkpoints, limitations, host alternatives and failure reopening boundaries were retained. Advisor reasoning is preserved as correction-ready local substance rather than a remote-only locator.
+
+
+## Accepted Pi bash trust-boundary documentation — 2026-10-06
+
+Owner explicitly selected existing same-user subprocess trust for CGF-HOST-01. Updated .openspec-kit/docs/agent-action-runtime.md#pi-adapter-and-context and findings.md with the exact disposition and retained limits. No adapter/runtime behavior changed. Fresh exact-version OpenSpec preflight passed canonical placement at 0f375840 before writes. Existing prepared-journey dirt remains excluded.
+
+Same-context rewrite: the runtime paragraph was rewritten for the owner to understand subprocess exposure before transport mechanics: who receives the envelope, what it contains, what they can do, and what confidentiality/authority it does not supply. Exact bridge identifier, history non-authority, same-user limits and independent gates were preserved. The findings/evidence additions retain explicit owner direction and separate acceptance of the boundary from live support/HA. No new security architecture or consequential scope was introduced.
+
+Validation: strict OpenSpec validation and git diff --check passed. The change adds explanatory prose without changing commands, links or runtime sources; no runtime test rerun was needed. Excluded prepared-journey SHA256 remains fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c.

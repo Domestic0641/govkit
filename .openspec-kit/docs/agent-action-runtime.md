@@ -123,8 +123,22 @@ The existing project-trusted extension wraps public `createBashTool`, preserving
 parameters, cancellation, updates and upstream execution. Its spawn hook replaces
 inherited `OSGK_PI_ACTION_CONTEXT` with native session/header/call/branch metadata,
 canonical cwd and separately observed Paseo identity. It never fabricates Codex
-or Pi IDs. The same-user trusted tool is the boundary, not protection against
-hostile code that can replace that user's extension.
+or Pi IDs.
+
+The supported bridge trusts programs run through Pi's same-user bash tool.
+When the bridge is available, every subprocess launched through that tool,
+including ordinary non-OSGK commands, can read `OSGK_PI_ACTION_CONTEXT`. The
+bounded envelope contains native session and tool-call identifiers, the
+worktree, relevant ancestry and selected governance-action history. Programs
+receiving it can read, copy, print or transmit that information. OSGK does not
+claim confidentiality from code executed through this trusted bash boundary;
+a private VPS does not isolate that code from inherited context.
+
+Receiving the envelope grants no permission. History remains context, and
+receiving workflows still check authentic authority and admission. This bridge
+also does not protect against hostile same-user code that can replace the
+extension or access session files. Subprocess isolation would require a
+separately reviewed design change; it is not part of the current bridge.
 
 For bridged operational invocations, the CLI carries an explicit
 `osgk-action-transport/v1` JSON envelope through stdout. The wrapper decodes it,
