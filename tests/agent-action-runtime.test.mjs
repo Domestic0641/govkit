@@ -63,7 +63,7 @@ function harness({appendFailure=false,ephemeral=false}={}) {
      try {manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});}
      catch(failure) {terminalPersistenceFailure=failure.code??failure.message;}
    }
-   capturedCalls.push({toolCallId:id,operation:operation||'retrieve',authoredInput:value??null,syntheticAppendFailure:appendFailure,terminalPersistenceFailure,syntheticSourceDrift:Boolean(options.sourceDrift),invocationRecord:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data??null,terminalResultOmitted:Boolean(options.lostResult),stdout:result?.content?.[0]?.text??'',error:error?.message??null,structuredResult:result?.details?.osgk??null});
+   capturedCalls.push({toolCallId:id,operation:operation||'retrieve',authoredInput:value??null,syntheticAppendFailure:appendFailure,terminalPersistenceFailure,syntheticSourceDrift:Boolean(options.sourceDrift),invocationRecord:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data??null,terminalResultOmitted:Boolean(options.lostResult),stdout:result?.content?.[0]?.text??'',error:error?.message??null,structuredResult:result?.details?.osgk??error?.osgk??null});
    return {id,result,error,record:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action').at(-1)?.data};
  }};
 }
@@ -267,6 +267,7 @@ test('routing and action assembly reuse facts; consequential recheck is explicit
 test('typed failures select no recovery action and adapter reports actual write outcomes',async()=>{
  const h=harness();const bad=await h.call('establish',{workingMode:'bad'});
  assert.ok(bad.error);assert.equal(bad.record.action,null);assert.equal(bad.record.route,null);
+ const failure=JSON.parse(bad.error.message);assert.equal(failure.status,'error');assert.equal(failure.effects[0].attempted,true);assert.equal(failure.effects[0].outcome,'performed');assert.equal(failure.historyRecorded,true);
  assert.ok(!bad.error.message.includes('Action: governance.recover-result'));
  const good=await h.call('establish',semantic('read-only'));
  assert.equal(good.record.action,'governance.after-validation-read-only');

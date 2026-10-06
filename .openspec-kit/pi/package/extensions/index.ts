@@ -420,7 +420,10 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (record.result.determination && historyRecorded === true) forceFresh = false;
           const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
           const rendered = transport.renderedAgent + "\nHistory recorded: " + historyRecorded + ". " + reason + "\n";
-          if (nativeError) throw new Error(rendered);
+          if (nativeError) {
+            const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:"Report the native failure and stop dependent work; do not replay effects."}),effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
+            throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});
+          }
           return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
         }
         if (nativeError) { historyUncertain = true; throw nativeError; }

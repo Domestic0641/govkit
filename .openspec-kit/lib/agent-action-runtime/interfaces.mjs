@@ -43,6 +43,6 @@ export function writeCliSuccess(value,stream=process.stdout) {
 export function writeCliFailure(error,stream=process.stderr){stream.write(JSON.stringify(commandFailure(error))+'\n');}
 export async function writeActionCliFailure(error,root,id,stream=process.stderr) {
   const failure=error.failure??commandFailure(error);
-  if(error.invocation&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:error.invocation,renderedAgent:JSON.stringify(failure,null,2)+'\n'})+'\n');
+  if(error.invocation&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:error.invocation,failure,renderedAgent:JSON.stringify(failure,null,2)+'\n'})+'\n');
   else stream.write(JSON.stringify(failure)+'\n');
 }

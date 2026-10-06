@@ -5086,3 +5086,8 @@ Stage 1 recheck: every S1 prescription is present; no parallel command YAML/reco
 Plan e1684fab and owner Execute supply exact implementation authority. Smallest faithful implementation retains existing shared collectors, source/schema checks and native SDK wrapper rather than replacing storage/adapter. Adjacent command descriptor is the sole operation/routing/fix source; shared loader/render/record path serves it, with no command YAML, variant engine, extra registry or observation store. Existing serving also handles the bounded alternate-action fixture. Package tests remain source-commit-bound rather than weakening release cleanliness.
 
 Production-native Task 50.2 remains a separate gate: predecessor pi-evaluation-handoff.json explicitly states preparation-only/no dispatch, then separately qualified collection/readiness/authorization. It cannot authorize a run of changed sources. SDK fixture identities are synthetic test evidence, not actual Paseo qualification. Finish separable source/mechanical/projection tasks first; then report the exact live boundary rather than fabricate completed delivery or enter completed-delivery Change Review.
+
+
+### Within-plan correction: typed error append status
+
+Accepted local implementation correction under existing Execute authority: typed native error response must report actual session append outcome as successful responses do. Transport now carries structured failure data; adapter overrides write outcome/durability after append and preserves semantic error/known outcome/fix. Source snapshot deecc535 is a real prior evidence dependency and remains preserved. Final captures bind the successor source. This is the one newly exposed defect batch, not a protected architecture change or a new test platform.
