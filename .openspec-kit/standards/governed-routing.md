@@ -121,8 +121,8 @@ remain historical unless their owning workflow supplies an applicable route.
 Select the workflow authorized by the user's request using Entry routes below.
 It records entry authority, not current phase. Standalone questions or inspection
 without workflow authorization use READ-ONLY, including questions about a target.
-Clarify ambiguous requests for consequential work. Nullable entry shape remains
-readable legacy compatibility, not a recommended second discussion mode.
+Clarify ambiguous requests for consequential work. GOVERNED requires a compatible non-null entry. Null or obsolete state is rejected;
+standalone discussion uses READ-ONLY.
 Receiving workflows independently check readiness, scope and permission.
 
 ##### Entry routes
@@ -202,4 +202,4 @@ writing. No branch-reassessment procedure or automatic reset is required.
 
 Re-establishment of the same continuing governed work resumes the applicable workflow-owned current position. Do not restart the recorded entry merely because it remains present. Reconstruct uncertain position from workflow records, predecessor results and authentic current direction; stop affected work if it cannot be established safely.
 
-A legacy null entry authorizes no lifecycle admission. Standalone discussion uses READ-ONLY. Same-target entry grants/revocations are reconciled separately from target change.
+A null entry is invalid and is rejected before lifecycle admission. Standalone discussion uses READ-ONLY. Same-target entry grants/revocations are reconciled separately from target change.

@@ -7,7 +7,7 @@ export function formatFrame(frame, { candidate = false } = {}) {
 }
 
 export function renderConfirmationHeader({ result }) {
-  const state = result.state ?? { schema: 'osgk-working-state/v1', workingMode: 'governed', frame: result.frame };
+  const state = result.state;
   validateWorkingState(state);
   return [line('Working mode', state.workingMode.toUpperCase()), ...(state.frame ? formatFrame(state.frame) : [])].join('\n');
 }

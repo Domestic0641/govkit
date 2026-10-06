@@ -1,26 +1,8 @@
 id: "governance.continue-governed"
-purpose: "Assess continued applicability and resume current governed work."
-sections:
-  - "Entry"
-  - "Discussion"
-variants:
-  entry:
-    - "Entry"
-  discussion:
-    - "Discussion"
-inputs:
-  state:
-    type: "validated-working-state-or-null"
-    provenance: "validated result"
-  intent:
-    type: "agent-context"
-    provenance: "latest authentic message; never caller input"
-  workflow:
-    type: "agent-context"
-    provenance: "owning workflow evidence; never caller input"
-  scope:
-    type: "agent-context"
-    provenance: "authentic direction; never caller input"
+procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-governed.md"
+facts:
+  visible: []
+  internal: []
 rules:
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "determine-the-current-working-mode-and-governed-frame"
@@ -31,19 +13,3 @@ rules:
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "working-mode-transition-approval"
     delivery: "reference"
-visibleFacts: []
-mechanicalFacts:
-  - "repository.identity"
-  - "worktree.identity"
-  - "git.branch"
-  - "runtime.pi-paseo"
-  - "session.binding"
-outgoing:
-  - condition: "Applicability safely retained"
-    destination: "current-workflow-or-discussion"
-  - condition: "Mode, target or entry changes or conflicts with current intent"
-    destination: "establish"
-handler: ".openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderFamilyAction"
-boundary: "No permission follows from action selection; stop dependent effects for unresolved meaning."
-instructionSource: ".openspec-kit/config/agent-actions/procedures/governance-confirm-governed.md"
-resultSchema: "osgk-working-confirmation-result/v2"

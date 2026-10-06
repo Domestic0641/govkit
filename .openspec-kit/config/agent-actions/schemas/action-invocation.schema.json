@@ -8,7 +8,6 @@
     "family",
     "operation",
     "action",
-    "variant",
     "sourceIdentity",
     "startedAt",
     "completedAt",
@@ -21,7 +20,9 @@
     "result",
     "output",
     "effects",
-    "recording"
+    "recording",
+    "route",
+    "rechecks"
   ],
   "additionalProperties": false,
   "properties": {
@@ -38,10 +39,10 @@
       "type": "string"
     },
     "action": {
-      "type": "string"
-    },
-    "variant": {
-      "type": "string"
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "sourceIdentity": {
       "type": "string"
@@ -85,11 +86,53 @@
     "effects": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "object",
+        "required": [
+          "id",
+          "attempted",
+          "outcome",
+          "durability",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "const": "native-action-entry-append"
+          },
+          "attempted": {
+            "type": "boolean"
+          },
+          "outcome": {
+            "enum": [
+              "performed",
+              "failed",
+              "unavailable",
+              "uncertain"
+            ]
+          },
+          "durability": {
+            "enum": [
+              "known",
+              "unknown"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
       }
     },
     "recording": {
       "type": "object"
+    },
+    "route": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "rechecks": {
+      "type": "array"
     }
   }
 }

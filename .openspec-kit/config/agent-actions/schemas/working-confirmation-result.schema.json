@@ -72,7 +72,40 @@
     "effects": {
       "type": "array",
       "items": {
-        "type": "string"
+        "type": "object",
+        "required": [
+          "id",
+          "attempted",
+          "outcome",
+          "durability",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "const": "native-action-entry-append"
+          },
+          "attempted": {
+            "type": "boolean"
+          },
+          "outcome": {
+            "enum": [
+              "performed",
+              "failed",
+              "unavailable",
+              "uncertain"
+            ]
+          },
+          "durability": {
+            "enum": [
+              "known",
+              "unknown"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
       }
     },
     "historyRecorded": {

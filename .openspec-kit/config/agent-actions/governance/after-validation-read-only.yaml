@@ -1,0 +1,15 @@
+id: "governance.after-validation-read-only"
+procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md"
+facts:
+  visible: []
+  internal: []
+rules:
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/workflow-rules.md"
+    anchor: "continue-or-stop"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "working-mode-transition-approval"
+    delivery: "reference"

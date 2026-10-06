@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {loadAction,serveAction,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
-import {familyCatalog,renderFamilyAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
+import {familyCatalog,renderAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
@@ -71,14 +71,14 @@ test('four-mode semantic union rejects scope, frame leaks and approval tokens',(
  for(const mode of ['governed','operate','direct','read-only'])assert.equal(validateWorkingStateInput(semantic(mode)).workingMode,mode);
  for(const value of [{workingMode:'unknown'},{workingMode:'direct',scope:'approved'},{...semantic('governed'),generation:2},{workingMode:'operate',frame:semantic('governed').frame}])assert.throws(()=>validateWorkingStateInput(value));
 });
-test('finite definitions, variants and safe sources share one pure renderer',async()=>{
+test('minimal definitions and safe sources share one pure renderer',async()=>{
  const {action,sourcePaths}=await loadAction(fixture);
- assert.equal(Object.keys(action.actions).length,7);assert.equal(sourcePaths.length,9);
- for(const name of Object.keys(action.routes))assert.match(await renderFamilyAction(fixture,action,name),/^Action: governance\./);
- assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,7);
+ assert.equal(Object.keys(action.actions).length,9);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
+ for(const child of Object.values(action.actions))assert.match(await renderAction(fixture,child,child.inputs?{placement:'Fixture placement'}:{}),/^Action: governance\./);
+ assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,9);
  const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-direct.yaml'),original=await readFile(child,'utf8');
  try {await writeFile(child,original.replace('governance.continue-direct','governance.continue-operate'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
- const pure=spawnSync(join(fixture,'osgk'),['governance.confirm-frame','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
+ const pure=spawnSync(join(fixture,'osgk'),['actions','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
  assert.equal(pure.status,0,pure.stderr);
  assert.equal(execFileSync('git',['status','--porcelain'],{cwd:fixture,encoding:'utf8'}).trim(),'?? node_modules/');
 });
@@ -171,11 +171,12 @@ test('compact limits and optional telemetry exclude private payload without netw
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:'/another'})})).verified,false);
  const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(65536)]}}});
  assert.ifError(large.error);
- assert.match(large.result.content[0].text,/Current governance determination validated/);
+ assert.equal(large.result.details.osgk.determination.workingMode,'governed');
+ assert.equal(large.result.details.osgk.historyRecorded,false);
 });
 test('existing shared serving can serve a disposable non-Governance action without another engine',async()=>{
  const loaded=await loadAction(fixture);
- const result=await serveAction({root:fixture,loaded:{...loaded,action:{...loaded.action,id:'fixture.inspect'}},operation:'inspect',native:{verified:false,reason:'Disposable fixture'},resolveResult:async()=>({action:'fixture.inspect',variant:'default',facts:[],inputs:{},result:{schema:'osgk-action-invocation-result/v1',kind:'instructions-served',determination:null,effects:[]},renderedAgent:'Action: fixture.inspect\nDisposable pure instruction fixture.\n'})});
+ const result=await serveAction({root:fixture,loaded:{...loaded,action:{...loaded.action,id:'fixture.inspect'}},operation:'inspect',native:{verified:false,reason:'Disposable fixture'},resolveResult:async()=>({action:'fixture.inspect',facts:[],inputs:{},result:{schema:'osgk-action-invocation-result/v1',kind:'instructions-served',determination:null,effects:[]},renderedAgent:'Action: fixture.inspect\nDisposable pure instruction fixture.\n'})});
  assert.equal(result.invocation.family,'fixture.inspect');
  assert.equal(result.invocation.result.determination,null);
 });
@@ -224,4 +225,59 @@ test('native anchor ordering and declared single-execution concurrency refuse am
  const pending=h.tool.execute('native-overlap-first',{command:'sleep 0.1'},undefined,undefined,h.ctx);
  await assert.rejects(h.tool.execute('native-overlap-second',{command:'true'},undefined,undefined,h.ctx),/overlap-unsupported/);
  await pending;
+});
+
+test('one command descriptor drives reachable routes and pure projection',async()=>{
+ const {command,selectRoute}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const {action,catalog,effects}=await loadAction(fixture);
+ const projected=await familyCatalog(fixture,action,null,catalog,effects);
+ for(const route of command.routes) {
+  const context=route.id==='prepared'?{status:'prepared',state:null}:route.id==='fresh'?{status:'observed',state:null}:route.id.startsWith('validated-')?{status:'established',state:validateWorkingStateInput(semantic(route.id.slice(10)))}:{status:'observed',state:validateWorkingStateInput(semantic(route.id.slice(9)))};
+  assert.equal(selectRoute(context),route);
+  assert.deepEqual(projected.command.routes.find(r=>r.id===route.id),{id:route.id,description:route.description,action:route.action});
+ }
+ const invalid=semantic('governed');invalid.frame.authority.authorizedEntry=null;assert.throws(()=>validateWorkingStateInput(invalid));
+ assert.ok(!Object.values(action.actions).some(a=>'variants' in a||'handler' in a||'outgoing' in a));
+});
+test('routing and action assembly reuse facts; consequential recheck is explicit',async()=>{
+ const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const counts={};
+ const collect=(id,fn)=>async()=>{counts[id]=(counts[id]??0)+1;return fn();};
+ const collectors={
+  'repository.identity':collect('repository.identity',()=>fixture),
+  'worktree.identity':collect('worktree.identity',()=>fixture),
+  'git.branch':collect('git.branch',()=> 'change/confirm-governed-frame'),
+ };
+ const options={collectors,native:{verified:false,reason:'Non-model collector fixture'}};
+ const retrieved=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail('retrieve reads no state'),options);
+ for(const id of Object.keys(collectors))assert.equal(counts[id],1,id);
+ assert.equal(retrieved.invocation.facts.filter(f=>f.definition==='git.branch').length,1);
+ assert.equal(retrieved.invocation.route.id,'fresh');assert.deepEqual(retrieved.invocation.rechecks,[]);
+ for(const id of Object.keys(counts))counts[id]=0;
+ const submitted=await runConfirmFrame(['establish','--state','-'],fixture,async()=>semantic('direct'),options);
+ for(const id of Object.keys(collectors))assert.equal(counts[id],2,id+' baseline and consequential recheck');
+ assert.equal(submitted.invocation.facts.some(f=>f.definition==='target.catalog'),false);
+ assert.equal(submitted.invocation.rechecks.length,3);
+ assert.equal(submitted.invocation.action,'governance.after-validation-direct');
+ const changing={...collectors,'git.branch':async()=>counts.changed=(counts.changed??0)+1,};
+ // A changed branch value cannot silently replace the original observation.
+ let n=0;changing['git.branch']=async()=>++n===1?'change/confirm-governed-frame':'change/other';
+ await assert.rejects(runConfirmFrame(['establish','--state','-'],fixture,async()=>semantic('direct'),{...options,collectors:changing}),e=>e.code==='current-facts-changed'&&e.invocation.action===null);
+});
+test('typed failures select no recovery action and adapter reports actual write outcomes',async()=>{
+ const h=harness();const bad=await h.call('establish',{workingMode:'bad'});
+ assert.ok(bad.error);assert.equal(bad.record.action,null);assert.equal(bad.record.route,null);
+ assert.ok(!bad.error.message.includes('Action: governance.recover-result'));
+ const good=await h.call('establish',semantic('read-only'));
+ assert.equal(good.record.action,'governance.after-validation-read-only');
+ assert.equal(good.record.effects[0].attempted,false);
+ assert.equal(good.result.details.osgk.effects[0].attempted,true);
+ assert.equal(good.result.details.osgk.effects[0].outcome,'performed');
+ assert.equal(good.result.details.osgk.effects[0].durability,'unknown');
+ const fault=harness({appendFailure:'after'});const valid=await fault.call('establish',semantic('operate'));
+ assert.equal(valid.result.details.osgk.determination.workingMode,'operate');
+ assert.equal(valid.result.details.osgk.effects[0].outcome,'uncertain');
+ for(const op of ['catalog','render-header','render-footer']) {
+  const result=spawnSync(join(fixture,'osgk'),['governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});assert.notEqual(result.status,0);
+ }
 });

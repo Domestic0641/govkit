@@ -21,7 +21,7 @@ When mode or target changes, the agent compares the proposal with current state 
 
 A GOVERNED frame records entry authority, not current workflow progress. Restoring the same continuing work resumes its applicable workflow/gate rather than restarting the original entry. Restrictions and revocations apply immediately, and every receiving workflow keeps its own gate.
 
-The individual instructions, their command triggers and their native session-history effects can be inspected in the Governance family catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
+The owner view shows Command, Routing, Actions and Effects; implementation details expand when needed. Reads are observations; native session-history append is the current write effect. Inspect the source-backed [action guide](agent-action-runtime.md#inspect-and-edit-an-action) and shared catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
 
 ## Follow the lifecycle
 

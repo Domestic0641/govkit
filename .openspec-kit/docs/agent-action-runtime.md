@@ -6,54 +6,115 @@ history is context; it supplies no permission and proves no later agent work.
 See [Get started](getting-started.md#understand-confirmation) and the
 [Governance rules](../standards/governed-routing.md).
 
-## Commands and effects
+## Commands and utilities
 
 | Command | Immediate result |
 | --- | --- |
-| `./osgk governance.confirm-frame` | Serve the applicable procedure using optional current-branch context. No semantic applicability is attested. |
-| `./osgk governance.confirm-frame establish` | Serve acquisition instructions and current target facts; retain the prior determination for comparison. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete current semantic input, required facts, target/entry compatibility and source; return the determination and after-establishment instructions together. |
-| `./osgk governance.confirm-frame catalog --json` | Inspect declarations, exact instruction sources, variants, rule inclusion/reference, suppliers and effects without session or project effects. |
-| `render-header --result <path>` / `render-footer --frame <path> --disposition <path>` | Pure presentation of supplied validated data. |
+| `./osgk governance.confirm-frame` | Retrieve the selected confirmation action using current observations and optional native context. |
+| `./osgk governance.confirm-frame establish` | Retrieve acquisition instructions and target facts; retain prior context for comparison. |
+| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input and current checks; serve the matching after-validation action. Recording is separate. |
+| `./osgk actions catalog --json` | Inspect the command descriptor, action sources, facts and effect definitions; no session writes. |
+| `./osgk presentation render-footer --frame <path> --disposition <path>` | Format supplied validated data; no routing, qualification or session writes. |
 
-Windows uses `osgk.cmd`. Reset, snapshot and verify-snapshot are retired commands
-and fail clearly. There is no tracked-frame checkpoint prerequisite.
+Windows uses `osgk.cmd`. Catalog/formatting are separate utilities, not governance
+operations. The redundant partial-header operation is retired. Canonical full
+pre-mutation declarations and response footers still follow shared workflow rules;
+a formatted summary does not supply their authority, scope or checkpoint checks.
+Reset, snapshot and old formats have no execution compatibility.
 
-Ordinary confirmation is one native bash tool call. Serving continuation records
-`kind: instructions-served`, `determination: null` and
-`semanticApplicability: not-recorded`. An actual submission validates a full
-determination. Recording availability is separate from that semantic result.
-Input validity never authenticates approval; the agent owns that judgment.
+## Routing and observations
+
+The adjacent `config/agent-actions/governance/command.mjs` is the single command
+definition. Its ordered route entries contain the condition, executable predicate
+and selected action; execution and owner inspection consume the same entries.
+The small family index contains only ID, command module and member declarations.
+There is no parallel command YAML, variant matrix or configurable routing DSL.
+
+| Condition | Action |
+| --- | --- |
+| Preparation, or retrieval without usable context | `governance.establish-frame` |
+| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | Matching `governance.continue-*` |
+| Complete submitted determination passes current checks | Matching `governance.after-validation-*` |
+| Routing/input/source/serving fails | Typed diagnostic, known outcome and fix; no recovery action |
+
+Reads are observations: repository/worktree/branch, native context/history,
+target catalog and selected facts. Shared catalog collectors fill one in-memory
+invocation map. Additional action facts reuse existing observations. A necessary
+submission recheck explicitly records baseline/current identity and purpose;
+a changed relevant value refuses validation. It is not another state store.
+Native conversation branch is distinct from Git branch; location grants no authority.
 
 ## Semantic input
 
-The CLI accepts the existing four-mode union without mechanical IDs or tokens.
-GOVERNED carries only target, authorized entry and provenance:
+GOVERNED has a target, compatible non-null entry and provenance:
 
 ```json
 {"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan example-change."]}}}
 ```
 
 Other modes accept only `workingMode`, for example `{"workingMode":"operate"}`.
-Binding, generation, scope, hashes and native IDs are not semantic inputs. The
-CLI supplies `osgk-working-state/v1` and `osgk-governed-frame/v5` identities.
-Complete current checks permit fresh determination when preparation is missing.
-An available stale preparation rejects submission; it is a diagnostic context,
-not an authority token. Pending proposals never authorize affected work.
+The CLI supplies schema identities; no binding, hash, token, scope or workflow
+cursor is semantic input. Null entry and obsolete history disable reuse or reject
+submission, without migration. Missing preparation permits complete current checks;
+a known stale preparation refuses. The agent owns authentic approval judgment.
+Ordinary continuation records instructions-served, not a new determination or
+proof of agent compliance. Receiving workflows retain their independent gates.
 
-## Source ownership
+## Inspect and edit an action
 
-The sole family index is
-`config/agent-actions/governance.confirm-frame.yaml`. Seven explicit
-`governance/*.yaml` action children and `governance/operations.yaml` declare
-finite routes and effects. Markdown owns instructions. Every child, schema and
-relevant rule/runtime source participates in source integrity.
+Open the [owner view](generated/governance-actions.html). It shows Command,
+Routing, Actions and Effects first. Expand advanced details for schemas, source
+hashes, suppliers, raw JSON or captured fixture outputs. Synthetic previews and
+non-model SDK captures are not live agent proof. The machine JSON is comprehensive.
 
-Shared `action.mjs` loads, validates and serves; `template.mjs` renders declared
-sources; `interfaces.mjs` dispatches and carries typed CLI results.
-`governance-family.mjs` selects finite Governance variants. There is no dynamic
-executor or second registry. Catalog distinguishes included rule text from
-reference-only dependencies. No action-selection result admits a workflow.
+To inspect one action without running confirmation:
+
+```sh
+./osgk actions catalog --action governance.continue-governed --json
+```
+
+Its editable source is `config/agent-actions/governance/continue-governed.yaml`.
+To show the already available branch observation, change only its visible facts:
+
+```yaml
+id: governance.continue-governed
+procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-governed.md
+facts:
+  visible:
+    - git.branch
+  internal: []
+rules:
+  - path: .openspec-kit/standards/workflow-rules.md
+    anchor: continue-or-stop
+    delivery: reference
+```
+
+Keep the action's other applicable rules when making that bounded edit. The
+catalog validates safe sources and known fact/rule IDs. Edit the procedure for
+its instruction text; edit routing code only when intentionally changing routing.
+Actual scalar inputs are declared only when a procedure interpolates a
+command-produced value. Intent/workflow/scope judgments belong in the procedure,
+not pseudo-input fields. Regenerate views with
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs` after an authorized edit.
+
+## Effects and outcome
+
+The shared [effect catalog](generated/agent-action-effects.md) initially contains
+one state-changing capability: native-action-entry-append. Source/fact/history
+reads remain observations or inspection IO. Allowed capability is not an attempt
+or accomplished write. Returned adapter details report attempted yes/no,
+performed/failed/unavailable/uncertain outcome, reason and durability separately.
+The entry is built before append and truthfully carries pending/unknown status;
+the terminal native tool result owns the later outcome. Visibility in memory does
+not prove disk persistence. Append failure does not invalidate semantic validation,
+replay an effect or restore permission. Catalog/presentation effects are none.
+
+Shared action.mjs owns safe loading, source integrity and serving; facts.mjs owns
+collectors and reuse; template/governance-family render source-owned procedures and
+included rules. Every member and referenced rule participates in source integrity.
+No dynamic executor, second registry, permanent observation store or telemetry
+service is introduced. The initial instruction inventory has nine meaningful
+actions; that count is not a generic contract.
 
 ## Pi adapter and context
 

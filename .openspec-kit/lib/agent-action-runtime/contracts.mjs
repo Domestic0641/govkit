@@ -134,10 +134,10 @@ export function validateWorkingResult(value) {
 }
 
 export function validateActionInvocation(value) {
-  keys(value, ['schema','invocationId','family','operation','action','variant','sourceIdentity','startedAt','completedAt','native','paseoAgent','worktree','inputs','facts','priorDeterminationRef','result','output','effects','recording'], 'action-invocation-invalid');
+  keys(value, ['schema','invocationId','family','operation','action','route','rechecks','sourceIdentity','startedAt','completedAt','native','paseoAgent','worktree','inputs','facts','priorDeterminationRef','result','output','effects','recording'], 'action-invocation-invalid');
   if (value.schema !== 'osgk-action-invocation/v1') fail('action-invocation-invalid');
   if (Buffer.byteLength(JSON.stringify(value)) > 64*1024) fail('action-entry-too-large');
-  for (const k of ['invocationId','family','operation','action','variant','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
+  for (const k of ['invocationId','family','operation','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
   if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !value.worktree.startsWith('/') || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
   keys(value.native, ['sessionId','toolCallId','resultRef'], 'action-invocation-invalid');
   for (const k of ['sessionId','toolCallId']) if (value.native[k] !== null) text(value.native[k], 'action-invocation-invalid');
@@ -152,7 +152,13 @@ export function validateActionInvocation(value) {
     for (const k of ['definition','source','supplier','observedAt']) text(fact[k],'action-invocation-invalid');
     if (!['inline','digest-only'].includes(fact.capture) || !/^[a-f0-9]{64}$/u.test(fact.sha256) || !/^[a-f0-9]{64}$/u.test(fact.definitionDigest) || !Number.isSafeInteger(fact.bytes) || fact.bytes<0 || fact.capture==='digest-only' && fact.value!==null) fail('action-invocation-invalid');
   }
-  strings(value.effects,'action-invocation-invalid');
+  if (value.action !== null) text(value.action,'action-invocation-invalid');
+  if (value.route !== null) { keys(value.route,['id','action','observations'],'action-invocation-invalid'); if(value.route.action!==value.action) fail('action-invocation-invalid'); strings(value.route.observations,'action-invocation-invalid'); }
+  if (!Array.isArray(value.rechecks) || !Array.isArray(value.effects)) fail('action-invocation-invalid');
+  for (const check of value.rechecks) { keys(check,['definition','reason','before','after','beforeObservedAt','afterObservedAt'],'action-invocation-invalid'); for (const k of ['definition','reason','beforeObservedAt','afterObservedAt']) text(check[k],'action-invocation-invalid'); if(!/^[a-f0-9]{64}$/u.test(check.before)||!/^[a-f0-9]{64}$/u.test(check.after)) fail('action-invocation-invalid'); }
+  if (value.family==='governance.confirm-frame' && !['error','incomplete'].includes(value.result?.kind) && (value.action===null || value.route===null)) fail('action-invocation-invalid');
+  for (const effect of value.effects) { keys(effect,['id','attempted','outcome','durability','reason'],'action-invocation-invalid'); if(effect.id!=='native-action-entry-append'||typeof effect.attempted!=='boolean'||!['performed','failed','unavailable','uncertain'].includes(effect.outcome)||!['known','unknown'].includes(effect.durability)) fail('action-invocation-invalid'); }
+  if (['error','incomplete'].includes(value.result?.kind) && (value.action!==null || value.route!==null)) fail('action-invocation-invalid');
   if (value.priorDeterminationRef !== null) { keys(value.priorDeterminationRef,['entryId','invocationId'],'action-invocation-invalid'); for (const v of Object.values(value.priorDeterminationRef)) text(v,'action-invocation-invalid'); }
   keys(value.output,['bytes','sha256','capture','scope'],'action-invocation-invalid');
   if (!Number.isSafeInteger(value.output.bytes) || value.output.bytes<0 || !/^[a-f0-9]{64}$/u.test(value.output.sha256) || value.output.capture !== 'digest-only' || value.output.scope !== 'runtime-rendered-instructions') fail('action-invocation-invalid');
@@ -162,7 +168,7 @@ export function validateActionInvocation(value) {
   else if (value.result?.schema === 'osgk-action-invocation-result/v1') {
     keys(value.result,['schema','kind','determination','effects'],'action-invocation-invalid');
     if (value.result.kind !== 'instructions-served' || value.result.determination !== null) fail('action-invocation-invalid');
-    strings(value.result.effects,'action-invocation-invalid');
+    if (!Array.isArray(value.result.effects)) fail('action-invocation-invalid');
   } else validateWorkingResult(value.result);
   return value;
 }

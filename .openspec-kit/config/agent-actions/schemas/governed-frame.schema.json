@@ -55,7 +55,6 @@
         },
         "authorizedEntry": {
           "enum": [
-            null,
             "osgk-roadmap-develop",
             "osgk-improvement-capture",
             "osgk-change-initiate",

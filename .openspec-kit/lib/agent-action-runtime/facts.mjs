@@ -161,9 +161,10 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
 const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog']);
 const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
 
-async function collectBaseSources(root, env, collectors, ids) {
+async function collectBaseSources(root, env, collectors, ids, context = {}) {
+  const cache = context.sourceCache ?? new Map();
   const collect = async (id, fallback) => {
-    try { return await (collectors[id] ?? fallback)(); }
+    try { if (!cache.has(id)) cache.set(id, Promise.resolve().then(() => (collectors[id] ?? fallback)())); return await cache.get(id); }
     catch (cause) {
       const registered = factRegistry.get(id); const error = Object.assign(new Error(`fact-supplier-failed:${id}`), { code: 'fact-supplier-failed', fact: id, cause });
       error.failureResult = registered.failureHandler([{ supplier: registered.supplier, diagnostic: cause.code ?? cause.message }]);
@@ -174,7 +175,7 @@ async function collectBaseSources(root, env, collectors, ids) {
   const repository = () => repositoryPromise ??= collect('repository.identity', () => git(root, ['rev-parse','--show-toplevel']));
   const worktree = () => worktreePromise ??= collect('worktree.identity', async () => realpath(await repository()));
   const head = () => headPromise ??= collect('git.head', () => git(root, ['rev-parse','HEAD']));
-  const native = await nativeContext(root,env);
+  const native = context.native ?? await nativeContext(root,env);
   const sessionId = native.verified ? native.sessionId : null;
   const toolCallId = native.verified ? native.toolCallId : null;
   const runtime = { status: native.verified ? 'supported' : 'unsupported', sessionId, toolCallId };
@@ -197,7 +198,7 @@ export async function collectSelectedFacts({ root = process.cwd(), ids, env = pr
     const catalog = parseReadableYaml(await readFile(resolve(root, '.openspec-kit/config/agent-actions/facts.yaml'), 'utf8'));
     definitions = new Map(catalog.facts.map((definition) => [definition.id, definition]));
   }
-  const supplied = ids.some((id) => baseFactIds.has(id)) ? await collectBaseSources(root, env, collectors, ids) : {};
+  const supplied = ids.some((id) => baseFactIds.has(id)) ? await collectBaseSources(root, env, collectors, ids, context) : {};
   const operations = [...new Set(ids.filter((id) => targetFactIds.has(id)).flatMap((id) => targetOperations[id] ?? []))];
   const observed = operations.length ? await productionObserver(change, root, operations) : context.observed;
   const dependenciesById = Object.fromEntries(Object.entries(supplied).map(([id, pair]) => [id, pair[1]]));
@@ -226,4 +227,27 @@ export function factExecutionTrace(definition) {
   const registered = validateFactDefinition(definition);
   const registry = '.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry';
   return { implementation: definition.implementation, collector: registered.collector, selector: `${registry}.${definition.id}.selector:${registered.applicabilityClass}`, projector: `${registry}.${definition.id}.projector`, validator: `${registry}.${definition.id}.validator`, provenance: `${registry}.${definition.id}.provenance`, failure: `${registry}.${definition.id}.failureHandler:${registered.failureClass}`, freshness: `${registry}.${definition.id}.freshnessHandler:${registered.freshnessClass}`, applicability: `${registry}.${definition.id}.selector:${registered.applicabilityClass}` };
+}
+
+export function createObservationContext(root, options={}) {
+  const facts=new Map(),sourceCache=new Map(),rechecks=[];
+  const collect=ids=>collectSelectedFacts({root,...options,ids,context:{sourceCache,native:options.native}});
+  return {
+    get:id=>facts.get(id),
+    values:()=>[...facts.values()],
+    rechecks,
+    async ensure(ids) {
+      const missing=[...new Set(ids)].filter(id=>!facts.has(id));
+      for(const fact of missing.length?await collect(missing):[])facts.set(fact.definition,fact);
+      return ids.map(id=>facts.get(id));
+    },
+    async recheck(ids,reason) {
+      const current=await collectSelectedFacts({root,...options,ids,context:{sourceCache:new Map(),native:options.native}});
+      const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+      const comparisons=current.map(after=>{const before=facts.get(after.definition);return {definition:after.definition,reason,before:hash(before?.value),after:hash(after.value),beforeObservedAt:before?.observedAt,afterObservedAt:after.observedAt};});
+      rechecks.push(...comparisons);
+      if(current.some(after=>after.failureResult||comparisons.find(c=>c.definition===after.definition).before!==hash(after.value)))throw Object.assign(new Error('current-facts-changed'),{code:'current-facts-changed',rechecks:[...rechecks]});
+      return current;
+    },
+  };
 }

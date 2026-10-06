@@ -9,7 +9,7 @@ export const FAST_TEST_FILES = Object.freeze([
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
-  // Native action mechanics only; semantic Pi/Paseo observations remain separately authorized.
+  // Shared route/projection, observation reuse/rechecks and native write outcomes; actual semantic Pi/Paseo proof remains separately authorized.
   'tests/agent-action-runtime.test.mjs',
   'tests/governance-fact-catalog.test.mjs',
   'tests/governed-workspace.test.mjs',

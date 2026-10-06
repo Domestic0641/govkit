@@ -120,19 +120,3 @@ export function instructionSection(text, title, anchor = false) {
   const start = found[0], end = list.find(item => item.index > start.index && item.level <= start.level);
   return text.split('\n').slice(start.index + (anchor ? 0 : 1), end?.index).join('\n').trim();
 }
-
-export async function renderDeclaredAction(root, action, id, sections, values = {}) {
-  const text = await readInstructionSource(root,action.path);
-  const bodies = sections.map(name=>instructionSection(text,name).replace(/\{\{([^}]+)\}\}/gu,(_whole,name)=>{
-    if (!Object.hasOwn(action.inputs,name) || typeof values[name] !== 'string') instructionFailure('input-value');
-    return values[name];
-  }));
-  let introduction='';
-  for (const rule of action.rules.filter(rule=>rule.delivery==='include')) {
-    const body=instructionSection(await readInstructionSource(root,rule.path),rule.anchor,true);
-    if (rule.anchor==='clarification-reminder') introduction=body.split('\n').slice(1).join('\n').trim();
-    else bodies.push(body);
-  }
-  if (introduction) bodies.splice(1,0,introduction);
-  return `Action: ${id}\n\n${bodies.join('\n\n')}\n`;
-}

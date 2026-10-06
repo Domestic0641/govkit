@@ -1,7 +1,7 @@
 <!-- Generated from .openspec-kit/config/agent-actions/facts.yaml; do not edit. -->
 # Agent-action fact catalog
 
-This catalog supplies observations, not authority or readiness. The action definition selects facts by operation. Confirmation selects instructions using optional native session context. Fresh acquisition and preparation add the target catalog; continuation uses only its declared facts. Lifecycle diagnostics remain with their workflow owners.
+This catalog supplies observations, not authority or readiness. Actions request facts; the shared engine reuses one invocation observation map with explicit consequential rechecks. Confirmation selects instructions using optional native session context. Fresh acquisition and preparation add the target catalog; continuation uses only its declared facts. Lifecycle diagnostics remain with their workflow owners.
 
 ## Owner view
 

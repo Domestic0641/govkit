@@ -1,0 +1,6 @@
+effects:
+  - id: "native-action-entry-append"
+    meaning: "Append the compact invocation/result entry to the verified native Pi session."
+    owner: ".openspec-kit/pi/package/extensions/index.ts#registerActionBash"
+    applicability: "Qualified native adapter and valid bounded invocation record."
+    evidence: "Returned native tool details report attempt, outcome and durability; append visibility alone is not proven disk persistence."

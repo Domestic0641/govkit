@@ -418,9 +418,10 @@ export function registerActionBash(pi: ExtensionAPI) {
           }
           if (historyRecorded !== true) historyUncertain = true;
           if (record.result.determination && historyRecorded === true) forceFresh = false;
+          const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
           const rendered = transport.renderedAgent + "\nHistory recorded: " + historyRecorded + ". " + reason + "\n";
           if (nativeError) throw new Error(rendered);
-          return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
+          return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
         }
         if (nativeError) { historyUncertain = true; throw nativeError; }
         return toolResult;
