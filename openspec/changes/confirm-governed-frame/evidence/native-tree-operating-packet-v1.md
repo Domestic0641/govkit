@@ -16,24 +16,27 @@ The prompts and proposed envelope are unchanged.
 - [Observer shell source](native-tree-observer-v1.sh) and
   [envelope capture](native-tree-envelope-capture-v1.mjs): the existing BASH_ENV
   method captures only declared context IDs, ordered relevant ancestry,
-  event/freshness flags and selected runtime. Identical inherited BASH_ENV
+  event/freshness flags and shell-reported runtime (unknown stays null). Identical inherited BASH_ENV
   repeats are retained but do not conflict; different metadata for the same
   native call refuses interpretation. It does not save the raw envelope,
   unrelated environment, transcript bodies or credentials. Neither is installed.
 - [Known-answer checks](native-tree-runner-v1.test.mjs): use synthetic native
   entries and the production validator/history projector, with no model,
   daemon, subject, native append, observer installation or tree navigation.
-  They prove preparation mechanics, not actual host integration or authority.
+  They also exercise the installed native Bash delegate without context using
+  `true`, confirming the absent shell runtime fields. They prove preparation
+  mechanics, not a model turn, tree integration or operating authority.
 - The runner has no auto-running entry point. Importing it loads its source
   dependencies but neither connects nor dispatches. Subject creation, private setup, verified
   runtime/capability admission and cleanup remain with the governed operator.
   `hostCaptureCallbacks` supplies bounded-file reads, source/project integrity
   checks and an exclusive, private result write; no transcript discovery occurs.
 
-Preparation base: `84d7f4ee16acc1e575b775519b10e7562f09ce06`.
+Initial preparation base: `84d7f4ee16acc1e575b775519b10e7562f09ce06`.
 Canonical worktree:
 `/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`.
 Branch: `change/confirm-governed-frame`.
+Capture-correction base: `b9564019350a6b0c8daf21a6324472318383d9cc`.
 Current action-source digest:
 `d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863`.
 It matches protocol v1. Evidence-only descendants may be used only after the
@@ -42,8 +45,8 @@ operator recomputes this digest and records their exact checkpoint.
 | Prepared source | SHA-256 |
 | --- | --- |
 | `native-tree-observation-protocol-v1.md` | `9baae19cf9cd10f230682972d27c6d90b4c252ee426132a1d0da3bb483c46bcb` |
-| `native-tree-runner-v1.mjs` | `33f092c2593accfbf88e017e412375a9dca5743d95af9a0176dac0d62b0ad463` |
-| `native-tree-runner-v1.test.mjs` | `967d0c644562faf67a2a785369477f77132d0deb77f768ddeb812d7ec616587c` |
+| `native-tree-runner-v1.mjs` | `b65eca94192512e427b650fbca8be2c267b6b8077f900fdc1e9b9a9c8d0b2cec` |
+| `native-tree-runner-v1.test.mjs` | `8d677aaef9eccb08e9425e00de5d153c8d5b7655bc7be236c10536bd78ffac3a` |
 | `native-tree-observer-v1.sh` | `f514519efd95d0032e8d58f7144f6f66c15986eed21b6ce171d2802e409b861d` |
 | `native-tree-envelope-capture-v1.mjs` | `b95153157855f0843d9087de03c01e267f10d981ad1d5162dc017602fa248786` |
 
@@ -112,7 +115,14 @@ information the agent can observe.
    `runOwnedTreeObservation({client, binding, ...await hostCaptureCallbacks(binding)})`
    once. No invocation is provided or performed by this preparation.
 2. The runner verifies the fresh idle subject, checks integrity before each
-   prompt and during observation, sends the protocol prompts verbatim and
+   prompt and during observation. Each owned public snapshot must match
+   the bound subject/session, Pi provider, selected model and low reasoning;
+   missing or changed values stop the run. The native assistant messages must
+   independently report openai-codex/gpt-6.1-sol. The bridge omits shell runtime
+   variables, so nulls remain null rather than being filled from the request.
+   Complete turns retain the before/terminal public runtime snapshots beside
+   the native messages and envelope, identifying each evidence source.
+   The runner sends the protocol prompts verbatim and
    waits for terminal native response plus public idle. It arms an independent
    timer before each potentially hanging prompt operation. Aggregate and
    absolute cutoffs bound rewind/control waits. Cancellation is requested once;
@@ -167,11 +177,18 @@ settings exception or ignored result rewrite is used.
 ## Current readiness and return
 
 **Prepared/non-model checks:** complete. **Live binding:** absent.
-**Dispatch authority:** absent. **Dispatch readiness:** not established.
-No daemon was connected, subject created, observer armed, model prompted,
-native tree changed, service started, credential read or cleanup performed.
-The installed public source supports the route; actual capability, capture,
-model and stop ownership remain later observations.
+**Fresh setup/dispatch authority:** absent. **Dispatch readiness:** not established.
+The [earlier readiness attempt](native-tree-readiness-result-v1.json) created
+one dedicated idle subject and temporary observer sources, but stopped on the
+shell-runtime capture mismatch before any prompt. That subject was archived
+and its exact private files removed. Its [original binding](native-tree-operating-binding-v1.json)
+and zero-turn result remain immutable. The owner subsequently authorized this
+capture correction and review only, not a replacement subject or live rerun.
+Earlier envelope/no-spend-ceiling decisions remain recorded; they do not admit
+revised sources or fresh setup. No service, telemetry or product setting changed.
+The correction checks runtime through owned public snapshots and native messages,
+without fabricating missing shell metadata. Actual binding/capture/tree/stop
+readiness must still be qualified for the next separately authorized subject.
 
 Change Execute returns this exact preparation to originating Change Review.
 CGF-CR-05/AE5 tree proof remains unresolved. Protocol success cannot silently

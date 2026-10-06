@@ -14426,3 +14426,74 @@ owner choice are preserved. There is no permission expansion, hidden diagnosis,
 new replacement run, product patch or acceptance inference. This reviewed
 terminal readiness result stops for revised-source authority. Preserve
 0544839e -> 196ae8fc and add one Execute-message record successor; no push.
+
+
+## CGF-TR-02 owner-approved capture correction
+
+Owner answered “yes” to the bounded capture correction and required Review,
+expressly excluding a live rerun. Current GOVERNED CGF/Change Execute frame
+preserves that scope and the earlier envelope/spend decisions. Immutable run
+base is b9564019350a6b0c8daf21a6324472318383d9cc, the originating readiness
+Review record. Fresh exact OpenSpec 1.8.0 preflight/Doctor/--verify-session,
+Status and Apply pass on the qualified canonical branch/worktree. Unrelated
+entry dirt remains excluded. No subject, daemon connection, model, tree
+operation, observer installation, service, telemetry or cleanup is performed
+by this correction.
+
+Approved realization is the exact CGF-TR-02 packet in findings.md. The runner
+checks every owned public snapshot at initial admission, before prompting,
+during response observation and after rewind for Pi, exact model and low
+reasoning, retaining subject/session joins. Complete turns save the before and
+terminal public runtime observations. Existing native assistant provider/model
+validation remains independent. Unknown shell runtime fields remain null in the
+unchanged capture helper; actually reported conflicting fields still fail.
+No requested setting is promoted to an observed selection. Ownership-only
+recovery intentionally does not require an unchanged model: it must still be
+able to cancel its owned subject after runtime drift. No production bridge,
+new adapter, metadata service, environment injection or diagnostic platform is
+introduced. This is the smallest correction to the faulty evidence assumption;
+removing runtime validation altogether or patching production for the observer
+would omit required proof or broaden the objective.
+
+The main fixture now omits shell runtime variables, as the actual delegate does,
+and its public snapshot has the observed Paseo field shape. Known answers check
+successful null-preserving capture, native message mismatch, conflicting shell
+report, absent selected reasoning before prompting and mid-turn model drift.
+An additional non-model check imports the pinned installed createBashTool and
+calls its four-argument delegate with `true`, retaining only three selected
+null fields. It reproduces the missing-context condition without fabricating a
+native envelope, model, session, history append or project effect. The complete
+11-test run passes; Node syntax and whitespace checks pass. This is bridge-
+delegate and synthetic-sequence qualification only, never actual tree proof.
+
+Exact changed paths: evidence/native-tree-runner-v1.mjs,
+evidence/native-tree-runner-v1.test.mjs,
+evidence/native-tree-operating-packet-v1.md and evidence.md. The capture/observer
+sources, immutable protocol, historical binding/readiness result, product,
+plan, delta specifications, roadmap and settings are preserved. Packet hashes
+are refreshed for the revised runner/tests. The protocol's exact prompts,
+limits, one-shot cancellation, retained ancestry/result/tree claims, metadata
+privacy and independently owned cleanup remain unchanged. AE1–AE4 and existing
+Generation 2 proof retain their source basis. Actual AE5/CGF-CR-05 remains
+inconclusive; HA1–HA3 and whole-change completion/acceptance stay closed.
+
+Same-context rewrite covers the complete revised operating explanation and this
+record: replace “selected runtime” for the envelope with “shell-reported runtime
+(unknown stays null)”; name what the public snapshots and native messages prove
+separately, and put the prior zero-turn attempt and correction-only permission
+at the current readiness boundary. The complete admission/operation/return
+passages were reconciled; exact prompts, IDs, hashes, limits and privacy/recovery
+clauses are retained. No protocol semantics, permission or acceptance changed.
+The historical failure remains inspectable instead of being overwritten.
+
+Freeze these four paths into one local Execute checkpoint and return the exact
+correction automatically to originating Change Review. The changed claim is
+runtime-evidence qualification, not actual model/tree success. Review alone
+classifies its return and determines whether the correction is stable. No push
+or roadmap effect is needed for this balanced-policy local result.
+
+Final Execute checks: strict OpenSpec validation, exact protocol prompt bytes,
+all prepared-source hashes, packet links, unchanged action digest and fresh
+checkpoint placement/runtime preflight pass. Protected product/planning/history
+paths are Git-identical to b9564019; all four excluded entry hashes match.
+No generated view or broad product test rerun is justified by these effects.

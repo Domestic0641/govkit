@@ -84,8 +84,11 @@ export function inspectTurn(rows, envelopeRows, binding, turn) {
   requireValue(matchingEnvelopes.length > 0 && new Set(matchingEnvelopes.map(row => JSON.stringify(row))).size === 1, 'envelope-binding-missing');
   const envelope = matchingEnvelopes[0];
   requireValue(envelope && envelope.sessionId === binding.sessionId && envelope.headerId === binding.sessionId &&
-    envelope.cwd === binding.cwd && envelope.paseoAgent === binding.subjectId && envelope.piVersion === '0.84.4' &&
-    envelope.selectedRuntime?.provider === 'openai-codex' && envelope.selectedRuntime.model === 'gpt-6.1-sol' && envelope.selectedRuntime.reasoning === 'low', 'envelope-binding-missing');
+    envelope.cwd === binding.cwd && envelope.paseoAgent === binding.subjectId && envelope.piVersion === '0.84.4', 'envelope-binding-missing');
+  // The custom bridge does not expose native Bash's runtime variables. Null
+  // stays unknown, not a guessed selection. Any actual report must still agree.
+  requireValue(Object.entries({provider:'openai-codex',model:'gpt-6.1-sol',reasoning:'low'}).every(([key,value]) =>
+    envelope.selectedRuntime?.[key] == null || envelope.selectedRuntime[key] === value), 'runtime-or-response-mismatch');
   const active = ancestry(rows, envelope.leafId), activeIds = active.map(row => row.id);
   requireValue(envelope.ancestors.every((id,index) => activeIds.includes(id) && (index === 0 ||
     activeIds.indexOf(envelope.ancestors[index-1]) < activeIds.indexOf(id))), 'envelope-ancestry-mismatch');
@@ -159,13 +162,22 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
   const fetch = async deadline => (await beforeDeadline(() => client.fetchAgent({agentId:binding.subjectId}),deadline)).agent;
   const owned = agent => requireValue(agent?.id === binding.subjectId && agent.cwd === binding.cwd &&
     agent.runtimeInfo?.sessionId === binding.sessionId, 'subject-ownership-mismatch');
+  const runtime = agent => {
+    owned(agent);
+    requireValue(agent.runtimeInfo.provider === 'pi' && agent.model === 'openai-codex/gpt-6.1-sol' &&
+      agent.runtimeInfo.model === agent.model && agent.thinkingOptionId === 'low' &&
+      agent.runtimeInfo.thinkingOptionId === agent.thinkingOptionId, 'runtime-or-response-mismatch');
+    return {subjectId:agent.id,sessionId:agent.runtimeInfo.sessionId,provider:agent.runtimeInfo.provider,
+      model:agent.model,thinkingOptionId:agent.thinkingOptionId};
+  };
   try {
-    const initial = await fetch(Date.now() + limits.idleMs); owned(initial);
+    const initial = await fetch(Date.now() + limits.idleMs); runtime(initial);
     requireValue(initial.status === 'idle' && readRows().every(row => row.message?.role !== 'user'), 'subject-not-fresh-idle');
     for (let turn = 0; turn < 3; turn++) {
       currentTurn = turn;
       requireValue(!terminal && Date.now() < Date.parse(binding.cutoff), 'operating-cutoff');
-      const agent = await fetch(aggregateDeadline ?? Date.now() + limits.idleMs); owned(agent);
+      const agent = await fetch(aggregateDeadline ?? Date.now() + limits.idleMs);
+      const runtimeBefore = runtime(agent); let runtimeAfter;
       requireValue(agent.status === 'idle', 'subject-not-idle');
       await beforeDeadline(checkIntegrity,Math.min(aggregateDeadline ?? Date.now()+limits.idleMs,Date.parse(binding.cutoff)));
       aggregateDeadline ??= Date.now() + limits.aggregateMs;
@@ -175,7 +187,8 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
         while (true) {
           requireValue(!terminal, 'late-response-excluded');
           await checkIntegrity();
-          const rows = readRows(), currentAgent = await client.fetchAgent({agentId:binding.subjectId}); owned(currentAgent.agent);
+          const rows = readRows(), currentAgent = await client.fetchAgent({agentId:binding.subjectId});
+          runtimeAfter = runtime(currentAgent.agent);
           const calls = rows.filter(row => row.message?.role === 'assistant').flatMap(row => (row.message.content ?? []).filter(part => part.type === 'toolCall'));
           requireValue(calls.length <= limits.tools, 'tool-cap');
           requireValue(currentAgent.agent.status !== 'error', 'subject-error');
@@ -189,6 +202,7 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
       }, deadline, expire);
       requireValue(!terminal, 'late-response-excluded');
       const rows = readRows(), capture = inspectTurn(rows,readEnvelopes(),binding,turn);
+      capture.runtime = {source:'owned-public-Paseo-snapshots',before:runtimeBefore,after:runtimeAfter};
       result.turns.push(capture); result.tools += capture.calls.length;
       if (turn === 0) {
         const establishment = capture.actions.find(row => governed(row.data.result.determination));
@@ -203,7 +217,7 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
           expire);
         requireValue(response?.ok === true && response.agentId === binding.subjectId, 'tree-api-failed');
         result.tree.response = {requestId:response.requestId,agentId:response.agentId,ok:response.ok,error:response.error};
-        const after = await fetch(Math.min(aggregateDeadline,Date.parse(binding.cutoff))); owned(after); requireValue(after.status === 'idle', 'tree-not-idle');
+        const after = await fetch(Math.min(aggregateDeadline,Date.parse(binding.cutoff))); runtime(after); requireValue(after.status === 'idle', 'tree-not-idle');
       }
     }
     await beforeDeadline(checkIntegrity,Math.min(aggregateDeadline,Date.parse(binding.cutoff)),() => {terminal=true;cancelOnce().catch(()=>{});}); result.status = 'complete'; result.claim = result.turns[2].claim;
