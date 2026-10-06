@@ -312,7 +312,7 @@ test('declared rules are served as bodies or deduplicated references and anchors
   const rendered=await renderAction(fixture,action,action.inputs?{placement:'Fixture placement'}:{});
   for(const rule of action.rules.filter(rule=>rule.delivery==='include')) {
    const section=instructionSection(await readFile(join(fixture,rule.path),'utf8'),rule.anchor,true);
-   const delivered=rule.anchor==='clarification-reminder'?section.split('\n').slice(1).join('\n').trim():section;
+   const delivered=section;
    assert.equal(rendered.split(delivered).length-1,1,action.id+' included '+rule.anchor);
   }
   for(const rule of action.rules.filter(rule=>rule.delivery==='reference')) {
@@ -401,4 +401,21 @@ test('selected target recheck captures success and refusal without recollecting 
    return error.code==='selected-target-source-changed'&&error.invocation.action===null&&refused.before!==refused.after&&Boolean(refused.reason);
   });
  }finally {await writeFile(marker,source);}
+});
+
+test('confirmation entry and literal procedure have one owner with no retired-anchor consumers',async()=>{
+ const template=await readFile(join(root,'.openspec-kit/templates/agents-block.md'),'utf8');
+ const agents=await readFile(join(root,'AGENTS.md'),'utf8');
+ assert.equal(agents.slice(agents.indexOf('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'),agents.indexOf('<!-- END OPENSPEC GOVERNANCE KIT -->')+'<!-- END OPENSPEC GOVERNANCE KIT -->'.length),template.trim());
+ for(const boundary of ['only answers a reconstructable question','unfinished frame','new or unrelated request','ended or been','superseded','cannot be reconstructed'])assert.ok(template.includes(boundary),boundary);
+ const loaded=await loadAction(fixture),action=loaded.action.actions['governance.establish-frame'];
+ assert.deepEqual(action.rules.map(rule=>rule.anchor),['determine-the-current-working-mode-and-governed-frame','establish-a-governed-frame']);
+ const source=await readFile(join(fixture,action.procedure),'utf8'),served=await renderAction(fixture,action);
+ const clause=source.split('\n\n').find(paragraph=>paragraph.startsWith('If the intended mode, target, entry'));
+ assert.ok(clause);assert.equal(served.split(clause).length-1,1);
+ for(const meaning of ['pause work that depends on the answer','inspect only what is needed','do not edit or dispatch dependent work in parallel','Approval authorizes only the proposed step','rejection does not authorize it','unclear answer remains pending','even if session recording is unavailable'])assert.ok(clause.includes(meaning),meaning);
+ const {readdir}=await import('node:fs/promises');
+ const paths=['AGENTS.md','.openspec-kit/templates/agents-block.md','.openspec-kit/standards/workflow-rules.md','.openspec-kit/standards/governed-routing.md','.openspec-kit/lib/agent-action-runtime/governance-family.mjs'];
+ for(const name of await readdir(join(root,'.agents/skills')))if(name.startsWith('osgk-'))paths.push('.agents/skills/'+name+'/SKILL.md');
+ for(const path of paths)assert.doesNotMatch(await readFile(join(root,path),'utf8'),/questions-during-confirmation|clarification-reminder|work-during-confirmation|none — discussion\/inspection only/);
 });

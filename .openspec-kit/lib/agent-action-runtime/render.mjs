@@ -3,7 +3,7 @@ import { validateFrame, validateWorkingState } from './contracts.mjs';
 function line(label, value) { return `- **${label}:** ${value}`; }
 export function formatFrame(frame, { candidate = false } = {}) {
   validateFrame(frame);
-  return [line(candidate ? 'Candidate target' : 'Target', `${frame.target.kind} / ${frame.target.identity}${frame.target.roadmap ? ` (${frame.target.roadmap})` : ''}`), line(candidate ? 'Candidate authorized workflow' : 'Authorized workflow', frame.authority.authorizedEntry ?? 'none — discussion/inspection only')];
+  return [line(candidate ? 'Candidate target' : 'Target', `${frame.target.kind} / ${frame.target.identity}${frame.target.roadmap ? ` (${frame.target.roadmap})` : ''}`), line(candidate ? 'Candidate authorized entry' : 'Authorized entry', frame.authority.authorizedEntry)];
 }
 
 export function renderConfirmationHeader({ result }) {

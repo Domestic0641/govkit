@@ -2,6 +2,8 @@
 
 Use this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.
 
+If the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. A related answer continues this pending confirmation. Approval authorizes only the proposed step, rejection does not authorize it, and an unclear answer remains pending. Apply any stop, reduced scope or withdrawn permission immediately, even if session recording is unavailable.
+
 1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
 2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.
 3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.

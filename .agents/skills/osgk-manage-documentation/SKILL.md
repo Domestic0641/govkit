@@ -23,8 +23,10 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 ## Required context
 
 - Read root `AGENTS.md` and confirm each new owner message, including answers
-  to this activity's questions. Only unfinished frame confirmation may use
-  the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation).
+  to this activity's questions.
+  After normal confirmation, this skill owns how approval, rejection or
+  clarification affects its pending decision. Apply current stops and limits
+  immediately. No stored mode or frame supplies admission.
   Standalone documentation assessment is READ-ONLY when it continues no
   current activity; an approved standalone edit batch is a DIRECT
   specialization with this skill's exact gate. Establish or transition under

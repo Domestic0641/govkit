@@ -249,3 +249,17 @@ Disposition requires `kind`, lowercase `workingMode`, `recommendedNextAction`
 and `reason`, plus authority evidence outside GOVERNED. Optional workflow gate,
 branch and trusted checkpoint are presentation context. Unknown fields and
 mode/frame contradictions refuse.
+
+## Confirmation instruction owners
+
+The managed agent entry decides whether a new message needs a confirmation
+invocation. Only an answer to a reconstructable unfinished frame question
+continues without another invocation; new/unrelated direction, ended or
+superseded confirmation, and unrecoverable questions confirm normally.
+
+The establishment procedure literally contains clarification, proposed-step
+approval/rejection, pending answers and dependent-work restrictions. Narrow
+inspection to resolve the choice is allowed; dependent edits or dispatch pause.
+Stops, limits and withdrawn permission apply even if recording is unavailable.
+The renderer includes declared semantic rules without special clarification
+insertion. The receiving workflow owns its own decision after confirmation.

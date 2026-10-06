@@ -4,39 +4,6 @@ Apply these rules throughout confirmation and the authorized work that follows.
 The receiving skill owns admission, scope, work, evidence and handoffs. Confirmation does not establish lifecycle
 readiness or permission for an effect.
 
-## Questions during confirmation
-
-### Clarification reminder
-
-At any step, ask if the user's intent or permission is unclear. Questions and
-replies needed to finish this confirmation continue the same procedure; do not
-rerun confirmation unless the message also introduces a new request or changes
-context beyond the pending question.
-
-### Reply outcomes
-
-This applies through subsequent Governance confirmation procedures needed to
-resolve that decision.
-
-Approval continues only the proposed step. Rejection leaves recorded state
-unchanged and forbids the rejected change; it does not restore withdrawn
-permission. An unclear answer keeps the decision pending. Apply stops and
-revocations immediately.
-
-The exception ends when the question is resolved, superseded, confirmation
-finishes or control passes to another activity. Answers to independent workflow
-questions confirm normally. If the pending question cannot be recovered, confirm
-normally. A new invocation replaces the previous confirmation; never resume the
-older one.
-
-## Work during confirmation
-
-Finish confirmation before starting dependent task work. While intent or approval
-is unresolved, retain any recorded state and pause work affected by that decision.
-Do not perform that work in parallel with confirmation. Authorized clarification
-and inspection needed to finish confirmation may continue. Apply stops, limits
-and revocations immediately, even if recording state fails.
-
 ## Declare the complete state before mutation
 
 Before change-relative mutation, verify the canonical branch, checkpoint, and
@@ -57,7 +24,7 @@ field. Omit conditional fields when they do not apply.
 
 - **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`
 - **Target:** `<kind / identity; GOVERNED only>`
-- **Authorized workflow:** `<entry; none — discussion/inspection only for null; GOVERNED only>`
+- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`
 - **Authority evidence:** `<concise frame provenance and applicable action approval; user permission outside GOVERNED>`
 - **Current workflow / gate:** `<current workflow and gate, when applicable>`
 - **Approved scope:** `<authorized effects and exact paths or areas>`
@@ -130,7 +97,7 @@ standard. Then add one thematic break and this concise footer:
 
 - **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`
 - **Target:** `<kind / identity; GOVERNED only>`
-- **Authorized workflow:** `<entry; none — discussion/inspection only for null; GOVERNED only>`
+- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`
 - **Authority evidence:** `<concise provenance and applicable approval reference>`
 - **Current workflow / gate:** `<current workflow and gate, when applicable>`
 - **Branch:** `<actual branch, when applicable>`

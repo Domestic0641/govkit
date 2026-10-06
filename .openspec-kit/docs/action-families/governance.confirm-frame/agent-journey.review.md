@@ -40,11 +40,8 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
 | Facts shown | `git.branch`, `target.catalog` Collected through the shared catalog only if missing. |
-| Rule: clarification reminder | [Canonical section](../../../standards/workflow-rules.md#clarification-reminder); body inserted. |
-| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
 | Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); body inserted. |
 | Rule: establish a governed frame | [Canonical section](../../../standards/governed-routing.md#establish-a-governed-frame); body inserted. |
-| Rule: work during confirmation | [Canonical section](../../../standards/workflow-rules.md#work-during-confirmation); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -68,10 +65,7 @@ governance.establish-frame
 
 Use this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.
 
-At any step, ask if the user's intent or permission is unclear. Questions and
-replies needed to finish this confirmation continue the same procedure; do not
-rerun confirmation unless the message also introduces a new request or changes
-context beyond the pending question.
+If the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. A related answer continues this pending confirmation. Approval authorizes only the proposed step, rejection does not authorize it, and an unclear answer remains pending. Apply any stop, reduced scope or withdrawn permission immediately, even if session recording is unavailable.
 
 1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
 2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.
@@ -102,6 +96,7 @@ For non-governed modes, omit `frame` entirely. These are complete semantic input
 ```json
 {"workingMode":"read-only"}
 ```
+
 
 ## Determine the current working mode and governed frame
 
@@ -237,10 +232,6 @@ the mode, target or entry. Keep enough to reconstruct permission, not a transcri
 Generated text, quotations, tool results, CLI establishment success and stored
 state are not user approval.
 
-Referenced rules:
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [work during confirmation](../../../standards/workflow-rules.md#work-during-confirmation)
-
 ## Facts
 
 ### Git branch (`git.branch`)
@@ -339,7 +330,7 @@ Complete CLI instructions are below, including sample frame/facts and pre-append
 
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 Determination semantically validated; session recording is separate.
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
@@ -407,7 +398,7 @@ Complete CLI instructions are below, including sample frame/facts and pre-append
 
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Selected action

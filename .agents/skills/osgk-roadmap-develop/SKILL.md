@@ -18,9 +18,10 @@ description: Research, author, maintain, and internally review one strategic roa
 
 - Read root `AGENTS.md` and use the current confirmed target and authority.
   Each new owner message, including answers to this workflow's questions,
-  confirms normally. Only unfinished frame confirmation may use routing's
-  [Questions during confirmation](../../../.openspec-kit/standards/governed-routing.md#questions-during-confirmation).
-  Apply stops and revocations immediately.
+  confirms normally.
+  After normal confirmation, this skill owns how approval, rejection or
+  clarification affects its pending workflow decision. Apply current stops and
+  limits immediately. No stored mode or frame supplies admission.
   Require `target.kind = roadmap` and the exact roadmap identity for local
   governed work; a new roadmap still passes this skill's own creation gate.
   Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either

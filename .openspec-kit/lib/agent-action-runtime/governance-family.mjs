@@ -10,9 +10,7 @@ export async function renderAction(root, action, values={}) {
   });
   for(const rule of action.rules.filter(r=>r.delivery==='include')) {
     const text=instructionSection(await readInstructionSource(root,rule.path),rule.anchor,true);
-    if(rule.anchor==='clarification-reminder') {
-      const paragraphs=body.trim().split('\n\n');paragraphs.splice(2,0,text.split('\n').slice(1).join('\n').trim());body=paragraphs.join('\n\n');
-    } else body+='\n\n'+text;
+    body+='\n\n'+text;
   }
   const references = [...new Map(action.rules.filter(rule => rule.delivery === 'reference')
     .map(rule => [rule.path+'#'+rule.anchor, rule])).values()]

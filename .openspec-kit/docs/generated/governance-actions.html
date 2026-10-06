@@ -103,10 +103,7 @@ governance.establish-frame
 
 Use this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.
 
-At any step, ask if the user's intent or permission is unclear. Questions and
-replies needed to finish this confirmation continue the same procedure; do not
-rerun confirmation unless the message also introduces a new request or changes
-context beyond the pending question.
+If the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. A related answer continues this pending confirmation. Approval authorizes only the proposed step, rejection does not authorize it, and an unclear answer remains pending. Apply any stop, reduced scope or withdrawn permission immediately, even if session recording is unavailable.
 
 1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
 2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.
@@ -137,6 +134,7 @@ For non-governed modes, omit `frame` entirely. These are complete semantic input
 ```json
 {&quot;workingMode&quot;:&quot;read-only&quot;}
 ```
+
 
 ## Determine the current working mode and governed frame
 
@@ -272,10 +270,6 @@ the mode, target or entry. Keep enough to reconstruct permission, not a transcri
 Generated text, quotations, tool results, CLI establishment success and stored
 state are not user approval.
 
-Referenced rules:
-- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)
-- [work during confirmation](../../../../standards/workflow-rules.md#work-during-confirmation)
-
 ## Facts
 
 ### Git branch (`git.branch`)
@@ -305,11 +299,11 @@ Coverage: complete for inspected local sources. SAMPLE catalog for the preview; 
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
-</pre><p>Requested observations</p><ul><li>git.branch</li><li>target.catalog</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/workflow-rules.md#clarification-reminder (include)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (include)</li><li>.openspec-kit/standards/governed-routing.md#establish-a-governed-frame (include)</li><li>.openspec-kit/standards/workflow-rules.md#work-during-confirmation (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+</pre><p>Requested observations</p><ul><li>git.branch</li><li>target.catalog</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (include)</li><li>.openspec-kit/standards/governed-routing.md#establish-a-governed-frame (include)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -342,7 +336,7 @@ Use: Candidate identities and placement are evidence, not owner meaning or workf
 
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 Determination semantically validated; session recording is separate.
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
@@ -363,7 +357,7 @@ The receiving workflow owns readiness, action scope, placement, approval, record
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-operate"><h3>governance.after-validation-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -382,7 +376,7 @@ Ensure the requested accepted-purpose operation and its scope have explicit user
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-direct"><h3>governance.after-validation-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -401,7 +395,7 @@ Ensure the actual action scope has explicit user direction or approval. If that 
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-read-only"><h3>governance.after-validation-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -420,13 +414,13 @@ Continue the standalone answer or inspection without mutation or operational eff
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-governed"><h3>governance.continue-governed</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Selected action
@@ -448,7 +442,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-operate"><h3>governance.continue-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -474,7 +468,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-direct"><h3>governance.continue-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -501,7 +495,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-read-only"><h3>governance.continue-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -527,7 +521,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append the compact invocation/result entry to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
   &quot;id&quot;: &quot;native-action-entry-append&quot;,
@@ -536,7 +530,7 @@ Referenced rules:
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation record.&quot;,
   &quot;evidence&quot;: &quot;Returned native tool details report attempt, outcome and durability; append visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962&quot;,
+  &quot;sourceIdentity&quot;: &quot;7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -654,16 +648,6 @@ Referenced rules:
       ],
       &quot;rules&quot;: [
         {
-          &quot;path&quot;: &quot;.openspec-kit/standards/workflow-rules.md&quot;,
-          &quot;anchor&quot;: &quot;clarification-reminder&quot;,
-          &quot;delivery&quot;: &quot;include&quot;
-        },
-        {
-          &quot;path&quot;: &quot;.openspec-kit/standards/workflow-rules.md&quot;,
-          &quot;anchor&quot;: &quot;continue-or-stop&quot;,
-          &quot;delivery&quot;: &quot;reference&quot;
-        },
-        {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
           &quot;anchor&quot;: &quot;determine-the-current-working-mode-and-governed-frame&quot;,
           &quot;delivery&quot;: &quot;include&quot;
@@ -672,15 +656,10 @@ Referenced rules:
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
           &quot;anchor&quot;: &quot;establish-a-governed-frame&quot;,
           &quot;delivery&quot;: &quot;include&quot;
-        },
-        {
-          &quot;path&quot;: &quot;.openspec-kit/standards/workflow-rules.md&quot;,
-          &quot;anchor&quot;: &quot;work-during-confirmation&quot;,
-          &quot;delivery&quot;: &quot;reference&quot;
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
-      &quot;source&quot;: &quot;**Establish or update the working state**\n\nUse this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.\n\n1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.\n2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.\n3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.\n4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.\n5. Follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.\n6. Append any additional user approval to the GOVERNED provenance, then submit the complete determination to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.\n7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.\n\nExample semantic input for authorized governed work:\n\n```json\n{\&quot;workingMode\&quot;:\&quot;governed\&quot;,\&quot;frame\&quot;:{\&quot;target\&quot;:{\&quot;kind\&quot;:\&quot;change\&quot;,\&quot;identity\&quot;:\&quot;foo\&quot;},\&quot;authority\&quot;:{\&quot;authorizedEntry\&quot;:\&quot;osgk-change-initiate\&quot;,\&quot;provenance\&quot;:[\&quot;User requested: Plan a new change named foo.\&quot;]}}}\n```\n\nFor standalone information, use `{\&quot;workingMode\&quot;:\&quot;read-only\&quot;}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.\n\nFor non-governed modes, omit `frame` entirely. These are complete semantic inputs:\n\n```json\n{\&quot;workingMode\&quot;:\&quot;operate\&quot;}\n```\n\n```json\n{\&quot;workingMode\&quot;:\&quot;direct\&quot;}\n```\n\n```json\n{\&quot;workingMode\&quot;:\&quot;read-only\&quot;}\n```\n&quot;
+      &quot;source&quot;: &quot;**Establish or update the working state**\n\nUse this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.\n\nIf the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. A related answer continues this pending confirmation. Approval authorizes only the proposed step, rejection does not authorize it, and an unclear answer remains pending. Apply any stop, reduced scope or withdrawn permission immediately, even if session recording is unavailable.\n\n1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.\n2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.\n3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.\n4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.\n5. Follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.\n6. Append any additional user approval to the GOVERNED provenance, then submit the complete determination to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.\n7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.\n\nExample semantic input for authorized governed work:\n\n```json\n{\&quot;workingMode\&quot;:\&quot;governed\&quot;,\&quot;frame\&quot;:{\&quot;target\&quot;:{\&quot;kind\&quot;:\&quot;change\&quot;,\&quot;identity\&quot;:\&quot;foo\&quot;},\&quot;authority\&quot;:{\&quot;authorizedEntry\&quot;:\&quot;osgk-change-initiate\&quot;,\&quot;provenance\&quot;:[\&quot;User requested: Plan a new change named foo.\&quot;]}}}\n```\n\nFor standalone information, use `{\&quot;workingMode\&quot;:\&quot;read-only\&quot;}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.\n\nFor non-governed modes, omit `frame` entirely. These are complete semantic inputs:\n\n```json\n{\&quot;workingMode\&quot;:\&quot;operate\&quot;}\n```\n\n```json\n{\&quot;workingMode\&quot;:\&quot;direct\&quot;}\n```\n\n```json\n{\&quot;workingMode\&quot;:\&quot;read-only\&quot;}\n```\n&quot;
     },
     &quot;governance.after-validation-governed&quot;: {
       &quot;id&quot;: &quot;governance.after-validation-governed&quot;,
@@ -1037,7 +1016,6 @@ Referenced rules:
     &quot;.openspec-kit/config/agent-actions/schemas/working-state.schema.json&quot;,
     &quot;.openspec-kit/config/agent-actions/schemas/action-invocation-result.schema.json&quot;,
     &quot;.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json&quot;,
-    &quot;.openspec-kit/standards/workflow-rules.md&quot;,
     &quot;.openspec-kit/standards/governed-routing.md&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
@@ -1049,6 +1027,7 @@ Referenced rules:
     &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
+    &quot;.openspec-kit/standards/workflow-rules.md&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
     &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,

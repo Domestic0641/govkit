@@ -17,11 +17,10 @@ reconsideration. Do not rewrite the frame merely to reflect this skill's phase
 or repeat confirmation solely for a same-turn handoff.
 
 Confirmation qualifies each new owner message before this skill continues,
-including answers to this workflow's own questions. Only unfinished frame
-confirmation can use the shared [Questions during confirmation](../../../.openspec-kit/standards/workflow-rules.md#questions-during-confirmation)
-exception. After normal confirmation, this skill owns how approval, rejection
-or clarification affects its pending workflow decision. Apply stops and
-revocations immediately. No stored mode or frame supplies admission.
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 

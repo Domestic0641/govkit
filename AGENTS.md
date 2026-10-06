@@ -39,18 +39,16 @@ Policy: balanced
 ## OpenSpec Governance Kit
 
 For each new user message, run and await `./osgk governance.confirm-frame` as a
-standalone tool action from the repository root (`osgk.cmd` on Windows), before
-answering or doing task work. Follow the returned procedure, facts and rules.
-Command failure stops dependent work. Apply stops and revocations immediately.
-Finish confirmation before starting dependent task work; see
-[work during confirmation](.openspec-kit/standards/workflow-rules.md#work-during-confirmation).
+standalone tool action from the repository root (`osgk.cmd` on Windows) before
+answering or starting dependent task work. Follow its returned command result,
+selected action and agent instructions. A command failure stops dependent work.
 
-If you ask a question or request clarification during frame confirmation,
-continue that confirmation when the user responds. Do not run
-`governance.confirm-frame` again unless their response materially changes their
-intent or introduces direction unrelated to the pending question.
-Answers to workflow questions confirm normally. See the
-[shared question rules](.openspec-kit/standards/workflow-rules.md#questions-during-confirmation).
+If a message only answers a reconstructable question from an unfinished frame
+confirmation, continue that confirmation without invoking the command again.
+A new or unrelated request, a reply after that confirmation has ended or been
+superseded, or a pending question that cannot be reconstructed gets normal
+confirmation. Obey explicit stops, limits and withdrawn permission immediately.
+Do not begin work that depends on an unresolved confirmation decision.
 
 Apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md)
 throughout confirmation and authorized work for authority and scope, mutation

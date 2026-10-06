@@ -29,7 +29,7 @@ The following is the full CLI instruction output assembled by the same formatter
 
 - **Working mode:** GOVERNED
 - **Target:** change / example-change
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Selected action
