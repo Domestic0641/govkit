@@ -1,0 +1,6 @@
+Operator exited before first prompt.
+Error: spawnSync git ENOBUFS
+At runner.mjs:19 (initial source containment fingerprint)
+Command: git -C <private A staging> diff --binary
+Node default execFileSync maxBuffer exceeded by the common fixture overlay diff.
+No repair, rerun, model prompt or comparison followed.
