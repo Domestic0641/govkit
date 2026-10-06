@@ -13957,3 +13957,72 @@ record successor with the same execute: prefix/message. The successor changes
 only findings.md/evidence.md; no publication. Unrelated dirt and its previously
 recorded hashes remain unchanged. Control returns at missing correction/run
 authority, not merely at the preparation checkpoint.
+
+
+## CGF-CR-07 owner-approved delta correction — Change Update
+
+Owner “proceed” approves the exact three-clause correction requested by originating
+Change Review at 0f1882f409da0fec84f61889a0197f50bc39ec94. Approved sequence:
+Change Update → Plan Review, with no runtime, roadmap, prior-evidence or live
+dispatch effect. The confirmed correction and complete prior realization live
+in findings.md under CGF-CR-07; no new meaning or task is inferred.
+
+Fresh exact OpenSpec 1.8.0 preflight/Doctor/--verify-session passed. Structured
+Status selects the complete spec-driven proposal/design/tasks and three existing
+delta paths in the canonical repo-local change. Root/common-dir, exact HEAD,
+registered non-primary worktree and actual session cwd match; unrelated entry
+dirt is excluded. No staged content existed.
+
+The only planning edit is specs/governed-work/spec.md: ADDED Contextual intent
+judgment includes routing now uses standalone READ-ONLY/no frame without entry
+and strict non-null GOVERNED while retaining related-work questions and all
+restrictions; ADDED Canonical governance surfaces support rendered projections
+now names adjacent command/code-derived membership, genuine separate actions and
+no YAML family index/variant/edge inventory; MODIFIED Canonical concise governance
+surfaces places literal clarification/pending steps in establishment and retains
+shared permission/scope/stop ownership. Managed invocation/answer exception and
+all scenarios remain intact. Proposal/design/runtime delta already state these
+approved alternatives and need no edit; task ledger remains 9/9 without adding
+product work. Documentation Plan and AE1–AE5/HA1–HA3 are unchanged.
+
+Skip_specs stays absent/false: this existing change still changes accepted
+behavior and retains schema-reported deltas. Pre-edit Show inventory is 71
+operations (59 ADDED, 8 REMOVED, 4 MODIFIED). Direct accepted counterpart for
+the changed MODIFIED block is openspec/specs/governed-work/spec.md, Canonical
+concise governance surfaces. All 17 accepted scenario titles remain in the
+complete 19-scenario delta; existing changed owner/terminology/permission bodies
+are pre-approved CGF plan meaning, not newly edited by this correction. No
+scenario body is altered in this batch. The two ADDED requirements have no
+accepted same-title collision. Complete other requirements and scenarios are
+preserved against immutable base 0f1882f4. No archive or accepted-spec write.
+
+Same-context rewrite targets: the three actual revised clauses, correction
+record and owner handoff. The first draft retained “BUILD/CHANGE discussion”
+without distinguishing standalone from ongoing work; the final wording makes
+that distinction explicit. The family clause names each source owner directly
+rather than adding another declarative inventory. The clarification owner edit
+is substantially retained from the approved correction because its exact owner
+boundary is necessary. Scope/provenance, restrictions, genuine actions, write
+effects, managed pending-answer exception and all scenario bodies are preserved.
+Record/handoff explanations were shortened to the practical correction and
+remaining live gate. No new permission, proof result or protected decision was
+invented; independent Plan Review remains required.
+
+Update scope packet: immutable base/predecessor 0f1882f4; implemented CGF-CR-07
+clause correction; exact changed plan path specs/governed-work/spec.md plus
+evidence.md. Originating Change Review ultimately receives separately qualified
+delivery after stable Plan Review. No source/native/projection/Generation 2
+proof is invalidated; only contradictory prospective prose is replaced. Actual
+tree evidence, apparatus readiness, HA, A/B and default promotion remain pending.
+Automatic Plan Review receives this full packet immediately after checkpoint.
+
+Validation before Update checkpoint: strict OpenSpec and whitespace checks pass;
+Show remains 71 operations (59/8/4). An initial ad hoc comparison used a greedy
+DOTALL heading expression and failed; it is not treated as proof. Replacing it
+with explicit newline-bounded headings and next-heading slicing passed: exactly
+the three approved requirements changed, every delta scenario body remained
+byte-identical to 0f1882f4, all 17 accepted scenario titles survive in the changed
+19-scenario MODIFIED block, and neither changed ADDED title collides with an
+accepted owner. Direct reading of the full accepted Canonical concise governance
+surfaces block and changed clause/context confirms preserved scenario meaning.
+This is plan/archive-applicability evidence, not runtime or Human Acceptance.
