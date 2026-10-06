@@ -1,5 +1,37 @@
 # CLI agent actions roadmap review baseline
 
+## Current host-conditional proof reconciliation
+
+The [October 6 fork-proof review](review-history/2026-10-06-host-conditional-fork-proof-review.md)
+records the owner-approved correction from main base
+`9dc4cd6722d4a77b826cc6f4bf6db797c81acb59`. Live native-fork proof is required
+only where the pinned supported host exposes native forking. Paseo chat-history
+transfer, Pi native forking and same-session tree navigation are distinct.
+History supplies no inherited authority; every destination qualifies itself.
+
+CGF findings and evidence at `91d2b8e5d4f420409e303c143c3c1e22e562a9af`
+support retained-history tree freshness within their tested conditions, not a
+separate native fork. Their original claims and historical failures remain
+unchanged. This roadmap correction neither asserts fork support nor proves its
+absence. Item 1 remains Active; HA1–HA3, comparative/default decisions and
+completion remain gated.
+
+Return the affected prospective proof obligations to CGF's owning Review for
+impact assessment, then any necessary Change Update -> Plan Review. That owner
+must qualify pinned host exposure, reconcile Task 50.2/AE5 and the CGF-CR-05
+whole-Item proof boundary, preserve tree evidence, and assess any related
+acceptance obligations. No plan correction, execution or acceptance is granted
+by this roadmap run. Earlier receiving locators and exact-state statements below
+are historical October 4 facts, not current change tips or new permission.
+
+Owning automatic Roadmap Review is complete: bounded Verification of immutable
+Authoring `3bdfa8d61c70e7eddae257f436bd7632954e7638` found no material remaining
+finding. Exact-diff, local-link and whitespace checks passed. Proof wording is
+stable; CGF plan reconciliation remains with its owner. The linked closed episode
+preserves the full decision, evidence limits and terminal checkpoint route.
+
+## Prior reviewed strategy
+
 The [default-promotion review](review-history/2026-10-04-default-promotion-review.md) closes the owner-approved correction at immutable Authoring checkpoint `6867c0635f66c93d43bf5c32688e2bcfc766596a`. The [shared promotion rule](roadmap.md#item-1-proof-and-rollout) applies to Items 1–4: only results showing no worse correctness, authority handling and cost support default selection; worse or inconclusive results do not justify an improvement claim or promotion. Correctness acceptance remains separate. Second-packet R1 was already resolved; R2 is now resolved. Structure/link checks and bounded semantic recheck passed without runtime or model experiments.
 
 The latest episode also corrects earlier telemetry-ordering assertions: remote `31ac29856ecbe38e5a858be62a363157f476d496` is an older ancestor of local `95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd`, not its successor. Both exact objects are available locally; packet 03 must qualify the actual baseline without replacing local history with the older remote. Earlier closed records remain unchanged as history.
@@ -29,3 +61,34 @@ The owner authorized propagating the reviewed collection from `9dc4cd6722d4a77b8
 The source baseline's earlier statement that neither change contains the roadmap describes the source checkpoint before propagation; this receipt supersedes that availability statement for this branch. The reviewed roadmap/support and both new closed episodes are now present here. This makes strategy available locally; it does not reconcile this branch's change plan, certify plan stability, adopt packet 02/03, authorize implementation or publish the branch. Existing change-local histories are preserved; CGF's two local review pointers remain local in its index. No wholesale source merge or reset occurs.
 
 The transfer is exact except this branch-specific receipt and preservation of local history pointers. Bounded verification compares the transferred bytes with the reviewed source, checks collection/links and patch hygiene, and checks excluded dirt remains byte-identical. No substantive strategy re-review or runtime test is needed. Checkpoint only the six roadmap-owned transfer paths with a `roadmap:` commit; preserve the source and destination predecessor identities.
+
+## October 6 fork-proof correction transfer
+
+The owner confirmed transfer of the reviewed correction and required records
+from main `e4e867f69816f173b5089d76ce2634eeb6b1aaf6` to CGF and telemetry,
+with destination session placement explicitly **waived**, not passed. Actual
+startup cwd and PASEO_AGENT_CWD remain on main. This waiver permits only this
+transfer; it does not change the governing runtime or grant plan adoption.
+CGF predecessor is `91d2b8e5d4f420409e303c143c3c1e22e562a9af`.
+
+The exact four-path patch from source base `9dc4cd67` preserves this branch's
+Item 1 Change Review pointer, existing history links and prior transfer receipt.
+Registered branch/worktree, exact tip, empty staging, Git-operation and overlap
+checks passed; the patch applied without conflict. Only roadmap.md, review.md,
+the review-history index and the closed October 6 fork-proof episode change.
+The closed episode is copied byte-for-byte, not rewritten. All other files,
+including the existing journey edit and untracked .pi/improvement files, are
+excluded and checked against their pre-transfer content hashes.
+
+Bounded transfer verification checks the source patch, preserved branch-local
+text, local link destinations and whitespace. It introduces no new strategy or
+runtime claim and needs no model or repeat live evidence. Preserve the source
+and destination predecessor; checkpoint these four paths with a roadmap: commit.
+No publication or OpenSpec mutation occurs. CGF's owning Review still owns any
+Task 50.2/AE5/CGF-CR-05 reconciliation and the retained acceptance gates.
+
+Writing reconciliation: the transfer explanation was shortened from
+"destination-local strategy materialization" to "reviewed correction transfer".
+Source pins, waived checks, excluded files and no-adoption conditions are retained
+for precision. The transferred review episode and patch prose remain unchanged
+because they are already reviewed source text.
