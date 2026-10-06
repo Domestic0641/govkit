@@ -13538,3 +13538,12 @@ Current source/output manifests, archived predecessor bytes, generated checks an
 
 
 Final same-context rewrite reconciliation covered the runtime/owner-edit guide, getting-started orientation, moved/split procedure passages, generated fact/effect/view wording, testing guide and candidate/handoff explanations. The execution-path rewrite made command/observations/action/result/write outcome primary and hid implementation contracts behind explicit advanced detail. Exact command/schema IDs and validation-versus-recording statements were substantially retained because shorter alternatives would imply workflow admission or persisted authority. Evidence distinguishes current source-bound SDK captures from actual trust/agent/HA proof; no wording change invents those results. The model/settings clarification for Task 50.2 is pending and does not authorize dispatch.
+
+
+## External interim review receipt checks — 2026-10-06
+
+Consumed the owner's complete manual external packet for d768dee8 / source bf234e12. The substantive dispositions, bounded corrections, preserved surfaces, proof consequences, host options and completion conditions are recorded in findings.md under “External interim implementation review receipt — 2026-10-06”. This receipt is not formal Change Review or implementation completion.
+
+Fresh OpenSpec preflight passed exact 1.8.0, healthy root and canonical placement. Apply reports seven complete/two remaining. Local source reads confirm blanket session_start freshness, include-only rule rendering, command's redundant runtime/session facts, observation-v1 versus v2 schema, and reviewed establishment-schema-invalid versus emitted judgment-schema-invalid. Existing excluded prepared-journey bytes remain fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c. No tests/live/model calls or runtime changes occurred in receipt. HOST-01 decision remains pending; no option is accepted by default.
+
+Same-context rewrite reconciliation: the receipt was rewritten around disposition, exact work, preserved meaning, proof and gates; duplicated Executive Summary praise was omitted while severity, source checkpoints, limitations, host alternatives and failure reopening boundaries were retained. Advisor reasoning is preserved as correction-ready local substance rather than a remote-only locator.
