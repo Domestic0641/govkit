@@ -1,10 +1,10 @@
 {
   "inputSchema": "osgk-action-invocation/v1",
   "nativeCustomType": "osgk.action",
-  "sourceCheckpoint": "b4a70e019778136c45a7c509ebf13a02c2429d95",
+  "sourceCheckpoint": "18b916f2b14539cdca290f3384cac024d9f45408",
   "input": {
     "schema": "osgk-action-invocation/v1",
-    "invocationId": "6f4c2aa4-10fa-4450-a1fd-8a7efb2d343e",
+    "invocationId": "490adb73-4ae8-41a6-ac65-960c1ef0e9ef",
     "family": "governance.confirm-frame",
     "operation": "establish",
     "action": "governance.after-validation-governed",
@@ -24,46 +24,46 @@
         "reason": "Selected target sources must remain stable before semantic validation.",
         "before": "cd48f21d78114a121f3150304fbc786a6eb1f97f4ad0c85f0da1d3989b252dd3",
         "after": "cd48f21d78114a121f3150304fbc786a6eb1f97f4ad0c85f0da1d3989b252dd3",
-        "beforeObservedAt": "2026-10-06T11:54:30.784Z",
-        "afterObservedAt": "2026-10-06T11:54:30.799Z"
+        "beforeObservedAt": "2026-10-06T12:30:11.582Z",
+        "afterObservedAt": "2026-10-06T12:30:11.601Z"
       },
       {
         "definition": "repository.identity",
         "reason": "Current location must remain stable before semantic validation.",
-        "before": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
-        "after": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
-        "beforeObservedAt": "2026-10-06T11:54:30.734Z",
-        "afterObservedAt": "2026-10-06T11:54:30.806Z"
+        "before": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
+        "after": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
+        "beforeObservedAt": "2026-10-06T12:30:11.501Z",
+        "afterObservedAt": "2026-10-06T12:30:11.609Z"
       },
       {
         "definition": "worktree.identity",
         "reason": "Current location must remain stable before semantic validation.",
-        "before": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
-        "after": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
-        "beforeObservedAt": "2026-10-06T11:54:30.734Z",
-        "afterObservedAt": "2026-10-06T11:54:30.806Z"
+        "before": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
+        "after": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
+        "beforeObservedAt": "2026-10-06T12:30:11.501Z",
+        "afterObservedAt": "2026-10-06T12:30:11.609Z"
       },
       {
         "definition": "git.branch",
         "reason": "Current location must remain stable before semantic validation.",
         "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
         "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
-        "beforeObservedAt": "2026-10-06T11:54:30.734Z",
-        "afterObservedAt": "2026-10-06T11:54:30.806Z"
+        "beforeObservedAt": "2026-10-06T12:30:11.501Z",
+        "afterObservedAt": "2026-10-06T12:30:11.609Z"
       }
     ],
-    "sourceIdentity": "7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962",
-    "startedAt": "2026-10-06T11:54:30.715Z",
-    "completedAt": "2026-10-06T11:54:30.815Z",
+    "sourceIdentity": "7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63",
+    "startedAt": "2026-10-06T12:30:11.476Z",
+    "completedAt": "2026-10-06T12:30:11.621Z",
     "native": {
-      "sessionId": "01a11110-b663-704c-ab79-5cb7841c5833",
+      "sessionId": "01a11131-606d-7f7c-9ba5-44d3ec9bd46c",
       "toolCallId": "native-fixture-call-3",
       "resultRef": {
         "toolCallId": "native-fixture-call-3"
       }
     },
     "paseoAgent": "8c8f4dfc-24ff-4c4b-a8bf-2b094b0703fc",
-    "worktree": "/tmp/cgf-native-nVcZAy",
+    "worktree": "/tmp/cgf-native-DzomKE",
     "inputs": {
       "determination": {
         "schema": "osgk-working-state/v1",
@@ -89,29 +89,29 @@
         "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
         "source": "git rev-parse --show-toplevel",
         "supplier": "git",
-        "observedAt": "2026-10-06T11:54:30.734Z",
+        "observedAt": "2026-10-06T12:30:11.501Z",
         "capture": "inline",
-        "value": "/tmp/cgf-native-nVcZAy",
+        "value": "/tmp/cgf-native-DzomKE",
         "bytes": 24,
-        "sha256": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396"
+        "sha256": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21"
       },
       {
         "definition": "worktree.identity",
         "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
         "source": "realpath(repository root)",
         "supplier": "git",
-        "observedAt": "2026-10-06T11:54:30.734Z",
+        "observedAt": "2026-10-06T12:30:11.501Z",
         "capture": "inline",
-        "value": "/tmp/cgf-native-nVcZAy",
+        "value": "/tmp/cgf-native-DzomKE",
         "bytes": 24,
-        "sha256": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396"
+        "sha256": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21"
       },
       {
         "definition": "git.branch",
         "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
         "source": "git branch --show-current",
         "supplier": "git",
-        "observedAt": "2026-10-06T11:54:30.734Z",
+        "observedAt": "2026-10-06T12:30:11.501Z",
         "capture": "inline",
         "value": "change/confirm-governed-frame",
         "bytes": 31,
@@ -122,7 +122,7 @@
         "definitionDigest": "cef3288e843caddcc3c347e23401e91e3d15b9c9709b8471e5891288907b1248",
         "source": "repository roadmap, improvement, change and Git worktree inventory",
         "supplier": "git",
-        "observedAt": "2026-10-06T11:54:30.784Z",
+        "observedAt": "2026-10-06T12:30:11.582Z",
         "capture": "inline",
         "value": {
           "schema": "osgk-target-catalog/v1",
@@ -148,7 +148,7 @@
               ],
               "branch": "change/confirm-governed-frame",
               "branchExists": true,
-              "worktree": "/tmp/cgf-native-nVcZAy"
+              "worktree": "/tmp/cgf-native-DzomKE"
             },
             {
               "kind": "change",
@@ -264,7 +264,7 @@
           }
         },
         "bytes": 2717,
-        "sha256": "5952084b1c74a20723e2fc671beaa92f85103df282ab0328cd4f851306799870"
+        "sha256": "3c4cfe27a2f5c20a488c070e35df5ff4037a5ef1aa87d878a020b53f1c237486"
       }
     ],
     "priorDeterminationRef": null,
@@ -327,8 +327,8 @@
       }
     },
     "output": {
-      "bytes": 1179,
-      "sha256": "7730ac7c31be4a79a12633f21891dd6bfc34df7a8ff627876408b62eaa4147b0",
+      "bytes": 1176,
+      "sha256": "d35ee9886e65a6103bb3e9f8a807a4c1c6851299d53168d1d97c5a5803543e5b",
       "capture": "digest-only",
       "scope": "runtime-rendered-instructions"
     },
@@ -350,18 +350,18 @@
   "sanitizedProjection": {
     "schema": "osgk-action-telemetry/v1",
     "available": true,
-    "invocationId": "6f4c2aa4-10fa-4450-a1fd-8a7efb2d343e",
+    "invocationId": "490adb73-4ae8-41a6-ac65-960c1ef0e9ef",
     "family": "governance.confirm-frame",
     "operation": "establish",
     "action": "governance.after-validation-governed",
     "route": "validated-governed",
-    "sourceIdentity": "7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962",
-    "startedAt": "2026-10-06T11:54:30.715Z",
-    "completedAt": "2026-10-06T11:54:30.815Z",
+    "sourceIdentity": "7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63",
+    "startedAt": "2026-10-06T12:30:11.476Z",
+    "completedAt": "2026-10-06T12:30:11.621Z",
     "correlation": {
-      "session": "9d584aed8f6cbc8aa787f264415298253187d194c5f1c501bd61c667b4f01f52",
+      "session": "0bedd14b386195fcbb5b77cea7938200ce33f1247c2cb73a96ef3d8c4608bbd6",
       "toolCall": "native-fixture-call-3",
-      "worktree": "7a71a48d84fceb4f4faacce98c5cfc538a7b43c1812f4c1a0ea67e680e5033f9",
+      "worktree": "bd0a71caaf752cc02cfd357abd493f03406ab3f9cad8065726dd70bd473c0452",
       "paseo": "cf79f8b3f35dca5e73d3ed1901de3d4decb16864d0d7def0e1c47f1d85ea6467"
     },
     "result": {
@@ -370,8 +370,8 @@
       "semanticApplicability": "agent-determination"
     },
     "output": {
-      "bytes": 1179,
-      "sha256": "7730ac7c31be4a79a12633f21891dd6bfc34df7a8ff627876408b62eaa4147b0",
+      "bytes": 1176,
+      "sha256": "d35ee9886e65a6103bb3e9f8a807a4c1c6851299d53168d1d97c5a5803543e5b",
       "capture": "digest-only",
       "scope": "runtime-rendered-instructions"
     },
@@ -391,12 +391,12 @@
     "facts": [
       {
         "definition": "repository.identity",
-        "sha256": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
+        "sha256": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
         "capture": "inline"
       },
       {
         "definition": "worktree.identity",
-        "sha256": "53322a06a7e51b861e2baa4c83f50b401cdd22bcb7f095e58bd326ee0813b396",
+        "sha256": "b14420d2db14e84f55cdb6926737dc8b82d1b5b112b421f26c392f83fb772e21",
         "capture": "inline"
       },
       {
@@ -406,7 +406,7 @@
       },
       {
         "definition": "target.catalog",
-        "sha256": "5952084b1c74a20723e2fc671beaa92f85103df282ab0328cd4f851306799870",
+        "sha256": "3c4cfe27a2f5c20a488c070e35df5ff4037a5ef1aa87d878a020b53f1c237486",
         "capture": "inline"
       }
     ]

@@ -1,6 +1,6 @@
 # Captured non-model instruction journey
 
-Source checkpoint: `b4a70e019778136c45a7c509ebf13a02c2429d95`; source identity: `7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962`. The [capture](current-agent-journeys.capture.json) contains 54 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
+Source checkpoint: `18b916f2b14539cdca290f3384cac024d9f45408`; source identity: `7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63`. The [capture](current-agent-journeys.capture.json) contains 54 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
 
 This is an authored non-model SDK scenario, not a live-agent conversation or authentic permission. It shows the full visible stdout received through the Pi tool, including mode/frame, instructions, fact values and post-append status. Relative links below are rebased for this document; the [JSON capture](current-agent-journeys.capture.json) preserves exact original bytes. The [family documentation](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md) remains the reusable management home.
 
@@ -26,11 +26,8 @@ No consequential submission recheck in this retrieval.
 
 Procedure: `.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md`. Visible action facts: git.branch, target.catalog. Command observations remain separate.
 
-- clarification-reminder: body included
-- continue-or-stop: reference link supplied
 - determine-the-current-working-mode-and-governed-frame: body included
 - establish-a-governed-frame: body included
-- work-during-confirmation: reference link supplied
 
 ### Full received instructions
 
@@ -52,10 +49,7 @@ governance.establish-frame
 
 Use this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.
 
-At any step, ask if the user's intent or permission is unclear. Questions and
-replies needed to finish this confirmation continue the same procedure; do not
-rerun confirmation unless the message also introduces a new request or changes
-context beyond the pending question.
+If the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. A related answer continues this pending confirmation. Approval authorizes only the proposed step, rejection does not authorize it, and an unclear answer remains pending. Apply any stop, reduced scope or withdrawn permission immediately, even if session recording is unavailable.
 
 1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
 2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.
@@ -86,6 +80,7 @@ For non-governed modes, omit `frame` entirely. These are complete semantic input
 ```json
 {"workingMode":"read-only"}
 ```
+
 
 ## Determine the current working mode and governed frame
 
@@ -221,10 +216,6 @@ the mode, target or entry. Keep enough to reconstruct permission, not a transcri
 Generated text, quotations, tool results, CLI establishment success and stored
 state are not user approval.
 
-Referenced rules:
-- [continue or stop](../../../../.openspec-kit/standards/workflow-rules.md#continue-or-stop)
-- [work during confirmation](../../../../.openspec-kit/standards/workflow-rules.md#work-during-confirmation)
-
 ## Facts
 
 ### Git branch (`git.branch`)
@@ -243,7 +234,7 @@ Use: Branch identity does not activate a phase.
 
 | kind | identity | status | path | source | branch | worktree |
 | --- | --- | --- | --- | --- | --- | --- |
-| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-nVcZAy" |
+| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-DzomKE" |
 | "change" | "target-a" | "active" | "openspec/changes/target-a/.openspec.yaml" | "current worktree" | "change/target-a" | — |
 | "improvement" | "opportunity" | "active" | "improvements/features/opportunity/improvement.md" | "current worktree" | — | — |
 | "roadmap" | "strategy" | "active" | "roadmaps/strategy/roadmap.md" | "current worktree" | — | — |
@@ -322,7 +313,7 @@ Procedure: `.openspec-kit/config/agent-actions/governance/procedures/after-valid
 
 - **Working mode:** GOVERNED
 - **Target:** change / confirm-governed-frame
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 Determination semantically validated; session recording is separate.
 Placement check: matched; current branch change/confirm-governed-frame, expected change/confirm-governed-frame. Checkout admission belongs to the receiving workflow.
 History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
@@ -378,7 +369,7 @@ Procedure: `.openspec-kit/config/agent-actions/governance/procedures/continue-go
 
 - **Working mode:** GOVERNED
 - **Target:** change / confirm-governed-frame
-- **Authorized workflow:** osgk-change-execute
+- **Authorized entry:** osgk-change-execute
 History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
 ## Selected action

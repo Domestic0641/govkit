@@ -650,7 +650,9 @@
       "acceptedScenarios": [],
       "deltaScenarios": [
         "Owner reads a submitted determination",
-        "Owner edits requested facts"
+        "Owner edits requested facts",
+        "Pending-answer invocation boundary",
+        "Literal pending-work instructions"
       ],
       "directOwnerCheck": "passed"
     }
