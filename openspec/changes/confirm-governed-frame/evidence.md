@@ -14269,3 +14269,49 @@ unresolved pending control with observedIdle:true/idleVerified:false and frozen
 late-settlement exclusion. Runner/capture Node syntax, observer shell syntax,
 strict OpenSpec and whitespace checks passed. Exact protocol prompts, prepared
 source hashes, packet links and unchanged action-source digest were reverified.
+
+
+### Final originating preparation Review and control return
+
+Declaration: GOVERNED / change/confirm-governed-frame / authorized entry
+osgk-change-execute; automatic correction handoff under unchanged owner
+preparation permission; current workflow osgk-change-review / bounded return;
+approved mutations findings.md/evidence.md only and local linked checkpoint;
+branch change/confirm-governed-frame; relied-on delivery d2d13ca20a45d6f1f25466e10aabefdfff9aa5ac.
+
+Fresh OpenSpec 1.8.0 preflight/--verify-session, structured Status/Apply and
+strict validation passed. Review inspected the exact four-path diff and
+independently repeated `node --test --test-name-pattern='hung dispatch'
+openspec/changes/confirm-governed-frame/evidence/native-tree-runner-v1.test.mjs`:
+the targeted assertion passes with uncertain control, observed idle, unverified
+recovery, cancellation exactly once, no rewind and immutable late settlement.
+Complete nine-check Execute evidence is supported within its synthetic tested
+conditions only. The installed-source route support is unchanged; actual
+integration/value proof remains inconclusive. No local-live inference follows.
+
+Protected source/planning/roadmap paths are still Git-identical to 84d7f4ee;
+all four unrelated entry hashes are unchanged and excluded. Prompt bytes,
+source hashes, local packet links and action digest were checked after correction.
+Syntax/whitespace and documentation checks are preserved on their unchanged
+bases; strict validation and final record whitespace checks are repeated.
+The delta archive-applicability basis and prior Plan Review alignment are
+preserved, not promoted into acceptance. No cleanup or remote reliance exists.
+
+Same-context rewrite covers the entire final assessment and owner handoff:
+replace “mechanical apparatus qualification complete” with “preparation is
+complete and reviewed”; state the corrected timeout recovery plainly; retain
+checkpoint, actual test result, untouched exclusions, missing live permission,
+actual proof and acceptance gates. The substantial limitation paragraph is
+retained because shorter “ready” wording would falsely admit dispatch. No
+ambiguity, changed protected meaning or added permission arose. Review also
+independently inspected the packet's complete operator sequence and its source
+ownership/navigation against the existing documentation responsibility.
+
+Stable terminal result is bounded preparation only, with CGF-TR-01 resolved.
+CGF-CR-05/AE5, actual readiness/binding, exact run permission and HA1–HA3 remain
+unresolved. Do not open Human Acceptance, run a model, archive or promote the
+change. Preserve predecessors 7742c776 -> 15448289 -> d2d13ca2 and place this
+unchanged disposition in one linked record successor retaining Execute's
+message. Publication policy balanced requires no push for this local result.
+Control returns Complete because the authorized preparation and its Review are
+done, not because the full change or live observation is done.

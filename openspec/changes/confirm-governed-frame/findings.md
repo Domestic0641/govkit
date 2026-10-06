@@ -5570,3 +5570,33 @@ freeze, protected source integrity and followable operator-owned setup/cleanup
 are coherent with the unchanged protocol. Immediate post-rewind leaf,
 external stop qualification, actual capture/runtime and tree/fork proof remain
 explicit limitations, not preparation acceptance or inferred live readiness.
+
+
+### CGF-TR-01 correction return — stable preparation only
+
+Originating Review receives Execute d2d13ca20a45d6f1f25466e10aabefdfff9aa5ac
+from record predecessor 15448289, preserving initially reviewed 7742c776.
+Automatic Preflight remains bounded: four exact changed paths and effects,
+unchanged protocol/plan/runtime/roadmap, conservative recovery semantics only.
+Context-integrated Stage 1 inspected the complete correction and cumulative
+preparation; no additional model or reviewer was dispatched. The control wrapper
+tracks a pending acknowledgement; timeout freezes uncertainty, and observed
+idle cannot certify recovery. Late settlement changes no frozen result and
+never resumes the tree sequence. Stage 1 independently repeated the named
+hung-dispatch check successfully. Execute's complete 9/9 run remains applicable.
+
+Stage 2 marks CGF-TR-01 **resolved** on source and focused proof, with no new
+material finding. This completes the consolidated correction cycle. Scope,
+privacy, lifecycle authority, caps, source pins and operator responsibilities
+are preserved. Combined delivery remains a disposable preparation path, not
+new product architecture or a permanent proof system. All required preparation
+surfaces and operating guidance are complete and coherent; no further hardening
+or unrelated assurance is adopted. Reviewed preparation is stable.
+
+CGF-CR-05/AE5 actual tree evidence is still **inconclusive/unresolved**, not
+supported by fixtures. The original outcome still needs an authorized actual
+observation and independently qualified host/stop/capture binding. Fork wording
+is not satisfied by tree proof. HA1–HA3 and whole-change acceptance remain
+closed; no completion, archive, roadmap or publication effect is authorized.
+Next eligible boundary is the owner's exact protocol/packet operating-envelope
+permission, followed by mandatory readiness checks before any dispatch.
