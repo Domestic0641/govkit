@@ -14219,3 +14219,28 @@ checks passed 2/2. Protected product/planning/roadmap paths are Git-identical to
 boundary preserves the existing delta/archive applicability result rather than
 claiming a new whole-target acceptance pass. Publication policy is balanced;
 this local preparation/review has no remote reliance and performs no push.
+
+
+### Originating preparation Review: first return
+
+Declaration: GOVERNED; change/confirm-governed-frame; authorized entry
+osgk-change-execute; authority is bounded preparation plus automatic frozen
+handoff; current workflow osgk-change-review / completed preparation; scope
+findings.md/evidence.md only and local record checkpoint; qualified branch
+change/confirm-governed-frame; immutable delivery 7742c776a85ea3d948a0b755cffc1998da64ef5b.
+Fresh session-placement/runtime preflight, structured Status/Apply, strict
+validation and whitespace checks passed. Four unrelated exclusions remain.
+Review independently checked actual sources and operating prose rather than
+using prompt/hash matches as writing-quality proof. The apparatus serves the
+existing conditional tree observation, not a new capability or proof platform.
+
+CGF-TR-01 is the consolidated local correction packet in findings.md. Its
+hung-dispatch known answer currently expects verified idle with an unresolved
+send promise; that assertion is invalidated. All other preparation proof and
+AE1–AE4 source bases remain preserved. Actual AE5 and HA1–HA3 remain unresolved.
+This is the first preparation correction cycle, with no isolated/model dispatch.
+Same-context rewrite of this assessment retained the concrete defect and exact
+route while replacing abstract “control-reporting uncertainty” with the actual
+unresolved dispatch acknowledgement; hashes, IDs, authority and proof limits
+were retained. The owner-facing progress statement is informational, not a
+request or control return. The source checkpoint is preserved, never amended.

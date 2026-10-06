@@ -5523,3 +5523,50 @@ readiness/remediation → originating Change Review. Current approval ends at
 plan correction/review; stop before Execute or live subject/model/capture/tree
 effects. A repository-only successor can use the corrected delta, CGF-CR-05
 realization and native-tree protocol without rediscovering the settled meaning.
+
+
+## Native-tree preparation Review — baseline 7742c776
+
+Automatic entry consumes Execute's frozen six-path preparation handoff at
+7742c776a85ea3d948a0b755cffc1998da64ef5b (tree cc8f2581). Coverage is bounded:
+all effects are change-local, the reviewed protocol/plan and production sources
+are unchanged, and actual tree proof remains explicitly absent. Known ownership,
+privacy, deadlines and recovery risks merit focused challenge. The temporary
+apparatus is reversible; deterministic mechanics are directly provable; actual
+host behavior is uncertain and excluded from its claims. A general controller
+or production hook is unnecessary. Context-integrated Stage 1 dispatches no
+reviewer. Verify's structured Status/Apply retain complete planning and 9/9;
+that does not resolve the later proof gap. All new sources, operating guidance,
+related protocol/evidence and dependent claims were inspected.
+
+### Review Finding CGF-TR-01 — idle observation can overstate timeout recovery
+
+Source: Stage 1 inspection of runOwnedTreeObservation's deadline/catch paths
+and its hung-dispatch test at 7742c776. A pending send acknowledgement can time
+out; cancellation and an immediate idle query then set idleVerified:true even
+though the original operation may still settle later. The test reproduces this
+record while holding the send promise unresolved. Confidence is high for this
+mechanical defect; no actual late model dispatch is claimed. The existing
+protocol requires unresolved control/idle to remain recoverable, not cleanup
+eligible.
+
+Stage 2: **accept / local correction / blocking now**. False terminal recovery
+reporting affects safety and truthful evidence. Preserve the protocol, public
+client, caps, one-shot cancellation, privacy and separate cleanup ownership.
+Change only runner/test, their packet hashes/recovery explanation and owning
+evidence. Conservatively mark a timed-out control operation unresolved and
+never report verified idle from a query while that uncertainty remains. Test
+that late settlement cannot mutate the frozen outcome. Repeat the nine
+non-model checks, syntax, source hashes, strict validation and exclusions.
+No new dependencies, runtime interface, permission, plan, roadmap, migration,
+acceptance or live effect occurs; **no roadmap change**. Existing bounded
+preparation Execute authority covers this exact correction without another
+owner choice. Finish this Review record checkpoint, route to Change Execute,
+then return to this originating Review. Status: correction required.
+
+Other inspected surfaces have no material preparation defect: ancestry/result
+joins, missing/contradicted classifications, metadata-only capture, immutable
+freeze, protected source integrity and followable operator-owned setup/cleanup
+are coherent with the unchanged protocol. Immediate post-rewind leaf,
+external stop qualification, actual capture/runtime and tree/fork proof remain
+explicit limitations, not preparation acceptance or inferred live readiness.
