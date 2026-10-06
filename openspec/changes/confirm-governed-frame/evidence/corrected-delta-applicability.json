@@ -1,7 +1,7 @@
 {
-  "deltaCount": 64,
+  "deltaCount": 65,
   "operations": {
-    "ADDED": 52,
+    "ADDED": 53,
     "REMOVED": 8,
     "MODIFIED": 4
   },
@@ -640,6 +640,17 @@
         "Operation requires contract change",
         "Operation lacks authority",
         "Operation also revokes development permission"
+      ],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Command outcomes and action instructions have separate presentation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [
+        "Owner reads a submitted determination",
+        "Owner edits requested facts"
       ],
       "directOwnerCheck": "passed"
     }

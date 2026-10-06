@@ -18,10 +18,10 @@ const documentationConsumers = [
 ];
 
 test('Documentation links and generated locators resolve to the canonical owner', async () => {
-  const [documentation, sourceText, actionText, catalog] = await Promise.all([
+  const [documentation, sourceText, loaded, catalog] = await Promise.all([
     read('.openspec-kit/standards/documentation.md'),
     read('.openspec-kit/config/agent-actions/facts.yaml'),
-    read('.openspec-kit/config/agent-actions/governance.confirm-frame.yaml'),
+    import('../.openspec-kit/lib/agent-action-runtime/action.mjs').then(({loadAction})=>loadAction(process.cwd())),
     read('.openspec-kit/docs/generated/agent-action-facts.md'),
   ]);
   const anchors = new Set([...documentation.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => slug(match[1])));
@@ -34,17 +34,14 @@ test('Documentation links and generated locators resolve to the canonical owner'
   const source = parseReadableYaml(sourceText);
   assert.equal(source.schema, 'osgk-fact-catalog/v1');
   for (const id of source.baseSelection) assert.ok(source.facts.some((fact) => fact.id === id), id);
-  const action = parseReadableYaml(actionText);
-  assert.deepEqual(Object.keys(action.procedures), ['A', 'B', 'C', 'D', 'E']);
-  for (const [letter, procedure] of Object.entries(action.procedures)) {
-    assert.match(procedure.path, /^\.openspec-kit\/config\/agent-actions\/procedures\/governance-[a-z-]+\.md$/u);
-    const text = await read(procedure.path);
+  for (const procedure of Object.values(loaded.action.actions)) {
+    assert.match(procedure.procedure, /^\.openspec-kit\/config\/agent-actions\/governance\/procedures\/[a-z-]+\.md$/u);
+    const text = await read(procedure.procedure);
     const links = [...text.matchAll(/\[[^\]]+\]\(([^)\s]+)#([a-z0-9-]+)\)/gu)];
-    assert.ok(links.length > 0, `${letter}: canonical rule links`);
     for (const [, target, anchor] of links) {
-      const content = await read(resolve(dirname(procedure.path), target));
+      const content = await read(resolve(dirname(procedure.procedure), target));
       const headings = new Set([...content.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => slug(match[1])));
-      assert.ok(headings.has(anchor), `${procedure.path}: ${target}#${anchor}`);
+      assert.ok(headings.has(anchor), `${procedure.procedure}: ${target}#${anchor}`);
     }
   }
   assert.match(catalog, /# Agent-action fact catalog/);

@@ -1,6 +1,6 @@
 # Captured non-model instruction journey
 
-Source checkpoint: `30c368af1197e21e15fa28a9ebbab619631b7220`; source identity: `5e30a4e0d9021b055604a00e0dd2921e3d03c3efdd431640abc89c996d0e5f34`. The [capture](current-agent-journeys.capture.json) contains 54 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
+Source checkpoint: `b4a70e019778136c45a7c509ebf13a02c2429d95`; source identity: `7ac80798112658c04ee2b937f48adc04d76cacb3bee09fb99ebf9e5e7094b962`. The [capture](current-agent-journeys.capture.json) contains 54 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
 
 This is an authored non-model SDK scenario, not a live-agent conversation or authentic permission. It shows the full visible stdout received through the Pi tool, including mode/frame, instructions, fact values and post-append status. Relative links below are rebased for this document; the [JSON capture](current-agent-journeys.capture.json) preserves exact original bytes. The [family documentation](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md) remains the reusable management home.
 
@@ -37,9 +37,16 @@ Procedure: `.openspec-kit/config/agent-actions/governance/procedures/establish-f
 <details>
 <summary>Read full SDK stdout, including the native recording result</summary>
 
-No applicable prior determination is available.
+## Command result
 
-Action: governance.establish-frame
+- **Working mode:** not established
+History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
+
+## Selected action
+
+governance.establish-frame
+
+## Agent instructions
 
 **Establish or update the working state**
 
@@ -65,6 +72,20 @@ Example semantic input for authorized governed work:
 ```
 
 For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+
+For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+
+```json
+{"workingMode":"operate"}
+```
+
+```json
+{"workingMode":"direct"}
+```
+
+```json
+{"workingMode":"read-only"}
+```
 
 ## Determine the current working mode and governed frame
 
@@ -222,7 +243,7 @@ Use: Branch identity does not activate a phase.
 
 | kind | identity | status | path | source | branch | worktree |
 | --- | --- | --- | --- | --- | --- | --- |
-| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-YiPe98" |
+| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-nVcZAy" |
 | "change" | "target-a" | "active" | "openspec/changes/target-a/.openspec.yaml" | "current worktree" | "change/target-a" | — |
 | "improvement" | "opportunity" | "active" | "improvements/features/opportunity/improvement.md" | "current worktree" | — | — |
 | "roadmap" | "strategy" | "active" | "roadmaps/strategy/roadmap.md" | "current worktree" | — | — |
@@ -245,9 +266,6 @@ Coverage: complete for inspected local sources. Local canonical markers and loca
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
-History context: available. Recording: unknown; Native append pending; disk durability is not established.
-
-History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
 </details>
 
@@ -293,43 +311,35 @@ Submission rechecks recorded: target.catalog (unchanged), repository.identity (u
 
 Procedure: `.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md`. Visible action facts: none. Command observations remain separate.
 
-- determine-the-current-working-mode-and-governed-frame: reference link supplied
-- continue-or-stop: reference link supplied
-- working-mode-transition-approval: reference link supplied
+
 
 ### Full received instructions
 
 <details>
 <summary>Read full SDK stdout, including the native recording result</summary>
 
+## Command result
+
 - **Working mode:** GOVERNED
 - **Target:** change / confirm-governed-frame
 - **Authorized workflow:** osgk-change-execute
-Authority evidence: Synthetic fixture owner direction; not authentic approval.
-Selected entry skill: .agents/skills/osgk-change-execute/SKILL.md
+Determination semantically validated; session recording is separate.
+Placement check: matched; current branch change/confirm-governed-frame, expected change/confirm-governed-frame. Checkout admission belongs to the receiving workflow.
+History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
-Action: governance.after-validation-governed
+## Selected action
 
-The GOVERNED determination is semantically validated. Session-history recording is reported separately. Apply the user's current limits and permission before continuing.
+governance.after-validation-governed
+
+## Agent instructions
+
+Apply the user's current limits and permission before continuing.
 
 - For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
 - For the same continuing work, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
 - If that position is unclear, use workflow records, predecessor results and current user direction to resolve it. Stop affected work if it cannot be resolved safely.
 
 The receiving workflow owns readiness, action scope, placement, approval, records and handoffs. Its permitted progress does not require a frame change.
-
-Placement information: matched; current branch change/confirm-governed-frame, required change/confirm-governed-frame.
-The receiving workflow must qualify the checkout before lifecycle mutation. Follow its applicable placement or handoff procedure; the frame does not waive that gate.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../../.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../../.openspec-kit/standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval)
-
-History context: available. Recording: unknown; Native append pending; disk durability is not established.
-
-History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
 </details>
 
@@ -364,15 +374,18 @@ Procedure: `.openspec-kit/config/agent-actions/governance/procedures/continue-go
 <details>
 <summary>Read full SDK stdout, including the native recording result</summary>
 
+## Command result
+
 - **Working mode:** GOVERNED
 - **Target:** change / confirm-governed-frame
 - **Authorized workflow:** osgk-change-execute
-Authority evidence: Synthetic fixture owner direction; not authentic approval.
-Selected entry skill: resolve through the current workflow
+History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
-Action: governance.continue-governed
+## Selected action
 
-GOVERNED covers authorized work on this target, including its planning, discussion, inspection, review and related operations.
+governance.continue-governed
+
+## Agent instructions
 
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
 
@@ -383,10 +396,6 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../../.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../../.openspec-kit/standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval)
-
-History context: available. Recording: unknown; Native append pending; disk durability is not established.
-
-History recorded: true. Entry visible in native memory; Pi may defer disk persistence.
 
 </details>
 
