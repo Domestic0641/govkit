@@ -14244,3 +14244,28 @@ route while replacing abstract “control-reporting uncertainty” with the actu
 unresolved dispatch acknowledgement; hashes, IDs, authority and proof limits
 were retained. The owner-facing progress statement is informational, not a
 request or control return. The source checkpoint is preserved, never amended.
+
+
+### CGF-TR-01 exact Execute correction
+
+Declaration: same GOVERNED target/entry and bounded preparation authority;
+current workflow osgk-change-execute / qualified local correction; branch
+change/confirm-governed-frame; immutable run base is Review successor 15448289.
+Approved paths are runner/test/operating packet and evidence.md. No live effects.
+Fresh exact runtime/session preflight passed. The correction distinguishes an
+observed idle query from verified recovery while a control acknowledgement is
+uncertain; a conservative unresolved flag cannot be cleared by late settlement.
+It preserves one-shot cancellation, immutable freeze, exact ownership, caps and
+separate cleanup. This changes no plan, runtime, source digest or roadmap.
+The packet's source hashes and recovery paragraph are updated; its rewritten
+paragraph names the practical consequence (retain the subject before cleanup)
+instead of abstract recovery machinery. All authority and limits are retained.
+Frozen return scope: these four paths only; CGF-TR-01's wrong idle assertion is
+replaced; unrelated proof/exclusions stay preserved. Return automatically to
+originating preparation Review after checkpoint, without claiming stability.
+
+Correction results: nine non-model checks passed (9/9, zero failures), including
+unresolved pending control with observedIdle:true/idleVerified:false and frozen
+late-settlement exclusion. Runner/capture Node syntax, observer shell syntax,
+strict OpenSpec and whitespace checks passed. Exact protocol prompts, prepared
+source hashes, packet links and unchanged action-source digest were reverified.

@@ -109,7 +109,7 @@ test('hung dispatch invokes cancellation once, freezes invalid, never rewinds',a
   f.input.client.sendAgentMessage=()=>new Promise(done=>{resolve=done;});
   f.input.client.cancelAgent=async()=>{cancel++;};f.input.client.rewindAgent=async()=>{rewind++;};
   const result=await runOwnedTreeObservation(f.input,{...LIMITS,turnMs:20,aggregateMs:60,idleMs:50});
-  assert.equal(result.status,'invalid');assert.equal(result.reason,'deadline');assert.equal(result.idleVerified,true);
+  assert.equal(result.status,'invalid');assert.equal(result.reason,'deadline');assert.equal(result.observedIdle,true);assert.equal(result.controlUncertain,true);assert.equal(result.idleVerified,false);
   assert.equal(cancel,1);assert.equal(rewind,0);resolve();await new Promise(done=>setTimeout(done,10));
   assert.deepEqual(result,f.input.frozen);
 });

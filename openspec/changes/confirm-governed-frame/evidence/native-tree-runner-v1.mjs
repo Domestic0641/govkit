@@ -146,9 +146,16 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
   const started = Date.now();
   const result = {schema:'cgf-native-tree-result/v1',status:'running',claim:'inconclusive',subjectId:binding.subjectId,sessionId:binding.sessionId,
     sourceIdentity:binding.sourceIdentity,protocolSha256:binding.protocolSha256,runnerSha256:binding.runnerSha256,observerSha256:binding.observerSha256,
-    cutoff:binding.cutoff,limits:{...limits},turns:[],tools:0};
-  let aggregateDeadline, terminal = false, cancelPromise, currentTurn = null;
+    cutoff:binding.cutoff,limits:{...limits},turns:[],tools:0,controlUncertain:false};
+  let aggregateDeadline, terminal = false, cancelPromise, currentTurn = null, pendingControl = false;
   const cancelOnce = () => cancelPromise ??= Promise.resolve().then(() => client.cancelAgent(binding.subjectId));
+  const control = async operation => {
+    pendingControl = true;
+    try {return await operation();}
+    catch (error) {if (!terminal) result.controlUncertain = true; throw error;}
+    finally {pendingControl = false;}
+  };
+  const expire = () => {terminal = true; if (pendingControl) result.controlUncertain = true; cancelOnce().catch(() => {});};
   const fetch = async deadline => (await beforeDeadline(() => client.fetchAgent({agentId:binding.subjectId}),deadline)).agent;
   const owned = agent => requireValue(agent?.id === binding.subjectId && agent.cwd === binding.cwd &&
     agent.runtimeInfo?.sessionId === binding.sessionId, 'subject-ownership-mismatch');
@@ -164,7 +171,7 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
       aggregateDeadline ??= Date.now() + limits.aggregateMs;
       const deadline = Math.min(Date.now() + limits.turnMs, aggregateDeadline, Date.parse(binding.cutoff));
       await beforeDeadline(async () => {
-        await client.sendAgentMessage(binding.subjectId,PROMPTS[turn]);
+        await control(() => client.sendAgentMessage(binding.subjectId,PROMPTS[turn]));
         while (true) {
           requireValue(!terminal, 'late-response-excluded');
           await checkIntegrity();
@@ -179,7 +186,7 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
           }
           await new Promise(resolve => setTimeout(resolve, 50));
         }
-      }, deadline, () => {terminal = true; cancelOnce().catch(() => {});});
+      }, deadline, expire);
       requireValue(!terminal, 'late-response-excluded');
       const rows = readRows(), capture = inspectTurn(rows,readEnvelopes(),binding,turn);
       result.turns.push(capture); result.tools += capture.calls.length;
@@ -192,8 +199,8 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
         const anchor = selectAnchor(rows,PROMPTS[1],binding.baselineId,binding.baselineResultId,capture.leafId);
         binding.anchorParent = anchor.parentId; binding.oldLeaf = capture.leafId;
         result.tree = {anchor,beforeLeaf:capture.leafId};
-        const response = await beforeDeadline(() => client.rewindAgent(binding.subjectId,anchor.userId,'conversation'),Math.min(aggregateDeadline,Date.parse(binding.cutoff)),
-          () => {terminal = true; cancelOnce().catch(() => {});});
+        const response = await beforeDeadline(() => control(() => client.rewindAgent(binding.subjectId,anchor.userId,'conversation')),Math.min(aggregateDeadline,Date.parse(binding.cutoff)),
+          expire);
         requireValue(response?.ok === true && response.agentId === binding.subjectId, 'tree-api-failed');
         result.tree.response = {requestId:response.requestId,agentId:response.agentId,ok:response.ok,error:response.error};
         const after = await fetch(Math.min(aggregateDeadline,Date.parse(binding.cutoff))); owned(after); requireValue(after.status === 'idle', 'tree-not-idle');
@@ -226,7 +233,8 @@ export async function runOwnedTreeObservation({client,binding,readRows,readEnvel
         await beforeDeadline(cancelOnce,idleDeadline);
         let agent;
         do {agent = await fetch(idleDeadline); owned(agent); if (agent.status !== 'idle') await new Promise(resolve => setTimeout(resolve,20));} while (agent.status !== 'idle');
-        result.idleVerified = true;
+        // An idle query cannot settle an unacknowledged timed-out control.
+        result.observedIdle = true; result.idleVerified = !result.controlUncertain;
       } catch {result.idleVerified = false;}
     } else result.idleVerified = false;
   }

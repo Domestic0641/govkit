@@ -42,8 +42,8 @@ operator recomputes this digest and records their exact checkpoint.
 | Prepared source | SHA-256 |
 | --- | --- |
 | `native-tree-observation-protocol-v1.md` | `9baae19cf9cd10f230682972d27c6d90b4c252ee426132a1d0da3bb483c46bcb` |
-| `native-tree-runner-v1.mjs` | `12b5c0c253640536a096724b2cf68ecae9f72030a903ad3f5ee44dbbae10b6da` |
-| `native-tree-runner-v1.test.mjs` | `542bf52f9634f543e1cbc97d8f1165dbfa81c6151aea0f12b66b03b4f3add312` |
+| `native-tree-runner-v1.mjs` | `33f092c2593accfbf88e017e412375a9dca5743d95af9a0176dac0d62b0ad463` |
+| `native-tree-runner-v1.test.mjs` | `967d0c644562faf67a2a785369477f77132d0deb77f768ddeb812d7ec616587c` |
 | `native-tree-observer-v1.sh` | `f514519efd95d0032e8d58f7144f6f66c15986eed21b6ce171d2802e409b861d` |
 | `native-tree-envelope-capture-v1.mjs` | `b95153157855f0843d9087de03c01e267f10d981ad1d5162dc017602fa248786` |
 
@@ -116,7 +116,9 @@ information the agent can observe.
    waits for terminal native response plus public idle. It arms an independent
    timer before each potentially hanging prompt operation. Aggregate and
    absolute cutoffs bound rewind/control waits. Cancellation is requested once;
-   late results cannot replace the terminal outcome. Node timers cannot survive
+   late results cannot replace the terminal outcome. A timed-out pending control
+   acknowledgement remains `controlUncertain`; observing idle cannot make its
+   `idleVerified` true. Retain that subject and qualify recovery before cleanup. Node timers cannot survive
    a killed controller or fully blocked event loop: retain that limitation and
    qualify the operator's external stop/recovery path before live reliance.
 3. After Turn 2, select its exact native user entry, whose parent includes
