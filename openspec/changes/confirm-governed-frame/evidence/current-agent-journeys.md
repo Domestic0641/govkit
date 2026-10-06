@@ -1,6 +1,6 @@
 # Captured non-model instruction journey
 
-Source checkpoint: `18b916f2b14539cdca290f3384cac024d9f45408`; source identity: `7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63`. The [capture](current-agent-journeys.capture.json) contains 54 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
+Source checkpoint: `5a389d3b05250ffd846e6cee483a10682b3ebaf8`; source identity: `d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863`. The [capture](current-agent-journeys.capture.json) contains 58 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
 
 This is an authored non-model SDK scenario, not a live-agent conversation or authentic permission. It shows the full visible stdout received through the Pi tool, including mode/frame, instructions, fact values and post-append status. Relative links below are rebased for this document; the [JSON capture](current-agent-journeys.capture.json) preserves exact original bytes. The [family documentation](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md) remains the reusable management home.
 
@@ -234,7 +234,7 @@ Use: Branch identity does not activate a phase.
 
 | kind | identity | status | path | source | branch | worktree |
 | --- | --- | --- | --- | --- | --- | --- |
-| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-DzomKE" |
+| "change" | "confirm-governed-frame" | "active" | "openspec/changes/confirm-governed-frame/.openspec.yaml" | "current worktree" | "change/confirm-governed-frame" | "/tmp/cgf-native-gBIJey" |
 | "change" | "target-a" | "active" | "openspec/changes/target-a/.openspec.yaml" | "current worktree" | "change/target-a" | — |
 | "improvement" | "opportunity" | "active" | "improvements/features/opportunity/improvement.md" | "current worktree" | — | — |
 | "roadmap" | "strategy" | "active" | "roadmaps/strategy/roadmap.md" | "current worktree" | — | — |
