@@ -5744,3 +5744,57 @@ HA1–HA3 remain pending; whole-change acceptance/completion is not ready while
 that proof boundary is unresolved. The authorized observation and its bounded
 Review are complete and stable; no active owned subject/temporary observer
 remains. Return this result without further apparatus hardening.
+
+
+## Reviewed roadmap reconciliation receipt — CGF-CR-05
+
+Human receipt: owner reports “roadmap is updated”, returning the previously
+approved fork-proof reconciliation to the originating CGF Review. Reviewed
+main source e4e867f69816f173b5089d76ce2634eeb6b1aaf6 preserves immutable
+Authoring 3bdfa8d6. Branch transfer 986096b44802c352bf14e79266f9922646f1aa0d
+preserves CGF predecessor 91d2b8e5, the Change Review pointer and branch-local
+receipts/history links. This source is admitted as reviewed strategic direction,
+not model permission or Human Acceptance. Preflight is human/bounded,
+context-integrated Verification of the proof-condition effect; no reviewer
+or model is dispatched. Product, delivery and CGF plan bytes are unchanged.
+
+Stage 2 impact assessment: the old unconditional live-fork wording is superseded
+by the owner-approved host-exposure condition. Task 50.2 already says actual
+fork/tree proof only if required and exposed; proposal AE5 limits claims to the
+qualified supported route; design and delta scenarios preserve freshness for
+new/fork/tree/unverified contexts. These remain coherent with the revised
+roadmap. **Accept / no change** to the CGF plan: no Change Update, Plan Review,
+product correction, new task or additional test is required solely to synchronize
+wording. The roadmap-layer correction was already completed by its owner;
+this receipt makes no further roadmap effect.
+
+Pinned route qualification: Paseo 0.8.0 public buildAgentForkContext sends
+agent.fork_context.request; the server constructs a text attachment via
+buildAgentForkContextAttachment, with contextKind:chat_history and no native
+session/action-record cloning. The ordinary UI consumes that attachment into
+a new draft. The protocol's declared fork request is that context request;
+its Pi provider handles compact/autocompact and the existing conversation-tree
+bridge, not a native-fork builtin. Pi 0.84.4 SessionManager.forkFrom separately
+creates a new session header/ID and copies non-header entries, but is not the
+ordinary Paseo fork action. This qualification is bounded to that pinned,
+ordinary supported route, not arbitrary extensions or all standalone Pi APIs.
+A different exposed operation/host/version reopens its proof obligation;
+unknown other routes are not marked absent or qualified.
+
+The no-inherited-authority rule remains unconditional. projectHistory rejects
+foreign native session/worktree records, and existing replacement-continuity
+fixtures cover those guards and explicit fork/tree/switch freshness. The actual
+three-turn observation supports retained-history tree freshness only. No
+Paseo text-transfer compliance, native-fork live pass or universal semantic
+obedience is inferred from it. Existing distinct source, fixture and live
+claims stay separate.
+
+**CGF-CR-05 is resolved for the qualified current support/proof scope.** Its
+actual tree component passed, and the superseded unconditional fork blocker
+no longer demands an unexposed native-fork operation on the ordinary Paseo
+route. Standalone native fork remains unperformed/unclaimed, not relabelled as
+a pass. AE1–AE4/Generation 2 retain unchanged bases; AE5 receives no new model
+observation. No further proof apparatus is adopted. CGF-CR-06 remains pending:
+HA1 owner management/comprehension, HA2 authority/recovery judgment and HA3
+truthful evidence/inspection must be explicitly observed and accepted before
+completion. Stable bounded receipt is not whole-change acceptance.

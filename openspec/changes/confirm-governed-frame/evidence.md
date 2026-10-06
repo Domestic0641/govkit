@@ -14706,3 +14706,72 @@ Preserve bd16dc0b -> d4d19b62 and add one Execute-message record successor;
 no amendment, push, additional run or apparatus extension. Control returns
 Complete because the authorized observation and Review are done, not because
 CGF or its roadmap Item is accepted or complete.
+
+
+## Owner-reported roadmap return — current proof reconciliation
+
+Declaration: GOVERNED / change/confirm-governed-frame / osgk-change-review;
+authority is receipt of the approved roadmap reconciliation after the owner
+reports it updated; current gate is bounded roadmap-impact assessment; writes
+findings.md/evidence.md only and one local record checkpoint; branch
+change/confirm-governed-frame; immutable base 986096b44802c352bf14e79266f9922646f1aa0d.
+The transfer is a separately authored predecessor, not this agent's mutation.
+Its record attributes a destination-placement waiver to that transfer only;
+this receiving session independently passes its actual CGF placement checks
+and does not reuse that waiver for any new action.
+
+Fresh exact OpenSpec 1.8.0 preflight/Doctor/--verify-session, Status and Apply
+pass; Pi/Paseo remain 0.84.4/0.8.0. Main source e4e867f6 and its complete closed
+fork-proof Review episode were inspected. Source correction changes one primary
+proof paragraph and related records. Transfer fidelity checks confirm the exact
+paragraph and byte-identical closed episode, preserving all other prior local
+roadmap lines, current Change Review pointer, index links and existing receipt
+text. An initial overstrict check expected entire review/index files to equal
+main and failed because branch-local records are intentionally preserved. The
+corrected exact-patch/preservation check passes; no source/transfer defect was
+found or silently repaired. No merge, reset or additional transfer is performed.
+
+Current Task 50.2, proposal AE5, design continuity/non-goals and delta native-tree
+scenario were inspected against the new host-exposure condition. They already
+preserve its meaning, so no protected-plan edit is selected. Prior conditional
+plan alignment is restored against the owner-approved roadmap; this is not a
+new product behavior or relaxation of no-inherited-authority safeguards.
+CGF-CR-05's receipt/disposition and scoped support limit are in findings.md.
+
+Host evidence is current installed-source inspection, not a new live operation:
+Paseo client buildAgentForkContext, server handleAgentForkContextRequest and
+activity-curator buildAgentForkContextAttachment expose ordinary fork as text
+transfer. The protocol fork-request declarations and Pi provider's builtin
+command/capability surface were checked. Pi's separate SessionManager.forkFrom
+changes native header/ID while preserving old records, and CGF projectHistory
+rejects cross-session history. Existing tests/agent-action-runtime.test.mjs
+replacement-continuity and lifecycle fixtures cover that mechanical risk.
+Only the ordinary pinned Paseo fork action is qualified here; no absence or
+support claim extends to arbitrary extensions, other hosts or future versions.
+No model, daemon connection, subject, native fork, test fixture execution,
+service, telemetry or product mutation occurs in this receipt.
+
+The live tree result remains supported within its tested conditions, with its
+immutable claims/hash and cleanup intact. Its original append-durability limits
+and the historical zero-turn failure are preserved. An unperformed standalone
+native fork is still unperformed; no rescore, replacement or hidden live pass.
+No new test or generated-view refresh is warranted: source/runtime/plan bytes
+and AE1–AE4/Generation 2 bases are unchanged. Strict OpenSpec, whitespace and
+final exclusion/source checks pass. Whole-target acceptance is not inferred.
+
+Same-context rewrite targets the receipt/disposition and owner-facing next step:
+replace “host-conditioned proof obligation discharge” with “no extra native-
+fork test is required for Paseo's ordinary text-transfer fork”; explicitly keep
+the unconditional authority rule, source-versus-live distinction and future
+exposure trigger. Scope, IDs, reviewed source, unknown-route limits and HA1–HA3
+remain unchanged. No protected ambiguity or new permission arose.
+
+This is a new human record-only review after the completed Execute/Review run,
+not another Execute correction. Preserve 91d2b8e5 -> 986096b4 and checkpoint
+only these two records with review: prefix, without amendment or publication.
+Next is the planned owner Human Acceptance, beginning from the ordinary
+management documentation/view without immediately coaching the answer. It
+requires actual HA1 observations including the bounded edit, not a generated
+projection or agent assertion; HA2/HA3 also remain explicit owner decisions.
+No acceptance, completion, archive, default promotion or new paid run follows
+from the roadmap receipt.
