@@ -54,7 +54,9 @@ Reconcile current-only planning, immutable history links and repository-only fre
 
 ### Automated Evidence 5: Actual supported route
 
-After revised-plan review and separate execution/run readiness, qualify actual trusted Pi/Paseo launch/resume and authentic continuation with the smallest integrated journey and uncovered critical observations. No live dispatch is authorized here; native SDK fixtures cannot prove owner approval or live support. Telemetry comparison/default promotion remain independently gated.
+After revised-plan review and separate execution/run readiness, qualify the actual trusted Pi-through-Paseo route for ordinary launch, same-process continuation, replacement-process continuation of an existing native session, and genuinely fresh context. Process replacement, PID change or a startup/resume label alone neither proves nor disproves semantic resume. A resume claim requires the first post-replacement confirmation to retrieve the applicable prior determination through verified native session/active-branch, repository/worktree, source and terminal-result continuity without conversational reconstruction or another establishment. When continuity cannot be established, fresh confirmation is correct and the route must not be labelled a verified resume.
+
+Reuse preserved live observations only for the exact narrower claims they directly establish. An invalid or incomplete generation cannot support the complete journey or aggregate comparison claim. Repeat only observations whose assumptions or proof were invalidated. No live dispatch follows from this plan text; native SDK fixtures cannot prove owner approval or live support. Model runs, telemetry comparison and default promotion remain separately gated.
 
 ### Proof Method Gate
 

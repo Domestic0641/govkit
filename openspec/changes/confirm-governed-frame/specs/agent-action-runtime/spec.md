@@ -158,13 +158,14 @@ partial-recording diagnostics without storing workflow progress in the semantic 
 
 For each new owner message the runtime SHALL serve applicable bounded confirmation context, except a reconstructable direct answer properly continuing unfinished frame confirmation without changed intent or unrelated direction. The agent SHALL interpret authentic current direction, restrictions and evidence to judge applicability or re-establishment. A verified native Pi resume in the same repository/worktree and matching active conversation branch MAY use matching history as context. New sessions, forks/tree branches, changed worktrees or unverified bindings SHALL establish their own determination. Old logs, tracked files and Phoenix SHALL NOT activate a frame. Authentic durable records MAY evidence an already sufficient grant; a new session SHALL NOT automatically force repetition of that grant.
 
-#### Scenario: Matching genuine resume
-- **WHEN** native session and active branch anchors and canonical repository/worktree are verified
-- **THEN** bounded same-session prior results may supply context, with fresh agent judgment and independent gates
+#### Scenario: Matching genuine resume or replacement process
+- **WHEN** the current Pi process is the existing process or a replacement process, and supported native evidence verifies the same Pi session, active branch ancestry, canonical repository/worktree, compatible source identity and matching visible terminal result without an intervening fresh-context condition
+- **THEN** matching bounded same-session prior results may supply context, with fresh agent judgment and independent workflow gates; process identity and lifecycle-event label alone decide neither reuse nor authority
 
 #### Scenario: New or forked context
 - **WHEN** a session is new, forked, rewound, tree-switched or its binding is unverified
 - **THEN** no former determination is activated and the context requires its own authentic establishment
+- **AND** a new process is not automatically a new semantic context; when its native continuity cannot be verified it is treated as fresh
 
 #### Scenario: Durable grant is sufficient
 - **WHEN** a new session can inspect an authentic unrevoked grant whose scope remains sufficient
@@ -314,9 +315,11 @@ Confirmation SHALL NOT write, require, verify, refresh or discover .osgk/governe
 
 The supported target harness SHALL be pinned Pi, initially through the owner’s actual Paseo route. Native session/call/active-branch identity SHALL be supplied and verified through the pinned public interface, distinguished from orchestration/process and runtime invocation identities. Restart alone SHALL NOT invent a session or prove resume. Unverified native identity SHALL visibly disable same-session reuse/correlation and require fresh context. Only inability to establish a fact required for current confirmation SHALL stop it; no unsupported route is thereby qualified. Semantic contracts SHALL remain harness-neutral; private adapter data MAY name Pi. No Codex parity, standalone-Pi or platform matrix is introduced; maintenance under old qualified rules is not Pi proof.
 
-#### Scenario: Orchestrator restart
-- **WHEN** Paseo restarts while a genuine same-Pi-session resume is verified
-- **THEN** actual orchestrator identity is recorded separately and restart itself supplies no semantic-session conclusion
+#### Scenario: Orchestrator or provider-process replacement
+- **WHEN** Paseo replaces the Pi process
+- **THEN** actual orchestrator/process identity is recorded separately and replacement itself supplies no semantic-session conclusion; the adapter separately verifies native session and active-branch continuity
+- **AND** when continuity is verified, matching same-session history may be considered normally
+- **AND** when continuity is unavailable, conflicting or ambiguous, confirmation establishes fresh without fabricating continuity or cross-session authority
 
 #### Scenario: Unsupported identity
 - **WHEN** a direct call has only fabricated or unverified harness/environment identity

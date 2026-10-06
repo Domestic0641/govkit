@@ -5222,6 +5222,24 @@ The complete owner-source receipt plus evidence/workflow-rule-owner-advisory.md 
 
 Same-context rewrite reconciliation: revised current design/output explanation, generated journey/navigation and advisory recommendations for the owner/advisor audience. Replaced source-centric jargon with invocation/result/action/instruction order; retained exact command/schema identifiers, original owner quotations, API/context distinction, effect durability, authority and pending-answer conditions. The advisory is support material, not a saved transient handoff.
 
+## CGF-RS-01–05 owner-returned advisory disposition — 2026-10-06
+
+External Plan Review Stage 1 was manually returned by the owner, inspected at 60fec7090bfcbbeadc829038dd2caf0a5bce881e. Local source inspection confirms design “fresh new/fork/tree/start” and governed-routing process-start prose conflict with the more precise native-session specification. Checkpoint, invalid-result SHA256 86a335e0cb842f7f67a94495b9e125e5e2ee071f1740d730931b2c06afd869c0 and excluded journey SHA256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c match. Owner explicitly approves bounded plan correction after local Stage 2. No Issue transport or independent advisor identity is invented.
+
+| Finding | Stage 2 disposition and reason |
+| --- | --- |
+| CGF-RS-01 | Accept blocking plan contradiction: process replacement is neutral; same-session eligibility follows verified native continuity. |
+| CGF-RS-02 | Accept failed/inconclusive resume proof. Existing invalid generation cannot prove event reason, exact first active branch, resume, full journey or aggregate comparison. |
+| CGF-RS-03 | Accept prospective predicate correction; require exact non-fresh retrieve plus native continuity facts, not session ID/PID or model reconstruction. |
+| CGF-RS-04 | Preserve startup freshness as leading hypothesis, not established host fact or confirmed product defect. |
+| CGF-RS-05 | Accept minimum contract: same native session, canonical repository/worktree, ordered active action/result ancestry, matching visible terminal result, compatible source, valid bounded unambiguous record, no later relevant uncertainty and no explicit discontinuity. |
+
+Reject blanket clearing of forceFresh and another seven-turn replay. Preserve all native freshness/ancestry/source/terminal/duplicate/uncertainty/authority safeguards and the invalid generation unchanged. No roadmap correction: same roadmap outcome, narrower definition and proof only. Exact realization is incorporated into proposal AE5, design “Native continuity across process replacement”, runtime scenarios and Task 50.2; preliminary hypotheses remain in evidence/live-qualification-investigation.md.
+
+Host alternatives remain: startup freshness; different active ancestry at load; missing terminal association; source/worktree mismatch; unavailable bridge/projection. Current persisted ancestry does not prove the branch at first post-refresh invocation. H1 no-model policy matrix precedes H2 supported first-invocation observation, which must capture event/freshness, session/header/leaf/ordered ancestry, relevant action/result bindings, worktree/source and diagnostic PID. Fully verified continuity rejected only by startup warrants adapter correction; discontinuity warrants retaining freshness and narrowing/requalifying only support/proof. Unobservable host facts are an explicit limitation, not permission to build persistent diagnostics.
+
+No fixture/host/model dispatch or product correction follows from this record. New live proof, if separately authorized after review/apparatus qualification, covers establish → replacement → retrieve without re-establishment plus distinct fresh isolation; genuine fork/tree is proved separately only if required and supported. Preserve existing narrow append/loading/establishment/withdrawal/READ-ONLY observations; do not rescore invalid evidence or report its totals as a valid efficiency comparison. Task 50.2 and final freeze 51.1 remain pending.
+
 ## WR-S1-01–08 owner-returned advisory disposition — 2026-10-06
 
 Preserved complete correction-ready realization and Stage 2 findings in evidence/workflow-rule-stage1-return.md. WR-S1-01/02 accepted as bounded CGF correction recommendations; WR-S1-03–08 accepted prospectively for separate cross-kit scope, not prerequisite to CGF live qualification. Reject folding Scope B into CGF. All source conditions inspected remain applicable at 36be2cb5; protected planning/source correction approval pending. Existing OF63 authorization did not confirm this new exact shared-rule packet/sequence. Records only; no source, plan policy, live or HA changes.
