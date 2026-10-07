@@ -16245,3 +16245,18 @@ journey review, not another model run. Fresh preparation is instruction-level po
 not a newly implemented runtime prohibition. No current-facts perpetual/concurrency
 claim is made. Writing reconciliation leads with fresh preparation and healthy zero-
 tool behavior, retaining conditions, native identities, source limitations and gates.
+
+
+## CGF-LOCAL-TARGETS owner Stage 2 correction
+
+Owner explicitly accepts local-only scope provided current checkout and all locally
+available worktrees are captured, and authorizes the recommended legend/truthful
+placement/incomplete-scan improvement. Human bounded source; base fa8cf5d3. Current
+collector scans current worktree and committed refs but not other worktrees' uncommitted
+markers. Current labels describe only canonical own branches. Accept protected plan
+correction within target-catalog/confirmation outcome; no roadmap change. Route Change
+Update -> bounded Plan Review -> authorized Execute -> originating Change Review.
+No fetch, service, database, new generic harness, upstream patch or model dispatch.
+Preserve four modes, private thin injection, preparation/validation distinction,
+native authority/question/recovery, archive guards, no default promotion or acceptance.
+Exact realization in design's CGF-LOCAL-TARGETS section; prospective Task 61.1.
