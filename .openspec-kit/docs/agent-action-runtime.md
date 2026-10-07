@@ -198,7 +198,14 @@ recording metadata. Its selected action, instructions, facts and rules come from
 the same assembly as manual invocation. The compact submission contract is owned
 by the establishment procedure and included by all four continuation declarations;
 it is not extra adapter guidance. Matched successful invocations must have exact
-semantic parity; transport metadata must not add instructions. Failure/uncertainty/missing projection disables reuse across
+semantic parity; transport metadata must not add instructions. A user turn may
+contain several model requests. Once a native tool validates a determination,
+the adapter retires the initial preparation before the next request. It does not
+replay an older mode/frame after the successful result or collect a replacement
+preparation. Retirement depends on semantic validation, not append success;
+uncertain or unavailable recording still forces fresh context on the next user
+turn. Ordinary tools and instruction retrieval do not establish a determination
+and therefore do not retire the preparation. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from

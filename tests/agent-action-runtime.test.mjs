@@ -696,3 +696,46 @@ test('injected and manual confirmation have exact semantic parity at matched nat
   if(process.env.CGF_PARITY_PATH)await writeFile(process.env.CGF_PARITY_PATH,JSON.stringify({sourceCheckpoint:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),pairs},null,2)+'\n');
  }
 });
+
+
+// A turn can make several requests. Successful tool validation supersedes the
+// initial preparation even when native append is uncertain; retrieval alone does not.
+test('in-turn validation retires stale private preparation before the next request',async()=>{
+ const observations=[];
+ for(const outcome of [false,true,'after']) {
+  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
+  h.events.get('session_start')({reason:'startup'});
+  assert.ifError((await h.call('establish',semantic('governed'))).error);
+  const prepared=await beforeTurn(h,'Synthetic explicit OPERATE transition; no model.');
+  assert.match(prepared.message.content,/governance.continue-governed/);
+  const receipts=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length;
+  // Ordinary tools retain the valid preparation, and projection does not append chat.
+  const ordinary=await h.tool.execute('synthetic-before-transition',{command:'git status --porcelain'},undefined,undefined,h.ctx);
+  assert.ok(ordinary);assert.ok((await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages.some(m=>m.customType==='osgk.cgf'));
+  assert.ifError((await h.call()).error); // Retrieval is observation, not a new determination.
+  assert.ok((await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages.some(m=>m.customType==='osgk.cgf'));
+  fail=true;const established=await h.call('establish',semantic('operate'));assert.ifError(established.error);
+  assert.equal(established.result.details.osgk.determination.workingMode,'operate');
+  const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+  observations.push({appendOutcome:outcome,initialContext:prepared.message.content,toolCommand:'establish --state -',toolResult:established.result.content[0].text,subsequentCGFContexts:next.messages.filter(m=>m.customType==='osgk.cgf'),receiptsBefore:receipts,receiptsAfter:h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length});
+  if(process.env.CGF_RETIREMENT_PATH)await writeFile(process.env.CGF_RETIREMENT_PATH,JSON.stringify({kind:'synthetic native SDK hooks and real CLI; no model',observations},null,2)+'\n');
+  assert.equal(next.messages.filter(m=>m.customType==='osgk.cgf').length,0,'old GOVERNED preparation must not follow a valid OPERATE result');
+  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,receipts,'retirement writes no new receipt');
+  assert.equal(h.manager.getBranch().filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,0);
+  fail=false;const later=await beforeTurn(h,'Synthetic later owner input');
+  assert.match(later.message.content,outcome===false?/governance.continue-operate/:/governance.establish-frame/,'uncertain recording still forces fresh next turn');
+ }
+});
+
+
+test('valid oversize determination retires preparation without claiming reusable history',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'});
+ const prepared=await beforeTurn(h,'Synthetic oversize test');assert.ok(prepared.message);
+ const value=semantic('governed');value.frame.authority.provenance=['Synthetic non-approval large input. '.repeat(2200)];
+ const valid=await h.call('establish',value);assert.ifError(valid.error);
+ assert.equal(valid.result.details.osgk.determination.workingMode,'governed');
+ assert.equal(valid.result.details.osgk.historyRecorded,false);
+ const projection=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.equal(projection.messages.filter(m=>m.customType==='osgk.cgf').length,0);
+ assert.match((await beforeTurn(h,'Synthetic following turn')).message.content,/governance.establish-frame/);
+});

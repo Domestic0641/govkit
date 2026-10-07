@@ -166,3 +166,13 @@ control proves display:false custom messages would be rendered as assistant chat
 the private path supplies no guidance to either mapper. This is supported-host
 contract proof without a model, UI automation or daemon modification, not a live
 model-run acceptance claim.
+
+
+The existing runtime fixture also checks preparation lifetime across multiple
+requests within one user turn. A validated native establishment removes the
+old private preparation, including append failure, listener failure after append
+and oversize unrecorded valid results. Ordinary tools and retrieval do not retire
+it; uncertain recording still establishes fresh on the next turn. This closes the
+post-validation stale-context gap exposed by the failed live correctness journey.
+It proves deterministic delivery behavior, not that a live model will stop looping;
+a replacement live run remains separately authorized and transcript-reviewed.

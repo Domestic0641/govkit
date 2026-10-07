@@ -15894,3 +15894,34 @@ not only this assessment. Recommended next action is exact authorization of the
 bounded deterministic stale-projection correction; replacement live dispatch is
 not included. Preserve all failed runs and keep owner transcript review, eligible
 comparisons and HA1–HA3 independent. Strict validation and diff checks pass.
+
+
+## CGF-LIVE-01 authorized deterministic retirement correction
+
+Owner approved the bounded correction without another live run and asked why.
+Explained cached owner-turn preparation versus multiple model requests: stale
+GOVERNED guidance was appended after OPERATE validation. The capture proves
+replay; causal model-loop attribution remains a supported hypothesis. The prior
+parity tests missed post-validation requests. Added focused regressions in the
+existing fixture, reproduced failure, then retired the preparation after valid
+native determination/context checks, independently of append success; included
+valid oversize/unrecorded delivery. No new collection, stored state or instruction
+layer. Ordinary tools/retrieval retain preparation; recording uncertainty still
+forces fresh on the next owner message.
+
+Evidence: [cgf-stale-projection/assessment.md](evidence/cgf-stale-projection/assessment.md),
+exact before/after hook content, 41/41 runtime checks, new parity/SDK/host captures
+and affected docs/distribution checks. Canonical generator refreshed source-identity
+HTML; strict validation and diff checks pass. Unchanged isolated-review/configuration
+checks are reused rather than another broad run. Previous live, V2/V3 and mechanical
+captures remain untouched. No task is relabelled as live-complete and no model,
+comparison, acceptance, roadmap or publication effect occurred.
+
+Plan-relative baseline/challenge/reconcile: clearing transport-local preparation
+at validated establishment is smaller and more faithful than recollecting context,
+adding a cache/version service or weakening transition judgment. Its lifetime is
+now explicit; semantic validity remains separate from recording reuse. The
+same-context rewrite reorganized runtime/testing explanation around preparation,
+validation, retirement and next-turn recovery. It retains append/oversize safeguards
+and observational limits. Assessment distinguishes the reproduced transport defect
+from any unproven live behavior, without rewriting raw captures.
