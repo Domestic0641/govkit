@@ -6858,3 +6858,25 @@ automatic new hardening, changed plan or repeated paid generation. No roadmap ch
 Independent HA1–HA3/whole-change acceptance and eligible analysis remain pending. Next
 decision: whether to authorize bounded footer-conformance correction before considering
 another comparison; no automatic retry or additional standalone live test.
+
+
+## External comparative review assignment
+
+Human request authorizes external Change Review Stage 1 for completed comparative
+observations, not implementation or another run. Local Preflight confirms canonical
+non-primary session placement, supported OpenSpec status, source 3960d40b and exact
+record/export scope. Preserve delivered comparison and hypotheses as review input,
+not conclusions the advisor must endorse. Export verification proves visible native
+entry equality/order against previous capture. Reviewer should independently assess
+method fairness, raw token/cost arithmetic, work attribution, core correctness versus
+footer/other policy conformance, consequence severity and smallest justified follow-up.
+
+No automatic presumption that footer defects explain all performance differences,
+require another paid run or justify broader runtime machinery. Seek correction-ready
+realization only where supported, with affected/preserved surfaces and cheapest local
+checks. Existing core/private/parity/lifetime/catalog evidence stays source-scoped;
+no new runtime, task or spec change in this assignment. Local Stage 2 must qualify
+returned advice; HA1–HA3/whole-change acceptance remain pending. Owner-approved viewing
+waiver is not personal transcript observation. No roadmap effect. One non-force branch
+publication is qualified only after ancestry, remote identity, sensitive/new-history
+inspection and exact independent tip read-back. Transient handoff is not versioned.

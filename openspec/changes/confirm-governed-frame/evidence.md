@@ -16539,3 +16539,39 @@ not erased by footer defect. Historical negative runs remain immutable. Owner jo
 approval/viewing waiver is not HA acceptance. Whole-change/57.3/HA remain pending.
 Same-context rewrite: assessment wording clarified supported semantic vs withheld
 compliance/efficiency claims and historical limitations; no changed scope or method.
+
+
+## External reviewer evidence preservation
+
+Owner explicitly requests external review plus all detailed test logs/session history.
+Current paid v5 histories freshly exported from the three actual native files with
+private thinking/signatures excluded without inspection; original IDs/order and all
+visible entry objects exactly match retained terminal captures. Source/export hashes,
+metadata and ancestry preserved in history-provenance.json. Actual runner stdout/stderr
+retained as execution-log.txt; per-turn calculations/observations/hypotheses saved in
+per-turn-analysis.md and sources mapped in evidence-index.md. No new model run, runtime
+change or rewritten historical capture. Credentials not exported; provider wire/system
+prompt acceptance remains unobserved. Prior paid/live/deterministic captures preserved
+at existing exact paths/source scopes, including failures and narrower successes.
+
+Change Review external Stage 1 assignment is bounded to comparative method, evidence,
+conformance, efficiency interpretation and proportionate actionable realization. Local
+Stage 2/host checks/HA/acceptance/publication of advisor return remain independently gated.
+One ordinary non-force checkpoint publication authorized by governed-agent-first owner
+Direction, only after exact destination/ancestry/new-history and sensitive-data checks.
+Same-context rewrite: evidence index/analysis clarified actual logs versus narratives,
+observations versus hypotheses and unobserved transport; no altered test or authority.
+
+
+Publication preparation: sole canonical origin fetch/push endpoints match GitHub
+Domestic0641/openspec-governance-kit; same-named branch selected through configured
+branch remote and complete +refs/heads/* mapping. Independently observed remote
+predecessor ec8ed2a8c63620765977ee934df0040b643ec179 is a local ancestor. Newly reachable
+66-commit history inspected by labels and affected paths: bounded CGF deliveries,
+owner-approved settings/deferred improvement capture, preserved evidence and corrections.
+439 blob versions (gzip examined when applicable) and current exports scanned for
+credential/private-key patterns: zero hits; scoped scan is not universal secret proof.
+No auth/profile files exported, visible-native export objects independently equal prior
+capture. Preserve linked history and publish this consolidated evidence-review batch
+once; no force, merge, tags, PR, Issue creation or retry authorized. Success handoff
+requires exact remote tip verification after publication.

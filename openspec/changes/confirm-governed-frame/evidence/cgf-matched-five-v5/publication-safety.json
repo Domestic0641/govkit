@@ -1,0 +1,8 @@
+{
+  "newlyReachableBase": "ec8ed2a8c63620765977ee934df0040b643ec179",
+  "blobsInspected": 439,
+  "credentialPatternHits": [],
+  "scope": "All newly reachable blob versions plus new v5 exports; gzip decompressed when readable. Human scope review supplements pattern scan; absence not universal secret-proof.",
+  "historyList": "git log --oneline ec8ed2a8c63620765977ee934df0040b643ec179..HEAD",
+  "newPathsList": "git diff --name-only ec8ed2a8c63620765977ee934df0040b643ec179 HEAD"
+}
