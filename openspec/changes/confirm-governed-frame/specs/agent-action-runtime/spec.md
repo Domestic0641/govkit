@@ -694,3 +694,17 @@ incomplete coverage or detached/unknown placement.
 #### Scenario: Only a remote target location is observed
 - **WHEN** no default or local branch has positive presence and a fetched remote branch does
 - **THEN** one qualified remote location is shown, without implying a local branch exists
+
+### Requirement: Semantic submission remains bound to applicable model-visible Governance source
+
+When semantic submission follows model-visible Governance instructions, its source identity SHALL match that of the applicable current confirmation instructions. A mismatch SHALL refuse stale source context and require fresh confirmation. Correlation SHALL be native transport/source evidence, not owner authority or semantic prepared state. Applicable supported automatic/manual paths SHALL qualify existing source-bound delivery/terminal-result evidence and current-session/worktree ancestry before deleting preparation-only bindings; relevant-entry retention SHALL preserve necessary evidence. Within-invocation source stability or disabling stale history reuse alone SHALL NOT substitute for this correlation. Missing/unverifiable evidence SHALL NOT be claimed as successful native source protection. If supported host evidence is insufficient, only this realization detail SHALL return for review before deletion. No prepared/prior.preparation prerequisite, preparation token, model-copied hashes or new state store SHALL be introduced. Native delivery/receipts, one-use question identity, source/session/worktree safeguards, successful-validation currentDelivery retirement and independent current target qualification SHALL remain.
+
+#### Scenario: Governance source changes after instructions are delivered
+- **WHEN** applicable model-visible Governance instructions were delivered from source A and relevant source changes to B before semantic submission
+- **THEN** submission refuses stale source context or requires fresh confirmation against B, rather than silently rebasing the earlier decision
+- **AND** no semantic prepared state is required for native correlation
+
+#### Scenario: Supported instruction path is qualified before retirement
+- **WHEN** preparation-only source-binding consumers are proposed for removal
+- **THEN** existing supported automatic/manual native paths are checked for sufficient applicable instruction-source evidence and retention
+- **AND** insufficient evidence returns only the source-correlation realization detail for review without weakening safeguards or reopening the settled action architecture

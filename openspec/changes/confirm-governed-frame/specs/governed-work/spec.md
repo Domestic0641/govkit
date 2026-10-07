@@ -471,6 +471,15 @@ Delivery SHALL inventory the current procedure sources and relevant shared mode/
 - **WHEN** a passage requires reset, mutable accepted authority, mandatory snapshot or false harness facts
 - **THEN** the recorded passage map supplies the smallest replacement and retained meaning before implementation
 
+### Requirement: Frame rules define targets and workflow entries once
+
+Frame Decision Rules SHALL organize Working mode, GOVERNED frame and Submission shape, with Target, Authorized entry and Authority provenance under GOVERNED frame. Target SHALL define Roadmap as a strategic objective covering priorities/sequencing/dependencies/coordinated changes, Improvement as an opportunity to investigate or record, and Change as a bounded modification planned/delivered through the change lifecycle. All target kinds MAY be new or existing. Target definitions SHALL appear once in one target-type table; workflows SHALL appear once in the canonical linked Entry routes table under Authorized entry, retaining its existing level-five heading/skill-path resolver contract. New/existing derivation SHALL remain qualified repository evidence in runtime/qualification contracts, not stored frame state or repeated workflow definitions in target descriptions.
+
+#### Scenario: Target meaning and compatible entry are distinct
+- **WHEN** Frame Decision Rules are supplied for Establish or a selected continuation
+- **THEN** one target-definition table explains roadmap/improvement/change and one Entry routes table selects compatible workflow from owner intent
+- **AND** target definitions do not duplicate workflow definitions or claim repository facts establish owner authority
+
 ## MODIFIED Requirements
 
 ### Requirement: Phase-first operating-mode routing

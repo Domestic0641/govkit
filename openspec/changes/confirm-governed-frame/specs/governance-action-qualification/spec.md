@@ -23,7 +23,7 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 
 ### Requirement: Target evidence is available through pure on-demand observation
 
-target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing local/worktree/fetched-ref grouping/default-placement/title/audit/source coverage implementation remains; no index, fetch or collector redesign is required.
+target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing local/worktree/fetched-ref grouping/default-placement/title/audit/source coverage implementation remains; no index, fetch or collector redesign is required. Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure. Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; no new collector/index/presenter expansion is required.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
@@ -61,6 +61,12 @@ target.catalog SHALL be available through the pure read-only utility actions fac
 - **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
 - **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
 
+
+#### Scenario: Readable discovery and structured audit have distinct responsibilities
+- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
+- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
+- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
+- **AND** either form remains pure evidence with no state, owner authority or admission
 
 ### Requirement: Each fact owns one reusable presentation
 
