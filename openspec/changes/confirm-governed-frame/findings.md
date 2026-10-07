@@ -6100,3 +6100,12 @@ Next eligible action is the existing Human Acceptance step, starting from the
 ordinary management view, under separate owner direction. Comparative/default,
 acceptance and Change Complete decisions remain with their owners. The current
 bounded receipt ends before all of them.
+
+
+## Matched five-turn comparison return — cgf-matched-five-v2
+
+The owner-authorized replacement completed equivalent useful work in both arms and applied all expected B frame/mode decisions. This resolves the replacement experiment's task-equivalence gap, not Human Acceptance.
+
+The [frozen assessment](evidence/cgf-matched-five-v2/assessment.md) contradicts a reduced-burden claim for both healthy continuations and the whole journey under the pinned low-reasoning route. B has lower uncached input but more native total tokens, outputs, attempts, tools and elapsed time. Correct requalification and one GOVERNED-to-OPERATE transition are supported only within tested conditions. No default promotion is justified by this result.
+
+Disposition: preserve and return this negative efficiency evidence to Change Review without modifying delivery, plan or roadmap. HA1–HA3 remain explicit owner gates; no acceptance, promotion, Change Complete or further dispatch is authorized by the experiment. Earlier invalid and B-only results retain their original meaning. No new product fix or broader proof framework is adopted.

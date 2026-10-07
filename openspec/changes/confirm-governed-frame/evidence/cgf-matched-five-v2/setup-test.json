@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "scored": false,
+  "modelCalls": 0,
+  "checks": [
+    "inherited usage/identity/exact-prompts/delayed-persistence/admission known answers",
+    "fresh absent/header native handling and existing-message/malformed rejection",
+    "actual source/settings/fixture/extension loading",
+    "failed gate prevents following dispatch command"
+  ],
+  "pilotModelDispatch": false
+}
