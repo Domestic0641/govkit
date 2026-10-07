@@ -15610,3 +15610,40 @@ commands, marker and contract fields were substantially retained after compariso
 because removing them would change failure, authority or single-use meaning.
 Generated views are exact projections of these owners, not independently rewritten
 rules. No unresolved writing meaning and no acceptance claim.
+
+
+## CGF-PREMODEL no-model three-arm admission — Task 57.1
+
+Corrected implementation is frozen at `fe4bfeeddf8508529cdf264445f5e4afe146343f`.
+`evidence/cgf-matched-five-v3/` adapts the preserved V2 apparatus, not a new
+framework. Historical A is `f176e039`; B and C share `fe4bfeed`. C disables only
+automatic CGF delivery in an experiment-owned extension overlay and uses the
+faithful current instruction-control managed entry; shared semantic rules and
+workflow gates remain unchanged. One B serves both A/B and C/B.
+
+Three fresh idle Pi-through-Paseo subjects are qualified with distinct native
+sessions, exact model/low selection, equal fixture bytes/settings/environment,
+existing dependencies and private target-only trust profiles. No prompt or model
+pilot was sent. Apparatus checks cover exact prompt persistence, native absence,
+malformed/duplicate/missing usage, model identity, arithmetic, three-arm admission,
+finite cancellation/hard stop and owned cleanup. Protocol freezes semantic
+admission and metric dictionary before dispatch.
+
+The staged clones intentionally ignore fixture/settings overlays; C also ignores
+its disclosed AGENTS/extension overlay. “Git status clean” describes that configured
+Git result, not byte identity with the source checkpoint. All overlay-file bytes
+are independently frozen and guarded during the runner, in addition to ordinary
+Git diff/status; subject mutation invalidates the run. Receipts redact the private
+staging prefix while preserving native IDs and original protocol/script hashes.
+No credentials or private profiles enter durable evidence.
+
+Bounded writing reconciliation: the experiment-control entry replaced retired
+BUILD/CHANGE vocabulary and obsolete source locators with current four-mode,
+strict-entry, authority and native-question rules. It retains downstream managed
+instructions verbatim. The protocol leads with semantic eligibility and explicitly
+labels native estimates versus billing, historical versus causal comparison, and
+the single-run stop rule. Commands, prompts, fixture bytes, hashes, identifiers and
+structured metric names remain unchanged where frozen; no protected meaning changed.
+
+Task 57.2 is now eligible for exactly one three-arm dispatch. No Human Acceptance,
+default promotion, completion or roadmap transition follows from readiness.
