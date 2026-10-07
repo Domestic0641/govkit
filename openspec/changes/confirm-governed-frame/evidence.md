@@ -16704,3 +16704,8 @@ Only Task 64’s current-state introductory sentence was replaced with the exact
 Reviewed immutable Execute 87a67eb1 with fresh node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame (ready, exact 1.8.0, healthy Doctor, correct placement), Apply JSON and strict validation. Diff independently inspected: exact approved sentence only in tasks.md; all task bodies/checkmarks preserved. Apply 39/39 complete, zero remaining; strict validation and diff check pass. No runtime or live evidence was repeated because source assumptions are unchanged. Review resolves narrative consistency only. The relied-upon Execute checkpoint is preserved by a linked execute-prefixed record successor.
 
 Owner-facing result rewrite: lead with the resolved stale sentence and completed local checks, separate mechanical stability from pending live/footer/HA/performance gates, and explicitly state no publication/model run. Exact finding and gate identifiers retained for precision; no acceptance inferred.
+
+
+## Owner instruction-simplification feedback source
+
+Owner requested committing the complete feedback transcript/catalogue for the external reviewer. [Source record](evidence/owner-instruction-simplification-feedback.md) preserves the substantive owner sequence verbatim and separately labels the agent catalogue and preliminary recommendations. No instruction, plan, runtime, task or acceptance meaning is changed. Baseline d7d97abf; fresh exact-version preflight passes. Source-record publication is solely for the requested external review; the outbound handoff remains transient.
