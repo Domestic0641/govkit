@@ -10,7 +10,7 @@ Select confirmation instructions from current observations and optional native c
 | Form | What happens |
 | --- | --- |
 | `./osgk governance.confirm-frame` | Default retrieve: serve establishment or a continuation action from current mechanical context. |
-| `./osgk governance.confirm-frame establish` | Prepare establishment instructions and current target candidates. |
+| `./osgk governance.confirm-frame establish` | Prepare full Resolve instructions and current target candidates. |
 | `./osgk governance.confirm-frame establish --state -` | Read the agent's proposed determination from stdin; validate it and serve the matching after-validation action. |
 
 The command does not interpret the user's message. The agent does that using the selected instructions. In particular, a continuation action tells the agent to notice changed direction or revocation and establish again when required.
@@ -33,16 +33,16 @@ New/fork/tree/unverified contexts establish fresh. Matching resume/reload permit
 
 | Route ID | Condition | Selected action |
 | --- | --- | --- |
-| `prepared` | Establishment requested without a submitted state. | [establish-frame](establish-frame.review.md) |
+| `prepared` | Establishment requested without a submitted state. | [resolve-frame](resolve-frame.review.md) |
 | `validated-governed` | Submitted GOVERNED determination passed current checks. | [after-validation-governed](after-validation-governed.review.md) |
 | `validated-operate` | Submitted OPERATE determination passed current checks. | [after-validation-operate](after-validation-operate.review.md) |
 | `validated-direct` | Submitted DIRECT determination passed current checks. | [after-validation-direct](after-validation-direct.review.md) |
 | `validated-read-only` | Submitted READ-ONLY determination passed current checks. | [after-validation-read-only](after-validation-read-only.review.md) |
 | `fresh` | No reusable current determination; establish fresh. | [establish-frame](establish-frame.review.md) |
-| `continue-governed` | Reusable GOVERNED determination is available as context. | [continue-governed](continue-governed.review.md) |
-| `continue-operate` | Reusable OPERATE determination is available as context. | [continue-operate](continue-operate.review.md) |
-| `continue-direct` | Reusable DIRECT determination is available as context. | [continue-direct](continue-direct.review.md) |
-| `continue-read-only` | Reusable READ-ONLY determination is available as context. | [continue-read-only](continue-read-only.review.md) |
+| `continue-governed` | Reusable GOVERNED determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-operate` | Reusable OPERATE determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-direct` | Reusable DIRECT determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-read-only` | Reusable READ-ONLY determination is available as context. | [continue-frame](continue-frame.review.md) |
 
 ## Mechanical checks
 

@@ -18,15 +18,13 @@ Invocation → observations/checks → route → Command result → Selected act
 
 | Action | Selected when |
 | --- | --- |
-| [establish-frame](establish-frame.review.md) | Establishment requested without a submitted state. No reusable current determination; establish fresh. |
+| [resolve-frame](resolve-frame.review.md) | Establishment requested without a submitted state. |
 | [after-validation-governed](after-validation-governed.review.md) | Submitted GOVERNED determination passed current checks. |
 | [after-validation-operate](after-validation-operate.review.md) | Submitted OPERATE determination passed current checks. |
 | [after-validation-direct](after-validation-direct.review.md) | Submitted DIRECT determination passed current checks. |
 | [after-validation-read-only](after-validation-read-only.review.md) | Submitted READ-ONLY determination passed current checks. |
-| [continue-governed](continue-governed.review.md) | Reusable GOVERNED determination is available as context. |
-| [continue-operate](continue-operate.review.md) | Reusable OPERATE determination is available as context. |
-| [continue-direct](continue-direct.review.md) | Reusable DIRECT determination is available as context. |
-| [continue-read-only](continue-read-only.review.md) | Reusable READ-ONLY determination is available as context. |
+| [establish-frame](establish-frame.review.md) | No reusable current determination; establish fresh. |
+| [continue-frame](continue-frame.review.md) | Reusable GOVERNED determination is available as context. Reusable OPERATE determination is available as context. Reusable DIRECT determination is available as context. Reusable READ-ONLY determination is available as context. |
 
 ## Management and evidence
 

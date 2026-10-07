@@ -6,7 +6,10 @@ context supplied by the qualified Pi integration before answering or starting
 dependent work. Follow its result, selected action and instructions. The model
 judges whether the mode, target, entry and permission still apply; healthy
 continuation requires no CGF retrieval. Submit a fresh or changed determination
-directly using the supplied contract. A preparation or submission failure stops
+directly when the compact rules resolve it and permission is sufficient. For
+material uncertainty, run `./osgk governance.confirm-frame establish` without
+`--state` and follow full Resolve instructions before dependent work. Native
+validation independently qualifies current target evidence. A preparation or submission failure stops
 dependent work. If automatic context is absent, run and await
 `./osgk governance.confirm-frame` as a standalone tool action from the repository
 root (`osgk.cmd` on Windows) before dependent work.

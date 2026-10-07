@@ -1,5 +1,0 @@
-id: "governance.continue-governed"
-procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-governed.md"
-facts:
-  - "git.branch"
-rules: []

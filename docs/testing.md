@@ -178,21 +178,18 @@ It proves deterministic delivery behavior, not that a live model will stop loopi
 a replacement live run remains separately authorized and transcript-reviewed.
 
 
-Thin continuation checks use the same runtime fixture, not a second harness.
-All four healthy contexts omit submission syntax/catalog bodies and point to
-on-demand establishment; fresh context retains full instructions. Exact native
-manual/injected parity covers both. Explicit full preparation retires older thin
-projection with normal/refused/after-append outcomes, without validating a frame;
-its subsequent native question still consumes exactly once. Ordinary retrieval
-and validated-result retirement retain their separate regression checks. These
-are no-model proofs; changed-policy live decisions require the fixed five-turn
-journey, separately authorized once, with tool errors preserved and stopped.
-
-Fresh-preparation clarification retains the same fixture and risks. Healthy text names
-`establish` without state to distinguish preparation from submission, not to duplicate
-submission syntax. Live changed-turn admission checks a successful native prepared
-result before its validated determination; prior correct states without preparation
-remain narrower evidence. Cached instructions do not substitute for new observations.
+Compact frame checks use the existing runtime fixture, not a second harness.
+Fresh Establish and common Continue include the same canonical compact body and
+branch only; full Resolve includes authoritative definitions and target catalog.
+Clear authorized changes can submit directly, while native GOVERNED validation
+still collects current evidence and refuses incompatible, archived or changed targets.
+Matched manual/injected parity covers fresh and all reusable modes. Explicit full
+preparation retires older compact projection without validating a frame; exact
+native questions consume once. Run for compact rules, action destinations,
+fact selection, preparation retirement or question-source changes. These are
+no-model interface and native-binding checks, not proof of model judgment,
+footer conformance, performance or owner acceptance. Live observations require
+separate authority; historical preparation-first comparisons remain historical.
 
 
 Local-worktree discovery extends the existing bounded runtime fixture rather than

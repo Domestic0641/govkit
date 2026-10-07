@@ -1,0 +1,14 @@
+id: "governance.continue-frame"
+procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-frame.md"
+facts:
+  - "git.branch"
+rules:
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "compact-frame-assessment"
+    delivery: "include"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "determine-the-current-working-mode-and-governed-frame"
+    delivery: "reference"
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "establish-a-governed-frame"
+    delivery: "reference"

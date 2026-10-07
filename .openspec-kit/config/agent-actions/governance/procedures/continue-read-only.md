@@ -1,3 +1,0 @@
-Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` without `--state` for fresh preparation. Follow its returned instructions and current observations before submitting a determination, even if an earlier result remains in context. Do not skip this preparation by submitting state directly or reusing earlier observations. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
-
-Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.

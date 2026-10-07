@@ -1,5 +1,0 @@
-id: "governance.continue-read-only"
-procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md"
-facts:
-  - "git.branch"
-rules: []

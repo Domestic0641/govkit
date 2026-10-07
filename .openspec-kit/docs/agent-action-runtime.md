@@ -11,7 +11,7 @@ See [Get started](getting-started.md#understand-confirmation) and the
 | Command | Immediate result |
 | --- | --- |
 | `./osgk governance.confirm-frame` | Retrieve the selected confirmation action using current observations and optional native context. |
-| `./osgk governance.confirm-frame establish` | Retrieve acquisition instructions and target facts; retain prior context for comparison. |
+| `./osgk governance.confirm-frame establish` | Retrieve full Resolve instructions and target facts; retain prior context for comparison. |
 | `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input and current checks; serve the matching after-validation action. Recording is separate. |
 | `./osgk actions catalog --json` | Inspect the command descriptor, action sources, facts and effect definitions; no session writes. |
 | `./osgk presentation render-footer --frame <path> --disposition <path>` | Format supplied validated data; no routing, qualification or session writes. |
@@ -33,8 +33,9 @@ There is no parallel command YAML, variant matrix or configurable routing DSL.
 
 | Condition | Action |
 | --- | --- |
-| Preparation, or retrieval without usable context | `governance.establish-frame` |
-| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | Matching `governance.continue-*` |
+| Retrieval without usable context | `governance.establish-frame` |
+| Explicit preparation without state | `governance.resolve-frame` |
+| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | `governance.continue-frame` |
 | Complete submitted determination passes current checks | Matching `governance.after-validation-*` |
 | Routing/input/source/serving fails | Typed diagnostic, known outcome and fix; no recovery action |
 
@@ -45,7 +46,7 @@ submission recheck explicitly records baseline/current identity and purpose;
 a changed relevant value refuses validation. It is not another state store.
 Native conversation branch is distinct from Git branch; location grants no authority.
 Native session binding comes from the Pi host context, not a second mandatory
-runtime/session fact collection. Establishment displays branch and target
+runtime/session fact collection. Compact Establish and Continue display branch only; Resolve displays branch and target
 candidates; repository/worktree identities are command safety observations.
 
 ## Semantic input
@@ -81,20 +82,26 @@ non-model SDK captures are not live agent proof. The machine JSON is comprehensi
 To inspect one action without running confirmation:
 
 ```sh
-./osgk actions catalog --action governance.continue-governed --json
+./osgk actions catalog --action governance.continue-frame --json
 ```
 
-Its editable source is `config/agent-actions/governance/continue-governed.yaml`.
+Its editable source is `config/agent-actions/governance/continue-frame.yaml`.
 To show the already available branch observation, change only its visible facts:
 
 ```yaml
-id: governance.continue-governed
-procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-governed.md
+id: governance.continue-frame
+procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-frame.md
 facts:
   - git.branch
 rules:
-  - path: .openspec-kit/standards/workflow-rules.md
-    anchor: continue-or-stop
+  - path: .openspec-kit/standards/governed-routing.md
+    anchor: compact-frame-assessment
+    delivery: include
+  - path: .openspec-kit/standards/governed-routing.md
+    anchor: determine-the-current-working-mode-and-governed-frame
+    delivery: reference
+  - path: .openspec-kit/standards/governed-routing.md
+    anchor: establish-a-governed-frame
     delivery: reference
 ```
 
@@ -129,7 +136,7 @@ Shared action.mjs owns safe loading, source integrity and serving; facts.mjs own
 collectors and reuse; template/governance-family render source-owned procedures and
 included rules. Every member and referenced rule participates in source integrity.
 No dynamic executor, second registry, permanent observation store or telemetry
-service is introduced. The initial instruction inventory has nine meaningful
+service is introduced. The initial instruction inventory has seven meaningful
 actions; that count is not a generic contract.
 
 ## Pi adapter and context
@@ -195,12 +202,7 @@ entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. Healthy continuation is thin: changed or uncertain mode/frame/entry directs
-on-demand full establishment preparation without `--state`, even when earlier
-instructions remain in context. Use newly returned observations before submission;
-a cached result is not fresh preparation. Establishment alone owns full stdin
-submission and clarification instructions; continuation includes no contract
-body and the adapter owns no semantic instruction copy. Matched successful invocations must have exact
+the same assembly as manual invocation. Compact Establish and Continue include the same canonical rules and show branch only. Clear complete authorized fresh or changed determinations may submit directly with `establish --state -`. If mode, target, entry, permission or applicability remains materially uncertain, use `establish` without state for full Resolve instructions and target acquisition. Native GOVERNED validation independently collects current catalog evidence and rechecks the selected target; an exact owner-named identity does not bypass these checks. Resolve owns detailed clarification and submission instructions; the adapter owns no semantic instruction copy. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may
 contain several model requests. Once a native tool validates a determination,
 the adapter retires the initial preparation before the next request. It does not
@@ -208,7 +210,7 @@ replay an older mode/frame after the successful result or collect a replacement
 preparation. Retirement depends on semantic validation, not append success;
 uncertain or unavailable recording still forces fresh context on the next user
 turn. Successful explicit `establish` without state serves full instructions and retires
-the older thin projection too, without validating state or clearing history
+the older compact projection too, without validating state or clearing history
 uncertainty. Ordinary tools and default retrieval do not retire preparation. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
@@ -284,7 +286,7 @@ mode/frame contradictions refuse.
 The managed entry uses current automatic context or, when absent, standalone CLI
 retrieval. The model decides whether the context still applies, checks permission and enters the receiving workflow under its own gates.
 A fresh or changed determination can be submitted directly with complete semantic
-input and current validation; continuation carries only thin change indicators and rule references.
+input and current validation; Establish and common Continue share compact rules, with full Resolve required for material uncertainty.
 
 A real unfinished question ends with `Governance clarification: <specific question>?`
 outside quotations/code blocks. Its exact completed native assistant entry is the
@@ -297,7 +299,7 @@ question. Only a new completed explicit question renews the exception. Consumpti
 survives restart and interruption before Pi appends the owner message. There is no
 pending file, mutable pending flag, timeout or independent state store.
 
-The establishment procedure literally contains clarification, proposed-step
+The Resolve procedure literally contains clarification, proposed-step
 approval/rejection, pending answers and dependent-work restrictions. Narrow
 inspection to resolve the choice is allowed; dependent edits or dispatch pause.
 Stops, limits and withdrawn permission apply even if recording is unavailable.
@@ -307,7 +309,7 @@ insertion. The receiving workflow owns its own decision after confirmation.
 
 ## Local target discovery and branch labels
 
-Establishment reads canonical target markers from the current checkout and each
+Full Resolve and native GOVERNED validation read canonical target markers from the current checkout and each
 available Git-registered worktree of the same repository, including uncommitted
 files. It also inspects existing local and already-fetched remote-tracking branch
 trees. It does not fetch or modify another checkout. Bare repository entries have
