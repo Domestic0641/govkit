@@ -49,5 +49,5 @@ Scope A 45.1/49.2/50.1 reclosed at source 18b916f2 with 30 focused checks, 25 na
 
 ## 53. Further target-list condensation
 
-- [ ] 53.1 Apply design “Approved further condensation” to shared collector/presenter and acquisition guidance: default presence and canonical own-branch evidence, identifier-only Changes/Bugs/Features/Roadmaps, archived-row/warning omission, preserved named archive refusal and missing-default limitations. Update audit selection/count metadata and focused fixtures; regenerate source views.
+- [x] 53.1 Apply design “Approved further condensation” to shared collector/presenter and acquisition guidance: default presence and canonical own-branch evidence, identifier-only Changes/Bugs/Features/Roadmaps, archived-row/warning omission, preserved named archive refusal and missing-default limitations. Update audit selection/count metadata and focused fixtures; regenerate source views.
 - [ ] 53.2 Preserve prior captures; capture actual committed-source facts, independently verify exact output and source/counts, compare complete target-fact characters and chars/4 estimated tokens on matched candidate data, report any actual-tree differences and prepare owner inspection. No model, tokenizer dependency, acceptance or comparison dispatch.

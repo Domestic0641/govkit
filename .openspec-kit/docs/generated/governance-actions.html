@@ -214,11 +214,16 @@ A target can be a new or existing roadmap, change or improvement. Explicit user
 meaning outranks branch names. Consider the conversation, branch/worktree and
 catalog together; a branch is evidence, not an instruction to select its target.
 The establishment procedure supplies the candidate list under Facts →
-`target.catalog`, as a concise list grouped by kind, with existing titles, branch-only locations,
-conflicts and coverage limits. It inspects current markers and local/already-fetched
-remote-tracking trees without fetching. Archive-only rows are omitted from the
-ordinary list but remain in structured evidence for narrow named-target checks. Inspect that list before a narrow selected-
-target read. It does not enumerate unknown remote-only targets. Titles are descriptive evidence, not authority. Active/archive conflicts must be resolved narrowly; stale branches do not revive archived identities.
+`target.catalog`, as identifiers grouped under Changes, Bugs, Features and
+Roadmaps. An own-branch label appears only when that target is absent from the
+default branch and present on its own branch. Local and already-fetched trees
+are inspected without fetching. Titles, full locations and archive conflicts
+remain in structured audit evidence, not the ordinary list. Archived rows,
+including stale branch copies, are omitted. Inspect the list before a narrow
+selected-target read; unknown remote-only targets are not enumerated. Listing
+is not admission: named-target archive checks remain enforced. Missing default
+presence or incomplete sources cannot establish absence.
+
 
 | Kind | Meaning and evidence |
 | --- | --- |
@@ -292,7 +297,11 @@ Use: Branch identity does not activate a phase.
 
 - example-change
 
-#### Improvements
+#### Bugs
+
+None found.
+
+#### Features
 
 None found.
 
@@ -300,7 +309,7 @@ None found.
 
 None found.
 
-Coverage: complete for inspected sources. SAMPLE catalog for the preview; no real target scan performed.
+Coverage: local and fetched branches; no fetch. Archive checks apply when selecting a target.
 
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 
@@ -309,7 +318,7 @@ Use: Candidate identities and placement are evidence, not owner meaning or workf
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -363,7 +372,7 @@ The receiving workflow owns readiness, action scope, placement, approval, record
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-operate"><h3>governance.after-validation-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -382,7 +391,7 @@ Ensure the requested accepted-purpose operation and its scope have explicit user
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-direct"><h3>governance.after-validation-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -401,7 +410,7 @@ Ensure the actual action scope has explicit user direction or approval. If that 
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-read-only"><h3>governance.after-validation-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -420,7 +429,7 @@ Continue the standalone answer or inspection without mutation or operational eff
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-governed"><h3>governance.continue-governed</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -448,7 +457,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-operate"><h3>governance.continue-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -474,7 +483,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-direct"><h3>governance.continue-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -501,7 +510,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-read-only"><h3>governance.continue-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -527,7 +536,7 @@ Referenced rules:
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append the compact invocation/result entry to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
   &quot;id&quot;: &quot;native-action-entry-append&quot;,
@@ -536,7 +545,7 @@ Referenced rules:
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation record.&quot;,
   &quot;evidence&quot;: &quot;Returned native tool details report attempt, outcome and durability; append visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;29145ff2e7315f0b6b5a4395a4b4b590662d7afd7f91d3b4f61ceefb9855cf59&quot;,
+  &quot;sourceIdentity&quot;: &quot;9d61e58659c8c7e3eabc126f0c59caa0345587236af8e50976aec1ef36e9a1e3&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,

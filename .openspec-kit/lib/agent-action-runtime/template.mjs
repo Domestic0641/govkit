@@ -44,18 +44,18 @@ export const factPresenters = Object.freeze({
   multiline: (value) => scalar(value),
   'target-catalog': (value) => {
     const plain = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/[\r\n]/gu, ' ').replace(/([\\`*_[\]{}|])/gu, '\\$1');
-    const sections = ['change', 'improvement', 'roadmap'].map(kind => {
-      const rows = value.candidates.filter(row => row.kind === kind && (row.status !== 'archived' || row.conflict));
-      return `#### ${{change:'Changes', improvement:'Improvements', roadmap:'Roadmaps'}[kind]}\n\n` + (rows.length ? rows.map(row => {
-        const refs = [...new Set((row.sources ?? [{source:row.source,status:row.status}]).filter(source => source.status !== 'archived' && source.source !== 'current worktree').map(source => source.source))];
-        const preferred = refs.filter(ref => ref.endsWith(`/change/${row.identity}`) || ref.endsWith(`/improvement/${row.identity}`) || ref.endsWith(`/roadmap/${row.identity}`));
-        const shown = (preferred.length ? preferred : refs).slice(0, 2);
-        const location = row.status !== 'active' && refs.length ? ` (branches: ${shown.map(ref => plain(ref.replace(/^refs\/heads\//u, '').replace(/^refs\/remotes\//u, ''))).join(', ')}${refs.length > shown.length ? `; +${refs.length-shown.length} locations in structured evidence` : ''})` : '';
-        return `- ${plain(row.identity)}${row.title ? ' — '+plain(row.title) : ''}${location}${row.conflict ? ' — ACTIVE/ARCHIVE CONFLICT: resolve by named-target check' : ''}`;
-      }).join('\n') : 'None found.');
+    const groups = [
+      ['Changes', row => row.kind === 'change'],
+      ['Bugs', row => row.kind === 'improvement' && (row.improvementClass === 'bug' || row.path?.startsWith('improvements/bugs/'))],
+      ['Features', row => row.kind === 'improvement' && (row.improvementClass === 'feature' || row.path?.startsWith('improvements/features/'))],
+      ['Roadmaps', row => row.kind === 'roadmap'],
+    ];
+    const sections = groups.map(([label, select]) => {
+      const rows = value.candidates.filter(row => row.status !== 'archived' && select(row));
+      return `#### ${label}\n\n` + (rows.length ? rows.map(row => `- ${plain(row.identity)}${row.onDefaultBranch === false && row.ownBranchExists ? ` [${plain(row.ownBranch)}]` : ''}`).join('\n') : 'None found.');
     });
     const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status));
-    sections.push(`Coverage: ${value.coverage.complete ? 'complete for inspected sources' : 'incomplete; do not infer absence'}. ${value.coverage.limitation}`);
+    sections.push(`Coverage: ${value.coverage.complete ? 'local and fetched branches; no fetch' : 'incomplete; do not infer absence'}. Archive checks apply when selecting a target.${value.defaultInspected === false ? ' Default-branch presence unavailable; branch labels omitted.' : ''}`);
     if (failures.length) sections.push(table(failures));
     return sections.join('\n\n');
   },

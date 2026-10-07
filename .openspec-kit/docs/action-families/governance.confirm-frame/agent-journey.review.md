@@ -176,11 +176,16 @@ A target can be a new or existing roadmap, change or improvement. Explicit user
 meaning outranks branch names. Consider the conversation, branch/worktree and
 catalog together; a branch is evidence, not an instruction to select its target.
 The establishment procedure supplies the candidate list under Facts →
-`target.catalog`, as a concise list grouped by kind, with existing titles, branch-only locations,
-conflicts and coverage limits. It inspects current markers and local/already-fetched
-remote-tracking trees without fetching. Archive-only rows are omitted from the
-ordinary list but remain in structured evidence for narrow named-target checks. Inspect that list before a narrow selected-
-target read. It does not enumerate unknown remote-only targets. Titles are descriptive evidence, not authority. Active/archive conflicts must be resolved narrowly; stale branches do not revive archived identities.
+`target.catalog`, as identifiers grouped under Changes, Bugs, Features and
+Roadmaps. An own-branch label appears only when that target is absent from the
+default branch and present on its own branch. Local and already-fetched trees
+are inspected without fetching. Titles, full locations and archive conflicts
+remain in structured audit evidence, not the ordinary list. Archived rows,
+including stale branch copies, are omitted. Inspect the list before a narrow
+selected-target read; unknown remote-only targets are not enumerated. Listing
+is not admission: named-target archive checks remain enforced. Missing default
+presence or incomplete sources cannot establish absence.
+
 
 | Kind | Meaning and evidence |
 | --- | --- |
@@ -254,7 +259,11 @@ Use: Branch identity does not activate a phase.
 
 - example-change
 
-#### Improvements
+#### Bugs
+
+None found.
+
+#### Features
 
 None found.
 
@@ -262,7 +271,7 @@ None found.
 
 None found.
 
-Coverage: complete for inspected sources. SAMPLE catalog for the preview; no real target scan performed.
+Coverage: local and fetched branches; no fetch. Archive checks apply when selecting a target.
 
 Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
 

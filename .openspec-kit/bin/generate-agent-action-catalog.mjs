@@ -32,11 +32,11 @@ export function deliveredFactAudit(loaded, invocation) {
     const rendered = retained ? renderFacts([observation], [], presentations) : 'Full value was not retained inline in this bounded native record. Inspect original captured stdout; no reconstructed value is claimed.';
     const value = observation.value;
     return { id, purpose: presentations[id].limitation, source: presentations[id].source,
-      selection: id === 'target.catalog' ? 'Unarchived candidates and active/archive conflicts, grouped by kind; archive-only rows and successful coverage details retained only in structured evidence.' : 'Declared action fact; complete fact-owned rendering.',
+      selection: id === 'target.catalog' ? 'Unarchived identifiers grouped as Changes/Bugs/Features/Roadmaps; own branch only when absent from default. Titles, archive conflicts and successful coverage details are audit-only.' : 'Declared action fact; complete fact-owned rendering.',
       rendered, characters: rendered.length, utf8Bytes: Buffer.byteLength(rendered),
       ...(id === 'target.catalog' && retained ? { counts: { collected: value.candidates.length,
-        delivered: value.candidates.filter(row => row.status !== 'archived' || row.conflict).length,
-        archiveOnlyOmitted: value.candidates.filter(row => row.status === 'archived' && !row.conflict).length,
+        delivered: value.candidates.filter(row => row.status !== 'archived').length,
+        archiveOnlyOmitted: value.candidates.filter(row => row.status === 'archived').length,
         conflicts: value.candidates.filter(row => row.conflict).length } } : {}) };
   });
   return { action: action.id, delivered, collectedButNotDelivered: invocation.facts.filter(fact => !action.facts.includes(fact.definition)).map(fact => fact.definition) };

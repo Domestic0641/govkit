@@ -129,11 +129,19 @@ export async function targetCatalog(root) {
       if (!existing.title && row.title) { existing.title = row.title; existing.titlePath = row.titlePath; existing.titleSource = row.source; }
     }
   }
+  const defaultRef = placement.defaultBranch ? [`refs/heads/${placement.defaultBranch}`, `refs/remotes/origin/${placement.defaultBranch}`].find(ref => placement.refs.includes(ref)) ?? null : null;
+  const defaultInspected = !!defaultRef && coverage.some(item => item.source === defaultRef && item.status === 'inspected');
+  for (const row of candidates) {
+    row.onDefaultBranch = defaultInspected ? row.sources.some(source => source.source === defaultRef && source.status !== 'archived') : null;
+    row.ownBranch = `${row.kind}/${row.identity}`;
+    row.ownBranchExists = row.sources.some(source => source.status !== 'archived' && (source.source === `refs/heads/${row.ownBranch}` || source.source.startsWith('refs/remotes/') && source.source.endsWith('/'+row.ownBranch)));
+    if (row.kind === 'improvement') row.improvementClass = row.path.startsWith('improvements/bugs/') ? 'bug' : row.path.startsWith('improvements/features/') ? 'feature' : null;
+  }
   for (const row of candidates) row.conflict = row.sources.some(item => item.status === 'archived') && row.sources.some(item => item.status !== 'archived');
   for (const row of candidates.filter(row => row.kind === 'change')) {
     row.branch = `change/${row.identity}`; row.branchExists = placement.refs.includes(`refs/heads/${row.branch}`); row.worktree = placement.branchMap.get(row.branch) ?? null;
   }
-  return { schema: 'osgk-target-catalog/v1', candidates: candidates.sort((a, b) => a.kind.localeCompare(b.kind) || a.identity.localeCompare(b.identity)), defaultBranch: placement.defaultBranch, defaultWorktree: placement.defaultWorktree,
+  return { schema: 'osgk-target-catalog/v1', candidates: candidates.sort((a, b) => a.kind.localeCompare(b.kind) || a.identity.localeCompare(b.identity)), defaultBranch: placement.defaultBranch, defaultRef, defaultInspected, defaultWorktree: placement.defaultWorktree,
     coverage: { sources: coverage, complete: coverage.every(item => ['absent', 'inspected'].includes(item.status)), limitation: 'Current canonical markers and local/already-fetched remote-tracking branch trees were inspected without fetching. Archive-only rows are omitted from ordinary display; conflicts require narrow named-target checks. Unknown remote-only objects are not inspected.' } };
 }
 

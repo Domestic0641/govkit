@@ -458,7 +458,7 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   await file('openspec/changes/remote-only/proposal.md','# Remote-only title\n');
   await file('roadmaps/strategy/roadmap.md','# Strategy title\n');
   git('add','.');git('commit','-m','branch markers');
-  const before=git('rev-parse','HEAD');git('update-ref','refs/remotes/example/topic',before);git('branch','duplicate',before);
+  const before=git('rev-parse','HEAD');git('update-ref','refs/remotes/example/topic',before);git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('branch','change/remote-only',before);git('branch','duplicate',before);
   await rm(join(repo,'openspec/changes/fetched'),{recursive:true});
   await rm(join(repo,'openspec/changes/remote-only'),{recursive:true});
   await file('openspec/changes/archive/2026-10-01-fetched/.openspec.yaml','schema: spec-driven\n');
@@ -468,7 +468,7 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   assert.equal(catalog.candidates.filter(row=>row.identity==='fetched').length,1);
   assert.equal(row.conflict,true);assert(row.sources.some(source=>source.source==='refs/remotes/example/topic'&&source.title==='Fetched <title> | safe'&&source.sourceCommit===before));
   const rendered=factPresenters['target-catalog'](catalog);
-  assert(!rendered.includes('archive-only'));assert(rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(rendered.includes('Strategy title'));assert(rendered.includes('remote-only — Remote-only title'));assert(rendered.includes('example/topic'));assert(!rendered.includes('<title>'));
+  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only]'));assert(!rendered.includes('example/topic'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
   assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
   assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
   await file('improvements/features/local/improvement.md','# Local title\n');
@@ -476,4 +476,19 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   const incomplete=await targetCatalog(repo);assert.equal(incomplete.coverage.complete,false);
   assert.throws(()=>qualifyTarget({kind:'change',identity:'unknown'},incomplete,'osgk-change-initiate'),{code:'target-source-coverage-incomplete'});
  } finally {await rm(repo,{recursive:true,force:true});}
+});
+
+
+test('identifier display separates packet classes and only labels inspected own-branch absence',()=>{
+ const base={status:'active',sources:[]};
+ const value={candidates:[{...base,kind:'change',identity:'in-main',onDefaultBranch:true,ownBranchExists:true,ownBranch:'change/in-main'},
+ {...base,kind:'change',identity:'own-only',onDefaultBranch:false,ownBranchExists:true,ownBranch:'change/own-only'},
+ {...base,kind:'improvement',identity:'bug',path:'improvements/bugs/bug/improvement.md',title:'Not printed',conflict:true},
+ {...base,kind:'improvement',identity:'feature',path:'improvements/features/feature/improvement.md'},
+ {...base,kind:'change',identity:'archived',status:'archived',conflict:true}],coverage:{complete:true,sources:[]},defaultInspected:true};
+ const text=factPresenters['target-catalog'](value);
+ assert(text.includes('- in-main\n'));assert(!text.includes('[change/in-main]'));assert(text.includes('- own-only [change/own-only]'));
+ assert(text.includes('#### Bugs\n\n- bug'));assert(text.includes('#### Features\n\n- feature'));assert(!text.includes('Not printed'));assert(!text.includes('CONFLICT'));assert(!text.includes('- archived'));
+ value.candidates[1].onDefaultBranch=null;value.defaultInspected=false;
+ const unknown=factPresenters['target-catalog'](value);assert(!unknown.includes('[change/own-only]'));assert(unknown.includes('Default-branch presence unavailable'));
 });
