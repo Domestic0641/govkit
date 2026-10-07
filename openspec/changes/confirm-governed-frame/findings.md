@@ -6842,3 +6842,19 @@ Stage 2 resolves CGF-CONT-REF-01 within tested deterministic conditions; Task 63
 complete. No roadmap change. Prior historical/live captures retain source scope; current
 comparative freeze is older-source unused staging, not latest proof. Task 59.3, comparisons,
 HA1–HA3 and whole-change acceptance remain pending; no dispatch authorized by this request.
+
+
+## CGF-COMP-FOOTER-01 — comparative response conformance
+
+Automatic bounded originating Change Review Preflight: exact frozen v5 apparatus,
+current B/C c1aaed1f, historical A f176e039, no retry, actual native logs/usage and owned
+cleanup. Context-integrated Stage 1 inspected all replies, calls/results, frame records
+and preparations; core five meanings supported with no errors/mutation. Stage 2 records
+open shared-workflow footer failure: B abbreviated/omitted required footer; C did not
+use pure renderer although visible format complete; historical A final footer absent.
+Do not admit compliant-efficiency/default claims based on reduced policy work. Actual
+counts retained as descriptive only. Comparative permission authorizes observation, not
+automatic new hardening, changed plan or repeated paid generation. No roadmap change.
+Independent HA1–HA3/whole-change acceptance and eligible analysis remain pending. Next
+decision: whether to authorize bounded footer-conformance correction before considering
+another comparison; no automatic retry or additional standalone live test.
