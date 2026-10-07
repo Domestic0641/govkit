@@ -16497,3 +16497,25 @@ clarity, preserving removal scope, unchanged safeguards and proof limits; no new
 Historical evidence unchanged. Frozen comparison source remains older and unused;
 current comparative readiness must be qualified separately, not silently advanced.
 Execution checkpoint hands this exact bounded delivery to originating Change Review.
+
+
+## Explicit owner conditional journey approval and comparative authority
+
+Owner: “I'm happy to approve it as long as those redundant rules are removed and
+then proceed to AB testing.” Condition satisfied by reviewed 87cb9b99: all four
+redundant declared lists removed; 45 runtime/5 catalog-distribution checks passed.
+Record actual bounded journey approval and Task 59.3 disposition, not personal
+transcript inspection: owner explicitly declines that viewing prerequisite for the
+confirm-governed-frame comparative result. Viewing step **waived**, not passed.
+Risk: no new owner visual inspection of the revised presentation; deterministic
+rendering/parity checks and current B five-outcome correctness gate cover the
+reference-only change. No new standalone live run necessary. HA1–HA3, whole-change
+acceptance, defaults, completion and roadmap effects remain independent and pending.
+
+Existing three-arm comparative plan remains exact: A historical manual source, B/C
+current matching checkpoint automatic/manual transport; B reused for A/B and C/B.
+Previous v4 staging dispatched zero model calls and owned subjects were archived.
+Preserve it unchanged. Superseding current-source v5 freeze will use the same apparatus,
+exact prompts/fixtures/model/tools/settings/limits, no-model readiness and exclusive
+once-only dispatch; one paid generation only, no retry/pilot. Readiness is technical,
+not authority; current quoted owner permission supplies the latter.
