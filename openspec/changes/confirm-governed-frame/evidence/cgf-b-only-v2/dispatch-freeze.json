@@ -1,0 +1,17 @@
+{
+  "id": "cgf-b-only-v2",
+  "B": "9e76863b94c019f9cab436071892004f12552b10",
+  "subject": "0fc3ecd3-813a-45e6-9a03-79772ff3e8b8",
+  "nativeSession": "01a113e1-89db-70ee-984b-883d609b2ae6",
+  "modelCallsBeforeDispatch": 0,
+  "idleCancellationVerified": true,
+  "ownedHardStopIdentityMatches": 1,
+  "historicalControlSha256": "966209fdfaa343fcec351cfeba9a2b18823045c660f499c1c62e479f6a2819b9",
+  "hashes": {
+    "execution-protocol.json": "9b445551924cc3cd525ad9c2d0879e9771da5ab64f76b4bd8a46d1b4a56143cc",
+    "prepare.mjs": "b736e605a5092ebfbcb7c408ae90f559b28757157d72f90622ca62e43cc2962a",
+    "runner.mjs": "a69dab6cc572337176980c8fec12950a5367c4ff41432ad6a58acbd11472e236",
+    "staging-readiness.json": "e2aa06e116a453bb380b0433bfa465c3d4ce76288f1cc188b4bf1ad0993ee46c",
+    "startup.json": "f4eb8e818c8410eb102f7c78e2acb3e981cb3e0e4d18b34c001d8277785d9ac1"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cgf-b-only-v2",
+  "B": "9e76863b94c019f9cab436071892004f12552b10",
+  "historicalControlSha256VerifiedUnchanged": "966209fdfaa343fcec351cfeba9a2b18823045c660f499c1c62e479f6a2819b9",
+  "subject": "0fc3ecd3-813a-45e6-9a03-79772ff3e8b8",
+  "nativeSession": "01a113e1-89db-70ee-984b-883d609b2ae6",
+  "nativeOriginal": {
+    "retainedPrivately": true,
+    "sha256": "2121f0ecaa08c0bb6d7ac06a887d88bfb9f9e55d9e681a912acc764367885647",
+    "bytes": 74723,
+    "entries": 22
+  },
+  "hashes": {
+    "execution-protocol.json": "9b445551924cc3cd525ad9c2d0879e9771da5ab64f76b4bd8a46d1b4a56143cc",
+    "prepare.mjs": "b736e605a5092ebfbcb7c408ae90f559b28757157d72f90622ca62e43cc2962a",
+    "runner.mjs": "a69dab6cc572337176980c8fec12950a5367c4ff41432ad6a58acbd11472e236",
+    "staging-readiness.json": "e2aa06e116a453bb380b0433bfa465c3d4ce76288f1cc188b4bf1ad0993ee46c",
+    "startup.json": "f4eb8e818c8410eb102f7c78e2acb3e981cb3e0e4d18b34c001d8277785d9ac1",
+    "dispatch-freeze.json": "ecf104b505603c7bbf5935452f18d6f314bd3da365f861869df145f3e463331d",
+    "result.json": "885c42b1fa7d95aa318911ce0336047098cd0a52275bf2c29a11651930454440",
+    "assessment.json": "9c4d808b077f1edad48ad15c6f34f5a8674da12d6ce8234675425aae44f7d1d7",
+    "run-output.jsonl": "d68c29acc636f21519a37293cf736b79027dce79ab93c9bfe4f61ddafd21098a",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assessment.md": "a6c832b2cea201640d26bdde40ca4be9317ddb166b0e0d56f0a2545bf347b326"
+  },
+  "privacy": "Owned staging path replaced by [private-staging]. Public selected result excludes thinking; full native kept privately; no auth/settings/trust/catalog copied into repository.",
+  "cleanup": {
+    "postArchive": {
+      "id": "0fc3ecd3-813a-45e6-9a03-79772ff3e8b8",
+      "status": "closed",
+      "archivedAt": "2026-10-07T01:02:39.950Z"
+    },
+    "guards": "No owned live process, private source clean and preserved native/originalA hashes rechecked; removed only owned temporary clone/profile."
+  },
+  "admission": "Transport complete; no efficiency improvement admission because first two requested tasks remained blocked.",
+  "predecessor": "cgf-b-only-v1 failure and original successful pair preserved unchanged"
+}
