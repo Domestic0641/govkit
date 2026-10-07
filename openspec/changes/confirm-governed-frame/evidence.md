@@ -16370,3 +16370,30 @@ burden, not necessary discovery. Preserve all local worktree/uncommitted/archive
 collection and source safety. Route Update -> bounded Plan Review -> Execute ->
 originating Review. Exact design below governs one preferred location, complete audit,
 short legend/notes and default local/fetched alias evidence. No fetch or model run.
+
+
+## Task 62.1 compact display delivery
+
+Default alias evaluation includes inspected local/origin default sources, preserves
+legacy primary defaultRef and does not infer absence from incomplete default scans.
+Ordinary presenter emits one preferred observed location, prioritizing positive
+main/default presence, evidenced own branch, local fallback then qualified remote
+fallback. Local/origin duplicates and inherited/evaluation-copy lists stay in audit,
+not ordinary output. Short shared legend, single default-coverage warning, brief
+absent-registration count and actionable actual failure sources replace repeated
+routine information. All local collection/uncommitted/archive/safety checks retained.
+Guides/routing/generator/views reconciled; no public schema/authority change.
+
+`cgf-compact-targets/` final 45 runtime/3 catalog-distribution checks, matched five-
+state native parity and SDK/actual-host privacy proof pass. Matched-source former
+presenter/primary-default policy versus current policy retains 39 displayed target
+identifiers, 12,080 to 2,856 chars (76.36% fewer). Actual catalog retains full sources;
+no provider tokens, costs, latency or causal injection claim. No model/fetch or
+other-worktree mutation. Baseline/challenge/reconcile: a small default-alias decision
+and presenter preference, not new discovery/cache/harness/permission infrastructure.
+Existing fixtures earn alias/dedup/unknown safety risk; no broad unrelated tests.
+
+Task 62.1 complete. Precise changed targets/presenter/routing/runtime/test/generator
+and generated-source scope, evidence and ledger return automatically to originating
+bounded Review. Old captures and live-source claims unchanged. No comparison dispatch,
+HA, acceptance/default promotion, completion, publication or roadmap effect.

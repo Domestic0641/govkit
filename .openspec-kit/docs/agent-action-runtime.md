@@ -318,9 +318,13 @@ Git metadata cleanup occurs. Selected-target consistency and
 archive checks use the same local worktree scope.
 
 The shared fact presenter explains improvement-proposal grouping and branch labels.
-No label means positive default-presence evidence. Other entries identify actual
-observed branches, detached checkouts or unconfirmed placement; unavailable default
-information is explicit. Multiple sources merge by target identity, retaining full
+No label means positive default presence, including an inspected local or origin
+default ref. Otherwise one preferred observed location is shown: target-own branch,
+then a deterministic local fallback, then a qualified remote-only fallback. Other
+copies, including duplicate local/origin names, stay in audit. Detached or unknown
+placement stays explicit; missing default coverage is stated once. Routine absent
+registrations use a short count note; incomplete-source failures retain actionable
+diagnostics. Multiple sources merge by target identity, retaining full
 worktree/path/branch/title provenance and archive conflicts in the audit. Listing
 still grants neither authority nor workflow admission. This is a local snapshot,
 not a globally current remote inventory or atomic cross-worktree transaction.

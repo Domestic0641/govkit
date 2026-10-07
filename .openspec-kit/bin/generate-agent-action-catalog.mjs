@@ -32,7 +32,7 @@ export function deliveredFactAudit(loaded, invocation) {
     const rendered = retained ? renderFacts([observation], [], presentations) : 'Full value was not retained inline in this bounded native record. Inspect original captured stdout; no reconstructed value is claimed.';
     const value = observation.value;
     return { id, purpose: presentations[id].limitation, source: presentations[id].source,
-      selection: id === 'target.catalog' ? 'Unarchived Changes/Bugs/Features/Roadmaps; improvement and observed-branch legend, confirmed-default or explicit other/detached/unknown placement. Full source paths/titles and archive conflicts are audit-only.' : 'Declared action fact; complete fact-owned rendering.',
+      selection: id === 'target.catalog' ? 'Unarchived Changes/Bugs/Features/Roadmaps; short improvement/placement legend; confirmed default or one preferred observed/remote-only/detached/unknown location, with other copies in audit. Full source paths/titles and archive conflicts are audit-only.' : 'Declared action fact; complete fact-owned rendering.',
       rendered, characters: rendered.length, utf8Bytes: Buffer.byteLength(rendered),
       ...(id === 'target.catalog' && retained ? { counts: { collected: value.candidates.length,
         delivered: value.candidates.filter(row => row.status !== 'archived').length,

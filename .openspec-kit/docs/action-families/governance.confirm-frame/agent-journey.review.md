@@ -182,8 +182,11 @@ The establishment procedure supplies the candidate list under Facts →
 Roadmaps. Bugs and Features are improvement proposals. Current checkout and all
 available registered same-repository worktrees, including uncommitted markers,
 plus local/already-fetched branch trees are inspected without fetching. Unlabelled
-entries have confirmed default-branch presence. Other entries show observed branches
-or explicit detached/unconfirmed placement; unavailable default evidence is not
+entries have confirmed default-branch presence (local or inspected origin default).
+Other entries show one preferred observed location: target-own branch first, then
+a local fallback, then remote-only fallback; full copies remain in audit. Local/origin
+duplicates are not listed twice. Detached/unconfirmed placement remains explicit;
+unavailable default evidence is not
 inferred from a missing label. Full paths/titles and archive conflicts remain in audit
 provenance. Unsafe or unreadable registered worktrees make coverage incomplete; proven absent
 roots are explicitly noted as unavailable locally, not silently claimed inspected.
@@ -260,7 +263,7 @@ Use: Branch identity does not activate a phase.
 
 ### Governed target candidates (`target.catalog`)
 
-Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets show observed branches for targets not confirmed on the default branch. Unlabelled entries are confirmed on the default branch; unconfirmed or detached placement is explicitly marked.
+Bugs/Features are improvement proposals. No label: confirmed default branch. [branch]: preferred observed location; other copies are in audit. Detached/unconfirmed placement is marked.
 
 #### Changes
 
@@ -278,7 +281,7 @@ None found.
 
 None found.
 
-Coverage: current checkout, registered local worktrees and local/fetched branches; no fetch. Archive checks apply when selecting a target.
+Local scope: current checkout, available worktrees and local/fetched branches. No fetch.
 
 Source: current checkout, registered local worktrees and local/already-fetched Git branch target inventory · freshness: `invocation`
 

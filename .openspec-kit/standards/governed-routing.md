@@ -104,8 +104,11 @@ The establishment procedure supplies the candidate list under Facts →
 Roadmaps. Bugs and Features are improvement proposals. Current checkout and all
 available registered same-repository worktrees, including uncommitted markers,
 plus local/already-fetched branch trees are inspected without fetching. Unlabelled
-entries have confirmed default-branch presence. Other entries show observed branches
-or explicit detached/unconfirmed placement; unavailable default evidence is not
+entries have confirmed default-branch presence (local or inspected origin default).
+Other entries show one preferred observed location: target-own branch first, then
+a local fallback, then remote-only fallback; full copies remain in audit. Local/origin
+duplicates are not listed twice. Detached/unconfirmed placement remains explicit;
+unavailable default evidence is not
 inferred from a missing label. Full paths/titles and archive conflicts remain in audit
 provenance. Unsafe or unreadable registered worktrees make coverage incomplete; proven absent
 roots are explicitly noted as unavailable locally, not silently claimed inspected.

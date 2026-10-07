@@ -220,8 +220,11 @@ The establishment procedure supplies the candidate list under Facts →
 Roadmaps. Bugs and Features are improvement proposals. Current checkout and all
 available registered same-repository worktrees, including uncommitted markers,
 plus local/already-fetched branch trees are inspected without fetching. Unlabelled
-entries have confirmed default-branch presence. Other entries show observed branches
-or explicit detached/unconfirmed placement; unavailable default evidence is not
+entries have confirmed default-branch presence (local or inspected origin default).
+Other entries show one preferred observed location: target-own branch first, then
+a local fallback, then remote-only fallback; full copies remain in audit. Local/origin
+duplicates are not listed twice. Detached/unconfirmed placement remains explicit;
+unavailable default evidence is not
 inferred from a missing label. Full paths/titles and archive conflicts remain in audit
 provenance. Unsafe or unreadable registered worktrees make coverage incomplete; proven absent
 roots are explicitly noted as unavailable locally, not silently claimed inspected.
@@ -298,7 +301,7 @@ Use: Branch identity does not activate a phase.
 
 ### Governed target candidates (`target.catalog`)
 
-Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets show observed branches for targets not confirmed on the default branch. Unlabelled entries are confirmed on the default branch; unconfirmed or detached placement is explicitly marked.
+Bugs/Features are improvement proposals. No label: confirmed default branch. [branch]: preferred observed location; other copies are in audit. Detached/unconfirmed placement is marked.
 
 #### Changes
 
@@ -316,7 +319,7 @@ None found.
 
 None found.
 
-Coverage: current checkout, registered local worktrees and local/fetched branches; no fetch. Archive checks apply when selecting a target.
+Local scope: current checkout, available worktrees and local/fetched branches. No fetch.
 
 Source: current checkout, registered local worktrees and local/already-fetched Git branch target inventory · freshness: `invocation`
 
@@ -325,7 +328,7 @@ Use: Candidate identities and placement are evidence, not owner meaning or workf
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -379,7 +382,7 @@ The receiving workflow owns readiness, action scope, placement, approval, record
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-operate"><h3>governance.after-validation-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -398,7 +401,7 @@ Ensure the requested accepted-purpose operation and its scope have explicit user
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-direct"><h3>governance.after-validation-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -417,7 +420,7 @@ Ensure the actual action scope has explicit user direction or approval. If that 
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-read-only"><h3>governance.after-validation-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -436,7 +439,7 @@ Continue the standalone answer or inspection without mutation or operational eff
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-governed"><h3>governance.continue-governed</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -478,7 +481,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -532,7 +535,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -587,7 +590,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -641,7 +644,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -664,7 +667,7 @@ Use: Branch identity does not activate a phase.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection or exact-question consumption evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;cc786f1bc1c56b35f72347dade5e1a2f4755a986027642cef059ac47ff3f2819&quot;,
+  &quot;sourceIdentity&quot;: &quot;1d771a16db75701debaaae9f79bcd4be8fff2303dd5e84e4b8006c08b4c3a547&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,

@@ -480,7 +480,7 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   assert.equal(catalog.candidates.filter(row=>row.identity==='fetched').length,1);
   assert.equal(row.conflict,true);assert(row.sources.some(source=>source.source==='refs/remotes/example/topic'&&source.title==='Fetched <title> | safe'&&source.sourceCommit===before));
   const rendered=factPresenters['target-catalog'](catalog);
-  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only, duplicate, example/topic]'));assert(rendered.includes('improvement proposals'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
+  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only]'));assert(rendered.includes('improvement proposals'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
   assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
   assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
   await file('improvements/features/local/improvement.md','# Local title\n');
@@ -502,7 +502,7 @@ test('identifier display separates packet classes and distinguishes confirmed de
  assert(text.includes('- in-main\n'));assert(!text.includes('[change/in-main]'));assert(text.includes('- own-only [change/own-only]'));
  assert(text.includes('#### Bugs\n\n- bug'));assert(text.includes('#### Features\n\n- feature'));assert(!text.includes('Not printed'));assert(!text.includes('CONFLICT'));assert(!text.includes('- archived'));
  value.candidates[1].onDefaultBranch=null;value.defaultInspected=false;
- const unknown=factPresenters['target-catalog'](value);assert(unknown.includes('[change/own-only, default availability unconfirmed]'));assert(unknown.includes('Default-branch presence unavailable'));
+ const unknown=factPresenters['target-catalog'](value);assert(unknown.includes('[change/own-only]'));assert(unknown.includes('Default-branch coverage is unconfirmed'));
 });
 
 test('pre-model first-request context has truthful origin and fresh/direct/healthy behavior',async()=>{
@@ -792,7 +792,7 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
   assert.equal(catalog.candidates.filter(row=>row.identity==='base').length,1);
   const text=factPresenters['target-catalog'](catalog);
   assert.ok(text.includes('new-idea [topic-without-convention]'));assert.ok(text.includes('detached-idea [detached worktree]'));
-  assert.ok(text.includes('- base\n'));assert.ok(text.includes('registered local worktrees'));
+  assert.ok(text.includes('- base\n'));assert.ok(text.includes('available worktrees'));
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).existing);
   await file(other,'improvements/archive/2026-10-01-new-idea/improvement.md','# Archived idea\n');
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived);
@@ -811,8 +811,39 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
   await rm(join(other,'improvements/features/unsafe'));
   await rm(missing,{recursive:true,force:true});const afterRemoval=git('status','--porcelain');const incomplete=await targetCatalog(repo);
   assert.equal(incomplete.coverage.complete,true);assert.ok(incomplete.coverage.sources.some(s=>s.source.includes('missing checkout')&&s.status==='absent'&&s.diagnostic==='registered-worktree-not-present'));
-  assert.ok(factPresenters['target-catalog'](incomplete).includes('registered-worktree-not-present'));
+  assert.ok(factPresenters['target-catalog'](incomplete).includes('1 registered worktree is no longer present locally'));
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived,'known absent root must not prevent checking available worktree archives');
   assert.equal(git('status','--porcelain'),afterRemoval,'discovery must not mutate the current checkout');
+ }finally{await rm(repo,{recursive:true,force:true});}
+});
+
+
+test('compact target labels prefer default and evidenced own location without local-origin repetition',()=>{
+ const source=(name)=>({source:name,status:'active',path:'marker'});
+ const row=(identity,sources,more={})=>({kind:'change',identity,status:'active',onDefaultBranch:false,sources,...more});
+ const value={defaultInspected:true,coverage:{complete:true,sources:[]},candidates:[
+  row('shared',[source('refs/heads/main'),source('refs/heads/topic')],{onDefaultBranch:true}),
+  row('own',[source('refs/heads/other'),source('refs/heads/change/own'),source('refs/remotes/origin/change/own')]),
+  row('fallback',[source('refs/heads/z-topic'),source('refs/heads/a-topic'),source('refs/remotes/origin/a-topic')]),
+  row('remote-only',[source('refs/remotes/origin/change/remote-only')]),
+  row('unknown',[])]};
+ const text=factPresenters['target-catalog'](value);
+ assert.ok(text.includes('- shared\n'));assert.ok(text.includes('- own [change/own]'));
+ assert.ok(!text.includes('origin/change/own'));assert.ok(!text.includes('z-topic'));
+ assert.ok(text.includes('- fallback [a-topic]'));assert.ok(text.includes('- remote-only [origin/change/remote-only]'));
+ assert.ok(text.includes('- unknown [placement unconfirmed]'));
+});
+
+test('default presence includes fetched origin main even when local main lacks the target',async()=>{
+ const repo=await mkdtemp(join(tmpdir(),'cgf-default-alias-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ try{
+  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  await writeFile(join(repo,'base'),'base');git('add','.');git('commit','-m','base');const before=git('rev-parse','HEAD');
+  git('switch','-c','topic');await mkdir(join(repo,'improvements/features/shared'),{recursive:true});await writeFile(join(repo,'improvements/features/shared/improvement.md'),'# Shared idea\n');git('add','.');git('commit','-m','shared');
+  git('update-ref','refs/remotes/origin/main',git('rev-parse','HEAD'));git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('switch','main');assert.equal(git('rev-parse','HEAD'),before);
+  const value=await targetCatalog(repo);const row=value.candidates.find(r=>r.identity==='shared');
+  assert.equal(row.onDefaultBranch,true);assert.equal(value.defaultRefs.length,2);
+  assert.ok(factPresenters['target-catalog'](value).includes('- shared\n'));
  }finally{await rm(repo,{recursive:true,force:true});}
 });

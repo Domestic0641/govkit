@@ -53,21 +53,24 @@ export const factPresenters = Object.freeze({
     const placement = row => {
       if (row.onDefaultBranch === true) return '';
       const active = (row.sources ?? []).filter(source => source.status !== 'archived');
-      const branches = [...new Set(active.flatMap(source => source.observedBranch ? [source.observedBranch] : source.source?.startsWith('refs/heads/') ? [source.source.slice(11)] : source.source?.startsWith('refs/remotes/') ? [source.source.slice(13)] : []))].sort();
-      const detached = active.some(source => source.worktreeRoot && source.observedBranch === null);
-      const notes = [...branches, ...(detached ? ['detached worktree'] : [])];
-      if (!notes.length) notes.push('placement unconfirmed');
-      if (row.onDefaultBranch === null || value.defaultInspected === false) notes.push('default availability unconfirmed');
-      return ` [${notes.map(plain).join(', ')}]`;
+      const local = [...new Set(active.flatMap(source => source.observedBranch ? [source.observedBranch] : source.source?.startsWith('refs/heads/') ? [source.source.slice(11)] : []))].sort();
+      const remote = [...new Set(active.flatMap(source => source.source?.startsWith('refs/remotes/') ? [source.source.slice(13)] : []))].sort();
+      const own = row.ownBranch ?? `${row.kind}/${row.identity}`;
+      const preferred = local.includes(own) ? own : remote.find(branch => branch === `origin/${own}`) ?? remote.find(branch => branch.endsWith('/'+own)) ?? local[0] ?? remote[0];
+      const label = preferred ?? (active.some(source => source.worktreeRoot && source.observedBranch === null) ? 'detached worktree' : 'placement unconfirmed');
+      return ` [${plain(label)}]`;
     };
-    const sections = ['Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets show observed branches for targets not confirmed on the default branch. Unlabelled entries are confirmed on the default branch; unconfirmed or detached placement is explicitly marked.'];
+    const sections = ['Bugs/Features are improvement proposals. No label: confirmed default branch. [branch]: preferred observed location; other copies are in audit. Detached/unconfirmed placement is marked.'];
     sections.push(...groups.map(([label, select]) => {
       const rows = value.candidates.filter(row => row.status !== 'archived' && select(row));
       return `#### ${label}\n\n` + (rows.length ? rows.map(row => `- ${plain(row.identity)}${placement(row)}`).join('\n') : 'None found.');
     }));
-    const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status) || source.diagnostic);
-    sections.push(`Coverage: ${value.coverage.complete ? 'current checkout, registered local worktrees and local/fetched branches; no fetch' : 'incomplete; do not infer absence'}. Archive checks apply when selecting a target.${value.defaultInspected === false ? ' Default-branch presence unavailable; default availability is unconfirmed.' : ''}`);
-    if (failures.length) sections.push(table(failures));
+    sections.push(value.coverage.complete ? 'Local scope: current checkout, available worktrees and local/fetched branches. No fetch.' : 'Warning: local coverage incomplete; do not infer target absence. No fetch.');
+    if (value.defaultInspected === false) sections.push('Default-branch coverage is unconfirmed; labelled targets may also exist there.');
+    const absent = value.coverage.sources.filter(source => source.status === 'absent' && source.diagnostic === 'registered-worktree-not-present');
+    if (absent.length) sections.push(`Note: ${absent.length} registered worktree${absent.length === 1 ? ' is' : 's are'} no longer present locally; details in audit.`);
+    const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status));
+    if (failures.length) sections.push(failures.map(source => `- ${plain(source.source)}: ${plain(source.diagnostic ?? source.status)}`).join('\n'));
     return sections.join('\n\n');
   },
   binding: (value) => scalar(value),

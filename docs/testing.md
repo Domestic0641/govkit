@@ -203,3 +203,10 @@ Run these cases for catalog scope or placement changes; all reads are local, fix
 are disposable, and no fetch/model/other-project-code execution occurs. Reconsider
 if Git offers a smaller native inventory boundary. Source snapshots and passing
 fixtures do not prove remote freshness or owner comprehension.
+
+
+Compact target presentation uses the same fixture/presenter and keeps complete local
+collection. Regressions cover inspected local/origin default priority, a single preferred
+observed own/fallback/remote-only branch without duplicate copies, detached/unknown
+placement, short known-absence notes and essential incomplete-source diagnostics.
+Matched-source old/new render sizes show characters only, not model tokens or costs.
