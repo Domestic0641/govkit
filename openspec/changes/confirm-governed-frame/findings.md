@@ -6109,3 +6109,10 @@ The owner-authorized replacement completed equivalent useful work in both arms a
 The [frozen assessment](evidence/cgf-matched-five-v2/assessment.md) contradicts a reduced-burden claim for both healthy continuations and the whole journey under the pinned low-reasoning route. B has lower uncached input but more native total tokens, outputs, attempts, tools and elapsed time. Correct requalification and one GOVERNED-to-OPERATE transition are supported only within tested conditions. No default promotion is justified by this result.
 
 Disposition: preserve and return this negative efficiency evidence to Change Review without modifying delivery, plan or roadmap. HA1–HA3 remain explicit owner gates; no acceptance, promotion, Change Complete or further dispatch is authorized by the experiment. Earlier invalid and B-only results retain their original meaning. No new product fix or broader proof framework is adopted.
+
+
+## External-review referral — matched comparison and hypotheses
+
+Owner authorized preserving the matched evidence and exploratory hypotheses, then an external Change Review Stage 1 assignment. The frozen 4ab444bc comparison remains the evidence baseline; the record-only successor changes no product or experimental result. [Evidence interpretation and external-review scope](evidence.md#matched-evaluation-interpretation-and-external-review-scope) records H1 additional round trips, H2 carried instruction/context growth, H3 incidental choices and H4 cache/timing limits, together with direct accounting observations and falsification/inspection boundaries.
+
+The observed efficiency result remains negative despite equivalent useful tasks and correct tested B frame decisions. Hypotheses are not accepted causes or authorized corrections. External review is to challenge admissibility and interpretation and provide remediation-ready detail only where supported; current-host validation, Stage 2, plan/implementation routing, Human Acceptance and promotion remain local/owner decisions. No new experiment, product edit or roadmap change is authorized.

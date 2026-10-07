@@ -15326,3 +15326,55 @@ The unchanged five prompts completed once in A then B: 10/10 useful answers. B e
 Correct behavior is supported within these five tested conditions. Reduced healthy-continuation burden relative to A and reduced whole-journey burden are contradicted by this run. No generalized all-mode/lifecycle, causal or statistical claim follows from one sequential pair. Incidental tool choices differ; in particular B searches for the named roadmap fixture and loads the rewrite skill on Turn 4. No product optimization or additional experiment follows from the result. Return to existing Change Review; Human Acceptance and promotion remain separate and ungranted.
 
 Independent unique native-ID sums match all reported token fields and arm/turn aggregates. Exact five-prompt sequence, actual native openai-codex/gpt-6.1-sol/low identity, state transitions, single Turn 5 status checks, no compaction and clean final source commits verified. Both subjects independently confirmed closed/archived with no live owned process. Exact native originals retained privately with verified hashes before removing only owned temporary source/profile directories; cleanup is outside measured task time. Prior invalid v1 and earlier failed/inconclusive experiments remain unchanged. Strict validation and whitespace checks qualify this evidence-only review checkpoint.
+
+
+## Matched evaluation interpretation and external-review scope
+
+### Evidence retained unchanged
+
+Owner direction: record evidence and hypotheses and route to an external reviewer. Review baseline is 4ab444bc62bf93bfed4859801f9c53f22529705a; this record-only successor adds interpretation, not a new experiment or a changed result. The complete sources, prompts, fixtures, native metrics, semantic assessments and limitations remain frozen under [cgf-matched-five-v2](evidence/cgf-matched-five-v2/assessment.md). v1 and the earlier B-only/comparison generations remain preserved with their original terminal meanings. No claim is rescued by excluding costly calls after seeing the results.
+
+The retained observation is equivalent useful completion on all five turns and the expected B frame decisions, coupled with higher B native totals, attempts, tools and elapsed time. This supports correctness only within tested conditions and contradicts reduced burden relative to A in this run. It grants no Human Acceptance, default promotion or Change Complete authority. The external advisor must independently challenge, not inherit, the semantic-equivalence and admission judgments.
+
+### Direct accounting observations
+
+Processed prompt tokens below are the native input plus cache-read fields, summed over unique assistant records. Cache write is zero. These are repeated per-attempt accounting totals, not unique content, command-output token counts, billing, or causal attribution. Means are total divided by observed attempts. Native total additionally includes output tokens. Source: per-turn `sourceEntries` and `metrics` in [result.json](evidence/cgf-matched-five-v2/result.json).
+
+| Turn / arm | Processed prompt tokens | Attempts | Mean per attempt |
+|---|---:|---:|---:|
+| 1 / A | 42,647 | 5 | 8,529.4 |
+| 2 / A | 13,082 | 1 | 13,082.0 |
+| 3 / A | 46,087 | 3 | 15,362.3 |
+| 4 / A | 18,741 | 1 | 18,741.0 |
+| 5 / A | 38,190 | 2 | 19,095.0 |
+| 1 / B | 95,588 | 9 | 10,620.9 |
+| 2 / B | 41,799 | 3 | 13,933.0 |
+| 3 / B | 105,633 | 6 | 17,605.5 |
+| 4 / B | 88,354 | 4 | 22,088.5 |
+| 5 / B | 93,914 | 4 | 23,478.5 |
+| Journey / A | 158,747 | 12 | 13,228.9 |
+| Journey / B | 425,288 | 26 | 16,357.2 |
+
+The whole-journey ratio decomposes arithmetically into 26/12 attempts times the ratio of mean processed prompt size (about 16,357 versus 13,229), yielding about 2.68 times processed prompt tokens. This identity describes the observed accounting; it does not isolate a treatment cause.
+
+B starts with fewer processed prompt tokens on its first attempt (3,805 versus A 4,422), so an initially larger system prompt is not supported as the sole explanation. By the final Turn 1 attempt B processes 13,520 versus A 12,898; by the final Turn 4 attempt B processes 22,768 versus A 18,741. The initial B Turn 2 call processes 13,693 and the next processes 14,034: the observed increase after continuation retrieval is 341. That increment includes tool-call/result and other prompt accounting; it is not an isolated measurement of CGF output tokens. No broad policy text or catalog reread is observed on B Turn 2.
+
+### Exploratory hypotheses, not established causes
+
+**H1 — Additional sequential tool round trips are the main observed multiplier.** B Turn 2 calls CGF, looks up the branch, then answers (three attempts); A answers directly (one). B Turn 4 calls CGF, reads the rewrite skill, looks up the branch, then answers (four); A answers directly (one). The means are only about 6.5% and 17.9% larger for B on those turns, while the attempt counts are three and four times A. This strongly motivates examination of call orchestration and procedure obligations before assuming giant confirmation output is the problem. It does not prove which round trips are safely avoidable. Advisor check: classify every additional call as an authority/correctness necessity, required presentation/skill work, or incidental agent choice. Preserve the per-message standalone confirmation contract and real change detection unless an explicitly proposed protected-plan correction justifies changing them.
+
+**H2 — Retrieved instructions and retained conversation context amplify later rounds.** B reads shared workflow rules and current lifecycle skills, carries those results forward without compaction, and has larger late-turn prompts. A also reads governance and lifecycle skills, so context accumulation is shared, not a B-only phenomenon. Candidate source revisions differ beyond merely replacing one command call; the reviewer should inspect the exact A/B owners and consumers before attributing the difference to CGF architecture alone. Advisor check: locate material instruction overlap, distinct necessary rules, and how many later calls repeatedly process them. Retained traces support this diagnosis without another live experiment; unsupported causal shares remain unknown.
+
+**H3 — Incidental agent tool choices add run-specific burden.** B Turn 1 uses `find` and then a bash `find` to locate the explicitly named root fixture before reading it; A reads it directly. B reads the rewrite skill on Turn 4; A does not. These are observed differences but cannot be silently subtracted from the measured result or assumed representative of every session. Advisor check: distinguish safe navigation choices from triggered rule obligations and determine whether a proposed change would reduce real-user work rather than optimize this fixture. No product change is authorized.
+
+**H4 — Cache accounting and timing can obscure interpretation.** B has lower uncached input (27,080 versus 35,099) but higher cache-read totals (398,208 versus 123,648), outputs, calls and elapsed time. Repeated cached prompts explain why native total is not a unique-content measure. Elapsed time may include provider/network/model latency as well as command handling; one sequential A-then-B pair cannot establish a stable causal latency estimate. Advisor check: preserve the native fields separately; assess whether any claimed practical efficiency conclusion exceeds the observed metrics. Model-catalog cost estimates are not actual subscription billing.
+
+### Bounded external assignment and receiving gate
+
+External Change Review Stage 1 should inspect the complete delivered target at the exact published successor, focusing on the corrected comparison, readiness/safety failures and interpretation. Challenge task equivalence on each turn, B's actual action/state/tool traces, aggregation, effective settings/source/fixture identity, redaction and whether claimed clean status is properly scoped to the staged repository with its ignored common inputs. Validate hypotheses against the traces and relevant exact A/B source, and distinguish implementation overbuild, a plan defect, necessary authority/correctness complexity, incidental agent behavior and unsupported conjecture.
+
+If evidence supports remediation, return exact affected/preserved surfaces, supported alternatives and the minimum faithful correction; include concrete requirement/design/task/document/proof consequences and the correct lifecycle route. Do not stop at “reduce context” or “remove extra calls.” Identify what can be established by source/trace inspection and the smallest host-only gaps, with confirmation/contradiction consequences. Do not run another model experiment, build a new framework, edit product/plan/roadmap files, or select acceptance/promotion on behalf of the owner. This is no roadmap change; a future strategic recommendation remains advisory.
+
+Public selected evidence is sufficient to inspect sums, action states and call arguments but omits thinking and large retrieved outputs. Exact native originals remain private and hash-bound. Any conclusion depending on omitted original content is a named local gap, not externally verified. A later receiver must perform current-host applicability, complete advisory receipt and Stage 2; HA1–HA3 remain explicit owner gates. The transient external handoff is not stored as a new repository artifact.
+
+Communication reconciliation: the accounting and hypotheses were rewritten to lead with the measured negative result, separate arithmetic from causation, and name concrete calls and local gaps rather than abstract efficiency explanations. Required source IDs, authority limits, protected contracts and uncertainty were retained.
