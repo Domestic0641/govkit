@@ -6827,3 +6827,18 @@ No missing rule is treated as waived. Preserve all historical captures. Update t
 existing thin-continuation delta wording/task; Plan Review gates Execute and return
 to originating Change Review. No model dispatch, owner journey approval, HA or roadmap
 effect. Current comparative freeze pins earlier source and is not current-source proof.
+
+
+### CGF-CONT-REF-01 — bounded originating Change Review
+
+Automatic Preflight uses delivery bf2c0853, base 37857736 and exact Execute scope
+packet. Bounded context-integrated Stage 1: inspected all four declarations, generated
+consumers, changed test, delta/task coherence and raw TAP. Removed only declared rule
+locators; procedure content and all classification/transition/permission obligations
+remain. Generic reference support/anchor validation is not weakened. DIRECT's necessary
+inline scope safeguard preserved. Existing native parity/privacy tests pass under current
+rendering. No runtime redesign, acceptance inference or new evidence apparatus.
+Stage 2 resolves CGF-CONT-REF-01 within tested deterministic conditions; Task 63.1
+complete. No roadmap change. Prior historical/live captures retain source scope; current
+comparative freeze is older-source unused staging, not latest proof. Task 59.3, comparisons,
+HA1–HA3 and whole-change acceptance remain pending; no dispatch authorized by this request.
