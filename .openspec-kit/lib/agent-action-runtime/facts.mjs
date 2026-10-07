@@ -27,7 +27,9 @@ const validators = {
         && item.existing === true && ['active', 'archived', 'branch-only'].includes(item.status)
         && text(item.path) && text(item.source) && Array.isArray(item.sources)
         && item.sources.every(source => object(source) && text(source.path) && text(source.source)
-          && ['active', 'archived', 'branch-only'].includes(source.status))
+          && ['active', 'archived', 'branch-only'].includes(source.status)
+          && (source.worktreeRoot === undefined || text(source.worktreeRoot)
+            && (source.observedBranch === null || text(source.observedBranch))))
         && (item.kind !== 'change' || text(item.branch) && typeof item.branchExists === 'boolean'
           && (item.worktree === null || text(item.worktree))))
       && (value.defaultBranch === null || text(value.defaultBranch))
@@ -58,7 +60,7 @@ const provenanceContracts = {
   'git.changes': ['git status --porcelain=v1 --untracked-files=all', 'Dirt requires semantic attribution; presence alone proves no authority.'],
   'runtime.pi-paseo': ['project-trusted pinned Pi bash context and separately observed Paseo identity', 'Native identity permits correlation only; no support or authority is inferred from environment IDs.'],
   'session.binding': ['repository, worktree and qualified native Pi session/call metadata', 'A matching binding permits lookup, not inheritance or authority.'],
-  'target.catalog': ['repository roadmap, improvement, change and Git worktree inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
+  'target.catalog': ['current checkout, registered local worktrees and local/already-fetched Git branch target inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
   'openspec.runtime': ['OpenSpec compatibility preflight', 'Runtime identity does not establish plan quality.'],
   'openspec.health': ['OpenSpec Doctor', 'Health does not establish readiness.'],
   'openspec.schema': ['OpenSpec schema diagnostics', 'Schema identity does not establish plan quality.'],

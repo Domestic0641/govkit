@@ -50,12 +50,23 @@ export const factPresenters = Object.freeze({
       ['Features', row => row.kind === 'improvement' && (row.improvementClass === 'feature' || row.path?.startsWith('improvements/features/'))],
       ['Roadmaps', row => row.kind === 'roadmap'],
     ];
-    const sections = groups.map(([label, select]) => {
+    const placement = row => {
+      if (row.onDefaultBranch === true) return '';
+      const active = (row.sources ?? []).filter(source => source.status !== 'archived');
+      const branches = [...new Set(active.flatMap(source => source.observedBranch ? [source.observedBranch] : source.source?.startsWith('refs/heads/') ? [source.source.slice(11)] : source.source?.startsWith('refs/remotes/') ? [source.source.slice(13)] : []))].sort();
+      const detached = active.some(source => source.worktreeRoot && source.observedBranch === null);
+      const notes = [...branches, ...(detached ? ['detached worktree'] : [])];
+      if (!notes.length) notes.push('placement unconfirmed');
+      if (row.onDefaultBranch === null || value.defaultInspected === false) notes.push('default availability unconfirmed');
+      return ` [${notes.map(plain).join(', ')}]`;
+    };
+    const sections = ['Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets show observed branches for targets not confirmed on the default branch. Unlabelled entries are confirmed on the default branch; unconfirmed or detached placement is explicitly marked.'];
+    sections.push(...groups.map(([label, select]) => {
       const rows = value.candidates.filter(row => row.status !== 'archived' && select(row));
-      return `#### ${label}\n\n` + (rows.length ? rows.map(row => `- ${plain(row.identity)}${row.onDefaultBranch === false && row.ownBranchExists ? ` [${plain(row.ownBranch)}]` : ''}`).join('\n') : 'None found.');
-    });
-    const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status));
-    sections.push(`Coverage: ${value.coverage.complete ? 'local and fetched branches; no fetch' : 'incomplete; do not infer absence'}. Archive checks apply when selecting a target.${value.defaultInspected === false ? ' Default-branch presence unavailable; branch labels omitted.' : ''}`);
+      return `#### ${label}\n\n` + (rows.length ? rows.map(row => `- ${plain(row.identity)}${placement(row)}`).join('\n') : 'None found.');
+    }));
+    const failures = value.coverage.sources.filter(source => !['inspected','absent'].includes(source.status) || source.diagnostic);
+    sections.push(`Coverage: ${value.coverage.complete ? 'current checkout, registered local worktrees and local/fetched branches; no fetch' : 'incomplete; do not infer absence'}. Archive checks apply when selecting a target.${value.defaultInspected === false ? ' Default-branch presence unavailable; default availability is unconfirmed.' : ''}`);
     if (failures.length) sections.push(table(failures));
     return sections.join('\n\n');
   },

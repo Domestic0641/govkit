@@ -32,7 +32,7 @@ export function deliveredFactAudit(loaded, invocation) {
     const rendered = retained ? renderFacts([observation], [], presentations) : 'Full value was not retained inline in this bounded native record. Inspect original captured stdout; no reconstructed value is claimed.';
     const value = observation.value;
     return { id, purpose: presentations[id].limitation, source: presentations[id].source,
-      selection: id === 'target.catalog' ? 'Unarchived identifiers grouped as Changes/Bugs/Features/Roadmaps; own branch only when absent from default. Titles, archive conflicts and successful coverage details are audit-only.' : 'Declared action fact; complete fact-owned rendering.',
+      selection: id === 'target.catalog' ? 'Unarchived Changes/Bugs/Features/Roadmaps; improvement and observed-branch legend, confirmed-default or explicit other/detached/unknown placement. Full source paths/titles and archive conflicts are audit-only.' : 'Declared action fact; complete fact-owned rendering.',
       rendered, characters: rendered.length, utf8Bytes: Buffer.byteLength(rendered),
       ...(id === 'target.catalog' && retained ? { counts: { collected: value.candidates.length,
         delivered: value.candidates.filter(row => row.status !== 'archived').length,
@@ -104,7 +104,7 @@ async function markdownPreview(root,action,output,loaded) {
   const state=mode?validateWorkingStateInput(mode==='governed'?{workingMode:mode,frame:{target:{kind:'change',identity:'example-change'},authority:{authorizedEntry:'osgk-change-execute',provenance:['SAMPLE owner direction: execute example-change; illustrative only, not actual authorization.']}}}:{workingMode:mode}):null;
   const body=await renderAction(root,action,action.inputs?{placement:'SAMPLE: matched; current and required branch change/example-change. This is not a current placement check.'}:{});
   const samples={branch:'change/example-change',path:'/SAMPLE/worktree',scalar:'SAMPLE runtime value',multiline:'SAMPLE runtime value',table:[],fields:{sample:'Runtime supplies these fields.'},binding:{sample:'Runtime supplies this binding.'},'git-porcelain':[],
-    'target-catalog':{candidates:[{kind:'change',identity:'example-change',status:'active',path:'openspec/changes/example-change/.openspec.yaml',source:'SAMPLE worktree'}],defaultBranch:'main',defaultWorktree:'/SAMPLE/worktree',coverage:{complete:true,limitation:'SAMPLE catalog for the preview; no real target scan performed.',sources:[]}}};
+    'target-catalog':{candidates:[{kind:'change',identity:'example-change',status:'active',onDefaultBranch:true,path:'openspec/changes/example-change/.openspec.yaml',source:'SAMPLE worktree'}],defaultBranch:'main',defaultWorktree:'/SAMPLE/worktree',coverage:{complete:true,limitation:'SAMPLE catalog for the preview; no real target scan performed.',sources:[]}}};
   const presentations=Object.fromEntries(loaded.catalog.facts.map(f=>[f.id,f]));
   const visible=action.facts.map(id=>({definition:id,value:samples[presentations[id].presenter],failureResult:null}));
   const rendered=renderConfirmationInstructions({state,entry:state?.frame&&action.id.startsWith('governance.after-validation-')?{path:'.agents/skills/osgk-change-execute/SKILL.md'}:null,body,visible,presentations,

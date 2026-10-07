@@ -480,7 +480,7 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   assert.equal(catalog.candidates.filter(row=>row.identity==='fetched').length,1);
   assert.equal(row.conflict,true);assert(row.sources.some(source=>source.source==='refs/remotes/example/topic'&&source.title==='Fetched <title> | safe'&&source.sourceCommit===before));
   const rendered=factPresenters['target-catalog'](catalog);
-  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only]'));assert(!rendered.includes('example/topic'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
+  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only, duplicate, example/topic]'));assert(rendered.includes('improvement proposals'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
   assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
   assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
   await file('improvements/features/local/improvement.md','# Local title\n');
@@ -491,10 +491,10 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
 });
 
 
-test('identifier display separates packet classes and only labels inspected own-branch absence',()=>{
+test('identifier display separates packet classes and distinguishes confirmed default from actual or unknown placement',()=>{
  const base={status:'active',sources:[]};
  const value={candidates:[{...base,kind:'change',identity:'in-main',onDefaultBranch:true,ownBranchExists:true,ownBranch:'change/in-main'},
- {...base,kind:'change',identity:'own-only',onDefaultBranch:false,ownBranchExists:true,ownBranch:'change/own-only'},
+ {...base,kind:'change',identity:'own-only',onDefaultBranch:false,ownBranchExists:true,ownBranch:'change/own-only',sources:[{source:'refs/heads/change/own-only',status:'branch-only',path:'openspec/changes/own-only/.openspec.yaml'}]},
  {...base,kind:'improvement',identity:'bug',path:'improvements/bugs/bug/improvement.md',title:'Not printed',conflict:true},
  {...base,kind:'improvement',identity:'feature',path:'improvements/features/feature/improvement.md'},
  {...base,kind:'change',identity:'archived',status:'archived',conflict:true}],coverage:{complete:true,sources:[]},defaultInspected:true};
@@ -502,7 +502,7 @@ test('identifier display separates packet classes and only labels inspected own-
  assert(text.includes('- in-main\n'));assert(!text.includes('[change/in-main]'));assert(text.includes('- own-only [change/own-only]'));
  assert(text.includes('#### Bugs\n\n- bug'));assert(text.includes('#### Features\n\n- feature'));assert(!text.includes('Not printed'));assert(!text.includes('CONFLICT'));assert(!text.includes('- archived'));
  value.candidates[1].onDefaultBranch=null;value.defaultInspected=false;
- const unknown=factPresenters['target-catalog'](value);assert(!unknown.includes('[change/own-only]'));assert(unknown.includes('Default-branch presence unavailable'));
+ const unknown=factPresenters['target-catalog'](value);assert(unknown.includes('[change/own-only, default availability unconfirmed]'));assert(unknown.includes('Default-branch presence unavailable'));
 });
 
 test('pre-model first-request context has truthful origin and fresh/direct/healthy behavior',async()=>{
@@ -769,4 +769,50 @@ test('explicit full establishment preparation retires thin context without valid
   const later=await beforeTurn(h,'Synthetic subsequent unrelated input');
   assert.ok(later.message,'question exception cannot be revived');
  }
+});
+
+
+test('local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots',async()=>{
+ const repo=await mkdtemp(join(tmpdir(),'cgf-local-trees-'));
+ const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const file=async(base,path,text)=>{await mkdir(dirname(join(base,path)),{recursive:true});await writeFile(join(base,path),text);};
+ const other=join(repo,'other checkout'),detached=join(repo,'detached checkout'),missing=join(repo,'missing checkout');
+ try {
+  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  await file(repo,'roadmaps/base/roadmap.md','# Base strategy\n');git('add','.');git('commit','-m','base');
+  git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');
+  git('worktree','add','-b','topic-without-convention',other);
+  git('worktree','add','--detach',detached);git('worktree','add','-b','missing-topic',missing);
+  await file(other,'improvements/features/new-idea/improvement.md','# Other tree title\n');
+  await file(detached,'improvements/bugs/detached-idea/improvement.md','# Detached idea\n');
+  const before=git('status','--porcelain');const catalog=await targetCatalog(repo);assert.equal(catalog.coverage.complete,true);
+  assert.equal(git('status','--porcelain'),before);
+  const row=catalog.candidates.find(row=>row.identity==='new-idea');assert.equal(row.title,'Other tree title');
+  assert.equal(row.sources[0].worktreeRoot,other);assert.equal(row.sources[0].observedBranch,'topic-without-convention');
+  assert.equal(catalog.candidates.filter(row=>row.identity==='base').length,1);
+  const text=factPresenters['target-catalog'](catalog);
+  assert.ok(text.includes('new-idea [topic-without-convention]'));assert.ok(text.includes('detached-idea [detached worktree]'));
+  assert.ok(text.includes('- base\n'));assert.ok(text.includes('registered local worktrees'));
+  assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).existing);
+  await file(other,'improvements/archive/2026-10-01-new-idea/improvement.md','# Archived idea\n');
+  assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived);
+  const archivedCatalog=await targetCatalog(repo);assert.throws(()=>qualifyTarget({kind:'improvement',identity:'new-idea'},archivedCatalog,'osgk-improvement-capture'),{code:'archived-target-requires-owning-route'});
+  const gitFile=await readFile(join(other,'.git'),'utf8');
+  const foreign=join(repo,'foreign repository');await mkdir(foreign);
+  execFileSync('git',['init','-b','main',foreign],{stdio:'ignore'});
+  try {
+   await writeFile(join(other,'.git'),`gitdir: ${join(foreign,'.git')}\n`);
+   const refused=await targetCatalog(repo);assert.equal(refused.coverage.complete,false);
+   assert.ok(refused.coverage.sources.some(source=>source.diagnostic==='foreign-target-worktree'));
+  }finally{await writeFile(join(other,'.git'),gitFile);}
+  await symlink('missing',join(other,'improvements/features/unsafe'),'dir');
+  const unsafe=await targetCatalog(repo);assert.equal(unsafe.coverage.complete,false);
+  await assert.rejects(selectedTargetEvidence(repo,{kind:'improvement',identity:'unsafe'}),{code:'selected-target-source-unavailable'});
+  await rm(join(other,'improvements/features/unsafe'));
+  await rm(missing,{recursive:true,force:true});const afterRemoval=git('status','--porcelain');const incomplete=await targetCatalog(repo);
+  assert.equal(incomplete.coverage.complete,true);assert.ok(incomplete.coverage.sources.some(s=>s.source.includes('missing checkout')&&s.status==='absent'&&s.diagnostic==='registered-worktree-not-present'));
+  assert.ok(factPresenters['target-catalog'](incomplete).includes('registered-worktree-not-present'));
+  assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived,'known absent root must not prevent checking available worktree archives');
+  assert.equal(git('status','--porcelain'),afterRemoval,'discovery must not mutate the current checkout');
+ }finally{await rm(repo,{recursive:true,force:true});}
 });

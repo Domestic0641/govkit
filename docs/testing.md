@@ -135,7 +135,7 @@ qualification work. The accepted same-user bash boundary is documented in the
 
 The existing runtime fixture group protects fetched branch-only discovery, same-revision title provenance, identity deduplication, archive conflicts and incomplete-scan absence refusal. A small disposable Git tree is needed because these claims depend on ref/tree and archive topology; it performs no fetch or model run. Run it when target collection/qualification/presentation changes. The generated source preview is not scale proof: use the existing projection script with `--repository-facts` from committed source for exact current repository values and omitted evidence. This capture is local read-only collection plus evidence-file output, not native append, owner comprehension or burden-reduction proof. Preserve previous captures; narrow these checks if an equivalent smaller production boundary becomes available.
 
-The identifier-only refinement also checks Bug/Feature path grouping, omission of titles/archived conflict rows, own-branch labels only with inspected default absence, and missing-default label suppression. Archive qualification fixtures remain unchanged. The actual-fact capture reports a matched-data character comparison and labels chars/4 as an estimated token proxy; it introduces no tokenizer or model dependency.
+The identifier-only refinement also checks Bug/Feature path grouping, omission of titles/archived conflict rows, actual branch/default/detached/unknown placement, and missing-default uncertainty. Archive qualification fixtures remain unchanged. The actual-fact capture reports a matched-data character comparison and labels chars/4 as an estimated token proxy; it introduces no tokenizer or model dependency.
 
 The existing runtime integration tests now use the real Pi SDK with a synthetic
 stream function to check hook order and first-request context without a model
@@ -193,3 +193,13 @@ Fresh-preparation clarification retains the same fixture and risks. Healthy text
 submission syntax. Live changed-turn admission checks a successful native prepared
 result before its validated determination; prior correct states without preparation
 remain narrower evidence. Cached instructions do not substitute for new observations.
+
+
+Local-worktree discovery extends the existing bounded runtime fixture rather than
+adding a harness. It protects uncommitted active/archive markers in other registered
+same-repository worktrees, NUL-safe space paths, detached branches, provenance/title
+ownership, incomplete missing/unsafe sources and fail-closed selected archive checks.
+Run these cases for catalog scope or placement changes; all reads are local, fixtures
+are disposable, and no fetch/model/other-project-code execution occurs. Reconsider
+if Git offers a smaller native inventory boundary. Source snapshots and passing
+fixtures do not prove remote freshness or owner comprehension.

@@ -16287,3 +16287,31 @@ Update reconciles design/runtime delta; bounded Plan Review accepts that differe
 as faithful to exact prior owner scope, no new strategy/authority or model effect.
 Resume Execute with existing scope; deterministic known-absence/unsafe regressions
 and current capture suffice. No lasting source-availability machinery or further loop.
+
+
+## Task 61.1 Execute delivery
+
+Local registered same-repository worktrees and uncommitted markers/archives included;
+NUL porcelain handles space/detached roots. Safe common-dir/root/file checks and source-
+owned titles/provenance implemented in existing targets collector. One shared scan for
+catalog and selected identity rechecks prevents scope drift. Default presence requires
+positive evidence; actual other branches/detached/unknown placement explicitly labelled.
+Shared presenter owns improvement/branch legend. Canonical routing/facts/runtime/test
+and generated source views reconciled. No other-worktree mutation, network fetch,
+state cache/database/harness/vendor/provider change or paid model run.
+
+Evidence `cgf-local-targets/`: 43 runtime/3 catalog-distribution checks pass, matched
+five-state native parity, SDK/actual-host private delivery, known-absent/foreign/unsafe
+roots and archive guards. Initial failures retained byte-exact. Actual snapshot captures
+eight available checkouts, complete local scope plus explicit deleted /tmp registration
+note. No repair/prune or global freshness inference. Earlier strict-missing snapshot
+retained separately. Baseline/challenge/reconcile: reuse existing safe scans/merge,
+one small scope helper, no compatibility fallback; read-only marker observation and
+existing SDK fixture are the least elaborate faithful proof. Evidence labels reflect
+local safety/completeness, not owner comprehension/efficiency or all-model behavior.
+
+Task 61.1 complete; delivery returns automatically to bounded originating Review.
+Old live generations retain exact source claims. No owner HA, comparisons, default
+promotion, completion, acceptance or roadmap effect. Current tree excludes unrelated
+work. Protected-plan known-absence distinction follows exact owner available-local
+scope; plan source 2117133e plus bounded Plan Review reconciliation is preserved.

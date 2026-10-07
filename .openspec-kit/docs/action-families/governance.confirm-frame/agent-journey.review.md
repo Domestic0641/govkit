@@ -179,12 +179,15 @@ meaning outranks branch names. Consider the conversation, branch/worktree and
 catalog together; a branch is evidence, not an instruction to select its target.
 The establishment procedure supplies the candidate list under Facts →
 `target.catalog`, as identifiers grouped under Changes, Bugs, Features and
-Roadmaps. An own-branch label appears only when that target is absent from the
-default branch and present on its own branch. Local and already-fetched trees
-are inspected without fetching. Titles, full locations and archive conflicts
-remain in structured audit evidence, not the ordinary list. Archived rows,
-including stale branch copies, are omitted. Inspect the list before a narrow
-selected-target read; unknown remote-only targets are not enumerated. Listing
+Roadmaps. Bugs and Features are improvement proposals. Current checkout and all
+available registered same-repository worktrees, including uncommitted markers,
+plus local/already-fetched branch trees are inspected without fetching. Unlabelled
+entries have confirmed default-branch presence. Other entries show observed branches
+or explicit detached/unconfirmed placement; unavailable default evidence is not
+inferred from a missing label. Full paths/titles and archive conflicts remain in audit
+provenance. Unsafe or unreadable registered worktrees make coverage incomplete; proven absent
+roots are explicitly noted as unavailable locally, not silently claimed inspected.
+Archived rows are omitted; unknown remote-only targets are not enumerated. Listing
 is not admission: named-target archive checks remain enforced. Missing default
 presence or incomplete sources cannot establish absence.
 
@@ -257,6 +260,8 @@ Use: Branch identity does not activate a phase.
 
 ### Governed target candidates (`target.catalog`)
 
+Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets show observed branches for targets not confirmed on the default branch. Unlabelled entries are confirmed on the default branch; unconfirmed or detached placement is explicitly marked.
+
 #### Changes
 
 - example-change
@@ -273,9 +278,9 @@ None found.
 
 None found.
 
-Coverage: local and fetched branches; no fetch. Archive checks apply when selecting a target.
+Coverage: current checkout, registered local worktrees and local/fetched branches; no fetch. Archive checks apply when selecting a target.
 
-Source: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`
+Source: current checkout, registered local worktrees and local/already-fetched Git branch target inventory · freshness: `invocation`
 
 Use: Candidate identities and placement are evidence, not owner meaning or workflow readiness.
 

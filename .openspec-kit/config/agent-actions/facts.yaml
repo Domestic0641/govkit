@@ -100,7 +100,7 @@ facts:
     implementation: "target.catalog"
     valueContract: "compact governed target and placement inventory"
     supplier: "git"
-    source: "repository roadmap, improvement, change and Git worktree inventory"
+    source: "current checkout, registered local worktrees and local/already-fetched Git branch target inventory"
     freshness: "invocation"
     failure: "blocker"
     applicability: "always"

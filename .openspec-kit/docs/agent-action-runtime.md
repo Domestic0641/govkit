@@ -303,3 +303,24 @@ inspection to resolve the choice is allowed; dependent edits or dispatch pause.
 Stops, limits and withdrawn permission apply even if recording is unavailable.
 The renderer includes declared semantic rules without special clarification
 insertion. The receiving workflow owns its own decision after confirmation.
+
+
+## Local target discovery and branch labels
+
+Establishment reads canonical target markers from the current checkout and each
+available Git-registered worktree of the same repository, including uncommitted
+files. It also inspects existing local and already-fetched remote-tracking branch
+trees. It does not fetch or modify another checkout. Bare repository entries have
+no working tree. Listed unsafe, foreign or unreadable checkouts are coverage
+failures, not proof that their targets are absent. Proven absent registered roots
+are explicitly noted, not counted as available/inspected checkouts; no automatic
+Git metadata cleanup occurs. Selected-target consistency and
+archive checks use the same local worktree scope.
+
+The shared fact presenter explains improvement-proposal grouping and branch labels.
+No label means positive default-presence evidence. Other entries identify actual
+observed branches, detached checkouts or unconfirmed placement; unavailable default
+information is explicit. Multiple sources merge by target identity, retaining full
+worktree/path/branch/title provenance and archive conflicts in the audit. Listing
+still grants neither authority nor workflow admission. This is a local snapshot,
+not a globally current remote inventory or atomic cross-worktree transaction.

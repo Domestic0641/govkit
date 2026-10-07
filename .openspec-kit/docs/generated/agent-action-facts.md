@@ -16,7 +16,7 @@ Use this table to understand what the agent can observe. A fact can inform quali
 | `git.changes` | Worktree changes | `git-porcelain` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
 | `runtime.pi-paseo` | Pi through Paseo adapter | `fields` | qualified Pi adapter status and nullable native session/call identities | project-trusted pinned Pi bash context and separately observed Paseo identity | every-confirmation; always | unsupported | Native identity permits correlation only; no support or authority is inferred from environment IDs. |
 | `session.binding` | Session binding | `binding` | repository/worktree and nullable native Pi session/call object | repository, worktree and qualified native Pi session/call metadata | every-confirmation; always | blocker | A matching binding permits lookup, not inheritance or authority. |
-| `target.catalog` | Governed target candidates | `target-catalog` | compact governed target and placement inventory | repository roadmap, improvement, change and Git worktree inventory | invocation; always | blocker | Candidate identities and placement are evidence, not owner meaning or workflow readiness. |
+| `target.catalog` | Governed target candidates | `target-catalog` | compact governed target and placement inventory | current checkout, registered local worktrees and local/already-fetched Git branch target inventory | invocation; always | blocker | Candidate identities and placement are evidence, not owner meaning or workflow readiness. |
 | `openspec.runtime` | OpenSpec runtime | `fields` | structured OpenSpec version and compatibility status | OpenSpec compatibility preflight | invocation; openspec-target | unknown | Runtime identity does not establish plan quality. |
 | `openspec.health` | OpenSpec health | `fields` | structured Doctor health status | OpenSpec Doctor | invocation; openspec-target | blocker | Health does not establish readiness. |
 | `openspec.schema` | OpenSpec schema agreement | `fields` | selected schema identity and source | OpenSpec schema diagnostics | invocation; openspec-target | conflict | Schema identity does not establish plan quality. |
@@ -179,7 +179,7 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.projector`
 - Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.validator`
 - Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.provenance`
-- Source: repository roadmap, improvement, change and Git worktree inventory
+- Source: current checkout, registered local worktrees and local/already-fetched Git branch target inventory
 - Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.freshnessHandler:invocation`
 - Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.failureHandler:blocker`
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.catalog.selector:always`
