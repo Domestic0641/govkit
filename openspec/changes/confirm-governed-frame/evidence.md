@@ -16159,3 +16159,36 @@ substitution; retain thin healthy path and sole full-instruction source. Reconci
 and generated views. Rerun affected mechanical proof then one new frozen live generation,
 with mandatory preparation sequence checked before changed submissions. Preserve v3 and
 all older evidence. No runtime/schema/question change, retries, comparisons or HA.
+
+
+## Fresh correction proof and bounded originating review
+
+Delivery 354489b8: all four continuation guards require command without --state,
+newly returned observations and no direct-state/cached-result bypass. This implements
+the existing mandatory-preparation policy, not a new protected design. Full instruction
+source, native adapter/schema, healthy thin flow and question semantics remain unchanged.
+Changed guides/control and generated views inspected. Final mechanical proof: 42
+runtime and **3** catalog/distribution tests pass, exact five-state parity and SDK/actual
+host privacy refreshed. Strict validation/generated check pass. Previous prose saying
+7 catalog/distribution checks (including v3 highlights) was mistaken: retained docs.tap
+reports 3 passed/zero failed. Correct that reporting count here, not raw history; passing
+status and covered files are unchanged. No extra tests added to obtain a preferred count.
+
+Preflight automatic bounded implementation-only correction, baseline 6f6da649,
+qualified same branch/worktree, no overlap. Focused context-integrated Stage 1/2
+challenge procedure completeness, duplicate full syntax, healthy burden, retired
+projection/uncertain append, actual facts versus historical instructions and old evidence.
+Baseline/challenge/reconcile: short fresh-preparation guards suffice, no new state,
+service, adapter machinery or database. All affected docs/generated consumers agree;
+source full establishment alone owns detailed rules. Existing runtime proof retained
+and refreshed rather than reinvented. Claim supported within mechanical conditions;
+live fresh-preparation compliance still pending. No model before mechanical admission.
+
+Bounded delivery stable. Owner already authorizes one fresh same-five-prompt run;
+freeze current-source apparatus, check preparation before changed determinations and
+real tool readiness, then dispatch once. Old runs remain unchanged and narrower.
+No automatic retry, comparisons, task closure, HA/acceptance/default/roadmap effect.
+Source wording is instruction-level requirement, not newly implemented hard interception
+of direct submissions. Fresh observations remain invocation-scoped, not permanent truth.
+Writing reconciliation separates thin unchanged continuation, fresh preparation and
+validated submission and corrects count reporting without altering immutable evidence.
