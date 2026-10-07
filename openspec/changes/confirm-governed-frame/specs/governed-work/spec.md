@@ -666,6 +666,12 @@ Every distributed operational skill SHALL remain usable from eligibility through
 - **THEN** it retains its existing target, phase, mutation boundary, upstream composition, review ownership, proof obligations, and lifecycle stop unless another requirement in the approved change explicitly modifies them
 
 
+
+
+#### Scenario: Automatic context is not authored chat
+- **WHEN** the qualified Pi-through-Paseo route automatically prepares Governance context
+- **THEN** only the model-bound projection receives the guidance; live and replayed owner chat do not present it as an agent response, and receiving workflow gates remain independent
+
 ### Requirement: Owner input uses Question, Feedback, and Direction
 
 Governed handling SHALL determine what the owner requests, the current
@@ -760,8 +766,3 @@ OPERATE SHALL use established project tools/capabilities for accepted purposes u
 #### Scenario: Operation also revokes development permission
 - **WHEN** an accepted operation is requested together with an explicit withdrawal of prior development authority
 - **THEN** the restriction is preserved before later development reliance while the operation follows its own contract
-
-
-#### Scenario: Automatic context is not authored chat
-- **WHEN** the qualified Pi-through-Paseo route automatically prepares Governance context
-- **THEN** only the model-bound projection receives the guidance; live and replayed owner chat do not present it as an agent response, and receiving workflow gates remain independent
