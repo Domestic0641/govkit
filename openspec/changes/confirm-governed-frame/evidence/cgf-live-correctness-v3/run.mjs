@@ -7,7 +7,7 @@ const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8',
 const parse=text=>text.split('\n').filter(Boolean).map(line=>JSON.parse(line));
 if(process.argv.includes('--prepare')){
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'cgf-live-correctness-')),cwd=temp+'/B',profile=temp+'/profile';fs.mkdirSync(profile,{mode:0o700});
- execFileSync('git',['clone','--quiet','--no-checkout',process.cwd(),cwd]);git(cwd,'checkout','-q','change/confirm-governed-frame');assert.equal(git(cwd,'rev-parse','HEAD').trim(),p.sourceCheckpoint);
+ execFileSync('git',['clone','--quiet','--no-checkout',process.cwd(),cwd]);git(cwd,'checkout','-q','-B','change/confirm-governed-frame',p.sourceCheckpoint);assert.equal(git(cwd,'rev-parse','HEAD').trim(),p.sourceCheckpoint);
  for(const name of ['evaluation-fixture.md','roadmap-evaluation-fixture.md'])fs.copyFileSync(path.resolve(out,'../cgf-matched-five-v3',name),cwd+'/'+name);
  fs.symlinkSync('/home/ubuntu/Dev/openspec-governance-kit/node_modules',cwd+'/node_modules','dir');
  for(const name of ['auth.json','models-store.json']){fs.copyFileSync('/tmp/cgf-matched-five-zdl3ewry/profile-B/'+name,profile+'/'+name);fs.chmodSync(profile+'/'+name,0o600);}
