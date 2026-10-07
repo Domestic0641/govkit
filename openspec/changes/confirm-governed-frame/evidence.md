@@ -16432,3 +16432,26 @@ acceptance/default/completion/roadmap gates stay separate. Requested compact ess
 information outcome delivered; next owner action is inspecting current target list.
 Writing reconciliation leads with default preference/no duplication, clear examples
 and character-only limits; full raw provenance/old captures remain unrevised.
+
+
+## Owner comparative permission and V4 journey review
+
+Owner “Please go ahead” answers the explicit request to approve the actual reviewed
+V4 journey and authorize comparative preparation/run without another standalone
+live test. Record Task 59.3 approved journey review, not HA/whole-change acceptance.
+Current comparison source 880d2578; historical A f176e039; B/C same corrected tip.
+One A/B/C generation, B reused for both, no retries/pilots or performance admission
+before semantic correctness. Later collector/display proof retained; V4 remains its
+exact prior-source live observation. No default, completion or roadmap effect.
+
+Readiness catches a control contradiction before any model dispatch: old control
+bans **all** confirm-frame calls, removing current explicit preparation/validation as
+well as automatic delivery. Owner-authorized control must disable only automatic
+transport, not native validation/permission. Stage 2 accepts bounded plan clarification:
+C instruction-driven manual entry obtains full current procedure/facts using establish
+without state for initial/changed/uncertain context, submits complete state for native
+validation, and uses thin healthy continuation; no automatic pre-model context. Keep
+same commands/procedures/validators/source checkpoint as B. No runtime/project behavior
+change. Update -> Plan Review -> Execute apparatus then originating Review; original
+instruction-only/no-validation results remain historical, not silently called pure
+injection controls. No broader comparator or extra runs introduced.

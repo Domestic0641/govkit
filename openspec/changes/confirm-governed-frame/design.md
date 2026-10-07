@@ -500,3 +500,26 @@ no new harness/model run. Freeze actual local snapshot and compact output; compa
 old/new renderer on matched source data (old default-selection policy labelled as
 such) for characters/target retention only, never tokens/provider cost/causal value.
 Old captures remain unchanged. No acceptance, comparison dispatch or roadmap effects.
+
+
+## Comparative manual-control fidelity clarification
+
+For the owner-approved current three-arm generation, C disables only automatic
+pre-model confirmation preparation. Its instruction-driven entry uses the same current
+explicit establishment preparation and native state validation as B, with current
+permission/source/entry/admission rules. Initial/changed/uncertain C context runs
+establish without state, then follows full returned instructions and validates state.
+Healthy C uses thin procedure/source already available, no obligatory default retrieval.
+This supersedes the old control's blanket no-confirm-frame-call wording, which also
+removed validation and therefore was not a clean automatic-versus-manual transport
+control. Preserve old artifacts; no current source instruction copy/schema supplement.
+
+Existing v3 comparative runner and v4 live readiness apparatus reused. Capture-only
+observer common to all arms, C-only early return in automatic before_agent_start
+handler; ordinary manual native tools/validation remain. Same private fd readiness,
+exact five prompts/fixtures/model/settings, source/fingerprint checks, finite limits,
+exclusive dispatch marker, tool-error stop and owned cleanup. Qualify C no-injection
+without a model before dispatch. A historical source unchanged except common observer/
+settings/fixtures; A/B historical changes confound causality. C/B measures current
+automatic versus manual delivery under matching semantic/native rules, not a universal
+saving. Frozen-generation code/outputs only; no new generic harness or project runtime.
