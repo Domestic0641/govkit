@@ -16315,3 +16315,46 @@ Old live generations retain exact source claims. No owner HA, comparisons, defau
 promotion, completion, acceptance or roadmap effect. Current tree excludes unrelated
 work. Protected-plan known-absence distinction follows exact owner available-local
 scope; plan source 2117133e plus bounded Plan Review reconciliation is preserved.
+
+
+## CGF-LOCAL-TARGETS originating Change Review — stable
+
+Automatic bounded Preflight: delivery cbc716e3, plan/review bases b3960818/1dc07110
+with known-absence reconciliation 2117133e, owner source fa8cf5d3/3c315d3b. Same
+qualified branch/worktree, no unrelated overlap. Context-integrated Focused Stage 1
+independently inspects collectors/presenter/validator, shared selected scans, root
+NUL/common-dir/file safety, provenance/dedup/title/default cases and affected routing/
+fact/runtime/test/generator sources and views. Requirements/task and code agree;
+no accepted-spec, generated upstream skill or roadmap mutation. Changed runtime delta
+retains additive requirement/scenario identity; no conflicting canonical heading/new
+skip_specs exemption introduced. This is bounded target-supplier/presentation refinement,
+not effectively new injection architecture or independent strategic outcome.
+
+Actual snapshot/manifests verified: eight available checkouts plus explicit absent
+registration note. Initial strict-missing snapshot and fixture failure retained separately.
+Actual list shows true branch provenance, including noncanonical copies; no implicit
+blank-default assumption. Full paths remain audit/source-warning metadata; target names
+and optional title sources are not project code execution. Coverage is local snapshot,
+not remote-global completeness, atomic concurrency or persistent authority. All source
+notes retained. No root/files/Git metadata were changed in inspected checkouts.
+
+Stage 1 baseline/challenge: existing safe marker scans and merge plus one shared
+worktree scope helper suffice; no compatibility renderer fallback, cache/service/database,
+new generic harness/provider patch or permissions. Fixture cost earns selected archive,
+root safety, uncommitted coverage and truthful label protection. Final 43 runtime and
+3 catalog-distribution checks pass, matching native five-state parity, actual installed
+host/synthetic SDK privacy refreshed; old isolation proof reused for unchanged machinery.
+No paid/live model run. Generated views current and strict/diff checks clean. Documentation
+review checks execution path, warnings, actual sources and one presenter owner rather
+than relying on prose-presence assertions. No label-only change masquerades as source
+collection. Thin healthy continuation still acquires no unconditional catalog.
+
+Stage 2 stable, supported within tested conditions. Task 61.1 complete, correct requested
+local inventory/legend delivered. Prior live capture/current-policy preparation result
+preserved but not represented as new-source live presentation proof. Owner actual
+journey/list inspection, 59.3/57.2/57.3 and independent HA1–HA3 remain; no acceptance,
+default promotion, comparative dispatch, completion, roadmap or publication effect.
+No further source hardening/test/model loop warranted; owner may inspect the captured
+actual list. Same-context rewrite reconciles guides/legend/assessment to local available
+scope, explicit absent-versus-unknown distinction, positive default evidence and truthful
+limits; commands/provenance/raw observations retain meaning.

@@ -6775,3 +6775,24 @@ level compliance in tested conditions, not hard runtime interception, changed-fa
 concurrency proof, global freshness, all-mode live qualification or efficiency proof.
 Owner actual-transcript review, HA/comparisons/default/completion remain separate.
 No further model run needed or authorized for this correction. No roadmap change.
+
+
+## CGF-LOCAL-TARGETS — current-source local discovery correction
+
+Owner-authorized bounded plan correction/implementation, delivery cbc716e3;
+source scopes and preserved proof in evidence.md. Stage 1/2 support within tested
+conditions: all eight available registered same-repository checkouts captured with
+uncommitted markers, actual branch/root/title provenance and selected archive rechecks;
+missing/unsafe/foreign source distinctions are explicit. Shared presenter explains
+Bugs/Features as improvement proposals, brackets as actual observed placement, and
+unlabelled rows only with positive default evidence. All observed branches are retained,
+not only expected canonical names. No remote fetch or other-worktree mutation.
+
+Known absent /tmp/osgk-install-d09QOa registration is a visible absent-source note,
+not unknown-read failure or claimed captured checkout. No automatic metadata cleanup.
+Present unreadable/unsafe/foreign roots remain incomplete/fail closed. Current native
+question/private/receipt/preparation/retirement semantics remain; no model run performed.
+43 runtime/3 catalog-distribution checks and refreshed parity/privacy plus actual local
+snapshot suffice for this bounded correction. Prior live observations remain their
+old exact sources, not new live-display passes. Owner target-list inspection remains
+next; HA/comparisons/default/acceptance/completion/roadmap gates unchanged.
