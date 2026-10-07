@@ -15940,3 +15940,28 @@ live-complete and no HA/comparison/roadmap effect. Owner explanation was rewritt
 around the concrete sequence—prepare, tool validates, stale replay, retire—with
 observation and causal hypothesis kept separate. Recommended next action is an
 explicitly authorized single replacement live correctness journey, not comparison.
+
+
+## CGF-LIVE-02 replacement: semantic outcomes completed, qualification blocked
+
+Owner expressly approved one replacement live correctness run. Corrected source
+`72990318`, frozen apparatus `5a691cd8`, fresh no-model readiness then exactly
+one replacement subject. All five outcomes completed, including one OPERATE
+validation and actual Git status; request capture shows retirement after validated
+transitions. Full actual [transcript](evidence/cgf-live-correctness-v2/transcript.md),
+separate internal context and primary native entries are retained. Prior failed
+live generation remains unchanged.
+
+Presiding inspection found a real Turn 1 find-tool error (fd unavailable); agent
+recovered with shell find. Readiness had checked registration only, and the runner
+missed native tool-result errors, allowing later turns despite stop-on-failure.
+The untouched runner says mechanically-complete, but qualification is not admitted.
+No clean live-pass/Task 59.2 completion, comparison, owner transcript acceptance
+or HA is inferred. Subject observed idle and archived; no mutation fingerprint
+failure. New evidence is not efficiency measurement or clean causal isolation.
+
+Writing reconciliation: assessment leads with completed outcomes versus rejected
+qualification, then gives exact per-turn observed deviations and evidence locators.
+Failure and recovery remain verbatim; only thinking was explicitly excluded.
+The stop-guard defect is disclosed, not hidden behind a score. No production,
+protocol, fixture, old evidence, task or roadmap meaning was changed in capture.

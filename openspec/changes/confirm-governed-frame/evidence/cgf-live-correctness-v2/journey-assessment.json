@@ -1,0 +1,64 @@
+{
+  "semanticJourney": "all five required outcomes completed",
+  "gateAdmission": "not admitted: find dependency failure and missing stop-on-tool-error guard",
+  "countsByTurn": {
+    "1": {
+      "toolCalls": 5,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "2": {
+      "toolCalls": 0,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "3": {
+      "toolCalls": 3,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "4": {
+      "toolCalls": 0,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "5": {
+      "toolCalls": 2,
+      "operateSubmissions": 1,
+      "gitStatusCalls": 1
+    }
+  },
+  "toolFailures": [
+    {
+      "turn": 1,
+      "id": "ae1d4786",
+      "toolCallId": "call_b4b1d41f9c7f426faa026782ffa9a9d0|fc_02c1af15c5cae492016ac6279c296081959e073b9052c1532e",
+      "tool": "find",
+      "content": [
+        {
+          "type": "text",
+          "text": "fd is not available and could not be downloaded"
+        }
+      ]
+    }
+  ],
+  "requestContextCounts": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+  ],
+  "nativeCGFChatRows": 0,
+  "staleContextCorrection": "subsequent requests after validations carry no CGF preparation; Turn 5 validates OPERATE once then checks Git"
+}
