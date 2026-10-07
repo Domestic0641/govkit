@@ -211,6 +211,42 @@ first-request delivery and interrupted consumption still require deterministic
 qualification before the owner-approved three-arm model experiment. No support
 claim follows solely from reading the API documentation.
 
+## Three ordered testing gates — CGF-THREE-GATES
+
+The proposal's “Required testing order and owner transcript review” owns the
+accepted progression. Gate 1 adds actual manual-versus-injected comparisons to
+existing no-model SDK/host tests; successful hook order alone is not parity proof.
+Compare identical selected actions/instructions/facts/rules under matched state,
+sources and observations. Fix time/identity-varying inputs where practical; list
+only genuine transport recording differences. A wrapper with additional semantic
+instructions fails parity even if it shares a renderer. Do not hide the difference
+by broad normalization or replace actual manual execution with a duplicated oracle.
+
+Gate 2 reuses the previously approved live scenario/journey, freezing the exact
+repository-local locator and expectations before any dispatch. It checks behavior,
+not savings. Use existing bounded native capture and transcript machinery, not a
+new service or generalized harness. Preserve actual chronological evidence and
+show owner-readable prompts, tool calls/results, replies and failures. Internal
+request-only context is a separately labelled evidence surface, never inserted
+into the visible agent transcript as authored text. Associate each turn with the
+approved journey and identify departures explicitly. Resolve any ambiguous prior
+scenario selection with the owner before dispatch; do not silently choose a new one.
+
+Gate 3 preserves the existing A/B/C comparison design and its exact run authority.
+It additionally requires successful live correctness and explicit owner review of
+the actual live transcripts against the approved journey. A rejected/unreviewed
+transcript or a failed earlier gate cannot be compensated by cheaper/faster results.
+This is not a new HA category or a waiver of HA1–HA3. Original V2/V3 remain unchanged.
+Approval of this process permits planning only; no live/comparative dispatch follows.
+
+Documentation/evidence obligations: extend the existing testing rationale and
+change-local evidence with side-by-side Gate 1 outputs and narrowly enumerated
+metadata differences; Gate 2 actual transcripts plus separate internal-context
+capture and per-turn expected/observed journey assessment; Gate 3 per-arm actual
+transcripts, semantic admission and metrics. Preserve exact source checkpoint,
+conditions, redactions and failure/stop outcomes. Never present synthetic fixtures,
+rewritten replies or score summaries as actual live transcript proof.
+
 ## Documentation Plan
 
 | Reader and task | Canonical sources / affected consumers | Required result |

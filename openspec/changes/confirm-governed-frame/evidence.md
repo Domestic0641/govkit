@@ -15764,3 +15764,25 @@ fast/fact-catalog checks pass; no new model request was dispatched. The remainin
 named gate CGF-COMPARE-RECOVERY requires exact owner authorization for one new
 frozen three-arm generation before comparative/default or whole-change acceptance
 readiness can advance. HA1–HA3, completion and roadmap advancement remain pending.
+
+
+## CGF-THREE-GATES Change Update
+
+Applied the approved progression and transcript requirement to proposal, design,
+qualification delta, Tasks 59.1–59.3 and the existing Task 57.2 admission wording.
+Gate 1 compares actual manual and injected outputs, not just shared source or hook
+order. Only exact documented transport metadata can differ; extra semantic guidance
+fails. Gate 2 reuses the approved live journey/scenario under exact readiness/run
+authority, with actual transcripts and separate internal-context evidence. Owner
+live-transcript review gates the existing comparisons. Scenario locator ambiguity
+must be resolved before dispatch, never silently replaced. Existing no-pilot limits
+still prohibit unapproved exploratory runs; the planned live correctness gate is
+separate from comparative measurement. No model/test dispatch is granted here.
+
+Writing reconciliation: procedural order now follows the reader's decisions—parity,
+actual behavior, owner transcript review, then efficiency. Exact equality, metadata
+exceptions, synthetic/live distinction, redaction, run permission, stop conditions
+and HA independence were retained. No runtime code, previous evidence, completed
+historical tasks or roadmap was changed. The new delta adds prospective qualification
+scenarios without removing accepted scenarios. This plan still requires implementation
+of parity and transcript gates; prior 65/25 checks are not relabelled as that proof.

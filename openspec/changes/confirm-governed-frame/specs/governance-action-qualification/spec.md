@@ -341,3 +341,30 @@ Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity
 ### Requirement: Later shadow qualification has a bounded evidence contract
 **Reason**: Shadow evaluation of the advisory Plan Review pilot is outside the confirmed-frame outcome and the pilot is being retired.
 **Migration**: Remove pilot shadow-evaluation commitments; use the real governed sequence and focused consumer checks defined by this change.
+
+
+### Requirement: Governance qualification uses ordered proof gates
+
+Corrected confirmation qualification SHALL establish mechanical injection/manual
+parity before separately authorized live correctness, and live correctness plus
+owner review of actual transcripts against the approved agent journey before
+comparative evaluation. Matched state, sources and observations SHALL produce
+identical selected action, instruction, delivered fact and rule content; only
+explicitly enumerated transport recording metadata MAY differ. Extra semantic
+instructions SHALL NOT be normalized away. Actual transcripts SHALL preserve
+chronological prompts, tool calls/results, agent replies and failures, with internal
+model context separately labelled and synthetic captures clearly distinguished.
+Failures, missing evidence or unreviewed journey fidelity SHALL stop advancement.
+Process approval SHALL NOT constitute run authority or Human Acceptance.
+
+#### Scenario: Mechanical parity exposes additional instructions
+- **WHEN** injected and manually invoked Governance outputs are compared under matched inputs
+- **THEN** added or missing semantic content fails the mechanical gate even if both paths use shared assembly or otherwise pass SDK delivery checks
+
+#### Scenario: Owner inspects live journey fidelity
+- **WHEN** the existing approved live scenario completes after parity and qualified run admission
+- **THEN** the owner receives actual transcripts and per-turn approved-versus-observed journey evidence, with injected context separate from agent-authored responses
+
+#### Scenario: Comparative evaluation waits for transcript review
+- **WHEN** live correctness fails or the owner has not reviewed the actual transcripts for journey fidelity
+- **THEN** comparative evaluation does not start, regardless of technical completion or projected efficiency

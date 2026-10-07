@@ -66,6 +66,41 @@ After revised-plan review and separate execution/run readiness, qualify the actu
 
 Reuse preserved live observations only for the exact narrower claims they directly establish. An invalid or incomplete generation cannot support the complete journey or aggregate comparison claim. Repeat only observations whose assumptions or proof were invalidated. No live dispatch follows from this plan text; native SDK fixtures cannot prove owner approval or live support. The final owner handoff separately authorizes the three-arm comparison below after deterministic and apparatus qualification. Telemetry activation and default promotion remain separately owned.
 
+### Required testing order and owner transcript review
+
+These are three separate gates, not one scored experiment:
+
+1. **Mechanical parity, without a model.** On matched state, source and observed
+   facts, compare automatic injection with actual manual Governance invocation.
+   Selected action, instruction text, delivered facts and rules must match exactly.
+   Enumerate transport-specific identity/recording metadata differences separately;
+   do not normalize away extra instructions, contradictions or missing content.
+   Retain first-request delivery, chat invisibility and native safety checks.
+2. **Live correctness.** Only after parity passes and exact run readiness/authority
+   is qualified, reuse the previously approved live scenario. Freeze its actual
+   journey/scenario locator, source checkpoint, prompts and expectations before
+   dispatch; resolve ambiguity before running rather than invent a replacement.
+   Verify useful outcomes, correct continuation/transitions/submission and authority
+   boundaries. This gate does not score efficiency. Show the owner complete actual
+   transcripts and a turn-by-turn comparison with the approved agent journey.
+3. **Comparative evaluation.** Only after live correctness passes and the owner
+   reviews the actual transcripts for journey fidelity may the separately
+   authorized frozen comparisons below proceed. Technical completion or a summary
+   score does not substitute for that review.
+
+Failure, mismatch or missing evidence stops advancement. Transcript review is an
+explicit comparative-admission gate, not inferred HA1–HA3 or whole-change acceptance.
+Process/plan approval does not dispatch tests; live/comparative effects retain their
+exact authorization and readiness gates. Earlier no-pilot wording excludes
+unapproved exploratory runs, not this separately planned correctness gate.
+
+Transcripts contain exact prompts, tool calls/results, actual agent replies and
+failures in chronological order. Show internal injected model context separately,
+not as agent-authored chat. Mechanical/synthetic captures are labelled non-live.
+Redactions are identified and must not hide behavioral differences; private
+reasoning/credentials are not part of the review transcript. Preserve original
+visible evidence and source identities alongside readable views, not summaries only.
+
 ### Required corrected-delivery comparisons
 
 After deterministic qualification, use one frozen setup and three fresh arms:
