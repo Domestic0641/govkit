@@ -6446,3 +6446,53 @@ This approves bounded implementation only. Model rerun authority remains absent;
 V3 comparisons are ineligible and HA1–HA3/default/completion remain independent.
 Return: Execute private projection, native receipt/question adaptation and exact
 SDK/Paseo presentation checks, then originating Review for remaining evidence gates.
+
+
+## CGF-PRIVATE-CONTEXT bounded Change Review return
+
+Preflight fixes reviewed plan `fff19db8` and delivery `32e314f4` on the canonical
+change branch/worktree. Automatic Execute handoff; bounded private-delivery
+correction, context-integrated Stage 1 and presiding Stage 2. Review inspects the
+changed adapter/receipt/question helper, four continuation declarations exposing
+already-collected branch evidence, affected source/docs/projections, actual SDK
+synthetic capture and installed Paseo mapper checks. Remaining comparison proof
+is explicitly outside completed private-correction scope; no whole-CGF stable
+or acceptance claim is made.
+
+**Stage 1 / AE1–AE5 affected checks.** Context hook projects one ephemeral
+observational body without returning a persistent guidance message. Real SDK
+requests contain current context; actual native message events/conversation do
+not. Non-chat receipts bind preparation/source/session/worktree/ancestry and
+body size/digest, explicitly withholding provider-acceptance/durability claims.
+Duplicate, absent and ambiguous receipts fail closed; failed/missing projection
+and reopen do not recover stale determination/question authority. Exact question
+consumption, renewal and failure/interruption tests remain passing. Actual
+installed Paseo live/history methods receive no guidance/failure text from the
+private path; both emit the old display:false message in the positive control.
+65 focused and 25 fast/fact-catalog checks, strict validation, generation/parity,
+links and diff checks pass. Runtime/spec source mappings and pending HA inspection
+remain distinct from synthetic proof.
+
+**Stage 2 disposition.** CGF-PRIVATE-CONTEXT is resolved for the deterministic
+qualified-host contract scope. Stdin syntax is corrected mechanically. This
+does not repair V3 semantic failure, support a new comparison/default claim,
+prove live provider acceptance, satisfy HA1–HA3 or authorize completion. V2 and
+V3 are byte-unchanged from their preserved checkpoints. No third-party patch,
+provider-specific rewrite, daemon/service, mutable pending store or extra model
+run was added.
+
+**Open gate: CGF-COMPARE-RECOVERY.** Required semantically eligible A/B and
+same-checkpoint C/B evidence is still missing. Existing authority allowed one
+three-arm generation, which failed; “Continue” authorized the private correction,
+not another run. The exact next owner decision is whether to authorize one new
+frozen A/B/C generation after no-model readiness, three fresh sessions, unchanged
+five prompts/fixture bytes, Pi 0.84.4/Paseo 0.8.0, openai-codex/gpt-6.1-sol/low,
+same settings/environment, one B reused for both comparisons, no pilot/retry/extra
+run, finite owned cleanup and semantic admission before efficiency. Historical A
+remains f176e039; corrected B/C use the private implementation checkpoint and a
+faithful current transport-only instruction-control overlay. Otherwise keep
+comparison/Human Acceptance/completion blocked; do not optimize or run again.
+
+Writing reconciliation: the owner-facing return says “guidance reaches only the
+model, not agent chat; tests pass; a new comparison needs your approval.” Exact
+qualification limits and the requested single-generation authority remain intact.

@@ -15753,3 +15753,14 @@ observation. Source management and native uncertainty/durability distinctions ar
 preserved. The roadmap Item 1 stays Active with its existing Change Review pointer.
 Return automatically to originating Change Review for bounded scope review and
 exact model recovery authority; no completion or roadmap transition.
+
+
+## CGF-PRIVATE-CONTEXT Review disposition
+
+Bounded context-integrated Change Review of `32e314f4` resolves the private-chat
+defect under actual SDK and installed Paseo host-contract proof. It does not
+convert failed V3 into eligible comparison evidence. 65 focused and 25
+fast/fact-catalog checks pass; no new model request was dispatched. The remaining
+named gate CGF-COMPARE-RECOVERY requires exact owner authorization for one new
+frozen three-arm generation before comparative/default or whole-change acceptance
+readiness can advance. HA1–HA3, completion and roadmap advancement remain pending.
