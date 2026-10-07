@@ -3659,3 +3659,22 @@ source-scoped; archive conflicts and source failures fail closed. No HA, compari
 acceptance/default/completion/roadmap/publication effects. Writing reconciliation
 organizes scope, safety/provenance, presentation, then proof/limits; exact task meaning
 is repository-local and executable without conversational reconstruction.
+
+
+## CGF-COMPACT-TARGETS bounded Plan Review
+
+Automatic bounded Update return under exact human source 59ad1226. Context-integrated
+Focused Stage 1/2 inspect local realization. Stable: one observed representative is
+truthful when legend says preferred, audit retains all copies and unknown/detached/
+source failures stay explicit. Default priority examines available local/origin aliases;
+positive presence doesn't require local main to be up to date with fetched origin/main,
+but incomplete default scans cannot establish absence. Never fetch or guess main.
+Canonical preference needs observation; remote-only qualifier retained. Routine absent
+registration warning is short, unknown failures actionable. No collector-scope/authority/
+question/privacy/schema strategy change, roadmap or model effect. Existing tests and
+matched-source rendering are least elaborate proof, no new harness/performance run.
+Proposal/design/runtime delta/Task 62.1 coherent; previous all-branch directive explicitly
+superseded. Skip-specs remains false; new additive requirement/scenarios and existing
+local coverage requirement compatible. Execute under current grant then originating
+Review. Rewrite reconciliation leads with preferred-location versus full audit distinction
+and keeps default/safety/permission/claim boundaries explicit.
