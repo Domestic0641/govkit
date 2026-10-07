@@ -3678,3 +3678,19 @@ superseded. Skip-specs remains false; new additive requirement/scenarios and exi
 local coverage requirement compatible. Execute under current grant then originating
 Review. Rewrite reconciliation leads with preferred-location versus full audit distinction
 and keeps default/safety/permission/claim boundaries explicit.
+
+
+## Comparative control clarification bounded review
+
+Owner grant follows exact three-arm proposal and actual V4 journey review. Context-
+integrated Focused Stage 1/2: manual C must retain native validated state and full
+fresh facts, not substitute declarations/no-runtime for automatic context. Current
+clarification corrects old prohibition while preserving only-auto-disabled control
+intent and five fixed prompts. Same B/C checkpoint, validators/procedure/authority,
+readiness/fingerprint/model/settings; historical A unchanged/confounded. No model
+readiness pilot, retry, runtime/product behavior change, acceptance or roadmap effect.
+Stable bounded plan return under exact execution/run authority. Freeze current control
+and apparatus, test C no-injection/native validation without a model, then exactly one
+A/B/C dispatch. Current-code arm must prove all five outcomes before any efficiency
+admission; record partial/failed runs rather than retry. Existing fixture/observer/
+metrics runner sufficient. Ultimate originating Change Review owns admission.
