@@ -15448,3 +15448,67 @@ pending-consumption outcomes and frozen comparison conditions were retained
 rather than shortened into a generic “fix CGF” instruction. All targets preserve
 mode/authority/non-goals, unchanged negative evidence, exact return route and
 owner HA ownership; no unresolved architecture choice is manufactured.
+
+
+## CGF-PREMODEL Change Update — final bounded correction
+
+Run base cf2e42ee73df82dfe221f715fd86bc21e9cd6235. The owner committed the
+excluded files, then directed Continue; clean canonical placement and fresh
+OpenSpec 1.8.0 preflight passed. This resolves the previous dirty admission stop,
+not a waiver. Inherited Stage 2 authority at 301fc0d1 names the exact correction
+and Update → Plan Review → Execute → originating Review route. The current
+confirmed entry remains Change Review under that internal successor.
+
+Changed only proposal/design/tasks, the three schema-reported existing delta
+files and this evidence record. Design adds the exact pre-model path, genuine
+submission, truthful non-tool native origin and single-use consumption before
+continuation; proposal updates existing AE1–AE5 obligations and freezes both
+required comparisons; Tasks 54–57 provide eight coherent prospective delivery
+units while retaining historical completed tasks. No runtime/root instruction,
+roadmap, accepted spec, improvement or experiment source was edited. skip_specs
+remains absent/false: current behavior contracts change and deltas are required.
+
+Pinned public Pi documentation and installed 0.84.4 agent-session source show
+before_agent_start executes before _runAgentPrompt and before the new user
+message is appended. Thus relying only on an already-present current user entry
+at that hook would be unsound. Design requires an exact native consumption event
+before granting the exception, with ordinary preparation on uncertainty; no
+persistent mutable pending state. This is bounded realization of the owner's
+single-use rule, not adapter intent inference. Public APIs used are the existing
+before_agent_start/context hooks, native active branch/custom message/custom
+entry facilities; no host fork, provider payload rewrite or model dispatch.
+
+Archive applicability: OpenSpec Show delta inventory inspected, all four existing
+MODIFIED governed-work requirements compared with their accepted counterparts:
+Phase-first (22 accepted scenarios), Canonical concise surfaces (17), Owner input
+(11), Accepted operation (4). All remain present, including prior reviewed
+replacement meanings. The final correction alters only transport/pending clauses
+in the first two; the latter two remain unchanged. ADDED requirements preserve
+all earlier scenarios and add the named lease cases. No accepted scenario is
+implicitly removed; no REMOVED/RENAMED operation changes. Strict validation and
+diff checks pass. Negative five-turn setup/results/fixtures remain unchanged.
+Native/source binding, independent gates, privacy and unaffected HA evidence
+remain protected, not newly proved; transport/lease/correlation and dependent
+HA2 observations are invalidated for the new path and require delivery proof.
+
+Producer rewrite reconciliation: targets were new proposal comparison and AE
+passages, design delivery/native/lease/minimality/documentation passages, changed
+delta clauses/scenarios and Tasks 54–57. For owners, replaced the initial
+“pre-model disposition reuse” draft with “context before the first model request”.
+For executors, reorganized delivery into hook → shared serving → model judgment
+→ explicit submission, followed by native correlation and question consumption.
+Scenario and task identifiers/commands/frozen conditions remain precise; the
+single-use invariant is retained explicitly instead of “continue pending”.
+Every target is simplified or substantially retained for exact conditions; no
+unresolved owner meaning or new architecture permission is assumed. The local
+correction packet carries the frozen settings/prompts/metrics and exclusions so
+execution does not depend on this conversation.
+
+Frozen Update packet: immutable base cf2e42ee; source review decision 301fc0d1;
+implemented planning label CGF-PREMODEL; exact changed paths are design.md,
+proposal.md, tasks.md, specs/agent-action-runtime/spec.md,
+specs/governance-action-qualification/spec.md, specs/governed-work/spec.md and
+evidence.md in this change. The committed tree is the receiving review target.
+Native origin/consumption APIs require deterministic qualification, and both
+comparisons/HA remain future proof, not current passes. No roadmap or external
+effect. Enter Plan Review Preflight immediately after the local Update checkpoint.

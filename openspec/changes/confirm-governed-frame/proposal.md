@@ -14,7 +14,7 @@ The owner cannot confidently understand and manage the current elaborate family 
 - Derive finite family membership from the single command module’s route destinations; remove the redundant family YAML index. Move common validation/host context to shared owners and remove repeated schemas, facts, handlers and descriptive edges without consumers.
 - Separate operational command routing/submission from pure catalog and formatting utilities. Retire the redundant standalone partial-header route; preserve complete declarations and footers under their canonical workflow rules.
 - Observations describe source, fact and history reads. A small shared effect catalog separately describes state-changing mechanical capabilities, initially native-action-entry-append. Actual attempts/outcomes/durability are distinct from allowed capability and never grant later agent authority.
-- Confirmation invocation and pending-answer exceptions belong in managed AGENTS; establishment owns its literal clarification/permission/pending-work steps. Remove shared confirmation chapters and renderer-specific injection, reconcile callers and strict non-null entry wording. Cross-kit rule cleanup is deferred advisory input, not CGF delivery.
+- Ordinary confirmation arrives through the supported Pi pre-model integration, without a preliminary model-issued retrieval; semantic applicability stays with the model. Fresh/changed determinations retain explicit validation/submission. Pending answers consume one exact native question once, and failure/interruption returns subsequent messages to normal preparation. Managed AGENTS owns this entry contract; establishment owns its literal clarification/permission/pending-work steps. Remove shared confirmation chapters and renderer-specific injection, reconcile callers and strict non-null entry wording. Cross-kit rule cleanup is deferred advisory input, not CGF delivery.
 - Command failures return typed diagnostics, known outcomes and fixes rather than selecting a semantic recovery action. Successful submitted determinations select after-validation instructions; later history-append failure does not invalidate semantic validation.
 - **BREAKING:** Require non-null GOVERNED entry; remove legacy discussion variants and obsolete-state compatibility/migration. Unsupported records cause fresh establishment. Historical evidence and owner files remain preserved.
 - Retain optional bounded native Pi session history, authentic permission, independent workflow gates, qualified Pi/Paseo integration and independent telemetry/default-promotion boundaries.
@@ -34,11 +34,13 @@ The owner cannot confidently understand and manage the current elaborate family 
 
 ## Impact
 
-This remains roadmap Item 1's owner-readable session confirmation outcome. No strategic sequencing, telemetry scope or roadmap allocation changes. Exact prospective implementation and documentation surfaces are in design; only current change planning and records are written now. No new generic executable DSL, registry, service, history store, model hook or production workflow family is selected. `skip_specs` remains absent/false because behavior contracts change.
+This remains roadmap Item 1's owner-readable session confirmation outcome. No strategic sequencing, telemetry scope or roadmap allocation changes. Exact prospective implementation and documentation surfaces are in design; only current change planning and records are written now. No new generic executable DSL, registry, service, history store or production workflow family is selected. The final correction uses the existing supported Pi lifecycle to deliver context before the first request. `skip_specs` remains absent/false because behavior contracts change.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: Deterministic routing and owner projection
+
+For the final correction, prove the supported pre-model hook runs before the first provider request and supplies applicable compact continuation or fresh establishment context through shared serving. Healthy turns need no model-issued retrieval or re-establishment; changed intent remains a model decision. Truthfully distinguish automatic preparation/delivery from actual CLI/tool invocations in native and owner projections.
 
 Use focused existing runtime fixtures to execute every finite route entry and relevant guard; execution and projection consume the same command-owned entries. Verify captured route IDs/destinations match their projected rows, without a second command-YAML/code parity relationship. Remove unreachable declared branches. A captured route names observations, implementing source, selected action and outcome; semantic failures report a typed failure/fix without a recovery-action claim; synthetic previews remain separately labelled. Pure inspection has only source reads.
 
@@ -50,6 +52,8 @@ Counting collectors prove one collection per requested fact in the ordinary invo
 
 ### Automated Evidence 3: Effects and strict state
 
+Focused existing native/runtime tests must prove positive-only pending-question reconstruction, exact question identity, one owner reply consuming it, no double consumption, success ending the exception, another clarification producing a new ID, failed/interrupted processing expiring the consumed lease, and discontinuity/source/session/worktree refusal. No timeout or separate pending store. A failed attempt is newer evidence, never a reason to revive an older question.
+
 Exercise unavailable history, append success/failure/unknown durability and transport failure; compare allowed write effects with actual outcomes. Keep valid determination/served action when later recording fails; source/history reads are observations, not state-changing effects. Null entry/obsolete record input rejects or establishes fresh without migration/authority import. Maintain critical native branch, privacy, revocation and independent-gate proof.
 
 ### Automated Evidence 4: Coherent source and documentation
@@ -60,7 +64,55 @@ Reconcile current-only planning, immutable history links and repository-only fre
 
 After revised-plan review and separate execution/run readiness, qualify the actual trusted Pi-through-Paseo route for ordinary launch, same-process continuation, replacement-process continuation of an existing native session, and genuinely fresh context. Process replacement, PID change or a startup/resume label alone neither proves nor disproves semantic resume. A resume claim requires the first post-replacement confirmation to retrieve the applicable prior determination through verified native session/active-branch, repository/worktree, source and terminal-result continuity without conversational reconstruction or another establishment. When continuity cannot be established, fresh confirmation is correct and the route must not be labelled a verified resume.
 
-Reuse preserved live observations only for the exact narrower claims they directly establish. An invalid or incomplete generation cannot support the complete journey or aggregate comparison claim. Repeat only observations whose assumptions or proof were invalidated. No live dispatch follows from this plan text; native SDK fixtures cannot prove owner approval or live support. Model runs, telemetry comparison and default promotion remain separately gated.
+Reuse preserved live observations only for the exact narrower claims they directly establish. An invalid or incomplete generation cannot support the complete journey or aggregate comparison claim. Repeat only observations whose assumptions or proof were invalidated. No live dispatch follows from this plan text; native SDK fixtures cannot prove owner approval or live support. The final owner handoff separately authorizes the three-arm comparison below after deterministic and apparatus qualification. Telemetry activation and default promotion remain separately owned.
+
+### Required corrected-delivery comparisons
+
+After deterministic qualification, use one frozen setup and three fresh arms:
+A at `f176e039a6f327f706429675618e16fa91f5e0df`, B at the final corrected
+checkpoint with automatic pre-model delivery, and C at that same checkpoint
+with only the faithful current instruction-control overlay. Reuse one B run for
+A/B direct successor repetition and C/B same-checkpoint causal comparison.
+A/B is not clean causal isolation. Report prior negative B alongside corrected
+B and historical A. All frozen inputs and detailed conditions are preserved in
+[the approved correction packet](findings.md#feedback-item-cgf-premodel--final-owner-handoff-stage-2)
+and the unchanged [five-turn setup](evidence/cgf-matched-five-v2/execution-protocol.json).
+
+Reuse those five exact prompts, unchanged fixture bytes, Pi 0.84.4, Paseo 0.8.0,
+openai-codex/gpt-6.1-sol/low, identical owner-specified tools/settings/environment,
+private profiles and equivalent staging. No prior model calls, retry, compaction,
+web/delegation, package update/install, Phoenix or telemetry activation. Preserve
+negative and invalid experiments unchanged. Update the existing control block
+only to represent current instruction interpretation faithfully and disable only
+automatic CGF delivery, not current skills/rules or the rest of the extension.
+
+Admit semantic completeness/equivalence and intended B behavior per turn before
+burden comparison. B first receives establishment context, establishes roadmap/
+cli-agent-actions/Roadmap Develop, continues unchanged with zero CGF retrieval,
+then establishes change/confirm-governed-frame/Change Review, continues unchanged
+with zero retrieval, and establishes OPERATE without a frame before an actual
+read-only Git-status check. No transition needs a preliminary retrieval solely
+for establishment instructions.
+
+For each turn/journey report input/output/cache-read/cache-write/native totals,
+model attempts, tool calls, CGF operations, elapsed time and comparable catalog/
+provider cost where available. Keep uncached input, cached processing, unique
+content, provider estimates and subscription billing separate; missing unique-
+content/billing observations stay unavailable, not inferred from native totals.
+
+Success requires correct semantics, safe single-use recovery, removal of the
+healthy preliminary cycle, material improvement over negative B, no structural
+continuation burden in C/B and no comparable replacement burden. No arbitrary
+percentage threshold or claim that all A/B differences are caused by CGF.
+After valid deterministic proof and both valid comparisons with no new material
+defect, stop development. No extra repetitions/models/lifecycles/optimization.
+An invalid comparison permits no automatic retry; record the concrete apparatus
+failure and obtain any required exact successor authority before another run.
+
+HA1–HA3 remain the same owner gates. Repeat only observations whose assumptions
+changed; preserve unaffected evidence and require explicit owner satisfaction.
+Completion waits for stable review, both valid comparisons, the corrected
+outcome and no independent blocker. No further performance revision change.
 
 ### Proof Method Gate
 
@@ -79,6 +131,8 @@ Actual supported observations show holds/revocations, pending-answer handling, a
 Owner inspects the actual repository-sized Facts delivered to the agent surface, including exact identifier-only Changes/Bugs/Features/Roadmaps values, own-branch-only labels, purpose/source/selection, counts/sizes and omitted observations. Owner distinguishes that capture from illustrative samples, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
 
 ## Current delivery and review boundary
+
+The final owner handoff approves CGF-PREMODEL in the existing change. Tasks 54–57 below are the final correction ledger; historical completed tasks remain completed under their original claims. The exact route is Change Update → bounded Plan Review → authorized Execute → originating Change Review → owner HA1–HA3 → conditional Change Complete. Writing this plan is not implementation, experiment admission, Human Acceptance or completion. No roadmap correction is intended.
 
 The predecessor candidate at dab8eaf965c09ce603d2892cd2def57f455bc01b is historical implementation evidence. Tasks 45–51 retain nine pending delivery units with the approved advisory corrections; they replace the predecessor Tasks 38–44 ledger; no historical checkbox is relabelled. External Stage 1 at e1190bb4 is received and its four findings approved. This bounded Change Update returns to context-integrated Plan Review; No stable-plan, completed-delivery, implementation, live-test, acceptance or archive claim is made by writing this revision.
 

@@ -193,19 +193,29 @@ The supported harness adapter SHALL make bounded OSGK invocation/result records 
 
 ### Requirement: Ordinary healthy confirmation uses one actual invocation
 
-An unchanged healthy continuation SHALL remain one normal command invocation producing requested-command, resolved-action and immediate-result metadata for native recording, with disclosed recording availability. There SHALL be no logging-only confirm/complete/acknowledge/result/receipt call on each turn. Absence of later establishment SHALL NOT prove inheritance, compliance, work or workflow completion. Initial or changed determinations MAY use separate preparation and submission; each actual invocation has its own result and separately disclosed recording status. After-establishment instructions SHALL be part of the submission result, not require another logging invocation. Direct clarification answers continuing unfinished confirmation SHALL NOT create synthetic invocations.
+An unchanged healthy continuation SHALL receive the complete applicable compact
+context from the supported Pi pre-model lifecycle before its first model request,
+with zero model-issued CGF retrieval calls and no re-establishment. Shared serving
+SHALL record actual preparation/delivery origin and immediate outcomes truthfully;
+automatic preparation SHALL NOT fabricate a model tool call or matching tool
+result. The model SHALL judge semantic applicability; native history provides
+context, not authority. Explicit changed/fresh establishment MAY require one
+validated submission after judgment; no preliminary retrieval SHALL be required
+merely to obtain establishment instructions or submission syntax. Direct CLI
+retrieval/preparation SHALL remain available for tests, diagnostics and recovery.
+No logging-only acknowledgment or mandatory receipt is added.
 
 #### Scenario: Healthy continuation
 - **WHEN** prior context is healthy and the agent judges current input unchanged
-- **THEN** one served-instructions record is completed with semanticApplicability not-recorded and no claimed subsequent work
+- **THEN** compact continuation is present before the first request, no model-issued CGF retrieval or establishment occurs, and native evidence does not attest subsequent compliance/work
 
 #### Scenario: Changed determination
-- **WHEN** the agent prepares and submits a qualified new determination
-- **THEN** two actual calls produce their immediate results and truthful native recording status and no second accepted-state write
+- **WHEN** the owner directs a real mode, target or entry change
+- **THEN** first-request context permits model assessment and explicit validated submission without a preliminary CGF retrieval for instructions; native evidence distinguishes automatic delivery from the actual submission
 
 #### Scenario: Pending clarification answer
-- **WHEN** a direct answer properly continues unfinished confirmation
-- **THEN** the same procedure continues without a synthetic record or automatic extra call
+- **WHEN** positive trusted native evidence qualifies an unconsumed Governance question
+- **THEN** the immediately following owner message consumes its one-turn lease and continues the unfinished procedure without ordinary CGF preparation or synthetic invocation; absent valid new question, success, failure or interruption ends that exception
 
 ### Requirement: Reuse a finite declarative action foundation
 
@@ -239,8 +249,7 @@ Pure rendering/inspection SHALL have no state-changing effects; source reads SHA
 
 The supported adapter SHALL use Pi custom entries with native IDs/parent ordering
 under sequential invocation. It SHALL append only bounded declared OSGK data and
-retrieve only OSGK custom entries from the active branch, not arbitrary native
-transcript bodies. Each serialized entry and relevant projection SHALL be at most
+retrieve only relevant OSGK entries from the active branch plus the bounded exact native Governance question/reply/terminal evidence needed for single-use reconstruction, not arbitrary transcript bodies. Each serialized entry and relevant projection SHALL be at most
 64 KiB. An oversize or incomplete projection SHALL be disclosed as unusable, not
 silently truncated into complete context. Pi SHALL own persistence/session lifetime;
 OSGK SHALL NOT add history expiry, aggregate quotas, cleanup locks or a second
@@ -347,7 +356,7 @@ Each selected action SHALL deliver its complete declared source/section, only
 visible facts with an actual decision purpose, and explicitly included rule bodies
 once. Reference-only links SHALL resolve without body injection. Healthy mode
 actions SHALL not acquire catalog/readiness or append full qualification/transition/
-Continue or stop/initial-entry/completion bodies. The compact clarification/pending-work block SHALL appear literally once after establishment orientation, not in healthy, after-validation or typed failure output. Managed AGENTS SHALL own normal invocation and its reconstructable unfinished-question exception; establishment SHALL own asking, proposed-step approval, rejection, unclear answers, necessary inspection, dependent-work pause and immediate stops independent of recording. Renderer-specific clarification insertion and shared confirmation chapters SHALL be absent; direct consumers SHALL resolve to the proper owner. Acquisition and establishment
+Continue or stop/initial-entry/completion bodies. The compact clarification/pending-work block SHALL appear literally once after establishment orientation, not in healthy, after-validation or typed failure output. Managed AGENTS SHALL own ordinary pre-model integration and its positive-evidence single-use unfinished-question exception; establishment SHALL own asking, proposed-step approval, rejection, unclear answers, necessary inspection, dependent-work pause and immediate stops independent of recording. Renderer-specific clarification insertion and shared confirmation chapters SHALL be absent; direct consumers SHALL resolve to the proper owner. Acquisition and establishment
 preparation SHALL expose qualified target catalog/coverage; preparation supplies prior determinations as comparison context. Unsafe paths, unknown
 facts/presenters/IDs/sections or missing/duplicate anchors SHALL fail closed.
 Unavailable/failed context SHALL be truthful, never an invented placeholder.
@@ -543,8 +552,8 @@ The common engine SHALL present Command result, Selected action and Agent instru
 - **THEN** that fact is delivered to the agent using the invocation observation map, without an unused internal action-fact category or routing-code edit
 
 #### Scenario: Pending-answer invocation boundary
-- **WHEN** a message only answers a reconstructable still-pending frame-confirmation question
-- **THEN** managed entry continues that confirmation without another invocation; new/unrelated direction, ended/superseded confirmation or unrecoverable question receives normal confirmation
+- **WHEN** the immediately following owner message answers a positively reconstructed, unconsumed Governance question
+- **THEN** native consumption prevents that question ID from qualifying twice; new/unrelated direction, ended/superseded confirmation or unrecoverable evidence receives normal preparation, and failed/interrupted processing does not revive the old question
 
 #### Scenario: Literal pending-work instructions
 - **WHEN** establishment instructions are served
@@ -557,3 +566,46 @@ The existing review projection SHALL prominently expose Facts delivered to the a
 #### Scenario: Tiny preview differs from actual repository scale
 - **WHEN** illustrative preview data contains fewer targets than actual collectors return
 - **THEN** owner review separately exposes exact actual delivered values and omitted structured evidence, not the sample as scale proof
+
+
+### Requirement: Governance pending questions are single-use native evidence
+
+Normal pre-model preparation SHALL be the safe default. An exception SHALL
+require positive bounded trusted current native ancestry proving an unfinished
+Governance establishment, its exact explicit clarification question, no already
+consuming owner reply and no later terminal or superseding event. Absence of a
+determination SHALL NOT imply pending confirmation. The exact native question
+identity SHALL be consumed for at most the immediately following owner message,
+including failed/interrupted processing and stops. Consumption SHALL be evidenced
+in the native branch before granting continuation, without a repository pending
+file, database or persistent mutable flag. Uncertain recording SHALL default to
+normal preparation. The model SHALL judge reply meaning; recognition/consumption
+SHALL NOT infer owner intent, mode, target, entry or permission. No timeout.
+
+#### Scenario: No determination and no question
+- **WHEN** establishment is absent or failed without a current explicit question
+- **THEN** the next owner message receives ordinary preparation rather than indefinitely pending classification
+
+#### Scenario: One reply and another reply
+- **WHEN** one owner reply consumes an exact pending question ID
+- **THEN** no second reply or repeated hook may consume that ID again; no valid new question means ordinary preparation
+
+#### Scenario: Success or new clarification
+- **WHEN** consumed-answer processing establishes successfully or emits a new explicit Governance question
+- **THEN** success ends the exception; only the new native question identity may qualify another single-use lease
+
+#### Scenario: Failure or interruption after consumption
+- **WHEN** establishment fails or model processing is interrupted after an answer was consumed
+- **THEN** that question remains consumed and subsequent input receives ordinary preparation/recovery; lookup cannot search backward past the newer failure to revive it
+
+#### Scenario: Stop or superseding direction
+- **WHEN** the owner stops, changes or supersedes work while answering
+- **THEN** that direction applies immediately and the old question is consumed/superseded without creating permission
+
+#### Scenario: Discontinuous or incompatible native context
+- **WHEN** session/fork/tree/switch/source/worktree identity or ancestry is incompatible or uncertain
+- **THEN** stale question continuation and determination reuse are excluded under existing fresh-context safeguards
+
+#### Scenario: Delayed valid owner answer
+- **WHEN** an unconsumed positively reconstructed question receives its immediately following answer much later
+- **THEN** elapsed wall time alone does not expire the exception

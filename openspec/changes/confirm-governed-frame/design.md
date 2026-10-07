@@ -75,25 +75,136 @@ Report attempted yes/no and actual performed/failed/unavailable/uncertain outcom
 
 ## Preserved architecture and safety
 
-Retain four modes, authentic approval/provenance/revocation, confirmation-before-dependent-work and pending-question exception, initial entry versus real workflow restoration, independent workflow admission, strict source integrity, canonical checkpoints and review/acceptance ownership. Optional bounded Pi custom entries retain 64 KiB limits, source/native result correlation, fresh new/fork/tree/unverified-context policies and verified same-session replacement recovery, privacy and valid-result-on-recording-failure behavior. No second accepted-state/note/history store, general workflow engine, dynamic executor, scheduler, model hook or telemetry service. Qualified Pi 0.84.4/Paseo 0.8.0 route and Ubuntu host proof remain required before support claims. Historical snapshots/records remain evidence; owner files are not purged. Undeployed predecessor formats are rejected, not migrated. Historical maintenance cutover duties are not converted into a permanent compatibility promise.
+Retain four modes, authentic approval/provenance/revocation, confirmation-before-dependent-work and pending-question exception, initial entry versus real workflow restoration, independent workflow admission, strict source integrity, canonical checkpoints and review/acceptance ownership. Optional bounded Pi custom entries retain 64 KiB limits, source/native result correlation, fresh new/fork/tree/unverified-context policies and verified same-session replacement recovery, privacy and valid-result-on-recording-failure behavior. No second accepted-state/note/history store, general workflow engine, dynamic executor, scheduler or telemetry service. The bounded Pi pre-model delivery below replaces only model-mediated context retrieval. Qualified Pi 0.84.4/Paseo 0.8.0 route and Ubuntu host proof remain required before support claims. Historical snapshots/records remain evidence; owner files are not purged. Undeployed predecessor formats are rejected, not migrated. Historical maintenance cutover duties are not converted into a permanent compatibility promise.
 
 ## Minimum sufficient result and alternatives
 
 OBJECTIVE: owner-manageable safe confirmation. BASELINE: one small command router, action declarations, shared collectors/rendering and optional native history. CHALLENGE: retaining variants and simplifying only the explanation leaves the demonstrated owner-comprehension failure and repeated collection intact; replacing all runtime code would unnecessarily reopen storage/adapter and authority boundaries. RECONCILE: retain one command descriptor, current-only plans and nine genuine instruction contracts; remove pseudo-inputs/legacy/recovery routes and parallel command YAML; reuse observations and expose routing/write effects through a compact existing projection. Retain explicit rechecks, schemas, history bounds and independent gates because their concrete consistency/privacy/authority risks remain. No new projection service, test harness or production family is needed.
+
+## Final correction — context before the first model request
+
+The negative matched five-turn result exposed a transport defect: even unchanged
+work needs a preliminary model → tool → model cycle. Retain the selective action
+runtime and four-mode/frame semantics. Move ordinary preparation into the existing
+Pi extension's supported `before_agent_start` lifecycle. This section supersedes
+only contradictory per-message retrieval and persistent-pending wording above
+and in historical correction explanations; settled safeguards remain unchanged.
+
+### Delivery and ownership
+
+1. Before the first provider request, qualify trusted Pi 0.84.4 session, active
+   branch ancestry, source and repository/worktree using the existing native
+   bridge/history validators. Obtain only required mechanical observations.
+2. Reuse the shared command/action/fact assembly path, not a parallel engine.
+   For an applicable prior determination deliver its mode/frame, selected compact
+   continuation procedure, required references, current observed facts and stops.
+   No model-issued retrieval is needed. The model decides whether it still applies.
+3. For missing/unusable context, deliver establishment procedure, required mode/
+   entry rules and compact acquisition facts before the first request. The model
+   determines mode/target/entry/permission and submits validated complete state
+   only when necessary. Prior candidate context, where safe, stays comparison
+   evidence rather than authority.
+4. Continuation guidance must let the model recognize a genuine change and submit
+   an explicitly authorized complete new determination without a preliminary
+   retrieval for submission syntax. Supply the small submission contract and
+   precise rule references with continuation; do not append the full acquisition
+   catalog or all-mode rule bodies to healthy turns. Missing semantic information
+   still requires narrow inspection or an owner question, not inferred permission.
+5. Keep `./osgk governance.confirm-frame establish --state -` and explicit CLI
+   preparation/retrieval for diagnostics, deterministic tests and recovery.
+   Mechanical validation still checks source, selected target/entry and facts.
+   Direct submission is supported; the adapter never selects a semantic destination.
+
+Use supported per-turn context delivery, with observational native result details.
+Do not retain repeated obsolete context bodies in every later provider request:
+use the supported per-request context hook to keep the latest applicable injected
+CGF context while preserving native evidence and ordinary user/assistant/tool
+history. Do not mutate transcripts or prune other instructions. No provider-
+specific payload rewrite, automatic action execution or cross-harness adapter.
+Reuse already-observed repository/worktree/branch values when they serve the
+response; expose their source/freshness, not a workspace cache or speculative scan.
+
+### Truthful native correlation
+
+Pre-model preparation is an actual adapter/runtime operation, not a model tool
+call. Extend only directly affected invocation/result contracts so native origin
+can distinguish a real tool call/result from a pre-model delivery anchored to its
+actual native context message/entry. Never fabricate toolCallId or a terminal tool
+result for automatic delivery. Native ordering, unique invocation identity,
+source/session/worktree checks and successful visible delivery remain required
+for reuse. Keep 64 KiB bounds; unknown/missing/failed delivery disables reuse.
+Semantic validation, context serving, append visibility and disk persistence are
+separate outcomes. Preparation never attests semantic applicability or later work.
+Existing CLI tool correlation stays unchanged. Extend only the telemetry seam's
+receiving contract; no collector/service or telemetry activation.
+
+### Single-use pending-question reconstruction
+
+A pending question is an exception for one owner message, not a working state.
+Normal preparation is the default. Reconstruct only positive current native
+ancestry: a qualified unfinished establishment, an exact explicit Governance
+clarification emitted in a successfully completed assistant response, no owner
+reply already consuming that question and no later terminal/superseding event.
+No determination does not imply a pending question. Questions from lifecycle
+workflows do not qualify. Use an explicit source-owned machine-recognizable
+Governance clarification marker in assistant text to distinguish a real question
+from arbitrary prose, quotations or workflow questions; its identity derives
+from the exact native assistant entry, not a mutable pending flag. The model
+chooses when to emit it. Parser recognition does not choose mode/target/entry.
+
+The hook receives current input before Pi appends its native user message. Before
+allowing one-turn continuation, record consumption of that exact question ID
+through the existing bounded native extension-entry facility and verify visible
+ancestry. This is an immutable consumption event, not a separate pending store
+or synthetic CGF invocation. Native owner-message ancestry independently consumes
+any earlier question. If append/reconstruction is unavailable or uncertain, do
+normal preparation rather than grant an unverifiable exception. No timeout.
+
+The model receives the exact question and current input, decides whether the input
+answers it or supersedes it, and obeys stops/restrictions immediately. The old
+question cannot be consumed twice even after restart or an interrupted response.
+Success ends the lease; a new explicit question has a new native identity. Failed
+submission or interrupted processing without a valid new question ends it; later
+normal preparation cannot search backward past that failure or consumed reply.
+New/fork/tree/switch, incompatible source/worktree and uncertain ancestry exclude
+stale questions just as they exclude stale determinations. No question is revived
+merely because establishment is absent or failed.
+
+### Smallest complete correction and proof boundary
+
+OBJECTIVE: reduce repeated reconstruction/qualification without moving semantic
+judgment or authority into code. BASELINE: use the existing Pi lifecycle and
+shared command assembly, with bounded native evidence. CHALLENGE: merely removing
+the root CLI instruction leaves the first model request without required context;
+retaining automatic retrieval after its first request retains the regression.
+RECONCILE: pre-model delivery is necessary; an explicit question marker and native
+consumption event protect the concrete single-use/failure behavior. They do not
+create another semantic state or workflow engine. Preserve actions, strict entry,
+independent admission, authentic grants, source/privacy/freshness safeguards and
+existing history. Future Initiate/Plan Review actions, all-action orchestration,
+Phoenix, broad tool optimization and shared-rule cleanup remain excluded.
+
+The existing Pi extension is sufficient. Its public documentation and pinned
+source establish `before_agent_start` ordering and native custom entries; actual
+first-request delivery and interrupted consumption still require deterministic
+qualification before the owner-approved three-arm model experiment. No support
+claim follows solely from reading the API documentation.
 
 ## Documentation Plan
 
 | Reader and task | Canonical sources / affected consumers | Required result |
 | --- | --- | --- |
 | Owner manages actions | governance declarations/procedures, kit runtime guide, existing HTML/catalog generator | Four-surface owner view with advanced detail; bounded action/procedure/reference edit without routing-code changes; observations versus write effects |
-| Agent confirms and declares | managed AGENTS/template, governed-routing/workflow-rules, actual procedures | Preserve judgment/permission/gates; remove null-entry compatibility; full declaration separate from summary |
-| Maintainer operates | command source/options, shared facts/effects catalog, generated fact/effect views, getting-started | One in-memory observation map and explicit rechecks; write outcome/durability; typed failure versus validated state; rejected obsolete input and exact utility usage |
+| Agent confirms and declares | managed AGENTS/template, governed-routing/workflow-rules, actual procedures | Replace ordinary model-issued retrieval with pre-model integration; explain direct establishment, exact Governance question marker and single-use consumption/failure recovery; preserve judgment/permission/gates and full declaration |
+| Maintainer operates | command source/options, shared facts/effects catalog, generated fact/effect views, getting-started, Pi integration/runtime guide | One in-memory observation map and explicit rechecks; write outcome/durability; typed failure versus validated state; rejected obsolete input and exact utility usage |
 | Installer and verifier | existing distribution/updater/generator consumers, docs/testing.md, scripts/test-inventory.mjs | Resolve moved payload paths, correct test purposes and retire obsolete route/variant cases |
 | Reviewer and telemetry consumer | existing evidence/capture/manifest, native result schema/telemetry projection | Honest provenance, pending versus actual append, affected receiving contract only; no telemetry-plan mutation |
 
+Documentation proof for the final correction: regenerate directly affected action/journey/owner projections through existing tooling; verify managed block/template parity, actual pre-model versus tool-origin labels, root-relative locators and use from ordinary Pi entry. Keep guidance for question recognition/consumption with establishment and the runtime integration guide; callers retain only their local admission consequence. Change only directly contradictory lifecycle trigger wording, not a broad skill cleanup. Tests and docs/testing.md describe the named pre-model and single-use risks; no new testing guide or inventory subsystem.
+
 ## Evidence, acceptance and proof consequences
 
-Proposal AE1–AE5/HA1–HA3 and the nine units in Tasks 45–51 control current proof. No new unit or framework is needed. Preserve prior evidence only for unchanged assumptions. Invalidate affected seven/ten-action inventories, recovery-action expectations, read-as-effect metadata, variant/nullable/old utility routing and repeated-collection projections; recapture affected outputs after implementation. Existing source audit is sufficient evidence of the present problems, not proof of the correction. Preserve non-model versus actual-native distinctions, deferred live readiness, independent telemetry comparison and default/acceptance gates. Do not hand-edit generated HTML or relabel old fixtures as current passes.
+Proposal AE1–AE5/HA1–HA3 and the nine units in Tasks 45–51 control current proof. The final pre-model correction adds the directly affected delivery units below; no new framework is needed. Preserve prior evidence only for unchanged assumptions. Invalidate affected seven/ten-action inventories, recovery-action expectations, read-as-effect metadata, variant/nullable/old utility routing and repeated-collection projections; recapture affected outputs after implementation. Existing source audit is sufficient evidence of the present problems, not proof of the correction. Preserve non-model versus actual-native distinctions, deferred live readiness, independent telemetry comparison and default/acceptance gates. Do not hand-edit generated HTML or relabel old fixtures as current passes.
 
 ## Approved advisory correction and review boundary
 
