@@ -16192,3 +16192,23 @@ Source wording is instruction-level requirement, not newly implemented hard inte
 of direct submissions. Fresh observations remain invocation-scoped, not permanent truth.
 Writing reconciliation separates thin unchanged continuation, fresh preparation and
 validated submission and corrects count reporting without altering immutable evidence.
+
+
+## Fresh preparation rerun capture — Task 59.2
+
+One fresh v4 subject, source 938e0bf7, apparatus frozen 98b588fd. Same five prompts,
+fixtures, model/reasoning/tools and limits; no-model fresh idle readiness/find passed.
+Exactly one dispatch, zero tool errors, no retry/compaction/source mutation; idle and
+archived. All five semantic outcomes and mandatory prepared-before-established sequences
+on turns 3/5 pass. Healthy turns 2/4 have zero tools. Evidence `cgf-live-correctness-v4/`
+and complete `evidence/cgf-live-correctness-v4-single-journey.md`: actual full visible
+messages/calls/results, labelled request-only context, source hashes and per-turn expected
+versus observed highlights. Private thinking alone excluded. Old generations unchanged.
+
+Task 59.2 captured/frozen correct current journey and delivered owner presentation;
+59.3 owner actual-transcript review remains open. No comparison/HA/default/completion/
+roadmap effect. Qualify current proof under originating Review before declaring the
+finding resolved; do not relabel old v3 transitions. Rewrite reconciliation retains
+native quotes, separates context evidence from chat/provider acceptance and highlights
+fresh facts rather than perpetual freshness or efficiency. Mechanical check reporting
+is 42 runtime/3 catalog-distribution, not the previous mistaken seven-check prose.

@@ -1,0 +1,19 @@
+{
+  "kind": "frozen actual live evidence; private thinking excluded; no credentials",
+  "files": {
+    "tool-readiness.json": "d5fc3c5295ff799f9e61ac726fcc703bc227fd31f4d9c3096d2492f1693c10cc",
+    "native-transcript.json": "772fd67f041c9a3bc0f057fcf8a93d07e3bc5e738b879d839352e1ee755cd2a7",
+    "run-output.jsonl": "8fc4f47c0302eac8e417a55e216607ee66762245f6ab901e142d9ce33c39f1cb",
+    "protocol.json": "4714d108497dba8fcc1f323a7582a1d7e8654aa4f8b49bd94c0f71bd360c5e68",
+    "injected-context.jsonl": "9f0dadd5a35621d75b02cfba70df9b25de23b027e8dd8d83353a22e92846dbd1",
+    "result.json": "bb51d4cf6c7f057d3e2d927ec1d58720931744199e499813da7c98ffb18af8b6",
+    "readiness.md": "88f9b6e5012aef3ce7eba8decb8a0b5cf4b031d701fae8904f8b74986e66c0be",
+    "observer-overlay.patch": "8d697de478696601de5fa20f46c2adfbacd8e509dd73b1a2b6ecc074f0cbe825",
+    "dispatch-start.json": "5c58731d7a4223f2a8be7f7f4ea85483ccc52098f14926385584809c525eea1c",
+    "run.mjs": "f735ad3ca9e7313693ee1fa2a17fd0c264fc2c3448500beff048ae5b38c6fd26",
+    "ready.json": "24ceeb3ecbe06e02c9d53cd4e342f8f7489bbda3d6f7d3f1b8de41b93d5cd8a8",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "journey-assessment.json": "8cda657202160f579e9fcd68a3189b5402347412aa86ac12c6a9f7d3b7809fdd",
+    "assessment.md": "1343e6f4bd90b7288dd37b3e36587a853ad1ba15db725104f39177749fb4b9de"
+  }
+}
