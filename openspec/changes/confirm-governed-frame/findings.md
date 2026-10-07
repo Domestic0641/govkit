@@ -6760,3 +6760,18 @@ any implementation follows qualified Execute and originating Review. Retain all
 old/new captures; no new run unless independently necessary and explicitly approved.
 No roadmap change, HA/acceptance/default/completion effect. Tasks 59.2/59.3/57.2/57.3
 remain open, not silently closed by mechanically-complete status.
+
+
+### CGF-THIN-LIVE-01 current correction disposition
+
+Current-source v4 evidence at b9eefe94 resolves the procedure-adherence gap within
+the same five-turn journey. All four procedures explicitly require fresh preparation
+without state despite cached results. Turns 3/5 each show native prepared invocation
+(with current branch/target-catalog observations) before established determination;
+no direct-submission bypass. Healthy turns 2/4 still have zero calls. All five outcomes
+correct, zero native tool errors, actual Git status and unchanged subject fingerprint.
+Old v3 observations remain historically narrower and unchanged. This is instruction-
+level compliance in tested conditions, not hard runtime interception, changed-facts
+concurrency proof, global freshness, all-mode live qualification or efficiency proof.
+Owner actual-transcript review, HA/comparisons/default/completion remain separate.
+No further model run needed or authorized for this correction. No roadmap change.

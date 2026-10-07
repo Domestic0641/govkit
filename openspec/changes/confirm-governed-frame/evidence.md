@@ -16212,3 +16212,36 @@ finding resolved; do not relabel old v3 transitions. Rewrite reconciliation reta
 native quotes, separates context evidence from chat/provider acceptance and highlights
 fresh facts rather than perpetual freshness or efficiency. Mechanical check reporting
 is 42 runtime/3 catalog-distribution, not the previous mistaken seven-check prose.
+
+
+## Fresh rerun originating Change Review — stable bounded result
+
+Automatic bounded Preflight, delivery b9eefe94; current code/mandatory-preparation
+review base 938e0bf7, apparatus 98b588fd, same qualified worktree/branch and no unrelated
+overlap. Context-integrated Focused Stage 1 independently checks full actual native
+capture, ordered prepared/established records, per-request context, protocol/runner/
+settings/fixture identities, manifest hashes, no-model readiness and idle/archive
+cleanup. Source runtime unchanged; mechanism proof reused/refreshed proportionately.
+All five fixed semantic outcomes match, no source mutation/retries/compaction. v4 has
+41 visible messages, 19 native assistant attempts, 17 calls, zero native tool errors,
+19 projection observations. Turns 3/5 each prepare before submitting changed state;
+prepared records collect repository/worktree/branch/target-catalog facts. Healthy
+turns 2/4 zero calls. No old injected projection follows explicit preparation or
+validated submission. Native history contains no persistent CGF guidance; provider
+acceptance and disk durability remain unobserved. Old evidence is untouched.
+
+Owner presentation covers every visible native prompt/text/call/result and labelled
+projection context, with hashes and timestamp limitations. No synthetic-as-live
+substitution, private thinking disclosure, efficiency/billing/default or acceptance
+claim. Three catalog/distribution checks is the truthful reporting count. No additional
+proof machinery or test loop is warranted; current question is answered by this run.
+
+Stage 2: supported within tested conditions; CGF-THIN-LIVE-01 resolved for current
+corrected delivery. Task 59.2 complete, owner actual-transcript review 59.3 remains
+open alongside 57.2/57.3 and independent HA1–HA3. No whole-change acceptance,
+comparison authority, default promotion, completion or roadmap advancement. The
+owner-requested correction and rerun are complete; next eligible action is owner
+journey review, not another model run. Fresh preparation is instruction-level policy,
+not a newly implemented runtime prohibition. No current-facts perpetual/concurrency
+claim is made. Writing reconciliation leads with fresh preparation and healthy zero-
+tool behavior, retaining conditions, native identities, source limitations and gates.
