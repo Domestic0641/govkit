@@ -16112,3 +16112,36 @@ prior failures and V2 tooling record. Owner actual journey review and whole-chan
 HA/tasks/comparisons/roadmap remain pending. Capture/journey writing reconciliation
 preserves raw visible evidence, excludes disclosed private thinking only and labels
 injected context separately; hashes identify exact source captures.
+
+
+## Thin-generation originating Change Review result
+
+Preflight automatic bounded evidence return: delivery c00e1829; mechanical/plan bases
+189897e1/5eaf079c; frozen apparatus 8ca29079; qualified worktree/branch and no overlap.
+Stage 1 context-integrated Focused review independently inspects full native capture,
+16 projection observations, runner/settings/readiness identities, actual zero error
+results, source fingerprint, owned cleanup and owner presentation. Same prompts,
+fixture hashes, model/reasoning and finite limits preserved; no score/comparison run.
+The five semantic outcomes match protocol; no subject artifact mutation or new
+acceptance. Private guidance remains outside native assistant history. Initial full
+context is 15,394 chars and four healthy-turn observations each 1,863/1,865 chars;
+these are captured body sizes, not request tokens, causal savings or billing. Native
+sequence totals 35 visible messages, 16 attempts and 14 actual tool calls. Complete
+journey faithfully includes every visible native text/call/result and each labelled
+projection observation. Source hashes resolve to unchanged raw captures.
+
+Stage 2 supports semantic outcomes within tested conditions and separately records
+CGF-THIN-LIVE-01: the mandatory on-demand retrieval sequence is not followed on clear
+changes; initial instructions are reused and state submitted directly. This distinction
+requires owner/policy clarification, not an automatic model rerun or opportunistic
+instruction tweak. Serving/lifetime has mechanical proof, not new live path coverage.
+No prior results relabelled; no acceptance/default/efficiency/HA/task closure inferred.
+The requested mechanical/live observation and revised journey presentation are complete;
+owner actual-transcript review and current-policy admission remain pending. Any new
+protected-plan decision follows its owning route. No roadmap effect.
+
+Same-context rewrite reconciles the owner explanation/highlights: lead with checks
+and observed five outcomes, describe healthy zero-tool turns, then explicitly state
+cached versus on-demand instructions and pending decision. Raw quotations, commands,
+identities, timestamp limitations and source hashes retain exact meaning. Full injected
+body is labelled as request context rather than chat or provider-acceptance evidence.

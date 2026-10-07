@@ -6733,3 +6733,30 @@ Two small readiness/stop checks directly address the exposed failure. No broad
 rerun, matrix, helper platform or optimization loop is justified. Apply no roadmap
 change. Obtain bounded correction authority and preserve both negative live
 packets; comparative testing, HA1–HA3, completion and promotion remain excluded.
+
+
+## CGF-THIN-LIVE-01 — cached instructions, not on-demand preparation
+
+Source: actual one-run thin-generation transcript, delivery c00e1829, mechanically
+reviewed source 189897e1; automatic bounded Change Review, context-integrated.
+All five semantic Governance outcomes are supported; zero tool errors, unchanged
+follow-ups have zero calls, validated submissions retire stale projection and real
+Git status occurs. The restored thin guidance arrives on healthy turns.
+
+However, changed turns 3/5 submit complete state directly, without separate explicit
+full-instruction preparation. Initial full establishment instructions remain in the
+same native conversation. The current design/delta mandate on-demand preparation
+for changed/uncertain determinations. Therefore this run does not demonstrate that
+sequence; its mandatory-retrieval claim is contradicted in these two live transitions.
+Mechanical serving/retirement proof remains valid; this is not a runtime error or
+proof that instruction reuse is unsafe. Do not invent model reasoning from absence
+of retrieval, rewrite evidence, infer full-policy qualification, or automatically retry.
+
+Disposition: proof/adherence gap blocks unqualified restored-policy admission, not
+reporting the five correct outcomes. Owner reviews the actual journey and decides
+whether already-served full instructions may be reused on a clear change. Any
+protected clarification uses Plan Review Stage 2 -> Change Update -> Plan Review;
+any implementation follows qualified Execute and originating Review. Retain all
+old/new captures; no new run unless independently necessary and explicitly approved.
+No roadmap change, HA/acceptance/default/completion effect. Tasks 59.2/59.3/57.2/57.3
+remain open, not silently closed by mechanically-complete status.
