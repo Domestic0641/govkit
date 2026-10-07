@@ -1,19 +1,16 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-For each new user message, determine the current working mode and, for GOVERNED,
-the exact target, compatible non-null entry and authentic owner provenance from
-the newest request, conversation and necessary canonical evidence. Use
-[Governance rules](.openspec-kit/standards/governed-routing.md) directly, including
-transition approval and entry routes, before dependent work. Ordinary context can
-be reused when it still applies. This evaluation control disables automatic
-pre-model CGF delivery and replaces only confirmation transport: do not invoke
-`governance.confirm-frame` in this control arm. Healthy continuation uses the
-canonical thin mode procedure; when mode/frame/entry changes or is uncertain,
-obtain fresh applicable observations and read the full canonical establishment
-procedure on demand, even if an earlier result remains in context, rather than maintain
-a second submission contract here. It grants no additional permission,
-changes no four-mode meaning and bypasses no receiving workflow gate.
+For each new user message, assess current mode and frame using authentic owner
+intent and current evidence. This control disables only automatic pre-model CGF
+preparation. For initial context, changed mode/target/entry or uncertain applicability,
+run `./osgk governance.confirm-frame establish` without `--state`, even if earlier
+instructions remain in context. Follow its full instructions and fresh observations,
+then submit the complete determination for native validation. Healthy unchanged
+context follows the canonical thin continuation procedure and workflow gates; do
+not retrieve confirmation merely because a new message arrived. Manual CGF tools,
+validation, four modes, non-null GOVERNED entry, source/history checks and independent
+workflow admission are unchanged. This entry grants no additional permission.
 
 Continue a reconstructable unfinished Governance clarification only for its next
 owner reply. Native owner-message ancestry consumes the exact question; failure or
