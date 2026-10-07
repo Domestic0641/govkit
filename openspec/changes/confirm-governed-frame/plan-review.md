@@ -3581,3 +3581,16 @@ Owner-approved WR-S1-01/02 complete at source 18b916f2b14539cdca290f3384cac024d9
 Focused tests 30/30; committed-source native SDK recapture 25/25; packaging/distribution/updater 33/33. Logs scope-a-{focused,native,package}.tap.gz. Capture has 54 calls/nine previews, source identity 7dfe59bf08669c253a3e36539cb0a3019c825e43b3b8f02b245b62eff51f3d63. Source/capture/HTML manifest hashes, 482 local file links, current removed-anchor search, generator check, strict OpenSpec, archive-applicability reconciliation and diff checks pass. Template links use installed root origin. Static checks verify documented pending boundaries and source delivery; they do not prove actual agent treatment of answers or independent HA. No new controller/harness/model run occurred. Existing excluded journey SHA256 fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c remains untouched.
 
 Owner directs one non-blocking capture of WR-S1-03–08 bound to external checkpoint 36be2cb52ea233d5fc286bd31a3e8a33a58a45b3, deliberately deferring adoption. Intended packet identity simplify-cross-kit-instruction-ownership; no CGF task, roadmap item or new OpenSpec change. Future prioritization/adoption belongs to normal Improvement Capture/Roadmap/Change Initiate governance. No live authority or promotion inferred. Same-context rewrite reconciled actual plan, managed entry, procedure, callers and proof explanation against exact advisor wording and preserved scope/permission/recording boundaries.
+
+
+## CGF-THIN-INJECTION — owner direction, Stage 2
+
+Owner explicitly directs returning to the approved thin continuation with private
+in-context injection, separating transport benefit from instruction expansion and
+avoiding instructions maintained twice. Human entry; current base `3e7700cd`.
+Accept bounded plan correction, no roadmap change. Preserve injection/receipt,
+retirement, native questions and authority safeguards; supersede mandatory direct
+transition submission/no-preparation policy. Update proposal/design, affected delta
+clauses and task realization, then bounded Plan Review. No live/comparative run,
+HA, completion, tooling repair or publication is authorized. Implementation remains
+behind stable Plan Review and Execute admission.
