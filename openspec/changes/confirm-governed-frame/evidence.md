@@ -16145,3 +16145,17 @@ and observed five outcomes, describe healthy zero-tool turns, then explicitly st
 cached versus on-demand instructions and pending decision. Raw quotations, commands,
 identities, timestamp limitations and source hashes retain exact meaning. Full injected
 body is labelled as request context rather than chat or provider-acceptance evidence.
+
+
+## CGF-THIN-LIVE-01 owner correction entry
+
+Human Stage 2 direction: make fresh preparation explicit despite cached instructions
+and rerun the same test once. Existing reviewed design/delta already mandate explicit
+on-demand preparation on change/uncertainty. This is implementation-only clarification
+of the ambiguous `establish` command reference, not new retrieval policy or permission.
+No roadmap change. Qualified bounded Execute correction: all four continuation procedures
+specify `establish` without `--state`, fresh returned observations and no cached-result
+substitution; retain thin healthy path and sole full-instruction source. Reconcile docs
+and generated views. Rerun affected mechanical proof then one new frozen live generation,
+with mandatory preparation sequence checked before changed submissions. Preserve v3 and
+all older evidence. No runtime/schema/question change, retries, comparisons or HA.
