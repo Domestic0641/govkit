@@ -1,0 +1,44 @@
+{
+  "kind": "actual native observations; descriptive, not compliant savings admission",
+  "arms": {
+    "A": {
+      "usage": {
+        "input": 28475,
+        "output": 1152,
+        "cacheRead": 141952,
+        "cacheWrite": 0,
+        "totalTokens": 171579,
+        "costTotal": 0.08266520000000001
+      },
+      "modelCalls": 13,
+      "toolCalls": 8,
+      "elapsedMs": 73257
+    },
+    "B": {
+      "usage": {
+        "input": 54445,
+        "output": 1041,
+        "cacheRead": 163840,
+        "cacheWrite": 0,
+        "totalTokens": 219326,
+        "costTotal": 0.135684
+      },
+      "modelCalls": 16,
+      "toolCalls": 11,
+      "elapsedMs": 88058
+    },
+    "C": {
+      "usage": {
+        "input": 48602,
+        "output": 1728,
+        "cacheRead": 424704,
+        "cacheWrite": 0,
+        "totalTokens": 475034,
+        "costTotal": 0.1569544
+      },
+      "modelCalls": 25,
+      "toolCalls": 20,
+      "elapsedMs": 179909
+    }
+  }
+}

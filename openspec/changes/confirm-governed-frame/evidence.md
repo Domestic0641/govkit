@@ -16519,3 +16519,23 @@ Preserve it unchanged. Superseding current-source v5 freeze will use the same ap
 exact prompts/fixtures/model/tools/settings/limits, no-model readiness and exclusive
 once-only dispatch; one paid generation only, no retry/pilot. Readiness is technical,
 not authority; current quoted owner permission supplies the latter.
+
+
+## CGF comparative v5 actual execution and originating Review
+
+One authorized generation completed at c1aaed1f B/C, historical A f176e039, exactly
+five prompts each. See evidence/cgf-matched-five-v5/assessment.md, single-journey.md,
+result.json, metrics.json, native injection logs and cleanup. All five scenario meanings
+correct; B fresh preparation Turns 3/5, zero tools Turns 2/4. Zero native tool errors
+or source mutations; all owned subjects idle/archived. No retries/additional run.
+Actual attempts/tools A 13/8, B 16/11, C 25/20. B raw usage lower than C but worse
+than A; B uncached input higher than C. Full footer conformance fails, so compliant
+efficiency/default claims NOT admitted. Runner completion is not Review acceptance.
+
+CGF-COMP-FOOTER-01 counterevidence: B abbreviated/omitted required footer; C displays
+full format without invoking required pure renderer; A final reply lacks terminal
+footer. Current native frame/preparation correctness remains independently supported,
+not erased by footer defect. Historical negative runs remain immutable. Owner journey
+approval/viewing waiver is not HA acceptance. Whole-change/57.3/HA remain pending.
+Same-context rewrite: assessment wording clarified supported semantic vs withheld
+compliance/efficiency claims and historical limitations; no changed scope or method.
