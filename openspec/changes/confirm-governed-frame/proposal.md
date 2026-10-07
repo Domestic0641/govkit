@@ -40,7 +40,7 @@ This remains roadmap Item 1's owner-readable session confirmation outcome. No st
 
 ### Automated Evidence 1: Deterministic routing and owner projection
 
-For the final correction, prove the supported pre-model hook runs before the first provider request and supplies applicable compact continuation or fresh establishment context through shared serving. Healthy turns need no model-issued retrieval or re-establishment; changed intent remains a model decision. Truthfully distinguish automatic preparation/delivery from actual CLI/tool invocations in native and owner projections.
+For the final correction, deliver guidance only in the model-bound request projection, never as a persistent chat message or an agent-authored live/replayed Paseo item. Pi display:false is insufficient. Prove the supported pre-model hook runs before the first provider request and supplies applicable compact continuation or fresh establishment context through shared serving. Healthy turns need no model-issued retrieval or re-establishment; changed intent remains a model decision. Truthfully distinguish automatic preparation/delivery from actual CLI/tool invocations in native and owner projections.
 
 Use focused existing runtime fixtures to execute every finite route entry and relevant guard; execution and projection consume the same command-owned entries. Verify captured route IDs/destinations match their projected rows, without a second command-YAML/code parity relationship. Remove unreachable declared branches. A captured route names observations, implementing source, selected action and outcome; semantic failures report a typed failure/fix without a recovery-action claim; synthetic previews remain separately labelled. Pure inspection has only source reads.
 
@@ -146,3 +146,14 @@ This current plan supersedes conflicting predecessor planning. History remains i
 - [Review history](plan-review.md), [current findings](findings.md), [evidence](evidence.md) and [owner/action-design support](evidence/action-framework-owner-proposal.md).
 
 Use these only for explicitly retained meaning or historical evidence. No predecessor commit, evidence capture or owner file is deleted or rewritten.
+
+
+### Private-delivery correction and failed comparison boundary
+
+CGF-PRIVATE-CONTEXT corrects the supported projection/receipt mechanism without
+changing four-mode judgment, authority, independent gates or single-use questions.
+V3 completed mechanically but B failed task outcomes on Turns 1 and 5 due to
+incorrect inline-JSON guidance; both comparisons are ineligible. Preserve V2 and
+V3 unchanged. The stdin correction is deterministic only. Another frozen A/B/C
+generation requires exact owner recovery authorization after private-delivery
+qualification. No new run, Human Acceptance or completion follows from this plan.

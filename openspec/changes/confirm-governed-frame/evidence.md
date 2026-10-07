@@ -15674,3 +15674,21 @@ owned process. The exact private A/B/C clones and profiles were removed. No
 credentials enter evidence. V2 negative evidence is unchanged; V3 remains a
 failed generation, never rescored as a corrected pass. No further model run is
 authorized.
+
+
+## CGF-PRIVATE-CONTEXT Change Update
+
+Applied the accepted visibility correction only to existing proposal, design,
+runtime/governed-work delta scenarios, Tasks 58.1–58.3 and this evidence. The
+request-only context hook preserves the original observational role; compact
+non-chat receipts replace persisted injected messages as native evidence. It
+creates no chat event, provider payload rewrite, third-party patch or pending
+store. Private visibility tests extend the existing real SDK and installed
+Paseo mapper boundary before any newly authorized run. V2/V3 remain immutable
+failed/historical evidence; tasks 57.2–57.3 and HA remain open.
+
+Writing reconciliation: plan now leads with the observable owner boundary
+(model receives context, owner sees no injected agent message), then names the
+supported preparation/projection/receipt path. Precise authority, uncertainty,
+question identity and model-run limits were retained after comparison; no new
+permission or unsupported provider/durability claim was introduced.

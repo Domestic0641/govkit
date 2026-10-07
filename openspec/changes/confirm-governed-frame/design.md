@@ -86,7 +86,7 @@ OBJECTIVE: owner-manageable safe confirmation. BASELINE: one small command route
 The negative matched five-turn result exposed a transport defect: even unchanged
 work needs a preliminary model → tool → model cycle. Retain the selective action
 runtime and four-mode/frame semantics. Move ordinary preparation into the existing
-Pi extension's supported `before_agent_start` lifecycle. This section supersedes
+Pi extension's supported `before_agent_start` and request-only `context` lifecycle. This section supersedes
 only contradictory per-message retrieval and persistent-pending wording above
 and in historical correction explanations; settled safeguards remain unchanged.
 
@@ -115,7 +115,13 @@ and in historical correction explanations; settled safeguards remain unchanged.
    Mechanical validation still checks source, selected target/entry and facts.
    Direct submission is supported; the adapter never selects a semantic destination.
 
-Use supported per-turn context delivery, with observational native result details.
+Use supported per-turn model-bound context delivery, with observational native
+result details. `before_agent_start` prepares the current compact body; the
+supported `context` hook places one ephemeral observational custom message only
+in the model-bound projection. Do not return `before_agent_start.message`, append
+a persistent custom-message row or emit a chat/message event for guidance.
+Paseo 0.8.0 maps persistent Pi custom messages to assistant chat text in both live
+and replay paths even when Pi `display:false`; that flag is not invisibility proof.
 Do not retain repeated obsolete context bodies in every later provider request:
 use the supported per-request context hook to keep the latest applicable injected
 CGF context while preserving native evidence and ordinary user/assistant/tool
@@ -129,7 +135,15 @@ response; expose their source/freshness, not a workspace cache or speculative sc
 Pre-model preparation is an actual adapter/runtime operation, not a model tool
 call. Extend only directly affected invocation/result contracts so native origin
 can distinguish a real tool call/result from a pre-model delivery anchored to its
-actual native context message/entry. Never fabricate toolCallId or a terminal tool
+actual non-chat native preparation/projection entry. Keep the invocation and a
+bounded immutable delivery receipt in the existing native custom-entry facility,
+not conversation messages. The receipt binds delivery/invocation/preparation-entry
+identity, source/session/worktree, active ancestry and exact projected body
+bytes/digest. Verify receipt visibility before reuse. “Projected into model-bound
+context” does not claim provider acceptance, semantic compliance or disk durability.
+Per-turn transport data exists only to connect supported preparation and context
+hooks; it is not pending or accepted semantic state. Missing, failed, unknown or
+mismatched projections stay fresh, including after reopen. Never fabricate toolCallId or a terminal tool
 result for automatic delivery. Native ordering, unique invocation identity,
 source/session/worktree checks and successful visible delivery remain required
 for reuse. Keep 64 KiB bounds; unknown/missing/failed delivery disables reuse.
@@ -184,7 +198,14 @@ independent admission, authentic grants, source/privacy/freshness safeguards and
 existing history. Future Initiate/Plan Review actions, all-action orchestration,
 Phoenix, broad tool optimization and shared-rule cleanup remain excluded.
 
-The existing Pi extension is sufficient. Its public documentation and pinned
+The existing Pi extension is sufficient. No Paseo modification, third-party
+patch, system/provider-payload rewrite or extra service is authorized. Preserve
+observational message role/meaning in the model-bound projection; do not promote
+native facts or owner excerpts into higher-priority authority. Deterministic proof
+must cover the actual installed Paseo live/history mapping boundary as well as
+SDK first-request context. Neither guidance nor automatic failures may appear as
+agent-authored chat. Exact CLI examples use stdin (`--state -`) or a filename,
+never inline JSON after `--state`. Its public documentation and pinned
 source establish `before_agent_start` ordering and native custom entries; actual
 first-request delivery and interrupted consumption still require deterministic
 qualification before the owner-approved three-arm model experiment. No support
@@ -200,7 +221,7 @@ claim follows solely from reading the API documentation.
 | Installer and verifier | existing distribution/updater/generator consumers, docs/testing.md, scripts/test-inventory.mjs | Resolve moved payload paths, correct test purposes and retire obsolete route/variant cases |
 | Reviewer and telemetry consumer | existing evidence/capture/manifest, native result schema/telemetry projection | Honest provenance, pending versus actual append, affected receiving contract only; no telemetry-plan mutation |
 
-Documentation proof for the final correction: regenerate directly affected action/journey/owner projections through existing tooling; verify managed block/template parity, actual pre-model versus tool-origin labels, root-relative locators and use from ordinary Pi entry. Keep guidance for question recognition/consumption with establishment and the runtime integration guide; callers retain only their local admission consequence. Change only directly contradictory lifecycle trigger wording, not a broad skill cleanup. Tests and docs/testing.md describe the named pre-model and single-use risks; no new testing guide or inventory subsystem.
+Documentation proof for the final correction: regenerate directly affected action/journey/owner projections through existing tooling; verify managed block/template parity, actual model-bound projection versus real tool-origin labels, live/replayed chat invisibility, root-relative locators and use from ordinary Pi entry. Keep guidance for question recognition/consumption with establishment and the runtime integration guide; callers retain only their local admission consequence. Change only directly contradictory lifecycle trigger wording, not a broad skill cleanup. Tests and docs/testing.md describe the named pre-model and single-use risks; no new testing guide or inventory subsystem.
 
 ## Evidence, acceptance and proof consequences
 

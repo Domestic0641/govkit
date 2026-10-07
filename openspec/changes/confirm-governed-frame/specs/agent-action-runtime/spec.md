@@ -609,3 +609,32 @@ SHALL NOT infer owner intent, mode, target, entry or permission. No timeout.
 #### Scenario: Delayed valid owner answer
 - **WHEN** an unconsumed positively reconstructed question receives its immediately following answer much later
 - **THEN** elapsed wall time alone does not expire the exception
+
+
+### Requirement: Automatic Governance guidance remains model-only context
+
+The qualified Pi adapter SHALL prepare context before the first model request
+and place it only in the supported request-context projection. It SHALL NOT
+return a persistent guidance message, append a custom-message conversation row
+or emit guidance/failure text as user-facing agent chat. Pi display:false SHALL
+NOT substitute for actual qualified-host live/replayed-chat invisibility proof.
+Bounded non-chat native invocation/projection receipts SHALL retain exact source,
+session, worktree, ancestry, preparation identity and projected-body size/digest.
+Missing, failed, uncertain or mismatched projection SHALL disable reuse without
+claiming provider acceptance, semantic compliance or disk durability.
+
+#### Scenario: Live and replayed guidance are not agent messages
+- **WHEN** an ordinary turn receives automatic Governance context
+- **THEN** its first model-bound request contains current instructions, while actual Pi message events and Paseo live/history mappings contain no guidance as assistant chat
+
+#### Scenario: Request-only context retains native evidence
+- **WHEN** the supported context hook projects current guidance
+- **THEN** a matching bounded non-chat native receipt proves preparation/projection ordering and exact body identity without creating a synthetic tool call, conversation message or second state store
+
+#### Scenario: Projection is missing or fails
+- **WHEN** preparation, receipt visibility or request projection is missing, failed or uncertain
+- **THEN** later reuse is suppressed, including after restart, dependent work obeys the failure and no automatic failure guidance appears as agent-authored chat
+
+#### Scenario: Direct submission syntax is executable
+- **WHEN** fresh or changed semantic state is completely authorized
+- **THEN** the supplied contract uses a filename or stdin via --state - rather than inline JSON after --state, and validation requires no preliminary retrieval for syntax
