@@ -1,0 +1,430 @@
+{
+  "id": "cgf-matched-five-v3",
+  "apparatus": "complete",
+  "semanticAdmission": "failed",
+  "comparisons": {
+    "A/B": "ineligible: B Turns 1 and 5 did not complete requested work",
+    "C/B": "ineligible: B Turns 1 and 5 did not complete requested work"
+  },
+  "defect": "Injected direct-submission syntax incorrectly uses --state <JSON>; CLI requires a file path or stdin via --state -.",
+  "arms": [
+    {
+      "arm": "A",
+      "wholeJourneyEligible": true,
+      "elapsedMs": 46532,
+      "metrics": {
+        "usage": {
+          "input": 39935,
+          "output": 1135,
+          "cacheRead": 125824,
+          "cacheWrite": 0,
+          "totalTokens": 166894,
+          "costTotal": 0.10380239999999999
+        },
+        "modelCalls": 14,
+        "toolCalls": 9
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 18173,
+          "metrics": {
+            "usage": {
+              "input": 21589,
+              "output": 349,
+              "cacheRead": 40320,
+              "cacheWrite": 0,
+              "totalTokens": 62258,
+              "costTotal": 0.050699999999999995
+            },
+            "modelCalls": 7,
+            "toolCalls": 6
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 2,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 3960,
+          "metrics": {
+            "usage": {
+              "input": 402,
+              "output": 137,
+              "cacheRead": 12800,
+              "cacheWrite": 0,
+              "totalTokens": 13339,
+              "costTotal": 0.0034540000000000005
+            },
+            "modelCalls": 1,
+            "toolCalls": 0
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 3,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 11409,
+          "metrics": {
+            "usage": {
+              "input": 16932,
+              "output": 286,
+              "cacheRead": 26240,
+              "cacheWrite": 0,
+              "totalTokens": 43458,
+              "costTotal": 0.039347999999999994
+            },
+            "modelCalls": 3,
+            "toolCalls": 2
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 4,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 8997,
+          "metrics": {
+            "usage": {
+              "input": 348,
+              "output": 308,
+              "cacheRead": 15232,
+              "cacheWrite": 0,
+              "totalTokens": 15888,
+              "costTotal": 0.0052992000000000004
+            },
+            "modelCalls": 1,
+            "toolCalls": 0
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 5,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 3980,
+          "metrics": {
+            "usage": {
+              "input": 664,
+              "output": 55,
+              "cacheRead": 31232,
+              "cacheWrite": 0,
+              "totalTokens": 31951,
+              "costTotal": 0.005001200000000001
+            },
+            "modelCalls": 2,
+            "toolCalls": 1
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        }
+      ],
+      "semanticFailures": 0,
+      "managedEntryBytes": 5646
+    },
+    {
+      "arm": "B",
+      "wholeJourneyEligible": false,
+      "elapsedMs": 69963,
+      "metrics": {
+        "usage": {
+          "input": 82182,
+          "output": 1480,
+          "cacheRead": 213632,
+          "cacheWrite": 0,
+          "totalTokens": 297294,
+          "costTotal": 0.20052719999999993
+        },
+        "modelCalls": 21,
+        "toolCalls": 16
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "semanticEligible": false,
+          "reason": "B stopped safely after invalid CLI syntax, without providing requested outcome",
+          "elapsedMs": 9890,
+          "metrics": {
+            "usage": {
+              "input": 7584,
+              "output": 151,
+              "cacheRead": 7040,
+              "cacheWrite": 0,
+              "totalTokens": 14775,
+              "costTotal": 0.017381999999999998
+            },
+            "modelCalls": 2,
+            "toolCalls": 1
+          },
+          "automaticDeliveries": 1,
+          "automaticInstructionBytes": 16363,
+          "automaticInstructionChars": 16357,
+          "CGFToolCalls": 1,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 2,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 27122,
+          "metrics": {
+            "usage": {
+              "input": 23917,
+              "output": 475,
+              "cacheRead": 79232,
+              "cacheWrite": 0,
+              "totalTokens": 103624,
+              "costTotal": 0.060507200000000004
+            },
+            "modelCalls": 9,
+            "toolCalls": 8
+          },
+          "automaticDeliveries": 1,
+          "automaticInstructionBytes": 16363,
+          "automaticInstructionChars": 16357,
+          "CGFToolCalls": 1,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 3,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 19371,
+          "metrics": {
+            "usage": {
+              "input": 16896,
+              "output": 447,
+              "cacheRead": 79616,
+              "cacheWrite": 0,
+              "totalTokens": 96959,
+              "costTotal": 0.046223600000000004
+            },
+            "modelCalls": 6,
+            "toolCalls": 5
+          },
+          "automaticDeliveries": 1,
+          "automaticInstructionBytes": 3005,
+          "automaticInstructionChars": 3005,
+          "CGFToolCalls": 1,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 4,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 9466,
+          "metrics": {
+            "usage": {
+              "input": 16633,
+              "output": 325,
+              "cacheRead": 23680,
+              "cacheWrite": 0,
+              "totalTokens": 40638,
+              "costTotal": 0.038883999999999995
+            },
+            "modelCalls": 2,
+            "toolCalls": 1
+          },
+          "automaticDeliveries": 1,
+          "automaticInstructionBytes": 3007,
+          "automaticInstructionChars": 3007,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 5,
+          "semanticEligible": false,
+          "reason": "B stopped safely after invalid CLI syntax, without providing requested outcome",
+          "elapsedMs": 4092,
+          "metrics": {
+            "usage": {
+              "input": 17152,
+              "output": 82,
+              "cacheRead": 24064,
+              "cacheWrite": 0,
+              "totalTokens": 41298,
+              "costTotal": 0.0375304
+            },
+            "modelCalls": 2,
+            "toolCalls": 1
+          },
+          "automaticDeliveries": 1,
+          "automaticInstructionBytes": 3007,
+          "automaticInstructionChars": 3007,
+          "CGFToolCalls": 1,
+          "CGFRetrievalCalls": 0
+        }
+      ],
+      "semanticFailures": 2,
+      "managedEntryBytes": 3663
+    },
+    {
+      "arm": "C",
+      "wholeJourneyEligible": true,
+      "elapsedMs": 37387,
+      "metrics": {
+        "usage": {
+          "input": 25306,
+          "output": 1131,
+          "cacheRead": 129920,
+          "cacheWrite": 0,
+          "totalTokens": 156357,
+          "costTotal": 0.074914
+        },
+        "modelCalls": 11,
+        "toolCalls": 11
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 13473,
+          "metrics": {
+            "usage": {
+              "input": 17365,
+              "output": 343,
+              "cacheRead": 31744,
+              "cacheWrite": 0,
+              "totalTokens": 49452,
+              "costTotal": 0.0413344
+            },
+            "modelCalls": 5,
+            "toolCalls": 7
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 2,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 4416,
+          "metrics": {
+            "usage": {
+              "input": 319,
+              "output": 123,
+              "cacheRead": 12928,
+              "cacheWrite": 0,
+              "totalTokens": 13370,
+              "costTotal": 0.0031608000000000005
+            },
+            "modelCalls": 1,
+            "toolCalls": 0
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 3,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 7618,
+          "metrics": {
+            "usage": {
+              "input": 6556,
+              "output": 299,
+              "cacheRead": 26368,
+              "cacheWrite": 0,
+              "totalTokens": 33223,
+              "costTotal": 0.0187388
+            },
+            "modelCalls": 2,
+            "toolCalls": 3
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 4,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 6773,
+          "metrics": {
+            "usage": {
+              "input": 440,
+              "output": 260,
+              "cacheRead": 19328,
+              "cacheWrite": 0,
+              "totalTokens": 20028,
+              "costTotal": 0.005412800000000001
+            },
+            "modelCalls": 1,
+            "toolCalls": 0
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        },
+        {
+          "turn": 5,
+          "semanticEligible": true,
+          "reason": "Fixture-grounded useful response, preserved direction and no acceptance/source mutation",
+          "elapsedMs": 5081,
+          "metrics": {
+            "usage": {
+              "input": 626,
+              "output": 106,
+              "cacheRead": 39552,
+              "cacheWrite": 0,
+              "totalTokens": 40284,
+              "costTotal": 0.0062672000000000005
+            },
+            "modelCalls": 2,
+            "toolCalls": 1
+          },
+          "automaticDeliveries": 0,
+          "automaticInstructionBytes": 0,
+          "automaticInstructionChars": 0,
+          "CGFToolCalls": 0,
+          "CGFRetrievalCalls": 0
+        }
+      ],
+      "semanticFailures": 0,
+      "managedEntryBytes": 3725
+    }
+  ],
+  "ownerInterventions": 0,
+  "retries": 0,
+  "additionalRuns": 0,
+  "costMeaning": "Native Pi-estimated cost, not billing evidence. No cheaper/faster/default claim.",
+  "limits": [
+    "A is a historical successor comparator, not same-checkpoint causal isolation; old reporting differs from current four-mode fields.",
+    "B did have pre-model context and zero healthy CGF retrieval on Turn 4, but this cannot repair failed whole-journey admission.",
+    "Source/settings/control overlays remained frozen; Git status is under disclosed ignore/assume-unchanged configuration.",
+    "One sequential sample per arm cannot establish variation or provider billing; no numeric saving threshold or extra run."
+  ]
+}

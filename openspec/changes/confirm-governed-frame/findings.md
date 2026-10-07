@@ -6358,3 +6358,66 @@ no material defect, stop development and return for explicit existing acceptance
 Route now: Change Execute Tasks 54–57 → originating Change Review. Current entry
 remains Change Review; no acceptance, completion or publication follows from
 plan stability. Preserve this reviewed plan checkpoint; execution uses a successor.
+
+
+## CGF-PRIVATE-CONTEXT — owner visibility objection, Stage 2
+
+**Source and authority.** Owner: “Is the injected guidance visible to the user?
+Like as if it was the agent writing? ... If so, that's a problem.” Owner then
+said “Continue.” This authorizes the bounded private-delivery correction within
+CGF, not another model dispatch, acceptance, roadmap change or completion.
+Human entry is context-integrated and this exact supplied finding enters Stage 2;
+no invented Stage 1 review or completed whole delivery is claimed.
+
+**Disposition: accept, blocking plan/runtime correction.** `display:false` on
+a persistent Pi custom message is insufficient on Paseo 0.8.0: both live and
+replayed Pi custom-message mappings emit `assistant_message` text unconditionally.
+The intended model-only context cannot use that chat-message path. Existing SDK
+transport proof omitted the qualified host's user-visible presentation boundary.
+The stdin syntax defect is a separate implementation-only correction already
+fixed deterministically; preserve the failed V3 comparison unchanged.
+
+**Smallest remediation packet.** Change Update must reconcile the current
+proposal, design, directly affected delta requirements/scenarios, tasks,
+Documentation Plan and Evidence and Acceptance Plan. Use supported Pi
+`before_agent_start` to prepare context and supported per-request `context` to
+place one current ephemeral observational message in the model-bound projection,
+without returning a persistent `message`, appending a custom-message history row,
+or emitting a user/assistant/chat event. Retain the same semantic role/meaning.
+Keep compact native invocation and a bounded immutable model-context delivery
+receipt in existing non-chat custom entries, correlated to current session,
+worktree, source, active ancestry, preparation entry and exact delivered-body
+digest/size. Record preparation/projection versus provider acceptance/durability
+truthfully. Verify receipt visibility before qualifying reuse; missing, unknown,
+failed or mismatched projection stays fresh. No synthetic tool IDs or results.
+Per-turn transport data is not a pending/accepted-state store.
+
+Adapt single-use question reconstruction to the non-chat receipt anchor while
+retaining exact completed assistant question identity, native owner consumption,
+pre-reply visible consumption event, failed/interrupted lease closure, new-question
+renewal and all source/session/worktree/discontinuity/bounds safeguards. Do not
+search backward through failure or consumed replies. Preserve model judgment,
+four modes, strict entry, authentic owner authority, independent admission and
+native conversation history. Older injected CGF chat rows are filtered only from
+outgoing projection; historical evidence is not edited or migrated.
+
+**Qualification and boundaries.** Bounded Plan Review must challenge absence of
+live/replayed chat emissions, correct request-only delivery and receipt ordering,
+missing/failed projection and question recovery. Execute must first prove these
+with the real SDK synthetic stream and the installed Paseo Pi live/history mapper
+contracts, without a model, daemon modification, third-party patch, provider
+payload rewrite, new service or separate pending store. Reuse unchanged evidence
+by exact assumptions; repeat only affected transport/receipt/question and host
+visibility checks. Update directly affected installed guidance/projections and
+prepare only changed-assumption HA1–HA3 observations. HA remains open.
+
+**Return route and model boundary.** Change Update → bounded Plan Review →
+qualified Execute → originating Change Review. Another frozen A/B/C generation
+requires exact owner recovery authorization after deterministic/readiness
+qualification; “Continue” is not that authorization. No extra run or optimization
+loop, completion, rollout or roadmap advancement follows.
+
+Writing reconciliation: rewrite “hidden custom injection” as “model-bound context
+without a chat message”; this states the observable boundary rather than relying
+on Pi's display label. Retain native correlation, uncertainty, lease safeguards
+and exact lifecycle/model limits because simplifying them would change meaning.

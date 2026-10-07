@@ -15647,3 +15647,30 @@ structured metric names remain unchanged where frozen; no protected meaning chan
 
 Task 57.2 is now eligible for exactly one three-arm dispatch. No Human Acceptance,
 default promotion, completion or roadmap transition follows from readiness.
+
+
+## CGF-PREMODEL failed delivery and owner visibility finding
+
+V3 ran exactly three fresh A/B/C arms once. Runner completion and owned cleanup
+passed, but B failed semantic admission on Turns 1 and 5 because injected guidance
+incorrectly suggested inline JSON after `--state`. It safely stopped without the
+requested task outcomes. Both whole-journey comparisons are ineligible. Full
+visible results, per-turn admission, metrics and causal limits are preserved in
+`evidence/cgf-matched-five-v3/`; no improvement, default or billing claim follows.
+The exact stdin guidance was corrected under existing Execute authority and all
+64 focused tests, generation check, strict validation and diff check passed.
+This deterministic fix has not received another model run.
+
+The owner then asked whether injection appears as agent-written chat and rejected
+that effect. Static inspection of installed Paseo 0.8.0 confirms both Pi
+`agent.js#handleMessageEnd` and `history-mapper.js#mapCustomMessage` map custom
+message text to `assistant_message` without checking Pi's `display` flag. The
+current candidate therefore fails live and replayed-chat invisibility even though
+Pi-native TUI display is disabled. This is a delivery defect missed by the
+synthetic first-request tests, not a reason to patch Paseo or activate a service.
+
+All three owned subjects were archived; `/proc` inspection found no remaining
+owned process. The exact private A/B/C clones and profiles were removed. No
+credentials enter evidence. V2 negative evidence is unchanged; V3 remains a
+failed generation, never rescored as a corrected pass. No further model run is
+authorized.

@@ -510,6 +510,8 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  const h=harness();h.events.get('session_start')({reason:'startup'});
  const initial=await beforeTurn(h);
  assert.match(initial.message.content,/governance.establish-frame/);
+ assert.match(initial.message.content,/--state -; --state accepts a filename/);
+ assert.doesNotMatch(initial.message.content,/--state <JSON>/);
  const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
  assert.equal(auto.native.origin,'pre-model');assert.ok(auto.native.deliveryId);assert.ok(!Object.hasOwn(auto.native,'toolCallId'));
  assert.equal(auto.result.semanticApplicability,'not-recorded');
@@ -517,6 +519,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
  const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-governed/);
  assert.match(healthy.message.content,/submit complete state directly/);
+ assert.match(healthy.message.content,/printf '%s' '<complete JSON>' \| \.\/osgk governance.confirm-frame establish --state -/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=h.events.get('context')({messages:all}).messages;
  assert.equal(filtered.filter(m=>m.customType==='osgk.cgf').length,1);
