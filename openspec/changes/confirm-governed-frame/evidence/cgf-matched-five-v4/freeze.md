@@ -24,3 +24,12 @@ native target/entry, fresh change preparation, healthy retrieval-free and real s
 checked. Any failure ineligible; partial usage truthful. No metric/default/acceptance/
 completion/roadmap conclusion before presiding Review. Estimated cost is not an invoice.
 Historical A/B confounded; C/B tests automatic vs manual transport, not rule deletion.
+
+
+## Controlling permission correction
+
+The technical freeze does NOT prove owner journey approval. That prior inference was
+withdrawn before dispatch; Task 59.3 open. Readiness now explicitly blocks model run.
+No model generation started. Historical artifacts unchanged; bounded control-fidelity
+qualification is valid. Owner must approve actual V4 journey first, then requalify
+fresh/idle owned subjects and frozen readiness for the still-unused one-time run.

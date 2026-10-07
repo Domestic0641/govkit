@@ -23,8 +23,8 @@
     "hardStopMs": 480000
   },
   "retry": false,
-  "authority": "Owner approved actual V4 journey and one three-arm comparative generation by Please go ahead; no standalone live rerun, retry, pilot, HA or completion.",
-  "status": "Frozen corrected generation; dispatch requires no-model readiness",
+  "authority": "Owner Please go ahead supports comparative preparation; actual V4 journey approval is not explicit and Task 59.3 remains open. Comparative dispatch is BLOCKED until that independent owner gate and current frozen readiness pass. One unused A/B/C model generation, no retry, pilot, HA or completion.",
+  "status": "Technically qualified no-model staging; BLOCKED pending explicit owner actual-V4-journey approval.",
   "fixture": {
     "path": "../cgf-matched-five-v3/evaluation-fixture.md",
     "sha256": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f"

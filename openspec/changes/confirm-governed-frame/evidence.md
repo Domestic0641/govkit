@@ -16455,3 +16455,23 @@ same commands/procedures/validators/source checkpoint as B. No runtime/project b
 change. Update -> Plan Review -> Execute apparatus then originating Review; original
 instruction-only/no-validation results remain historical, not silently called pure
 injection controls. No broader comparator or extra runs introduced.
+
+
+## Permission correction before comparative dispatch
+
+The initial current-turn entry over-read “Please go ahead” as actual V4 transcript
+approval. That inference is withdrawn: the previous recommendation was readiness/
+comparative process advice, not an explicit owner disposition of the actual V4 journey.
+It supports continuing comparative preparation, but does not silently complete Task
+59.3. Reopen 59.3. Earlier current-turn commits/provenance remain visible with this
+explicit correction; no historical live capture changes. Independent owner review
+must approve `cgf-live-correctness-v4-single-journey.md` before comparative dispatch.
+
+Technical readiness qualified three fresh idle A/B/C subjects, existing SDK find,
+C no-automatic-context and retained manual native preparation/validation, frozen
+limits/fingerprints and tool-error stop. ZERO comparative model/provider calls; no
+exclusive dispatch-start marker exists. The staged run is not performance evidence,
+not a completed generation and not acceptance. Freeze ready artifact explicitly blocks
+run until owner journey approval is recorded. Owned idle subjects are archived safely
+on returning control; later authorization needs current readiness requalification
+before the unused once-only dispatch, not a model retry. HA1–HA3 remain independent.

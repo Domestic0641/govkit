@@ -18,8 +18,10 @@
       "session": "01a116a8-6445-7645-9724-98a3bcf256b0"
     }
   ],
-  "protocolHash": "0a84c647370dc6e6420f211d3c319316e3077d07ec95e5be7fb0b21881526329",
-  "runnerHash": "5145cec6d1b347e75895a6c7a8da9441758eb9d861d27a5e57915838662643f1",
+  "protocolHash": "384a99936221796852a0cef22b39cb8fafa909e5deb0a01c9772736ff15b587e",
+  "runnerHash": "0388ceef4163149c29c47bad04cd44a7e756b424c061dca16b60c229203fb8bd",
   "prepareHash": "cb55b8ab0ae9283dff18425833383b4ccdee8b1dbc871b20fb330142ebb85fba",
-  "stagingHash": "5e63e214558508576a78f0f50aaf7f90fec77b457ce98ccb776cc7f09af9a79c"
+  "stagingHash": "5e63e214558508576a78f0f50aaf7f90fec77b457ce98ccb776cc7f09af9a79c",
+  "ownerJourneyApproved": false,
+  "dispatchAdmitted": false
 }

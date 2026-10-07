@@ -3694,3 +3694,15 @@ and apparatus, test C no-injection/native validation without a model, then exact
 A/B/C dispatch. Current-code arm must prove all five outcomes before any efficiency
 admission; record partial/failed runs rather than retry. Existing fixture/observer/
 metrics runner sufficient. Ultimate originating Change Review owns admission.
+
+
+### Authority gate correction
+
+The prior bounded review's control-fidelity decision stands, but its assertion that
+actual owner V4 journey approval was supplied by “Please go ahead” is invalid. Stage 2
+corrects that over-read before any model dispatch: Task 59.3 remains open, actual
+transcript approval required, paid comparison blocked. Technical preparation is not
+admission/acceptance and no native readiness result can grant permission. Preserve
+setup artifacts and historical runs; safely archive owned idle subjects. No retry,
+extra test, HA or completion inference. This explicit correction controls preceding
+current-turn review/authority language.
