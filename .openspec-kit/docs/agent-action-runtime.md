@@ -196,7 +196,9 @@ Receipt visibility proves prepared request projection, not provider acceptance o
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
 the same assembly as manual invocation. Healthy continuation is thin: changed or uncertain mode/frame/entry directs
-on-demand full establishment preparation. Establishment alone owns full stdin
+on-demand full establishment preparation without `--state`, even when earlier
+instructions remain in context. Use newly returned observations before submission;
+a cached result is not fresh preparation. Establishment alone owns full stdin
 submission and clarification instructions; continuation includes no contract
 body and the adapter owns no semantic instruction copy. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may

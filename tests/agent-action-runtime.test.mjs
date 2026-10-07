@@ -517,7 +517,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
  const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-governed/);
- assert.ok(!healthy.message.content.includes("--state"));
+ assert.ok(!healthy.message.content.includes("establish --state -"));
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
@@ -666,7 +666,7 @@ test('injected and manual confirmation have exact semantic parity at matched nat
   const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
   const manualText=manual.result.content[0].text, injectedText=injected.message.content;
   if(mode!=='fresh') {
-   assert.ok(!manualText.includes('--state'),'healthy context must not include submission syntax');
+   assert.ok(!manualText.includes('establish --state -'),'healthy context must not include submission syntax');
    assert.ok(!manualText.includes('Confirmation submission contract'));
    assert.ok(!manualText.includes('### Governed target candidates'));
    assert.match(manualText,/governance.confirm-frame establish/,'thin context directs on-demand preparation');
@@ -753,7 +753,7 @@ test('explicit full establishment preparation retires thin context without valid
   h.events.get('session_start')({reason:'startup'});
   assert.ifError((await h.call('establish',semantic('governed'))).error);
   const thin=await beforeTurn(h,'Synthetic changed intent; no model or authority.');
-  assert.ok(!thin.message.content.includes('--state'));
+  assert.ok(!thin.message.content.includes('establish --state -'));
   fail=true;const full=await h.call('establish');assert.ifError(full.error);
   assert.equal(full.result.details.osgk.status,'prepared');
   assert.ok(!full.result.details.osgk.determination,'preparation must not validate a new determination');

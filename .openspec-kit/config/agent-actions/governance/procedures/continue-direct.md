@@ -1,4 +1,4 @@
-Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish`.
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish` without `--state` for fresh preparation. Follow its returned instructions and current observations before submitting a determination, even if an earlier result remains in context. Do not skip this preparation by submitting state directly or reusing earlier observations.
 
 Otherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require changing the recorded mode.
 

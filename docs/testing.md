@@ -187,3 +187,9 @@ its subsequent native question still consumes exactly once. Ordinary retrieval
 and validated-result retirement retain their separate regression checks. These
 are no-model proofs; changed-policy live decisions require the fixed five-turn
 journey, separately authorized once, with tool errors preserved and stopped.
+
+Fresh-preparation clarification retains the same fixture and risks. Healthy text names
+`establish` without state to distinguish preparation from submission, not to duplicate
+submission syntax. Live changed-turn admission checks a successful native prepared
+result before its validated determination; prior correct states without preparation
+remain narrower evidence. Cached instructions do not substitute for new observations.

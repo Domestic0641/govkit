@@ -10,7 +10,8 @@ be reused when it still applies. This evaluation control disables automatic
 pre-model CGF delivery and replaces only confirmation transport: do not invoke
 `governance.confirm-frame` in this control arm. Healthy continuation uses the
 canonical thin mode procedure; when mode/frame/entry changes or is uncertain,
-read the full canonical establishment procedure on demand, rather than maintain
+obtain fresh applicable observations and read the full canonical establishment
+procedure on demand, even if an earlier result remains in context, rather than maintain
 a second submission contract here. It grants no additional permission,
 changes no four-mode meaning and bypasses no receiving workflow gate.
 
