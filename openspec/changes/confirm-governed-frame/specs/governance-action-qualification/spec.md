@@ -21,13 +21,13 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 - **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
 
 
-### Requirement: Full frame resolution receives governed-target acquisition
+### Requirement: Target evidence is available through pure on-demand observation
 
-Normal compact Establish and common Continue SHALL NOT unconditionally deliver target.catalog. Resolve Frame SHALL receive compact kind/identity/source/branch evidence and actual coverage for new/existing roadmap/change/improvement acquisition when discovery, ambiguity, existence, archive status or source coverage materially affects determination. Failed/incomplete sources remain limitations, not absence proof; branch remains candidate evidence only; new/existing is derived, not stored. Facts SHALL NOT carry readiness/progress/review/delivery/acceptance or raw owner messages. GOVERNED semantic submission SHALL independently collect and validate current target evidence for target/entry compatibility, archive/source conditions and selected-target integrity whether or not model-visible catalog preparation occurred. Removing normal catalog delivery SHALL NOT weaken native qualification. Healthy continuation SHALL not collect/display acquisition merely because the catalog exists. Required core/current-state observations remain once with actual provenance, no speculative cache or repeated identity blocks. Resolve points to Facts → target.catalog, preserves concise grouped identifiers, preferred observed location and coverage limitations with full provenance/audit. Branch changes alone choose neither mode nor acquisition.
+target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing local/worktree/fetched-ref grouping/default-placement/title/audit/source coverage implementation remains; no index, fetch or collector redesign is required.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
-- **THEN** Resolve exposes required evidence and asks without branch-based tie breaking
+- **THEN** the ordinary procedure retrieves pure target evidence and asks the owner without branch-based tie breaking
 
 #### Scenario: Branch differs from owner target
 - **WHEN** the owner names roadmap while branch suggests change foo
@@ -47,7 +47,20 @@ Normal compact Establish and common Continue SHALL NOT unconditionally deliver t
 
 #### Scenario: Exact owner-named target
 - **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
-- **THEN** compact Establish/Continue need not display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
+- **THEN** Establish/selected Continue need not retrieve or display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
+
+#### Scenario: Pure target lookup
+- **WHEN** actions facts --fact target.catalog is invoked with or without --json
+- **THEN** existing collector/validator/presenter returns repository evidence and coverage limitations without state/preparation/session append/network or authority
+
+#### Scenario: New versus existing needs evidence
+- **WHEN** owner intent names a target whose new/existing status materially affects its interpretation
+- **THEN** the model retrieves target evidence or asks the owner, while complete GOVERNED submission independently validates current existence/entry evidence
+
+#### Scenario: Prior lookup does not qualify submission
+- **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
+- **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
+
 
 ### Requirement: Each fact owns one reusable presentation
 
@@ -81,32 +94,21 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **WHEN** either stage renders multiline frame evidence or Git porcelain with meaningful leading spaces
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
-### Requirement: Presentation participates in current qualification integrity
+### Requirement: Presentation and direct submission preserve current qualification integrity
 
-Preparation SHALL expose loaded source identity and declared bounded facts for
-optional recording. Submission SHALL directly validate complete current input,
-required repository/worktree/branch and selected target/entry facts and source
-integrity. Native identity qualifies history reuse, not owner authority. Missing
-preparation/history SHALL cause fresh preparation or complete current checks, not
-a history-token requirement or failure of otherwise valid current confirmation.
-Stale or conflicting preparation SHALL refuse without public model-copied
-hash/generation tokens. There SHALL be no separate observation note or semantic
-generation. Canonical rules remain stable within supported sessions; every loaded
-child participates in source integrity without hot reload, transitive rule-body
-injection or version service. Sequential pending association SHALL be explicit;
-unsupported overlap SHALL be disclosed/refused without claiming unproved protection.
+Pure fact presentation SHALL preserve actual value/provenance/limitations and grant no semantic state or authority. Semantic submission SHALL independently validate complete current input, required location/source and GOVERNED selected target/entry/archive/stability facts. Native identity qualifies history reuse, not authority. No semantic prepared status, prior.preparation fact hash/source binding or no-state preparation is a submission prerequisite. Automatic private pre-model delivery/receipts and source identity SHALL remain, as SHALL currentDelivery retirement on successful validation, history/context checks, one-use native question/consumption and failure/no-resurrection. Source integrity changes and consequential named current recheck changes SHALL refuse without silent rebase; no public copied hash/generation token, note, hot reload or version service is introduced. Unverified history/overlap disables reuse without blocking otherwise sufficient independent current validation or claiming unproved protection.
 
 #### Scenario: Bounded source integrity differs before write
-- **WHEN** loaded definition/source identity changes after preparation
+- **WHEN** loaded definition/source identity changes after loading
 - **THEN** successful determination recording refuses without silent rebase or live-rule orchestration
 
-#### Scenario: Preparation context is stale
-- **WHEN** native binding or relevant selected facts changed before submission
-- **THEN** submission refuses rather than projecting stale facts as current authority
+#### Scenario: Current selected evidence changes
+- **WHEN** relevant source/location/selected-target observations change during submission
+- **THEN** current named rechecks refuse without projecting stale facts as authority or relying on preparation
 
-#### Scenario: Current preparation conflicts
-- **WHEN** another same-session unresolved determination or conflicting preparation intervenes
-- **THEN** native sequential association is unverified or rejected rather than an arbitrary latest-log authorization
+#### Scenario: Current native context is unverified
+- **WHEN** a later unresolved invocation or incompatible native source/session/worktree/ancestry intervenes
+- **THEN** history reuse is unverified or rejected without arbitrary latest-log authority; complete independent current validation remains available
 
 ### Requirement: Make fact declarations enforceable
 
@@ -233,7 +235,7 @@ that require it. Each fact SHALL retain its own projection, validation,
 provenance, freshness, applicability, and typed failure contract. The mapping
 SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
 generic cache, or a dataflow engine.
-Applicability SHALL NOT imply selection. Frame confirmation, establishment preparation/submission,
+Applicability SHALL NOT imply selection. Frame confirmation, direct establishment submission,
 and pure rendering SHALL each declare and honor their
 own exact selection before suppliers run. Governance SHALL NOT select full
 OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
@@ -254,7 +256,7 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 #### Scenario: Intended target differs from the candidate
 - **WHEN** the newest request concerns target B while the bound candidate and
   stored target-specific observations concern target A
-- **THEN** no A-specific facts validate B; when the agent resolves identity and permission clearly it may submit B directly, and native validation collects/rechecks only current B evidence and required dependencies; unresolved B identity uses Resolve before dependent work
+- **THEN** no A-specific facts validate B; when the agent resolves identity and permission clearly it may submit B directly, and native validation collects/rechecks only current B evidence and required dependencies; unresolved B identity uses pure target evidence or owner clarification before dependent work
 
 #### Scenario: Governance does not perform lifecycle admission
 - **WHEN** confirmation, establishment, or rendering needs no
@@ -263,7 +265,7 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
   not invoked, while a later selected lifecycle performs its required checks
 
 #### Scenario: Branch changes while HEAD or progress is irrelevant
-- **WHEN** the actual branch differs from a preparation’s recorded factual context
+- **WHEN** the actual branch changes across the submission current-location recheck
 - **THEN** stale submission refuses, while branch alone does not choose mode/target; a changed worktree or native conversation branch requires fresh determination, and HEAD/task-progress/unrelated-file change alone does not invent authority
 
 #### Scenario: A workflow selects downstream facts
@@ -313,17 +315,7 @@ Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity
 
 ### Requirement: Governance qualification uses ordered proof gates
 
-Corrected confirmation qualification SHALL establish mechanical injection/manual
-parity before separately authorized live correctness, and live correctness plus
-owner review of actual transcripts against the approved agent journey before
-comparative evaluation. Matched state, sources and observations SHALL produce
-identical selected action, instruction, delivered fact and rule content; only
-explicitly enumerated transport recording metadata MAY differ. Extra semantic
-instructions SHALL NOT be normalized away. Actual transcripts SHALL preserve
-chronological prompts, tool calls/results, agent replies and failures, with internal
-model context separately labelled and synthetic captures clearly distinguished.
-Failures, missing evidence or unreviewed journey fidelity SHALL stop advancement.
-Process approval SHALL NOT constitute run authority or Human Acceptance.
+Qualification SHALL follow four owner-required gates: actual rendered Establish/four Continue/four post-validation/target facts/representative journey for explicit owner review; then focused fixtures including conditional composition/manual-injected parity and native safety; then separately authorized isolated live correctness/full trace review; then separately authorized controlled A/B after correctness and applicable footer/telemetry/readiness gates. Preparing source renders/syntax checks SHALL NOT close fixture qualification or infer owner review. Matched source/state/observations SHALL produce identical selected action/procedure/rules/facts on manual and injected paths, except explicitly enumerated truthful transport metadata; extra instructions SHALL NOT be normalized away. Each continuation SHALL share one procedure/rules once and only its matching fragment; post-validation only matching mode. Live chronological prompts/tools/results/replies/failures and separately labelled private context SHALL be preserved with source association and synthetic/capture distinctions. Failures, missing evidence or unreviewed owner journey fidelity SHALL stop advancement. Process/plan approval supplies no implementation/run/HA/acceptance/default authority and no automatic retry/optimization loop.
 
 #### Scenario: Mechanical parity exposes additional instructions
 - **WHEN** injected and manually invoked Governance outputs are compared under matched inputs
@@ -336,6 +328,10 @@ Process approval SHALL NOT constitute run authority or Human Acceptance.
 #### Scenario: Comparative evaluation waits for transcript review
 - **WHEN** live correctness fails or the owner has not reviewed the actual transcripts for journey fidelity
 - **THEN** comparative evaluation does not start, regardless of technical completion or projected efficiency
+
+#### Scenario: Owner rendered review precedes fixtures
+- **WHEN** the corrected source has generated all nine action views, pure target facts and representative journey
+- **THEN** those actual renders and each continuation's other-fragment absence are presented for explicit owner review before fixture qualification begins
 
 ## REMOVED Requirements
 
