@@ -9,7 +9,7 @@
 
 ## What this action requests
 
-- **Facts shown to the agent:** None requested by this action.
+- **Facts shown to the agent:** `git.branch`
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
@@ -47,6 +47,20 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
 
 ## Editable sources
 

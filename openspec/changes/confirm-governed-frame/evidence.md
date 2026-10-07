@@ -15706,3 +15706,50 @@ uncertain receipts remain fresh across reopen and cannot revive consumed questio
 No roadmaps, third-party changes, model rerun or acceptance authority is added.
 Writing reconciliation retained exact failure/authority conditions after simplifying
 the practical boundary to “model sees context; owner chat does not.”
+
+
+## CGF-PRIVATE-CONTEXT execution return — Tasks 58.1–58.3
+
+Implemented from stable Plan Review `fff19db8` using the existing Pi before-start
+and request-context hooks. Guidance/failure text is projected only into outgoing
+model context; no persistent custom message or message event is emitted. Exact
+bounded non-chat receipts replace the chat anchor and state preparation/projection,
+not provider acceptance or durability. Native single-use question reconstruction
+now uses those receipts; all earlier lease/source/binding/failure protections remain.
+The existing required branch observation is declared visible on continuations,
+removing an unnecessary second lookup without new collection or cache.
+
+`evidence/cgf-private-context/` preserves real SDK synthetic requests, actual
+message-event/history captures, installed Paseo 0.8.0 live/history mapper method
+checks, positive leaking-old-path control and source hashes. 65 focused and 25
+fast/fact-catalog tests passed. Two healthy requests and one refused-receipt
+failure receive private context; none emits guidance/failure into native messages
+or host live/replay mappings. No model request or new experiment was dispatched.
+Strict validation, generation check, managed parity, documentation links and diff
+check passed. Added runtime visibility scenarios and modified canonical-delivery
+scenario are prospective requirements; no accepted scenario was removed.
+
+Smallest-design reconciliation: existing before-start preparation plus context
+projection satisfies private delivery without changing message role or patching
+Paseo. One bounded receipt per preparation supplies correlation; it is not semantic
+state. SDK-native source/lifecycle checks and explicit failure records keep missing
+or uncertain projection fresh across restart. No extra framework or state service.
+
+Execution-owned writing reconciliation: runtime guide replaces “matching native
+custom message” with “matching non-chat projection receipt,” then explains why
+display:false is insufficient. Getting-started/install guidance distinguishes
+internal model context from live/replayed chat; testing guidance names actual
+SDK/host-contract evidence and its no-model limitation. The effect catalog now
+includes projection evidence within the existing append capability. Commands,
+source-owned guards, origin/receipt fields and failure/authority conditions were
+retained after comparison. Generated owner/action views are projections, not
+independent rules. The assessment leads with the practical private-chat result
+and retains the unqualified live-model/acceptance boundary.
+
+Private implementation/documentation/mechanical correction is delivered; whole
+CGF comparison proof and Tasks 57.2–57.3 remain unresolved after failed V3. HA1–HA3
+remain open, with only transport/native-inspection assumptions needing renewed
+observation. Source management and native uncertainty/durability distinctions are
+preserved. The roadmap Item 1 stays Active with its existing Change Review pointer.
+Return automatically to originating Change Review for bounded scope review and
+exact model recovery authority; no completion or roadmap transition.

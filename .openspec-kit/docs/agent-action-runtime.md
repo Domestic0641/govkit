@@ -185,8 +185,16 @@ quota, expiry, cleanup lock, sequence allocator or transaction guarantee.
 
 Only a matching current-branch determination with a visible terminal native tool
 result can inform continuation. Pre-model instruction invocations instead require
-a matching later native custom message, unique delivery identity and active ancestry.
-Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
+a matching later non-chat native projection receipt, unique delivery identity and active ancestry.
+Preparation uses `before_agent_start`; `context` adds one ephemeral observational
+message only to the model-bound projection. No persistent guidance message or Pi
+message event is emitted. Paseo 0.8.0 live/history mappings ignore Pi display:false
+and would show persistent custom messages as agent chat; the private projection
+does not reach those mappings. Non-chat `osgk.cgf-delivery` receipts bind preparation
+entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
+Receipt visibility proves prepared request projection, not provider acceptance or
+disk durability. Failure/uncertainty/missing projection disables reuse across
+reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from
 outgoing requests, never from native history or other instructions. A later non-governed determination replaces

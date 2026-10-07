@@ -399,7 +399,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | --- | --- |
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-governed.md](../../../config/agent-actions/governance/procedures/continue-governed.md) |
-| Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
+| Facts shown | `git.branch` Collected through the shared catalog only if missing. |
 | Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
 | Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
 | Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
@@ -435,6 +435,20 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
 
 </details>
 

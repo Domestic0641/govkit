@@ -334,8 +334,9 @@ export function registerActionBash(pi: ExtensionAPI) {
   let eventReason = "startup";
   let active = false;
   let historyUncertain = false;
-  let currentDeliveryId: string | null = null;
+  let currentDelivery: any = null; // Current turn transport only, never semantic/pending state.
   pi.on("session_start", (event: any) => {
+    currentDelivery = null;
     // Process startup is neutral: reuse still requires the native history
     // validator. Explicit discontinuities remain fresh.
     forceFresh = !["startup", "resume", "reload"].includes(event.reason ?? "startup");
@@ -343,13 +344,14 @@ export function registerActionBash(pi: ExtensionAPI) {
     eventReason = event.reason ?? "startup";
   });
   pi.on("session_tree", () => {
+    currentDelivery = null;
     forceFresh = true;
     historyUncertain = false;
     eventReason = "tree";
   });
   // Also cover fork/switch requests before the matching session_start arrives.
   for (const event of ["session_before_fork", "session_before_switch"] as const) pi.on(event, () => {
-    forceFresh = true; eventReason = event;
+    currentDelivery = null; forceFresh = true; eventReason = event;
   });
   async function envelopeFor(ctx: any, correlation: any) {
     const manager = ctx.sessionManager;
@@ -358,7 +360,11 @@ export function registerActionBash(pi: ExtensionAPI) {
     const {nativeDeliveries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/confirmation.mjs")).href);
     const deliveryIds = nativeDeliveries(branch);
     const lastDetermination = branch.findLastIndex((entry: any) => entry.customType === "osgk.action" && entry.data?.result?.determination);
-    const failedDelivery = branch.some((entry: any, index: number) => index > lastDetermination && entry.type === "custom_message" && entry.customType === "osgk.cgf" && !deliveryIds.includes(entry.details?.deliveryId));
+    const lastOwner = branch.findLastIndex((entry: any) => entry.type === "message" && entry.message?.role === "user");
+    const priorMessage = branch.slice(0,lastOwner).findLastIndex((entry: any) => entry.type === "message");
+    const continuedQuestion = branch.slice(priorMessage+1,lastOwner).some((entry: any) => entry.customType === "osgk.cgf-question-consumed");
+    const missingProjection = lastOwner > lastDetermination && !continuedQuestion && !branch.slice(lastOwner+1).some((entry: any) => entry.customType === "osgk.cgf-delivery" && deliveryIds.includes(entry.data?.deliveryId));
+    const failedDelivery = missingProjection || branch.some((entry: any, index: number) => index > lastDetermination && entry.type === "custom" && entry.customType === "osgk.cgf-failed");
     let entries = branch.filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action").map((entry: any) => ({id: entry.id, data: entry.data}));
     const {relevantNativeEntries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/working-session.mjs")).href);
     entries = relevantNativeEntries(entries, resultCallIds, deliveryIds);
@@ -374,10 +380,45 @@ export function registerActionBash(pi: ExtensionAPI) {
       paseoAgent: process.env.PASEO_AGENT_ID ?? null,
     };
   }
-  pi.on("context", (event: any) => ({messages: event.messages.filter((message: any) =>
-    message.role !== "custom" || message.customType !== "osgk.cgf" || message.details?.deliveryId === currentDeliveryId)}));
+  function markProjectionFailure(ctx: any, diagnostic: string) {
+    historyUncertain = true;
+    try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024)}); }
+    catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
+  }
+  pi.on("context", async (event: any, ctx: any) => {
+    const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
+    if (!currentDelivery) return {messages};
+    const delivery = currentDelivery;
+    try {
+      if (Buffer.byteLength(delivery.message.content) > 64 * 1024) throw new Error("osgk-context-body-too-large");
+      if (delivery.record && delivery.historyRecorded === true) {
+        const {createHash} = await import("node:crypto");
+        const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+        if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree
+          || await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
+        const receipt = {schema:"osgk-cgf-delivery/v1",scope:"model-bound-context-projection",providerAcceptance:"not-observed",durability:"unknown",deliveryId:delivery.record.native.deliveryId,invocationId:delivery.record.invocationId,
+          preparationId:delivery.preparationId,sessionId:delivery.record.native.sessionId,worktree:delivery.record.worktree,
+          sourceIdentity:delivery.record.sourceIdentity,outputSha256:delivery.record.output.sha256,
+          bodyBytes:Buffer.byteLength(delivery.message.content),bodySha256:createHash("sha256").update(delivery.message.content).digest("hex")};
+        let visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
+        if (visible.length === 0) {
+          pi.appendEntry("osgk.cgf-delivery", receipt);
+          visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
+        }
+        if (visible.length !== 1 || JSON.stringify(visible[0].data) !== JSON.stringify(receipt)) throw new Error("osgk-context-receipt-uncertain");
+        const {nativeDeliveries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/confirmation.mjs")).href);
+        if (!nativeDeliveries(ctx.sessionManager.getBranch()).includes(receipt.deliveryId)) throw new Error("osgk-context-receipt-unverified");
+      }
+      // Projection only: no Pi message event or persistent custom-message row.
+      return {messages:[...messages,delivery.message]};
+    } catch (error) {
+      markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
+      currentDelivery = {message:{role:"custom",customType:"osgk.cgf",display:false,content:"Automatic Governance context projection failed. Stop dependent work and report the failure; do not infer a reusable frame or replay effects."}};
+      return {messages:[...messages,currentDelivery.message]};
+    }
+  });
   pi.on("before_agent_start", async (_event: any, ctx: any) => {
-    currentDeliveryId = null;
+    currentDelivery = null;
     try {
       const base = resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime");
       const {randomUUID} = await import("node:crypto");
@@ -402,6 +443,7 @@ export function registerActionBash(pi: ExtensionAPI) {
       const {runConfirmFrame} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/config/agent-actions/governance/command.mjs")).href);
       const result = await runConfirmFrame([], ctx.cwd, () => {throw new Error("unexpected-pre-model-input");}, {native, loaded, sourceIdentity});
       const record = result.invocation;
+      let preparationId: string | null = null;
       let historyRecorded: boolean | "unknown" = false;
       let reason = native.reason ?? "Native invocation unavailable.";
       if (record && native.verified) {
@@ -409,22 +451,22 @@ export function registerActionBash(pi: ExtensionAPI) {
           pi.appendEntry("osgk.action", record);
           const visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action" && entry.data?.invocationId === record.invocationId);
           historyRecorded = visible.length === 1 ? true : "unknown";
-          reason = historyRecorded === true ? "Pre-model invocation visible in native memory; Pi owns message delivery and disk persistence." : "Native append visibility is ambiguous.";
+          preparationId = visible.length === 1 ? visible[0].id : null;
+          reason = historyRecorded === true ? "Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability." : "Native append visibility is ambiguous.";
         } catch { historyRecorded = "unknown"; reason = "Pre-model append failed or listener threw; no automatic retry."; }
       }
       if (historyRecorded !== true) historyUncertain = true;
       else forceFresh = false;
       const {renderActionDelivery} = await import(pathToFileURL(resolve(base, "render.mjs")).href);
-      currentDeliveryId = envelope.deliveryId;
-      return {message: {customType: "osgk.cgf", display: false,
+      currentDelivery = {record, loaded, preparationId, historyRecorded, message: {role:"custom", customType: "osgk.cgf", display: false,
         content: "Automatic pre-model Governance context (not a tool invocation). Follow this result before dependent work. Do not retrieve CGF on a healthy continuation. Decide semantic applicability from the current owner message. For a fresh or changed mode/target/entry, submit complete state directly by piping JSON to ./osgk governance.confirm-frame establish --state -; --state accepts a filename or '-' for stdin, never inline JSON. Example: printf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -. No retrieval for syntax is required. Non-governed input is {\"workingMode\":\"operate|direct|read-only\"} (choose one). GOVERNED input is {\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}. Check .openspec-kit/standards/governed-routing.md#working-mode-transition-approval and #entry-routes for a genuine change; receiving workflow admission stays independent. If CGF cannot finish without an owner answer, end with exactly one line: Governance clarification: <specific question>? This marker declares unfinished confirmation, not lifecycle readiness.\n\n" + renderActionDelivery(result.presentation, {historyRecorded, reason}),
         details: {deliveryId: envelope.deliveryId, invocationId: record?.invocationId ?? null, osgk: {...result, renderedAgent: undefined, presentation: undefined, invocation: undefined, historyRecorded, historyReason: reason, historyDurability: "unknown", effects: [{id:"native-action-entry-append",attempted:Boolean(record && native.verified),outcome:historyRecorded===true?"performed":historyRecorded===false?"unavailable":"uncertain",durability:"unknown",reason}]}}}};
+      return;
     } catch (error) {
-      historyUncertain = true;
-      currentDeliveryId = "failed-pre-model";
-      return {message: {customType: "osgk.cgf", display: false,
-        content: `Automatic Governance preparation failed: ${error instanceof Error ? error.message : "unknown"}. Stop dependent work and report the failure. Do not infer a reusable frame or replay effects.`,
-        details: {deliveryId: currentDeliveryId}}};
+      markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
+      currentDelivery = {message:{role:"custom",customType:"osgk.cgf",display:false,
+        content:`Automatic Governance preparation failed: ${error instanceof Error ? error.message : "unknown"}. Stop dependent work and report the failure. Do not infer a reusable frame or replay effects.`}};
+      return;
     }
   });
   const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number())});

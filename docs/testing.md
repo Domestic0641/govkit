@@ -139,10 +139,19 @@ The identifier-only refinement also checks Bug/Feature path grouping, omission o
 
 The existing runtime integration tests now use the real Pi SDK with a synthetic
 stream function to check hook order and first-request context without a model
-request. They also check pre-model versus tool origin, direct submission, healthy
+request. They also check request-only projection, bounded non-chat receipts, missing/failed
+projection across reopen, zero native guidance-message events/history rows,
+pre-model versus tool origin, direct submission, healthy
 continuation without retrieval, filtering old context without history edits, and
 exact single-use questions after renewal, failed append, source drift or
 interruption. Run these checks when changing delivery or question handling. Reuse
 the existing bounded fixture; reconsider its setup if Pi exposes a smaller native
 contract. Synthetic responses do not prove model judgment or cost improvement;
 the frozen three-arm comparison remains a separate delivery obligation.
+
+The change-local private-delivery qualification applies the installed Paseo 0.8.0
+Pi live/history mapper methods to that real SDK synthetic capture. A positive
+control proves display:false custom messages would be rendered as assistant chat;
+the private path supplies no guidance to either mapper. This is supported-host
+contract proof without a model, UI automation or daemon modification, not a live
+model-run acceptance claim.

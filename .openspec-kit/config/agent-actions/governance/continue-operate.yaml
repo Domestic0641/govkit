@@ -1,6 +1,7 @@
 id: "governance.continue-operate"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-operate.md"
-facts: []
+facts:
+  - "git.branch"
 rules:
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "determine-the-current-working-mode-and-governed-frame"

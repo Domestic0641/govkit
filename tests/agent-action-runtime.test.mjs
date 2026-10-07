@@ -72,12 +72,11 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
 }
 async function beforeTurn(h, prompt = 'Synthetic owner direction') {
  const prepared = await h.events.get('before_agent_start')({prompt}, h.ctx);
+ assert.equal(prepared,undefined,'CGF must not return a persistent chat message');
  h.manager.appendMessage({role:'user',content:prompt,timestamp:Date.now()});
- if (prepared?.message) {
-  const message = prepared.message;
-  h.manager.appendCustomMessageEntry(message.customType,message.content,message.display,message.details);
- }
- return prepared;
+ const projection = await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ const message = projection.messages.findLast(m=>m.role==='custom'&&m.customType==='osgk.cgf');
+ return message?{message}:undefined; // Inspect projection, never append it to history.
 }
 function assistantQuestion(h, text = 'Governance clarification: Which target should I use?', stopReason = 'stop') {
  return h.manager.appendMessage({role:'assistant',content:[{type:'text',text}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason,timestamp:Date.now()});
@@ -347,18 +346,18 @@ test('declared rules are served as bodies or deduplicated references and anchors
  finally {await writeFile(path,source);}
 });
 
-test('owner branch visibility edit preserves continuation route without command edits',async()=>{
+test('owner visible-fact edit preserves continuation route without command edits',async()=>{
  const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml');
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replace('facts: []','facts:\n  - "git.branch"'));
+  await writeFile(path,original.replace('facts:\n  - "git.branch"','facts: []'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);
-  assert.ok(changed.result.content[0].text.includes('## Facts'));
-  assert.ok(changed.result.content[0].text.includes('change/confirm-governed-frame'));
-  assert.ok(!baseline.result.content[0].text.includes('## Facts'));
+  assert.ok(!changed.result.content[0].text.includes('## Facts'));
+  assert.ok(baseline.result.content[0].text.includes('change/confirm-governed-frame'));
+  assert.ok(baseline.result.content[0].text.includes('## Facts'));
   assert.equal(await readFile(commandPath,'utf8'),commandSource);
  } finally {await writeFile(path,original);}
  assert.equal(await readFile(path,'utf8'),original);
@@ -521,9 +520,10 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.match(healthy.message.content,/submit complete state directly/);
  assert.match(healthy.message.content,/printf '%s' '<complete JSON>' \| \.\/osgk governance.confirm-frame establish --state -/);
  const all=h.manager.buildSessionContext().messages;
- const filtered=h.events.get('context')({messages:all}).messages;
+ const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
  assert.equal(filtered.filter(m=>m.customType==='osgk.cgf').length,1);
- assert.equal(all.filter(m=>m.customType==='osgk.cgf').length,2);
+ assert.equal(all.filter(m=>m.customType==='osgk.cgf').length,0);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,2);
  assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'),all.filter(m=>m.customType!=='osgk.cgf'));
  const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
  assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-operate/);
@@ -534,7 +534,7 @@ test('exact Governance questions consume once; failed or interrupted turns canno
  const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);const q=assistantQuestion(h);
  assert.equal(await beforeTurn(h,'target-a'),undefined);
  const consumed=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed');assert.equal(consumed.length,1);assert.equal(consumed[0].data.questionId,q);
- assert.equal(h.events.get('context')({messages:h.manager.buildSessionContext().messages}).messages.filter(m=>m.customType==='osgk.cgf').length,0);
+ assert.equal((await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages.filter(m=>m.customType==='osgk.cgf').length,0);
  const failure=await h.call('establish',{workingMode:'unknown'});assert.ok(failure.error);
  assert.match((await beforeTurn(h,'Try again')).message.content,/governance.establish-frame/);
  const interrupted=harness();interrupted.events.get('session_start')({reason:'startup'});await beforeTurn(interrupted);assistantQuestion(interrupted);
@@ -569,11 +569,14 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
  const model=runtime.getModel('anthropic','claude-opus-4-5');assert.ok(model);
  const settings=SettingsManager.inMemory({retry:{enabled:false},compaction:{enabled:false},packages:[]});
  const manager=SessionManager.create(fixture,join(agentDir,'sessions'));
- const loader=new DefaultResourceLoader({cwd:fixture,agentDir,settingsManager:settings,noExtensions:true,noSkills:true,noContextFiles:true,noPromptTemplates:true,noThemes:true,extensionFactories:[registerActionBash]});
+ let failReceipt=false;
+ const privateFactory=pi=>registerActionBash({...pi,appendEntry:(type,data)=>{if(failReceipt&&type==='osgk.cgf-delivery')throw Error('Synthetic refused projection receipt');pi.appendEntry(type,data);}});
+ const loader=new DefaultResourceLoader({cwd:fixture,agentDir,settingsManager:settings,noExtensions:true,noSkills:true,noContextFiles:true,noPromptTemplates:true,noThemes:true,extensionFactories:[privateFactory]});
  await loader.reload();
  const {session}=await createAgentSession({cwd:fixture,agentDir,model,modelRuntime:runtime,settingsManager:settings,sessionManager:manager,resourceLoader:loader,tools:['read','bash'],thinkingLevel:'off'});
  const errors=[];await session.bindExtensions({onError:error=>errors.push(error)});
- const requests=[];
+ const requests=[],messageEvents=[];
+ session.subscribe(event=>{if(['message_start','message_end'].includes(event.type))messageEvents.push(event.message);});
  session.agent.streamFunction=(requested,context)=>{
   requests.push(JSON.parse(JSON.stringify(context)));
   const native=manager.getBranch();
@@ -585,9 +588,17 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   await session.prompt('Synthetic first input');await session.prompt('Synthetic next input');
   assert.equal(errors.length,0);assert.equal(requests.length,2,JSON.stringify(session.messages.at(-1)));
   for(const request of requests) assert.equal(request.messages.filter(m=>m.role==='user'&&Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes('Automatic pre-model Governance context'))).length,1);
-  const branch=manager.getBranch();assert.equal(branch.filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,2);
+  const branch=manager.getBranch();assert.equal(branch.filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,0);
+  assert.equal(branch.filter(e=>e.customType==='osgk.cgf-delivery').length,2);
+  assert.ok(!messageEvents.some(m=>m.role==='custom'));
+  assert.ok(!session.messages.some(m=>m.role==='custom'&&m.customType==='osgk.cgf'));
   const prepIndex=branch.findIndex(e=>e.customType==='osgk.action');const ownerIndex=branch.findIndex(e=>e.type==='message'&&e.message.role==='user');assert.ok(prepIndex<ownerIndex);
   assert.equal(branch.filter(e=>e.message?.role==='toolResult').length,0);
+  failReceipt=true;await session.prompt('Synthetic receipt failure');
+  assert.equal(requests.length,3);assert.ok(JSON.stringify(requests[2]).includes('Automatic Governance context projection failed'));
+  assert.ok(!messageEvents.some(m=>m.role==='custom'));
+  assert.ok(!manager.buildSessionContext().messages.some(m=>m.role==='custom'&&m.customType==='osgk.cgf'));
+  if(process.env.CGF_VISIBILITY_PATH)await writeFile(process.env.CGF_VISIBILITY_PATH,JSON.stringify({kind:'Real Pi SDK with synthetic stream; no model request',requests,messageEvents,historyMessages:manager.buildSessionContext().messages,receipts:branch.filter(e=>e.customType==='osgk.cgf-delivery')},null,2)+'\n');
  } finally {session.dispose();await rm(agentDir,{recursive:true,force:true});}
 });
 
@@ -619,4 +630,21 @@ test('source drift, missing delivery, quoted markers and question bounds refuse 
  try {await writeFile(path,original+'\nSynthetic drift.\n');assert.ok((await beforeTurn(h,'answer')).message);}finally{await writeFile(path,original);}
  const lost=harness();lost.events.get('session_start')({reason:'startup'});await lost.events.get('before_agent_start')({prompt:'lost preparation'},lost.ctx);
  lost.manager.appendMessage({role:'user',content:'lost preparation',timestamp:Date.now()});assistantQuestion(lost);assert.ok((await beforeTurn(lost,'answer')).message);
+});
+
+test('private receipts fail closed on loss/duplicates/append uncertainty and reopen',async()=>{
+ const {nativeDeliveries}=await import('../.openspec-kit/lib/agent-action-runtime/confirmation.mjs');
+ let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-delivery'?'after':false});h.events.get('session_start')({reason:'startup'});
+ await beforeTurn(h);assert.ifError((await h.call('establish',semantic('governed'))).error);fail=true;
+ const projection=await beforeTurn(h);assert.match(projection.message.content,/projection failed/);
+ const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'});
+ assert.match((await beforeTurn(reopened)).message.content,/governance.establish-frame/);
+ const receipts=reopened.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery');assert.ok(receipts.length);
+ const latest=receipts.at(-1);reopened.manager.appendCustomEntry('osgk.cgf-delivery',latest.data);
+ assert.ok(!nativeDeliveries(reopened.manager.getBranch()).includes(latest.data.deliveryId));
+ assert.ok(!nativeDeliveries([{...latest,data:{...latest.data,bodyBytes:65537}}]).length);
+ const missing=harness();missing.events.get('session_start')({reason:'startup'});await beforeTurn(missing);await missing.call('establish',semantic('operate'));
+ await missing.events.get('before_agent_start')({prompt:'lost request projection'},missing.ctx);missing.manager.appendMessage({role:'user',content:'lost request projection',timestamp:Date.now()});assistantQuestion(missing,'Synthetic interrupted processing.');
+ const recovered=harness({existingManager:SessionManager.open(missing.manager.getSessionFile())});recovered.events.get('session_start')({reason:'startup'});
+ assert.match((await beforeTurn(recovered)).message.content,/governance.establish-frame/);
 });

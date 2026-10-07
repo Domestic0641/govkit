@@ -320,7 +320,7 @@ Use: Candidate identities and placement are evidence, not owner meaning or workf
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -374,7 +374,7 @@ The receiving workflow owns readiness, action scope, placement, approval, record
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-operate"><h3>governance.after-validation-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -393,7 +393,7 @@ Ensure the requested accepted-purpose operation and its scope have explicit user
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-direct"><h3>governance.after-validation-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -412,7 +412,7 @@ Ensure the actual action scope has explicit user direction or approval. If that 
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-read-only"><h3>governance.after-validation-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -431,7 +431,7 @@ Continue the standalone answer or inspection without mutation or operational eff
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.continue-governed"><h3>governance.continue-governed</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -457,12 +457,40 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)
-</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
-  &quot;facts&quot;: []
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
 }</pre></details></section><section id="governance.continue-operate"><h3>governance.continue-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
 - **Working mode:** OPERATE
@@ -485,12 +513,40 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)
-</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
-  &quot;facts&quot;: []
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
 }</pre></details></section><section id="governance.continue-direct"><h3>governance.continue-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
 - **Working mode:** DIRECT
@@ -514,12 +570,40 @@ If required mode, target, entry or permission is missing, ask an exact Governanc
 Referenced rules:
 - [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)
-</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
-  &quot;facts&quot;: []
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
 }</pre></details></section><section id="governance.continue-read-only"><h3>governance.continue-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
 - **Working mode:** READ-ONLY
@@ -542,20 +626,48 @@ Referenced rules:
 - [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
 - [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)
 - [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)
-</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+## Facts
+
+### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame (reference)</li><li>.openspec-kit/standards/workflow-rules.md#continue-or-stop (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-transition-approval (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
-  &quot;facts&quot;: []
-}</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append bounded invocation/result or exact-question consumption evidence to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
+}</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append bounded invocation/result, model-context projection or exact-question consumption evidence to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
   &quot;id&quot;: &quot;native-action-entry-append&quot;,
-  &quot;meaning&quot;: &quot;Append bounded invocation/result or exact-question consumption evidence to the verified native Pi session.&quot;,
+  &quot;meaning&quot;: &quot;Append bounded invocation/result, model-context projection or exact-question consumption evidence to the verified native Pi session.&quot;,
   &quot;owner&quot;: &quot;.openspec-kit/pi/package/extensions/index.ts#registerActionBash&quot;,
-  &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation or exact-question consumption evidence.&quot;,
+  &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection or exact-question consumption evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;7b4f170d2fc2eba6c556789abff2c36f74a95e2d1ca4abb515eedaa214161c48&quot;,
+  &quot;sourceIdentity&quot;: &quot;6023cb5c48c9b07ab26bff32de753a8534282427eda4df0c3a6ff844febd3f4a&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -721,7 +833,9 @@ Referenced rules:
     &quot;governance.continue-governed&quot;: {
       &quot;id&quot;: &quot;governance.continue-governed&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md&quot;,
-      &quot;facts&quot;: [],
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
       &quot;rules&quot;: [
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
@@ -745,7 +859,9 @@ Referenced rules:
     &quot;governance.continue-operate&quot;: {
       &quot;id&quot;: &quot;governance.continue-operate&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md&quot;,
-      &quot;facts&quot;: [],
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
       &quot;rules&quot;: [
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
@@ -769,7 +885,9 @@ Referenced rules:
     &quot;governance.continue-direct&quot;: {
       &quot;id&quot;: &quot;governance.continue-direct&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md&quot;,
-      &quot;facts&quot;: [],
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
       &quot;rules&quot;: [
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
@@ -793,7 +911,9 @@ Referenced rules:
     &quot;governance.continue-read-only&quot;: {
       &quot;id&quot;: &quot;governance.continue-read-only&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md&quot;,
-      &quot;facts&quot;: [],
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
       &quot;rules&quot;: [
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
@@ -1024,9 +1144,9 @@ Referenced rules:
   &quot;effects&quot;: [
     {
       &quot;id&quot;: &quot;native-action-entry-append&quot;,
-      &quot;meaning&quot;: &quot;Append bounded invocation/result or exact-question consumption evidence to the verified native Pi session.&quot;,
+      &quot;meaning&quot;: &quot;Append bounded invocation/result, model-context projection or exact-question consumption evidence to the verified native Pi session.&quot;,
       &quot;owner&quot;: &quot;.openspec-kit/pi/package/extensions/index.ts#registerActionBash&quot;,
-      &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation or exact-question consumption evidence.&quot;,
+      &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection or exact-question consumption evidence.&quot;,
       &quot;evidence&quot;: &quot;Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
     }
   ],
