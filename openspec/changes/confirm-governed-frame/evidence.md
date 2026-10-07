@@ -16271,3 +16271,19 @@ contract; no remote freshness claim. Thin injection and all independent safeguar
 preserved. Strict validation passes; no production change/model run yet. Qualified
 next mutation owner Execute, then originating Review; owner permission includes
 implementation/deterministic proof only. Old evidence not reclassified or discarded.
+
+
+## CGF-LOCAL-TARGETS actual-scan scope reconciliation
+
+Actual local observation reveals one stale registration /tmp/osgk-install-d09QOa
+whose root is absent. Owner scope is all **available** local checkouts, not recovering
+deleted temporary checkouts. Prior draft overclassified known absent registrations
+as unknown read failures, unnecessarily blocking every selected check. Stage 2
+accepts one bounded exact scope clarification: preserve visible missing-root note,
+classify verified ENOENT root as absent, and keep fail-closed behavior for present
+but unreadable/unsafe/foreign roots. Do not prune/repair/delete Git metadata or change
+another checkout. Known absent directories and unknown/unreadable sources differ.
+Update reconciles design/runtime delta; bounded Plan Review accepts that difference
+as faithful to exact prior owner scope, no new strategy/authority or model effect.
+Resume Execute with existing scope; deterministic known-absence/unsafe regressions
+and current capture suffice. No lasting source-availability machinery or further loop.

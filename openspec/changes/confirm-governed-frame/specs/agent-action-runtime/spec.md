@@ -665,8 +665,9 @@ SHALL NOT validate a determination or grant permission.
 Target discovery SHALL inspect current checkout, all available Git-registered same-
 repository local worktrees including uncommitted canonical markers, and existing
 local/already-fetched remote-tracking refs, without fetching or worktree mutation.
-Unavailable, unsafe or foreign listed checkouts SHALL make coverage explicitly
-incomplete. Selected-target archive/consistency rechecks SHALL use the same worktree
+Unreadable, unsafe or foreign listed checkouts SHALL make coverage explicitly
+incomplete. Registered roots proven absent SHALL be explicitly noted as absent,
+not claimed captured; they are outside the available-local-checkout scope. Selected-target archive/consistency rechecks SHALL use the same worktree
 scope. Provenance SHALL retain each source root, path and observed branch; duplicate
 identities SHALL merge without losing archive conflicts or source/title ownership.
 
@@ -682,7 +683,7 @@ canonical-own-branch-only presentation; discovery SHALL NOT grant workflow autho
 
 #### Scenario: Missing or unsafe listed worktree
 - **WHEN** a registered worktree cannot be safely inspected
-- **THEN** coverage explicitly identifies the failure, no absence/default claim is inferred, and necessary selected-target checks fail closed
+- **THEN** coverage explicitly identifies unknown/unsafe failures and necessary selected-target checks fail closed; a root proven absent is explicitly noted as absent rather than treated as an unreadable available checkout
 
 #### Scenario: Target on a noncanonical branch
 - **WHEN** a target is not confirmed on default but is found on another observed branch

@@ -417,8 +417,11 @@ current checkout plus every Git-registered locally available worktree of the sam
 repository (including primary and detached checkouts), and all existing local and
 already-fetched remote-tracking refs. Read uncommitted canonical active/archive
 markers in each worktree. Do not fetch, check out, mutate, prune or execute project
-code in those worktrees. A listed missing/unreadable/unsafe/foreign worktree is a
-coverage failure, not silently absent. Bare repository entries have no checkout.
+code in those worktrees. A listed unreadable/unsafe/foreign worktree is a
+coverage failure. A registered root proven absent is not locally available: show
+an explicit stale-registration note, count it as absent, and do not silently hide it.
+Selected-target checks skip that proven absent root but fail closed on unknown,
+unreadable, unsafe or foreign roots. Bare repository entries have no checkout.
 
 Use targets.mjs's existing placement/scan/merge and safe-files boundary. Parse Git
 worktree porcelain with NUL delimiters for spaces/quoted paths. Verify available
@@ -450,7 +453,7 @@ Reconcile facts.yaml/runtime routing guide and canonical governed-routing target
 explanation, testing guidance, generator preview/audit as affected; regenerate views.
 Existing fixture proves other-worktree uncommitted active/archive markers, detached
 and space-path handling, dedup/provenance, noncanonical branch labels, default-known/
-unknown presentation, missing/unsafe worktree coverage and fail-closed selected-target
+unknown presentation, absent-registration notes/unsafe worktree coverage and fail-closed selected-target
 archive checks. Reuse installed SDK matched parity/privacy/single-use/preparation/
 retirement tests on changed source. No new harness/model run. Actual repository local
 read-only catalog capture may show current sources/coverage, not owner comprehension
