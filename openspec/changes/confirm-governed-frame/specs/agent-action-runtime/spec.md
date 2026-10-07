@@ -552,7 +552,7 @@ The common engine SHALL present Command result, Selected action and Agent instru
 
 ### Requirement: Owner reviews actual delivered facts
 
-The existing review projection SHALL prominently expose Facts delivered to the agent with purpose/source/selection, exact rendered values, counts/sizes and collected-but-not-delivered observations. Sample previews SHALL remain distinct from a source-checkpoint-bound actual repository capture using current collectors and the same fact renderer. Owner review SHALL inspect actual repository-sized values before a revised comparison is proposed. Capture SHALL create no model dispatch or authority claim and SHALL preserve prior evidence.
+The existing review projection SHALL prominently expose Facts delivered to the agent with purpose/source/selection, exact rendered values, counts/sizes and collected-but-not-delivered observations, including audit-only titles and archive conflicts. Sample previews SHALL remain distinct from a source-checkpoint-bound actual repository capture using current collectors and the same fact renderer. Owner review SHALL inspect actual repository-sized values before a revised comparison is proposed. Capture SHALL create no model dispatch or authority claim and SHALL preserve prior evidence.
 
 #### Scenario: Tiny preview differs from actual repository scale
 - **WHEN** illustrative preview data contains fewer targets than actual collectors return

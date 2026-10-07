@@ -19,7 +19,7 @@ The owner cannot confidently understand and manage the current elaborate family 
 - **BREAKING:** Require non-null GOVERNED entry; remove legacy discussion variants and obsolete-state compatibility/migration. Unsupported records cause fresh establishment. Historical evidence and owner files remain preserved.
 - Retain optional bounded native Pi session history, authentic permission, independent workflow gates, qualified Pi/Paseo integration and independent telemetry/default-promotion boundaries.
 
-- Acquisition lists deduplicated unarchived targets by kind, reuses existing descriptive titles and discovers local/already-fetched branch targets without fetching. Named-target archive checks and conflict/coverage safeguards remain. Owner review exposes exact repository-sized delivered facts separately from illustrative previews.
+- Acquisition lists deduplicated unarchived targets by kind, keeps descriptive titles audit-only and discovers local/already-fetched branch targets without fetching. Named-target archive checks and conflict/coverage safeguards remain. Owner review exposes exact repository-sized delivered facts separately from illustrative previews.
 
 ## Capabilities
 
@@ -76,7 +76,7 @@ Actual supported observations show holds/revocations, pending-answer handling, a
 
 ### Human Acceptance 3: Truthful inspection
 
-Owner inspects the actual repository-sized Facts delivered to the agent surface, including exact rendered values, purpose/source/selection, counts/sizes and omitted observations. Owner distinguishes that capture from illustrative samples, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
+Owner inspects the actual repository-sized Facts delivered to the agent surface, including exact identifier-only Changes/Bugs/Features/Roadmaps values, own-branch-only labels, purpose/source/selection, counts/sizes and omitted observations. Owner distinguishes that capture from illustrative samples, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.
 
 ## Current delivery and review boundary
 
