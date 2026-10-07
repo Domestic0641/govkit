@@ -407,3 +407,52 @@ Read the user's latest message in context and obey stops and limits immediately.
 
 Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
 ````
+
+
+## Local worktree discovery and truthful placement — CGF-LOCAL-TARGETS
+
+This current owner-authorized refinement supersedes canonical-own-branch-only
+presentation and current-checkout-only filesystem collection. Local-only remains:
+current checkout plus every Git-registered locally available worktree of the same
+repository (including primary and detached checkouts), and all existing local and
+already-fetched remote-tracking refs. Read uncommitted canonical active/archive
+markers in each worktree. Do not fetch, check out, mutate, prune or execute project
+code in those worktrees. A listed missing/unreadable/unsafe/foreign worktree is a
+coverage failure, not silently absent. Bare repository entries have no checkout.
+
+Use targets.mjs's existing placement/scan/merge and safe-files boundary. Parse Git
+worktree porcelain with NUL delimiters for spaces/quoted paths. Verify available
+worktree roots belong to the same resolved Git common directory; refuse unsafe
+roots/marker symlinks. Keep provenance: worktree path, observed branch (nullable
+for detached), source path/status and optional title read from that same worktree.
+Continue deduplicating by kind/identity; preserve active/archive conflicts. Narrow
+selected-target rechecks must inspect these same worktrees for the selected kind/
+identity and archives, not quietly revert to branch-only checks. Discovery grants
+no entry authority, lifecycle readiness or acceptance. No new schema framework:
+add provenance to existing catalog rows/sources and coverage diagnostics.
+
+Presentation owner: shared target-catalog fact presenter. Add a short preface:
+“Bugs and Features are improvement proposals, not OpenSpec changes. Square brackets
+show observed branches for targets not confirmed on the default branch. Unlabelled
+entries are confirmed on the default branch; unconfirmed or detached placement is
+explicitly marked.” Show actual local branches or full remote-tracking names from
+active source provenance, not just canonical branch conventions. Confirmed default
+presence may come from the inspected default ref or its checked-out working tree;
+no brackets then means that evidence, not absence of a label. For default-unconfirmed
+rows retain observed names and explicitly note default availability unconfirmed.
+For detached-only rows say detached worktree; for provenance without known branch
+say placement unconfirmed. Avoid per-entry full absolute paths; keep them in audit.
+Show local-only coverage and explicit missing/unreadable-source warnings. No remote
+freshness/global completeness claim. Multiple observed branches may share a target;
+list names deterministically and deduplicate local worktree/ref names.
+
+Reconcile facts.yaml/runtime routing guide and canonical governed-routing target
+explanation, testing guidance, generator preview/audit as affected; regenerate views.
+Existing fixture proves other-worktree uncommitted active/archive markers, detached
+and space-path handling, dedup/provenance, noncanonical branch labels, default-known/
+unknown presentation, missing/unsafe worktree coverage and fail-closed selected-target
+archive checks. Reuse installed SDK matched parity/privacy/single-use/preparation/
+retirement tests on changed source. No new harness/model run. Actual repository local
+read-only catalog capture may show current sources/coverage, not owner comprehension
+or efficiency. Previous live/correctness captures remain exact old-source evidence;
+no automatic broad rerun, comparisons, HA/completion or roadmap effect.

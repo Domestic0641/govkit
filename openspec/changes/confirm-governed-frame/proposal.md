@@ -211,3 +211,14 @@ retain them, their unrelated tooling findings and all negative generations witho
 relabeling. Comparative claims must distinguish the transport change from instruction
 policy. Single-source parity must not be achieved by duplicating or enlarging both
 paths. The three ordered gates and owner actual-transcript review remain in force.
+
+
+### Current local target discovery refinement — CGF-LOCAL-TARGETS
+
+Include current checkout and all available registered same-repository local worktrees,
+including uncommitted canonical targets/archives, plus existing local/fetched refs;
+no network refresh. Replace canonical-own-branch-only labels with truthful observed
+placement and explicit unknown/detached/default-availability cases. Bugs/Features
+preface identifies improvement proposals. Design CGF-LOCAL-TARGETS owns exact
+realization and source safety/provenance/selected-recheck/coverage obligations.
+Prior proof remains source-scoped; no additional live model test is authorized.

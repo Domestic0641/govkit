@@ -658,3 +658,32 @@ SHALL NOT validate a determination or grant permission.
 #### Scenario: Reassessment retrieves the single establishment source
 - **WHEN** the model detects a changed or uncertain mode/frame/entry
 - **THEN** it obtains full instructions using explicit establishment preparation, resolves authentic meaning/permission and then submits complete state; initial thin context must not shadow that served guidance
+
+
+### Requirement: Local target coverage and truthful branch placement
+
+Target discovery SHALL inspect current checkout, all available Git-registered same-
+repository local worktrees including uncommitted canonical markers, and existing
+local/already-fetched remote-tracking refs, without fetching or worktree mutation.
+Unavailable, unsafe or foreign listed checkouts SHALL make coverage explicitly
+incomplete. Selected-target archive/consistency rechecks SHALL use the same worktree
+scope. Provenance SHALL retain each source root, path and observed branch; duplicate
+identities SHALL merge without losing archive conflicts or source/title ownership.
+
+The shared presenter SHALL explain that Bugs/Features are improvement proposals
+and brackets denote observed branch names. Only confirmed default presence SHALL
+be unlabelled. Other observed branches, detached worktrees and unknown/default-
+unconfirmed placement SHALL be distinguished. These requirements supersede prior
+canonical-own-branch-only presentation; discovery SHALL NOT grant workflow authority.
+
+#### Scenario: Uncommitted target in another local checkout
+- **WHEN** another registered available worktree contains an uncommitted target marker
+- **THEN** it appears once with that worktree/branch provenance, including space-path or detached checkouts, without a fetch or file mutation
+
+#### Scenario: Missing or unsafe listed worktree
+- **WHEN** a registered worktree cannot be safely inspected
+- **THEN** coverage explicitly identifies the failure, no absence/default claim is inferred, and necessary selected-target checks fail closed
+
+#### Scenario: Target on a noncanonical branch
+- **WHEN** a target is not confirmed on default but is found on another observed branch
+- **THEN** the actual observed branch is labelled rather than silently appearing default; detached/unknown placement is explicit
