@@ -7,11 +7,11 @@ Reads are observations. Effects can change session or external state.
 
 ## native-action-entry-append
 
-Append the compact invocation/result entry to the verified native Pi session.
+Append bounded invocation/result or exact-question consumption evidence to the verified native Pi session.
 
-Available when: Qualified native adapter and valid bounded invocation record.
+Available when: Qualified native adapter and valid bounded invocation or exact-question consumption evidence.
 
-Evidence: Returned native tool details report attempt, outcome and durability; append visibility alone is not proven disk persistence.
+Evidence: Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.
 
 ## Capability versus actual outcome
 

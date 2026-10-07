@@ -10,10 +10,12 @@ export async function nativeContext(root, env = process.env) {
   if (Buffer.byteLength(raw) > CONTEXT_LIMIT) return unavailable('Native adapter envelope exceeds 64 KiB.');
   try {
     const context = JSON.parse(raw);
-    const required = ['schema','piVersion','sessionId','sessionFile','headerId','toolCallId','cwd','leafId','ancestors','eventReason','forceFreshContext','history','paseoAgent'];
+    const preModel = context.origin === 'pre-model';
+    const correlation = preModel ? ['origin','deliveryId'] : ['toolCallId'];
+    const required = [...correlation, 'schema','piVersion','sessionId','sessionFile','headerId','cwd','leafId','ancestors','eventReason','forceFreshContext','history','paseoAgent'];
     if (Object.keys(context).some(k => !required.includes(k)) || required.some(k => !Object.hasOwn(context,k))
       || context.schema !== 'osgk-pi-action-context/v1' || context.piVersion !== PI_VERSION
-      || ['sessionId','headerId','toolCallId','cwd','eventReason'].some(k => !text(context[k]))
+      || ['sessionId','headerId','cwd','eventReason',preModel?'deliveryId':'toolCallId'].some(k => !text(context[k]))
       || context.headerId !== context.sessionId || context.sessionFile !== null && (!text(context.sessionFile) || !context.sessionFile.startsWith('/'))
       || context.leafId !== null && !text(context.leafId) || !Array.isArray(context.ancestors)
       || context.ancestors.some(id => !text(id)) || new Set(context.ancestors).size !== context.ancestors.length

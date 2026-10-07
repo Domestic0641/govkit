@@ -38,11 +38,12 @@ after the project installation is applied.
 
 Installation and upgrade project the governed-frame action files but do not
 create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
-credentials, or global harness settings. The Pi adapter appends compact native action entries only during qualified
-operational calls. Installation creates no action history, changes no global
+credentials, or global harness settings. The Pi adapter appends bounded native evidence during qualified pre-model
+preparation, question consumption and explicit tool calls. Installation creates no action history, changes no global
 trust or authentication, and does not purge owner snapshots or old private files.
-The managed template's universal entry sentence
-does not qualify other clients or enable default rollout. Client/platform
+The managed entry uses automatic context on the qualified Pi route and explicit
+retrieval when that context is absent. It does not qualify other clients or enable
+default rollout. Client/platform
 qualification and the paired pre-default gate remain separate. See [governed
 frame confirmation](agent-action-runtime.md) for runtime and recovery limits.
 

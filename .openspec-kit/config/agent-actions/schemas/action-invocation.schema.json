@@ -69,57 +69,83 @@
       "pattern": "^/"
     },
     "native": {
-      "type": "object",
-      "required": [
-        "sessionId",
-        "toolCallId",
-        "resultRef"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "sessionId": {
-          "oneOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "toolCallId": {
-          "oneOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "resultRef": {
-          "oneOf": [
-            {
-              "type": "object",
-              "required": [
-                "toolCallId"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "toolCallId": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "sessionId",
+            "toolCallId",
+            "resultRef"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sessionId": {
+              "oneOf": [
+                {
                   "type": "string",
                   "minLength": 1
+                },
+                {
+                  "type": "null"
                 }
-              }
+              ]
             },
-            {
-              "type": "null"
+            "toolCallId": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "resultRef": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "toolCallId"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "toolCallId": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
             }
-          ]
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "sessionId",
+            "origin",
+            "deliveryId"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "origin": {
+              "const": "pre-model"
+            },
+            "deliveryId": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
-      }
+      ]
     },
     "paseoAgent": {
       "oneOf": [

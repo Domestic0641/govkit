@@ -69,13 +69,13 @@ export function renderConfirmationInstructions(options) {return renderActionDeli
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
   const preparing=operation==='establish'&&!args.includes('--state');
-  const loaded=await loadAction(root);
+  const loaded=options.loaded??await loadAction(root);
   const native=options.native??await nativeContext(root,options.env);
   const observations=createObservationContext(root,{...options,definitions:new Map(loaded.catalog.facts.map(f=>[f.id,f])),native});
-  return serveAction({root,loaded,operation,native,resolveResult:async({sourceIdentity,recording,effects})=>{
+  return serveAction({root,loaded,operation,native,initialSourceIdentity:options.sourceIdentity,resolveResult:async({sourceIdentity,recording,effects})=>{
     const core=await observations.ensure(command.observations);
     for(const id of ['repository.identity','worktree.identity','git.branch'])if(core.find(f=>f.definition===id)?.failureResult)fail('required-fact-unavailable');
-    const prior=native.verified&&native.history?projectHistory(native.history.entries,{sessionId:native.sessionId,worktree:observationValue(core,'worktree.identity'),resultCallIds:native.history.resultCallIds,ancestorIds:native.ancestors,sourceIdentity,forceFreshContext:native.forceFreshContext}):projectHistory(null);
+    const prior=native.verified&&native.history?projectHistory(native.history.entries,{sessionId:native.sessionId,worktree:observationValue(core,'worktree.identity'),resultCallIds:native.history.resultCallIds,deliveryIds:native.history.deliveryIds??[],ancestorIds:native.ancestors,sourceIdentity,forceFreshContext:native.forceFreshContext}):projectHistory(null);
     let state=prior.determination,determination=null,placement,entry;
     if(operation==='establish'&&!preparing) {
       try { determination=validateWorkingStateInput(await input('--state')); }

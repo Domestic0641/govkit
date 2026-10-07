@@ -128,10 +128,16 @@ export function validateActionInvocation(value) {
   if (!schemaValid(value, schemaMap['action-invocation'])) fail('action-invocation-invalid');
   for (const k of ['invocationId','family','operation','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
   if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !value.worktree.startsWith('/') || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
-  keys(value.native, ['sessionId','toolCallId','resultRef'], 'action-invocation-invalid');
-  for (const k of ['sessionId','toolCallId']) if (value.native[k] !== null) text(value.native[k], 'action-invocation-invalid');
-  if (value.native.resultRef !== null) keys(value.native.resultRef,['toolCallId'],'action-invocation-invalid');
-  if (value.native.resultRef && value.native.resultRef.toolCallId !== value.native.toolCallId) fail('action-invocation-invalid');
+  if (value.native.origin === 'pre-model') {
+    keys(value.native, ['sessionId','origin','deliveryId'], 'action-invocation-invalid');
+    for (const k of ['sessionId','deliveryId']) text(value.native[k], 'action-invocation-invalid');
+    if (value.result.determination) fail('action-invocation-invalid');
+  } else {
+    keys(value.native, ['sessionId','toolCallId','resultRef'], 'action-invocation-invalid');
+    for (const k of ['sessionId','toolCallId']) if (value.native[k] !== null) text(value.native[k], 'action-invocation-invalid');
+    if (value.native.resultRef !== null) keys(value.native.resultRef,['toolCallId'],'action-invocation-invalid');
+    if (value.native.resultRef && value.native.resultRef.toolCallId !== value.native.toolCallId) fail('action-invocation-invalid');
+  }
   if (value.paseoAgent !== null) text(value.paseoAgent,'action-invocation-invalid');
   object(value.inputs,'action-invocation-invalid'); if (Object.keys(value.inputs).some(k=>k!=='determination')) fail('action-invocation-invalid');
   if (value.inputs.determination) validateWorkingState(value.inputs.determination);

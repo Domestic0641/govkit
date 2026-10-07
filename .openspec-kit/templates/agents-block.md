@@ -1,17 +1,24 @@
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-For each new user message, run and await `./osgk governance.confirm-frame` as a
-standalone tool action from the repository root (`osgk.cmd` on Windows) before
-answering or starting dependent task work. Follow its returned command result,
-selected action and agent instructions. A command failure stops dependent work.
+For each new user message, follow the current automatic pre-model Governance
+context supplied by the qualified Pi integration before answering or starting
+dependent work. Follow its result, selected action and instructions. The model
+judges whether the mode, target, entry and permission still apply; healthy
+continuation requires no CGF retrieval. Submit a fresh or changed determination
+directly using the supplied contract. A preparation or submission failure stops
+dependent work. If automatic context is absent, run and await
+`./osgk governance.confirm-frame` as a standalone tool action from the repository
+root (`osgk.cmd` on Windows) before dependent work.
 
-If a message only answers a reconstructable question from an unfinished frame
-confirmation, continue that confirmation without invoking the command again.
-A new or unrelated request, a reply after that confirmation has ended or been
-superseded, or a pending question that cannot be reconstructed gets normal
-confirmation. Obey explicit stops, limits and withdrawn permission immediately.
-Do not begin work that depends on an unresolved confirmation decision.
+An exact unfinished Governance clarification may be continued for one owner
+message only when trusted native ancestry proves the question and its consumption.
+The model decides whether that message answers it or supersedes it. New/unrelated
+requests and ended, superseded, consumed or unreconstructable questions get normal
+confirmation. Without automatic delivery, only a reconstructable answer to an
+unfinished confirmation continues without retrieval. Obey explicit stops, limits
+and withdrawn permission immediately. Do not begin work that depends on an
+unresolved confirmation decision.
 
 Apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md)
 throughout confirmation and authorized work for authority and scope, mutation

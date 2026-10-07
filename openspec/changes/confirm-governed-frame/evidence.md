@@ -15537,3 +15537,76 @@ qualifies continuation” with “native evidence supplies context only” and s
 plan feasibility from future runtime proof. Preserved exact baseline, coverage,
 rigor, independent gates, causal limits, no-retry and existing HA IDs. Reconciliation
 covers all targets without added permission or invented measured success.
+
+
+## CGF-PREMODEL deterministic delivery — Tasks 54–56
+
+Starting reviewed checkpoint: `aea54d836a6590a92838731c72d02daa78f48a60`.
+Authority and exact correction remain the owner handoff and bounded stable Plan
+Review above. This is implementation evidence, not model comparison or Human
+Acceptance. Tasks 57.1–57.3 remain open.
+
+**CGF-PM-01 / AE1–AE2.** Existing `registerActionBash` now shares bounded native
+assembly between public bash and Pi `before_agent_start`. The hook uses the
+existing command/action/fact assembly, keeps model judgment, and supplies the
+small complete submission contract plus precise transition/entry references.
+Healthy continuation requires no retrieval. `context` removes only obsolete
+injected CGF messages from outgoing requests; native history is untouched.
+The real Pi 0.84.4 SDK test uses an injected synthetic stream function: native
+preparation precedes owner-message append and first stream entry; two turns
+receive one current CGF message each, retain both native messages, and issue no
+tool call. This is no-model transport proof, not authentic model behavior.
+
+**CGF-PM-02 / AE3.** `confirmation.mjs` reconstructs a terminal explicit
+`Governance clarification:` from exact completed assistant ancestry, current
+source/session/worktree and visible unfinished preparation. It rejects missing,
+quoted, nonterminal, errored, oversized or superseded questions. An immutable
+bounded native consumption entry is visible before granting one-turn continuation.
+A consumed question cannot revive after failed establishment, interruption before
+owner-message append, restart, rejection or unrelated direction. A new completed
+explicit question can renew the exception. Missing/ambiguous consumption append,
+source drift, discontinuity or delivery defaults to normal preparation. The model,
+not the parser, decides what the owner's answer means. No pending file, timer,
+mutable pending flag, database, service or semantic router was added.
+
+**CGF-PM-03 / AE4–AE5.** Invocation schema and JS validation distinguish
+`{sessionId,origin:"pre-model",deliveryId}` from real tool call/result correlation.
+Pre-model records cannot validate a semantic determination. Visible matching
+native custom-message ordering and unique identity qualify automatic deliveries;
+missing/failed/unknown deliveries suppress reuse, including after reopen. Successful
+fresh validation can recover without sticky uncertainty. The optional telemetry
+projection distinguishes origin/delivery from actual tool calls; no collector is
+activated. Existing identity, bounds, source, source/target recheck, continuity,
+recording failure, privacy and real-bash fixtures remain passing. Native visibility
+is not disk-durability or agent-compliance proof.
+
+**CGF-PM-04 / documentation and deterministic admission.** 64/64 focused runtime,
+Pi adapter, distribution and documentation-target tests passed; 25/25 current fast
+inventory and fact-catalog tests passed. Strict OpenSpec validation passed. Delta
+specs are byte-unchanged from the stable reviewed checkpoint: preserved accepted
+requirement/scenario applicability is reused on that exact basis, not asserted from
+old implementation totals. Managed AGENTS/template parity and generated projections
+are checked by the existing tooling. Frozen negative evidence has no changed path.
+No model run or pilot has occurred in the corrected generation.
+
+**Smallest-design reconciliation.** Baseline was the existing native bash bridge
+and shared assembly. Merely deleting retrieval would omit first-request context;
+a mutable pending bit would fail restart/interruption. Reconcile with one existing
+Pi lifecycle hook, the supported context filter, truthful native origin, and a
+small bounded native-ancestry/question helper. Native evidence is not a second
+state store. Reuse loaded sources for one preparation and retain the current-source
+recheck. No generalized harness, future family, workflow engine or telemetry work.
+
+**Execution-owned writing reconciliation.** Reader/target inventory: agent entry
+(AGENTS and template), continuation/establishment procedures, owner getting-started,
+maintainer runtime/install guidance, and project testing rationale. The actual
+rewrite shortened the runtime explanation to “The model decides whether the context
+still applies, checks permission and enters the receiving workflow under its own
+gates”; getting-started introduces first-request delivery before later confirmation;
+install guidance names automatic preparation/question consumption/tool calls instead
+of the obsolete operational-call-only claim. Testing guidance now leads with the
+real SDK synthetic-stream path and its no-model limitation. Procedural guards,
+commands, marker and contract fields were substantially retained after comparison
+because removing them would change failure, authority or single-use meaning.
+Generated views are exact projections of these owners, not independently rewritten
+rules. No unresolved writing meaning and no acceptance claim.

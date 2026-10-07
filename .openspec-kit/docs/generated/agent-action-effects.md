@@ -5,10 +5,10 @@ Effects change session or external state. Reads are observations or inspection I
 
 ## native-action-entry-append
 
-Append the compact invocation/result entry to the verified native Pi session.
+Append bounded invocation/result or exact-question consumption evidence to the verified native Pi session.
 
 Owner: .openspec-kit/pi/package/extensions/index.ts#registerActionBash
 
-When available: Qualified native adapter and valid bounded invocation record.
+When available: Qualified native adapter and valid bounded invocation or exact-question consumption evidence.
 
-Evidence: Returned native tool details report attempt, outcome and durability; append visibility alone is not proven disk persistence.
+Evidence: Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.

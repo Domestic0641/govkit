@@ -4,7 +4,7 @@ import { validateActionInvocation, validateWorkingState, validatePublicSchemaVal
 import { CONTEXT_LIMIT } from './session.mjs';
 
 // Context only. Pi owns ordering, branch selection, persistence and lifetime.
-export function projectHistory(entries, { sessionId, worktree, resultCallIds, sourceIdentity, ancestorIds = null, forceFreshContext = false } = {}) {
+export function projectHistory(entries, { sessionId, worktree, resultCallIds, deliveryIds = [], sourceIdentity, ancestorIds = null, forceFreshContext = false } = {}) {
   const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, preparation: null, priorDeterminationRef: null });
   if (!Array.isArray(entries) || !Array.isArray(resultCallIds)) return empty('Native branch history unavailable.');
   let determination = null, preparation = null, priorDeterminationRef = null, priorAnchor = -1;
@@ -19,13 +19,14 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, so
         priorAnchor=anchor;
       }
       const record = validateActionInvocation(entry.data);
-      if (invocations.has(record.invocationId) || calls.has(record.native.toolCallId)) return empty('Duplicate native invocation or call identity.');
-      invocations.add(record.invocationId); calls.add(record.native.toolCallId);
+      if (invocations.has(record.invocationId) || calls.has(record.native.deliveryId ?? record.native.toolCallId)) return empty('Duplicate native invocation or call identity.');
+      invocations.add(record.invocationId); calls.add(record.native.deliveryId ?? record.native.toolCallId);
       if (record.native.sessionId !== sessionId || record.worktree !== worktree) return empty('Cross-session/worktree history excluded.');
       if (record.family !== 'governance.confirm-frame') continue;
-      if (!resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal tool result.');
+      if (record.native.origin === 'pre-model' ? !deliveryIds.includes(record.native.deliveryId) : !resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal result or pre-model delivery.');
       if (record.sourceIdentity !== sourceIdentity && record.result.status !== 'prepared') return empty('History source changed; establish fresh.');
       if (record.result.kind === 'error' || record.result.kind === 'incomplete') return empty('Later invocation is uncertain; establish fresh.');
+      if (record.result.status === 'observed' && record.result.state === null) { determination = null; priorDeterminationRef = null; preparation = null; }
       if (record.result.status === 'prepared') preparation = { sourceIdentity: record.sourceIdentity, facts: record.facts, invocationId: record.invocationId };
       if (record.result.determination !== null) {
         validateWorkingState(record.result.determination);
@@ -42,7 +43,7 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, so
 
 // Keep the latest determination, preparation and served result, plus every
 // later uncertainty. Older served instructions do not attest agent compliance.
-export function relevantNativeEntries(entries, resultCallIds) {
+export function relevantNativeEntries(entries, resultCallIds, deliveryIds = []) {
   const last=entries.findLastIndex(entry=>entry.data?.family==='governance.confirm-frame' && entry.data?.result?.determination);
   const tail=entries.slice(Math.max(0,last));
   const keep=new Set(tail.length?(last>=0?[0,tail.length-1]:[tail.length-1]):[]);
@@ -52,7 +53,7 @@ export function relevantNativeEntries(entries, resultCallIds) {
   for(const [index,entry] of tail.entries()) {
     try { validateActionInvocation(entry.data); } catch {keep.add(index);}
     const record=entry.data;
-    if (!resultCallIds.includes(record?.native?.toolCallId) || ['error','incomplete'].includes(record?.result?.kind)) keep.add(index);
+    if ((record?.native?.origin === 'pre-model' ? !deliveryIds.includes(record.native.deliveryId) : !resultCallIds.includes(record?.native?.toolCallId)) || ['error','incomplete'].includes(record?.result?.kind)) keep.add(index);
     const identity=record?.invocationId;
     if(seen.has(identity)){keep.add(seen.get(identity));keep.add(index);}
     seen.set(identity,index);

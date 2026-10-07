@@ -77,17 +77,17 @@ export async function loadAction(root,id='governance.confirm-frame') {
   return {action,catalog,effects,sourcePaths:action.sourcePaths};
 }
 export async function actionSourceIdentity(root,loaded) {
-  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets'];
+  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets','confirmation'];
   const paths=[...new Set([...loaded.sourcePaths,...runtime.map(n=>`.openspec-kit/lib/agent-action-runtime/${n}.mjs`),'.openspec-kit/pi/package/extensions/index.ts'])].sort();
   const hash=createHash('sha256');for(const path of paths)hash.update(path).update(await readFile(await containedFile(root,path))).update('\0');return hash.digest('hex');
 }
-export async function serveAction({root,loaded,operation,native,resolveResult,renderFailure}) {
-  const startedAt=new Date().toISOString(),sourceIdentity=await actionSourceIdentity(root,loaded),invocationId=randomUUID();
+export async function serveAction({root,loaded,operation,native,initialSourceIdentity,resolveResult,renderFailure}) {
+  const startedAt=new Date().toISOString(),sourceIdentity=initialSourceIdentity??await actionSourceIdentity(root,loaded),invocationId=randomUUID();
   const recording={historyRecorded:native.verified?'unknown':false,reason:native.verified?'Native append pending; disk durability is not established.':native.reason,durability:native.verified?'unknown':'unavailable'};
   const effects=[{id:'native-action-entry-append',attempted:false,outcome:native.verified?'uncertain':'unavailable',durability:'unknown',reason:recording.reason}];
   const record=({result,renderedAgent,action=null,route=null,rechecks=[],facts=[],inputs={},priorDeterminationRef=null})=>validateActionInvocation({
     schema:'osgk-action-invocation/v1',invocationId,family:loaded.action.id,operation,action,route,rechecks,sourceIdentity,startedAt,completedAt:new Date().toISOString(),
-    native:{sessionId:native.verified?native.sessionId:null,toolCallId:native.verified?native.toolCallId:null,resultRef:native.verified?{toolCallId:native.toolCallId}:null},paseoAgent:native.paseoAgent??null,worktree:root,inputs,
+    native:native.verified&&native.origin==='pre-model'?{sessionId:native.sessionId,origin:'pre-model',deliveryId:native.deliveryId}:{sessionId:native.verified?native.sessionId:null,toolCallId:native.verified?native.toolCallId:null,resultRef:native.verified?{toolCallId:native.toolCallId}:null},paseoAgent:native.paseoAgent??null,worktree:root,inputs,
     facts:facts.map(f=>{const raw=JSON.stringify(f.value),inline=Buffer.byteLength(raw)<=4096;return {definition:f.definition,definitionDigest:f.definitionDigest,source:f.source,supplier:f.supplier,observedAt:f.observedAt,capture:inline?'inline':'digest-only',value:inline?f.value:null,bytes:Buffer.byteLength(raw),sha256:createHash('sha256').update(raw).digest('hex')};}),priorDeterminationRef,result,
     output:{bytes:Buffer.byteLength(renderedAgent),sha256:createHash('sha256').update(renderedAgent).digest('hex'),capture:'digest-only',scope:'runtime-rendered-instructions'},effects:result.effects??effects,recording,
   });
@@ -113,6 +113,6 @@ export async function serveAction({root,loaded,operation,native,resolveResult,re
 export async function telemetryProjection(record) {
   try {
     validateActionInvocation(record);const hash=v=>createHash('sha256').update(String(v)).digest('hex');
-    return {schema:'osgk-action-telemetry/v1',available:true,invocationId:record.invocationId,family:record.family,operation:record.operation,action:record.action,route:record.route?.id??null,sourceIdentity:record.sourceIdentity,startedAt:record.startedAt,completedAt:record.completedAt,correlation:{session:record.native.sessionId?hash(record.native.sessionId):null,toolCall:record.native.toolCallId,worktree:hash(record.worktree),paseo:record.paseoAgent?hash(record.paseoAgent):null},result:{kind:record.result.kind,mode:record.result.determination?.workingMode??null,semanticApplicability:record.result.semanticApplicability??'not-recorded'},output:record.output,recording:record.recording,effects:record.effects.map(({id,attempted,outcome,durability})=>({id,attempted,outcome,durability})),facts:record.facts.map(f=>({definition:f.definition,sha256:f.sha256,capture:f.capture}))};
+    return {schema:'osgk-action-telemetry/v1',available:true,invocationId:record.invocationId,family:record.family,operation:record.operation,action:record.action,route:record.route?.id??null,sourceIdentity:record.sourceIdentity,startedAt:record.startedAt,completedAt:record.completedAt,correlation:{session:record.native.sessionId?hash(record.native.sessionId):null,toolCall:record.native.toolCallId??null,delivery:record.native.deliveryId??null,origin:record.native.origin??'tool',worktree:hash(record.worktree),paseo:record.paseoAgent?hash(record.paseoAgent):null},result:{kind:record.result.kind,mode:record.result.determination?.workingMode??null,semanticApplicability:record.result.semanticApplicability??'not-recorded'},output:record.output,recording:record.recording,effects:record.effects.map(({id,attempted,outcome,durability})=>({id,attempted,outcome,durability})),facts:record.facts.map(f=>({definition:f.definition,sha256:f.sha256,capture:f.capture}))};
   } catch{return {schema:'osgk-action-telemetry/v1',available:false,reason:'Invocation projection unavailable.'};}
 }

@@ -1,6 +1,6 @@
 # Confirmation runtime reference
 
-The command serves canonical instructions and current facts. The agent qualifies
+The shared command assembly serves canonical instructions and current facts. The qualified Pi `before_agent_start` hook delivers them before the first model request; healthy continuation needs no model-issued retrieval. Explicit CLI retrieval remains available for diagnostics and recovery. The agent qualifies
 owner direction and records a changed determination when needed. Prior Pi session
 history is context; it supplies no permission and proves no later agent work.
 See [Get started](getting-started.md#understand-confirmation) and the
@@ -121,7 +121,7 @@ reads remain observations or inspection IO. Allowed capability is not an attempt
 or accomplished write. Returned adapter details report attempted yes/no,
 performed/failed/unavailable/uncertain outcome, reason and durability separately.
 The entry is built before append and truthfully carries pending/unknown status;
-the terminal native tool result owns the later outcome. Visibility in memory does
+the native delivery details or terminal native tool result own the later outcome. Visibility in memory does
 not prove disk persistence. Append failure does not invalidate semantic validation,
 replay an effect or restore permission. Catalog/presentation effects are none.
 
@@ -184,7 +184,12 @@ reusable history. There is no OSGK history directory, accepted-state/note store,
 quota, expiry, cleanup lock, sequence allocator or transaction guarantee.
 
 Only a matching current-branch determination with a visible terminal native tool
-result can inform continuation. A later non-governed determination replaces
+result can inform continuation. Pre-model instruction invocations instead require
+a matching later native custom message, unique delivery identity and active ancestry.
+Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
+fabricated tool call or tool result. Real tools keep their existing call/result
+correlation. The context hook removes only obsolete injected CGF messages from
+outgoing requests, never from native history or other instructions. A later non-governed determination replaces
 earlier governed context. Missing, malformed, duplicate, uncertain or mismatched
 history requires fresh determination. New sessions, forks, tree changes and
 unverified startup establish fresh. A native resume or extension reload permits
@@ -232,7 +237,7 @@ identities, source checks and byte limits.
 | `action-invocation-result.schema.json` | Allowed working-confirmation, generic instruction or typed failure result inside an invocation. |
 | `action-history-context.schema.json` | Selected native-history context, including preparation facts and prior determination reference. |
 
-For example, schemas require a string tool-call ID; JavaScript also requires
+For real tool invocations, schemas require a string tool-call ID; JavaScript also requires
 its result reference to name that same call. Schemas describe shape, not owner
 authority or proof of agent compliance. Collected observations use the internal
 `osgk-observation/v1` representation; the unused parallel v2 schema is retired.
@@ -252,10 +257,21 @@ mode/frame contradictions refuse.
 
 ## Confirmation instruction owners
 
-The managed agent entry decides whether a new message needs a confirmation
-invocation. Only an answer to a reconstructable unfinished frame question
-continues without another invocation; new/unrelated direction, ended or
-superseded confirmation, and unrecoverable questions confirm normally.
+The managed entry uses current automatic context or, when absent, standalone CLI
+retrieval. The model decides whether the context still applies, checks permission and enters the receiving workflow under its own gates.
+A fresh or changed determination can be submitted directly with complete semantic
+input and current validation; continuation carries the compact contract and rule references.
+
+A real unfinished question ends with `Governance clarification: <specific question>?`
+outside quotations/code blocks. Its exact completed native assistant entry is the
+question identity. Bounded reconstruction requires current source/session/worktree,
+a visible instruction preparation and no consuming reply or later terminal event.
+Before the hook grants one reply without preparation, it appends and verifies an
+immutable `osgk.cgf-question-consumed` entry. Failed or ambiguous append defaults to
+normal preparation. The model judges whether the reply answers or supersedes the
+question. Only a new completed explicit question renews the exception. Consumption
+survives restart and interruption before Pi appends the owner message. There is no
+pending file, mutable pending flag, timeout or independent state store.
 
 The establishment procedure literally contains clarification, proposed-step
 approval/rejection, pending answers and dependent-work restrictions. Narrow

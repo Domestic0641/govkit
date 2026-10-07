@@ -54,7 +54,7 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
  const manager=existingManager??(ephemeral?SessionManager.inMemory(fixture):SessionManager.create(fixture,join(fixture,'sessions-'+(++serial))));
  if(!ephemeral) manager.appendMessage({role:'assistant',content:[{type:'text',text:'Synthetic persistence fixture; no model.'}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason:'stop',timestamp:Date.now()});
  const events=new Map(),tools=new Map();
- registerActionBash({on:(name,fn)=>events.set(name,fn),registerTool:tool=>tools.set(tool.name,tool),appendEntry:(type,data)=>{if(appendFailure===true)throw Error('Synthetic refused native append');manager.appendCustomEntry(type,data);if(appendFailure==='after')throw Error('Synthetic listener failure after append');}});
+ registerActionBash({on:(name,fn)=>events.set(name,fn),registerTool:tool=>tools.set(tool.name,tool),appendEntry:(type,data)=>{const failure=typeof appendFailure==='function'?appendFailure(type):appendFailure;if(failure===true)throw Error('Synthetic refused native append');manager.appendCustomEntry(type,data);if(failure==='after')throw Error('Synthetic listener failure after append');}});
  const ctx={cwd:fixture,sessionManager:manager};
  return {manager,events,tool:tools.get('bash'),ctx,async call(operation='',value,options={}) {
    const id='native-fixture-call-'+(++serial);
@@ -69,6 +69,18 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
    capturedCalls.push({toolCallId:id,operation:operation||'retrieve',authoredInput:value??null,syntheticAppendFailure:appendFailure,terminalPersistenceFailure,syntheticSourceDrift:Boolean(options.sourceDrift),invocationRecord:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data??null,terminalResultOmitted:Boolean(options.lostResult),stdout:result?.content?.[0]?.text??'',error:error?.message??null,structuredResult:result?.details?.osgk??error?.osgk??null});
    return {id,result,error,record:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action').at(-1)?.data};
  }};
+}
+async function beforeTurn(h, prompt = 'Synthetic owner direction') {
+ const prepared = await h.events.get('before_agent_start')({prompt}, h.ctx);
+ h.manager.appendMessage({role:'user',content:prompt,timestamp:Date.now()});
+ if (prepared?.message) {
+  const message = prepared.message;
+  h.manager.appendCustomMessageEntry(message.customType,message.content,message.display,message.details);
+ }
+ return prepared;
+}
+function assistantQuestion(h, text = 'Governance clarification: Which target should I use?', stopReason = 'stop') {
+ return h.manager.appendMessage({role:'assistant',content:[{type:'text',text}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason,timestamp:Date.now()});
 }
 test('four-mode semantic union rejects scope, frame leaks and approval tokens',()=>{
  for(const mode of ['governed','operate','direct','read-only'])assert.equal(validateWorkingStateInput(semantic(mode)).workingMode,mode);
@@ -432,13 +444,14 @@ test('confirmation entry and literal procedure have one owner with no retired-an
  const template=await readFile(join(root,'.openspec-kit/templates/agents-block.md'),'utf8');
  const agents=await readFile(join(root,'AGENTS.md'),'utf8');
  assert.equal(agents.slice(agents.indexOf('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'),agents.indexOf('<!-- END OPENSPEC GOVERNANCE KIT -->')+'<!-- END OPENSPEC GOVERNANCE KIT -->'.length),template.trim());
- for(const boundary of ['only answers a reconstructable question','unfinished frame','new or unrelated request','ended or been','superseded','cannot be reconstructed'])assert.ok(template.includes(boundary),boundary);
+ for(const boundary of ['automatic pre-model Governance','healthy','unresolved confirmation','consumed','superseded','unreconstructable'])assert.ok(template.includes(boundary),boundary);
  const loaded=await loadAction(fixture),action=loaded.action.actions['governance.establish-frame'];
  assert.deepEqual(action.rules.map(rule=>rule.anchor),['determine-the-current-working-mode-and-governed-frame','establish-a-governed-frame']);
  const source=await readFile(join(fixture,action.procedure),'utf8'),served=await renderAction(fixture,action);
  const clause=source.split('\n\n').find(paragraph=>paragraph.startsWith('If the intended mode, target, entry'));
  assert.ok(clause);assert.equal(served.split(clause).length-1,1);
- for(const meaning of ['pause work that depends on the answer','inspect only what is needed','do not edit or dispatch dependent work in parallel','Approval authorizes only the proposed step','rejection does not authorize it','unclear answer remains pending','even if session recording is unavailable'])assert.ok(clause.includes(meaning),meaning);
+ for(const meaning of ['pause work that depends on the answer','inspect only what is needed','do not edit or dispatch dependent work in parallel','Governance clarification:'])assert.ok(clause.includes(meaning),meaning);
+ for(const meaning of ['Approval authorizes only the proposed step','rejection grants none','ask a new explicit question','even if session recording is unavailable'])assert.ok(source.includes(meaning),meaning);
  const {readdir}=await import('node:fs/promises');
  const paths=['AGENTS.md','.openspec-kit/templates/agents-block.md','.openspec-kit/standards/workflow-rules.md','.openspec-kit/standards/governed-routing.md','.openspec-kit/lib/agent-action-runtime/governance-family.mjs'];
  for(const name of await readdir(join(root,'.agents/skills')))if(name.startsWith('osgk-'))paths.push('.agents/skills/'+name+'/SKILL.md');
@@ -491,4 +504,116 @@ test('identifier display separates packet classes and only labels inspected own-
  assert(text.includes('#### Bugs\n\n- bug'));assert(text.includes('#### Features\n\n- feature'));assert(!text.includes('Not printed'));assert(!text.includes('CONFLICT'));assert(!text.includes('- archived'));
  value.candidates[1].onDefaultBranch=null;value.defaultInspected=false;
  const unknown=factPresenters['target-catalog'](value);assert(!unknown.includes('[change/own-only]'));assert(unknown.includes('Default-branch presence unavailable'));
+});
+
+test('pre-model first-request context has truthful origin and fresh/direct/healthy behavior',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'});
+ const initial=await beforeTurn(h);
+ assert.match(initial.message.content,/governance.establish-frame/);
+ const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
+ assert.equal(auto.native.origin,'pre-model');assert.ok(auto.native.deliveryId);assert.ok(!Object.hasOwn(auto.native,'toolCallId'));
+ assert.equal(auto.result.semanticApplicability,'not-recorded');
+ assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
+ assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
+ const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-governed/);
+ assert.match(healthy.message.content,/submit complete state directly/);
+ const all=h.manager.buildSessionContext().messages;
+ const filtered=h.events.get('context')({messages:all}).messages;
+ assert.equal(filtered.filter(m=>m.customType==='osgk.cgf').length,1);
+ assert.equal(all.filter(m=>m.customType==='osgk.cgf').length,2);
+ assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'),all.filter(m=>m.customType!=='osgk.cgf'));
+ const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
+ assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-operate/);
+ const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'});
+ assert.match((await beforeTurn(reopened)).message.content,/governance.continue-operate/);
+});
+test('exact Governance questions consume once; failed or interrupted turns cannot revive them',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);const q=assistantQuestion(h);
+ assert.equal(await beforeTurn(h,'target-a'),undefined);
+ const consumed=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed');assert.equal(consumed.length,1);assert.equal(consumed[0].data.questionId,q);
+ assert.equal(h.events.get('context')({messages:h.manager.buildSessionContext().messages}).messages.filter(m=>m.customType==='osgk.cgf').length,0);
+ const failure=await h.call('establish',{workingMode:'unknown'});assert.ok(failure.error);
+ assert.match((await beforeTurn(h,'Try again')).message.content,/governance.establish-frame/);
+ const interrupted=harness();interrupted.events.get('session_start')({reason:'startup'});await beforeTurn(interrupted);assistantQuestion(interrupted);
+ assert.equal(await interrupted.events.get('before_agent_start')({prompt:'answer before native append'},interrupted.ctx),undefined);
+ assert.match((await beforeTurn(interrupted,'after interruption')).message.content,/governance.establish-frame/);
+});
+test('renewal requires a new exact completed question; workflow/quoted/errored text is not pending',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);const first=assistantQuestion(h);
+ assert.equal(await beforeTurn(h,'unclear'),undefined);const second=assistantQuestion(h,'Governance clarification: Which workflow do you authorize?');
+ assert.notEqual(first,second);assert.equal(await beforeTurn(h,'Change Review'),undefined);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed').length,2);
+ for(const [text,reason] of [['Which workflow gate?','stop'],['> Governance clarification: Which target?','stop'],['Governance clarification: Which target?','error']]) {
+  const other=harness();other.events.get('session_start')({reason:'startup'});await beforeTurn(other);assistantQuestion(other,text,reason);
+  assert.ok((await beforeTurn(other,'answer')).message);
+ }
+});
+test('question consumption fails closed on ambiguous append and discontinuity',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+ for(const reason of ['new','fork']) {
+  h.events.get('session_start')({reason});assert.ok((await beforeTurn(h,'answer')).message);assistantQuestion(h);
+ }
+ h.events.get('session_tree')({});assert.ok((await beforeTurn(h,'answer')).message);
+ const failed=harness({appendFailure:'after'});failed.events.get('session_start')({reason:'startup'});await beforeTurn(failed);assistantQuestion(failed);
+ assert.ok((await beforeTurn(failed,'answer')).message);
+});
+
+test('real Pi SDK delivers CGF before first stream request and removes only old injected context',async()=>{
+ const {createAgentSession,DefaultResourceLoader,ModelRuntime,SettingsManager}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
+ const agentDir=await mkdtemp(join(tmpdir(),'cgf-sdk-agent-'));
+ const runtime=await ModelRuntime.create({authPath:join(agentDir,'auth.json'),modelsPath:join(agentDir,'models.json'),modelsStorePath:join(agentDir,'store.json'),allowModelNetwork:false});
+ await runtime.setRuntimeApiKey('anthropic','synthetic-no-network-test-key');
+ const model=runtime.getModel('anthropic','claude-opus-4-5');assert.ok(model);
+ const settings=SettingsManager.inMemory({retry:{enabled:false},compaction:{enabled:false},packages:[]});
+ const manager=SessionManager.create(fixture,join(agentDir,'sessions'));
+ const loader=new DefaultResourceLoader({cwd:fixture,agentDir,settingsManager:settings,noExtensions:true,noSkills:true,noContextFiles:true,noPromptTemplates:true,noThemes:true,extensionFactories:[registerActionBash]});
+ await loader.reload();
+ const {session}=await createAgentSession({cwd:fixture,agentDir,model,modelRuntime:runtime,settingsManager:settings,sessionManager:manager,resourceLoader:loader,tools:['read','bash'],thinkingLevel:'off'});
+ const errors=[];await session.bindExtensions({onError:error=>errors.push(error)});
+ const requests=[];
+ session.agent.streamFunction=(requested,context)=>{
+  requests.push(JSON.parse(JSON.stringify(context)));
+  const native=manager.getBranch();
+  assert.ok(native.some(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model'));
+  const message={role:'assistant',api:requested.api,provider:requested.provider,model:requested.id,content:[{type:'text',text:'Synthetic bounded response; no model dispatch.'}],stopReason:'stop',timestamp:Date.now(),usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}}};
+  return {[Symbol.asyncIterator]:async function*(){yield {type:'done',reason:'stop',message};},result:async()=>message};
+ };
+ try {
+  await session.prompt('Synthetic first input');await session.prompt('Synthetic next input');
+  assert.equal(errors.length,0);assert.equal(requests.length,2,JSON.stringify(session.messages.at(-1)));
+  for(const request of requests) assert.equal(request.messages.filter(m=>m.role==='user'&&Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes('Automatic pre-model Governance context'))).length,1);
+  const branch=manager.getBranch();assert.equal(branch.filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,2);
+  const prepIndex=branch.findIndex(e=>e.customType==='osgk.action');const ownerIndex=branch.findIndex(e=>e.type==='message'&&e.message.role==='user');assert.ok(prepIndex<ownerIndex);
+  assert.equal(branch.filter(e=>e.message?.role==='toolResult').length,0);
+ } finally {session.dispose();await rm(agentDir,{recursive:true,force:true});}
+});
+
+test('consumption-specific append failure defaults to normal preparation without renewal',async()=>{
+ for(const outcome of [true,'after']) {
+  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-question-consumed'?outcome:false});
+  h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);fail=true;
+  assert.ok((await beforeTurn(h,'answer')).message);fail=false;
+  assert.ok((await beforeTurn(h,'another reply')).message);
+ }
+});
+test('new owner direction is judged by the model; success and unrelated direction close old questions',async()=>{
+ for(const mode of ['governed','read-only']) {
+  const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+  assert.equal(await beforeTurn(h,mode==='governed'?'confirmed':'unrelated new request'),undefined);
+  assert.ifError((await h.call('establish',semantic(mode))).error);
+  assert.match((await beforeTurn(h,'next message')).message.content,new RegExp('governance.continue-'+mode));
+ }
+ const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+ assert.equal(await beforeTurn(h,'No. Stop dependent work.'),undefined);assistantQuestion(h,'Stopped. No permission was granted.');
+ assert.ok((await beforeTurn(h,'next message')).message);
+});
+test('source drift, missing delivery, quoted markers and question bounds refuse exceptions',async()=>{
+ for(const text of ['```text\nGovernance clarification: Which target?\n```','Governance clarification: Which target?\nNot a terminal question.','Governance clarification: '+ 'x'.repeat(4096)+'?']) {
+  const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h,text);assert.ok((await beforeTurn(h,'answer')).message);
+ }
+ const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md'),original=await readFile(path,'utf8');
+ try {await writeFile(path,original+'\nSynthetic drift.\n');assert.ok((await beforeTurn(h,'answer')).message);}finally{await writeFile(path,original);}
+ const lost=harness();lost.events.get('session_start')({reason:'startup'});await lost.events.get('before_agent_start')({prompt:'lost preparation'},lost.ctx);
+ lost.manager.appendMessage({role:'user',content:'lost preparation',timestamp:Date.now()});assistantQuestion(lost);assert.ok((await beforeTurn(lost,'answer')).message);
 });

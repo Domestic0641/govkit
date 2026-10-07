@@ -136,3 +136,13 @@ qualification work. The accepted same-user bash boundary is documented in the
 The existing runtime fixture group protects fetched branch-only discovery, same-revision title provenance, identity deduplication, archive conflicts and incomplete-scan absence refusal. A small disposable Git tree is needed because these claims depend on ref/tree and archive topology; it performs no fetch or model run. Run it when target collection/qualification/presentation changes. The generated source preview is not scale proof: use the existing projection script with `--repository-facts` from committed source for exact current repository values and omitted evidence. This capture is local read-only collection plus evidence-file output, not native append, owner comprehension or burden-reduction proof. Preserve previous captures; narrow these checks if an equivalent smaller production boundary becomes available.
 
 The identifier-only refinement also checks Bug/Feature path grouping, omission of titles/archived conflict rows, own-branch labels only with inspected default absence, and missing-default label suppression. Archive qualification fixtures remain unchanged. The actual-fact capture reports a matched-data character comparison and labels chars/4 as an estimated token proxy; it introduces no tokenizer or model dependency.
+
+The existing runtime integration tests now use the real Pi SDK with a synthetic
+stream function to check hook order and first-request context without a model
+request. They also check pre-model versus tool origin, direct submission, healthy
+continuation without retrieval, filtering old context without history edits, and
+exact single-use questions after renewal, failed append, source drift or
+interruption. Run these checks when changing delivery or question handling. Reuse
+the existing bounded fixture; reconsider its setup if Pi exposes a smaller native
+contract. Synthetic responses do not prove model judgment or cost improvement;
+the frozen three-arm comparison remains a separate delivery obligation.
