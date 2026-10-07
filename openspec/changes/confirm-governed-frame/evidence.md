@@ -16260,3 +16260,14 @@ No fetch, service, database, new generic harness, upstream patch or model dispat
 Preserve four modes, private thin injection, preparation/validation distinction,
 native authority/question/recovery, archive guards, no default promotion or acceptance.
 Exact realization in design's CGF-LOCAL-TARGETS section; prospective Task 61.1.
+
+
+## CGF-LOCAL-TARGETS Update/Plan Review return
+
+Proposal/design/runtime delta/Task 61.1 reconciled in b3960818; stable bounded Plan
+Review recorded, accepted source authority 3c315d3b. Old own-branch/current-checkout
+limits explicitly superseded by exact registered-local-worktree/actual-placement
+contract; no remote freshness claim. Thin injection and all independent safeguards
+preserved. Strict validation passes; no production change/model run yet. Qualified
+next mutation owner Execute, then originating Review; owner permission includes
+implementation/deterministic proof only. Old evidence not reclassified or discarded.

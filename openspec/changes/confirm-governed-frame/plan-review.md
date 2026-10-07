@@ -3629,3 +3629,33 @@ completion, publication or roadmap effect is admitted here. Task 60.1 awaits qua
 Execute implementation; current complete-plan approval is not implementation.
 Writing reconciliation keeps healthy/reassessment paths and permission boundaries
 explicit; historical direct-submission reasons remain in preserved review history.
+
+
+## CGF-LOCAL-TARGETS bounded Plan Review
+
+Automatic Update return b3960818; owner human Stage 2 approval preserved in 3c315d3b,
+base fa8cf5d3. Bounded context-integrated Focused Stage 1/2. Exact design/spec/task
+realization coherent; active change/roadmap alignment unchanged, no roadmap mutation.
+Skip-specs remains false. New worktree coverage and broader placement presentation
+supersede old source-only/own-branch policies explicitly, not silently in implementation.
+Existing requirements retained except those exact superseded discovery/display limits.
+
+Stage 1 challenges path quoting, detached/bare/missing/foreign roots, symlink traversal,
+uncommitted archives versus stale refs, title-source correctness, default-branch
+uncertainty, multiple actual names, unknown-source labels and selected-check drift.
+Existing safe scans/merge and NUL porcelain/provenance additions suffice; no new service,
+cache/store/harness or hard enforcement layer. Same-common-dir root qualification and
+visible coverage protect unavailable/foreign worktrees. Selected identity rechecks
+must reuse this scope so archive/freshness guards cannot miss another checkout.
+Default blank label needs positive evidence; actual noncanonical branches are shown.
+Full paths remain audit-only; unknown/detached facts do not imply default/permission.
+Documentation sources/projections/test guide and fixture proof obligations identified.
+No other-worktree mutation or fetch. Deterministic cross-worktree fixtures plus reused
+SDK/private/context checks are cheaper faithful proof; no paid model run required.
+
+Stage 2 stable, bounded correction under current exact execution grant. Implement
+Task 61.1 then return to originating Change Review. Old captures remain unchanged/
+source-scoped; archive conflicts and source failures fail closed. No HA, comparisons,
+acceptance/default/completion/roadmap/publication effects. Writing reconciliation
+organizes scope, safety/provenance, presentation, then proof/limits; exact task meaning
+is repository-local and executable without conversational reconstruction.
