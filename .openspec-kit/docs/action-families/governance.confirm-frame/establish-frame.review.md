@@ -75,6 +75,35 @@ For non-governed modes, omit `frame` entirely. These are complete semantic input
 ```
 
 
+## Confirmation submission contract
+
+Follow this result before dependent work. On a healthy continuation, decide
+applicability from the current owner message without retrieving confirmation again.
+
+For a fresh or changed mode, target or entry, submit complete state directly:
+
+```sh
+printf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -
+```
+
+`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval
+for syntax is required. Non-governed input is `{"workingMode":"operate|direct|read-only"}`
+(choose one mode). GOVERNED input is:
+
+```json
+{"workingMode":"governed","frame":{"target":{"kind":"change|roadmap|improvement","identity":"<id>"},"authority":{"authorizedEntry":"<compatible workflow>","provenance":["<authentic owner direction>"]}}}
+```
+
+Choose one target kind and a compatible workflow. Check the supplied transition
+rules and [entry routes](../../../standards/governed-routing.md#entry-routes)
+for a genuine change; receiving workflow admission stays independent.
+
+If confirmation needs an owner answer, end with exactly one unquoted line:
+`Governance clarification: <specific question>?` This declares unfinished
+confirmation, not lifecycle readiness. See [the establishment procedure](../../../config/agent-actions/governance/procedures/establish-frame.md) for the exact marker's
+completion, consumption and single-use rules.
+
+
 ## Determine the current working mode and governed frame
 
 ### Project capabilities and protected meaning

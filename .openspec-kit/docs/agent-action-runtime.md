@@ -193,7 +193,12 @@ and would show persistent custom messages as agent chat; the private projection
 does not reach those mappings. Non-chat `osgk.cgf-delivery` receipts bind preparation
 entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
-disk durability. Failure/uncertainty/missing projection disables reuse across
+disk durability. The automatic adapter adds only a transport label and truthful
+recording metadata. Its selected action, instructions, facts and rules come from
+the same assembly as manual invocation. The compact submission contract is owned
+by the establishment procedure and included by all four continuation declarations;
+it is not extra adapter guidance. Matched successful invocations must have exact
+semantic parity; transport metadata must not add instructions. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from

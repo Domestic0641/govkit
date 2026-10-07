@@ -15798,3 +15798,42 @@ requirements. Tasks 59.1–59.3 are prospective, not completed from prior tests.
 No runtime, test, previous experiment or roadmap path changed. Strict validation
 and diff checks passed. Approved planning reconciliation is complete; next
 eligible work is mechanical parity under Change Execute's own admission.
+
+
+## CGF-GATE1 mechanical parity delivery
+
+Task 59.1 delivered in [cgf-mechanical-parity](evidence/cgf-mechanical-parity/assessment.md).
+Exact manual/native-bash versus injected/request-hook outputs are retained in
+[received-content.md](evidence/cgf-mechanical-parity/received-content.md), with
+raw paired records and receipts in `after.json`; these are explicitly synthetic,
+not live transcripts. Fresh plus all four healthy modes match after only the
+finite transport label and checked recording lines are separated. Structured
+facts/provenance, runtime bytes/digests, route and baseline pointers match.
+Initial extra-wrapper failure and the later assertion mistake remain visible.
+39 runtime tests and 7 affected catalog/docs/distribution checks pass; the 23
+unchanged isolated-review checks are reused from the earlier combined run,
+which itself failed and is not relabelled. Current SDK/host private-delivery
+proof was recaptured without a model. Strict validation/generated check pass.
+
+Plan-relative baseline/challenge/reconcile: simply dropping the wrapper's
+contract would leave continuation's “supplied submission contract” unsupplied.
+Move it to the existing establishment source and include that section through
+four existing declarations. No new renderer, procedure registry, state store,
+framework, provider rewrite or fourth mode is needed. Adapter keeps only the
+observational transport label and recording qualifiers. Existing finite loading
+and source identity already own these instructions. This is implementation of
+the reviewed parity requirement, not changed plan or owner permission.
+
+Writing reconciliation: established source “Confirmation submission contract”
+was rewritten from one long adapter string into execution order: qualify current
+message, submit via exact stdin command, choose strict state, then apply transition,
+entry and clarification rules. Required examples/marker/independent gates retained;
+exact single-use handling remains owned by establishment. Runtime guide and
+project testing guide now distinguish shared semantics from transport and
+synthetic/live evidence. Assessment and received-content introduction were
+simplified for owner inspection; verbatim captures were not rewritten. Generated
+consumer views were regenerated from those sources, not hand-edited.
+
+Task 59.1 is complete; Tasks 59.2–59.3 and 57.2–57.3 remain open. This execution
+permission covered the recommended mechanical gate. No live/comparative dispatch,
+Human Acceptance, roadmap effect, publication or whole-change completion occurred.

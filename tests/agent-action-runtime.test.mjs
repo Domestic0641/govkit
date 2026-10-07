@@ -92,7 +92,7 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
   assert.ok(Array.isArray(child.facts));
   const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
   if(child.id.startsWith('governance.after-validation-')) {assert.deepEqual(child.rules,[]);assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
-  if(child.id.startsWith('governance.continue-'))for(const rule of child.rules)assert.ok(text.includes(rule.anchor));
+  if(child.id.startsWith('governance.continue-'))for(const rule of child.rules.filter(r=>r.delivery==='reference'))assert.ok(text.includes(rule.anchor));
  }
  assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
  assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,9);
@@ -509,7 +509,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  const h=harness();h.events.get('session_start')({reason:'startup'});
  const initial=await beforeTurn(h);
  assert.match(initial.message.content,/governance.establish-frame/);
- assert.match(initial.message.content,/--state -; --state accepts a filename/);
+ assert.match(initial.message.content,/establish --state -/);
  assert.doesNotMatch(initial.message.content,/--state <JSON>/);
  const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
  assert.equal(auto.native.origin,'pre-model');assert.ok(auto.native.deliveryId);assert.ok(!Object.hasOwn(auto.native,'toolCallId'));
@@ -647,4 +647,52 @@ test('private receipts fail closed on loss/duplicates/append uncertainty and reo
  await missing.events.get('before_agent_start')({prompt:'lost request projection'},missing.ctx);missing.manager.appendMessage({role:'user',content:'lost request projection',timestamp:Date.now()});assistantQuestion(missing,'Synthetic interrupted processing.');
  const recovered=harness({existingManager:SessionManager.open(missing.manager.getSessionFile())});recovered.events.get('session_start')({reason:'startup'});
  assert.match((await beforeTurn(recovered)).message.content,/governance.establish-frame/);
+});
+
+
+// Gate 1: actual native bash invocation versus request-only hook projection.
+// Rewind the same SessionManager to the exact baseline leaf between transports;
+// this is synthetic mechanical evidence, never an owner/model transcript.
+test('injected and manual confirmation have exact semantic parity at matched native baselines',async()=>{
+ const pairs=[];
+ for(const mode of ['fresh','governed','operate','direct','read-only']) {
+  const h=harness();h.events.get('session_start')({reason:'startup'});
+  if(mode!=='fresh')assert.ifError((await h.call('establish',semantic(mode))).error);
+  const leaf=h.manager.getLeafId();const baseline=h.manager.getBranch().map(e=>e.id);
+  const manual=await h.call();assert.ifError(manual.error);
+  h.manager.branch(leaf);
+  assert.deepEqual(h.manager.getBranch().map(e=>e.id),baseline);
+  const injected=await beforeTurn(h,'Synthetic parity input; no model or authentic approval.');
+  const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
+  const manualText=manual.result.content[0].text, injectedText=injected.message.content;
+  const pair={mode,sessionId:h.manager.getSessionId(),baselineLeaf:leaf,baselineAncestors:baseline,
+   manual:{command:'./osgk governance.confirm-frame',text:manualText,invocation:manual.record},
+   injected:{text:injectedText,invocation:auto},redactions:[],kind:'synthetic native fixture; actual CLI and hook execution; no model'};
+  pairs.push(pair);
+  if(process.env.CGF_PARITY_PATH)await writeFile(process.env.CGF_PARITY_PATH,JSON.stringify({sourceCheckpoint:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),pairs},null,2)+'\n');
+  // Only this exact transport label and the single truthful recording line may
+  // differ. Do not scrape arbitrary prefixes or normalize instruction content.
+  const label='Automatic pre-model Governance context (not a tool invocation).\n\n';
+  assert.ok(injectedText.startsWith(label),'transport prefix contains extra semantic guidance');
+  const recording=text=>{
+   const lines=text.split('\n');const indices=lines.flatMap((line,i)=>line.startsWith('History recorded: ')?[i]:[]);
+   assert.equal(indices.length,1);const i=indices[0];assert.ok(i<lines.indexOf('## Selected action'));
+   assert.ok(lines[i].startsWith('History recorded: true. '));
+   const reason=lines[i];lines.splice(i,1);return {semantic:lines.join('\n'),reason};
+  };
+  const a=recording(manualText),b=recording(injectedText.slice(label.length));
+  assert.equal(a.reason,'History recorded: true. Entry visible in native memory; Pi may defer disk persistence.');
+  assert.equal(b.reason,'History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.');
+  assert.deepEqual(auto.route,manual.record.route);
+  assert.deepEqual(auto.output,manual.record.output);
+  assert.deepEqual(auto.priorDeterminationRef,manual.record.priorDeterminationRef);
+  assert.equal(b.semantic,a.semantic,'all command/state/action/instructions/facts/rules must match');
+  assert.equal(manual.record.sourceIdentity,auto.sourceIdentity);
+  assert.deepEqual(auto.result.state,manual.record.result.state);
+  assert.deepEqual(auto.facts.map(({observedAt,...fact})=>fact),manual.record.facts.map(({observedAt,...fact})=>fact));
+  pair.receipts=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').map(e=>e.data);
+  pair.metadataDifferences={recordingLines:[a.reason,b.reason],nativeOrigin:[manual.record.native,auto.native],invocationIdentity:'invocationId and creation timestamps',observationTimes:'observedAt differs; definition and value hashes equal',receipt:'injection alone records a bounded request-projection receipt'};
+  assert.equal(h.manager.getBranch().filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,0);
+  if(process.env.CGF_PARITY_PATH)await writeFile(process.env.CGF_PARITY_PATH,JSON.stringify({sourceCheckpoint:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),pairs},null,2)+'\n');
+ }
 });

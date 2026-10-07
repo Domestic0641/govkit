@@ -149,6 +149,17 @@ the existing bounded fixture; reconsider its setup if Pi exposes a smaller nativ
 contract. Synthetic responses do not prove model judgment or cost improvement;
 the frozen three-arm comparison remains a separate delivery obligation.
 
+The matched parity check reuses that fixture and rewinds the same native session
+to its identical baseline leaf before exercising each transport. It compares actual
+CLI output with actual request-hook output for fresh establishment and all four
+healthy modes. Complete command/state/action/instruction/fact/rule text and runtime
+output digests match exactly. Only the exact transport label, narrowly checked
+recording lines, origin/correlation identities and observation/execution times may
+differ; facts including value hashes and provenance must match. Extra instructions
+fail rather than disappear through normalization. Synthetic prompts and responses
+are not live transcripts. The owner reviews actual live correctness transcripts,
+with injected context separate, before the existing comparative evaluation starts.
+
 The change-local private-delivery qualification applies the installed Paseo 0.8.0
 Pi live/history mapper methods to that real SDK synthetic capture. A positive
 control proves display:false custom messages would be rendered as assistant chat;
