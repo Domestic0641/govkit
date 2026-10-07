@@ -15692,3 +15692,17 @@ Writing reconciliation: plan now leads with the observable owner boundary
 supported preparation/projection/receipt path. Precise authority, uncertainty,
 question identity and model-run limits were retained after comparison; no new
 permission or unsupported provider/durability claim was introduced.
+
+
+## CGF-PRIVATE-CONTEXT Plan Review return
+
+Bounded Focused context-integrated review of Update checkpoint `1ad62e6f` found
+no remaining blocking plan defect. Supported private request projection preserves
+the original message role and first-request context; native non-chat receipts
+provide bounded preparation/projection evidence, not chat or provider-acceptance
+proof. Tests must check real SDK message events and actual installed Paseo replay
+and live mappings, not merely Pi display:false. Private projection failures and
+uncertain receipts remain fresh across reopen and cannot revive consumed questions.
+No roadmaps, third-party changes, model rerun or acceptance authority is added.
+Writing reconciliation retained exact failure/authority conditions after simplifying
+the practical boundary to “model sees context; owner chat does not.”
