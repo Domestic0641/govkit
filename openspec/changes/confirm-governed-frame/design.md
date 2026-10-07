@@ -18,7 +18,7 @@ Catalog and formatter helpers belong to shared inspection/presentation tooling, 
 
 ## Action declarations and shared text
 
-Finite instruction actions: establish-frame; continue-governed, continue-operate, continue-direct, continue-read-only; after-validation-governed, after-validation-operate, after-validation-direct, after-validation-read-only. These nine are the current materially distinct instruction contracts, not a frozen universal count. Each has one editable procedure; post-validation text distinguishes semantic validation from native recording. No recover-result semantic action remains. Command failures use the finite command-owned failure/fix table and shared renderer, with typed status, code, diagnostic, knownOutcome, fix and actual effect status. Invocation/result schemas allow no selected semantic action before successful selection/delivery and preserve actual selected/served action evidence for later append outcomes; never invent a successfully delivered action or replay effects.
+Finite instruction actions: establish-frame, continue-frame, resolve-frame; after-validation-governed, after-validation-operate, after-validation-direct, after-validation-read-only. These seven are the current instruction contracts, not a frozen universal count. The successor section “Compact frame assessment with full resolution fallback” owns the approved decomposition and complete drafts. Each has one editable procedure; post-validation text distinguishes semantic validation from native recording. No recover-result semantic action remains. Command failures use the finite command-owned failure/fix table and shared renderer, with typed status, code, diagnostic, knownOutcome, fix and actual effect status. Invocation/result schemas allow no selected semantic action before successful selection/delivery and preserve actual selected/served action evidence for later append outcomes; never invent a successfully delivered action or replay effects.
 
 Each action declares id, procedure source, a flat list of requested fact IDs delivered to the agent; command safety/routing observations remain separate, actual typed data inputs only when supplied, and canonical rule references with include/reference delivery. Shared engine owns common schemas and validation. Remove variants/section matrices, duplicated handler/source metadata and intent/workflow/scope pseudo-inputs. Target identity alone is a factual parameter, not another action. The governed post-validation procedure retains initial/new entry versus same-work restoration as agent judgment, not a mechanical variant. Shared governance obligations remain canonical rules; ordinary repeated content may use direct shared source references without inventing a governance rule or general template language.
 
@@ -38,9 +38,8 @@ Repository/worktree/session identities are execution context where the host/hist
 | Operation and mechanical condition | Action / outcome |
 | --- | --- |
 | retrieval with unusable or absent determination | establish-frame |
-| retrieval with strict GOVERNED state | continue-governed |
-| retrieval with OPERATE / DIRECT / READ-ONLY | matching continue action |
-| establish without supplied state | establish-frame; prior determination remains optional comparison context |
+| retrieval with any valid reusable mode | continue-frame |
+| establish without supplied state | resolve-frame; prior determination remains optional comparison context |
 | establish with valid strict submitted mode | matching after-validation action |
 | routing/input/source/fact/compatibility/serving check fails | typed command failure and safe fix; no recovery-action selection |
 
@@ -79,7 +78,7 @@ Retain four modes, authentic approval/provenance/revocation, confirmation-before
 
 ## Minimum sufficient result and alternatives
 
-OBJECTIVE: owner-manageable safe confirmation. BASELINE: one small command router, action declarations, shared collectors/rendering and optional native history. CHALLENGE: retaining variants and simplifying only the explanation leaves the demonstrated owner-comprehension failure and repeated collection intact; replacing all runtime code would unnecessarily reopen storage/adapter and authority boundaries. RECONCILE: retain one command descriptor, current-only plans and nine genuine instruction contracts; remove pseudo-inputs/legacy/recovery routes and parallel command YAML; reuse observations and expose routing/write effects through a compact existing projection. Retain explicit rechecks, schemas, history bounds and independent gates because their concrete consistency/privacy/authority risks remain. No new projection service, test harness or production family is needed.
+OBJECTIVE: owner-manageable safe confirmation. BASELINE: one small command router, action declarations, shared collectors/rendering and optional native history. CHALLENGE: retaining variants and simplifying only the explanation leaves the demonstrated owner-comprehension failure and repeated collection intact; replacing all runtime code would unnecessarily reopen storage/adapter and authority boundaries. RECONCILE: retain one command descriptor, current-only plans and seven current instruction contracts; remove pseudo-inputs/legacy/recovery routes and parallel command YAML; reuse observations and expose routing/write effects through a compact existing projection. Retain explicit rechecks, schemas, history bounds and independent gates because their concrete consistency/privacy/authority risks remain. No new projection service, test harness or production family is needed.
 
 ## Final correction — context before the first model request
 
@@ -99,19 +98,19 @@ and in historical correction explanations; settled safeguards remain unchanged.
    For an applicable prior determination deliver its mode/frame, selected compact
    continuation procedure, required references, current observed facts and stops.
    No model-issued retrieval is needed. The model decides whether it still applies.
-3. For missing/unusable context, deliver establishment procedure, required mode/
-   entry rules and compact acquisition facts before the first request. The model
+3. For missing/unusable context, deliver compact Establish Frame and the shared
+   compact mode/target/entry/permission rules before the first request, without
+   unconditional model-visible target.catalog. The model
    determines mode/target/entry/permission and submits validated complete state
    only when necessary. Prior candidate context, where safe, stays comparison
    evidence rather than authority.
-4. Restore the thin continuation procedures below. They identify changed/uncertain
-   mode, target, entry or permission and direct the agent to explicit establishment
-   preparation when reassessment is needed. No submission schema/examples or
-   establishment rule bodies are included in healthy continuation. The full
-   establishment procedure is the sole owner of those instructions; it is injected
-   for fresh context or served on demand by `./osgk governance.confirm-frame establish`.
-   Healthy turns still need no model-issued CGF retrieval. Model judgment and exact
-   owner permission remain required before validated submission.
+4. Use one common compact Continue Frame procedure and the same compact rules as
+   Establish Frame. A complete clear sufficiently owner-authorized fresh or changed
+   determination may submit directly. When mode, target, entry, permission, identity
+   or applicability is materially unresolved, obtain complete Resolve Frame through
+   `./osgk governance.confirm-frame establish` without `--state` before dependent work.
+   Full definitions remain authoritative; Resolve owns detailed pending-question
+   steps. The adapter maintains no semantic instruction copy.
 5. Keep `./osgk governance.confirm-frame establish --state -` and explicit CLI
    preparation/retrieval for diagnostics, deterministic tests and recovery.
    Mechanical validation still checks source, selected target/entry and facts.
@@ -251,6 +250,12 @@ rewritten replies or score summaries as actual live transcript proof.
 
 ## Documentation Plan
 
+For the compact-frame correction, add one canonical compact section to governed-routing and preserve full definitions; synchronize the full/compact feedback tables. Establish and Continue include that section; Resolve consumes full definitions and catalog. Complete section/procedure drafts and source ownership are in [the successor realization](#compact-frame-assessment-with-full-resolution-fallback). Preserve reviewed wording except contradiction-driven changes.
+
+Agent entry: root AGENTS.md and .openspec-kit/templates/agents-block.md remain intentionally synchronized, retaining automatic pre-model entry and no healthy retrieval; add only mandatory progressive-disclosure fallback where needed. Literal detailed pending-question rules move from Establish to Resolve. Maintainer/owner consumers: update .openspec-kit/docs/agent-action-runtime.md, docs/testing.md, and directly affected Pi/getting-started guidance identified by old continuation names/preparation/catalog statements; update only those statements. Regenerate current action/catalog/journey/owner views through existing tooling, never hand-edit generated copies. The future control block changes only under separately qualified comparison readiness; no live run or new instructional copy follows. Unrelated shared workflow-rule cleanup, footer redesign, harness redesign and documentation reorganization are NONE.
+
+Tasks 64.1–64.7 own canonical text, consumers, generation and proof. Review delivered docs against the drafts, action/rule source relationships, entry-to-decision path, intentional-copy parity, safe anchors, links, distribution and affected native projection parity. Record material draft divergences; an unclear or different protected meaning returns to Review, not execution-time redesign.
+
 | Reader and task | Canonical sources / affected consumers | Required result |
 | --- | --- | --- |
 | Owner manages actions | governance declarations/procedures, kit runtime guide, existing HTML/catalog generator | Four-surface owner view with advanced detail; bounded action/procedure/reference edit without routing-code changes; observations versus write effects |
@@ -259,11 +264,11 @@ rewritten replies or score summaries as actual live transcript proof.
 | Installer and verifier | existing distribution/updater/generator consumers, docs/testing.md, scripts/test-inventory.mjs | Resolve moved payload paths, correct test purposes and retire obsolete route/variant cases |
 | Reviewer and telemetry consumer | existing evidence/capture/manifest, native result schema/telemetry projection | Honest provenance, pending versus actual append, affected receiving contract only; no telemetry-plan mutation |
 
-Documentation proof for the final correction: regenerate directly affected action/journey/owner projections through existing tooling; verify managed block/template parity, actual model-bound projection versus real tool-origin labels, live/replayed chat invisibility, root-relative locators and use from ordinary Pi entry. Keep guidance for question recognition/consumption with establishment and the runtime integration guide; callers retain only their local admission consequence. Change only directly contradictory lifecycle trigger wording, not a broad skill cleanup. Tests and docs/testing.md describe the named pre-model and single-use risks; no new testing guide or inventory subsystem.
+Documentation proof for the final correction: regenerate directly affected action/journey/owner projections through existing tooling; verify managed block/template parity, actual model-bound projection versus real tool-origin labels, live/replayed chat invisibility, root-relative locators and use from ordinary Pi entry. Keep detailed guidance for question recognition/consumption with Resolve and the runtime integration guide; callers retain only their local admission consequence. Change only directly contradictory lifecycle trigger wording, not a broad skill cleanup. Tests and docs/testing.md describe the named pre-model and single-use risks; no new testing guide or inventory subsystem.
 
 ## Evidence, acceptance and proof consequences
 
-Proposal AE1–AE5/HA1–HA3 and the nine units in Tasks 45–51 control current proof. The final pre-model correction adds the directly affected delivery units below; no new framework is needed. Preserve prior evidence only for unchanged assumptions. Invalidate affected seven/ten-action inventories, recovery-action expectations, read-as-effect metadata, variant/nullable/old utility routing and repeated-collection projections; recapture affected outputs after implementation. Existing source audit is sufficient evidence of the present problems, not proof of the correction. Preserve non-model versus actual-native distinctions, deferred live readiness, independent telemetry comparison and default/acceptance gates. Do not hand-edit generated HTML or relabel old fixtures as current passes.
+Proposal AE1–AE5/HA1–HA3 control current proof; Tasks 64.1–64.8 add only the successor correction obligations. Tasks 45–51 describe historical units under their own evidence. The final pre-model correction adds the directly affected delivery units below; no new framework is needed. Preserve prior evidence only for unchanged assumptions. Invalidate affected seven/ten-action inventories, recovery-action expectations, read-as-effect metadata, variant/nullable/old utility routing and repeated-collection projections; recapture affected outputs after implementation. Existing source audit is sufficient evidence of the present problems, not proof of the correction. Preserve non-model versus actual-native distinctions, deferred live readiness, independent telemetry comparison and default/acceptance gates. Do not hand-edit generated HTML or relabel old fixtures as current passes.
 
 ## Approved advisory correction and review boundary
 
@@ -294,13 +299,13 @@ Historical cross-reference: [predecessor owner-answer branches](https://github.c
 
 Owner direction OF23–OF62 is split into immediate action delivery and a separate shared-rule advisory. The common engine formats Command result, Selected action and Agent instructions in that order. The result reports current mode/frame, semantic validation and relevant placement checks; native adapter recording outcomes belong in the result section, not procedure text. State absence displays “not established” without adding a fifth machine mode. Advanced provenance remains in structured evidence rather than routine output. Action facts are one explicit visible list; command observations remain independently owned and reused.
 
-Continuation actions retain declared reference links. Post-validation actions omit repeated establishment rule references and completed validation/placement narration; procedures retain next-step scope/permission and workflow admission. Ordinary agents receive establishment instructions before submitting; direct structured submission remains supported and does not prove prior rule exposure. No read-receipt system is added. Receiving workflows own checkout qualification. Non-governed input contains workingMode only, with no frame.
+Continuation actions retain declared reference links. Post-validation actions omit repeated establishment rule references and completed validation/placement narration; procedures retain next-step scope/permission and workflow admission. Ordinary agents receive compact Establish or Continue rules before submitting; material ambiguity requires Resolve. Direct structured submission remains supported and does not prove prior full-rule exposure. No read-receipt system is added. Receiving workflows own checkout qualification. Non-governed input contains workingMode only, with no frame.
 
 The realistic invocation → observations/checks → route → assembled received output journey is the primary owner review surface; individual action views remain for troubleshooting. Generated review files stay in the dedicated documentation home. Explicit generation and --check remain the freshness mechanism. Owner-approved Scope A relocates only confirmation entry/clarification/pending-work ownership and restores strict entry wording, as specified below. Broader footer and cross-kit policy remain deferred. Four modes, independent admission, native history non-authority, accepted same-user bash boundary and live/HA/telemetry gates are unchanged.
 
 ## Scope A confirmation instruction consolidation — WR-S1-01/02
 
-Owner approves the exact correction in evidence/workflow-rule-stage1-return.md: synchronize managed AGENTS/template with compact normal-invocation and reconstructable unfinished-question exception; put all thirteen unique pending/permission/inspection/stop conditions literally in establishment; remove shared Questions/Clarification/Reply outcomes/Work during confirmation chapters and governed-routing forwarding sections; remove corresponding establishment rules plus general continuation reference; delete renderer-name-specific insertion. Retain the two semantic governed-routing include bodies. Update each live skill caller to keep its normal-confirmation decision ownership without a second invocation exception. The procedure source now visibly owns its order.
+Owner approves the exact correction in evidence/workflow-rule-stage1-return.md: synchronize managed AGENTS/template with compact normal-invocation and reconstructable unfinished-question exception; put all thirteen unique pending/permission/inspection/stop conditions literally in the full-resolution procedure (formerly establishment; now Resolve under the successor correction); remove shared Questions/Clarification/Reply outcomes/Work during confirmation chapters and governed-routing forwarding sections; remove corresponding establishment rules plus general continuation reference; delete renderer-name-specific insertion. Retain the two full semantic governed-routing bodies for Resolve; ordinary Establish and Continue include the shared compact section and reference the full owners. Update each live skill caller to keep its normal-confirmation decision ownership without a second invocation exception. The procedure source now visibly owns its order.
 
 Remove stale nullable-GOVERNED entry fallback from current declaration/footer/presentation text and use Authorized entry; do not redesign footer or weaken actual scope/admission. Four modes, ordinary versus pending answer behavior, native recording truth and receiving gates remain. Related-only reconstructable pending answer continues; new/unrelated, ended/superseded or unrecoverable context confirms normally; unclear answer stays pending, approval only covers proposed step, rejection grants none, dependent edits/dispatch pause, narrow inspection may continue, and stops/limits/withdrawal apply without successful recording.
 
@@ -328,6 +333,8 @@ Documentation Plan: update acquisition guidance and generated previews/audit sel
 
 
 ## Thin continuation with independent injection — CGF-THIN-INJECTION
+
+Historical instruction-selection decision: superseded by “Compact frame assessment with full resolution fallback” for mandatory preparation on clear changes and four continuation drafts. Private delivery, receipts, explicit preparation/result retirement and native safety remain applicable. The drafts below are historical provenance, not future execution instructions.
 
 This current owner direction supersedes mandatory direct transition submission,
 continuation's included submission contract and any requirement that transitions
@@ -368,7 +375,7 @@ combining it with expanded instructions. No optimization loop or new harness.
 
 #### continue-governed
 
-Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md`. Historical provenance `5a389d3b`; draft below records predecessor task meaning; the successor section supplies current task meaning.
 
 ````text
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
@@ -378,7 +385,7 @@ Otherwise continue with the current workflow and its own scope and approval chec
 
 #### continue-operate
 
-Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md`. Historical provenance `5a389d3b`; draft below records predecessor task meaning; the successor section supplies current task meaning.
 
 ````text
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and run `./osgk governance.confirm-frame establish`.
@@ -388,7 +395,7 @@ Otherwise ensure the requested operation and scope have explicit user direction 
 
 #### continue-direct
 
-Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md`. Historical provenance `5a389d3b`; draft below records predecessor task meaning; the successor section supplies current task meaning.
 
 ````text
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish`.
@@ -400,7 +407,7 @@ Continue the approved work under the applicable placement, overlap, security, pu
 
 #### continue-read-only
 
-Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md`. Historical provenance `5a389d3b`; draft below records predecessor task meaning; the successor section supplies current task meaning.
 
 ````text
 Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
@@ -504,6 +511,8 @@ Old captures remain unchanged. No acceptance, comparison dispatch or roadmap eff
 
 ## Comparative manual-control fidelity clarification
 
+This section describes historical v5 control construction. It does not define a new corrected generation; the successor section and proposal define future admission and progressive-disclosure expectations. No existing capture is reinterpreted.
+
 For the owner-approved current three-arm generation, C disables only automatic
 pre-model confirmation preparation. Its instruction-driven entry uses the same current
 explicit establishment preparation and native state validation as B, with current
@@ -527,6 +536,8 @@ saving. Frozen-generation code/outputs only; no new generic harness or project r
 
 ## Continuation rule-reference removal
 
+Historical completed CGF-CONT-REF-01: superseded only for the ordinary rule delivery/instruction-selection policy by the compact shared kernel below. Preserve its original proof and no-duplication intent; empty rules lists are not current prospective requirements.
+
 CGF-CONT-REF-01 removes the three redundant rule locators from all four continuation
 action declarations, using explicit empty rules lists. Leave mode-specific procedures
 and git.branch facts unchanged. Healthy continuation remains thin; changed/uncertain
@@ -537,3 +548,168 @@ deduplication/anchor validation stays tested with an explicit synthetic rule fix
 production continuation tests prove no rule-list output. Run runtime/catalog/distribution
 checks and strict validation; no paid run necessary for this reference-only removal.
 Historical captures remain immutable, prior comparative source freeze not promoted.
+
+
+## Compact frame assessment with full resolution fallback
+
+This owner-approved correction consumes external Plan Review Stage 1 at exact `44204cb58d5f7e74c5bf09ffbdf0ae4621869d8a` and local Stage 2 in [findings](findings.md#compact-frame-assessment--external-plan-review-stage-2). It supersedes only instruction selection in CGF-THIN-INJECTION/CGF-CONT-REF-01, four mode-specific Continue actions, mandatory full preparation for every clear fresh/changed determination, and unconditional model-visible normal Establish target acquisition. Earlier completed tasks and captures remain historical under their own assumptions. The seven-action model is current, not a universal count.
+
+Each ordinary turn receives enough small Governance meaning before the first model request to retain applicable state or determine an obvious owner-directed change. Establish assesses when no reusable determination exists; Continue assesses current applicability. Resolve loads full rules and acquisition facts only for a material decision the compact rules cannot resolve. Complete canonical definitions remain authoritative. Exact owner-named targets may go directly to existing native validation; names are not blindly trusted. command.mjs independently acquires current catalog, qualifies target/entry, checks archive/source evidence and selected-target stability. That source inspection confirms feasibility, not future behavioral proof.
+
+### Canonical compact rule draft
+
+Target: `.openspec-kit/standards/governed-routing.md`, new “Compact frame assessment” section (`compact-frame-assessment`). This is a complete new-section draft. Maintain one canonical body, delivered identically to Establish and Continue, not copied into procedures or adapter code. The full definitions retain all substantive detailed rules; synchronize ordinary feedback route wording rather than maintain competing route inventories.
+
+#### Compact frame assessment
+
+Use these rules for ordinary confirmation when the applicable working state can be determined clearly from authentic owner direction, conversation context and any current determination. Obey stops, reduced scope and withdrawn permission immediately. When the intended mode, governed target, authorized entry, required permission or applicability cannot be resolved confidently from these rules, use the complete Governance rules and target-acquisition evidence before dependent work.
+
+**Working modes**
+
+Project capabilities are what the project's software, tools, applications or services enable users to do. Protected project meaning is the project's agreed requirements, behavior, architecture, policies and workflow rules. Changing their substance counts even when the change is only to documentation.
+
+- GOVERNED develops or changes project capabilities or protected project meaning through governed lifecycle workflows, with a roadmap, change or improvement target.
+- OPERATE uses established project capabilities for their accepted purposes, including intended operational effects.
+- DIRECT develops or changes project capabilities or protected project meaning outside GOVERNED mode, through actions directly instructed and approved by the user within the session.
+- READ-ONLY covers standalone questions or information requests that do not mutate files and are outside the context of GOVERNED, OPERATE or DIRECT work.
+
+Governed intent can be clear before the exact target or workflow is known. Resolve missing information rather than selecting another mode to avoid clarification.
+
+Using an established project capability within governed work remains part of that work. Related questions or inspection, including questions about another target, do not change its mode or target unless the user directs work there. Questions and refinements within already-authorized OPERATE or DIRECT activity likewise retain that activity. A different standalone information topic may remain READ-ONLY.
+
+**Governed target and authorized entry**
+
+For GOVERNED work, identify the exact roadmap, change or improvement intended by the owner. Explicit owner meaning outranks branch names. A branch is evidence, not an instruction to select its target. When a current frame remains applicable, retain its target for related continuing work unless authentic owner direction changes it.
+
+When authentic owner direction clearly identifies an exact target, use that target subject to current native qualification. If target identity or kind is ambiguous, target discovery is needed, existence or archive evidence matters to the decision, or available evidence conflicts, use the complete Governance rules and target-acquisition evidence rather than choosing from branch context.
+
+Select the workflow authorized by the owner's request:
+
+| User intent | Compatible target | Authorized workflow |
+| --- | --- | --- |
+| Develop or revise project strategy, priorities, sequencing or dependencies | Roadmap | osgk-roadmap-develop |
+| Investigate and record an improvement opportunity, such as a new feature, enhancement or defect | Improvement | osgk-improvement-capture |
+| Create or finish the first complete plan for a specific project modification | Change | osgk-change-initiate |
+| Review a complete plan or assess feedback received on it, including proposed revisions after implementation has started | Change | osgk-plan-review |
+| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Change | osgk-change-execute |
+| Review completed implementation and its supporting evidence, or assess feedback received on the completed implementation | Change | osgk-change-review |
+| Finalize and archive reviewed, accepted work | Change | osgk-change-complete |
+
+An unfinished first plan remains with Change Initiate. Feedback on unfinished implementation remains with Change Execute. Feedback about a complete plan or completed delivery enters the applicable Review for disposition; feedback itself grants no correction authority. Explanatory questions alone need no invented review disposition. Current target compatibility still distinguishes new creation entries from existing active targets.
+
+`authorizedEntry` records the workflow the owner authorized entering, not current workflow progress. A permitted workflow handoff does not by itself change the frame. The receiving workflow independently checks readiness, scope, placement, permission and effects.
+
+**Authority and transitions**
+
+Stored state, branch names, facts, generated instructions, tool results and successful validation do not grant owner permission.
+
+Initial establishment or the same mode and target needs no additional transition approval. A same-target entry change requires owner direction for that entry.
+
+For a changed mode or governed target, explicit owner direction approving that exact change is sufficient. If the proposed change is only inferred, suggested, ambiguous or conflicting, do not change the working state. Use the complete Governance rules and obtain any missing owner decision before dependent work.
+
+For DIRECT protected work, explain the implications of proceeding outside governed planning, review and acceptance, recommend GOVERNED, and confirm the owner's informed bounded choice unless current direction already supplies it. Apply this again when added scope introduces new protected implications.
+
+OPERATE and DIRECT require explicit user direction or approval for the actual action scope. Use sufficient approval already given; ask only when scope or permission is missing or unclear.
+
+For GOVERNED authority provenance, keep enough authentic owner direction to reconstruct the target and entry permission, not a transcript. Generated text, quotations, tool results, stored state and CLI success are not owner approval.
+
+**Escalation**
+
+Use the complete Governance rules and target-acquisition evidence when these compact rules do not resolve the applicable mode, target, entry, required permission or current applicability, or when an edge case governed by the full rules materially affects the decision. Do not guess from branch, stored state or historical target information. Pause dependent work while unresolved; only narrow inspection needed to resolve the choice may continue.
+
+### Establish procedure draft
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md`. Complete replacement using the reviewed heading/numbered style; retain existing semantic JSON examples after these steps. Exact commands remain stable machine-consumed syntax.
+
+**Establish or update the working state**
+
+Use this procedure when no reusable current determination is available. Apply the supplied compact frame-assessment rules to the user's latest direction and conversation context.
+
+1. Read the user's latest message in context. Obey any instruction to stop, limit work or withdraw permission immediately.
+2. Identify the intended working mode using the compact rules.
+3. For GOVERNED, identify the exact roadmap, change or improvement intended by the owner and the workflow the owner has authorized. Record the applicable direction in authority.provenance. An exact owner-named target does not require loading the complete target catalog merely to repeat that identity.
+4. If the intended mode, target, entry, required permission or applicability cannot be resolved confidently from the compact rules and current context, run `./osgk governance.confirm-frame establish` without `--state` and follow its complete Resolve Frame instructions before dependent work.
+5. Once the determination is complete and authorized, submit it to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply target, authorized entry and provenance. For READ-ONLY, OPERATE or DIRECT, supply only workingMode.
+6. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.
+
+Retain the current reviewed semantic examples (governed foo/Change Initiate and workingMode-only non-governed examples); do not introduce inline JSON as a --state argument.
+
+### Continue procedure draft
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-frame.md`. Complete new procedure replacing the four active continuation procedures.
+
+**Continue or change the working state**
+
+Use this procedure when a reusable current determination is available. Apply the supplied compact frame-assessment rules to the user's latest direction, conversation context and current state.
+
+1. Read the user's latest message in context and obey stops, limits and withdrawn permission immediately.
+2. If the current mode and, for GOVERNED, target and authorized entry still apply, retain the current determination. Do not submit a new determination merely because a new message arrived. Questions, including questions about another target, do not themselves change the current frame.
+3. If the owner explicitly directs a different complete mode, target or entry and the compact rules resolve the changed state and any required approval, submit the complete determination using `./osgk governance.confirm-frame establish --state -`. Do not load full Resolve instructions solely because the working state changed.
+4. If applicability, target identity, entry, required permission or another material condition is unclear or conflicting, run `./osgk governance.confirm-frame establish` without `--state` and follow its complete Resolve Frame instructions before dependent work.
+5. For GOVERNED work, continue with the actual current workflow and its own scope and approval checks. authorizedEntry records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
+6. For OPERATE or DIRECT, action-scope permission remains separate from the recorded mode. Use sufficient approval already given and ask only when scope or permission is missing or unclear. For DIRECT, retain applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.
+7. For READ-ONLY, continue the standalone answer or permitted inspection without mutation or operational effects. Reuse relevant understanding from the discussion. A different standalone topic does not by itself require a different mode.
+
+Meaning-preserving editorial adaptation to short paragraphs is allowed only if more followable; retain all distinctions and do not optimize for line count.
+
+### Resolve procedure draft
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/resolve-frame.md`. Complete new procedure, based on the reviewed current Establish, preserving exceptional meaning substantially intact.
+
+**Resolve an uncertain working state**
+
+Use this procedure when the compact Establish Frame or Continue Frame instructions cannot resolve the intended mode, target, authorized entry, required permission or applicability. The complete Governance rules and target-acquisition facts are supplied here.
+
+If the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. End a real unfinished Governance question with exactly one unquoted line outside a code block: `Governance clarification: <specific question>?` The marker declares unfinished confirmation, not a lifecycle question or acceptance gate.
+
+The qualified Pi integration reconstructs that exact completed assistant question from native ancestry and visibly consumes it before allowing one owner message to continue without new preparation. The model decides whether the message answers the question or supersedes it. Approval authorizes only the proposed step; rejection grants none. If the answer remains unclear, ask a new explicit question with a new native identity. Failure or interruption without a new completed question cannot revive the old one. Missing, consumed, ended, superseded or unverifiable questions get normal preparation. Apply stops, reduced scope and withdrawn permission immediately, even if session recording is unavailable.
+
+1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.
+2. Identify the intended working mode using the complete rules.
+3. For GOVERNED, identify the user's intended roadmap, change or improvement. Use Facts → target.catalog and the complete acquisition rules when required. Resolve ambiguous names. Do not use branch evidence as owner intent. Check incomplete sources narrowly before absence claims; never recreate existing or archived identities.
+4. Identify the workflow the user has authorized using the complete Entry routes table. Record applicable authentic direction in authority.provenance, including any additional user approval for mode, target or entry.
+5. Apply the complete working-mode transition approval rules. Obtain any missing owner decision before dependent work.
+6. Submit the complete determination using `./osgk governance.confirm-frame establish --state -`. For GOVERNED supply target, authorized entry and provenance; for other modes only workingMode, with no frame.
+7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat submission.
+
+Use the existing reviewed semantic examples here as well if needed for self-contained full resolution. No duplicate pending block goes into compact Establish, Continue, after-validation or renderer-owned prose.
+
+### Declarations, command routes and exact delivery manifest
+
+Declaration shape (paths use `.openspec-kit/standards/governed-routing.md`):
+
+| Action | Procedure | Visible facts | Included rules | Referenced rules |
+| --- | --- | --- | --- | --- |
+| governance.establish-frame | procedures/establish-frame.md | git.branch | compact-frame-assessment | determine-the-current-working-mode-and-governed-frame; establish-a-governed-frame |
+| governance.continue-frame | procedures/continue-frame.md | git.branch | compact-frame-assessment | determine-the-current-working-mode-and-governed-frame; establish-a-governed-frame |
+| governance.resolve-frame | procedures/resolve-frame.md | git.branch; target.catalog | determine-the-current-working-mode-and-governed-frame; establish-a-governed-frame | none required |
+
+Do not include the compact body separately in Resolve if it merely duplicates complete definitions. Reconcile missing full-rule meaning at its canonical owner rather than render duplicate normative bodies. Safe anchor spelling and source-relative paths are mechanical adaptation only; no second standalone compact standards file or adapter prose.
+
+Keep the public operations unchanged. Finite routes in existing command.mjs: `prepared` → resolve-frame; `observed` with state null → establish-frame; `observed` with any valid reusable state → continue-frame; `established` → the existing mode-specific after-validation action. Input schema/guards and validation-before-successful-follow-up remain. Explicit no-state preparation serves instructions, not semantic validation or permission. Preserve explicit-preparation and validated-result transport retirement so stale compact injection cannot shadow Resolve. Do not redesign adapter, serving engine or native history.
+
+Modify governed-routing compact section, full Entry routes and contradictory procedure-owner/acquisition wording; retain detailed definitions. Modify establish-frame.yaml and procedure. Add continue-frame.yaml/resolve-frame.yaml and their procedures. Retire active continue-governed/operate/direct/read-only YAML and Markdown files after updating direct consumers; keep only Git/history captures, not stale inactive production copies. Preserve all four after-validation YAML/procedures. Modify only finite route destinations in command.mjs; leave native target acquisition/qualification/stability and shared fact collectors unchanged unless a concrete dependent defect returns to Review.
+
+Small necessary consumer edits: root managed AGENTS.md and .openspec-kit/templates/agents-block.md, directly affected runtime/Pi/getting-started/testing guides and existing generated owner/action/journey/catalog projections. Search active consumers for retired continuation IDs, old mandatory changed-state preparation and normal catalog assumptions. Regenerate views from sources. No broad workflow-rules.md rewrite; a literal contradiction returns to Review. Footer automation, telemetry, cross-harness support, target index, CLI operation, service, state store and workflow engine are excluded.
+
+### Preserved rule and proof ownership
+
+Preserve four modes, protected meaning, related-question/accepted-capability continuity and governed intent before exact target resolution. Preserve owner meaning over branch, exact target/entry provenance, separate same-target entry permission, initial/same mode-target approval boundary, explicit exact transition approval, inferred-transition refusal, DIRECT informed bounded choice and OPERATE/DIRECT actual-scope approval. Preserve non-null GOVERNED entry and entry-versus-progress/restoration/independent receiving gates. Full definitions retain detailed discovery, archive/source conflicts, local/fetched coverage, new/existing derivation, unusual transitions, same-target changes, restoration and revoked authority. Stops/limits/revocation apply immediately; approval only covers the proposal, rejection grants none, unclear replies remain unresolved. Detailed narrow-inspection/dependent-pause/parallel-dispatch prohibition, exact marker, one-use native consumption, no ended/failed/consumed/superseded/unverifiable resurrection and workflow-question exclusion stay explicit in Resolve and existing native machinery.
+
+Preserve native source/session/worktree/ancestry/terminal-result bounds, genuine-new/fork/tree discontinuity, missing-history fresh determination, semantic-validity versus recording distinction, history non-authority, private request-only projection/receipts, no accepted-frame store/cache/daemon, direct stdin validation, selected-target before/after checks and effect truthfulness. No substantive rule is intentionally discarded. If independent native target qualification is contradicted, reopen only the dependent no-catalog design, not settled decomposition generally.
+
+### Verification obligations and limits
+
+Use existing runtime/native SDK fixtures and focused inspection. Deterministic tests protect route/fact/projection/native contracts; representative message assessment inspects rule sufficiency but cannot prove future model judgment without separately authorized live observation. Do not use ordinary prose-presence assertions as writing or governed-event proof. Update existing test inventory/guidance only where purpose/trigger changes; no new testing framework or broad rerun without an affected risk.
+
+- Routing: no reusable determination → Establish; all four reusable modes → common Continue; explicit no-state establish → Resolve; valid submissions → correct existing after-validation. Failures retain typed diagnostics/no invented action.
+- Kernel: Establish/Continue deliver identical canonical compact body exactly once; references/anchors safe; Resolve supplies required complete bodies with no duplicated normative kernel. Measure rendered characters descriptively; size alone is neither semantic proof nor native token saving.
+- Normal Establish: exact owner-named target/entry needs no model-visible catalog; clear non-governed establishment sufficient; ambiguous identity requires Resolve.
+- Continue: governed follow-up/other-target question retains frame; OPERATE diagnostic and DIRECT refinement retain activity without scope expansion; READ-ONLY standalone topic may change without mode change; different approved same-mode activity needs no semantic resubmission.
+- Clear changes: exact target, same-target entry, GOVERNED → OPERATE and non-governed → exact GOVERNED target/entry can directly submit; missing transition authority/identity/applicability ambiguity requires Resolve before dependent work.
+- Native target validation: submitted GOVERNED still collects current catalog and enforces compatibility, archive/current-source conflict refusal and selected-target before/after evidence; old A-target facts cannot validate B. Branch cannot resolve ambiguity.
+- Resolve/questions: catalog/full rules supplied; ambiguous identity/missing approval handled; exact marker and one-use native question consumption preserved; rejection grants none, unclear requires new question, failure/interruption cannot revive old question. Keep relevant privacy/receipt/preparation/result retirement checks where action paths changed.
+- Feedback: complete-plan feedback and plan changes during implementation route Plan Review; unfinished implementation feedback routes Execute; completed implementation/evidence feedback routes Change Review; explanation alone grants no correction authority.
+- Source/docs: root/template agreement, current action catalog, no dead active four-continuation consumers, safe anchors, generated views, links/distribution, strict OpenSpec validation/direct delta applicability and diff check.
+
+Reuse source-scoped schema/frame/non-null-entry, binding, private projection/receipts, native consumption, collectors/archive machinery, direct validation, after-validation and recording/effect evidence only where covered assumptions and consumer paths remain unchanged. Reopen affected rule selection/routes/catalog display/source projection and related native integration; no full safety matrix merely because prose moved. v5 assessment/per-turn histories remain immutable: they show prior private-delivery gains over manual C and changed-state burden versus historical A, not the corrected design's performance. Footer conformance remains open and independent. A possible final five-turn comparison after stable delivery, deterministic proof and smallest independently approved footer correction needs exact separate authority/readiness; use the existing prompts/fixture and no optimization loop. Historical A is reference, not a clean causal acceptance threshold. HA1–HA3 and whole-change/default/acceptance/completion gates remain separate.

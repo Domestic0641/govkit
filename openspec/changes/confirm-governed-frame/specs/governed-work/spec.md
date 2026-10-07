@@ -50,7 +50,7 @@ Governed-routing SHALL own current determination meaning and GOVERNED-only v5 ta
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-Ordinary messages SHALL receive applicable CGF context before the first model request, without a model-issued preliminary retrieval. Only a positively reconstructed unconsumed Governance question permits the immediately following answer to use a single-use continuation lease. The consumed identity SHALL never qualify another message, including after failed/interrupted processing; a new explicit question creates a new identity. Normal preparation applies when positive evidence is absent or superseded; lifecycle questions confirm normally. Unchanged continuation SHALL expose its immediate served-result metadata for native contextual recording without asserting a new semantic determination. Missing or failed history SHALL require fresh determination, not invalidate otherwise sufficient current confirmation. Changes in mode, target or same-target entry SHALL use the establishment action with safely available prior determination as optional context for comparison; any required approval precedes validated complete new determination. Stops/revocations apply while pending. Automatic successors/reviewer choices SHALL not rewrite originating entry. Receiving workflows own readiness, scope and placement. Related questions, including questions about another target, do not themselves change an active frame; action on a new target or unauthorized workflow requires confirmation. No production workflow engine is added.
+Ordinary messages SHALL receive applicable CGF context before the first model request, without a model-issued preliminary retrieval. Only a positively reconstructed unconsumed Governance question permits the immediately following answer to use a single-use continuation lease. The consumed identity SHALL never qualify another message, including after failed/interrupted processing; a new explicit question creates a new identity. Normal preparation applies when positive evidence is absent or superseded; lifecycle questions confirm normally. Unchanged continuation SHALL expose its immediate served-result metadata for native contextual recording without asserting a new semantic determination. Missing or failed history SHALL require fresh determination, not invalidate otherwise sufficient current confirmation. A clear owner-directed change in mode, target or same-target entry MAY be determined under compact assessment and submitted directly to validation, with any required approval preceding reliance. Unclear change, approval, identity or applicability SHALL use Resolve before dependent work; safely available prior state is comparison context only. Stops/revocations apply while pending. Automatic successors/reviewer choices SHALL not rewrite originating entry. Receiving workflows own readiness, scope and placement. Related questions, including questions about another target, do not themselves change an active frame; action on a new target or unauthorized workflow requires confirmation. No production workflow engine is added.
 
 #### Scenario: Change Initiate returns a complete plan to Plan Review
 - **WHEN** exact authorized predecessor handoff is valid and Plan Review Preflight passes
@@ -159,13 +159,7 @@ OPERATE, DIRECT and READ-ONLY determinations SHALL record only their descriptive
 
 ### Requirement: Complete canonical procedure and conditional consumers
 
-Confirmation SHALL supply the complete selected action procedure and actual
-applicable values, not all Governance bodies on every turn. Full canonical mode/
-workflow rules remain authoritative. Healthy actions SHALL contain enough mode
-meaning/restrictions/boundaries to assess latest authentic input, safe continuation
-and a precise separate qualification source. Agent SHALL retrieve the applicable
-receiving skill/triggered standards when needed; no unrelated downstream loading.
-Stored state and selected action grant no permission or semantic applicability.
+Confirmation SHALL supply the complete selected procedure and applicable values, not all Governance bodies each turn. One canonical compact rule source SHALL serve ordinary compact Establish and common Continue; Resolve SHALL consume authoritative full definitions and acquisition facts when a material decision remains unresolved. Complete canonical rules remain authoritative and retain detailed edge cases. Compact rules include ordinary mode, target/entry, transition permission, provenance/non-authority, continuation/restriction and mandatory escalation meaning. Applicable receiving skills and triggered standards SHALL load only when actually needed. Stored state and selected action grant neither permission nor semantic applicability.
 
 #### Scenario: A lifecycle skill becomes applicable
 - **WHEN** current-request interpretation and route qualification select a candidate skill
@@ -212,6 +206,22 @@ Standalone inspection or discussion without workflow-entry authority SHALL use R
 - **WHEN** the agent determines that the request changes source, governed behavior, policy, workflow, specification, or deployment contract
 - **THEN** the agent recommends GOVERNED and preserves qualified review/owner gates; an informed bounded DIRECT choice requires its canonical warning/scope/remaining safeguards
 
+#### Scenario: Feedback on a complete plan
+- **WHEN** the owner supplies feedback on a complete plan, including a proposed plan revision after implementation started
+- **THEN** Plan Review assesses it for disposition without treating feedback as correction authority
+
+#### Scenario: Feedback on incomplete implementation
+- **WHEN** implementation remains unfinished and feedback concerns the delivery rather than changing its complete plan
+- **THEN** Change Execute retains that feedback under its current scope and approval gates
+
+#### Scenario: Feedback on completed delivery
+- **WHEN** implementation and supporting delivery evidence are complete and the owner supplies feedback on that result
+- **THEN** Change Review assesses it for disposition without granting automatic remediation or acceptance
+
+#### Scenario: Explanatory question creates no correction authority
+- **WHEN** the owner asks only for an explanation about current work
+- **THEN** the agent may answer in its current context without inventing a formal correction disposition, transition or permission
+
 ### Requirement: A confirmed governed frame is reusable action input
 
 Only a current GOVERNED frame SHALL supply reusable target/entry/provenance input under the receiver's exact gate. Stored bytes are a candidate, never perpetual permission. Related unchanged current work ends confirmation without a new determination submission. Automatic successors use predecessor handoff and own gate under originating entry. A historical frame cannot be inherited; changed target/entry follows approved validated complete establishment from authentic evidence. Generated/hook/tool/advisory text never authenticates owner approval.
@@ -230,11 +240,11 @@ Only a current GOVERNED frame SHALL supply reusable target/entry/provenance inpu
 
 ### Requirement: Current-input applicability is checked proportionately
 
-Current-input interpretation SHALL consider authentic owner messages and consequential evidence before reliance. Normal confirmation uses cheap repository/worktree/branch/native-session facts and prior-result context; establishment preparation selects compact acquisition context and establish rechecks only selected relevant facts. HEAD, dirt, task progress and source-wide digests are not automatic normal-turn invalidators. Missing/unusable context requires truthful reconstruction or bounded stop. Only current direct answers within a question asked by unfinished frame confirmation resume without recursion; answers to later workflow/activity questions confirm normally. New/mixed messages reconfirm whole-message meaning. Each actual preparation/delivery records its immediate outcome and actual private IO without inventing model tools; no separate observation note exists and served instructions do not prove semantic applicability.
+Current-input interpretation SHALL consider authentic owner messages and consequential evidence before reliance. Normal Establish/Continue select cheap common repository/worktree/branch/native-session facts, prior-result context and shared compact rules. Resolve selects acquisition facts and full definitions when material. GOVERNED submission independently selects and rechecks target evidence required for current validation. HEAD, dirt, task progress and source-wide digests are not automatic normal-turn invalidators. Missing/unusable context requires truthful reconstruction or bounded stop. Only current direct answers within a question asked by unfinished frame confirmation resume without recursion; answers to later workflow/activity questions confirm normally. New/mixed messages reconfirm whole-message meaning. Each actual preparation/delivery records its immediate outcome and actual private IO without inventing model tools; no separate observation note exists and served instructions do not prove semantic applicability.
 
 #### Scenario: Unchanged ordinary turn
 - **WHEN** Pi delivers applicable CGF context before the first model request of a governed response and the current input is related with no relevant binding or action-relevant observation changed
-- **THEN** the mode-tailored procedure ends without a new determination/frame/provenance submission or project write; actual private invocation-history IO is disclosed in structured effects and maintainer guidance
+- **THEN** common compact Continue ends without a new determination/frame/provenance submission or project write; actual private invocation-history IO is disclosed in structured effects and maintainer guidance
 
 #### Scenario: Steering changes an active response
 - **WHEN** the agent observes new owner input during a response that may change target, lifecycle-entry authority, workflow directives, or applicability
@@ -289,8 +299,7 @@ have a complete editable Markdown source and any declared fixed named sections;
 source owns decision order, boundaries, submission/recovery/stop and explicit
 rule inclusion or references. Finite manifest selects action/sections/typed facts;
 runtime validates substitution/input/output, without competing procedure prose.
-Compact continuation needs only its full current-mode procedure/values/qualification
-locator; acquisition/qualification include necessary fuller context when consumed.
+Compact Establish and common Continue share one concise four-mode assessment body and full-rule references; Resolve includes necessary full rules/acquisition when compact assessment is insufficient.
 No universal three-section/completion wrapper or general template language is
 required by this bounded family. Other wrappers change only during their own
 migration; no broad framework expansion follows.
@@ -305,7 +314,7 @@ migration; no broad framework expansion follows.
 
 ### Requirement: Supporting direct and documentation paths remain outside governed frame authority
 
-DIRECT SHALL have no governed target/entry/scope object, but its concrete activity/effects require explicit informed owner direction or approval that remains applicable. Explain protected implications and recommend GOVERNED before an owner knowingly selects bounded DIRECT work; absence of informed scope approval cannot be bypassed. Canonical prohibitions SHALL be reconciled to this explicit exception before enabling it. Independent protected-artifact owners, placement, security, publication and other applicable effect gates still apply. A genuine departure is assessed using establishment instructions and approved before validated new determination; no affected work proceeds while pending, and old frame is removed by the approved non-governed replacement. Manage Documentation remains a DIRECT specialization with its own admission/scope on qualified default, not a mode or persisted entry. A previous request grants no later edit.
+DIRECT SHALL have no governed target/entry/scope object, but its concrete activity/effects require explicit informed owner direction or approval that remains applicable. Explain protected implications and recommend GOVERNED before an owner knowingly selects bounded DIRECT work; absence of informed scope approval cannot be bypassed. Canonical prohibitions SHALL be reconciled to this explicit exception before enabling it. Independent protected-artifact owners, placement, security, publication and other applicable effect gates still apply. A genuine departure is assessed using compact rules when clear or full Resolve when materially uncertain, and approved before validated new determination; no affected work proceeds while pending, and old frame is removed by the approved non-governed replacement. Manage Documentation remains a DIRECT specialization with its own admission/scope on qualified default, not a mode or persisted entry. A previous request grants no later edit.
 
 #### Scenario: Two separate direct edits
 - **WHEN** the owner requests one edit then a materially different edit
@@ -329,11 +338,11 @@ DIRECT SHALL have no governed target/entry/scope object, but its concrete activi
 
 ### Requirement: Owner-directed transitions and procedural replies preserve current permission
 
-One shared working-mode transition rule SHALL own approval decisions and reply outcomes. Initial establishment and unchanged mode/target need no extra transition approval. Explicit authentic direction approving the exact mode/target/entry or action scope SHALL not trigger duplicate permission requests. An inferred changed destination SHALL be explained and approved before validated new determination; prior determinations remain historical context, with affected work stopped and all restrictions/revocations effective. Rejection forbids the proposal without a new determination and never restores revoked permission; unclear answers require a new explicit Governance question for another single-use lease. No reset, intermediate clear or automatic restoration is provided. Same-target entry reconciliation needs no redundant target approval. DIRECT and OPERATE scope SHALL have explicit user direction or approval; ask only when insufficient or unclear. For protected DIRECT work or newly added protected implications, explain consequences, recommend GOVERNED and respect an informed bounded choice. Pending Governance answers continue the same confirmation; unrelated/new context confirms normally. Actions SHALL reference this rule without copying its conditional branches.
+One shared working-mode transition rule SHALL own approval decisions and reply outcomes. Initial establishment and unchanged mode/target need no extra transition approval. Explicit authentic direction approving the exact mode/target/entry or action scope SHALL not trigger duplicate permission requests. An inferred changed destination SHALL be explained and approved before validated new determination; prior determinations remain historical context, with affected work stopped and all restrictions/revocations effective. Rejection forbids the proposal without a new determination and never restores revoked permission; unclear answers require a new explicit Governance question for another single-use lease. No reset, intermediate clear or automatic restoration is provided. Same-target entry reconciliation needs no redundant target approval. DIRECT and OPERATE scope SHALL have explicit user direction or approval; ask only when insufficient or unclear. For protected DIRECT work or newly added protected implications, explain consequences, recommend GOVERNED and respect an informed bounded choice. Pending Governance answers continue the same confirmation; unrelated/new context confirms normally. The shared compact body SHALL contain ordinary transition-approval boundaries; complete unusual transition and reply cases remain with full canonical rules and Resolve rather than copied into each procedure.
 
 #### Scenario: Inferred departure pending
 - **WHEN** the agent infers an unrelated activity from GOVERNED
-- **THEN** the agent stops affected work, obtains establishment instructions, compares the complete destination and asks only for missing approval while retaining prior determination as context
+- **THEN** the agent stops affected work, obtains Resolve instructions, compares the complete destination and asks only for missing approval while retaining prior determination as context
 
 #### Scenario: Denied transition
 - **WHEN** owner rejects proposed departure
@@ -391,23 +400,19 @@ workflow SHALL retain its independent gates and SHALL NOT expand authority.
 
 ### Requirement: Minimum-sufficient healthy continuation
 
-For mechanically reusable state, confirmation SHALL deliver the complete selected
-compact action and current state values. Preserve substantive mode meaning,
-latest-message applicability assessment, immediate holds/restrictions/revocations,
-separate scope/entry/target/gate decisions, safe next continuation and precise full
-establishment command and canonical rule references. Healthy output SHALL not automatically include acquisition,
-other-mode definitions, full transition/restoration/Continue or stop,
-initial-entry or duplicate completion/reminder. The original clarification reminder belongs in establishment after its opening
-paragraph; healthy actions route unclear mode/target/entry to establishment. An invalid null-entry frame is rejected and grants no lifecycle entry; standalone discussion uses READ-ONLY. Uncertainty stops dependent effects, not authorized
-investigation that can resolve it. Tool output is not owner-facing reporting.
+Ordinary compact Establish Frame and common Continue Frame SHALL receive the same canonical compact rules: substantive four-mode distinctions, ordinary applicability and continuation, immediate stops/restrictions/revocations, concise exact-target/entry routes, ordinary transition permission and provenance/non-authority, and mandatory full-resolution trigger. Continue SHALL deliver current state and avoid resubmission when applicable. Ordinary compact output SHALL NOT automatically include acquisition evidence, archive/source-coverage mechanics, detailed restoration/unusual transition cases, full pending-question procedure, initial-entry or unrelated workflow chapters. Material uncertainty SHALL route Resolve using explicit establish without --state before dependent work. Full definitions remain authoritative; Resolve owns detailed clarification and one-use question instructions. Invalid null-entry frames grant no admission. Uncertainty stops dependent effects, not narrow authorized inspection needed to resolve it. Tool output is not owner-facing reporting.
 
 #### Scenario: Same-target related work continues
 - **WHEN** governed follow-up is related and still authorized
-- **THEN** compact instruction resumes current workflow/discussion without re-establishmentting or restarting entry
+- **THEN** compact instruction resumes current workflow/discussion without re-establishing or restarting entry
 
-#### Scenario: Different governed target escalates
-- **WHEN** authentic input requires a different governed target
-- **THEN** thin first-request context identifies reassessment and directs on-demand full establishment preparation; the agent resolves the affected mode/target/entry decision and obtains any missing approval before validated new determination
+#### Scenario: Clear different governed target can submit directly
+- **WHEN** authentic input clearly approves a complete exact different target and compatible entry
+- **THEN** compact assessment permits native validation directly, with no mandatory full Resolve solely for target change
+
+#### Scenario: Unclear different governed target escalates
+- **WHEN** changed target identity, approval or applicability is material and unresolved
+- **THEN** use full Resolve and required acquisition before dependent work or submission
 
 #### Scenario: OPERATE capability change
 - **WHEN** operational request changes capability behavior/contract/protected meaning
@@ -463,7 +468,7 @@ Delivery SHALL inventory the current procedure sources and relevant shared mode/
 
 Current working mode SHALL be governed, operate, direct or read-only. GOVERNED contains the exact present-tense v5 target/compatible owner-entry/provenance frame; other modes have no frame or reusable scope. Absence is no state. Routing interprets authentic current input before candidate evidence. Current workflow/gate, action scope, progress, checkpoint and handoff remain workflow-owned; display uses the confirmed working mode but stores no lifecycle progress in the frame. Target/entry acquisition and receiving gates remain distinct; no Next or lifecycle cursor is generated; bounded invocation/result history is context, not permission.
 
-Unchanged current activity/target/entry SHALL end confirmation with a served-instructions invocation record, without a new determination/provenance submission. Genuine mode/target reassessment SHALL use complete establishment instructions with prior determination as comparison context, with missing exact-destination approval before validated new determination. Same-target entry change uses establishment without redundant mode/target approval. Rejection submits no new determination and never restores revoked authority; same-work restoration resumes current workflow/gate and never defaults to entry. Every different mode or governed-target destination requires approval, which an explicit user instruction can supply; authority changes reflecting user instructions need no additional approval. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
+Unchanged current activity/target/entry SHALL end confirmation with a served-instructions invocation record, without a new determination/provenance submission. Clear complete sufficiently owner-authorized mode/target/entry changes MAY use compact assessment and direct validated submission, with prior determination as comparison context only. Material uncertainty about identity, applicability or approval SHALL use complete Resolve before dependent work. Same-target entry change requires owner direction for that entry without redundant mode/target approval. Rejection submits no new determination and never restores revoked authority; same-work restoration resumes current workflow/gate and never defaults to entry. Every different mode or governed-target destination requires approval, which an explicit user instruction can supply; authority changes reflecting user instructions need no additional approval. Related questions retain current activity. DIRECT requires informed exact owner scope after protected-implication warning and GOVERNED recommendation; independent artifact, placement, security and external-effect gates remain. Automatic successors retain originating entry and exact handoff with own gate. Current restriction/revocation applies immediately.
 
 Private session action history SHALL provide bounded relevant prior results,
 not a separate accepted-state/cache/note/generation/registry. Every actual call
@@ -521,7 +526,7 @@ old maintenance rules govern until qualified cutover, without identity spoofing.
 
 #### Scenario: Material trigger requalifies the governed frame
 - **WHEN** a related turn changes target or owner-authorized lifecycle entry, or exposes a consequential contradiction affecting reliance
-- **THEN** the agent stops affected reliance, obtains A establishment instructions for genuine target reassessment or necessary entry reconciliation, compares the complete destination and checks missing approval before validated new determination, and rechecks applicable current receiving gates/checkpoint; same-work restoration preserves current workflow progress
+- **THEN** the agent stops affected reliance, uses compact assessment for a clear complete authorized destination or obtains full Resolve for material uncertainty, compares the destination and checks missing approval before validated new determination, and rechecks applicable current receiving gates/checkpoint; same-work restoration preserves current workflow progress
 
 #### Scenario: Repository status does not activate a phase
 - **WHEN** a repository contains an Active roadmap item, existing change, OpenSpec status, or approval record but the current request does not invoke or directly continue its governed workflow
@@ -581,7 +586,7 @@ old maintenance rules govern until qualified cutover, without identity spoofing.
 
 ### Requirement: Canonical concise governance surfaces
 
-The kit SHALL give each meaning/procedure one canonical owner: managed root/template short pre-model delivery trigger with frame-confirmation-only single-use answer exception; governed-routing frame semantics, mode definitions, entry selection and ordered-rule references; establishment procedure literal clarification and pending-confirmation steps; workflow-rules shared authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; complete individually inspectable action sources for instruction order, single family operational map and shared structural contracts; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
+The kit SHALL give each meaning/procedure one canonical owner: managed root/template short pre-model delivery trigger with frame-confirmation-only single-use answer exception; governed-routing frame semantics, mode definitions, entry selection and ordered-rule references; compact Establish/common Continue sharing canonical compact rules; Resolve procedure literal clarification and pending-confirmation steps; workflow-rules shared authority/scope/placement/declaration/stop/override/footer; lifecycle skills admission/effects/work/checkpoint/handoff; Operations Git/record mechanics; Documentation writing rules; complete individually inspectable action sources for instruction order, single family operational map and shared structural contracts; typed runtime output and generated references. Consumers retain their local trigger/effect and exact references rather than duplicate semantics.
 
 Ordinary new messages SHALL receive applicable CGF context before the first model request without a model-issued preliminary retrieval. The sole exception requires positive trusted native evidence of an unfinished Governance establishment and its exact unconsumed question. Only the immediately following owner message consumes that question identity once; success, failure, interruption or supersession cannot preserve it for another reply. Another explicit Governance question creates a new identity. The model assesses direct-answer versus changed-direction meaning; missing/uncertain evidence defaults to ordinary preparation. Lifecycle, operational, DIRECT and ordinary discussion answers SHALL confirm normally. Replies materially changing intent or introducing unrelated direction require whole-message entry; related clarification resumes the pending step. State/labels/facts/display never grant authority. Only GOVERNED has a current frame. Unchanged continuation records served instructions, not a new semantic determination; actual bounded private invocation-history IO is disclosed in structured effects and maintainer guidance. Missing/failed confirmation stops dependent work without a renamed immutable-source fallback. Remote-only external advisors follow exact advisory handoff and gain no local mutation/runtime authority; qualified local advisors follow installed entry.
 
@@ -610,8 +615,8 @@ Every distributed operational skill SHALL remain usable from eligibility through
 - **THEN** the agent applies the managed kernel without reading the complete Governance contract while preserving every exact skill gate
 
 #### Scenario: Requalification work loads the complete contract
-- **WHEN** an agent must reconstruct a frame, resolve unreliable fields, reconcile possible protected-plan change, expand a consequential boundary, enter an unrecorded route, apply an override, or make another consequential decision not already qualified by target, authority, and canonical workflow evidence
-- **THEN** the agent follows the CLI procedure and its referenced governance rules before that decision or action
+- **WHEN** compact assessment cannot resolve reconstruction, unreliable fields, target identity, entry, transition approval or another material frame decision, or another consequential workflow decision is not qualified by its canonical rules
+- **THEN** material frame uncertainty uses complete Resolve and required acquisition before dependent work; the owning workflow separately supplies protected-plan, scope, override and effect rules rather than treating compact state as admission
 
 #### Scenario: Skill input invalidates an inherited frame
 - **WHEN** an operational skill's exact artifact, checkpoint, overlap, safety, evidence, or approval checks contradict inherited target or authority meaning

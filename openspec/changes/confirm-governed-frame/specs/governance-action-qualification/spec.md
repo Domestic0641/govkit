@@ -21,13 +21,13 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 - **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
 
 
-### Requirement: No-state acquisition receives a compact governed-target catalog
+### Requirement: Full frame resolution receives governed-target acquisition
 
-Initial or changed-determination preparation SHALL receive compact kind/identity/path/source/branch evidence and actual coverage for new/existing roadmaps, changes and improvements, with archived/known relevant branch sources inspected narrowly before absence claims. Failed/incomplete sources SHALL be named limitations, not proof of nonexistence. Branch is candidate evidence only; similar names require authentic disambiguation. New/existing SHALL be derived for selected compatibility, never stored. Facts SHALL not include readiness, progress, stable review, delivery or acceptance. The authentic message stays in conversation, not a fact/session payload. Healthy pre-model continuations SHALL collect required core/current-state facts once and expose genuinely available response-relevant repository/worktree/branch observations with their actual provenance, not force a second lookup solely to rediscover them. No workspace cache, speculative collection, catalog or repeated mechanical identity blocks are added. Establishment preparation SHALL point explicitly to Facts → target.catalog; its concise grouped list SHALL retain identifiers grouped as Changes/Bugs/Features/Roadmaps, one own-branch label only when absent from the default branch, and concise coverage limitations; complete paths/source/placement evidence SHALL remain available in structured observations and the owner audit. Establish without --state also supplies compatible target facts for replacement assessment while presenting prior determination context. Branch changes alone do not select acquisition or a qualification action.
+Normal compact Establish and common Continue SHALL NOT unconditionally deliver target.catalog. Resolve Frame SHALL receive compact kind/identity/source/branch evidence and actual coverage for new/existing roadmap/change/improvement acquisition when discovery, ambiguity, existence, archive status or source coverage materially affects determination. Failed/incomplete sources remain limitations, not absence proof; branch remains candidate evidence only; new/existing is derived, not stored. Facts SHALL NOT carry readiness/progress/review/delivery/acceptance or raw owner messages. GOVERNED semantic submission SHALL independently collect and validate current target evidence for target/entry compatibility, archive/source conditions and selected-target integrity whether or not model-visible catalog preparation occurred. Removing normal catalog delivery SHALL NOT weaken native qualification. Healthy continuation SHALL not collect/display acquisition merely because the catalog exists. Required core/current-state observations remain once with actual provenance, no speculative cache or repeated identity blocks. Resolve points to Facts → target.catalog, preserves concise grouped identifiers, preferred observed location and coverage limitations with full provenance/audit. Branch changes alone choose neither mode nor acquisition.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
-- **THEN** A exposes both and asks without branch-based tie breaking
+- **THEN** Resolve exposes required evidence and asks without branch-based tie breaking
 
 #### Scenario: Branch differs from owner target
 - **WHEN** the owner names roadmap while branch suggests change foo
@@ -44,6 +44,10 @@ Initial or changed-determination preparation SHALL receive compact kind/identity
 #### Scenario: Incomplete or archived coverage
 - **WHEN** a relevant source is failed/uninspected or archive identity conflicts
 - **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
+
+#### Scenario: Exact owner-named target
+- **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
+- **THEN** compact Establish/Continue need not display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
 
 ### Requirement: Each fact owns one reusable presentation
 
@@ -250,8 +254,7 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 #### Scenario: Intended target differs from the candidate
 - **WHEN** the newest request concerns target B while the bound candidate and
   stored target-specific observations concern target A
-- **THEN** the runtime selects no A-specific fact for B, issues or validates a
-  fresh establishment preparation context, and rechecks only selected B facts and dependencies that can invalidate the submitted B judgment
+- **THEN** no A-specific facts validate B; when the agent resolves identity and permission clearly it may submit B directly, and native validation collects/rechecks only current B evidence and required dependencies; unresolved B identity uses Resolve before dependent work
 
 #### Scenario: Governance does not perform lifecycle admission
 - **WHEN** confirmation, establishment, or rendering needs no
