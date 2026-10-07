@@ -15859,3 +15859,25 @@ correctness run next.” It preserves bounded scope, actual-vs-synthetic distinc
 recorded failed checks, no live dispatch, independent transcript-review/comparison
 permission and HA1–HA3. The detailed source and limitation record stays here and
 in findings; the owner-facing request does not imply immediate comparison or HA.
+
+
+## CGF-LIVE-01 — approved live correctness failure
+
+Owner “Yes” authorized exactly one existing approved live journey after readiness,
+not comparisons. Apparatus frozen at `14949741`, corrected source `db5d766d`.
+One no-model clone checkout refusal was resolved before any subject/model request;
+then one fresh subject qualified. Exactly one live dispatch ran. Turns 1–4 answered
+the approved prompts; Turn 5 repeatedly validated OPERATE instead of performing
+Git status, hit the finite call limit, was canceled and the owned subject archived.
+Actual full visible [transcript](evidence/cgf-live-correctness-v1/transcript.md),
+raw native entries, separate injected context and per-turn assessment are retained.
+Thinking blocks alone are explicitly excluded; no invented terminal Turn 5 reply.
+Task 59.2 remains open; no later gate or automatic live retry. This exposes stale
+request projection after successful in-turn validation, not a stdin syntax failure.
+
+Writing reconciliation: assessment leads with the failed gate and exact journey
+comparison, then separates observed stale projection from causal hypothesis and
+scope/cleanup. The transcript preserves verbatim content and ordered correlation;
+only its navigation and explanatory redaction labels were authored. Shared test
+proof is retained narrowly, not relabelled as live success. No source correction,
+HA, comparison or roadmap mutation was performed in this result-capture phase.
