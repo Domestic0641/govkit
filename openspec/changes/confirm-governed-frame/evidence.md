@@ -16358,3 +16358,15 @@ No further source hardening/test/model loop warranted; owner may inspect the cap
 actual list. Same-context rewrite reconciles guides/legend/assessment to local available
 scope, explicit absent-versus-unknown distinction, positive default evidence and truthful
 limits; commands/provenance/raw observations retain meaning.
+
+
+## CGF-COMPACT-TARGETS owner Stage 2 correction
+
+Owner explicitly directs removing duplicate/nonessential branch listings, preferring
+main/default presence and not repeating local branch with its origin counterpart.
+Human bounded source 59ad1226. Accept within existing target-catalog presentation
+outcome; no roadmap change. Prior exhaustive presentation is unnecessary display
+burden, not necessary discovery. Preserve all local worktree/uncommitted/archive
+collection and source safety. Route Update -> bounded Plan Review -> Execute ->
+originating Review. Exact design below governs one preferred location, complete audit,
+short legend/notes and default local/fetched alias evidence. No fetch or model run.
