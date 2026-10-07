@@ -1,0 +1,25 @@
+{
+  "ready": true,
+  "modelCalls": 0,
+  "subjects": [
+    {
+      "arm": "A",
+      "id": "fcfaf7ca-2bf9-49db-af1d-71adcfca0010",
+      "session": "01a116a8-48bb-7633-9c10-e1e78f0c6ae8"
+    },
+    {
+      "arm": "B",
+      "id": "0e8d9460-0683-4c15-8944-de4454996dfe",
+      "session": "01a116a8-5571-7166-8b3a-4c39a269f619"
+    },
+    {
+      "arm": "C",
+      "id": "579704a2-28d9-4d7f-9d23-c7cdd31e8029",
+      "session": "01a116a8-6445-7645-9724-98a3bcf256b0"
+    }
+  ],
+  "protocolHash": "0a84c647370dc6e6420f211d3c319316e3077d07ec95e5be7fb0b21881526329",
+  "runnerHash": "5145cec6d1b347e75895a6c7a8da9441758eb9d861d27a5e57915838662643f1",
+  "prepareHash": "cb55b8ab0ae9283dff18425833383b4ccdee8b1dbc871b20fb330142ebb85fba",
+  "stagingHash": "5e63e214558508576a78f0f50aaf7f90fec77b457ce98ccb776cc7f09af9a79c"
+}
