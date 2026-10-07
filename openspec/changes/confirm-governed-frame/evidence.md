@@ -15378,3 +15378,16 @@ If evidence supports remediation, return exact affected/preserved surfaces, supp
 Public selected evidence is sufficient to inspect sums, action states and call arguments but omits thinking and large retrieved outputs. Exact native originals remain private and hash-bound. Any conclusion depending on omitted original content is a named local gap, not externally verified. A later receiver must perform current-host applicability, complete advisory receipt and Stage 2; HA1–HA3 remain explicit owner gates. The transient external handoff is not stored as a new repository artifact.
 
 Communication reconciliation: the accounting and hypotheses were rewritten to lead with the measured negative result, separate arithmetic from causation, and name concrete calls and local gaps rather than abstract efficiency explanations. Required source IDs, authority limits, protected contracts and uncertainty were retained.
+
+
+## Full-visible native transcript supplement for external review
+
+Owner directed committing full logs and updating the external review prompt. [Complete visible A/B native logs](evidence/cgf-matched-five-v2-full-logs/README.md) now expose every native record in order, including all formerly omitted large tool outputs, without rerunning either arm. A has 27 records and B 63. Five exact user prompts, every final answer, all 7/21 tool calls with complete paired results, 0/8 CGF records and unchanged native usage are included.
+
+The export excludes only 1 A and 2 B private-reasoning content blocks (and their contained signatures), replaces the exact temporary staging-root string with `[private-staging]`, and serializes JSONL. It is complete visible history, not byte-identical raw history or separately captured system/provider request payloads. [Supplement manifest](evidence/cgf-matched-five-v2-full-logs/manifest.json) binds original/export hashes, declared transformations and fidelity checks. Every exported record was compared with the original after those transformations. Independent sums, exact prompts and complete call/result pairing passed; bounded credential-pattern inspection found no matches. Embedded captures/hashes still refer to original values where path text was redacted. Raw originals remain unchanged privately.
+
+The supplement removes the external-review access gap for the large retrieved context omitted from selected `result.json`; the private reasoning/provider-payload boundaries remain. It supersedes only that access limitation, not any experiment result, hypothesis, failure disposition or acceptance restriction. All original v1/v2 export manifest hashes remain unchanged. No additional experiment, new apparatus, telemetry activation, product change or acceptance occurred.
+
+The next external handoff targets this successor checkpoint and asks the reviewer to use both complete visible logs to challenge semantic equivalence, action transitions, unnecessary versus required round trips, carried context, incidental choices, cache/timing interpretation and supported remediation. The owning workflow remains Change Review; Stage 2 and HA1–HA3 remain local/owner gates.
+
+Communication reconciliation: the update was rewritten to say exactly what is now visible and what remains excluded; the older partial-export gap is narrowed explicitly without claiming unredacted logs or a new passing result.
