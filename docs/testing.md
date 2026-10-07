@@ -141,7 +141,7 @@ The existing runtime integration tests now use the real Pi SDK with a synthetic
 stream function to check hook order and first-request context without a model
 request. They also check request-only projection, bounded non-chat receipts, missing/failed
 projection across reopen, zero native guidance-message events/history rows,
-pre-model versus tool origin, direct submission, healthy
+pre-model versus tool origin, explicit validated submission, healthy
 continuation without retrieval, filtering old context without history edits, and
 exact single-use questions after renewal, failed append, source drift or
 interruption. Run these checks when changing delivery or question handling. Reuse
@@ -176,3 +176,14 @@ it; uncertain recording still establishes fresh on the next turn. This closes th
 post-validation stale-context gap exposed by the failed live correctness journey.
 It proves deterministic delivery behavior, not that a live model will stop looping;
 a replacement live run remains separately authorized and transcript-reviewed.
+
+
+Thin continuation checks use the same runtime fixture, not a second harness.
+All four healthy contexts omit submission syntax/catalog bodies and point to
+on-demand establishment; fresh context retains full instructions. Exact native
+manual/injected parity covers both. Explicit full preparation retires older thin
+projection with normal/refused/after-append outcomes, without validating a frame;
+its subsequent native question still consumes exactly once. Ordinary retrieval
+and validated-result retirement retain their separate regression checks. These
+are no-model proofs; changed-policy live decisions require the fixed five-turn
+journey, separately authorized once, with tool errors preserved and stopped.

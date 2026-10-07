@@ -517,8 +517,8 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
  const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-governed/);
- assert.match(healthy.message.content,/submit complete state directly/);
- assert.match(healthy.message.content,/printf '%s' '<complete JSON>' \| \.\/osgk governance.confirm-frame establish --state -/);
+ assert.ok(!healthy.message.content.includes("--state"));
+ assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
  assert.equal(filtered.filter(m=>m.customType==='osgk.cgf').length,1);
@@ -665,6 +665,12 @@ test('injected and manual confirmation have exact semantic parity at matched nat
   const injected=await beforeTurn(h,'Synthetic parity input; no model or authentic approval.');
   const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
   const manualText=manual.result.content[0].text, injectedText=injected.message.content;
+  if(mode!=='fresh') {
+   assert.ok(!manualText.includes('--state'),'healthy context must not include submission syntax');
+   assert.ok(!manualText.includes('Confirmation submission contract'));
+   assert.ok(!manualText.includes('### Governed target candidates'));
+   assert.match(manualText,/governance.confirm-frame establish/,'thin context directs on-demand preparation');
+  }
   const pair={mode,sessionId:h.manager.getSessionId(),baselineLeaf:leaf,baselineAncestors:baseline,
    manual:{command:'./osgk governance.confirm-frame',text:manualText,invocation:manual.record},
    injected:{text:injectedText,invocation:auto},redactions:[],kind:'synthetic native fixture; actual CLI and hook execution; no model'};
@@ -738,4 +744,29 @@ test('valid oversize determination retires preparation without claiming reusable
  const projection=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
  assert.equal(projection.messages.filter(m=>m.customType==='osgk.cgf').length,0);
  assert.match((await beforeTurn(h,'Synthetic following turn')).message.content,/governance.establish-frame/);
+});
+
+
+test('explicit full establishment preparation retires thin context without validating state',async()=>{
+ for(const outcome of [false,true,'after']) {
+  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
+  h.events.get('session_start')({reason:'startup'});
+  assert.ifError((await h.call('establish',semantic('governed'))).error);
+  const thin=await beforeTurn(h,'Synthetic changed intent; no model or authority.');
+  assert.ok(!thin.message.content.includes('--state'));
+  fail=true;const full=await h.call('establish');assert.ifError(full.error);
+  assert.equal(full.result.details.osgk.status,'prepared');
+  assert.ok(!full.result.details.osgk.determination,'preparation must not validate a new determination');
+  assert.match(full.result.content[0].text,/establish --state -/);
+  assert.match(full.result.content[0].text,/Governance clarification:/);
+  const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+  assert.equal(next.messages.filter(m=>m.customType==='osgk.cgf').length,0,'served full instructions must not be shadowed by thin context');
+  fail=false;
+  assistantQuestion(h);
+  const answer=await beforeTurn(h,'Synthetic answer to the exact question');
+  if(outcome===false)assert.equal(answer,undefined,'served preparation retains single-use native question handling');
+  else assert.match(answer.message.content,/governance.establish-frame/,'uncertain append must fail closed rather than grant the question exception');
+  const later=await beforeTurn(h,'Synthetic subsequent unrelated input');
+  assert.ok(later.message,'question exception cannot be revived');
+ }
 });

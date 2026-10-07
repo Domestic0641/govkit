@@ -16036,3 +16036,20 @@ acceptance or roadmap effect. Eligible next action is bounded Change Execute und
 its exact permission and admission, then originating Review. New live/comparative
 runs remain separately authorized, after deterministic proof and owner transcript
 review as applicable. This planning result alone grants neither run nor execution.
+
+
+## Task 60.1 Execute delivery — thin continuation
+
+Exact reviewed four procedures restored; all included submission contract references
+and the duplicate body removed. Establishment owns full stdin/question instructions.
+Successful explicit prepared result retires previous thin projection after typed/context
+validation, before append; null-invocation prepared result also retires without claiming
+recording. Existing validated result/ordinary retrieval behavior remains. Docs/control
+and generated views reconciled. Baseline/challenge/reconcile: deletion and two existing
+retirement conditions suffice; no helper framework or persistent pending state added.
+Evidence: `evidence/cgf-thin-mechanical/` (42 runtime, 7 catalog/distribution checks,
+matched five-state parity, SDK/actual host privacy, initial test failures preserved).
+Strict validation and generated-source checks pass. Prior 23 isolated-review checks
+reused for unchanged isolation machinery; no isolated/model run. Whole-change tasks,
+HA/comparisons/completion/roadmap remain open. Exact delivery returns automatically
+to originating bounded Change Review before separately authorized live dispatch.

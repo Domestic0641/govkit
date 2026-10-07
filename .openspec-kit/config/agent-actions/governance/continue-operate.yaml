@@ -3,9 +3,6 @@ procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-op
 facts:
   - "git.branch"
 rules:
-  - path: ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md"
-    anchor: "confirmation-submission-contract"
-    delivery: "include"
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "determine-the-current-working-mode-and-governed-frame"
     delivery: "reference"

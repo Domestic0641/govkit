@@ -195,17 +195,19 @@ entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. The compact submission contract is owned
-by the establishment procedure and included by all four continuation declarations;
-it is not extra adapter guidance. Matched successful invocations must have exact
+the same assembly as manual invocation. Healthy continuation is thin: changed or uncertain mode/frame/entry directs
+on-demand full establishment preparation. Establishment alone owns full stdin
+submission and clarification instructions; continuation includes no contract
+body and the adapter owns no semantic instruction copy. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may
 contain several model requests. Once a native tool validates a determination,
 the adapter retires the initial preparation before the next request. It does not
 replay an older mode/frame after the successful result or collect a replacement
 preparation. Retirement depends on semantic validation, not append success;
 uncertain or unavailable recording still forces fresh context on the next user
-turn. Ordinary tools and instruction retrieval do not establish a determination
-and therefore do not retire the preparation. Failure/uncertainty/missing projection disables reuse across
+turn. Successful explicit `establish` without state serves full instructions and retires
+the older thin projection too, without validating state or clearing history
+uncertainty. Ordinary tools and default retrieval do not retire preparation. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from
@@ -280,7 +282,7 @@ mode/frame contradictions refuse.
 The managed entry uses current automatic context or, when absent, standalone CLI
 retrieval. The model decides whether the context still applies, checks permission and enters the receiving workflow under its own gates.
 A fresh or changed determination can be submitted directly with complete semantic
-input and current validation; continuation carries the compact contract and rule references.
+input and current validation; continuation carries only thin change indicators and rule references.
 
 A real unfinished question ends with `Governance clarification: <specific question>?`
 outside quotations/code blocks. Its exact completed native assistant entry is the

@@ -503,16 +503,16 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (transport.invocation === null) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);
-            if (result.determination) currentDelivery = null; // Valid now, even without reusable recording.
+            if (result.determination || result.status === "prepared") currentDelivery = null; // Valid state or served full instructions, even without reusable recording.
             historyUncertain = true;
             return {...toolResult,content:[{type:"text",text:transport.presentation?(await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded:false,reason:result.historyReason}):transport.renderedAgent}],details:{...toolResult?.details,osgk:result}};
           }
           const {validateActionInvocation} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
           const record = validateActionInvocation(transport.invocation);
           if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd) throw new Error("osgk-native-result-context-mismatch");
-          // A validated tool result supersedes the initial per-turn preparation.
+          // Validated state or explicitly served full instructions supersede thin preparation.
           // Retire it before append: recording uncertainty does not undo validity.
-          if (record.result.determination) currentDelivery = null;
+          if (record.result.determination || (record.operation === "establish" && record.result.status === "prepared")) currentDelivery = null;
           let historyRecorded: boolean | "unknown" = false;
           let reason = "Native append unavailable.";
           try {
