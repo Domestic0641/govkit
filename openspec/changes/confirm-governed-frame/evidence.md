@@ -16697,3 +16697,10 @@ Rewrite reconciliation: inventory covers task-introduction replacement for futur
 ## CR-COMPACT-01 — Execute correction return
 
 Only Task 64’s current-state introductory sentence was replaced with the exact owner-approved external realization. All task bodies/checkmarks are byte-identical line-for-line to the predecessor; no runtime, test, specification, roadmap or capture changed. Actual checks: openspec status JSON retrieved; instructions apply reports 39/39 complete, zero remaining; openspec validate confirm-governed-frame --strict passes; git diff --check passes. This is narrative/status consistency proof only. Existing runtime/SDK evidence is preserved unchanged, not repeated or upgraded. Execute returns this task-record surface and evidence to originating Change Review with CR-COMPACT-01’s completion condition satisfied; independent bounded Review remains next. No publication or model run.
+
+
+## CR-COMPACT-01 — bounded Review evidence
+
+Reviewed immutable Execute 87a67eb1 with fresh node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame (ready, exact 1.8.0, healthy Doctor, correct placement), Apply JSON and strict validation. Diff independently inspected: exact approved sentence only in tasks.md; all task bodies/checkmarks preserved. Apply 39/39 complete, zero remaining; strict validation and diff check pass. No runtime or live evidence was repeated because source assumptions are unchanged. Review resolves narrative consistency only. The relied-upon Execute checkpoint is preserved by a linked execute-prefixed record successor.
+
+Owner-facing result rewrite: lead with the resolved stale sentence and completed local checks, separate mechanical stability from pending live/footer/HA/performance gates, and explicitly state no publication/model run. Exact finding and gate identifiers retained for precision; no acceptance inferred.
