@@ -6690,3 +6690,46 @@ archive applicability and HA readiness are not opened. Only a separately approve
 single replacement live correctness run after fresh readiness can close 59.2,
 followed by owner actual-transcript review before any separately permitted
 comparative generation. No automatic live retry, comparison or acceptance follows.
+
+
+## CGF-LIVE-02 — private-profile tool dependency and missed stop guard
+
+Automatic bounded observation handoff `614422ae`; source `72990318`, frozen
+apparatus `5a691cd8`. Focused context-integrated review of the actual transcript,
+separate request context, protocol/readiness/runner and source/status checks.
+Fresh preflight/Apply repeated. No child reviewer or extra model dispatched.
+Manifest hashes verified; prior failed runs, product, tasks and roadmap preserved.
+
+Stage 1 observes all five semantic outcomes and native frames match the fixed
+journey: three explicit establishments, healthy no-retrieval continuations and
+one OPERATE establishment followed by actual Git status. Post-validation requests
+contain no prior CGF preparation, supporting CGF-LIVE-01's correction in this
+actual run. Owner receives the complete visible transcript, not just this result.
+No whole-change acceptance, efficiency or clean causal claim.
+
+Blocking counterevidence: Turn 1 Pi find reports isError true, “fd is not available
+and could not be downloaded.” Agent recovers with shell find. Fresh private profile
+copies auth/model catalog but not the cached tool binary. Readiness validates
+registration, not operation/dependency. The runner checks assistant errors/aborts,
+not tool-result errors, so subsequent prompts ran despite the stated failure stop.
+Presiding Stage 2 rejects clean qualification; mechanically-complete is not passed.
+Task 59.2 remains open, owner journey review/comparison admission not satisfied.
+
+Read-only local inspection found the already-existing executable
+`/home/ubuntu/.pi/agent/bin/fd`; no download/install/upgrade occurred. Recommend
+bounded apparatus-only remediation: expose that existing cached dependency in the
+fresh private profile, pin/recheck its identity and actual find availability before
+creating/dispatching a subject, and detect native tool-result isError in the existing
+polling/cancellation path before admitting further prompts. Use existing known-answer
+parser/guard checks, no new framework or paid pilot. Do not modify this frozen
+failed generation retrospectively, change the five tools/prompts, patch Pi/Paseo or
+add a network dependency. Another model run still requires separate exact authority.
+If cached dependency qualification fails, stop rather than download or substitute.
+
+Parent-relative reset: the unresolved decision is the existing five-turn live
+correctness gate. New evidence establishes actual retirement/OPERATE behavior;
+this apparatus defect does not justify more product redesign or a larger harness.
+Two small readiness/stop checks directly address the exposed failure. No broad
+rerun, matrix, helper platform or optimization loop is justified. Apply no roadmap
+change. Obtain bounded correction authority and preserve both negative live
+packets; comparative testing, HA1–HA3, completion and promotion remain excluded.
