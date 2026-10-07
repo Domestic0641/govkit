@@ -6560,3 +6560,56 @@ planning result.
 Writing reconciliation retained precise parity, transcript, authority and stopping
 conditions after shortening the practical handoff to “the plan is updated;
 mechanical parity is next; no tests have been run.”
+
+
+## CGF-GATE1 — bounded mechanical delivery review
+
+**Preflight:** automatic frozen Task 59.1 correction handoff from Execute at
+`9f34cef4`, stable plan base `c8e331a0`, prior deterministic delivery review
+`d0d605b2`. Exact target, canonical non-primary worktree and actual Paseo session
+placement requalified. Coverage bounded; Focused context-integrated Stage 1,
+no isolated dispatch. Scope: adapter transport string, canonical establishment
+contract/four existing include declarations, affected generated previews, runtime
+and testing guides, matched parity test and actual synthetic captures. No change
+to lifecycle, schema, native-history architecture, plan, prior experiments or
+roadmap. This reviews the completed correction, not the incomplete whole change.
+
+**Stage 1:** independently challenged added guidance, common-source ownership,
+manual-oracle independence, baseline identity, hidden metadata instructions,
+fact provenance/large-value digests, source binding, receipt/body correlation,
+private delivery, synthetic/live distinction, unnecessary apparatus, documentation
+entry links and retained failure evidence. The same native session returns to
+its actual saved leaf/ancestry before injection; both transports execute, not
+merely compare calls to a duplicated renderer. Complete semantic text and runtime
+output hashes match for five states; all fact fields except observation time
+match. The finite two recording lines and exact transport label are checked,
+not arbitrarily stripped. Independent inspection verified five body/receipt
+byte/digest bindings and every manifest source/artifact hash. Shared contract
+has a resolvable establishment link when included in continuation, not a false
+“above” reference. Generated previews, real SDK synthetic-stream and installed
+host mapping evidence cover the directly affected consumer paths.
+
+**Verify dimensions:** completeness is 23/27 tasks; 57.2, 57.3, 59.2 and 59.3
+remain critical whole-change completion gaps. Task 59.1 alone has complete scoped
+proof. Correctness is supported within those mechanical conditions, not live
+owner/model compliance. Coherence preserves approved shared assembly, private
+projection, semantic judgment and independent admission without another store,
+service, renderer or generic harness. No skip_specs contradiction; no delta
+changed in delivery. Archive-applicability/acceptance readiness is not opened.
+
+**Stage 2:** CGF-GATE1 resolved within deterministic proof scope. Accept the
+canonical contract relocation as the smallest complete remedy: deleting guidance
+alone would break direct continuation submission, while an adapter-only contract
+fails parity. Existing declaration includes and finite source validation suffice.
+No roadmap change. Preserve failed baseline, gzip byte-exact assertion-failure
+log, V2/V3 and prior reviewed safety evidence; recaptured private output/receipt
+proof owns the current body. Unchanged 23 isolated-review results are reused,
+not a claim that their combined run passed. No new blocking scoped defect.
+
+Live correctness has not run. Obtain exact permission for one existing approved
+live journey after freezing its checkpoint/readiness; do not silently invent a
+scenario or equate obsolete prepared snapshot-era examples with the current
+journey. Present actual prompts/tools/results/replies/failures with internal
+context separate for owner journey review before any comparison. Comparison
+recovery/dispatch and HA1–HA3 remain independent and pending. No completion,
+default promotion, push or roadmap advancement follows from this scoped result.
