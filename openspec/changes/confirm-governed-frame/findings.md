@@ -6654,3 +6654,39 @@ separate exact successor run permission later. No HA, acceptance, promotion,
 completion, roadmap effect or automatic retry. Mechanical parity stays supported
 only for its matched preparation cases; whole multi-request correctness remains
 contradicted by this observation.
+
+
+## CGF-LIVE-01 — deterministic correction reviewed
+
+Owner authorized only bounded correction, not a replacement live run. Automatic
+frozen correction handoff `891ad027`, reviewed baseline `6cc412d7`; bounded
+Focused context-integrated review. Exact-version preflight/Apply passed;
+23/27 complete, no new task completion or whole-change acceptance. Inspected
+adapter validation/identity-check order, no-invocation branch, append uncertainty,
+source/receipt ownership, the new regressions and exact captures, affected guides
+and generated HTML. No reviewer, provider or model dispatch.
+
+Stage 1 challenged premature retirement, semantic validation versus append,
+reusable history after failures, oversize current state, ordinary-tool/retrieval
+behavior, first-request parity, private delivery, native single-use questions,
+proportional proof and causal overclaim. Typed native determination/context checks
+precede retirement; recording is separate. The null-invocation typed result branch
+also retires valid current preparation while suppressing history reuse. Three
+append outcomes remove old context without another receipt; ordinary tools and
+retrieval retain it. Oversize validity and next-turn fresh behavior are exercised.
+41 runtime tests include five-state exact parity, refreshed SDK/private-host proof
+and existing question/failure protection. Independently verified manifest hashes,
+three retirement observations and preserved plan/failed-generation/roadmap paths.
+No second collector/cache/store/renderer, provider rewrite or new framework.
+
+Stage 2 resolves the deterministic stale-replay implementation surface of
+CGF-LIVE-01. Mechanical correction is supported within the tested conditions;
+live correctness remains failed and unqualified. The failed run is not rewritten
+as a pass, and looping's causal attribution is not claimed as clean isolation.
+No plan/roadmap change or skip_specs contradiction. Documentation states the
+model-request lifetime and semantic-validity/recording distinction; regenerated
+source identity is current. Whole Verify remains incomplete for 59.2/59.3/57.2/57.3;
+archive applicability and HA readiness are not opened. Only a separately approved
+single replacement live correctness run after fresh readiness can close 59.2,
+followed by owner actual-transcript review before any separately permitted
+comparative generation. No automatic live retry, comparison or acceptance follows.

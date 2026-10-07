@@ -15925,3 +15925,18 @@ same-context rewrite reorganized runtime/testing explanation around preparation,
 validation, retirement and next-turn recovery. It retains append/oversize safeguards
 and observational limits. Assessment distinguishes the reproduced transport defect
 from any unproven live behavior, without rewriting raw captures.
+
+
+## CGF-LIVE-01 deterministic Review return
+
+Reviewed exact correction `891ad027` in bounded context-integrated Stage 1/2.
+Confirmed retirement after validated result and before recording, including valid
+unrecorded oversize state; checked preserved history uncertainty and no retirement
+for ordinary tools/retrieval. Manifest/observation and old-evidence preservation
+checks passed. Strict validation, generated check and diff checks pass. Finding's
+deterministic replay surface is resolved; live correctness is still unproved.
+No provider/model was dispatched, no failed result relabelled, no task marked
+live-complete and no HA/comparison/roadmap effect. Owner explanation was rewritten
+around the concrete sequence—prepare, tool validates, stale replay, retire—with
+observation and causal hypothesis kept separate. Recommended next action is an
+explicitly authorized single replacement live correctness journey, not comparison.
