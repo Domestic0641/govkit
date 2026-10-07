@@ -15512,3 +15512,28 @@ evidence.md in this change. The committed tree is the receiving review target.
 Native origin/consumption APIs require deterministic qualification, and both
 comparisons/HA remain future proof, not current passes. No roadmap or external
 effect. Enter Plan Review Preflight immediately after the local Update checkpoint.
+
+
+## CGF-PREMODEL Plan Review proof and authorization return
+
+Fresh exact-version preflight, structured Status/Apply/Show and strict validation
+passed at 3386db49 in the clean registered canonical Paseo worktree. Actual cwd
+and PASEO_AGENT_CWD match. Independent local inspection of edited artifacts,
+accepted counterparts, task units and owner correction confirms the nine focused
+challenge results recorded in findings. No reviewer/model experiment dispatched.
+No evidence claim is promoted from documentation/API feasibility into runtime or
+outcome success. The negative experiment and fixture bytes remain unchanged.
+
+Plan Review rechecks the complete accepted scenarios for the four MODIFIED
+requirements, including independent scope/permission, operating effects and
+non-authorizing footer behavior; transport/lease changes preserve those boundaries.
+No plan defect requires another Update batch. Complete-plan readiness is ready;
+review result is stable, exact Execute authority is the owner's final handoff
+and subsequent Continue, with retained deterministic/readiness/comparison/HA gates.
+
+Review communication rewrite targets were the stability explanation, nine-focus
+challenge and acceptance/proof preview. Replaced the draft “native evidence
+qualifies continuation” with “native evidence supplies context only” and separated
+plan feasibility from future runtime proof. Preserved exact baseline, coverage,
+rigor, independent gates, causal limits, no-retry and existing HA IDs. Reconciliation
+covers all targets without added permission or invented measured success.

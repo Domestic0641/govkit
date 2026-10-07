@@ -6278,3 +6278,83 @@ state through its owner, or obtain an exact owner waiver of Change Update's
 cleanliness prerequisite for this correction while preserving those files and
 excluding them from checkpoints. No protected plan/runtime edit or experiment
 has begun. Status: accepted correction, awaiting Update admission.
+
+
+## CGF-PREMODEL bounded Plan Review — stable corrected plan
+
+Automatic entry consumes Update 3386db4937106d79e9fd72cf129c34f1ad70be7d,
+tree b5079ef9d0ac4109092ae999fd4140513baeeed6, immutable base cf2e42ee.
+Complete-plan readiness independently passes: schema-reported proposal/design/
+three delta files/tasks exist, one Documentation Plan and one Evidence and
+Acceptance Plan retain sequential AE1–AE5/HA1–HA3, Apply reports 13 completed
+historical plus eight coherent pending correction units, skip_specs absent/false,
+and current strict OpenSpec 1.8.0 validation passes. All four MODIFIED requirement
+scenario sets remain complete relative to accepted counterparts; new lease
+scenarios are ADDED, not implicit accepted-scenario removal.
+
+Coverage is bounded; Focused challenge is context-integrated. Scope and direct
+effects are transport, native origin, one-use question recovery and directly
+dependent instructions/proof. Risk is wrong authority inference, stale native
+reuse and sticky questions; complexity is shared serving plus the supported
+Pi hooks, not a new engine; uncertainty is runtime qualification and measured
+outcome, explicitly future proof; reversal is an ordinary local source successor;
+invalidated claims are only changed transport/lease/correlation/HA assumptions.
+Credible alternatives and direct source support are inspected. No new/effectively-
+new mode architecture or future action scope, hence no isolated reviewer.
+
+Stage 1 challenges each owner focus:
+
+1. First-request delivery replaces rather than moves the preliminary retrieval
+   cycle: hook runs before the provider request; healthy model calls no CGF
+   retrieval, and fresh/change submission instructions are available directly.
+2. The model still assesses newest owner meaning and applicability; adapter
+   recognition of native evidence cannot choose mode/target/entry.
+3. Native evidence supplies context only. Source/session/worktree/ancestry and
+   receiving gates remain; no action or context message authenticates permission.
+4. No-state is not pending. Exact explicit Governance questions with positive
+   unfinished-establishment evidence are necessary, and newer terminal/uncertain
+   events defeat backward resurrection.
+5. Native question identity and an immutable visible consumption event protect
+   one use before the current user message is appended. Unknown append is not a
+   lease. Existing user ancestry independently consumes an earlier question.
+6. Failure/interruption keeps consumption; only a new explicit native question
+   renews the exception. Ordinary preparation is the next-message default.
+7. No extra infrastructure is required: existing assembly/native custom entries,
+   not a database/pending file/daemon/cache or persistent mutable flag.
+8. Pinned Pi public before_agent_start and context hooks plus custom entries
+   suffice. Provider-level rewrite and a parallel executor are excluded. Simply
+   deleting the root call rule without delivery is a cheaper incomplete option;
+   the selected composition is the smallest complete alternative.
+9. Later action families, Phoenix, cross-harness support, broad tools/rewrite/
+   lifecycle cleanup remain explicitly out of scope.
+
+Documentation Plan independently covers the changed normal entry, synchronized
+root/template, procedural question/submission rules, maintainer/native-origin
+explanation, generated owner projections and test guidance; tasks carry each
+responsibility and proof. Actual revised artifacts explain the owner-visible
+result before machinery, retain frozen comparison inputs and do not require a
+fresh executor to reconstruct decisions from chat. Detailed local correction
+packet supplies exact frozen prompts/settings/metrics/exclusions. Native question
+marker spelling and schema field spelling are mechanical delivery details, not
+unresolved semantic choices; deterministic checks protect their machine contract.
+
+Stage 2 finds no further blocking plan defect in the bounded correction. Stable
+for exact Execute under the owner's already-qualified final handoff, not because
+review itself grants execution. No roadmap change: Item 1 still requires applicable
+per-turn context, authentic authority and reduced reconstruction/qualification;
+one normal invocation may be adapter preparation, not an extra model retrieval.
+Existing strategic comparison/default rule and later-item boundaries remain.
+
+AE1/AE2 preview hook/shared serving/observation reuse; AE3 preview single-use and
+truthful native effects; AE4 preview source/managed/docs/delta coherence; AE5
+preview affected supported-route behavior and the exact required comparisons.
+These are feasible existing-infrastructure obligations, not passes. HA1 owner
+management, HA2 authority/recovery and HA3 truthful inspection remain owner gates;
+repeat only changed-assumption observations. Historical negative B is unchanged,
+not rescued; A/B successor is not causal isolation, C/B holds current kit constant.
+No automatic repair/retry is allowed. After valid qualification/comparisons with
+no material defect, stop development and return for explicit existing acceptance.
+
+Route now: Change Execute Tasks 54–57 → originating Change Review. Current entry
+remains Change Review; no acceptance, completion or publication follows from
+plan stability. Preserve this reviewed plan checkpoint; execution uses a successor.
