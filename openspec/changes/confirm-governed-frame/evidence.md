@@ -16575,3 +16575,10 @@ No auth/profile files exported, visible-native export objects independently equa
 capture. Preserve linked history and publish this consolidated evidence-review batch
 once; no force, merge, tags, PR, Issue creation or retry authorized. Success handoff
 requires exact remote tip verification after publication.
+
+
+## Compact frame assessment — local intake and planning authority
+
+External source is the owner-supplied Stage 1 packet at exact 44204cb58d5f7e74c5bf09ffbdf0ae4621869d8a. See findings.md#compact-frame-assessment--external-plan-review-stage-2 for source, nine dispositions, scope, host checks, confirmed before/after meaning and authorized sequence. Owner's second “Yes” approved the planning-only correction briefing, not implementation or acceptance. Review records are the sole current writes. Runtime inspection of command.mjs lines 89–104 confirms independent catalog/entry qualification and selected-target stability recheck. OpenSpec 1.8.0 Preflight/Doctor, repo-local Status, Apply ledger 30/31, Show delta inventory and strict validation passed; four MODIFIED accepted scenario sets retained (22/17/11/4). Current architecture contradictions make corrected-plan readiness fail until Update; CLI structural completion is not stability.
+
+The review checkpoint preserves relied-upon 44204cb58d5f as immutable base. No production or historical capture changes, model call, remote action, acceptance or roadmap effect. Rewrite reconciliation: the Stage 2 assessment and correction handoff were rewritten into practical result, bounded host/readiness facts, grouped dispositions, minimum-sufficiency comparison and exact paths/sequence; required labels, commands, question semantics and permissions retained for precision. No unresolved wording changes protected meaning. This is editorial work, not additional Stage 1 proof.
