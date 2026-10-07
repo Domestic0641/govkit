@@ -341,11 +341,14 @@ complete strict stdin examples and exact single-use question procedure. No adapt
 instruction copy, JSON template, second semantic renderer or inferred authority.
 
 Explicit preparation supplies full instructions without validating a determination.
-Review its interaction with per-request injection: full instructions already served
-on demand must not be shadowed by repeated old preparation guidance. Keep ordinary
-retrieval distinct from semantic validation; preserve native receipt/question
-reconstruction and unrecorded-valid-result safeguards. Use the existing adapter and
-SDK fixture for any necessary bounded retirement adjustment, not a new state store.
+After a successfully served explicit `establish` without `--state` selects
+status `prepared`, retire the earlier transport-local injected preparation before
+the next request, after native typed/context validation. This is instruction
+delivery supersession, not semantic validation: do not invent a determination or
+clear history uncertainty. Ordinary `retrieve` does not trigger that retirement.
+Preserve existing validated-result retirement, native receipt/question reconstruction
+and unrecorded-valid-result safeguards. Use the existing adapter/SDK fixture only,
+not a new state store.
 
 Documentation: update runtime/testing guides and regenerate affected action/journey
 views. Source procedures remain canonical; generated previews are not independent
@@ -404,4 +407,3 @@ Read the user's latest message in context and obey stops and limits immediately.
 
 Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
 ````
-
