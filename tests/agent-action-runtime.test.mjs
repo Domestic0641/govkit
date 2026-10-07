@@ -331,7 +331,10 @@ test('declared rules are served as bodies or deduplicated references and anchors
    assert.equal(rendered.split(']('+locator+')').length-1,1,action.id+' '+rule.anchor);
   }
  }
- const original=loaded.action.actions['governance.continue-governed'];
+ const declared=loaded.action.actions['governance.continue-governed'];
+ const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'working-mode-transition-approval',delivery:'reference'};
+ const original={...declared,rules:[reference]};
+ for(const mode of ['governed','operate','direct','read-only']){const continuation=loaded.action.actions['governance.continue-'+mode];assert.deepEqual(continuation.rules,[]);assert.ok(!(await renderAction(fixture,continuation)).includes('Referenced rules:'));}
  const locator='../../../../standards/governed-routing.md#working-mode-transition-approval';
  const baseline=await renderAction(fixture,original);
  const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'working-mode-transition-approval',true);
@@ -342,7 +345,7 @@ test('declared rules are served as bodies or deduplicated references and anchors
  const duplicates=await renderAction(fixture,{...original,rules:[...original.rules,original.rules.at(-1)]});
  assert.equal(duplicates,baseline);
  const path=join(fixture,original.declaration),source=await readFile(path,'utf8');
- try {await writeFile(path,source.replace('working-mode-transition-approval','not-a-real-anchor'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
+ try {await writeFile(path,source.replace('rules: []', 'rules:\n  - path: ".openspec-kit/standards/governed-routing.md"\n    anchor: "not-a-real-anchor"\n    delivery: "reference"'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
  finally {await writeFile(path,source);}
 });
 

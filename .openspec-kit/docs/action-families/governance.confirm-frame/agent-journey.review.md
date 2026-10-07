@@ -408,9 +408,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-governed.md](../../../config/agent-actions/governance/procedures/continue-governed.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
-| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
-| Rule: continue or stop | [Canonical section](../../../standards/workflow-rules.md#continue-or-stop); link delivered, body not inserted. |
-| Rule: working mode transition approval | [Canonical section](../../../standards/governed-routing.md#working-mode-transition-approval); link delivered, body not inserted. |
+
 
 ### What the agent receives
 
@@ -435,12 +433,6 @@ governance.continue-governed
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` without `--state` for fresh preparation. Follow its returned instructions and current observations before submitting a determination, even if an earlier result remains in context. Do not skip this preparation by submitting state directly or reusing earlier observations.
 
 Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
 
 ## Facts
 

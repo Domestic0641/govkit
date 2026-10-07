@@ -109,4 +109,4 @@ proof below. Failed V3 is not an accepted comparison or completed delivery.
 
 ## 63. Remove redundant continuation references
 
-- [ ] 63.1 Implement CGF-CONT-REF-01 per design.md#continuation-rule-reference-removal: empty rules lists in all four continuation declarations; preserve procedures/facts and mandatory fresh establishment; retain generic reference/anchor tests, check actual no-reference output, regenerate catalog, run deterministic validation and return bounded delivery to Change Review. No live/comparative run or acceptance effect.
+- [x] 63.1 Implement CGF-CONT-REF-01 per design.md#continuation-rule-reference-removal: empty rules lists in all four continuation declarations; preserve procedures/facts and mandatory fresh establishment; retain generic reference/anchor tests, check actual no-reference output, regenerate catalog, run deterministic validation and return bounded delivery to Change Review. No live/comparative run or acceptance effect.

@@ -16475,3 +16475,25 @@ not a completed generation and not acceptance. Freeze ready artifact explicitly 
 run until owner journey approval is recorded. Owned idle subjects are archived safely
 on returning control; later authorization needs current readiness requalification
 before the unused once-only dispatch, not a model retry. HA1–HA3 remain independent.
+
+
+## CGF-CONT-REF-01 delivery
+
+All four continuation declarations now have empty rule lists. Procedures, git.branch
+facts, establishment and runtime code are byte-unchanged from 37857736. Regenerated
+four action reviews, journey review and HTML catalog. Generic reference rendering,
+deduplication and invalid-anchor rejection retained through explicit synthetic fixture;
+all four actual renderings checked for empty rules/no redundant list. DIRECT's existing
+inline scope-expansion transition link remains intentionally unchanged: removal targets
+the redundant declared lists, not applicable procedure safeguards.
+
+Actual checks: node --test tests/agent-action-runtime.test.mjs: 45 passed/0 failed;
+node --test tests/governance-fact-catalog.test.mjs tests/distribution-boundary.test.mjs:
+5 passed/0 failed. Raw TAP in evidence/cgf-continuation-references/. Generated catalog
+--check, strict OpenSpec validation and diff check passed. Runtime suite includes native
+manual/injected parity and SDK private-context/lifetime checks; no paid model run.
+Same-context rewrite reconciliation: bounded design/task/finding prose rewritten for
+clarity, preserving removal scope, unchanged safeguards and proof limits; no new rules.
+Historical evidence unchanged. Frozen comparison source remains older and unused;
+current comparative readiness must be qualified separately, not silently advanced.
+Execution checkpoint hands this exact bounded delivery to originating Change Review.

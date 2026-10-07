@@ -17,9 +17,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) — reference link delivered without its body.
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop) — reference link delivered without its body.
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) — reference link delivered without its body.
+
 
 ## Instruction preview — formatted Markdown
 
@@ -41,12 +39,6 @@ governance.continue-governed
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` without `--state` for fresh preparation. Follow its returned instructions and current observations before submitting a determination, even if an earlier result remains in context. Do not skip this preparation by submitting state directly or reusing earlier observations.
 
 Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
 
 ## Facts
 

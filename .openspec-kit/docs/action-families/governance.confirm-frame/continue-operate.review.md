@@ -17,9 +17,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame) — reference link delivered without its body.
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop) — reference link delivered without its body.
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval) — reference link delivered without its body.
+
 
 ## Instruction preview — formatted Markdown
 
@@ -39,12 +37,6 @@ governance.continue-operate
 Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and run `./osgk governance.confirm-frame establish` without `--state` for fresh preparation. Follow its returned instructions and current observations before submitting a determination, even if an earlier result remains in context. Do not skip this preparation by submitting state directly or reusing earlier observations.
 
 Otherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.
-
-
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../standards/governed-routing.md#working-mode-transition-approval)
 
 ## Facts
 
