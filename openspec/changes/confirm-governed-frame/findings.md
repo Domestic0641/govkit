@@ -6526,3 +6526,37 @@ Return: Change Update → bounded Plan Review. No implementation, live/comparati
 dispatch, Human Acceptance, completion or roadmap effect follows from this
 planning correction. Writing reconciliation leads with the actual progression
 and transcript-review stop, retaining exact authority and evidence distinctions.
+
+
+## CGF-THREE-GATES bounded Plan Review
+
+Automatic Change Update handoff at `4b1059f0`; bounded context-integrated Focused
+Plan Review. Reviewed the actual proposal/design, qualification delta, Task 57.2
+admission and new Tasks 59.1–59.3 against the owner's approvals. Strict validation
+passed; runtime, tests, evaluation fixtures and roadmap are unchanged. This review
+creates no test execution or result.
+
+Stage 1 challenged parity-oracle independence, overly broad normalization,
+extra adapter guidance, mechanical-versus-live evidence, unqualified previous
+scenario selection, transcript completeness/redactions, invisible model context,
+owner review timing and no-pilot/comparative authority. Stage 2 finds the plan
+stable: compare actual manual execution with applicable injection under matched
+conditions; only enumerated recording/transport metadata can differ. Additional
+semantic wrapper guidance must be exposed, not normalized away. Existing native
+pending-question exceptions remain intact; a no-injection question-continuation
+turn does not require a fabricated manual call merely to create comparison output.
+Live scenario identity and exact run permission must be qualified before dispatch;
+ambiguity stops that work. Actual transcripts, separately labelled context and
+per-turn journey evidence reach the owner before comparative admission. No score,
+synthetic capture or plan approval substitutes for that review or HA1–HA3.
+
+The planned correctness gate is not an unapproved exploratory pilot. Existing
+comparison design, recovery permission, finite stop/cleanup and no-retry limits
+remain in force. Old failure generations are preserved. Ready for the separately
+qualified mechanical parity implementation; no current claim that parity or live
+correctness has passed, and no model/comparative dispatch is authorized by this
+planning result.
+
+Writing reconciliation retained precise parity, transcript, authority and stopping
+conditions after shortening the practical handoff to “the plan is updated;
+mechanical parity is next; no tests have been run.”
