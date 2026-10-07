@@ -6613,3 +6613,44 @@ journey. Present actual prompts/tools/results/replies/failures with internal
 context separate for owner journey review before any comparison. Comparison
 recovery/dispatch and HA1–HA3 remain independent and pending. No completion,
 default promotion, push or roadmap advancement follows from this scoped result.
+
+
+## CGF-LIVE-01 — stale in-turn confirmation projection
+
+Automatic bounded observation handoff from the completed, failed live run;
+context-integrated Focused review, not whole-delivery acceptance. Source
+`db5d766d`, frozen apparatus `14949741`; complete transcript, separate internal
+context and cleanup receipt in `evidence/cgf-live-correctness-v1/`. No reviewer
+or replacement subject dispatched. Exact-version preflight and Apply repeated;
+59.2/59.3/57.2/57.3 remain incomplete. No roadmap change.
+
+Stage 1/2 inspect native successful OPERATE validations against repeated request
+projection of the prior change/GOVERNED preparation. Turn 5 never performs Git
+status and is canceled at the finite call guard. The context observer returns
+nothing; captured guidance is not a tool result or agent reply. No efficiency or
+causal-isolation conclusion follows. Accept this as a blocking implementation
+finding: currentDelivery is not retired after an in-turn valid determination,
+so subsequent requests append stale transition instructions after new results.
+This deterministic delivery defect is distinct from V3's inline-JSON failure.
+
+Recommended bounded correction: retire the prior preparation projection when an
+actual native establishment has validated a new determination, without inventing
+history/durability or replacing semantic judgment. Cover subsequent model-request
+context after successful validation (including unrecorded/oversize current valid
+results where applicable) with the existing SDK/native fixture. Preserve fresh
+next-turn behavior after recording failure, private failures, independent workflow
+admission, receipt truthfulness, first-request parity and single-use questions.
+Do not add another source collector, state store, provider rewrite or generalized
+harness. Recheck affected deterministic delivery/parity/host claims before any
+separately authorized replacement live run. If realization needs protected plan
+change, return through Update/Plan Review; otherwise use exact bounded Execute
+correction followed by originating Review. This record authorizes no correction
+or model retry by itself.
+
+Disposition: live correctness failed; comparative evaluation blocked. Preserve
+this negative generation unchanged. Present the actual transcript for owner
+inspection, obtain exact correction authority before implementation, and require
+separate exact successor run permission later. No HA, acceptance, promotion,
+completion, roadmap effect or automatic retry. Mechanical parity stays supported
+only for its matched preparation cases; whole multi-request correctness remains
+contradicted by this observation.
