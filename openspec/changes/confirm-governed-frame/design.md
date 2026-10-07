@@ -459,3 +459,44 @@ retirement tests on changed source. No new harness/model run. Actual repository 
 read-only catalog capture may show current sources/coverage, not owner comprehension
 or efficiency. Previous live/correctness captures remain exact old-source evidence;
 no automatic broad rerun, comparisons, HA/completion or roadmap effect.
+
+
+## Compact essential target presentation — CGF-COMPACT-TARGETS
+
+Current owner direction supersedes exhaustive branch-name listing, not discovery.
+Keep every source and branch in audit and all registered available worktrees,
+uncommitted markers, local/fetched refs, archive conflicts and selected checks.
+One list row per kind/identity. “Main” means configured repository default, not a
+hardcoded guess. Positive default presence from any successfully inspected local
+or origin remote-tracking default ref or its available checkout takes precedence:
+show no branch label regardless of other copies. Preserve defaultRef for existing
+consumers; inspect/evaluate all available default aliases, not only preferred local
+ref. Positive evidence remains useful if another default source is unreadable;
+absence is unconfirmed if default-source inspection is incomplete.
+
+Otherwise show one preferred **observed** branch: target's actual canonical own
+branch first (local before remote-only), then one deterministic local observed
+branch, then a remote-only observed branch with its remote qualifier retained.
+Canonical own branch must be evidenced, never inferred from name convention alone.
+Local/origin counterparts never appear twice. Additional/inherited/evaluation copies
+are audit data, not ordinary output. If only detached sources exist say detached
+worktree; otherwise unknown placement remains explicit. Missing-default uncertainty
+appears once in coverage, not on each row. A displayed branch is a representative
+location, not a unique/required/authorized working location.
+
+Short presenter-owned legend: “Bugs/Features are improvement proposals. No label:
+confirmed default branch. [branch]: preferred observed location; other copies are
+in audit. Detached/unconfirmed placement is marked.” Keep grouped identifiers,
+no duplicated titles/full paths/source lists per row. Known absent registrations
+get one short count note (full paths retained in audit), not a JSON-quoted table.
+Unknown/unsafe/unreadable failures keep actionable source/diagnostic detail and
+explicit incomplete coverage. Do not suppress required recovery or authority facts.
+
+Reconcile canonical routing/runtime/test guide and generator audit descriptions,
+regenerate affected views. Existing tests cover default aliases, one preferred
+own/noncanonical/remote-only label, local/origin duplicates, detached/unknown and
+coverage notes. Reuse SDK native parity/privacy/question/preparation/retirement;
+no new harness/model run. Freeze actual local snapshot and compact output; compare
+old/new renderer on matched source data (old default-selection policy labelled as
+such) for characters/target retention only, never tokens/provider cost/causal value.
+Old captures remain unchanged. No acceptance, comparison dispatch or roadmap effects.

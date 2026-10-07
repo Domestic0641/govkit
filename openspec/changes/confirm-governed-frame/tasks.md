@@ -100,3 +100,8 @@ proof below. Failed V3 is not an accepted comparison or completed delivery.
 ## 61. Local worktree target discovery and readable legend
 
 - [x] 61.1 Implement design “Local worktree discovery and truthful placement — CGF-LOCAL-TARGETS” in existing targets/presenter/facts sources and selected rechecks; include uncommitted other-worktree markers/archives with safe same-repository provenance, NUL worktree parsing and incomplete-source diagnostics. Render the exact legend meaning and actual branch/default/detached/unknown distinctions. Reconcile affected canonical routing/runtime/test guides and generated/audit views. Extend existing deterministic fixtures for named coverage/safety/archive/display risks; rerun affected SDK parity/privacy/question/preparation tests and strict validation, preserve old live evidence. No fetch, other-worktree mutation or model dispatch. Return exact delivery/proof scope to originating Review.
+
+
+## 62. Compact essential target display
+
+- [ ] 62.1 Implement design “Compact essential target presentation — CGF-COMPACT-TARGETS” with default-alias positive evidence and one preferred observed label, complete unchanged local discovery/audit, short legend/absent notes and essential failure/unknown warnings. Reconcile routing/runtime/testing/generator views; extend existing display/default fixtures and refresh exact parity/private/safety proof. Freeze matched-data old/new rendering and actual current local snapshot with retained target identities; report characters only, no model/remote fetch or causal efficiency claim. Return exact scope to originating Review.

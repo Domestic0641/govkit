@@ -222,3 +222,13 @@ placement and explicit unknown/detached/default-availability cases. Bugs/Feature
 preface identifies improvement proposals. Design CGF-LOCAL-TARGETS owns exact
 realization and source safety/provenance/selected-recheck/coverage obligations.
 Prior proof remains source-scoped; no additional live model test is authorized.
+
+
+### Compact essential target display — CGF-COMPACT-TARGETS
+
+Replace exhaustive branch lists with one preferred observed location, prioritizing
+confirmed default (including inspected local/origin default aliases), then target-own
+branch, then one known fallback. Full discovery/provenance stays in audit. Collapse
+local/origin repetition; shorten legend and routine notes, retain essential incomplete/
+unknown/detached warnings. Exact current design owns realization, superseding only
+prior all-branch presentation. No fetch/model test or authority/admission change.

@@ -673,8 +673,8 @@ identities SHALL merge without losing archive conflicts or source/title ownershi
 
 The shared presenter SHALL explain that Bugs/Features are improvement proposals
 and brackets denote observed branch names. Only confirmed default presence SHALL
-be unlabelled. Other observed branches, detached worktrees and unknown/default-
-unconfirmed placement SHALL be distinguished. These requirements supersede prior
+be unlabelled. A single preferred observed branch, detached worktrees and unknown placement
+SHALL be distinguished; default-coverage uncertainty SHALL be stated once. These requirements supersede prior
 canonical-own-branch-only presentation; discovery SHALL NOT grant workflow authority.
 
 #### Scenario: Uncommitted target in another local checkout
@@ -688,3 +688,27 @@ canonical-own-branch-only presentation; discovery SHALL NOT grant workflow autho
 #### Scenario: Target on a noncanonical branch
 - **WHEN** a target is not confirmed on default but is found on another observed branch
 - **THEN** the actual observed branch is labelled rather than silently appearing default; detached/unknown placement is explicit
+
+
+### Requirement: Compact representative target placement
+
+Ordinary target output SHALL list each target once and omit other branch copies when
+positive presence is confirmed on any inspected local/origin default source. Otherwise
+it SHALL show one preferred observed location: evidenced own branch before deterministic
+local fallback before remote-only fallback. Local/remote counterparts SHALL NOT be
+repeated. Remote-only provenance SHALL remain identifiable; full sources SHALL remain
+in audit. A representative label SHALL NOT grant authority or claim unique placement.
+The presenter SHALL shorten routine legend/absent-registration notes without hiding
+incomplete coverage or detached/unknown placement.
+
+#### Scenario: Target shared with default branch
+- **WHEN** the target exists on an inspected default source and other branches
+- **THEN** only its unlabelled row is shown; all other sources remain in audit
+
+#### Scenario: Repeated local and origin target branch
+- **WHEN** local and origin copies of the target branch are observed
+- **THEN** one local preferred label is shown, not both copies or inherited branch lists
+
+#### Scenario: Only a remote target location is observed
+- **WHEN** no default or local branch has positive presence and a fetched remote branch does
+- **THEN** one qualified remote location is shown, without implying a local branch exists
