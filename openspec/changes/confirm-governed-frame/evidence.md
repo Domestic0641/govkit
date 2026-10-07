@@ -16397,3 +16397,38 @@ Task 62.1 complete. Precise changed targets/presenter/routing/runtime/test/gener
 and generated-source scope, evidence and ledger return automatically to originating
 bounded Review. Old captures and live-source claims unchanged. No comparison dispatch,
 HA, acceptance/default promotion, completion, publication or roadmap effect.
+
+
+## CGF-COMPACT-TARGETS originating Change Review — stable
+
+Automatic bounded Preflight: delivery 4fe73e7d, owner base/source 59ad1226/8d0ac320,
+plan/review 3d4447e3/fba5b6aa. Qualified same branch/worktree, no unrelated overlap.
+Context-integrated Focused Stage 1 independently inspects default aliases/unknown
+coverage, one observed representative (own before fallback; remote-only retained),
+all-source collection/selected/archive safety unchanged, updated guides/routing/
+generator/projections and native parity/private proof. No schema/permission/query
+scope change, cache/store/service/harness/provider or strategic outcome. Requirements
+supersede exhaustive listing explicitly and do not require runtime authority from
+labels. Positive presence wins without demanding all default sources readable;
+absence remains unconfirmed when default scan incomplete. Locals/origin counterparts
+never repeat in one row. Essential unknown/detached/failure information retained.
+
+Manifest/source snapshots verified. Old presenter and primary-default-policy applied
+to matched underlying source provenance; new default-alias/compact policy retains
+39 identical displayed target identifiers with 12,080 -> 2,856 chars, not request
+tokens/cost/time. Full actual source audit remains (including archived/conflicting
+and uncommitted marker observations), available local coverage complete and absent
+registration noted. No automatic network, Git cleanup or other-checkout mutation.
+45 runtime/3 catalog-distribution checks, exact five-state native parity and refreshed
+synthetic SDK/actual installed host privacy pass; isolation proof reused. Source views
+current, strict/diff checks pass. No paid model run or comparative dispatch warranted.
+Baseline/challenge/reconcile confirms small selection/presenter changes rather than
+removing discovery or introducing infrastructure; documentation entry path explains
+preferred location versus complete audit and retains recovery/admission boundaries.
+
+Stage 2 stable supported bounded delivery, Task 62.1 complete. Prior live source
+claims unchanged, not relabelled as current display observations. HA/59.3/57.2/57.3,
+acceptance/default/completion/roadmap gates stay separate. Requested compact essential
+information outcome delivered; next owner action is inspecting current target list.
+Writing reconciliation leads with default preference/no duplication, clear examples
+and character-only limits; full raw provenance/old captures remain unrevised.

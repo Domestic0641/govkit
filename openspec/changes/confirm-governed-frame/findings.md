@@ -6796,3 +6796,22 @@ question/private/receipt/preparation/retirement semantics remain; no model run p
 snapshot suffice for this bounded correction. Prior live observations remain their
 old exact sources, not new live-display passes. Owner target-list inspection remains
 next; HA/comparisons/default/acceptance/completion/roadmap gates unchanged.
+
+
+## CGF-COMPACT-TARGETS current correction disposition
+
+Owner directed removing branch duplication/nonessential information. Current delivery
+4fe73e7d implements stable reviewed presentation priority: confirmed configured default
+(local or fetched origin alias) first, then one evidenced own/local/remote fallback.
+Full local worktree/ref provenance unchanged; no silent target removal or branch/authority
+invention. Remote-only location remains qualified; default/detached/unknown and incomplete
+scope are truthful. Inherited/evaluation branch lists and duplicate local/origin names
+stay in audit. Known absent registration note shortened, not falsely claimed inspected.
+
+Stage 1/2 supported within tested conditions: 45 runtime/3 catalog-distribution checks,
+refreshed five-state native parity/SDK-host privacy, same-source rendering retains all
+39 displayed identifiers and removes 76.36% characters (12,080 -> 2,856). No provider
+usage/latency/causal injection claim, model/fetch run or other-worktree mutation. Old
+source captures unchanged. Representative labels are not unique/admitted locations.
+No open bounded implementation defect; owner inspect current list next. Independent
+HA/comparisons/default promotion/completion/roadmap acceptance remain separate.
