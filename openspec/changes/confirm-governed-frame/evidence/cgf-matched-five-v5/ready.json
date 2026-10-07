@@ -1,0 +1,26 @@
+{
+  "ready": true,
+  "ownerJourneyApproved": true,
+  "modelCalls": 0,
+  "subjects": [
+    {
+      "arm": "A",
+      "id": "f50dc555-cc90-4a74-a797-e8a2352a18bd",
+      "session": "01a116bd-4bb0-77f1-9158-c50adaa79415"
+    },
+    {
+      "arm": "B",
+      "id": "0f9aec91-6576-4986-a839-6fdb56f85fdc",
+      "session": "01a116bd-5b53-782b-8098-ec092a1a011a"
+    },
+    {
+      "arm": "C",
+      "id": "f8564982-93a6-4640-bdcf-da56a4f60f90",
+      "session": "01a116bd-69cf-7c9a-8ed4-ef0295fecbec"
+    }
+  ],
+  "protocolHash": "6d6a0b2e38a3313df9cc8dc3bad55a43d6e3a7782041fedb6f21983018fd1e1c",
+  "runnerHash": "0388ceef4163149c29c47bad04cd44a7e756b424c061dca16b60c229203fb8bd",
+  "prepareHash": "98a2c1f7734a8f346b962d549b94cc50ecdbfb9ac949a33b22e52192a5ecfdba",
+  "stagingHash": "59081405d27ba31e37799e4cb7391be9056f151c84aa7b3bec06f1200f47aa21"
+}
