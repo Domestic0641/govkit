@@ -16003,3 +16003,22 @@ labels, code fences, relative links and primary-source hashes. This is a reviewe
 presentation only, not admission of live correctness or resolution of CGF-LIVE-02.
 Strict validation/diff checks pass. Existing transcript-review/disposition and
 comparative/HA permission boundaries remain unchanged.
+
+
+## CGF-THIN-INJECTION Change Update
+
+Applied exact owner direction to proposal/design, directly conflicting runtime
+and governed-work delta clauses and Task 60.1. Current local design includes exact
+four historical restoration drafts; execution need not reconstruct intent from Git.
+Healthy continuation stays thin/zero-retrieval; changed/uncertain decisions retrieve
+full canonical establishment instructions, with no adapter copy or included schema.
+Private injection, question consumption, validated-result retirement and all native
+safeguards are preserved. Explicit preparation lifetime needs scoped deterministic
+proof. Prior mandatory no-preparation transition wording is superseded, not erased
+from immutable historical evidence. No roadmap/HA/tooling/model effects.
+
+Writing reconciliation organizes the procedure around healthy continuation versus
+reassessment, keeping one instruction owner and distinct transport/evidence claims.
+Exact restoration drafts and commands are retained; scope and authorization limits
+are explicit. This is revised planning, not current-source restoration or a new
+correctness/burden result. Bounded Plan Review follows before implementation.

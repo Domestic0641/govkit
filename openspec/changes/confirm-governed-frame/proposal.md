@@ -126,8 +126,8 @@ burden comparison. B first receives establishment context, establishes roadmap/
 cli-agent-actions/Roadmap Develop, continues unchanged with zero CGF retrieval,
 then establishes change/confirm-governed-frame/Change Review, continues unchanged
 with zero retrieval, and establishes OPERATE without a frame before an actual
-read-only Git-status check. No transition needs a preliminary retrieval solely
-for establishment instructions.
+read-only Git-status check. A changed or uncertain mode/frame now uses on-demand full establishment
+preparation; no such retrieval is added to healthy unchanged continuation.
 
 For each turn/journey report input/output/cache-read/cache-write/native totals,
 model attempts, tool calls, CGF operations, elapsed time and comparable catalog/
@@ -192,3 +192,22 @@ incorrect inline-JSON guidance; both comparisons are ineligible. Preserve V2 and
 V3 unchanged. The stdin correction is deterministic only. Another frozen A/B/C
 generation requires exact owner recovery authorization after private-delivery
 qualification. No new run, Human Acceptance or completion follows from this plan.
+
+
+### Current instruction-policy correction — CGF-THIN-INJECTION
+
+Restore thin continuation and retain private pre-model injection as independent
+concerns. Design “Thin continuation with independent injection” and its exact
+four draft procedures own realization. Remove the shared included submission
+contract rather than move it back into the adapter. Establishment alone owns full
+submission/clarification instructions; fresh context gets them automatically,
+changed/uncertain context retrieves them on demand. This supersedes prior no-
+preparation transition requirements, not healthy zero-retrieval continuation.
+The original approved entry permissions, modes, history/privacy and independent
+workflow admission remain. No extra model test is authorized by this correction.
+
+Existing live transcripts show behavior under the previous instruction policy;
+retain them, their unrelated tooling findings and all negative generations without
+relabeling. Comparative claims must distinguish the transport change from instruction
+policy. Single-source parity must not be achieved by duplicating or enlarging both
+paths. The three ordered gates and owner actual-transcript review remain in force.

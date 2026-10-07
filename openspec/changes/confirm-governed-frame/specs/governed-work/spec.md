@@ -407,7 +407,7 @@ investigation that can resolve it. Tool output is not owner-facing reporting.
 
 #### Scenario: Different governed target escalates
 - **WHEN** authentic input requires a different governed target
-- **THEN** first-request context permits assessment and explicit establishment submission, and the agent resolves the affected mode/target/entry decision and obtains any missing approval before validated new determination
+- **THEN** thin first-request context identifies reassessment and directs on-demand full establishment preparation; the agent resolves the affected mode/target/entry decision and obtains any missing approval before validated new determination
 
 #### Scenario: OPERATE capability change
 - **WHEN** operational request changes capability behavior/contract/protected meaning

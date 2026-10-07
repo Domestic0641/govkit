@@ -200,8 +200,9 @@ SHALL record actual preparation/delivery origin and immediate outcomes truthfull
 automatic preparation SHALL NOT fabricate a model tool call or matching tool
 result. The model SHALL judge semantic applicability; native history provides
 context, not authority. Explicit changed/fresh establishment MAY require one
-validated submission after judgment; no preliminary retrieval SHALL be required
-merely to obtain establishment instructions or submission syntax. Direct CLI
+validated submission after judgment. Healthy unchanged continuation SHALL NOT
+retrieve establishment instructions; changed or uncertain mode/frame/entry SHALL
+use explicit establishment preparation to obtain the sole full instruction source. Direct CLI
 retrieval/preparation SHALL remain available for tests, diagnostics and recovery.
 No logging-only acknowledgment or mandatory receipt is added.
 
@@ -211,7 +212,7 @@ No logging-only acknowledgment or mandatory receipt is added.
 
 #### Scenario: Changed determination
 - **WHEN** the owner directs a real mode, target or entry change
-- **THEN** first-request context permits model assessment and explicit validated submission without a preliminary CGF retrieval for instructions; native evidence distinguishes automatic delivery from the actual submission
+- **THEN** thin first-request context identifies reassessment indicators, and the agent obtains full establishment instructions on demand before a changed or uncertain determination; native evidence distinguishes automatic delivery from the actual submission
 
 #### Scenario: Pending clarification answer
 - **WHEN** positive trusted native evidence qualifies an unconsumed Governance question
@@ -637,4 +638,23 @@ claiming provider acceptance, semantic compliance or disk durability.
 
 #### Scenario: Direct submission syntax is executable
 - **WHEN** fresh or changed semantic state is completely authorized
-- **THEN** the supplied contract uses a filename or stdin via --state - rather than inline JSON after --state, and validation requires no preliminary retrieval for syntax
+- **THEN** the sole establishment source uses a filename or stdin via --state - rather than inline JSON after --state; thin continuation supplies no duplicated submission contract
+
+
+### Requirement: Thin continuation and transport have separate instruction ownership
+
+Healthy continuation SHALL deliver its mode-specific thin procedure and references,
+not full establishment syntax, schema examples or a submission-contract body.
+Changed or uncertain mode/frame/entry SHALL obtain the full canonical establishment
+procedure on demand. Fresh context SHALL receive that same procedure before the
+first request. Automatic injection and manual serving SHALL share action sources;
+the adapter SHALL NOT maintain another semantic instruction copy. Explicit preparation
+SHALL NOT validate a determination or grant permission.
+
+#### Scenario: Healthy thin context contains no establishment contract
+- **WHEN** a verified unchanged frame is prepared before the first model request
+- **THEN** only the thin continuation and declared facts/references are delivered, with no submission-contract include or adapter-owned instruction supplement
+
+#### Scenario: Reassessment retrieves the single establishment source
+- **WHEN** the model detects a changed or uncertain mode/frame/entry
+- **THEN** it obtains full instructions using explicit establishment preparation, resolves authentic meaning/permission and then submits complete state; initial thin context must not shadow that served guidance

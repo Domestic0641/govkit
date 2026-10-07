@@ -104,12 +104,14 @@ and in historical correction explanations; settled safeguards remain unchanged.
    determines mode/target/entry/permission and submits validated complete state
    only when necessary. Prior candidate context, where safe, stays comparison
    evidence rather than authority.
-4. Continuation guidance must let the model recognize a genuine change and submit
-   an explicitly authorized complete new determination without a preliminary
-   retrieval for submission syntax. Supply the small submission contract and
-   precise rule references with continuation; do not append the full acquisition
-   catalog or all-mode rule bodies to healthy turns. Missing semantic information
-   still requires narrow inspection or an owner question, not inferred permission.
+4. Restore the thin continuation procedures below. They identify changed/uncertain
+   mode, target, entry or permission and direct the agent to explicit establishment
+   preparation when reassessment is needed. No submission schema/examples or
+   establishment rule bodies are included in healthy continuation. The full
+   establishment procedure is the sole owner of those instructions; it is injected
+   for fresh context or served on demand by `./osgk governance.confirm-frame establish`.
+   Healthy turns still need no model-issued CGF retrieval. Model judgment and exact
+   owner permission remain required before validated submission.
 5. Keep `./osgk governance.confirm-frame establish --state -` and explicit CLI
    preparation/retrieval for diagnostics, deterministic tests and recovery.
    Mechanical validation still checks source, selected target/entry and facts.
@@ -323,3 +325,83 @@ Proof consequences: repeat affected collector, qualification, formatter and proj
 Use current default-branch canonical active paths to establish presence (main in this repository). A target absent there receives a single canonical own-branch label only if an inspected local or fetched remote-tracking own branch contains its marker; local/remote duplicates and unrelated branch locations are not printed. Current worktree presence alone does not establish default-branch presence. If default evidence is missing/failed, disclose that limitation and do not assume absence. Improvement Bugs/Features follow canonical source paths. Existing titles remain audit-only; no metadata backfill. Archived effective-status rows are omitted even when stale active sources disagree; live active rows may still be subject to archive qualification refusal. The global archive-check note makes clear that listing is not admission.
 
 Documentation Plan: update acquisition guidance and generated previews/audit selection/count descriptions; preserve prior actual captures and create a new checkpoint-bound one. Compare full rendered target facts before/after using the same preserved candidate data enriched only with main/own-branch presence, then separately report current actual capture if refs differ. Keep approximate tokens explicitly chars/4, not native usage or billing.
+
+
+## Thin continuation with independent injection — CGF-THIN-INJECTION
+
+This current owner direction supersedes mandatory direct transition submission,
+continuation's included submission contract and any requirement that transitions
+avoid on-demand preparation. It does not revert private injection, receipts,
+source checks, semantic-validity/recording separation or single-use questions.
+Use the reviewed earlier procedures below as the exact restoration draft, while
+retaining current declared branch observations and canonical reference links.
+Remove all four include references to confirmation-submission-contract and remove
+that duplicated contract section from establishment. Retain establishment's existing
+complete strict stdin examples and exact single-use question procedure. No adapter
+instruction copy, JSON template, second semantic renderer or inferred authority.
+
+Explicit preparation supplies full instructions without validating a determination.
+Review its interaction with per-request injection: full instructions already served
+on demand must not be shadowed by repeated old preparation guidance. Keep ordinary
+retrieval distinct from semantic validation; preserve native receipt/question
+reconstruction and unrecorded-valid-result safeguards. Use the existing adapter and
+SDK fixture for any necessary bounded retirement adjustment, not a new state store.
+
+Documentation: update runtime/testing guides and regenerate affected action/journey
+views. Source procedures remain canonical; generated previews are not independent
+maintained instruction copies. Adapt the existing future instruction-control overlay
+only to current thin semantics, keeping transport the distinguishing factor.
+
+Proof: rerun affected mechanical parity, private delivery, explicit preparation,
+post-validation lifetime and exact question tests. Preserve all previous generations
+unchanged and limit their conclusions to their prior instruction/source conditions.
+Live/comparative proof of the changed instruction policy is not claimed from old
+runs and requires separate exact permission. Same approved journey/prompts/fixtures
+remain; transitions may now prepare full instructions, while unchanged continuations
+still must not retrieve or re-establish. Evaluate injection rather than silently
+combining it with expanded instructions. No optimization loop or new harness.
+
+### Restored procedure drafts
+
+#### continue-governed
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-governed.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+
+````text
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and run `./osgk governance.confirm-frame establish` to resolve the change.
+
+Otherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
+````
+
+#### continue-operate
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-operate.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+
+````text
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and run `./osgk governance.confirm-frame establish`.
+
+Otherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.
+````
+
+#### continue-direct
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-direct.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+
+````text
+Read the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and run `./osgk governance.confirm-frame establish`.
+
+Otherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require changing the recorded mode.
+
+Continue the approved work under the applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.
+````
+
+#### continue-read-only
+
+Target: `.openspec-kit/config/agent-actions/governance/procedures/continue-read-only.md`. Historical provenance `5a389d3b`; exact draft below is current task meaning.
+
+````text
+Read the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, run `./osgk governance.confirm-frame establish` before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.
+
+Otherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.
+````
+
