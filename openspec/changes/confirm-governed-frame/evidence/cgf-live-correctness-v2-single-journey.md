@@ -5,7 +5,9 @@
 This combines the **existing actual live captures**. It is not a new run, a score,
 a qualification decision or a transcript of private reasoning. Internal context
 is labelled separately from agent replies. Prompts, context bodies, visible agent
-text, tool arguments and results are retained verbatim. The Turn 1 `find` error
+text and result text are retained verbatim. Tool-call objects are formatted as
+readable JSON with their exact captured fields/values; original wire serialization
+is not claimed. The Turn 1 `find` error
 and recovery remain visible. No thinking blocks are included, as declared by the
 original native capture. Overall qualification remains awaiting review disposition.
 

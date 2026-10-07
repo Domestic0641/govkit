@@ -15979,3 +15979,27 @@ apparatus; no product change or new framework. Exact correction authority is nee
 another live model run is not included. Review explanation distinguishes successful
 Governance behavior from incomplete overall qualification and owns the inadequate
 readiness/guard rather than attributing that problem to the Governance model.
+
+
+## Owner-requested single journey presentation
+
+Added [one combined journey](evidence/cgf-live-correctness-v2-single-journey.md)
+from the existing frozen V2 native/context sources, not another test. Includes
+five exact prompts, 30 visible native messages, 10 calls and 10 results, 15 request
+observations with injected bodies or explicit no-context labels. Original native
+message order is preserved; recorded times interleave observational context,
+with cross-stream ties explicitly not claiming finer order. Text/context bodies
+are unchanged; captured call objects are readable JSON, not original wire bytes.
+Private thinking was already excluded by the original capture; no new redaction.
+Tool failure/recovery, source hashes and raw-source links remain inspectable.
+No original capture, assessment, manifest, task, qualification or product changed.
+Writing reconciliation organizes around the owner's chronological inspection,
+separates internal context from authored messages/tools, and preserves error,
+correlation, timestamp and observational limits. No fixture or reusable viewer
+framework was introduced.
+
+Bounded context-integrated presentation review checks source ordering/coverage,
+labels, code fences, relative links and primary-source hashes. This is a reviewed
+presentation only, not admission of live correctness or resolution of CGF-LIVE-02.
+Strict validation/diff checks pass. Existing transcript-review/disposition and
+comparative/HA permission boundaries remain unchanged.
