@@ -523,3 +523,17 @@ without a model before dispatch. A historical source unchanged except common obs
 settings/fixtures; A/B historical changes confound causality. C/B measures current
 automatic versus manual delivery under matching semantic/native rules, not a universal
 saving. Frozen-generation code/outputs only; no new generic harness or project runtime.
+
+
+## Continuation rule-reference removal
+
+CGF-CONT-REF-01 removes the three redundant rule locators from all four continuation
+action declarations, using explicit empty rules lists. Leave mode-specific procedures
+and git.branch facts unchanged. Healthy continuation remains thin; changed/uncertain
+mode/target/entry still requires fresh establishment without state. Establishment owns
+full classification and transition approval; shared workflow rules remain mandatory.
+No instruction duplication, routing or adapter changes. Generic reference rendering/
+deduplication/anchor validation stays tested with an explicit synthetic rule fixture;
+production continuation tests prove no rule-list output. Run runtime/catalog/distribution
+checks and strict validation; no paid run necessary for this reference-only removal.
+Historical captures remain immutable, prior comparative source freeze not promoted.

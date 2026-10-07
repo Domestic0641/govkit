@@ -542,7 +542,7 @@ Successful submitted semantic determination SHALL select its mode-specific after
 
 ### Requirement: Command outcomes and action instructions have separate presentation
 
-The common engine SHALL present Command result, Selected action and Agent instructions separately and in that order. The result SHALL report current mode/frame and relevant completed mechanical checks; the native adapter SHALL report actual append outcome in the result section without parsing instruction prose or claiming disk durability. Action procedures SHALL describe next agent behavior rather than completed command effects. No established state SHALL display as not established without becoming a fifth mode. Action declarations SHALL use one explicit list of facts delivered to the agent; command routing/safety observations SHALL remain separate. Continuation actions SHALL deliver their declared rule references. Post-validation actions SHALL omit repeated establishment rule lists while preserving actual scope/permission and receiving workflow admission.
+The common engine SHALL present Command result, Selected action and Agent instructions separately and in that order. The result SHALL report current mode/frame and relevant completed mechanical checks; the native adapter SHALL report actual append outcome in the result section without parsing instruction prose or claiming disk durability. Action procedures SHALL describe next agent behavior rather than completed command effects. No established state SHALL display as not established without becoming a fifth mode. Action declarations SHALL use one explicit list of facts delivered to the agent; command routing/safety observations SHALL remain separate. Continuation actions SHALL omit redundant classification, transition-approval and shared continuation rule-reference lists while preserving their procedure obligations. Post-validation actions SHALL omit repeated establishment rule lists while preserving actual scope/permission and receiving workflow admission.
 
 #### Scenario: Owner reads a submitted determination
 - **WHEN** a valid submission selects its post-validation action
@@ -643,7 +643,7 @@ claiming provider acceptance, semantic compliance or disk durability.
 
 ### Requirement: Thin continuation and transport have separate instruction ownership
 
-Healthy continuation SHALL deliver its mode-specific thin procedure and references,
+Healthy continuation SHALL deliver its mode-specific thin procedure and declared facts, without redundant rule references,
 not full establishment syntax, schema examples or a submission-contract body.
 Changed or uncertain mode/frame/entry SHALL obtain the full canonical establishment
 procedure on demand. Fresh context SHALL receive that same procedure before the
@@ -653,7 +653,7 @@ SHALL NOT validate a determination or grant permission.
 
 #### Scenario: Healthy thin context contains no establishment contract
 - **WHEN** a verified unchanged frame is prepared before the first model request
-- **THEN** only the thin continuation and declared facts/references are delivered, with no submission-contract include or adapter-owned instruction supplement
+- **THEN** only the thin continuation and declared facts are delivered, without redundant rule-reference lists, with no submission-contract include or adapter-owned instruction supplement
 
 #### Scenario: Reassessment retrieves the single establishment source
 - **WHEN** the model detects a changed or uncertain mode/frame/entry

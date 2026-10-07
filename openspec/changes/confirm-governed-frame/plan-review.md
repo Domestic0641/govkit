@@ -3706,3 +3706,16 @@ admission/acceptance and no native readiness result can grant permission. Preser
 setup artifacts and historical runs; safely archive owned idle subjects. No retry,
 extra test, HA or completion inference. This explicit correction controls preceding
 current-turn review/authority language.
+
+
+## CGF-CONT-REF-01 — bounded Plan Review
+
+Preflight: owner exact direction, clean bound 396baa59, exact-version/session-placement
+and supported status/Apply diagnostics passed. Stage 2 accepts within existing thin
+continuation outcome; Update reconciles design/delta/task only. Focused context-integrated
+Stage 1 challenges rule loss and test weakening: remove locators, not obligations; retain
+procedures, establishment bodies, root shared-rule authority and independent workflow
+admission. Synthetic reference test retains generic dedup/anchor failure coverage; all
+four actual outputs must have no redundant list. Stage 2: stable bounded plan for Execute
+under exact current owner approval, return to originating Change Review after checkpoint.
+No new live/comparative call, acceptance or roadmap effects.

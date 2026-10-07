@@ -105,3 +105,8 @@ proof below. Failed V3 is not an accepted comparison or completed delivery.
 ## 62. Compact essential target display
 
 - [x] 62.1 Implement design “Compact essential target presentation — CGF-COMPACT-TARGETS” with default-alias positive evidence and one preferred observed label, complete unchanged local discovery/audit, short legend/absent notes and essential failure/unknown warnings. Reconcile routing/runtime/testing/generator views; extend existing display/default fixtures and refresh exact parity/private/safety proof. Freeze matched-data old/new rendering and actual current local snapshot with retained target identities; report characters only, no model/remote fetch or causal efficiency claim. Return exact scope to originating Review.
+
+
+## 63. Remove redundant continuation references
+
+- [ ] 63.1 Implement CGF-CONT-REF-01 per design.md#continuation-rule-reference-removal: empty rules lists in all four continuation declarations; preserve procedures/facts and mandatory fresh establishment; retain generic reference/anchor tests, check actual no-reference output, regenerate catalog, run deterministic validation and return bounded delivery to Change Review. No live/comparative run or acceptance effect.

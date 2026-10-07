@@ -6815,3 +6815,15 @@ usage/latency/causal injection claim, model/fetch run or other-worktree mutation
 source captures unchanged. Representative labels are not unique/admitted locations.
 No open bounded implementation defect; owner inspect current list next. Independent
 HA/comparisons/default promotion/completion/roadmap acceptance remain separate.
+
+
+## CGF-CONT-REF-01 — remove redundant continuation rule references
+
+Owner explicitly approved removal following the explanation. Stage 2 classifies
+this as bounded continuation-presentation correction: all four declarations become
+`rules: []`; procedures/facts/routes/validators stay unchanged. Establishment retains
+mode/frame and transition rules; shared workflow rules remain applicable through AGENTS.
+No missing rule is treated as waived. Preserve all historical captures. Update the
+existing thin-continuation delta wording/task; Plan Review gates Execute and return
+to originating Change Review. No model dispatch, owner journey approval, HA or roadmap
+effect. Current comparative freeze pins earlier source and is not current-source proof.
