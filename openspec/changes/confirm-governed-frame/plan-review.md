@@ -3594,3 +3594,38 @@ transition submission/no-preparation policy. Update proposal/design, affected de
 clauses and task realization, then bounded Plan Review. No live/comparative run,
 HA, completion, tooling repair or publication is authorized. Implementation remains
 behind stable Plan Review and Execute admission.
+
+
+## CGF-THIN-INJECTION bounded Plan Review
+
+Automatic Change Update handoff of the precise restoration plan, stable owner
+meaning from Stage 2 at `0dc5f70d`. Coverage bounded, context-integrated Focused
+Stage 1/2; no isolated dispatch. Exact four local drafts, changed policy and
+explicit-preparation lifetime are reconciled in design; proposal/delta/task agree.
+Strict validation passes. Runtime/procedures/tests/old evidence/roadmap remain
+unchanged: this is reviewed planning, not restored product behavior.
+
+Stage 1 challenges single instruction ownership, accidental entire-version rollback,
+healthy-versus-transition retrieval, question recognition after manual preparation,
+old-context replay, native append uncertainty, comparative attribution and prior
+proof claims. Establishment keeps full stdin/permission/single-use instructions;
+continuation drops duplicated contract includes. Only successful explicit preparation
+(status prepared, operation establish without state) also retires older transport
+preparation, without pretending a determination was validated or clearing reuse
+uncertainty. Ordinary retrieval remains distinct. This exact implementation rule
+and the existing validated-result retirement require regression proof under 60.1.
+
+Stage 2 finds the plan stable. Earlier no-preparation transition policy is explicitly
+superseded; healthy zero-retrieval requirement is retained. Shared assembly means
+identical single-source instructions for manual and injected paths, not instruction
+copies in the adapter. Current branch facts/reference locators are retained; no
+catalog/schema/clarification body is added to healthy context. Existing question,
+privacy, receipt, native source/identity and revocation safety remain mandatory.
+Instruction-control at the same corrected checkpoint must consume the same thin
+policy so transport benefit is not combined with different instructions. Existing
+five prompts/fixtures and three test gates remain; old runs keep their old claims.
+No fresh model experiment, toolkit redesign, unrelated tooling correction, HA,
+completion, publication or roadmap effect is admitted here. Task 60.1 awaits qualified
+Execute implementation; current complete-plan approval is not implementation.
+Writing reconciliation keeps healthy/reassessment paths and permission boundaries
+explicit; historical direct-submission reasons remain in preserved review history.

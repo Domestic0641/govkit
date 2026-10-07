@@ -16022,3 +16022,17 @@ reassessment, keeping one instruction owner and distinct transport/evidence clai
 Exact restoration drafts and commands are retained; scope and authorization limits
 are explicit. This is revised planning, not current-source restoration or a new
 correctness/burden result. Bounded Plan Review follows before implementation.
+
+
+## CGF-THIN-INJECTION stable plan return
+
+Bounded context-integrated Plan Review finds restored thin procedures and retained
+injection coherent with single instruction ownership. Explicit preparation's
+transport-local retirement rule is specified, not left as open-ended design work.
+Task 60.1 is prospective; prior parity/private/retirement evidence remains narrower
+old-source proof, not current thin-policy delivery. No production or tests changed.
+Strict validation and scoped checks pass; no model run, new capture, task completion,
+acceptance or roadmap effect. Eligible next action is bounded Change Execute under
+its exact permission and admission, then originating Review. New live/comparative
+runs remain separately authorized, after deterministic proof and owner transcript
+review as applicable. This planning result alone grants neither run nor execution.
