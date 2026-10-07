@@ -6121,3 +6121,160 @@ The observed efficiency result remains negative despite equivalent useful tasks 
 ## Full-visible transcript access update
 
 The owner requested full logs for the external reviewer. The [native transcript supplement](evidence/cgf-matched-five-v2-full-logs/README.md) preserves every native record and full tool output for both successful arms, with only declared private-reasoning exclusion and staging-path redaction. Its manifest records fidelity, pairing and usage checks. This resolves the large-output access gap in the earlier external referral, not private-reasoning/provider-payload visibility or any host-only applicability gate. Frozen experiments, negative efficiency findings, exploratory hypotheses and HA1–HA3 boundaries are unchanged. The updated transient external handoff must reference the published successor and these full-visible files.
+
+
+## Feedback Item CGF-PREMODEL — final owner handoff, Stage 2
+
+### Source, applicability and disposition
+
+The owner supplied “Final Owner Handoff — CGF Architecture Correction,
+Verification and Completion”, accepting the external Stage 1 efficiency finding
+at advisor checkpoint `a5549e96d15897187e9009a46023ec73e1f982c5`.
+This is human entry directly into local Change Review Stage 2, not an internal
+reviewer dispatch or a claimed complete external packet receipt. The supplied
+owner decision and detailed correction are the controlling source. Current
+baseline `ec8ed2a8c63620765977ee934df0040b643ec179` contains that checkpoint
+and adds the full-visible-log supplement without changing the product.
+
+**Accept / plan correction / blocking now / no roadmap change.** The
+[negative matched experiment](evidence/cgf-matched-five-v2/assessment.md)
+completed equivalent useful work and the five intended frame/mode decisions.
+It nevertheless contradicts the reduced-burden objective: B made 26 attempts
+and 21 tools versus A's 12 and 7, with 426,927 versus 159,792 native tokens
+and 65,565 versus 42,541 ms. B's lower uncached input, 27,080 versus 35,099,
+supports retaining selective context, not a lower-billing claim. Current
+managed AGENTS requires a standalone awaited confirmation tool action on each
+ordinary message. The Pi extension serves CGF only through the bash bridge;
+its existing before_agent_start handler currently adds progress guidance, not
+CGF context. No concrete local contradiction defeats the accepted architecture
+finding. The preliminary model/tool/model retrieval cycle is a plan/runtime
+architecture defect, not a defect in the four-mode/frame model.
+
+### Exact correction packet and preserved meaning
+
+The owner explicitly approves one final bounded correction in this existing
+change, still cli-agent-actions Item 1. Do not complete first or open another
+revision. Change Update must amend only directly affected proposal, design,
+applicable delta requirements/scenarios, tasks, Documentation Plan and Evidence
+and Acceptance Plan. Remove contradictory model-hook exclusions only for this
+bounded Pi delivery correction. Preserve all unaffected settled writing.
+
+Before each ordinary first model request, the existing supported Pi extension
+supplies the selected applicable compact procedure, mode, GOVERNED target/entry,
+required rules, required genuinely observed facts and restrictions. Healthy
+continuation requires no model-issued CGF retrieval or re-establishment. Fresh
+context gets establishment instructions before the first request; the model
+judges mode, target, entry and missing approval, then makes an explicit validated
+submission only when needed. Possible semantic changes retain the prior
+candidate and provide the instructions needed for model assessment; the adapter
+must not infer intent, mode, target, entry or authority. Reuse already-observed
+repository/worktree/branch facts when genuinely available, without another cache
+or speculative workspace collection. Keep direct CLI establishment, debugging,
+runtime tests and recovery available. The managed AGENTS/template normal-turn
+instruction must match the reviewed pre-model integration, not require a
+preliminary retrieval call.
+
+Pending confirmation is a single-use lease reconstructed only from positive,
+bounded, trusted active native ancestry: an unfinished Governance establishment,
+an exact explicit Governance question, no owner reply already consuming it,
+and no later successful, failed, stopped or superseding event. Absence of a
+determination is not a pending question. Only the immediately following owner
+message may consume that question; model semantic judgment still decides whether
+it is a direct answer or changed direction. Consumption cannot be reversed by
+failed submission or interrupted processing. A new explicit clarification has
+a new identity; success ends the exception. Failure/interruption without a new
+question returns the next message to normal preparation. Never scan backward
+past a newer failure to revive an old question. Stops and supersession apply
+immediately. No time-based expiry or separate pending file/database/mutable
+persistent flag. Unreconstructable or discontinuous evidence defaults to normal
+fresh/recovery preparation under existing fail-safe rules.
+
+Preserve GOVERNED/OPERATE/DIRECT/READ-ONLY, strict non-null entry, authority
+provenance, model interpretation, independent receiving admission, action
+ownership, native session/action history, source/session/worktree safeguards,
+fresh-context protections, truthful effects/recording/durability, checkpoints,
+owner Human Acceptance and telemetry seam. Context/history never supplies
+permission. No accepted-frame database, second semantic store, daemon, service,
+Phoenix, generic executor, workflow engine, multi-harness support, future action
+implementation, all-action orchestration, broad tool optimization, rewrite
+redesign or unrelated lifecycle/document cleanup.
+
+### Required review, proof and acceptance consequences
+
+Plan Review challenges removal of the preliminary cycle, retained model
+judgment, history-as-context not authority, sticky/double-consumed questions,
+failed-establishment recovery, simplest use of the existing extension and scope
+exclusions. Only a stable reviewed plan admits bounded Execute; completed
+correction returns to this originating Review. Existing passing proof survives
+only where its code basis and assumptions remain unchanged. Preserve the entire
+negative experiment byte-for-byte, with its negative disposition.
+
+Before model testing, existing deterministic infrastructure must prove hook
+ordering and first-request context, zero healthy retrieval, fresh/changed
+establishment, positive-only pending reconstruction, one consumption, no double
+consumption, success termination, new question identity, failed/interrupted
+expiry, discontinuity refusal and unchanged identity/recording safeguards.
+Do not add a test framework or parallel CGF engine.
+
+Then use one shared frozen setup and three fresh arms, not two B runs:
+A historical `f176e039a6f327f706429675618e16fa91f5e0df`; B final corrected
+checkpoint with automatic pre-model delivery; C the same corrected checkpoint
+with only a faithful current instruction-control overlay disabling automatic
+CGF delivery. The existing evaluation/confirm-governed-frame/control-agents-block.md
+is the overlay precedent. Comparison 1 is A/B direct successor repetition, not
+clean causal isolation; comparison 2 is C/B same-checkpoint causal control.
+Reuse identical B across both. The five exact prompts and two fixture bytes in
+cgf-matched-five-v2 are frozen; do not rewrite them. Retain Pi 0.84.4, Paseo
+0.8.0, openai-codex/gpt-6.1-sol, reasoning low, the exact owner-specified
+settings/environment, equivalent staging, fresh independent sessions, no prior
+model calls, retry, compaction, Phoenix, telemetry activation, web, delegation
+or package installation/update. No automatic retries or additional experiments
+unless a concrete apparatus failure invalidates one required comparison; record
+the reason before another treatment run.
+
+Admit useful completion, materially equivalent answers and intended B behavior
+per turn before efficiency scoring. B receives context before the first request
+on all five turns: roadmap/Roadmap Develop establishment, unchanged continuation,
+change/Change Review establishment, unchanged continuation, then OPERATE with
+no frame and actual read-only Git status. Continuations have zero model-issued
+CGF retrieval and no re-establishment; transitions need no preliminary retrieval
+for establishment instructions.
+
+Report per-turn/journey input, output, cache-read/write, native total, model
+attempts, tools, CGF operations, elapsed time and comparable catalog/provider
+cost when available. Separate uncached/cached processing, unique content,
+provider estimates and subscription billing; native totals are not billed spend.
+Report prior negative B, corrected B and historical A, and C/B separately. No
+arbitrary percentage threshold: semantic safety, removed structural continuation
+burden, material improvement over negative B and no comparable replacement burden
+control success. Once deterministic proof and both comparisons are valid with no
+new material defect, stop CGF development rather than pursue extra optimization.
+
+Reassess existing HA1–HA3 only where pre-model delivery changes their assumptions;
+preserve unaffected observations, including the narrower TARGET-CONDENSE HA3
+observation, without inferring whole-change acceptance. Owner must explicitly
+satisfy HA1–HA3. Completion is conditional on stable reviewed delivery, valid
+proof/comparisons, removed structural regression and no independent blocker.
+Then enter Change Complete and eligible next roadmap work under their own gates;
+this handoff is not current Human Acceptance.
+
+### Authority, route and admission stop
+
+Exact owner authority covers the correction-and-review sequence:
+Change Review Stage 2 → Change Update → Plan Review → Change Execute →
+originating Change Review → Human Acceptance → conditional Change Complete.
+No additional approval is requested for the already-confirmed architecture.
+Review writes only findings/evidence and finishes its local record checkpoint
+before another lifecycle owner mutates. No roadmap effects or remote publication
+are intended at this boundary.
+
+Change Update admission is blocked by its explicit dirty-worktree stop.
+Pre-existing excluded state is the modified evidence/cws-prepared-agent-journey.md,
+.pi/settings.json and the untracked simplify-cross-kit-instruction-ownership
+improvement.md/support-brief.md. These are separable from Review's two records,
+but the Update cleanliness prerequisite is not waived by general execution
+permission. Do not stash, delete, restore or commit them implicitly. Resolve that
+state through its owner, or obtain an exact owner waiver of Change Update's
+cleanliness prerequisite for this correction while preserving those files and
+excluding them from checkpoints. No protected plan/runtime edit or experiment
+has begun. Status: accepted correction, awaiting Update admission.

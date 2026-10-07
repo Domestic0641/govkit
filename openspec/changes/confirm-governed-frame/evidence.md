@@ -15391,3 +15391,60 @@ The supplement removes the external-review access gap for the large retrieved co
 The next external handoff targets this successor checkpoint and asks the reviewer to use both complete visible logs to challenge semantic equivalence, action transitions, unnecessary versus required round trips, carried context, incidental choices, cache/timing interpretation and supported remediation. The owning workflow remains Change Review; Stage 2 and HA1–HA3 remain local/owner gates.
 
 Communication reconciliation: the update was rewritten to say exactly what is now visible and what remains excluded; the older partial-export gap is narrowed explicitly without claiming unredacted logs or a new passing result.
+
+
+## Final owner architecture handoff — local Stage 2 and admission boundary
+
+Human-entered Stage 2 at ec8ed2a8c63620765977ee934df0040b643ec179 accepts
+Feedback Item CGF-PREMODEL in findings.md as a bounded protected plan/runtime
+architecture correction, with no roadmap change. The owner supplies both the
+finding and exact approved realization; no external Issue locator was supplied,
+no full advisory packet receipt is claimed, and no internal reviewer was launched.
+Advisor checkpoint a5549e96 is an ancestor; its full-visible-log successor is
+retained. Source inspection confirms the managed standalone-per-message call and
+the existing extension before_agent_start integration point. This is evidence
+of current transport and a feasible surface, not proof that the proposed hook
+or pending-question algorithm has been implemented or qualified.
+
+OpenSpec 1.8.0 exact preflight passed with healthy Doctor and canonical registered
+non-primary branch/worktree placement. Actual startup cwd and PASEO_AGENT_CWD
+match. Structured Status reports complete spec-driven proposal/design/specs/tasks;
+Apply reports 13/13 completed historical delivery units. Those checkboxes do not
+complete the newly approved revision; Update has not amended the delivery ledger.
+Human entry remains context-integrated and the supplied finding goes directly to
+Stage 2. Coverage is bounded to transport, pending-reply failure/recovery and
+dependent proof; consequential authority risks are named in the correction
+packet, not a reopening of settled modes or roadmap scope. Unaffected prior
+CGF-CR-05 support limits and CGF-CR-06 owner acceptance remain preserved.
+
+The entire negative cgf-matched-five-v2 directory and pre-existing excluded files
+were hash-observed before record writes; verify unchanged before checkpoint.
+Fixture SHA256 values match the owner freeze: evaluation-fixture.md
+5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f;
+roadmap-evaluation-fixture.md
+da86fe489cb274dcced483248b472bcf25d76f156a4d68f75314ac06e76bba9f.
+No experiment was rerun, rescored or relabelled. Native total remains processing
+accounting, not actual subscription billing. Historical A/B differences are not
+attributed solely to CGF; the approved same-checkpoint C/B is still required.
+
+Record-only overlap is separable: only findings.md/evidence.md are owned by this
+Review. The modified prepared journey and untracked Pi settings/separate
+improvement files are excluded and remain untouched. Change Update's Procedure 1
+explicitly stops on dirty state; exact-version placement success does not waive
+that lifecycle prerequisite. No authority covers removing or committing these
+files, and the owner has not named this prerequisite for waiver. After the local
+review checkpoint, return that concrete boundary rather than implementing from
+the handoff or silently overriding Update admission. The accepted correction
+packet retains all later gated authority for a qualified continuation.
+
+Same-context rewrite reconciliation: targets were the Stage 2 diagnosis,
+correction packet, evidence/acceptance consequences and blocker explanation for
+the owner and fresh downstream executor. The draft “model-mediated retrieval is
+a protected architecture correction” was rewritten as “the preliminary
+model/tool/model retrieval cycle is a plan/runtime architecture defect”; the
+draft “dirty placement prevents continuation” was corrected to distinguish
+passing placement from Change Update's separate cleanliness stop. Detailed
+pending-consumption outcomes and frozen comparison conditions were retained
+rather than shortened into a generic “fix CGF” instruction. All targets preserve
+mode/authority/non-goals, unchanged negative evidence, exact return route and
+owner HA ownership; no unresolved architecture choice is manufactured.
