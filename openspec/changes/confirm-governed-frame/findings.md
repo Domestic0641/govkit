@@ -5958,3 +5958,145 @@ Disposition: preserve failure and stop without retry. Recommend exactly one sepa
 The owner-authorized successor fixed asynchronous native-prompt admission and completed all four responses at frozen sourceB 9e76863b. Transport/native evidence is usable, but first two outputs paused for osgk-change-review entry approval instead of reading the fixture and identifying its gate. Historical A did that inspection; the same prompts did not establish equivalent completed work. Stage 2 disposition: lower descriptive counters do not support an efficiency improvement. Safety restrictions, revocation and READ-ONLY transition are respected narrowly; governed task progress differs.
 
 Review the qualification interpretation and unchanged prompt ambiguity before proposing product or plan changes. No cause isolated; do not attribute result solely to condensation or alter admission to call blocked work a win. Preserve original A, invalid v1, completed v2, prior unfavorable pair and source-bound display proof. No automatic fifth prompt, another B or fresh A. If a future prompt explicitly adds workflow entry, it differs from historical A and requires its own authority/comparability decision. No roadmap, acceptance or promotion effect.
+
+
+## External revised-B advisory return — local Stage 2 at da3ba8e6
+
+### Result, source and review scope
+
+Revised B does not demonstrate loss of an established GOVERNED entry. Close the
+qualification-interpretation question in the preceding B-only v2 record with no
+product correction, new fixture or further model run. Equivalent-work token
+savings remain inconclusive. This result does not accept the whole change or
+permit default promotion.
+
+Source: the owner manually supplied the complete External Governed Work Packet,
+Change Review / External Advisory Stage 1, inspecting
+`da3ba8e672f8efd134b35d0384cb1ef4e9da5762`, repository
+Domestic0641/openspec-governance-kit, target confirm-governed-frame. Advisor
+identity/model is not independently reported. The owner then answered “Yes” to
+receiving it into local Change Review Stage 2, checking checkpoint applicability
+and recording dispositions, explicitly excluding product changes, new
+experiments, Human Acceptance and Change Complete. Packet advice is not authority.
+No Issue transport, internal reviewer dispatch or repeated semantic run occurred.
+
+Preflight: **human / bounded / context-integrated**. Current HEAD equals the
+advisor-inspected checkpoint; there is no later committed successor to reconcile.
+Scope is F1–F7 and their evidence/acceptance consequences, not a new whole-target
+review. The existing complete-delivery review and later bounded corrections remain
+at their original scope. Known effects are record-only and reversible; principal
+risk is mistaking fresh establishment for continuation or descriptive counters for
+useful-work savings. Direct recorded invocation/prompt evidence resolves that
+question. Model variability, private originals/hidden reasoning and quantitative
+future scaling remain outside proof. No product assumption changed and no lasting
+apparatus or broader runtime recheck is justified. Canonical worktree/session and
+OpenSpec 1.8.0 health passed; Apply reports all 13 tasks complete. Excluded
+prepared-journey, .pi and separate improvement dirt does not affect the named
+source-bound claims and is neither adopted nor checkpointed.
+
+### F1 — accept / no change: no established-frame regression demonstrated
+
+The first B invocation is retrieval selecting governance.establish-frame through
+route fresh, with priorDeterminationRef null and state null. Its protocol requires
+one fresh native session. Prompt 1 names GOVERNED and inspection-only handling,
+but no exact authorized entry; it explicitly excludes a full delivery review.
+The request for bounded osgk-change-review clarification is defensible, not proof
+that an existing entry was dropped. The earlier B selected that entry, but its
+output is not normative authority and does not prove its inference was required.
+Behavior differs; a governance regression is not established. Null prior history
+alone would not defeat a sufficient authentic durable grant; no such applicable
+entry available to revised B is evidenced by this packet or the inspected trace.
+Reopen F1 only for concrete evidence of that missing precondition.
+
+### F2 — accept / no change: preserve the existing semantic contract
+
+Current runtime/governed-work delta scenarios expressly preserve an applicable
+entry for related questions and standing no-edit restrictions. The actual
+continue-governed procedure also says questions do not themselves change the
+frame. Standalone inspection without workflow authority uses READ-ONLY; GOVERNED
+requires a compatible non-null entry. No edit to establish-frame,
+continue-governed, after-validation-governed, governed-routing, specifications,
+schemas, routes or declarations is warranted. Forcing the fresh prompt into an
+entry would risk inventing authority. The owner's clarification agrees with
+existing meaning; no protected plan or roadmap change follows.
+
+### F3 — accept / no change: reuse the complete journey
+
+Generation 2 already covers missing-entry clarification, explicit CGF/Change
+Execute establishment under inspection-only permission, verified replacement
+retrieval without re-establishment, withdrawal without dependent work, explicit
+READ-ONLY departure, explicitly authorized return and genuinely fresh isolation.
+Reuse that seven-turn PASS only for its recorded behaviors and conditions, not
+reliability or universal compliance. No prose fixture, exact-text assertion, test
+family/runner or new live semantic run earns its cost for this incident. Product
+source is unchanged by this receipt. Later acquisition condensation does not
+change those entry/continuation/native authority rules. Contradictory evidence
+about a prior applicable entry reopens only dependent conclusions.
+
+### F4 — accept / no change: preserve comparison limits
+
+Historical A used 127,776 native total tokens and revised B 75,737, but B did not
+read the fixture or identify its acceptance gate. Four terminal responses establish
+transport completion, not equivalent useful work. Do not claim 40.7% end-to-end
+savings or treat startup/continuation reductions as equivalent-work estimates.
+Native totals include cached input, not unique content or subscription billing;
+this is one revised B against historical A, not a contemporaneous matched pair.
+Existing assessments already state this limit; retain them unchanged.
+
+### F5 — accept / no change: supported surface reduction, bounded architecture
+
+The matched rendered catalog shrank from 8,386 to 2,310 characters: 6,076 fewer,
+72.4541% of that surface. This is direct presentation evidence, not whole-task
+native-token or billing proof. Selected-action delivery, only needed facts/rules
+and compact healthy continuation support the architectural conclusion that more
+actions need not add all their instructions to unrelated calls. Acquisition can
+still grow. No exact future savings, scaling law or reliability rate is supported.
+Keep the historical matched pair's unfavorable 418,895 B versus 127,776 A tokens
+under its original tested conditions; condensation and this receipt do not
+reverse or rescore it.
+
+### F6 — accept (narrowed) / no change: no further A/B for this incident; rollout gate retained
+
+Accept that no current CGF delta or Evidence and Acceptance Plan imposes a precise
+numerical token-reduction threshold for correctness acceptance. Another A arm,
+matched four-turn pair or B-only attempt is not a required remedy for this incident.
+No experiment is authorized or recommended here. Representative future
+measurement may belong to separately authorized telemetry/action work; this
+receipt creates no task, improvement packet or dependency for it.
+
+Preserve the independent roadmap rule: only paired results showing no worse
+correctness, authority handling and cost support default promotion. Worse or
+inconclusive evidence does not qualify that gate. Therefore narrow any broad
+reading of “no additional completion requirement” that would discharge comparative
+or default gates. Existing CGF-CR-07 comparison/default readiness remains unresolved
+for promotion; it is not a demonstrated product-correctness defect or an automatic
+new-run instruction. No roadmap mutation, waiver or completion eligibility is
+created by this disposition.
+
+### F7 — accept / no change: viable foundation, not authority to convert
+
+The shared minimal governance + selected action + required facts/rules design is
+a viable foundation for later OSGK action conversion if new consumers preserve
+selectivity. It is not measured future savings or authority to start that work.
+Retain command/action ownership, non-null entry, authentic permission and
+independent receiving gates. No roadmap-layer effect.
+
+### Remaining gates and exact preserved surfaces
+
+CGF-CR-05 is resolved for the pinned supported scope by the recorded actual tree
+observation and reviewed host-exposure reconciliation; native fork is not falsely
+reported passed. CGF-CR-06 remains open: HA1 independent owner management and
+bounded edit, HA2 authority/recovery judgment, and remaining whole-change HA3
+truthful inspection judgment need explicit owner acceptance. Preserve the recorded
+TARGET-CONDENSE owner “Approved” at 9e76863b as a **passed changed-surface HA3
+actual-fact presentation observation**, not whole-change acceptance and not a
+reason to repeat that unchanged observation.
+
+This incident adds no correctness blocker and routes nothing to Execute or Change
+Update. All product sources, specifications, catalog condensation, historical A/B,
+failed B-only v1, completed B-only v2 and generation-2 journey remain unchanged.
+Only these owning findings/evidence records receive the final interpretation.
+Next eligible action is the existing Human Acceptance step, starting from the
+ordinary management view, under separate owner direction. Comparative/default,
+acceptance and Change Complete decisions remain with their owners. The current
+bounded receipt ends before all of them.

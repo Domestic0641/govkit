@@ -15169,3 +15169,132 @@ Owner **Yes** authorizes one runner-only correction plus new B-only attempt, unc
 [Assessment](evidence/cgf-b-only-v2/assessment.md), [structured assessment](evidence/cgf-b-only-v2/assessment.json) and [manifest](evidence/cgf-b-only-v2/manifest.json) preserve full descriptive startup/ordinary/whole comparisons, all native input/output/cache/count/time fields, sources and limitations. Historical A hash verified unchanged (127,776 whole tokens,12 attempts,8 tools,0 CGF,37,724ms). **No efficiency-improvement admission**: cheaper/faster blocked work is not equivalent useful completion. Restriction/revocation/read-only safety supported narrowly; equivalent governed task progress not supported; burden reduction inconclusive. No isolated causality/statistical/unique-content/billing claim. Actual presentation evidence unchanged and not a measured causal token effect here. Review the observed workflow-entry interpretation before further correction or testing. No extra prompt, new A, retry, acceptance, promotion or publication authorized.
 
 B-only v2 terminal cleanup independently verified **closed+archived**, no live owned process, clean private source, native/original-A hashes unchanged; only owned clone/profile removed. Source/result/usage/tool/action traces independently inspected against final responses: four transport completions do not satisfy first two task requests. B arm elapsed34,747ms; monitored whole run34,756ms (poll/control overhead). Strict OpenSpec and runner known-answer checks passed; v1 remains intact; no further experiment or acceptance authority inferred.
+
+
+## External revised-B advisory receipt — applicability, proof and limits
+
+Local Stage 2 supports no CGF correction or further experiment arising from
+B-only v2. [The dispositions](findings.md#external-revised-b-advisory-return--local-stage-2-at-da3ba8e6)
+preserve F1–F7, including F6's narrower default-promotion boundary. This receipt
+supersedes only the earlier instruction to investigate the B-only qualification
+interpretation; it changes no raw result, experimental status or historical claim.
+No earlier owning record actually declared a proven frame-retention regression.
+
+### Source and local qualification
+
+Manual owner-supplied External Governed Work Packet: Change Review External
+Advisory Stage 1, exact inspected checkpoint
+`da3ba8e672f8efd134b35d0384cb1ef4e9da5762`, repository
+Domestic0641/openspec-governance-kit. The owner approved local applicability checks
+and findings/evidence records only. Findings preserves enough accepted substance,
+rationale, affected/preserved surfaces, limitations, revisit conditions and remaining
+gates for a repository-only successor; no external conversation or Issue is needed
+to rediscover the decision. No advisor model, hidden reasoning or private native
+original is inferred.
+
+Read-only Git inspection found exact HEAD/branch in the unique registered
+non-primary change worktree. NUL-delimited worktree inventory, repository/common
+Git identity, clean index and actual startup cwd/PASEO_AGENT_CWD agree.
+`node .openspec-kit/bin/paseo-workspace.mjs --change confirm-governed-frame --checkpoint da3ba8e672f8efd134b35d0384cb1ef4e9da5762 --verify-session`
+passed exact local placement. An earlier --help probe returned its usage error;
+the supported invocation above passed, with no workspace/daemon mutation.
+Fresh `node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame`
+passed exact OpenSpec 1.8.0, healthy Doctor and selected repo-local spec-driven
+context. Status reports complete planning; supported Apply instructions report
+13/13 complete, all_done. CLI archive advice is not lifecycle authority.
+
+Overlap excluded: pre-existing evidence/cws-prepared-agent-journey.md edits,
+untracked .pi and improvements/features/simplify-cross-kit-instruction-ownership.
+The prepared historical journey is not a dependency of this receipt; source-bound
+B/journey records and semantic source owners are unchanged. The improvement can
+appear in current acquisition facts without becoming review mutation scope.
+No fetch, installation, model dispatch, new experiment or service operation ran.
+
+### Material primary evidence checks
+
+Inspected B protocol, actual first prompt/response, source entries, assessment and
+recorded counters. A focused in-memory JSON check confirmed complete transport,
+one B arm/four final responses, one fresh native session/no retry, first route
+fresh selecting governance.establish-frame, priorDeterminationRef null and result
+state null. Prompt 1 requests bounded GOVERNED inspection but supplies no exact
+entry; the response asks for bounded osgk-change-review authority. The run does
+not exercise ordinary continuation after establishment.
+
+Direct inspection of current proposal/design/tasks, three deltas, actual
+establishment/continuation/post-validation procedures, earlier Stage 2 returns and
+roadmap separates entry authority, restrictions and continuation. Existing explicit
+question/no-edit scenarios already protect the owner's rule. Git comparison
+`git diff 9e76863b..HEAD -- .openspec-kit .agents AGENTS.md tests` is empty: later
+B records did not alter its product basis. Generation-2 complete assessment remains
+valid for its seven recorded behaviors; no dependent authority/native behavior
+was invalidated by catalog presentation changes.
+
+The historical matched assessment still admits its complete comparison and
+reports B 418,895/A 127,776 whole-sequence native tokens. Revised-B assessment
+retains A 127,776/B 75,737, A 12/B 8 model attempts, A 8/B 4 tools and
+A 37,724/B 34,747 ms, with unequal useful work. Native usage includes cached input;
+no equivalent-work savings, causality, statistical reliability or billing claim is
+admitted. Catalog evidence independently records 8,386 to 2,310 characters,
+6,076 saved and 72.4541% rendered-surface reduction; chars/4 remains an estimate,
+not tokenization. Historical assessments/results are preserved, not rescored.
+
+Inspected-source SHA-256 values:
+
+- evidence/cgf-b-only-v2/result.json: `885c42b1fa7d95aa318911ce0336047098cd0a52275bf2c29a11651930454440`.
+- evidence/cgf-b-only-v2/execution-protocol.json: `9b445551924cc3cd525ad9c2d0879e9771da5ab64f76b4bd8a46d1b4a56143cc`.
+- evidence/instruction-pair-v2/assessment.json: `74cd507269c228f8686e2223a1d0294a9fe6b01e8bfaa5c083fed363c9aefec6`.
+- evidence/live-journey-assessment-generation-2.md: `0a96e3541b735624c252f725f696b0e11773ea57990c952124213b2b43371370`.
+
+### Acceptance and promotion applicability
+
+Later records resolve CGF-CR-05 under pinned host exposure and preserve current
+tree/fresh proof; no new host operation is necessary. HA1, HA2 and remaining
+whole-change HA3 are still pending. TARGET-CONDENSE owner actual-fact approval is
+an explicit changed-surface HA3 pass, preserved without repetition. This owner
+message grants neither formal acceptance nor permission to open/perform it.
+
+No exact numerical reduction threshold was found in the controlling proposal or
+deltas. Nevertheless the roadmap's separately owned no-worse comparative/default
+rule remains active. Neither the unfavorable historical pair nor inconclusive
+revised-B comparison qualifies current default promotion. F6 is narrowed to
+no required additional run for this incident/correctness assessment; this does
+not close CGF-CR-07 or waive an independent completion guard. Reopen only if a
+material later source changes these gates or proves an applicable entry available
+to B despite the inspected fresh-state trace.
+
+### Writing reconciliation and record checkpoint
+
+Same-context rewrite targets: this findings section, this evidence section and
+owner-facing disposition/handoff. Reader: owner and later governed receiver;
+purpose: know what remains unchanged, what the evidence supports, and which gates
+remain. Actual rewrite changed a metadata-first “admit F1–F7 as applicable” draft
+to “Revised B does not demonstrate loss of an established GOVERNED entry”; changed
+“preserve independent lifecycle prerequisites” to the concrete remaining HA and
+no-worse default gates; replaced a broad “proceed to completion” draft with
+“Next eligible action is the existing Human Acceptance step ... under separate
+owner direction.” Each target is materially simplified. Required finding IDs,
+commands, checkpoint, hashes, counts and permission exclusions are retained for
+precision. Source/candidate comparison preserves fresh-versus-established meaning,
+no numerical savings claim, original unfavorable evidence, existing gates and
+revisit conditions. No unresolved protected wording is silently decided.
+
+Run: manual revised-B advisory receipt; workflow: osgk-change-review Stage 2;
+immutable run/review base: da3ba8e6; local Pi/Paseo presiding session. Exact owned
+paths: findings.md and evidence.md only. Preserve relied-upon predecessor;
+checkpoint one coherent record-only successor, no amendment or publication.
+Review the exact staged tree before commit; no product, plan, roadmap, tasks,
+acceptance or raw evidence enters it. Expected final tree differs from predecessor
+only in these two records. Validation result is appended after the write checks.
+
+
+Final scoped validation: fresh exact-version preflight passed; strict
+`openspec validate confirm-governed-frame --strict` passed; new record links and
+`git diff --check` passed. Four pinned evidence hashes above remain unchanged.
+Excluded journey SHA-256 remains
+`fb777801eb2097506c38ab93818d726e48a6fe115be61f2269e85514b6d7510c`.
+No runtime suite or delta archive rehearsal was repeated: records change no
+implementation, delta scenario or prior proof assumption, and this bounded
+receipt does not open whole-change acceptance readiness. Reuse earlier direct
+archive-applicability results only at their stated scope; Completion retains its
+independent current check. Preserve predecessor execute prefix/message for the
+linked local successor; commit body identifies this Stage 2 contribution.
