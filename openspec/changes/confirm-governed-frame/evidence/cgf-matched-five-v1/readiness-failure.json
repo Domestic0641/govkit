@@ -1,0 +1,22 @@
+{
+  "status": "invalid",
+  "reason": "Pre-dispatch native-file inspection failed because fresh session file was not yet persisted. Shell erroneously started runner despite failed freeze; canceled immediately; no retry authorized.",
+  "cleanup": [
+    {
+      "arm": "A",
+      "id": "b3f8eac8-33e6-498c-a18f-5332ea82ee8b",
+      "status": "idle",
+      "archive": {
+        "archivedAt": "2026-10-07T02:40:29.425Z"
+      }
+    },
+    {
+      "arm": "B",
+      "id": "8bcea053-d6b1-4472-bf09-aa88b370a24f",
+      "status": "idle",
+      "archive": {
+        "archivedAt": "2026-10-07T02:40:29.462Z"
+      }
+    }
+  ]
+}

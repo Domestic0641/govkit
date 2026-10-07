@@ -15298,3 +15298,16 @@ receipt does not open whole-change acceptance readiness. Reuse earlier direct
 archive-applicability results only at their stated scope; Completion retains its
 independent current check. Preserve predecessor execute prefix/message for the
 linked local successor; commit body identifies this Stage 2 contribution.
+
+
+## Corrected matched five-turn evaluation — invalid, no comparison
+
+The owner authorized one fresh A/B comparison using exact sources f176e039a6f327f706429675618e16fa91f5e0df and 9e76863b94c019f9cab436071892004f12552b10, the five exact prompts, Pi 0.84.4/Paseo 0.8.0 and Sol/low. Earlier failed and inconclusive experiments remain unchanged. Native records replace telemetry for this explicitly bounded comparison; no telemetry service, install, fetch, retry or compaction was used.
+
+Mechanical staging and inherited known-answer checks passed with both exact source commits, named experimental branches, identical original change fixture hash, a frozen common minimal roadmap fixture, matching effective settings and one original extension per arm. Both private sources had empty Git status. Existing comparison target-discovery overlays were retained; no later source revision was substituted. Two fresh idle subjects were selected, with zero setup model calls.
+
+The final pre-dispatch inspection failed because A's fresh native session file had not yet persisted. This failed gate created no dispatch freeze. The operator's shell command incorrectly continued to runner dispatch despite that failure. A received only Turn 1 before immediate cancellation; B received no prompts. Both subjects were canceled and archived. This is an invalid generation, not an efficiency result or evidence of semantic equivalence. No retry or replacement was run.
+
+[Assessment](evidence/cgf-matched-five-v1/assessment.json) records the retained native attempt/usage totals, five ineligible turn dispositions and cleanup. [Manifest](evidence/cgf-matched-five-v1/manifest.json) binds inputs, apparatus, readiness and private native-original hashes. Private staging and native originals remain retained for recovery. The interrupted runner's running snapshot is not a terminal success; terminal-assessment.json privately and this assessment publicly record the single invalid disposition. No burden comparison is admitted for any turn or the whole journey.
+
+Return to confirm-governed-frame Change Review with this concrete apparatus failure. The proposed minimum correction is to gate runner dispatch on a successful freeze and mechanically handle an absent fresh native file without claiming persisted identity evidence. It is not applied or dispatched under this exhausted one-run authority. No Human Acceptance, default promotion or Change Complete authority is inferred.
