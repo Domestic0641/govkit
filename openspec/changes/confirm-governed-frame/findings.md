@@ -6496,3 +6496,33 @@ comparison/Human Acceptance/completion blocked; do not optimize or run again.
 Writing reconciliation: the owner-facing return says “guidance reaches only the
 model, not agent chat; tests pass; a new comparison needs your approval.” Exact
 qualification limits and the requested single-generation authority remain intact.
+
+
+## CGF-THREE-GATES — approved testing-process correction, Stage 2
+
+Owner approved three ordered gates: mechanical equality of injected/manual
+Governance content; live correctness using the previously approved scenario;
+comparative evaluation only afterward. Owner separately required actual
+transcripts to check the approved agent journey and approved live-transcript
+review before comparison. Repeated “Approve” now authorizes the recommended
+reconciliation in the existing plan; it is not immediate dispatch or HA.
+
+Accept as a bounded evidence-strategy correction. Change Update reconciles
+proposal, design, qualification delta, tasks and Evidence/Documentation Plans.
+Mechanical parity must cover matched state/source/observations and exact selected
+action/instructions/facts/rules; only explicitly enumerated transport recording
+metadata may differ, never extra semantic instructions. Existing SDK/host
+visibility tests do not prove comprehensive parity. Gate 2 uses the existing
+approved live journey/scenario, frozen to an exact locator/checkpoint before
+dispatch, with complete prompts/tools/results/replies/failures and separately
+labelled internal context. No invented scenario or synthetic-as-live transcript.
+Owner transcript review of journey fidelity gates Gate 3, independently of HA.
+A mismatch or missing evidence stops progression. Redactions must be explicit
+and cannot conceal behavioral differences; do not capture private reasoning.
+Retain V2/V3 and all unaffected evidence unchanged. Gate 3 retains frozen A/B/C,
+one B for both comparisons, exact dispatch permission and no automatic retries.
+
+Return: Change Update → bounded Plan Review. No implementation, live/comparative
+dispatch, Human Acceptance, completion or roadmap effect follows from this
+planning correction. Writing reconciliation leads with the actual progression
+and transcript-review stop, retaining exact authority and evidence distinctions.
