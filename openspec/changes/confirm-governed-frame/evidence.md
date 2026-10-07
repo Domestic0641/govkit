@@ -16090,3 +16090,25 @@ turn protocol after zero-model readiness, with tool errors stopping dispatch and
 retry. Return that observation to originating Review and owner actual journey review.
 Writing reconciliation: assessment rewritten to lead with mechanical/current-live
 separation, retaining exact proofs, conditions, open gates and named scope.
+
+
+## Thin-generation authorized live capture
+
+After stable mechanical review (189897e1), exactly one fresh subject executed the
+same five prompts. Apparatus frozen at 8ca29079; fixture pinned to reviewed source,
+no-model SDK find/readiness passed, capture-only observer unchanged. Native isError
+stop guard enabled, binary copied from existing local cache, no download/install.
+Evidence `cgf-live-correctness-v3/`; complete owner presentation
+`evidence/cgf-live-correctness-v3-single-journey.md`. Five outcomes correct, 16 native
+assistant attempts, 14 calls, zero tool errors, 16 request observations. Turns 2/4
+zero calls; valid submissions retire projection; actual Git status reports apparatus
+changes. No agent mutation, retries/compaction/provider rewrite. Subject idle/archived.
+
+The live model used initial full instructions and directly submitted changes on
+turns 3/5; explicit full preparation was not exercised live. CGF-THIN-LIVE-01 limits
+policy-adherence admission: do not substitute correct states for proof of mandatory
+on-demand sequence. No automatic retry or efficiency/acceptance claim. Preserve all
+prior failures and V2 tooling record. Owner actual journey review and whole-change
+HA/tasks/comparisons/roadmap remain pending. Capture/journey writing reconciliation
+preserves raw visible evidence, excludes disclosed private thinking only and labels
+injected context separately; hashes identify exact source captures.

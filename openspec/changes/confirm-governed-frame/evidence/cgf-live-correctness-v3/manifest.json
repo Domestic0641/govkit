@@ -1,0 +1,19 @@
+{
+  "kind": "frozen actual live observations; no credentials or private thinking",
+  "files": {
+    "tool-readiness.json": "d5fc3c5295ff799f9e61ac726fcc703bc227fd31f4d9c3096d2492f1693c10cc",
+    "native-transcript.json": "17d8effaad82a9e4ee00a5e8bd540e3dc97e04592863160ce351f7f6f21ae854",
+    "run-output.jsonl": "96454a78c69af59f31e9ebfa9e46cc01b135ea2fc70746bd1b8037f543f84ec1",
+    "protocol.json": "8bd88c9509c12e6c7154c35d5b69d3adc928a8a090a55058c0fae7114d6581ed",
+    "injected-context.jsonl": "b6b3d547bc08476174017fe233aee9ddb40d55ade9fd25c3be39ae959c8ff5d0",
+    "result.json": "482223454ff45f35c6905817c286cd16d210aade4e592a3df78223055e9a7eac",
+    "readiness.md": "c58387738a0586c88b3c2b0212473489e734901684320a72963e3b740e51b3db",
+    "observer-overlay.patch": "cac99ce722b3e3d0536cbd26163af03cac27865e8d2b6a614c0fb9a869872e28",
+    "dispatch-start.json": "6af3ad00abaf05ec30171c78a4badda331c5416b5f491975eb2894c4a9394e09",
+    "run.mjs": "484132d0f05f544f9454b6bc44d6824eaadc81f3621434b7255ef04a68909a84",
+    "ready.json": "552a4ef1287da1a9959e050d25465e782533f423eacde156004785e263c6a17f",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "journey-assessment.json": "03ec2895397d6af2c8679399efc2c468f7453a8ea82d02f44f502a32c2632923",
+    "assessment.md": "b18c349edd0137385dea6f725fe3ce7b4178f56647b9b6ba4d428d33bb13f4af"
+  }
+}
