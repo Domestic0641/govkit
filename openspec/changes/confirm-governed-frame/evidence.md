@@ -17750,3 +17750,44 @@ PR-OBLIGATIONS-01 is the one observed archive-fidelity wording defect. Return on
 the two scenario outcomes for exact local Update under already approved conditional
 application meaning, then repeat bounded Plan Review. The original checkpoint is
 now relied upon and retained. No fixture/native/host execution follows review.
+
+
+## Post-establishment final review — evidence and stop
+
+Fresh OpenSpec 1.8.0/Doctor healthy and exact full-SHA actual Paseo/Git placement
+pass at f7067ea3. Status complete; Apply total 55/complete 39/remaining 16. Strict
+validation, full diff checks and independent accepted/predecessor scenario comparisons
+pass. Both repaired scenario outcomes directly inspected against all-mode generated
+availability and selected-mode applicability. Prior scoped native/CLI/target proof
+remains source-scoped; loaded-kernel parity and action shortening remain future work.
+The correction is planning only: root/template/generator/runtime and all native
+contracts remain at partial-source checkpoint 25aded59; no fixtures/SDK/host/models,
+activation, accepted-spec/roadmap effect, publication or acceptance occurred.
+
+Review separately assessed Documentation Plan (canonical owner, generated copies,
+reader paths, current views/test guide and local boundaries) and actual planning
+artifacts (clear practical result, exact complete drafts/task source, stops and
+preserved outcome). The common subsection itself carries necessary fallback
+orientation; no discarded parent-only policy. Fixed MODE draft realization means
+four ordinary source procedures, not a new template engine. Existing mode-rule
+anchors remain reachable after nesting; no resolver policy or adapter semantic copy.
+
+Exposure caution: measure expanded always-loaded Frame Decision Rules plus all
+obligation branches and actual selected dynamic content separately. Do not multiply
+old dynamic entries by a new all-mode R as though all mode branches used to be in
+each entry. Earlier 6R→14R illustration is predecessor analysis only; no new token,
+cache, latency, billing or efficiency outcome is asserted. Actual load observation
+is still unavailable without separately admitted bounded host qualification.
+
+Final same-context rewrite targets: returning-review result, AE/HA preview and
+owner handoff. Kept stable **plan** distinct from unimplemented expanded policy;
+replaced a generic “ready” with exact conditional common/mode composition,
+actual-loaded/fallback restrictions and separately authorized Execute. Required
+source/checkpoint/approval metadata retained; all targets reconciled. This records
+Review's own communication, not producer or independent Stage 1 certification.
+
+Local linked final record checkpoint preserves 25aded59, 2b671e9b, 1982611d,
+b893e97a and f7067ea3. No reliance-boundary amendment or publication. Excluded
+.pi/settings.json, .pi/osgk-repair-only.ts and .pi/settings.before-governance-pause.json
+remain untouched/uncommitted. Owner's approved planning/review sequence is complete;
+implementation of the expanded placement/minimal actions awaits separate approval.

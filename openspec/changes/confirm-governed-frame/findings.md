@@ -7738,3 +7738,53 @@ POST-ESTABLISH-01 authority. Replace exclusivity with only matching obligations
 *apply*, and keep other mode bodies absent from dynamic serving. No new policy,
 permission, architecture, selector or proof stage. Preserve all scenarios. One
 consolidated correction and returning bounded review; no isolated dispatch.
+
+
+## POST-ESTABLISH-01 — stable returning Plan Review
+
+Independent returning bounded Focused context-integrated review inspected
+f7067ea3ec1605b0de017cfef4178a530483b7e4, predecessor finding record b893e97a,
+plan mutation 1982611d and immutable partial source 25aded59. PR-OBLIGATIONS-01
+resolved: both scenario outcomes now distinguish applicable mode policy from
+all-mode static availability; other dynamic mode bodies stay absent. No further
+blocking issue emerged in the scoped correction and dependent full-plan readiness.
+No isolated Stage 1 or producer-independence claim; no fixture/model/host dispatch.
+
+Stable plan result: ready for independently authorized expanded Execute. Single
+canonical rule/obligation owner, common-plus-selected-mode fallback extraction,
+conditional admission/progress, minimal prompts with validation/recording separation,
+current input/authority/facts kept dynamic, both-section actual loading and stale/
+partial fallback are concretely local. Nine selectors/typed CLI remain; source
+changes are not authorized by review. Existing detailed tasks are superseded only
+for stated placement/composition, not migration/native protections or outcome.
+
+Minimum-sufficient challenge: complete self-contained serving remains safe baseline.
+Relocation simplifies policy maintenance/actions only under supported loading; all
+conditional branches on internal requests may increase burden. No new inference
+engine, source controller, store or acknowledgement tax earns admission. Unavailable
+host seam blocks omission, not current full serving. Current roadmap Item 1 fits;
+no objective/sequence/status/dependency/pointer change or later-item absorption.
+User-approved generated Frame Decision Rules at 25aded59 remain partial delivery,
+not proof the expanded obligations are implemented or supported.
+
+Complete-plan review: schema-reported proposal/design/three deltas/tasks complete;
+unique Documentation Plan and Evidence and Acceptance Plan, sequential AE1–AE5 /
+HA1–HA3, CLI ledger 39/55. Strict validation and direct archive/scenario checks pass;
+all predecessor scenario titles retained; accepted MODIFIED sets 22/22,17/17,11/11,
+4/4 preserved; eight REMOVED names have accepted counterparts; new runtime ADDED
+requirement and four scenarios are intentional. Both corrected scenarios stay in
+sync-owned blocks. skip_specs absent/false remains justified by protected behavior.
+
+Acceptance preview: AE1 conditional/common-mode effective composition and minimal
+post-validation; AE2 unchanged current target/fact source basis; AE3 both-section
+actual loading/partial/stale/new-input/native/recovery; AE4 generated ownership,
+links/consumer docs/views and complete-request exposure; AE5 separately admitted
+supported behavior. HA1 owner editing/actions, HA2 authority/admission/recovery,
+HA3 truthful loaded-plus-dynamic inspection remain pending independent delivery
+and owner observation. Rendered review is not HA; previous approval covers only
+then-visible Frame Decision Rules placement, not future changed obligation views.
+
+Stop after approved planning/review. Next eligible owner action: authorize expanded
+Execute against this final local plan, retaining rendered Gate 1 before fixtures,
+separate actual-host/model/live/activation/comparison authority and originating
+Change Review after completed delivery. No implementation or benchmark is inferred.
