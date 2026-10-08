@@ -1763,3 +1763,37 @@ No mode/schema/action/renderer change, new test framework, roadmap/dependency,
 fixture/live run, acceptance or historic result rewrite. Three actions/four modes
 stay intact. Future behavioral test oracles distinguish default recommendation,
 explicit DIRECT choice and missing scope; test dispatch requires separate approval.
+
+
+## Working mode guidance cleanup — controlling owner correction
+
+Owner approved the seven-item inventory and resolved the DIRECT exception: renewed
+GOVERNED recommendation addresses scope creep/drift/material expansion beyond the
+small authorized task, not explicit DIRECT selection for the expanded scope.
+Pause unapproved expansion, recommend GOVERNED and clarify intended scope; an
+explicit expanded DIRECT choice needs no repeated recommendation but still needs
+informed bounded scope approval before effects.
+
+Remove Frame Decision Rules' informational-question/explicit-confirmation/uncertainty
+paragraph and target-uncertainty retrieval paragraph: Establish/Continue own those
+procedures. Keep definitions, authentic target authority, safe submission, native
+validation and entry-versus-progress explanation. Entry table's first three targets
+become new or existing roadmap/improvement/change; later lifecycle entries remain
+existing active changes with receiving phase gates.
+
+Rename Working-state obligations to Working mode guidance, remove the common heading
+and use a one-sentence introduction. Rename conditional sections GOVERNED working
+mode, OPERATE working mode, DIRECT working mode, READ-ONLY working mode. Migrate
+active anchors/references/generator and fixture expectations; retain historical
+captures and accepted specifications. Only selected mode guidance applies. Remove
+OPERATE/READ-ONLY reassessment directions already owned by Continue. DIRECT guidance
+focuses on clear intent, authorized actions/scope, concrete capability risks outside
+governed workflows, informed bounded approval and retained artifact/security gates.
+GOVERNED progress/admission and OPERATE exact-operation permission remain.
+
+Reconcile current deltas and bounded review before implementation/generation.
+No state/schema/selector/renderer/validator change, new alias/controller or test
+framework. Public documentation anchors change; update actual current consumers.
+No roadmap/dependency, fixture/model dispatch, main activation, acceptance or task
+closure. Older live results are not proof of changed guidance. Owner approves
+source/docs update only; future behavioral suite remains a separate review/run.

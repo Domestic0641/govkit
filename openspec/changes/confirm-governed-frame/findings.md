@@ -8329,3 +8329,27 @@ Stable bounded plan authorizes exact source/generation update, not tests/accepta
 Writing reconciliation: separate default recommendation from explicit choice and
 state selection from informed effect permission. Preserve 'for this work' so an
 old DIRECT request cannot cover unrelated work; no duplicate mode question is added.
+
+
+## PR-GUIDANCE-CLEANUP-01 — approved protected correction
+
+Owner approved exact seven-item cleanup at `ab3c38d4`; scope-drift clarification
+preserves explicit expanded DIRECT exception. Supplied input is Stage 2 authority
+under active Execute; complete schema plan, bounded Verification/context-integrated.
+Within Item 1 with no strategy/dependency/action/schema change. Baseline duplicates
+procedural reassessment inside canonical definitions/mode conduct; correction keeps
+procedures as reassessment owner and mode guidance as conduct owner. Reject copying
+new rules into generic actions; update canonical source and regenerate. Keep authority,
+receiving, source/target/entry/question/security checks and selected-mode applicability.
+
+Update reconciles controlling proposal/design/tasks and terminology in current deltas.
+Heading/anchor migration is an intentional documentation contract change; native
+working-state schema names are unchanged. DIRECT drift is a scope/authority stop,
+not automatic state change or mandatory repeated recommendation for explicit new
+DIRECT scope. No historical capture or accepted spec is rewritten. Source checks
+and bounded review precede canonical delivery; no tests/live run authorized.
+
+Writing reconciliation: one brief guide introduction, mode-labelled headings,
+clear DIRECT intent/risks/permission and one scope-drift sentence at the selection
+recommendation owner. Retain entry/progress detail as requested; remove only duplicated
+clarification/reassessment paragraphs, not their owning procedure requirements.
