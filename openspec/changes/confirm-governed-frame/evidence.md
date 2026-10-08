@@ -18211,3 +18211,27 @@ removed. Main .pi injection/dirt unaffected. Observed token reduction and estima
 cost increase are descriptive; unfinished Git inspection and historical instruction,
 steering/context/cache differences prevent mechanism-only savings attribution.
 No tests, repeat run, product/policy edits or acceptance were performed.
+
+
+## PR-THREE-ACTIONS-01 — Update and bounded review
+
+OpenSpec 1.8.0 reports a complete schema plan. Updated delta inventory collected;
+all four MODIFIED governed-work accepted scenario sets remain complete. Eight
+explicit REMOVED qualification counterparts and ADDED runtime capability remain
+unchanged. Strict validation and diff checks pass. Specs remain required.
+
+Bounded Focused context-integrated review checks current normative references,
+public ID consumers, generator preview assumptions and existing fixture paths.
+Three phase actions are sufficient because Command result owns the strict mode;
+existing route predicates stay mode-qualified while action destinations consolidate.
+No new dynamic mode input/template, validator or transport semantics. Initial scan
+found three leftover four-selector clauses; corrected before stable return, not
+ignored. Documentation and fixtures must migrate literal IDs/counts/paths while
+preserving safety tests and four-mode validation cases. Old source-bound captures
+remain frozen. Corrected plan is stable within this bounded scope; no acceptance.
+
+Owner already approved implementation then one B run. AE1–AE4 reuse only unchanged
+native bases; affected route/projection expectations need updated source checks.
+AE5 behavior/HA remain open. Behavioral prerequisite is waived only for delivery
+measurement. No baseline/retry/main activation/publication or whole-change effect.
+Review returns automatically to Execute for declared correction and run readiness.
