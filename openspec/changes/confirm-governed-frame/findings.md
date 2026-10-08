@@ -8306,3 +8306,26 @@ clarification recovery are not exercised; no all-mode/reliability/AE5/HA or acce
 claim. Existing fixtures were not rerun. Historical findings/captures retain their
 original labels; owner clarification distinguishes strict-rule friction from proven
 causal regression. Completed whole delivery still returns to originating Change Review.
+
+
+## PR-GOVERNED-DEFAULT-01 — owner-approved rule correction
+
+Owner approves GOVERNED recommendation for project-changing work unless DIRECT is
+explicitly requested; never infer DIRECT from urgency/small scope. Explicit DIRECT
+also needs no repeated GOVERNED recommendation or mode confirmation. Retain informed
+bounded scope/implications before effects and all receiving/native/artifact gates.
+No unrelated permission follows from a descriptive mode or historical request.
+
+Stage 2 admits exact human direction under active Execute; complete schema plan at
+`c08e3f0f`, bounded Verification/context-integrated. Within Item 1, unchanged strategy,
+dependencies, action IDs and schemas. Simplest sufficient realization is one
+canonical decision-rule paragraph plus corresponding DIRECT guidance exception;
+reject another action, hardcoded mode inference or repeated recommendation loop.
+Update reconciles controlling planning amendments/current deltas. Specs-required
+classification remains. Review preserves all MODIFIED canonical scenarios; explicit
+DIRECT cases still require scope, implied patch requests still recommend GOVERNED.
+Stable bounded plan authorizes exact source/generation update, not tests/acceptance.
+
+Writing reconciliation: separate default recommendation from explicit choice and
+state selection from informed effect permission. Preserve 'for this work' so an
+old DIRECT request cannot cover unrelated work; no duplicate mode question is added.

@@ -360,3 +360,23 @@ One subsequent source-pinned B uses unchanged original prompts/runner/profile/li
 fresh no-model readiness and terminal safety guards; no baseline rerun or retry.
 Behavior remains separately observed, not required/passed for delivery measurement.
 No fixture-suite run, main activation, publication, task closure or acceptance.
+
+
+## GOVERNED recommendation default — controlling owner correction
+
+For project-changing work, recommend GOVERNED unless the owner explicitly requests
+DIRECT for that work. Do not infer DIRECT from urgency, small scope or 'just fix it'.
+An explicit DIRECT request needs neither repeated GOVERNED recommendation nor mode
+confirmation. Explain outside-planning/review/acceptance implications and obtain any
+missing informed bounded scope approval before effects; all receiving, artifact,
+placement, security/publication and native safeguards remain. Explicit mode choice
+is not an effect grant or reusable permission for unrelated work.
+
+Owner approved updating this exact rule. Reconcile current deltas, then bounded
+Plan Review and canonical Frame Decision Rules/DIRECT guidance/generated root,
+template and source views. This supersedes earlier unconditional GOVERNED
+recommendation before DIRECT effects, not the retained informed-scope requirement.
+No mode/schema/action/renderer change, new test framework, roadmap/dependency,
+fixture/live run, acceptance or historic result rewrite. Three actions/four modes
+stay intact. Future behavioral test oracles distinguish default recommendation,
+explicit DIRECT choice and missing scope; test dispatch requires separate approval.
