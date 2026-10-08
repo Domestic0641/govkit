@@ -7379,3 +7379,57 @@ smallest per-gap host checks, alternatives and proof consequences are local in
 Tasks 65.6/65.7/65.8/67.2/67.3/67.4 resolve directly there; 66.4 is unchanged.
 This is incorporation of accepted detailed realization, not a label-only summary
 or reliance on a future Issue/chat retrieval. No host success is inferred.
+
+
+## Supported delivered input — returning Plan Review stable result
+
+Automatic Update return at c4af6872350faa91af012be39c52fb2ac23fb374;
+immutable prior independently reviewed base d89ea0bf. Preflight admits the exact
+complete plan and all eight changed planning/record surfaces. Bounded coverage,
+Focused context-integrated challenge: known input/native/question/attempt and
+in-flight limitation changes; concrete authority/privacy/consumption risks;
+moderate event-order uncertainty; ordinary reversible source successor; only
+affected source/host claims reopened. No replacement-level architecture,
+strategic scope, unexplained overlap, new store or semantic intent classifier.
+Automatic bounded return requires no isolated dispatch. The external packet is
+owner-operated advice, not an internal reviewer run.
+
+Complete-plan readiness passes: current Status-selected proposal/design/three
+deltas/tasks exist with complete planning, 39/55 Apply units and 16 pending;
+one canonical Documentation Plan and Evidence and Acceptance Plan, AE1–AE5 and
+HA1–HA3. Current tasks resolve the full local algorithm, draft and per-gap checks
+without chat/Issue access. Six advisor dispositions and steering wording are
+incorporated; original checked task bodies and all 29 migration duties remain.
+skip_specs remains absent/false with coherent behavior deltas. No roadmap change;
+cli-agent-actions Active Item 1 and change-review pointer remain exact.
+
+Independent challenge covers initial binding versus duplicate assembly, null
+retirement, native IDs versus text/queue echoes, batched restrictions, first-awaiting
+versus genuine failed attempt, predecessor plus full-branch consumption checks,
+finalized assistant response, conservative compaction/reload and bounded F927
+recovery. The plan explicitly stops for unavailable context/correlation instead
+of declaring unsupported host behavior. A smaller input-only/message_end-only
+route misses or precedes qualified delivery; the retained context/native seam is
+necessary for the current user-input risk. Existing receipt contracts are preferred
+unchanged; demonstrated material extension reopens Review rather than silently
+expanding authority. Native follow-up is not misrepresented as Paseo-facing support.
+Queue timing does not excuse stops or claim retrospective control of in-flight
+work. No consequential design choice remains delegated without a named host gap,
+expected observation, narrow reopen condition and existing gate.
+
+Documentation review covers both the actual edited artifacts and the delivery
+plan: full design owns the implementation realization, runtime guide owns the
+future reusable explanation, Pi/testing guides own local event/proof information,
+generated journey derives from canonical tooling, managed entry stays unchanged.
+The complete guide draft preserves permission, source, queue/support and recovery
+limits; tasks point to it, require material-divergence return and Gate 1 render
+review. No duplicate always-on decision rules or historical capture rewrite.
+
+Review result: the corrected plan is stable/Apply-ready for its bounded intended
+implementation, not behaviorally qualified delivery. This closes only the
+planning realization of CGF-REPAIR-STEER-01. Source/native/visibility/privacy,
+question/response/manual recovery and compaction proof remain pending. Owner's
+exact approved sequence ends after this review; do not resume Execute, fixtures
+or restore injection without renewed sufficient direction. AE5, HA1–HA3,
+CGF-COMP-FOOTER-01, cost/default/comparison, acceptance/completion/archive remain
+independent and open. No new defect batch, broad test run or runtime success claim.

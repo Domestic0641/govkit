@@ -17054,3 +17054,44 @@ fixture gate were run. Local update: checkpoint will include only eight approved
 planning/record paths, including preserved unqualified repair evidence, not code
 or temporary model settings. Return scope is the six S1 dispositions plus narrowed
 steering wording; source/native/host realization remains pending qualification.
+
+
+## Delivered-input returning review — checks and acceptance preview
+
+Reviewed correction c4af6872350faa91af012be39c52fb2ac23fb374 follows d89ea0bf;
+automatic bounded Plan Review result is in findings.md#supported-delivered-input--returning-plan-review-stable-result.
+Fresh exact OpenSpec 1.8.0 preflight/healthy Doctor and current Status/Apply passed;
+strict validation passes. Independent direct accepted-owner/scenario inspection
+retains all 91 operations (79 ADDED/8 REMOVED/4 MODIFIED). Complete MODIFIED
+scenario bodies were inspected against accepted counterparts: existing replacement
+wording and additions are byte-identical to reviewed d89ea0bf, retain the full
+accepted scenario set and established migration rationale. This correction changes
+only ADDED contracts; no newly omitted accepted scenario or operation conflict.
+New realization/disposition links resolve; one canonical Documentation Plan and
+Evidence and Acceptance Plan remain. Historical checked task bodies/inventory and
+39/55 progress are unchanged. Excluded candidate/configuration SHA-256 rechecks
+pass. No runtime proof was reused as evidence for changed delivered-input behavior.
+
+AE1 preview: focused post-Gate-1 existing SDK cases distinguish each delivered
+occurrence, assembly and request inclusion, initial versus queued paths, batches
+and internal cycles. AE2: unchanged independent target qualification retains its
+source-scoped basis, not authority. AE3: source/native/receipt/one-use/question/
+finalized response/manual recovery/retirement and compaction gaps have named
+smallest checks, with all 29 migration duties preserved. AE4: directly affected
+canonical draft, actual renders/journey and managed/distribution/link fidelity
+remain delivery obligations. AE5: actual host/model correctness needs separate
+approval after deterministic qualification; source inspection does not satisfy it.
+HA1 management comprehension, HA2 authority/recovery and HA3 truthful inspection
+remain later actual owner observations, not inferred from plan review or Gate 1.
+Comparison/default/cost/footer remain separate, with no run dispatched.
+
+Same-context review rewriting made the handoff lead with “plan stable, runtime
+unqualified, stop before implementation.” Actual updated proposal/design/three
+scenario surfaces/tasks and findings/evidence were reconciled against the approved
+packet: mechanical recognition versus intent, predecessor versus full-branch checks,
+per-input versus shared presentation, queue versus delivery and all authority/gate
+limits retained. Required tokens and exact locators were kept for traceability.
+No rewrite supplies host proof or acceptance. The substantively reviewed correction
+checkpoint is preserved; review records use one local linked update: successor,
+not amend or publication. Remaining dirt is only the preserved adapter and three
+temporary configuration files; automatic injection remains suspended.
