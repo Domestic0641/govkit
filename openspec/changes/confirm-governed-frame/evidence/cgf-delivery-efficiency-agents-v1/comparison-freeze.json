@@ -1,0 +1,22 @@
+{
+  "sourceCheckpoint": "63a4011cf89714ec7c23a898d8022bf1b6fcdc4b",
+  "ownerScope": "one current candidate only; reuse A; measure delivery first, refine instructions later",
+  "protocolSha256": "e798d4791498f85f8446cfe251a71e1af157dab726a65f923bf450584e012d1a",
+  "runnerSha256": "3e791ede10e6cb8250c435e06196e155f506e6808dacc072ecb31b5a5a42bf98",
+  "baselineMetricsSha256": "f20586374a28fceb304c0cd009b1b0987ff0239dab0c85f8b937721218069bac",
+  "baseline": {
+    "usage": {
+      "input": 28475,
+      "output": 1152,
+      "cacheRead": 141952,
+      "cacheWrite": 0,
+      "totalTokens": 171579,
+      "costTotal": 0.08266520000000001
+    },
+    "modelCalls": 13,
+    "toolCalls": 8,
+    "elapsedMs": 73257
+  },
+  "originalPromptsEqual": true,
+  "changeFromCorrectnessRunner": "Semantic assertions are captured as behavioral deviations, not early measurement stops; safety, native, source, prompt, time/call/error and cleanup guards remain."
+}

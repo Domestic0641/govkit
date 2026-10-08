@@ -18194,3 +18194,20 @@ The existing transition delta explicitly records clarification-before-approval.
 This changes no MODIFIED requirement or accepted scenario set. Generation check,
 strict OpenSpec 1.8.0 validation and diff checks qualify the wording/order update;
 no fixtures, live request, task closure or acceptance followed.
+
+
+## Candidate-only delivery efficiency — historical A reused
+
+Owner authorized the measurement-first sequence and explicitly excluded rerunning
+historical A. [Frozen protocol, measures and actual trace](evidence/cgf-delivery-efficiency-agents-v1/assessment.md)
+retain one current AGENTS-centred candidate, exact original five prompts and source
+`63a4011c`. Semantic observer deviations are separate from measurement completion;
+all terminal safety/native/source/error/prompt/budget guards remain. No behavioral
+prerequisite pass is fabricated. The native token arithmetic and always-loaded
+policy/context exposure are qualified, not provider payload or billing acceptance.
+
+Subject verified archived/closed, source unchanged, exact owned private staging
+removed. Main .pi injection/dirt unaffected. Observed token reduction and estimated
+cost increase are descriptive; unfinished Git inspection and historical instruction,
+steering/context/cache differences prevent mechanism-only savings attribution.
+No tests, repeat run, product/policy edits or acceptance were performed.

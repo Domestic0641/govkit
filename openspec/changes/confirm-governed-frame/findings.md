@@ -8135,3 +8135,21 @@ Writing reconciliation: use the owner's single paragraph rather than inventing
 another list; normalize READ-ONLY spelling and update the jump from 4 to 5 because
 of the confirmed swap. Move the existing clarification block unchanged except its
 number. Required identifiers, owner approvals, scope and submission are retained.
+
+
+## Owner-directed delivery-first comparison
+
+Owner separates delivery/token measurement from behavioral instruction refinement
+and requests only the current AGENTS-centred candidate against retained historical
+A. Waived: behavioral success as a prerequisite for this bounded measurement, not
+passed. No baseline rerun. [Candidate assessment](evidence/cgf-delivery-efficiency-agents-v1/assessment.md)
+records one fresh five-prompt run at `63a4011c`, 162,065 total tokens versus retained
+A's 171,579, but higher estimated cost (0.1066836 vs 0.0826652). Stable policy counts
+in all eleven requests; full system and CGF exposure are measured separately.
+
+Turn 5 requested READ-ONLY approval rather than performing Git inspection, so task
+paths are not equivalent; earlier unapproved alternative-submission failures remain
+unchanged. Delivery and behavior are reported separately, without a causal efficiency
+winner or billing claim. Owner may choose architecture before refinement, but this
+measurement does not satisfy correctness, AE5/HA or whole-change acceptance. No
+further dispatch, source change or main activation follows automatically.
