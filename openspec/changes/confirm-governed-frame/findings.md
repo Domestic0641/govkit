@@ -8153,3 +8153,33 @@ unchanged. Delivery and behavior are reported separately, without a causal effic
 winner or billing claim. Owner may choose architecture before refinement, but this
 measurement does not satisfy correctness, AE5/HA or whole-change acceptance. No
 further dispatch, source change or main activation follows automatically.
+
+
+## PR-THREE-ACTIONS-01 — Stage 2 correction and Update
+
+Owner approves current delivery method and exactly the three-action correction
+sequence plus one subsequent B run. Source baseline `c875b1ac`; complete schema
+plan and all current artifact paths qualified. Supplied human input goes directly
+to Stage 2 under active Execute. Coverage bounded; Focused/context-integrated.
+
+Stage 2 accepts a within-Item-1 protected catalog correction. Baseline repeats
+mode selectors despite identical continuation procedure and already-loaded
+conditional AGENTS obligations. Three phase actions remove redundant declarations
+while preserving separate fresh/reassessment/post-validation purposes. Reject
+one universal action because it conflates those phases; reject a mode template or
+new renderer because Command result already supplies mode. Retain strict four-mode
+validation, qualified route conditions, native evidence/privacy/source/target checks,
+owner authority and admission. No roadmap, dependency or strategic change.
+
+Update reconciles proposal/design/task controlling amendments and affected runtime
+/governed-work deltas. Earlier nine-action clauses are superseded, not historical
+proof rewritten. Specs remain required. Public old action IDs retire; no demonstrated
+external consumer requires aliases. Current source callers and existing fixture
+expectations must migrate. Existing instructions/frame semantics are not refined.
+Affected instruction-selection proof needs requalification; prior native checks
+reuse only exact unchanged bases. AE5/HA/all-mode/whole acceptance stay open.
+
+Writing reconciliation: explain the three purposes and authoritative mode result
+before implementation inventory. Use one controlling amendment for historical
+nine-selector planning detail; reconcile current normative deltas. Keep the one-run
+scope, waived behavioral measurement prerequisite, effect boundaries and open gates.

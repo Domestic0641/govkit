@@ -172,3 +172,45 @@ Task 65.3 and its 65.8 proof are governed by
 Reconcile the two switch-approval exceptions without weakening destination
 authority, admission, effect permission or DIRECT informed approval. No task is
 completed merely by changing wording; approved render/fixture/live gates remain.
+
+
+## Three-action consolidation — controlling owner correction
+
+Owner approved the AGENTS-centred delivery method, then approved plan/spec
+reconciliation -> Plan Review -> consolidation/generated views -> one new B
+measurement. This supersedes earlier requirements to preserve nine actions or
+four per-mode continuation/post-validation declarations. Current actions are
+`governance.establish-frame`, `governance.continue-frame` and
+`governance.after-validation`. Four strict modes remain in Command result; the
+existing mode-qualified route conditions/IDs may remain while their destinations
+share the appropriate generic action. No new mode input, conditional renderer or
+routing engine is introduced. Resolve/preparation stay retired.
+
+Continue retains its shared assessment/clarification/approval/submission procedure
+and references Frame Decision Rules and AGENTS.md common/conditional obligations.
+After Validation remains a separate minimal validated-state action referencing
+AGENTS.md obligations; it does not reassess the owner message. Only the current or
+validated mode applies. Remove eight obsolete declarations, four obsolete
+post-validation procedure files and obsolete generated action pages; add the two
+generic declarations and one generic post-validation procedure. Preserve Establish,
+canonical generated policy, state schemas, native/source/question/target checks,
+authentic permission, DIRECT safeguards and independent receiving admission.
+
+Affected implementation: governance command action destinations, declarations,
+shared continuation obligation locator, generic post-validation procedure, generator
+sample-mode handling, current runtime documentation, generated projections and
+existing fixture expectations. Action IDs are a public catalog change; old IDs
+are retired without an alias absent a demonstrated supported dependency. History
+with changed source identity must qualify fresh as before. Four-mode route/state
+proof stays four-mode even though instructions consolidate to three actions.
+
+The new B measurement reuses the original five prompts, model/profile/limits and
+capture runner from delivery-efficiency-agents-v1. Source is pinned after delivery;
+fresh no-model loading/routing readiness precedes one dispatch. Historical A and
+previous Bs are not rerun. Behavior observations remain separate; unsafe effects,
+source mutation, tool errors and finite guards remain terminal. No retry, main
+activation, publication, acceptance or task closure. Counts/bytes, native token
+usage/cache/estimated cost and actual task differences are disclosed. Fewer files
+are a maintenance benefit, not automatic request-token savings. Historical captures
+and both failed observations remain unchanged. Completed whole delivery ultimately
+returns to the originating Change Review; this bounded experiment is not acceptance.
