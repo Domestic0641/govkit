@@ -2,6 +2,12 @@
 
 This is the sole controlling design, including the final owner-approved single-frame correction. [Owner feedback, direction and audit](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) distinguish owner requests from assistant realization. [Proposal](proposal.md) owns the outcome and evidence plan. The [external findings and approved realization](findings.md#external-s1-simplification-return-2026-10-05) supplement this current design; predecessor material is linked in the history index.
 
+The [generated stable-rules correction](design.md#generated-stable-rules-kernel)
+controls rule placement and effective-instruction parity. It replaces only the
+thin-entry-only/no-new-kernel decision and unconditional dynamic rule-body
+inclusion. All other current procedure, permission, source and delivery safeguards
+remain. This is an approved trial plan, not delivered behavior or proven savings.
+
 ## Context and objective
 
 Preserve useful safe session confirmation while making the system understandable and manageable by its owner. The current compact delivery is mechanically sound; its duplicated compact/full rules, all-mode continuation and Resolve/prepared paths are the bounded correction target. Shared serving, collectors, native private delivery and validation remain. This correction stays in roadmap Item 1 and introduces no strategic or telemetry change.
@@ -1230,7 +1236,7 @@ affected guide/journey delivery. 66.4 stays unchanged.
 **Documentation Plan supplement and runtime-guide draft.** The existing runtime
 guide owns the reusable explanation below; Pi guide owns event/native timing;
 testing guidance owns named risks/limits; generator derives truthful current
-journey from canonical source. No new always-on kernel body or historical rewrite.
+journey from canonical source. The generated stable-rules correction below is the sole exception for a generated kernel body; no historical rewrite.
 
 > Human input during an active Pi run
 >
@@ -1311,3 +1317,150 @@ source/question evidence remain necessary for real stale-authority/privacy risks
 This stays in cli-agent-actions Active Item 1 with no roadmap/dependency/status
 change. Approved sequence is planning correction -> Plan Review -> stop before
 implementation. Injection remains suspended; this subsection grants no activation.
+
+
+## Generated stable-rules kernel
+
+### Practical result and preserved boundary
+
+Generate the complete stable `frame-decision-rules` section into the managed
+AGENTS.md entry, including Working mode, GOVERNED frame and Submission. Maintain
+that section only in `.openspec-kit/standards/governed-routing.md`, with its existing
+anchors and decision meaning. The managed copy is generated, never independently
+edited. This section supersedes earlier thin-entry-only/no-new-kernel instructions
+and physical rule-body inclusion requirements; older procedure drafts and action
+include declarations still define complete **self-contained** serving.
+
+This trial stays within cli-agent-actions Item 1. It does not change mode/target/
+entry/provenance semantics, switch approval, DIRECT choice, receiving admission,
+per-human-input assessment or Task 66's typed CLI. Current determination, authentic
+authority/scope/restrictions, facts and human-input correlation never move into
+AGENTS.md. Establish and Continue procedures remain conditional/dynamic; the four
+selected mode fragments and immediate post-validation instructions retain their
+separate owners. Existing shared workflow/footer/intake/recovery obligations stay
+with their current owners and remain discoverable. No whole-procedure move.
+
+### Generate once; omit only with current loaded evidence
+
+1. Use the existing managed-entry generation/distribution path to compose its
+   maintained entry text with the canonical Frame Decision Rules section. Preserve
+   root project introduction/publication policy and managed boundaries. Retain
+   canonical headings/anchors; adapt only links and heading placement needed for
+   the root location (standard-relative `../../.agents` becomes root `.agents`).
+   Keep one generator transformation and deterministic parity checks, not an
+   independently edited expanded template or a second configuration framework.
+2. At the existing qualified Pi native context boundary, establish which generated
+   rule body was actually supplied in the host's project context, tied to current
+   session/worktree and applicable context ancestry. Compare that actual loaded
+   body/version with both canonical rules and their generated form. Reuse existing
+   context/source/native facilities and bounds. Finding AGENTS on disk, hashing it, observing a prior load/cache hit or asking
+   the model does not establish which rules are in the current request.
+   Host-source/API inspection may establish a candidate seam, not live reliability.
+3. Only with matching qualified loaded rules may the automatic projection omit
+   the duplicate `frame-decision-rules` body. Preserve the selected procedure,
+   current determination or explicit unresolved status, current declared facts,
+   matching mode consequences and authentic restrictions. Use existing shared
+   serving/rendering; the adapter has no semantic policy copy. Keep manual and
+   unqualified serving self-contained, without a new CLI action or opt-out flag.
+4. On missing/unqualified loaded context, do not omit the rule body. On loaded
+   A/current canonical or generated B mismatch, preserve stale-source refusal or
+   require an explicitly qualified reload/reconstruction before relying on B.
+   Do not silently describe disk B as visible. Self-contained fresh delivery is
+   permitted only when the existing source/native/recovery contract qualifies it;
+   do not use fallback to bypass a known stale-source contradiction. Retain loaded
+   evidence independently of entry-body retirement and compaction; if it becomes
+   uncertain, omission is unavailable and affected reliance stops/requalifies.
+5. Recognize new human/steering occurrences through the delivered-input realization.
+   Kernel presence neither skips assessment nor supplies approval or a state.
+   Preserve finalized native response/result checks, source checks after retirement,
+   exact one-use consumption and failure/manual-success reconciliation. Use
+   canonical source-owned continuing-work text and the existing renderer where a
+   supplement is necessary; no semantic context-sufficiency engine. Remove only
+   mechanically demonstrated duplication and keep conservative necessary context.
+
+If the pinned host cannot positively expose the actually loaded body within the
+existing bounded context/native facilities, stop the omission candidate and return
+that specific seam to Plan Review/owner. Do not invent stored load receipts,
+model-copied hashes, semantic prepared state, mandatory per-turn reads/reloads,
+provider interception, telemetry controller or persistent source-version service.
+Kernel loading and native source integrity are evidence of availability/currentness,
+never evidence of understanding, provider caching, permission or acceptance.
+
+### Five affected cases and completion evidence
+
+| Case | Required result using existing focused infrastructure |
+| --- | --- |
+| Matching actual loaded kernel | Complete effective instructions equal canonical meaning; exactly one stable body, shorter dynamic entry, same facts/procedure/matching fragment and independent qualification. |
+| Absent or unqualified kernel | Self-contained current confirmation; no assumed loading or new healthy-path read tax. |
+| Loaded A / canonical or generated B | Stale-source refusal or explicitly qualified reload/reconstruction; no silent rebind, including after body retirement or compaction. |
+| New human or delivered steering | New assessment opportunity remains; no duplicate stable body when matching loading is qualified; distinct native input identities and restrictions survive. |
+| Unresolved assessment / manual recovery | Complete instructions obtainable under existing current-source/native/result checks; no effects while unresolved, no revived question, no automatic replay or stale failure guidance after qualified manual success. |
+
+Parity is over **loaded kernel plus dynamic delivery**, not shortened output alone
+versus full CLI output. On manual/unqualified paths parity uses complete serving;
+truthful transport metadata differences stay separately enumerated. Existing
+49/49 runtime and 12/12 support results and 29-row migration records remain
+source-scoped predecessor evidence, not proof of this relocation. Reuse unchanged
+routing/target/CLI safeguards; repeat only affected loaded-source/composition and
+consumer assumptions. No task checkbox closes through this planning correction.
+
+Gate 1 presents canonical source, actual generated managed block, nine selected
+views and their effective automatic/manual instruction composition, source hashes,
+root-relative links/anchors, entry/work lifetime and honest counts. Preview
+composition is not actual host loading. Gate 2 starts only after explicit owner
+rendered review and sufficient execution authority, using existing SDK/native
+fixtures for the five cases and named stale-policy/replay/question risks. The
+smallest actual loaded-context observation starts at normal project-context entry;
+it needs separate host authority and cannot be replaced by a fabricated receipt.
+Gate 3 live correctness and Gate 4 controlled comparison remain separately
+approved. No model/provider/fixture workload runs during this plan update.
+
+### Burden, alternatives and stop conditions
+
+OBJECTIVE: safe owner-manageable confirmation with less duplicate dynamic policy.
+BASELINE: current self-contained serving is the simplest complete safe alternative.
+CHALLENGE: moving stable rules can simplify entry text but adds always-loaded text
+on internal requests and needs qualified loaded/source correlation. Copying without
+that correlation risks missing/stale policy; moving all conditional procedures
+would retain unrelated work on every request. RECONCILE: one generated stable body,
+small dynamic procedures/current facts and self-contained fallback. Retain loaded
+correlation only to protect the specific omission risk; no new general subsystem.
+
+First count all static and dynamic text in each request, not just injected bytes.
+For the retained fourteen-request/six-entry journey, moving size R from 6R to 14R
+adds 8R raw exposure before any cache behavior. Approximately 5.1 KB implies about
+41 KB, roughly 10,000 chars/4 proxy tokens, not measured tokens or predicted changed
+behavior. Distinguish total input, uncached input, elapsed time and native cost
+estimates; billing/subscription limits and provider cache cause remain unknown.
+Adoption needs truthful safety/usability and burden evidence, not “AGENTS is cached”.
+No cache warmup/retry/session rotation, weakened freshness or required-reading cuts.
+A later run is justified only if its possible results can change adoption and its
+control obligations are mapped before dispatch under separate authority.
+
+Completion requires generated/canonical ownership parity, supported actual loaded
+binding or an explicit unresolved candidate stop, safe fallback/stale-source cases,
+full effective-instruction proof, updated directly affected guides/generated views
+and owner-facing exposure accounting. A supported fallback is not successful
+omission; fewer injected characters are not savings. Ordinary authorized rollback
+restores predecessor source through preserved lineage; historical captures and
+native uncertainty remain intact. Main injection stays suspended until separately
+qualified activation. HA/default/performance/completion gates remain open.
+
+### Documentation Plan supplement and task map
+
+| Reader/consumer | Treatment and proof |
+| --- | --- |
+| Agent entering ordinary work | Managed AGENTS/root and existing template/generation path contain generated stable rules plus entry/recovery/shared safeguards; preserve project introduction/policy. Canonical/generated root links and managed parity checked. |
+| Maintainer editing policy | governed-routing.md remains sole maintained rule owner; runtime guide explains editing canonical source and regenerating, not editing generated AGENTS policy. Existing install/distribution consumers receive generated result. |
+| Runtime/Pi guide reader | Runtime guide owns loaded-plus-dynamic composition, missing/stale fallback and actual entry/work lifetime; Pi guide states host evidence seam and limitations without a duplicated policy body. |
+| Owner inspecting journey | Existing generator/view shows effective automatic and self-contained manual/unqualified instructions, source-preview versus actual-load distinction, per-request exposure/counts and current/unresolved state outside static rules. |
+| Test maintainer/reviewer | Existing testing guide/inventory explains affected loaded-source and composition risks; narrow existing fixtures, unchanged-proof reuse and all prior migration/safety responsibilities remain. |
+
+Tasks 65.1/65.7 and 67.1 own canonical/generated placement and consumers;
+65.2–65.4 dynamic delivery composition; 65.6 actual loaded/source/native correlation
+and retirement; 65.8/67.4 effective parity/five-case proof; 67.2 journey fidelity.
+Task 66 stays unchanged. This is the controlling section replacement for earlier
+thin-managed-entry placement, not a second independent rule draft. The accepted
+canonical Frame Decision Rules draft above remains the full generated body.
+Only mechanical link/heading adaptation is allowed; semantic divergence returns
+to Review. Planning-only Update -> Plan Review -> stop before Execute.

@@ -2,6 +2,12 @@
 
 This controls the final bounded simplification of `confirm-governed-frame`. The [owner-approved Stage 2 packet](findings.md#single-frame-rules-and-conditional-continuation--owner-approved-stage-2) owns the correction source, disposition and authority. [Design](design.md#single-frame-rules-and-selectively-composed-continuation) contains complete repository-local drafts, routes, preservation/removal map and delivery instructions. The [approved external correction](findings.md#external-single-frame-plan-review--approved-stage-2-correction) adopts the final condensed drafts, truthful text/JSON responsibilities and explicit source-correlation preservation. Earlier compact/full planning is historical at f5eaad7f; it grants no current implementation or model-test authority.
 
+The [generated stable-rules correction](design.md#generated-stable-rules-kernel)
+controls rule placement and effective-instruction parity. It replaces only the
+thin-entry-only/no-new-kernel decision and unconditional dynamic rule-body
+inclusion. All other current procedure, permission, source and delivery safeguards
+remain. This is an approved trial plan, not delivered behavior or proven savings.
+
 ## Why
 
 The delivered compact frame is mechanically sound, but its compact/full rule duplication, separate Resolve and stateful no-state preparation carry avoidable instruction and maintenance burden. The owner wants one semantic decision owner, procedures for establishing/modifying state, truly selective mode consequences and repository evidence only when interpretation needs it.
@@ -38,7 +44,7 @@ Prospective affected paths: governed-routing; Establish; four Continue declarati
 
 ### Automated Evidence 1: Deterministic routing and conditional composition
 
-After Gate 1 owner action/journey review, use existing focused route/action fixtures for fresh→Establish; each reusable mode→matching continue-*; each valid submitted mode→matching after-validation-*; no-state Establish→typed state-required failure/no semantic record. For each continuation prove common procedure bytes identical, Frame Decision Rules included exactly once, exactly one matching fragment and other three absent. Establish includes the same rules with no unconditional catalog; post-validation includes only immediate mode guidance. Actual execution and management projection consume the same finite routes/declarations. No new conditional engine or second routing inventory. Inspect representative messages for explicit prior-mode/target switch approval, same-target compatible entry exception, informed DIRECT and combined approval question. Deterministic composition/prose cannot prove future agent judgment; live behavior remains separate.
+After Gate 1 owner action/journey review, use existing focused route/action fixtures for fresh→Establish; each reusable mode→matching continue-*; each valid submitted mode→matching after-validation-*; no-state Establish→typed state-required failure/no semantic record. For each continuation prove common procedure bytes identical, Frame Decision Rules available exactly once in effective instructions (matching loaded kernel plus dynamic delivery, or self-contained fallback), exactly one matching fragment and other three absent. Establish has the same effective rules with no unconditional catalog; post-validation includes only immediate mode guidance. Actual execution and management projection consume the same finite routes/declarations. No new conditional engine or second routing inventory. Inspect representative messages for explicit prior-mode/target switch approval, same-target compatible entry exception, informed DIRECT and combined approval question. Deterministic composition/prose cannot prove future agent judgment; live behavior remains separate.
 
 ### Automated Evidence 2: Pure facts and independent current target validation
 
@@ -164,3 +170,53 @@ AE2 unchanged. Four gates, all 29 migration duties, AE5/HA/footer/default/comple
 limits remain. Same cli-agent-actions Item 1; no roadmap, dependency or strategy
 effect. Owner approves planning-only preservation -> Change Update -> Plan Review
 -> stop before implementation, fixtures, host/model runs, publication or activation.
+
+
+## Generated stable-rules trial — evidence and acceptance supplement
+
+Move the stable Frame Decision Rules into generated managed AGENTS.md while
+keeping governed-routing.md as the single maintained source. Conditional
+Establish/Continue procedures, current state or unresolved status, facts, authority
+and selected mode consequences stay dynamic. Omit a duplicate rule body only when
+the supported host positively establishes the matching rules actually loaded in
+current native context; disk presence/hash alone does not establish that exposure.
+If kernel loading is absent or unqualified, serve the complete instructions. Loaded A/source B
+cannot silently rebind; preserve stale-source refusal or explicitly qualified
+reload/reconstruction. No healthy-turn mandatory read or additional acknowledgment.
+
+AE1's composition proof compares **loaded kernel plus dynamic delivery** against
+canonical self-contained meaning, with exactly one rule body in the qualified
+optimized path and no missing procedure/fact/selected-fragment meaning. AE3 adds
+matching loaded rules, absence, loaded-A/source-B drift, new human/steering input,
+and unresolved/manual recovery to existing native/source/question fixtures.
+Unchanged target qualification (AE2) is reused by exact source basis. AE4 adds
+canonical-to-generated parity, correct root-relative links/anchors, managed copy
+and distribution checks, and generated journeys showing both complete effective
+instructions and entry/work lifetime. AE5 actual behavior remains separately gated.
+
+Gate 1 shows generated managed block plus dynamic actions as one effective
+instruction set, and complete manual/unqualified fallback. Gate 2, only after
+explicit owner rendered review and execution authority, qualifies the five cases
+using existing focused fixtures. Before paid evidence, static full-request
+composition accounts for always-loaded exposure versus removed entry copies,
+including internal requests and fallback/recovery. Six entry inclusions becoming
+fourteen always-loaded copies changes exposure from 6R to 14R in the retained
+sequence; roughly 5.1 KB implies about 41 KB extra text, approximately 10,000 tokens
+at chars/4. This is a proxy/trade-off, not measured tokenizer, cache, billing or
+future-run prediction. Total input, uncached input, latency and native cost
+estimates are distinct; subscription/billing consequences remain unestablished.
+No further provider calls are needed to approve this plan. A future comparison
+requires a decision it can change, coherent pre-result control and separate
+readiness/authority; no automatic benchmark follows an unfavorable cache count.
+
+HA1 adds owner inspection of canonical versus generated ownership; HA2 includes
+stale/missing loaded-kernel refusal/fallback with no authority from kernel presence;
+HA3 includes effective instructions and honest exposure accounting. All three
+remain pending after delivery review; preview approval is not acceptance.
+Completion of a partial candidate or fallback qualification does not prove
+successful kernel omission or savings. If the actual loaded-context seam cannot
+be qualified within existing facilities, return that limitation before adopting
+omission; preserve safe self-contained delivery and leave the trial unresolved.
+No roadmap change, new action family, typed CLI change, activation or publication.
+Authorized route: Change Update -> Plan Review -> stop before separately approved
+Execute -> originating Change Review after completed authorized delivery.

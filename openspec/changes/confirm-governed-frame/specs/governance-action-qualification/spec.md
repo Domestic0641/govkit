@@ -1,3 +1,20 @@
+
+## Effective rule delivery for the generated-kernel trial
+
+For all requirements below, a Frame Decision Rules inclusion obligation means
+that the complete canonical rules are available in **effective instructions**:
+matching rules actually loaded through generated managed AGENTS.md plus dynamic
+selected delivery, or complete self-contained delivery when loading is absent or
+unqualified. The qualified automatic path SHALL omit the duplicate stable body
+only with current matching loaded/native/source evidence. This changes physical
+placement, not rule meaning, procedure/fragment selection, authority or independent
+qualification. Manual/unqualified serving SHALL remain self-contained. Known
+loaded-A/source-B drift SHALL preserve stale-source refusal or explicitly qualified
+reload/reconstruction; it SHALL NOT silently rebind onto disk content. The existing
+finite declaration/include contract remains the full-serving source, not a second
+maintained policy owner. No additional action family, provider rewrite, controller,
+persistent load store or mandatory healthy-turn retrieval SHALL be introduced.
+
 ## ADDED Requirements
 
 ### Requirement: Request exposure never creates semantic authority
@@ -381,6 +398,31 @@ Qualification SHALL follow four owner-required gates: actual rendered Establish/
 #### Scenario: Owner rendered review precedes fixtures
 - **WHEN** the corrected source has generated all nine action views, pure target facts and representative journey
 - **THEN** those actual renders and each continuation's other-fragment absence are presented for explicit owner review before fixture qualification begins
+
+
+### Requirement: Dynamic rule omission requires matching actual loaded context
+
+Before omitting a duplicate stable rule body, supported native/context evidence SHALL positively establish which generated rules were actually loaded for the current session/worktree/context, matching current canonical and generated meaning. Disk content/hash, prior history, model assertion or cache counters alone SHALL NOT establish loaded availability. Missing/unqualified context SHALL retain complete self-contained serving; known stale loaded rules SHALL preserve refusal or explicitly qualified reload/reconstruction. Evidence SHALL remain applicable after entry retirement and SHALL be requalified when compaction/resume makes it uncertain. Existing source/native/question/receipt/target/stability protections SHALL remain. Unsupported loaded-context qualification SHALL return only the omission realization for review before adoption, with no fabricated source protection.
+
+#### Scenario: Matching generated rules are actually loaded
+- **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
+- **THEN** automatic delivery omits the duplicate stable body while full effective instructions retain current procedure, facts, selected consequences and all authority/qualification safeguards
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** matching rule loading cannot be positively established
+- **THEN** current confirmation remains self-contained without assuming disk content is visible or introducing routine mandatory retrieval
+
+#### Scenario: Loaded rules A differ from current source B
+- **WHEN** loaded policy is A and canonical or generated policy is B, including after body retirement or compaction
+- **THEN** stale reliance refuses or requires explicitly qualified reload/reconstruction, never silent rebind or assumed B exposure
+
+#### Scenario: New delivered input with matching kernel
+- **WHEN** a new eligible human or steering input arrives while matching stable rules are loaded
+- **THEN** current assessment still occurs under existing delivered-input/native rules, without a duplicate stable body or authority inferred from its presence
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
+- **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed
 
 ## REMOVED Requirements
 

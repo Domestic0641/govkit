@@ -2,6 +2,23 @@
 
 Provide bounded per-turn confirmation using private session action results and fresh agent judgment, with one shared serving path, truthful effects and qualified Pi-through-Paseo identity, while canonical workflows own authority and lifecycle evidence.
 
+
+## Effective rule delivery for the generated-kernel trial
+
+For all requirements below, a Frame Decision Rules inclusion obligation means
+that the complete canonical rules are available in **effective instructions**:
+matching rules actually loaded through generated managed AGENTS.md plus dynamic
+selected delivery, or complete self-contained delivery when loading is absent or
+unqualified. The qualified automatic path SHALL omit the duplicate stable body
+only with current matching loaded/native/source evidence. This changes physical
+placement, not rule meaning, procedure/fragment selection, authority or independent
+qualification. Manual/unqualified serving SHALL remain self-contained. Known
+loaded-A/source-B drift SHALL preserve stale-source refusal or explicitly qualified
+reload/reconstruction; it SHALL NOT silently rebind onto disk content. The existing
+finite declaration/include contract remains the full-serving source, not a second
+maintained policy owner. No additional action family, provider rewrite, controller,
+persistent load store or mandatory healthy-turn retrieval SHALL be introduced.
+
 ## ADDED Requirements
 
 ### Requirement: Human-turn entry delivery is separate from ongoing work context
@@ -861,3 +878,27 @@ When semantic submission follows model-visible Governance instructions, its sour
 - **WHEN** preparation-only source-binding consumers are proposed for removal
 - **THEN** existing supported automatic/manual native paths are checked for sufficient applicable instruction-source evidence and retention
 - **AND** insufficient evidence returns only the source-correlation realization detail for review without weakening safeguards or reopening the settled action architecture
+
+### Requirement: Generated stable rules preserve complete effective instructions
+
+The stable Frame Decision Rules SHALL have one maintained source in governed-routing.md and SHALL be generated into managed AGENTS through existing generation/distribution. Conditional procedures, current state/unresolved status, facts, restrictions and mode consequences SHALL remain outside the static rule body. Actual loaded kernel plus dynamic delivery SHALL preserve canonical self-contained meaning. Required work-context wording SHALL remain source-owned rather than adapter-authored semantic policy; only demonstrated redundant content MAY be removed. Canonical/generated links/anchors and root/template consumers SHALL remain coherent. Burden SHALL account for complete per-request static plus dynamic exposure; fewer dynamic bytes or a cache assumption SHALL NOT establish savings, billing or default readiness.
+
+#### Scenario: Matching generated rules are actually loaded
+- **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
+- **THEN** automatic delivery omits the duplicate stable body while full effective instructions retain current procedure, facts, selected consequences and all authority/qualification safeguards
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** matching rule loading cannot be positively established
+- **THEN** current confirmation remains self-contained without assuming disk content is visible or introducing routine mandatory retrieval
+
+#### Scenario: Loaded rules A differ from current source B
+- **WHEN** loaded policy is A and canonical or generated policy is B, including after body retirement or compaction
+- **THEN** stale reliance refuses or requires explicitly qualified reload/reconstruction, never silent rebind or assumed B exposure
+
+#### Scenario: New delivered input with matching kernel
+- **WHEN** a new eligible human or steering input arrives while matching stable rules are loaded
+- **THEN** current assessment still occurs under existing delivered-input/native rules, without a duplicate stable body or authority inferred from its presence
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
+- **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed

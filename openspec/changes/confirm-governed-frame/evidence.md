@@ -17384,3 +17384,58 @@ Same-context rewrite: targets were the Stage 2 decision/route and evidence recei
 for the owner and future executor. Replaced abstract “positive kernel availability”
 with matching rules actually loaded; kept exact source IDs, safeguards and routes.
 Both targets materially simplified; no unresolved semantic change was introduced.
+
+
+## Generated stable-rules kernel — Change Update scope and validation
+
+Run base: 64f009b97b02a84f99a4d34ffa2138b3dd6370bc, linked after inspected
+b3fd534155126aa8aa66cb7b0185e6da4fd44389. Originating Change Review's owner-approved
+correction is now in proposal/design/three deltas/tasks. The controlling realization
+is design.md#generated-stable-rules-kernel: one generated stable rule copy, actual
+loaded-source matching, self-contained fallback, stale refusal/reconstruction,
+five affected cases, full effective parity and honest whole-request accounting.
+Conditional procedures/state/facts/permission remain dynamic. Existing 65/67 task
+units carry exact local realization; Task 66 and every checked historical task
+remain byte-identical. No task closed; planning complete is distinct from delivery.
+
+Update admission: fresh exact OpenSpec 1.8.0 preflight, healthy Doctor, complete
+Status artifact discovery and actual/generic Paseo placement passed. Existing
+openspec-update-change was composed for discovery and existing-artifact revision;
+no OpenSpec mechanism, new artifact or code was substituted. Excluded pause dirt
+has no overlap with plan mutation or static plan proof; it prevents any claim of
+whole-worktree cleanliness or healthy live injection.
+
+Validation: openspec show confirm-governed-frame --json --deltas-only before/after;
+openspec validate confirm-governed-frame --strict passes; git diff --check passes
+after removing a new trailing blank line. Direct delta inspection preserves every
+existing operation and complete scenario set; the ADDED managed-entry title is
+renamed to describe generated rather than thin placement (no accepted owner).
+Three new ADDED requirements have five concrete scenarios each. Runtime capability
+has no accepted counterpart; qualification's eight REMOVED counterparts exist.
+Four MODIFIED governed-work requirements preserve accepted scenario sets 22/22,
+17/17, 11/11 and 4/4. Only the existing always-loaded-trigger scenario treatment is
+changed to the approved generated-copy meaning; no valid accepted scenario is
+omitted. skip_specs remains absent/false because rule placement/availability and
+source qualification change protected behavior, and three deltas remain.
+
+Writing reconciliation in the producing context: targets were proposal supplement,
+design's complete generated-kernel section, changed prospective task clauses,
+three delta effective-instruction clauses/new requirements, and this Update packet.
+Proposal and design materially simplified by replacing “self-contained serving”
+and “statically account” shorthand with concrete complete-instruction and request
+count actions. Task clauses substantially retained exact responsibilities/locators;
+spec clauses retained normative SHALL/MAY and identity distinctions for precision.
+Record wording simplified into changed meaning, actual checks and remaining proof.
+No unresolved protected meaning was guessed. Frozen drafts/captures and measured
+values remain unchanged; rewrite is not implementation or comprehension proof.
+
+Factual handoff: seven changed existing planning/evidence paths; same cli-agent-actions
+Active Item 1, no strategy/dependency/status effect. AE1/AE3 composition and loaded
+source assumptions reopen; AE4 generated/docs assumptions reopen; AE2 unchanged
+source-scoped target proof is retained; AE5 and HA1–HA3 remain pending. No fixture,
+host workload, model/provider call, generated payload mutation, accepted-spec
+mutation, activation or publication occurred. The host loaded-context seam is
+still an explicitly gated future qualification, not a passed check. Static
+6R-to-14R exposure is a proxy trade-off, not predicted savings/cache/billing.
+Return this correction automatically to Plan Review; stop before separately
+approved Execute, later completed delivery to originating Change Review.

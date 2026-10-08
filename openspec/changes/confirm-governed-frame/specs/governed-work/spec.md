@@ -1,3 +1,20 @@
+
+## Effective rule delivery for the generated-kernel trial
+
+For all requirements below, a Frame Decision Rules inclusion obligation means
+that the complete canonical rules are available in **effective instructions**:
+matching rules actually loaded through generated managed AGENTS.md plus dynamic
+selected delivery, or complete self-contained delivery when loading is absent or
+unqualified. The qualified automatic path SHALL omit the duplicate stable body
+only with current matching loaded/native/source evidence. This changes physical
+placement, not rule meaning, procedure/fragment selection, authority or independent
+qualification. Manual/unqualified serving SHALL remain self-contained. Known
+loaded-A/source-B drift SHALL preserve stale-source refusal or explicitly qualified
+reload/reconstruction; it SHALL NOT silently rebind onto disk content. The existing
+finite declaration/include contract remains the full-serving source, not a second
+maintained policy owner. No additional action family, provider rewrite, controller,
+persistent load store or mandatory healthy-turn retrieval SHALL be introduced.
+
 ## ADDED Requirements
 
 ### Requirement: Ongoing constraints do not require repeated turn-entry routing
@@ -17,13 +34,13 @@ Following a supported initial-response presentation transition, entry-only Gover
 - **THEN** affected effects pause and context is reconstructed/currently qualified from authentic sources without historical authority resurrection or a new memory subsystem
 
 
-### Requirement: Managed entry is thin and canonical safeguards remain
+### Requirement: Managed entry is generated and canonical safeguards remain
 
-The managed AGENTS/template entry SHALL direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than duplicated in the kernel. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
+The managed AGENTS/template entry SHALL carry the generated stable Frame Decision Rules from its canonical source and direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than independently maintained in the kernel; the stable rules are a generated copy, not a second policy owner. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
 
 #### Scenario: Automatic instructions arrive
 - **WHEN** the qualified integration supplies current Governance context for a human message
-- **THEN** the agent follows those instructions and always-on workflow rules without kernel duplication or unnecessary retrieval
+- **THEN** the agent follows those instructions and always-on workflow rules without duplicate dynamic rules when matching actual loading is qualified, or unnecessary retrieval
 
 #### Scenario: Automatic instructions are absent
 - **WHEN** no current automatic Governance instructions or reconstructable unfinished-confirmation answer exist
@@ -527,6 +544,31 @@ Frame Decision Rules SHALL organize Working mode, GOVERNED frame and Submission,
 - **THEN** one target-definition table explains roadmap/improvement/change and one Entry routes table selects compatible workflow from owner intent
 - **AND** target definitions do not duplicate workflow definitions or claim repository facts establish owner authority
 
+
+### Requirement: Generated kernel presence supplies neither state nor authority
+
+A generated always-loaded rule body SHALL NOT establish current mode/frame, authentic permission, owner restrictions, workflow position or assessment completion. Each eligible human input, including delivered steering, SHALL retain current assessment under existing source/native qualification; the exact one-use answer remains the sole exception. Missing/stale rules SHALL stop dependent reliance or permit only existing qualified reconstruction/self-contained recovery. Conditional procedures SHALL remain dynamic and manual/unqualified instructions complete. Kernel presence SHALL NOT revive authority or a consumed question, remove receiving gates or substitute for current facts.
+
+#### Scenario: Matching generated rules are actually loaded
+- **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
+- **THEN** automatic delivery omits the duplicate stable body while full effective instructions retain current procedure, facts, selected consequences and all authority/qualification safeguards
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** matching rule loading cannot be positively established
+- **THEN** current confirmation remains self-contained without assuming disk content is visible or introducing routine mandatory retrieval
+
+#### Scenario: Loaded rules A differ from current source B
+- **WHEN** loaded policy is A and canonical or generated policy is B, including after body retirement or compaction
+- **THEN** stale reliance refuses or requires explicitly qualified reload/reconstruction, never silent rebind or assumed B exposure
+
+#### Scenario: New delivered input with matching kernel
+- **WHEN** a new eligible human or steering input arrives while matching stable rules are loaded
+- **THEN** current assessment still occurs under existing delivered-input/native rules, without a duplicate stable body or authority inferred from its presence
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
+- **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed
+
 ## MODIFIED Requirements
 
 ### Requirement: Phase-first operating-mode routing
@@ -673,7 +715,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Always-loaded trigger differs from the full contract
 - **WHEN** a rule must apply even when no skill is invoked
-- **THEN** the managed `AGENTS.md` block states the concise trigger while the shared governance standard owns the complete decision rules
+- **THEN** the managed `AGENTS.md` block supplies the trigger and generated stable rule body while the shared governance standard remains its sole maintained owner
 
 #### Scenario: Reliable-frame work uses only the managed kernel
 - **WHEN** related read-only input, already-authorized in-phase work, or an exact separately invoked next lifecycle action has a reliable frame and raises no requalification, materiality, override, or other unqualified consequential trigger
