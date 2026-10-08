@@ -276,3 +276,20 @@ snapshots distinct in evidence. This is a maintainer mitigation, not normal host
 project machinery or an automatic reload. Existing admission, permission and native
 source/result/question safeguards remain. Actual host/model observations and fixtures
 still require their own gates; smaller action text alone establishes no savings.
+
+
+### Reference-only fixture migration after owner review
+
+After approval of the current journey, the existing runtime group checks one
+matching-mode reference after validation, common/matching references on Continue,
+canonical Submission references and exact manual/injected parity. Procedure links
+are compared after repository-root normalization. Governance actions never insert
+policy bodies; generic renderer include/deduplication and invalid-anchor contracts
+remain separately tested. Earlier empty-rules/inline-policy expectations above are
+superseded, not weaker authority checks.
+
+The same disposable fixture now includes AGENTS and tests canonical/generated
+parity plus ambiguous markers, entry drift and symlink refusal. No new harness,
+tier or inventory membership is needed. This checks a named managed-entry ownership
+and navigation risk cheaply; it does not prove actual host loading or agent judgment.
+Narrow these cases if the generation/entry boundary is retired or moves upstream.

@@ -26,6 +26,7 @@ after(async()=>{
 });
 await cp(join(root,'.openspec-kit'),join(fixture,'.openspec-kit'),{recursive:true});
 await cp(join(root,'osgk'),join(fixture,'osgk'));
+await cp(join(root,'AGENTS.md'),join(fixture,'AGENTS.md'));
 await cp(join(root,'.agents'),join(fixture,'.agents'),{recursive:true});
 for(const id of ['confirm-governed-frame','target-a']) {
  await mkdir(join(fixture,'openspec/changes',id),{recursive:true});
@@ -97,7 +98,7 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
  for(const child of Object.values(action.actions)) {
   assert.ok(Array.isArray(child.facts));
   const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
-  if(child.id.startsWith('governance.after-validation-')) {assert.deepEqual(child.rules,[]);assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
+  if(child.id.startsWith('governance.after-validation-')) {assert.deepEqual(child.rules.map(r=>({anchor:r.anchor,delivery:r.delivery})),[{anchor:'continue-'+child.id.slice('governance.after-validation-'.length),delivery:'reference'}]);assert.ok(!text.includes('#working-state-obligations-common'));assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
   if(child.id.startsWith('governance.continue-'))for(const rule of child.rules.filter(r=>r.delivery==='reference'))assert.ok(text.includes(rule.anchor));
  }
  assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
@@ -342,25 +343,28 @@ test('declared rules are served as bodies or deduplicated references and anchors
    assert.equal(rendered.split(delivered).length-1,1,action.id+' included '+rule.anchor);
   }
   for(const rule of action.rules.filter(rule=>rule.delivery==='reference')) {
-   const locator=rule.path.replace('.openspec-kit/','../../../../')+'#'+rule.anchor;
+   const locator=rule.path === '.openspec-kit/standards/governed-routing.md' ? 'AGENTS.md#'+rule.anchor : rule.path.replace('.openspec-kit/','../../../../')+'#'+rule.anchor;
    assert.equal(rendered.split(']('+locator+')').length-1,1,action.id+' '+rule.anchor);
   }
  }
  const declared=loaded.action.actions['governance.continue-governed'];
- const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'frame-decision-rules',delivery:'reference'};
+ const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'continue-governed',delivery:'reference'};
  const original={...declared,rules:[reference]};
- const continuation=loaded.action.actions['governance.continue-governed'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,2);assert.ok(!(await renderAction(fixture,continuation)).includes('Referenced rules:'));
- const locator='../../../../standards/governed-routing.md#frame-decision-rules';
+ const continuation=loaded.action.actions['governance.continue-governed'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,0);assert.equal(continuation.rules.length,3);
+ const locator='AGENTS.md#continue-governed';
  const baseline=await renderAction(fixture,original);
  const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'frame-decision-rules',true);
  assert.ok(!baseline.includes(referenceBody));
  assert.ok(baseline.includes(locator));
- const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='frame-decision-rules')});
+ const included=await renderAction(fixture,{...original,rules:[{...reference,delivery:'include'}]});
+ const modeSection=nestInstructionHeadings(instructionSection(await readFile(join(fixture,reference.path),'utf8'),reference.anchor,true));
+ assert.equal(included.split(modeSection).length-1,1);
+ const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='continue-governed')});
  assert.ok(!removed.includes(locator));assert.notEqual(baseline,removed);
  const duplicates=await renderAction(fixture,{...original,rules:[...original.rules,original.rules.at(-1)]});
  assert.equal(duplicates,baseline);
  const path=join(fixture,original.declaration),source=await readFile(path,'utf8');
- try {await writeFile(path,source.replace('frame-decision-rules','not-a-real-anchor'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
+ try {await writeFile(path,source.replace('anchor: "continue-governed"','anchor: "not-a-real-anchor"'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
  finally {await writeFile(path,source);}
 });
 
@@ -466,7 +470,7 @@ test('confirmation entry and literal procedure have one owner with no retired-an
  assert.deepEqual(action.rules.map(rule=>rule.anchor),['frame-decision-rules']);
  assert.ok(!(loaded.action.actions['governance.resolve-frame']));
  const source=await readFile(join(fixture,action.procedure),'utf8'),served=await renderAction(fixture,action);
- assert.ok(served.includes(nestInstructionHeadings(source.trim())),'complete canonical procedure is delivered');
+ assert.ok(served.includes(nestInstructionHeadings(source.trim().replace(/\]\((?:\.\.\/)+AGENTS.md#/gu,'](AGENTS.md#'))),'complete canonical procedure is delivered');
  assert.ok(source.includes('Governance clarification: <specific question>?'),'machine marker remains canonical');
  const {readdir}=await import('node:fs/promises');
  const paths=['AGENTS.md','.openspec-kit/templates/agents-block.md','.openspec-kit/standards/workflow-rules.md','.openspec-kit/standards/governed-routing.md','.openspec-kit/lib/agent-action-runtime/governance-family.mjs'];
@@ -526,7 +530,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);
  const initial=await beforeTurn(h);
  assert.match(initial.message.content,/governance.establish-frame/);
- assert.match(initial.message.content,/establish --mode/);
+ assert.match(initial.message.content,/AGENTS\.md#submission/);
  assert.doesNotMatch(initial.message.content,/--state <JSON>/);
  const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
  assert.equal(auto.native.origin,'pre-model');assert.ok(auto.native.deliveryId);assert.ok(!Object.hasOwn(auto.native,'toolCallId'));
@@ -534,7 +538,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
  const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
- assert.ok(healthy.message.content.includes("establish --mode"));
+ assert.ok(healthy.message.content.includes("AGENTS.md#submission"));
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
@@ -697,7 +701,7 @@ test('injected and manual confirmation have exact semantic parity at matched nat
   const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
   const manualText=manual.result.content[0].text, injectedText=injected.message.content;
   if(mode!=='fresh') {
-   assert.ok(manualText.includes('establish --mode'),'compact context permits direct authorized submission');
+   assert.ok(manualText.includes('AGENTS.md#submission'),'thin context references canonical typed submission');
    assert.ok(!manualText.includes('Confirmation submission contract'));
    assert.ok(!manualText.includes('### Governed target candidates'));
    assert.match(manualText,/governance.confirm-frame establish/,'thin context directs on-demand preparation');
@@ -880,15 +884,16 @@ test('single frame selectors share canonical rules and native qualification stay
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
  for(const id of ['governance.establish-frame',...['governed','operate','direct','read-only'].map(mode=>'governance.continue-'+mode)]) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
-  assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,1);
-  assert.deepEqual(action.rules.filter(r=>r.delivery==='include').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','continue-'+id.slice('governance.continue-'.length)]);
+  assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
+  assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-state-obligations-common','continue-'+id.slice('governance.continue-'.length)]);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
-   const procedure=nestInstructionHeadings((await readFile(join(fixture,action.procedure),'utf8')).trim());
+   const procedure=nestInstructionHeadings((await readFile(join(fixture,action.procedure),'utf8')).trim().replace(/\]\((?:\.\.\/)+AGENTS.md#/gu,'](AGENTS.md#'));
    assert.equal(body.split(procedure).length-1,1);
    for(const mode of ['governed','operate','direct','read-only']) {
     const fragment=nestInstructionHeadings(instructionSection(rules,'continue-'+mode,true));
-    assert.equal(body.split(fragment).length-1,id==='governance.continue-'+mode?1:0,'only the matching mode fragment is delivered');
+    assert.equal(body.split(fragment).length-1,0,'mode policy is referenced, never inserted');
+    assert.equal(body.includes('AGENTS.md#continue-'+mode),id==='governance.continue-'+mode,'only matching mode reference');
    }
   }
  }
@@ -957,4 +962,31 @@ test('manual recovery requires exact outgoing result and retained source binding
   assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'));
   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-binding-changed');
  } finally {await writeFile(path,saved);}
+});
+
+
+test('generated stable policy has one owner and refuses ambiguous or drifting managed entry',async()=>{
+ const {managedEntryOutputs}=await import('../.openspec-kit/bin/generate-agent-action-catalog.mjs');
+ const agentsPath=join(fixture,'AGENTS.md'),original=await readFile(agentsPath,'utf8');
+ const outputs=await managedEntryOutputs(fixture);
+ assert.equal(outputs['AGENTS.md'],original);
+ assert.equal(outputs['.openspec-kit/templates/agents-block.md'],await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8'));
+ const canonical=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+ for(const anchor of ['frame-decision-rules','working-state-obligations'])assert.equal(
+  instructionSection(original.split('<!-- END OPENSPEC GOVERNANCE KIT -->')[0],anchor,true),
+  instructionSection(canonical,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#'));
+ for(const action of Object.values((await loadAction(fixture)).action.actions)){
+  const body=await renderAction(fixture,action);
+  assert.ok(action.rules.every(r=>r.delivery==='reference'));
+  for(const rule of action.rules){assert.ok(body.includes('AGENTS.md#'+rule.anchor));instructionSection(original,rule.anchor,true);}
+  assert.doesNotMatch(body,/^#{1,6} (Frame Decision Rules|Working-state obligations common|Continue (GOVERNED|OPERATE|DIRECT|READ-ONLY))$/mu);
+ }
+ try {
+  await writeFile(agentsPath,original+'\n<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\n');
+  await assert.rejects(managedEntryOutputs(fixture),/managed-block-ambiguous/);
+  await writeFile(agentsPath,original.replace('## OpenSpec Governance Kit','## Changed managed entry'));
+  await assert.rejects(managedEntryOutputs(fixture),/managed-entry-drift/);
+  await rm(agentsPath);await symlink(join(fixture,'.openspec-kit/templates/agents-block.md'),agentsPath);
+  await assert.rejects(managedEntryOutputs(fixture),/managed-entry-source-invalid/);
+ } finally {await rm(agentsPath,{force:true});await writeFile(agentsPath,original);}
 });

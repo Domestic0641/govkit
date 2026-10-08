@@ -17978,3 +17978,27 @@ AGENTS policy. Existing generation/check, strict change validation and diff chec
 passed. No fixtures, host/model observations, activation or acceptance occurred.
 The procedures were simplified by removing only redundant navigation; validated
 mode, effect-permission and native-persistence boundaries were retained.
+
+
+## Gate 2 — approved reference-only journey fixture results
+
+Owner approved the journey at `c1304d6b` and explicitly authorized the next test
+phase. The selected existing runtime/fact/documentation/distribution groups ran
+without a model or activation. Baseline 50/56, intermediate 55/56, final **57/57**
+passed with zero skips/cancellations. All failures were diagnosed: six obsolete
+reference/inline expectations, followed by one fixture edit targeting the ID rather
+than the anchor. No product runtime change was needed. Generic include support,
+invalid-anchor refusal, exact parity and independent native qualification remain
+protected. One bounded managed-entry/refusal case was added to the existing fixture.
+
+[Retained TAP, exact migration mapping, hashes and limitations](evidence/gate2-reference-only/README.md)
+preserve the failed and final observations. Historical migration/evidence was not
+overwritten. Testing guidance was reconciled; inventory membership is unchanged.
+No unchecked 65/66/67 unit is closed solely by these selected results. Actual live
+host/model correctness, efficiency, AE5/HA and independent Change Review remain
+pending. Gate 3/4 dispatch, injection activation, publication and acceptance are
+not authorized by journey or fixture approval.
+
+Writing reconciliation: the evidence packet and test-guide addition lead with the
+observed result, distinguish obsolete expectations from preserved protections, and
+retain source scope, failed observations, synthetic-input limits and exact commands.
