@@ -7857,3 +7857,20 @@ root/template generation parity, source syntax, strict OpenSpec validation and c
 diff. The original 39/55 task progress is unchanged pending the existing review and
 fixture gates. Writing reconciliation retained protected conditions while simplifying
 the current guides and journey around the hosted-project execution path.
+
+
+## CGF-LIVE-REF-01 — OPERATE/READ-ONLY live mismatch
+
+Owner authorized current live correctness after Gate 2. The isolated journey at
+`37565518` stopped at turn 5: explicit OPERATE Git-status prompt, but native
+`--mode READ-ONLY` and READ-ONLY footer. Turns 1–4 had the expected GOVERNED frames;
+turns 6–7 were not dispatched. Source stayed unchanged; the subject was archived
+and independently verified closed. No retry or changed success criterion.
+
+[Full assessment and retained trace](evidence/cgf-live-reference-only-v1/assessment.md)
+record the actual mismatch and a scenario ambiguity: standalone Git inspection
+may fall under current READ-ONLY rules rather than use of an established project
+capability. Native validation/delivery succeeded for the chosen state; this is not
+by itself a proven parser/transport defect. Review the intended classification
+before policy changes or a separately authorized successor run. Gate 3/4 and
+whole-delivery acceptance remain open; do not promote the incomplete observation.

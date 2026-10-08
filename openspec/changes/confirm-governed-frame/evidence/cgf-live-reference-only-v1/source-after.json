@@ -1,0 +1,6 @@
+{
+  "sourceCheckpoint": "3756551889b614ce25362802c64c23ca754651e3",
+  "status": " M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n?? evaluation-fixture.md\n?? node_modules\n?? roadmap-evaluation-fixture.md\n",
+  "matchesInitialStatus": true,
+  "purpose": "Read-only post-run source-state check before owned temporary cleanup."
+}

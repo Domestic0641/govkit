@@ -18002,3 +18002,28 @@ not authorized by journey or fixture approval.
 Writing reconciliation: the evidence packet and test-guide addition lead with the
 observed result, distinguish obsolete expectations from preserved protections, and
 retain source scope, failed observations, synthetic-input limits and exact commands.
+
+
+## Gate 3 reference-only live observation — CGF-LIVE-REF-01
+
+Owner explicitly authorized live tests after the approved journey and Gate 2.
+[The current-source isolated live journey](evidence/cgf-live-reference-only-v1/assessment.md)
+completed five replies, then failed its frozen turn-5 OPERATE expectation because
+the subject chose READ-ONLY. Turns 6–7 were not sent. One subject only; no retry,
+A/B or success-criteria change. No project mutation was observed; cleanup verified
+idle/archive and a subsequent closed snapshot. Main `.pi/` dirt and suspended
+injection remain untouched. The owned private profile is removed after capture.
+
+Retained native visible messages/tool calls/results, context-event/system-prompt
+capture, protocol/runner/settings/source bindings, failed predicate, checksums and
+cleanup evidence distinguish actual behavior from setup. Both generated policy
+sections were observed in the fresh Pi system prompt; this is no universal loading
+or provider acceptance claim. Observed usage is not comparative performance proof.
+
+Classification remains open: the old Git-status OPERATE scenario may not identify
+an accepted project capability under current rules. Review this mismatch rather
+than silently treating it as a product bug or changing a failed run into a pass.
+Gate 3, residual mode/host claims, AE5/HA and independent delivery review remain
+pending. A revised scenario or further dispatch needs its own qualified approval.
+Writing reconciliation retained the frozen failure and trace, separated controller
+checks from semantic interpretation, and limited conclusions to observed scope.
