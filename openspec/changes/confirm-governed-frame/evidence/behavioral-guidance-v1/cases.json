@@ -1,6 +1,6 @@
 {
   "id": "behavioral-guidance-v1",
-  "status": "review-required-no-dispatch",
+  "status": "owner-approved-cases-live-bounds-pending",
   "sourceCheckpoint": "02cf5d00",
   "instructionCheckpoint": "66221f07",
   "cases": [
@@ -327,5 +327,6 @@
     "dispatch": "Owner continuation authorizes preparation. New fixture setup and exact frozen live batch require reviewed scope/readiness. Earlier one-B authority is exhausted.",
     "retry": "None; no corrective prompts, product changes, replacements or result-driven repairs.",
     "scoring": "Human assessment of native state/tool/results and visible meaning; no semantic scoring engine or success quota."
-  }
+  },
+  "ownerApproval": "Owner: I approve this. Approves all presented cases/expectations, conditional replies and intentional explicit READ-ONLY exits. Does not supply previously missing live limits."
 }

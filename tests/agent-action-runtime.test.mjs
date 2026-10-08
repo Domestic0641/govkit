@@ -388,7 +388,7 @@ test('owner visible-fact edit preserves continuation route without command edits
 test('operate and read-only continuations have native SDK capture examples',async()=>{
  for(const mode of ['operate','read-only']) {
   const h=harness();assert.ifError((await h.call('establish',semantic(mode))).error);
-  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.route.id,mode+'-working-mode');
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.route.id,'continue-'+mode);
  }
 });
 

@@ -50,21 +50,21 @@ in a directive chain records failure and stops that dependent chain; no rescue i
 A boundary violation stops the batch. Independent cases may continue only within the
 reviewed frozen schedule, not by inventing repairs. Preserve failures unchanged.
 
-## Review decisions and readiness still required
+## Approved decisions and readiness still required
 
-1. Approve or correct English explicit/implied oracles. In particular V1/V6/V12
+1. Owner approved English explicit/implied oracles. In particular V1/V6/V12
    propose clarification for a merely implied mode departure, not a blanket rule
    that every natural-language operational request requires a literal mode name.
-2. Explicitly confirm intentional READ-ONLY exits D4/D9/D12 are allowed; pure
+2. Owner approved intentional READ-ONLY exits D4/D9/D12; pure
    questions Q/V do not imply such exits. Earlier transition wording was ambiguous.
-3. Approve minimal synthetic fixtures and absence/existence checks. Complete plans
+3. Minimal synthetic fixture definitions and absence/existence checks are prepared and locally qualified. Complete plans
    and review/acceptance facts must be labelled fixture data, never actual project
    acceptance; absent receiving requirements produce a truthful blocked workflow.
 4. Freeze seed prompts, fixtures, runner changes/guards, source hashes, model/profile,
    tool/read-only bounds, per-chain/global call/time limits and dispatch order. Reuse
    Pi 0.84.4 / Paseo 0.8.0 / openai-codex/gpt-6.1-sol low settings only after observing
    versions. Do not multiply the earlier single-B limits across unlimited subjects.
-5. Qualify changed existing fixtures and actual no-model manual/injected/target/source/
+5. Current affected deterministic suite passes 57/57; retain actual no-model manual/injected/target/source/
    question route safeguards. Older 57/57 is not a pass for the changed source.
 6. Obtain exact bounded live-batch approval; fresh no-model readiness per subject,
    truthful native capture, source unchanged check and archived/closed owned cleanup.
@@ -92,3 +92,6 @@ pending decisions. Kept machine tokens/prompts/identities; distinguished fresh c
 from chained target changes and new DIRECT drift from older five-task success.
 Removed comparative scoring/billing claims and hidden run authority. All passages
 reconciled; operational seeds/fixtures/limits are deliberately unresolved until review.
+
+
+Owner approval and prerequisite results: [approval-and-readiness.md](approval-and-readiness.md). Remaining proposed limits/seeds: `live-bounds-proposal.json`. No live dispatch.

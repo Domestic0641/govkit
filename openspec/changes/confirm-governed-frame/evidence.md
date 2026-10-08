@@ -18356,3 +18356,15 @@ estimated cost 0.0902336. Stable 7,070-byte policy counted on twelve captured re
 Source unchanged; subject archived/closed; exact private staging removed. No main
 activation, baseline rerun, retry, fixture-suite invocation or acceptance effect.
 Source/evidence checks pass; counters are descriptive, not invoiced/causal savings.
+
+
+## Behavioural cases approved; live bounds pending
+
+Owner approved the 43-case packet and expectations. [Approval/readiness record](evidence/behavioral-guidance-v1/approval-and-readiness.md)
+preserves current fixture suite 56/57 before and 57/57 after correcting one accidental
+route-ID/heading assertion migration (runtime unchanged). Minimum synthetic fixture
+files and actual no-model native catalog check retained; owned clone removed. Case
+words unchanged. Proposed 19-subject/64-message/global-limit batch and seed prompts
+await approval; final conditional runner/host readiness remains pending. No model
+requests or acceptance/task closure. Source-scoped deterministic result is not live
+behaviour or older result relabelling.
