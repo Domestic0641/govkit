@@ -17351,3 +17351,36 @@ Publication destination: canonical `Domestic0641/openspec-governance-kit`, sole 
 Excluded dirt: `.pi/settings.json`, `.pi/osgk-repair-only.ts`, `.pi/settings.before-governance-pause.json`; their contents/hashes remain unchanged locally and are not staged. Whole-change ledger remains 39/55. External Stage 1 may inspect/challenge this bounded delivered slice; local Stage 2, unresolved delivery and HA/default/completion remain with their owners.
 
 Writing reconciliation: the token review-basis explanation was materially simplified into progression, request-level observations and explicit independent-review questions; identifiers, measured values and immutable captures retained. This checkpoint entry was rewritten to separate publication authority from review/acceptance effects. Outbound assignment is transient and is not written as a repository artifact.
+
+
+## Generated stable-rules kernel — receipt and correction authority
+
+Owner supplied external B3 packet in this conversation, then selected and approved
+the generated Frame Decision Rules trial. Exact planning/record scope was disclosed:
+existing proposal/design/tasks/three specs/findings/evidence/plan-review under this
+change, local checkpoints, Update -> Plan Review only. Owner's “yes agree” follows
+both that scope request and the explanation of loaded A/disk B mismatch. This
+approval supersedes the earlier read-only limit only for those planning effects.
+
+Read-only qualification: exact HEAD b3fd534155126aa8aa66cb7b0185e6da4fd44389;
+canonical branch change/confirm-governed-frame; OpenSpec 1.8.0 preflight ready and
+Doctor healthy; Status reports complete planning with existing three spec paths;
+paseo-workspace --verify-session passes actual session and generic placement.
+Unrelated .pi/settings.json modification and two untracked pause files remain
+excluded from scope, evidence of the trial and checkpoints. No source drift from
+the advisor-inspected committed checkpoint was observed. Native source inspection
+supports current hardcoded work text and delivered-input-before-null-return repair;
+existing external accounting/test conclusions retain their source-scoped limits.
+No fixture, model, host workload or provider diagnostic was executed.
+
+Accepted realization is preserved in findings.md#generated-stable-rules-kernel--owner-approved-stage-2-correction;
+Change Update will place implementation-ready meaning in the existing design and
+map tasks/specs/proof. External transport/caching/historical-comparison findings
+are not silently marked resolved by selecting the kernel. The native cache cause,
+actual loaded-kernel seam and actual savings remain unknown. Main injection stays
+suspended; task/HA/default/completion boundaries remain unchanged.
+
+Same-context rewrite: targets were the Stage 2 decision/route and evidence receipt,
+for the owner and future executor. Replaced abstract “positive kernel availability”
+with matching rules actually loaded; kept exact source IDs, safeguards and routes.
+Both targets materially simplified; no unresolved semantic change was introduced.

@@ -7509,3 +7509,59 @@ with no extra-tool use, mutation, retry or comparison. See
 `evidence/bounded-repair-live/live-result.md` for actual proof and remaining limits.
 No whole-change stability, owner acceptance, completion or main activation is
 inferred. The recommendation no longer blocks this bounded healthy test.
+
+
+## Generated stable-rules kernel — owner-approved Stage 2 correction
+
+Source: owner-supplied External Governed Work Packet at exact delivery
+b3fd534155126aa8aa66cb7b0185e6da4fd44389, baseline
+5822f1abc2ddb57d386d4217c98b6795eb30174b; principally CGF-B3-S1-05 and
+its protected-design realization. This is external advice received through human
+entry, not an internally dispatched reviewer. Current HEAD matches the inspected
+delivery; no subsequent committed repair exists. The owner selected “moving the
+always on kernel rules to agents.md”, approved the bounded planning/review route,
+and agreed to actual loaded-rule matching and the disclosed existing planning and
+record paths. Implementation and all fixture/live/model runs require separate
+approval. No Issue-backed receipt is claimed.
+
+Disposition: accept the selected candidate as a **plan correction**, not a proven
+performance fix or acceptance of the whole delivery. No roadmap change: it remains
+cli-agent-actions Item 1's owner-manageable safe confirmation outcome. The current
+thin-entry-only placement/no-new-kernel decisions must change; semantic rules,
+authentic authority, current facts/state, four modes/nine actions, typed CLI,
+per-human-input assessment, source/native/receipt/question and recovery safeguards
+remain. Conditional Establish/Continue procedures stay dynamic. Canonical Frame
+Decision Rules remain maintained in governed-routing.md; generate a managed copy
+through existing generation/distribution, never a second edited rule owner.
+
+Omit dynamic duplicates only when supported native evidence establishes that the
+matching generated rule body was actually loaded for the current context. A disk
+hash alone is insufficient. Loaded A/current source B must refuse stale reliance
+or require explicitly qualified reload/reconstruction; absent or unqualified
+kernel keeps self-contained instructions. Kernel presence grants no authority.
+Prefer existing host/context/native boundaries; if they cannot establish matching
+loaded content, stop only the omission candidate and return the concrete seam.
+No new controller, provider rewrite, read-receipt protocol, persistent store or
+mandatory healthy-turn retrieval. Full effective instructions, not the shortened
+packet alone, define parity and burden. Approximate 6R-to-14R exposure trade-off is
+advisory arithmetic, not measured savings or cache causation.
+
+The simpler complete alternative is existing self-contained delivery. It remains
+the fallback; loaded-source correlation is necessary only to safely adopt omission.
+The owner chose to trial placement, not to guarantee lower total/uncached tokens,
+latency or billing. No new benchmark or cache-routing intervention is selected.
+
+Exact correction packet: existing proposal, design, three delta specifications and
+tasks, plus owning findings/evidence records. Reconcile 65.1/65.7 and 67.1 canonical
+and generated placement; 65.2–65.4 delivery composition; 65.6 actual loaded-source
+correlation; 65.8/67.4 effective-instruction proof; 67.2 generated journey. Task 66
+stays unchanged. Preserve checked historical tasks/captures and 39/55 status.
+Design's generated-stable-rules section must carry the complete realization,
+consumer/docs map, five cases, cost limitations and stop conditions locally.
+
+Authorized sequence: finish this Review record checkpoint -> Change Update ->
+Plan Review -> stop before separately approved Execute. Eventual authorized
+completed delivery returns to this originating Change Review. No runtime/managed
+entry/accepted-spec/roadmap/.pi mutation, activation, publication, acceptance or
+completion is permitted now. Other packet recommendations remain advice outside
+this selected correction; immutable protocols/transcripts/patches are untouched.
