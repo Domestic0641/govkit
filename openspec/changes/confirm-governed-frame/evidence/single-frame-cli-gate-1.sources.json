@@ -1,0 +1,36 @@
+{
+  "kind": "source-bound-static-review-not-fixture-proof",
+  "planBase": "a423747c895b6dbd205810a582482df841c2347a",
+  "sources": {
+    ".openspec-kit/config/agent-actions/governance/continue-read-only.yaml": "1555ca330143498b79831416ea90802192f7b04c43037eb767b87df1a537fb15",
+    ".openspec-kit/config/agent-actions/governance/after-validation-operate.yaml": "7bde04ae8b5ac5cd7bb3f0de37e87ec34dcfed75184aad21f5712f70f28ddb1d",
+    ".openspec-kit/config/agent-actions/governance/continue-governed.yaml": "5066ac0120791d3eea70207507f76df26cb866c1f8619c0041231280c0a6db89",
+    ".openspec-kit/config/agent-actions/governance/command.mjs": "11a00621202fcfb676802d3b9b129f7988580fafeeddc6d5ee3fb53edb9f98bc",
+    ".openspec-kit/config/agent-actions/governance/after-validation-governed.yaml": "c221052cc37cd74cb0dfd9a15fc51d92bfa6e991aa4d5981b230b82a6beb1f1d",
+    ".openspec-kit/config/agent-actions/governance/continue-direct.yaml": "9966991a78fd890697cee15ba7964d71a2c347ddc0147353e16eb84d4f78a2e2",
+    ".openspec-kit/config/agent-actions/governance/after-validation-direct.yaml": "9781a20e725e88296e106596bad9a496f6b949f78eab557b832b35d6f13d1b87",
+    ".openspec-kit/config/agent-actions/governance/establish-frame.yaml": "c04232c48a62d4e9610f08214c6f0f3478c7d8f446e5032ada5ad63f83d78485",
+    ".openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml": "ce1508df11d515e172b89178cf732b7c54e02b6a82aa114c68789d8b59e5fd53",
+    ".openspec-kit/config/agent-actions/governance/continue-operate.yaml": "1df5e0b0567c93048aab81b64e4e117524e1163c2bb1113dbc28b2767d63f50a",
+    ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md": "c33430754436855566016f0f6c44d78b46a0f16577b3d9441a77e474c02408fc",
+    ".openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md": "65d940e21240ffc087f8e928e6874965a37eddea792e538fd5c258fdf0b91caa",
+    ".openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md": "ee5be60a8dbe0cef4165e04019c327febfedf269fbb621a554c36a3d6a7b06dd",
+    ".openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md": "d82719da0fb3e4d641aaac98da6675ac97c98d9a545271d4d378906679b9cffd",
+    ".openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md": "795f24e84da05db9f6b849793b7bebf8b9c5af50a3c9248fe55bcff22b9cba6e",
+    ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md": "9b36be5edb49a60baa67dca227ca465861bc38ac442e8015ed88ecd900393738",
+    ".openspec-kit/standards/governed-routing.md": "794c63faad99e0abba2dd9b08b382865875e31e0b2debf21555467c73a3269d4"
+  },
+  "projectionCharacters": {
+    ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation-governed.review.md": 2531,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation-direct.review.md": 2175,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-direct.review.md": 10178,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-operate.review.md": 10197,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation-operate.review.md": 2098,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md": 25977,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md": 9311,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/command.review.md": 5938,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-read-only.review.md": 10055,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-governed.review.md": 10195,
+    ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation-read-only.review.md": 1960
+  }
+}

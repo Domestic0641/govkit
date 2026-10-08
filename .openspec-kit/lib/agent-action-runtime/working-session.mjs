@@ -5,9 +5,9 @@ import { CONTEXT_LIMIT } from './session.mjs';
 
 // Context only. Pi owns ordering, branch selection, persistence and lifetime.
 export function projectHistory(entries, { sessionId, worktree, resultCallIds, deliveryIds = [], sourceIdentity, ancestorIds = null, forceFreshContext = false } = {}) {
-  const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, preparation: null, priorDeterminationRef: null });
+  const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, instructionSourceChanged: false, priorDeterminationRef: null });
   if (!Array.isArray(entries) || !Array.isArray(resultCallIds)) return empty('Native branch history unavailable.');
-  let determination = null, preparation = null, priorDeterminationRef = null, priorAnchor = -1;
+  let determination = null, instructionSourceChanged = false, priorDeterminationRef = null, priorAnchor = -1;
   const invocations = new Set(), calls = new Set(), ids = new Set();
   try {
     for (const entry of entries) {
@@ -24,31 +24,35 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, de
       if (record.native.sessionId !== sessionId || record.worktree !== worktree) return empty('Cross-session/worktree history excluded.');
       if (record.family !== 'governance.confirm-frame') continue;
       if (record.native.origin === 'pre-model' ? !deliveryIds.includes(record.native.deliveryId) : !resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal result or pre-model delivery.');
-      if (record.sourceIdentity !== sourceIdentity && record.result.status !== 'prepared') return empty('History source changed; establish fresh.');
+      if (record.sourceIdentity !== sourceIdentity) {
+        determination = null; priorDeterminationRef = null;
+        if (record.result.kind === 'instructions-served') instructionSourceChanged = true;
+        continue;
+      }
+      if (record.result.kind === 'instructions-served') instructionSourceChanged = false;
       if (record.result.kind === 'error' || record.result.kind === 'incomplete') return empty('Later invocation is uncertain; establish fresh.');
-      if (record.result.status === 'observed' && record.result.state === null) { determination = null; priorDeterminationRef = null; preparation = null; }
-      if (record.result.status === 'prepared') preparation = { sourceIdentity: record.sourceIdentity, facts: record.facts, invocationId: record.invocationId };
+      if (record.result.status === 'observed' && record.result.state === null) { determination = null; priorDeterminationRef = null; instructionSourceChanged = false; }
       if (record.result.determination !== null) {
         validateWorkingState(record.result.determination);
         determination = forceFreshContext ? null : record.result.determination;
         priorDeterminationRef = forceFreshContext ? null : { entryId: entry.id, invocationId: record.invocationId };
-        preparation = null;
+        instructionSourceChanged = false;
       }
     }
-    const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, preparation, priorDeterminationRef };
+    const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, instructionSourceChanged, priorDeterminationRef };
     if (Buffer.byteLength(JSON.stringify(projection)) > CONTEXT_LIMIT) return empty('Relevant projection exceeds 64 KiB; no truncated reuse.');
     return validatePublicSchemaValue(projection,historySchema);
   } catch { return empty('Malformed native history; establish fresh.'); }
 }
 
-// Keep the latest determination, preparation and served result, plus every
+// Keep the latest determination and served result, plus every
 // later uncertainty. Older served instructions do not attest agent compliance.
 export function relevantNativeEntries(entries, resultCallIds, deliveryIds = []) {
   const last=entries.findLastIndex(entry=>entry.data?.family==='governance.confirm-frame' && entry.data?.result?.determination);
   const tail=entries.slice(Math.max(0,last));
   const keep=new Set(tail.length?(last>=0?[0,tail.length-1]:[tail.length-1]):[]);
-  const prepared=tail.findLastIndex(entry=>entry.data?.result?.status==='prepared');
-  if(prepared>=0)keep.add(prepared);
+  const instructions=tail.findLastIndex(entry=>entry.data?.family==='governance.confirm-frame' && entry.data?.result?.kind==='instructions-served');
+  if(instructions>=0)keep.add(instructions);
   const seen=new Map();
   for(const [index,entry] of tail.entries()) {
     try { validateActionInvocation(entry.data); } catch {keep.add(index);}

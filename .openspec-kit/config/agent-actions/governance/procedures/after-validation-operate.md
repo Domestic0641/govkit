@@ -1,1 +1,5 @@
-Ensure the requested accepted-purpose operation and its scope have explicit user direction or approval. If that approval is already clear, continue performing the operation without asking again. Otherwise confirm the missing scope or permission with the user first. Follow the applicable project procedures and safeguards.
+# After validation — OPERATE
+
+The OPERATE determination does not itself authorize an operation.
+
+Ensure the requested accepted-purpose operation and its scope have sufficient owner direction or approval, then follow the applicable operational procedures and safeguards.

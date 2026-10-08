@@ -22,7 +22,7 @@ export const command = Object.freeze({
   purpose: 'Select confirmation instructions from current observations and optional native context.',
   operations: {
     retrieve: {options: [], effects: ['native-action-entry-append']},
-    establish: {options: ['--state'], effects: ['native-action-entry-append']},
+    establish: {options: ['--mode', '--target', '--entry', '--provenance', '--roadmap'], effects: ['native-action-entry-append']},
   },
   observations: baseFacts,
   guards: [
@@ -32,14 +32,12 @@ export const command = Object.freeze({
     {id:'current', description:'Known preparation, source identity, selected target and consequential current-fact checks must agree.'},
   ],
   routes: [
-    route('prepared', 'Establishment requested without a submitted state.', c => c.status === 'prepared', 'governance.resolve-frame'),
     ...modes.map(mode => route('validated-'+mode, 'Submitted '+mode.toUpperCase()+' determination passed current checks.', c => c.status === 'established' && c.state.workingMode === mode, 'governance.after-validation-'+mode)),
     route('fresh', 'No reusable current determination; establish fresh.', c => c.status === 'observed' && c.state === null, 'governance.establish-frame'),
-    ...modes.map(mode => route('continue-'+mode, 'Reusable '+mode.toUpperCase()+' determination is available as context.', c => c.status === 'observed' && c.state?.workingMode === mode, 'governance.continue-frame')),
+    ...modes.map(mode => route('continue-'+mode, 'Reusable '+mode.toUpperCase()+' determination is available as context.', c => c.status === 'observed' && c.state?.workingMode === mode, 'governance.continue-'+mode)),
   ],
   failures: {
-    'working-source-context-changed':'Run ./osgk governance.confirm-frame establish again before submitting changed sources.',
-    'preparation-facts-changed':'Run ./osgk governance.confirm-frame establish again using current facts.',
+    'working-source-context-changed':'Retrieve fresh confirmation before submitting changed sources.',
     'current-facts-changed':'Stop dependent work; retrieve current confirmation before a new submission.',
     'selected-target-source-changed':'Retrieve current target evidence before submitting again.',
     'target-entry-incompatible':'Resolve the compatible target and authorized workflow with the owner.',
@@ -68,8 +66,7 @@ export function renderConfirmationInstructions(options) {return renderActionDeli
 
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
-  const preparing=operation==='establish'&&!args.includes('--state');
-  const loaded=options.loaded??await loadAction(root);
+    const loaded=options.loaded??await loadAction(root);
   const native=options.native??await nativeContext(root,options.env);
   const observations=createObservationContext(root,{...options,definitions:new Map(loaded.catalog.facts.map(f=>[f.id,f])),native});
   return serveAction({root,loaded,operation,native,initialSourceIdentity:options.sourceIdentity,resolveResult:async({sourceIdentity,recording,effects})=>{
@@ -77,21 +74,17 @@ export async function runConfirmFrame(args, root, input, options={}) {
     for(const id of ['repository.identity','worktree.identity','git.branch'])if(core.find(f=>f.definition===id)?.failureResult)fail('required-fact-unavailable');
     const prior=native.verified&&native.history?projectHistory(native.history.entries,{sessionId:native.sessionId,worktree:observationValue(core,'worktree.identity'),resultCallIds:native.history.resultCallIds,deliveryIds:native.history.deliveryIds??[],ancestorIds:native.ancestors,sourceIdentity,forceFreshContext:native.forceFreshContext}):projectHistory(null);
     let state=prior.determination,determination=null,placement,entry;
-    if(operation==='establish'&&!preparing) {
-      try { determination=validateWorkingStateInput(await input('--state')); }
+    if(operation==='establish') {
+      try { determination=validateWorkingStateInput(await input()); }
       catch(error) {
         if(['judgment-schema-invalid','invalid-state-json'].includes(error.code)) {
           error.code='establishment-schema-invalid';error.message=error.code;
         }
         throw error;
       }
-      // A preparation catalog needs rechecking; otherwise only a governed submission needs it.
-      if(determination.workingMode==='governed'||prior.preparation?.facts.some(f=>f.definition==='target.catalog'))await observations.ensure(['target.catalog']);
-      if(prior.preparation) {
-        if(prior.preparation.sourceIdentity!==sourceIdentity)fail('working-source-context-changed');
-        await observations.ensure(prior.preparation.facts.map(f=>f.definition));
-        for(const fact of prior.preparation.facts)if(hash(observations.get(fact.definition)?.value)!==fact.sha256)fail('preparation-facts-changed');
-      }
+      // Target evidence is independently collected for every GOVERNED submission.
+      if(determination.workingMode==='governed')await observations.ensure(['target.catalog']);
+      if(prior.instructionSourceChanged)fail('working-source-context-changed');
       if(determination.workingMode==='governed') {
         const catalog=observations.get('target.catalog')?.value;
         const qualification=qualifyTarget(determination.frame.target,catalog,determination.frame.authority.authorizedEntry);
@@ -105,7 +98,7 @@ export async function runConfirmFrame(args, root, input, options={}) {
       await observations.recheck(['repository.identity','worktree.identity','git.branch'],'Current location must remain stable before semantic validation.');
       state=determination;
     }
-    const status=determination?'established':preparing?'prepared':'observed';
+    const status=determination?'established':'observed';
     const selected=selectRoute({status,state});
     const action=loaded.action.actions[selected.action];
     await observations.ensure(action.facts);

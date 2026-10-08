@@ -35,7 +35,9 @@ governance.after-validation-read-only
 
 ## Agent instructions
 
-Continue the standalone answer or inspection without mutation or operational effects, including discussion of protected meaning or named targets. Reuse this understanding if the user later authorizes a workflow. Questions within already authorized work retain that work's active mode.
+# After validation — READ-ONLY
+
+Continue the standalone answer or inspection without mutation or operational effects.
 
 ## Editable sources
 

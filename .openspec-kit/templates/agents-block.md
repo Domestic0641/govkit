@@ -3,16 +3,19 @@
 
 For each new user message, follow the current automatic pre-model Governance
 context supplied by the qualified Pi integration before answering or starting
-dependent work. Follow its result, selected action and instructions. The model
-judges whether the mode, target, entry and permission still apply; healthy
-continuation requires no CGF retrieval. Submit a fresh or changed determination
-directly when the compact rules resolve it and permission is sufficient. For
-material uncertainty, run `./osgk governance.confirm-frame establish` without
-`--state` and follow full Resolve instructions before dependent work. Native
-validation independently qualifies current target evidence. A preparation or submission failure stops
-dependent work. If automatic context is absent, run and await
-`./osgk governance.confirm-frame` as a standalone tool action from the repository
-root (`osgk.cmd` on Windows) before dependent work.
+dependent work. Establish supplies Frame Decision Rules for a fresh state;
+continuation supplies those rules, one common procedure and only the current
+mode's instructions. Healthy unchanged continuation needs no CGF retrieval.
+Submit complete authorized fresh or modified states with
+`./osgk governance.confirm-frame establish --mode "<mode>"` and, for GOVERNED,
+`--target`, `--entry` and safely escaped `--provenance`; optional `--roadmap`
+applies only where permitted. Ask the owner directly for unresolved decisions;
+use `./osgk actions facts --fact target.catalog` for needed repository evidence,
+with `--json` for material archive/conflict/source details. Facts grant no
+permission. Native validation independently qualifies current target evidence.
+A failure stops dependent work. If automatic context is absent, run and await
+`./osgk governance.confirm-frame` as a standalone repository-root tool action
+(`osgk.cmd` on Windows) before dependent work.
 
 An exact unfinished Governance clarification may be continued for one owner
 message only when trusted native ancestry proves the question and its consumption.

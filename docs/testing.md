@@ -207,3 +207,8 @@ collection. Regressions cover inspected local/origin default priority, a single 
 observed own/fallback/remote-only branch without duplicate copies, detached/unknown
 placement, short known-absence notes and essential incomplete-source diagnostics.
 Matched-source old/new render sizes show characters only, not model tokens or costs.
+
+
+### Single-frame typed CLI successor
+
+For Task 65/66, owner rendered-action/journey Gate 1 precedes fixture Gate 2. The current runtime suite needs migration from public --state/prepared/Resolve expectations to typed arguments, selective continuation and pure facts. No successor pass is implied by generating previews. Reuse existing bounded SDK/native fixtures for delivered-source A-to-B refusal/fresh recovery, exact one-use questions, argv validation and independent target qualification; do not add a new harness or infer model judgment from prose assertions. Live correctness and A/B remain separate authorized gates.

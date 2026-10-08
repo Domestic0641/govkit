@@ -18,13 +18,15 @@ Invocation → observations/checks → route → Command result → Selected act
 
 | Action | Selected when |
 | --- | --- |
-| [resolve-frame](resolve-frame.review.md) | Establishment requested without a submitted state. |
 | [after-validation-governed](after-validation-governed.review.md) | Submitted GOVERNED determination passed current checks. |
 | [after-validation-operate](after-validation-operate.review.md) | Submitted OPERATE determination passed current checks. |
 | [after-validation-direct](after-validation-direct.review.md) | Submitted DIRECT determination passed current checks. |
 | [after-validation-read-only](after-validation-read-only.review.md) | Submitted READ-ONLY determination passed current checks. |
 | [establish-frame](establish-frame.review.md) | No reusable current determination; establish fresh. |
-| [continue-frame](continue-frame.review.md) | Reusable GOVERNED determination is available as context. Reusable OPERATE determination is available as context. Reusable DIRECT determination is available as context. Reusable READ-ONLY determination is available as context. |
+| [continue-governed](continue-governed.review.md) | Reusable GOVERNED determination is available as context. |
+| [continue-operate](continue-operate.review.md) | Reusable OPERATE determination is available as context. |
+| [continue-direct](continue-direct.review.md) | Reusable DIRECT determination is available as context. |
+| [continue-read-only](continue-read-only.review.md) | Reusable READ-ONLY determination is available as context. |
 
 ## Management and evidence
 
@@ -44,6 +46,6 @@ The command’s finite route destinations define family membership. The loader v
 | [Working-confirmation result](../../../config/agent-actions/schemas/working-confirmation-result.schema.json) | Immediate governance semantic result and recording information. |
 | [Action invocation](../../../config/agent-actions/schemas/action-invocation.schema.json) | Shared call record, with current governance/effect-specific checks. |
 | [Invocation result](../../../config/agent-actions/schemas/action-invocation-result.schema.json) | Generic instructions, typed failure or governance result. |
-| [History context](../../../config/agent-actions/schemas/action-history-context.schema.json) | Current governance determination/preparation selected from Pi history. |
+| [History context](../../../config/agent-actions/schemas/action-history-context.schema.json) | Current governance determination selected from Pi history. |
 
 Schemas describe shape; runtime code also checks field relationships, identities and bounds. History and records grant no authority.

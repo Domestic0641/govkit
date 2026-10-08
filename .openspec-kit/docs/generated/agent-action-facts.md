@@ -1,7 +1,7 @@
 <!-- Generated from .openspec-kit/config/agent-actions/facts.yaml; do not edit. -->
 # Agent-action fact catalog
 
-This catalog supplies observations, not authority or readiness. Actions request facts; the shared engine reuses one invocation observation map with explicit consequential rechecks. Confirmation selects instructions using optional native session context. Compact Establish and Continue show branch only; full Resolve adds the target catalog. GOVERNED submission independently qualifies current targets. Lifecycle diagnostics remain with their workflow owners.
+This catalog supplies observations, not authority or readiness. Actions request facts; the shared engine reuses one invocation observation map with explicit consequential rechecks. Confirmation selects instructions using optional native session context. Establish and Continue show branch only; Pure actions facts retrieves the target catalog on demand. GOVERNED submission independently qualifies current targets. Lifecycle diagnostics remain with their workflow owners.
 
 ## Owner view
 

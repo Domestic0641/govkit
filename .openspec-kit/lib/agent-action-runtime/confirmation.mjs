@@ -35,7 +35,7 @@ export function pendingQuestion(branch, {sessionId, worktree, sourceIdentity, fo
   try { record = validateActionInvocation(preparation.data); } catch { return null; }
   if (record.native.sessionId !== sessionId || record.worktree !== worktree || record.sourceIdentity !== sourceIdentity
     || record.family !== 'governance.confirm-frame' || record.result.kind !== 'instructions-served'
-    || record.result.determination || !['observed','prepared'].includes(record.result.status)) return null;
+    || record.result.determination || record.result.status !== 'observed') return null;
   const deliveries = nativeDeliveries(branch.slice(0, lastMessageIndex));
   const visible = record.native.origin === 'pre-model' ? deliveries.includes(record.native.deliveryId)
     : branch.slice(0, lastMessageIndex).some(entry => entry.type === 'message' && entry.message?.role === 'toolResult'

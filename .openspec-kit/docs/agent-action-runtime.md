@@ -11,8 +11,8 @@ See [Get started](getting-started.md#understand-confirmation) and the
 | Command | Immediate result |
 | --- | --- |
 | `./osgk governance.confirm-frame` | Retrieve the selected confirmation action using current observations and optional native context. |
-| `./osgk governance.confirm-frame establish` | Retrieve full Resolve instructions and target facts; retain prior context for comparison. |
-| `./osgk governance.confirm-frame establish --state -` | Validate complete semantic input and current checks; serve the matching after-validation action. Recording is separate. |
+| `./osgk governance.confirm-frame establish` | Refuse missing mode without semantic preparation. |
+| `./osgk governance.confirm-frame establish --mode "<mode>"` | Validate complete semantic input and current checks; serve the matching after-validation action. Recording is separate. |
 | `./osgk actions catalog --json` | Inspect the command descriptor, action sources, facts and effect definitions; no session writes. |
 | `./osgk presentation render-footer --frame <path> --disposition <path>` | Format supplied validated data; no routing, qualification or session writes. |
 
@@ -34,8 +34,8 @@ There is no parallel command YAML, variant matrix or configurable routing DSL.
 | Condition | Action |
 | --- | --- |
 | Retrieval without usable context | `governance.establish-frame` |
-| Explicit preparation without state | `governance.resolve-frame` |
-| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | `governance.continue-frame` |
+| Missing mode on Establish | Typed refusal; no semantic action |
+| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | Matching `governance.continue-{mode}` |
 | Complete submitted determination passes current checks | Matching `governance.after-validation-*` |
 | Routing/input/source/serving fails | Typed diagnostic, known outcome and fix; no recovery action |
 
@@ -60,8 +60,7 @@ GOVERNED has a target, compatible non-null entry and provenance:
 Other modes accept only `workingMode`, for example `{"workingMode":"operate"}`.
 The CLI supplies schema identities; no binding, hash, token, scope or workflow
 cursor is semantic input. Null entry and obsolete history disable reuse or reject
-submission, without migration. Missing preparation permits complete current checks;
-a known stale preparation refuses. The agent owns authentic approval judgment.
+submission, without migration. Applicable native delivered-instruction source evidence is compared to current submission source; known stale instructions refuse. The agent owns authentic approval judgment.
 Ordinary continuation records instructions-served, not a new determination or
 proof of agent compliance. Receiving workflows retain their independent gates.
 
@@ -82,20 +81,20 @@ non-model SDK captures are not live agent proof. The machine JSON is comprehensi
 To inspect one action without running confirmation:
 
 ```sh
-./osgk actions catalog --action governance.continue-frame --json
+./osgk actions catalog --action governance.continue-governed --json
 ```
 
-Its editable source is `config/agent-actions/governance/continue-frame.yaml`.
+Its editable source is `config/agent-actions/governance/continue-governed.yaml`.
 To show the already available branch observation, change only its visible facts:
 
 ```yaml
-id: governance.continue-frame
-procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-frame.md
+id: governance.continue-governed
+procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md
 facts:
   - git.branch
 rules:
   - path: .openspec-kit/standards/governed-routing.md
-    anchor: compact-frame-assessment
+    anchor: frame-decision-rules
     delivery: include
   - path: .openspec-kit/standards/governed-routing.md
     anchor: determine-the-current-working-mode-and-governed-frame
@@ -116,7 +115,7 @@ command-produced value. For example, `after-validation-governed` declares
 `placement` as a string. The command supplies its branch-placement result and
 the renderer replaces `{{placement}}` before delivery. Missing or undeclared
 parameters refuse; the agent does not fill them in. This is distinct from
-semantic `establish --state` input. Intent/workflow/scope judgments belong in the procedure,
+typed `establish --mode` input. Intent/workflow/scope judgments belong in the procedure,
 not pseudo-input fields. Regenerate views with
 `node .openspec-kit/bin/generate-agent-action-catalog.mjs` after an authorized edit.
 
@@ -202,16 +201,14 @@ entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. Compact Establish and Continue include the same canonical rules and show branch only. Clear complete authorized fresh or changed determinations may submit directly with `establish --state -`. If mode, target, entry, permission or applicability remains materially uncertain, use `establish` without state for full Resolve instructions and target acquisition. Native GOVERNED validation independently collects current catalog evidence and rechecks the selected target; an exact owner-named identity does not bypass these checks. Resolve owns detailed clarification and submission instructions; the adapter owns no semantic instruction copy. Matched successful invocations must have exact
+the same assembly as manual invocation. Establish and selective Continue include the same Frame Decision Rules and branch only; continuation includes only its matching mode fragment. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may
 contain several model requests. Once a native tool validates a determination,
 the adapter retires the initial preparation before the next request. It does not
 replay an older mode/frame after the successful result or collect a replacement
 preparation. Retirement depends on semantic validation, not append success;
 uncertain or unavailable recording still forces fresh context on the next user
-turn. Successful explicit `establish` without state serves full instructions and retires
-the older compact projection too, without validating state or clearing history
-uncertainty. Ordinary tools and default retrieval do not retire preparation. Failure/uncertainty/missing projection disables reuse across
+turn. Missing-mode establishment refuses without retiring valid current context. Ordinary tools and default retrieval do not retire current projection. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from
@@ -261,13 +258,13 @@ identities, source checks and byte limits.
 | `working-confirmation-result.schema.json` | Immediate semantic result and recording status. |
 | `action-invocation.schema.json` | Native action-history record: identity, route, fact captures, rechecks, output digest, effects and recording. |
 | `action-invocation-result.schema.json` | Allowed working-confirmation, generic instruction or typed failure result inside an invocation. |
-| `action-history-context.schema.json` | Selected native-history context, including preparation facts and prior determination reference. |
+| `action-history-context.schema.json` | Selected native-history context, including delivered-source mismatch and prior determination reference. |
 
 For real tool invocations, schemas require a string tool-call ID; JavaScript also requires
 its result reference to name that same call. Schemas describe shape, not owner
 authority or proof of agent compliance. Collected observations use the internal
 `osgk-observation/v1` representation; the unused parallel v2 schema is retired.
-Malformed `establish --state` data returns the public
+Malformed `establish --mode` arguments returns the public
 `establishment-schema-invalid` code and its submission fix.
 
 ## Declarations and control return
@@ -286,7 +283,7 @@ mode/frame contradictions refuse.
 The managed entry uses current automatic context or, when absent, standalone CLI
 retrieval. The model decides whether the context still applies, checks permission and enters the receiving workflow under its own gates.
 A fresh or changed determination can be submitted directly with complete semantic
-input and current validation; Establish and common Continue share compact rules, with full Resolve required for material uncertainty.
+input and current validation; Establish and selective Continue share Frame Decision Rules, with direct clarification and pure facts for ambiguity.
 
 A real unfinished question ends with `Governance clarification: <specific question>?`
 outside quotations/code blocks. Its exact completed native assistant entry is the
@@ -299,7 +296,7 @@ question. Only a new completed explicit question renews the exception. Consumpti
 survives restart and interruption before Pi appends the owner message. There is no
 pending file, mutable pending flag, timeout or independent state store.
 
-The Resolve procedure literally contains clarification, proposed-step
+Establish and the common continuation procedure contain clarification, proposed-step
 approval/rejection, pending answers and dependent-work restrictions. Narrow
 inspection to resolve the choice is allowed; dependent edits or dispatch pause.
 Stops, limits and withdrawn permission apply even if recording is unavailable.
@@ -309,7 +306,7 @@ insertion. The receiving workflow owns its own decision after confirmation.
 
 ## Local target discovery and branch labels
 
-Full Resolve and native GOVERNED validation read canonical target markers from the current checkout and each
+Pure target facts and native GOVERNED validation read canonical target markers from the current checkout and each
 available Git-registered worktree of the same repository, including uncommitted
 files. It also inspects existing local and already-fetched remote-tracking branch
 trees. It does not fetch or modify another checkout. Bare repository entries have

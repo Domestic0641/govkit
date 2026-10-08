@@ -1,32 +1,25 @@
-**Establish or update the working state**
+# Establish Working State
 
-Use this procedure when no reusable current determination is available. Apply the supplied compact frame-assessment rules to the user's latest direction and conversation context.
+Use this procedure when there is **no established working state**.
 
-1. Read the user's latest message in context. Obey any instruction to stop, limit work or withdraw permission immediately.
-2. Identify the intended working mode using the compact rules.
-3. For GOVERNED, identify the exact roadmap, change or improvement intended by the owner and the workflow the owner has authorized. Record the applicable direction in authority.provenance. An exact owner-named target does not require loading the complete target catalog merely to repeat that identity.
-4. If the intended mode, target, entry, required permission or applicability cannot be resolved confidently from the compact rules and current context, run `./osgk governance.confirm-frame establish` without `--state` and follow its complete Resolve Frame instructions before dependent work.
-5. Once the determination is complete and authorized, submit it to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply target, authorized entry and provenance. For READ-ONLY, OPERATE or DIRECT, supply only workingMode.
-6. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.
+Establishment requires authentic owner direction sufficient for the determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-Example semantic input for authorized governed work:
+1. Apply the Frame Decision Rules to the latest owner direction and conversation context. Obey stops, reduced scope and withdrawn permission immediately. Determine the working mode and, for GOVERNED, target, authorized entry and provenance.
 
-```json
-{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"foo"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan a new change named foo."]}}}
-```
+2. If DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the owner's informed bounded DIRECT choice unless already clearly supplied.
 
-For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+3. If there is not enough clarity or information to determine the working mode or GOVERNED frame, use any applicable escalation:
 
-For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+   - **Owner clarification:** ask the specific missing decision or approval. End the response with exactly:
 
-```json
-{"workingMode":"operate"}
-```
+     `Governance clarification: <specific question>?`
 
-```json
-{"workingMode":"direct"}
-```
+     Approval authorizes only the proposed step. Rejection grants none. If the answer remains unclear, ask a new explicit question.
 
-```json
-{"workingMode":"read-only"}
-```
+   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
+
+     Treat the result as evidence only. If archive conflict or detailed source coverage materially affects the determination, inspect the structured `--json` result. If ambiguity remains, ask the owner.
+
+4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the canonical Submission section. Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
+
+5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.

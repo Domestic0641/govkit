@@ -35,7 +35,13 @@ governance.after-validation-direct
 
 ## Agent instructions
 
-Ensure the actual action scope has explicit user direction or approval. If that approval is already clear, continue the approved work without asking again. Otherwise confirm the missing scope or permission with the user first. Preserve placement, overlap, security, publication and artifact-owner safeguards.
+# After validation — DIRECT
+
+The DIRECT determination does not authorize arbitrary project-changing work.
+
+Ensure the requested scope is covered by the owner's informed bounded DIRECT approval. New protected implications require a new informed owner decision.
+
+Preserve applicable placement, overlap, security, publication and artifact-owner safeguards.
 
 ## Editable sources
 

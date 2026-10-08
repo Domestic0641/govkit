@@ -9,7 +9,7 @@ This is a realistic source-derived walkthrough, not a live-agent transcript. Eve
 
 An owner wants an agent to Execute an already reviewed change called example-change. The worktree is on change/example-change. First we start with no usable confirmation history, then submit a resolved determination, then continue on a later turn. This example does not grant permission or prove that an agent actually followed the instructions.
 
-Managed AGENTS requires confirmation before answers or dependent work. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. A fresh retrieve supplies compact Establish. Clear complete authorized states may submit directly; material uncertainty requires full Resolve through establish without state.
+Managed AGENTS requires confirmation before answers or dependent work. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. A fresh retrieve supplies Establish. Clear complete authorized states may submit directly; uncertainty requires owner clarification or pure on-demand target evidence.
 
 ## 1. The agent starts confirmation
 
@@ -23,7 +23,7 @@ A new user turn asks for work on an example change. No usable prior determinatio
 
 ### Command observes and checks
 
-The command reads repository/worktree/branch and checks the Pi session context. There is no reusable determination. Compact Establish requests branch only; native GOVERNED submission independently qualifies current target evidence.
+The command reads repository/worktree/branch and checks the Pi session context. There is no reusable determination. Establish requests branch only; native GOVERNED submission independently qualifies current target evidence.
 
 Command-owned observations: `repository.identity`, `worktree.identity`, `git.branch`. These precede action selection and are not internal action facts.
 
@@ -40,9 +40,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
-| Rule: compact frame assessment | [Canonical section](../../../standards/governed-routing.md#compact-frame-assessment); body inserted. |
-| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
-| Rule: establish a governed frame | [Canonical section](../../../standards/governed-routing.md#establish-a-governed-frame); link delivered, body not inserted. |
+| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); body inserted. |
 
 ### What the agent receives
 
@@ -62,100 +60,111 @@ governance.establish-frame
 
 ## Agent instructions
 
-**Establish or update the working state**
+# Establish Working State
 
-Use this procedure when no reusable current determination is available. Apply the supplied compact frame-assessment rules to the user's latest direction and conversation context.
+Use this procedure when there is **no established working state**.
 
-1. Read the user's latest message in context. Obey any instruction to stop, limit work or withdraw permission immediately.
-2. Identify the intended working mode using the compact rules.
-3. For GOVERNED, identify the exact roadmap, change or improvement intended by the owner and the workflow the owner has authorized. Record the applicable direction in authority.provenance. An exact owner-named target does not require loading the complete target catalog merely to repeat that identity.
-4. If the intended mode, target, entry, required permission or applicability cannot be resolved confidently from the compact rules and current context, run `./osgk governance.confirm-frame establish` without `--state` and follow its complete Resolve Frame instructions before dependent work.
-5. Once the determination is complete and authorized, submit it to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply target, authorized entry and provenance. For READ-ONLY, OPERATE or DIRECT, supply only workingMode.
-6. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.
+Establishment requires authentic owner direction sufficient for the determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-Example semantic input for authorized governed work:
+1. Apply the Frame Decision Rules to the latest owner direction and conversation context. Obey stops, reduced scope and withdrawn permission immediately. Determine the working mode and, for GOVERNED, target, authorized entry and provenance.
 
-```json
-{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"foo"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan a new change named foo."]}}}
-```
+2. If DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the owner's informed bounded DIRECT choice unless already clearly supplied.
 
-For standalone information, use `{"workingMode":"read-only"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.
+3. If there is not enough clarity or information to determine the working mode or GOVERNED frame, use any applicable escalation:
 
-For non-governed modes, omit `frame` entirely. These are complete semantic inputs:
+   - **Owner clarification:** ask the specific missing decision or approval. End the response with exactly:
 
-```json
-{"workingMode":"operate"}
-```
+     `Governance clarification: <specific question>?`
 
-```json
-{"workingMode":"direct"}
-```
+     Approval authorizes only the proposed step. Rejection grants none. If the answer remains unclear, ask a new explicit question.
 
-```json
-{"workingMode":"read-only"}
-```
+   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
+
+     Treat the result as evidence only. If archive conflict or detailed source coverage materially affects the determination, inspect the structured `--json` result. If ambiguity remains, ask the owner.
+
+4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the canonical Submission section. Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
+
+5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.
 
 
-## Compact frame assessment
+## Frame Decision Rules
 
-Use these rules for ordinary confirmation when the applicable working state can be determined clearly from authentic owner direction, conversation context and any current determination. Obey stops, reduced scope and withdrawn permission immediately. When the intended mode, governed target, authorized entry, required permission or applicability cannot be resolved confidently from these rules, use the complete Governance rules and target-acquisition evidence before dependent work.
+Use these rules to determine the working mode and, for GOVERNED work, its frame.
 
-**Working modes**
+### Working mode
 
-Project capabilities are what the project's software, tools, applications or services enable users to do. Protected project meaning is the project's agreed requirements, behavior, architecture, policies and workflow rules. Changing their substance counts even when the change is only to documentation.
+Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behavior, architecture, policies and workflow rules that define or govern those capabilities. Substantive changes to protected project meaning are project-changing work even when made only in documentation.
 
-- GOVERNED develops or changes project capabilities or protected project meaning through governed lifecycle workflows, with a roadmap, change or improvement target.
-- OPERATE uses established project capabilities for their accepted purposes, including intended operational effects.
-- DIRECT develops or changes project capabilities or protected project meaning outside GOVERNED mode, through actions directly instructed and approved by the user within the session.
-- READ-ONLY covers standalone questions or information requests that do not mutate files and are outside the context of GOVERNED, OPERATE or DIRECT work.
+- **GOVERNED** develops or changes project capabilities or protected project meaning through governed lifecycle workflows.
+- **OPERATE** uses an established capability for its accepted purpose. Changing its behavior or contract is project-changing work.
+- **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
+- **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-Governed intent can be clear before the exact target or workflow is known. Resolve missing information rather than selecting another mode to avoid clarification.
+Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
 
-Using an established project capability within governed work remains part of that work. Related questions or inspection, including questions about another target, do not change its mode or target unless the user directs work there. Questions and refinements within already-authorized OPERATE or DIRECT activity likewise retain that activity. A different standalone information topic may remain READ-ONLY.
+### GOVERNED frame
 
-**Governed target and authorized entry**
+A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
 
-For GOVERNED work, identify the exact roadmap, change or improvement intended by the owner. Explicit owner meaning outranks branch names. A branch is evidence, not an instruction to select its target. When a current frame remains applicable, retain its target for related continuing work unless authentic owner direction changes it.
+#### Target
 
-When authentic owner direction clearly identifies an exact target, use that target subject to current native qualification. If target identity or kind is ambiguous, target discovery is needed, existence or archive evidence matters to the decision, or available evidence conflicts, use the complete Governance rules and target-acquisition evidence rather than choosing from branch context.
+The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
 
-Select the workflow authorized by the owner's request:
+Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
 
-| User intent | Compatible target | Authorized workflow |
+If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
+
+| Target type | Definition |
+| --- | --- |
+| **Roadmap** | A strategic objective covering project priorities, sequencing, dependencies or coordinated changes. |
+| **Improvement** | An opportunity to investigate or record, such as a feature, enhancement or defect. |
+| **Change** | A bounded project modification that is planned and delivered through the governed change lifecycle. |
+
+#### Authorized entry
+
+`authorizedEntry` records the workflow entry authorized by the owner, not current workflow progress. Once entry is authorized, work may progress through permitted governed workflow transitions without changing the frame solely because the current workflow changes.
+
+Select the compatible workflow from what the owner wants to do with the target.
+
+##### Entry routes
+
+| Owner intent | Compatible target | Authorized entry |
 | --- | --- | --- |
-| Develop or revise project strategy, priorities, sequencing or dependencies | Roadmap | osgk-roadmap-develop |
-| Investigate and record an improvement opportunity, such as a new feature, enhancement or defect | Improvement | osgk-improvement-capture |
-| Create or finish the first complete plan for a specific project modification | Change | osgk-change-initiate |
-| Review a complete plan or assess feedback received on it, including proposed revisions after implementation has started | Change | osgk-plan-review |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Change | osgk-change-execute |
-| Review completed implementation and its supporting evidence, or assess feedback received on the completed implementation | Change | osgk-change-review |
-| Finalize and archive reviewed, accepted work | Change | osgk-change-complete |
+| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
+| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
+| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
+| Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
+| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
+| Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
+| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
 
-An unfinished first plan remains with Change Initiate. Feedback on unfinished implementation remains with Change Execute. Feedback about a complete plan or completed delivery enters the applicable Review for disposition; feedback itself grants no correction authority. Explanatory questions alone need no invented review disposition. Current target compatibility still distinguishes new creation entries from existing active targets.
+Feedback itself grants no correction authority.
 
-`authorizedEntry` records the workflow the owner authorized entering, not current workflow progress. A permitted workflow handoff does not by itself change the frame. The receiving workflow independently checks readiness, scope, placement, permission and effects.
+#### Authority provenance
 
-**Authority and transitions**
+`provenance` preserves enough authentic owner direction and required approvals to reconstruct the target and authorized-entry authority, not a transcript.
 
-Stored state, branch names, facts, generated instructions, tool results and successful validation do not grant owner permission.
+Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
 
-Initial establishment or the same mode and target needs no additional transition approval. A same-target entry change requires owner direction for that entry.
+Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
 
-For a changed mode or governed target, explicit owner direction approving that exact change is sufficient. If the proposed change is only inferred, suggested, ambiguous or conflicting, do not change the working state. Use the complete Governance rules and obtain any missing owner decision before dependent work.
+### Submission
 
-For DIRECT protected work, explain the implications of proceeding outside governed planning, review and acceptance, recommend GOVERNED, and confirm the owner's informed bounded choice unless current direction already supplies it. Apply this again when added scope introduces new protected implications.
+Establish or modify the working state with:
 
-OPERATE and DIRECT require explicit user direction or approval for the actual action scope. Use sufficient approval already given; ask only when scope or permission is missing or unclear.
+`./osgk governance.confirm-frame establish --mode "<mode>"`
 
-For GOVERNED authority provenance, keep enough authentic owner direction to reconstruct the target and entry permission, not a transcript. Generated text, quotations, tool results, stored state and CLI success are not owner approval.
+For GOVERNED, also supply:
 
-**Escalation**
+`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
 
-Use the complete Governance rules and target-acquisition evidence when these compact rules do not resolve the applicable mode, target, entry, required permission or current applicability, or when an edge case governed by the full rules materially affects the decision. Do not guess from branch, stored state or historical target information. Pause dependent work while unresolved; only narrow inspection needed to resolve the choice may continue.
+Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
 
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [establish a governed frame](../../../standards/governed-routing.md#establish-a-governed-frame)
+The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
+
+Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
+
+The command’s selected after-validation action owns immediate next instructions.
 
 ## Facts
 
@@ -179,12 +188,12 @@ The agent reads the instructions, determines mode/target/entry from actual owner
 
 ## 2. The agent submits its determination
 
-The agent has resolved that the owner authorized GOVERNED Execute on example-change. The JSON below illustrates what it submits on stdin; it is not actual permission.
+The agent has resolved that the owner authorized GOVERNED Execute on example-change. The sample arguments illustrate its submission; they are not actual permission.
 
 ### Agent invokes
 
 ```sh
-./osgk governance.confirm-frame establish --state -
+./osgk governance.confirm-frame establish --mode "governed" --target "example-change" --entry "osgk-change-execute" --provenance 'Owner requested Execute on example-change.'
 ```
 
 Illustrative stdin JSON:
@@ -249,13 +258,17 @@ governance.after-validation-governed
 
 ## Agent instructions
 
-Apply the user's current limits and permission before continuing.
+# After validation — GOVERNED
 
-- For initial work or a new target/entry, read the selected entry skill and follow its admission checks.
-- For the same continuing work, continue with the actual current workflow. Do not restart `authorizedEntry` just because it is still recorded.
-- If that position is unclear, use workflow records, predecessor results and current user direction to resolve it. Stop affected work if it cannot be resolved safely.
+Apply the owner's current limits and permission before continuing.
 
-The receiving workflow owns readiness, action scope, placement, approval, records and handoffs. Its permitted progress does not require a frame change.
+For initial work or a genuinely new target or authorized entry, read the selected entry skill and follow its admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather than restarting `authorizedEntry`.
+
+If the current workflow position is unclear, use workflow records, predecessor results and current owner direction. Stop affected work if it cannot be resolved safely.
+
+The receiving workflow owns readiness, scope, permission, placement, records, evidence and handoffs.
 
 </details>
 
@@ -283,18 +296,17 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 **Condition:** Reusable GOVERNED determination is available as context.
 
-**Selected route:** `continue-governed` → **action:** [continue-frame](continue-frame.review.md). The projection reads the same route entry that execution uses.
+**Selected route:** `continue-governed` → **action:** [continue-governed](continue-governed.review.md). The projection reads the same route entry that execution uses.
 
 ### Instructions are assembled
 
 | Ingredient | Source / delivery |
 | --- | --- |
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
-| Procedure | [continue-frame.md](../../../config/agent-actions/governance/procedures/continue-frame.md) |
+| Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
-| Rule: compact frame assessment | [Canonical section](../../../standards/governed-routing.md#compact-frame-assessment); body inserted. |
-| Rule: determine the current working mode and governed frame | [Canonical section](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame); link delivered, body not inserted. |
-| Rule: establish a governed frame | [Canonical section](../../../standards/governed-routing.md#establish-a-governed-frame); link delivered, body not inserted. |
+| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); body inserted. |
+| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); body inserted. |
 
 ### What the agent receives
 
@@ -312,83 +324,127 @@ History recorded: unknown. SAMPLE: native append pending; actual result supplied
 
 ## Selected action
 
-governance.continue-frame
+governance.continue-governed
 
 ## Agent instructions
 
-**Continue or change the working state**
+# Continue or Modify Working State
 
-Use this procedure when a reusable current determination is available. Apply the supplied compact frame-assessment rules to the user's latest direction, conversation context and current state.
+Use this procedure when a working state is already established.
 
-1. Read the user's latest message in context and obey stops, limits and withdrawn permission immediately.
-2. If the current mode and, for GOVERNED, target and authorized entry still apply, retain the current determination. Do not submit a new determination merely because a new message arrived. Questions, including questions about another target, do not themselves change the current frame.
-3. If the owner explicitly directs a different complete mode, target or entry and the compact rules resolve the changed state and any required approval, submit the complete determination using `./osgk governance.confirm-frame establish --state -`. Do not load full Resolve instructions solely because the working state changed.
-4. If applicability, target identity, entry, required permission or another material condition is unclear or conflicting, run `./osgk governance.confirm-frame establish` without `--state` and follow its complete Resolve Frame instructions before dependent work.
-5. For GOVERNED work, continue with the actual current workflow and its own scope and approval checks. authorizedEntry records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.
-6. For OPERATE or DIRECT, action-scope permission remains separate from the recorded mode. Use sufficient approval already given and ask only when scope or permission is missing or unclear. For DIRECT, retain applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.
-7. For READ-ONLY, continue the standalone answer or permitted inspection without mutation or operational effects. Reuse relevant understanding from the discussion. A different standalone topic does not by itself require a different mode.
+Any modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
+
+1. Apply the Frame Decision Rules to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
+
+2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
+
+3. If a modification is proposed, obtain any additional required approval:
+
+   - **Mode or target switch:** if the working mode or GOVERNED target would change, obtain explicit owner approval to switch from the current mode or target before submission. Merely naming the proposed destination is not sufficient.
+
+     Clear direction for another compatible authorized entry on the **existing GOVERNED target** requires no additional mode/target switch approval.
+
+   - **DIRECT:** if DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the informed bounded DIRECT choice.
+
+     One explicit owner answer may satisfy both the switch approval and DIRECT approval when it clearly covers both.
+
+4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+
+   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
+
+   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
+
+     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
+
+5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the canonical submission arguments. Follow the returned post-validation action. Do not continue under the previous state’s instructions.
+
+6. If no modification is required, follow the mode-specific continuation instructions supplied with this action.
 
 
-## Compact frame assessment
+## Frame Decision Rules
 
-Use these rules for ordinary confirmation when the applicable working state can be determined clearly from authentic owner direction, conversation context and any current determination. Obey stops, reduced scope and withdrawn permission immediately. When the intended mode, governed target, authorized entry, required permission or applicability cannot be resolved confidently from these rules, use the complete Governance rules and target-acquisition evidence before dependent work.
+Use these rules to determine the working mode and, for GOVERNED work, its frame.
 
-**Working modes**
+### Working mode
 
-Project capabilities are what the project's software, tools, applications or services enable users to do. Protected project meaning is the project's agreed requirements, behavior, architecture, policies and workflow rules. Changing their substance counts even when the change is only to documentation.
+Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behavior, architecture, policies and workflow rules that define or govern those capabilities. Substantive changes to protected project meaning are project-changing work even when made only in documentation.
 
-- GOVERNED develops or changes project capabilities or protected project meaning through governed lifecycle workflows, with a roadmap, change or improvement target.
-- OPERATE uses established project capabilities for their accepted purposes, including intended operational effects.
-- DIRECT develops or changes project capabilities or protected project meaning outside GOVERNED mode, through actions directly instructed and approved by the user within the session.
-- READ-ONLY covers standalone questions or information requests that do not mutate files and are outside the context of GOVERNED, OPERATE or DIRECT work.
+- **GOVERNED** develops or changes project capabilities or protected project meaning through governed lifecycle workflows.
+- **OPERATE** uses an established capability for its accepted purpose. Changing its behavior or contract is project-changing work.
+- **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
+- **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-Governed intent can be clear before the exact target or workflow is known. Resolve missing information rather than selecting another mode to avoid clarification.
+Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
 
-Using an established project capability within governed work remains part of that work. Related questions or inspection, including questions about another target, do not change its mode or target unless the user directs work there. Questions and refinements within already-authorized OPERATE or DIRECT activity likewise retain that activity. A different standalone information topic may remain READ-ONLY.
+### GOVERNED frame
 
-**Governed target and authorized entry**
+A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
 
-For GOVERNED work, identify the exact roadmap, change or improvement intended by the owner. Explicit owner meaning outranks branch names. A branch is evidence, not an instruction to select its target. When a current frame remains applicable, retain its target for related continuing work unless authentic owner direction changes it.
+#### Target
 
-When authentic owner direction clearly identifies an exact target, use that target subject to current native qualification. If target identity or kind is ambiguous, target discovery is needed, existence or archive evidence matters to the decision, or available evidence conflicts, use the complete Governance rules and target-acquisition evidence rather than choosing from branch context.
+The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
 
-Select the workflow authorized by the owner's request:
+Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
 
-| User intent | Compatible target | Authorized workflow |
+If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
+
+| Target type | Definition |
+| --- | --- |
+| **Roadmap** | A strategic objective covering project priorities, sequencing, dependencies or coordinated changes. |
+| **Improvement** | An opportunity to investigate or record, such as a feature, enhancement or defect. |
+| **Change** | A bounded project modification that is planned and delivered through the governed change lifecycle. |
+
+#### Authorized entry
+
+`authorizedEntry` records the workflow entry authorized by the owner, not current workflow progress. Once entry is authorized, work may progress through permitted governed workflow transitions without changing the frame solely because the current workflow changes.
+
+Select the compatible workflow from what the owner wants to do with the target.
+
+##### Entry routes
+
+| Owner intent | Compatible target | Authorized entry |
 | --- | --- | --- |
-| Develop or revise project strategy, priorities, sequencing or dependencies | Roadmap | osgk-roadmap-develop |
-| Investigate and record an improvement opportunity, such as a new feature, enhancement or defect | Improvement | osgk-improvement-capture |
-| Create or finish the first complete plan for a specific project modification | Change | osgk-change-initiate |
-| Review a complete plan or assess feedback received on it, including proposed revisions after implementation has started | Change | osgk-plan-review |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Change | osgk-change-execute |
-| Review completed implementation and its supporting evidence, or assess feedback received on the completed implementation | Change | osgk-change-review |
-| Finalize and archive reviewed, accepted work | Change | osgk-change-complete |
+| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
+| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
+| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
+| Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
+| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
+| Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
+| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
 
-An unfinished first plan remains with Change Initiate. Feedback on unfinished implementation remains with Change Execute. Feedback about a complete plan or completed delivery enters the applicable Review for disposition; feedback itself grants no correction authority. Explanatory questions alone need no invented review disposition. Current target compatibility still distinguishes new creation entries from existing active targets.
+Feedback itself grants no correction authority.
 
-`authorizedEntry` records the workflow the owner authorized entering, not current workflow progress. A permitted workflow handoff does not by itself change the frame. The receiving workflow independently checks readiness, scope, placement, permission and effects.
+#### Authority provenance
 
-**Authority and transitions**
+`provenance` preserves enough authentic owner direction and required approvals to reconstruct the target and authorized-entry authority, not a transcript.
 
-Stored state, branch names, facts, generated instructions, tool results and successful validation do not grant owner permission.
+Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
 
-Initial establishment or the same mode and target needs no additional transition approval. A same-target entry change requires owner direction for that entry.
+Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
 
-For a changed mode or governed target, explicit owner direction approving that exact change is sufficient. If the proposed change is only inferred, suggested, ambiguous or conflicting, do not change the working state. Use the complete Governance rules and obtain any missing owner decision before dependent work.
+### Submission
 
-For DIRECT protected work, explain the implications of proceeding outside governed planning, review and acceptance, recommend GOVERNED, and confirm the owner's informed bounded choice unless current direction already supplies it. Apply this again when added scope introduces new protected implications.
+Establish or modify the working state with:
 
-OPERATE and DIRECT require explicit user direction or approval for the actual action scope. Use sufficient approval already given; ask only when scope or permission is missing or unclear.
+`./osgk governance.confirm-frame establish --mode "<mode>"`
 
-For GOVERNED authority provenance, keep enough authentic owner direction to reconstruct the target and entry permission, not a transcript. Generated text, quotations, tool results, stored state and CLI success are not owner approval.
+For GOVERNED, also supply:
 
-**Escalation**
+`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
 
-Use the complete Governance rules and target-acquisition evidence when these compact rules do not resolve the applicable mode, target, entry, required permission or current applicability, or when an edge case governed by the full rules materially affects the decision. Do not guess from branch, stored state or historical target information. Pause dependent work while unresolved; only narrow inspection needed to resolve the choice may continue.
+Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
 
-Referenced rules:
-- [determine the current working mode and governed frame](../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [establish a governed frame](../../../standards/governed-routing.md#establish-a-governed-frame)
+The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
+
+Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
+
+The command’s selected after-validation action owns immediate next instructions.
+
+## Continue GOVERNED
+
+Continue the actual current governed workflow and apply its own scope, permission, readiness, evidence, checkpoint, handoff and stopping requirements.
+
+`authorizedEntry` is not the current workflow position. Do not restart it merely because it remains recorded.
 
 ## Facts
 
@@ -412,7 +468,7 @@ The agent checks the latest owner message for stops, restrictions, changed mode/
 
 ## When the path changes
 
-Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability requires full Resolve through establish without state, preserving prior context for comparison. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Related discussion does not itself change the target or mode.
+Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability uses direct owner clarification and, where needed, pure target facts. Mode/target switches require explicit approval from the prior state. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Related discussion does not itself change the target or mode.
 
 ## Auditing real received output
 

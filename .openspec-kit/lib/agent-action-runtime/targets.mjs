@@ -11,6 +11,14 @@ const ENTRIES = Object.freeze({
   'existing-change': ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review', 'osgk-change-complete'],
 });
 
+// Derive from the qualification contract; same-kind occurrences are not ambiguity.
+export function targetKindForEntry(entry) {
+  const kinds = new Set(Object.entries(ENTRIES).filter(([, entries]) => entries.includes(entry))
+    .map(([kind]) => kind.endsWith('-change') ? 'change' : kind));
+  if (kinds.size !== 1) throw coded('establishment-entry-invalid');
+  return [...kinds][0];
+}
+
 function coded(code) { return Object.assign(new Error(code), { code }); }
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
 function descriptiveTitle(text, identity) {
