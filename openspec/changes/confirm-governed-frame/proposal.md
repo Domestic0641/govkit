@@ -1,5 +1,12 @@
 # Current plan — single frame rules and conditional continuation
 
+The [post-establishment placement correction](design.md#stable-working-state-obligations-and-minimal-actions)
+controls stable mode obligations and reduced action policy. It extends generated
+Frame Decision Rules placement, superseding dynamic-only mode-fragment and
+post-validation policy wording below. Current facts/state, input assessment,
+transition approvals and native/lifecycle safeguards remain unchanged.
+
+
 This controls the final bounded simplification of `confirm-governed-frame`. The [owner-approved Stage 2 packet](findings.md#single-frame-rules-and-conditional-continuation--owner-approved-stage-2) owns the correction source, disposition and authority. [Design](design.md#single-frame-rules-and-selectively-composed-continuation) contains complete repository-local drafts, routes, preservation/removal map and delivery instructions. The [approved external correction](findings.md#external-single-frame-plan-review--approved-stage-2-correction) adopts the final condensed drafts, truthful text/JSON responsibilities and explicit source-correlation preservation. Earlier compact/full planning is historical at f5eaad7f; it grants no current implementation or model-test authority.
 
 The [generated stable-rules correction](design.md#generated-stable-rules-kernel)
@@ -220,3 +227,37 @@ omission; preserve safe self-contained delivery and leave the trial unresolved.
 No roadmap change, new action family, typed CLI change, activation or publication.
 Authorized route: Change Update -> Plan Review -> stop before separately approved
 Execute -> originating Change Review after completed authorized delivery.
+
+
+## Stable obligations and smaller actions — approved planning correction
+
+Generate the stable post-establishment/continuing-mode obligations alongside Frame
+Decision Rules in AGENTS, from one governed-routing source. Apply only the current
+mode and conditional initial/new-entry versus continuing GOVERNED obligations.
+Actions keep current state/unresolved status, facts and required assessment or
+clarification; post-validation keeps actual result/state and a short next-step
+prompt. Omit repeated stable policy only with matching actually loaded **both-section**
+kernel qualification. Manual/partial/unqualified serving retains complete common
+and matching-mode obligations. Preserve nine selectors, native validation,
+recording separation, owner permission and receiving gates. Complete replacement
+obligation and reduced-action drafts are in
+[the controlling realization](design.md#stable-working-state-obligations-and-minimal-actions).
+
+AE1 covers all nine full-effective versus self-contained views and mode selection,
+including conditional initial/new admission versus continuing-workflow resumption.
+AE2 current target/fact qualification stays source-scoped. AE3 extends loaded/source/
+retirement/recovery proof to both policy sections, including partial loading and
+new input, with no dropped native/question safeguard. AE4 covers canonical/generated
+ownership, consumer docs/journey, actual full-context sizes and root links. AE5
+actual host/model behavior remains separately gated; no preview implies support.
+HA1 owner can edit/regenerate one policy owner and inspect simpler actions; HA2
+retains admission/permission/read-only/stale-source safeguards; HA3 distinguishes
+full effective instructions, actual loading, source previews and total exposure.
+All AE/HA meanings remain pending delivery and independent owner acceptance.
+
+Same Item 1 outcome; no roadmap/status/order/dependency effect. Baseline complete
+self-contained serving is the safe simpler alternative. Static obligation placement
+may reduce action duplication but increase full-request exposure; preserve truthful
+accounting and stop unsupported omission rather than inventing infrastructure.
+Exact approval is planning correction → Plan Review → stop before expanded
+implementation, fixtures/models, actual host runs, activation or publication.

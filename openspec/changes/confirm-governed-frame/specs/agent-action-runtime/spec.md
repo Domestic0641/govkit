@@ -270,21 +270,23 @@ Confirmation SHALL NOT persist or require a transient `Next` frame field or stor
 
 ### Requirement: Successful establishment renders one canonical initial handoff
 
-Successful semantic validation of a submitted determination SHALL select the applicable declared governance.after-validation-* action and its complete procedure. Mode and qualified placement data SHALL derive from validated results; native history recording SHALL be reported separately, not implied by action naming. Its complete source-owned guidance SHALL present conditional genuine
+Successful semantic validation of a submitted determination SHALL select the applicable declared governance.after-validation-* action and its complete procedure. Mode and qualified placement data SHALL derive from validated results; native history recording SHALL be reported separately, not implied by action naming. Its complete effective source-owned guidance (generated common/matching obligations plus dynamic prompt, or self-contained fallback) SHALL present conditional genuine
 initial/new skill admission, same-continuing-work current-gate restoration and
 uncertain-position reconstruction. The agent SHALL qualify these branches from
 authentic conversation and workflow-owned records/predecessor results/direction;
 the runtime SHALL NOT infer them from entry or accept a trusted restoration flag.
 Entry routes SHALL remain the sole inventory; resolution SHALL validate member,
 route naming, safe real skill path/file/frontmatter and return route/path/display/
-purpose metadata. Substantive receiving instructions SHALL belong to the declared
+purpose metadata. Substantive receiving instructions SHALL belong to the canonical common/matching obligations and declared
 procedure, not resolver code. GOVERNED output SHALL show its validated non-null entry/skill, target/provenance and independent receiver gate; null entry SHALL be rejected before successful validation.
 Preserve current structured/readable values/effects and truthful actual placement/
 partial-recording diagnostics without storing workflow progress in the semantic frame.
 
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
+
 #### Scenario: Every canonical route receives the shared handoff
 - **WHEN** an initial or genuinely new GOVERNED destination with compatible non-null entry from the canonical Entry routes table is established successfully
-- **THEN** the declared post-validation procedure names the validated route/skill and conditionally instructs initial admission without granting readiness or effects
+- **THEN** the validated result names the route/skill and complete effective post-validation guidance conditionally instructs initial admission without granting readiness or effects
 
 #### Scenario: Null entry has no lifecycle handoff
 - **WHEN** submitted GOVERNED input has null authorizedEntry
@@ -499,7 +501,7 @@ The runtime SHALL expose its versioned structured invocation/result projection t
 
 ### Requirement: Instructions contain only referenced facts and rules
 
-Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL make Frame Decision Rules available in effective instructions and deliver git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL have the same rule body once in effective instructions plus exactly one dynamically delivered matching continuation fragment and reference the same Continue or Modify procedure. Other three mode fragments SHALL be absent. Four after-validation actions SHALL supply only immediate newly validated-mode instructions, not full reassessment or rules. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
+Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL make Frame Decision Rules available in effective instructions and deliver git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL have the same rule body once in effective instructions plus exactly one matching continuation obligation subsection in effective instructions and reference the same Continue or Modify procedure. Other three mode obligation bodies SHALL be absent from dynamic serving; the generated kernel contains all four conditional subsections. Four after-validation actions SHALL supply a minimal current validated-mode next-step prompt, without full reassessment; stable common/matching obligations SHALL remain available in effective instructions, with complete self-contained fallback. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
@@ -508,6 +510,8 @@ Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
 instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Unavailable catalog source
 - **WHEN** a selected target source cannot be inspected
@@ -519,7 +523,7 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 #### Scenario: Narrow mode continuation
 - **WHEN** Establish or a mode-specific continuation selector is selected
-- **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives only its matching mode fragment and no other mode fragment
+- **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives common/matching obligations in effective instructions and no other dynamic mode obligation body
 
 ### Requirement: Every failure states its fix
 Every failure the CLI prints SHALL include a `fix` line naming the exact next
@@ -554,6 +558,8 @@ the current result as established. Bounded necessary diagnosis and a freshly qua
 ### Requirement: Individually inspectable Governance action family
 
 The finite command descriptor SHALL derive member actions from validated route destinations without another family YAML inventory. Nine semantic instruction actions SHALL remain: Establish, four continue-* selectors and four mode-specific after-validation actions. Four continuation declarations SHALL reference one common procedure, identical Frame Decision Rules and only their respective fragment. Post-validation SHALL remain conditional and separate. Resolve and common all-mode Continue SHALL be absent. No new conditional renderer, variants, procedure template or routing framework is required. Actions own selected facts/data/rules; semantic owner judgment is not a pseudo-input. Default generated inspection SHALL expose actual command/routes/procedures/facts/rules/effects, with schema/source detail expandable; previews, actual facts and live results remain distinct. Pure catalog/formatting/target-facts observation SHALL create no determination/preparation/session/lock/network/model or lifecycle effect. GOVERNED qualification and receiving admission remain independently owned.
+
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Owner inspects post-validation guidance
 - **WHEN** an owner inspects a mode-specific post-validation action in the shared catalog
@@ -687,7 +693,7 @@ Successful submitted semantic determination SHALL select its mode-specific after
 
 ### Requirement: Command outcomes and action instructions have separate presentation
 
-Common presentation SHALL separate Command result, Selected action and Agent instructions in that order. Result reports current mode/frame/mechanical checks and actual recording separately from validation/durability. Procedures describe next behavior, not accomplished effects. Action declarations use one visible facts list, separate from safety/routing observations. Establish and each continuation SHALL have one identical Frame Decision Rules body in effective instructions; continuation adds exactly one mode fragment through the existing declarative include mechanism. All four selectors share one maintained common procedure. Four post-validation actions SHALL omit rules/reassessment and retain immediate scope/permission/receiving admission. No semantic prepared/Resolve outcome or fifth mode is added. Pure target facts SHALL report repository evidence and limitations without a semantic action/authority claim.
+Common presentation SHALL separate Command result, Selected action and Agent instructions in that order. Result reports current mode/frame/mechanical checks and actual recording separately from validation/durability. Procedures describe next behavior, not accomplished effects. Action declarations use one visible facts list, separate from safety/routing observations. Establish and each continuation SHALL have one identical Frame Decision Rules body in effective instructions; continuation selects common and exactly one matching mode obligation subsection through the existing declarative include mechanism, with omission only under qualified loaded composition. All four selectors share one maintained common procedure. Four post-validation actions SHALL omit full reassessment and retain scope/permission/receiving admission through generated common/matching obligations plus a minimal dynamic prompt, or complete self-contained fallback. No semantic prepared/Resolve outcome or fifth mode is added. Pure target facts SHALL report repository evidence and limitations without a semantic action/authority claim.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
@@ -696,6 +702,8 @@ Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
 instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Owner reads a submitted determination
 - **WHEN** a valid submission selects its post-validation action
@@ -796,7 +804,9 @@ claiming provider acceptance, semantic compliance or disk durability. Failed aut
 
 ### Requirement: Single frame rules and selectively composed continuation have distinct owners
 
-Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNED target/authorized entry/provenance and submission syntax. Establish SHALL own fresh-state steps; one shared Continue or Modify procedure SHALL own established-state retention/modification, approvals, clarification, on-demand evidence, submission and stops. Four continuation fragments SHALL own selectively delivered current-mode consequences. Four after-validation procedures SHALL own immediate newly validated-mode instructions, without loading reassessment. Target facts SHALL be pure repository evidence, not another instruction/exception layer. Automatic and manual serving SHALL share actual sources; the adapter SHALL contain no semantic copy. Resolve and stateful no-state semantic preparation SHALL be removed; private pre-model assembly/receipts and retirement after successful validation SHALL remain. Semantic submission independently validates current evidence with no preparation prerequisite.
+Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNED target/authorized entry/provenance and submission syntax. Establish SHALL own fresh-state steps; one shared Continue or Modify procedure SHALL own established-state retention/modification, approvals, clarification, on-demand evidence, submission and stops. One canonical Working-state obligations section SHALL own stable common and conditional mode consequences, generated alongside Frame Decision Rules. Four continuation selectors SHALL select common and matching obligations in effective instructions. Four after-validation procedures SHALL retain a minimal newly validated-mode prompt without reassessment; self-contained fallback SHALL include common/matching obligations. Target facts SHALL be pure repository evidence, not another instruction/exception layer. Automatic and manual serving SHALL share actual sources; the adapter SHALL contain no semantic copy. Resolve and stateful no-state semantic preparation SHALL be removed; private pre-model assembly/receipts and retirement after successful validation SHALL remain. Semantic submission independently validates current evidence with no preparation prerequisite.
+
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Ordinary actions share one rule body
 - **WHEN** fresh Establish or any reusable-mode Continue is delivered
@@ -812,11 +822,11 @@ Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNE
 
 #### Scenario: Only applicable mode continuation is delivered
 - **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once in effective instructions and only that dynamic mode fragment, using the existing include engine
+- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once in effective instructions and only its matching mode obligations in effective instructions, using the existing include engine
 
 #### Scenario: Post-validation stays mode-specific
 - **WHEN** submitted mode passes independent validation
-- **THEN** only its matching after-validation action supplies immediate instructions without common reassessment or other mode actions
+- **THEN** only its matching after-validation action supplies a minimal prompt with common/matching obligations available in effective instructions, without common reassessment or other dynamic mode bodies
 
 
 ### Requirement: Local target coverage and truthful branch placement
@@ -888,7 +898,9 @@ When semantic submission follows model-visible Governance instructions, its sour
 
 ### Requirement: Generated stable rules preserve complete effective instructions
 
-The stable Frame Decision Rules SHALL have one maintained source in governed-routing.md and SHALL be generated into managed AGENTS through existing generation/distribution. Conditional procedures, current state/unresolved status, facts, restrictions and mode consequences SHALL remain outside the static rule body. Actual loaded kernel plus dynamic delivery SHALL preserve canonical self-contained meaning. Duplicate omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”. Complete fallback MAY repeat unqualified host-loaded text; it SHALL NOT claim exactly-one qualified exposure or omit required rules merely to avoid that possible duplication. Required work-context wording SHALL remain source-owned rather than adapter-authored semantic policy; only demonstrated redundant content MAY be removed. Canonical/generated links/anchors and root/template consumers SHALL remain coherent. Burden SHALL account for complete per-request static plus dynamic exposure; fewer dynamic bytes or a cache assumption SHALL NOT establish savings, billing or default readiness.
+The stable Frame Decision Rules SHALL have one maintained source in governed-routing.md and SHALL be generated into managed AGENTS through existing generation/distribution. Input-assessment/transition procedures, current state/unresolved status, facts and authentic restrictions SHALL remain dynamic. Stable common and conditional mode obligations SHALL be generated alongside Frame Decision Rules from one canonical owner; their presence SHALL NOT establish current mode, authority or admission. Actual loaded kernel plus dynamic delivery SHALL preserve canonical self-contained meaning. Duplicate omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”. Complete fallback MAY repeat unqualified host-loaded text; it SHALL NOT claim exactly-one qualified exposure or omit required rules merely to avoid that possible duplication. Required work-context wording SHALL remain source-owned rather than adapter-authored semantic policy; only demonstrated redundant content MAY be removed. Canonical/generated links/anchors and root/template consumers SHALL remain coherent. Burden SHALL account for complete per-request static plus dynamic exposure; fewer dynamic bytes or a cache assumption SHALL NOT establish savings, billing or default readiness.
+
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
@@ -909,3 +921,26 @@ The stable Frame Decision Rules SHALL have one maintained source in governed-rou
 #### Scenario: Unresolved assessment or manual recovery
 - **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
 - **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed
+
+
+### Requirement: Stable working-state obligations support minimal actions
+
+Working-state obligations SHALL have one maintained governed-routing source containing common and four conditionally applicable mode subsections and SHALL be generated into managed AGENTS alongside Frame Decision Rules. Only the actually established/validated mode's obligations SHALL apply. GOVERNED initial/new target or entry SHALL require independent receiving admission; continuing work SHALL resume its actual workflow rather than restart recorded entry. OPERATE and DIRECT SHALL retain sufficient accepted-purpose or informed bounded permission; new protected DIRECT implications SHALL require informed owner decision; READ-ONLY SHALL forbid mutation/operational effects. Kernel presence SHALL NOT establish state, permission, workflow progress or completed assessment.
+
+Nine finite selectors and existing routes SHALL remain. Establish/shared Continue SHALL retain current-input assessment, required approvals/clarification, facts/submission and stops; post-validation SHALL retain actual validation result/state and a minimal mode-specific next-step prompt without reassessment. Dynamic duplicate policy MAY be omitted only when both complete generated sections actually loaded match current canonical/generated/native context under “Dynamic rule omission requires matching actual loaded context”. Missing/partial/unqualified loading SHALL retain complete self-contained common/matching obligations, with other three mode bodies absent from dynamic serving. Known stale loading SHALL refuse reliance or require qualified reconstruction, including after retirement/compaction. No new engine, policy copy, load receipt/store, provider rewrite or mandatory per-turn read SHALL be introduced. Actual native persistence and independent receiving admission SHALL remain separate from semantic validation. Complete per-request static/dynamic exposure SHALL be counted; smaller actions SHALL NOT imply savings or acceptance.
+
+#### Scenario: Both generated policy sections match actual loading
+- **WHEN** current qualified host/native context contains matching Frame Decision Rules and complete Working-state obligations
+- **THEN** dynamic actions retain current input/result/state/facts and required decisions without duplicate stable policy, and only current-mode obligations apply
+
+#### Scenario: Partial kernel retains full fallback
+- **WHEN** Frame Decision Rules match but working-state obligation loading is absent or unqualified
+- **THEN** obligation omission is unavailable and self-contained common/matching obligations remain, without missing admission or permission safeguards
+
+#### Scenario: Newly validated GOVERNED state does not grant admission
+- **WHEN** GOVERNED validation succeeds for initial/new entry or continuing work
+- **THEN** initial/new entry passes its receiving gate while continuing work resumes actual progress, and neither validation nor native recording grants effect permission
+
+#### Scenario: All mode scopes survive reduced action text
+- **WHEN** an action is shortened using matching loaded policy
+- **THEN** OPERATE scope, informed bounded DIRECT/new implications and READ-ONLY no-effects remain binding; unresolved assessment still stops dependent work

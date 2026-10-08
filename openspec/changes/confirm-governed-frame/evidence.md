@@ -17679,3 +17679,56 @@ at 25aded59d410bffd1180883dcca89b7776ff08b8; schema-reported complete plan and A
 four post-validation modes and shared Continue were inspected; no further source
 mutation or host observation. Feedback Item POST-ESTABLISH-01 preserves disposition,
 protected meaning, consequences, exact paths, authority and review return.
+
+
+## Post-establishment Change Update — coherent plan return
+
+Consumed Feedback Item POST-ESTABLISH-01 at qualified Stage 2 predecessor 2b671e9b,
+linked from immutable partial-placement base 25aded59. Changed only existing proposal,
+design, tasks and three schema-reported delta specs. Design's controlling
+stable-working-state-obligations-and-minimal-actions section contains the complete
+canonical common/four-mode draft, exact fallback extraction boundaries and four
+fixed-label minimal post-validation draft shape. No executor must invent an engine,
+policy source, migration or consequence from checkbox shorthand. Existing 65/67
+units point to it; Task 66 and all checked history remain byte-identical.
+
+The introduced common section now contains all no-state/no-assessment/no-permission
+orientation itself, so common-plus-selected-mode fallback cannot lose parent-only
+constraints. This was corrected during production, not deferred to Execute.
+Sync-owned requirement blocks, including initial handoff and all physical fragment/
+post-validation wording, now distinguish full effective instructions from dynamic
+bytes. No normative exception depends on discarded introductory prose. The new
+ADDED Stable working-state obligations support minimal actions requirement owns
+the shared composition constraint; existing owners cross-reference it exactly.
+
+OpenSpec Show/strict validation at 1.8.0 pass. Direct predecessor scenario inventory
+has no removed requirement/scenario names; accepted MODIFIED sets preserved:
+22/22,17/17,11/11,4/4. All eight qualification REMOVED names still have accepted
+counterparts. Runtime remains ADDED, with four additional new-obligation scenarios;
+no ADDED accepted-name collision. skip_specs absent/false remains correct.
+Canonical Documentation Plan/Evidence and Acceptance Plan remain unique; AE1–AE5
+and HA1–HA3 are supplements, not replacement identities. Full CLI ledger 39/55;
+no fixture/model/host/activation/publication/roadmap/accepted-spec mutation.
+
+Same-context rewrite targets: proposal owner result/AE-HA supplement; design
+controlling result, full obligation/minimal prompt drafts, fallback/proof and
+Documentation Plan supplement; affected requirement paragraphs/scenarios; changed
+65/67 task indexing; Stage 2/Update and final handoff records. Proposal/design were
+simplified into result → source draft → dynamic/fallback behavior → loading/proof →
+consumer/task map. Draft precision substantially retained for native source,
+conditional admission and permission distinctions; common orientation moved to
+its actual fallback extraction boundary. Specs name effective composition rather
+than blanket physical inclusion. Tasks retain concrete predecessor detail with
+one precise superseding local locator; historic checkboxes/Task 66 retained for
+byte fidelity. Records distinguish planning correction from partial source delivery.
+No unresolved protected meaning was guessed; formal review remains independent.
+
+Factual handoff: plan mutation owns proposal/design/tasks/three specs/evidence only;
+Stage 2 predecessor owns findings/evidence. Preserve 25aded59 and 2b671e9b. New
+update-prefixed successor is returning to Plan Review automatically, with
+scope limited to stable-policy relocation and source-owned minimal action prompts.
+Invalidated: dynamic-only mode/post-validation placement and old kernel-only
+loaded/parity/exposure assumptions. Preserved: native/target/CLI/recording/question/
+manual recovery/permission gates and historical evidence. Both-section loaded
+qualification, host feasibility, actual savings and all independent acceptance
+remain unproved. Review does not authorize expanded implementation.

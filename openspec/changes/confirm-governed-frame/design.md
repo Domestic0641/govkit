@@ -1,5 +1,12 @@
 # Current design — simple commands, actions and shared mechanics
 
+The [post-establishment placement correction](design.md#stable-working-state-obligations-and-minimal-actions)
+controls stable mode obligations and reduced action policy. It extends generated
+Frame Decision Rules placement, superseding dynamic-only mode-fragment and
+post-validation policy wording below. Current facts/state, input assessment,
+transition approvals and native/lifecycle safeguards remain unchanged.
+
+
 This is the sole controlling design, including the final owner-approved single-frame correction. [Owner feedback, direction and audit](evidence/action-framework-owner-proposal.md#owner-feedback-and-simplified-action-plan--2026-10-05) distinguish owner requests from assistant realization. [Proposal](proposal.md) owns the outcome and evidence plan. The [external findings and approved realization](findings.md#external-s1-simplification-return-2026-10-05) supplement this current design; predecessor material is linked in the history index.
 
 The [generated stable-rules correction](design.md#generated-stable-rules-kernel)
@@ -1464,3 +1471,174 @@ thin-managed-entry placement, not a second independent rule draft. The accepted
 canonical Frame Decision Rules draft above remains the full generated body.
 Only mechanical link/heading adaptation is allowed; semantic divergence returns
 to Review. Planning-only Update -> Plan Review -> stop before Execute.
+
+
+## Stable working-state obligations and minimal actions
+
+### Result, boundary and canonical ownership
+
+Generate stable post-establishment and continuing-mode obligations into managed
+AGENTS alongside Frame Decision Rules. Maintain both only in governed-routing.md.
+The agent applies only the subsection for its actually established/validated mode;
+loading all four subsections establishes neither that mode nor permission. Keep
+initial/new GOVERNED entry admission conditional, and resume actual workflow
+progress for continuing work. This section supersedes the generated-kernel section's
+restriction that all mode consequences and immediate post-validation policy stay
+dynamic. It does not move human-input assessment, transition approval/clarification,
+on-demand facts, current state/authority, mutable facts or conditional recovery into
+the kernel. Native compatibility/current target/source validation and receiving
+workflow gates remain independent.
+
+Preserve nine finite action IDs/routes. Do not interpret “simplify actions” as
+permission to collapse/remove selectors, invent a conditional renderer or change
+CLI/results/contracts. Retain current typed submission and honest validation versus
+recording. Static placement is a trial, not proven supported loading or savings.
+
+### Complete canonical obligation draft
+
+Replace the four maintained Continue mode bodies by this single section, merging
+the stable existing post-validation policy without independently maintained copies.
+Preserve existing continue-* anchors, and introduce a common-only subsection so
+self-contained fallback can select common plus exactly one mode. Generate the
+whole parent section into managed AGENTS with existing root-link adaptation.
+
+```markdown
+## Working-state obligations
+
+### Working-state obligations common
+
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
+
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
+### Continue GOVERNED
+
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
+
+### Continue OPERATE
+
+The OPERATE determination does not itself authorize an operation. Ensure the
+requested accepted-purpose operation and its scope have sufficient owner direction
+or approval, then follow applicable operational procedures and safeguards.
+
+If the request changes capability behavior, its contract or protected project
+meaning, modify the working state before acting.
+
+### Continue DIRECT
+
+The DIRECT determination does not authorize arbitrary project-changing work.
+Ensure the requested scope remains covered by the owner's informed bounded DIRECT
+approval. New protected implications require a new informed owner decision.
+
+Preserve applicable placement, overlap, security, publication and artifact-owner
+safeguards.
+
+### Continue READ-ONLY
+
+Continue the standalone answer or inspection without mutation or operational
+effects. If the request instead belongs to GOVERNED, OPERATE or DIRECT work,
+modify the working state before acting.
+```
+
+The common subsection contains the complete no-state/no-assessment/no-permission
+boundary. Fallback includes that exact common subsection and its selected mode,
+not the whole all-mode parent. Changes to obligation meaning return to Review,
+not editorial guessing.
+
+### Dynamic action shape and full fallback
+
+Establish and the shared Continue procedure still perform current-input assessment,
+clear DIRECT/switch approvals, exact one-use clarification, pure evidence lookup,
+submission and dependent-work stops. Reduce only repeated stable policy already
+present in the qualified loaded kernel. They still report state or unresolved
+status and current declared facts. Each Continue selects common plus its matching
+mode obligations; the other three mode bodies remain absent from dynamic serving.
+The exact native unfinished-question exception remains unchanged.
+
+The four post-validation selectors retain their existing identities. Their reduced
+procedure drafts are the following, with MODE replaced by that selector's fixed
+mode label, not a runtime templating framework:
+
+```markdown
+# After validation — MODE
+
+Proceed under the successfully validated MODE state shown in Command result.
+Apply the matching Working-state obligations, including current owner limits and
+independent receiving admission. Validation does not establish native persistence
+or authorize effects.
+```
+
+These drafts are not the full manual fallback. Declarations/shared serving must
+make common and exactly the matching mode obligations available once in effective
+instructions: qualified matching loaded kernel plus this short dynamic prompt, or
+self-contained serving including canonical common/matching bodies. No Frame
+Decision Rules reassessment is added to post-validation merely to provide fallback.
+Do not remove existing permission/admission/read-only safeguards on unqualified
+hosts. No semantic policy is copied into the adapter or hard-coded in a renderer.
+
+### Loading, recovery and proof
+
+Extend existing actual-loaded qualification to **both** generated policy sections,
+including common and every conditional mode branch. Frame Decision Rules matching
+alone cannot permit omission of working-state obligations. Actual session/worktree/
+context evidence must match canonical and generated content; disk hashes and a
+preview do not qualify it. Missing/partial/unqualified kernel keeps complete
+self-contained required instructions. Known loaded-A/source-B drift refuses or
+requires explicitly qualified reconstruction, including after retirement/compaction.
+No new load receipt/store/controller, provider rewrite or mandatory per-turn read.
+Unsupported seam returns the exact limitation before omission, not a silent redesign.
+Existing source/native/question/manual-success/target protections remain intact.
+
+Gate 1 presents both generated sections, all nine full fallback and intended
+qualified-minimal views, full effective composition, current/unresolved state and
+entry/work/new-input lifetime. Show conditional GOVERNED initial-versus-continuing
+behavior and each mode's actual permission boundary. Preview is not actual loading.
+After explicit owner rendered review and execution authority, existing Gate 2
+fixtures cover matching full kernel, absent/partial kernel, loaded-A/source-B drift,
+new human/steering input and unresolved/manual recovery. Add affected initial/new
+entry versus continuing GOVERNED, insufficient OPERATE scope, DIRECT new protected
+implications and READ-ONLY no-effects checks within existing apparatus. Preserve
+all 29 migration obligations; do not reopen unchanged native/target/CLI proof.
+Actual host observation, live/model correctness, activation and A/B remain separate
+authority/readiness gates. No task closes on this planning correction.
+
+Account for all static and dynamic text in every request, including four conditional
+branches exposed statically, internal cycles, fallback duplication and recovery.
+Recompute R as Frame Decision Rules plus working-state obligations. The previous
+5,075-character body and 6R→14R illustration are predecessor facts, not the new
+body size or a savings forecast. Report characters/bytes separately from tokenizer,
+cache, latency and cost; an action-text reduction is not total-request improvement.
+
+### Documentation Plan supplement and execution index
+
+Canonical governed-routing owns obligation meaning and source anchors. Existing
+managed generator/template/root are generated synchronized consumers; preserve
+project introduction/publication policy and entry/footer/recovery duties. Existing
+runtime guide owns full effective composition, editing/regeneration, missing/stale
+fallback and exposure limits. Pi guide states only its supported loading seam and
+local limits. Getting-started keeps practical orientation and points to runtime;
+current owner/journey generator shows minimal versus self-contained views and
+validation versus recording. Existing testing guide/inventory adds changed
+composition/current-source/mode-boundary triggers, not a new proof platform.
+
+Apply this exact section to 65.1/65.7 and 67.1 (canonical/generated placement),
+65.2/65.3 (assessment with common/matching effective obligations), 65.4 (minimal
+post-validation plus complete fallback), 65.6 (both-section actual loaded binding),
+65.8/67.4 (full effective proof and preserved migration), and 67.2 (views/exposure).
+Task 66's parser/interface and checked historical tasks remain unchanged.
+Rollback preserves 25aded59 and earlier lineage; do not erase prior evidence.
+This planning approval stops after returning Plan Review, before implementing the
+expanded placement or shortening source procedures.
