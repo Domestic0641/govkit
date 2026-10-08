@@ -17732,3 +17732,21 @@ loaded/parity/exposure assumptions. Preserved: native/target/CLI/recording/quest
 manual recovery/permission gates and historical evidence. Both-section loaded
 qualification, host feasibility, actual savings and all independent acceptance
 remain unproved. Review does not authorize expanded implementation.
+
+
+## Post-establishment returning review — bounded correction route
+
+Automatic Plan Review at 1982611da6d26632ae0754f79f3b2abfd74496ec,
+tree b3ace827478bb60215e26c8e460b4155be925ac1. Baseline plan 68d818d0,
+source/partial placement 25aded59, Stage 2 correction receipt 2b671e9b. Independent
+readiness: schema proposal/design/three deltas/tasks complete; full ledger 39/55,
+unique canonical sections and stable evidence labels. Scope known, risk limited to
+policy placement/composition, reversible by preserved lineage; prior native/CLI/
+target evidence remains bounded and supported-host uncertainty explicitly pending.
+Coverage bounded; rigor Focused; context-integrated Stage 1, no isolated reviewer
+or model call. Objective/plan still serve Item 1; no roadmap layer effect.
+
+PR-OBLIGATIONS-01 is the one observed archive-fidelity wording defect. Return only
+the two scenario outcomes for exact local Update under already approved conditional
+application meaning, then repeat bounded Plan Review. The original checkpoint is
+now relied upon and retained. No fixture/native/host execution follows review.

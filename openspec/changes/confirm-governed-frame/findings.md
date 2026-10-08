@@ -7723,3 +7723,18 @@ Validation: strict OpenSpec, direct accepted/delta archive applicability, draft/
 and cross-requirement fidelity; actual loading and effective composition remain
 future gated proof. Route: Change Update → returning Plan Review → stop before
 expanded implementation, fixtures/models, activation/publication/acceptance.
+
+
+## Review Finding PR-OBLIGATIONS-01 — conditional applicability versus exposure
+
+Returning bounded Focused context-integrated Plan Review inspected 1982611d,
+including complete changed spec diff and canonical draft. Two continuation scenario
+outcomes still said “only matching ... in effective instructions”, which could
+require physical absence of other mode branches even though generated AGENTS
+contains all four conditionally applicable branches. The design correctly separates
+availability from application; those scenario words risk archive contradiction.
+Disposition: accept / local plan wording correction through Change Update, within
+POST-ESTABLISH-01 authority. Replace exclusivity with only matching obligations
+*apply*, and keep other mode bodies absent from dynamic serving. No new policy,
+permission, architecture, selector or proof stage. Preserve all scenarios. One
+consolidated correction and returning bounded review; no isolated dispatch.
