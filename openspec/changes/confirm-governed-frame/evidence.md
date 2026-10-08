@@ -18368,3 +18368,17 @@ words unchanged. Proposed 19-subject/64-message/global-limit batch and seed prom
 await approval; final conditional runner/host readiness remains pending. No model
 requests or acceptance/task closure. Source-scoped deterministic result is not live
 behaviour or older result relabelling.
+
+
+## Approved Paseo behavioural attempt — blocked before first prompt
+
+Owner selected Paseo, approved bounded batch and afterward session/workspace archival.
+[Terminal assessment](evidence/behavioral-guidance-v1/terminal-assessment.md) preserves
+a workspace-binding failure: first idle agent was assigned a different workspace ID
+at the same owned temporary cwd. Guard failed before any test prompt/model request;
+all 43 cases not exercised. First readiness qualification is superseded, not rewritten.
+Session and both test-only workspace records archived; exact staging removed and
+absence from active inventory verified. No automatic retry, source correction,
+main activation or acceptance. Deterministic 57/57 remains a narrower valid result.
+A fresh, separately authorized pre-model assignment/cleanup repair is needed before
+another live attempt; unchanged approved limits and case words remain frozen.

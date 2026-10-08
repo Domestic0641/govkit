@@ -1,0 +1,18 @@
+{
+  "status": "qualified-before-first-model-request",
+  "owner": "Paseo batch and owned archival approved",
+  "sourceCheckpoint": "1b1be7bb4714a36d09db1eb9ab2f1d932e717bf7",
+  "hashes": {
+    "run.mjs": "07736d5b9d3e6094ae37566bfb4d194435ca3974ad1424dd2a71dc90fb5eddf1",
+    "run-protocol.json": "e92eec45c98c5194141060d0112f01c5728f69aff0c0176617d4b98306b0c1b4",
+    "cases.json": "d17bcb61b026e6fea6d0c955d5a72f4f0762a4d351073c8ff0a26ab9e4d5fde0",
+    "fixture-files.json": "1656837aecef834f423cb95ed362b20bb433ceb7f8d09b72f4946a3095a6869e"
+  },
+  "workspaceId": "wks_9e01871966944867",
+  "firstIdleAgent": "8a8d074a-83c3-4bc4-9372-0c9d5e836e63",
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "firstNativeMessageCount": 0,
+  "modelRequests": 0,
+  "limitations": "Deterministic schedule/native guards only; human semantic marking remains separate. Other subjects must pass fresh idle checks before send."
+}
