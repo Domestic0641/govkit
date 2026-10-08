@@ -35,7 +35,7 @@ governance.after-validation-operate
 
 ## Agent instructions
 
-# After validation — OPERATE
+### After validation — OPERATE
 
 The OPERATE determination does not itself authorize an operation.
 

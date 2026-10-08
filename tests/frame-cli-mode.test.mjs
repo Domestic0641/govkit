@@ -22,3 +22,24 @@ test('mode normalization retains strict argument checks', () => {
   assert.throws(() => frameInputFromArgs(['establish', '--mode', 'DIRECT', '--target', 'x']), {code: 'establishment-frame-arguments-forbidden'});
   assert.throws(() => frameInputFromArgs(['establish', '--mode', 'DIRECT', '--mode', 'direct']), {code: 'establishment-option-duplicate'});
 });
+
+// Deferred Gate 2 regression cases: constructing these is not qualification.
+import {nestInstructionHeadings, renderActionDelivery} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
+
+test('instruction section nesting preserves hierarchy and literal fenced examples', () => {
+  const source = '## Rules\n### Mode\n##### Entry routes\n\n```md\n# literal\n```\n~~~~md\n## literal tilde\n~~~\n# still literal\n~~~~\n';
+  const expected = '### Rules\n#### Mode\n###### Entry routes\n\n```md\n# literal\n```\n~~~~md\n## literal tilde\n~~~\n# still literal\n~~~~\n';
+  assert.equal(nestInstructionHeadings(source), expected);
+  assert.equal(nestInstructionHeadings(expected), expected);
+});
+
+test('assembled procedure rules and facts remain children of Agent instructions', () => {
+  const sections = ['# Establish Working State\nBody', '## Rules\n### Mode\n##### Entry routes', '## Facts\n### Branch'];
+  const instructions = sections.map(section => nestInstructionHeadings(section)).join('\n\n');
+  const output = renderActionDelivery({commandResult:'Sample',action:'governance.establish-frame',instructions,recording:{historyRecorded:false,reason:'Sample'}});
+  assert.equal(output.split('## Agent instructions\n\n')[1], instructions + '\n');
+});
+
+test('impossible Markdown heading depth refuses instead of flattening hierarchy', () => {
+  assert.throws(() => nestInstructionHeadings('# Root\n###### Too deep'), {code:'instruction-heading-depth-invalid'});
+});

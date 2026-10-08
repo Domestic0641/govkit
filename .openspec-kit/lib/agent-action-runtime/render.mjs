@@ -35,9 +35,40 @@ export function renderControlReturnFooter({ frame = null, disposition }) {
   ].join('\n');
 }
 
+// Rebase one assembled Markdown section under its delivery container. Canonical
+// source headings/anchors are unchanged; fenced examples are literal content.
+export function nestInstructionHeadings(text, level = 3) {
+  let fence = null;
+  const headings = [];
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (fence) {
+      const close = line.match(/^ {0,3}(`+|~+)\s*$/u);
+      if (close && close[1][0] === fence.char && close[1].length >= fence.length) fence = null;
+      continue;
+    }
+    const open = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/u);
+    if (open && (open[1][0] !== '`' || !open[2].includes('`'))) {
+      fence = {char: open[1][0], length: open[1].length};
+      continue;
+    }
+    const heading = line.match(/^( {0,3})(#{1,6})(?=\s|$)/u);
+    if (heading) headings.push({index: i, indent: heading[1], depth: heading[2].length});
+  }
+  if (!headings.length) return text;
+  const minimum = Math.min(...headings.map(item => item.depth));
+  for (const heading of headings) {
+    const depth = heading.depth + level - minimum;
+    if (depth > 6) throw Object.assign(new Error('instruction-heading-depth-invalid'), {code: 'instruction-heading-depth-invalid'});
+    lines[heading.index] = heading.indent + '#'.repeat(depth) + lines[heading.index].slice(heading.indent.length + heading.depth);
+  }
+  return lines.join('\n');
+}
+
 // Typed presentation is separate from persisted invocation contracts. The adapter
 // replaces recording metadata after append; it never scrapes procedure text.
 export function renderActionDelivery(presentation, recording=presentation.recording) {
   if(!presentation||typeof presentation.commandResult!=='string'||typeof presentation.instructions!=='string'||!/^governance\.[a-z]+(?:-[a-z]+)*$/u.test(presentation.action)||!recording||![true,false,'unknown'].includes(recording.historyRecorded)||typeof recording.reason!=='string')throw Error('action-presentation-invalid');
-  return `## Command result\n\n${presentation.commandResult}\nHistory recorded: ${recording.historyRecorded}. ${recording.reason}\n\n## Selected action\n\n${presentation.action}\n\n## Agent instructions\n\n${presentation.instructions.trim()}\n`;
+  return `## Command result\n\n${presentation.commandResult}\nHistory recorded: ${recording.historyRecorded}. ${recording.reason}\n\n## Selected action\n\n${presentation.action}\n\n## Agent instructions\n\n${nestInstructionHeadings(presentation.instructions.trim())}\n`;
 }

@@ -35,7 +35,7 @@ governance.after-validation-direct
 
 ## Agent instructions
 
-# After validation — DIRECT
+### After validation — DIRECT
 
 The DIRECT determination does not authorize arbitrary project-changing work.
 

@@ -37,7 +37,7 @@ governance.after-validation-governed
 
 ## Agent instructions
 
-# After validation — GOVERNED
+### After validation — GOVERNED
 
 Apply the owner's current limits and permission before continuing.
 

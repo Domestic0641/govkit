@@ -1,4 +1,5 @@
 import {posix} from 'node:path';
+import {nestInstructionHeadings} from './render.mjs';
 import {readInstructionSource, instructionSection} from './template.mjs';
 
 export async function renderAction(root, action, values={}) {
@@ -8,9 +9,10 @@ export async function renderAction(root, action, values={}) {
     if(!Object.hasOwn(action.inputs??{},name)||typeof values[name]!=='string')throw Error('action-input-missing');
     return values[name];
   });
+  body=nestInstructionHeadings(body);
   for(const rule of action.rules.filter(r=>r.delivery==='include')) {
     const text=instructionSection(await readInstructionSource(root,rule.path),rule.anchor,true);
-    body+='\n\n'+text;
+    body+='\n\n'+nestInstructionHeadings(text);
   }
   const references = [...new Map(action.rules.filter(rule => rule.delivery === 'reference')
     .map(rule => [rule.path+'#'+rule.anchor, rule])).values()]

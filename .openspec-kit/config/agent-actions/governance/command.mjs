@@ -8,7 +8,7 @@ import {qualifyTarget, classifyPlacement, selectedTargetEvidenceFromCatalog, sel
 import {resolveRoute} from '../../../lib/agent-action-runtime/routes.mjs';
 import {renderFacts} from '../../../lib/agent-action-runtime/template.mjs';
 import {createHash} from 'node:crypto';
-import {renderConfirmationHeader, renderActionDelivery} from '../../../lib/agent-action-runtime/render.mjs';
+import {renderConfirmationHeader, renderActionDelivery, nestInstructionHeadings} from '../../../lib/agent-action-runtime/render.mjs';
 
 const modes = ['governed', 'operate', 'direct', 'read-only'];
 const baseFacts = ['repository.identity', 'worktree.identity', 'git.branch'];
@@ -61,7 +61,7 @@ export function confirmationPresentation({state,body,visible,presentations,recor
   const summary=state?renderConfirmationHeader({result:{state}}):'- **Working mode:** not established';
   const checks=validated?'\nDetermination semantically validated; session recording is separate.':'';
   const location=placement?`\nPlacement check: ${placement.status}; current branch ${placement.currentBranch??'detached'}, expected ${placement.requiredBranch??'workflow-qualified'}. Checkout admission belongs to the receiving workflow.`:'';
-  return {commandResult:summary+checks+location,action,instructions:body+(visible.length?`\n## Facts\n\n${renderFacts(visible,[],presentations)}`:''),recording:{historyRecorded:recording.historyRecorded,reason:recording.reason}};
+  return {commandResult:summary+checks+location,action,instructions:body+(visible.length?'\n'+nestInstructionHeadings('## Facts\n\n'+renderFacts(visible,[],presentations)):''),recording:{historyRecorded:recording.historyRecorded,reason:recording.reason}};
 }
 export function renderConfirmationInstructions(options) {return renderActionDelivery(confirmationPresentation(options));}
 
