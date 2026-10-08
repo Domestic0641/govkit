@@ -1,5 +1,18 @@
 ## ADDED Requirements
 
+### Requirement: Request exposure never creates semantic authority
+
+Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
+
+#### Scenario: Same delivery appears in another request
+- **WHEN** another provider request includes the same Governance delivery
+- **THEN** request exposure creates no new approval or permission and is counted separately from semantic assembly
+
+#### Scenario: Retired entry body leaves source evidence applicable
+- **WHEN** entry guidance retires but subsequent submission depends on its instructions
+- **THEN** retained native source evidence still qualifies the applicable instruction source and stale or uncertain correlation is not presented as successful protection
+
+
 ### Requirement: Generated journey represents the actual delivery path
 
 Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback, including automatic absence/failure/uncertainty, with dependent effects paused and successful current manual delivery versus actual recording/uncertainty kept distinct. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.

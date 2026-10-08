@@ -1,5 +1,22 @@
 ## ADDED Requirements
 
+### Requirement: Ongoing constraints do not require repeated turn-entry routing
+
+After the agent assesses eligible human input, entry-only Governance reassessment/routing guidance MAY retire only while current determination/result, authentic scope/restrictions and applicable shared/workflow/capability safeguards remain available or safely reconstructed before reliance. GOVERNED SHALL follow its admitted current workflow; OPERATE SHALL retain accepted-purpose operation permission/procedures; DIRECT SHALL retain informed bounded approval and triggered safeguards; READ-ONLY SHALL permit no mutation or operational effects. The footer SHALL report qualified state between turns without storing complete action scope, enforcing permission or replacing in-turn context. Internal steps SHALL NOT change the frame, revive revoked authority or require healthy semantic resubmission merely to acknowledge entry completion. Each ordinary new human approval SHALL receive qualification; the existing exact one-use Governance answer remains the limited exception.
+
+#### Scenario: Non-governed work continues after entry
+- **WHEN** OPERATE, DIRECT or READ-ONLY continues through internal tool/model steps after entry assessment
+- **THEN** its canonical work constraints and actual owner permission remain applicable without requiring the complete Frame Decision Rules packet throughout execution
+
+#### Scenario: Footer has not yet been produced
+- **WHEN** authorized work is still inside a human turn before control return
+- **THEN** current result, owner scope/restrictions and applicable work instructions supply context; a nonexistent future footer is not treated as the instruction carrier
+
+#### Scenario: Compaction or resume loses necessary context
+- **WHEN** current work context is missing, conflicting or stale after compaction/resume
+- **THEN** affected effects pause and context is reconstructed/currently qualified from authentic sources without historical authority resurrection or a new memory subsystem
+
+
 ### Requirement: Managed entry is thin and canonical safeguards remain
 
 The managed AGENTS/template entry SHALL direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than duplicated in the kernel. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.

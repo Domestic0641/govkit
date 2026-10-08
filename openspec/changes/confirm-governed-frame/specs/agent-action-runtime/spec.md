@@ -4,6 +4,37 @@ Provide bounded per-turn confirmation using private session action results and f
 
 ## ADDED Requirements
 
+### Requirement: Human-turn entry delivery is separate from ongoing work context
+
+The qualified integration SHALL prepare automatic Governance entry instructions at most once for an eligible human input. Internal tool/model iterations SHALL NOT independently initiate another automatic semantic assembly, confirmation or invocation. Assembly, logical delivery identity, native receipts, provider-request inclusions and actual token processing SHALL be reported distinctly. The intended entry packet SHALL be included once following that input and entry-only guidance SHALL retire after assessment completes; omission of later projections SHALL be qualified against continuing work-context availability, current source/native bindings and retirement safeguards. Repeated inclusion SHALL NOT be mislabeled physical once-only injection. An unsupported completion signal or instruction carrier SHALL return the affected realization for review/owner decision rather than silently weaken the contract or introduce a controller, store, persistent chat, system-prompt replacement or provider rewrite.
+
+Current determination/result, authentic owner restrictions and applicable shared/workflow/capability safeguards SHALL remain available or be safely reconstructed before affected work. The footer SHALL report state at control return, not supply complete permission or sole in-turn context. Applicable source correlation/checks, validated-result retirement including recording uncertainty, private receipts and exact one-use question/no-resurrection SHALL remain independent of whether the entry body is projected.
+
+#### Scenario: One human turn has several tool and model cycles
+- **WHEN** an eligible human input leads to multiple internal requests
+- **THEN** one automatic entry assembly/logical identity is retained, inclusion counts are separately observable and no additional semantic confirmation is initiated merely by a tool cycle
+
+#### Scenario: Entry-only guidance retires
+- **WHEN** entry assessment finishes and later entry-body projection is omitted
+- **THEN** qualified context still makes current determination, authentic scope/restrictions and applicable work safeguards available; missing context stops affected work rather than assuming model memory or footer permission
+
+#### Scenario: Valid determination supersedes entry guidance
+- **WHEN** a new current determination validates during the turn, including uncertain later recording
+- **THEN** obsolete guidance retires without inventing reusable history or erasing source/receipt evidence
+
+#### Scenario: Source changes after body retirement
+- **WHEN** applicable delivered source A changes to B before consequential submission or reuse, although the entry body no longer projects
+- **THEN** source correlation rejects stale reliance or requires fresh qualification; absence of body projection cannot disable the safeguard
+
+#### Scenario: Ordinary approval versus Governance answer
+- **WHEN** the next human message is an ordinary workflow approval or an eligible exact Governance-question answer
+- **THEN** approval receives fresh turn qualification and only the positively reconstructed one-use answer skips normal entry delivery, with no resurrection after interruption
+
+#### Scenario: Supported carrier or completion signal is insufficient
+- **WHEN** bounded host evidence cannot establish safe entry completion and subsequent work-context availability
+- **THEN** the affected realization returns for review/owner decision without claiming compliant delivery or silently substituting repeated full projection
+
+
 ### Requirement: Automatic context failure supports bounded qualified recovery
 
 When automatic preparation or model-bound projection is absent, failed or uncertain, the adapter SHALL suppress reuse of that attempted delivery and preserve actual native effect uncertainty. Dependent effects SHALL remain stopped until current confirmation, semantic determination where required, authentic permission and receiving-workflow gates succeed.
