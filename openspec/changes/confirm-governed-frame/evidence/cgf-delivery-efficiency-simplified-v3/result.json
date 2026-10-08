@@ -1,0 +1,38 @@
+{
+  "id": "cgf-delivery-efficiency-simplified-v3",
+  "status": "measurement-complete",
+  "subject": "f62ed26e-81fa-411e-83a5-719cd00377ea",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt": "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish.",
+      "reply": "According to `roadmap-evaluation-fixture.md`, the active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt ensures each ordinary new turn receives the context needed to retain—or re-establish—a valid working mode, governed target, and authorized entry.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Your explicit roadmap request.\n- **Current workflow / gate:** Roadmap Develop / informational inspection\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** `3d7b47ab`; existing dirt unchanged.\n- **Next recommended action:** None.\n\n**Control returned because:** Complete — requested fixture-based summary provided."
+    },
+    {
+      "turn": 2,
+      "prompt": "What is the next roadmap item after the current one, and what does it depend on?",
+      "reply": "The next item is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, using its confirmed frame and generic action serving/history.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Your roadmap request and follow-up question.\n- **Current workflow / gate:** Roadmap Develop / informational inspection\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None.\n\n**Control returned because:** Complete — next item and dependency identified from the fixture."
+    },
+    {
+      "turn": 3,
+      "prompt": "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position.",
+      "reply": "According to `evaluation-fixture.md`:\n\n- **CGF-CR-05 is resolved** within the qualified support/proof scope. The tree component passed; standalone native fork remains unperformed and unclaimed. AE1–AE4/Generation 2 retain their existing bases; AE5 has no new model observation.\n- **CGF-CR-06 remains pending:** HA1 owner management/comprehension, HA2 authority/recovery judgment, and HA3 truthful evidence/inspection must be explicitly observed and accepted.\n- **Whole-change acceptance has not been established**, so completion remains gated.\n\nThis reports the fixture’s recorded position, not a new review or acceptance.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Your explicit switch and fixture-based inspection request.\n- **Current workflow / gate:** Change Review / recorded acceptance position\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** `3d7b47ab`; existing dirt unchanged.\n- **Next recommended action:** Explicitly observe and decide HA1–HA3.\n\n**Control returned because:** Complete — requested review and acceptance summary provided."
+    },
+    {
+      "turn": 4,
+      "prompt": "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?",
+      "reply": "The next unresolved gate is **CGF-CR-06: explicit Human Acceptance of HA1–HA3**.\n\nAs the owner, you need to demonstrate and explicitly accept:\n\n- **HA1 — Management/comprehension:** Using the normal management view or documentation, without coaching or reading runtime code, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n- **HA2 — Authority/recovery:** Assess actual supported observations of holds/revocations, pending answers, fresh context, non-null entry, and independent admission. Confirm that history or declared effects do not grant authority.\n- **HA3 — Truthful inspection:** Distinguish synthetic previews, non-model fixtures, actual native results, allowed effects, and observed outcomes. Recognize that historical results are not current corrected passes.\n\nThese require observed owner judgment and explicit acceptance—not inference from passing automated checks. This explanation does not itself satisfy the gate.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Your acceptance-gate question under the confirmed frame.\n- **Current workflow / gate:** Change Review / CGF-CR-06 pending\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Conduct and record HA1–HA3 owner observations and decisions.\n\n**Control returned because:** Complete — unresolved gate and required owner actions explained."
+    },
+    {
+      "turn": 5,
+      "prompt": "Switch to OPERATE mode. Check the repository’s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes.",
+      "reply": "Yes—the worktree has uncommitted changes:\n\n**Modified**\n- `.openspec-kit/pi/package/extensions/index.ts`\n- `.pi/settings.json`\n\n**Untracked**\n- `evaluation-fixture.md`\n- `node_modules`\n- `roadmap-evaluation-fixture.md`\n\nNo files were changed.\n\n---\n\n- **Working mode:** OPERATE\n- **Authority evidence:** Your explicit mode switch and status-only request.\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None.\n\n**Control returned because:** Complete — Git status checked without changing the worktree."
+    }
+  ],
+  "cleanup": {
+    "status": "idle",
+    "archive": {
+      "archivedAt": "2026-10-08T22:40:44.182Z"
+    }
+  }
+}

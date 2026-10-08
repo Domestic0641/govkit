@@ -8286,3 +8286,23 @@ Root/template and action/journey projections regenerated from canonical source.
 No schema/validator/native adapter, selector or stored scope changed. Source checks
 qualify docs only; no fixture run or behavioral pass is inferred. One approved B
 follows a committed source pin and fresh no-model readiness.
+
+
+### PR-SIMPLIFIED-PROCEDURES-01 — one B rerun observed
+
+[Current simplified B assessment](evidence/cgf-delivery-efficiency-simplified-v3/assessment.md)
+records all five requested outcomes and expected frames at `3d7b47ab`, without
+additional confirmation. Native states establish roadmap at turn 1, change/review
+at turn 3 and OPERATE at turn 5; turns 2/4 retain current state without resubmission.
+Git was inspected. No semantic observer deviation or source mutation; owned subject
+closed and private staging removed. One run, original prompts/runner/model/limits;
+no baseline rerun, retry, extra prompt or corrective source edit followed.
+
+205,460 total tokens / 0.1259056 estimated cost / 13 attempts and 13 tools are
+observations, not savings or billing. Earlier three-action B did less work. Captured
+policy is 7,634 bytes/request and counted throughout; thin CGF exposure is separate.
+Some checkpoint footer fields remain omitted. READ-ONLY/DIRECT/inferred changes and
+clarification recovery are not exercised; no all-mode/reliability/AE5/HA or acceptance
+claim. Existing fixtures were not rerun. Historical findings/captures retain their
+original labels; owner clarification distinguishes strict-rule friction from proven
+causal regression. Completed whole delivery still returns to originating Change Review.

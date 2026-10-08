@@ -18290,3 +18290,21 @@ unchanged. AE1–AE4 reuse exact unchanged native bases only; instruction proof 
 prospectively. AE5/HA/fixture/whole acceptance stay open. No model repetition, baseline
 rerun, mutation admission waiver or mode-validation-as-permission. Update/review return
 automatically to Execute under the original owner-approved entry and run limits.
+
+
+### Simplified procedure docs and single B capture
+
+Owner-approved docs/source at `3d7b47ab` and [one subsequent B](evidence/cgf-delivery-efficiency-simplified-v3/assessment.md)
+retain exact prompts/settings/runner, source/native bindings, full visible trace,
+request-context exposure, arithmetic and owned cleanup. Actual establishments:
+`63efae40` roadmap, `647dc018` change/review, `cc4503f0` OPERATE. All five frozen
+frame/task outcomes are supported in this observation; no redundant approval ask.
+Fixture answers do not imply real acceptance. Footer/checkpoint gaps and untested
+READ-ONLY/DIRECT/ambiguous/clarification cases remain. No broader completion claim.
+
+13 native attempts/13 paired successful tools, 47,522 input + 156,416 cache-read +
+1,522 output = 205,460 tokens; estimated cost 0.1259056, not invoice. Higher totals
+than incomplete previous B do not isolate mechanism efficiency. Policy counted
+on all 13 captured requests; no attribution from action sizes alone. Subject closed,
+private staging removed, main .pi/injection unchanged. Strict validation/generation/
+diff checks qualify documentation/evidence; fixture suite remains unexecuted.
