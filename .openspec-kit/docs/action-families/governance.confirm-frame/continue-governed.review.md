@@ -18,6 +18,7 @@ Every action fact is delivered to the agent. Command observations precede select
 ## Rules
 
 - [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — section body included in instructions.
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
 - [continue governed](../../../standards/governed-routing.md#continue-governed) — section body included in instructions.
 
 ## Instruction preview — formatted Markdown
@@ -43,7 +44,7 @@ Use this procedure when a working state is already established.
 
 Any modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-1. Apply the Frame Decision Rules to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
+1. Apply the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
@@ -65,9 +66,9 @@ Any modification requires authentic owner direction sufficient for the modified 
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
 
-5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the canonical submission arguments. Follow the returned post-validation action. Do not continue under the previous state’s instructions.
+5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, follow the mode-specific continuation instructions supplied with this action.
+6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
 
 
 ### Frame Decision Rules
@@ -149,11 +150,30 @@ Quote and escape shell argument values appropriately. Do not interpolate untrust
 
 The command’s selected after-validation action owns immediate next instructions.
 
+### Working-state obligations common
+
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
+
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
 ### Continue GOVERNED
 
-Continue the actual current governed workflow and apply its own scope, permission, readiness, evidence, checkpoint, handoff and stopping requirements.
+Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
 
-`authorizedEntry` is not the current workflow position. Do not restart it merely because it remains recorded.
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
 
 ### Facts
 

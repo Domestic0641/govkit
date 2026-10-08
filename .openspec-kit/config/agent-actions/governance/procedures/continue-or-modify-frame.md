@@ -4,7 +4,7 @@ Use this procedure when a working state is already established.
 
 Any modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-1. Apply the Frame Decision Rules to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
+1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
@@ -26,6 +26,6 @@ Any modification requires authentic owner direction sufficient for the modified 
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
 
-5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the canonical submission arguments. Follow the returned post-validation action. Do not continue under the previous state’s instructions.
+5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, follow the mode-specific continuation instructions supplied with this action.
+6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.

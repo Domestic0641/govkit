@@ -17,7 +17,8 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
+- [continue direct](../../../standards/governed-routing.md#continue-direct) — section body included in instructions.
 
 ## Instruction preview — formatted Markdown
 
@@ -37,11 +38,32 @@ governance.after-validation-direct
 
 ### After validation — DIRECT
 
+Use the validated DIRECT state in Command result. Apply the
+[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
+[DIRECT obligations](../../../../AGENTS.md#continue-direct).
+Validation grants neither effect permission nor native persistence.
+
+
+### Working-state obligations common
+
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
+
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
+### Continue DIRECT
+
+Generated entry location: [AGENTS.md — DIRECT obligations](../../../../AGENTS.md#continue-direct).
+
 The DIRECT determination does not authorize arbitrary project-changing work.
+Ensure the requested scope remains covered by the owner's informed bounded DIRECT
+approval. New protected implications require a new informed owner decision.
 
-Ensure the requested scope is covered by the owner's informed bounded DIRECT approval. New protected implications require a new informed owner decision.
-
-Preserve applicable placement, overlap, security, publication and artifact-owner safeguards.
+Preserve applicable placement, overlap, security, publication and artifact-owner
+safeguards.
 
 ## Editable sources
 

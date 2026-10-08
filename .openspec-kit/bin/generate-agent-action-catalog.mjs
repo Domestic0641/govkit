@@ -89,6 +89,7 @@ export async function rebaseInstructionLinks(root,action,output,rendered) {
       const target=posix.normalize(posix.join(posix.dirname(path),file))+(anchor.length?'#'+anchor.join('#'):'');
       if(links.has(href)&&links.get(href)!==target)throw Error('projection-link-origin-ambiguous:'+href);
       links.set(href,target);
+      if (target.startsWith('AGENTS.md#')) links.set(target,target); // Runtime AGENTS links are root-relative.
     }
   }
   for(const rule of action.rules.filter(r=>r.delivery==='reference'))links.set(posix.relative(posix.dirname(action.procedure),rule.path)+'#'+rule.anchor,rule.path+'#'+rule.anchor);
@@ -155,11 +156,11 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
   journey+=`
 ## Generated stable rules — trial placement
 
-The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain rules generated from the sole maintained [Frame Decision Rules](../../../standards/governed-routing.md#frame-decision-rules). Edit the canonical section, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
-The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
+The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Post-validation procedure sources now use short fixed prompts and every action references relevant AGENTS sections; full serving includes common/matching obligations until actual loading is qualified. Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
 
-Count the complete request, not just injected text. In a hypothetical fourteen-request/six-entry journey, moving a rule body of R characters from six entries to every request changes rule exposure from 6R to 14R, adding 8R before caching. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.
+Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.
 `;
   outputs[journeyPath]=journey;
   outputs[projectionHome+'facts.review.md']=note+`# Available facts\n\n[Overview](README.md) · [Catalog source](../../config/agent-actions/facts.yaml)\n\nA fact ID names reusable collection code. The command selects routing/safety observations; the action selects additional observations. A value already collected in the invocation is reused. Catalog availability does not cause collection.\n\n| Fact | Meaning | Source | Limit |\n| --- | --- | --- | --- |\n${loaded.catalog.facts.map(f=>`| \`${f.id}\` | ${f.label}: ${f.valueContract} | ${f.source} | ${f.limitation} |`).join('\n')}\n\n[Supplier and provenance details](../generated/agent-action-facts.md) are available separately. Facts are evidence, not permission.\n`;
@@ -168,7 +169,7 @@ Count the complete request, not just injected text. In a hypothetical fourteen-r
 }
 
 // Existing generation owns both distributed template and source-worktree entry.
-// Only the rule section is generated; the template keeps its maintained entry duties.
+// Only the two stable policy sections are generated; the template keeps its maintained entry duties.
 export async function managedEntryOutputs(root) {
   const templatePath = '.openspec-kit/templates/agents-block.md';
   const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->';
@@ -184,13 +185,16 @@ export async function managedEntryOutputs(root) {
     if (!info.isFile() || info.isSymbolicLink() || info.size > 1024 * 1024) throw Error('managed-entry-source-invalid');
   }
   const source = await readFile(resolve(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
-  const rules = instructionSection(source, 'frame-decision-rules', true)
-    .replaceAll('](../../.agents/', '](.agents/');
+  const rules = [
+    instructionSection(source, 'frame-decision-rules', true),
+    instructionSection(source, 'working-state-obligations', true),
+  ].join('\n\n').replaceAll('](../../.agents/', '](.agents/')
+    .replaceAll('](../../AGENTS.md#', '](#');
   const template = split(await readFile(resolve(root, templatePath), 'utf8'));
   if (template.prefix.trim() || template.suffix.trim()) throw Error('managed-template-outside-block');
   const notice = '<!-- Generated Frame Decision Rules from governed-routing.md; edit canonical source, then regenerate. -->';
   let entry = template.block.slice(0, -end.length).trimEnd();
-  // The generated section is last, so canonical heading levels/anchors survive.
+  // The generated sections are last, so canonical heading levels/anchors survive.
   if (entry.includes(notice)) {
     if (entry.split(notice).length !== 2) throw Error('managed-rules-ambiguous');
     entry = entry.slice(0, entry.indexOf(notice)).trimEnd();

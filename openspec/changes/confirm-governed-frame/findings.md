@@ -7788,3 +7788,22 @@ Stop after approved planning/review. Next eligible owner action: authorize expan
 Execute against this final local plan, retaining rendered Gate 1 before fixtures,
 separate actual-host/model/live/activation/comparison authority and originating
 Change Review after completed delivery. No implementation or benchmark is inferred.
+
+
+## Expanded Execute — obligations placement preview
+
+Owner direction “ok implement this now” admits the stable expanded correction
+reviewed at `4604ec9f`, including the requested relevant AGENTS section references.
+The canonical common/mode draft is now in governed-routing and generated into the
+managed entry. All nine action views reference their AGENTS sections; Continue and
+post-validation keep complete common/matching fallback. Pi's retired-body fallback
+now retains the full prepared instructions rather than only the mode fragment.
+
+Source checks and strict validation passed; details and exact rendered sizes are
+in `evidence.md#expanded-obligations-placement-and-agents-references--source-checkpoint`.
+No fixture or actual host loading was tested, and omission is still unimplemented.
+Owner changed-render review remains before the existing fixture gate. This source
+preview does not close delivery, qualify an SDK seam, permit injection activation,
+extend historical passing checks or discharge remaining tasks. The original Change
+Review receives the eventual complete delivery. Excluded `.pi/` changes remain
+untouched and progress is still 39/55.

@@ -17,7 +17,8 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
+- [continue governed](../../../standards/governed-routing.md#continue-governed) — section body included in instructions.
 
 ## Instruction preview — formatted Markdown
 
@@ -39,15 +40,36 @@ governance.after-validation-governed
 
 ### After validation — GOVERNED
 
-Apply the owner's current limits and permission before continuing.
+Use the validated GOVERNED state in Command result. Apply the
+[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
+[GOVERNED obligations](../../../../AGENTS.md#continue-governed).
+Validation grants neither effect permission nor native persistence.
 
-For initial work or a genuinely new target or authorized entry, read the selected entry skill and follow its admission checks.
 
-For the same continuing governed work, resume the actual current workflow rather than restarting `authorizedEntry`.
+### Working-state obligations common
 
-If the current workflow position is unclear, use workflow records, predecessor results and current owner direction. Stop affected work if it cannot be resolved safely.
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
 
-The receiving workflow owns readiness, scope, permission, placement, records, evidence and handoffs.
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
+### Continue GOVERNED
+
+Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
+
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
 
 ## Editable sources
 

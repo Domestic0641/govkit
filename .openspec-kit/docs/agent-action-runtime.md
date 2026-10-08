@@ -177,15 +177,30 @@ results do not certify product support or a Codex compatibility promise.
 ## Generated stable rules — trial placement
 
 The managed AGENTS entry and distributed template now carry Frame Decision Rules
-from the [single canonical section](../standards/governed-routing.md#frame-decision-rules).
-Edit that section, then run `node .openspec-kit/bin/generate-agent-action-catalog.mjs`;
+and [Working-state obligations](../standards/governed-routing.md#working-state-obligations)
+from one maintained governed-routing source.
+Edit the corresponding canonical section, then run `node .openspec-kit/bin/generate-agent-action-catalog.mjs`;
 `--check` verifies both managed copies and current action views. The generator keeps
 the project introduction and publication policy outside the managed block unchanged.
 Do not maintain the generated rule copies separately.
 
-This candidate changes placement only. Dynamic serving still includes the full
-rules: loaded-kernel qualification and duplicate omission are not implemented or
-proven. The pinned SDK exposes loaded context inputs at `before_agent_start` and
+Post-validation procedure sources now contain a short next-step prompt and links
+to the common and selected-mode AGENTS obligations. Establish and Continue also
+reference their applicable AGENTS sections. Continue/post-validation declarations
+include canonical common and exactly matching mode obligations for complete
+self-contained serving. The other three mode bodies are absent from dynamic output,
+although all four conditional branches reside in AGENTS. Apply only the actually
+established/validated mode; initial/new GOVERNED admission is distinct from
+continuing-workflow resumption.
+
+Loaded-kernel qualification and duplicate omission are not implemented or proven.
+Dynamic serving still includes complete required rules: short procedure sources
+do not establish shorter automatic request payloads. Pi also reuses the complete
+source-bound prepared instructions after body retirement rather than relying on a
+mode-only fragment. This is continuing-work context, not a new human input, native
+receipt or completed assessment.
+
+The pinned SDK exposes loaded context inputs at `before_agent_start` and
 the current host system prompt through `ctx.getSystemPrompt()`. These are candidate
 inspection points, not proof of actual supported request loading. Later handlers
 can change the prompt; provider payload rewrites are not reflected by that getter.
@@ -194,8 +209,10 @@ load receipt, provider rewrite or mandatory reload/read loop.
 
 The trial may omit a dynamic rule copy only after matching actual loaded context
 is qualified against canonical/generated rules and current native/source binding.
-Keep procedures, current facts/state, authentic restrictions and selected mode
-consequences dynamic. Missing/unqualified loading retains complete serving; known
+Keep input-assessment/transition procedures, current facts/state and authentic
+restrictions dynamic. Match both generated policy sections before omitting stable
+common/mode obligations; a Frame Decision Rules match alone is insufficient.
+Missing/unqualified loading retains complete serving; known
 loaded-A/source-B mismatch stops reliance or requires qualified reconstruction,
 including after body retirement or compaction. Manual recovery stays self-contained
 and obeys existing source/result/question checks. Kernel presence is not approval
@@ -204,9 +221,11 @@ or completed assessment.
 [Current generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
 shows the placement and still-complete fallback. Judge the combined loaded plus
 dynamic instructions, not only shortened output. Always-loaded rules also appear
-on internal requests: a six-entry/fourteen-request sequence can add 8R characters
-when moving R from entries to the stable context. This is exposure accounting,
-not measured tokens, cache savings or billing. Owner changed-render review precedes
+on internal requests. The predecessor six-entry/fourteen-request illustration
+added 8R for shared Frame Decision Rules alone. Expanded R includes common and
+all four mode branches; old entries did not each contain every branch. Recompute
+whole-request exposure for the expanded placement rather than reusing that
+illustration as a savings claim. This is not measured tokens, cache or billing. Owner changed-render review precedes
 fixtures; actual host loading needs separate authority. Injection stays suspended.
 
 ## Human input during an active Pi run
@@ -269,7 +288,7 @@ entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. Establish and selective Continue include the same Frame Decision Rules and branch only; continuation includes only its matching mode fragment. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
+the same assembly as manual invocation. Establish and selective Continue include the same Frame Decision Rules and branch only; continuation includes canonical common and only its matching mode obligations; post-validation uses a minimal prompt with the same complete common/matching fallback. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may
 contain several model requests. Once a native tool validates a determination,
 the adapter retires the initial preparation before the next request. It does not

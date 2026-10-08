@@ -17791,3 +17791,124 @@ b893e97a and f7067ea3. No reliance-boundary amendment or publication. Excluded
 .pi/settings.json, .pi/osgk-repair-only.ts and .pi/settings.before-governance-pause.json
 remain untouched/uncommitted. Owner's approved planning/review sequence is complete;
 implementation of the expanded placement/minimal actions awaits separate approval.
+
+
+## Expanded obligations placement and AGENTS references — source checkpoint
+
+### Authority and delivered sources
+
+After stable expanded Plan Review at `4604ec9fa437d8297dbb513ed0f28adb071718b4`,
+the owner required references to the relevant AGENTS sections, then directed
+“ok implement this now.” This authorizes the reviewed source placement/composition,
+not injection activation, fixtures before changed-render review, host/provider
+observation, model runs, comparison, publication or acceptance. Execute was admitted
+on `change/confirm-governed-frame`; exact OpenSpec 1.8.0 preflight/healthy Doctor and
+full-SHA Paseo placement passed. Unrelated `.pi/` dirt stayed excluded.
+
+The controlling design draft is now canonical in
+`.openspec-kit/standards/governed-routing.md#working-state-obligations`.
+Its policy text matches that reviewed draft after removing four new navigation
+lines for the owner's AGENTS-reference requirement. The existing generator emits
+both Frame Decision Rules and common/all four conditional mode branches into the
+managed template and root AGENTS. Project introduction, publication policy and
+outside-block suffix bytes remain unchanged; managed root/template parity holds.
+Only the established or successfully validated mode applies.
+
+All nine action instructions now have applicable AGENTS references. Shared action
+rendering mechanically makes source-relative AGENTS links repository-root-relative
+for CLI delivery; the existing document projection rebases those locators for its
+own location. Neither step copies policy, selects a mode, establishes loaded context
+or grants effect permission. Establish links Frame Decision Rules and Submission;
+Continue links Frame Decision Rules, Submission, common obligations and its mode;
+post-validation links common and validated-mode obligations.
+
+Post-validation sources are short next-step prompts. Continue/post-validation
+include canonical common plus only their matching mode for complete fallback;
+Continue still includes Frame Decision Rules. The other three mode bodies are
+absent from each action. All nine selectors and Task 66 typed submission remain.
+Pi's retired-body work context now reuses `result.presentation.instructions`
+instead of reconstructing only a mode fragment. It remains continuing work context,
+not another human input, invocation receipt, unchanged-frame submission or completed
+assessment. Existing transport/source/question checks are untouched by that assembly
+change. Their current-source fixture proof is still pending.
+
+### Source-only checks and preview handoff
+
+Generation, `--check`, MJS syntax checks, strict change validation and
+`git diff --check` passed. Direct source inspection confirmed canonical/generated
+parity, reviewed-draft fidelity, unchanged project-owned bytes, exactly one common
+body and only the matching mode in Continue/post-validation, and root-locator links
+to existing AGENTS anchors for all nine actions. Across root/template, touched
+runtime/Pi/getting-started guidance and the nine action/journey projections, 235
+local link paths and 48 AGENTS anchors resolved. Template links were checked at their
+installed-root origin. This does not qualify every unrelated documentation anchor:
+the instruction-section extractor collapses spaces and is not the GitHub anchor
+algorithm for prose headings such as an em-dash trial-placement title.
+
+The initial TypeScript syntax attempt could not resolve a local `typescript`
+module; no installation was attempted. Native Node `stripTypeScriptTypes` followed
+by syntax-only `node --check` succeeded without importing or executing the extension.
+That parser is experimental and this is not a typecheck or loaded-hook proof.
+
+Pure source rendering, without native invocation/facts/fixtures/model dispatch,
+produced the following sizes. These count procedure/full fallback text only, not
+request payloads, token usage, cache behavior or billing:
+
+| Action | Procedure characters | Full fallback characters | Full fallback UTF-8 bytes |
+| --- | ---: | ---: | ---: |
+| `governance.after-validation-governed` | 313 | 1519 | 1523 |
+| `governance.after-validation-operate` | 309 | 1281 | 1285 |
+| `governance.after-validation-direct` | 305 | 1240 | 1244 |
+| `governance.after-validation-read-only` | 317 | 1126 | 1130 |
+| `governance.establish-frame` | 2214 | 7314 | 7320 |
+| `governance.continue-governed` | 2674 | 8992 | 9002 |
+| `governance.continue-operate` | 2674 | 8758 | 8768 |
+| `governance.continue-direct` | 2674 | 8721 | 8731 |
+| `governance.continue-read-only` | 2674 | 8595 | 8605 |
+
+The two-section generated policy body is 7,530 characters / 7,544 UTF-8 bytes
+(excluding the maintained entry duties and generation markers). Frame Decision
+Rules remain 5,075 characters; Working-state obligations add 2,453 characters,
+plus the separating newline pair. Expanded stable R includes every conditional
+mode branch; old entry actions did not each contain all branches. The predecessor
+6R→14R example is not a measured expanded-placement result. There is no claim of
+lower total burden, tokens, cache savings or billing; fallback retains duplicates
+and some short post-validation sources grew because of the new explicit references.
+
+Owner preview targets are `AGENTS.md#working-state-obligations`,
+`.openspec-kit/templates/agents-block.md`, the existing nine
+`.openspec-kit/docs/action-families/governance.confirm-frame/*.review.md` action views,
+and `agent-journey.review.md#generated-stable-rules--trial-placement`.
+`docs/testing.md` records the affected expectations in the existing group:
+post-validation rules are no longer empty, continuation has three included sections,
+and retired-body serving must retain full prepared instructions. Preserve all 29
+predecessor migration duties. None has been discharged by generation.
+
+### Remaining boundary
+
+Dynamic omission is still unimplemented and unqualified. Disk parity and section
+links do not prove that both sections were actually loaded into the current host
+request. Known stale loaded-A/source-B must refuse reliance or undergo qualified
+reconstruction; absent/partial/unqualified loading retains complete serving,
+including manual recovery and body retirement/compaction. Candidate SDK getters
+are not sufficient proof of the final prompt after later handlers/provider changes.
+
+This is the source-placement and complete-fallback preview, not delivery closure.
+Owner changed-render review precedes the existing fixture gate. Actual-host
+qualification requires its separate gate before any omission; later live/model,
+activation and comparison gates remain. No fixture, model, host workload, activation,
+reload, publication, accepted-spec, roadmap or acceptance effect occurred. Progress
+remains 39/55; no checked Task 66 or historical proof was extended to these new
+sources. When the remaining authorized delivery is complete, it returns to the
+originating Change Review rather than treating this preview as acceptance-ready.
+
+Writing reconciliation: policy/procedure/guide/preview/handoff targets were reviewed
+in the producing context for their agent/operator/owner purpose. The four post-
+validation sources were simplified to validated state plus exact common/mode links;
+required mode identifiers, typed commands, restrictions and qualification boundaries
+were retained. The recently reviewed common/mode policy was retained verbatim apart
+from four navigation lines because simplifying those protected conditions would
+unnecessarily diverge from the controlling draft. Runtime/Pi/testing/getting-started
+and generated-journey explanations now distinguish placement, full fallback,
+actual loading, fixture gates and measurement. No protected ambiguity was invented
+or converted into approval; source proof remains separate from readiness.

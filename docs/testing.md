@@ -230,3 +230,31 @@ delivery or model judgment. Preserve all 29 failed-assertion migration duties.
 Paseo follow-up availability remains unqualified; no fixture, model, comparison
 or activation permission follows from this guide. Reuse the current bounded
 apparatus; add no controller, store or generalized input framework.
+
+
+### Generated working-state obligations candidate
+
+The existing runtime group must now account for generated Frame Decision Rules
+and Working-state obligations, with common plus exactly the matching mode in full
+Continue/post-validation fallback. Post-validation declarations no longer have an
+empty rules list; continuation includes three sections rather than two. Earlier
+assertions about those declarations are obsolete expectations, not evidence that
+admission or permission may be dropped. Migrate them within the existing group
+only after owner changed-render review; keep all prior 29 migration duties.
+
+Check action-to-AGENTS links and canonical/generated ownership with direct source
+inspection and generation before that gate. Existing SDK/native fixtures later
+qualify both-section matching loading, partial/absent loading, stale A/B, delivered
+new input and unresolved/manual recovery. Compare complete effective instructions,
+not only shortened dynamic bytes. All four static branches are available, but only
+the current mode applies; other three bodies stay absent from dynamic output.
+GOVERNED admission/resumption, OPERATE scope, informed bounded DIRECT/new protected
+implications and READ-ONLY no-effects must survive reduced prompts.
+
+Generation and source renders are not fixture success, actual host loading or
+model compliance. The current adapter retains full prepared instructions after body retirement,
+without creating a new human input or assessment receipt, and uses complete serving;
+duplicate omission remains unimplemented/unqualified. No new test group or harness,
+provider observation, activation or run authority follows from this guide. Revisit
+only affected composition/source/consumer assumptions when omission is implemented;
+reuse unchanged target/typed-parser/native safeguards by exact evidence basis.

@@ -1,7 +1,6 @@
 # After validation — DIRECT
 
-The DIRECT determination does not authorize arbitrary project-changing work.
-
-Ensure the requested scope is covered by the owner's informed bounded DIRECT approval. New protected implications require a new informed owner decision.
-
-Preserve applicable placement, overlap, security, publication and artifact-owner safeguards.
+Use the validated DIRECT state in Command result. Apply the
+[common obligations](../../../../../AGENTS.md#working-state-obligations-common) and
+[DIRECT obligations](../../../../../AGENTS.md#continue-direct).
+Validation grants neither effect permission nor native persistence.

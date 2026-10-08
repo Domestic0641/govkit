@@ -17,7 +17,8 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
+- [continue operate](../../../standards/governed-routing.md#continue-operate) — section body included in instructions.
 
 ## Instruction preview — formatted Markdown
 
@@ -37,9 +38,32 @@ governance.after-validation-operate
 
 ### After validation — OPERATE
 
-The OPERATE determination does not itself authorize an operation.
+Use the validated OPERATE state in Command result. Apply the
+[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
+[OPERATE obligations](../../../../AGENTS.md#continue-operate).
+Validation grants neither effect permission nor native persistence.
 
-Ensure the requested accepted-purpose operation and its scope have sufficient owner direction or approval, then follow the applicable operational procedures and safeguards.
+
+### Working-state obligations common
+
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
+
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
+### Continue OPERATE
+
+Generated entry location: [AGENTS.md — OPERATE obligations](../../../../AGENTS.md#continue-operate).
+
+The OPERATE determination does not itself authorize an operation. Ensure the
+requested accepted-purpose operation and its scope have sufficient owner direction
+or approval, then follow applicable operational procedures and safeguards.
+
+If the request changes capability behavior, its contract or protected project
+meaning, modify the working state before acting.
 
 ## Editable sources
 

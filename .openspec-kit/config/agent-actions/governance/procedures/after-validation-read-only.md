@@ -1,3 +1,6 @@
 # After validation — READ-ONLY
 
-Continue the standalone answer or inspection without mutation or operational effects.
+Use the validated READ-ONLY state in Command result. Apply the
+[common obligations](../../../../../AGENTS.md#working-state-obligations-common) and
+[READ-ONLY obligations](../../../../../AGENTS.md#continue-read-only).
+Validation grants neither effect permission nor native persistence.

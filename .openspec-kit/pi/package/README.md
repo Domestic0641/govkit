@@ -64,8 +64,12 @@ authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-
 
 ## Generated-rules trial boundary
 
-The managed AGENTS rules are now generated from the canonical Frame Decision Rules.
-The adapter still serves complete rules dynamically; it does not yet omit duplicates.
+The managed AGENTS rules now include generated Frame Decision Rules and conditional
+Working-state obligations from one governed-routing owner. Actions reference their
+relevant AGENTS sections and retain full common/matching-mode fallback bodies.
+The adapter still serves complete rules dynamically, including the source-bound
+prepared instructions after body retirement; it does not yet omit duplicates.
+That continuing context is neither a fresh human input nor an assessment receipt.
 Pinned Pi exposes loaded context inputs and a current host prompt getter, but source
 inspection alone does not qualify actual loading or later prompt/payload changes.
 No host observation, restoration or activation follows this source change. See the

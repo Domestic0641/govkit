@@ -80,33 +80,62 @@ Quote and escape shell argument values appropriately. Do not interpolate untrust
 The command’s selected after-validation action owns immediate next instructions.
 
 
-## Continue GOVERNED
+## Working-state obligations
 
-Continue the actual current governed workflow and apply its own scope, permission, readiness, evidence, checkpoint, handoff and stopping requirements.
+### Working-state obligations common
 
-`authorizedEntry` is not the current workflow position. Do not restart it merely because it remains recorded.
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
 
-## Continue OPERATE
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
 
-The OPERATE determination does not itself authorize an operation.
+### Continue GOVERNED
 
-Ensure the requested accepted-purpose operation and scope have sufficient owner direction or approval. If the request changes capability behavior, its contract or protected project meaning, modify the working state before acting.
+Generated entry location: [AGENTS.md — GOVERNED obligations](../../AGENTS.md#continue-governed).
 
-Follow applicable operational procedures and safeguards.
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
 
-## Continue DIRECT
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
+
+### Continue OPERATE
+
+Generated entry location: [AGENTS.md — OPERATE obligations](../../AGENTS.md#continue-operate).
+
+The OPERATE determination does not itself authorize an operation. Ensure the
+requested accepted-purpose operation and its scope have sufficient owner direction
+or approval, then follow applicable operational procedures and safeguards.
+
+If the request changes capability behavior, its contract or protected project
+meaning, modify the working state before acting.
+
+### Continue DIRECT
+
+Generated entry location: [AGENTS.md — DIRECT obligations](../../AGENTS.md#continue-direct).
 
 The DIRECT determination does not authorize arbitrary project-changing work.
+Ensure the requested scope remains covered by the owner's informed bounded DIRECT
+approval. New protected implications require a new informed owner decision.
 
-Ensure the requested action and scope remain within the owner's explicitly approved bounded DIRECT choice. New protected implications require a new informed owner decision.
+Preserve applicable placement, overlap, security, publication and artifact-owner
+safeguards.
 
-Preserve applicable placement, overlap, security, publication and artifact-owner safeguards.
+### Continue READ-ONLY
 
-## Continue READ-ONLY
+Generated entry location: [AGENTS.md — READ-ONLY obligations](../../AGENTS.md#continue-read-only).
 
-Continue the standalone answer or inspection without mutation or operational effects.
-
-If the request instead belongs to GOVERNED, OPERATE or DIRECT work, modify the working state before acting.
+Continue the standalone answer or inspection without mutation or operational
+effects. If the request instead belongs to GOVERNED, OPERATE or DIRECT work,
+modify the working state before acting.
 
 ## Native and workflow ownership
 

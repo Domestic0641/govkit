@@ -544,12 +544,13 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (historyRecorded !== true) historyUncertain = true;
       else forceFresh = false;
       const {renderActionDelivery} = await import(pathToFileURL(resolve(base, "render.mjs")).href);
-      const {readInstructionSource, instructionSection} = await import(pathToFileURL(resolve(base, "template.mjs")).href);
       const state = result.state ?? null;
-      const fragment = state ? instructionSection(await readInstructionSource(ctx.cwd, ".openspec-kit/standards/governed-routing.md"), "continue-" + state.workingMode, true) : "";
+      // No actual loaded-kernel proof is available. Reuse the source-bound full
+      // instructions, not a mode-only fragment, after body retirement as well.
+      const fallbackInstructions = result.presentation.instructions;
       const workMessage = {role: "custom", customType: "osgk.cgf", display: false,
         content: "Continuing Governance work context (not a new human input or completed-assessment receipt).\n\nCurrent contextual determination: " + JSON.stringify(state) +
-          "\nAuthentic owner restrictions and permission remain in the current conversation. Follow applicable shared workflow rules and the admitted workflow/capability instructions. This transport transition does not certify assessment: if confirmation remains unresolved or material context is missing/contradictory, stop dependent effects and finish the existing procedure using its canonical instructions or fresh qualified manual confirmation. No unchanged-frame submission or acknowledgement is required.\n\n" + fragment +
+          "\nAuthentic owner restrictions and permission remain in the current conversation. Follow applicable shared workflow rules and the admitted workflow/capability instructions. This transport transition does not certify assessment: if confirmation remains unresolved or material context is missing/contradictory, stop dependent effects and finish the existing procedure using its canonical instructions or fresh qualified manual confirmation. No unchanged-frame submission or acknowledgement is required.\n\n" + fallbackInstructions +
           "\nInstruction owners: .openspec-kit/standards/workflow-rules.md; .openspec-kit/standards/governed-routing.md; .openspec-kit/config/agent-actions/governance/procedures/" + (state ? "continue-or-modify-frame.md" : "establish-frame.md") + ". Read needed instructions before affected reliance; references alone do not prove available context."};
       currentDelivery = {record, loaded, preparationId, historyRecorded, responseAfter: ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && entry.message?.role === "assistant").map((entry: any) => entry.id), workMessage, stage: "entry", projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
         content: "Automatic pre-model Governance context (not a tool invocation).\n\n" + renderActionDelivery(result.presentation, {historyRecorded, reason}),

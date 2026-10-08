@@ -1,5 +1,6 @@
 # After validation — OPERATE
 
-The OPERATE determination does not itself authorize an operation.
-
-Ensure the requested accepted-purpose operation and its scope have sufficient owner direction or approval, then follow the applicable operational procedures and safeguards.
+Use the validated OPERATE state in Command result. Apply the
+[common obligations](../../../../../AGENTS.md#working-state-obligations-common) and
+[OPERATE obligations](../../../../../AGENTS.md#continue-operate).
+Validation grants neither effect permission nor native persistence.

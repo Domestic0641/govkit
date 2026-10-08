@@ -64,7 +64,7 @@ Use this procedure when there is **no established working state**.
 
 Establishment requires authentic owner direction sufficient for the determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-1. Apply the Frame Decision Rules to the latest owner direction and conversation context. Obey stops, reduced scope and withdrawn permission immediately. Determine the working mode and, for GOVERNED, target, authorized entry and provenance.
+1. Apply the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules) to the latest owner direction and conversation context. Obey stops, reduced scope and withdrawn permission immediately. Determine the working mode and, for GOVERNED, target, authorized entry and provenance.
 
 2. If DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the owner's informed bounded DIRECT choice unless already clearly supplied.
 
@@ -80,7 +80,7 @@ Establishment requires authentic owner direction sufficient for the determinatio
 
      Treat the result as evidence only. If archive conflict or detailed source coverage materially affects the determination, inspect the structured `--json` result. If ambiguity remains, ask the owner.
 
-4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the canonical Submission section. Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
+4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the [canonical Submission section](../../../../AGENTS.md#submission). Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
 
 5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.
 
@@ -213,7 +213,8 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-
+| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); body inserted. |
+| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); body inserted. |
 
 ### What the agent receives
 
@@ -238,15 +239,36 @@ governance.after-validation-governed
 
 ### After validation — GOVERNED
 
-Apply the owner's current limits and permission before continuing.
+Use the validated GOVERNED state in Command result. Apply the
+[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
+[GOVERNED obligations](../../../../AGENTS.md#continue-governed).
+Validation grants neither effect permission nor native persistence.
 
-For initial work or a genuinely new target or authorized entry, read the selected entry skill and follow its admission checks.
 
-For the same continuing governed work, resume the actual current workflow rather than restarting `authorizedEntry`.
+### Working-state obligations common
 
-If the current workflow position is unclear, use workflow records, predecessor results and current owner direction. Stop affected work if it cannot be resolved safely.
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
 
-The receiving workflow owns readiness, scope, permission, placement, records, evidence and handoffs.
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
+### Continue GOVERNED
+
+Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
+
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
 
 </details>
 
@@ -282,6 +304,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); body inserted. |
+| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); body inserted. |
 | Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); body inserted. |
 
 ### What the agent receives
@@ -310,7 +333,7 @@ Use this procedure when a working state is already established.
 
 Any modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
 
-1. Apply the Frame Decision Rules to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
+1. Apply the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
@@ -332,9 +355,9 @@ Any modification requires authentic owner direction sufficient for the modified 
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
 
-5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the canonical submission arguments. Follow the returned post-validation action. Do not continue under the previous state’s instructions.
+5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, follow the mode-specific continuation instructions supplied with this action.
+6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
 
 
 ### Frame Decision Rules
@@ -416,11 +439,30 @@ Quote and escape shell argument values appropriately. Do not interpolate untrust
 
 The command’s selected after-validation action owns immediate next instructions.
 
+### Working-state obligations common
+
+Apply these obligations only for the current established or successfully validated
+working mode. Their presence does not establish a state, complete assessment or
+supply permission. Follow the owner's current stops, restrictions and limits.
+
+Apply only the matching mode subsection. A mode or validated frame describes the
+work; it does not authorize effects. Preserve applicable shared workflow rules,
+authentic owner scope and the receiving workflow or capability's own safeguards.
+
 ### Continue GOVERNED
 
-Continue the actual current governed workflow and apply its own scope, permission, readiness, evidence, checkpoint, handoff and stopping requirements.
+Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
 
-`authorizedEntry` is not the current workflow position. Do not restart it merely because it remains recorded.
+For initial work or a genuinely new target or authorized entry, read the selected
+entry skill and follow its independent admission checks.
+
+For the same continuing governed work, resume the actual current workflow rather
+than restarting authorizedEntry. The recorded entry is not workflow progress.
+
+If the current workflow position is unclear, use workflow records, predecessor
+results and current owner direction. Stop affected work if it cannot be resolved
+safely. The receiving workflow owns scope, permission, readiness, placement,
+evidence, checkpoint, handoff and stopping requirements.
 
 ### Facts
 
@@ -465,8 +507,8 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
 
 ## Generated stable rules — trial placement
 
-The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain rules generated from the sole maintained [Frame Decision Rules](../../../standards/governed-routing.md#frame-decision-rules). Edit the canonical section, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
-The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
+The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Post-validation procedure sources now use short fixed prompts and every action references relevant AGENTS sections; full serving includes common/matching obligations until actual loading is qualified. Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
 
-Count the complete request, not just injected text. In a hypothetical fourteen-request/six-entry journey, moving a rule body of R characters from six entries to every request changes rule exposure from 6R to 14R, adding 8R before caching. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.
+Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.

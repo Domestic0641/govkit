@@ -2,6 +2,16 @@ import {posix} from 'node:path';
 import {nestInstructionHeadings} from './render.mjs';
 import {readInstructionSource, instructionSection} from './template.mjs';
 
+// Procedure/rule files use source-relative links. CLI delivery runs at the root;
+// keep AGENTS locators usable there without copying policy or reading new state.
+function repositoryEntryLinks(text, sourcePath) {
+  return text.replace(/\]\(([^)]+)\)/gu, (match, href) => {
+    const [file, ...anchor] = href.split('#');
+    return posix.normalize(posix.join(posix.dirname(sourcePath), file)) === 'AGENTS.md'
+      ? `](AGENTS.md${anchor.length ? '#' + anchor.join('#') : ''})` : match;
+  });
+}
+
 export async function renderAction(root, action, values={}) {
   let body=await readInstructionSource(root,action.procedure);
   if(Object.keys(values).some(key=>!Object.hasOwn(action.inputs??{},key)))throw Error('action-input-unknown');
@@ -9,10 +19,10 @@ export async function renderAction(root, action, values={}) {
     if(!Object.hasOwn(action.inputs??{},name)||typeof values[name]!=='string')throw Error('action-input-missing');
     return values[name];
   });
-  body=nestInstructionHeadings(body);
+  body=nestInstructionHeadings(repositoryEntryLinks(body,action.procedure));
   for(const rule of action.rules.filter(r=>r.delivery==='include')) {
     const text=instructionSection(await readInstructionSource(root,rule.path),rule.anchor,true);
-    body+='\n\n'+nestInstructionHeadings(text);
+    body+='\n\n'+nestInstructionHeadings(repositoryEntryLinks(text,rule.path));
   }
   const references = [...new Map(action.rules.filter(rule => rule.delivery === 'reference')
     .map(rule => [rule.path+'#'+rule.anchor, rule])).values()]
