@@ -2,7 +2,7 @@
 
 ### Requirement: Managed entry is thin and canonical safeguards remain
 
-The managed AGENTS/template entry SHALL direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than duplicated in the kernel. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
+The managed AGENTS/template entry SHALL direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than duplicated in the kernel. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
 
 #### Scenario: Automatic instructions arrive
 - **WHEN** the qualified integration supplies current Governance context for a human message
@@ -11,6 +11,11 @@ The managed AGENTS/template entry SHALL direct current automatic Governance inst
 #### Scenario: Automatic instructions are absent
 - **WHEN** no current automatic Governance instructions or reconstructable unfinished-confirmation answer exist
 - **THEN** the agent awaits repository-root confirmation before dependent work
+
+#### Scenario: Automatic failure pauses work but permits bounded recovery
+- **WHEN** automatic Governance instructions fail or are uncertain for the current request
+- **THEN** affected work pauses, necessary safe diagnosis and the same qualified confirmation command remain available, and work resumes only after current confirmation and existing authority/receiving gates succeed
+- **AND** failed manual recovery reports its concrete blocker without replaying uncertain effects, reviving consumed questions or treating prior success as current permission
 
 ### Requirement: Frame submission syntax preserves owner authority meaning
 

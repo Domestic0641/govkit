@@ -2,7 +2,7 @@
 
 ### Requirement: Generated journey represents the actual delivery path
 
-Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.
+Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback, including automatic absence/failure/uncertainty, with dependent effects paused and successful current manual delivery versus actual recording/uncertainty kept distinct. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.
 
 #### Scenario: Owner reviews the normal journey
 - **WHEN** the generated normal journey is presented
@@ -136,6 +136,11 @@ Pure fact presentation SHALL preserve actual value/provenance/limitations and gr
 #### Scenario: Current native context is unverified
 - **WHEN** a later unresolved invocation or incompatible native source/session/worktree/ancestry intervenes
 - **THEN** history reuse is unverified or rejected without arbitrary latest-log authority; complete independent current validation remains available
+
+#### Scenario: Fresh manual confirmation follows automatic failure
+- **WHEN** automatic delivery is absent, failed or uncertain and fresh manual confirmation is invoked through the existing CLI
+- **THEN** current semantic/source/native session/worktree/ancestry and relevant target/entry/archive/stability qualification apply independently; a historical frame or failure sentinel supplies no mode-switch, target-switch, entry or effect permission
+- **AND** failed-source instructions are not rebound silently, consumed questions remain consumed and unknown recording/result visibility cannot certify reusable history
 
 ### Requirement: Make fact declarations enforceable
 

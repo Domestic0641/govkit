@@ -7181,3 +7181,8 @@ Host-only checks remain unperformed, not prerequisites claimed passed: one authe
 ### Rewrite reconciliation
 
 Targets: owner approval briefing and this assessment/correction packet for owner and repository-only Update/Execute readers. Replaced a finding-only summary with concrete before/after recovery, exact local draft/task/proof responsibilities and explicit stop. Retained exact labels, paths, inspected checkpoint, privacy/native/source distinctions and four gates because shorter “fix recovery” wording loses execution meaning. No unresolved semantic choice is guessed; causal host uncertainty remains explicit.
+
+
+### F927 accepted realization — Update delivery index
+
+The authorized plan amendment is now fully preserved in design.md#recovery-when-automatic-context-delivery-fails, proposal's automatic-delivery-failure supplement, three current deltas and exact Task 65.6/65.8/66.4/67.3/67.4 references. PR-F927-01/02/03 accepted correction wording is delivered as planning, not implemented behavior; PR-F927-04 proof obligation remains blocking Gate 2 closure; PR-F927-05 remains narrowed focused checks. No prescription was silently redesigned. Static failed-assertion migration index is advisory classification of obsolete setup/expectations; every underlying safeguard remains unqualified until authorized execution. All host-only proofs remain pending. Plan Review must independently verify current coherence/applicability and fresh-executor fidelity before stability.

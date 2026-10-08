@@ -4,6 +4,37 @@ Provide bounded per-turn confirmation using private session action results and f
 
 ## ADDED Requirements
 
+### Requirement: Automatic context failure supports bounded qualified recovery
+
+When automatic preparation or model-bound projection is absent, failed or uncertain, the adapter SHALL suppress reuse of that attempted delivery and preserve actual native effect uncertainty. Dependent effects SHALL remain stopped until current confirmation, semantic determination where required, authentic permission and receiving-workflow gates succeed.
+
+The adapter SHALL provide actionable, privacy-bounded guidance: safe observed stage/code, known and unknown outcomes, necessary diagnostic inspection and a fresh invocation through the existing repository-root confirmation CLI when source/tools/host qualification is available.
+
+A successfully delivered, positively validated current manual instruction result SHALL supersede a prior automatic failure message for the current request without manufacturing persistent instructions, native delivery receipts, permission or reusable history. Unknown or partial outcomes SHALL NOT be automatically replayed. Hooks SHALL NOT recursively reinvoke themselves or silently dispatch CLI recovery.
+
+Failure metadata and projected guidance SHALL NOT expose raw exceptions, provenance, shell arguments, private model content or credentials. No new semantic mode, recovery controller or persistent store SHALL be introduced; healthy automatic delivery SHALL retain zero model-issued retrieval calls.
+
+#### Scenario: Pre-model preparation fails before qualified delivery
+- **WHEN** automatic preparation fails before qualified instructions are delivered
+- **THEN** no reusable frame is inferred, dependent effects pause and safe diagnosis/fresh existing CLI qualification is permitted when available, without assuming the whole turn had no effects
+
+#### Scenario: Failure follows possible native append
+- **WHEN** projection or receipt verification fails after an append may have occurred
+- **THEN** known append/projection outcomes and uncertainty remain distinct, attempted delivery reuse is suppressed and no blind replay or provider-acceptance/persistence claim follows
+
+#### Scenario: Manual retrieval succeeds after automatic failure
+- **WHEN** a fresh current manual instruction result is positively validated and successfully delivered with actual tool-result visibility
+- **THEN** it supersedes the old automatic failure guidance on subsequent requests in that turn, while retained failure events, unknown recording and normal permission/source/native/receiving gates remain intact
+
+#### Scenario: Manual retrieval fails or loses its result
+- **WHEN** fresh manual retrieval fails, is incomplete or its result visibility is unknown or lost
+- **THEN** a concrete blocker is reported, uncertainty remains and no automatic retry, stale-frame reuse or fabricated successful delivery follows
+
+#### Scenario: Failure occurs after single-use question consumption
+- **WHEN** an exact Governance question was consumed before automatic failure and later manual retrieval occurs
+- **THEN** that question stays consumed even if retrieval succeeds; only a new eligible explicit native question may supply a new one-use exception
+
+
 ### Requirement: CLI input recovery is useful and effect-qualified
 
 Finite CLI input refusal SHALL identify the rejected or missing option, accepted values and a valid example without exposing provenance. Displayed mode case variants SHALL normalize to canonical lowercase while unknown/whitespace/duplicate/forbidden/schema/bounds checks remain strict. Only positively established parser-stage rejection before semantic serving/invocation-record/native-append request MAY permit a corrected-input submission under still-sufficient permission. Empty effects or a code alone SHALL NOT prove safe retry. Prior automatic delivery/question effects SHALL remain distinct from the rejected CLI invocation. Generic, partial, uncertain or lost-effect outcomes SHALL prohibit blind replay and allow narrow diagnostic inspection while dependent work remains stopped. No general recovery engine, persistent store or authority shortcut SHALL be introduced.
@@ -432,7 +463,7 @@ trusted-source operating mode. If invocation or qualification fails, the agent
 SHALL report the concrete failure, preserve newly understood restrictions, and
 stop work that depends on an established frame. Candidate code, a readable
 working-tree file, an earlier snapshot, or historical success SHALL NOT certify
-the current result as established.
+the current result as established. Bounded necessary diagnosis and a freshly qualified invocation through the same authoritative confirmation command SHALL remain permitted when available, while dependent effects stay stopped; neither is a bypass or provisional frame.
 
 #### Scenario: Candidate confirmation fails
 - **WHEN** the required entry command or qualification cannot establish a frame
@@ -655,7 +686,7 @@ NOT substitute for actual qualified-host live/replayed-chat invisibility proof.
 Bounded non-chat native invocation/projection receipts SHALL retain exact source,
 session, worktree, ancestry, native assembly-entry identity and projected-body size/digest; retained transport receipt correlation SHALL NOT require semantic prepared state.
 Missing, failed, uncertain or mismatched projection SHALL disable reuse without
-claiming provider acceptance, semantic compliance or disk durability.
+claiming provider acceptance, semantic compliance or disk durability. Failed automatic guidance SHALL NOT indefinitely supersede a subsequently positively validated and successfully delivered current manual instruction result; ephemeral reconciliation SHALL preserve retained failure events, uncertainty and one-use question consumption.
 
 #### Scenario: Live and replayed guidance are not agent messages
 - **WHEN** an ordinary turn receives automatic Governance context
