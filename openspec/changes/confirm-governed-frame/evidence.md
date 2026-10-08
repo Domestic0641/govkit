@@ -18308,3 +18308,18 @@ than incomplete previous B do not isolate mechanism efficiency. Policy counted
 on all 13 captured requests; no attribution from action sizes alone. Subject closed,
 private staging removed, main .pi/injection unchanged. Strict validation/generation/
 diff checks qualify documentation/evidence; fixture suite remains unexecuted.
+
+
+## PR-GOVERNED-DEFAULT-01 — canonical update
+
+Owner-approved canonical Frame Decision Rules now recommend GOVERNED for project-
+changing work unless DIRECT is explicitly requested for this work. Corresponding
+DIRECT guidance skips repeated recommendation/mode confirmation but retains
+implication explanation and informed bounded scope before effects. No urgency/
+small-scope inference of DIRECT or reusable unrelated permission. Root/template
+and action views regenerate from the canonical source, not separately authored.
+Complete schema plan, delta inventory and all four MODIFIED accepted scenario sets
+qualified; strict validation/generation/diff checks pass. Three actions/four modes
+and validators unchanged. No fixture/model dispatch, result relabelling, completion
+or acceptance. Prior B capture remains pinned to its old source; it does not prove
+this newly revised DIRECT behavior.

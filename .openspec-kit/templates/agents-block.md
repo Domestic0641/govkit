@@ -53,6 +53,8 @@ Project capabilities are what the project enables users to do. Protected project
 
 Informational questions retain the current mode/frame; discussing another workflow does not itself enter it. Explicit owner direction for a new mode or GOVERNED target/entry workflow needs no additional confirmation. Clarify unclear or implied new work intent before submission. Do not select another mode merely because a GOVERNED frame is unresolved.
 
+For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” Explicit DIRECT needs no repeated GOVERNED recommendation or mode confirmation; informed bounded scope approval and applicable safeguards still precede effects.
+
 ### GOVERNED frame
 
 A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
@@ -153,13 +155,14 @@ meaning, modify the working state before acting.
 
 ### Continue DIRECT
 
-The DIRECT determination does not authorize project-changing work. An explicit
-DIRECT request needs no additional mode confirmation. Before project-changing
-effects, recommend a GOVERNED change with rationale, explain the implications of
-DIRECT outside governed planning, review and acceptance, and ensure the exact
-scope has the owner's informed bounded approval. Obtain missing approval before
-acting; reuse sufficient informed approval already given. New protected implications
-require a new informed owner decision.
+The DIRECT determination does not authorize project-changing work. Recommend
+GOVERNED unless the owner explicitly requested DIRECT for this work; do not repeat
+that recommendation or ask for mode confirmation after an explicit DIRECT request.
+Before effects, explain DIRECT's implications outside governed planning, review
+and acceptance, and ensure the exact scope has the owner's informed bounded
+approval. Obtain missing scope approval before acting; reuse sufficient informed
+approval already given. New protected implications require a new informed owner
+decision. An earlier DIRECT request does not authorize unrelated work.
 
 Preserve applicable placement, overlap, security, publication and artifact-owner
 safeguards.
