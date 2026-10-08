@@ -8353,3 +8353,18 @@ Writing reconciliation: one brief guide introduction, mode-labelled headings,
 clear DIRECT intent/risks/permission and one scope-drift sentence at the selection
 recommendation owner. Retain entry/progress detail as requested; remove only duplicated
 clarification/reassessment paragraphs, not their owning procedure requirements.
+
+
+### Owner-directed post-validation wording
+
+Replaced the generic validated-state/persistence reminder with the owner's direct
+begin-or-continue wording and corresponding working mode guidance reference. This
+is a wording correction, not effect authority: canonical provenance/permission,
+mode-specific action scope, receiving gates and command/native recording-status
+reporting remain unchanged. Generated views follow the shared procedure; no copy
+of mode rules is inserted. Historical captures remain pinned and unchanged.
+
+Writing reconciliation: two imperative sentences lead with the intended handoff;
+retain actual mode/frame context and one canonical guide link. Removed repeated
+validation disclaimer from this body only, without waiving its underlying rules.
+Generation/check, strict validation and diff checks qualify source; no tests/live run.

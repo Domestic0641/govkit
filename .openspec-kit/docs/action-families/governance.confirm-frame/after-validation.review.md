@@ -42,9 +42,7 @@ governance.after-validation
 
 ### After validation
 
-Use the validated working state in Command result. Apply the
-[working mode guidance](../../../../AGENTS.md#working-mode-guidance).
-Validation grants neither effect permission nor native persistence.
+Begin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](../../../../AGENTS.md#working-mode-guidance).
 
 ## Editable sources
 
