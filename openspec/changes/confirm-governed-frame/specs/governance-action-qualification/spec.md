@@ -13,6 +13,10 @@ A presentation-stage transition SHALL NOT certify completed assessment or grant 
 - **THEN** retained native source evidence still qualifies the applicable instruction source and stale or uncertain correlation is not presented as successful protection
 
 
+#### Scenario: Delivered input observation selects assessment opportunity only
+- **WHEN** trusted finalized native evidence identifies a new delivered user occurrence
+- **THEN** that observation may select a new agent-owned assessment boundary but cannot determine intent, approve mode/target transition, validate state or replace source/target/entry qualification
+
 ### Requirement: Generated journey represents the actual delivery path
 
 Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback, including automatic absence/failure/uncertainty, with dependent effects paused and successful current manual delivery versus actual recording/uncertainty kept distinct. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.

@@ -53,6 +53,22 @@ Healthy unchanged continuation SHALL require neither semantic resubmission nor a
 - **WHEN** the qualified host supports new steering or follow-up human input during work
 - **THEN** that input receives current assessment and restrictions before affected dependent continuation, not treatment as an internal tool result
 
+#### Scenario: Queued input becomes a delivered human message
+- **WHEN** supported steering or follow-up input is queued during an active run
+- **THEN** queue acceptance alone creates no Governance assessment or permission; after finalized native user delivery into current ancestry before a subsequent request, applicable assessment is supplied once without requiring before_agent_start or restarting on internal tool cycles
+
+#### Scenario: Previous valid determination retired the delivery
+- **WHEN** a valid determination retired currentDelivery and another native human message is delivered in the same run
+- **THEN** the integration recognizes and qualifies that new input before affected continuation despite the absent previous delivery
+
+#### Scenario: New input is not a failed prior projection
+- **WHEN** a new finalized user entry awaits its first attempted preparation/projection
+- **THEN** it receives current assessment rather than classification as failed prior delivery solely because no receipt yet exists; genuinely failed or uncertain earlier attempted projection still disables unsafe reuse
+
+#### Scenario: Distinct or batched delivered inputs
+- **WHEN** distinct native user entries have identical text or several are delivered before one request
+- **THEN** native identities and ordering are preserved, every input and restriction receives assessment, and any shared presentation reports covered occurrences separately without newest-only supersession
+
 ### Requirement: Automatic context failure supports bounded qualified recovery
 
 When automatic preparation or model-bound projection is absent, failed or uncertain, the adapter SHALL suppress reuse of that attempted delivery and preserve actual native effect uncertainty. Dependent effects SHALL remain stopped until current confirmation, semantic determination where required, authentic permission and receiving-workflow gates succeed.

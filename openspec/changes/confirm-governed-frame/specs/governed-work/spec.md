@@ -308,8 +308,8 @@ Current-input interpretation SHALL consider authentic direction, restrictions an
 - **THEN** the selected Continue action ends without a new determination/frame/provenance submission or project write; actual private invocation-history IO is disclosed in structured effects and maintainer guidance
 
 #### Scenario: Steering changes an active response
-- **WHEN** the agent observes new owner input during a response that may change target, lifecycle-entry authority, workflow directives, or applicability
-- **THEN** it reconfirms the affected meaning before consequential reliance and does not claim the runtime independently detected the host's newest input
+- **WHEN** the qualified host delivers new owner input during an active response that may affect target, lifecycle-entry authority, workflow direction or applicability
+- **THEN** the integration recognizes the delivered input boundary, the agent reassesses affected Governance meaning before subsequent dependent reliance, and receiving gates apply; mechanical delivery detection certifies neither authentic permission, semantic interpretation, a new frame nor completed assessment, and does not retrospectively prevent already executing effects
 
 #### Scenario: Agent knows when to invoke confirmation
 - **WHEN** root instructions or an applicable lifecycle skill governs the response

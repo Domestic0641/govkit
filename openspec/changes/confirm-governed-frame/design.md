@@ -1114,3 +1114,200 @@ Focused scenarios: initial response then multiple internal cycles; diagnostic fi
 Runtime-guide replacement draft: Governance confirmation follows human input, not tool execution. Each eligible human request receives applicable Establish or Continue instructions. The agent assesses current mode/frame, new restrictions and approvals once; unchanged continuation needs no submission or acknowledgement. Internal requests do not initiate another assessment. Following initial delivery and a successfully observed assistant response, provide only context necessary for safe authorized work; the observation proves neither completed assessment nor permission. Unresolved assessment follows existing clarification/evidence/confirmation before dependent effects. At control return the footer reports qualified state, never complete scope or in-turn permission. Fresh human input is assessed independently except the exact native one-use answer. Preparations, receipts, request inclusion and token usage are distinct. Missing or stale necessary context stops affected work; no history/cache authority.
 
 Minimum sufficiency: repeated full entry prompts over-retain assessment instructions; immediate first-context omission lacks delivery/context proof; acknowledgement adds unsupported protocol burden; persistent chat, replacement system prompt and provider rewrite remain rejected. The preferred first-response presentation transition retains concrete work-context qualification, source/native protection and failure stops. No roadmap or independent outcome is added.
+
+
+#### Supported delivered-input recognition — approved steering correction
+
+Qualify new human input at the existing request-context boundary, using finalized
+native user entries. Keep ordinary preparation and do not reassess internal tool
+cycles. This resolves only the supported-input seam; source feasibility does not
+establish actual installed-host behavior.
+
+Source: owner-supplied manual External Governed Work Packet, findings
+CGF-REPAIR-STEER-S1-01–06, inspected checkpoint
+d89ea0bfaa864009cbf799291f587aa15c926682. [Stage 2 dispositions and approval](findings.md#supported-delivered-input--approved-stage-2-correction)
+retain the accepted realization and local qualification boundary.
+
+**Delivered, not queued.** Ordinary idle prompts retain before_agent_start
+preparation. Pi 0.84.4 direct steer()/followUp() queue user messages without input
+or before_agent_start; Paseo 0.8.0's Pi steerActiveTurn uses direct steer(). The
+agent loop later emits user message_start/message_end before the next request.
+Pi dispatches message_end extensions, permits same-role replacement, notifies
+listeners and then appends the finalized message to SessionManager. At the
+subsequent context hook, use finalized native branch evidence and relevant outgoing
+messages as the qualification boundary. This establishes a delivered occurrence,
+not provider acceptance, authentic approval, semantic applicability or permission.
+An input event, queue acknowledgement, Paseo echo, turn_start, first tool call or
+an individual early message_end handler is not sufficient.
+
+**Bounded implementation sequence.** Keep recognition within the current Pi
+extension, existing shared serving/native evidence and ephemeral transport data:
+
+1. On ordinary before_agent_start, prepare the selected current Establish/Continue
+   once. At first context, associate that pending preparation with the finalized
+   native user occurrence and active ancestry; do not assemble it again. Do not
+   bind merely by visible text or assume an unfinalized prompt is authoritative.
+2. Before any null-currentDelivery return, inspect for previously unqualified
+   delivered native user entries. Use native entry IDs and ordered ancestry as
+   occurrence identity. If none arrived, preserve applicable work context and
+   source checks without initiating another automatic assembly/semantic invocation.
+3. For new delivered steering/follow-up, qualify current session/worktree/source/
+   ancestry and use the existing automatic selection/serving path once for the
+   delivered input boundary. Reset its entry presentation, even when an earlier
+   valid determination already retired currentDelivery. The agent interprets the
+   whole input; the adapter never selects intent, mode, target, entry or approval.
+4. Distinct native entries with identical text remain distinct inputs. An ordered
+   batch may share one presentation only when every input identity, message,
+   restriction and decision remains represented. Record the covered occurrences
+   separately from assembly and physical inclusion; never silently treat the
+   latest message as superseding the rest or use a batch to drop assessment.
+5. Distinguish new input awaiting its first preparation/projection from an
+   attempted prior delivery lacking required positive evidence. The former needs
+   current assessment and is not itself a failed projection. The latter retains
+   missingProjection/historyUncertain, receipt and source refusal. Narrow the
+   exact predicate using occurrence/attempt evidence; never disable guards globally.
+6. Preserve valid-determination retirement independently of recording uncertainty,
+   qualified F927 manual-success reconciliation and consumed-question finality.
+   Recognition must remain possible after retirement; retained failure events or
+   uncertain persistence cannot be relabelled successful delivery.
+
+Bound occurrence/attempt bookkeeping to the present run and qualified branch;
+no persistent input store or generalized controller. On reload/resume/tree/fork
+or compaction, qualify existing native ancestry/history instead of replaying old
+user entries as new. Missing or ambiguous reconstruction stops affected work or
+uses existing fresh qualification, never marks old input as approved. The exact
+supported visibility/correlation is a Gate 2 dependency, not an assumed host fact.
+
+**Question and response integrity.** For a post-persistence queued answer,
+pendingQuestion's ordinary pre-input latest-message assumption is insufficient.
+Qualify the question against the exact delivered user's predecessor ancestry,
+and independently retain full-current-branch consumption/failure/supersession
+checks. Require the eligible immediately following native answer, completed
+terminal marker, matching source/session, one visible consumption and no
+resurrection. Multiple messages or normal workflow approvals cannot manufacture
+an exception. Prefer existing confirmation.mjs; adapt only a demonstrated seam.
+
+Qualify the finalized native assistant response at the next applicable context
+boundary before entry-body omission. An earlier message_end snapshot alone is
+not final persistence. Failed/aborted/untrustworthy responses do not transition;
+diagnostic responses grant no permission. New delivered human input starts its
+own assessment lifecycle before applying an older entry-to-work transition.
+Ordinary supported conversation/results and canonical owners must carry needed
+work instructions; retain only demonstrated necessary supplement, not another
+ruleset. Missing constraints stop effects.
+
+**Native safeguards and effects.** Apply current source/session/worktree/ancestry
+qualification to each path and subsequent submission. Do not rebind delivered
+source A to changed B or weaken osgk-context-binding-changed. The specific retained
+failure's cause remains unverified. Keep existing invocation/private projection
+receipts, bounds, exact correlation and providerAcceptance:not-observed/durability:
+unknown distinctions. First test whether existing ancestry/transport evidence is
+sufficient; extend an existing receipt field only after a qualified fixture proves
+concrete insufficiency, returning material contract changes to Review. No new store,
+semantic preparation, action, mode, result format or provider manipulation.
+
+**Queue and support limits.** Steering is processed after current applicable
+assistant tool work. Queue admission does not prove that an in-flight effect was
+prevented or create immediate revocation enforcement. Once delivered, new stops
+and restrictions govern subsequent affected reliance. Keep existing interruption,
+clear_queue-before-abort and pending-permission safeguards separate; never replay
+an ambiguously accepted steer through a second prompt/interrupt-and-replace path.
+Paseo steering is the inspected use case. Direct native Pi followUp is supported
+by source, but its exposure in Paseo's user-facing surface remains unqualified.
+Recognize whichever trusted native input path actually delivers a user message;
+do not advertise unobserved follow-up availability.
+
+**Affected and preserved implementation owners.** index.ts is primary: initial
+preparation binding, delivered-ID recognition before null return, narrow attempt
+classification, entry/work lifecycle and safe manual recovery. confirmation.mjs
+may need exact predecessor-answer qualification; working-session.mjs changes only
+for a demonstrated retention/correlation gap. Prefer unchanged session.mjs,
+command.mjs, action.mjs, schemas and managed AGENTS/template. Source/native
+qualification, finite routes, typed CLI and all unrelated target checks remain.
+Tasks 65.6/65.8/67.3/67.4 consume this full realization; 65.7/67.2 own directly
+affected guide/journey delivery. 66.4 stays unchanged.
+
+**Documentation Plan supplement and runtime-guide draft.** The existing runtime
+guide owns the reusable explanation below; Pi guide owns event/native timing;
+testing guidance owns named risks/limits; generator derives truthful current
+journey from canonical source. No new always-on kernel body or historical rewrite.
+
+> Human input during an active Pi run
+>
+> Governance confirmation follows human input, not internal tool execution.
+> An ordinary new request is prepared through before_agent_start. Steering and
+> follow-up may instead be queued during a run and later delivered into the active
+> conversation before a subsequent request. Queue admission is not delivery.
+> The integration qualifies new input against finalized native user-message
+> ancestry at the request-context boundary. Each delivered eligible input receives
+> applicable assessment; ordinary assistant/tool continuations are not new inputs.
+>
+> The agent decides whether current mode/frame remains applicable. Unchanged state
+> needs no semantic resubmission or acknowledgement; changed/uncertain state follows
+> existing approval, confirmation, evidence and clarification procedures. New input
+> remains recognizable after prior delivery retirement. Native identity, source,
+> recording uncertainty, receipts and one-use question safeguards remain applicable.
+>
+> A queue acknowledgement, native ID, successful response or footer grants no
+> permission. Later queued steering does not retrospectively control tools already
+> in flight. Once delivered, its restrictions apply before subsequent affected work;
+> existing interrupt/queue/permission controls remain separate. Direct Pi follow-up
+> support does not establish availability through every Paseo-facing interface.
+>
+> Internal cycles without delivered human input do not restart assessment. Missing
+> required context pauses dependent effects. Failed/uncertain automatic delivery
+> permits only qualified bounded diagnosis/manual recovery: no blind replay,
+> fallback mode or consumed-question reuse.
+
+Mechanical links/headings may adapt; preserve all permission, delivery, timing,
+source and support limitations. Generated journey distinguishes ordinary entry,
+internal cycles, delivered steering/qualified follow-up and failure/manual recovery,
+with source-preview versus actual observation labels and covered input identities
+versus invocation/receipt/request counts. Re-present material changes at Gate 1.
+
+**Host dependencies and cheapest later checks.** Use existing non-network SDK/
+native fixtures only after changed-render owner review; this approval runs none:
+
+- One accepted Paseo steer: observe absence/presence of before_agent_start and
+  finalized native user entry before context. Contradiction reopens trigger/boundary.
+- Existing message-replacement fixture: outgoing/native final text and identity,
+  not an early snapshot. Missing identity reopens correlation only.
+- One prompt with several tool/model cycles: no new assembly without new native
+  input; keep constraints/source checks. Contradiction reopens occurrence coverage.
+- Duplicate text and an ordered queued batch: distinct IDs/all restrictions remain;
+  count covered occurrences and presentation separately. No newest-only heuristic.
+- Valid determination then steer: recognition runs despite null currentDelivery.
+- New awaiting input versus actually lost prior receipt: first gets assessment,
+  second conservative failure/uncertainty. No global missingProjection bypass.
+- Exact queued Governance answer: predecessor and full-branch checks allow only
+  one immediately following consumption; normal approval/multiple inputs do not.
+- clear_queue/abort before delivery: no phantom assessment, ambiguous fate not retried.
+- Source A-to-B during queue/delivery: reject stale reliance; retain source guard.
+- Final assistant message/native append/next context: reliable transition, no
+  failed/aborted-response transition or permission claim.
+- Inspect actual Paseo follow-up capability: qualify only exposed paths; native
+  support alone cannot close user-facing availability.
+- Existing compaction/reopen branch fixture: no old-occurrence replay or stale
+  authority; missing necessary constraints stop or freshly qualify affected work.
+
+For each check freeze source/conditions and distinguish source feasibility,
+fixture observation, actual host behavior and model judgment. Reopen only the
+contradicted dependent seam; no full repeated cognitive review or new apparatus.
+Existing append-before/after, manual-success/failure/loss, receipt/privacy/ancestry
+and all 29 failed-assertion migration duties remain.
+
+**Evidence and minimum sufficiency.** AE1 covers delivered occurrences/assembly/
+request inclusion; AE3 source/native/question/receipt/retirement; AE4 affected
+source/docs/generated fidelity. AE2 current target evidence is unchanged. AE5,
+CGF-COMP-FOOTER-01, HA1–HA3, cost/default, acceptance/completion/archive remain open.
+Gate 1 changed renders -> Gate 2 focused fixtures -> separately authorized Gate 3
+live correctness/full trace review -> independently authorized Gate 4 comparison.
+
+Baseline is current hooks/native SessionManager/shared serving. before_agent_start
+or input alone misses direct queues; queue echoes and early message events are
+premature. Finalized context/ancestry closes that specific gap without a controller,
+store, acknowledgement, replacement system prompt or provider rewrite. Bounds and
+source/question evidence remain necessary for real stale-authority/privacy risks.
+This stays in cli-agent-actions Active Item 1 with no roadmap/dependency/status
+change. Approved sequence is planning correction -> Plan Review -> stop before
+implementation. Injection remains suspended; this subsection grants no activation.

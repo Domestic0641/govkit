@@ -16918,3 +16918,139 @@ Stage 1/2: corrected plan stable and Apply-ready for retained bounded implementa
 AE1 route/composition/transport and AE3 source/native/question proof use existing fixtures after changed-render Gate 1. AE2 pure text/JSON facts and independent current qualification preserve provenance/coverage limits. AE4 source/docs/generated fidelity first prepares actual views. AE5 live Pi/Paseo behavior requires separate authorization, not fixture inference. HA1 management comprehension, HA2 authority/recovery and HA3 truthful inspection remain acceptance observations after delivery review; Gate 1 is not HA. Gate 4 whole-task comparison/default/cost/footer readiness remains separate. No rerun of unchanged broad groups, speculative platform or model dispatch selected. All 29 failed-assertion migration duties remain.
 
 Stable review now supplies Execute admission; owner execution authority applies. Stop for actual changed-render owner review before any fixture execution. Host contradictions return only the affected realization through Stage 2/Update/review. Same-context review briefing rewritten to distinguish plan stability from observed delivery; identifiers, uncertainty, four gates and permission retained. This review record supersedes the earlier bounded-only readiness limitation, not its observations.
+
+
+## Bounded automatic-injection repair — recovery sequencing and steering seam
+
+Owner authorized Execute and temporarily suspended Governance for this repair,
+including keeping automatic injection disabled until qualified. Normal frame
+establishment is **waived**, not passed, for this bounded repair. The suspension
+does not waive changed-render owner review, fixtures, separately authorized live
+correctness or independently authorized comparison. No publication, acceptance,
+completion or archive authority applies.
+
+Base remains d89ea0bfaa864009cbf799291f587aa15c926682. Fresh generic and actual
+Paseo session placement identify the sole registered non-primary canonical
+worktree and change/confirm-governed-frame; existing adapter/settings/wrapper/
+backup dirt is owner-identified repair work. OpenSpec 1.8.0 preflight reports
+healthy Doctor, complete planning and Apply 39/55 complete, 16 pending. An initial
+preflight --help attempt returned missing_change, not admission; the subsequent
+named-change preflights passed. Temporary configuration and preserved backup
+were not modified. Native-session inspection found no automatic custom entries,
+consistent with the override, but absence alone is not full activation proof.
+Manual native Bash is observed available. Injection has not been restored.
+
+Candidate index.ts correction retains message_end as an observation, not proof
+of final delivery. Pinned Pi agent-session.js dispatches extension message_end
+handlers before persistence, and emitMessageEnd can replace the message. Manual
+recovery now requires the exact unique successful result in both the active native
+branch and outgoing context, plus fresh source/session/worktree checks at the
+next context boundary. Lost, modified, duplicate, aborted or stale results do not
+clear failure guidance. Failure history and uncertain recording remain retained.
+The assistant response object is rechecked for successful stop/toolUse before
+selecting work presentation; abort/error does not qualify. Missing/uncertain
+native preparation now refuses healthy projection rather than serving unchecked
+instructions. Existing valid-determination retirement remains immediate.
+
+These changes address the approved F927/HT contracts without a new store,
+controller or acknowledgement. The smaller message_end-only candidate is
+insufficient because a later handler may alter the result before persistence.
+Checking the next existing context boundary is necessary for actual visibility
+and freshness; adding a provider hook or persistent recovery facility is not.
+Candidate adapter SHA-256:
+1a895b67f0d8a8995c9c8f9ae0dce1db5799938478f17f2e4c5ab268f74fc7a7.
+
+**CGF-REPAIR-STEER-01 — affected seam returned to Plan Review Stage 2.** Static
+inspection of installed pinned Pi 0.84.4 dist/core/agent-session.js (prompt,
+steer, followUp, _queueSteer) and Paseo 0.8.0 provider/pi/agent.js
+(steerActiveTurn) shows Paseo invokes runtimeSession.steer directly. That path
+queues a user message without input or before_agent_start. The candidate's
+before_agent_start-only assembly therefore cannot qualify every supported new
+human input. This is upstream source evidence, not executed host proof. Affected
+realization is design.md#approved-external-entry-to-work-realization and Tasks
+65.6/65.8/67.3/67.4; ordinary initial-turn preparation, native source/receipt/question
+safeguards and the separable manual recovery correction remain preserved.
+
+Receiving review should decide the smallest supported user-message/context
+correlation for steering and follow-up, including after valid determination
+retirement, or disclose an exact supported-input limitation for owner decision.
+An input-only listener cannot cover the inspected direct steer route. Do not
+silently choose a new input framework, repeatedly assemble on internal requests,
+ignore new restrictions, or claim this candidate is safe to activate. No plan
+artifact was changed and no final Stage 2 disposition or plan stability is claimed
+by this execution observation. Resume affected implementation only through the
+owning review route when the seam is settled.
+
+Permitted preparation checks: pinned Pi's installed jiti public transform API,
+with caches disabled, transformed TypeScript and vm.Script parsed the generated
+JavaScript without evaluating the module or executing hooks; passed on the final
+candidate. This resolves the earlier missing @babel/core apparatus limitation,
+not behavioral qualification. Strict OpenSpec validation and git diff --check
+passed. No fixture suite, SDK stream, model dispatch, live host qualification or
+comparison ran; all 29 failed-assertion migration duties remain pending. No task
+was checked off. No unsafe partial-source commit was created. Temporary wrapper,
+settings and backup remain intact and excluded from distributable checkpoints.
+
+Writing reconciliation: this evidence explanation and the owner handoff were
+rewritten from sequencing/transport terminology into the concrete result,
+remaining input gap and next review action. Version/path identifiers, waived
+prerequisite, source-versus-host distinction, gate order, preserved safeguards,
+uncertainty and no-restoration/no-publication boundaries were retained.
+
+
+## Delivered-input correction — owner-approved Change Update
+
+Immutable base d89ea0bfaa864009cbf799291f587aa15c926682 is preserved after prior
+review/publication. Owner supplied the complete manual external packet and then
+approved the concrete planning-only Stage 2 correction and review sequence.
+Dispositions/authority are in findings.md#supported-delivered-input--approved-stage-2-correction;
+complete retained realization is in design.md#supported-delivered-input-recognition--approved-steering-correction.
+No Issue receipt or internally isolated reviewer run is claimed.
+
+Fresh exact OpenSpec 1.8.0 preflight/healthy Doctor, Status-selected complete
+spec-driven artifact paths and generic/actual-session placement passed at the
+Update boundary. Dirty state is separable owner-identified adapter/temp config
+and existing owning repair evidence. Update edits only existing proposal/design/
+three deltas/tasks/findings/evidence. Prior uncommitted repair observations in
+this same evidence file are preserved with their original unqualified meaning;
+the candidate source itself and all temporary files remain excluded.
+
+Current contract distinguishes queued from finalized delivered input, initial
+preparation binding from duplicate assembly, new-awaiting input from failed prior
+attempt, and mechanical detection from intent/approval. It preserves recognition
+after valid retirement, ordered duplicate/batched inputs, native/source/receipt
+checks, predecessor plus full-branch question checks, finalized response and
+bounded resume/compaction reconstruction. Runtime guide draft and named host-gap
+checks are local, not deferred consequential design. Paseo steering is inspected;
+native follow-up does not imply Paseo-facing exposure. No new controller/store,
+acknowledgement, persistent chat/system/provider replacement or roadmap effect.
+
+Writing reconciliation: materially revised proposal, design subsection/runtime
+guide draft, three scenario surfaces, six task annotations and owning records
+were rewritten along delivered input -> qualification -> internal continuation ->
+new input -> failure/stop -> proof. Long source/event claims were converted into
+numbered implementation steps and separate native/question/queue limits. Scenario
+machine tokens, finding identities, exact approval, gate order and uncertainty
+were retained. Task bodies keep original checkbox meaning and add exact design
+locators rather than duplicate a second algorithm. Actual delivery guide remains
+a prospective section draft, not current installed behavior.
+
+The approved route ends after Plan Review, before implementation or tests. No
+checkbox changed; all 29 failed assertions remain migration duties. No fixture,
+SDK stream/host qualification, model/live/comparison, activation, publication,
+acceptance, completion or archive was performed by this correction.
+
+
+Update validation: strict OpenSpec 1.8.0 validation and git diff --check pass.
+Direct accepted-owner comparison covers all 91 operations (79 ADDED, 8 REMOVED,
+4 MODIFIED); no requirement operation/order changed, every MODIFIED/REMOVED block
+is byte-identical to d89ea0bf, applicable accepted counterparts exist and all
+MODIFIED accepted scenario titles remain. ADDED names do not collide with current
+accepted ownership. New scenarios change only the approved ADDED contracts.
+Focused new realization/disposition anchors resolve uniquely. Checkbox inventory
+and every historical completed task body are unchanged. SHA-256 rechecks confirm
+the adapter and three temporary files are unchanged by Update. No broad tests or
+fixture gate were run. Local update: checkpoint will include only eight approved
+planning/record paths, including preserved unqualified repair evidence, not code
+or temporary model settings. Return scope is the six S1 dispositions plus narrowed
+steering wording; source/native/host realization remains pending qualification.

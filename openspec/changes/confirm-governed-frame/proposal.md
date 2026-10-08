@@ -136,3 +136,31 @@ AE1 adds per-human-turn assembly versus request-inclusion accounting; AE3 adds w
 Owner approved records and bounded existing proposal/design/three deltas/tasks correction -> Plan Review -> stop before implementation and tests. Previously approved recovery realization is reused, not duplicated. No roadmap, accepted-spec, runtime, host/model/live/A-B, publication or acceptance effects now.
 
 No semantic or non-semantic completion acknowledgement is required for healthy unchanged continuation. The first successful assistant response is only a presentation-stage boundary; unresolved assessment still stops dependent effects. The approved detailed candidate and retained qualification limits live in design.md#approved-external-entry-to-work-realization.
+
+
+## Delivered human input — approved supported-input correction
+
+An eligible input receives assessment when the qualified host delivers it into
+active conversation, not merely when a steering/follow-up request is queued or
+acknowledged. Ordinary before_agent_start preparation remains; context qualifies
+finalized native user occurrences, including new input after prior delivery
+retirement, without duplicate assembly on internal cycles. Distinct identical
+messages and ordered batches retain all identities, restrictions and decisions.
+New input awaiting first projection is not a failed prior projection; actual
+missing/uncertain attempted delivery retains conservative safeguards.
+
+Detection establishes a delivered occurrence, never intent, approval, mode/frame,
+permission or admission. The agent owns assessment. Existing source/receipt/question/
+manual recovery and finalized-response safeguards remain. Queue acceptance cannot
+retrospectively prevent in-flight tools; new delivered restrictions govern later
+reliance and existing interruption controls remain separate. Native Pi follow-up
+support does not prove Paseo-facing availability.
+
+Consume [complete delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction)
+and [approved Stage 2 dispositions](findings.md#supported-delivered-input--approved-stage-2-correction).
+AE1 gains occurrence/assembly/inclusion separation; AE3 finalized native/source/
+question/receipt and retirement proof; AE4 directly affected guide/generated journey.
+AE2 unchanged. Four gates, all 29 migration duties, AE5/HA/footer/default/completion
+limits remain. Same cli-agent-actions Item 1; no roadmap, dependency or strategy
+effect. Owner approves planning-only preservation -> Change Update -> Plan Review
+-> stop before implementation, fixtures, host/model runs, publication or activation.

@@ -7282,3 +7282,100 @@ Review baseline d7a5d23ca3b3702b723e12f0a500674a76a1a451 succeeds immutable dfb3
 CGF-HT-S1-01/02 correction incorporated; 03 conditionally preserved as an explicit transport candidate; 04 retained as narrow supported-input qualification; 05 preserved without duplicate recovery work. Fresh executor can recover event/ephemeral-data realization, unresolved/error stops, native/source separation, ordinary-context-first carrier selection, guide draft, affected proof cases and revisit conditions from design.md#approved-external-entry-to-work-realization and exact task references. No acknowledgement protocol or hidden-cognition detector remains mandatory. Same-context wording reconciliation preserves semantics and authority; first response is never permission or assessment certification.
 
 Bounded correction passes returning coherence review: the previous demand for observable cognitive completion is superseded, not satisfied by fabricated host proof. Actual transition reliability, continuing context sufficiency, privacy and supported steering remain qualification dependencies, not completed evidence. No global delivery readiness or Apply authorization is inferred. Before execution, qualify the full receiving Execute admission and applicable reviewed-plan status; this record only closes the approved bounded planning correction. Preserve the four ordered gates, 29-failure migration, AE5, HA1–HA3, footer, cost/default and acceptance/completion/archive limits. Owner-authorized sequence ends here before implementation, fixtures, host checks, models or publication. No additional defect batch or roadmap effect introduced.
+
+
+## Supported delivered input — approved Stage 2 correction
+
+**Source and admission.** Owner supplied one complete manual External Governed
+Work Packet for CGF-REPAIR-STEER-01, advisor-inspected checkpoint
+d89ea0bfaa864009cbf799291f587aa15c926682. No Issue locator, publication or Issue
+consumption is claimed. Human entry to Plan Review Stage 2; bounded Focused
+assessment of input/event/native correlation, not delivery review or internal
+isolated dispatch. Exact existing complete plan and 39/55 ledger apply. Source
+inspection of installed Pi 0.84.4 AgentSession and agent-loop, Paseo 0.8.0
+provider/pi/agent.js and current candidate confirms the main claim; no host
+fixture or model ran. Prior candidate implementation remains unqualified.
+
+**CGF-REPAIR-STEER-S1-01.** Accept / plan correction, blocking affected delivery:
+direct steer/followUp bypass input/before_agent_start; finalized native user
+ancestry at context provides the supported candidate boundary before next request.
+Neither queue admission nor a message_end snapshot is final delivery/permission.
+Local qualification remains required. Design and affected runtime scenarios own
+this route; no upstream provider patch or new framework.
+
+**CGF-REPAIR-STEER-S1-02.** Accept as candidate / plan correction, blocking input
+coverage: bind initial preparation once to finalized native occurrence, recognize
+later IDs/ordered batches before null-currentDelivery return, retain duplicate
+text as distinct entries. Source identity is mechanical, not approval. Narrowed
+clarification: bounded per-run bookkeeping must reconstruct conservatively after
+compaction/reload, never replay all old user rows or silently mark them approved.
+Batch presentation cannot drop individual assessment/restrictions or collapse
+occurrence counts. Exact host correlation remains pending, not certified.
+
+**CGF-REPAIR-STEER-S1-03.** Accept / plan correction: new delivered input awaiting
+its first attempt cannot itself prove failed earlier projection. Current
+missingProjection can misclassify that boundary. Correct only the occurrence/
+attempt distinction; preserve genuinely missing/failed receipts, historyUncertain
+and source guards. No global bypass or relabelled healthy history.
+
+**CGF-REPAIR-STEER-S1-04.** Accept / plan correction: source/session/worktree/
+ancestry/receipt protection survives body retirement and the new path. For queued
+answers, inspect exact predecessor ancestry but retain full-current-branch
+consumption/failure/supersession checks; slicing away later evidence alone is
+insufficient and could resurrect a question. Ordinary approval/multiple inputs do
+not create the exception. Qualify finalized native assistant response at next
+context before presentation transition, not a lone early handler snapshot.
+No response observation proves semantic assessment or permission. Existing F927
+manual reconciliation remains, not a second recovery mechanism. Receipt-contract
+extension is conditional on demonstrated insufficiency and material changes
+return to Review; current contracts are preferred unchanged.
+
+**CGF-REPAIR-STEER-S1-05.** Accept limitation / no new architecture: queued input
+cannot retroactively prevent already executing tools. After actual delivery,
+restrictions govern subsequent affected reliance. Preserve separate interrupt,
+queue-clearing and pending-permission controls; ambiguous steer is not replayed.
+Document the limit without weakening owner stop/safety duties.
+
+**CGF-REPAIR-STEER-S1-06.** Accept applicability limitation / no new supported
+surface: native Pi followUp is source-supported; Paseo-facing exposure remains
+unqualified. Generic delivered-user recognition covers only actually qualified
+trusted paths. Documentation/proof must not advertise unobserved support.
+
+**Protected steering wording.** Accept / plan correction: governed-work's
+existing steering scenario denies runtime independent detection of newest input.
+Replace only that consequence with mechanical delivered-occurrence recognition
+and agent-owned interpretation before subsequent reliance. Preserve receiving,
+mode/target/entry/authority rules. Qualification spec adds only opportunity-versus-
+intent/permission distinction; runtime adds queued/delivered, null retirement,
+first-awaiting-versus-failed and duplicate/batch cases. All edits are to ADDED
+delta requirements; accepted-owner MODIFIED/REMOVED operations remain unchanged.
+
+**Owner approval and exact route.** After the owner-facing Stage 2 explanation,
+owner answered “Approve” to planning-only preservation -> Change Update -> Plan
+Review -> stop before implementation. Approved surfaces: existing proposal,
+design, three deltas, tasks, findings and evidence. That answer grants no fixtures,
+host/model/live/comparison dispatch, publication, acceptance or injection
+restoration. The bounded repair suspension stays effective; ordinary frame
+establishment remains waived, not passed. Uncommitted adapter/configuration and
+backup remain preserved/excluded from the plan checkpoint.
+
+**Changed/preserved meaning and minimum sufficiency.** Before: ordinary hook
+only, queued input can be missed after retirement and new input mistaken for lost
+projection. After: existing context/native-ID seam binds ordinary preparation,
+recognizes later delivered input and narrows attempt classification. Initial
+hooks/shared serving/receipts remain the baseline. input-only and early-message
+alternatives miss or precede final evidence; a controller/store/provider rewrite
+is unnecessary. Retain source/question/uncertainty complexity for concrete stale
+permission, privacy and double-consumption risks. This remains cli-agent-actions
+Active Item 1 with its existing change-review pointer, no strategic/dependency/
+status effect. The four proof gates, all 29 migration duties, AE5/HA/footer/cost/
+default/acceptance/completion/archive limits remain.
+
+**Execution-bearing preservation.** The complete algorithm, source/event basis,
+question/response/attempt/reset safeguards, affected/preserved implementation
+manifest, documentation owners and coherent runtime-guide section draft,
+smallest per-gap host checks, alternatives and proof consequences are local in
+[the design subsection](design.md#supported-delivered-input-recognition--approved-steering-correction).
+Tasks 65.6/65.7/65.8/67.2/67.3/67.4 resolve directly there; 66.4 is unchanged.
+This is incorporation of accepted detailed realization, not a label-only summary
+or reliance on a future Issue/chat retrieval. No host success is inferred.
