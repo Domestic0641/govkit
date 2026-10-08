@@ -1,20 +1,3 @@
-
-## Effective rule delivery for the generated-kernel trial
-
-For all requirements below, a Frame Decision Rules inclusion obligation means
-that the complete canonical rules are available in **effective instructions**:
-matching rules actually loaded through generated managed AGENTS.md plus dynamic
-selected delivery, or complete self-contained delivery when loading is absent or
-unqualified. The qualified automatic path SHALL omit the duplicate stable body
-only with current matching loaded/native/source evidence. This changes physical
-placement, not rule meaning, procedure/fragment selection, authority or independent
-qualification. Manual/unqualified serving SHALL remain self-contained. Known
-loaded-A/source-B drift SHALL preserve stale-source refusal or explicitly qualified
-reload/reconstruction; it SHALL NOT silently rebind onto disk content. The existing
-finite declaration/include contract remains the full-serving source, not a second
-maintained policy owner. No additional action family, provider rewrite, controller,
-persistent load store or mandatory healthy-turn retrieval SHALL be introduced.
-
 ## ADDED Requirements
 
 ### Requirement: Request exposure never creates semantic authority
@@ -381,7 +364,15 @@ Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity
 
 ### Requirement: Governance qualification uses ordered proof gates
 
-Qualification SHALL follow four owner-required gates: actual rendered Establish/four Continue/four post-validation/target facts/representative journey for explicit owner review; then focused fixtures including conditional composition/manual-injected parity and native safety; then separately authorized isolated live correctness/full trace review; then separately authorized controlled A/B after correctness and applicable footer/telemetry/readiness gates. Preparing source renders/syntax checks SHALL NOT close fixture qualification or infer owner review. Matched source/state/observations SHALL produce identical selected action/procedure/rules/facts on manual and injected paths, except explicitly enumerated truthful transport metadata; extra instructions SHALL NOT be normalized away. Each continuation SHALL share one procedure/rules once and only its matching fragment; post-validation only matching mode. Live chronological prompts/tools/results/replies/failures and separately labelled private context SHALL be preserved with source association and synthetic/capture distinctions. Failures, missing evidence or unreviewed owner journey fidelity SHALL stop advancement. Process/plan approval supplies no implementation/run/HA/acceptance/default authority and no automatic retry/optimization loop.
+Qualification SHALL follow four owner-required gates: actual rendered Establish/four Continue/four post-validation/target facts/representative journey for explicit owner review; then focused fixtures including conditional composition/manual-injected parity and native safety; then separately authorized isolated live correctness/full trace review; then separately authorized controlled A/B after correctness and applicable footer/telemetry/readiness gates. Preparing source renders/syntax checks SHALL NOT close fixture qualification or infer owner review. Matched source/state/observations SHALL produce identical selected action/procedure/rules/facts in complete effective instructions on manual and injected paths, except explicitly enumerated truthful transport metadata; extra instructions SHALL NOT be normalized away. Each continuation SHALL share one procedure/rules once in effective instructions and only its matching dynamic fragment; post-validation only matching mode. Live chronological prompts/tools/results/replies/failures and separately labelled private context SHALL be preserved with source association and synthetic/capture distinctions. Failures, missing evidence or unreviewed owner journey fidelity SHALL stop advancement. Process/plan approval supplies no implementation/run/HA/acceptance/default authority and no automatic retry/optimization loop.
+
+
+Rule inclusion in this requirement SHALL mean complete effective instructions
+(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+Omission SHALL follow governance-action-qualification's “Dynamic rule omission
+requires matching actual loaded context”; composition/parity SHALL follow
+agent-action-runtime's “Generated stable rules preserve complete effective
+instructions”. Other procedure, fact, fragment and permission obligations remain.
 
 #### Scenario: Mechanical parity exposes additional instructions
 - **WHEN** injected and manually invoked Governance outputs are compared under matched inputs

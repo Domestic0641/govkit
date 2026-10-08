@@ -2,23 +2,6 @@
 
 Provide bounded per-turn confirmation using private session action results and fresh agent judgment, with one shared serving path, truthful effects and qualified Pi-through-Paseo identity, while canonical workflows own authority and lifecycle evidence.
 
-
-## Effective rule delivery for the generated-kernel trial
-
-For all requirements below, a Frame Decision Rules inclusion obligation means
-that the complete canonical rules are available in **effective instructions**:
-matching rules actually loaded through generated managed AGENTS.md plus dynamic
-selected delivery, or complete self-contained delivery when loading is absent or
-unqualified. The qualified automatic path SHALL omit the duplicate stable body
-only with current matching loaded/native/source evidence. This changes physical
-placement, not rule meaning, procedure/fragment selection, authority or independent
-qualification. Manual/unqualified serving SHALL remain self-contained. Known
-loaded-A/source-B drift SHALL preserve stale-source refusal or explicitly qualified
-reload/reconstruction; it SHALL NOT silently rebind onto disk content. The existing
-finite declaration/include contract remains the full-serving source, not a second
-maintained policy owner. No additional action family, provider rewrite, controller,
-persistent load store or mandatory healthy-turn retrieval SHALL be introduced.
-
 ## ADDED Requirements
 
 ### Requirement: Human-turn entry delivery is separate from ongoing work context
@@ -363,7 +346,15 @@ The supported harness adapter SHALL make bounded OSGK invocation/result records 
 
 ### Requirement: Ordinary healthy confirmation uses one actual invocation
 
-Ordinary confirmation SHALL receive applicable Governance context through the qualified Pi pre-model lifecycle before the first model request: Establish Working State when no reusable determination exists, or governance.continue-{mode} mechanically selected from the reusable established mode. All four continuation selectors SHALL use one byte-identical Continue or Modify procedure and the same canonical Frame Decision Rules, with exactly one matching mode-specific continuation fragment. Establish SHALL include the same rules without unconditional target.catalog. Healthy unchanged continuation SHALL require no model-issued CGF retrieval or re-establishment. Complete authorized fresh or modified state SHALL submit directly through establish --mode <mode>; uncertainty SHALL use direct owner clarification or pure on-demand target evidence, not Resolve or a second semantic ruleset. Mode/target switching SHALL require explicit approval to switch from the previous state, even when a request names the new destination; clear compatible same-target entry direction SHALL suffice without a second switch approval. Native validation independently checks current input/evidence; history is context, not authority. Automatic assembly/delivery SHALL remain distinct from real tools and semantic determination, with truthful native receipts/outcomes. CLI retrieval remains available for diagnostics/recovery; no semantic prepared state is supported.
+Ordinary confirmation SHALL receive applicable Governance context through the qualified Pi pre-model lifecycle before the first model request: Establish Working State when no reusable determination exists, or governance.continue-{mode} mechanically selected from the reusable established mode. All four continuation selectors SHALL use one byte-identical Continue or Modify procedure and the same canonical Frame Decision Rules, with exactly one matching mode-specific continuation fragment. Establish SHALL have the same effective rules without unconditional target.catalog. Healthy unchanged continuation SHALL require no model-issued CGF retrieval or re-establishment. Complete authorized fresh or modified state SHALL submit directly through establish --mode <mode>; uncertainty SHALL use direct owner clarification or pure on-demand target evidence, not Resolve or a second semantic ruleset. Mode/target switching SHALL require explicit approval to switch from the previous state, even when a request names the new destination; clear compatible same-target entry direction SHALL suffice without a second switch approval. Native validation independently checks current input/evidence; history is context, not authority. Automatic assembly/delivery SHALL remain distinct from real tools and semantic determination, with truthful native receipts/outcomes. CLI retrieval remains available for diagnostics/recovery; no semantic prepared state is supported.
+
+
+Rule inclusion in this requirement SHALL mean complete effective instructions
+(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+Omission SHALL follow governance-action-qualification's “Dynamic rule omission
+requires matching actual loaded context”; composition/parity SHALL follow
+agent-action-runtime's “Generated stable rules preserve complete effective
+instructions”. Other procedure, fact, fragment and permission obligations remain.
 
 #### Scenario: Healthy continuation
 - **WHEN** prior context is healthy and the agent judges current input unchanged
@@ -508,7 +499,15 @@ The runtime SHALL expose its versioned structured invocation/result projection t
 
 ### Requirement: Instructions contain only referenced facts and rules
 
-Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL include Frame Decision Rules and git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL include the same rule body once plus exactly one matching continuation fragment and reference the same Continue or Modify procedure. Other three mode fragments SHALL be absent. Four after-validation actions SHALL supply only immediate newly validated-mode instructions, not full reassessment or rules. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
+Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL make Frame Decision Rules available in effective instructions and deliver git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL have the same rule body once in effective instructions plus exactly one dynamically delivered matching continuation fragment and reference the same Continue or Modify procedure. Other three mode fragments SHALL be absent. Four after-validation actions SHALL supply only immediate newly validated-mode instructions, not full reassessment or rules. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
+
+
+Rule inclusion in this requirement SHALL mean complete effective instructions
+(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+Omission SHALL follow governance-action-qualification's “Dynamic rule omission
+requires matching actual loaded context”; composition/parity SHALL follow
+agent-action-runtime's “Generated stable rules preserve complete effective
+instructions”. Other procedure, fact, fragment and permission obligations remain.
 
 #### Scenario: Unavailable catalog source
 - **WHEN** a selected target source cannot be inspected
@@ -688,7 +687,15 @@ Successful submitted semantic determination SHALL select its mode-specific after
 
 ### Requirement: Command outcomes and action instructions have separate presentation
 
-Common presentation SHALL separate Command result, Selected action and Agent instructions in that order. Result reports current mode/frame/mechanical checks and actual recording separately from validation/durability. Procedures describe next behavior, not accomplished effects. Action declarations use one visible facts list, separate from safety/routing observations. Establish and each continuation SHALL include one identical Frame Decision Rules body; continuation adds exactly one mode fragment through the existing declarative include mechanism. All four selectors share one maintained common procedure. Four post-validation actions SHALL omit rules/reassessment and retain immediate scope/permission/receiving admission. No semantic prepared/Resolve outcome or fifth mode is added. Pure target facts SHALL report repository evidence and limitations without a semantic action/authority claim.
+Common presentation SHALL separate Command result, Selected action and Agent instructions in that order. Result reports current mode/frame/mechanical checks and actual recording separately from validation/durability. Procedures describe next behavior, not accomplished effects. Action declarations use one visible facts list, separate from safety/routing observations. Establish and each continuation SHALL have one identical Frame Decision Rules body in effective instructions; continuation adds exactly one mode fragment through the existing declarative include mechanism. All four selectors share one maintained common procedure. Four post-validation actions SHALL omit rules/reassessment and retain immediate scope/permission/receiving admission. No semantic prepared/Resolve outcome or fifth mode is added. Pure target facts SHALL report repository evidence and limitations without a semantic action/authority claim.
+
+
+Rule inclusion in this requirement SHALL mean complete effective instructions
+(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+Omission SHALL follow governance-action-qualification's “Dynamic rule omission
+requires matching actual loaded context”; composition/parity SHALL follow
+agent-action-runtime's “Generated stable rules preserve complete effective
+instructions”. Other procedure, fact, fragment and permission obligations remain.
 
 #### Scenario: Owner reads a submitted determination
 - **WHEN** a valid submission selects its post-validation action
@@ -793,7 +800,7 @@ Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNE
 
 #### Scenario: Ordinary actions share one rule body
 - **WHEN** fresh Establish or any reusable-mode Continue is delivered
-- **THEN** the identical Frame Decision Rules body appears once with the selected procedure and declared facts, no unconditional catalog or adapter-owned supplement
+- **THEN** the identical Frame Decision Rules body is available once in effective instructions with the selected procedure and declared facts, no unconditional catalog or adapter-owned supplement
 
 #### Scenario: Clear change does not force full retrieval
 - **WHEN** Frame Decision Rules resolve a complete sufficiently authorized fresh or changed state
@@ -805,7 +812,7 @@ Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNE
 
 #### Scenario: Only applicable mode continuation is delivered
 - **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once and only that mode fragment, using the existing include engine
+- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once in effective instructions and only that dynamic mode fragment, using the existing include engine
 
 #### Scenario: Post-validation stays mode-specific
 - **WHEN** submitted mode passes independent validation
@@ -881,7 +888,7 @@ When semantic submission follows model-visible Governance instructions, its sour
 
 ### Requirement: Generated stable rules preserve complete effective instructions
 
-The stable Frame Decision Rules SHALL have one maintained source in governed-routing.md and SHALL be generated into managed AGENTS through existing generation/distribution. Conditional procedures, current state/unresolved status, facts, restrictions and mode consequences SHALL remain outside the static rule body. Actual loaded kernel plus dynamic delivery SHALL preserve canonical self-contained meaning. Required work-context wording SHALL remain source-owned rather than adapter-authored semantic policy; only demonstrated redundant content MAY be removed. Canonical/generated links/anchors and root/template consumers SHALL remain coherent. Burden SHALL account for complete per-request static plus dynamic exposure; fewer dynamic bytes or a cache assumption SHALL NOT establish savings, billing or default readiness.
+The stable Frame Decision Rules SHALL have one maintained source in governed-routing.md and SHALL be generated into managed AGENTS through existing generation/distribution. Conditional procedures, current state/unresolved status, facts, restrictions and mode consequences SHALL remain outside the static rule body. Actual loaded kernel plus dynamic delivery SHALL preserve canonical self-contained meaning. Duplicate omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”. Complete fallback MAY repeat unqualified host-loaded text; it SHALL NOT claim exactly-one qualified exposure or omit required rules merely to avoid that possible duplication. Required work-context wording SHALL remain source-owned rather than adapter-authored semantic policy; only demonstrated redundant content MAY be removed. Canonical/generated links/anchors and root/template consumers SHALL remain coherent. Burden SHALL account for complete per-request static plus dynamic exposure; fewer dynamic bytes or a cache assumption SHALL NOT establish savings, billing or default readiness.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources

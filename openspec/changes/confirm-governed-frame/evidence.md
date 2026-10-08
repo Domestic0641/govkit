@@ -17465,3 +17465,32 @@ text that would be lost during synchronization and exact requirement repair rout
 Source IDs, blocking result, owner authority and preserved safeguards retained.
 Finish record checkpoint then authorized Change Update; automatic returning review
 must independently inspect actual requirement blocks before stability.
+
+
+## PR-KERNEL-01 — Change Update archive-fidelity return
+
+Correction base 57c2f6f6c87d99c00e6fe735340ee12b3f26c203 follows reviewed plan
+06c82f86682f1ef11b9912c01a881f44078b3d11. Fresh OpenSpec 1.8.0 preflight passed.
+Only the three existing delta specs and this evidence record change. Removed
+normative introductory exceptions; the affected requirement blocks now state
+effective-instruction inclusion and reference the exact canonical omission and
+composition requirement names. Direct include/scenario wording now distinguishes
+loaded-plus-dynamic rules from selected dynamic procedures/facts/fragments.
+Unqualified fallback may duplicate text whose actual loading is unverified; it
+cannot claim qualified exactly-once exposure or sacrifice complete instructions.
+All titles and scenario sets from the reviewed Update are preserved.
+
+Actual checks: openspec show --json --deltas-only, strict validation and diff check
+pass. Direct accepted MODIFIED scenario comparison retains 22/22,17/17,11/11,4/4;
+qualification REMOVED counterparts and runtime ADDED ownership remain unchanged.
+The exception is now inside sync-owned blocks. Canonical cross-capability references
+avoid repeating the full loaded-source safeguard in every requirement. Scope and
+Task 66/historical tasks, proposal/design realization, source/host unknown, gates,
+AE/HA limits and no-roadmap result remain unchanged. No fixture/model/host workload.
+
+Same-context rewrite covered the requirement amendments and this return packet:
+replaced repeated 13-line safeguard copies with exact canonical requirement
+references plus local physical/effective distinction; retained normative tokens,
+scenario titles and loaded-A/source-B refusal. All targets reconciled, no new choice.
+Return automatically to Plan Review; preserve reviewed checkpoints and stop before
+separately authorized Execute. This is the consolidated newly exposed-defect repair.
