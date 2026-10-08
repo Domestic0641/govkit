@@ -8014,3 +8014,43 @@ procedure draft, task instruction and delta scenarios were organized around the
 two exceptions, then retained exact-destination and DIRECT safeguards. Historical
 records/commands and canonical identifiers were retained. No interpretation of
 this exception as effect permission or a DIRECT waiver is adopted.
+
+
+### PR-READONLY-EXIT-01 — bounded Plan Review result
+
+Automatic return from Update, immutable baseline
+`4d3825c492e48b25ba9c106bf3467b3214158792`. Preflight independently confirms
+complete schema artifacts, existing nested delta paths, full task ledger and
+unchanged bound branch/worktree. Coverage bounded; Verification, context-integrated
+Stage 1; no isolated or paid reviewer. Owner input retains its original source.
+
+Stage 1 checks the exact two exception predicates, destination/effect authority,
+DIRECT even after READ-ONLY, and exact-destination approval for other departures.
+The draft never skips DIRECT when the first exception applies. The scenario for
+mode/target approval excludes current READ-ONLY; the READ-ONLY owner-answer case
+still applies to destination authority/clarification/informed DIRECT, not a waived
+switch ceremony. All four MODIFIED canonical scenario sets are independently
+retained; eight explicit REMOVED counterparts and ADDED runtime remain applicable.
+The two new scenarios are planned proof, not observed success.
+
+Objective/baseline/challenge: remove the redundant READ-ONLY departure question
+while preserving safe current-purpose authority. Reject a procedure-only change
+because it leaves blanket normative deltas contradictory; reject native automatic
+approval because conversational judgment remains agent-owned. Keep the single
+shared procedure, existing selectors/parser/native checks and receiving gates.
+No roadmap sequencing, dependency or independent outcome is introduced. The
+proposal, controlling design/draft, task references and deltas now agree.
+
+Stage 2 accepts the correction within existing Item 1 and finds no new blocking
+plan defect. Corrected plan is stable for this bounded change, not accepted delivery.
+AE1–AE4 retain only their exact unchanged native/fixture bases; changed instruction
+behavior is not covered by older passes. AE5 needs separately authorized current
+live proof; HA1–HA3 remain owner-observed/accepted gates, not satisfied here. Gate 3
+failures remain failed. No retry, model, fixture, publication or acceptance effect.
+Owner already approved Update -> Plan Review -> procedure/view update, so return
+automatically to active Execute for the exact shared-text/generated-view correction.
+
+Writing reconciliation: review explanation leads with waived ceremony versus
+retained authority; separates plan stability from delivery/test/acceptance claims.
+Preserve immutable baseline, two exception predicates, originating entry, finite
+no-test/no-rerun boundary and all open proof/owner gates.

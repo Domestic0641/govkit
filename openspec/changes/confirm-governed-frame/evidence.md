@@ -18143,3 +18143,15 @@ procedure draft and controlling amendment, Task 65.3/65.8 references, governed-w
 transition/continuation/DIRECT clauses and agent-action-runtime switching clause.
 Update returns bounded plan changes to Plan Review before shared procedure
 implementation. No task completion, fixture/live execution or acceptance implied.
+
+
+### PR-READONLY-EXIT-01 — review verification
+
+Bounded context-integrated Plan Review independently rechecked complete OpenSpec
+1.8.0 schema artifacts and all four MODIFIED canonical scenario-name sets at
+`4d3825c492e48b25ba9c106bf3467b3214158792`. Inspection confirms both exceptions
+waive only separate switch approval, DIRECT still applies from READ-ONLY, and
+other departures require exact-destination approval. No new blocker found;
+owner-approved procedure/view execution may follow. Plan stability is not fixture,
+model behavior, AE5, HA or whole-change acceptance. All prior failed captures remain
+unchanged. Strict validation/diff checks qualify this scoped review record.
