@@ -18167,3 +18167,12 @@ behavioral pass is claimed. Waived: separate switch approval when current mode i
 READ-ONLY. Retained: destination authority, admission, action permission, DIRECT
 informed bounded approval, exact-destination approval for other departures and
 native source/question/target safeguards. Earlier failed manifests remain frozen.
+
+
+### Concise continuation wording repair
+
+Owner rejected verbose step 3. Shared source and matching design draft now use
+three concise exception/default/DIRECT rules; generated views follow that source.
+This changes presentation, not the approved READ-ONLY/entry exceptions or DIRECT
+scope safeguards. Generation check, strict validation and diff checks qualify the
+wording repair only. No fixture/model run, task closure or acceptance occurred.

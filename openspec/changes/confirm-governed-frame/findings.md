@@ -8073,3 +8073,24 @@ checks, not fixtures or live behavior. No fixtures/model calls followed, no task
 was closed and Gate 3 remains open. Changed-render review is the next gate before
 separately authorized affected tests; originating Change Review remains the ultimate
 completed-delivery return route.
+
+
+### Owner readability correction — concise step 3
+
+Owner rejected the expanded instruction as longer and less clear. Replaced it
+with their exception-first structure: skip separate switch approval for current
+READ-ONLY or compatible-entry-only change with GOVERNED mode/target unchanged;
+otherwise obtain approval for proposed mode/target; additionally recommend
+GOVERNED and obtain informed bounded DIRECT scope approval when applicable.
+Existing exact approval remains reusable. Removed explanatory paragraphs, not
+conditions. The procedure's opening authentic-authority requirement and remaining
+steps still apply. The approved protected meaning/specs are unchanged, so no new
+policy correction or repeated confirmation is introduced. Matching design draft
+and generated views are reconciled; no fixtures/live dispatch or success claim.
+
+Writing reconciliation: actual rewrite reduces step 3 to three short rules plus
+one approval-reuse sentence. Reader is the acting agent; exceptions come first,
+then default approval, then the independent DIRECT safeguard. Canonical fields,
+compatible entry, same GOVERNED mode/target, submission timing, informed bounded
+scope and existing exact approval are retained. Surrounding authority/admission
+rules remain with their existing owners rather than being repeated here.
