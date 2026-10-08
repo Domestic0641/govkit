@@ -104,7 +104,7 @@ export async function serveAction({root,loaded,operation,native,initialSourceIde
     return {...resolved.result,renderedAgent:resolved.renderedAgent,presentation:resolved.presentation,invocation};
   } catch(error) {
     error.effects=effects;
-    const failure={status:'error',code:error.code??'internal-error',diagnostic:error.message,knownOutcome:'No new semantic determination was successfully served.',fix:error.fix??loaded.action.command?.failures?.[error.code]??'Report the failure and stop dependent work. Do not retry blindly or replay effects.',effects},renderedAgent=renderFailure?await renderFailure(error):JSON.stringify(failure,null,2)+'\n';
+    const failure={status:'error',code:error.code??'internal-error',diagnostic:error.message,knownOutcome:'No new semantic determination was successfully served.',fix:error.fix??loaded.action.command?.failures?.[error.code]??'Report the failure and stop dependent work. Narrow diagnostic inspection is permitted. Do not retry blindly or replay effects.',effects},renderedAgent=renderFailure?await renderFailure(error):JSON.stringify(failure,null,2)+'\n';
     error.fix=failure.fix;error.failure=failure;
     error.invocation=record({result:{kind:'error',code:failure.code,determination:null},renderedAgent,rechecks:error.rechecks??[]});
     throw error;

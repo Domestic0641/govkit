@@ -12,7 +12,7 @@ The command reads mechanical observations and selects an action. The action supp
 3. The action pages below: instructions, facts, rules and editable sources.
 4. [Available facts](../facts.review.md) and [write effects](../effects.review.md).
 
-Invocation → observations/checks → route → Command result → Selected action → Agent instructions (procedure + requested facts + rules). Pi updates recording status in Command result.
+Automatic delivery or submission → observations/checks → route → Command result → Selected action → Agent instructions (procedure + requested facts + rules). Pi updates recording status in Command result.
 
 ## Action pages
 

@@ -6,6 +6,16 @@ export function finiteRegistry(entries,label) {
 }
 export const frameActionContract=Object.freeze({id:'governance.confirm-frame',inputSchema:'osgk-working-state-input/v1',resultSchema:'osgk-working-confirmation-result/v2'});
 export const actionRegistry=finiteRegistry([frameActionContract],'action');
+// Finite parser refusal only. Never use this marker for semantic/serving failures.
+export function establishmentInputError(code, option = null, value = null) {
+  const modes = 'governed, operate, direct, read-only';
+  option = typeof option === 'string' ? option.split('=')[0].slice(0, 80) : null;
+  const safeValue = ['--mode', '--entry'].includes(option) && typeof value === 'string'
+    ? ` (${JSON.stringify(value.slice(0, 80))}${value.length > 80 ? '…' : ''})` : '';
+  const detail = option ? `: ${option}${safeValue}` : '';
+  const fix = `Correct the rejected input${option ? ' for ' + option : ''}. Accepted modes: ${modes} (case-insensitive). Example only, not permission: ./osgk governance.confirm-frame establish --mode "read-only". See ./osgk governance.confirm-frame establish --help. Only a result positively proving pre-serving input rejection permits a corrected submission with sufficient current permission; do not replay uncertain effects or consume a question again. Narrow diagnostic inspection may continue while dependent work stays stopped.`;
+  return Object.assign(new Error(code + detail), {code, fix, inputRejectedBeforeServing: true});
+}
 export async function dispatchAction(argv,registry,handlers,root=process.cwd()) {
   const [id,...supplied]=argv;
   if(!registry.has(id))throw Object.assign(new Error('unknown-agent-action'),{code:'unknown-agent-action'});
@@ -14,13 +24,13 @@ export async function dispatchAction(argv,registry,handlers,root=process.cwd()) 
   const operations=action.command.operations,op=args[0];
   if(['help','--help'].includes(op))return {renderedAgent:`Usage: ./osgk ${id} [operation] [options]\nOperations: ${Object.keys(operations).join(', ')}\nInspection: ./osgk actions catalog --json\n`};
   if(!Object.hasOwn(operations,op))throw Object.assign(new Error('unsupported-agent-action-operation'),{code:['reset','snapshot','verify-snapshot','decide'].includes(op)?'obsolete-confirm-frame-operation':'unsupported-agent-action-operation'});
-  if(args.includes('--help'))return {renderedAgent:`Usage: ./osgk ${id} ${op}${operations[op].options.map(x=>` [${x} <value>]`).join('')} [--json]\n`};
+  if(args.includes('--help'))return {renderedAgent:`Usage: ./osgk ${id} ${op}${operations[op].options.map(x=>` [${x} <value>]`).join('')} [--json]\n${op === 'establish' ? 'Accepted modes: governed, operate, direct, read-only (case-insensitive). GOVERNED requires --target, --entry and --provenance; other modes reject frame flags.\n' : ''}`};
   const seen=new Set();
   for(let i=1;i<args.length;i++) {
-    const flag=args[i];if(seen.has(flag))throw Object.assign(new Error(op==='establish'?'establishment-option-duplicate':'duplicate-agent-action-option'),{code:op==='establish'?'establishment-option-duplicate':'duplicate-agent-action-option'});seen.add(flag);
+    const flag=args[i];if(seen.has(flag))throw op==='establish' ? establishmentInputError('establishment-option-duplicate',flag) : Object.assign(new Error('duplicate-agent-action-option'),{code:'duplicate-agent-action-option'});seen.add(flag);
     if(flag==='--json')continue;
-    if(!operations[op].options.includes(flag))throw Object.assign(new Error(op==='establish'?'establishment-option-unknown':'unknown-or-invalid-agent-action-option'),{code:op==='establish'?'establishment-option-unknown':'unknown-or-invalid-agent-action-option'});
-    if(!args[i+1]||args[i+1].startsWith('--'))throw Object.assign(new Error(op==='establish'?'establishment-option-value-required':'unknown-or-invalid-agent-action-option'),{code:op==='establish'?'establishment-option-value-required':'unknown-or-invalid-agent-action-option'});
+    if(!operations[op].options.includes(flag))throw op==='establish' ? establishmentInputError('establishment-option-unknown', flag) : Object.assign(new Error('unknown-or-invalid-agent-action-option'),{code:'unknown-or-invalid-agent-action-option'});
+    if(!args[i+1]||args[i+1].startsWith('--'))throw op==='establish' ? establishmentInputError('establishment-option-value-required',flag) : Object.assign(new Error('unknown-or-invalid-agent-action-option'),{code:'unknown-or-invalid-agent-action-option'});
     i++;
   }
   if(!handlers.has(id))throw Error('agent-action-handler-missing');return handlers.get(id)(args);
@@ -54,30 +64,28 @@ export async function writeActionCliFailure(error,root,id,stream=process.stderr)
 export function frameInputFromArgs(args) {
   const allowed = new Set(['--mode', '--target', '--entry', '--provenance', '--roadmap']);
   const values = new Map();
-  const refuse = (code, option) => {
-    throw Object.assign(new Error(option ? `${code}: ${option}` : code), {code});
-  };
+  const refuse = (code, option, value = null) => { throw establishmentInputError(code, option, value); };
   for (let i = 1; i < args.length; i++) {
     const option = args[i];
     if (option === '--json') continue;
-    if (!allowed.has(option)) refuse('establishment-option-unknown', option);
+    if (!allowed.has(option)) refuse('establishment-option-unknown', option.slice(0, 80));
     if (values.has(option)) refuse('establishment-option-duplicate', option);
     const value = args[++i];
     if (typeof value !== 'string' || !value.trim() || value.startsWith('--')) refuse('establishment-option-value-required', option);
     values.set(option, value);
   }
-  if (!values.has('--mode')) refuse('establishment-mode-required');
+  if (!values.has('--mode')) refuse('establishment-mode-required', '--mode');
   const mode = values.get('--mode').toLowerCase();
-  if (!['governed', 'operate', 'direct', 'read-only'].includes(mode)) refuse('establishment-mode-invalid', '--mode');
+  if (!['governed', 'operate', 'direct', 'read-only'].includes(mode)) refuse('establishment-mode-invalid', '--mode', values.get('--mode'));
   let input = {workingMode: mode};
   if (mode !== 'governed') {
-    if ([...values.keys()].some(option => option !== '--mode')) refuse('establishment-frame-arguments-forbidden');
+    if ([...values.keys()].some(option => option !== '--mode')) refuse('establishment-frame-arguments-forbidden', [...values.keys()].find(option => option !== '--mode'));
   } else {
     for (const option of ['--target', '--entry', '--provenance']) {
       if (!values.has(option)) refuse('establishment-governed-argument-required', option);
     }
     input.frame = {
-      target: {kind: targetKindForEntry(values.get('--entry')), identity: values.get('--target'),
+      target: {kind: (() => { try { return targetKindForEntry(values.get('--entry')); } catch (error) { if (error.code !== 'establishment-entry-invalid') throw error; throw establishmentInputError(error.code, '--entry', values.get('--entry')); } })(), identity: values.get('--target'),
         ...(values.has('--roadmap') ? {roadmap: values.get('--roadmap')} : {})},
       authority: {authorizedEntry: values.get('--entry'), provenance: [values.get('--provenance')]},
     };

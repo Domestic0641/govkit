@@ -3,23 +3,21 @@
 
 [Overview](README.md) · [Command routes](command.review.md)
 
-This is a realistic source-derived walkthrough, not a live-agent transcript. Every stage shows: agent invocation → command observations → selected route → assembled procedure/facts/rules → received instructions → next agent step. Example values are explicitly hypothetical; the actual runtime uses the same output formatter. Other modes have their own [action pages](README.md#action-pages).
+This is a realistic source-derived walkthrough, not a live-agent transcript. Every stage shows automatic delivery or an actual submission → observations → selected route → assembled procedure/facts/rules → received instructions → next agent step. Automatic pre-model context is not a model-issued tool call. Example values are explicitly hypothetical; the actual runtime uses the same output formatter. Other modes have their own [action pages](README.md#action-pages).
 
 ## Scenario
 
 An owner wants an agent to Execute an already reviewed change called example-change. The worktree is on change/example-change. First we start with no usable confirmation history, then submit a resolved determination, then continue on a later turn. This example does not grant permission or prove that an agent actually followed the instructions.
 
-Managed AGENTS requires confirmation before answers or dependent work. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. A fresh retrieve supplies Establish. Clear complete authorized states may submit directly; uncertainty requires owner clarification or pure on-demand target evidence.
+Managed AGENTS directs the agent to follow current Governance instructions supplied before answers or dependent work. The qualified Pi integration assembles Establish or the matching continuation before the first model request for each human message. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. Fresh automatic context supplies Establish; healthy unchanged continuation requires no retrieval or re-establishment. Clear complete authorized states may submit directly; uncertainty requires owner clarification or pure on-demand target evidence.
 
-## 1. The agent starts confirmation
+## 1. Governance instructions arrive automatically
 
 A new user turn asks for work on an example change. No usable prior determination exists.
 
-### Agent invokes
+### Integration delivers before the model request
 
-```sh
-./osgk governance.confirm-frame
-```
+The qualified Pi before_agent_start/context hooks assemble and project these instructions. No agent-issued retrieval occurs. Native custom-entry and delivery receipts remain separate from semantic validation, provider acceptance and disk durability.
 
 ### Command observes and checks
 
@@ -44,7 +42,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 ### What the agent receives
 
-Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+The selected instruction body is below, using the shared formatter with sample frame/facts and hypothetical recording status. For automatic stages this illustrates pre-model delivery, not a real tool call. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
 
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
@@ -190,30 +188,10 @@ The agent reads the instructions, determines mode/target/entry from actual owner
 
 The agent has resolved that the owner authorized GOVERNED Execute on example-change. The sample arguments illustrate its submission; they are not actual permission.
 
-### Agent invokes
+### Agent submits
 
 ```sh
 ./osgk governance.confirm-frame establish --mode "governed" --target "example-change" --entry "osgk-change-execute" --provenance 'Owner requested Execute on example-change.'
-```
-
-Illustrative stdin JSON:
-
-```json
-{
-  "workingMode": "governed",
-  "frame": {
-    "target": {
-      "kind": "change",
-      "identity": "example-change"
-    },
-    "authority": {
-      "authorizedEntry": "osgk-change-execute",
-      "provenance": [
-        "SAMPLE owner direction: execute example-change; illustrative only, not actual authorization."
-      ]
-    }
-  }
-}
 ```
 
 ### Command observes and checks
@@ -239,7 +217,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 ### What the agent receives
 
-Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+The selected instruction body is below, using the shared formatter with sample frame/facts and hypothetical recording status. For automatic stages this illustrates pre-model delivery, not a real tool call. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
 
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
@@ -276,15 +254,13 @@ The receiving workflow owns readiness, scope, permission, placement, records, ev
 
 The agent follows the selected workflow’s independent admission and action-scope checks. It continues existing workflow progress rather than restarting the recorded entry.
 
-## 3. The agent confirms the next turn
+## 3. Continuation instructions arrive automatically
 
 The owner sends another related message. Matching usable Pi history contains the earlier GOVERNED determination.
 
-### Agent invokes
+### Integration delivers before the model request
 
-```sh
-./osgk governance.confirm-frame
-```
+The qualified Pi before_agent_start/context hooks assemble and project these instructions. No agent-issued retrieval occurs. Native custom-entry and delivery receipts remain separate from semantic validation, provider acceptance and disk durability.
 
 ### Command observes and checks
 
@@ -310,7 +286,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 ### What the agent receives
 
-Complete CLI instructions are below, including sample frame/facts and pre-append status. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
+The selected instruction body is below, using the shared formatter with sample frame/facts and hypothetical recording status. For automatic stages this illustrates pre-model delivery, not a real tool call. On the Pi path the adapter subsequently adds the actual append outcome; this source preview cannot claim a performed write.
 
 <details>
 <summary>Read the complete rendered instructions for this step</summary>
@@ -466,10 +442,14 @@ Use: Branch identity does not activate a phase.
 
 The agent checks the latest owner message for stops, restrictions, changed mode/target/entry or unclear authority. If unchanged, it continues the actual workflow; if changed, it obeys the stop/limit and establishes the new determination.
 
+## Manual fallback
+
+If current automatic context is absent, the agent runs and awaits `./osgk governance.confirm-frame` from the repository root before dependent work. Only a reconstructable answer to unfinished Governance confirmation may continue without retrieval. This fallback is not the ordinary automatic path.
+
 ## When the path changes
 
-Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability uses direct owner clarification and, where needed, pure target facts. Mode/target switches require explicit approval from the prior state. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Related discussion does not itself change the target or mode.
+Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability uses direct owner clarification and, where needed, pure target facts. Mode/target switches require explicit approval from the prior state. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Proven pre-serving CLI input rejection permits only a corrected sufficiently authorized submission; partial or uncertain outcomes require narrow diagnosis without replay. Related discussion does not itself change the target or mode.
 
 ## Auditing real received output
 
-These examples show current-source CLI assembly, not an actual model's behavior. Candidate evidence separately contains a captured SDK journey showing full stdout and post-append status. That non-model evidence proves mechanical serving within its conditions, not authentic permission or actual ordinary Pi/Paseo compliance. Owner comprehension and live qualification remain separate gates.
+These examples show source-derived automatic delivery and typed CLI submission, not an actual model's behavior. Candidate evidence separately contains a captured SDK journey showing full stdout and post-append status. That non-model evidence proves mechanical serving within its conditions, not authentic permission or actual ordinary Pi/Paseo compliance. Owner comprehension and live qualification remain separate gates.

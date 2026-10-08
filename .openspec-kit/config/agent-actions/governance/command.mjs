@@ -54,7 +54,8 @@ export function selectRoute(context) {
 }
 export function commandFailure(error) {
   const code=error.code??'internal-error';
-  return {status:'error',code,diagnostic:error.message??code,knownOutcome:'No new semantic determination was validated or successfully served.',fix:error.fix??command.failures[code]??'Report the failure and stop dependent work. Do not retry blindly, replay effects or loosen file protections.',effects:error.effects??[]};
+  const rejected = error.inputRejectedBeforeServing === true && !error.invocation && !error.effects;
+  return {status:'error',code,diagnostic:error.message??code,knownOutcome:rejected ? 'This CLI input was rejected before semantic serving: no determination validated, action served, invocation record created or native append requested by this attempt. Prior turn delivery or question effects are not covered.' : 'No new semantic determination was validated or successfully served; this alone does not establish that no effects occurred.',fix:error.fix??command.failures[code]??'Report the failure and stop dependent work. Narrow diagnostic inspection is permitted. Do not retry blindly, replay effects or loosen file protections.',effects:error.effects??[]};
 }
 export function confirmationPresentation({state,body,visible,presentations,recording,action,validated=false,placement}) {
   const summary=state?renderConfirmationHeader({result:{state}}):'- **Working mode:** not established';

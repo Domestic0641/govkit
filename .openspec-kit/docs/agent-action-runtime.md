@@ -327,3 +327,10 @@ diagnostics. Multiple sources merge by target identity, retaining full
 worktree/path/branch/title provenance and archive conflicts in the audit. Listing
 still grants neither authority nor workflow admission. This is a local snapshot,
 not a globally current remote inventory or atomic cross-worktree transaction.
+
+
+## Correct rejected CLI input without replaying effects
+
+Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts or question consumption in the same turn.
+
+Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or consume a question again. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
