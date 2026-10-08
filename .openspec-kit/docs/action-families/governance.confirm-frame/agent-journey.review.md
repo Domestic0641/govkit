@@ -133,7 +133,6 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); link delivered, body not inserted. |
 | Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); link delivered, body not inserted. |
 
 ### What the agent receives
@@ -160,7 +159,6 @@ governance.after-validation-governed
 ### After validation — GOVERNED
 
 Use the validated GOVERNED state in Command result. Apply the
-[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [GOVERNED obligations](../../../../AGENTS.md#continue-governed).
 Validation grants neither effect permission nor native persistence.
 

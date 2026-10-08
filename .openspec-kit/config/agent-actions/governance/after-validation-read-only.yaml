@@ -3,8 +3,5 @@ procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-valid
 facts: []
 rules:
   - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "working-state-obligations-common"
-    delivery: "reference"
-  - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "continue-read-only"
     delivery: "reference"

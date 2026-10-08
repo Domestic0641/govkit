@@ -17962,3 +17962,19 @@ root/template generation parity, source syntax, strict OpenSpec validation and c
 diff. The original 39/55 task progress is unchanged pending the existing review and
 fixture gates. Writing reconciliation retained protected conditions while simplifying
 the current guides and journey around the hosted-project execution path.
+
+
+## Post-validation common-reference cleanup
+
+The owner requested omitting redundant common-obligations references from post-
+establishment instructions. All four after-validation procedures and declarations
+now reference only their matching mode subsection. The common obligations remain
+in canonical governed-routing and generated AGENTS, with their applicability
+unchanged. Establish and Continue actions are unchanged.
+
+Source checks confirm one matching reference per post-validation declaration, no
+common locator or inserted policy body in its rendered instructions, and unchanged
+AGENTS policy. Existing generation/check, strict change validation and diff checks
+passed. No fixtures, host/model observations, activation or acceptance occurred.
+The procedures were simplified by removing only redundant navigation; validated
+mode, effect-permission and native-persistence boundaries were retained.

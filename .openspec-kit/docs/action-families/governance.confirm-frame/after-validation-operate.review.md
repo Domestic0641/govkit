@@ -17,7 +17,6 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
 - [continue operate](../../../standards/governed-routing.md#continue-operate) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
@@ -39,7 +38,6 @@ governance.after-validation-operate
 ### After validation — OPERATE
 
 Use the validated OPERATE state in Command result. Apply the
-[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [OPERATE obligations](../../../../AGENTS.md#continue-operate).
 Validation grants neither effect permission nor native persistence.
 

@@ -17,7 +17,6 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
 - [continue read only](../../../standards/governed-routing.md#continue-read-only) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
@@ -39,7 +38,6 @@ governance.after-validation-read-only
 ### After validation — READ-ONLY
 
 Use the validated READ-ONLY state in Command result. Apply the
-[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [READ-ONLY obligations](../../../../AGENTS.md#continue-read-only).
 Validation grants neither effect permission nor native persistence.
 

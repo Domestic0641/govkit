@@ -17,7 +17,6 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
 - [continue direct](../../../standards/governed-routing.md#continue-direct) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
@@ -39,7 +38,6 @@ governance.after-validation-direct
 ### After validation — DIRECT
 
 Use the validated DIRECT state in Command result. Apply the
-[common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [DIRECT obligations](../../../../AGENTS.md#continue-direct).
 Validation grants neither effect permission nor native persistence.
 
