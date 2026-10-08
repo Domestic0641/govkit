@@ -60,29 +60,21 @@ governance.establish-frame
 
 ### Establish Working State
 
-Use this procedure when there is **no established working state**.
+Use when no working state is established.
 
-Establishment requires authentic owner direction sufficient for the determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
 
-1. Apply the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules) to the latest owner direction and conversation context. Obey stops, reduced scope and withdrawn permission immediately. Determine the working mode and, for GOVERNED, target, authorized entry and provenance.
+If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
 
-2. If DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the owner's informed bounded DIRECT choice unless already clearly supplied.
-
-3. If there is not enough clarity or information to determine the working mode or GOVERNED frame, use any applicable escalation:
-
-   - **Owner clarification:** ask the specific missing decision or approval. End the response with exactly:
-
+1. **Determine the intended working mode/frame.**
+   Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
+   - For standalone questions or information requests, select READ-ONLY.
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - Ask for clarification if the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:
      `Governance clarification: <specific question>?`
 
-     Approval authorizes only the proposed step. Rejection grants none. If the answer remains unclear, ask a new explicit question.
-
-   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
-
-     Treat the result as evidence only. If archive conflict or detailed source coverage materially affects the determination, inspect the structured `--json` result. If ambiguity remains, ask the owner.
-
-4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the [canonical Submission section](../../../../AGENTS.md#submission). Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
-
-5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.
+2. **Submit the complete, authorized state.**
+   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
 
 ### Facts
 
@@ -159,7 +151,7 @@ governance.after-validation
 ### After validation
 
 Use the validated working state in Command result. Apply the
-[common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
+[working mode guidance](../../../../AGENTS.md#working-state-obligations).
 Validation grants neither effect permission nor native persistence.
 
 </details>
@@ -220,28 +212,27 @@ governance.continue-frame
 
 ### Continue or Modify Working State
 
-Use this procedure when a working state is already established.
+Use when a working state is already established.
 
-Any modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
 
-1. Apply the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.
+If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
 
-2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
+1. **Assess the latest owner response.**
+   - If only asking a question or requesting information, skip to step 4 and respond directly under the current mode/frame.
+   - If providing feedback, direction or other comments, proceed to step 2.
 
-3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+2. **Determine whether the owner intends to continue or change the mode/frame.**
+   Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - Ask for clarification if the intended mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:
+     `Governance clarification: <specific question>?`
 
-   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
+3. **Retain or submit the working state.**
+   If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
 
-   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
-
-     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
-
-
-4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
-
-5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
-
-6. If no modification is required, apply the [common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
+4. **Start or continue work under the new or existing mode/frame.**
+   Apply the [working mode guidance](../../../../AGENTS.md#working-state-obligations) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
 
 ### Facts
 

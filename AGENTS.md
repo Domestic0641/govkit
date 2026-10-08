@@ -88,7 +88,7 @@ Project capabilities are what the project enables users to do. Protected project
 - **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
 - **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
+Informational questions retain the current mode/frame; discussing another workflow does not itself enter it. Explicit owner direction for a new mode or GOVERNED target/entry workflow needs no additional confirmation. Clarify unclear or implied new work intent before submission. Do not select another mode merely because a GOVERNED frame is unresolved.
 
 ### GOVERNED frame
 
@@ -190,9 +190,13 @@ meaning, modify the working state before acting.
 
 ### Continue DIRECT
 
-The DIRECT determination does not authorize arbitrary project-changing work.
-Ensure the requested scope remains covered by the owner's informed bounded DIRECT
-approval. New protected implications require a new informed owner decision.
+The DIRECT determination does not authorize project-changing work. An explicit
+DIRECT request needs no additional mode confirmation. Before project-changing
+effects, recommend a GOVERNED change with rationale, explain the implications of
+DIRECT outside governed planning, review and acceptance, and ensure the exact
+scope has the owner's informed bounded approval. Obtain missing approval before
+acting; reuse sufficient informed approval already given. New protected implications
+require a new informed owner decision.
 
 Preserve applicable placement, overlap, security, publication and artifact-owner
 safeguards.

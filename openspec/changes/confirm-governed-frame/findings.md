@@ -8271,3 +8271,18 @@ Writing reconciliation: two-step Establish and four-step Continue preserve sourc
 references and complete submissions; question/intent assessment comes before missing-
 information clarification; working-mode guidance names effects and admission. Explicit
 DIRECT selection is not re-asked, but uninformed/unapproved work remains stopped.
+
+
+### PR-SIMPLIFIED-PROCEDURES-01 — reviewed source delivered
+
+Applied two-step Establish and four-step Continue, shared pause/failure opening,
+canonical references, target evidence caveats and exact clarification question.
+Pure information jumps to existing working-mode guidance; explicit change direction
+is not silently treated as only a question. Canonical Frame Decision Rules clarify
+explicit direction versus implied intent; DIRECT guidance now owns recommendation,
+implications and informed scope approval before effects, without duplicate mode
+confirmation. Generic After Validation uses the clearer working-mode guidance label.
+Root/template and action/journey projections regenerated from canonical source.
+No schema/validator/native adapter, selector or stored scope changed. Source checks
+qualify docs only; no fixture run or behavioral pass is inferred. One approved B
+follows a committed source pin and fresh no-model readiness.

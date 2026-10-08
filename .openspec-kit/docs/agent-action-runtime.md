@@ -419,3 +419,18 @@ snapshots distinct in evidence. This is a maintainer mitigation, not normal host
 project machinery or an automatic reload. Existing admission, permission and native
 source/result/question safeguards remain. Actual host/model observations and fixtures
 still require their own gates; smaller action text alone establishes no savings.
+
+
+### Simplified confirmation and working mode guidance
+
+Establish determines/clarifies intent and submits a complete authorized state.
+Continue answers pure informational questions under the current state; actual
+work direction uses Frame Decision Rules, clarifies unclear/implied intent and
+retains or submits the state. Explicit mode or GOVERNED target/entry workflow
+direction needs no repeated confirmation. Mixed messages still assess explicit
+work direction. Both procedures pause dependent work while unresolved and retain
+safe resolving inspection and failure recovery. Returned After Validation applies
+[working mode guidance](../../AGENTS.md#working-state-obligations); validation grants
+no action permission. DIRECT mode may validate without duplicate mode confirmation,
+but GOVERNED recommendation, implications and informed bounded scope approval remain
+required before project-changing effects. Native/receiving gates remain independent.
