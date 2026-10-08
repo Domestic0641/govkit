@@ -18249,3 +18249,17 @@ fixture expectations were migrated, but fixture execution was not authorized her
 and no prior 57/57 total is claimed for the new catalog. The approved B measurement
 uses fresh no-model readiness and records behavior independently of usage; it is
 not a substitute for later fixture/whole-change review.
+
+
+### Consolidated B capture and limits
+
+Owner-approved [three-action run](evidence/cgf-delivery-efficiency-three-actions-v2/assessment.md)
+completed five responses once, with nine native attempts/seven paired successful
+tools. Exact prompts, model identity, arithmetic, unchanged source and closed owned
+cleanup qualified. Actual action IDs are the three consolidated IDs. Stable policy
+is counted on every captured request, not omitted from thin-action accounting.
+Raw aggregate reduction is not equivalent-work savings: semantic deviations at
+turns 3, 4 and 5 are independently preserved. No post-result fix/retry or relabelling.
+Generation/strict validation/diff checks passed; fixtures remain unexecuted for the
+new catalog and acceptance gates remain open. Next is owner review of consolidation
+and delivery findings, then separately authorized instruction refinement/proof.

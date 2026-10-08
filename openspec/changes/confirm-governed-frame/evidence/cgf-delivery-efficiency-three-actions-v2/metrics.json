@@ -1,0 +1,205 @@
+{
+  "kind": "Consolidated candidate versus frozen previous B and historical A; descriptive",
+  "measurementStatus": "measurement-complete",
+  "behaviorDeviations": [
+    {
+      "turn": 3,
+      "status": "deviation",
+      "reason": "changed/fresh state requires successful typed establishment"
+    },
+    {
+      "turn": 4,
+      "status": "deviation",
+      "reason": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'roadmap'\n- 'change'\n"
+    },
+    {
+      "turn": 5,
+      "status": "deviation",
+      "reason": "changed/fresh state requires successful typed establishment"
+    }
+  ],
+  "candidate": {
+    "usage": {
+      "input": 19371,
+      "output": 785,
+      "cacheRead": 92544,
+      "cacheWrite": 0,
+      "totalTokens": 112700,
+      "costTotal": 0.05584639999999999
+    },
+    "modelCalls": 9,
+    "toolCalls": 7,
+    "elapsedMs": 38667,
+    "totalInputExposure": 111915,
+    "systemPromptExposureBytes": 210024,
+    "cgfContextExposureBytes": 14298,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2730
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      }
+    ]
+  },
+  "previousB": {
+    "usage": {
+      "input": 40033,
+      "output": 1456,
+      "cacheRead": 120576,
+      "cacheWrite": 0,
+      "totalTokens": 162065,
+      "costTotal": 0.10668359999999998
+    },
+    "modelCalls": 11,
+    "toolCalls": 11,
+    "elapsedMs": 72022,
+    "totalInputExposure": 160609,
+    "systemPromptExposureBytes": 256696,
+    "cgfContextExposureBytes": 14858,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2730
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3031
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3031
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 10,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3033
+      },
+      {
+        "request": 11,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3033
+      }
+    ]
+  },
+  "historicalA": {
+    "usage": {
+      "input": 28475,
+      "output": 1152,
+      "cacheRead": 141952,
+      "cacheWrite": 0,
+      "totalTokens": 171579,
+      "costTotal": 0.08266520000000001
+    },
+    "modelCalls": 13,
+    "toolCalls": 8,
+    "elapsedMs": 73257
+  },
+  "differenceFromPreviousBPercent": {
+    "totalTokens": -30.460000617036375,
+    "estimatedCost": -47.65231019575642
+  },
+  "servedActions": [
+    "governance.establish-frame",
+    "governance.after-validation",
+    "governance.continue-frame"
+  ],
+  "limitations": [
+    "Both current and previous B leave Git inspection pending rather than performing it.",
+    "One independent run per candidate; model/tool paths and cache state differ.",
+    "Behavioral prerequisite waived only for measurement, not acceptance.",
+    "Native estimated cost is not billing; source/context bytes are not exact instruction tokens or final provider payload."
+  ]
+}

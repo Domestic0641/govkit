@@ -8224,3 +8224,20 @@ and common/matching obligations; Continue changes only its final obligation loca
 Management examples now expose the actual three actions rather than stale per-mode
 IDs, inserted-rule YAML or obsolete placement interpolation. Prior source captures
 and acceptance statements remain untouched.
+
+
+### PR-THREE-ACTIONS-01 — one subsequent B measurement
+
+[Consolidated B assessment](evidence/cgf-delivery-efficiency-three-actions-v2/assessment.md)
+retains the approved single run at `2ab410e9`; runner and original five prompts
+unchanged. Three actions were actually served; source/native safety guards remained.
+112,700 total tokens and 0.0558464 estimated cost versus prior B's 162,065 and
+0.1066836 are descriptive (30.5% / 47.7% lower). Continuing context fell about 4.6%
+from 3,031–3,033 to 2,892 bytes; full system/policy bytes per request are unchanged.
+
+Turns 3–4 left Change Review/acceptance questions pending further confirmation;
+turn 5 left Git inspection pending READ-ONLY approval. These behavioral deviations
+explain less completed work and prevent equivalent-work or causal savings claims.
+Measure status complete does not mean behavior passed. No extra prompt, correction,
+retry, baseline rerun, acceptance or main activation. Subject archived/closed and
+exact private staging removed; all historical observations remain unchanged.
