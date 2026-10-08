@@ -18263,3 +18263,30 @@ turns 3, 4 and 5 are independently preserved. No post-result fix/retry or relabe
 Generation/strict validation/diff checks passed; fixtures remain unexecuted for the
 new catalog and acceptance gates remain open. Next is owner review of consolidation
 and delivery findings, then separately authorized instruction refinement/proof.
+
+
+## PR-SIMPLIFIED-PROCEDURES-01 — Update and bounded review
+
+OpenSpec 1.8.0 reports complete schema planning. Updated delta inventory collected;
+all four MODIFIED accepted scenario sets retained. Initial read-only scan identified
+remaining READ-ONLY exception/pre-submission DIRECT/blanket departure wording;
+reconciled as one bounded batch. Explicit named work mode/target/entry direction
+needs no repeat decision, pure informational questions keep current state, and
+unclear/implied new work intent asks a complete Governance clarification. DIRECT
+state can validate descriptively; informed bounded approval still precedes effects.
+Specs-required classification, three actions/four modes and native gates stay.
+
+Bounded Focused/context-integrated Stage 1 challenges mixed informational/direction
+messages, no-state questions, exact marker syntax, declaration/submission references,
+failure versus successful handoff and DIRECT scope timing. Shared guard stops effects,
+not necessary resolving inspection. Add 'only' to the information shortcut so an
+explicit change instruction plus a question is not ignored. Avoid another confirmation
+branch or mode/scope field. Canonical guidance must own post-validation DIRECT caution
+and effect approval; duplication in entry procedures is unnecessary. Stage 2 accepts
+stable corrected plan for this bounded scope. No strategy/dependency/roadmap change.
+
+Owner approval covers docs/source update then one B, with old failed measurements
+unchanged. AE1–AE4 reuse exact unchanged native bases only; instruction proof changes
+prospectively. AE5/HA/fixture/whole acceptance stay open. No model repetition, baseline
+rerun, mutation admission waiver or mode-validation-as-permission. Update/review return
+automatically to Execute under the original owner-approved entry and run limits.

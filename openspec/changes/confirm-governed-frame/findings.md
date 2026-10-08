@@ -8241,3 +8241,33 @@ explain less completed work and prevent equivalent-work or causal savings claims
 Measure status complete does not mean behavior passed. No extra prompt, correction,
 retry, baseline rerun, acceptance or main activation. Subject archived/closed and
 exact private staging removed; all historical observations remain unchanged.
+
+
+## PR-SIMPLIFIED-PROCEDURES-01 — owner-approved correction
+
+Owner iteratively supplied/approved shorter Establish and Continue procedures,
+shared pause/failure guard, question-first flow, explicit mode/target/entry direction
+without repeated confirmation and DIRECT action-scope checks after validation.
+'Only' distinguishes pure information from a mixed explicit change instruction;
+stops/restrictions always precede that shortcut. Named scopes/examples and submitted
+commands are preserved. Canonical guidance applies to effects, not just labels.
+
+Supplied input admitted to Stage 2 under active Execute; complete schema plan at
+`2f6b2048`, bounded Focused/context-integrated correction. Within Item 1; no strategy,
+mode/selector/schema/transport change. Baseline required redundant confirmation and
+repeated successful handoff text; shorter shared procedures plus existing post-
+validation delivery remove it. Reject removing failure guard because failures have
+no post-validation action. Reject treating descriptive DIRECT mode as effect
+permission. Keep informed bounded action approval, GOV recommendation and independent
+admission before effects, now in canonical guidance. Three phases/four modes remain.
+
+Update reconciles controlling proposal/design/task amendments and current deltas.
+Specs remain required; historical captures are unchanged. Owner clarified that
+three-action turns 3–4 matched the strict approval interpretation; characterize
+friction rather than an established causal regression. The requested new B observes
+revised instructions prospectively; do not rescore prior frozen runs.
+
+Writing reconciliation: two-step Establish and four-step Continue preserve source
+references and complete submissions; question/intent assessment comes before missing-
+information clarification; working-mode guidance names effects and admission. Explicit
+DIRECT selection is not re-asked, but uninformed/unapproved work remains stopped.

@@ -316,3 +316,47 @@ usage/cache/estimated cost and actual task differences are disclosed. Fewer file
 are a maintenance benefit, not automatic request-token savings. Historical captures
 and both failed observations remain unchanged. Completed whole delivery ultimately
 returns to the originating Change Review; this bounded experiment is not acceptance.
+
+
+## Simplified confirmation procedures — controlling owner correction
+
+Owner approved the reviewed draft sequence and asks to update docs, then run B
+once. This supersedes earlier blanket departure approvals, READ-ONLY departure
+exception, and pre-submission informed DIRECT choice. Explicit owner direction for
+mode or GOVERNED target/entry workflow needs no additional confirmation. Intended
+new work mode/target/workflow that is unclear or only implied needs clarification
+before submission. Standalone initial informational requests may establish READ-ONLY
+without an extra decision. Informational questions under an existing state do not
+change that state or require entering the workflow discussed. Mixed messages with
+actual mode/frame direction still assess that direction; 'only asking' distinguishes
+information from a work instruction without dropping restrictions.
+
+Establish has two steps: determine/clarify, then complete authorized submission.
+Continue has four: assess response, determine/clarify intent, retain/submit state,
+then start/continue under working mode guidance. Both share the approved pause and
+failure guard; safe resolving inspection may continue. Keep canonical rules and
+submission references, target evidence/JSON caveats and exact nonempty clarification
+question ending in '?'. Remove redundant successful-post-validation reminders:
+actual returned instructions supply that handoff. Establish no longer repeats an
+extra start-work step. After Validation remains generic and refers to AGENTS guidance.
+
+Explicit DIRECT mode selection needs no duplicate mode confirmation. Mode is only
+a descriptive state, not action permission. Before project-changing DIRECT effects,
+working mode guidance must recommend GOVERNED with rationale, explain outside-
+planning/review/acceptance implications and obtain/reuse informed bounded scope
+approval. Moving this check after mode validation does not waive it. Missing
+permission, incompatibility, uncertainty, revocation, receiving admission and native
+source/question/target/placement checks remain. Three actions/four modes stay intact.
+
+Implement shared procedure drafts, update canonical Frame Decision Rules/current-
+mode guidance and generated root/template/projections, reconcile current docs and
+existing changed proof expectations. Do not add loader receipts, duplicate policy,
+validator intent inference or another action. 'Working mode guidance' is a clearer
+link label to the canonical working-state-obligations anchor; retain anchor stability.
+Update/review the within-Item-1 plan before source delivery. Preserve historical
+assessments/captures, record that turns 3–4 under the strict wording were consistent
+with that interpretation rather than claiming an established causal regression.
+One subsequent source-pinned B uses unchanged original prompts/runner/profile/limits,
+fresh no-model readiness and terminal safety guards; no baseline rerun or retry.
+Behavior remains separately observed, not required/passed for delivery measurement.
+No fixture-suite run, main activation, publication, task closure or acceptance.
