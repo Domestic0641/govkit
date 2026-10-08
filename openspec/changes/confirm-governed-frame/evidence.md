@@ -18055,3 +18055,21 @@ Writing reconciliation: the diagnosis leads with the independently evidenced
 unauthorized alternative transition, preserves quoted visible statements/commands
 and entry IDs, and separates classification uncertainty from established authority
 failure. Recommendations do not grant correction or dispatch permission.
+
+
+## Exact-original-five successor preparation
+
+Owner requires the first five prompts identical to the original test and permits
+optional later prompts. The [prepared successor](evidence/cgf-live-reference-only-exact-five-v2/readiness.md)
+uses exactly the five v4 prompt strings in order; no additional prompts or journey-
+wide read-only preface are included. Per-prompt UTF-8 byte/hash parity is recorded.
+The failed v1 captures and its criteria remain unchanged. Runner bytes, runtime
+source pin, fixtures, settings/model/reasoning/tools and bounded stop/capture/cleanup
+mechanisms are reused unchanged; no hidden replacement restriction is inserted.
+
+No private subject, staging, authentication copy or model request occurred. A fresh
+no-model readiness check and explicit replacement-run authorization remain before
+dispatch. Exact prompts restore the semantic comparison baseline, not controlled
+A/B isolation or performance proof. Gate 3 and residual claims remain open.
+Writing reconciliation: the packet leads with exact prompt equality, distinguishes
+preparation from dispatch, and retains failure/authority/measurement boundaries.
