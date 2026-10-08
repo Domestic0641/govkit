@@ -2,7 +2,7 @@
 
 ### Requirement: Request exposure never creates semantic authority
 
-Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
+A presentation-stage transition SHALL NOT certify completed assessment or grant permission. Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
 
 #### Scenario: Same delivery appears in another request
 - **WHEN** another provider request includes the same Governance delivery

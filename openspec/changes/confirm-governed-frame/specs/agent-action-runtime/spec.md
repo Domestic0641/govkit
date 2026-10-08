@@ -6,7 +6,7 @@ Provide bounded per-turn confirmation using private session action results and f
 
 ### Requirement: Human-turn entry delivery is separate from ongoing work context
 
-The qualified integration SHALL prepare automatic Governance entry instructions at most once for an eligible human input. Internal tool/model iterations SHALL NOT independently initiate another automatic semantic assembly, confirmation or invocation. Assembly, logical delivery identity, native receipts, provider-request inclusions and actual token processing SHALL be reported distinctly. The intended entry packet SHALL be included once following that input and entry-only guidance SHALL retire after assessment completes; omission of later projections SHALL be qualified against continuing work-context availability, current source/native bindings and retirement safeguards. Repeated inclusion SHALL NOT be mislabeled physical once-only injection. An unsupported completion signal or instruction carrier SHALL return the affected realization for review/owner decision rather than silently weaken the contract or introduce a controller, store, persistent chat, system-prompt replacement or provider rewrite.
+The qualified integration SHALL prepare automatic Governance entry instructions at most once for an eligible human input. Internal tool/model iterations SHALL NOT independently initiate another automatic semantic assembly, confirmation or invocation. Assembly, logical delivery identity, native receipts, provider-request inclusions and actual token processing SHALL be reported distinctly. The intended entry packet SHALL be included once following that input and entry presentation MAY transition after a successfully observed initial assistant-model response without certifying assessment completion; omission of later projections SHALL be qualified against continuing work-context availability, current source/native bindings and retirement safeguards. Repeated inclusion SHALL NOT be mislabeled physical once-only injection. An unsupported transport-stage observation or instruction carrier SHALL return the affected realization for review/owner decision rather than silently weaken the contract or introduce a controller, store, persistent chat, system-prompt replacement or provider rewrite.
 
 Current determination/result, authentic owner restrictions and applicable shared/workflow/capability safeguards SHALL remain available or be safely reconstructed before affected work. The footer SHALL report state at control return, not supply complete permission or sole in-turn context. Applicable source correlation/checks, validated-result retirement including recording uncertainty, private receipts and exact one-use question/no-resurrection SHALL remain independent of whether the entry body is projected.
 
@@ -15,7 +15,7 @@ Current determination/result, authentic owner restrictions and applicable shared
 - **THEN** one automatic entry assembly/logical identity is retained, inclusion counts are separately observable and no additional semantic confirmation is initiated merely by a tool cycle
 
 #### Scenario: Entry-only guidance retires
-- **WHEN** entry assessment finishes and later entry-body projection is omitted
+- **WHEN** a supported presentation transition occurs and later entry-body projection is omitted
 - **THEN** qualified context still makes current determination, authentic scope/restrictions and applicable work safeguards available; missing context stops affected work rather than assuming model memory or footer permission
 
 #### Scenario: Valid determination supersedes entry guidance
@@ -30,10 +30,28 @@ Current determination/result, authentic owner restrictions and applicable shared
 - **WHEN** the next human message is an ordinary workflow approval or an eligible exact Governance-question answer
 - **THEN** approval receives fresh turn qualification and only the positively reconstructed one-use answer skips normal entry delivery, with no resurrection after interruption
 
-#### Scenario: Supported carrier or completion signal is insufficient
-- **WHEN** bounded host evidence cannot establish safe entry completion and subsequent work-context availability
+#### Scenario: Supported carrier or transport observation is insufficient
+- **WHEN** bounded host evidence cannot establish reliable presentation transition and subsequent work-context availability
 - **THEN** the affected realization returns for review/owner decision without claiming compliant delivery or silently substituting repeated full projection
 
+
+Healthy unchanged continuation SHALL require neither semantic resubmission nor a completion acknowledgement. A transport-stage observation SHALL grant no permission. Unresolved assessment SHALL retain necessary instructions and stop dependent effects.
+
+#### Scenario: Diagnostic initial response
+- **WHEN** the first successful assistant response initiates diagnosis instead of resolving assessment
+- **THEN** the presentation transition grants no confirmation and necessary existing procedures remain available before dependent effects
+
+#### Scenario: Initial response failed or aborted
+- **WHEN** initial delivery or response is failed, aborted or untrustworthy
+- **THEN** no successful transition is inferred from a context hook or tool call
+
+#### Scenario: Healthy unchanged continuation
+- **WHEN** the current frame remains applicable through multiple internal cycles
+- **THEN** no acknowledgement or redundant semantic submission is required and necessary work constraints remain available
+
+#### Scenario: Supported mid-run human direction
+- **WHEN** the qualified host supports new steering or follow-up human input during work
+- **THEN** that input receives current assessment and restrictions before affected dependent continuation, not treatment as an internal tool result
 
 ### Requirement: Automatic context failure supports bounded qualified recovery
 
