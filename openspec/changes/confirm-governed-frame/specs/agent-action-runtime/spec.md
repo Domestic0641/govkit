@@ -822,7 +822,7 @@ Stable post-establishment/continuing policy SHALL follow agent-action-runtime’
 
 #### Scenario: Only applicable mode continuation is delivered
 - **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once in effective instructions and only its matching mode obligations in effective instructions, using the existing include engine
+- **THEN** its matching continue-* supplies the common procedure, Frame Decision Rules exactly once in effective instructions with only its matching mode obligations applicable and other mode bodies absent from dynamic serving, using the existing include engine
 
 #### Scenario: Post-validation stays mode-specific
 - **WHEN** submitted mode passes independent validation

@@ -241,7 +241,7 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 #### Scenario: Only applicable mode continuation is delivered
 - **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** the matching continue-* action delivers the common Continue or Modify procedure, with Frame Decision Rules exactly once in effective instructions and common and only the matching mode obligations in effective instructions, with other mode bodies absent from dynamic serving
+- **THEN** the matching continue-* action delivers the common Continue or Modify procedure, with Frame Decision Rules exactly once in effective instructions and common/matching mode obligations available in effective instructions; only the matching mode obligations apply, with other mode bodies absent from dynamic serving
 
 
 ### Requirement: Contextual intent judgment includes routing
