@@ -67,7 +67,7 @@ export function frameInputFromArgs(args) {
     values.set(option, value);
   }
   if (!values.has('--mode')) refuse('establishment-mode-required');
-  const mode = values.get('--mode');
+  const mode = values.get('--mode').toLowerCase();
   if (!['governed', 'operate', 'direct', 'read-only'].includes(mode)) refuse('establishment-mode-invalid', '--mode');
   let input = {workingMode: mode};
   if (mode !== 'governed') {
