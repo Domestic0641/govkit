@@ -8368,3 +8368,18 @@ Writing reconciliation: two imperative sentences lead with the intended handoff;
 retain actual mode/frame context and one canonical guide link. Removed repeated
 validation disclaimer from this body only, without waiving its underlying rules.
 Generation/check, strict validation and diff checks qualify source; no tests/live run.
+
+
+## Latest-instruction B token rerun — bounded positive observation
+
+Owner-authorized [latest guidance B](evidence/cgf-delivery-efficiency-guidance-v4/assessment.md)
+completed all five original tasks at `66221f07`; expected roadmap/change/OPERATE
+states and faithful provenance observed, no additional confirmation or READ-ONLY
+conversion. Footers include checkpoint fields in all replies; no broad footer or
+all-mode correctness claim. 166,664 total tokens / 0.0902336 estimated cost / 12
+attempts and 13 tools versus previous completed B's 205,460 / 0.1259056 / 13 / 13.
+Observed total reduction 18.9%, estimated cost 28.3%, generated policy 7.4% smaller.
+Both completed requested tasks; one independent observation each is not a causal
+instruction-efficiency or billing proof. Native scope/error/source guards and owned
+closed cleanup verified. No retry, baseline or extra prompt. Broader behavior suite,
+fixtures, AE5/HA and acceptance remain open; historical results unchanged.

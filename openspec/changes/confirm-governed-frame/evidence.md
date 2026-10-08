@@ -18343,3 +18343,16 @@ Some old proof/debug captures intentionally retain old anchor names for their pi
 source; no historical evidence or accepted specification rewritten. Fixture execution
 and live behavior remain untested for this source. Generation/strict validation/
 syntax/diff checks qualify source changes, not acceptance or behavioral success.
+
+
+## Latest guidance B — source-bound token capture
+
+[One approved rerun](evidence/cgf-delivery-efficiency-guidance-v4/assessment.md)
+uses source `66221f07`, same five prompts/runner/profile/model/limits and fresh
+no-model readiness. Native establishments `44a7f9eb`, `1dc48a33`, `4b5f5571` support
+roadmap, change/review and OPERATE sequence; no observer deviations. Thirteen tools
+paired successfully; 30,414 input + 134,656 cache read + 1,594 output = 166,664 tokens,
+estimated cost 0.0902336. Stable 7,070-byte policy counted on twelve captured requests.
+Source unchanged; subject archived/closed; exact private staging removed. No main
+activation, baseline rerun, retry, fixture-suite invocation or acceptance effect.
+Source/evidence checks pass; counters are descriptive, not invoiced/causal savings.

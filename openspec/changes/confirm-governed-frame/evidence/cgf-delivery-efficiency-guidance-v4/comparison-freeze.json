@@ -1,0 +1,119 @@
+{
+  "sourceCheckpoint": "66221f07f1fdee19f21e2ba29b85f467388f0acd",
+  "ownerScope": "one latest-instruction B; no historical rerun or retries",
+  "protocolSha256": "88624248befb51dd66295f8ee918e525145965e8284c203f8fe23701de9ee24d",
+  "runnerSha256": "3e791ede10e6cb8250c435e06196e155f506e6808dacc072ecb31b5a5a42bf98",
+  "unchangedRunner": true,
+  "baselineMetricsSha256": "f20586374a28fceb304c0cd009b1b0987ff0239dab0c85f8b937721218069bac",
+  "baseline": {
+    "usage": {
+      "input": 28475,
+      "output": 1152,
+      "cacheRead": 141952,
+      "cacheWrite": 0,
+      "totalTokens": 171579,
+      "costTotal": 0.08266520000000001
+    },
+    "modelCalls": 13,
+    "toolCalls": 8,
+    "elapsedMs": 73257
+  },
+  "previousBMetricsSha256": "c1eea02deeaedbb26d2c8653374a1ce08198d270f72913b906b8f7e520471207",
+  "previousB": {
+    "usage": {
+      "input": 47522,
+      "output": 1522,
+      "cacheRead": 156416,
+      "cacheWrite": 0,
+      "totalTokens": 205460,
+      "costTotal": 0.1259056
+    },
+    "modelCalls": 13,
+    "toolCalls": 13,
+    "elapsedMs": 58856,
+    "totalInputExposure": 203938,
+    "systemPromptExposureBytes": 308906,
+    "cgfContextExposureBytes": 12210,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 1894
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2578
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2578
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 10,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2580
+      },
+      {
+        "request": 11,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2580
+      },
+      {
+        "request": 12,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 13,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      }
+    ]
+  },
+  "originalPromptsEqual": true
+}

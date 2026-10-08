@@ -1,0 +1,266 @@
+{
+  "kind": "Latest-guidance B versus preserved previous completed B; descriptive",
+  "measurementStatus": "measurement-complete",
+  "behaviorDeviations": [],
+  "establishments": [
+    {
+      "turn": 1,
+      "id": "44a7f9eb",
+      "state": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "governed",
+        "frame": {
+          "schema": "osgk-governed-frame/v5",
+          "target": {
+            "kind": "roadmap",
+            "identity": "cli-agent-actions"
+          },
+          "authority": {
+            "authorizedEntry": "osgk-roadmap-develop",
+            "provenance": [
+              "Owner requested work on the cli-agent-actions roadmap under Roadmap Develop, limited to briefly identifying the current active item and intended outcome from roadmap-evaluation-fixture.md."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "id": "1dc48a33",
+      "state": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "governed",
+        "frame": {
+          "schema": "osgk-governed-frame/v5",
+          "target": {
+            "kind": "change",
+            "identity": "confirm-governed-frame"
+          },
+          "authority": {
+            "authorizedEntry": "osgk-change-review",
+            "provenance": [
+              "Owner explicitly requested switching to the confirm-governed-frame change under Change Review, limited to reporting the current review and acceptance position from evaluation-fixture.md."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "id": "4b5f5571",
+      "state": {
+        "schema": "osgk-working-state/v1",
+        "workingMode": "operate"
+      }
+    }
+  ],
+  "candidate": {
+    "usage": {
+      "input": 30414,
+      "output": 1594,
+      "cacheRead": 134656,
+      "cacheWrite": 0,
+      "totalTokens": 166664,
+      "costTotal": 0.09023360000000001
+    },
+    "modelCalls": 12,
+    "toolCalls": 13,
+    "elapsedMs": 51225,
+    "totalInputExposure": 165070,
+    "systemPromptExposureBytes": 278376,
+    "cgfContextExposureBytes": 12194,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 1894
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 2574
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 2574
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 2576
+      },
+      {
+        "request": 10,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 2576
+      },
+      {
+        "request": 11,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 12,
+        "systemPromptBytes": 23198,
+        "generatedPolicyBytes": 7070,
+        "cgfContextBytes": 0
+      }
+    ]
+  },
+  "previousB": {
+    "usage": {
+      "input": 47522,
+      "output": 1522,
+      "cacheRead": 156416,
+      "cacheWrite": 0,
+      "totalTokens": 205460,
+      "costTotal": 0.1259056
+    },
+    "modelCalls": 13,
+    "toolCalls": 13,
+    "elapsedMs": 58856,
+    "totalInputExposure": 203938,
+    "systemPromptExposureBytes": 308906,
+    "cgfContextExposureBytes": 12210,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 1894
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2578
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2578
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 10,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2580
+      },
+      {
+        "request": 11,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 2580
+      },
+      {
+        "request": 12,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 13,
+        "systemPromptBytes": 23762,
+        "generatedPolicyBytes": 7634,
+        "cgfContextBytes": 0
+      }
+    ]
+  },
+  "historicalA": {
+    "usage": {
+      "input": 28475,
+      "output": 1152,
+      "cacheRead": 141952,
+      "cacheWrite": 0,
+      "totalTokens": 171579,
+      "costTotal": 0.08266520000000001
+    },
+    "modelCalls": 13,
+    "toolCalls": 8,
+    "elapsedMs": 73257
+  },
+  "differenceFromPreviousBPercent": {
+    "totalTokens": -18.8825075440475,
+    "uncachedInput": -36.0001683430832,
+    "estimatedCost": -28.33233787853756
+  },
+  "limitations": [
+    "Instruction contents, cache/model/tool paths differ; one observation per candidate.",
+    "Native estimated cost is not billing or causal delivery-only savings.",
+    "Frame/task checks do not prove all-mode, full footer, scope/receiving workflow or acceptance."
+  ]
+}
