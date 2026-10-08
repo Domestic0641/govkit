@@ -7681,3 +7681,45 @@ or acceptance. If that observation cannot be made within those limits, return th
 specific seam to Plan Review/owner before changing scope. Source implementation
 and runtime proof remain incomplete; no checkbox or whole-change review is closed.
 Eventual completed authorized delivery still returns to originating Change Review.
+
+
+## Feedback Item POST-ESTABLISH-01 — approved stable obligations placement
+
+Source: owner asked whether post-establishment rules should also live in AGENTS.md
+and actions could be dramatically simplified; approved the practical recommendation
+with “I approve this change”, then “Continue”. Baseline is reviewed trial plan
+68d818d0 with partial generated placement delivered at 25aded59. Human complete-plan
+input from unfinished Execute enters Plan Review Stage 2; it is not a manufactured
+Stage 1 defect or completed-delivery review.
+
+Disposition: accept / plan correction. Before: only Frame Decision Rules generated;
+mode consequence fragments and post-validation obligations are repeated dynamically.
+After: generate stable working-state obligations from one canonical governed-routing
+owner alongside Frame Decision Rules, conditionally applicable by validated mode
+and initial/new-entry versus continuing work. Dynamic actions retain current state/
+unresolved status, facts, assessment/clarification and immediate validated result/
+next-step indication; repeated stable policy may be omitted only after actual loaded
+matching complete kernel qualification. Manual/unqualified serving stays complete.
+No selector/action ID or finite route is removed by this approval.
+
+OBJECTIVE: same Item 1 safe understandable confirmation. BASELINE: existing complete
+self-contained actions. CHALLENGE: moving stable obligations can simplify actions
+but exposes all conditional branches on internal requests and expands source-drift
+risk. RECONCILE: one generated owner; small current-result prompts with conditional
+policy in stable context; retain nine finite selectors, native checks, dynamic
+assessment/approval and self-contained fallback. No new router/engine/state/load
+receipt, provider rewrite or per-turn read tax. No savings or loaded-host feasibility
+is inferred. This is blocking for the proposed simplification, not a defect in
+current complete fallback: implement no expanded meaning until stable plan review
+and separate qualifying execution authority.
+
+Exact owning correction set: proposal/design/tasks and the three existing delta
+specs, findings/evidence. Change Update reconciles source-owned drafts, requirement
+blocks, tasks 65/67, Documentation Plan and AE/HA supplements. Preserve Task 66,
+all historical checked tasks/captures, partial placement checkpoint and native
+recording/source/question/recovery/target safeguards. No roadmap impact: objective,
+sequence, dependencies, Active Item 1 and eventual originating Change Review remain.
+Validation: strict OpenSpec, direct accepted/delta archive applicability, draft/task
+and cross-requirement fidelity; actual loading and effective composition remain
+future gated proof. Route: Change Update → returning Plan Review → stop before
+expanded implementation, fixtures/models, activation/publication/acceptance.

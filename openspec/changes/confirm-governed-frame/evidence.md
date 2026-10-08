@@ -17658,3 +17658,24 @@ limits remain. These owning records distinguish static result from missing actua
 proof and replace any blanket “implementation complete” with partial placement.
 Final owner handoff is simplified to generated placement plus the one missing
 review/loading permission. No protected meaning or uncertainty was removed.
+
+
+## Post-establishment correction — qualified Stage 2 handoff
+
+Owner's precise approved recommendation was: stable post-establishment obligations
+are generated into AGENTS, conditional by mode, not applied all at once; Establish/
+Continue carry current state/facts and required assessment/clarification; after
+establishment carries validation outcome/state/next instruction rather than repeated
+policy. Preserve workflow admission, bounded permission and READ-ONLY no effects;
+native validation and recording separate; matching actual loading before removing
+any dynamic instructions; complete manual/unqualified fallback; smaller actions
+are not necessarily smaller total requests. Recommended and approved sequence is
+plan correction → Plan Review before implementation. Latest “Continue” resumes that
+sequence, not a fixture/host/model/activation gate waiver.
+
+Fresh 1.8.0 preflight healthy; exact Paseo actual-session and Git placement qualified
+at 25aded59d410bffd1180883dcca89b7776ff08b8; schema-reported complete plan and Apply
+39/55 remain. Excluded .pi dirt unchanged. Required local source procedures for all
+four post-validation modes and shared Continue were inspected; no further source
+mutation or host observation. Feedback Item POST-ESTABLISH-01 preserves disposition,
+protected meaning, consequences, exact paths, authority and review return.
