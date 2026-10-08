@@ -17439,3 +17439,29 @@ still an explicitly gated future qualification, not a passed check. Static
 6R-to-14R exposure is a proxy trade-off, not predicted savings/cache/billing.
 Return this correction automatically to Plan Review; stop before separately
 approved Execute, later completed delivery to originating Change Review.
+
+
+## Generated-kernel Plan Review — first bounded return
+
+Preflight: exact OpenSpec 1.8.0 ready, healthy Doctor, Status planning complete;
+Apply retains 39/55; strict validation and diff checks pass. Paseo verification
+initially refused abbreviated checkpoint 06c82f86: the helper requires the complete
+object ID. Read-only rerun with observed exact 06c82f86682f1ef11b9912c01a881f44078b3d11
+passed actual/generic placement; no workspace or source was changed. No blocker
+was waived. Exact current tree 185b8dbfb122798c7e20aa69b80e8717be416b9e.
+
+Independent inspection of complete correction diff, canonical rule body, managed
+entry/template, current roadmap Item 1 and accepted modified scenario sets exposed
+PR-KERNEL-01 (archive persistence), not a host failure. No fixture/model call.
+One Documentation Plan and one Evidence and Acceptance Plan remain with canonical
+stable labels; every changed delivery responsibility maps to current 65/67 units,
+Task 66/historical checked tasks preserved. Scope/risk/complexity/uncertainty,
+reversibility, invalidated composition assumptions, fallback alternative and direct
+static provability justify bounded Focused context-integrated review. Archive
+fidelity currently fails despite strict validator passing; plan is not yet stable.
+
+Rewritten review target: replaced “exception interpretive preamble” with concrete
+text that would be lost during synchronization and exact requirement repair route.
+Source IDs, blocking result, owner authority and preserved safeguards retained.
+Finish record checkpoint then authorized Change Update; automatic returning review
+must independently inspect actual requirement blocks before stability.

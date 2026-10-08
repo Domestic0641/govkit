@@ -7565,3 +7565,35 @@ completed delivery returns to this originating Change Review. No runtime/managed
 entry/accepted-spec/roadmap/.pi mutation, activation, publication, acceptance or
 completion is permitted now. Other packet recommendations remain advice outside
 this selected correction; immutable protocols/transcripts/patches are untouched.
+
+
+## Generated-kernel returning Plan Review — archive-fidelity correction
+
+Automatic entry assesses Update 06c82f86682f1ef11b9912c01a881f44078b3d11 against
+stable planning basis 5822f1abc2ddb57d386d4217c98b6795eb30174b and qualified
+Stage 2 handoff 64f009b9. Coverage bounded, Focused, context-integrated: one known
+placement/composition correction, stable semantic permissions/routes, local-only
+reversible plan, preserved native safeguards, explicit host unknown and fallback.
+No reviewer dispatched. OpenSpec planning is complete; no scope/authority overlap
+with excluded pause files; the task ledger remains 39/55.
+
+PR-KERNEL-01: accept / local plan correction, blocking archive fidelity. The three
+spec introductions interpret old physical include wording as effective delivery,
+but OpenSpec sync owns requirement blocks, not arbitrary document introductions.
+The resulting archived requirements would retain unconditional dynamic inclusion
+contrary to the approved loaded-kernel trial. The new requirements alone do not
+remove those physical contradictions. Return to Change Update to place the exact
+approved loaded-plus-dynamic/self-contained interpretation in each affected
+requirement block and clarify manual/injected parity as full effective instructions.
+Remove the duplicate normative introductions; preserve all existing titles/scenario
+sets, exception safeguards, permissions and host stop conditions. No new protected
+choice, roadmap or execution effect; existing exact approval covers this fidelity
+repair. Repeat direct archive comparison, strict validation, links and diff checks,
+then return to this Plan Review. This is the one newly exposed-defect batch.
+
+Other scoped assessment: objective and minimum alternative remain credible;
+self-contained delivery is the safe baseline, actual-loaded evidence protects the
+specific omission risk, whole-procedure relocation/new store/cache controller are
+excluded. Documentation consumers/task responsibilities are locally discoverable.
+Trial/plan approval is not actual loaded-context proof, adoption, lower burden or
+Human Acceptance. No additional runtime or planning redesign selected.
