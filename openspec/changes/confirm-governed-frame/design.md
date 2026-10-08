@@ -10,7 +10,7 @@ Preserve useful safe session confirmation while making the system understandable
 
 A command is executable code that obtains mechanical routing inputs and selects a finite action. An action declares its procedure, requested facts, rules and actual data values. The shared engine loads and validates sources, resolves catalog collectors, assembles instructions and exposes immediate results to the adapter. The agent judges intent, scope, permission and current workflow by following procedure/rules; code never turns those judgments into inferred facts.
 
-Keep the existing public `./osgk governance.confirm-frame` command. Its supported operations are retrieval (default) and complete establishment submission via --state. Establish without state is a typed failure; target evidence is a separate pure actions utility. The command descriptor identifies the family and its finite route destinations determine member actions. Remove the redundant family YAML index; safe fixed-path loading validates each destination and declaration identity. No executable YAML or configurable expression language is introduced.
+Keep the existing public `./osgk governance.confirm-frame` command. Its supported operations are retrieval (default) and complete establishment submission via typed --mode flags. Establish without state is a typed failure; target evidence is a separate pure actions utility. The command descriptor identifies the family and its finite route destinations determine member actions. Remove the redundant family YAML index; safe fixed-path loading validates each destination and declaration identity. No executable YAML or configurable expression language is introduced.
 
 Prospective file placement: remove `.openspec-kit/config/agent-actions/governance.confirm-frame.yaml`; retain one `command.mjs` beside the governance action YAMLs under `.openspec-kit/config/agent-actions/governance/`, with adjacent `procedures/`. `command.mjs` exports one command descriptor containing operations/options/allowed-write references, ordered finite routes and failure/fix definitions. A route contains ID, plain-language condition, executable match function and selected action; execution and management projection consume that same object. Required guards are code-owned and exposed by the same descriptor. There is no command.yaml or duplicated routing authority. Existing bin entry delegates here; shared action/facts/template/contracts/session/adapter owners remain shared. Move only affected files and update exact consumers/distribution/source integrity; no broad folder rewrite. This is the approved bounded realization; exact safe path spelling is mechanical.
 
@@ -105,7 +105,7 @@ and in historical correction explanations; settled safeguards remain unchanged.
    only when necessary. Prior candidate context, where safe, stays comparison
    evidence rather than authority.
 4. All four mechanically selected Continue actions use the same Continue or Modify procedure and Frame Decision Rules, plus one matching fragment. Clarify missing owner intent/approval directly; retrieve target evidence on demand using actions facts --fact target.catalog. There is no second full ruleset or Resolve. Explicit approval to switch mode/target precedes modified-state submission; clear same-target compatible entry direction needs no second switch approval.
-5. Keep ./osgk governance.confirm-frame establish --state - and explicit CLI retrieval for diagnostics and recovery. Semantic submission independently validates current source, selected target/entry and facts; no stateful no-state preparation is a prerequisite. The adapter never selects an owner-intent destination.
+5. Keep ./osgk governance.confirm-frame establish --mode "<mode>" and explicit CLI retrieval for diagnostics and recovery. Semantic submission independently validates current source, selected target/entry and facts; no stateful no-state preparation is a prerequisite. The adapter never selects an owner-intent destination.
 
 Use supported per-turn model-bound context delivery, with observational native
 result details. `before_agent_start` prepares the current compact body; the
@@ -437,7 +437,7 @@ Two conditional layers answer different questions: continuation reassesses the e
 
 ### Canonical Frame Decision Rules draft
 
-Target: `.openspec-kit/standards/governed-routing.md`, anchor `frame-decision-rules`. The entire following draft through Submission shape is one included rule section; mode fragments are separate same-level anchored sections below it. Replace the compact/full duplicated definitions rather than retain a second “enhanced” or exceptional ruleset. Preserve unrelated workflow-owned safeguards by exact references, not another semantic layer. This design draft guides delivery; the implemented standards file becomes its sole maintained model-facing owner.
+Target: `.openspec-kit/standards/governed-routing.md`, anchor `frame-decision-rules`. The entire following draft through Submission is one included rule section; mode fragments are separate same-level anchored sections below it. Replace the compact/full duplicated definitions rather than retain a second “enhanced” or exceptional ruleset. Preserve unrelated workflow-owned safeguards by exact references, not another semantic layer. This design draft guides delivery; the implemented standards file becomes its sole maintained model-facing owner.
 
 The fenced drafts below are the complete accepted PR-SINGLE-01 replacement text. Heading levels are literal delivery requirements; installed-standard links are not design-local navigation. Mechanical new/existing derivation stays in qualification/runtime contracts. These are planning drafts; the implemented standards/procedures become the sole maintained instruction owners.
 
@@ -503,19 +503,24 @@ Include any separate approval used to authorize a mode or target switch or an in
 
 Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
 
-### Submission shape
+### Submission
 
-For GOVERNED:
+Establish or modify the working state with:
 
-`{"workingMode":"governed","frame":{"target":{"kind":"<roadmap|improvement|change>","identity":"<target>"},"authority":{"authorizedEntry":"<entry>","provenance":["<authentic owner direction or approval>"]}}}`
+`./osgk governance.confirm-frame establish --mode "<mode>"`
 
-`target.roadmap` may also be supplied when the schema-qualified roadmap relationship applies.
+For GOVERNED, also supply:
 
-For non-governed modes:
+`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
 
-`{"workingMode":"<operate|direct|read-only>"}`
+Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
 
-The CLI supplies schema identities. Native validation independently checks current evidence and GOVERNED target/entry compatibility.
+The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
+
+Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
+
+The command’s selected after-validation action owns immediate next instructions.
+
 ```
 
 ### Establish Working State draft
@@ -545,11 +550,7 @@ Establishment requires authentic owner direction sufficient for the determinatio
 
      Treat the result as evidence only. If archive conflict or detailed source coverage materially affects the determination, inspect the structured `--json` result. If ambiguity remains, ask the owner.
 
-4. Submit the complete authorized state with:
-
-   `./osgk governance.confirm-frame establish --state -`
-
-   using the canonical Submission shape.
+4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the canonical Submission section. Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
 
 5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.
 ```
@@ -589,13 +590,7 @@ Any modification requires authentic owner direction sufficient for the modified 
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
 
-5. If a modified state is complete and authorized, submit it with:
-
-   `./osgk governance.confirm-frame establish --state -`
-
-   using the canonical Submission shape.
-
-   Follow the returned post-validation action. Do not continue under the previous state's instructions.
+5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the canonical submission arguments. Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
 6. If no modification is required, follow the mode-specific continuation instructions supplied with this action.
 ```
@@ -677,8 +672,8 @@ rules:
 | retrieve / OPERATE | governance.continue-operate |
 | retrieve / DIRECT | governance.continue-direct |
 | retrieve / READ-ONLY | governance.continue-read-only |
-| establish --state - / valid mode | corresponding governance.after-validation-{mode} |
-| establish without --state | typed establishment-state-required, no semantic action |
+| establish --mode <mode> / valid complete flags | corresponding governance.after-validation-{mode} |
+| establish without --mode | typed establishment-mode-required, no semantic action |
 | actions facts --fact target.catalog [--json] | repository evidence only, no semantic destination |
 
 Restore mode-specific continuation destinations in existing command.mjs using stored validated workingMode. Existing action loading, include selection, multiple declarations sharing a file and command-derived membership suffice. Remove prepared→Resolve, continue-frame and Resolve destinations/declarations. No conditional-rendering or semantic action-engine change is needed. The facts utility is a small extension to agent-action-tools.mjs, not a new Governance semantic operation.
@@ -743,7 +738,7 @@ Gate 1 must show readable discovery and structured output for a representative a
 
 ### Retire semantic preparation; preserve native delivery
 
-Remove resolve-frame.yaml, procedures/resolve-frame.md, common continue-frame.yaml/procedure and generated current Resolve/common-Continue pages after direct consumers are updated. Restore only four selector YAMLs, not separate continuation procedure bodies. No-state establish returns establishment-state-required with guidance to use establish --state - for submission or actions facts --fact target.catalog for evidence. No compatibility alias without a concrete supported-client dependency; none is currently identified.
+Remove resolve-frame.yaml, procedures/resolve-frame.md, common continue-frame.yaml/procedure and generated current Resolve/common-Continue pages after direct consumers are updated. Restore only four selector YAMLs, not separate continuation procedure bodies. Establish without --mode returns establishment-mode-required with guidance to use establish --mode <mode> for submission or actions facts --fact target.catalog for evidence. No compatibility alias without a concrete supported-client dependency; none is currently identified.
 
 Trace preparation-only consumers before deleting status prepared, prior.preparation, explicit-preparation fact hashes/source binding/history projection/retention and explicit no-state preparation retirement. Directly observed consumers at Stage 2: command.mjs, working-session.mjs, confirmation.mjs, result/history schemas and Pi extension's prepared-result currentDelivery retirement branches. Reconcile affected contracts and tests as one delivery unit. Any retained consumer must be explicitly demonstrated as independently necessary; return a consequential contradiction to Review rather than create compatibility architecture.
 
@@ -771,7 +766,7 @@ Gate 2 covers each finite route and submitted mode; byte-identical common proced
 
 Tasks 65.1–65.7 deliver text/runtime/utility/removal/docs and prepare Gate 1 rendering; Task 65.8 owns the freeze and, only after Gate 1 owner review, focused deterministic fixture verification/final evidence freeze. It may span an owner review stop; the task cannot be marked complete before its distinct closure conditions pass. No model dispatch is part of the task. Independent lifecycle review/acceptance are not delivery checkboxes. Final rendered actions/journey remain available for owner inspection before live testing. Historical captures remain unchanged.
 
-Complete delivery requires one semantic owner with clear three frame subsections and one submission syntax owner; reviewed Establish; four selectors sharing one common procedure and only matching fragments; four post-validation selectors; pure on-demand facts; no Resolve/preparation machinery or documented independently necessary retained consumer; protected switch approval and same-target-entry exception; unchanged native qualification/safeguards; coherent specs/tasks/docs/generated views; passing focused fixtures after owner view review; source-bound final renders; no inferred model/A-B/acceptance authority.
+Complete delivery requires one semantic owner with clear three frame subsections and one flag-based submission syntax owner; reviewed Establish; four selectors sharing one common procedure and only matching fragments; four post-validation selectors; pure on-demand facts; no Resolve/preparation machinery or documented independently necessary retained consumer; protected switch approval and same-target-entry exception; unchanged native qualification/safeguards; coherent specs/tasks/docs/generated views; passing focused fixtures after owner view review; source-bound final renders; no inferred model/A-B/acceptance authority.
 
 Earlier planning estimates of ordinary continuation 5.8–7.0k and Establish 5.5–6.0k characters, plus about 2.9k for target facts, are not measured condensed-successor output or cost/token acceptance thresholds. Gate 1 requires actual rendered counts from all nine actions and text/JSON facts. Counts are descriptive only and establish no token/cache/latency/model-quality/authority/default claim; historical 8.7k Continue is not current proof. AE5 future judgment, footer, HA1–HA3, performance/default, completion and archive remain independent.
 
@@ -789,3 +784,58 @@ Risks: removal could accidentally break native receipt/question consumers→trac
 <a id="verification-obligations-and-limits"></a>
 
 The complete predecessor drafts are preserved at [f5eaad7f](https://github.com/Domestic0641/openspec-governance-kit/blob/f5eaad7f8febd036b68ed595809d24d1abb1271a/openspec/changes/confirm-governed-frame/design.md#compact-frame-assessment-with-full-resolution-fallback). These old anchors are historical locators only, not current execution instructions. The single-frame realization above controls Task 65.
+
+
+## Typed CLI frame submission correction
+
+Owner-requested new bounded correction, immutable stable plan base 0e051a76bb190109e0a6874b92ffceae658eff34 and Stage 2 authority 424793d3. This section supersedes all earlier public --state/stdin/filename submission guidance in this design, including historical descriptions; those descriptions are not a second active interface. Task 65’s single-rule/selective-continuation architecture is unchanged. Task 66 applies only submission interface consequences; no Task 65 checkbox is rewritten or closed.
+
+### Finite argument contract and internal construction
+
+Establish accepts exactly --mode, --target, --entry, --provenance and --roadmap, each once with one string value. --mode is required and exactly governed/operate/direct/read-only. GOVERNED requires nonempty --target, --entry and --provenance. Optional --roadmap follows existing target schema; it is not required ordinarily. Other modes reject all four frame flags, even empty supplied values. No public --state remains absent a demonstrated supported external dependency and explicit owner disposition. Missing --mode refuses; it cannot retrieve instructions, prepare semantic state or restore Resolve.
+
+Reject missing values, empty/whitespace-only values, duplicates, unknown options, unsupported modes/entries, incompatible combinations and invalid identities before successful validation. Use finite actionable diagnostic codes: establishment-mode-required, establishment-option-value-required, establishment-option-duplicate, establishment-option-unknown, establishment-mode-invalid, establishment-governed-argument-required, establishment-frame-arguments-forbidden and establishment-entry-invalid; existing validator/qualification codes remain applicable to malformed semantic values and repository evidence. Diagnostics identify offending option/required correction without echoing provenance. Bounds remain those of existing CLI/native input contracts; argv input must not bypass structured-input or native-entry size protection. No parser DSL.
+
+Derive target kind by reverse lookup of the existing targets.mjs ENTRIES contract; normalize new-change/existing-change to change, deduplicate same-kind matches, refuse zero matches or conflicting kinds. Do not maintain a second mapping or add --target-kind. Keep the Entry routes table and native entry resolver unchanged. Derivation is not proof of target existence, lifecycle eligibility or owner permission.
+
+Construct exactly {workingMode: mode} for non-GOVERNED. For GOVERNED construct {workingMode: 'governed', frame: {target: {kind: derivedKind, identity: target, ...(roadmap supplied ? {roadmap} : {})}, authority: {authorizedEntry: entry, provenance: [provenance]}}}. Pass through validateWorkingStateInput() and the existing source/repository/worktree/session, catalog/entry/archive/source and selected-target stability checks; retain semantic results, records and post-validation selection. No new schema or determination engine. The internal structured object API remains supported; removing a CLI syntax does not remove it.
+
+### Canonical examples and safe transport
+
+These are prospective Bash examples, not implemented commands:
+
+```sh
+./osgk governance.confirm-frame establish --mode "governed" --target "confirm-governed-frame" --entry "osgk-plan-review" --provenance 'Owner requested a bounded Plan Review correction for the confirm-governed-frame submission interface.'
+./osgk governance.confirm-frame establish --mode "governed" --target "improve-error-handling" --entry "osgk-change-initiate" --provenance 'Owner requested planning for a new change to improve error handling.'
+./osgk governance.confirm-frame establish --mode "governed" --target "reduce-agent-token-usage" --entry "osgk-improvement-capture" --provenance 'Owner requested investigation and capture of opportunities to reduce agent token usage.'
+./osgk governance.confirm-frame establish --mode "governed" --target "agent-runtime-modernization" --entry "osgk-roadmap-develop" --provenance 'Owner requested development of a roadmap for agent runtime modernization.'
+./osgk governance.confirm-frame establish --mode "operate"
+./osgk governance.confirm-frame establish --mode "direct"
+./osgk governance.confirm-frame establish --mode "read-only"
+```
+
+For a schema-permitted relationship append --roadmap "<roadmap-identity>". For a same-target entry change the provenance must faithfully include direction for that entry. For an approved mode/target switch retain the separate explicit switch approval and any informed DIRECT choice; syntax alone supplies none.
+
+Shell safety happens before the command receives argv. Bash double quotes do not neutralize $() or backticks. Use a concise faithful provenance summary and correct shell-specific literal escaping; single-quoted Bash text needs apostrophes encoded by closing the quote, adding a quoted apostrophe, and reopening it (e.g. 'Owner'"'"'s approval'). Literal newlines/quotes must survive as one argument within existing bounds. Prefer direct argv transport where an existing programmatic consumer supports it. Never interpolate an arbitrary owner transcript into shell syntax. If safe literal transport cannot be established, stop/fail or use an already-supported safe internal structured route, not an invented second public CLI. Do not log/echo prose unnecessarily. No escaping framework or provider command engine.
+
+### Affected surfaces and consumer decision
+
+Implementation prospectively changes command.mjs finite Establish options/validation/construction; affected interfaces.mjs dispatch/help and governance-confirm-frame.mjs adapter; entry-kind inference in targets.mjs from ENTRIES; only canonical Submission and Establish/common Continue submission steps. Update directly conflicting root AGENTS/template, runtime/getting-started/action/Pi/testing guides, generator previews and existing runtime tests. Audit public --state consumers before removal. Current inspected consumers are descriptor/adapter, tests, active procedure/managed guidance and generated examples; no concrete independent external-client requirement was found. Historical captures and checked task text remain immutable. Discovering a supported external dependency or unsafe argument-transport limitation returns to Plan Review/owner; no silent permanent dual interface.
+
+Preserve nine semantic IDs, four continuation selectors, one common procedure, four post-validation actions, decision rules outside Submission, target definitions, canonical Entry routes, pure facts, Resolve/preparation retirement, delivery/question/source protection, explicit mode/target switch approval, same-target entry exception, DIRECT informed choice, receiving admission, publication/completion policy and strict semantic schemas.
+
+### Documentation Plan supplement
+
+The sole model-facing submission owner is governed-routing.md Submission; complete replacement draft is above. Existing Establish/common Continue drafts contain only the changed submission steps. Generator-derived help/action/journey views inherit finite source options and drafts; no independently maintained example contract. Audit/update direct consumers only, preserve historical evidence, demonstrate absence of active obsolete --state instructions, synchronized managed entry and help/catalog/source links. Task 66 owns this supplement and cannot silently broaden Task 65.
+
+### Four-gate proof supplement
+
+Gate 1 before fixture Gate 2: add exact commands and updated rendered Submission/action/journey guidance for existing-change Plan Review, new-change Initiate, improvement capture, roadmap develop, all three non-GOVERNED modes, authorized same-target entry change, explicitly approved target switch and malformed/unauthorized refusal. Honest static previews/refusal expectations are not completed fixture or authorization proof.
+
+Gate 2 only after owner review: use existing focused fixtures to verify equivalent strict objects/recording, all modes, ambiguous-kind refusal, missing/empty/duplicate/unknown/incompatible flags, optional schema-valid roadmap and rejected invalid relationships, invalid identity/provenance, non-GOVERNED frame rejection, missing-mode refusal, shell-sensitive literal argv without unintended effects, independent catalog/archive/source/stability, stale-source correlation, one-use questions, matching post-validation, manual/injected parity and help/generator/distribution/current syntax coherence. Preserve named unchanged evidence; no new harness or broad rerun without affected risk. Ordinary prose-presence tests do not prove model judgment.
+
+Gate 3 separately authorized: include flag submission in the existing isolated live journey, retain complete visible traces. Gate 4 separately authorized after correctness/readiness: comparable actual instruction burden/attempts/errors/tokens/latency/cost; removal of JSON alone is not efficiency proof. Historical source-scoped results cannot be relabelled for this interface. AE5, HA1–HA3, footer, default eligibility and acceptance remain independent.
+
+### Task and completion boundary
+
+Tasks 66.1–66.4 prospectively deliver interface ownership, implementation, source/spec/docs reconciliation and focused proof alongside Task 65, without reopening its settled design. Gate 1 preparation precedes fixture completion. Plan-only completion requires coherent existing artifacts, unchanged historical checkbox ledger, applicable deltas, strict validation and clean diff checks, then Plan Review and stop before Execute. No implementation, fixture execution, model/live/A-B, publication or acceptance is granted.

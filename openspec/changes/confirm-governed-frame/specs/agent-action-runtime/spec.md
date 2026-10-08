@@ -4,6 +4,47 @@ Provide bounded per-turn confirmation using private session action results and f
 
 ## ADDED Requirements
 
+### Requirement: Establish uses one typed flag submission interface
+
+The public Establish submission SHALL accept one finite canonical interface: required --mode; GOVERNED required --target, --entry, --provenance; optional schema-permitted --roadmap. The command SHALL construct the existing strict semantic object and call validateWorkingStateInput before unchanged qualification and recording. Non-GOVERNED SHALL construct only workingMode. Public --state SHALL retire after supported consumer assessment; a concrete external compatibility dependency SHALL return to Plan Review, not silently retain dual interfaces. The internal structured object API SHALL remain. Missing mode SHALL refuse without preparation or Resolve. Existing native bounds SHALL apply to argv-derived input; diagnostics SHALL be specific/actionable without unnecessarily echoing provenance.
+
+#### Scenario: Valid GOVERNED arguments construct equivalent state
+- **WHEN** valid governed mode, target, canonical entry and provenance flags are supplied
+- **THEN** the command constructs target kind/identity and authority entry with a single-string provenance array, validates the existing schema, and preserves semantic result/recording and post-validation parity
+
+#### Scenario: Non-GOVERNED mode alone
+- **WHEN** operate, direct or read-only is supplied without frame flags
+- **THEN** exactly its workingMode semantic object is validated and the matching post-validation action is selected
+
+#### Scenario: Required input is missing or empty
+- **WHEN** mode is missing or GOVERNED target/entry/provenance is missing or empty
+- **THEN** typed actionable refusal identifies required input without preparation, successful state or provenance echo
+
+#### Scenario: Invalid finite arguments fail closed
+- **WHEN** duplicate/unknown options, unsupported values, invalid identities or incompatible combinations are supplied
+- **THEN** submission refuses through finite parser/schema diagnostics without weakening semantic validation
+
+#### Scenario: Non-GOVERNED frame flags are rejected
+- **WHEN** any target, entry, provenance or roadmap flag accompanies a non-GOVERNED mode
+- **THEN** the command refuses rather than ignores the supplied frame data
+
+#### Scenario: Kind is derived without redundant mapping
+- **WHEN** an entry is matched against canonical native compatibility
+- **THEN** both change classes normalize to change, same-kind duplicates are valid and missing/conflicting kinds refuse without a --target-kind flag or separately maintained mapping
+
+#### Scenario: Optional roadmap follows existing schema
+- **WHEN** a roadmap relationship is supplied
+- **THEN** existing target/schema validation permits or rejects it independently and ordinary submissions need not supply it
+
+#### Scenario: Shell-sensitive provenance is transported literally
+- **WHEN** provenance contains apostrophes, quotes, newlines, dollar substitution or backticks
+- **THEN** documented qualified shell escaping or existing safe argv transport preserves one literal bounded argument without unintended shell effects; unsafe representation stops before execution and diagnostics do not unnecessarily expose prose
+
+#### Scenario: Current help and consumers expose one interface
+- **WHEN** model instructions, help, catalog, guides and current generated views are prepared
+- **THEN** they expose flag submission only, existing direct consumers are migrated, historical captures remain unchanged, and any concrete supported external dependency returns to owner disposition
+
+
 ### Requirement: Current working state has a strict four-mode union
 
 A successfully resolved agent determination SHALL contain exactly governed, operate, direct or read-only workingMode with CLI-owned semantic schema. GOVERNED alone SHALL contain the strict target/authorized-entry/provenance frame; non-governed payloads SHALL reject frame, scope, target, task and authority fields. Modes are descriptions, not effect permission. Changed meaning SHALL be recorded as a new determination; there SHALL be no reset/clear operation, cleared semantic state or automatic restoration. Missing history, unanswered confirmation and interrupted invocation SHALL be knowledge conditions, not a fifth mode.
@@ -193,7 +234,7 @@ The supported harness adapter SHALL make bounded OSGK invocation/result records 
 
 ### Requirement: Ordinary healthy confirmation uses one actual invocation
 
-Ordinary confirmation SHALL receive applicable Governance context through the qualified Pi pre-model lifecycle before the first model request: Establish Working State when no reusable determination exists, or governance.continue-{mode} mechanically selected from the reusable established mode. All four continuation selectors SHALL use one byte-identical Continue or Modify procedure and the same canonical Frame Decision Rules, with exactly one matching mode-specific continuation fragment. Establish SHALL include the same rules without unconditional target.catalog. Healthy unchanged continuation SHALL require no model-issued CGF retrieval or re-establishment. Complete authorized fresh or modified state SHALL submit directly through establish --state -; uncertainty SHALL use direct owner clarification or pure on-demand target evidence, not Resolve or a second semantic ruleset. Mode/target switching SHALL require explicit approval to switch from the previous state, even when a request names the new destination; clear compatible same-target entry direction SHALL suffice without a second switch approval. Native validation independently checks current input/evidence; history is context, not authority. Automatic assembly/delivery SHALL remain distinct from real tools and semantic determination, with truthful native receipts/outcomes. CLI retrieval remains available for diagnostics/recovery; no semantic prepared state is supported.
+Ordinary confirmation SHALL receive applicable Governance context through the qualified Pi pre-model lifecycle before the first model request: Establish Working State when no reusable determination exists, or governance.continue-{mode} mechanically selected from the reusable established mode. All four continuation selectors SHALL use one byte-identical Continue or Modify procedure and the same canonical Frame Decision Rules, with exactly one matching mode-specific continuation fragment. Establish SHALL include the same rules without unconditional target.catalog. Healthy unchanged continuation SHALL require no model-issued CGF retrieval or re-establishment. Complete authorized fresh or modified state SHALL submit directly through establish --mode <mode>; uncertainty SHALL use direct owner clarification or pure on-demand target evidence, not Resolve or a second semantic ruleset. Mode/target switching SHALL require explicit approval to switch from the previous state, even when a request names the new destination; clear compatible same-target entry direction SHALL suffice without a second switch approval. Native validation independently checks current input/evidence; history is context, not authority. Automatic assembly/delivery SHALL remain distinct from real tools and semantic determination, with truthful native receipts/outcomes. CLI retrieval remains available for diagnostics/recovery; no semantic prepared state is supported.
 
 #### Scenario: Healthy continuation
 - **WHEN** prior context is healthy and the agent judges current input unchanged
@@ -280,15 +321,15 @@ claim reuse from an unavailable result. No automatic effect replay is permitted.
 
 ### Requirement: Direct submission independently validates current evidence
 
-Submission SHALL independently validate complete current semantic input, repository/worktree/branch facts, loaded source integrity and GOVERNED selected target/entry/archive/source compatibility and stability. No no-state preparation, prior.preparation, preparation fact-hash token or semantic prepared status SHALL be required or emitted. Establish without --state SHALL fail with typed establishment-state-required and guidance to submit establish --state - or retrieve target evidence via actions facts --fact target.catalog. No alias SHALL remain absent a demonstrated supported-client dependency. Preparation-only status/projection/binding/retirement consumers SHALL be removed once no consumer remains; independently necessary retention SHALL be demonstrated explicitly. Automatic pre-model assembly, source identity, native non-chat delivery receipts, successful-validation currentDelivery retirement, history/context bounds, one-use question consumption and failure/no-resurrection SHALL remain. No model-copied generation/hash, semantic cache or log-driven scheduling is added.
+Submission SHALL independently validate complete current semantic input, repository/worktree/branch facts, loaded source integrity and GOVERNED selected target/entry/archive/source compatibility and stability. No no-state preparation, prior.preparation, preparation fact-hash token or semantic prepared status SHALL be required or emitted. Establish without --mode SHALL fail with typed establishment-mode-required and guidance to submit establish --mode <mode> or retrieve target evidence via actions facts --fact target.catalog. No alias SHALL remain absent a demonstrated supported-client dependency. Preparation-only status/projection/binding/retirement consumers SHALL be removed once no consumer remains; independently necessary retention SHALL be demonstrated explicitly. Automatic pre-model assembly, source identity, native non-chat delivery receipts, successful-validation currentDelivery retirement, history/context bounds, one-use question consumption and failure/no-resurrection SHALL remain. No model-copied generation/hash, semantic cache or log-driven scheduling is added.
 
 #### Scenario: Current evidence changes during submission
 - **WHEN** a named current input/source/location/selected-target recheck changes before success
 - **THEN** validation refuses without silent rebase, prior preparation or imported authority
 
 #### Scenario: No-state Establish is retired
-- **WHEN** establish is called without --state
-- **THEN** typed establishment-state-required supplies submission or pure-facts guidance without state, preparation record or semantic action
+- **WHEN** establish is called without --mode
+- **THEN** typed establishment-mode-required supplies submission or pure-facts guidance without state, preparation record or semantic action
 
 #### Scenario: No prior preparation record exists
 - **WHEN** complete authentic current semantic input is submitted with no preparation history
@@ -338,7 +379,7 @@ The runtime SHALL expose its versioned structured invocation/result projection t
 
 ### Requirement: Instructions contain only referenced facts and rules
 
-Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL include Frame Decision Rules and git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL include the same rule body once plus exactly one matching continuation fragment and reference the same Continue or Modify procedure. Other three mode fragments SHALL be absent. Four after-validation actions SHALL supply only immediate newly validated-mode instructions, not full reassessment or rules. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission shape, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
+Each selected action SHALL deliver its declared complete procedure, only its selected visible facts, included rules once and safe declared reference links. Establish SHALL include Frame Decision Rules and git.branch, not an unconditional catalog or full-definition fallback. Each of four continue-* selectors SHALL include the same rule body once plus exactly one matching continuation fragment and reference the same Continue or Modify procedure. Other three mode fragments SHALL be absent. Four after-validation actions SHALL supply only immediate newly validated-mode instructions, not full reassessment or rules. Establish/common Continue SHALL own approvals, direct exact Governance clarification, proposal-only approval/rejection/unclear replies, narrow resolving inspection, dependent-work pause, on-demand evidence and submission. Rules SHALL own mode, target, entry, provenance and one Submission, with no separate enhanced/exception/full semantic layer. Mechanical detail belongs to runtime/maintainer contracts. Unsafe/missing/duplicate source anchors and unknown facts/IDs/presenters SHALL fail closed; source integrity alone SHALL NOT imply included body or authority.
 
 #### Scenario: Unavailable catalog source
 - **WHEN** a selected target source cannot be inspected
@@ -366,7 +407,7 @@ repository-root launcher.
 - **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
 
 #### Scenario: The agent passes standard input as a dash
-- **WHEN** the agent runs establishment with `--state -` and JSON on standard input
+- **WHEN** the agent runs establishment with typed mode/frame flags
 - **THEN** the submission is read from standard input
 
 ### Requirement: Confirmation failure stops dependent work without a bypass
@@ -614,7 +655,7 @@ claiming provider acceptance, semantic compliance or disk durability.
 
 #### Scenario: Direct submission syntax is executable
 - **WHEN** fresh or changed semantic state is completely authorized
-- **THEN** Establish or the selected continuation permits filename/stdin submission via --state - only after sufficient authentic decisions/approvals; uncertainty is clarified directly or uses pure facts, with no Resolve
+- **THEN** Establish or the selected continuation permits typed CLI flag submission only after sufficient authentic decisions/approvals; uncertainty is clarified directly or uses pure facts, with no Resolve
 
 
 ### Requirement: Single frame rules and selectively composed continuation have distinct owners
@@ -627,7 +668,7 @@ Frame Decision Rules SHALL be the single semantic owner of working mode, GOVERNE
 
 #### Scenario: Clear change does not force full retrieval
 - **WHEN** Frame Decision Rules resolve a complete sufficiently authorized fresh or changed state
-- **THEN** the agent may submit directly using existing validated stdin submission
+- **THEN** the agent may submit directly using validated flag submission
 
 #### Scenario: Material uncertainty asks or observes directly
 - **WHEN** Frame Decision Rules cannot resolve mode, target, entry, permission, identity or applicability

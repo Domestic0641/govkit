@@ -1,5 +1,18 @@
 ## ADDED Requirements
 
+### Requirement: CLI-derived target kind retains independent qualification
+
+Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and one-use question protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+
+#### Scenario: Derived kind is not target existence
+- **WHEN** syntactically valid governed flags identify a target and entry
+- **THEN** current repository evidence independently qualifies existence/newness/archive/source and target-entry compatibility before validation succeeds
+
+#### Scenario: Stale source or incompatible target refuses
+- **WHEN** flag-derived input follows stale delivered instructions or current selected evidence changes or entry is incompatible
+- **THEN** existing native source/target/stability safeguards refuse without accepting the flags as authority
+
+
 ### Requirement: Invocation observations are collected once and explicitly rechecked
 
 The shared engine SHALL resolve requested fact IDs through the existing fact catalog and reusable collectors. Observation reads, including source/history reads, SHALL NOT be classified as state-changing effects. One in-memory invocation observation map is sufficient; named consequential before/after rechecks SHALL NOT introduce persistent accepted state or a general generation framework. It SHALL create one invocation observation set, obtain routing dependencies, then collect only missing selected-action facts and reuse the same values/provenance in routing, invocation records and output. Governance commands SHALL NOT duplicate fact collectors or implicitly recollect all facts after action selection. A necessary consistency recheck SHALL identify its purpose, baseline and later observations; changed relevant values SHALL refuse before a successful protected result. Host binding SHALL belong to shared execution context rather than repeated owner-facing action metadata. Target catalog SHALL be selected for acquisition/target checks, not unconditional healthy continuation. Source/input/selected-target integrity and privacy bounds SHALL remain.
