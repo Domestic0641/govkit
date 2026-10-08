@@ -18176,3 +18176,11 @@ three concise exception/default/DIRECT rules; generated views follow that source
 This changes presentation, not the approved READ-ONLY/entry exceptions or DIRECT
 scope safeguards. Generation check, strict validation and diff checks qualify the
 wording repair only. No fixture/model run, task closure or acceptance occurred.
+
+
+### DIRECT nested within otherwise approval
+
+Owner-directed structural repair nests DIRECT's additional guidance within the
+otherwise approval branch in source/design/views. Generation check, strict
+validation and diff checks passed. No fixture/live request or behavioral pass;
+canonical informed DIRECT authority and all independent gates remain unchanged.

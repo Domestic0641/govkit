@@ -8094,3 +8094,21 @@ then default approval, then the independent DIRECT safeguard. Canonical fields,
 compatible entry, same GOVERNED mode/target, submission timing, informed bounded
 scope and existing exact approval are retained. Surrounding authority/admission
 rules remain with their existing owners rather than being repeated here.
+
+
+### Owner structure correction — DIRECT within approval step
+
+Owner clarified twice that DIRECT is additional instruction for the otherwise
+approval step, not a separate branch. The shared step 3 now has two branches:
+skip separate switch approval for the two approved exceptions; otherwise obtain
+exact proposed mode/target approval, with DIRECT recommendation/rationale and
+informed bounded scope as a nested paragraph in that same approval step. The
+matching design draft and generated views follow this structure. No canonical
+DIRECT authority, receiving or effect requirement is waived; READ-ONLY remains
+an exception only to separate switch approval. This is a presentation correction,
+not a new policy disposition. No test or live run was performed.
+
+Writing reconciliation: removed the third branch marker and placed DIRECT at the
+point where the approval request is formed; retained project-changing condition,
+GOVERNED recommendation, implications, informed bounded scope and exact approval
+reuse. Prior explanation of three separate rules is superseded by this structure.

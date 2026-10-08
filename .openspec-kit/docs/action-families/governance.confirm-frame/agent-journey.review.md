@@ -233,7 +233,8 @@ Any modification requires authentic owner direction sufficient for the modified 
 
    - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.
    - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.
-   - **If DIRECT is proposed for project-changing work**, recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
+
+     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
 
    Reuse approval already clearly supplied for the exact change.
 
