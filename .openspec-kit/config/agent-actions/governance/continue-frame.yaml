@@ -1,4 +1,4 @@
-id: "governance.continue-direct"
+id: "governance.continue-frame"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md"
 facts:
   - "git.branch"
@@ -7,8 +7,5 @@ rules:
     anchor: "frame-decision-rules"
     delivery: "reference"
   - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "working-state-obligations-common"
-    delivery: "reference"
-  - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "continue-direct"
+    anchor: "working-state-obligations"
     delivery: "reference"

@@ -1,7 +1,0 @@
-id: "governance.after-validation-operate"
-procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md"
-facts: []
-rules:
-  - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "continue-operate"
-    delivery: "reference"

@@ -80,7 +80,7 @@ for editing, missing/stale fallback, effective instructions and exposure account
 ### Reference-only actions and stable project policy
 
 Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All nine action rule declarations use reference delivery:
+policy stable during work. All three action rule declarations use reference delivery:
 action and journey views contain procedures and AGENTS references, not rule bodies.
 This supersedes earlier full-insertion candidate descriptions above. No routine
 policy reread or additional loaded-policy qualification is required for thin actions.

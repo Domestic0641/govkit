@@ -18235,3 +18235,17 @@ native bases; affected route/projection expectations need updated source checks.
 AE5 behavior/HA remain open. Behavioral prerequisite is waived only for delivery
 measurement. No baseline/retry/main activation/publication or whole-change effect.
 Review returns automatically to Execute for declared correction and run readiness.
+
+
+### Three-action source readiness
+
+Actual no-model load reports governance.establish-frame, governance.continue-frame
+and governance.after-validation. All four existing observed/established mode route
+conditions select the proper shared phase action. All rules are reference delivery;
+render lengths are Establish 2,186, Continue 2,267, After Validation 228 characters.
+Canonical generated policy and semantic four-mode schemas remain unchanged.
+Generator check, strict validation, native JS syntax and diff checks passed. Existing
+fixture expectations were migrated, but fixture execution was not authorized here
+and no prior 57/57 total is claimed for the new catalog. The approved B measurement
+uses fresh no-model readiness and records behavior independently of usage; it is
+not a substitute for later fixture/whole-change review.

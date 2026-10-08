@@ -35,8 +35,8 @@ There is no parallel command YAML, variant matrix or configurable routing DSL.
 | --- | --- |
 | Retrieval without usable context | `governance.establish-frame` |
 | Missing mode on Establish | Typed refusal; no semantic action |
-| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | Matching `governance.continue-{mode}` |
-| Complete submitted determination passes current checks | Matching `governance.after-validation-*` |
+| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | `governance.continue-frame`; current mode is in Command result |
+| Complete submitted determination passes current checks | `governance.after-validation`; validated mode is in Command result |
 | Routing/input/source/serving fails | Typed diagnostic, known outcome and fix; no recovery action |
 
 Reads are observations: repository/worktree/branch, native context/history,
@@ -46,8 +46,7 @@ submission recheck explicitly records baseline/current identity and purpose;
 a changed relevant value refuses validation. It is not another state store.
 Native conversation branch is distinct from Git branch; location grants no authority.
 Native session binding comes from the Pi host context, not a second mandatory
-runtime/session fact collection. Compact Establish and Continue display branch only; Resolve displays branch and target
-candidates; repository/worktree identities are command safety observations.
+runtime/session fact collection. Establish and Continue display branch only; Resolve is retired. Repository/worktree identities are command safety observations.
 
 ## Semantic input
 
@@ -81,26 +80,23 @@ non-model SDK captures are not live agent proof. The machine JSON is comprehensi
 To inspect one action without running confirmation:
 
 ```sh
-./osgk actions catalog --action governance.continue-governed --json
+./osgk actions catalog --action governance.continue-frame --json
 ```
 
-Its editable source is `config/agent-actions/governance/continue-governed.yaml`.
+Its editable source is `config/agent-actions/governance/continue-frame.yaml`.
 To show the already available branch observation, change only its visible facts:
 
 ```yaml
-id: governance.continue-governed
+id: governance.continue-frame
 procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md
 facts:
   - git.branch
 rules:
   - path: .openspec-kit/standards/governed-routing.md
     anchor: frame-decision-rules
-    delivery: include
-  - path: .openspec-kit/standards/governed-routing.md
-    anchor: determine-the-current-working-mode-and-governed-frame
     delivery: reference
   - path: .openspec-kit/standards/governed-routing.md
-    anchor: establish-a-governed-frame
+    anchor: working-state-obligations
     delivery: reference
 ```
 
@@ -110,13 +106,12 @@ is delivered: include inserts its body, while reference supplies a canonical
 link without the body. Contextual links already in the procedure are reused
 rather than repeated. Edit the procedure for its instruction text; edit routing
 code only when intentionally changing routing.
-Actual scalar inputs are declared only when a procedure interpolates a
-command-produced value. For example, `after-validation-governed` declares
-`placement` as a string. The command supplies its branch-placement result and
-the renderer replaces `{{placement}}` before delivery. Missing or undeclared
-parameters refuse; the agent does not fill them in. This is distinct from
-typed `establish --mode` input. Intent/workflow/scope judgments belong in the procedure,
-not pseudo-input fields. Regenerate views with
+The three Governance actions have no dynamic mode parameter: Command result
+supplies the current or validated state, and the agent applies common and matching
+mode obligations already loaded in AGENTS.md. No mode body is inserted into the
+action. The shared renderer still validates declared scalar inputs for other
+procedures that use them; intent and permission are not pseudo-input fields.
+Regenerate views with
 `node .openspec-kit/bin/generate-agent-action-catalog.mjs` after an authorized edit.
 
 ## Effects and outcome
@@ -177,7 +172,7 @@ results do not certify product support or a Codex compatibility promise.
 ## Generated stable rules — trial placement
 
 Hosted projects load repository AGENTS at session initialization and ordinarily
-keep Governance policy stable during work. The nine Governance actions contain
+keep Governance policy stable during work. The three Governance actions contain
 procedures and references to the relevant AGENTS sections, not inserted rule bodies.
 There is no routine policy reread, loaded-policy receipt or matching-loader protocol
 required to use these reference-only actions.
@@ -411,7 +406,7 @@ Only that proven boundary, with still-sufficient owner permission and current co
 ### Reference-only actions and stable project policy
 
 Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All nine action rule declarations use reference delivery:
+policy stable during work. All three action rule declarations use reference delivery:
 action and journey views contain procedures and AGENTS references, not rule bodies.
 This supersedes earlier full-insertion candidate descriptions above. No routine
 policy reread or additional loaded-policy qualification is required for thin actions.

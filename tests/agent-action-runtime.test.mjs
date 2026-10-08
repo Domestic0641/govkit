@@ -94,17 +94,17 @@ test('four-mode semantic union rejects scope, frame leaks and approval tokens',(
 });
 test('minimal definitions and safe sources share one pure renderer',async()=>{
  const {action,sourcePaths}=await loadAction(fixture);
- assert.equal(Object.keys(action.actions).length,9);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
+ assert.equal(Object.keys(action.actions).length,3);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
  for(const child of Object.values(action.actions)) {
   assert.ok(Array.isArray(child.facts));
   const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
-  if(child.id.startsWith('governance.after-validation-')) {assert.deepEqual(child.rules.map(r=>({anchor:r.anchor,delivery:r.delivery})),[{anchor:'continue-'+child.id.slice('governance.after-validation-'.length),delivery:'reference'}]);assert.ok(!text.includes('#working-state-obligations-common'));assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
+  if(child.id==='governance.after-validation') {assert.deepEqual(child.rules.map(r=>({anchor:r.anchor,delivery:r.delivery})),[{anchor:'working-state-obligations',delivery:'reference'}]);assert.ok(!text.includes('#working-state-obligations-common'));assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
   if(child.id.startsWith('governance.continue-'))for(const rule of child.rules.filter(r=>r.delivery==='reference'))assert.ok(text.includes(rule.anchor));
  }
  assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
- assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,9);
- const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml'),original=await readFile(child,'utf8');
- try {await writeFile(child,original.replace('governance.continue-governed','governance.resolve-frame'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
+ assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,3);
+ const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml'),original=await readFile(child,'utf8');
+ try {await writeFile(child,original.replace('governance.continue-frame','governance.resolve-frame'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
  const pure=spawnSync(join(fixture,'osgk'),['actions','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
  assert.equal(pure.status,0,pure.stderr);
  assert.equal(execFileSync('git',['status','--porcelain'],{cwd:fixture,encoding:'utf8'}).trim(),'?? node_modules/');
@@ -126,7 +126,7 @@ test('ordinary native bash round trip records typed result and one-call continua
  assert.equal(establish.record.result.determination.workingMode,'governed');
  assert.ok(Buffer.byteLength(JSON.stringify(establish.record))<=64*1024);
  const continued=await h.call();assert.ifError(continued.error);
- assert.match(continued.result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ assert.match(continued.result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
  assert.equal(continued.record.result.kind,'instructions-served');
  assert.equal(continued.record.result.semanticApplicability,'not-recorded');
  assert.equal(continued.record.result.determination,null);
@@ -138,11 +138,11 @@ test('ordinary native bash round trip records typed result and one-call continua
 });
 test('matching resume/reload can continue; new/fork/tree remain fresh',async()=>{
  const h=harness();await h.call('establish',semantic('governed'));await h.call('establish',semantic('direct'));
- const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
  h.events.get('session_tree')({}, h.ctx);const tree=await h.call();assert.match(tree.result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'resume'}, h.ctx);
- assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
- h.events.get('session_start')({reason:'reload'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
+ h.events.get('session_start')({reason:'reload'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
  h.events.get('session_start')({reason:'new'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'fork'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  h.events.get('session_before_fork')({});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
@@ -193,7 +193,7 @@ test('current determination survives post-append ambiguity, and stale preparatio
  assert.ok(ambiguous.manager.getBranch().some(e=>e.customType==='osgk.action'));
  assert.match((await ambiguous.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  const h=harness();await h.call();
- const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml'),original=await readFile(path,'utf8');
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml'),original=await readFile(path,'utf8');
  try {
   await writeFile(path,original+'# Synthetic source drift\n');
   const stale=await h.call('establish',semantic('direct'),{sourceDrift:true});assert.ok(stale.error);assert.match(stale.error.message,/working-source-context-changed/);
@@ -306,7 +306,7 @@ test('routing and action assembly reuse facts; consequential recheck is explicit
  for(const id of Object.keys(collectors))assert.equal(counts[id],2,id+' baseline and consequential recheck');
  assert.equal(submitted.invocation.facts.some(f=>f.definition==='target.catalog'),false);
  assert.equal(submitted.invocation.rechecks.length,3);
- assert.equal(submitted.invocation.action,'governance.after-validation-direct');
+ assert.equal(submitted.invocation.action,'governance.after-validation');
  const changing={...collectors,'git.branch':async()=>counts.changed=(counts.changed??0)+1,};
  // A changed branch value cannot silently replace the original observation.
  let n=0;changing['git.branch']=async()=>++n===1?'change/confirm-governed-frame':'change/other';
@@ -319,7 +319,7 @@ test('typed failures select no recovery action and adapter reports actual write 
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,0);
  assert.ok(!bad.error.message.includes('Action: governance.recover-result'));
  const good=await h.call('establish',semantic('read-only'));
- assert.equal(good.record.action,'governance.after-validation-read-only');
+ assert.equal(good.record.action,'governance.after-validation');
  assert.equal(good.record.effects[0].attempted,false);
  assert.equal(good.result.details.osgk.effects[0].attempted,true);
  assert.equal(good.result.details.osgk.effects[0].outcome,'performed');
@@ -347,10 +347,10 @@ test('declared rules are served as bodies or deduplicated references and anchors
    assert.equal(rendered.split(']('+locator+')').length-1,1,action.id+' '+rule.anchor);
   }
  }
- const declared=loaded.action.actions['governance.continue-governed'];
+ const declared=loaded.action.actions['governance.continue-frame'];
  const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'continue-governed',delivery:'reference'};
  const original={...declared,rules:[reference]};
- const continuation=loaded.action.actions['governance.continue-governed'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,0);assert.equal(continuation.rules.length,3);
+ const continuation=loaded.action.actions['governance.continue-frame'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,0);assert.equal(continuation.rules.length,2);
  const locator='AGENTS.md#continue-governed';
  const baseline=await renderAction(fixture,original);
  const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'frame-decision-rules',true);
@@ -364,12 +364,12 @@ test('declared rules are served as bodies or deduplicated references and anchors
  const duplicates=await renderAction(fixture,{...original,rules:[...original.rules,original.rules.at(-1)]});
  assert.equal(duplicates,baseline);
  const path=join(fixture,original.declaration),source=await readFile(path,'utf8');
- try {await writeFile(path,source.replace('anchor: "continue-governed"','anchor: "not-a-real-anchor"'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
+ try {await writeFile(path,source.replace('anchor: "frame-decision-rules"','anchor: "not-a-real-anchor"'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
  finally {await writeFile(path,source);}
 });
 
 test('owner visible-fact edit preserves continuation route without command edits',async()=>{
- const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml');
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml');
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
@@ -415,7 +415,7 @@ test('reopened matching native session resumes through the existing history vali
  const original=harness();assert.ifError((await original.call('establish',semantic('governed'))).error);
  const resumed=harness({existingManager:SessionManager.open(original.manager.getSessionFile())});
  resumed.events.get('session_start')({reason:'resume'}, resumed.ctx);
- const continued=await resumed.call();assert.ifError(continued.error);assert.equal(continued.record.action,'governance.continue-governed');
+ const continued=await resumed.call();assert.ifError(continued.error);assert.equal(continued.record.action,'governance.continue-frame');
  assert.equal(continued.record.native.sessionId,original.manager.getSessionId());
 });
 
@@ -537,7 +537,7 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(auto.result.semanticApplicability,'not-recorded');
  assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
- const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+ const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-frame/);
  assert.ok(healthy.message.content.includes("AGENTS.md#submission"));
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
@@ -547,9 +547,9 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,2);
  assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'),all.filter(m=>m.customType!=='osgk.cgf'));
  const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
- assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+ assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-frame/);
  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
- assert.match((await beforeTurn(reopened)).message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+ assert.match((await beforeTurn(reopened)).message.content,/governance.continue-frame/);
 });
 test('exact Governance questions consume once; failed or interrupted turns cannot revive them',async()=>{
  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);const q=assistantQuestion(h);
@@ -650,7 +650,7 @@ test('new owner direction is judged by the model; success and unrelated directio
   const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
   assert.equal(await beforeTurn(h,mode==='governed'?'confirmed':'unrelated new request'),undefined);
   assert.ifError((await h.call('establish',semantic(mode))).error);
-  assert.match((await beforeTurn(h,'next message')).message.content,new RegExp('governance.continue-'+mode));
+  assert.match((await beforeTurn(h,'next message')).message.content,/governance.continue-frame/);
  }
  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
  assert.equal(await beforeTurn(h,'No. Stop dependent work.'),undefined);assistantQuestion(h,'Stopped. No permission was granted.');
@@ -748,7 +748,7 @@ test('in-turn validation retires stale private preparation before the next reque
   h.events.get('session_start')({reason:'startup'}, h.ctx);
   assert.ifError((await h.call('establish',semantic('governed'))).error);
   const prepared=await beforeTurn(h,'Synthetic explicit OPERATE transition; no model.');
-  assert.match(prepared.message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+  assert.match(prepared.message.content,/governance.continue-frame/);
   const receipts=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length;
   // Ordinary tools retain the valid preparation, and projection does not append chat.
   const ordinary=await h.tool.execute('synthetic-before-transition',{command:'git status --porcelain'},undefined,undefined,h.ctx);
@@ -764,7 +764,7 @@ test('in-turn validation retires stale private preparation before the next reque
   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,receipts,'retirement writes no new receipt');
   assert.equal(h.manager.getBranch().filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,0);
   fail=false;const later=await beforeTurn(h,'Synthetic later owner input');
-  assert.match(later.message.content,outcome===false?/governance.continue-(?:governed|operate|direct|read-only)/:/governance.establish-frame/,'uncertain recording still forces fresh next turn');
+  assert.match(later.message.content,outcome===false?/governance.continue-frame/:/governance.establish-frame/,'uncertain recording still forces fresh next turn');
  }
 });
 
@@ -882,10 +882,10 @@ test('single frame selectors share canonical rules and native qualification stay
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
  const loaded=await loadAction(fixture),rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
- for(const id of ['governance.establish-frame',...['governed','operate','direct','read-only'].map(mode=>'governance.continue-'+mode)]) {
+ for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
   assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
-  assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-state-obligations-common','continue-'+id.slice('governance.continue-'.length)]);
+  assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-state-obligations']);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
    const procedure=nestInstructionHeadings((await readFile(join(fixture,action.procedure),'utf8')).trim().replace(/\]\((?:\.\.\/)+AGENTS.md#/gu,'](AGENTS.md#'));
@@ -893,7 +893,7 @@ test('single frame selectors share canonical rules and native qualification stay
    for(const mode of ['governed','operate','direct','read-only']) {
     const fragment=nestInstructionHeadings(instructionSection(rules,'continue-'+mode,true));
     assert.equal(body.split(fragment).length-1,0,'mode policy is referenced, never inserted');
-    assert.equal(body.includes('AGENTS.md#continue-'+mode),id==='governance.continue-'+mode,'only matching mode reference');
+    assert.equal(body.includes('AGENTS.md#continue-'+mode),false,'generic action references conditional obligations, not individual mode sections');
    }
   }
  }
@@ -904,7 +904,7 @@ test('single frame selectors share canonical rules and native qualification stay
  assert.equal(fresh.invocation.action,'governance.establish-frame');assert.equal(counts.catalog,0);
  const h=harness();const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
  const validated=await runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),options);
- assert.equal(counts.catalog,1);assert.equal(validated.invocation.action,'governance.after-validation-governed');
+ assert.equal(counts.catalog,1);assert.equal(validated.invocation.action,'governance.after-validation');
  assert.ok(validated.invocation.rechecks.some(r=>r.definition==='target.catalog'&&r.before===r.after));
  const invalid=semantic('governed');invalid.frame.target.identity='missing-target';
  await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>invalid,options));

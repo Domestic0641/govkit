@@ -1,7 +1,0 @@
-id: "governance.after-validation-read-only"
-procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md"
-facts: []
-rules:
-  - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "continue-read-only"
-    delivery: "reference"

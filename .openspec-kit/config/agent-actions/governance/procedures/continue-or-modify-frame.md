@@ -21,4 +21,4 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
+6. If no modification is required, apply the [common and matching mode obligations](../../../../../AGENTS.md#working-state-obligations).

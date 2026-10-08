@@ -32,9 +32,9 @@ export const command = Object.freeze({
     {id:'current', description:'Known preparation, source identity, selected target and consequential current-fact checks must agree.'},
   ],
   routes: [
-    ...modes.map(mode => route('validated-'+mode, 'Submitted '+mode.toUpperCase()+' determination passed current checks.', c => c.status === 'established' && c.state.workingMode === mode, 'governance.after-validation-'+mode)),
+    ...modes.map(mode => route('validated-'+mode, 'Submitted '+mode.toUpperCase()+' determination passed current checks.', c => c.status === 'established' && c.state.workingMode === mode, 'governance.after-validation')),
     route('fresh', 'No reusable current determination; establish fresh.', c => c.status === 'observed' && c.state === null, 'governance.establish-frame'),
-    ...modes.map(mode => route('continue-'+mode, 'Reusable '+mode.toUpperCase()+' determination is available as context.', c => c.status === 'observed' && c.state?.workingMode === mode, 'governance.continue-'+mode)),
+    ...modes.map(mode => route('continue-'+mode, 'Reusable '+mode.toUpperCase()+' determination is available as context.', c => c.status === 'observed' && c.state?.workingMode === mode, 'governance.continue-frame')),
   ],
   failures: {
     'working-source-context-changed':'Retrieve fresh confirmation before submitting changed sources.',

@@ -8197,3 +8197,30 @@ comparison retains accepted cases. Stage 2 accepts the coherent corrected plan;
 no external consumer/alias requirement or consequential new choice was found.
 Owner-approved three-action execution and single B measurement may follow stable
 review. No future behavior, cost saving, AE5/HA or acceptance is inferred.
+
+
+### PR-THREE-ACTIONS-01 — three actions delivered
+
+Applied approved generic Continue and After Validation declarations. Four modes
+retain their existing qualified route conditions/IDs but select the shared phase
+action. Establish is unchanged. Removed eight per-mode declarations, four redundant
+post-validation procedures and eight generated pages. The generic Continue points
+to Frame Decision Rules and AGENTS working-state obligations; After Validation
+points only to obligations for the validated state. No inserted mode bodies or
+new mode input/template. Generator uses a labelled representative GOVERNED state
+for generic action previews; actual runtime Command result still carries actual mode.
+
+Migrated current source documentation and existing fixture literal IDs/counts/paths
+without removing four-mode/state, source-drift, target or native admission checks.
+No fixture suite was run under this no-fixture scope. No-model load/render/source
+readiness confirms exactly three catalog actions, all four continuation/validation
+route destinations and reference-only rules. Strict validation, syntax/generation
+and diff checks passed. Native validators/adapter/runtime history code unchanged.
+Owner-approved single B run follows pinned-source readiness, with no baseline or
+retry. Changed catalog proof is scoped; no live behavior/cost saving claimed yet.
+
+Writing reconciliation: minimal generic post-validation text names validated state
+and common/matching obligations; Continue changes only its final obligation locator.
+Management examples now expose the actual three actions rather than stale per-mode
+IDs, inserted-rule YAML or obsolete placement interpolation. Prior source captures
+and acceptance statements remain untouched.

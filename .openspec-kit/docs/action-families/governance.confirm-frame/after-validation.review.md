@@ -1,11 +1,14 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: after-validation-direct
+# Action: after-validation
 
 [Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
+- Submitted GOVERNED determination passed current checks. Route: `validated-governed`.
+- Submitted OPERATE determination passed current checks. Route: `validated-operate`.
 - Submitted DIRECT determination passed current checks. Route: `validated-direct`.
+- Submitted READ-ONLY determination passed current checks. Route: `validated-read-only`.
 
 ## What this action requests
 
@@ -17,7 +20,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [continue direct](../../../standards/governed-routing.md#continue-direct) — reference link delivered without its body.
+- [working state obligations](../../../standards/governed-routing.md#working-state-obligations) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -25,25 +28,27 @@ The following is the full CLI instruction output assembled by the same formatter
 
 ## Command result
 
-- **Working mode:** DIRECT
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized entry:** osgk-change-execute
 Determination semantically validated; session recording is separate.
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Selected action
 
-governance.after-validation-direct
+governance.after-validation
 
 ## Agent instructions
 
-### After validation — DIRECT
+### After validation
 
-Use the validated DIRECT state in Command result. Apply the
-[DIRECT obligations](../../../../AGENTS.md#continue-direct).
+Use the validated working state in Command result. Apply the
+[common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
 Validation grants neither effect permission nor native persistence.
 
 ## Editable sources
 
-- [Action YAML](../../../config/agent-actions/governance/after-validation-direct.yaml): requested facts, rules and parameter declarations.
-- [Procedure Markdown](../../../config/agent-actions/governance/procedures/after-validation-direct.md): instructions.
+- [Action YAML](../../../config/agent-actions/governance/after-validation.yaml): requested facts, rules and parameter declarations.
+- [Procedure Markdown](../../../config/agent-actions/governance/procedures/after-validation.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

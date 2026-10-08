@@ -1,10 +1,13 @@
 <!-- Generated from current command/action sources; edit sources and regenerate, not this view. -->
-# Action: continue-read-only
+# Action: continue-frame
 
 [Overview](README.md) · [Command](command.review.md) · [Journey](agent-journey.review.md)
 
 ## When delivered
 
+- Reusable GOVERNED determination is available as context. Route: `continue-governed`.
+- Reusable OPERATE determination is available as context. Route: `continue-operate`.
+- Reusable DIRECT determination is available as context. Route: `continue-direct`.
 - Reusable READ-ONLY determination is available as context. Route: `continue-read-only`.
 
 ## What this action requests
@@ -18,8 +21,7 @@ Every action fact is delivered to the agent. Command observations precede select
 ## Rules
 
 - [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — reference link delivered without its body.
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
-- [continue read only](../../../standards/governed-routing.md#continue-read-only) — reference link delivered without its body.
+- [working state obligations](../../../standards/governed-routing.md#working-state-obligations) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -27,12 +29,14 @@ The following is the full CLI instruction output assembled by the same formatter
 
 ## Command result
 
-- **Working mode:** READ-ONLY
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized entry:** osgk-change-execute
 History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
 
 ## Selected action
 
-governance.continue-read-only
+governance.continue-frame
 
 ## Agent instructions
 
@@ -59,11 +63,7 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
-
-
-Referenced rules:
-- [continue read only](../../../../AGENTS.md#continue-read-only)
+6. If no modification is required, apply the [common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
 
 ### Facts
 
@@ -81,7 +81,7 @@ Use: Branch identity does not activate a phase.
 
 ## Editable sources
 
-- [Action YAML](../../../config/agent-actions/governance/continue-read-only.yaml): requested facts, rules and parameter declarations.
+- [Action YAML](../../../config/agent-actions/governance/continue-frame.yaml): requested facts, rules and parameter declarations.
 - [Procedure Markdown](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md): instructions.
 
 Edit sources, then regenerate. Routing code changes only when intentionally changing selection.

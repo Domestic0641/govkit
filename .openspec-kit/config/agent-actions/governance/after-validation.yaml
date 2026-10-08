@@ -1,0 +1,7 @@
+id: "governance.after-validation"
+procedure: ".openspec-kit/config/agent-actions/governance/procedures/after-validation.md"
+facts: []
+rules:
+  - path: ".openspec-kit/standards/governed-routing.md"
+    anchor: "working-state-obligations"
+    delivery: "reference"

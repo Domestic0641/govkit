@@ -3,7 +3,7 @@
 
 [Overview](README.md) · [Command routes](command.review.md)
 
-This is a realistic source-derived walkthrough, not a live-agent transcript. Every stage shows automatic delivery or an actual submission → observations → selected route → assembled procedure/facts/rules → received instructions → next agent step. Automatic pre-model context is not a model-issued tool call. Example values are explicitly hypothetical; the actual runtime uses the same output formatter. Other modes have their own [action pages](README.md#action-pages).
+This is a realistic source-derived walkthrough, not a live-agent transcript. Every stage shows automatic delivery or an actual submission → observations → selected route → assembled procedure/facts/rules → received instructions → next agent step. Automatic pre-model context is not a model-issued tool call. Example values are explicitly hypothetical; the actual runtime uses the same output formatter. All four modes use the same continuation and post-validation [action pages](README.md#action-pages); the displayed mode determines which AGENTS obligations apply.
 
 ## Scenario
 
@@ -124,16 +124,16 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 **Condition:** Submitted GOVERNED determination passed current checks.
 
-**Selected route:** `validated-governed` → **action:** [after-validation-governed](after-validation-governed.review.md). The projection reads the same route entry that execution uses.
+**Selected route:** `validated-governed` → **action:** [after-validation](after-validation.review.md). The projection reads the same route entry that execution uses.
 
 ### Instructions are assembled
 
 | Ingredient | Source / delivery |
 | --- | --- |
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
-| Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
+| Procedure | [after-validation.md](../../../config/agent-actions/governance/procedures/after-validation.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); link delivered, body not inserted. |
+| Rule: working state obligations | [Canonical section](../../../standards/governed-routing.md#working-state-obligations); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -152,14 +152,14 @@ History recorded: unknown. SAMPLE: native append pending; actual result supplied
 
 ## Selected action
 
-governance.after-validation-governed
+governance.after-validation
 
 ## Agent instructions
 
-### After validation — GOVERNED
+### After validation
 
-Use the validated GOVERNED state in Command result. Apply the
-[GOVERNED obligations](../../../../AGENTS.md#continue-governed).
+Use the validated working state in Command result. Apply the
+[common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
 Validation grants neither effect permission nor native persistence.
 
 </details>
@@ -186,7 +186,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 
 **Condition:** Reusable GOVERNED determination is available as context.
 
-**Selected route:** `continue-governed` → **action:** [continue-governed](continue-governed.review.md). The projection reads the same route entry that execution uses.
+**Selected route:** `continue-governed` → **action:** [continue-frame](continue-frame.review.md). The projection reads the same route entry that execution uses.
 
 ### Instructions are assembled
 
@@ -196,8 +196,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
-| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); link delivered, body not inserted. |
-| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); link delivered, body not inserted. |
+| Rule: working state obligations | [Canonical section](../../../standards/governed-routing.md#working-state-obligations); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -215,7 +214,7 @@ History recorded: unknown. SAMPLE: native append pending; actual result supplied
 
 ## Selected action
 
-governance.continue-governed
+governance.continue-frame
 
 ## Agent instructions
 
@@ -242,11 +241,7 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
-6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
-
-
-Referenced rules:
-- [continue governed](../../../../AGENTS.md#continue-governed)
+6. If no modification is required, apply the [common and matching mode obligations](../../../../AGENTS.md#working-state-obligations).
 
 ### Facts
 
@@ -274,7 +269,7 @@ If current automatic context is absent, the agent runs and awaits `./osgk govern
 
 ## When the path changes
 
-Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability uses direct owner clarification and, where needed, pure target facts. Mode/target switches require explicit approval from the prior state. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Proven pre-serving CLI input rejection permits only a corrected sufficiently authorized submission; partial or uncertain outcomes require narrow diagnosis without replay. Related discussion does not itself change the target or mode.
+Clear authorized changed direction can submit directly. Uncertain mode, target, entry, permission or applicability uses direct owner clarification and, where needed, pure target facts. Mode/target switches require the approvals specified by the shared procedure, including its READ-ONLY and same-target entry-only exceptions. New/fork/tree/mismatched or unusable history selects establishment instead of continuation. Failed input/checks return a diagnostic and fix, not a recovery action; dependent work stops. Proven pre-serving CLI input rejection permits only a corrected sufficiently authorized submission; partial or uncertain outcomes require narrow diagnosis without replay. Related discussion does not itself change the target or mode.
 
 ## Auditing real received output
 
@@ -293,6 +288,6 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
 
 The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
-The nine views above serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
+The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
 Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. Reference-only action sizes do not establish that the effective host request contains the required policy. Counts are source text, not measured tokens, cache behavior, billing or savings. Actual host observations, full effective parity and all five trial cases remain gated; reference-only source delivery does not depend on a new loading qualifier. Injection stays suspended; no activation follows generation.

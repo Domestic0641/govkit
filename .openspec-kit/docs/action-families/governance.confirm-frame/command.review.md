@@ -33,15 +33,15 @@ New/fork/tree/unverified contexts establish fresh. Matching resume/reload permit
 
 | Route ID | Condition | Selected action |
 | --- | --- | --- |
-| `validated-governed` | Submitted GOVERNED determination passed current checks. | [after-validation-governed](after-validation-governed.review.md) |
-| `validated-operate` | Submitted OPERATE determination passed current checks. | [after-validation-operate](after-validation-operate.review.md) |
-| `validated-direct` | Submitted DIRECT determination passed current checks. | [after-validation-direct](after-validation-direct.review.md) |
-| `validated-read-only` | Submitted READ-ONLY determination passed current checks. | [after-validation-read-only](after-validation-read-only.review.md) |
+| `validated-governed` | Submitted GOVERNED determination passed current checks. | [after-validation](after-validation.review.md) |
+| `validated-operate` | Submitted OPERATE determination passed current checks. | [after-validation](after-validation.review.md) |
+| `validated-direct` | Submitted DIRECT determination passed current checks. | [after-validation](after-validation.review.md) |
+| `validated-read-only` | Submitted READ-ONLY determination passed current checks. | [after-validation](after-validation.review.md) |
 | `fresh` | No reusable current determination; establish fresh. | [establish-frame](establish-frame.review.md) |
-| `continue-governed` | Reusable GOVERNED determination is available as context. | [continue-governed](continue-governed.review.md) |
-| `continue-operate` | Reusable OPERATE determination is available as context. | [continue-operate](continue-operate.review.md) |
-| `continue-direct` | Reusable DIRECT determination is available as context. | [continue-direct](continue-direct.review.md) |
-| `continue-read-only` | Reusable READ-ONLY determination is available as context. | [continue-read-only](continue-read-only.review.md) |
+| `continue-governed` | Reusable GOVERNED determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-operate` | Reusable OPERATE determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-direct` | Reusable DIRECT determination is available as context. | [continue-frame](continue-frame.review.md) |
+| `continue-read-only` | Reusable READ-ONLY determination is available as context. | [continue-frame](continue-frame.review.md) |
 
 ## Mechanical checks
 
