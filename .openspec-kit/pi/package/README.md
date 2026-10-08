@@ -41,3 +41,23 @@ generation and the recommended release.
 
 Pi extensions execute with user permissions. Review this package before
 installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.
+
+## Candidate Governance delivery timing
+
+On pinned Pi 0.84.4/Paseo 0.8.0, the candidate keeps ordinary
+`before_agent_start` preparation and binds it to finalized native input at
+`context`. Direct steering/follow-up can bypass that preparation hook. Context
+therefore recognizes every new native user occurrence in order, including after
+valid-determination retirement. Identical text is not an occurrence identity.
+
+`message_end` is not final persistence: later handlers can replace a message.
+Presentation transition and manual-recovery reconciliation instead require
+finalized native and outgoing messages plus applicable fresh binding checks.
+Queue acceptance and successful responses grant no permission or retrospective
+control of in-flight tools. Native follow-up support does not prove Paseo-facing
+availability. Internal cycles need no reassessment, resubmission or acknowledgement.
+
+These are source-level candidate contracts, not established host behavior.
+Injection remains suspended during repair. Owner changed-render review precedes
+fixtures; live correctness, comparison and restoration/reload require their own
+authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-during-an-active-pi-run).

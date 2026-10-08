@@ -212,3 +212,21 @@ Matched-source old/new render sizes show characters only, not model tokens or co
 ### Single-frame typed CLI successor
 
 For Task 65/66, owner rendered-action/journey Gate 1 precedes fixture Gate 2. The current runtime suite needs migration from public --state/prepared/Resolve expectations to typed arguments, selective continuation and pure facts. No successor pass is implied by generating previews. Reuse existing bounded SDK/native fixtures for delivered-source A-to-B refusal/fresh recovery, exact one-use questions, argv validation and independent target qualification; do not add a new harness or infer model judgment from prose assertions. Live correctness and A/B remain separate authorized gates.
+
+### Delivered-input repair qualification
+
+The existing runtime/SDK apparatus owns the candidate's delivered-input risks:
+ordinary preparation binds once; direct steering is recognized after native
+persistence and after delivery retirement; identical messages and ordered batches
+retain all occurrences/restrictions; new-awaiting input is not a failed prior
+attempt. Queued-question checks need exact predecessor ancestry and full-current-
+branch consumption/failure/supersession evidence. Finalized assistant and manual
+results, source drift, receipts, recording uncertainty, compaction/reopen and
+canceled queues remain independently qualified.
+
+Do not execute fixtures until the owner reviews changed source-bound renders.
+Syntax-only transformation and generation do not prove loaded hooks, actual
+delivery or model judgment. Preserve all 29 failed-assertion migration duties.
+Paseo follow-up availability remains unqualified; no fixture, model, comparison
+or activation permission follows from this guide. Reuse the current bounded
+apparatus; add no controller, store or generalized input framework.

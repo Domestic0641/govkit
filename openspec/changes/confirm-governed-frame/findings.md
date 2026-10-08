@@ -7433,3 +7433,79 @@ exact approved sequence ends after this review; do not resume Execute, fixtures
 or restore injection without renewed sufficient direction. AE5, HA1–HA3,
 CGF-COMP-FOOTER-01, cost/default/comparison, acceptance/completion/archive remain
 independent and open. No new defect batch, broad test run or runtime success claim.
+
+## Bounded no-model host observation — Plan Review Stage 2
+
+### CGF-LIVE-TOOLS-01 — accept blocker / proposed plan correction, pending owner decision
+
+**Source / route:** Active Execute's owner-authorized no-model staging, automatically
+preserved for Plan Review Stage 2; not a fabricated isolated Stage 1. Baseline
+`5822f1abc2ddb57d386d4217c98b6795eb30174b`, branch `change/confirm-governed-frame`;
+production candidate remains uncommitted. Structured diagnostics/status and strict
+validation were rerun; the first diagnostics command used an invalid positional
+argument and was corrected to `--change` before this review-record write.
+
+**Bounded assessment:** One host-profile/readiness assumption is affected. Native
+startup is direct primary evidence; profile declaration alone was insufficient.
+Concern is concrete permission/privacy and nested-model/attempt-budget exposure,
+not optional assurance. Scope is narrow/reversible and requires no isolated review
+or paid model call. Earlier complete-plan review remains applicable to unchanged
+meaning; this is not a new whole-plan stability verdict or completed Change Review.
+
+**Evidence:** `evidence/bounded-repair-live/startup-observation.json`,
+`no-model-result.json`, `ready.json`, and `readiness.md`. Pi 0.84.4 exposes the
+declared five built-ins plus `web_search`, `web_read`, `osgk_isolated_review` as
+actual active tools. Public SDK `pi.getActiveTools()` captured the real startup;
+settings `getDefaultTools()` did not establish that set. The isolated subject
+remains idle, with no user/model messages or live dispatch. SDK extension/tool
+documentation supports `pi.setActiveTools()` for ordinary active-tool selection;
+that correction has not been implemented or approved.
+
+**Disposition and practical recommendation:** Accept the verified readiness
+blocker. Pending exact owner decision on a **plan correction**, not permission to
+run. Before: profile setting values served as the tool-set readiness proxy.
+After: observe the complete active native tool set and use a supported, ephemeral
+evaluation-only initializer to select exactly the already-declared five tools;
+record its source/binding separately from the non-mutating capture observer.
+Reject silent tool-set expansion and any provider rewrite/generalized controller.
+Keeping the run stopped is a safe simpler result but cannot deliver the required
+live qualification. The small supported setup initializer is preferable to a
+new adapter/sandbox or broadened model/tool authority. It creates no new input
+framework, persistent Governance state, production tool policy or system prompt.
+
+**Affected / preserved meaning:** Reconcile existing proposal Evidence/Acceptance,
+design host-proof and Documentation Plan, relevant pending delivery-task details
+and testing guidance with actual-tool admission. No accepted Governance mode,
+frame, restriction, native occurrence/ancestry, source/receipt, failure/recovery,
+managed entry or product-interface requirement changes. No roadmap/dependency
+expansion, acceptance, archive or activation effect. Preserve all unchanged
+49/49 runtime and 12/12 supporting evidence, native direct-steering fixtures and
+owner-approved render. Invalidate only settings-to-actual-tool/readiness and clean
+tool-profile equivalence claims; historical sessions lack this actual-tool
+observation and must not be retroactively certified.
+
+**Exact proposed sequence / limits:** Owner confirms interpreted proof-plan
+correction → Change Update of the named existing artifacts → bounded Plan Review
+→ only separately qualified no-model remediation/readiness. No paid reviewer or
+live dispatch, comparison, publication, main reload/restoration or broader
+execution is authorized by this observation. Change Update admission is pending
+that confirmation; no planning artifact or macro task status was changed. A
+correction must recheck actual native tool set, transparent observer/profile
+bindings and owned cleanup; live event timing and remote authentication remain
+unknown until a separately approved live run.
+
+### CGF-LIVE-TOOLS-01 — owner simplification / no plan correction pursued
+
+The owner challenged the extra restrictions and planning ceremony, requested
+the simplest realistic tests, and then said “Continue” to one normal-profile
+live run. The earlier proposed allowlist/proof-plan correction is superseded;
+it was never approved or written into protected planning. Exact availability
+matching is **waived**, not passed; actual extra availability remains recorded.
+Availability alone is not unrelated invocation permission. This within-plan
+runner adjustment preserves production source and performs no planning rewrite.
+
+One actual live run completed all five prompts and once-only native steering,
+with no extra-tool use, mutation, retry or comparison. See
+`evidence/bounded-repair-live/live-result.md` for actual proof and remaining limits.
+No whole-change stability, owner acceptance, completion or main activation is
+inferred. The recommendation no longer blocks this bounded healthy test.

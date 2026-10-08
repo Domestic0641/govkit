@@ -1,0 +1,16 @@
+[
+  {
+    "event": "session_start",
+    "sessionId": "01a11b9c-0303-7882-9a32-35c30fbd4e5a",
+    "activeTools": [
+      "read",
+      "bash",
+      "grep",
+      "find",
+      "ls",
+      "web_search",
+      "web_read",
+      "osgk_isolated_review"
+    ]
+  }
+]

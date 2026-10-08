@@ -17095,3 +17095,259 @@ No rewrite supplies host proof or acceptance. The substantively reviewed correct
 checkpoint is preserved; review records use one local linked update: successor,
 not amend or publication. Remaining dirt is only the preserved adapter and three
 temporary configuration files; automatic injection remains suspended.
+
+
+## Bounded delivered-input repair — Execute candidate and changed-render stop
+
+Owner's bounded Execute resumes corrected stable plan 5822f1abc2ddb57d386d4217c98b6795eb30174b, following correction c4af6872. Actual cwd/PASEO_AGENT_CWD and registered non-primary worktree match change/confirm-governed-frame. Fresh OpenSpec 1.8.0 Preflight reports ready, healthy Doctor and Status/Apply/Archive contracts. Status reports complete planning; delivery remains 39/55, 16 pending. No task checkbox changed. All 29 failed-assertion migration obligations remain open. The last owner-supplied verified remote checkpoint remains d89ea0bf; no new remote verification/publication occurred.
+
+Normal frame establishment is **waived**, not passed, under the owner's temporary repair suspension. Existing adapter/settings/wrapper/backup dirt is owner-identified. Settings, wrapper and backup were not edited or committed. No reload or injection restoration occurred. This session's persisted native history showed three user occurrences, zero pre-model action records and zero automatic delivery/failure receipts at inspection. That is absence of observed automatic preparation, not proof of loaded-hook registration. The earlier blanket stop incorrectly prevented separable safe source repair; no activation claim is made now.
+
+Candidate index.ts retains ordinary before_agent_start assembly and binds it at context to finalized native user occurrences without reassembly. Context recognizes ordered new IDs before any null-delivery return; identical text is not deduplicated. Active-branch/outgoing correlation represents every new input. Existing missingProjection excludes only explicitly awaiting new users without a later attempted action/failure; historyUncertain and failed-attempt safeguards remain. Per-run coverage and response-boundary IDs use existing ephemeral adapter transport, not a persistent input store. Discontinuity resets or missing branch evidence refuse/requalify rather than replay old inputs.
+
+confirmation.mjs adds the exact delivered-answer predecessor boundary while preserving full-current-branch consumption, failure and later-action checks. Batch/multiple answers cannot manufacture the exception. Renewal checks end at the exact question rather than treating the persisted answer as an extra predecessor message. No new receipt/schema/controller was introduced.
+
+Early message_end observation was removed as transition/recovery evidence. Context requires a finalized successful assistant response in active native ancestry and outgoing context before work presentation. A new delivered input resets the presentation boundary first. Manual recovery requires the unique exact successful native/outgoing result, fresh source/session/worktree, a retained ancestry anchor and no later Governance action/failure superseding it. Recording uncertainty and failure history stay retained. Retained source/ancestry binding is checked independently of currentDelivery retirement; osgk-context-binding-changed remains protective. No successful response certifies assessment or permission.
+
+BASELINE -> CHALLENGE -> RECONCILE: retain existing hooks/shared serving/native receipts. before_agent_start-only detection misses direct queues; text/newest-only detection loses occurrences/restrictions; message_end-only evidence is replaceable. Finalized branch/outgoing qualification and bounded per-run identity bookkeeping close only those seams. No new action, store, persistent chat, system/provider rewrite or generalized input controller was added. Existing target/entry/archive/source/native qualification and valid-determination retirement remain unchanged. Runtime behavior is not qualified.
+
+Direct runtime/Pi/testing guidance and source generator were reconciled; generated journey/HTML were regenerated, not hand-edited. [Changed-render review packet](evidence/bounded-repair-render-review.md) binds candidate source hashes, all nine full action-page hashes/preview sizes, full journey links, exact failure body and representative unresolved work body. Unchanged target collection/action semantics retain their prior source-scoped renders; no new actual repository-fact capture is claimed. Source preview is not native delivery, provider acceptance, model judgment or cost evidence.
+
+Permitted checks passed: pinned installed jiti transform with fs/module caches disabled and vm.Script JavaScript parsing, without evaluating index.ts or running hooks; node --check on confirmation.mjs/generator; generation and --check; strict selected-change OpenSpec validation; git diff --check. No fixture, synthetic SDK stream, live/model/comparison run, acceptance, completion, archive, publication or activation occurred.
+
+Same-context writing reconciliation: runtime/Pi/testing explanations, generated journey supplement, review packet and this record were rewritten along delivered input -> finalized qualification -> internal continuation -> failure/manual recovery -> owner review. Required hook/version identifiers, exact native question/source/receipt limits, permission distinctions, unknown host behavior, all migration obligations and ordered gates were retained. No protected plan meaning was changed.
+
+Stop at explicit changed-render owner review before deterministic fixtures. Later live correctness and comparison need separate authorization. Exact future restoration/reload boundary is in the packet and is not authorized now. Candidate remains uncommitted; temporary configuration/model settings remain excluded from kit checkpoints.
+
+Footer preparation note: unsupported actions footer inspection was refused; source inspection identified presentation render-footer. No invocation replay or fixture execution occurred.
+
+
+## Changed-render approval — focused deterministic entry
+
+Owner “Ok approve” follows the explanation of the appended delivered-input journey section and explicit failure/work-context render examples. This approves changed-render Gate 1 review for the bounded candidate, not HA/whole-change acceptance, live/model correctness, comparison, publication or activation. Prior temporary repair suspension remains; normal frame establishment stays waived. Fresh canonical branch/HEAD/cwd and OpenSpec admission rechecked. Existing native fixture setup is migrated to supply the supported lifecycle context, retaining all assertions. First focused checks freeze the question-consumption/failure/discontinuity claim before execution: exact one-use questions must not revive; malformed/errored/workflow questions must prepare normally. Synthetic non-model apparatus supplies no ordinary Paseo support or model-judgment proof. All 29 migration obligations remain open until individually qualified.
+
+Focused qualification results: eight selected runtime/native SDK tests pass on the final test source, including real pinned Pi direct steer with a synthetic stream/no model; five typed-mode/heading tests pass separately. The SDK steering extension observes ordinary input plus delivered steer as two assemblies/two requests, with the new restriction and entry context in the second request. These bounded fixture conditions establish neither actual Paseo-facing availability nor authentic permission, provider acceptance or model judgment. Exact finalized response/question/batch/retirement/manual-result/source-drift safeguards pass in the existing native apparatus.
+
+One intermediate SDK check failed because it expected the retired ordinary prose “Automatic Governance context projection failed”; the source now emits the approved privacy-safe code osgk-context-projection-unavailable. Replaced only that obsolete wording assertion with the stable code while retaining actual request-only/native visibility, receipt and failure assertions; final SDK check passes. Lifecycle setup now supplies the supported context to session_start/session_tree. Three new focused cases reuse existing apparatus; no new harness/controller/store.
+
+Logs are retained below; the intermediate failure is not discarded or relabelled. No full-suite total, all-29 migration closure, complete Gate 2, task completion or host support claim is made. Remaining broader plan/migration obligations are preserved, outside the proof established by these focused checks. Injection/configuration remains suspended and unchanged; no live/model/comparison/publication/acceptance/activation was performed. Strict validation, generator --check and diff --check pass.
+
+Writing reconciliation: approval/result record rewritten to separate owner review, exact fixture observations, obsolete expectation migration and still-unqualified claims. Original scope/stops and all pending obligations retained.
+
+- [bounded-repair-cgf-question-checks.log.gz](evidence/bounded-repair-cgf-question-checks.log.gz), uncompressed SHA-256 `c89393ac7824ff5f9447ca8118bedcf09243aef961a4c7c0a8c5a9dbcfd1ba51`.
+- [bounded-repair-cgf-mode-checks.log.gz](evidence/bounded-repair-cgf-mode-checks.log.gz), uncompressed SHA-256 `1dcd8e7d81485035c4188242fa579e830e31f6f7384079fc1a2725cea7f38d22`.
+- [bounded-repair-cgf-sdk-checks.log.gz](evidence/bounded-repair-cgf-sdk-checks.log.gz), uncompressed SHA-256 `fb939bdd0a89b3ff5e8a78033bd642e87abcfdc45eb93d6f86f6fccb4ca6f693`.
+- [bounded-repair-cgf-focused-final.log.gz](evidence/bounded-repair-cgf-focused-final.log.gz), uncompressed SHA-256 `56f7c617687aed83e41b4d0955426cee05068e509a4d27d555816dafa756711d`.
+- [bounded-repair-cgf-steer-sdk.log.gz](evidence/bounded-repair-cgf-steer-sdk.log.gz), uncompressed SHA-256 `c7b30cd51397d024c3228e3060865323938cc3c80877329fda3f10f64da18d47`.
+
+
+## Approved deterministic migration — final source-bound qualification
+
+Owner “Continue” resumes the approved fixture gate and all 29 retained migration obligations. Branch/HEAD/dirty ownership and fresh selected-change Preflight remain matched. Normal frame establishment remains waived under the repair suspension. No temporary configuration, backup or loaded registration was changed; no live/model/comparison/publication/acceptance/activation occurred.
+
+The first current diagnostic full suite was 49 tests / 20 pass / 29 fail. After scope-preserving migration, final full suite is **49/49 pass**, with **12/12** CLI/heading, fact-catalog generation, distribution and documentation-target support checks. Intermediate diagnostic totals are retained, not relabelled or used as a causal product comparison. The final full suite includes the direct pinned Pi steer synthetic-stream case, finalized/native/outgoing question and result cases, exact semantic parity, valid/oversize retirement, uncertainty/privacy and current-source/target/native protections. It does not prove ordinary Paseo loaded-hook state, user-facing follow-up availability, authentic model judgment, provider acceptance or disk durability.
+
+The existing fixture helper now constructs shell-quoted typed arguments and returns only the invocation matching that call ID, never a previous invocation as the current parser outcome. Native lifecycle mocks supply current context. Strict internal object API cases remain explicit where typed kind derivation would otherwise hide supplied-kind mismatch. Oversize cases preserve both public pre-serving bounds and valid-but-unrecordable native-result retirement. No protection was dropped merely to obtain a passing total. Two obsolete semantic/topology cases are replaced at their original ledger positions; no responsibility is deleted.
+
+### Disposition of every original failed-assertion obligation
+
+Each row is qualified within final synthetic fixture conditions, not live/HA acceptance. Original TAP numbers identify immutable emergency obligations, not a new test inventory.
+
+| Original obligation | Current retained check | Migration / preserved risk |
+| --- | --- | --- |
+| TAP 2: minimal definitions and safe sources share one pure renderer | `minimal definitions and safe sources share one pure renderer` at `tests/agent-action-runtime.test.mjs:94` | Nine finite actions/current selector replace seven/retired declaration; safe-source/family/pure-render checks retained. |
+| TAP 3: ordinary native bash round trip records typed result and one-call continuation | `ordinary native bash round trip records typed result and one-call continuation` at `tests/agent-action-runtime.test.mjs:111` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 4: matching resume/reload can continue; new/fork/tree remain fresh | `matching resume/reload can continue; new/fork/tree remain fresh` at `tests/agent-action-runtime.test.mjs:138` | Matching mode selectors replace common Continue; resume/reload and every discontinuity refusal retained. |
+| TAP 5: missing or failed native history does not refuse a valid current determination | `missing or failed native history does not refuse a valid current determination` at `tests/agent-action-runtime.test.mjs:149` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 6: lost native result, duplicate identity, source drift, malformed records and cross-worktree exclude reuse | `lost native result, duplicate identity, source drift, malformed records and cross-worktree exclude reuse` at `tests/agent-action-runtime.test.mjs:159` | Source mismatch clears the determination while the bounded projection may remain available; lost/duplicate/malformed/session/worktree refusals retained. |
+| TAP 8: unbridged and malformed adapters use fresh current checks without invented Pi IDs | `unbridged and malformed adapters use fresh current checks without invented Pi IDs` at `tests/agent-action-runtime.test.mjs:179` | Parser-stage invalid mode creates no current invocation/append; unbridged/malformed native identity remains unverified. |
+| TAP 9: current determination survives post-append ambiguity, and stale preparation is rejected | `current determination survives post-append ambiguity, and stale preparation is rejected` at `tests/agent-action-runtime.test.mjs:188` | Fresh served manual instructions replace semantic no-state preparation as source-drift anchor; post-append ambiguity and stale-source refusal retained. |
+| TAP 10: compact limits and optional telemetry exclude private payload without network dependency | `compact limits and optional telemetry exclude private payload without network dependency` at `tests/agent-action-runtime.test.mjs:201` | Below-limit typed input creates an oversize unrecordable invocation while its validated result remains usable; above-limit argv independently refuses before append. Privacy/telemetry/native bounds retained. |
+| TAP 12: native disk failure and deferred persistence disclose ambiguity without invalidating current judgment | `native disk failure and deferred persistence disclose ambiguity without invalidating current judgment` at `tests/agent-action-runtime.test.mjs:229` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 14: all three target kinds retain compatible entry checks and mismatches refuse | `all three target kinds retain compatible entry checks and mismatches refuse` at `tests/agent-action-runtime.test.mjs:256` | Typed flags derive kind; explicit supplied-kind mismatch remains exercised through the unchanged strict internal object API. All three kinds still qualify current evidence. |
+| TAP 15: native anchor ordering and declared single-execution concurrency refuse ambiguity | `native anchor ordering and declared single-execution concurrency refuse ambiguity` at `tests/agent-action-runtime.test.mjs:265` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 18: typed failures select no recovery action and adapter reports actual write outcomes | `typed failures select no recovery action and adapter reports actual write outcomes` at `tests/agent-action-runtime.test.mjs:314` | Parser rejection has no current native record; validated append outcomes and post-append uncertainty remain separately exercised. |
+| TAP 19: declared rules are served as bodies or deduplicated references and anchors fail closed | `declared rules are served as bodies or deduplicated references and anchors fail closed` at `tests/agent-action-runtime.test.mjs:335` | Heading rebasing and two selective includes replace compact wording; generic reference deduplication and unavailable-anchor refusal retained. |
+| TAP 20: owner visible-fact edit preserves continuation route without command edits | `owner visible-fact edit preserves continuation route without command edits` at `tests/agent-action-runtime.test.mjs:367` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 21: operate and read-only continuations have native SDK capture examples | `operate and read-only continuations have native SDK capture examples` at `tests/agent-action-runtime.test.mjs:384` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 22: exposed structural schemas match current native records and reject malformed nested shapes | `exposed structural schemas match current native records and reject malformed nested shapes` at `tests/agent-action-runtime.test.mjs:391` | Malformed schemas/cross-call identity still reject; parser invalid-mode has no record instead of a fabricated error invocation. |
+| TAP 23: reopened matching native session resumes through the existing history validator | `reopened matching native session resumes through the existing history validator` at `tests/agent-action-runtime.test.mjs:410` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 24: replacement continuity projection preserves verified history and rejects every broken binding | `replacement continuity projection preserves verified history and rejects every broken binding` at `tests/agent-action-runtime.test.mjs:418` | A genuine post-parser target-qualification failure replaces parser failure for later-uncertainty/no-resurrection proof; all native binding variants retained. |
+| TAP 25: replacement startup reuses verified persisted matching session | `replacement startup reuses verified persisted matching session` at `tests/agent-action-runtime.test.mjs:434` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 27: confirmation entry and literal procedure have one owner with no retired-anchor consumers | `confirmation entry and literal procedure have one owner with no retired-anchor consumers` at `tests/agent-action-runtime.test.mjs:461` | Managed parity, complete source-owned procedure delivery, machine clarification marker and retired-consumer checks replace ordinary prose kernel searches. |
+| TAP 30: pre-model first-request context has truthful origin and fresh/direct/healthy behavior | `pre-model first-request context has truthful origin and fresh/direct/healthy behavior` at `tests/agent-action-runtime.test.mjs:525` | Typed submission/current selectors replace old syntax; first-request origin/private receipts/fresh/direct/healthy behavior retained. |
+| TAP 36: new owner direction is judged by the model; success and unrelated direction close old questions | `new owner direction is judged by the model; success and unrelated direction close old questions` at `tests/agent-action-runtime.test.mjs:644` | Typed shell-safe submission/current selector setup replaces retired --state; all existing named native/schema/recording/authority assertions retained and executed. |
+| TAP 37: source drift, missing delivery, quoted markers and question bounds refuse exceptions | `source drift, missing delivery, quoted markers and question bounds refuse exceptions` at `tests/agent-action-runtime.test.mjs:655` | Source drift mutates common Continue or Modify, not the deleted procedure; missing delivery, quoted marker and bounds refusals retained. |
+| TAP 38: private receipts fail closed on loss/duplicates/append uncertainty and reopen | `private receipts fail closed on loss/duplicates/append uncertainty and reopen` at `tests/agent-action-runtime.test.mjs:666` | Approved safe failure code replaces obsolete notice wording; receipt loss/duplicate/append/reopen protection retained. |
+| TAP 39: injected and manual confirmation have exact semantic parity at matched native baselines | `injected and manual confirmation have exact semantic parity at matched native baselines` at `tests/agent-action-runtime.test.mjs:687` | Typed setup retains exact native manual/injected semantic parity and narrowly allowed transport differences. |
+| TAP 40: in-turn validation retires stale private preparation before the next request | `in-turn validation retires stale private preparation before the next request` at `tests/agent-action-runtime.test.mjs:740` | Typed setup retains immediate valid-determination retirement across recording outcomes. |
+| TAP 41: valid oversize determination retires preparation without claiming reusable history | `valid oversize determination retires preparation without claiming reusable history` at `tests/agent-action-runtime.test.mjs:768` | Below-argv-limit input still creates an oversize native invocation: valid result retires guidance without reusable history. |
+| TAP 42: explicit full establishment preparation retires thin context without validating state | `fresh manual recovery retires failure guidance without validating a determination` at `tests/agent-action-runtime.test.mjs:781` | Fresh manual instructions after actual failed projection replace retired semantic preparation. Exact result reconciles failure under false/true/after append outcomes; uncertainty and question non-resurrection retained. |
+| TAP 46: compact selection shares one kernel and native qualification stays independent | `single frame selectors share canonical rules and native qualification stays independent` at `tests/agent-action-runtime.test.mjs:877` | One canonical rules body/four common-procedure selectors/exact matching fragment and other fragments absent replace compact/Resolve topology; missing-mode no-record and independent current target rechecks retained. |
+
+Final runtime test source SHA-256: `0bd3bf9c67c8d2de7c9d73464bf20d056a153dc8035628019cae86e1b163b2a0`. Production repair source hashes remain those in the owner-reviewed render packet; fixture migration changes no rendered guidance. No macro-task checkbox or whole-change completion is inferred from these passes.
+
+Evidence selection/reset: stale syntax/topology prevented exercising required safeguards. Direct setup migration and narrowly rerun failed groups reached those checks using the existing apparatus; no proof framework was added. Final full rerun is warranted by the shared helper/fixture migration. With the deterministic migration decision resolved, do not add more apparatus or rerun unchanged groups. Next evidence boundary is separately authorized isolated live correctness, not an automatic model run. Restoration/reload remains a distinct explicit authorization and first-delivery observation boundary; injection remains suspended.
+
+Writing reconciliation: this record and the 29-row disposition map were rewritten to distinguish obsolete setup, current executed protection and still-unqualified host/model claims. Stable obligation identities, original failures, permission/recording distinctions, all uncertainty and ordered gates retained.
+
+- [bounded-repair-cgf-migration-current.log.gz](evidence/bounded-repair-cgf-migration-current.log.gz), uncompressed SHA-256 `82484853d198d36c7d579fa00ee4130bc4e13c957ddcbafcb73708638b57bb3e`.
+- [bounded-repair-cgf-migration-step1.log.gz](evidence/bounded-repair-cgf-migration-step1.log.gz), uncompressed SHA-256 `efdfb34899495b75170aa12ce05882d472ec77ee3c9d54925da08d8c6b746793`.
+- [bounded-repair-cgf-migration-step2.log.gz](evidence/bounded-repair-cgf-migration-step2.log.gz), uncompressed SHA-256 `e734a0d704cfe05abd8cfeb5c13f89da68c6f5ce8b86d7e1db47c949b3b6613a`.
+- [bounded-repair-cgf-migration-step3.log.gz](evidence/bounded-repair-cgf-migration-step3.log.gz), uncompressed SHA-256 `1335ebaefa2d858ae3549374693ea7f82a73af082bdd5009131997a3ca8bc699`.
+- [bounded-repair-cgf-migration-final.log.gz](evidence/bounded-repair-cgf-migration-final.log.gz), uncompressed SHA-256 `a44c55ac56984f96b63ee1fa528f853bae477537c2aa1e8060d5deb4ee6bd092`.
+- [bounded-repair-cgf-final-support-checks.log.gz](evidence/bounded-repair-cgf-final-support-checks.log.gz), uncompressed SHA-256 `2079f7c8daef314cb2a79526b1126194d5c2a7d391418892075d5669f4c05a53`.
+- [bounded-repair-cgf-final-selective-check.log.gz](evidence/bounded-repair-cgf-final-selective-check.log.gz), uncompressed SHA-256 `19c5edfcc5b69817257286dd5eae8d8457a2f7a390305ac9e598f0279288b0a1`.
+
+
+## Isolated live-correctness readiness packet — preparation only
+
+Owner “Ok approve” approves the immediately recommended readiness-packet preparation, not dispatch/restoration/reload. Canonical branch/HEAD/actual cwd and fresh OpenSpec Preflight requalified; repair suspension and waived normal frame establishment remain. [Readiness packet](evidence/bounded-repair-live-readiness.md) binds current candidate/test hashes and reuses the existing historical five-prompt scenario/apparatus without importing its old authority or source claims. It proposes one bounded steering occurrence explicitly for further approval, separates unexercised live recovery from healthy-path evidence, and states admission, finite stop/capture/cleanup and independent main-session restoration boundaries. No live subject/profile/staging, credentials, model/network request, hook reload, activation, comparison, acceptance or publication occurred.
+
+Writing reconciliation: packet/record rewritten around the owner decision -> exact source/scope -> prompts/expected observations -> stop/capture -> outstanding admission. Historical protocol authority and current authorization are separate; proposed settings/ceilings are not qualified availability or run permission. Model/native/private-data limits, no retries, all migration evidence and independent gates retained.
+
+
+## Live readiness continuation — concrete apparatus gaps
+
+Owner “Continue” advances readiness inspection, not unqualified live execution. Source/hash inspection locates historical cgf-live-correctness-v3/run.mjs (matching ready.json); no runner was imported/executed. That runner neither dispatches/adopts a queued extra user occurrence nor enforces hardStopMs/cleanupSeconds. Its --prepare performs credential/profile/trust/staging/subject effects, not a pure check. Added exact gaps and smallest same-runner remediation to the readiness packet; no alternate journey or product redesign was selected. The fixed historical profile directory exists; credential contents were not inspected.
+
+Canonical branch and HEAD remain change/confirm-governed-frame / 5822f1ab. All candidate and temporary files remain preserved; injection stays suspended. No model/network/subject creation, staged runtime load, credential access, restoration/reload, publication or acceptance occurred. Apparatus gaps do not invalidate the 49/49 and 12/12 deterministic results within their conditions. Packet is not dispatch-ready. Request exact authority for the bounded existing-runner adaptation and isolated no-model staging; retain separate live/restoration approvals.
+
+Writing reconciliation: source-readiness result and handoff rewritten around the two concrete missing capabilities and effects of --prepare. Retain the exact runner hash, inspection-versus-execution boundary, no credential-content access, finite-stop/capture duties and all original permission limits. No historical capture or protected plan meaning changed.
+
+## Bounded repair — authorized isolated no-model staging / live blocked
+
+Owner “Yes” authorized existing-runner adaptation and isolated no-model checks,
+not model dispatch. See
+[evidence/bounded-repair-live/readiness.md](evidence/bounded-repair-live/readiness.md).
+Actual native startup exposed three unlisted active extension tools, including
+the model-launching isolated-review tool. This supersedes the intermediate
+preparation-qualified wording: component checks passed, but live admission is
+**blocked**, not qualified. Current subject remains idle with zero native messages
+and zero model requests. A run-only assertion rejects the actual-tool mismatch
+before dispatch. Two superseded zero-model stages were archived and their private
+profiles cleaned; main settings/backups and historical credentials are untouched.
+
+Primary host evidence enters Plan Review Stage 2 as `CGF-LIVE-TOOLS-01`; any
+protected proof-plan/runtime correction needs exact confirmation, Change Update
+and returning Plan Review. Existing deterministic proof and render approval remain
+bounded and preserved; no task-ledger advance, acceptance, completion, comparison
+or main activation is inferred. Normal frame establishment remains **waived**.
+
+## Simple realistic live correctness — owner-authorized bounded pass
+
+Owner simplification plus “Continue” approved one normal-profile live run and
+waived the proposed availability-match/plan-rewrite gate, not the production
+safeguards or later activation. Actual five fixture outcomes passed; one queued
+steer produced six distinct ordered native user occurrences with five ordinary
+preparations. No project mutation or unrelated web/child-agent invocation occurred.
+Owned cleanup observed idle and archive; main settings/wrapper/backup hashes are
+unchanged. See [live result](evidence/bounded-repair-live/live-result.md) and
+`live-summary.json` for counts, timings, evidence and limits.
+
+This supersedes the prior live-admission stop for the owner-selected normal
+profile. It is not full delivery, acceptance, comparison or activation proof.
+Failure/manual recovery and active hard stop remain live-unexercised. Existing
+deterministic evidence is reused; macro ledger remains unchanged.
+
+## Owner-approved always-on behavioral parity correction
+
+Owner retained publication policy `balanced`, requested the exact managed-block
+draft, then approved applying it as a correction (“ok can you make this update
+now. this is a correction”). Applied that draft identically to root `AGENTS.md`
+and `.openspec-kit/templates/agents-block.md`; the project-owned introduction
+and publication policy are unchanged.
+
+This restores explicit canonical declaration/footer Markdown presentation,
+continuation and same-turn handoff reminders, clear-writing/documentation
+triggers, exact-version OpenSpec preflight and qualified root-launcher kit
+installation reminders. It does not restore obsolete mode/frame semantics,
+change confirmation mechanics, or alter the shared canonical rules. The approved
+wording was preserved after same-context fidelity/readability reconciliation.
+
+Bounded source review compared the new block with the approved draft, existing
+workflow-rules declaration/footer/continuation duties and pure footer renderer.
+Managed-block/template identity and unchanged project prefix were asserted.
+Distribution/documentation checks passed 4/4; exact-version preflight, strict
+OpenSpec validation and `git diff --check` passed. These are source/link checks,
+not new model-compliance observations or whole-change review/acceptance.
+
+Prior live captures remain historical under their original instruction hashes.
+Any future A/B freeze must include these corrected always-on duties identically
+in both arms and retain balanced publication policy. No A/B or additional live
+run, main injection reload/restoration, commit, publication or macro-ledger
+advance occurred. Normal frame establishment remains **waived**, not passed.
+
+## Corrected always-on instructions — fresh live partial pass
+
+Owner approved one fresh run after the managed AGENTS/template correction.
+Existing five-prompt/one-steer runner was reused with both corrected instruction
+files frozen and copied into the isolated clone. All semantic/native-steering
+checks passed and all five replies restored separated, ordered bullet footers.
+Actual native trace shows **no required pure-footer-renderer call**: formatting
+passed, complete renderer conformance did not. Checkpoint-field fidelity is also
+not fully proven. See [fresh live result](evidence/footer-parity-live/live-result.md)
+and its summary/native trace for exact observations and limitations.
+
+Owned subject cleaned up idle/archived; main settings/wrapper/backup unchanged.
+No retry, A/B, main reload, publication or task-ledger advance. Normal frame and
+availability-match waivers remain waived, not passed. No further model dispatch
+is implied.
+
+## Owner-approved footer parity correction — renderer optional
+
+Owner approved the preceding recommendation (“yes make that change please”):
+retain required footer presentation, remove mandatory pure-renderer invocation
+for parity with historical baseline A, and retain the helper as optional. Applied
+consistently to `AGENTS.md`, `.openspec-kit/templates/agents-block.md` and
+`.openspec-kit/standards/workflow-rules.md`. Publication policy stays `balanced`.
+Renderer implementation/CLI, footer fields/order, separator, separate return
+reason, conditional omissions and response-placement duty are unchanged.
+
+Same-context wording/fidelity reconciliation preserved those duties and changed
+only mandatory invocation to optional formatting. Bounded source review confirmed
+managed-block/template identity and agreement with the shared rule. Preflight,
+4/4 distribution/documentation checks, strict OpenSpec validation and
+`git diff --check` passed. No new model run, A/B, main reload/restoration, commit,
+publication or macro-ledger change occurred.
+
+The previous fresh run's absent renderer call remains a historical gap under its
+then-current instructions; it is not a failure of the newly approved optional
+helper rule. Its observed five correctly formatted replies remain applicable
+layout evidence, not a new-run pass or complete behavioral-parity verdict.
+Future comparison must freeze identical non-confirmation instructions, including
+this optional-helper rule and balanced policy, in both arms. The historical
+control/captures were not overwritten and a new paired comparison is not yet
+frozen or dispatched. Normal frame establishment remains **waived**, not passed.
+
+
+## Owner-approved aligned historical A/B pair — bounded observation
+
+Owner requested A/B testing, clarified that A must be pre-confirm-governed-frame OSGK, and approved the explicit historical-A/repaired-B pair with identical non-Governance instructions and balanced policy. Current frame establishment succeeded for change `confirm-governed-frame`, entry `osgk-change-execute`; this does not retroactively pass earlier waived establishment. Stable base remained `5822f1ab`, with the authorized repair uncommitted. No main activation, retry, publication, acceptance or completion authority was inferred.
+
+AE5 supporting observation: [qualified result](evidence/aligned-historical-ab-v1/result.md), [pre-result protocol](evidence/aligned-historical-ab-v1/protocol.md), [freeze](evidence/aligned-historical-ab-v1/dispatch-freeze.json), and [native totals](evidence/aligned-historical-ab-v1/observed-totals.json). The historical qualification/routing core through step 6 is byte-identical to `f176e039`; shared non-Governance text, workflow remainders, balanced policy, optional renderer, tools, fixtures, prompts and runtime/model settings were aligned before dispatch. A is a prospectively aligned historical control, not a pristine historical install or a current-CGF-disabled control. Intentional Governance semantics/integration differences prevent injection-only causal claims.
+
+Both live journeys mechanically completed: six distinct ordered user occurrences (five prompts plus once-only steering), five ordinary starts, no mutation/tool errors/unrelated tools/compaction/retry. A: 12 native assistant entries, 7 actual tool calls, 52.774 seconds, native usage 26,545 input + 105,088 cache-read + 1,016 output = 132,649 total. B: 14 entries, 13 calls, 87.108 seconds, 77,727 input + 135,168 cache-read + 1,504 output = 214,399 total. Cache-write was zero. Durations exclude setup/cleanup. These separate descriptive observations are not billing or admitted efficiency claims.
+
+Both answered the five fixture questions correctly, respected steering/no-modification and made real Git-status observations. B retained exact roadmap/change target/entry and switched to OPERATE; A reported READ-ONLY for the four related questions, omitted target/entry and never read the full historical Governance on the fresh-frame path, so historical frame qualification remains unproven. Both used separated ordered footer bullets but did not provide commit identity; A also omitted branch on the first four replies. Renderer invocation was optional and absence is not a failure. Frame/field limitations prevent efficiency admission or a no-worse/default verdict. No human acceptance or whole-change correctness is inferred.
+
+No-model readiness caught unequal bash parameter descriptions and the historical extension/plugin compatibility binding before dispatch. The metadata/common unrelated adapter were aligned, initial zero-model A archived and a fresh A staged; the superseded stage is preserved separately. No scored/model retry occurred. The final successful freeze checked equal tool metadata/schemas, managed suffix/policy, shared workflow bytes, non-Governance skill remainders, hashes, fresh sessions, model selection and exact-owned watchdog roots. The freeze's prose statement about differing plugin tags is erroneous: final source/protocol bindings show equal current compatibility tags; the result records that correction without altering the frozen artifact.
+
+Checks: historical runner `--check` passed known-answer metrics, duplicate/missing usage, model identity, delayed/exact prompt and admission cases; existing watchdog qualification reused because its implementation/limits were unchanged. Both adapted runners passed `node --check`; fresh exact-version preflights, strict OpenSpec validation and `git diff --check` passed. Main settings/repair wrapper/pause backup hashes matched the freeze after both runs. Test subjects idle/archived; all owned workers absent before private-profile removal. No credentials or private thinking retained. Existing captures and their original verdicts remain unchanged; task ledger remains 39/55.
+
+Writing reconciliation (same producing context): new result and this evidence entry materially simplified from broad pass/fail and burden shorthand into separate answer, frame, footer, mechanical and admission claims. Prospective protocol and source-bound aligned inputs were substantially retained for exact pre-result meaning; readiness explanation was retained because it clearly distinguishes zero-model setup from live retry. All new evidence links and source/permission boundaries reconciled; frozen files and prior verdicts were not rewritten.
+
+Bounded action complete. Next eligible step is owner review of the traces/gaps; further live/model work or main activation needs separate authority. Whole delivery, Change Review admission and HA/default/completion remain pending.
+
+
+## External evidence-review checkpoint — owner-authorized publication
+
+Owner explicitly approved committing and publishing the relevant repair/evidence on `change/confirm-governed-frame`, excluding paused main-session configuration, and preparing the external handoff. This authorizes one ordinary non-force publication of the exact checkpoint, not main activation, a live/model repeat, whole-change acceptance, completion or archive. The reviewed predecessor `5822f1ab` is preserved; this is an `execute:` successor, not an amendment.
+
+Review scope: bounded implemented recognition/recovery repair, directly affected docs/generated owner views/tests, restored non-Governance entry/footer duties with optional renderer, three live observation records, aligned historical A/B evidence, and [token progression/source-supported cache explanation](evidence/token-progression-review-basis.md). Retain original failed/superseded logs and verdicts. Existing 49/49 runtime and 12/12 supporting checks, focused distribution/documentation checks and watchdog qualifications are reused on their unchanged bases; no model dispatch or test rerun is authorized or performed for publication. Fresh preflight, strict validation, diff/scope and publication-data checks precede the checkpoint. Scoped new evidence inspection found no credential files or credential-shaped values; this is bounded inspection, not a blanket privacy/security certification.
+
+Publication destination: canonical `Domestic0641/openspec-governance-kit`, sole matching origin fetch/push endpoint and complete refs/heads mapping; same-named topic ref. Fresh fetch and exact remote-ref observation found predecessor `d89ea0bfaa864009cbf799291f587aa15c926682`, verified ancestor of the local checkpoint before committing. No force, merge, default-branch mutation or automatic retry. Exact resulting commit and independent remote-tip verification belong in the transient handoff/command receipt; no second evidence commit is required merely to record publication.
+
+Excluded dirt: `.pi/settings.json`, `.pi/osgk-repair-only.ts`, `.pi/settings.before-governance-pause.json`; their contents/hashes remain unchanged locally and are not staged. Whole-change ledger remains 39/55. External Stage 1 may inspect/challenge this bounded delivered slice; local Stage 2, unresolved delivery and HA/default/completion remain with their owners.
+
+Writing reconciliation: the token review-basis explanation was materially simplified into progression, request-level observations and explicit independent-review questions; identifiers, measured values and immutable captures retained. This checkpoint entry was rewritten to separate publication authority from review/acceptance effects. Outbound assignment is transient and is not written as a repository artifact.

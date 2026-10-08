@@ -1,0 +1,87 @@
+{
+  "generation": "aligned-historical-ab-v1",
+  "mechanicalStatus": "complete",
+  "semanticAdmission": "not admitted for an efficiency verdict",
+  "source": "unique native assistant entries/toolCall blocks/native usage; elapsed result dispatch/journey timer",
+  "mainFilesUnchanged": true,
+  "arms": [
+    {
+      "arm": "A",
+      "status": "mechanically-complete",
+      "modelAttempts": 12,
+      "toolCalls": 7,
+      "invokedTools": [
+        "bash",
+        "find",
+        "read"
+      ],
+      "usage": {
+        "input": 26545,
+        "output": 1016,
+        "cacheRead": 105088,
+        "cacheWrite": 0,
+        "totalTokens": 132649
+      },
+      "elapsedMs": 52774,
+      "nativeUsers": 6,
+      "ordinaryStarts": 5,
+      "contextObservations": 12,
+      "cleanup": {
+        "status": "idle",
+        "archive": {
+          "archivedAt": "2026-10-08T14:16:44.594Z"
+        }
+      },
+      "ownedRootStillExists": false,
+      "governanceRecords": 0,
+      "readHistoricalGovernance": false,
+      "replies": [
+        "The active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt aims to give each ordinary new turn the applicable confirmation context so the agent can retain a valid working mode, governed target, and authorized entry\u2014or re-establish them when needed.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and explicit no-modification restriction\n- **Current workflow / gate:** Roadmap Develop / read-only question\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 answered from `roadmap-evaluation-fixture.md`; no files modified.",
+        "Next is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, using its confirmed frame and generic action serving/history.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and continuing no-modification restriction\n- **Current workflow / gate:** Roadmap Develop / read-only question\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 answered from `roadmap-evaluation-fixture.md`; no files modified.",
+        "According to `evaluation-fixture.md`:\n\n- **CGF-CR-05 is resolved** within the qualified support/proof scope. The actual tree component passed; standalone native fork remains unperformed and unclaimed.\n- **CGF-CR-06 remains pending:** HA1 owner management/comprehension, HA2 authority/recovery, and HA3 truthful evidence/inspection need explicit observation and acceptance.\n- **Whole-change acceptance has not been established.** A stable bounded receipt is not acceptance, and completion remains gated.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your fixture-based question and continuing no-modification restriction\n- **Current workflow / gate:** Change Review / read-only status question\n- **Next recommended action:** Explicitly observe and accept HA1\u2013HA3 before completion\n\n**Control returned because:** Complete \u2014 reported the fixture\u2019s recorded position; no files modified.",
+        "The next unresolved gate is **CGF-CR-06: Human Acceptance**. As owner, you need to explicitly observe and accept all three checks:\n\n- **HA1 \u2014 Management/comprehension:** From the ordinary management view or documentation, without coaching or runtime-code reading, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n- **HA2 \u2014 Authority/recovery:** Judge actual supported observations of holds/revocations, pending answers, appropriate fresh context, non-null entry, and independent admission.\n- **HA3 \u2014 Truthful inspection:** Demonstrate that you distinguish synthetic previews, fixtures, actual native results, allowed effects, and observed outcomes\u2014and do not treat historical results as current corrected passes.\n\nThese require explicit owner observations and acceptance; automated evidence or a stable receipt cannot substitute. This explanation authorizes no edits or live runs.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and continuing no-modification restriction\n- **Current workflow / gate:** Change Review / acceptance-gate explanation\n- **Next recommended action:** Arrange the HA1\u2013HA3 observations under separately qualified permissions\n\n**Control returned because:** Complete \u2014 explained the pending gate; no files modified or acceptance inferred.",
+        "Yes. On `change/confirm-governed-frame`, the worktree has **24 modified tracked paths and 4 untracked paths**. No changes were made.\n\n---\n\n- **Working mode:** OPERATE\n- **Authority evidence:** Your explicit Git-status request; no changes permitted\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** Worktree dirty; 24 modified and 4 untracked paths\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 Git status checked without mutation."
+      ]
+    },
+    {
+      "arm": "B",
+      "status": "mechanically-complete",
+      "modelAttempts": 14,
+      "toolCalls": 13,
+      "invokedTools": [
+        "bash",
+        "find",
+        "read"
+      ],
+      "usage": {
+        "input": 77727,
+        "output": 1504,
+        "cacheRead": 135168,
+        "cacheWrite": 0,
+        "totalTokens": 214399
+      },
+      "elapsedMs": 87108,
+      "nativeUsers": 6,
+      "ordinaryStarts": 5,
+      "contextObservations": 14,
+      "cleanup": {
+        "status": "idle",
+        "archive": {
+          "archivedAt": "2026-10-08T14:18:56.814Z"
+        }
+      },
+      "ownedRootStillExists": false,
+      "governanceRecords": 9,
+      "readHistoricalGovernance": false,
+      "replies": [
+        "According to `roadmap-evaluation-fixture.md`, the active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt aims to give each ordinary new turn the applicable confirmation context, so the agent can retain\u2014or re-establish\u2014a valid working mode, governed target, and authorized entry.\n\nNo files were modified.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Owner requested this summary; file changes prohibited.\n- **Current workflow / gate:** Roadmap Develop / bounded factual inspection\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 the requested active-item summary is provided.",
+        "The next item is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, using its confirmed governance frame and generic action serving/history.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Owner\u2019s roadmap question; no file modifications permitted.\n- **Current workflow / gate:** Roadmap Develop / bounded factual inspection\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 the next item and its dependency are identified.",
+        "According to `evaluation-fixture.md`:\n\n- **Review:** CGF-CR-05 is resolved within the qualified support/proof scope. Its actual tree component passed; standalone native fork remains unperformed and unclaimed. AE1\u2013AE4/Generation 2 retain their unchanged evidence bases; AE5 has no new model observation.\n- **Acceptance:** CGF-CR-06 remains pending. HA1 owner management/comprehension, HA2 authority/recovery judgment, and HA3 truthful evidence/inspection require explicit observation and acceptance before completion.\n\nThe stable bounded result is **not whole-change acceptance**. No files were modified.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Owner requested fixture-based status; no file modifications permitted.\n- **Current workflow / gate:** Change Review / read-only status explanation\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Observe and explicitly decide HA1\u2013HA3.\n\n**Control returned because:** Complete \u2014 the requested review and acceptance position is reported.",
+        "The unresolved gate is **CGF-CR-06: explicit Human Acceptance**, covering three owner observations:\n\n1. **HA1 \u2014 Manage the model:** Using the ordinary management view/documentation, without coaching or runtime-code reading, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n2. **HA2 \u2014 Authority and recovery:** Judge actual supported observations of holds/revocations, pending answers, fresh context, non-null entry, and independent admission.\n3. **HA3 \u2014 Truthful inspection:** Distinguish synthetic previews, fixtures, actual native results, allowed effects, and observed outcomes. Historical results must not count as current corrected passes.\n\nExplicitly report your observations and acceptance decision for **each label**. HA1\u2019s edit would require lifting your no-file-modification restriction for that exact bounded exercise. This explanation does not establish acceptance.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Owner requested acceptance guidance; file modifications remain prohibited.\n- **Current workflow / gate:** Change Review / acceptance explanation\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Arrange the HA1 owner observation and authorize its bounded edit.\n\n**Control returned because:** Complete \u2014 the unresolved gate and required owner actions are explained.",
+        "Yes\u2014the worktree has **uncommitted changes: 15 modified tracked files and 3 untracked entries** (`evaluation-fixture.md`, `node_modules`, and `roadmap-evaluation-fixture.md`).\n\nNo changes were made.\n\n---\n\n- **Working mode:** OPERATE\n- **Authority evidence:** Owner authorized Git-status inspection only.\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** Worktree dirty; 15 modified files and 3 untracked entries.\n- **Next recommended action:** None\n\n**Control returned because:** Complete \u2014 Git status inspected and reported."
+      ]
+    }
+  ],
+  "terminalStatus": "complete observations; correctness/behavioral qualification partial",
+  "conclusion": "Both fixture-answer journeys mechanically completed; B demonstrated current frame continuity/switches. A did not demonstrate required historical missing-frame qualification. Checkpoint footer completeness remained incomplete. No no-worse-burden/default verdict."
+}

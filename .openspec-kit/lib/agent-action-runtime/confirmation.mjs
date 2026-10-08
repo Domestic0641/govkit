@@ -9,11 +9,20 @@ export const QUESTION_MARKER = 'Governance clarification:';
 const digest = text => createHash('sha256').update(text).digest('hex');
 
 // Native entries are read-only evidence. No remembered question or expiry clock.
-export function pendingQuestion(branch, {sessionId, worktree, sourceIdentity, forceFreshContext}) {
+export function pendingQuestion(branch, {sessionId, worktree, sourceIdentity, forceFreshContext}, deliveredAnswerId) {
   if (forceFreshContext || !Array.isArray(branch) || branch.length > 4096) return null;
   const ids = branch.map(entry => entry.id);
   if (ids.some(id => typeof id !== 'string' || !id) || new Set(ids).size !== ids.length) return null;
-  const lastMessageIndex = branch.findLastIndex(entry => entry.type === 'message');
+  // Queued answers are already persisted. Resolve their exact predecessor,
+  // while retaining the full branch below for consumption and terminal checks.
+  let predecessor = branch;
+  if (deliveredAnswerId !== undefined) {
+    const answerIndex = branch.findIndex(entry => entry.id === deliveredAnswerId);
+    if (answerIndex < 0 || branch[answerIndex].type !== 'message' || branch[answerIndex].message?.role !== 'user'
+      || branch.slice(answerIndex + 1).some(entry => entry.type === 'message')) return null;
+    predecessor = branch.slice(0, answerIndex);
+  }
+  const lastMessageIndex = predecessor.findLastIndex(entry => entry.type === 'message');
   const question = branch[lastMessageIndex];
   const message = question?.message;
   if (message?.role !== 'assistant' || message.stopReason !== 'stop' || !Array.isArray(message.content)
@@ -48,7 +57,7 @@ export function pendingQuestion(branch, {sessionId, worktree, sourceIdentity, fo
     const renewalIndex = branch.findLastIndex(entry => entry.type === 'custom' && entry.customType === CGF_CONSUMPTION
       && entry.data?.preparationId === preparation.id && entry.data?.sourceIdentity === sourceIdentity
       && entry.data?.sessionId === sessionId && entry.data?.worktree === worktree);
-    const renewedMessages = branch.slice(renewalIndex + 1).filter(entry => entry.type === 'message');
+    const renewedMessages = branch.slice(renewalIndex + 1, lastMessageIndex + 1).filter(entry => entry.type === 'message');
     if (renewalIndex < 0 || renewedMessages.length !== 2 || renewedMessages[0].message?.role !== 'user' || renewedMessages[1].id !== question.id) return null;
   }
   return {schema:'osgk-cgf-question-consumption/v1',sessionId,worktree,sourceIdentity,questionId:question.id,questionDigest,preparationId:preparation.id};

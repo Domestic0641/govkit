@@ -1,0 +1,51 @@
+{
+  "temp": "/tmp/cgf-live-correctness-oFx29k",
+  "cwd": "/tmp/cgf-live-correctness-oFx29k/B",
+  "profile": "/tmp/cgf-live-correctness-oFx29k/profile",
+  "id": "f6e72880-5834-4c32-9b84-8ab31bc7e6d4",
+  "nativeFile": "/tmp/cgf-live-correctness-oFx29k/profile/sessions/--tmp-cgf-live-correctness-oFx29k-B--/2026-10-08T13-02-51-651Z_01a11b9c-0303-7882-9a32-35c30fbd4e5a.jsonl",
+  "sessionId": "01a11b9c-0303-7882-9a32-35c30fbd4e5a",
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "sourceCheckpoint": "5822f1abc2ddb57d386d4217c98b6795eb30174b",
+  "protocolHash": "6d35bafa744d2a50480d13202641876d71e2d68a4785916c1fa4a7e48faf002a",
+  "runnerHash": "bbedc735b2d54d2a6396c608f30b20ae34216e0c72726f25c339fdb388fa8f22",
+  "observerHash": "11a057988e12109c8c75ca9c65b4270c741710e949e9e1a7d8fe1ee9e271da0b",
+  "settingsHash": "fc23ce555e8c989033ac630359e66446792651d4475ea51664982d79bbce4130",
+  "gitStatus": " M .openspec-kit/bin/generate-agent-action-catalog.mjs\n M .openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md\n M .openspec-kit/docs/agent-action-runtime.md\n M .openspec-kit/docs/generated/governance-actions.html\n M .openspec-kit/lib/agent-action-runtime/confirmation.mjs\n M .openspec-kit/pi/package/README.md\n M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n M docs/testing.md\n M tests/agent-action-runtime.test.mjs\n?? evaluation-fixture.md\n?? node_modules\n?? roadmap-evaluation-fixture.md\n",
+  "modelCalls": 0,
+  "loadedHookNames": [
+    "session_start",
+    "session_tree",
+    "session_before_fork",
+    "session_before_switch",
+    "context",
+    "before_agent_start",
+    "agent_start"
+  ],
+  "preparationHandlerCount": 3,
+  "candidateFiles": {
+    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "d477debaa741c0fabc2dfd8bbe5e9d2bacc6ae17760de5572d3a7c5539540303",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md": "7e1797bf0612057080cafda1beee3adea21df650c048e895ffe6d51e6726b410",
+    ".openspec-kit/docs/agent-action-runtime.md": "f5f2b619a1e068914f98701d52f8ca5129876959e3e8fdc527aff549789118cb",
+    ".openspec-kit/docs/generated/governance-actions.html": "633a27310d12452718759e8b1da44bf564851ef8c01397080f67a594927401a3",
+    ".openspec-kit/lib/agent-action-runtime/confirmation.mjs": "cd3e6f7c0eca9ff0fbb4afc1fe73f4c73e6e945b3f31d729af42abded0ccd182",
+    ".openspec-kit/pi/package/README.md": "f7bd9b05accbf84b737606e32349460fcc779c727996e8a394ec120d553cb1c3",
+    ".openspec-kit/pi/package/extensions/index.ts": "59b6f2d0f9383eb8eaab9f8d860d8b1089dfe7332066f31dbec7f6040444fa56",
+    "docs/testing.md": "1e257b6c3808bb1acc831df01d648895819750b3c2f01030144cc039928dab1e",
+    "tests/agent-action-runtime.test.mjs": "0bd3bf9c67c8d2de7c9d73464bf20d056a153dc8035628019cae86e1b163b2a0"
+  },
+  "watchdogHash": "a2bdb1009f8610ebfada986d337b4c390ccb0ca0dbf6f1dad441cfb5d67999ac",
+  "loadedExtensionCount": 1,
+  "observer": "capture only; no handler return, provider/system rewrite or chat event",
+  "ownedRoot": {
+    "pid": 1874216,
+    "uid": 1001,
+    "parentPid": 3104862,
+    "startTicks": "356521234",
+    "cwdMatches": true
+  },
+  "ownedProcessHash": "a9da3fecc470fdede0f2167dd6df3b232dd6885c30d44633946acaaa641c8bc7",
+  "admission": "Owner waived exact availability-match gate; normal-profile one live run approved",
+  "runnerBindingNote": "Run-only availability admission and practical mid-run steering timing changed under owner simplification; staged candidate/observer/settings unchanged."
+}

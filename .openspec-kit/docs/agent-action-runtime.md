@@ -174,6 +174,39 @@ append/read/reopen behavior. Actual project-trust loading and the ordinary
 Paseo launch/resume route remain separately gated qualification. These fixture
 results do not certify product support or a Codex compatibility promise.
 
+## Human input during an active Pi run
+
+Governance confirmation follows delivered human input, not internal tool cycles.
+Ordinary requests prepare through `before_agent_start`; the next `context` boundary
+binds that preparation to finalized native user entries without assembling again.
+Direct Pi steering/follow-up can bypass that preparation hook. The candidate
+recognizes their finalized active-branch user identities before returning for an
+absent previous delivery. Identical text remains distinct; ordered batches retain
+every occurrence and restriction. Queue admission is not delivery or permission.
+
+The agent assesses the whole delivered input. Unchanged state needs no semantic
+resubmission or acknowledgement. Internal assistant/tool cycles do not restart
+assessment. Entry presentation transitions only after a successful finalized
+assistant response is visible in native ancestry and outgoing context. This
+observation proves neither completed assessment nor permission; unresolved
+assessment and missing necessary instructions still stop dependent effects.
+
+Queued Governance answers require the exact native predecessor question and full
+current-branch consumption, failure and supersession checks. Ordinary approvals
+are new inputs, not exceptions. New input awaiting first projection is distinct
+from an earlier failed attempt; failure and uncertain history remain conservative.
+Manual recovery requires the unique exact successful native and outgoing result,
+fresh source/session/worktree and active-ancestry qualification. Lost, modified,
+aborted or stale results cannot clear failure guidance. Recording uncertainty and
+consumed questions remain unchanged by recovery.
+
+Delivered restrictions govern subsequent affected reliance, not tools already in
+flight. Existing interruption/queue/permission controls remain separate. Native Pi
+follow-up support does not establish Paseo-facing availability. These are candidate
+source contracts, not qualified installed-host behavior. Changed-render owner review
+precedes deterministic fixtures; live correctness and comparison each need separate
+authority. No reload or activation follows from this documentation.
+
 ## History and limits
 
 Pi `appendEntry("osgk.action", record)` and `getBranch()` own persistence, ordering

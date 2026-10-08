@@ -123,10 +123,11 @@ commentary, trailing prose, or instruction to extract part of the response.
 This changes presentation only; it omits no qualification, transfers no
 authority, and does not waive the receiving workflow's own admission checks.
 
-On the qualified Pi-through-Paseo path, supply the working mode, governed
-frame when applicable, and control-return disposition, including the freshly
-observed branch, to the pure renderer. Place its exact footer in the assistant response. CLI or TUI display
-is not response-placement proof.
+The pure footer renderer is an optional formatting helper, including on the
+qualified Pi-through-Paseo path. Calling it is not required. Whether authored
+directly or rendered, place the footer in the assistant response using the
+presentation above and qualified values, including the freshly observed branch.
+CLI or TUI display is not response-placement proof.
 
 The footer omits `Approved scope`. Re-read the branch at control return and
 report location only; it supplies neither authority nor checkpoint trust. Keep

@@ -1,0 +1,10 @@
+{
+  "subject": "8e193832-1943-4eed-a33a-6efd318994ab",
+  "status": "archived after zero-model stage; superseded only for transparent preparation-event capture",
+  "archive": {
+    "archivedAt": "2026-10-08T12:45:04.372Z"
+  },
+  "modelCalls": 0,
+  "mainSession": "unchanged",
+  "oldTemporaryState": "Archived owned worker absent; superseded private credential/model/settings/session profile removed. Zero-message header and source/observer metadata retained; historical auth source and all main settings/backups untouched."
+}

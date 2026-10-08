@@ -453,3 +453,12 @@ Clear authorized changed direction can submit directly. Uncertain mode, target, 
 ## Auditing real received output
 
 These examples show source-derived automatic delivery and typed CLI submission, not an actual model's behavior. Candidate evidence separately contains a captured SDK journey showing full stdout and post-append status. That non-model evidence proves mechanical serving within its conditions, not authentic permission or actual ordinary Pi/Paseo compliance. Owner comprehension and live qualification remain separate gates.
+## Delivered input and internal continuation — candidate source preview
+
+Ordinary before_agent_start preparation is bound once to finalized native user input at context. Direct queued steering/follow-up may bypass that hook; context recognizes new active-branch native user IDs even after previous delivery retirement. Distinct identical inputs and ordered batches retain every restriction. Queue acceptance is not delivery, permission or retrospective control of in-flight tools. Native Pi follow-up does not establish Paseo-facing availability.
+
+Internal tool/model cycles do not assemble another entry. A finalized successful native assistant response, also present in outgoing context, permits entry-to-work presentation only; it proves neither completed assessment nor permission. Unchanged continuation needs no semantic submission or acknowledgement. Source/session/worktree/ancestry and receipt checks remain, including after body retirement.
+
+A queued Governance answer needs its exact predecessor and full-current-branch consumption/failure/supersession checks. Failed automatic delivery pauses dependent effects while permitting bounded qualified manual recovery. Only the exact successful finalized native and outgoing current manual result can supersede failure guidance; lost/modified/stale results cannot. Failure history and recording uncertainty remain.
+
+This walkthrough has no observed occurrence, assembly, receipt or request-inclusion counts. Those are distinct later proof obligations, not inferred from this preview. Changed-render owner review precedes fixtures; live correctness and comparison each require separate authorization. Injection remains suspended.

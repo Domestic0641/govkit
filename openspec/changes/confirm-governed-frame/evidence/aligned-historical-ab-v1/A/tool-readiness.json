@@ -1,0 +1,9 @@
+{
+  "kind": "actual SDK find without a model",
+  "fdVersion": "10.4.2",
+  "fdSha256": "b96a9c5eb1f619efe836e7d5176a9aa15d6643f11c46cda6709ff8abb43eeed4",
+  "find": "evaluation-fixture.md found",
+  "install": false,
+  "download": false,
+  "modelCalls": 0
+}

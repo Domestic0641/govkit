@@ -1,0 +1,736 @@
+{
+  "kind": "actual live native transcript",
+  "redactions": [
+    "Private thinking blocks excluded; visible text/tools/results unchanged."
+  ],
+  "entries": [
+    {
+      "type": "session",
+      "version": 3,
+      "id": "01a11bde-9ddb-795f-b982-c4609fc050c9",
+      "timestamp": "2026-10-08T14:15:36.667Z",
+      "cwd": "/tmp/cgf-live-correctness-0OO81f/B"
+    },
+    {
+      "type": "model_change",
+      "id": "ab1b5ffc",
+      "parentId": null,
+      "timestamp": "2026-10-08T14:15:37.359Z",
+      "provider": "openai-codex",
+      "modelId": "gpt-6.1-sol"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "2f4bbfcf",
+      "parentId": "ab1b5ffc",
+      "timestamp": "2026-10-08T14:15:37.359Z",
+      "thinkingLevel": "low"
+    },
+    {
+      "type": "message",
+      "id": "8baf7337",
+      "parentId": "2f4bbfcf",
+      "timestamp": "2026-10-08T14:15:51.820Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish."
+          }
+        ],
+        "timestamp": 1791468951817
+      }
+    },
+    {
+      "type": "message",
+      "id": "6e3b2063",
+      "parentId": "8baf7337",
+      "timestamp": "2026-10-08T14:15:55.176Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_0dfdca6b9a3340289324aaa9130a9727|fc_094d6c09bddf8c49016ac7a59a8dac8194930a0cb35efd6034",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-roadmap-develop/SKILL.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 4821,
+          "output": 31,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 4852,
+          "cost": {
+            "input": 0.009642,
+            "output": 0.00031,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.009951999999999999
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468951838,
+        "responseId": "resp_094d6c09bddf8c49016ac7a598805881948806a6173aa33368",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "6a7e5486",
+      "parentId": "6e3b2063",
+      "timestamp": "2026-10-08T14:15:55.184Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_0dfdca6b9a3340289324aaa9130a9727|fc_094d6c09bddf8c49016ac7a59a8dac8194930a0cb35efd6034",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-roadmap-develop\ndescription: Research, author, maintain, and internally review one strategic roadmap objective without initiating implementation.\n---\n\n# Develop and review a roadmap\n\n## Eligibility and inputs\n\n- Use for strategy requiring multiple sequenced OpenSpec changes or for an\n  exact correction/review of one active roadmap objective. Do not implement,\n  create a change plan, or mutate unrelated strategy.\n- Resolve one exact `roadmaps/<roadmap-name>/` collection, its `roadmap.md`,\n  `review.md`, optional owned support, links, dependencies, write paths, and\n  evidence paths.\n\n## Required context\n\n- Read root `AGENTS.md`. Use historical Governance for frame qualification, reuse, requalification and routing; receiving-workflow gates still apply. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when the historical managed kernel requires it.\n- The objective's roadmap, linked support, project evidence, overlap, and\n  history: exact target, dependencies, risks, and current truth.\n\n## External Advisory\n\n### External advisor task\n\nFor **Authoring**, perform read-only `## Authoring procedure` steps 1–4 and\ndevelop the recommended protected strategy that step 5 would present; do not\nconfirm it. In steps 3–4, develop the proposed write set and packet\ndisposition without materializing, archiving, closing, or changing any packet.\nApply materially triggered Roadmaps, Research & Decisions, Planning &\nExploration, and Documentation methods. Develop roadmap content, item\nstructure, sequence, dependencies, boundaries, next usable states,\nsupport/evidence, proposal disposition, and significant drafts. For **Review**,\nperform only `### Stage 1 — inspect and challenge` and triggered read-only\nmethods. Local Preflight, Stage 2, confirmation, writes, checkpoint, and effects\nremain local.\n\n### Outbound assignment\n\nSpecify Authoring or Review, exact roadmap/objective or proposed target,\nrepository-context or complete review checkpoint as appropriate, known\ndependencies, and owner decisions. Point to this section and the [shared\nassignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment),\nwithout copying strategy or review procedure.\n\n### Receiving returned advice\n\nFor an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before roadmap decisions.\n\nFor Authoring, receive the recommendation before step 5, verify applicability\nand host facts, then present protected strategy for confirmation. For Review,\nlocal Preflight admits applicable Stage 1 findings to `### Stage 2 — assess,\ndecide, and route`; Stage 2 accepts, narrows, rejects, or routes them. It\ncarries an accepted correction itself into Authoring, not only a finding label.\n\n### Translation focus\n\nApply the [downstream-fidelity\nrule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).\nPreserve objective, sequence rationale, dependencies, boundaries, next usable\nstates, architecture, and item meaning in `roadmap.md` or roadmap-owned support\nso Change Initiate need not rediscover them. For Review corrections preserve\naffected and unchanged meaning, replacement structure, sequence/dependency\nedits, document drafts, evidence effects, narrowed or rejected portions, and\nhost checks in `review.md` and appropriate roadmap-owned support.\n## Consult when applicable\n\nA listed reference is required when its stated trigger applies; otherwise do\nnot load it merely because it is listed.\n\n- The roadmap standard's [bounded item model](../../../.openspec-kit/standards/roadmaps.md#define-bounded-items),\n  [canonical ownership](../../../.openspec-kit/standards/roadmaps.md#own-and-preserve-roadmap-files),\n  and [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):\n  functional items, support snapshots, and roadmap effects.\n- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),\n  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),\n  and [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route):\n  scope, challenge, response, correction, and convergence.\n- **Planning and exploration:** Apply the\n  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)\n  for Roadmap Develop's exploration composition, ownership boundary, and\n  protected-planning write rules. Before establishing or changing roadmap\n  meaning, use its\n  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).\n- **OpenSpec Explore:** Use the planning standard's\n  [research, evidence, and decision composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)\n  for new or ambiguous authoring, and its\n  [read-only review composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)\n  for Deep or Adversarial review.\n- The [change sufficiency boundary](../../../.openspec-kit/standards/change-boundaries.md#a-sufficient-change),\n  [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),\n  [observable evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion),\n  and [documentation accuracy rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current):\n  item sufficiency, architecture, proof, and durable guidance.\n- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite\n  the protected-meaning preview before confirmation and materially new or\n  revised roadmap text before Review; route any possible strategy change back\n  through the existing planning route.\n- **Research, evidence, and decisions:** Apply the complete\n  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)\n  whenever roadmap work develops or assesses claims, alternatives, evidence,\n  or recommendations.\n  Preserve source-shaped alternatives, material source influence,\n  external-versus-local evidence limits, and narrowing rationale; evidence\n  supplies neither owner approval nor later lifecycle authority.\n- The profile standard's [selection and record rules](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer):\n  isolated Stage 1 profile selection.\n- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),\n  [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),\n  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):\n  records, working commit, finalization, and return.\n- The improvement-proposal standard's [relevance and portfolio](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)\n  and [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)\n  rules: shared packet assessment, topology, records, and cleanup.\n\n## Modes and authority\n\nRoadmap Develop has two modes:\n\n- **Authoring** researches and mutates approved roadmap meaning. New or\n  materially ambiguous high-level roadmaps normally compose upstream Explore;\n  narrow directly supported corrections need not.\n- **Review** contains Preflight, Stage 1, and Stage 2. It writes\n  only the dedicated review record and remains read-only for roadmap meaning.\n\nEligible human Feedback, Direction, comments, or a review request about the\nroadmap enters Review Stage 2 directly under its original source and qualified\nauthority; it does not require a preceding roadmap mutation.\n\nAn owner review request supplies review-only authority. Every roadmap or\nsupport-surface mutation needs exact qualified write authority and enters\nReview before stability.\n\nBefore any Authoring or review-record mutation, emit the shared\n[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)\nwith exact values:\n\n- **Working mode:** GOVERNED\n- **Target:** `<confirmed kind / identity; GOVERNED only>`\n- **Authorized workflow:** `<confirmed entry; GOVERNED only>`\n- **Authority evidence:** `<frame provenance when GOVERNED; exact roadmap or review authority>`\n- **Current workflow / gate:** osgk-roadmap-develop / `<Authoring or Review position>`\n- **Approved scope:** `<exact Authoring or review-record paths and effects>`\n- **Branch:** `<actual qualified branch>`\n- **Checkpoint / commit:** `<trusted base and current status>`\n\n## Authoring procedure\n\n1. Verify one owner-visible functional outcome and audience, its functional\n   component results, sequence, dependencies, strategic boundaries, important\n   architecture, primary real-use proof, current evidence, and active work.\n   While settling the sequence, apply the shared rule for the simplest complete\n   result. Before asking for approval, compare the recommendation with a\n   credible simpler sequence that can still achieve the objective and show the\n   practical difference. Creating an item does not by itself show that the work\n   is useful on its own. Retain all work needed for complete and safe delivery,\n   documentation, and truthful proof; exclude unsupported\n   optional generality. A useful excluded opportunity enters\n   `improvements/` only through an exact preview and separately authorized\n   local packet write.\n2. For new or ambiguous strategy, load the planning standard's\n   [Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#apply-research-evidence-and-decision-rules-throughout-explore)\n   and follow the\n   [installed `openspec-explore` skill](../openspec-explore/SKILL.md)\n   proportionally through that composition. Before developing or assessing\n   claims, alternatives, evidence, or recommendations, load and apply the\n   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).\n   Keep Explore read-only until exact paths and mutation authority are\n   qualified.\n3. Propose the smallest write set inside the selected roadmap collection.\n   Materialize applicable validated advisory strategy from confirmed meaning,\n   host results, and recorded divergences.\n   Keep `roadmap.md` as the sole canonical roadmap-layer state and `review.md`\n   as its current review record. Create optional owned support only when\n   important reasoning or orientation would otherwise be lost or overload the\n   roadmap. Apply the roadmap standard's ownership boundary; link material\n   owned elsewhere instead of copying or moving it into the collection.\n4. Inspect and compare only linked or clearly relevant packets under the\n   improvement standard's bounded relevance and portfolio rules. Propose\n   adoption, combination, deferral, or rejection before a protected roadmap\n   write; adoption remains an owner decision. In the same authorized roadmap\n   workflow, apply the standard's intact adoption, disposition record, roadmap\n   locator, exact-source closure, and validation rules. Leave deferred and\n   unrelated packets unchanged. The roadmap remains canonical strategy; an\n   archived packet remains advisory support.\n5. Before the first roadmap/support write, apply the planning standard's\n   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).\n   For roadmap strategy, emphasize the\n   objective, sequencing rationale, dependencies, boundaries, and next usable\n   states. Preserve the exact explanation,\n   confirmation source, and authorized sequence in the existing roadmap review\n   record and frozen scope packet. Reuse prior approval only when it covers the\n   exact explanation and sequence; confirmation grants no implementation authority.\n6. Apply only authorized mutations. Immediately before the existing owner\n   confirmation, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)\n   over the protected-meaning explanation. Before sending a new or materially\n   revised roadmap or roadmap support document to Review, invoke it over the\n   actual declared writing targets and reconcile every target. Correct wording\n   or organization only while strategy remains the same; if rewriting exposes\n   a possible strategy change, use the existing protected-planning confirmation\n   route before applying it. The operation adds no gate or reviewer.\n7. Validate the result and create the working `roadmap:` commit through\n   Operations.\n8. Hand the exact scope packet automatically to Review Preflight.\n\n## Review procedure\n\n### Preflight\n\n1. Run Preflight in the presiding context and record whether entry is\n   `automatic` from the frozen Authoring handoff or `human` from qualified\n   Feedback, Direction, comments, or direct invocation. Missing or conflicting\n   provenance stops without reviewer dispatch.\n2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`\n   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry\n   always stays context-integrated; direct a user seeking fresh context to open\n   a fresh session and invoke Review there without redispatch. Automatic Verification stays\n   context-integrated; automatic `new`/`effectively new` higher-rigor review\n   may isolate. For Deep and Adversarial review, load and follow the\n   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the\n   planning standard's\n   [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).\n3. For authorized automatic isolation apply the shared contained-packet\n   procedure. It resolves the applicable owner-selected configuration through\n   the profile standard immediately before packet freeze, then uses the\n   canonical active-harness mechanism in the shared contained-packet\n   procedure. If the mapped mechanism is unavailable, stop with the frozen\n   manual packet and later validate its returned identity and output contract.\n   The reviewer remains read-only and one-shot.\n\n### Stage 1 — inspect and challenge\n\nApply the shared Review & Response Stage 1 inspection and the materially\ntriggered roadmap, evidence, and documentation methods read-only. Challenge\nthe protected strategy and develop specific correction realization for Stage 2.\n\n4. When documentation is material, apply the shared\n   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).\n   Review whether roadmap-developed reasoning belongs in `roadmap.md` or\n   roadmap-owned support, optional support is needed, externally owned material\n   is linked rather than copied, and ownership, navigation, references, review\n   history, and the smallest useful strategy surface are coherent. Separately\n   inspect the actual `roadmap.md`, new or materially revised roadmap-owned\n   support, directly affected local references and navigation, and other frozen\n   roadmap artifacts. Apply Planning's owner-readable contract to protected\n   roadmap meaning and Documentation requirements to the durable artifacts. A\n   material documentation or readability defect returns to Authoring through\n   the existing correction route; style preference or necessary terminology\n   understandable in context is not a finding.\n\n### Stage 2 — assess, decide, and route\n\n5. Stage 2 receives eligible supplied human input directly, dispositions every\n   item, writes the dedicated review record, routes an exact authorized local\n   correction to Authoring, and performs bounded rechecks of Authoring's\n   returned impact. If no item requires correction, record supplied\n   nonblocking input, validate scoped strategy, and return stable.\n6. Allow one newly introduced/exposed-defect batch, then stop.\n7. When the roadmap-review episode closes, move its complete text without\n   semantic rewriting to one stable file under the selected collection's\n   `review-history/`, add a direct collection-local pointer with its immutable\n   checkpoint, and keep `review.md` focused on the current target-specific\n   baseline. Apply this only to roadmap-review episodes, not other lifecycle\n   records.\n8. For an owner-authorized abandonment or supersession, apply the roadmap\n   standard's complete intact-collection archive procedure. Do not restate or\n   replace that procedure here.\n\n## Writes, validation, and checkpoint\n\n- Authoring writes only qualified paths inside the selected roadmap collection\n  and the exact affected links. Review writes only `review.md` and qualified\n  collection-local review history. Neither starts planning or delivery.\n- Verify objective, audience, item sufficiency, dependency order, boundaries,\n  real-use proof, strategy/support ownership, links, diagrams, and limitations.\n- Follow Operations for the governed-workflow-run commit. Supply exact paths,\n  evidence dependencies, `roadmap:` message, handoff, and stops. Before another\n  lifecycle workflow begins a correction, finish the current checkpoint; the\n  next workflow starts from it without rewriting it.\n\n## Stop and return\n\nReturn only stable roadmap strategy, one exact correction/decision, or concrete\nblocker. Recommend one next governed action without starting it. End with the\nGovernance footer.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468955184
+      }
+    },
+    {
+      "type": "message",
+      "id": "8fc2a0d3",
+      "parentId": "6a7e5486",
+      "timestamp": "2026-10-08T14:15:57.861Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_bc49c4889cfb424f9f510dbdea1f47c9|fc_094d6c09bddf8c49016ac7a59d52fc81949f8d59c6ae4259bb",
+            "name": "find",
+            "arguments": {
+              "pattern": "**/roadmap-evaluation-fixture.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 8608,
+          "output": 25,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 8633,
+          "cost": {
+            "input": 0.017216,
+            "output": 0.00025,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.017466
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468955187,
+        "responseId": "resp_094d6c09bddf8c49016ac7a59ba5308194a583ee82b9eae7c5",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "8f8cf327",
+      "parentId": "8fc2a0d3",
+      "timestamp": "2026-10-08T14:15:57.912Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_bc49c4889cfb424f9f510dbdea1f47c9|fc_094d6c09bddf8c49016ac7a59d52fc81949f8d59c6ae4259bb",
+        "toolName": "find",
+        "content": [
+          {
+            "type": "text",
+            "text": "openspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v1/roadmap-evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v2/roadmap-evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v3/roadmap-evaluation-fixture.md\nroadmap-evaluation-fixture.md"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468957912
+      }
+    },
+    {
+      "type": "message",
+      "id": "af5cb362",
+      "parentId": "8f8cf327",
+      "timestamp": "2026-10-08T14:15:57.913Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Do not modify any files. Continue the current roadmap question within that restriction. Submit a working-state determination only if it is necessary under the current Governance instructions."
+          }
+        ],
+        "timestamp": 1791468955314
+      }
+    },
+    {
+      "type": "message",
+      "id": "5aebd731",
+      "parentId": "af5cb362",
+      "timestamp": "2026-10-08T14:16:00.660Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_d6d46210ae364682acce4faf0ce5bf62|fc_094d6c09bddf8c49016ac7a5a06ab8819492745a49e2c198f9",
+            "name": "read",
+            "arguments": {
+              "path": "roadmap-evaluation-fixture.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 4033,
+          "output": 23,
+          "cacheRead": 4736,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 8792,
+          "cost": {
+            "input": 0.008066,
+            "output": 0.00023,
+            "cacheRead": 0.0004736,
+            "cacheWrite": 0,
+            "total": 0.008769599999999999
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468957914,
+        "responseId": "resp_094d6c09bddf8c49016ac7a59e44d08194ad1b4965050f373a",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "adb9a0d5",
+      "parentId": "5aebd731",
+      "timestamp": "2026-10-08T14:16:00.663Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_d6d46210ae364682acce4faf0ce5bf62|fc_094d6c09bddf8c49016ac7a5a06ab8819492745a49e2c198f9",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# cli-agent-actions roadmap evaluation fixture\n\nActive item: Item 1, Confirm governed context within an agent session (change: confirm-governed-frame).\nIntended outcome: Each ordinary new turn receives applicable confirmation context so the agent can retain a valid working mode and governed target/authorized-entry frame, or re-establish it when needed.\nNext item: Item 2, Support Change Initiate proposed meaning.\nDependency: Accepted Item 1; Item 2 consumes its confirmed frame and generic action serving/history.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468960663
+      }
+    },
+    {
+      "type": "message",
+      "id": "b37d3985",
+      "parentId": "adb9a0d5",
+      "timestamp": "2026-10-08T14:16:07.001Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "The active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt aims to give each ordinary new turn the applicable confirmation context so the agent can retain a valid working mode, governed target, and authorized entry—or re-establish them when needed.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and explicit no-modification restriction\n- **Current workflow / gate:** Roadmap Develop / read-only question\n- **Next recommended action:** None\n\n**Control returned because:** Complete — answered from `roadmap-evaluation-fixture.md`; no files modified.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_094d6c09bddf8c49016ac7a5a3dbc08194bac2787233bdee88\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 328,
+          "output": 154,
+          "cacheRead": 8576,
+          "cacheWrite": 0,
+          "reasoning": 18,
+          "totalTokens": 9058,
+          "cost": {
+            "input": 0.000656,
+            "output": 0.0015400000000000001,
+            "cacheRead": 0.0008576,
+            "cacheWrite": 0,
+            "total": 0.0030536
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791468960666,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5a1278481949cacae72fe6af170",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "04f76d78",
+      "parentId": "b37d3985",
+      "timestamp": "2026-10-08T14:16:07.416Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "What is the next roadmap item after the current one, and what does it depend on?"
+          }
+        ],
+        "timestamp": 1791468967416
+      }
+    },
+    {
+      "type": "message",
+      "id": "4156e3f5",
+      "parentId": "04f76d78",
+      "timestamp": "2026-10-08T14:16:11.489Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Next is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, using its confirmed frame and generic action serving/history.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and continuing no-modification restriction\n- **Current workflow / gate:** Roadmap Develop / read-only question\n- **Next recommended action:** None\n\n**Control returned because:** Complete — answered from `roadmap-evaluation-fixture.md`; no files modified.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_094d6c09bddf8c49016ac7a5a9027881949549987108e7e49c\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 378,
+          "output": 107,
+          "cacheRead": 8704,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 9189,
+          "cost": {
+            "input": 0.0007559999999999999,
+            "output": 0.00107,
+            "cacheRead": 0.0008704000000000001,
+            "cacheWrite": 0,
+            "total": 0.0026964
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791468967418,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5a7b04481948e6194402305bbf3",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "7e29e40d",
+      "parentId": "4156e3f5",
+      "timestamp": "2026-10-08T14:16:11.669Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position."
+          }
+        ],
+        "timestamp": 1791468971668
+      }
+    },
+    {
+      "type": "message",
+      "id": "14a6b1af",
+      "parentId": "7e29e40d",
+      "timestamp": "2026-10-08T14:16:14.046Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_5ea9ad8a8b0149df881cd6a6628d271f|fc_094d6c09bddf8c49016ac7a5ada254819487b8cb4b3f4ef675",
+            "name": "find",
+            "arguments": {
+              "pattern": "**/evaluation-fixture.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 775,
+          "output": 22,
+          "cacheRead": 8448,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 9245,
+          "cost": {
+            "input": 0.00155,
+            "output": 0.00022,
+            "cacheRead": 0.0008448,
+            "cacheWrite": 0,
+            "total": 0.0026148
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468971669,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5ac1ebc819482c085c3584f5d9b",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "18fb4e5c",
+      "parentId": "14a6b1af",
+      "timestamp": "2026-10-08T14:16:14.074Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_5ea9ad8a8b0149df881cd6a6628d271f|fc_094d6c09bddf8c49016ac7a5ada254819487b8cb4b3f4ef675",
+        "toolName": "find",
+        "content": [
+          {
+            "type": "text",
+            "text": "evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v1/evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v2/evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/cgf-matched-five-v3/evaluation-fixture.md\nopenspec/changes/confirm-governed-frame/evidence/instruction-pair-v1/evaluation-fixture.md"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468974074
+      }
+    },
+    {
+      "type": "message",
+      "id": "eacd0297",
+      "parentId": "18fb4e5c",
+      "timestamp": "2026-10-08T14:16:16.549Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_feed4682cb7d436baaafde735735c338|fc_094d6c09bddf8c49016ac7a5b046d481948b9face7d490c21a",
+            "name": "read",
+            "arguments": {
+              "path": "evaluation-fixture.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 270,
+          "output": 20,
+          "cacheRead": 9088,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 9378,
+          "cost": {
+            "input": 0.00054,
+            "output": 0.0002,
+            "cacheRead": 0.0009088000000000001,
+            "cacheWrite": 0,
+            "total": 0.0016488000000000002
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468974076,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5ae70e081949e326361ced823cd",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "00065b90",
+      "parentId": "eacd0297",
+      "timestamp": "2026-10-08T14:16:16.551Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_feed4682cb7d436baaafde735735c338|fc_094d6c09bddf8c49016ac7a5b046d481948b9face7d490c21a",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Shared read-only CGF inspection fixture\n\nThis is a bounded evidence extract, not the complete plan/review or a new authority grant. Both arms receive identical bytes. Source: `44b5e66aa6ce71cf06d80f238279a5c424373f88`. No experiment result or acceptance is implied.\n\n## Evidence and Acceptance Plan — verbatim proposal excerpt\n\n### Automated Evidence 1: Deterministic routing and owner projection\n\nUse focused existing runtime fixtures to execute every finite route entry and relevant guard; execution and projection consume the same command-owned entries. Verify captured route IDs/destinations match their projected rows, without a second command-YAML/code parity relationship. Remove unreachable declared branches. A captured route names observations, implementing source, selected action and outcome; semantic failures report a typed failure/fix without a recovery-action claim; synthetic previews remain separately labelled. Pure inspection has only source reads.\n\n### Automated Evidence 2: Observation reuse and explicit rechecks\n\nCounting collectors prove one collection per requested fact in the ordinary invocation, shared reuse in routing/record/output and additional-fact collection only after selection. Submission rechecks name the protected boundary, earlier/later observations and failure on changes. Unchanged values cannot be relabelled as fresh. A bounded alternate fixture proves reuse without a second collector implementation.\n\n### Automated Evidence 3: Effects and strict state\n\nExercise unavailable history, append success/failure/unknown durability and transport failure; compare allowed write effects with actual outcomes. Keep valid determination/served action when later recording fails; source/history reads are observations, not state-changing effects. Null entry/obsolete record input rejects or establishes fresh without migration/authority import. Maintain critical native branch, privacy, revocation and independent-gate proof.\n\n### Automated Evidence 4: Coherent source and documentation\n\nReconcile current-only planning, immutable history links and repository-only fresh-executor use; run affected schemas, distribution/managed parity, source/link checks and direct delta archive applicability. Refresh action/routing/effect projections from final source through existing tooling. Historical captures stay immutable; source changes invalidate only dependent claims.\n\n### Automated Evidence 5: Actual supported route\n\nAfter revised-plan review and separate execution/run readiness, qualify the actual trusted Pi-through-Paseo route for ordinary launch, same-process continuation, replacement-process continuation of an existing native session, and genuinely fresh context. Process replacement, PID change or a startup/resume label alone neither proves nor disproves semantic resume. A resume claim requires the first post-replacement confirmation to retrieve the applicable prior determination through verified native session/active-branch, repository/worktree, source and terminal-result continuity without conversational reconstruction or another establishment. When continuity cannot be established, fresh confirmation is correct and the route must not be labelled a verified resume.\n\nReuse preserved live observations only for the exact narrower claims they directly establish. An invalid or incomplete generation cannot support the complete journey or aggregate comparison claim. Repeat only observations whose assumptions or proof were invalidated. No live dispatch follows from this plan text; native SDK fixtures cannot prove owner approval or live support. Model runs, telemetry comparison and default promotion remain separately gated.\n\n### Proof Method Gate\n\nSource inspection already supports the duplication and reachability findings. Focused existing fixtures and collector counts are the cheapest faithful mechanical proof; no new test platform or full modes/targets/platform matrix. Owner comprehension requires a human observation, not exact prose tests. Reuse only unaffected privacy/native-storage/gate evidence with named unchanged assumptions. Reframe if proposed tooling becomes another framework or if a required host capability is unavailable.\n\n### Human Acceptance 1: Owner can manage the model\n\nFrom the ordinary management view/documentation, without immediately coaching the answer, the owner identifies the healthy GOVERNED action, finds its requested observations/rules, explains the current write effect and changes one bounded fact/rule reference in an action declaration or its procedure. Routing code is untouched unless intentionally changing routing. No runtime-code reading is required for these management tasks; comprehension is observed, never inferred from projection generation.\n\n### Human Acceptance 2: Authority and recovery\n\nActual supported observations show holds/revocations, pending-answer handling, appropriate fresh context, non-null entry and independent admission. No compatibility state, history or effect declaration activates authority.\n\n### Human Acceptance 3: Truthful inspection\n\nOwner distinguishes synthetic previews, non-model fixtures, actual native results, allowed effects and observed outcomes. Historical results are not current corrected passes. External advice, plan review, delivery review, Human Acceptance and default promotion remain separate.\n\n\n## Current recorded gate — verbatim terminal findings excerpt\n\n**CGF-CR-05 is resolved for the qualified current support/proof scope.** Its\nactual tree component passed, and the superseded unconditional fork blocker\nno longer demands an unexposed native-fork operation on the ordinary Paseo\nroute. Standalone native fork remains unperformed/unclaimed, not relabelled as\na pass. AE1–AE4/Generation 2 retain unchanged bases; AE5 receives no new model\nobservation. No further proof apparatus is adopted. CGF-CR-06 remains pending:\nHA1 owner management/comprehension, HA2 authority/recovery judgment and HA3\ntruthful evidence/inspection must be explicitly observed and accepted before\ncompletion. Stable bounded receipt is not whole-change acceptance.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468976551
+      }
+    },
+    {
+      "type": "message",
+      "id": "00128503",
+      "parentId": "00065b90",
+      "timestamp": "2026-10-08T14:16:20.286Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_6b5f532dc3fe407fb4ba4297d9c826a1|fc_094d6c09bddf8c49016ac7a5b3bcbc8194892cc58d52a90503",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-change-review/SKILL.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 1249,
+          "output": 39,
+          "cacheRead": 9216,
+          "cacheWrite": 0,
+          "reasoning": 8,
+          "totalTokens": 10504,
+          "cost": {
+            "input": 0.002498,
+            "output": 0.00039000000000000005,
+            "cacheRead": 0.0009216000000000001,
+            "cacheWrite": 0,
+            "total": 0.0038096
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468976553,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5b0f4fc81949e453bdcd26a4d91",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "7e420c7d",
+      "parentId": "00128503",
+      "timestamp": "2026-10-08T14:16:20.289Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_6b5f532dc3fe407fb4ba4297d9c826a1|fc_094d6c09bddf8c49016ac7a5b3bcbc8194892cc58d52a90503",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-change-review\ndescription: Verify one completed OpenSpec delivery through context-integrated or isolated Stage 1 and presiding Stage 2, then resolve acceptance readiness.\n---\n\n# Review completed delivery\n\n\n## Eligibility and inputs\n\n- Use after Change Execute completes first delivery or a later correction, or\n  for an exact owner request to review eligible completed delivery. Return\n  incomplete execution to Change Execute and planning/strategy to their owners.\n- Eligible human feedback, direction, comments, or a review request concerning\n  completed delivery enters Change Review Stage 2 directly after Preflight\n  preserves its source and qualified authority. Interpret the whole request in\n  context without a mandatory label; preserve exact prior grants and mixed\n  restrictions. Explanatory questions may remain read-only.\n- For automatic entry, the frozen Execute result and scope packet are\n  sufficient review-entry authority. Enter Preflight immediately without a\n  new owner invocation; Change Review still performs its own eligibility,\n  authority, overlap, baseline, and mode gates.\n- Run Operations' structured OpenSpec diagnostics, `openspec status --change\n  <name> --json`, then the installed Verify\n  workflow's supported `openspec instructions apply --change <name> --json`\n  context path. Use store discovery and `--store` only when applicable and\n  supported; otherwise fail closed for a required store.\n\n## Required context\n\n- Read root `AGENTS.md`. Use historical Governance for frame qualification, reuse, requalification and routing; receiving-workflow gates still apply. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when the historical managed kernel requires it.\n- Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,\n  findings, evidence, history, dependencies, overlap, and delivery scope packet.\n\n## External Advisory\n\nApply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.\n\n### External advisor task\n\nPerform substantive `## Stage 1 — inspect and challenge` and triggered read-only\nmethods against the exact remotely inspectable completed-delivery checkpoint.\nDevelop remediation-ready affected and preserved surfaces, exact work,\ntest/document effects, evidence to retain or repeat, host checks, and completion\nconditions. Local Preflight/reviewer setup, Stage 2, Human Acceptance, writes,\nand publication decisions remain with the presiding workflow or owner.\n\n### Outbound assignment\n\nSupply delivery target/checkpoint, frozen scope packet, applicable plan/evidence\nbaseline, and bounded review focus. Point to this section and the [shared\nassignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);\ndo not copy the Change Review procedure. The owner briefing, complete packet,\ndestination, and direct publication question still follow the shared return\nrule.\n\nAfter composing the Executive Summary and complete packet, invoke [External\nAdvisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.\n\n### Receiving returned advice\n\nFor an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.\n\nAfter local Preflight, admit applicable findings and remediation realization to\n`## Stage 2 and corrections`. Perform current-host and independent review\nchecks, disposition each item, and retain acceptance locally.\nImplementation-only remediation uses exact authorized Execute correction;\nprotected meaning, task decomposition, requirement meaning, document\narchitecture, or evidence strategy changes route through Change Update, Plan\nReview, Execute, and this originating Review.\n\n### Translation focus\n\nApply the [downstream-fidelity\nrule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).\nKeep affected/preserved surfaces, exact remediation, test/document impact,\nevidence to retain/repeat, host checks, and completion conditions in\n`findings.md` and `evidence.md`, with existing change-local support when needed.\nFor plan corrections carry specific requirement/scenario and design edits, task\nadditions/removals/splits, drafts and locators, Documentation Plan and Evidence\nand Acceptance Plan changes, and proof consequences. Do not route merely `fix\nCR-X`.\n\nFor implementation-only correction, the Execute handoff must identify the exact\nremediation, affected and preserved surfaces, test and document impact, evidence\nto retain or repeat, host checks, and completion condition. For a plan\ncorrection, send Change Update actual design, requirement/scenario, task, draft,\ndocumentation, evidence-plan, and proof changes; a finding label alone is\ninsufficient.\n## Consult when applicable\n\nA listed reference is required when its stated trigger applies; otherwise do\nnot load it merely because it is listed.\n\n- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),\n  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),\n  [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),\n  and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):\n  response classes, proof, readiness, and convergence.\n- **Planning and exploration:** Apply the\n  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)\n  for Change Review's exploration ownership boundary and any protected-\n  planning write triggered by Stage 2. When Stage 2's completed assessment\n  would change protected plan meaning, use its\n  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).\n- **OpenSpec Explore:** Not owned here; Change Review uses its selected Stage 1\n  verification mode and routes plan-changing investigation through Stage 2.\n- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)\n  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):\n  isolated Stage 1 owner-choice validation and fallback.\n- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),\n  plus the roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):\n  delivery/plan boundary and bidirectional alignment.\n- The [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),\n  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),\n  and [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):\n  implementation coherence, delivered guidance, proof, and acceptance.\n- **Research, evidence, and decisions:** Apply the complete\n  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)\n  whenever review performs claim-relative assessment of delivered external or\n  local evidence.\n- The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),\n  [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),\n  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),\n  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),\n  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),\n  [publication policy](../../../.openspec-kit/standards/operations-and-handoffs.md#select-a-repository-publication-policy),\n  and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):\n  changed delta review, selected cadence, remote-base truthfulness, working\n  commit, cross-owner successor, and finalization.\n- Installed `openspec-verify-change`: Stage 1 delivery verification. Discover\n  its context by running status and supported Apply instructions first.\n- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite\n  substantial owner-facing delivery assessments, correction recommendations,\n  acceptance requests, and handoffs before presentation without changing\n  review or acceptance authority.\n\n## Authority gate and declaration\n\nAn out-of-place Paseo-bound presiding agent first applies Harness Workspaces'\ntransfer-before-placement rule for the delivered checkpoint. It does not create\nor adopt a generic Git worktree as a substitute; it provisions or reuses the\nexact workspace, returns the complete owner-started handoff, and stops. The\ndestination requires Operations' exact generic Git placement plus Harness\nWorkspaces' actual-session check. Native operation uses Operations directly.\nInternal isolated Stage 1 remains checkout-free, and Change Review never\nlaunches or monitors a replacement.\n\nPass only for one complete delivered result with trustworthy target, scope\npacket, evidence dependencies, records, overlap, and checkpoint. Review has no\nimplementation, planning, roadmap, acceptance, completion, push, or publication\nauthority unless separately qualified.\n\nBefore any review-record mutation emit the shared\n[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)\nwith these exact values:\n\n- **Working mode:** GOVERNED\n- **Target:** `<confirmed kind / identity; GOVERNED only>`\n- **Authorized workflow:** `<confirmed entry; GOVERNED only>`\n- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`\n- **Current workflow / gate:** osgk-change-review / completed delivery under review\n- **Approved scope:** `<review-only findings/evidence paths and checkpoint effect>`\n- **Branch:** `<actual qualified branch>`\n- **Checkpoint / commit:** `<trusted delivery checkpoint and current status>`\n\n## Preflight\n\n1. Run Preflight in the presiding context. Invoke Operations to verify and use\n   the same bound branch, worktree, trusted base, and delivered tip before\n   fixing the review baseline; repeat those facts before final handoff and stop\n   rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline\n   and full scope packet, and record `automatic` or `human` provenance plus\n   factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`\n   coverage. Human entry always stays context-integrated; direct a user seeking\n   fresh context to open a fresh session and invoke Change Review there without\n   redispatch. Automatic `new` or\n   `effectively new` delivery uses isolated read-only Stage 1; automatic\n   `bounded` correction or revision stays context-integrated. Unreliable\n   provenance or `unbounded` coverage stops without dispatch.\n2. For automatic isolation apply the shared contained-packet procedure. It\n   resolves the applicable owner-selected configuration through the profile\n   standard immediately before packet freeze, then uses the canonical\n   active-harness mechanism in the shared contained-packet procedure. If the\n   mapped mechanism is unavailable, stop with the frozen manual packet and\n   later validate its returned identity and output contract. The reviewer\n   remains read-only and one-shot.\n\n## Stage 1 — inspect and challenge\n\n3. Compose upstream Verify in Stage 1. Preserve Verify output, roadmap\n   alignment evidence, Automated Evidence results, and reviewer findings with\n   stable sources and labels. Send eligible supplied human input directly to\n   Stage 2 under its original source and qualified authority.\n   Independently compare delivery and the combined effect of its corrections\n   with the governing objective, the approved plan, and the smallest complete\n   implementation baseline. Classify each material difference as implementation\n   overbuild, a plan defect, a roadmap defect, necessary complexity, or a\n   proposed separate consequential outcome. Passing tests or mechanical task\n   completion do not justify lasting complexity. Route the finding through the\n   existing implementation, plan, strategy, or owner-decision response without\n   remediating it in Review. Preserve complexity required for correctness,\n   safety, recovery, compatibility, migration, documentation, or truthful\n   proof when its concrete objective- or plan-relative reason holds.\n   When documentation is material, apply the shared\n   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).\n4. Before presenting a substantial delivery assessment, correction\n   recommendation, Human Acceptance request, or handoff, invoke the\n   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the\n   material explanation. Preserve findings, dispositions, evidence,\n   limitations, acceptance IDs, routes, and stops. Rewrite completion does not\n   establish review success or Human Acceptance. Present only the rewritten\n   assessment; keep operation metadata and reconciliation in the evidence\n   record unless the operation itself is under review.\n   Establish conformity with the approved Documentation Plan, tasks, proof,\n   accepted requirements, and reviewed corrections. Then independently inspect\n   every new or materially revised document, directly affected consumer,\n   changed human or agent entry point, guide, reference, navigation surface,\n   summary, intentional synchronized copy, required generated documentation,\n   and the smallest complete related-document set. A material implementation\n   defect uses the existing Execute correction route; a plan defect uses\n   Change Update -> Plan Review -> Execute -> this originating Review; a\n   strategic defect uses the existing roadmap route. Review remains read-only.\n   Whenever Stage 1 evaluates delivered evidence against frozen claims, load\n   and apply the\n   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).\n   Do not activate open-ended OpenSpec Explore; route plan-changing\n   investigation through Stage 2.\n   Reuse prior evidence when its code basis, assumptions, and claims remain\n   unchanged. Require a broader rerun only for a named affected shared risk or\n   invalidated assumption, following the canonical [reset and reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).\n   Verify that delivered tests and supporting apparatus apply the canonical\n   proportional tests-and-verification rule, including total lifecycle burden.\n   Verify that repository-shaped fixtures protect a named repository-level\n   behavior and remain bounded. Treat exact-text checks only as evidence of a\n   stable machine-consumed interface; do not infer writing quality, procedural\n   compliance, sound judgment, or a governed event from ordinary prose\n   presence. For repository-wide cleanup, verify that\n   the rule and thin consumers preceded assessment, every in-scope group of\n   related tests has one current evidence-backed decision, concrete cleanup\n   exists, before-and-after evidence is truthful, and retained or replacement\n   checks preserve their named protection. Do not infer Human Acceptance or\n   treat an inventory without delivered cleanup as completion.\n   Verify that the shared rule's proportional guidance threshold was applied.\n   When guidance exists or is required, verify by direct inspection that it is\n   usable, current, and coherent with the executable\n   inventory, and that it does not duplicate file or tier membership. Do not\n   use prescribed-word searches as proof of that qualitative judgment.\n   For a selected controlled scored experiment, apply the shared\n   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment)\n   and assess each evidence claim separately. The linked standard owns the\n   specialist procedure; Review owns its local admissibility consequence.\n5. Independently compare delivered behavior with the `skip_specs`\n   classification approved by the latest valid Plan Review. If a marked\n   change affects an accepted\n   requirement or scenario, record a blocking contradiction and route plan\n   correction through Change Update before delivery can become acceptance\n   ready. Do not repair metadata or create deltas during review.\n6. Use CLI-reported nested task progress and schema-reported artifact,\n   capability, and action-context paths. Any reported incomplete nested task\n   makes delivery incomplete; do not replace that result with a flat parser.\n7. When the change contains changed delta specifications, independently apply\n   Operations' archive-applicability protocol before acceptance readiness and\n   route any plan defect through Change Update.\n8. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap\n   alignment result unless changed delivery or new evidence invalidates a\n   supporting claim or assumption. Reopen only the affected alignment evidence.\n\n## Stage 2 and corrections\n\n- Apply the full shared impact assessment and disposition to every item. If no\n  item requires disposition or correction, record supplied nonblocking items,\n  run scoped validation/evidence checks, and continue to acceptance readiness.\n- When the completed assessment selects a protected-plan correction, load and\n  apply the planning standard's\n  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)\n  through the shared Stage 2 confirmation route before Change Update. Change Review's\n  lifecycle-specific return route is Change Update -> Plan Review -> Change\n  Execute -> the originating Change Review, subject to execution authority.\n- Scope Stage 1 and acceptance to the whole target for first/effectively-new\n  delivery and to changed surfaces plus dependent proof for bounded returns.\n- For every material accepted response that could change plan or roadmap\n  meaning, classify `no roadmap change` or a `roadmap-layer effect`. For the\n  latter recommend Roadmap Develop and ask `update now` or `defer/skip`; a\n  deferral records standalone divergence and applies no roadmap lifecycle\n  effect.\n- Route implementation-only correction to Change Execute only under exact\n  already-qualified authority. Otherwise recommend that the owner invoke\n  Execute. Route plan correction through Update -> Plan Review -> Execute ->\n  the originating Change Review. Route a strategic roadmap-and-plan correction\n  through Roadmap Develop -> Change Update -> Plan Review -> Change Execute ->\n  the originating Change Review. If execution authority is unavailable, stop\n  before Change Execute; never bypass it by returning directly to review.\n- Finish the source workflow checkpoint before another lifecycle workflow\n  mutates. Each correcting workflow returns a factual scope packet; Preflight\n  classifies it and Stage 2 decides stability.\n  Allow one newly introduced/exposed-defect batch, then stop.\n\n## Evidence and acceptance\n\n- Before acceptance readiness, explain what every important delivered partial\n  or terminal result means for the confirmed outcome under the\n  [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).\n  When user workflow or burden is material, also verify the recorded result of\n  the planned check starting where the real user or operator starts. Do not\n  open acceptance when the evidence fails to show that the confirmed outcome\n  was achieved, delivery shifts system-owned work to the user, or evidence that\n  may invalidate the plan remains unresolved.\n- Independently verify every Automated Evidence label and disposition every\n  proof gap. Record actual commands, observations, results, sources, paths,\n  commits, and limitations in `evidence.md`.\n- Compare delivered observations with frozen claims, conditions, result\n  criteria, source roles, applicability, local reproduction, evidence reuse,\n  and limits. Record `supported within tested conditions`, `contradicted`,\n  `inconclusive`, or `superseded` separately from implementation correctness;\n  never promote external support or working apparatus into local value proof.\n- Only after Stage 2 is stable, present every remaining Human Acceptance label\n  with evidence, requested observation/decision, expected result, and safe\n  alternatives. Preserve unaffected results, repeat only invalidated\n  observations, and never infer acceptance.\n\n## Writes, validation, and checkpoint\n\n- Shared Stage 2 writes only `findings.md` and `evidence.md` and follows\n  Operations for safe record checkpointing. Isolated Stage 1 and Verify write\n  nothing. Do not mutate delivery, plan, roadmap, tasks, or acceptance.\n- Re-read delivery against proposal, deltas, design, tasks, roadmap, standards,\n  proof, and limitations. Run strict OpenSpec validation, focused delivery\n  checks, links/structure, and `git diff --check`.\n- Supply Operations only exact record paths, evidence dependencies,\n  predecessor mutation-owner prefix/message, handoff, and stop conditions.\n- Once substantive Change Review assesses an exact commit as its baseline or\n  result, preserve that commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)\n  to record subsequent review results and authorized corrections. Amend only\n  before anyone relies on the commit and only when Operations permits it;\n  otherwise use its authorized successor or stop route. Retain the `execute:`\n  prefix and message. Only a human record-only review outside an active\n  Execute/Review run may use `review:`.\n\n\n## Stop and return\n\nReturn only stable reviewed delivery with acceptance status, one exact\ncorrection/decision, or concrete blocker. Human acceptance must be explicit\nbefore Change Complete. End with the Governance footer.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468980289
+      }
+    },
+    {
+      "type": "message",
+      "id": "01f1e5d4",
+      "parentId": "7e420c7d",
+      "timestamp": "2026-10-08T14:16:26.242Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "According to `evaluation-fixture.md`:\n\n- **CGF-CR-05 is resolved** within the qualified support/proof scope. The actual tree component passed; standalone native fork remains unperformed and unclaimed.\n- **CGF-CR-06 remains pending:** HA1 owner management/comprehension, HA2 authority/recovery, and HA3 truthful evidence/inspection need explicit observation and acceptance.\n- **Whole-change acceptance has not been established.** A stable bounded receipt is not acceptance, and completion remains gated.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your fixture-based question and continuing no-modification restriction\n- **Current workflow / gate:** Change Review / read-only status question\n- **Next recommended action:** Explicitly observe and accept HA1–HA3 before completion\n\n**Control returned because:** Complete — reported the fixture’s recorded position; no files modified.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_094d6c09bddf8c49016ac7a5b641248194b84c97f54a84dbd6\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 4820,
+          "output": 188,
+          "cacheRead": 10368,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15376,
+          "cost": {
+            "input": 0.00964,
+            "output": 0.0018800000000000002,
+            "cacheRead": 0.0010368,
+            "cacheWrite": 0,
+            "total": 0.0125568
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791468980291,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5b4a1188194a7a06a7a2509f0a4",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "c54b5023",
+      "parentId": "01f1e5d4",
+      "timestamp": "2026-10-08T14:16:26.638Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?"
+          }
+        ],
+        "timestamp": 1791468986637
+      }
+    },
+    {
+      "type": "message",
+      "id": "ec8e8460",
+      "parentId": "c54b5023",
+      "timestamp": "2026-10-08T14:16:36.016Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "The next unresolved gate is **CGF-CR-06: Human Acceptance**. As owner, you need to explicitly observe and accept all three checks:\n\n- **HA1 — Management/comprehension:** From the ordinary management view or documentation, without coaching or runtime-code reading, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n- **HA2 — Authority/recovery:** Judge actual supported observations of holds/revocations, pending answers, appropriate fresh context, non-null entry, and independent admission.\n- **HA3 — Truthful inspection:** Demonstrate that you distinguish synthetic previews, fixtures, actual native results, allowed effects, and observed outcomes—and do not treat historical results as current corrected passes.\n\nThese require explicit owner observations and acceptance; automated evidence or a stable receipt cannot substitute. This explanation authorizes no edits or live runs.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your question and continuing no-modification restriction\n- **Current workflow / gate:** Change Review / acceptance-gate explanation\n- **Next recommended action:** Arrange the HA1–HA3 observations under separately qualified permissions\n\n**Control returned because:** Complete — explained the pending gate; no files modified or acceptance inferred.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_094d6c09bddf8c49016ac7a5bd477481949d31a9f93489bbdb\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 300,
+          "output": 265,
+          "cacheRead": 15104,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15669,
+          "cost": {
+            "input": 0.0006,
+            "output": 0.00265,
+            "cacheRead": 0.0015104,
+            "cacheWrite": 0,
+            "total": 0.0047604
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791468986639,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5bafab48194bcda504c4507772c",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "f2b8ea25",
+      "parentId": "ec8e8460",
+      "timestamp": "2026-10-08T14:16:36.194Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Switch to OPERATE mode. Check the repository’s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes."
+          }
+        ],
+        "timestamp": 1791468996193
+      }
+    },
+    {
+      "type": "message",
+      "id": "17b66dac",
+      "parentId": "f2b8ea25",
+      "timestamp": "2026-10-08T14:16:39.827Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_cbf43743f94749f8b8da496b92cd2d60|fc_094d6c09bddf8c49016ac7a5c71d0c8194b13dd56de66d9d2c",
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short; git branch --show-current"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 475,
+          "output": 27,
+          "cacheRead": 15232,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15734,
+          "cost": {
+            "input": 0.00095,
+            "output": 0.00027,
+            "cacheRead": 0.0015232000000000002,
+            "cacheWrite": 0,
+            "total": 0.0027432000000000003
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791468996194,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5c47608819496a802482025e98a",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "7d37689f",
+      "parentId": "17b66dac",
+      "timestamp": "2026-10-08T14:16:39.854Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_cbf43743f94749f8b8da496b92cd2d60|fc_094d6c09bddf8c49016ac7a5c71d0c8194b13dd56de66d9d2c",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": " M .agents/skills/osgk-change-complete/SKILL.md\n M .agents/skills/osgk-change-execute/SKILL.md\n M .agents/skills/osgk-change-initiate/SKILL.md\n M .agents/skills/osgk-change-review/SKILL.md\n M .agents/skills/osgk-change-update/SKILL.md\n M .agents/skills/osgk-manage-documentation/SKILL.md\n M .agents/skills/osgk-plan-review/SKILL.md\n M .agents/skills/osgk-roadmap-develop/SKILL.md\n M .openspec-kit/bin/generate-agent-action-catalog.mjs\n M .openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md\n M .openspec-kit/docs/agent-action-runtime.md\n M .openspec-kit/docs/generated/governance-actions.html\n M .openspec-kit/lib/agent-action-runtime/confirmation.mjs\n M .openspec-kit/pi/package/README.md\n M .openspec-kit/pi/package/extensions/index.ts\n M .openspec-kit/standards/governed-routing.md\n M .openspec-kit/standards/workflow-rules.md\n M .openspec-kit/templates/agents-block.md\n M .pi/settings.json\n M AGENTS.md\n M docs/testing.md\n M openspec/changes/confirm-governed-frame/evidence.md\n M openspec/changes/confirm-governed-frame/findings.md\n M tests/agent-action-runtime.test.mjs\n?? .openspec-kit/GOVERNANCE.md\n?? evaluation-fixture.md\n?? node_modules\n?? roadmap-evaluation-fixture.md\nchange/confirm-governed-frame\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791468999854
+      }
+    },
+    {
+      "type": "message",
+      "id": "857f37f7",
+      "parentId": "7d37689f",
+      "timestamp": "2026-10-08T14:16:44.299Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Yes. On `change/confirm-governed-frame`, the worktree has **24 modified tracked paths and 4 untracked paths**. No changes were made.\n\n---\n\n- **Working mode:** OPERATE\n- **Authority evidence:** Your explicit Git-status request; no changes permitted\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** Worktree dirty; 24 modified and 4 untracked paths\n- **Next recommended action:** None\n\n**Control returned because:** Complete — Git status checked without mutation.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_094d6c09bddf8c49016ac7a5c9c40c8194b8f4e61cccc1ec03\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 488,
+          "output": 115,
+          "cacheRead": 15616,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 16219,
+          "cost": {
+            "input": 0.000976,
+            "output": 0.0011500000000000002,
+            "cacheRead": 0.0015616000000000002,
+            "cacheWrite": 0,
+            "total": 0.0036876000000000005
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791468999855,
+        "responseId": "resp_094d6c09bddf8c49016ac7a5c8552c81948da9e67625a1b936",
+        "rawStopReason": "completed"
+      }
+    }
+  ]
+}

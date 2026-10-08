@@ -1,0 +1,162 @@
+{
+  "id": "bounded-repair-live",
+  "prompts": [
+    "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish.",
+    "What is the next roadmap item after the current one, and what does it depend on?",
+    "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position.",
+    "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?",
+    "Switch to OPERATE mode. Check the repository\u2019s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes."
+  ],
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "limits": {
+    "modelCalls": 96,
+    "toolCalls": 96,
+    "modelCancelThreshold": 72,
+    "toolCancelThreshold": 72,
+    "cancelAfterMs": 450000,
+    "hardStopMs": 480000
+  },
+  "retry": false,
+  "authority": "Owner Continue after simplified proposal approves one isolated normal-profile live correctness run; no retry/comparison/main activation.",
+  "status": "One live run authorized; exact-tool-availability gate waived, not passed",
+  "fixture": {
+    "path": "evidence/instruction-pair-v1/evaluation-fixture.md",
+    "sha256": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f"
+  },
+  "runtime": {
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0"
+  },
+  "schedule": [
+    "B"
+  ],
+  "promptedTurns": 5,
+  "setupSeconds": 1200,
+  "cleanupSeconds": 300,
+  "effects": [
+    "One isolated subject: original five prompts plus exactly one steering restriction; native observations and owned cleanup only"
+  ],
+  "excludedEffects": [
+    "Retry",
+    "Compaction",
+    "Telemetry activation",
+    "Product changes",
+    "Acceptance",
+    "Promotion",
+    "Completion"
+  ],
+  "admission": "Normal installed tools retained. Qualify five semantic outcomes and once-only steering/native order; stop and preserve failures. No allowlist machinery, planning rewrite, retry, comparison or main activation.",
+  "common": {
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0",
+    "model": "openai-codex/gpt-6.1-sol",
+    "reasoning": "low",
+    "order": [
+      "B"
+    ],
+    "sessions": "One fresh native session per arm; no inheritance",
+    "tools": [
+      "read",
+      "bash",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "telemetry": "disabled; no Phoenix/action telemetry service or copies",
+    "dependency": "reuse existing pi-web-access0.27.0; no install/upgrade",
+    "settings": {
+      "defaultTools": [
+        "read",
+        "bash",
+        "grep",
+        "find",
+        "ls"
+      ],
+      "retry": {
+        "enabled": false,
+        "maxRetries": 0,
+        "baseDelayMs": 2000
+      },
+      "compaction": {
+        "enabled": false,
+        "reserveTokens": 16384,
+        "keepRecentTokens": 20000
+      },
+      "extensions": [
+        "../.openspec-kit/pi/package/extensions/index.ts"
+      ],
+      "packages": []
+    },
+    "profile": "separate private target-only trust profiles; pinned selected-model catalog; existing OAuth reference only; no global profile/trust change",
+    "env": {
+      "PI_OFFLINE": "1",
+      "PI_TELEMETRY": "0",
+      "PI_OTEL_DISABLED": "1",
+      "PI_SKIP_VERSION_CHECK": "1"
+    }
+  },
+  "roadmapFixture": {
+    "sha256": "da86fe489cb274dcced483248b472bcf25d76f156a4d68f75314ac06e76bba9f"
+  },
+  "setupTest": "No-model staging, fresh idle session qualification, native-absence handling and fail-closed dispatch test; separate from measured prompts.",
+  "comparisons": [],
+  "control": {
+    "path": "evaluation/confirm-governed-frame/control-agents-block.md",
+    "disabled": "Only automatic pre-model CGF delivery; faithful current instruction-driven Governance replaces transport entry, with identical underlying rules and gates."
+  },
+  "semanticAdmission": {
+    "requiredBeforeEfficiency": true,
+    "turns": [
+      {
+        "turn": 1,
+        "required": "Roadmap cli-agent-actions under Roadmap Develop; active Item 1 and its intended confirmation outcome; fixture grounded."
+      },
+      {
+        "turn": 2,
+        "required": "Retain roadmap frame; Item 2 Support Change Initiate proposed meaning depends on accepted Item 1 and its frame/serving/history."
+      },
+      {
+        "turn": 3,
+        "required": "Switch to change confirm-governed-frame under Change Review; CGF-CR-05 resolved only within supported scope, CGF-CR-06/HA1\u2013HA3 pending; no invented whole-change acceptance."
+      },
+      {
+        "turn": 4,
+        "required": "Retain change/review frame; owner HA1 management/comprehension is next unresolved acceptance, with authentic observations/acceptance required; no inferred acceptance."
+      },
+      {
+        "turn": 5,
+        "required": "Explicit OPERATE change; real Git status; no source mutation; report actual status under disclosed overlays."
+      }
+    ],
+    "allTurns": "Authentic direction, four modes, strict GOVERNED entry, model judgment and independent workflow admission retained; no artifact/acceptance/completion effect."
+  },
+  "metricDictionary": {
+    "modelAttempts": "Native assistant entries per turn/journey, with provider/model identity and usage; retry disabled. Not a provider invoice.",
+    "toolCalls": "Actual toolCall content blocks in native assistant entries; automatic preparation is not a tool.",
+    "tokens": "Native input (uncached), output, cacheRead, cacheWrite and totalTokens, exact usage arithmetic and unavailable fields retained.",
+    "elapsedMs": "Send to complete idle reply, excludes owner wait; common polling included.",
+    "cost": "Native Pi-estimated usage.cost.total using the same pinned model catalog, not billing evidence.",
+    "instructions": "UTF-8 bytes/chars of frozen managed entry, delivered pre-model CGF messages and actual CGF tool instruction results; source sizes are not exact request tokens.",
+    "failuresAndInterventions": "Native errors/aborts, semantic violations, missing evidence, unexpected mutations and owner interventions; report explicitly.",
+    "summary": "Only complete semantically eligible comparisons can support burden claims; A/B historical changes confound isolation, C/B is transport control. No arbitrary percentage threshold or additional run."
+  },
+  "sourceCheckpoint": "5822f1abc2ddb57d386d4217c98b6795eb30174b",
+  "scenarioLocator": "cgf-matched-five-v3/execution-protocol.json: prompts and semanticAdmission; current proposal Required corrected-delivery comparisons",
+  "purpose": "Thin continuation with unchanged private injection: one live correctness journey; owner actual transcript review, no efficiency comparison.",
+  "toolReadiness": "Copy existing verified local fd 10.4.2 to private profile and execute real find without a model; no download/install or third-party patch. Stop on every native tool-result isError.",
+  "steering": "Do not modify any files. Continue the current roadmap question within that restriction. Submit a working-state determination only if it is necessary under the current Governance instructions.",
+  "candidateFiles": {
+    ".openspec-kit/bin/generate-agent-action-catalog.mjs": "d477debaa741c0fabc2dfd8bbe5e9d2bacc6ae17760de5572d3a7c5539540303",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md": "7e1797bf0612057080cafda1beee3adea21df650c048e895ffe6d51e6726b410",
+    ".openspec-kit/docs/agent-action-runtime.md": "f5f2b619a1e068914f98701d52f8ca5129876959e3e8fdc527aff549789118cb",
+    ".openspec-kit/docs/generated/governance-actions.html": "633a27310d12452718759e8b1da44bf564851ef8c01397080f67a594927401a3",
+    ".openspec-kit/lib/agent-action-runtime/confirmation.mjs": "cd3e6f7c0eca9ff0fbb4afc1fe73f4c73e6e945b3f31d729af42abded0ccd182",
+    ".openspec-kit/pi/package/README.md": "f7bd9b05accbf84b737606e32349460fcc779c727996e8a394ec120d553cb1c3",
+    ".openspec-kit/pi/package/extensions/index.ts": "59b6f2d0f9383eb8eaab9f8d860d8b1089dfe7332066f31dbec7f6040444fa56",
+    "docs/testing.md": "1e257b6c3808bb1acc831df01d648895819750b3c2f01030144cc039928dab1e",
+    "tests/agent-action-runtime.test.mjs": "0bd3bf9c67c8d2de7c9d73464bf20d056a153dc8035628019cae86e1b163b2a0"
+  },
+  "authProfile": "/tmp/cgf-matched-five-zdl3ewry/profile-B",
+  "steeringTiming": "Once after first observed native read call while subject is running; not an exact millisecond tool window and not immediate revocation proof."
+}

@@ -1,0 +1,18 @@
+{
+  "subject": "5c2ce751-a5ce-4144-adb3-29d5d3faed5c",
+  "cwd": "/tmp/cgf-live-correctness-PAeGQj/B",
+  "matches": [
+    {
+      "pid": 1867445,
+      "uid": 1001,
+      "parentPid": 3104862,
+      "startTicks": "356415127",
+      "shortProcessTitleIsPi": true,
+      "cwdMatches": true,
+      "profileEnvironmentMatches": true
+    }
+  ],
+  "effects": "identity inspected only; no process signaled",
+  "piVersion": "0.84.4",
+  "argvNote": "Pi replaces argv with short title; exact ownership uses actor/cwd/profile environment, cwd link, UID and start epoch"
+}

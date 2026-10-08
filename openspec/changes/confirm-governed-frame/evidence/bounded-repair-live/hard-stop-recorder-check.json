@@ -1,0 +1,9 @@
+{
+  "selectedPids": [
+    1874216
+  ],
+  "wrongEpochRefused": true,
+  "wrongSubjectRefused": true,
+  "signal": "recording callback only; no process signaled",
+  "liveTermination": "unobserved"
+}

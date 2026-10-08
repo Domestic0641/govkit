@@ -14,7 +14,7 @@ import {familyCatalog,renderAction} from '../.openspec-kit/lib/agent-action-runt
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
-import {renderControlReturnFooter} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
+import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 
 const capturedCalls=[];
 const root=resolve('.');
@@ -58,7 +58,13 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
  const ctx={cwd:fixture,sessionManager:manager};
  return {manager,events,tool:tools.get('bash'),ctx,async call(operation='',value,options={}) {
    const id='native-fixture-call-'+(++serial);
-   const command=value===undefined?`./osgk governance.confirm-frame ${operation}`:`./osgk governance.confirm-frame ${operation} --state - <<'CGF_INPUT'\n${JSON.stringify(value)}\nCGF_INPUT`;
+   const quote=value=>"'"+String(value).replaceAll("'", "'\"'\"'")+"'";
+   const flags=value===undefined?[]:['--mode',value.workingMode];
+   if(value?.frame) {
+    flags.push('--target',value.frame.target.identity,'--entry',value.frame.authority.authorizedEntry,'--provenance',value.frame.authority.provenance.join('\n'));
+    if(value.frame.target.roadmap)flags.push('--roadmap',value.frame.target.roadmap);
+   }
+   const command=`./osgk governance.confirm-frame ${operation} ${flags.map(quote).join(' ')}`;
    let result,error;
    try {result=await this.tool.execute(id,{command,timeout:10},undefined,undefined,ctx);}catch(e){error=e;}
    let terminalPersistenceFailure=null;
@@ -67,7 +73,7 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
      catch(failure) {terminalPersistenceFailure=failure.code??failure.message;}
    }
    capturedCalls.push({toolCallId:id,operation:operation||'retrieve',authoredInput:value??null,syntheticAppendFailure:appendFailure,terminalPersistenceFailure,syntheticSourceDrift:Boolean(options.sourceDrift),invocationRecord:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data??null,terminalResultOmitted:Boolean(options.lostResult),stdout:result?.content?.[0]?.text??'',error:error?.message??null,structuredResult:result?.details?.osgk??error?.osgk??null});
-   return {id,result,error,record:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action').at(-1)?.data};
+   return {id,result,error,record:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data};
  }};
 }
 async function beforeTurn(h, prompt = 'Synthetic owner direction') {
@@ -87,7 +93,7 @@ test('four-mode semantic union rejects scope, frame leaks and approval tokens',(
 });
 test('minimal definitions and safe sources share one pure renderer',async()=>{
  const {action,sourcePaths}=await loadAction(fixture);
- assert.equal(Object.keys(action.actions).length,7);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
+ assert.equal(Object.keys(action.actions).length,9);assert.ok(sourcePaths.includes('.openspec-kit/config/agent-actions/governance/command.mjs'));
  for(const child of Object.values(action.actions)) {
   assert.ok(Array.isArray(child.facts));
   const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
@@ -95,9 +101,9 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
   if(child.id.startsWith('governance.continue-'))for(const rule of child.rules.filter(r=>r.delivery==='reference'))assert.ok(text.includes(rule.anchor));
  }
  assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
- assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,7);
- const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml'),original=await readFile(child,'utf8');
- try {await writeFile(child,original.replace('governance.continue-frame','governance.resolve-frame'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
+ assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,9);
+ const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml'),original=await readFile(child,'utf8');
+ try {await writeFile(child,original.replace('governance.continue-governed','governance.resolve-frame'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
  const pure=spawnSync(join(fixture,'osgk'),['actions','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
  assert.equal(pure.status,0,pure.stderr);
  assert.equal(execFileSync('git',['status','--porcelain'],{cwd:fixture,encoding:'utf8'}).trim(),'?? node_modules/');
@@ -119,7 +125,7 @@ test('ordinary native bash round trip records typed result and one-call continua
  assert.equal(establish.record.result.determination.workingMode,'governed');
  assert.ok(Buffer.byteLength(JSON.stringify(establish.record))<=64*1024);
  const continued=await h.call();assert.ifError(continued.error);
- assert.match(continued.result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
+ assert.match(continued.result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
  assert.equal(continued.record.result.kind,'instructions-served');
  assert.equal(continued.record.result.semanticApplicability,'not-recorded');
  assert.equal(continued.record.result.determination,null);
@@ -131,13 +137,13 @@ test('ordinary native bash round trip records typed result and one-call continua
 });
 test('matching resume/reload can continue; new/fork/tree remain fresh',async()=>{
  const h=harness();await h.call('establish',semantic('governed'));await h.call('establish',semantic('direct'));
- const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
- h.events.get('session_tree')({});const tree=await h.call();assert.match(tree.result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
- await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'resume'});
- assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
- h.events.get('session_start')({reason:'reload'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-frame/);
- h.events.get('session_start')({reason:'new'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
- await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'fork'});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ const direct=await h.call();assert.match(direct.result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ h.events.get('session_tree')({}, h.ctx);const tree=await h.call();assert.match(tree.result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'resume'}, h.ctx);
+ assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ h.events.get('session_start')({reason:'reload'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.continue-(?:governed|operate|direct|read-only)/);
+ h.events.get('session_start')({reason:'new'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ await h.call('establish',semantic('operate'));h.events.get('session_start')({reason:'fork'}, h.ctx);assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  h.events.get('session_before_fork')({});assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
 test('missing or failed native history does not refuse a valid current determination',async()=>{
@@ -146,7 +152,7 @@ test('missing or failed native history does not refuse a valid current determina
  assert.equal(result.result.details.osgk.determination.workingMode,'read-only');
  assert.equal(result.result.details.osgk.historyRecorded,'unknown');
  assert.match((await failed.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
- failed.events.get('session_start')({reason:'resume'});assert.match((await failed.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
+ failed.events.get('session_start')({reason:'resume'}, failed.ctx);assert.match((await failed.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
  const ephemeral=harness({ephemeral:true});assert.ifError((await ephemeral.call('establish',semantic('operate'))).error);
  assert.match((await ephemeral.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
@@ -155,7 +161,8 @@ test('lost native result, duplicate identity, source drift, malformed records an
  const records=h.manager.getBranch().filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
  const options={sessionId:h.manager.getSessionId(),worktree:fixture,resultCallIds:[established.id],sourceIdentity:established.record.sourceIdentity};
  assert.equal(projectHistory(records,options).determination.workingMode,'governed');
- for(const change of [{resultCallIds:[]},{worktree:'/another-worktree'},{sessionId:'different-session'},{sourceIdentity:'0'.repeat(64)}])assert.equal(projectHistory(records,{...options,...change}).available,false);
+ for(const change of [{resultCallIds:[]},{worktree:'/another-worktree'},{sessionId:'different-session'},])assert.equal(projectHistory(records,{...options,...change}).available,false);
+ assert.equal(projectHistory(records,{...options,sourceIdentity:'0'.repeat(64)}).determination,null);
  assert.equal(projectHistory([...records,{...records[0],id:'duplicate'}],options).available,false);
  assert.equal(projectHistory([{id:'torn',data:{schema:'osgk-action-invocation/v1'}}],options).available,false);
  assert.throws(()=>validateActionInvocation({...established.record,inputs:{rawCommand:'secret'}}));
@@ -174,7 +181,8 @@ test('unbridged and malformed adapters use fresh current checks without invented
   const context=await nativeContext(fixture,{...(raw?{OSGK_PI_ACTION_CONTEXT:raw}:{})});assert.equal(context.verified,false);
  }
  const h=harness();const result=await h.call('establish',{workingMode:'bad'});assert.ok(result.error);
- assert.equal(result.record.result.kind,'error');assert.equal(result.record.result.code,'establishment-schema-invalid');assert.equal(result.record.result.determination,null);
+ assert.equal(result.record,undefined);assert.match(result.error.message,/establishment-mode-invalid/);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,0);
 });
 
 test('current determination survives post-append ambiguity, and stale preparation is rejected',async()=>{
@@ -183,8 +191,8 @@ test('current determination survives post-append ambiguity, and stale preparatio
  assert.equal(good.result.details.osgk.historyRecorded,'unknown');
  assert.ok(ambiguous.manager.getBranch().some(e=>e.customType==='osgk.action'));
  assert.match((await ambiguous.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
- const h=harness();await h.call('establish');
- const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml'),original=await readFile(path,'utf8');
+ const h=harness();await h.call();
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml'),original=await readFile(path,'utf8');
  try {
   await writeFile(path,original+'# Synthetic source drift\n');
   const stale=await h.call('establish',semantic('direct'),{sourceDrift:true});assert.ok(stale.error);assert.match(stale.error.message,/working-source-context-changed/);
@@ -201,10 +209,15 @@ test('compact limits and optional telemetry exclude private payload without netw
  const envelope={schema:'osgk-pi-action-context/v1',piVersion:'0.84.4',sessionId:h.manager.getSessionId(),sessionFile:h.manager.getSessionFile(),headerId:h.manager.getHeader().id,toolCallId:'fixture-valid-call',cwd:fixture,leafId:null,ancestors:[],eventReason:'fixture',forceFreshContext:false,history:null,paseoAgent:null};
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify(envelope)})).verified,true);
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:'/another'})})).verified,false);
- const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(65536)]}}});
+ const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}});
  assert.ifError(large.error);
  assert.equal(large.result.details.osgk.determination.workingMode,'governed');
  assert.equal(large.result.details.osgk.historyRecorded,false);
+ const beforeCount=h.manager.getBranch().filter(e=>e.customType==='osgk.action').length;
+ const oversized=semantic('governed');oversized.frame.authority.provenance=['x'.repeat(65536)];
+ const rejected=await h.call('establish',oversized);assert.ok(rejected.error);assert.equal(rejected.record,undefined);
+ assert.match(rejected.error.message,/action-entry-too-large/);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,beforeCount,'oversized argv refuses before a new native append');
 });
 test('existing shared serving can serve a disposable non-Governance action without another engine',async()=>{
  const loaded=await loadAction(fixture);
@@ -244,8 +257,9 @@ test('all three target kinds retain compatible entry checks and mismatches refus
  for(const [kind,identity,entry] of [['change','confirm-governed-frame','osgk-change-execute'],['roadmap','strategy','osgk-roadmap-develop'],['improvement','opportunity','osgk-improvement-capture']]) {
   const h=harness(),value={workingMode:'governed',frame:{target:{kind,identity},authority:{authorizedEntry:entry,provenance:['Synthetic current owner direction.']}}};
   assert.ifError((await h.call('establish',value)).error);
-  const wrong=await h.call('establish',{...value,frame:{...value.frame,authority:{...value.frame.authority,authorizedEntry:kind==='change'?'osgk-roadmap-develop':'osgk-change-execute'}}});
-  assert.ok(wrong.error);
+  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+  const wrong={...value,frame:{...value.frame,authority:{...value.frame.authority,authorizedEntry:kind==='change'?'osgk-roadmap-develop':'osgk-change-execute'}}};
+  await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>wrong,{native:{verified:false,reason:'Explicit-kind compatibility fixture'}}));
  }
 });
 test('native anchor ordering and declared single-execution concurrency refuse ambiguity',async()=>{
@@ -299,8 +313,9 @@ test('routing and action assembly reuse facts; consequential recheck is explicit
 });
 test('typed failures select no recovery action and adapter reports actual write outcomes',async()=>{
  const h=harness();const bad=await h.call('establish',{workingMode:'bad'});
- assert.ok(bad.error);assert.equal(bad.record.action,null);assert.equal(bad.record.route,null);
- const failure=JSON.parse(bad.error.message);assert.equal(failure.status,'error');assert.equal(failure.effects[0].attempted,true);assert.equal(failure.effects[0].outcome,'performed');assert.equal(failure.historyRecorded,true);
+ assert.ok(bad.error);assert.equal(bad.record,undefined);
+ const failure=JSON.parse(bad.error.message.split('\n\nCommand exited')[0]);assert.equal(failure.status,'error');assert.deepEqual(failure.effects,[]);assert.match(failure.knownOutcome,/before semantic serving/);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,0);
  assert.ok(!bad.error.message.includes('Action: governance.recover-result'));
  const good=await h.call('establish',semantic('read-only'));
  assert.equal(good.record.action,'governance.after-validation-read-only');
@@ -323,7 +338,7 @@ test('declared rules are served as bodies or deduplicated references and anchors
   const rendered=await renderAction(fixture,action,action.inputs?{placement:'Fixture placement'}:{});
   for(const rule of action.rules.filter(rule=>rule.delivery==='include')) {
    const section=instructionSection(await readFile(join(fixture,rule.path),'utf8'),rule.anchor,true);
-   const delivered=section;
+   const delivered=nestInstructionHeadings(section);
    assert.equal(rendered.split(delivered).length-1,1,action.id+' included '+rule.anchor);
   }
   for(const rule of action.rules.filter(rule=>rule.delivery==='reference')) {
@@ -331,26 +346,26 @@ test('declared rules are served as bodies or deduplicated references and anchors
    assert.equal(rendered.split(']('+locator+')').length-1,1,action.id+' '+rule.anchor);
   }
  }
- const declared=loaded.action.actions['governance.continue-frame'];
- const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'working-mode-transition-approval',delivery:'reference'};
+ const declared=loaded.action.actions['governance.continue-governed'];
+ const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'frame-decision-rules',delivery:'reference'};
  const original={...declared,rules:[reference]};
- const continuation=loaded.action.actions['governance.continue-frame'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,1);assert.ok((await renderAction(fixture,continuation)).includes('Referenced rules:'));
- const locator='../../../../standards/governed-routing.md#working-mode-transition-approval';
+ const continuation=loaded.action.actions['governance.continue-governed'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,2);assert.ok(!(await renderAction(fixture,continuation)).includes('Referenced rules:'));
+ const locator='../../../../standards/governed-routing.md#frame-decision-rules';
  const baseline=await renderAction(fixture,original);
- const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'working-mode-transition-approval',true);
+ const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'frame-decision-rules',true);
  assert.ok(!baseline.includes(referenceBody));
  assert.ok(baseline.includes(locator));
- const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='working-mode-transition-approval')});
+ const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='frame-decision-rules')});
  assert.ok(!removed.includes(locator));assert.notEqual(baseline,removed);
  const duplicates=await renderAction(fixture,{...original,rules:[...original.rules,original.rules.at(-1)]});
  assert.equal(duplicates,baseline);
  const path=join(fixture,original.declaration),source=await readFile(path,'utf8');
- try {await writeFile(path,source.replace('compact-frame-assessment','not-a-real-anchor'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
+ try {await writeFile(path,source.replace('frame-decision-rules','not-a-real-anchor'));await assert.rejects(loadAction(fixture),/missing.*anchor|anchor.*missing|instruction.*section/);}
  finally {await writeFile(path,source);}
 });
 
 test('owner visible-fact edit preserves continuation route without command edits',async()=>{
- const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml');
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-governed.yaml');
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
@@ -388,15 +403,15 @@ test('exposed structural schemas match current native records and reject malform
  const projection=projectHistory(entries,{sessionId:h.manager.getSessionId(),worktree:fixture,resultCallIds:[call.id],sourceIdentity:call.record.sourceIdentity});
  validatePublicSchemaValue(projection,historySchema);
  assert.throws(()=>validatePublicSchemaValue({...projection,priorDeterminationRef:{entryId:42,invocationId:'valid'}},historySchema));
- const bad=await h.call('establish',{workingMode:'bad'});validatePublicSchemaValue(bad.record,schema);assert.equal(bad.record.result.code,'establishment-schema-invalid');
+ const bad=await h.call('establish',{workingMode:'bad'});assert.equal(bad.record,undefined);assert.match(bad.error.message,/establishment-mode-invalid/);
 });
 
 
 test('reopened matching native session resumes through the existing history validator',async()=>{
  const original=harness();assert.ifError((await original.call('establish',semantic('governed'))).error);
  const resumed=harness({existingManager:SessionManager.open(original.manager.getSessionFile())});
- resumed.events.get('session_start')({reason:'resume'});
- const continued=await resumed.call();assert.ifError(continued.error);assert.equal(continued.record.action,'governance.continue-frame');
+ resumed.events.get('session_start')({reason:'resume'}, resumed.ctx);
+ const continued=await resumed.call();assert.ifError(continued.error);assert.equal(continued.record.action,'governance.continue-governed');
  assert.equal(continued.record.native.sessionId,original.manager.getSessionId());
 });
 
@@ -410,7 +425,8 @@ test('replacement continuity projection preserves verified history and rejects e
  }
  assert.equal(projectHistory([...entries,{...entries[0],id:'duplicate-invocation'}],options).determination,null);
  assert.equal(projectHistory([{id:'malformed',data:{}}],options).determination,null);
- const error=await h.call('establish',{workingMode:'bad'});
+ const invalid=semantic('governed');invalid.frame.target.identity='missing-existing-target';
+ const error=await h.call('establish',invalid);assert.ok(error.record&&error.record.result.kind==='error');
  const later=h.manager.getBranch();const records=later.filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
  assert.equal(projectHistory(records,{...options,ancestorIds:later.map(e=>e.id),resultCallIds:[call.id,error.id]}).determination,null);
 });
@@ -418,7 +434,7 @@ test('replacement continuity projection preserves verified history and rejects e
 test('replacement startup reuses verified persisted matching session',async()=>{
  const original=harness();assert.ifError((await original.call('establish',semantic('governed'))).error);
  const replacement=harness({existingManager:SessionManager.open(original.manager.getSessionFile())});
- replacement.events.get('session_start')({reason:'startup'});
+ replacement.events.get('session_start')({reason:'startup'}, replacement.ctx);
  const observed=await replacement.call();assert.ifError(observed.error);
  assert.equal(replacement.manager.getSessionId(),original.manager.getSessionId());
  assert.notEqual(observed.record.route.id,'fresh');
@@ -446,14 +462,12 @@ test('confirmation entry and literal procedure have one owner with no retired-an
  const template=await readFile(join(root,'.openspec-kit/templates/agents-block.md'),'utf8');
  const agents=await readFile(join(root,'AGENTS.md'),'utf8');
  assert.equal(agents.slice(agents.indexOf('<!-- BEGIN OPENSPEC GOVERNANCE KIT -->'),agents.indexOf('<!-- END OPENSPEC GOVERNANCE KIT -->')+'<!-- END OPENSPEC GOVERNANCE KIT -->'.length),template.trim());
- for(const boundary of ['automatic pre-model Governance','healthy','unresolved confirmation','consumed','superseded','unreconstructable'])assert.ok(template.includes(boundary),boundary);
- const loaded=await loadAction(fixture),action=loaded.action.actions['governance.resolve-frame'];
- assert.deepEqual(action.rules.map(rule=>rule.anchor),['determine-the-current-working-mode-and-governed-frame','establish-a-governed-frame']);
+ const loaded=await loadAction(fixture),action=loaded.action.actions['governance.establish-frame'];
+ assert.deepEqual(action.rules.map(rule=>rule.anchor),['frame-decision-rules']);
+ assert.ok(!(loaded.action.actions['governance.resolve-frame']));
  const source=await readFile(join(fixture,action.procedure),'utf8'),served=await renderAction(fixture,action);
- const clause=source.split('\n\n').find(paragraph=>paragraph.startsWith('If the intended mode, target, entry'));
- assert.ok(clause);assert.equal(served.split(clause).length-1,1);
- for(const meaning of ['pause work that depends on the answer','inspect only what is needed','do not edit or dispatch dependent work in parallel','Governance clarification:'])assert.ok(clause.includes(meaning),meaning);
- for(const meaning of ['Approval authorizes only the proposed step','rejection grants none','ask a new explicit question','even if session recording is unavailable'])assert.ok(source.includes(meaning),meaning);
+ assert.ok(served.includes(nestInstructionHeadings(source.trim())),'complete canonical procedure is delivered');
+ assert.ok(source.includes('Governance clarification: <specific question>?'),'machine marker remains canonical');
  const {readdir}=await import('node:fs/promises');
  const paths=['AGENTS.md','.openspec-kit/templates/agents-block.md','.openspec-kit/standards/workflow-rules.md','.openspec-kit/standards/governed-routing.md','.openspec-kit/lib/agent-action-runtime/governance-family.mjs'];
  for(const name of await readdir(join(root,'.agents/skills')))if(name.startsWith('osgk-'))paths.push('.agents/skills/'+name+'/SKILL.md');
@@ -509,18 +523,18 @@ test('identifier display separates packet classes and distinguishes confirmed de
 });
 
 test('pre-model first-request context has truthful origin and fresh/direct/healthy behavior',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'});
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);
  const initial=await beforeTurn(h);
  assert.match(initial.message.content,/governance.establish-frame/);
- assert.match(initial.message.content,/establish --state -/);
+ assert.match(initial.message.content,/establish --mode/);
  assert.doesNotMatch(initial.message.content,/--state <JSON>/);
  const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
  assert.equal(auto.native.origin,'pre-model');assert.ok(auto.native.deliveryId);assert.ok(!Object.hasOwn(auto.native,'toolCallId'));
  assert.equal(auto.result.semanticApplicability,'not-recorded');
  assert.equal(h.manager.getBranch().filter(e=>e.message?.role==='toolResult').length,0);
  assert.equal((await h.call('establish',semantic('governed'))).record.result.determination.workingMode,'governed');
- const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-frame/);
- assert.ok(healthy.message.content.includes("establish --state -"));
+ const healthy=await beforeTurn(h,'Continue');assert.match(healthy.message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+ assert.ok(healthy.message.content.includes("establish --mode"));
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
@@ -529,38 +543,38 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,2);
  assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'),all.filter(m=>m.customType!=='osgk.cgf'));
  const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
- assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-frame/);
- const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'});
- assert.match((await beforeTurn(reopened)).message.content,/governance.continue-frame/);
+ assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
+ const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
+ assert.match((await beforeTurn(reopened)).message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
 });
 test('exact Governance questions consume once; failed or interrupted turns cannot revive them',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);const q=assistantQuestion(h);
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);const q=assistantQuestion(h);
  assert.equal(await beforeTurn(h,'target-a'),undefined);
  const consumed=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed');assert.equal(consumed.length,1);assert.equal(consumed[0].data.questionId,q);
  assert.equal((await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages.filter(m=>m.customType==='osgk.cgf').length,0);
  const failure=await h.call('establish',{workingMode:'unknown'});assert.ok(failure.error);
  assert.match((await beforeTurn(h,'Try again')).message.content,/governance.establish-frame/);
- const interrupted=harness();interrupted.events.get('session_start')({reason:'startup'});await beforeTurn(interrupted);assistantQuestion(interrupted);
+ const interrupted=harness();interrupted.events.get('session_start')({reason:'startup'}, interrupted.ctx);await beforeTurn(interrupted);assistantQuestion(interrupted);
  assert.equal(await interrupted.events.get('before_agent_start')({prompt:'answer before native append'},interrupted.ctx),undefined);
  assert.match((await beforeTurn(interrupted,'after interruption')).message.content,/governance.establish-frame/);
 });
 test('renewal requires a new exact completed question; workflow/quoted/errored text is not pending',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);const first=assistantQuestion(h);
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);const first=assistantQuestion(h);
  assert.equal(await beforeTurn(h,'unclear'),undefined);const second=assistantQuestion(h,'Governance clarification: Which workflow do you authorize?');
  assert.notEqual(first,second);assert.equal(await beforeTurn(h,'Change Review'),undefined);
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed').length,2);
  for(const [text,reason] of [['Which workflow gate?','stop'],['> Governance clarification: Which target?','stop'],['Governance clarification: Which target?','error']]) {
-  const other=harness();other.events.get('session_start')({reason:'startup'});await beforeTurn(other);assistantQuestion(other,text,reason);
+  const other=harness();other.events.get('session_start')({reason:'startup'}, other.ctx);await beforeTurn(other);assistantQuestion(other,text,reason);
   assert.ok((await beforeTurn(other,'answer')).message);
  }
 });
 test('question consumption fails closed on ambiguous append and discontinuity',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
  for(const reason of ['new','fork']) {
-  h.events.get('session_start')({reason});assert.ok((await beforeTurn(h,'answer')).message);assistantQuestion(h);
+  h.events.get('session_start')({reason}, h.ctx);assert.ok((await beforeTurn(h,'answer')).message);assistantQuestion(h);
  }
- h.events.get('session_tree')({});assert.ok((await beforeTurn(h,'answer')).message);
- const failed=harness({appendFailure:'after'});failed.events.get('session_start')({reason:'startup'});await beforeTurn(failed);assistantQuestion(failed);
+ h.events.get('session_tree')({}, h.ctx);assert.ok((await beforeTurn(h,'answer')).message);
+ const failed=harness({appendFailure:'after'});failed.events.get('session_start')({reason:'startup'}, failed.ctx);await beforeTurn(failed);assistantQuestion(failed);
  assert.ok((await beforeTurn(failed,'answer')).message);
 });
 
@@ -598,9 +612,23 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   const prepIndex=branch.findIndex(e=>e.customType==='osgk.action');const ownerIndex=branch.findIndex(e=>e.type==='message'&&e.message.role==='user');assert.ok(prepIndex<ownerIndex);
   assert.equal(branch.filter(e=>e.message?.role==='toolResult').length,0);
   failReceipt=true;await session.prompt('Synthetic receipt failure');
-  assert.equal(requests.length,3);assert.ok(JSON.stringify(requests[2]).includes('Automatic Governance context projection failed'));
+  assert.equal(requests.length,3);assert.ok(JSON.stringify(requests[2]).includes('osgk-context-projection-unavailable'));
   assert.ok(!messageEvents.some(m=>m.role==='custom'));
   assert.ok(!manager.buildSessionContext().messages.some(m=>m.role==='custom'&&m.customType==='osgk.cgf'));
+  failReceipt=false;
+  const priorRequests=requests.length;
+  const priorAssemblies=manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model').length;
+  const originalStream=session.agent.streamFunction;let queued=false;
+  session.agent.streamFunction=(requested,context)=>{
+   if(!queued){queued=true;session.steer('Synthetic delivered restriction: no mutation.');}
+   return originalStream(requested,context);
+  };
+  await session.prompt('Synthetic active-run steering fixture');
+  assert.equal(requests.length,priorRequests+2,'direct steering produces another request without a new ordinary prompt');
+  assert.equal(manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model').length,priorAssemblies+2,'ordinary input and delivered steer each assemble once');
+  assert.ok(JSON.stringify(requests.at(-1)).includes('Synthetic delivered restriction: no mutation.'));
+  assert.ok(JSON.stringify(requests.at(-1)).includes('Automatic pre-model Governance context'));
+  assert.equal(errors.length,0);
   if(process.env.CGF_VISIBILITY_PATH)await writeFile(process.env.CGF_VISIBILITY_PATH,JSON.stringify({kind:'Real Pi SDK with synthetic stream; no model request',requests,messageEvents,historyMessages:manager.buildSessionContext().messages,receipts:branch.filter(e=>e.customType==='osgk.cgf-delivery')},null,2)+'\n');
  } finally {session.dispose();await rm(agentDir,{recursive:true,force:true});}
 });
@@ -608,47 +636,47 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
 test('consumption-specific append failure defaults to normal preparation without renewal',async()=>{
  for(const outcome of [true,'after']) {
   let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-question-consumed'?outcome:false});
-  h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);fail=true;
+  h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);fail=true;
   assert.ok((await beforeTurn(h,'answer')).message);fail=false;
   assert.ok((await beforeTurn(h,'another reply')).message);
  }
 });
 test('new owner direction is judged by the model; success and unrelated direction close old questions',async()=>{
  for(const mode of ['governed','read-only']) {
-  const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
   assert.equal(await beforeTurn(h,mode==='governed'?'confirmed':'unrelated new request'),undefined);
   assert.ifError((await h.call('establish',semantic(mode))).error);
-  assert.match((await beforeTurn(h,'next message')).message.content,new RegExp('governance.continue-frame'));
+  assert.match((await beforeTurn(h,'next message')).message.content,new RegExp('governance.continue-'+mode));
  }
- const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
  assert.equal(await beforeTurn(h,'No. Stop dependent work.'),undefined);assistantQuestion(h,'Stopped. No permission was granted.');
  assert.ok((await beforeTurn(h,'next message')).message);
 });
 test('source drift, missing delivery, quoted markers and question bounds refuse exceptions',async()=>{
  for(const text of ['```text\nGovernance clarification: Which target?\n```','Governance clarification: Which target?\nNot a terminal question.','Governance clarification: '+ 'x'.repeat(4096)+'?']) {
-  const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h,text);assert.ok((await beforeTurn(h,'answer')).message);
+  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h,text);assert.ok((await beforeTurn(h,'answer')).message);
  }
- const h=harness();h.events.get('session_start')({reason:'startup'});await beforeTurn(h);assistantQuestion(h);
- const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-frame.md'),original=await readFile(path,'utf8');
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);await beforeTurn(h);assistantQuestion(h);
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md'),original=await readFile(path,'utf8');
  try {await writeFile(path,original+'\nSynthetic drift.\n');assert.ok((await beforeTurn(h,'answer')).message);}finally{await writeFile(path,original);}
- const lost=harness();lost.events.get('session_start')({reason:'startup'});await lost.events.get('before_agent_start')({prompt:'lost preparation'},lost.ctx);
+ const lost=harness();lost.events.get('session_start')({reason:'startup'}, lost.ctx);await lost.events.get('before_agent_start')({prompt:'lost preparation'},lost.ctx);
  lost.manager.appendMessage({role:'user',content:'lost preparation',timestamp:Date.now()});assistantQuestion(lost);assert.ok((await beforeTurn(lost,'answer')).message);
 });
 
 test('private receipts fail closed on loss/duplicates/append uncertainty and reopen',async()=>{
  const {nativeDeliveries}=await import('../.openspec-kit/lib/agent-action-runtime/confirmation.mjs');
- let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-delivery'?'after':false});h.events.get('session_start')({reason:'startup'});
+ let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-delivery'?'after':false});h.events.get('session_start')({reason:'startup'}, h.ctx);
  await beforeTurn(h);assert.ifError((await h.call('establish',semantic('governed'))).error);fail=true;
- const projection=await beforeTurn(h);assert.match(projection.message.content,/projection failed/);
- const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'});
+ const projection=await beforeTurn(h);assert.match(projection.message.content,/osgk-context-projection-unavailable/);
+ const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
  assert.match((await beforeTurn(reopened)).message.content,/governance.establish-frame/);
  const receipts=reopened.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery');assert.ok(receipts.length);
  const latest=receipts.at(-1);reopened.manager.appendCustomEntry('osgk.cgf-delivery',latest.data);
  assert.ok(!nativeDeliveries(reopened.manager.getBranch()).includes(latest.data.deliveryId));
  assert.ok(!nativeDeliveries([{...latest,data:{...latest.data,bodyBytes:65537}}]).length);
- const missing=harness();missing.events.get('session_start')({reason:'startup'});await beforeTurn(missing);await missing.call('establish',semantic('operate'));
+ const missing=harness();missing.events.get('session_start')({reason:'startup'}, missing.ctx);await beforeTurn(missing);await missing.call('establish',semantic('operate'));
  await missing.events.get('before_agent_start')({prompt:'lost request projection'},missing.ctx);missing.manager.appendMessage({role:'user',content:'lost request projection',timestamp:Date.now()});assistantQuestion(missing,'Synthetic interrupted processing.');
- const recovered=harness({existingManager:SessionManager.open(missing.manager.getSessionFile())});recovered.events.get('session_start')({reason:'startup'});
+ const recovered=harness({existingManager:SessionManager.open(missing.manager.getSessionFile())});recovered.events.get('session_start')({reason:'startup'}, recovered.ctx);
  assert.match((await beforeTurn(recovered)).message.content,/governance.establish-frame/);
 });
 
@@ -659,7 +687,7 @@ test('private receipts fail closed on loss/duplicates/append uncertainty and reo
 test('injected and manual confirmation have exact semantic parity at matched native baselines',async()=>{
  const pairs=[];
  for(const mode of ['fresh','governed','operate','direct','read-only']) {
-  const h=harness();h.events.get('session_start')({reason:'startup'});
+  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);
   if(mode!=='fresh')assert.ifError((await h.call('establish',semantic(mode))).error);
   const leaf=h.manager.getLeafId();const baseline=h.manager.getBranch().map(e=>e.id);
   const manual=await h.call();assert.ifError(manual.error);
@@ -669,7 +697,7 @@ test('injected and manual confirmation have exact semantic parity at matched nat
   const auto=h.manager.getBranch().filter(e=>e.customType==='osgk.action').at(-1).data;
   const manualText=manual.result.content[0].text, injectedText=injected.message.content;
   if(mode!=='fresh') {
-   assert.ok(manualText.includes('establish --state -'),'compact context permits direct authorized submission');
+   assert.ok(manualText.includes('establish --mode'),'compact context permits direct authorized submission');
    assert.ok(!manualText.includes('Confirmation submission contract'));
    assert.ok(!manualText.includes('### Governed target candidates'));
    assert.match(manualText,/governance.confirm-frame establish/,'thin context directs on-demand preparation');
@@ -713,10 +741,10 @@ test('in-turn validation retires stale private preparation before the next reque
  const observations=[];
  for(const outcome of [false,true,'after']) {
   let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
-  h.events.get('session_start')({reason:'startup'});
+  h.events.get('session_start')({reason:'startup'}, h.ctx);
   assert.ifError((await h.call('establish',semantic('governed'))).error);
   const prepared=await beforeTurn(h,'Synthetic explicit OPERATE transition; no model.');
-  assert.match(prepared.message.content,/governance.continue-frame/);
+  assert.match(prepared.message.content,/governance.continue-(?:governed|operate|direct|read-only)/);
   const receipts=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length;
   // Ordinary tools retain the valid preparation, and projection does not append chat.
   const ordinary=await h.tool.execute('synthetic-before-transition',{command:'git status --porcelain'},undefined,undefined,h.ctx);
@@ -726,21 +754,21 @@ test('in-turn validation retires stale private preparation before the next reque
   fail=true;const established=await h.call('establish',semantic('operate'));assert.ifError(established.error);
   assert.equal(established.result.details.osgk.determination.workingMode,'operate');
   const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
-  observations.push({appendOutcome:outcome,initialContext:prepared.message.content,toolCommand:'establish --state -',toolResult:established.result.content[0].text,subsequentCGFContexts:next.messages.filter(m=>m.customType==='osgk.cgf'),receiptsBefore:receipts,receiptsAfter:h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length});
+  observations.push({appendOutcome:outcome,initialContext:prepared.message.content,toolCommand:'establish --mode',toolResult:established.result.content[0].text,subsequentCGFContexts:next.messages.filter(m=>m.customType==='osgk.cgf'),receiptsBefore:receipts,receiptsAfter:h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length});
   if(process.env.CGF_RETIREMENT_PATH)await writeFile(process.env.CGF_RETIREMENT_PATH,JSON.stringify({kind:'synthetic native SDK hooks and real CLI; no model',observations},null,2)+'\n');
   assert.equal(next.messages.filter(m=>m.customType==='osgk.cgf').length,0,'old GOVERNED preparation must not follow a valid OPERATE result');
   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,receipts,'retirement writes no new receipt');
   assert.equal(h.manager.getBranch().filter(e=>e.type==='custom_message'&&e.customType==='osgk.cgf').length,0);
   fail=false;const later=await beforeTurn(h,'Synthetic later owner input');
-  assert.match(later.message.content,outcome===false?/governance.continue-frame/:/governance.establish-frame/,'uncertain recording still forces fresh next turn');
+  assert.match(later.message.content,outcome===false?/governance.continue-(?:governed|operate|direct|read-only)/:/governance.establish-frame/,'uncertain recording still forces fresh next turn');
  }
 });
 
 
 test('valid oversize determination retires preparation without claiming reusable history',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'});
+ const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);
  const prepared=await beforeTurn(h,'Synthetic oversize test');assert.ok(prepared.message);
- const value=semantic('governed');value.frame.authority.provenance=['Synthetic non-approval large input. '.repeat(2200)];
+ const value=semantic('governed');value.frame.authority.provenance=['Synthetic non-approval large input. '.repeat(1700)];
  const valid=await h.call('establish',value);assert.ifError(valid.error);
  assert.equal(valid.result.details.osgk.determination.workingMode,'governed');
  assert.equal(valid.result.details.osgk.historyRecorded,false);
@@ -750,30 +778,24 @@ test('valid oversize determination retires preparation without claiming reusable
 });
 
 
-test('explicit full establishment preparation retires thin context without validating state',async()=>{
+test('fresh manual recovery retires failure guidance without validating a determination',async()=>{
  for(const outcome of [false,true,'after']) {
-  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.action'?outcome:false});
-  h.events.get('session_start')({reason:'startup'});
+  let failReceipt=false,failAction=false;
+  const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'&&failReceipt?true:type==='osgk.action'&&failAction?outcome:false});
+  h.events.get('session_start')({reason:'startup'},h.ctx);
   assert.ifError((await h.call('establish',semantic('governed'))).error);
-  const thin=await beforeTurn(h,'Synthetic changed intent; no model or authority.');
-  assert.ok(thin.message.content.includes('establish --state -'));
-  fail=true;const full=await h.call('establish');assert.ifError(full.error);
-  assert.equal(full.result.details.osgk.status,'prepared');
-  assert.ok(!full.result.details.osgk.determination,'preparation must not validate a new determination');
-  assert.match(full.result.content[0].text,/establish --state -/);
-  assert.match(full.result.content[0].text,/Governance clarification:/);
+  failReceipt=true;assert.match((await beforeTurn(h)).message.content,/osgk-context-projection-unavailable/);
+  failReceipt=false;failAction=true;
+  const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
+  const full=await h.call();assert.ifError(full.error);
+  assert.equal(full.result.details.osgk.kind,'instructions-served');assert.equal(full.result.details.osgk.determination,null);
   const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
-  assert.equal(next.messages.filter(m=>m.customType==='osgk.cgf').length,0,'served full instructions must not be shadowed by thin context');
-  fail=false;
-  assistantQuestion(h);
-  const answer=await beforeTurn(h,'Synthetic answer to the exact question');
-  if(outcome===false)assert.equal(answer,undefined,'served preparation retains single-use native question handling');
-  else assert.match(answer.message.content,/governance.establish-frame/,'uncertain append must fail closed rather than grant the question exception');
-  const later=await beforeTurn(h,'Synthetic subsequent unrelated input');
-  assert.ok(later.message,'question exception cannot be revived');
+  assert.equal(next.messages.filter(m=>m.customType==='osgk.cgf').length,0,'exact delivered manual result supersedes failure, not recording uncertainty');
+  failAction=false;assistantQuestion(h);
+  assert.ok((await beforeTurn(h,'Synthetic answer')).message,'prior failure/unknown recording cannot revive a question');
+  assert.ok((await beforeTurn(h,'Synthetic unrelated input')).message);
  }
 });
-
 
 test('local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots',async()=>{
  const repo=await mkdtemp(join(tmpdir(),'cgf-local-trees-'));
@@ -852,29 +874,87 @@ test('default presence includes fetched origin main even when local main lacks t
 });
 
 
-test('compact selection shares one kernel and native qualification stays independent',async()=>{
+test('single frame selectors share canonical rules and native qualification stays independent',async()=>{
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
  const loaded=await loadAction(fixture),rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
- const kernel=instructionSection(rules,'compact-frame-assessment',true);
- for(const id of ['governance.establish-frame','governance.continue-frame']) {
+ const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
+ for(const id of ['governance.establish-frame',...['governed','operate','direct','read-only'].map(mode=>'governance.continue-'+mode)]) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
-  assert.deepEqual(action.facts,['git.branch']);
-  assert.equal(body.split(kernel).length-1,1);
-  assert.deepEqual(action.rules.filter(r=>r.delivery==='include').map(r=>r.anchor),['compact-frame-assessment']);
+  assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,1);
+  assert.deepEqual(action.rules.filter(r=>r.delivery==='include').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','continue-'+id.slice('governance.continue-'.length)]);
+  if(id.startsWith('governance.continue-')) {
+   assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
+   const procedure=nestInstructionHeadings((await readFile(join(fixture,action.procedure),'utf8')).trim());
+   assert.equal(body.split(procedure).length-1,1);
+   for(const mode of ['governed','operate','direct','read-only']) {
+    const fragment=nestInstructionHeadings(instructionSection(rules,'continue-'+mode,true));
+    assert.equal(body.split(fragment).length-1,id==='governance.continue-'+mode?1:0,'only the matching mode fragment is delivered');
+   }
+  }
  }
- const resolve=loaded.action.actions['governance.resolve-frame'];
- assert.deepEqual(resolve.facts,['git.branch','target.catalog']);
+ assert.equal(loaded.action.actions['governance.resolve-frame'],undefined);
  const counts={catalog:0},catalog=await targetCatalog(fixture);
- const options={native:{verified:false,reason:'No-model compact selection fixture'},collectors:{'target.catalog':async()=>{counts.catalog++;return catalog;}}};
+ const options={native:{verified:false,reason:'No-model single frame selection fixture'},collectors:{'target.catalog':async()=>{counts.catalog++;return catalog;}}};
  const fresh=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail(),options);
  assert.equal(fresh.invocation.action,'governance.establish-frame');assert.equal(counts.catalog,0);
- const full=await runConfirmFrame(['establish'],fixture,()=>assert.fail(),options);
- assert.equal(full.invocation.action,'governance.resolve-frame');assert.equal(counts.catalog,1);
- counts.catalog=0;
- const validated=await runConfirmFrame(['establish','--state','-'],fixture,async()=>semantic('governed'),options);
+ const h=harness();const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
+ const validated=await runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),options);
  assert.equal(counts.catalog,1);assert.equal(validated.invocation.action,'governance.after-validation-governed');
  assert.ok(validated.invocation.rechecks.some(r=>r.definition==='target.catalog'&&r.before===r.after));
  const invalid=semantic('governed');invalid.frame.target.identity='missing-target';
- await assert.rejects(runConfirmFrame(['establish','--state','-'],fixture,async()=>invalid,options));
- assert.equal(counts.catalog,2,'new submitted identity uses current catalog, not old-target facts');
+ await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>invalid,options));
+ assert.equal(counts.catalog,2,'each submitted target qualifies current evidence');
+});
+
+test('delivered native batches preserve identical occurrences after valid retirement',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);await beforeTurn(h);
+ const submitted=await h.call('establish --mode read-only');assert.equal(submitted.error,undefined);
+ const before=h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model').length;
+ const first=h.manager.appendMessage({role:'user',content:'Do not mutate files.',timestamp:Date.now()});
+ const second=h.manager.appendMessage({role:'user',content:'Do not mutate files.',timestamp:Date.now()});assert.notEqual(first,second);
+ const messages=h.manager.buildSessionContext().messages;
+ const projected=await h.events.get('context')({messages},h.ctx);
+ assert.equal(projected.messages.filter(m=>m.role==='user'&&m.content==='Do not mutate files.').length,2);
+ assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'&&m.content.includes('Automatic pre-model Governance context')));
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model').length,before+1);
+ await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data.native.origin==='pre-model').length,before+1);
+});
+
+test('finalized response and exact queued question govern presentation without early snapshots',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);await beforeTurn(h);
+ assistantQuestion(h,'Synthetic failed final response','error');
+ let projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.ok(projected.messages.at(-1).content.includes('Automatic pre-model Governance context'));
+ const question=assistantQuestion(h);
+ projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.ok(projected.messages.at(-1).content.includes('Continuing Governance work context'));
+ h.manager.appendMessage({role:'user',content:'target-a',timestamp:Date.now()});
+ projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.ok(!projected.messages.some(m=>m.customType==='osgk.cgf'));
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-question-consumed'&&e.data.questionId===question).length,1);
+ h.manager.appendMessage({role:'user',content:'target-a',timestamp:Date.now()});
+ projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'&&m.content.includes('Automatic pre-model Governance context')));
+});
+
+
+test('manual recovery requires exact outgoing result and retained source binding after retirement',async()=>{
+ const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'});h.events.get('session_start')({reason:'startup'},h.ctx);
+ assert.ok((await beforeTurn(h)).message.content.includes('osgk-context-projection-unavailable'));
+ const manual=await h.call();assert.equal(manual.error,undefined);
+ const original=h.manager.buildSessionContext().messages;
+ const altered=original.map(m=>m.role==='toolResult'&&m.toolCallId===manual.id?{...m,content:[{type:'text',text:'Replaced result'}]}:m);
+ let projected=await h.events.get('context')({messages:altered},h.ctx);
+ assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'));
+ const fresh=await h.call();assert.equal(fresh.error,undefined);
+ projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+ assert.ok(!projected.messages.some(m=>m.customType==='osgk.cgf'));
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md'),saved=await readFile(path,'utf8');
+ try {
+  await writeFile(path,saved+'\nSynthetic changed instruction source.\n');
+  projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+  assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'));
+  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-binding-changed');
+ } finally {await writeFile(path,saved);}
 });

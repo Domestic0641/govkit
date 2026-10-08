@@ -1,0 +1,13 @@
+{
+  "subject": "f6e72880-5834-4c32-9b84-8ab31bc7e6d4",
+  "matches": [
+    {
+      "pid": 1874216,
+      "uid": 1001,
+      "parentPid": 3104862,
+      "startTicks": "356521234",
+      "cwdMatches": true
+    }
+  ],
+  "effects": "identity inspected only; no signals"
+}
