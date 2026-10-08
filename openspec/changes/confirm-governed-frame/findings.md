@@ -7981,3 +7981,36 @@ Rules, native validation and nine selectors are unchanged. Generated action/jour
 views are refreshed; actual prior failed traces and their manifests remain frozen.
 Changed-render owner review precedes any affected fixtures or separately authorized
 live rerun. No claim that clearer wording has repaired model behavior is made.
+
+
+## PR-READONLY-EXIT-01 — owner-approved protected correction
+
+Human input was admitted directly to Plan Review Stage 2 under active Execute.
+Preflight: complete repo-local spec-driven plan at `dc4c2cfb`; all schema artifacts
+exist, task ledger remains complete as a plan but delivery remains 39/55. Coverage
+is bounded, Verification/context-integrated; no reviewer dispatch. The owner
+specified the exception and approved plan/spec reconciliation -> Plan Review ->
+procedure/view update, with no tests or live rerun. Exact-prior approval is reused.
+
+Stage 2 accepts a within-change protected policy correction: remove the separate
+switch-approval prerequisite only when the current mode is READ-ONLY. Preserve
+same-GOVERNED-mode/target owner-directed compatible-entry-only exception, exact
+approval for other changed destinations, destination authority, receiving
+admission, effect permission, DIRECT informed choice, privacy and native gates.
+Unlike earlier wording repair, this explicitly supersedes the blanket approval
+contract. Classification remains specs-required; no skip_specs marker is added.
+
+Objective remains roadmap Item 1's understandable safe confirmation. Baseline
+required an extra leave-READ-ONLY confirmation; correction removes that redundant
+permission ceremony without importing effect authority. A procedure-only edit
+would leave normative deltas contradictory, so Update reconciles current proposal,
+design, affected deltas and Task 65.3/65.8 before returning to bounded Plan Review.
+No new controller, parser, state field, selector, roadmap/dependency/publication
+or acceptance effect. Both historical live failures remain unchanged. Revised
+behavior invalidates affected prior instruction proof; AE5/HA remain open.
+
+Writing reconciliation: owner explanation, proposal correction, controlling design,
+procedure draft, task instruction and delta scenarios were organized around the
+two exceptions, then retained exact-destination and DIRECT safeguards. Historical
+records/commands and canonical identifiers were retained. No interpretation of
+this exception as effect permission or a DIRECT waiver is adopted.

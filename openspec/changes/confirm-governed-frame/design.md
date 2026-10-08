@@ -585,15 +585,19 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed, obtain any additional required approval:
+3. If a modification is proposed, check its approval before submission:
 
-   - **Mode or target switch:** if the working mode or GOVERNED target would change, obtain explicit owner approval to switch from the current mode or target before submission. Merely naming the proposed destination is not sufficient.
+   - **No separate mode/target switch approval is required in either case:**
+     1. The current working mode is READ-ONLY.
+     2. The current and proposed working modes are GOVERNED, the GOVERNED target remains unchanged, and clear owner direction authorizes only a change to another compatible `authorizedEntry`.
 
-     Clear direction for another compatible authorized entry on the **existing GOVERNED target** requires no additional mode/target switch approval.
+     These exceptions waive only the separate switch approval. They do not supply destination authority, receiving-workflow admission or action permission. Identifying an entry yourself does not supply owner authority. The additional DIRECT safeguard below still applies.
 
-   - **DIRECT:** if DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the informed bounded DIRECT choice.
+   - **Otherwise, changed working mode and/or GOVERNED target:** explain the exact proposed change from the current state and obtain explicit owner approval for that destination before submission. Reuse approval already clearly supplied for that exact change; do not ask again merely for formality. Merely naming a destination, or approving a different destination, is not sufficient.
 
-     One explicit owner answer may satisfy both the switch approval and DIRECT approval when it clearly covers both.
+     If your assessment proposes a different mode or target from the owner's requested destination, explain the difference and ask for approval of your alternative. Announcing your interpretation is not approval. Do not substitute another mode or target and submit it without that approval.
+
+   - **Additional DIRECT safeguard:** when the proposed change enters DIRECT for project-changing work, recommend GOVERNED and explain why governed planning, review and acceptance are preferable. Explain that DIRECT proceeds outside governed planning, review and acceptance, and obtain the owner's informed bounded approval for DIRECT and its scope before submission. Reuse a clearly supplied informed choice; one explicit answer may approve both the exact switch and the bounded DIRECT choice.
 
 4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 
@@ -1642,3 +1646,25 @@ Task 66's parser/interface and checked historical tasks remain unchanged.
 Rollback preserves 25aded59 and earlier lineage; do not erase prior evidence.
 This planning approval stops after returning Plan Review, before implementing the
 expanded placement or shortening source procedures.
+
+
+## READ-ONLY departure approval exception — controlling owner correction
+
+The owner approved removing only the separate switch-approval prerequisite when
+the current mode is READ-ONLY. This is an explicit exception to earlier blanket
+mode/target switch wording throughout this plan. The other exception is an
+owner-directed compatible authorizedEntry-only change with GOVERNED mode and
+target unchanged. Neither exception authorizes effects, supplies destination
+entry authority or passes receiving admission. DIRECT's GOVERNED recommendation,
+implication explanation and informed bounded choice remain required even when
+leaving READ-ONLY. Existing sufficient approval remains reusable.
+
+Use the exception-first step 3 draft above. Common continuation remains the single
+procedure owner; no native intent inference, schema/selector change, duplicated
+rule insertion or loading machinery is added. Update current deltas and Task 65.3;
+review the corrected plan before implementing the shared text/generated views.
+Owner changed-render review still precedes affected fixtures. No fixture or model
+run is authorized here; both previous failures stay unchanged. Future proof must
+include READ-ONLY to OPERATE/GOVERNED without a separate switch confirmation and
+READ-ONLY to DIRECT with its informed bounded choice, plus retained non-READ-ONLY
+exact-destination and same-target-entry cases. These are planned cases, not passes.

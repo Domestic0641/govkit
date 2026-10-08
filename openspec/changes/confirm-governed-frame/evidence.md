@@ -18121,3 +18121,25 @@ compatible entry, same-mode/target condition, clarification, prior approval reus
 informed bounded scope and receiving admission were retained. The alternative-mode
 clause makes the previously required exact authorization explicit, without changing
 the protected classification or granting an effect.
+
+
+## PR-READONLY-EXIT-01 — Update checks and return
+
+OpenSpec 1.8.0 status reports the complete repo-local spec-driven plan and all
+schema-reported existing artifacts. Strict validation and diff checks pass.
+`show --json --deltas-only` was collected after correction. Two direct-compare
+helper attempts failed: the first assumed the new runtime capability had an
+accepted specification; the second used an over-greedy heading expression. No
+pass was inferred. Corrected operation-aware comparison confirms all four
+MODIFIED governed-work requirements retain their complete accepted scenario-name
+sets and all eight explicit REMOVED qualification counterparts exist. The new
+runtime capability uses ADDED requirements. Changed approval scenarios explicitly
+scope the authorized READ-ONLY exception. Two planned scenarios cover departure
+and retained informed DIRECT choice. No accepted specification or historical
+evidence was mutated. Specs remain required.
+
+Owner-approved changes: proposal's current policy/correction, design's common
+procedure draft and controlling amendment, Task 65.3/65.8 references, governed-work
+transition/continuation/DIRECT clauses and agent-action-runtime switching clause.
+Update returns bounded plan changes to Plan Review before shared procedure
+implementation. No task completion, fixture/live execution or acceptance implied.

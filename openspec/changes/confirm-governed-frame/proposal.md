@@ -24,7 +24,7 @@ The delivered compact frame is mechanically sound, but its compact/full rule dup
 - Frame Decision Rules in governed-routing.md define mode, exact new/existing governed target, compatible authorized entry, provenance and one submission syntax. GOVERNED frame has clear Target / Authorized entry / Authority provenance subsections. No second full/enhanced/exceptional semantic ruleset.
 - Establish Working State serves fresh context. One shared Continue or Modify procedure reassesses an established state and handles approvals, direct clarification, on-demand facts and validated submission.
 - Four mechanically routed continue-* actions share that procedure and identical rules, with exactly one matching mode fragment each. Retain four existing mode-specific after-validation actions with only immediate instructions. Nine finite semantic actions, no conditional renderer, action variant, templating or generic instruction DSL.
-- A mode or GOVERNED target switch requires explicit owner approval to switch from the previous state, even when a request names the new destination. Clear direction for another compatible entry on the existing GOVERNED target requires no second mode/target confirmation solely for authorizedEntry. DIRECT requires GOVERNED recommendation and an informed bounded outside-planning/review/acceptance choice; one explicit answer can approve both switch and DIRECT. OPERATE/DIRECT labels do not grant action scope.
+- A mode or GOVERNED target switch requires explicit owner approval for the exact destination unless the current mode is READ-ONLY. The other exception is clear owner direction for only a compatible authorizedEntry change while GOVERNED mode and target remain unchanged. Both exceptions waive only separate switch approval, not destination authority, receiving admission or action permission. DIRECT requires GOVERNED recommendation and an informed bounded outside-planning/review/acceptance choice; one explicit answer can approve both switch and DIRECT. OPERATE/DIRECT labels do not grant action scope.
 - Pure `./osgk actions facts --fact target.catalog [--json]` reuses existing facts.yaml, collector, validator and presenter without semantic/session/network effects, target selection, authority or lifecycle admission. Exact named targets need no automatic full list. Readable text supports ordinary active-candidate/placement discovery and concise coverage warnings; structured JSON supports detailed archive-only/conflict/source audit. Material archive/conflict/coverage decisions require the structured result; neither output grants authority.
 - Remove Resolve/current projections, common all-mode Continue and stateful no-state Establish preparation. No-state Establish returns typed establishment-state-required with submission/facts guidance. Retire preparation-only history/status/source/fact-hash/context machinery once consumers are gone; document any independently necessary retained consumer. Preserve private pre-model assembly/receipts and successful-validation context retirement, not semantic prepared state. Native submission must match the applicable model-visible Governance instruction source identity; drift requires refusal/fresh confirmation without semantic preparation, model-copied hashes or a new state store. Qualify existing supported automatic/manual native correlation before deleting preparation-only bindings; return only this realization detail if sufficient evidence is unavailable.
 - Keep strict four modes/GOVERNED-only frame, authentic owner provenance, related-question continuity, entry versus progress, receiving gates, independent native current target/entry/archive/source qualification and selected-target stability, source/session/worktree/ancestry/bounds and exact one-use clarification/no-resurrection. Facts, branch, stored state and validation never create owner authority.
@@ -261,3 +261,16 @@ may reduce action duplication but increase full-request exposure; preserve truth
 accounting and stop unsupported omission rather than inventing infrastructure.
 Exact approval is planning correction → Plan Review → stop before expanded
 implementation, fixtures/models, actual host runs, activation or publication.
+
+
+## Owner correction: leaving READ-ONLY
+
+The owner approved plan/spec reconciliation, Plan Review, then procedure/view
+update, with no tests or live rerun. Unlike departures from GOVERNED, OPERATE or
+DIRECT, leaving READ-ONLY needs no separate mode/target switch confirmation.
+Destination authority and workflow admission still apply; entering DIRECT still
+needs GOVERNED recommendation and informed bounded scope approval. The existing
+same-GOVERNED-mode/target compatible-entry-only exception remains. This supersedes
+prior blanket switch-approval wording, not action permission or native safeguards.
+Roadmap Item 1, dependencies, nine selectors and canonical generated policy are
+unchanged. Existing failed runs do not prove this revised instruction's behavior.
