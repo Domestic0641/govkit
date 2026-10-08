@@ -7807,3 +7807,53 @@ preview does not close delivery, qualify an SDK seam, permit injection activatio
 extend historical passing checks or discharge remaining tasks. The original Change
 Review receives the eventual complete delivery. Excluded `.pi/` changes remain
 untouched and progress is still 39/55.
+
+
+## Owner-directed reference-only correction
+
+Owner direction: “the rules shuld be REFERENCE only and not full insertion.”
+This supersedes the preceding full-insertion implementation for all nine actions.
+Declarations now use reference delivery, the shared renderer emits AGENTS locators
+and an unavailable-policy read-before-reliance instruction, and generated projections
+rebase those locators. Redundant generated-location navigation lines are removed
+from canonical and generated policy. Policy bodies remain owned by governed-routing
+and generated into AGENTS; they are not copied into action output.
+
+The former full-insertion fallback prerequisite is waived for this exact target and
+result, not passed. Risk: references alone do not ensure effective policy availability;
+read unavailable sections before affected reliance. Host loading, model adherence,
+fixtures and efficiency remain unproven. No activation, publication or acceptance
+is authorized or performed. Prior source-placement records remain historical, not
+current reference-only qualification. Required source checks are generation parity,
+reference declarations and absence of inserted policy bodies in all nine renders;
+fixture expectations must migrate to reference-only delivery after owner review.
+
+Writing reconciliation: procedures and policy retain reviewed safeguards; only
+navigation/delivery is changed. Current guides and preview wording distinguish
+references from loading proof and record the exact waived fallback prerequisite.
+
+
+## Stable hosted-project policy baseline — owner clarification
+
+The owner clarified that ordinary hosted-project work does not change osgk rules
+or guidelines; kit development must mitigate its own exceptional policy edits
+without planning normal project workflows around that case. The reference-only
+correction therefore has no routine loaded-policy qualification or rereading
+prerequisite. AGENTS is the session-initialized policy baseline, and action bodies
+contain only procedures and references. Kit maintainers explicitly inspect changed
+sections or evaluate a fresh session where necessary; no reload is performed here.
+
+This supersedes the preceding routine unavailable-policy warning and loaded-host
+qualification prerequisite for reference-only delivery. The earlier full-insertion
+prerequisite remains waived for this exact owner-authorized correction, not passed.
+Existing native/source/result/question checks, owner permission and receiving
+admission remain unchanged. Actual host behavior, fixtures, model adherence and
+efficiency are not established by source generation. Injection stays suspended;
+no fixture, host/model workload, publication, acceptance or roadmap effect occurred.
+
+Current source checks: nine reference-only declarations/renders, existing AGENTS
+anchors, no inserted Frame Decision Rules/common/mode bodies in any action, managed
+root/template generation parity, source syntax, strict OpenSpec validation and clean
+diff. The original 39/55 task progress is unchanged pending the existing review and
+fixture gates. Writing reconciliation retained protected conditions while simplifying
+the current guides and journey around the hosted-project execution path.

@@ -75,3 +75,21 @@ inspection alone does not qualify actual loading or later prompt/payload changes
 No host observation, restoration or activation follows this source change. See the
 [runtime trial contract](../../docs/agent-action-runtime.md#generated-stable-rules--trial-placement)
 for editing, missing/stale fallback, effective instructions and exposure accounting.
+
+
+### Reference-only actions and stable project policy
+
+Hosted projects load AGENTS when the session starts and normally keep Governance
+policy stable during work. All nine action rule declarations use reference delivery:
+action and journey views contain procedures and AGENTS references, not rule bodies.
+This supersedes earlier full-insertion candidate descriptions above. No routine
+policy reread or additional loaded-policy qualification is required for thin actions.
+The existing Pi work context reuses reference-only prepared instructions; injection
+is not activated by these source changes.
+
+When kit self-development changes policy during evaluation, use explicit inspection
+of the changed sections or a fresh test session where necessary. Keep evaluated
+snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
+project machinery or an automatic reload. Existing admission, permission and native
+source/result/question safeguards remain. Actual host/model observations and fixtures
+still require their own gates; smaller action text alone establishes no savings.

@@ -4,7 +4,7 @@ facts: []
 rules:
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "working-state-obligations-common"
-    delivery: "include"
+    delivery: "reference"
   - path: ".openspec-kit/standards/governed-routing.md"
     anchor: "continue-operate"
-    delivery: "include"
+    delivery: "reference"

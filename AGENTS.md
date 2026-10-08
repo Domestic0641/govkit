@@ -168,8 +168,6 @@ authentic owner scope and the receiving workflow or capability's own safeguards.
 
 ### Continue GOVERNED
 
-Generated entry location: [AGENTS.md — GOVERNED obligations](#continue-governed).
-
 For initial work or a genuinely new target or authorized entry, read the selected
 entry skill and follow its independent admission checks.
 
@@ -183,8 +181,6 @@ evidence, checkpoint, handoff and stopping requirements.
 
 ### Continue OPERATE
 
-Generated entry location: [AGENTS.md — OPERATE obligations](#continue-operate).
-
 The OPERATE determination does not itself authorize an operation. Ensure the
 requested accepted-purpose operation and its scope have sufficient owner direction
 or approval, then follow applicable operational procedures and safeguards.
@@ -194,8 +190,6 @@ meaning, modify the working state before acting.
 
 ### Continue DIRECT
 
-Generated entry location: [AGENTS.md — DIRECT obligations](#continue-direct).
-
 The DIRECT determination does not authorize arbitrary project-changing work.
 Ensure the requested scope remains covered by the owner's informed bounded DIRECT
 approval. New protected implications require a new informed owner decision.
@@ -204,8 +198,6 @@ Preserve applicable placement, overlap, security, publication and artifact-owner
 safeguards.
 
 ### Continue READ-ONLY
-
-Generated entry location: [AGENTS.md — READ-ONLY obligations](#continue-read-only).
 
 Continue the standalone answer or inspection without mutation or operational
 effects. If the request instead belongs to GOVERNED, OPERATE or DIRECT work,

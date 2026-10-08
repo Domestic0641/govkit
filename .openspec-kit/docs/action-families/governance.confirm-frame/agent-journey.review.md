@@ -38,7 +38,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
-| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); body inserted. |
+| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -83,86 +83,6 @@ Establishment requires authentic owner direction sufficient for the determinatio
 4. Submit the complete authorized state through `./osgk governance.confirm-frame establish`, supplying `--mode` and, for GOVERNED, `--target`, `--entry` and `--provenance` as described in the [canonical Submission section](../../../../AGENTS.md#submission). Supply `--roadmap` only where applicable. The command constructs and validates the strict semantic state.
 
 5. Follow the selected post-validation instructions. On failure, follow the reported recovery outcome and do not blindly retry.
-
-
-### Frame Decision Rules
-
-Use these rules to determine the working mode and, for GOVERNED work, its frame.
-
-#### Working mode
-
-Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behavior, architecture, policies and workflow rules that define or govern those capabilities. Substantive changes to protected project meaning are project-changing work even when made only in documentation.
-
-- **GOVERNED** develops or changes project capabilities or protected project meaning through governed lifecycle workflows.
-- **OPERATE** uses an established capability for its accepted purpose. Changing its behavior or contract is project-changing work.
-- **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
-- **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
-
-Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
-
-#### GOVERNED frame
-
-A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
-
-##### Target
-
-The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
-
-Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
-
-If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
-
-| Target type | Definition |
-| --- | --- |
-| **Roadmap** | A strategic objective covering project priorities, sequencing, dependencies or coordinated changes. |
-| **Improvement** | An opportunity to investigate or record, such as a feature, enhancement or defect. |
-| **Change** | A bounded project modification that is planned and delivered through the governed change lifecycle. |
-
-##### Authorized entry
-
-`authorizedEntry` records the workflow entry authorized by the owner, not current workflow progress. Once entry is authorized, work may progress through permitted governed workflow transitions without changing the frame solely because the current workflow changes.
-
-Select the compatible workflow from what the owner wants to do with the target.
-
-###### Entry routes
-
-| Owner intent | Compatible target | Authorized entry |
-| --- | --- | --- |
-| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
-| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
-| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
-| Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
-| Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
-| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
-
-Feedback itself grants no correction authority.
-
-##### Authority provenance
-
-`provenance` preserves enough authentic owner direction and required approvals to reconstruct the target and authorized-entry authority, not a transcript.
-
-Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
-
-Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
-
-#### Submission
-
-Establish or modify the working state with:
-
-`./osgk governance.confirm-frame establish --mode "<mode>"`
-
-For GOVERNED, also supply:
-
-`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
-
-Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
-
-The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
-
-Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
-
-The command’s selected after-validation action owns immediate next instructions.
 
 ### Facts
 
@@ -213,8 +133,8 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation-governed.md](../../../config/agent-actions/governance/procedures/after-validation-governed.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); body inserted. |
-| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); body inserted. |
+| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); link delivered, body not inserted. |
+| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -243,32 +163,6 @@ Use the validated GOVERNED state in Command result. Apply the
 [common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [GOVERNED obligations](../../../../AGENTS.md#continue-governed).
 Validation grants neither effect permission nor native persistence.
-
-
-### Working-state obligations common
-
-Apply these obligations only for the current established or successfully validated
-working mode. Their presence does not establish a state, complete assessment or
-supply permission. Follow the owner's current stops, restrictions and limits.
-
-Apply only the matching mode subsection. A mode or validated frame describes the
-work; it does not authorize effects. Preserve applicable shared workflow rules,
-authentic owner scope and the receiving workflow or capability's own safeguards.
-
-### Continue GOVERNED
-
-Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
-
-For initial work or a genuinely new target or authorized entry, read the selected
-entry skill and follow its independent admission checks.
-
-For the same continuing governed work, resume the actual current workflow rather
-than restarting authorizedEntry. The recorded entry is not workflow progress.
-
-If the current workflow position is unclear, use workflow records, predecessor
-results and current owner direction. Stop affected work if it cannot be resolved
-safely. The receiving workflow owns scope, permission, readiness, placement,
-evidence, checkpoint, handoff and stopping requirements.
 
 </details>
 
@@ -303,9 +197,9 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
-| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); body inserted. |
-| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); body inserted. |
-| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); body inserted. |
+| Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
+| Rule: working state obligations common | [Canonical section](../../../standards/governed-routing.md#working-state-obligations-common); link delivered, body not inserted. |
+| Rule: continue governed | [Canonical section](../../../standards/governed-routing.md#continue-governed); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -360,109 +254,8 @@ Any modification requires authentic owner direction sufficient for the modified 
 6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
 
 
-### Frame Decision Rules
-
-Use these rules to determine the working mode and, for GOVERNED work, its frame.
-
-#### Working mode
-
-Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behavior, architecture, policies and workflow rules that define or govern those capabilities. Substantive changes to protected project meaning are project-changing work even when made only in documentation.
-
-- **GOVERNED** develops or changes project capabilities or protected project meaning through governed lifecycle workflows.
-- **OPERATE** uses an established capability for its accepted purpose. Changing its behavior or contract is project-changing work.
-- **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
-- **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
-
-Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
-
-#### GOVERNED frame
-
-A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
-
-##### Target
-
-The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
-
-Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
-
-If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
-
-| Target type | Definition |
-| --- | --- |
-| **Roadmap** | A strategic objective covering project priorities, sequencing, dependencies or coordinated changes. |
-| **Improvement** | An opportunity to investigate or record, such as a feature, enhancement or defect. |
-| **Change** | A bounded project modification that is planned and delivered through the governed change lifecycle. |
-
-##### Authorized entry
-
-`authorizedEntry` records the workflow entry authorized by the owner, not current workflow progress. Once entry is authorized, work may progress through permitted governed workflow transitions without changing the frame solely because the current workflow changes.
-
-Select the compatible workflow from what the owner wants to do with the target.
-
-###### Entry routes
-
-| Owner intent | Compatible target | Authorized entry |
-| --- | --- | --- |
-| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
-| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
-| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
-| Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
-| Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
-| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
-
-Feedback itself grants no correction authority.
-
-##### Authority provenance
-
-`provenance` preserves enough authentic owner direction and required approvals to reconstruct the target and authorized-entry authority, not a transcript.
-
-Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
-
-Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
-
-#### Submission
-
-Establish or modify the working state with:
-
-`./osgk governance.confirm-frame establish --mode "<mode>"`
-
-For GOVERNED, also supply:
-
-`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
-
-Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
-
-The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
-
-Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
-
-The command’s selected after-validation action owns immediate next instructions.
-
-### Working-state obligations common
-
-Apply these obligations only for the current established or successfully validated
-working mode. Their presence does not establish a state, complete assessment or
-supply permission. Follow the owner's current stops, restrictions and limits.
-
-Apply only the matching mode subsection. A mode or validated frame describes the
-work; it does not authorize effects. Preserve applicable shared workflow rules,
-authentic owner scope and the receiving workflow or capability's own safeguards.
-
-### Continue GOVERNED
-
-Generated entry location: [AGENTS.md — GOVERNED obligations](../../../../AGENTS.md#continue-governed).
-
-For initial work or a genuinely new target or authorized entry, read the selected
-entry skill and follow its independent admission checks.
-
-For the same continuing governed work, resume the actual current workflow rather
-than restarting authorizedEntry. The recorded entry is not workflow progress.
-
-If the current workflow position is unclear, use workflow records, predecessor
-results and current owner direction. Stop affected work if it cannot be resolved
-safely. The receiving workflow owns scope, permission, readiness, placement,
-evidence, checkpoint, handoff and stopping requirements.
+Referenced rules:
+- [continue governed](../../../../AGENTS.md#continue-governed)
 
 ### Facts
 
@@ -509,6 +302,6 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
 
 The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
-The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Post-validation procedure sources now use short fixed prompts and every action references relevant AGENTS sections; full serving includes common/matching obligations until actual loading is qualified. Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
+The nine views above serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
-Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.
+Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. Reference-only action sizes do not establish that the effective host request contains the required policy. Counts are source text, not measured tokens, cache behavior, billing or savings. Actual host observations, full effective parity and all five trial cases remain gated; reference-only source delivery does not depend on a new loading qualifier. Injection stays suspended; no activation follows generation.

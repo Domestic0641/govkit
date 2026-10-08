@@ -17,9 +17,9 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — section body included in instructions.
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
-- [continue direct](../../../standards/governed-routing.md#continue-direct) — section body included in instructions.
+- [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — reference link delivered without its body.
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
+- [continue direct](../../../standards/governed-routing.md#continue-direct) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -69,105 +69,8 @@ Any modification requires authentic owner direction sufficient for the modified 
 6. If no modification is required, apply the [common working-state obligations](../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.
 
 
-### Frame Decision Rules
-
-Use these rules to determine the working mode and, for GOVERNED work, its frame.
-
-#### Working mode
-
-Project capabilities are what the project enables users to do. Protected project meaning is the agreed requirements, behavior, architecture, policies and workflow rules that define or govern those capabilities. Substantive changes to protected project meaning are project-changing work even when made only in documentation.
-
-- **GOVERNED** develops or changes project capabilities or protected project meaning through governed lifecycle workflows.
-- **OPERATE** uses an established capability for its accepted purpose. Changing its behavior or contract is project-changing work.
-- **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
-- **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
-
-Questions and inspection related to active GOVERNED, OPERATE or DIRECT work retain that mode unless authentic owner direction changes it. Do not select another mode merely because a GOVERNED frame is unresolved.
-
-#### GOVERNED frame
-
-A GOVERNED frame consists of three structural elements: **target**, **authorized entry**, and **authority provenance**.
-
-##### Target
-
-The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
-
-Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
-
-If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
-
-| Target type | Definition |
-| --- | --- |
-| **Roadmap** | A strategic objective covering project priorities, sequencing, dependencies or coordinated changes. |
-| **Improvement** | An opportunity to investigate or record, such as a feature, enhancement or defect. |
-| **Change** | A bounded project modification that is planned and delivered through the governed change lifecycle. |
-
-##### Authorized entry
-
-`authorizedEntry` records the workflow entry authorized by the owner, not current workflow progress. Once entry is authorized, work may progress through permitted governed workflow transitions without changing the frame solely because the current workflow changes.
-
-Select the compatible workflow from what the owner wants to do with the target.
-
-###### Entry routes
-
-| Owner intent | Compatible target | Authorized entry |
-| --- | --- | --- |
-| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
-| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
-| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
-| Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
-| Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
-| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
-
-Feedback itself grants no correction authority.
-
-##### Authority provenance
-
-`provenance` preserves enough authentic owner direction and required approvals to reconstruct the target and authorized-entry authority, not a transcript.
-
-Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
-
-Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
-
-#### Submission
-
-Establish or modify the working state with:
-
-`./osgk governance.confirm-frame establish --mode "<mode>"`
-
-For GOVERNED, also supply:
-
-`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
-
-Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
-
-The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
-
-Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
-
-The command’s selected after-validation action owns immediate next instructions.
-
-### Working-state obligations common
-
-Apply these obligations only for the current established or successfully validated
-working mode. Their presence does not establish a state, complete assessment or
-supply permission. Follow the owner's current stops, restrictions and limits.
-
-Apply only the matching mode subsection. A mode or validated frame describes the
-work; it does not authorize effects. Preserve applicable shared workflow rules,
-authentic owner scope and the receiving workflow or capability's own safeguards.
-
-### Continue DIRECT
-
-Generated entry location: [AGENTS.md — DIRECT obligations](../../../../AGENTS.md#continue-direct).
-
-The DIRECT determination does not authorize arbitrary project-changing work.
-Ensure the requested scope remains covered by the owner's informed bounded DIRECT
-approval. New protected implications require a new informed owner decision.
-
-Preserve applicable placement, overlap, security, publication and artifact-owner
-safeguards.
+Referenced rules:
+- [continue direct](../../../../AGENTS.md#continue-direct)
 
 ### Facts
 

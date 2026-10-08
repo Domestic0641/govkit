@@ -176,57 +176,42 @@ results do not certify product support or a Codex compatibility promise.
 
 ## Generated stable rules — trial placement
 
-The managed AGENTS entry and distributed template now carry Frame Decision Rules
-and [Working-state obligations](../standards/governed-routing.md#working-state-obligations)
-from one maintained governed-routing source.
-Edit the corresponding canonical section, then run `node .openspec-kit/bin/generate-agent-action-catalog.mjs`;
-`--check` verifies both managed copies and current action views. The generator keeps
-the project introduction and publication policy outside the managed block unchanged.
-Do not maintain the generated rule copies separately.
+Hosted projects load repository AGENTS at session initialization and ordinarily
+keep Governance policy stable during work. The nine Governance actions contain
+procedures and references to the relevant AGENTS sections, not inserted rule bodies.
+There is no routine policy reread, loaded-policy receipt or matching-loader protocol
+required to use these reference-only actions.
 
-Post-validation procedure sources now contain a short next-step prompt and links
-to the common and selected-mode AGENTS obligations. Establish and Continue also
-reference their applicable AGENTS sections. Continue/post-validation declarations
-include canonical common and exactly matching mode obligations for complete
-self-contained serving. The other three mode bodies are absent from dynamic output,
-although all four conditional branches reside in AGENTS. Apply only the actually
-established/validated mode; initial/new GOVERNED admission is distinct from
-continuing-workflow resumption.
+The managed entry and distributed template carry Frame Decision Rules and
+[Working-state obligations](../standards/governed-routing.md#working-state-obligations)
+from one canonical governed-routing source. Edit that source and regenerate with
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs`; `--check` verifies both
+managed copies and the current views. Project introduction and publication policy
+remain outside generation. Do not maintain independent policy copies.
 
-Loaded-kernel qualification and duplicate omission are not implemented or proven.
-Dynamic serving still includes complete required rules: short procedure sources
-do not establish shorter automatic request payloads. Pi also reuses the complete
-source-bound prepared instructions after body retirement rather than relying on a
-mode-only fragment. This is continuing-work context, not a new human input, native
-receipt or completed assessment.
+Only obligations for the established or validated mode apply. GOVERNED initial/new
+entry admission is distinct from continuing-workflow resumption. Authentic owner
+permission, applicable receiving safeguards, typed submission and existing native
+source/result/question checks remain independent of these references.
 
-The pinned SDK exposes loaded context inputs at `before_agent_start` and
-the current host system prompt through `ctx.getSystemPrompt()`. These are candidate
-inspection points, not proof of actual supported request loading. Later handlers
-can change the prompt; provider payload rewrites are not reflected by that getter.
-Host qualification must settle the exact supported boundary without inventing a
-load receipt, provider rewrite or mandatory reload/read loop.
+Kit self-development is the exceptional case: when maintainers change the policy
+being evaluated, explicitly inspect the changed sections or use a fresh test session
+where needed to evaluate the intended checkpoint. Do not silently mix old loaded
+policy with newly generated source in test evidence. This is development-time
+mitigation, not a new hosted-project controller, per-turn read or automatic reload.
+No reload or activation is performed merely by generation.
 
-The trial may omit a dynamic rule copy only after matching actual loaded context
-is qualified against canonical/generated rules and current native/source binding.
-Keep input-assessment/transition procedures, current facts/state and authentic
-restrictions dynamic. Match both generated policy sections before omitting stable
-common/mode obligations; a Frame Decision Rules match alone is insufficient.
-Missing/unqualified loading retains complete serving; known
-loaded-A/source-B mismatch stops reliance or requires qualified reconstruction,
-including after body retirement or compaction. Manual recovery stays self-contained
-and obeys existing source/result/question checks. Kernel presence is not approval
-or completed assessment.
+The [generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
+shows current reference-only delivery. Source generation does not prove actual host
+behavior or model compliance. Owner changed-render review still precedes fixtures;
+actual host/model/comparison observations and injection activation remain separately
+gated. Injection stays suspended.
 
-[Current generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
-shows the placement and still-complete fallback. Judge the combined loaded plus
-dynamic instructions, not only shortened output. Always-loaded rules also appear
-on internal requests. The predecessor six-entry/fourteen-request illustration
-added 8R for shared Frame Decision Rules alone. Expanded R includes common and
-all four mode branches; old entries did not each contain every branch. Recompute
-whole-request exposure for the expanded placement rather than reusing that
-illustration as a savings claim. This is not measured tokens, cache or billing. Owner changed-render review precedes
-fixtures; actual host loading needs separate authority. Injection stays suspended.
+Count complete request exposure, including the always-loaded common and all four
+mode branches, rather than only the smaller action text. Old entries did not each
+contain every branch; the predecessor six-entry/fourteen-request 6R→14R illustration
+is not an expanded-placement measurement. No token, cache or billing saving follows
+from these source views.
 
 ## Human input during an active Pi run
 
@@ -421,3 +406,21 @@ not a globally current remote inventory or atomic cross-worktree transaction.
 Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts or question consumption in the same turn.
 
 Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or consume a question again. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
+
+
+### Reference-only actions and stable project policy
+
+Hosted projects load AGENTS when the session starts and normally keep Governance
+policy stable during work. All nine action rule declarations use reference delivery:
+action and journey views contain procedures and AGENTS references, not rule bodies.
+This supersedes earlier full-insertion candidate descriptions above. No routine
+policy reread or additional loaded-policy qualification is required for thin actions.
+The existing Pi work context reuses reference-only prepared instructions; injection
+is not activated by these source changes.
+
+When kit self-development changes policy during evaluation, use explicit inspection
+of the changed sections or a fresh test session where necessary. Keep evaluated
+snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
+project machinery or an automatic reload. Existing admission, permission and native
+source/result/question safeguards remain. Actual host/model observations and fixtures
+still require their own gates; smaller action text alone establishes no savings.

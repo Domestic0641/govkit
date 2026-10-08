@@ -17,8 +17,8 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — section body included in instructions.
-- [continue read only](../../../standards/governed-routing.md#continue-read-only) — section body included in instructions.
+- [working state obligations common](../../../standards/governed-routing.md#working-state-obligations-common) — reference link delivered without its body.
+- [continue read only](../../../standards/governed-routing.md#continue-read-only) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -42,25 +42,6 @@ Use the validated READ-ONLY state in Command result. Apply the
 [common obligations](../../../../AGENTS.md#working-state-obligations-common) and
 [READ-ONLY obligations](../../../../AGENTS.md#continue-read-only).
 Validation grants neither effect permission nor native persistence.
-
-
-### Working-state obligations common
-
-Apply these obligations only for the current established or successfully validated
-working mode. Their presence does not establish a state, complete assessment or
-supply permission. Follow the owner's current stops, restrictions and limits.
-
-Apply only the matching mode subsection. A mode or validated frame describes the
-work; it does not authorize effects. Preserve applicable shared workflow rules,
-authentic owner scope and the receiving workflow or capability's own safeguards.
-
-### Continue READ-ONLY
-
-Generated entry location: [AGENTS.md — READ-ONLY obligations](../../../../AGENTS.md#continue-read-only).
-
-Continue the standalone answer or inspection without mutation or operational
-effects. If the request instead belongs to GOVERNED, OPERATE or DIRECT work,
-modify the working state before acting.
 
 ## Editable sources
 
