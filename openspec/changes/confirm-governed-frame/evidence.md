@@ -17494,3 +17494,50 @@ references plus local physical/effective distinction; retained normative tokens,
 scenario titles and loaded-A/source-B refusal. All targets reconciled, no new choice.
 Return automatically to Plan Review; preserve reviewed checkpoints and stop before
 separately authorized Execute. This is the consolidated newly exposed-defect repair.
+
+
+## Generated-kernel final Plan Review — evidence and handoff
+
+Fresh OpenSpec preflight admits final review at exact version 1.8.0, Doctor healthy.
+Exact full-SHA Paseo --verify-session passes; qualified branch remains
+change/confirm-governed-frame. Apply reports total 55/complete 39/remaining 16;
+planning artifacts and source roots remain as Status reported. Working code and
+AGENTS/template are unchanged by this run; excluded .pi/settings.json and two pause
+files remain outside all commits. No whole-worktree cleanliness claim.
+
+Independent read of the correction diff confirms the archive exception is in each
+affected requirement, not discarded introductory prose. Existing requirement names
+and scenario sets retained from 06c82f86; four accepted MODIFIED sets still
+22/22,17/17,11/11,4/4. Runtime capability remains ADDED; eight qualification REMOVED
+requirements still have accepted counterparts. New owner requirement locators
+resolve uniquely, no ADDED collision with accepted requirement names was introduced.
+Canonical projection/source ownership and safeguards were directly inspected,
+not certified by validator output alone. Strict OpenSpec validation and diff checks
+pass; focused static checks verify one Documentation Plan, one Evidence and
+Acceptance Plan, sequential AE1–AE5/HA1–HA3, new realization/disposition anchors,
+unchanged Task 66 and every historical checked-task byte. No behavioral fixtures,
+generated runtime changes, temporary archive, model/host workload or publication.
+
+Acceptance/proof preview: AE1 qualifies effective composition and selected dynamic
+content; AE2 reuses unchanged current target safeguards by source basis; AE3 must
+qualify the five loaded/source/native/question/recovery cases after owner rendered
+review; AE4 delivers canonical/generated/docs/journey and honest per-request
+exposure accounting; AE5 requires separately approved actual supported behavior.
+HA1 owner management, HA2 authority/recovery and HA3 truthful inspection remain
+pending after delivered review. Static proxy counts do not prove tokenizer/cache/
+billing or cost eligibility. No historical comparison is rescored or accepted.
+
+Final same-context rewrite targets: stable-result explanation, proof/acceptance
+preview and owner handoff. Simplified “Apply-ready optimization” into “stable trial
+plan; runtime and savings unproved”, kept actual-loaded blocker/fallback and exact
+separate Execute authority. Each target reconciled; identifiers/checks and
+normative permissions retained. Substantive review relied on 19c68cf3, so final
+records use a linked update-prefixed successor rather than amendment. No isolated
+Stage 1 or hidden producer/reviewer reliability is claimed.
+
+Authorized planning/review action is complete. Next eligible action is owner
+approval for separately admitted Change Execute, starting with supported
+loaded-context feasibility and generated/rendered owner views, not fixtures,
+models, activation or automatic benchmark. If authorized, preserve Gate 1 before
+fixture Gate 2 and separate live/comparison gates; completed delivery returns to
+originating Change Review. The approved trial does not finish Tasks 65/66/67.

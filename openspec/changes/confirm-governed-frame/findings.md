@@ -7597,3 +7597,53 @@ specific omission risk, whole-procedure relocation/new store/cache controller ar
 excluded. Documentation consumers/task responsibilities are locally discoverable.
 Trial/plan approval is not actual loaded-context proof, adoption, lower burden or
 Human Acceptance. No additional runtime or planning redesign selected.
+
+
+## Generated stable-rules kernel — returning Plan Review stable result
+
+Automatic bounded Focused context-integrated review inspected corrected plan
+19c68cf346caf2945058ab035271205dbbaa4d44 (tree
+94483566fd907cabb1e86f32c22d958df7960109), following 57c2f6f6 and initial
+Update 06c82f86. PR-KERNEL-01 is resolved: effective-instruction exceptions now
+reside in sync-owned requirement blocks with exact canonical omission/composition
+references; affected physical/scenario wording preserves the approved distinction.
+No additional blocking defect emerged in the correction and its dependent proof.
+No isolated reviewer, host workload or model run occurred.
+
+Complete-plan readiness: ready for the next independently admitted execution gate.
+Schema-reported proposal/design/three specs/tasks exist and planning is complete;
+one canonical Documentation Plan and Evidence and Acceptance Plan; AE1–AE5 and
+HA1–HA3 remain sequential/unique; full CLI ledger is 39/55. Canonical draft,
+controlling generated-kernel replacement, local task locators, five cases, existing
+source/native recovery safeguards and gated proof are repository-local. Direct
+archive inspection preserves complete accepted MODIFIED scenario sets and REMOVED
+counterparts; skip_specs absent/false is correct. Updated scenario meaning is
+explicit, not omission. Strict validation and focused static checks pass.
+
+Independent objective/plan challenge: stable static rules plus selected procedures
+advance the same Item 1 result. Existing self-contained serving remains the smaller
+safe fallback; actual loaded correlation is needed only to avoid missing/stale
+rules when deleting duplicates. No whole-procedure relocation, controller,
+provider rewrite, per-turn mandatory read or new configuration framework. Current
+state/authority/facts remain dynamic. Exactly-once claims apply only to qualified
+loaded composition; unqualified fallback may repeat text rather than omit needed
+rules. Supported host loading and savings are still future evidence, not reasons
+to assume readiness or weaken guards. No roadmap-layer effect: objective, order,
+dependencies, status and promotion rule remain accurate; no roadmap file changed.
+
+Documentation/realization fidelity: canonical rule source stays maintained once;
+managed copy is generated with root-link adaptation and existing entry duties.
+Runtime/Pi/testing/journey consumers have concrete treatment/proof; task clauses
+point to the controlling local section. Existing detailed Frame Decision Rules
+is the generated-body draft; conditional/manual procedure drafts remain usable.
+Only affected loaded/source/composition proof reopens, unchanged target/typed-CLI
+proof remains source-scoped. No final provider payload/cache/billing explanation
+is inferred. A future live comparison needs coherent semantics and separate approval.
+
+Stable **trial plan**, not stable implemented delivery or proven adoption. Actual
+loaded-body qualification may still block dynamic omission; return that specific
+seam through Review rather than invent infrastructure. AE5, owner Gate 1/2/3/4,
+HA1–HA3, footer/cost/default, activation and whole-change completion remain open.
+Stop before Execute: current owner approval covers planning and review only.
+Eventual separately authorized completed delivery returns to originating Change
+Review. Preserve every relied-upon predecessor; no publication or acceptance.
