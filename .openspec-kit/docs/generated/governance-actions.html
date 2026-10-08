@@ -104,7 +104,7 @@ Validation grants neither effect permission nor native persistence.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-governed.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-operate"><h3>governance.after-validation-operate</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -127,7 +127,7 @@ Validation grants neither effect permission nor native persistence.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-operate.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-direct"><h3>governance.after-validation-direct</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -150,7 +150,7 @@ Validation grants neither effect permission nor native persistence.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-direct.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.after-validation-read-only"><h3>governance.after-validation-read-only</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -173,7 +173,7 @@ Validation grants neither effect permission nor native persistence.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation-read-only.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -229,7 +229,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -268,22 +268,16 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed:
-
-   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.
-   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.
-
-     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
-
-   Reuse approval already clearly supplied for the exact change.
-
-4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 
    - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
 
    - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
+
+
+4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
@@ -310,7 +304,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -347,22 +341,16 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed:
-
-   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.
-   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.
-
-     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
-
-   Reuse approval already clearly supplied for the exact change.
-
-4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 
    - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
 
    - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
+
+
+4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
@@ -389,7 +377,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -426,22 +414,16 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed:
-
-   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.
-   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.
-
-     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
-
-   Reuse approval already clearly supplied for the exact change.
-
-4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 
    - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
 
    - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
+
+
+4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
@@ -468,7 +450,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -505,22 +487,16 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed:
-
-   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.
-   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.
-
-     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
-
-   Reuse approval already clearly supplied for the exact change.
-
-4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
+3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 
    - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.
 
    - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.
 
      Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.
+
+
+4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.
 
 5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.
 
@@ -547,7 +523,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -570,7 +546,7 @@ Use: Branch identity does not activate a phase.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection or exact-question consumption evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;09dcccfe0eb19c785e4f98eb22fc6da8390374ac28d57ef50f936575b6dc7ed8&quot;,
+  &quot;sourceIdentity&quot;: &quot;1a077721968939f08f4de0ae42031d2151a2890c9c5b373f0d9ff19bb250052b&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -773,7 +749,7 @@ Use: Branch identity does not activate a phase.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-governed.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If a modification is proposed:\n\n   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.\n   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.\n\n     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n   Reuse approval already clearly supplied for the exact change.\n\n4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n\n4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
     },
     &quot;governance.continue-operate&quot;: {
       &quot;id&quot;: &quot;governance.continue-operate&quot;,
@@ -799,7 +775,7 @@ Use: Branch identity does not activate a phase.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-operate.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If a modification is proposed:\n\n   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.\n   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.\n\n     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n   Reuse approval already clearly supplied for the exact change.\n\n4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n\n4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
     },
     &quot;governance.continue-direct&quot;: {
       &quot;id&quot;: &quot;governance.continue-direct&quot;,
@@ -825,7 +801,7 @@ Use: Branch identity does not activate a phase.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-direct.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If a modification is proposed:\n\n   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.\n   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.\n\n     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n   Reuse approval already clearly supplied for the exact change.\n\n4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n\n4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
     },
     &quot;governance.continue-read-only&quot;: {
       &quot;id&quot;: &quot;governance.continue-read-only&quot;,
@@ -851,7 +827,7 @@ Use: Branch identity does not activate a phase.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-read-only.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If a modification is proposed:\n\n   - **Skip separate switch approval** if the current mode is READ-ONLY, or only the compatible `authorizedEntry` changes while GOVERNED mode and target remain the same.\n   - **Otherwise**, obtain owner approval for the proposed working mode and/or GOVERNED target before submission.\n\n     If the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n   Reuse approval already clearly supplied for the exact change.\n\n4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse this procedure when a working state is already established.\n\nAny modification requires authentic owner direction sufficient for the modified determination. Obtain any missing owner decision before submitting or relying on it. Do not perform work that depends on unresolved confirmation; narrow inspection needed to resolve it may continue.\n\n1. Apply the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules) to the latest owner direction, conversation context and current working state. Obey stops, reduced scope and withdrawn permission immediately.\n\n2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.\n\n3. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:\n\n   - **Owner clarification:** ask the specific missing decision or approval and end with the exact `Governance clarification:` marker.\n\n   - **Target evidence:** retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish relevant candidates.\n\n     Treat the result as evidence only. Use `--json` when archive conflict or detailed source coverage materially affects the determination. Ask the owner if ambiguity remains.\n\n\n4. If the previous mode is READ-ONLY OR if it is GOVERNED and only a new authorized entry has been identified for an unchanged target, then skip to step 5. OTHERWISE: obtain owner approval for the new proposed working mode and/or GOVERNED target before submission. IN ADDITION: if the proposed working mode is DIRECT for project-changing work, additionally recommend GOVERNED, explain why and the implications of DIRECT, and proceed only after informed bounded owner approval for DIRECT and its scope.\n\n5. If a modified state is complete and authorized, submit it through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Follow the returned post-validation action. Do not continue under the previous state’s instructions.\n\n6. If no modification is required, apply the [common working-state obligations](../../../../../AGENTS.md#working-state-obligations-common) and the matching mode obligations referenced with this action.\n&quot;
     }
   },
   &quot;factCatalog&quot;: {

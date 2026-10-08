@@ -8112,3 +8112,26 @@ Writing reconciliation: removed the third branch marker and placed DIRECT at the
 point where the approval request is formed; retained project-changing condition,
 GOVERNED recommendation, implications, informed bounded scope and exact approval
 reuse. Prior explanation of three separate rules is superseded by this structure.
+
+
+### Owner-confirmed ordering and exact paragraph
+
+Owner supplied the desired single approval paragraph and confirmed that steps 3
+and 4 should be swapped. Clarification/target evidence is now step 3; approval is
+step 4. The paragraph preserves the owner's OR / OTHERWISE / IN ADDITION structure
+and explicitly sends both exceptions to step 5 (complete authorized submission).
+No extra branch or explanatory paragraphs were added. The sufficient-authentic-
+owner-direction opening, complete-authorized submission condition and other steps
+remain. Canonical destination/effect authority, DIRECT informed scope and receiving
+gates are not waived; only the separate switch ceremony has its approved exceptions.
+
+Matching design draft and the existing transition requirement reflect clarification
+before approval; no accepted specification, schema, selector or historical capture
+is changed. Owner confirmation of the swap and subsequent continue authorize this
+bounded correction. Generated views follow source. No test/live dispatch or new
+behavioral pass. Review the rendered instruction before separately authorized tests.
+
+Writing reconciliation: use the owner's single paragraph rather than inventing
+another list; normalize READ-ONLY spelling and update the jump from 4 to 5 because
+of the confirmed swap. Move the existing clarification block unchanged except its
+number. Required identifiers, owner approvals, scope and submission are retained.

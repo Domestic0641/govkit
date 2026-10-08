@@ -18184,3 +18184,13 @@ Owner-directed structural repair nests DIRECT's additional guidance within the
 otherwise approval branch in source/design/views. Generation check, strict
 validation and diff checks passed. No fixture/live request or behavioral pass;
 canonical informed DIRECT authority and all independent gates remain unchanged.
+
+
+### Clarify before approvals — confirmed step swap
+
+Source/design now order step 3 clarification, step 4 owner-supplied approval
+paragraph and step 5 complete authorized submission. Both exceptions jump to 5.
+The existing transition delta explicitly records clarification-before-approval.
+This changes no MODIFIED requirement or accepted scenario set. Generation check,
+strict OpenSpec 1.8.0 validation and diff checks qualify the wording/order update;
+no fixtures, live request, task closure or acceptance followed.
