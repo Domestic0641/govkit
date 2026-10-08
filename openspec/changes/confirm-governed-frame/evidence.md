@@ -18155,3 +18155,15 @@ other departures require exact-destination approval. No new blocker found;
 owner-approved procedure/view execution may follow. Plan stability is not fixture,
 model behavior, AE5, HA or whole-change acceptance. All prior failed captures remain
 unchanged. Strict validation/diff checks qualify this scoped review record.
+
+
+### PR-READONLY-EXIT-01 — implementation source checks
+
+Shared procedure step 3 matches the stable plan draft; steps 1–2 and 4–6 remain
+byte-identical. All four continuation selectors consume the same shared source;
+views and journey/catalog were regenerated. Generator check, strict OpenSpec 1.8.0
+validation and diff checks passed. No fixture or live dispatch was made and no
+behavioral pass is claimed. Waived: separate switch approval when current mode is
+READ-ONLY. Retained: destination authority, admission, action permission, DIRECT
+informed bounded approval, exact-destination approval for other departures and
+native source/question/target safeguards. Earlier failed manifests remain frozen.

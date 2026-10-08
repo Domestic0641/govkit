@@ -231,7 +231,11 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 3. If a modification is proposed, check its approval before submission:
 
-   - **Same GOVERNED mode and target; different authorized entry:** if clear owner direction authorizes another compatible `authorizedEntry` while both GOVERNED mode and target remain unchanged, no additional mode/target switch approval is required. Continue to step 4. Identifying an entry yourself does not supply owner authority, and receiving-workflow admission still applies.
+   - **No separate mode/target switch approval is required in either case:**
+     1. The current working mode is READ-ONLY.
+     2. The current and proposed working modes are GOVERNED, the GOVERNED target remains unchanged, and clear owner direction authorizes only a change to another compatible `authorizedEntry`.
+
+     These exceptions waive only the separate switch approval. They do not supply destination authority, receiving-workflow admission or action permission. Identifying an entry yourself does not supply owner authority. The additional DIRECT safeguard below still applies.
 
    - **Otherwise, changed working mode and/or GOVERNED target:** explain the exact proposed change from the current state and obtain explicit owner approval for that destination before submission. Reuse approval already clearly supplied for that exact change; do not ask again merely for formality. Merely naming a destination, or approving a different destination, is not sufficient.
 

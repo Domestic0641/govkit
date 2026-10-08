@@ -8054,3 +8054,22 @@ Writing reconciliation: review explanation leads with waived ceremony versus
 retained authority; separates plan stability from delivery/test/acceptance claims.
 Preserve immutable baseline, two exception predicates, originating entry, finite
 no-test/no-rerun boundary and all open proof/owner gates.
+
+
+### PR-READONLY-EXIT-01 — approved wording delivered
+
+After stable bounded review at `857f5f04` and owner's subsequent APPROVE, Execute
+applied the reviewed step 3 to the single shared continuation procedure and
+regenerated all four continuation views, journey and catalog. The two exceptions
+are current READ-ONLY, or owner-directed compatible authorizedEntry-only change
+with current/proposed GOVERNED mode and target unchanged. They waive only separate
+switch approval, not destination authority, receiving admission, action permission
+or informed DIRECT choice. Other mode/target changes still need exact-destination
+approval; approval for another destination is insufficient. No later step, mode
+schema, selector, native validator, managed policy body or failed trace changed.
+
+Generation/check, strict validation and diff checks passed. These are source
+checks, not fixtures or live behavior. No fixtures/model calls followed, no task
+was closed and Gate 3 remains open. Changed-render review is the next gate before
+separately authorized affected tests; originating Change Review remains the ultimate
+completed-delivery return route.
