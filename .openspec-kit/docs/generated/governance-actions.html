@@ -98,13 +98,13 @@ governance.after-validation
 ### After validation
 
 Use the validated working state in Command result. Apply the
-[working mode guidance](../../../../../AGENTS.md#working-state-obligations).
+[working mode guidance](../../../../../AGENTS.md#working-mode-guidance).
 Validation grants neither effect permission nor native persistence.
-</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#working-state-obligations (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;a5ee7998529a09a457d785f2a1bf7b01eca9dbce4960e084996802acdb7f046e&quot;,
+  &quot;sourceIdentity&quot;: &quot;60fa76f517d8015d2b35104ecec19d1fd7f8bcefc50d508a5a666e5892298c4c&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -152,7 +152,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;a5ee7998529a09a457d785f2a1bf7b01eca9dbce4960e084996802acdb7f046e&quot;,
+  &quot;sourceIdentity&quot;: &quot;60fa76f517d8015d2b35104ecec19d1fd7f8bcefc50d508a5a666e5892298c4c&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -203,7 +203,7 @@ If confirmation fails, pause dependent work and follow the reported recovery ins
    If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
 
 4. **Start or continue work under the new or existing mode/frame.**
-   Apply the [working mode guidance](../../../../../AGENTS.md#working-state-obligations) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
+   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
 
 ### Facts
 
@@ -218,11 +218,11 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
-</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-state-obligations (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;a5ee7998529a09a457d785f2a1bf7b01eca9dbce4960e084996802acdb7f046e&quot;,
+  &quot;sourceIdentity&quot;: &quot;60fa76f517d8015d2b35104ecec19d1fd7f8bcefc50d508a5a666e5892298c4c&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -245,7 +245,7 @@ Use: Branch identity does not activate a phase.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection or exact-question consumption evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible consumption ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;a5ee7998529a09a457d785f2a1bf7b01eca9dbce4960e084996802acdb7f046e&quot;,
+  &quot;sourceIdentity&quot;: &quot;60fa76f517d8015d2b35104ecec19d1fd7f8bcefc50d508a5a666e5892298c4c&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -359,12 +359,12 @@ Use: Branch identity does not activate a phase.
       &quot;rules&quot;: [
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
-          &quot;anchor&quot;: &quot;working-state-obligations&quot;,
+          &quot;anchor&quot;: &quot;working-mode-guidance&quot;,
           &quot;delivery&quot;: &quot;reference&quot;
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
-      &quot;source&quot;: &quot;# After validation\n\nUse the validated working state in Command result. Apply the\n[working mode guidance](../../../../../AGENTS.md#working-state-obligations).\nValidation grants neither effect permission nor native persistence.\n&quot;
+      &quot;source&quot;: &quot;# After validation\n\nUse the validated working state in Command result. Apply the\n[working mode guidance](../../../../../AGENTS.md#working-mode-guidance).\nValidation grants neither effect permission nor native persistence.\n&quot;
     },
     &quot;governance.establish-frame&quot;: {
       &quot;id&quot;: &quot;governance.establish-frame&quot;,
@@ -396,12 +396,12 @@ Use: Branch identity does not activate a phase.
         },
         {
           &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
-          &quot;anchor&quot;: &quot;working-state-obligations&quot;,
+          &quot;anchor&quot;: &quot;working-mode-guidance&quot;,
           &quot;delivery&quot;: &quot;reference&quot;
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\nIf confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.\n\n1. **Assess the latest owner response.**\n   - If only asking a question or requesting information, skip to step 4 and respond directly under the current mode/frame.\n   - If providing feedback, direction or other comments, proceed to step 2.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Ask for clarification if the intended mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:\n     `Governance clarification: &lt;specific question&gt;?`\n\n3. **Retain or submit the working state.**\n   If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-state-obligations) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\nIf confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.\n\n1. **Assess the latest owner response.**\n   - If only asking a question or requesting information, skip to step 4 and respond directly under the current mode/frame.\n   - If providing feedback, direction or other comments, proceed to step 2.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Ask for clarification if the intended mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:\n     `Governance clarification: &lt;specific question&gt;?`\n\n3. **Retain or submit the working state.**\n   If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.\n&quot;
     }
   },
   &quot;factCatalog&quot;: {

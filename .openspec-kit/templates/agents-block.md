@@ -51,9 +51,9 @@ Project capabilities are what the project enables users to do. Protected project
 - **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
 - **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-Informational questions retain the current mode/frame; discussing another workflow does not itself enter it. Explicit owner direction for a new mode or GOVERNED target/entry workflow needs no additional confirmation. Clarify unclear or implied new work intent before submission. Do not select another mode merely because a GOVERNED frame is unresolved.
-
 For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” Explicit DIRECT needs no repeated GOVERNED recommendation or mode confirmation; informed bounded scope approval and applicable safeguards still precede effects.
+
+If DIRECT work develops scope creep, drift or materially larger changes beyond the authorized scope, pause the expanded work, recommend GOVERNED, and clarify the owner’s intended scope. If the owner explicitly chooses DIRECT for that expanded scope, do not repeat the recommendation; obtain any missing informed bounded approval before acting.
 
 ### GOVERNED frame
 
@@ -64,8 +64,6 @@ A GOVERNED frame consists of three structural elements: **target**, **authorized
 The target is the exact roadmap, improvement or change that the governed work concerns. A target may be **new or existing**.
 
 Identify its kind and identity from authentic owner direction. Branch state may help interpret an owner reference, such as “the current change,” but does not by itself establish owner intent or permission.
-
-If target identity or kind cannot be determined from current context, or repository evidence is needed to resolve the owner's intended target, retrieve target evidence or ask the owner.
 
 | Target type | Definition |
 | --- | --- |
@@ -83,9 +81,9 @@ Select the compatible workflow from what the owner wants to do with the target.
 
 | Owner intent | Compatible target | Authorized entry |
 | --- | --- | --- |
-| Develop or revise strategy, priorities, sequencing or dependencies | Roadmap | [`osgk-roadmap-develop`](.agents/skills/osgk-roadmap-develop/SKILL.md) |
-| Investigate or record an improvement opportunity | Improvement | [`osgk-improvement-capture`](.agents/skills/osgk-improvement-capture/SKILL.md) |
-| Create or finish the first complete plan for a specific project modification | Change | [`osgk-change-initiate`](.agents/skills/osgk-change-initiate/SKILL.md) |
+| Develop or revise strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](.agents/skills/osgk-roadmap-develop/SKILL.md) |
+| Investigate or record an improvement opportunity | New or existing improvement | [`osgk-improvement-capture`](.agents/skills/osgk-improvement-capture/SKILL.md) |
+| Create or finish the first complete plan for a specific project modification | New or existing change | [`osgk-change-initiate`](.agents/skills/osgk-change-initiate/SKILL.md) |
 | Review a complete plan or assess feedback on it | Existing active change | [`osgk-plan-review`](.agents/skills/osgk-plan-review/SKILL.md) |
 | Implement or resume a reviewed plan, or address implementation feedback while delivery remains incomplete | Existing active change | [`osgk-change-execute`](.agents/skills/osgk-change-execute/SKILL.md) |
 | Review completed implementation and evidence, or assess feedback on completed delivery | Existing active change | [`osgk-change-review`](.agents/skills/osgk-change-review/SKILL.md) |
@@ -119,19 +117,11 @@ Quote and escape shell argument values appropriately. Do not interpolate untrust
 
 The command’s selected after-validation action owns immediate next instructions.
 
-## Working-state obligations
+## Working mode guidance
 
-### Working-state obligations common
+Once you enter a new working mode/frame or continue under an existing one, follow the guidance for that working mode below.
 
-Apply these obligations only for the current established or successfully validated
-working mode. Their presence does not establish a state, complete assessment or
-supply permission. Follow the owner's current stops, restrictions and limits.
-
-Apply only the matching mode subsection. A mode or validated frame describes the
-work; it does not authorize effects. Preserve applicable shared workflow rules,
-authentic owner scope and the receiving workflow or capability's own safeguards.
-
-### Continue GOVERNED
+### GOVERNED working mode
 
 For initial work or a genuinely new target or authorized entry, read the selected
 entry skill and follow its independent admission checks.
@@ -144,32 +134,24 @@ results and current owner direction. Stop affected work if it cannot be resolved
 safely. The receiving workflow owns scope, permission, readiness, placement,
 evidence, checkpoint, handoff and stopping requirements.
 
-### Continue OPERATE
+### OPERATE working mode
 
 The OPERATE determination does not itself authorize an operation. Ensure the
 requested accepted-purpose operation and its scope have sufficient owner direction
 or approval, then follow applicable operational procedures and safeguards.
 
-If the request changes capability behavior, its contract or protected project
-meaning, modify the working state before acting.
+### DIRECT working mode
 
-### Continue DIRECT
-
-The DIRECT determination does not authorize project-changing work. Recommend
-GOVERNED unless the owner explicitly requested DIRECT for this work; do not repeat
-that recommendation or ask for mode confirmation after an explicit DIRECT request.
-Before effects, explain DIRECT's implications outside governed planning, review
-and acceptance, and ensure the exact scope has the owner's informed bounded
-approval. Obtain missing scope approval before acting; reuse sufficient informed
-approval already given. New protected implications require a new informed owner
-decision. An earlier DIRECT request does not authorize unrelated work.
+Ensure the owner's intention, exact action and scope are clear and authorized.
+Before project-changing effects, explain DIRECT's implications for the project
+capabilities and the specific risks of changes outside governed workflows.
+Obtain any missing informed bounded scope approval before acting; reuse sufficient
+informed approval already given. An earlier request does not authorize unrelated work.
 
 Preserve applicable placement, overlap, security, publication and artifact-owner
 safeguards.
 
-### Continue READ-ONLY
+### READ-ONLY working mode
 
-Continue the standalone answer or inspection without mutation or operational
-effects. If the request instead belongs to GOVERNED, OPERATE or DIRECT work,
-modify the working state before acting.
+Answer the question or inspect without mutation or operational effects.
 <!-- END OPENSPEC GOVERNANCE KIT -->

@@ -98,7 +98,7 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
  for(const child of Object.values(action.actions)) {
   assert.ok(Array.isArray(child.facts));
   const text=await renderAction(fixture,child);assert.ok(text.trim().length);assert.ok(!text.startsWith('Action:'));
-  if(child.id==='governance.after-validation') {assert.deepEqual(child.rules.map(r=>({anchor:r.anchor,delivery:r.delivery})),[{anchor:'working-state-obligations',delivery:'reference'}]);assert.ok(!text.includes('#working-state-obligations-common'));assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
+  if(child.id==='governance.after-validation') {assert.deepEqual(child.rules.map(r=>({anchor:r.anchor,delivery:r.delivery})),[{anchor:'working-mode-guidance',delivery:'reference'}]);assert.ok(!text.includes('#working-mode-guidance-common'));assert.ok(!text.includes('semantically validated'));assert.ok(!text.includes('{{placement}}'));}
   if(child.id.startsWith('governance.continue-'))for(const rule of child.rules.filter(r=>r.delivery==='reference'))assert.ok(text.includes(rule.anchor));
  }
  assert.ok(!sourcePaths.some(path=>path.endsWith('governance.confirm-frame.yaml')));
@@ -348,10 +348,10 @@ test('declared rules are served as bodies or deduplicated references and anchors
   }
  }
  const declared=loaded.action.actions['governance.continue-frame'];
- const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'continue-governed',delivery:'reference'};
+ const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'governed-working-mode',delivery:'reference'};
  const original={...declared,rules:[reference]};
  const continuation=loaded.action.actions['governance.continue-frame'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,0);assert.equal(continuation.rules.length,2);
- const locator='AGENTS.md#continue-governed';
+ const locator='AGENTS.md#governed-working-mode';
  const baseline=await renderAction(fixture,original);
  const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'frame-decision-rules',true);
  assert.ok(!baseline.includes(referenceBody));
@@ -359,7 +359,7 @@ test('declared rules are served as bodies or deduplicated references and anchors
  const included=await renderAction(fixture,{...original,rules:[{...reference,delivery:'include'}]});
  const modeSection=nestInstructionHeadings(instructionSection(await readFile(join(fixture,reference.path),'utf8'),reference.anchor,true));
  assert.equal(included.split(modeSection).length-1,1);
- const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='continue-governed')});
+ const removed=await renderAction(fixture,{...original,rules:original.rules.filter(r=>r.anchor!=='governed-working-mode')});
  assert.ok(!removed.includes(locator));assert.notEqual(baseline,removed);
  const duplicates=await renderAction(fixture,{...original,rules:[...original.rules,original.rules.at(-1)]});
  assert.equal(duplicates,baseline);
@@ -388,7 +388,7 @@ test('owner visible-fact edit preserves continuation route without command edits
 test('operate and read-only continuations have native SDK capture examples',async()=>{
  for(const mode of ['operate','read-only']) {
   const h=harness();assert.ifError((await h.call('establish',semantic(mode))).error);
-  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.route.id,'continue-'+mode);
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.route.id,mode+'-working-mode');
  }
 });
 
@@ -885,13 +885,13 @@ test('single frame selectors share canonical rules and native qualification stay
  for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
   assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
-  assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-state-obligations']);
+  assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-mode-guidance']);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
    const procedure=nestInstructionHeadings((await readFile(join(fixture,action.procedure),'utf8')).trim().replace(/\]\((?:\.\.\/)+AGENTS.md#/gu,'](AGENTS.md#'));
    assert.equal(body.split(procedure).length-1,1);
    for(const mode of ['governed','operate','direct','read-only']) {
-    const fragment=nestInstructionHeadings(instructionSection(rules,'continue-'+mode,true));
+    const fragment=nestInstructionHeadings(instructionSection(rules,mode+'-working-mode',true));
     assert.equal(body.split(fragment).length-1,0,'mode policy is referenced, never inserted');
     assert.equal(body.includes('AGENTS.md#continue-'+mode),false,'generic action references conditional obligations, not individual mode sections');
    }
@@ -972,14 +972,14 @@ test('generated stable policy has one owner and refuses ambiguous or drifting ma
  assert.equal(outputs['AGENTS.md'],original);
  assert.equal(outputs['.openspec-kit/templates/agents-block.md'],await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8'));
  const canonical=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
- for(const anchor of ['frame-decision-rules','working-state-obligations'])assert.equal(
+ for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.equal(
   instructionSection(original.split('<!-- END OPENSPEC GOVERNANCE KIT -->')[0],anchor,true),
   instructionSection(canonical,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#'));
  for(const action of Object.values((await loadAction(fixture)).action.actions)){
   const body=await renderAction(fixture,action);
   assert.ok(action.rules.every(r=>r.delivery==='reference'));
   for(const rule of action.rules){assert.ok(body.includes('AGENTS.md#'+rule.anchor));instructionSection(original,rule.anchor,true);}
-  assert.doesNotMatch(body,/^#{1,6} (Frame Decision Rules|Working-state obligations common|Continue (GOVERNED|OPERATE|DIRECT|READ-ONLY))$/mu);
+  assert.doesNotMatch(body,/^#{1,6} (Frame Decision Rules|Working mode guidance common|Continue (GOVERNED|OPERATE|DIRECT|READ-ONLY))$/mu);
  }
  try {
   await writeFile(agentsPath,original+'\n<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\n');

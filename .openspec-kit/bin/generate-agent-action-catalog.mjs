@@ -161,7 +161,7 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
   journey+=`
 ## Generated stable rules — trial placement
 
-The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working mode guidance generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-mode-guidance). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
 The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
@@ -192,7 +192,7 @@ export async function managedEntryOutputs(root) {
   const source = await readFile(resolve(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
   const rules = [
     instructionSection(source, 'frame-decision-rules', true),
-    instructionSection(source, 'working-state-obligations', true),
+    instructionSection(source, 'working-mode-guidance', true),
   ].join('\n\n').replaceAll('](../../.agents/', '](.agents/')
     .replaceAll('](../../AGENTS.md#', '](#');
   const template = split(await readFile(resolve(root, templatePath), 'utf8'));

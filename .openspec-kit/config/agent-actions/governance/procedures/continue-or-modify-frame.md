@@ -20,4 +20,4 @@ If confirmation fails, pause dependent work and follow the reported recovery ins
    If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
 
 4. **Start or continue work under the new or existing mode/frame.**
-   Apply the [working mode guidance](../../../../../AGENTS.md#working-state-obligations) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
+   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.

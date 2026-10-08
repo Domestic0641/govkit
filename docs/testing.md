@@ -232,10 +232,10 @@ or activation permission follows from this guide. Reuse the current bounded
 apparatus; add no controller, store or generalized input framework.
 
 
-### Generated working-state obligations candidate
+### Generated working mode guidance candidate
 
 The existing runtime group must now account for generated Frame Decision Rules
-and Working-state obligations, with common plus exactly the matching mode in full
+and Working mode guidance, with common plus exactly the matching mode in full
 Continue/post-validation fallback. Post-validation declarations no longer have an
 empty rules list; continuation includes three sections rather than two. Earlier
 assertions about those declarations are obsolete expectations, not evidence that

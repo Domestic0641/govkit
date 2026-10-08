@@ -7,5 +7,5 @@ rules:
     anchor: "frame-decision-rules"
     delivery: "reference"
   - path: ".openspec-kit/standards/governed-routing.md"
-    anchor: "working-state-obligations"
+    anchor: "working-mode-guidance"
     delivery: "reference"

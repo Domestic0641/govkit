@@ -102,7 +102,7 @@ retains or submits the state. Explicit mode or GOVERNED target/entry workflow
 direction needs no repeated confirmation. Mixed messages still assess explicit
 work direction. Both procedures pause dependent work while unresolved and retain
 safe resolving inspection and failure recovery. Returned After Validation applies
-[working mode guidance](../../AGENTS.md#working-state-obligations); validation grants
+[working mode guidance](../../AGENTS.md#working-mode-guidance); validation grants
 no action permission. DIRECT mode may validate without duplicate mode confirmation,
 but GOVERNED recommendation, implications and informed bounded scope approval remain
 required before project-changing effects. Native/receiving gates remain independent.

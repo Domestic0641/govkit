@@ -20,7 +20,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working state obligations](../../../standards/governed-routing.md#working-state-obligations) — reference link delivered without its body.
+- [working mode guidance](../../../standards/governed-routing.md#working-mode-guidance) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -43,7 +43,7 @@ governance.after-validation
 ### After validation
 
 Use the validated working state in Command result. Apply the
-[working mode guidance](../../../../AGENTS.md#working-state-obligations).
+[working mode guidance](../../../../AGENTS.md#working-mode-guidance).
 Validation grants neither effect permission nor native persistence.
 
 ## Editable sources

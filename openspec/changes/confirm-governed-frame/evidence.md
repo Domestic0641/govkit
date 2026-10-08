@@ -18323,3 +18323,23 @@ qualified; strict validation/generation/diff checks pass. Three actions/four mod
 and validators unchanged. No fixture/model dispatch, result relabelling, completion
 or acceptance. Prior B capture remains pinned to its old source; it does not prove
 this newly revised DIRECT behavior.
+
+
+## PR-GUIDANCE-CLEANUP-01 — review and canonical delivery
+
+Bounded context-integrated review checks that reassessment/clarification paragraphs
+remain in Establish/Continue, entry-progress meaning remains, table still restricts
+later entries to existing changes, and every mode retains permission/no-effect or
+receiving safeguards. DIRECT unapproved expansion pauses and recommends GOVERNED;
+explicit expanded DIRECT choice skips repetition, not informed scope approval.
+Four MODIFIED canonical scenario sets remain complete; specs-required unchanged.
+No new blocking meaning found; owner-approved cleanup proceeds from reviewed plan.
+
+Renamed canonical guide/mode headings and migrated active generator/declarations/
+procedure/docs/fixture references; native schemas retain working-state names. Root
+AGENTS/template/projections regenerate from canonical source. Removed only approved
+procedural duplication; shared workflow/permission and receiving controls still apply.
+Some old proof/debug captures intentionally retain old anchor names for their pinned
+source; no historical evidence or accepted specification rewritten. Fixture execution
+and live behavior remain untested for this source. Generation/strict validation/
+syntax/diff checks qualify source changes, not acceptance or behavioral success.

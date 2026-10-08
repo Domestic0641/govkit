@@ -125,7 +125,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [after-validation.md](../../../config/agent-actions/governance/procedures/after-validation.md) |
 | Facts shown | None requested by this action. Collected through the shared catalog only if missing. |
-| Rule: working state obligations | [Canonical section](../../../standards/governed-routing.md#working-state-obligations); link delivered, body not inserted. |
+| Rule: working mode guidance | [Canonical section](../../../standards/governed-routing.md#working-mode-guidance); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -151,7 +151,7 @@ governance.after-validation
 ### After validation
 
 Use the validated working state in Command result. Apply the
-[working mode guidance](../../../../AGENTS.md#working-state-obligations).
+[working mode guidance](../../../../AGENTS.md#working-mode-guidance).
 Validation grants neither effect permission nor native persistence.
 
 </details>
@@ -188,7 +188,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
 | Facts shown | `git.branch` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
-| Rule: working state obligations | [Canonical section](../../../standards/governed-routing.md#working-state-obligations); link delivered, body not inserted. |
+| Rule: working mode guidance | [Canonical section](../../../standards/governed-routing.md#working-mode-guidance); link delivered, body not inserted. |
 
 ### What the agent receives
 
@@ -232,7 +232,7 @@ If confirmation fails, pause dependent work and follow the reported recovery ins
    If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
 
 4. **Start or continue work under the new or existing mode/frame.**
-   Apply the [working mode guidance](../../../../AGENTS.md#working-state-obligations) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
+   Apply the [working mode guidance](../../../../AGENTS.md#working-mode-guidance) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
 
 ### Facts
 
@@ -277,7 +277,7 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
 
 ## Generated stable rules — trial placement
 
-The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working-state obligations generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-state-obligations). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working mode guidance generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-mode-guidance). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
 The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
