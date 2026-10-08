@@ -839,3 +839,50 @@ Gate 3 separately authorized: include flag submission in the existing isolated l
 ### Task and completion boundary
 
 Tasks 66.1–66.4 prospectively deliver interface ownership, implementation, source/spec/docs reconciliation and focused proof alongside Task 65, without reopening its settled design. Gate 1 preparation precedes fixture completion. Plan-only completion requires coherent existing artifacts, unchanged historical checkbox ledger, applicable deltas, strict validation and clean diff checks, then Plan Review and stop before Execute. No implementation, fixture execution, model/live/A-B, publication or acceptance is granted.
+
+
+## Thin entry, automatic-first journey and bounded CLI recovery
+
+This approved bounded supplement supersedes earlier managed-kernel duplication, manual-first journey examples, lowercase-only CLI spelling, and opaque generic input recovery. It preserves Task 65 architecture, Task 66 typed object/schema construction and the four ordered gates. Owner exact scope/sequence confirmation is recorded under CGF-RECOVERY-01 / KERNEL-01 / JOURNEY-01 in findings.md. Immutable correction base: 43453f72f3ae9754512c95fe9135dbfe4511ece0.
+
+### Thin managed entry draft and preserved owners
+
+Replace only the managed block in AGENTS.md and its canonical template with this complete draft; root project-owned orientation/publication policy remains unchanged:
+
+```markdown
+<!-- BEGIN OPENSPEC GOVERNANCE KIT -->
+## OpenSpec Governance Kit
+
+For each human message, follow the current Governance instructions supplied by the qualified integration before answering or starting dependent work. If automatic instructions are absent, run and await `./osgk governance.confirm-frame` as a standalone repository-root tool action (`osgk.cmd` on Windows). Only a reconstructable answer to unfinished Governance confirmation may continue without retrieval.
+
+Apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md) throughout confirmation and authorized work.
+
+Remote-only advisors follow [External advisory work](.openspec-kit/standards/external-advisory.md).
+<!-- END OPENSPEC GOVERNANCE KIT -->
+```
+
+Do not repeat submission syntax, fact acquisition, selected-fragment composition or clarification algorithms here. Their existing owners remain Frame Decision Rules, Establish/common Continue, native confirmation/receipt contracts and workflow-rules. Keep preflight/qualified install safeguards discoverable through receiving lifecycle admission and install guidance rather than repeated kernel procedure. Before removing kernel text verify each unique obligation is still present in its applicable owner/delivery path; missing coverage stops that deletion, not permission to weaken it. The one-use native exception and immediate restrictions remain unchanged.
+
+### Automatic-first generated journey
+
+Edit .openspec-kit/bin/generate-agent-action-catalog.mjs, then regenerate. Stages: (1) owner message -> qualified Pi before_agent_start/context assembly -> actual selected fresh Establish instructions delivered before the first model request, not a model-issued tool call; (2) agent interprets authentic direction and submits complete typed flags only if establishment is required -> independent validation -> selected after-validation instructions and receiving gate; (3) later related owner message -> automatically delivered matching continuation -> agent applies current direction, no healthy retrieval/re-establishment. Preserve actual full selected procedure/fact/rule previews, label all sample values and recording status hypothetical. Native custom-entry/delivery receipts and semantic validation are separate, not fabricated tool identities or proven provider acceptance.
+
+Separate manual fallback section: only absent automatic context calls repository-root retrieve, or a positively reconstructable unfinished confirmation answer continues. Remove illustrative stdin JSON/public stdin text from current flag journey. Source-derived preview is neither live-agent transcript nor mechanical parity proof. Update corresponding overview/command-view labels where they imply every delivery is an invocation. Existing sample CLI formatter may illustrate selected bodies, but explicitly label automatic previews and actual adapter outcome uncertainty.
+
+### Finite helpful input refusal and evidence-qualified recovery
+
+Preserve existing canonical codes. At both dispatch validation and typed construction, identify rejected option and bounded safe value where useful (mode/entry), list accepted mode spellings and show a valid command. Never echo provenance or arbitrary unknown argument values; bound diagnostics and do not turn them into shell code. Accept displayed uppercase/case variants by lowercase normalization; retain whitespace/unknown/duplicate/missing/forbidden/schema/size checks. No trimming that silently accepts malformed modes.
+
+Prefer parsing finite CLI input before semantic serving/native-record creation. A parser failure may positively state no determination validated, no action served, no CLI invocation record created and no native append requested only when the actual entry path establishes those facts. Cover dispatch/adapter paths and Pi wrapper behavior. Existing automatic pre-model receipts or question consumption are outside that narrowly stated CLI outcome; never claim the entire turn had no effects. Parsed valid input still passes unchanged strict schema/current target/source/location/native qualification.
+
+Supply finite actionable rejection fixes: correction/help plus accepted modes and a safe illustrative READ-ONLY command (example, not mode-switch authority). Safe corrected-input retry requires positive parser-stage evidence from the supported path proving no failed-invocation effects are replayed AND unchanged sufficient owner permission/context. No automatic retry loop. A code or empty effects array alone is insufficient; generic exceptions, qualification/serving failures, lost transport, failed/partial/uncertain append remain conservative. Preserve actual semantic result/recording distinction. Narrow source/status/result inspection may resolve the reported failure while dependent work remains stopped. Re-establishment after stale sources is fresh qualification, not replay of uncertain effects.
+
+Use existing error/result fields and one finite parser rejection boundary; no new semantic schema, recovery store, token, retry scheduler, idempotency framework or permission shortcut. If the adapter cannot faithfully prove the pre-effect distinction, preserve the conservative failure and return that concrete seam to Review.
+
+### Documentation, proof and completion supplement
+
+Affected source owners: managed AGENTS/template; generator/current action/journey/command views; interfaces.mjs finite parsing/help/diagnostics; bin/governance-confirm-frame.mjs parsing boundary; governance command failures and serving failure rendering only as needed for truthful outcomes; directly conflicting procedure/runtime/testing guidance. Preserve nine action IDs, selected body composition, strict object API, native receipt/question/source protections and all prior gates. Prior source-hash freezes remain historical; prepare a new source-bound Gate 1 package rather than overwrite earlier evidence.
+
+AE4 adds thin-kernel owner mapping and current generated automatic/manual labeling; AE1/AE3 add finite input rejection proof and no record/append on rejected CLI input through the supported wrapper. Existing tests migrate retired --state/prepared/topology assumptions only after corrected owner Gate 1 review, retaining each named safety risk and separating obsolete assertions from regressions. Diagnose all 29 failures with an executable baseline that resolves dependencies before causal claims; preserve failed baseline and prior output. No blanket deletion, weakening protections or broad proof platform. Required low-level generation/syntax/preflight/strict/diff checks can prepare Gate 1 but do not run gated fixtures. Stale-source/manual-injected/clarification/recording tests remain required after review.
+
+Update existing proposal/design/three delta specifications/tasks and evidence/findings. Preserve unchanged accepted scenarios; reconcile a contradictory typed-CLI stdin scenario explicitly as current flags, not a second public input interface. skip_specs stays absent/false. No roadmap effects, external dependencies, live/model/A-B, acceptance or publication authority follows. Resume Execute after stable Plan Review under owner direction, stop for corrected rendered-review before fixtures, and return completed delivery to originating Change Review only after all execution-owned closure conditions pass.

@@ -1,5 +1,17 @@
 ## ADDED Requirements
 
+### Requirement: Managed entry is thin and canonical safeguards remain
+
+The managed AGENTS/template entry SHALL direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than duplicated in the kernel. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
+
+#### Scenario: Automatic instructions arrive
+- **WHEN** the qualified integration supplies current Governance context for a human message
+- **THEN** the agent follows those instructions and always-on workflow rules without kernel duplication or unnecessary retrieval
+
+#### Scenario: Automatic instructions are absent
+- **WHEN** no current automatic Governance instructions or reconstructable unfinished-confirmation answer exist
+- **THEN** the agent awaits repository-root confirmation before dependent work
+
 ### Requirement: Frame submission syntax preserves owner authority meaning
 
 The single canonical Frame Decision Rules Submission section SHALL describe typed --mode submission plus GOVERNED --target, --entry and --provenance, optional schema-permitted --roadmap, derived kind and independent validation. Establish and common Continue SHALL reference it from only their changed submission steps. Target definitions, canonical Entry routes, provenance/approval meaning, selective continuation, direct clarification and informed DIRECT choice SHALL remain unchanged. Shell arguments SHALL be safely escaped; raw untrusted owner text SHALL NOT be interpolated into commands.

@@ -4,6 +4,22 @@ Provide bounded per-turn confirmation using private session action results and f
 
 ## ADDED Requirements
 
+### Requirement: CLI input recovery is useful and effect-qualified
+
+Finite CLI input refusal SHALL identify the rejected or missing option, accepted values and a valid example without exposing provenance. Displayed mode case variants SHALL normalize to canonical lowercase while unknown/whitespace/duplicate/forbidden/schema/bounds checks remain strict. Only positively established parser-stage rejection before semantic serving/invocation-record/native-append request MAY permit a corrected-input submission under still-sufficient permission. Empty effects or a code alone SHALL NOT prove safe retry. Prior automatic delivery/question effects SHALL remain distinct from the rejected CLI invocation. Generic, partial, uncertain or lost-effect outcomes SHALL prohibit blind replay and allow narrow diagnostic inspection while dependent work remains stopped. No general recovery engine, persistent store or authority shortcut SHALL be introduced.
+
+#### Scenario: Displayed mode and strict malformed input
+- **WHEN** a displayed uppercase mode or malformed/unknown/whitespace mode is supplied
+- **THEN** supported case spelling normalizes, malformed input refuses and diagnostics list canonical accepted modes without weakening validation
+
+#### Scenario: Proven pre-effect rejection
+- **WHEN** the supported CLI path rejects finite input before semantic serving or native invocation/append creation
+- **THEN** the outcome explicitly limits its no-effect claim to that CLI attempt and permits only a corrected sufficiently authorized input, not replay or renewed question consumption
+
+#### Scenario: Partial or uncertain outcome
+- **WHEN** validation/serving/recording or transport has partial or uncertain effects
+- **THEN** actual known outcome is retained, dependent work stops and narrow diagnosis may proceed without blindly replaying effects
+
 ### Requirement: Establish uses one typed flag submission interface
 
 The public Establish submission SHALL accept one finite canonical interface: required --mode; GOVERNED required --target, --entry, --provenance; optional schema-permitted --roadmap. The command SHALL construct the existing strict semantic object and call validateWorkingStateInput before unchanged qualification and recording. Non-GOVERNED SHALL construct only workingMode. Public --state SHALL retire after supported consumer assessment; a concrete external compatibility dependency SHALL return to Plan Review, not silently retain dual interfaces. The internal structured object API SHALL remain. Missing mode SHALL refuse without preparation or Resolve. Existing native bounds SHALL apply to argv-derived input; diagnostics SHALL be specific/actionable without unnecessarily echoing provenance.
@@ -399,16 +415,16 @@ command or decision. A finite command-owned failure/fix table SHALL supply presc
 receive a general fix that says to report it and not to retry blindly or
 loosen file protections; an uncoded exception SHALL be reported as
 `internal-error` with that general fix. Every operation SHALL accept `--help`,
-standard input SHALL be available as `-`, and printed commands SHALL name the
+typed Establish arguments SHALL remain the sole public submission interface, and printed commands SHALL name the
 repository-root launcher.
 
 #### Scenario: A judgment does not match the printed shape
 - **WHEN** the submitted JSON has an unknown field or lacks a required one
 - **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
 
-#### Scenario: The agent passes standard input as a dash
+#### Scenario: The agent uses typed submission arguments
 - **WHEN** the agent runs establishment with typed mode/frame flags
-- **THEN** the submission is read from standard input
+- **THEN** the command constructs and validates the bounded semantic object without a second public stdin submission interface
 
 ### Requirement: Confirmation failure stops dependent work without a bypass
 The agent-facing contract SHALL have no alternate known-reliable-source or

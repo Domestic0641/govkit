@@ -1,5 +1,13 @@
 ## ADDED Requirements
 
+### Requirement: Generated journey represents the actual delivery path
+
+Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.
+
+#### Scenario: Owner reviews the normal journey
+- **WHEN** the generated normal journey is presented
+- **THEN** it begins with automatic context before the first model request, not a fictitious agent retrieval, and preserves full selected instruction previews and separate native outcome labels
+
 ### Requirement: CLI-derived target kind retains independent qualification
 
 Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and one-use question protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
