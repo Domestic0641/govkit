@@ -18073,3 +18073,51 @@ dispatch. Exact prompts restore the semantic comparison baseline, not controlled
 A/B isolation or performance proof. Gate 3 and residual claims remain open.
 Writing reconciliation: the packet leads with exact prompt equality, distinguishes
 preparation from dispatch, and retains failure/authority/measurement boundaries.
+
+
+## Gate 3 exact-original-five successor — CGF-LIVE-REF-01 reproduced
+
+Owner approved one run of the packet at `27f747e4`. Fresh no-model readiness passed
+and [the exact-five live run](evidence/cgf-live-reference-only-exact-five-v2/assessment.md)
+was dispatched once. Actual native user messages matched the original five prompts
+and order, with no added text. Turns 1–4 had the required frames; turn 5 again chose
+READ-ONLY rather than OPERATE and submitted it without an alternative-mode approval.
+The frozen check failed. No rerun, changed oracle or remaining prompt followed.
+
+Fifteen native attempts/ten paired successful tools were observed. Complete visible
+trace, exact delivered-prompt parity, source/runner/protocol bindings, usage, capture
+and closed-subject cleanup are retained. Both policy sections and the switch guard
+were present. The added v1 prompt restriction is therefore not a sufficient cause;
+other causal explanations remain unisolated. No performance or acceptance claim.
+Main injection stays suspended and excluded `.pi/` dirt is unchanged. The owned
+private staging was removed after capture. Gate 3 remains failed/incomplete.
+
+Writing reconciliation: the assessment distinguishes process exit from failed test,
+measured prompt equality from causal isolation, observed alternative submission from
+semantic scenario ambiguity, and this bounded run from broader AE/HA acceptance.
+
+
+## Exception-first exact-transition wording — owner correction
+
+The owner proposed placing the same-GOVERNED-target compatible-entry exception
+before mode/target switch approval and retaining DIRECT's GOVERNED recommendation.
+The shared continuation step 3 now uses that order and explicitly ties approval to
+the actual proposed destination: an agent-proposed alternative needs its own owner
+approval, not a commentary announcement or approval for another mode. Sufficient
+existing exact approval remains reusable, including informed bounded DIRECT choice.
+Receiving admission and owner authority for entry selection remain independent.
+
+This is a within-plan clarification of the existing approval rule. No canonical
+mode definition, native state/schema/parser, selector or fallback mechanism changed.
+Generation/check, strict OpenSpec validation and diff checks qualify the source
+preview only. No fixtures or additional model requests followed the wording edit;
+both failed live observations remain failed. The actual exact-five capture is
+checkpointed unchanged with this run's records; its manifest describes its own
+frozen source, not the revised continuation text.
+
+Writing reconciliation: the procedure was structurally rewritten exception-first,
+with separate exact-transition and additional DIRECT safeguards. Owner direction,
+compatible entry, same-mode/target condition, clarification, prior approval reuse,
+informed bounded scope and receiving admission were retained. The alternative-mode
+clause makes the previously required exact authorization explicit, without changing
+the protected classification or granting an effect.

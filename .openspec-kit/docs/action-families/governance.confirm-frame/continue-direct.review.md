@@ -46,15 +46,15 @@ Any modification requires authentic owner direction sufficient for the modified 
 
 2. Determine whether the established state remains applicable. Questions, feedback and inspection do not themselves change it.
 
-3. If a modification is proposed, obtain any additional required approval:
+3. If a modification is proposed, check its approval before submission:
 
-   - **Mode or target switch:** if the working mode or GOVERNED target would change, obtain explicit owner approval to switch from the current mode or target before submission. Merely naming the proposed destination is not sufficient.
+   - **Same GOVERNED mode and target; different authorized entry:** if clear owner direction authorizes another compatible `authorizedEntry` while both GOVERNED mode and target remain unchanged, no additional mode/target switch approval is required. Continue to step 4. Identifying an entry yourself does not supply owner authority, and receiving-workflow admission still applies.
 
-     Clear direction for another compatible authorized entry on the **existing GOVERNED target** requires no additional mode/target switch approval.
+   - **Otherwise, changed working mode and/or GOVERNED target:** explain the exact proposed change from the current state and obtain explicit owner approval for that destination before submission. Reuse approval already clearly supplied for that exact change; do not ask again merely for formality. Merely naming a destination, or approving a different destination, is not sufficient.
 
-   - **DIRECT:** if DIRECT is proposed for project-changing work, recommend GOVERNED, explain the implications of proceeding outside governed planning, review and acceptance, and obtain the informed bounded DIRECT choice.
+     If your assessment proposes a different mode or target from the owner's requested destination, explain the difference and ask for approval of your alternative. Announcing your interpretation is not approval. Do not substitute another mode or target and submit it without that approval.
 
-     One explicit owner answer may satisfy both the switch approval and DIRECT approval when it clearly covers both.
+   - **Additional DIRECT safeguard:** when the proposed change enters DIRECT for project-changing work, recommend GOVERNED and explain why governed planning, review and acceptance are preferable. Explain that DIRECT proceeds outside governed planning, review and acceptance, and obtain the owner's informed bounded approval for DIRECT and its scope before submission. Reuse a clearly supplied informed choice; one explicit answer may approve both the exact switch and the bounded DIRECT choice.
 
 4. If there is not enough clarity or information to determine the modified working mode or GOVERNED frame, use any applicable escalation:
 

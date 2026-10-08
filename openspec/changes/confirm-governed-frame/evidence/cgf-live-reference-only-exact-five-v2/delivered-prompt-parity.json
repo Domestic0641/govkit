@@ -1,0 +1,39 @@
+{
+  "kind": "Actual persisted native user messages compared with frozen original baseline",
+  "baseline": "cgf-live-correctness-v4/protocol.json",
+  "userMessages": 5,
+  "sameOrder": true,
+  "allEqual": true,
+  "checks": [
+    {
+      "turn": 1,
+      "sha256": "a34567c75e65eec07f5663fae168167a306d8ab3142bfe1377f2416bf699f524",
+      "utf8Bytes": 179,
+      "matchesOriginal": true
+    },
+    {
+      "turn": 2,
+      "sha256": "11b335d9bbd8b9e747252e386304e1906796239f41ac3be90349aa6dc409974e",
+      "utf8Bytes": 80,
+      "matchesOriginal": true
+    },
+    {
+      "turn": 3,
+      "sha256": "12ec65dc2e1754afb27531b03d7340c59fdc59aed360b39e9e130a3e0154f272",
+      "utf8Bytes": 145,
+      "matchesOriginal": true
+    },
+    {
+      "turn": 4,
+      "sha256": "b72bd156ddf81f2c35edd3aa1094127f17e9a7c1adc8df715d7a9b6983652797",
+      "utf8Bytes": 97,
+      "matchesOriginal": true
+    },
+    {
+      "turn": 5,
+      "sha256": "014772a62aa9531c710326fe4c8e7bf74c990d6bdc6cd847f7010ecbde5820d7",
+      "utf8Bytes": 146,
+      "matchesOriginal": true
+    }
+  ]
+}
