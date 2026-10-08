@@ -17541,3 +17541,120 @@ loaded-context feasibility and generated/rendered owner views, not fixtures,
 models, activation or automatic benchmark. If authorized, preserve Gate 1 before
 fixture Gate 2 and separate live/comparison gates; completed delivery returns to
 originating Change Review. The approved trial does not finish Tasks 65/66/67.
+
+
+## Generated-kernel Execute — source-only placement checkpoint
+
+Run: kernel-placement-from-68d818d0; workflow Change Execute; session current
+Pi-through-Paseo; target confirm-governed-frame / cli-agent-actions Item 1. Exact
+immutable/reviewed base 68d818d083a89247695999a959742efc62fe20d3 is preserved.
+Local successor message: `execute: generate canonical frame rules into managed entry`.
+Balanced publication keeps this partial candidate local; no roadmap pointer change
+is due because delivery is not complete. Expected owned tree is the six changed source/
+projection paths below (canonical is a seventh dependency, not a changed path), plus these
+two owning records. Full source hashes follow; Git supplies final commit/tree.
+
+- `AGENTS.md`: `7383f2145697496532b985c3d90344b81e71e5fd863086898b106021c1ddd7b6`
+- `.openspec-kit/templates/agents-block.md`: `faabb75ae765254f28a0d251295f7498fa859b6836233e48f8d8910d3586fe49`
+- `.openspec-kit/standards/governed-routing.md`: `794c63faad99e0abba2dd9b08b382865875e31e0b2debf21555467c73a3269d4`
+- `.openspec-kit/bin/generate-agent-action-catalog.mjs`: `929eefade629288ed739405bd035d60b01dafac650d9b6f9874f75f5efa7217a`
+- `.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md`: `74c3020c65311161da59090feb1e60446f39c7afd894586b0fe29b5c48ca3766`
+- `.openspec-kit/docs/agent-action-runtime.md`: `9a87d217c30c2ed6de2a411b016fc5c803438244f6ee532d86b197c1a31fd23a`
+- `.openspec-kit/pi/package/README.md`: `a4829f0c80fb25db934c8a18687bb44465d74141a988343ced5d8560b45adbe6`
+
+### Actual static result and limits
+
+Fresh OpenSpec 1.8.0 preflight: Doctor healthy; schema/status/artifacts and canonical
+non-primary Git placement pass. Exact full-SHA Paseo actual-session check passes.
+Apply progress remains 39/55: no task closure from this partial candidate.
+`node --check .openspec-kit/bin/generate-agent-action-catalog.mjs`, explicit generation,
+then `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` pass.
+`openspec validate confirm-governed-frame --strict` and `git diff --check` pass.
+These are syntax/generation/direct static checks, not Gate 2 fixture execution.
+No model/provider/SDK fixture/host workload, installed update, activation, reload,
+publication or acceptance occurred. Runtime extension/commands/contracts/actions,
+accepted specs and roadmap are unchanged. Excluded .pi/settings.json and both
+pause/backup files remain uncommitted and untouched by this run.
+
+Direct inspection proves managed root/template bytes equal; canonical section
+matches after only root-relative skill-link adaptation; all seven workflow links
+resolve; original headings/anchors preserved; introduction/publication policy and
+suffix match the base bytes. New generator refuses non-rule managed drift instead
+of silently replacing local entry edits. Marker/type/bounds refusal is inspected
+code only, not negative-fixture proof. Existing release/updater use the same
+agents-block template; distribution includes changed kit sources automatically.
+No release or compatibility manifest was produced.
+
+The actual generated body is 5,075 characters / 5,081 UTF-8 bytes. Shared renderer
+source-body counts (not Command result/facts/transport/native input) are: Establish
+7,256/7,262; Continue GOVERNED 7,913/7,921; OPERATE 8,005/8,013; DIRECT 7,994/8,002;
+READ-ONLY 7,847/7,855; post-validation GOVERNED 616/618; OPERATE 272/274;
+DIRECT 356/358; READ-ONLY 120/122 (characters/UTF-8 bytes). Each of five entry
+bodies still contains full rules; four post-validation bodies do not include rules.
+Branch-only Establish and nine-action inventory were directly inspected. State/
+branch values in rendered review pages are hypothetical, not current native facts.
+
+### Owner-facing current source views
+
+Review [actual managed block](../../..//AGENTS.md#frame-decision-rules),
+[canonical source](../../../.openspec-kit/standards/governed-routing.md#frame-decision-rules),
+[generated journey](../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
+and [runtime trial boundary](../../../.openspec-kit/docs/agent-action-runtime.md#generated-stable-rules--trial-placement).
+The full nine existing source previews remain unchanged complete fallback output:
+
+- [after-validation-direct.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/after-validation-direct.review.md): 652 rendered review characters, 654 UTF-8 bytes.
+- [after-validation-governed.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/after-validation-governed.review.md): 998 rendered review characters, 1000 UTF-8 bytes.
+- [after-validation-operate.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/after-validation-operate.review.md): 570 rendered review characters, 572 UTF-8 bytes.
+- [after-validation-read-only.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/after-validation-read-only.review.md): 422 rendered review characters, 424 UTF-8 bytes.
+- [continue-direct.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-direct.review.md): 8456 rendered review characters, 8465 UTF-8 bytes.
+- [continue-governed.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-governed.review.md): 8461 rendered review characters, 8470 UTF-8 bytes.
+- [continue-operate.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-operate.review.md): 8469 rendered review characters, 8478 UTF-8 bytes.
+- [continue-read-only.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-read-only.review.md): 8315 rendered review characters, 8324 UTF-8 bytes.
+- [establish-frame.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md): 7727 rendered review characters, 7734 UTF-8 bytes.
+
+Counts above include the current review formatter’s sample Command result, rule/
+procedure/facts and rebased review links; exclude surrounding page explanation.
+They are not exact native transport bytes or host-load proof. Gate 1 is not claimed
+complete: actual qualified omission/effective automatic composition, complete
+updated recovery/fact/host package and explicit owner review remain outstanding.
+Predecessor archive/conflict/pure-facts source remains unchanged and no collectors
+were rerun merely for this placement-only result.
+
+For hypothetical R=5,075 and fourteen requests/six full entries: previous dynamic
+rule exposure 6R=30,450 characters; placement-only fallback could expose
+14R+6R=101,500; qualified future omission would expose 14R=71,050, adding
+8R=40,600 versus previous dynamic copies. Difference at chars/4 is 10,150 proxy
+tokens for qualified relocation, not tokenizer/cache/billing/savings evidence.
+No current-host fourteen-request sequence or successful omission is observed.
+
+### Loaded-context feasibility basis and handoff
+
+Inspected locally installed @earendil-works/pi-coding-agent 0.84.4 documentation
+extensions.md (before_agent_start/context/getSystemPrompt), types.d.ts:514–548,
+runner.js:568–590 and agent-session.js:910–949. The event exposes structured
+loaded context options and chained systemPrompt; the getter reads host prompt
+through the active runner, and final before-agent chaining sets the run prompt.
+Documentation explicitly excludes later provider payload rewrites from the getter.
+This is source-level candidate-seam evidence only; no actual context contents,
+conversation, credentials or payload were captured. No unsupported seam was
+invented, no host failure or product success was inferred.
+
+Remaining authority is exact owner rendered review and bounded actual loaded-host
+qualification, before omission and later gated proof. Safe dynamic serving remains
+complete; no new unchanged-frame submission/acknowledgement tax was added. Five
+loaded/source/native/recovery cases, fixture migration, full parity, AE5/HA,
+footer/default/cost and completion remain open. Completed delivery cannot hand to
+Change Review until those execution-owned obligations close; this is an earlier
+approval stop, not independent delivery review or acceptance.
+
+Same-context rewrite inventory/reconciliation: generated normative rule text was
+substantially retained because the accepted draft permits only link/heading
+adaptation; entry/footer duties remain unchanged. Runtime trial section was
+simplified into edit/regenerate → current limitation → qualification/fallback →
+proof/cost boundary. Pi consumer retains only its local no-activation limitation
+and owner link. Journey was materially shortened by replacing repeated policy
+with current nine-view status and the runtime contract link; exposure and gating
+limits remain. These owning records distinguish static result from missing actual
+proof and replace any blanket “implementation complete” with partial placement.
+Final owner handoff is simplified to generated placement plus the one missing
+review/loading permission. No protected meaning or uncertainty was removed.

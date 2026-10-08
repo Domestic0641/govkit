@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, lstat } from 'node:fs/promises';
 import { resolve, posix } from 'node:path';
 import process from 'node:process';
 import { parseReadableYaml } from '../lib/agent-action-runtime/yaml.mjs';
@@ -7,7 +7,7 @@ import {loadAction,actionSourceIdentity} from '../lib/agent-action-runtime/actio
 import {familyCatalog,renderAction} from '../lib/agent-action-runtime/governance-family.mjs';
 import {renderConfirmationInstructions} from '../config/agent-actions/governance/command.mjs';
 import {validateWorkingStateInput} from '../lib/agent-action-runtime/contracts.mjs';
-import { renderFacts } from '../lib/agent-action-runtime/template.mjs';
+import { renderFacts, instructionSection } from '../lib/agent-action-runtime/template.mjs';
 import { factExecutionTrace } from '../lib/agent-action-runtime/facts.mjs';
 
 export function render(catalog) {
@@ -152,15 +152,63 @@ A queued Governance answer needs its exact predecessor and full-current-branch c
 
 This walkthrough has no observed occurrence, assembly, receipt or request-inclusion counts. Those are distinct later proof obligations, not inferred from this preview. Changed-render owner review precedes fixtures; live correctness and comparison each require separate authorization. Injection remains suspended.
 `;
+  journey+=`
+## Generated stable rules — trial placement
+
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain rules generated from the sole maintained [Frame Decision Rules](../../../standards/governed-routing.md#frame-decision-rules). Edit the canonical section, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+
+The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
+
+Count the complete request, not just injected text. In a hypothetical fourteen-request/six-entry journey, moving a rule body of R characters from six entries to every request changes rule exposure from 6R to 14R, adding 8R before caching. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.
+`;
   outputs[journeyPath]=journey;
   outputs[projectionHome+'facts.review.md']=note+`# Available facts\n\n[Overview](README.md) · [Catalog source](../../config/agent-actions/facts.yaml)\n\nA fact ID names reusable collection code. The command selects routing/safety observations; the action selects additional observations. A value already collected in the invocation is reused. Catalog availability does not cause collection.\n\n| Fact | Meaning | Source | Limit |\n| --- | --- | --- | --- |\n${loaded.catalog.facts.map(f=>`| \`${f.id}\` | ${f.label}: ${f.valueContract} | ${f.source} | ${f.limitation} |`).join('\n')}\n\n[Supplier and provenance details](../generated/agent-action-facts.md) are available separately. Facts are evidence, not permission.\n`;
   outputs[projectionHome+'effects.review.md']=note+`# Write effects\n\n[Overview](README.md) · [Catalog source](../../config/agent-actions/effects.yaml)\n\nReads are observations. Effects can change session or external state.\n\n${loaded.effects.map(e=>`## ${e.id}\n\n${e.meaning}\n\nAvailable when: ${e.applicability}\n\nEvidence: ${e.evidence}\n`).join('\n')}\n## Capability versus actual outcome\n\nAn operation's allowed effect does not say a write happened. Each actual native result separately reports attempted yes/no, performed/failed/unavailable/uncertain, a reason and known/unknown durability. Entry visibility does not independently establish disk persistence. A later append failure does not invalidate semantic validation or authorize replay.\n\nThis source projection contains no latest live result. Inspection itself has no session write effect.\n`;
   return outputs;
 }
 
+// Existing generation owns both distributed template and source-worktree entry.
+// Only the rule section is generated; the template keeps its maintained entry duties.
+export async function managedEntryOutputs(root) {
+  const templatePath = '.openspec-kit/templates/agents-block.md';
+  const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->';
+  const end = '<!-- END OPENSPEC GOVERNANCE KIT -->';
+  const split = text => {
+    if (text.split(begin).length !== 2 || text.split(end).length !== 2
+      || text.indexOf(end) < text.indexOf(begin)) throw Error('managed-block-ambiguous');
+    const start = text.indexOf(begin), stop = text.indexOf(end) + end.length;
+    return {prefix: text.slice(0, start), block: text.slice(start, stop), suffix: text.slice(stop)};
+  };
+  for (const path of [templatePath, 'AGENTS.md', '.openspec-kit/standards/governed-routing.md']) {
+    const info = await lstat(resolve(root, path));
+    if (!info.isFile() || info.isSymbolicLink() || info.size > 1024 * 1024) throw Error('managed-entry-source-invalid');
+  }
+  const source = await readFile(resolve(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
+  const rules = instructionSection(source, 'frame-decision-rules', true)
+    .replaceAll('](../../.agents/', '](.agents/');
+  const template = split(await readFile(resolve(root, templatePath), 'utf8'));
+  if (template.prefix.trim() || template.suffix.trim()) throw Error('managed-template-outside-block');
+  const notice = '<!-- Generated Frame Decision Rules from governed-routing.md; edit canonical source, then regenerate. -->';
+  let entry = template.block.slice(0, -end.length).trimEnd();
+  // The generated section is last, so canonical heading levels/anchors survive.
+  if (entry.includes(notice)) {
+    if (entry.split(notice).length !== 2) throw Error('managed-rules-ambiguous');
+    entry = entry.slice(0, entry.indexOf(notice)).trimEnd();
+  } else if (/^## Frame Decision Rules$/mu.test(entry)) throw Error('managed-rules-unowned');
+  const block = `${entry}\n\n${notice}\n${rules}\n${end}`;
+  const agents = split(await readFile(resolve(root, 'AGENTS.md'), 'utf8'));
+  const rootEntry = agents.block.slice(0, -end.length).split(notice)[0].trimEnd();
+  if (rootEntry !== entry || agents.block.split(notice).length > 2) throw Error('managed-entry-drift');
+  return {
+    [templatePath]: block + '\n',
+    'AGENTS.md': agents.prefix + block + agents.suffix,
+  };
+}
+
 async function main() {
   const root=process.cwd(),loaded=await loadAction(root);
   const outputs={
+    ...await managedEntryOutputs(root),
     '.openspec-kit/docs/generated/agent-action-facts.md':render(loaded.catalog),
     '.openspec-kit/docs/generated/agent-action-effects.md':renderEffects(loaded.effects),
     '.openspec-kit/docs/generated/governance-actions.html':await renderReview(root,loaded),

@@ -174,6 +174,41 @@ append/read/reopen behavior. Actual project-trust loading and the ordinary
 Paseo launch/resume route remain separately gated qualification. These fixture
 results do not certify product support or a Codex compatibility promise.
 
+## Generated stable rules — trial placement
+
+The managed AGENTS entry and distributed template now carry Frame Decision Rules
+from the [single canonical section](../standards/governed-routing.md#frame-decision-rules).
+Edit that section, then run `node .openspec-kit/bin/generate-agent-action-catalog.mjs`;
+`--check` verifies both managed copies and current action views. The generator keeps
+the project introduction and publication policy outside the managed block unchanged.
+Do not maintain the generated rule copies separately.
+
+This candidate changes placement only. Dynamic serving still includes the full
+rules: loaded-kernel qualification and duplicate omission are not implemented or
+proven. The pinned SDK exposes loaded context inputs at `before_agent_start` and
+the current host system prompt through `ctx.getSystemPrompt()`. These are candidate
+inspection points, not proof of actual supported request loading. Later handlers
+can change the prompt; provider payload rewrites are not reflected by that getter.
+Host qualification must settle the exact supported boundary without inventing a
+load receipt, provider rewrite or mandatory reload/read loop.
+
+The trial may omit a dynamic rule copy only after matching actual loaded context
+is qualified against canonical/generated rules and current native/source binding.
+Keep procedures, current facts/state, authentic restrictions and selected mode
+consequences dynamic. Missing/unqualified loading retains complete serving; known
+loaded-A/source-B mismatch stops reliance or requires qualified reconstruction,
+including after body retirement or compaction. Manual recovery stays self-contained
+and obeys existing source/result/question checks. Kernel presence is not approval
+or completed assessment.
+
+[Current generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
+shows the placement and still-complete fallback. Judge the combined loaded plus
+dynamic instructions, not only shortened output. Always-loaded rules also appear
+on internal requests: a six-entry/fourteen-request sequence can add 8R characters
+when moving R from entries to the stable context. This is exposure accounting,
+not measured tokens, cache savings or billing. Owner changed-render review precedes
+fixtures; actual host loading needs separate authority. Injection stays suspended.
+
 ## Human input during an active Pi run
 
 Governance confirmation follows delivered human input, not internal tool cycles.

@@ -462,3 +462,11 @@ Internal tool/model cycles do not assemble another entry. A finalized successful
 A queued Governance answer needs its exact predecessor and full-current-branch consumption/failure/supersession checks. Failed automatic delivery pauses dependent effects while permitting bounded qualified manual recovery. Only the exact successful finalized native and outgoing current manual result can supersede failure guidance; lost/modified/stale results cannot. Failure history and recording uncertainty remain.
 
 This walkthrough has no observed occurrence, assembly, receipt or request-inclusion counts. Those are distinct later proof obligations, not inferred from this preview. Changed-render owner review precedes fixtures; live correctness and comparison each require separate authorization. Injection remains suspended.
+
+## Generated stable rules — trial placement
+
+The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain rules generated from the sole maintained [Frame Decision Rules](../../../standards/governed-routing.md#frame-decision-rules). Edit the canonical section, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+
+The nine views above still serve complete instructions, including rules. **This candidate does not omit dynamic duplicates.** Actual matching host loading remains unqualified; these previews and disk files do not prove it. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for future loaded-plus-dynamic composition, missing/stale fallback and independent authority safeguards.
+
+Count the complete request, not just injected text. In a hypothetical fourteen-request/six-entry journey, moving a rule body of R characters from six entries to every request changes rule exposure from 6R to 14R, adding 8R before caching. The current self-contained fallback may repeat the host-loaded body. Counts are source text, not measured tokens, cache behavior, billing or savings. Host loading, full effective parity and all five trial cases remain gated. Injection stays suspended; no activation follows generation.

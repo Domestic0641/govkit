@@ -7647,3 +7647,37 @@ HA1–HA3, footer/cost/default, activation and whole-change completion remain op
 Stop before Execute: current owner approval covers planning and review only.
 Eventual separately authorized completed delivery returns to originating Change
 Review. Preserve every relied-upon predecessor; no publication or acceptance.
+
+
+## Generated-kernel Execute — placement delivered, loading gate pending
+
+Owner “Compact and execute” admits bounded execution of the stable trial at
+68d818d083a89247695999a959742efc62fe20d3. This run delivers only generated
+placement and directly affected maintainer/owner explanation. Canonical
+Frame Decision Rules remain unchanged; complete dynamic serving and native
+safeguards remain unchanged. No omitted-rule path or installed activation exists.
+
+Plan-relative BASELINE: retain self-contained instructions. CHALLENGE: generated
+placement needs one canonical transformation, otherwise maintained copies drift;
+shortened projection without actual loading risks missing/stale rules. RECONCILE:
+use the existing catalog generator and existing section extraction, preserve
+headings/root-adjust seven skill links, reject ambiguous markers/non-regular or
+oversize sources/non-rule managed drift, preserve introduction/policy/suffix.
+No new generator/configuration/controller/state store or read loop was added.
+Release/install consumes the already-generated existing template path unchanged.
+
+Pinned Pi 0.84.4 source exposes candidate structured loaded context inputs and a
+host prompt getter. This supports further qualification, not an impossibility
+finding or reliable request-loading claim. Later handler/provider transformations
+matter. Current tools do not expose those actual host values for this running
+session; main injection remains paused and no separately approved host observation
+was supplied. Disk generation is not that observation. Stop duplicate omission
+until the exact supported native/context seam can be qualified under the plan.
+
+Next owner boundary: review the actual generated managed block and source previews,
+and authorize the smallest bounded host-only loaded-context qualification with no
+provider/model call, fixture dispatch, main-injection activation, reload/publication
+or acceptance. If that observation cannot be made within those limits, return the
+specific seam to Plan Review/owner before changing scope. Source implementation
+and runtime proof remain incomplete; no checkbox or whole-change review is closed.
+Eventual completed authorized delivery still returns to originating Change Review.

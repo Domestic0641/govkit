@@ -61,3 +61,13 @@ These are source-level candidate contracts, not established host behavior.
 Injection remains suspended during repair. Owner changed-render review precedes
 fixtures; live correctness, comparison and restoration/reload require their own
 authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-during-an-active-pi-run).
+
+## Generated-rules trial boundary
+
+The managed AGENTS rules are now generated from the canonical Frame Decision Rules.
+The adapter still serves complete rules dynamically; it does not yet omit duplicates.
+Pinned Pi exposes loaded context inputs and a current host prompt getter, but source
+inspection alone does not qualify actual loading or later prompt/payload changes.
+No host observation, restoration or activation follows this source change. See the
+[runtime trial contract](../../docs/agent-action-runtime.md#generated-stable-rules--trial-placement)
+for editing, missing/stale fallback, effective instructions and exposure accounting.
