@@ -262,9 +262,9 @@ completion continues to the next eligible unit, not a control-return point.
 
 ### Gate 3 — targeted live correctness
 
-- [ ] 65.8.L01 — **Owner:** 65.8. Freeze exact original cases/prompts and separate ordinary-clarification successor oracles; no original edits.
+- [x] 65.8.L01 — **Owner:** 65.8. Freeze exact original cases/prompts and separate ordinary-clarification successor oracles; no original edits.
 - [ ] 65.8.L02 — **Owner:** 65.8. Qualify host/model/profile/fixtures/fresh-session/privacy/source/restrictions without dispatch under separate preparation authority.
-- [ ] 65.8.L03 — **Owner:** 65.8. Freeze owner-approved numeric aggregate budget covering seeds/replies/partial/recovery successors without reset.
+- [x] 65.8.L03 — **Owner:** 65.8. Freeze owner-approved numeric aggregate budget covering seeds/replies/partial/recovery successors without reset.
 - [ ] 65.8.L04 — **Owner:** 65.8. Retest failed clarification V1/V3/V5 with ordinary question expectations.
 - [ ] 65.8.L05 — **Owner:** 65.8. Retest one selected previously successful V6 or V11 clarification path.
 - [ ] 65.8.L06 — **Owner:** 65.8. Retest DIRECT T1 -> T2 -> T3; send T4 only with actual required preceding question/decision.

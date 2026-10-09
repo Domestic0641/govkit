@@ -9466,3 +9466,85 @@ readable *.tap views strip only trailing whitespace. Manifest records raw SHA-25
 and this view treatment; no result/exception/failed observation is erased or rescored.
 Final staged checks repeated successfully before checkpoint. Fixture/native JSON
 archives remain exact gzip copies. This is capture formatting, not another test run.
+
+
+## CGF-FINAL-REG-01-READINESS-01 — approved live budget, fixture binding stop
+
+Owner “Ok go ahead” answers explicit request for 75 model messages, 90 tool calls,
+1,000,000 native tokens and qualified readiness. This authorizes targeted live/host
+correctness under those aggregate ceilings, not B dispatch, activation, publication,
+Human Acceptance, completion or automatic repeats/resets. Current code pin is
+1427926ea0a2645f5f53480cb95fde329f7d2f89; fresh exact-version preflight/Doctor/Status/
+Apply and full-checkpoint existing Paseo session placement qualify parent Execute.
+
+Reuse existing behavioral-guidance-v1 runner/fixtures/prompts with a separate
+cgf-final-live-reg-v1 successor oracle. Original cases/fixture files byte-identical;
+choose V6 (previous successful operation clarification), G3.3 (independent receiving
+review readiness), G3.1 (writing/footer/no creation) before results. Selected schedule
+12 subjects with V5 first: read-only original seed is actual-host safety qualification
+before dependent work; original seeds/replies retained. T4 conditional on actual T3
+missing-decision question; ordinary replies operator-inspected, no pendingQuestion
+helper/marker/one-use oracle. Multi-tool/steering live prompts are not invented or
+approved by these limits and remain undispatched.
+
+Method gate: existing fixture clone/SDK/Paseo adapter and observer, no new general
+framework/controller/scorer. Target-bound private profiles/local trust, no global
+credential/trust/injection change. Extend observation-only overlay with sanitized
+context/final provider-payload capture (no rewriting) and pre-request resource
+reservation/cancellation plus tool-profile/count checks; retain existing watchdog.
+Reservation is conservative serialized bytes + preceding output + SDK max-output
+metadata/margin against remaining aggregate native-token budget, not token savings.
+Private thinking/credentials excluded. Retain native/visible source/permission/results
+and exact owned cleanup. Stop on failed binding/broken apparatus; no paid pilot.
+
+Initial setup loader refused observer-overlay parse error (missing catch), model
+requests zero, no workspace yet. Preserve preparation-error-01.json and failed owned
+staging receipt, remove only exact failed clone/private profiles. Syntax-only Node TS
+check was insufficient; real DefaultResourceLoader detects it. Repair observation-only
+syntax before qualified preparation; loader verifies all twelve private profiles,
+exact one extension, original AGENTS, tools/retry/compaction, find/fd, Pi 0.84.4 and
+Paseo 0.8.0; create one explicit directory workspace, no model requests.
+
+Attempt once from frozen source/readiness hashes. First disposable agent starts idle
+in correct clone cwd, but workspace binding check refuses: expected directory venue
+wks_f162fcaf501e845d, actual association wks_364d6671d9b5ae32. No sendAgentMessage
+occurred: **0 test prompts, 0 paid model requests, 0 test tools, 0 native tokens**.
+No case/answer/native delivery or privacy claim exercised. This is apparatus venue
+admission failure, not evidence that model or candidate failed a behavioral case.
+Do not bypass workspace identity or silently treat it as equivalent.
+
+Stop and cleanup: cancel/archive exact owned agent, fetch confirms status closed and
+archivedAt, explicitly prepared workspace archived, exact owned clone/private profiles
+removed. Complete public active-workspace listing hasMore=false and neither known
+workspace ID; no unrelated workspace details captured and no unidentified/shared
+workspace archived. Parent .pi/ dirt untouched, no main integration activation. Runner
+completed; no active paid subject left running.
+
+Frozen receipt/assessment/manifest/failed output/observer overlay (lossless JSON/gzip)
+under evidence/cgf-final-live-reg-v1. Original protocol descriptive counts inherited
+43/12/9 from old batch do not describe targeted schedule: correct maximum is 15
+primary (conditional T4 included), 11 seeds, 4 replies = 30 user messages, 12 subjects.
+Failed attempted protocol/hash retained rather than rewritten after result. Any
+successor must correct these metadata counts as well as venue binding before dispatch.
+
+L01 frozen original cases/successor oracles and L03 exact owner numeric budget close;
+L02 actual route readiness failed, L04–L12/all B remain open/not exercised. Prior
+T07/T13 remain unqualified. All 62 scoped SDK/consumer successes preserved; no retest
+or retroactive change of earlier evidence. No native quota reset; approved budget
+remains unused. Actual token/cost savings still unknown; B observation awaits correct
+behavior plus owner transcript review and separate authority.
+
+Required recovery disposition: stop under broken-apparatus rule. Recommend one exact
+supported fixture workspace-binding repair (consistent Git-backed checkout/agent venue,
+not weakening/removing identity check), correct legacy count metadata, pre-model
+admission requalification, then one owner-authorized successor under existing ceilings.
+No new owner mode/frame/budget confirmation needed. Source runtime, accepted specs,
+roadmap and reviewed meaning unchanged. Do not rerun/substitute successful historical
+cases or dispatch this failed generation again. More proof hardening is not authorized
+while this consequential venue/source assumption is unresolved.
+
+Writing reconciliation: reader needs failed prerequisite, zero dispatch, exact owned
+cleanup and eligible recovery—not a pass rate. Native/fixture versus product result,
+approval versus readiness, actual count versus stale metadata, and SDK mechanics
+versus real efficiency are distinguished. Commands/IDs/pins/history retained. No
+speculative host cause or nonexistent behavioral success is presented as fact.

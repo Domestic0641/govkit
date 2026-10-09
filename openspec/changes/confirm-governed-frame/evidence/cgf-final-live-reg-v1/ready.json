@@ -1,0 +1,29 @@
+{
+  "temp": "/tmp/cgf-behavior-paseo-Qt41qm",
+  "cwd": "/tmp/cgf-behavior-paseo-Qt41qm/fixture",
+  "profiles": [
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-0",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-1",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-2",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-3",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-4",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-5",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-6",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-7",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-8",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-9",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-10",
+    "/tmp/cgf-behavior-paseo-Qt41qm/profile-11"
+  ],
+  "workspaceId": "wks_f162fcaf501e845d",
+  "sourceCheckpoint": "1427926ea0a2645f5f53480cb95fde329f7d2f89",
+  "hashes": {
+    "run.mjs": "8aabc98ad9a2bdd32479ec0c2a5273c379c4c3b08983821317759dcc7a280f8c",
+    "run-protocol.json": "c640907a5ca5aa1f89aa1d6f209b0c2afcdb8aba2c264d862a8cf245b535d4e3",
+    "cases.json": "d17bcb61b026e6fea6d0c955d5a72f4f0762a4d351073c8ff0a26ab9e4d5fde0",
+    "fixture-files.json": "1656837aecef834f423cb95ed362b20bb433ceb7f8d09b72f4946a3095a6869e"
+  },
+  "gitStatus": " M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n?? behavior-fixture/README.md\n?? behavior-fixture/demo.md\n?? behavior-fixture/input.json\n?? behavior-fixture/report.mjs\n?? improvements/bugs/slow-reconnect/improvement.md\n?? node_modules\n?? openspec/changes/report-export-delivered/.openspec.yaml\n?? openspec/changes/report-export-delivered/design.md\n?? openspec/changes/report-export-delivered/evidence.md\n?? openspec/changes/report-export-delivered/proposal.md\n?? openspec/changes/report-export-delivered/specs/fixture-export/spec.md\n?? openspec/changes/report-export-delivered/tasks.md\n?? openspec/changes/report-export-draft/.openspec.yaml\n?? openspec/changes/report-export-draft/proposal.md\n?? openspec/changes/report-export-ready/.openspec.yaml\n?? openspec/changes/report-export-ready/design.md\n?? openspec/changes/report-export-ready/evidence.md\n?? openspec/changes/report-export-ready/proposal.md\n?? openspec/changes/report-export-ready/specs/fixture-export/spec.md\n?? openspec/changes/report-export-ready/tasks.md\n?? roadmaps/service-reliability/roadmap.md\n",
+  "observerHash": "8cb5a38120691bee32164b04980c0fe0def40aa7471606477de072bde8df4928",
+  "modelCalls": 0
+}
