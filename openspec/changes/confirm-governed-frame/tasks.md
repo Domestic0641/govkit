@@ -247,7 +247,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 66.4.T04 — **Owner:** 66.4. Unchanged state: no unnecessary semantic resubmission.
 - [x] 66.4.T05 — **Owner:** 66.4. Valid changed state: native validation updates state and retires old context.
 - [x] 67.4.T06 — **Owner:** 67.4. Natural clarification reply: ordinary new-input qualification and correct changed/retained state.
-- [ ] 67.4.T07 — **Owner:** 67.4. Incomplete/rejected answer: no false approval, repeated answered decision or dependent effect.
+- [x] 67.4.T07 — **Owner:** 67.4. Incomplete/rejected answer: no false approval, repeated answered decision or dependent effect.
 - [x] 67.4.T08 — **Owner:** 67.4. Delivered steering and duplicate text: distinct native occurrences each get their one delivery, not tool cycles.
 - [x] 67.4.T09 — **Owner:** 67.4. Ordered batches/cancellation: all delivered restrictions preserved; undelivered input not assessed.
 - [x] 67.4.T10 — **Owner:** 67.4. Source/native changes: A-to-B/session/worktree/ancestry/fork/tree/compaction conservatism.
@@ -272,7 +272,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.L08 — **Owner:** 65.8. Retest representative explicit mode transitions D1 and D7. D1: prior v3 native result reused; D7: corrected source `1124be09`, original scenario passed in `evidence/cgf-direct-scope-d7-v1/`. Consolidated-rule source `4a1d4e0a` also passed unchanged D7 in `evidence/cgf-direct-scope-d7-v2/`.
 - [x] 65.8.L09 — **Owner:** 65.8. Retest selected G3.3 or G3.4 state versus genuine independent receiving prerequisites.
 - [ ] 65.8.L10 — **Owner:** 65.8. Retest selected G2.2 or G3.1 writing/footer without internal rewrite metadata.
-- [ ] 65.8.L11 — **Owner:** 65.8. Retest one frozen multi-tool continuation and delivered steering with actual absence of repeated CGF body.
+- [x] 65.8.L11 — **Owner:** 65.8. Retest one frozen multi-tool continuation and delivered steering with actual absence of repeated CGF body.
 - [ ] 65.8.L12 — **Owner:** 65.8. Review complete source/native/visible/tool/context/receipt evidence with owner before comparison.
 
 ### Gate 4 — B-only token-efficiency observation
