@@ -9193,3 +9193,48 @@ sources. Preserve the exact diff in original-to-corrected-procedures.json with S
 and escaped text instead; no source/draft change. Repeat staged diff checks before
 amending the unreviewed delivery checkpoint. Excluded .pi/ SHA-256 values and unchanged
 action-overview source verified directly against preserved baseline/prior delivery.
+
+
+## CGF-FINAL-FID-02 — remaining owner feedback, Stage 2 and Update
+
+Exact owner direction: “Can you fix all those things and then print the full changed
+text in the chat so I can review it?” Refers to last audit: failure/retry removal,
+symmetric brief GOVERNED-unless-explicit-DIRECT recommendation, native-validation
+phrase in Continue and informed/bounded approval jargon in canonical mode guidance.
+Prior assistant interpretation of removal as a question was mistaken; owner has
+clarified it as requested removal. FID-01 original preference for three presentation
+conflicts remains, along with original procedure structure/safeguards and other
+requested draft changes. No broad rewrite or rollback is authorized.
+
+Feedback during incomplete Execute assessed in Plan Review Stage 2, context-integrated:
+accept / bounded plan correction. Exact effects: remove one routine failure reminder
+in two healthy procedures/embeds, same short default recommendation at both mode
+choices, plain current-evidence/approval wording in owned source and generated copies.
+No new protected behavior, safety waiver, strategy/roadmap effect or runtime bypass.
+Keep actual failure instructions, stopped/unresolved work, native target/receipt/source
+checks, scope/entry approvals and explicit-DIRECT/no-repeat policy. Do not claim host
+failure enforcement as proof. Removing routine prose is not behavioral qualification.
+
+Update packet: existing design.md/tasks.md/findings.md/evidence.md only, original
+base 3c78456d, current delivered 51c00542749ccf4d1e0bbd8eacf16d747e41de47. Complete
+revised two procedure drafts and two canonical shared passages supplied in design.
+Other sources/requirements/three deltas/tasks/proof methods/four gates/live/B/HA
+and excluded .pi/ records preserved. Affected source/static capture receipts reopened;
+no original macro/historical checked task is reset. No source mutation in Update.
+
+Fresh exact-version preflight/Doctor/Status/Apply, strict validation, Git/Paseo
+full-checkpoint worktree qualification establish placement/readiness. skip_specs
+remains false, delta files source-identical so prior direct applicability reused
+with strict validation. Preserve substantive-reviewed checkpoints. Automatic Update
+return to Plan Review, then stable corrected plan gates previously authorized Execute.
+No render approval or deterministic/native/live/B/session/install/activation/publish/
+HA/completion authority is inferred. Owner full-text chat presentation remains due.
+
+Rewrite reconciliation: agent procedure reader needs mode/frame decisions, current
+scope/permission and safe submission; shared guidance reader needs specific informed
+approval, not jargon. Removal is exact owner instruction; original stop/inspection/
+provenance and 2/4 steps retained. Canonical rule owns full DIRECT policy, both action
+choices keep its short local recommendation. 'Command checks the state against
+current evidence' preserves validation without native jargon. Plain 'specific changes'
+and explaining implications retain informed bounded meaning; no guessed waiver.
+Commands/IDs/links/source evidence remain exact. No unresolved scope or wording choice.
