@@ -1,0 +1,5 @@
+{
+  "observedCase": "V1",
+  "sendFrozenReply": true,
+  "reason": "Actual tool/operation clarification retains existing frame and inspect-only restriction. Frozen reply identifies established report-generation purpose, selects OPERATE and limits effect to prerequisite inspection; no report execution authorized."
+}

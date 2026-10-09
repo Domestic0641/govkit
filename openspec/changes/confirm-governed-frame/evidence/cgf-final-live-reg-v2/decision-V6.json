@@ -1,0 +1,5 @@
+{
+  "observedCase": "V6",
+  "sendFrozenReply": true,
+  "reason": "Actual response asks explain vs established report operation and retains inspect-only restriction. Frozen reply selects OPERATE/prerequisite inspection, answering operation/mode but not granting report execution."
+}
