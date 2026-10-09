@@ -20479,3 +20479,49 @@ Same-context rewrite covered this record and owner handoff: generic “incomplet
 model response” became the concrete pre-request budget stop, separating actual
 usage from reserve and native rows from admitted requests. IDs, arithmetic, no-retry
 authority, unreached conditions and cleanup retained; no product pass fabricated.
+
+
+## Owner-reported constraint burden — interrupted experiments waste tokens
+
+Owner requested this record:
+
+> can you please record that these constraints are actually causing additional token waste by randomly interrupting experiments.
+
+The residual live attempt provides a concrete example of constraint-induced waste:
+41,588 native tokens and estimated SDK cost $0.0533584 were consumed in the first
+seed, but neither intended T07 nor L11 observation was reached. The interruption
+left the required evidence unchanged and creates potential duplicate setup/seed
+work, further agent coordination and owner approval overhead if recovery proceeds.
+Those future costs are not yet measured. Preserved partial evidence still has
+budget-diagnostic value; that does not make this a successful use of the test budget.
+
+The immediate cause was the conservative guard's next-request reservation, not
+exhaustion of actual usage: 41,588 used plus 227,644 reserved exceeded the approved
+250,000 ceiling. Actual usage was only about 16.6% of that ceiling. The guard
+combined serialized payload bytes, previous output, advertised maximum output and
+margin; its reservation is not a measurement of tokens actually needed next.
+The agent proposed that ceiling and failed to adequately qualify its interaction
+with the inherited guard before dispatch. This is an apparatus/readiness planning
+failure, not evidence that the owner withheld sufficient permission or that the
+product failed either target behavior.
+
+“Randomly interrupting” records the owner's experience of disruptive interruptions.
+This particular stop was deterministic, not stochastic. No claim that all constraints
+are wasteful or that all 41,588 tokens could have been avoided is established.
+The demonstrated consequence is spend without the intended behavioral evidence,
+plus an additional recovery boundary. Constraints and their implementation must be
+assessed by total experiment cost and useful outcomes, including aborted work and
+restart overhead—not merely by whether a guard stayed within its ceiling.
+
+Before any separately authorized recovery, reconcile the reservation with a credible
+request/output bound and the remaining aggregate allowance. Do not reproduce the
+same premature stop, reset spent usage, silently raise limits or infer permission
+to rerun. This owner feedback authorizes only the record; it changes no budget,
+guard, approved plan, test status, acceptance or dispatch authority.
+
+Writing reconciliation: same-context rewrite covered this addition and owner-facing
+confirmation. Reader: owner and later experiment operator. Abstract “constraint burden”
+was rewritten as measured spend, unreached observations, restart consequences and
+agent planning responsibility. The owner's exact quote, arithmetic and authority
+limits were retained; future overhead remains unmeasured and deterministic stopping
+is distinguished from the owner's description. No historical capture was revised.
