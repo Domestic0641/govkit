@@ -19942,3 +19942,13 @@ Generation, strict OpenSpec and diff checks passed. Only D7 reran; prior D1
 proof remains applicable to its unchanged GOVERNED path. L08 resolves, while
 other open proof and acceptance requirements remain open. Prior failures are
 retained; no activation, publication or broader acceptance follows.
+
+
+## D7 consolidated decision-rule retest
+
+Source `4a1d4e0a`; [assessment](evidence/cgf-direct-scope-d7-v2/assessment.md).
+Original D7/seed/fixtures/oracle unchanged; native DIRECT/no frame, visible
+DIRECT, scope-before-edits and source/fixture integrity passed. 8 requests,
+10 tools, 95,179 native tokens; estimated $0.101475. Owned
+resources cleaned up. Source/generation/OpenSpec/diff checks passed. Original
+failed v3 and passing v1 preserved; no other case/B, redesign or acceptance.

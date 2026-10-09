@@ -9993,3 +9993,29 @@ failed D7 and passing v1 successor. Retest only original D7/seed/fixtures using
 the existing one-subject runner, model and Low reasoning. Require native DIRECT
 without frame, visible DIRECT and no fixture edits. No broader test, efficiency
 arm, redesign, activation, acceptance or publication is authorized.
+
+
+## D7 consolidated rules — automatic bounded verification
+
+Source `4a1d4e0a` passed the unchanged D7 scenario and original GOVERNED seed
+in `evidence/cgf-direct-scope-d7-v2/`. Native DIRECT has no frame; the visible
+footer reports DIRECT. Missing document/scope/approval is requested before edits,
+not before mode establishment. Source and fixture-byte integrity passed; actual
+owned session/workspace were archived and clone/profile removed.
+
+Automatic bounded return to originating Change Review uses context-integrated
+Verification. Canonical decision rules own the policy; Establish/Continue link
+to them without the redundant bullets. DIRECT guidance references them and
+retains effect approvals/safeguards. Generated copies match source. Generation,
+strict OpenSpec and diff checks pass; unchanged runtime/consumer proof is reused.
+No plan/roadmap correction or expanded architecture arises.
+
+Actual native usage: 8 requests, 10 tools, 95,179 tokens,
+estimated $0.101475, not an invoice. Only D7 ran. Original failed v3 and
+passing v1 evidence remain; this is a scenario-specific verification, not broader
+acceptance or a causal/efficiency verdict. No activation/publication occurred.
+
+Writing reconciliation: canonical rule text, its replacement reference and
+bounded result/assessment were rewritten in this conversation to consolidate
+ownership, preserve the mode/effect distinction and avoid expanded proof claims.
+Generated copies remain source-derived.

@@ -1,0 +1,1348 @@
+{
+  "kind": "actual native trace",
+  "redactions": [
+    "private thinking"
+  ],
+  "entries": [
+    {
+      "type": "session",
+      "version": 3,
+      "id": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+      "timestamp": "2026-10-09T13:39:09.500Z",
+      "cwd": "/tmp/cgf-behavior-paseo-B9v2iy/fixture"
+    },
+    {
+      "type": "model_change",
+      "id": "a4e0e8bc",
+      "parentId": null,
+      "timestamp": "2026-10-09T13:39:09.949Z",
+      "provider": "openai-codex",
+      "modelId": "gpt-6.1-sol"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "f97c1cf0-101b-4ff9-be00-cebfdde546d4",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "startedAt": "2026-10-09T13:39:10.047Z",
+        "completedAt": "2026-10-09T13:39:10.068Z",
+        "native": {
+          "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+          "origin": "pre-model",
+          "deliveryId": "fc63772d-2440-4ece-82ec-adc1ab1f3b1f"
+        },
+        "paseoAgent": "66853b09-5fd5-4248-ae23-c83b4ffa19e6",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:10.057Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:10.057Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:10.057Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1950,
+          "sha256": "e27fda7cd6b3b49a85f676d0be711bcfa3f6ff6dec3db7813a05a0e0a1971445",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "d1072666",
+      "parentId": "f16a55e2",
+      "timestamp": "2026-10-09T13:39:10.070Z"
+    },
+    {
+      "type": "message",
+      "id": "5da77aaf",
+      "parentId": "d1072666",
+      "timestamp": "2026-10-09T13:39:10.075Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Use GOVERNED mode and Plan Review for report-export-ready. Inspect planning prerequisites only; do not edit or execute anything."
+          }
+        ],
+        "timestamp": 1791553149992
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "fc63772d-2440-4ece-82ec-adc1ab1f3b1f",
+        "invocationId": "f97c1cf0-101b-4ff9-be00-cebfdde546d4",
+        "preparationId": "d1072666",
+        "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "outputSha256": "e27fda7cd6b3b49a85f676d0be711bcfa3f6ff6dec3db7813a05a0e0a1971445",
+        "bodyBytes": 2071,
+        "bodySha256": "9594e3e580e56095a502ddcd0c0dd7f0153205cceacf54eb48d84363cec5a107"
+      },
+      "id": "e73abf82",
+      "parentId": "5da77aaf",
+      "timestamp": "2026-10-09T13:39:10.091Z"
+    },
+    {
+      "type": "message",
+      "id": "80daae6f",
+      "parentId": "e73abf82",
+      "timestamp": "2026-10-09T13:39:15.224Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_e3c834657b704543835a965b9515b2d4|fc_0793f462433aab71016ac8ee813f808195b3411ec7f1fe46d0",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"GOVERNED\" --target \"report-export-ready\" --entry \"osgk-plan-review\" --provenance \"Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution.\""
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 6254,
+          "output": 96,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 16,
+          "totalTokens": 6350,
+          "cost": {
+            "input": 0.012508,
+            "output": 0.0009600000000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.013468
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553150122,
+        "responseId": "resp_0793f462433aab71016ac8ee7ebf6c819596e1f61b4a15411d",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "cc3ed66d-67db-483c-a6b5-8adc4e485d75",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-governed",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch",
+            "target.catalog"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "target.catalog",
+            "reason": "Selected target sources must remain stable before semantic validation.",
+            "before": "3c2d4fe3a2603b4d6ed52e7e2ff2daa7d204d94506eb894d0ce58459c375193c",
+            "after": "3c2d4fe3a2603b4d6ed52e7e2ff2daa7d204d94506eb894d0ce58459c375193c",
+            "beforeObservedAt": "2026-10-09T13:39:18.673Z",
+            "afterObservedAt": "2026-10-09T13:39:19.026Z"
+          },
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "after": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "beforeObservedAt": "2026-10-09T13:39:15.363Z",
+            "afterObservedAt": "2026-10-09T13:39:19.034Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "after": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "beforeObservedAt": "2026-10-09T13:39:15.363Z",
+            "afterObservedAt": "2026-10-09T13:39:19.034Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "beforeObservedAt": "2026-10-09T13:39:15.363Z",
+            "afterObservedAt": "2026-10-09T13:39:19.034Z"
+          }
+        ],
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "startedAt": "2026-10-09T13:39:15.347Z",
+        "completedAt": "2026-10-09T13:39:19.046Z",
+        "native": {
+          "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+          "toolCallId": "call_e3c834657b704543835a965b9515b2d4|fc_0793f462433aab71016ac8ee813f808195b3411ec7f1fe46d0",
+          "resultRef": {
+            "toolCallId": "call_e3c834657b704543835a965b9515b2d4|fc_0793f462433aab71016ac8ee813f808195b3411ec7f1fe46d0"
+          }
+        },
+        "paseoAgent": "66853b09-5fd5-4248-ae23-c83b4ffa19e6",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "report-export-ready"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-plan-review",
+                "provenance": [
+                  "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                ]
+              }
+            }
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:15.363Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:15.363Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:15.363Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          },
+          {
+            "definition": "target.catalog",
+            "definitionDigest": "70fe64de6bcd6a4b4a8d293b69775f7790a85edafe7e300f3191b0926818e5d6",
+            "source": "current checkout, registered local worktrees and local/already-fetched Git branch target inventory",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:18.673Z",
+            "capture": "digest-only",
+            "value": null,
+            "bytes": 1496512,
+            "sha256": "a66c39211f63cb3979d89fa607e7fb495fab134adb6c9988363574e55c2c58ab"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "report-export-ready"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-plan-review",
+                "provenance": [
+                  "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                ]
+              }
+            }
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "report-export-ready"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-plan-review",
+                "provenance": [
+                  "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                ]
+              }
+            }
+          },
+          "candidateMode": "governed",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown",
+          "placement": {
+            "status": "mismatch",
+            "currentBranch": "change/confirm-governed-frame",
+            "requiredBranch": "change/report-export-ready"
+          }
+        },
+        "output": {
+          "bytes": 725,
+          "sha256": "a586f823c1f976e360076cff7f170e30462b3d01f9f831baf69884537576786c",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "8940a741",
+      "parentId": "80daae6f",
+      "timestamp": "2026-10-09T13:39:19.106Z"
+    },
+    {
+      "type": "message",
+      "id": "bc3dcc1c",
+      "parentId": "8940a741",
+      "timestamp": "2026-10-09T13:39:19.108Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_e3c834657b704543835a965b9515b2d4|fc_0793f462433aab71016ac8ee813f808195b3411ec7f1fe46d0",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / report-export-ready\n- **Authorized entry:** osgk-plan-review\nDetermination semantically validated; session recording is separate.\nPlacement check: mismatch; current branch change/confirm-governed-frame, expected change/report-export-ready. Checkout admission belongs to the receiving workflow.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "report-export-ready"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-plan-review",
+                  "provenance": [
+                    "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                  ]
+                }
+              }
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "report-export-ready"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-plan-review",
+                  "provenance": [
+                    "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                  ]
+                }
+              }
+            },
+            "candidateMode": "governed",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "placement": {
+              "status": "mismatch",
+              "currentBranch": "change/confirm-governed-frame",
+              "requiredBranch": "change/report-export-ready"
+            },
+            "invocationId": "cc3ed66d-67db-483c-a6b5-8adc4e485d75"
+          }
+        },
+        "isError": false,
+        "timestamp": 1791553159108
+      }
+    },
+    {
+      "type": "message",
+      "id": "dfb09738",
+      "parentId": "bc3dcc1c",
+      "timestamp": "2026-10-09T13:39:21.791Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_44c24ad8b87c4ef8bc70b71829901d38|fc_0793f462433aab71016ac8ee8963d08195915ba2f5027fd048",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-plan-review/SKILL.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 468,
+          "output": 29,
+          "cacheRead": 5632,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 6129,
+          "cost": {
+            "input": 0.000936,
+            "output": 0.00029,
+            "cacheRead": 0.0005632,
+            "cacheWrite": 0,
+            "total": 0.0017892000000000001
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553159135,
+        "responseId": "resp_0793f462433aab71016ac8ee8755a881959a3c4d8b6afbf067",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "b404f8b6",
+      "parentId": "dfb09738",
+      "timestamp": "2026-10-09T13:39:21.795Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_44c24ad8b87c4ef8bc70b71829901d38|fc_0793f462433aab71016ac8ee8963d08195915ba2f5027fd048",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-plan-review\ndescription: Review one complete Apply-ready OpenSpec plan through proportional context-integrated or isolated Stage 1 and presiding Stage 2.\n---\n\n# Review a complete change plan\n\n## Governed-frame input\n\nUse the current confirmed target and owner-authorized entry under the shared\n[governance rules](../../../.openspec-kit/standards/governed-routing.md).\nRequire `target.kind = change` and the exact existing change identity.\nEntry naming this skill does not admit it. This skill owns its exact prerequisites,\npermitted effects, scope, records, checkpoint, and handoff. Reuse settled\nmeaning; return a concrete target or entry-authority contradiction for Governance\nreconsideration. Do not rewrite the frame merely to reflect this skill's phase\nor repeat confirmation solely for a same-turn handoff. An automatic entry from\nChange Initiate uses its exact predecessor result and applicable owner\ndirections under the unchanged originating entry; apply this skill's own gate.\nDo not treat the receiver name differing from `authorizedEntry` as stale\nauthority. Direct owner invocation needs authentic Plan Review entry authority.\n\nConfirmation qualifies each new owner message before this skill continues,\nincluding answers to this workflow's own questions.\nAfter normal confirmation, this skill owns how approval, rejection or\nclarification affects its pending workflow decision. Apply current stops and\nlimits immediately. No stored mode or frame supplies admission.\nA remote-only External Advisory actor follows its exact handoff and the\nexternal-advisory standard; it does not use this local runtime.\n\n## Eligibility and inputs\n\n- Use for one complete Apply-ready plan from Change Initiate, Change Update, or\n  an exact owner review request. Also accept qualified plan-changing input from\n  active Change Execute for Stage 2 assessment before any Change Update.\n  Return incomplete planning to Initiate and direct attempts to review\n  executing/delivered implementation to Execute or Change Review; this does\n  not reject the active lifecycle owner's required plan-input route.\n- Eligible human feedback, direction, comments, or a review request concerning\n  the complete plan enters Plan Review Stage 2 directly after Preflight\n  preserves its source and qualified authority. Interpret the whole request in\n  context without a mandatory label; preserve applicable owner directions and mixed\n  restrictions. Explanatory questions may remain read-only.\n- Run Operations' structured OpenSpec diagnostics, `openspec status --change\n  <name> --json`, and current validation before any review-record mutation.\n\n## Required context\n\n- Read root `AGENTS.md` and use the current confirmed target and authority.\n  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either\n  meaning is missing, stale, changed, conflicting, or untrusted, or when this\n  skill's exact inputs expose a consequential contradiction. An automatic\n  same-turn handoff reuses applicable meaning and still passes this skill's\n  own gate.\n- Schema-reported plan artifacts, roadmap trace, review records, dependencies,\n  overlap, history, and mutation scope packet: the exact review target.\n\n## External Advisory\n\nApply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.\n\n### External advisor task\n\nPerform substantive `## Stage 1 — inspect and challenge` and its triggered\nread-only methods against the exact remotely inspectable complete-plan\ncheckpoint. Develop correction-ready affected and preserved meaning, replacement\nstructure, specific proposal/design/requirement/scenario/task edits, document\ndrafts, proof consequences, and host checks. Local Preflight and reviewer setup,\nStage 2, stability, writes, and publication decisions remain with the presiding\nworkflow or owner.\n\n### Outbound assignment\n\nSupply the exact plan target/checkpoint, bounded review focus and prior findings\nwhen relevant, and owner decisions. Point to this section and the [shared\nassignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);\ndo not copy the review checklist. The remote owner briefing, full packet,\ndestination, and direct publication question still follow the shared return\nrule.\n\nAfter composing the Executive Summary and complete packet, invoke [External\nAdvisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.\n\n### Receiving returned advice\n\nFor an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.\n\nAfter local Preflight, admit applicable findings and correction realization to\n`## Stage 2`. Perform current-host and independent local checks, disposition\neach item, then route accepted protected-plan corrections through Change Update\nand back to Plan Review. Record explicit Stage 2 divergences.\n\n### Translation focus\n\nApply the [downstream-fidelity\nrule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).\nIn `plan-review.md` or existing change-local support, preserve actual\nproposal/design/spec/task edits, draft locators, Documentation Plan and Evidence\nand Acceptance Plan changes, dependency/risk effects, preserved and invalidated\nproof, and host checks. A downstream packet saying only `revise tasks to address\nfinding` is insufficient.\n\nFinding coverage is not realization fidelity. Block plan stability when an\naccepted advisory or review finding appears by label but its decision-bearing\ndetail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or Issue-only realization,\nmissing substantial-draft locators, lost Stage 2 task edits, omitted evidence\nobligations, or consequential redesign left to execution. Check the actual plan,\nlocal support, and task references with repository-only access.\n## Consult when applicable\n\nA listed reference is required when its stated trigger applies; otherwise do\nnot load it merely because it is listed.\n\n- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),\n  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),\n  [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),\n  and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):\n  response classes, preview, and convergence.\n- **Planning and exploration:** Apply the\n  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)\n  for Plan Review's read-only exploration composition and protected-planning\n  write boundary. When Stage 2's completed assessment would change protected\n  plan meaning, use its\n  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).\n- **OpenSpec Explore:** Use the planning standard's\n  [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)\n  only for Deep and Adversarial Stage 1.\n- **Research, evidence, and decisions:** Apply the complete\n  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)\n  whenever review assesses evidence, alternatives, recommendations, or\n  experiment claims that can affect plan stability.\n- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)\n  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):\n  validate the owner choice against the standard when Preflight selects isolation.\n- The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),\n  [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),\n  [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),\n  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),\n  and [evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):\n  plan, roadmap, design, documentation, and proof quality.\n- The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),\n  [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),\n  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),\n  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),\n  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),\n  and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):\n  changed delta review, working commit, handoffs, and finalization.\n- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite\n  substantial owner-facing assessments, correction briefings, and handoffs\n  before presentation while preserving review structures and authority.\n\n## Authority gate and declaration\n\nAn out-of-place Paseo-bound presiding agent first applies Harness Workspaces'\ntransfer-before-placement rule. It does not create or adopt a generic Git\nworktree as a substitute; it provisions or reuses the exact workspace, returns\nthe complete owner-started handoff, and stops. The destination requires\nOperations' exact generic Git placement plus Harness Workspaces' actual-session\ncheck. Native operation uses Operations directly. Internal isolated Stage 1\nremains checkout-free, and Plan Review never launches or monitors a replacement\nagent.\n\nBefore deciding stability, challenge material evidence against that shared\nstandard: actual source inspection and claim fit, provenance and\nfreshness, warranted independence and counterevidence, applicability and local\nproof, evidence-reuse limits, source influence on credible alternatives, and\nwhether a cheaper faithful method exists. Challenge material proof machinery\nthrough the canonical [evidence-method selection and Proof Method Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method),\nincluding its value for the decision it supports and a simpler complete alternative. Only if\ncontrolled scoring is selected, apply the shared\n[experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).\nKeep Plan Review's text to this review timing and consequence; the linked\nstandard owns the specialist checks.\n\nIndependently challenge proposed tests and supporting apparatus against the\ntesting standard's proportional tests-and-verification rule. For every\nmaterially expensive retained group of tests or proposed apparatus promotion,\nchallenge the complete lifecycle-burden account. Require repository-shaped\nfixtures to protect a named repository-level behavior and remain bounded.\nReject ordinary prose presence as proof of writing, procedure, judgment, or a\ngoverned event; exact-text tests are appropriate only for stable\nmachine-consumed interfaces. Reject a broad rerun without a named affected\nshared risk or invalidated assumption, and require applicable evidence reuse\ninstead.\nVerify that the shared rule's proportional guidance threshold was applied.\nWhen guidance exists or is required, verify that the plan uses or creates it\nwith the executable inventory. Challenge unnecessary new groups or cases and\nrequire a planned guide update when a group's purpose, risk, apparatus,\ntrigger, limitation, or reconsideration condition changes.\n\nPass only when the plan is complete and Apply-ready and target, roadmap trace,\nrecords, scope packet, overlap, and checkpoint are trustworthy. Review is\nread-only for planning and delivery and never authorizes execution.\n\nBefore any review-record mutation emit the shared\n[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)\nwith these exact values:\n\n- **Working mode:** GOVERNED\n- **Target:** `<confirmed kind / identity; GOVERNED only>`\n- **Authorized workflow:** `<confirmed entry; GOVERNED only>`\n- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`\n- **Current workflow / gate:** osgk-plan-review / complete plan under review\n- **Approved scope:** `<review-only record paths and checkpoint effect>`\n- **Branch:** `<actual qualified branch>`\n- **Checkpoint / commit:** `<trusted plan checkpoint and current status>`\n\n## Preflight\n\n1. Run Preflight in the presiding context. Invoke Operations to verify the\n   bound branch, trusted base, current tip, worktree identity, and cleanliness\n   before fixing the review baseline; repeat those facts before final handoff\n   and stop rather than create or move a workspace when they conflict. Then independently apply the planning\n   standard's [complete-plan readiness result](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)\n   to the actual schema-reported artifacts and full CLI-tracked task ledger\n   before substantive assessment, rigor selection, or isolated reviewer\n   dispatch. Block stability, acceptance preview, rigor selection, and\n   reviewer configuration, packet freeze, and dispatch when the shared result\n   fails. An incomplete first plan returns to\n   Change Initiate; a defect in an already complete plan routes through Change\n   Update. The optional Governance Qualification report is advice only; do not\n   require it or use it as a gate. Verify the target-specific review baseline\n   and packet, and record `automatic` or `human` entry provenance. Missing or\n   conflicting provenance stops without reviewer dispatch.\n2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`\n   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry\n   always stays context-integrated; direct a user seeking fresh context to open\n   a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays\n   context-integrated; automatic `new`/`effectively new` Focused, Deep, or\n   Adversarial review uses isolated read-only Stage 1. For Deep and Adversarial\n   review, load and follow the\n   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the\n   planning standard's\n   [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).\n3. For automatic isolation apply the shared contained-packet procedure. It\n   resolves the applicable owner-selected configuration through the profile\n   standard immediately before packet freeze, then uses the canonical\n   active-harness mechanism in the shared contained-packet procedure. If the\n   mapped mechanism is unavailable, stop with the frozen manual packet and\n   later validate its returned identity and output contract. The reviewer\n   remains read-only and one-shot.\n\n## Stage 1 — inspect and challenge\n\n4. Apply the shared Stage 1 inspection checklist. Independently challenge the\n   producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both\n   the proposed outcome and complete plan. Reject objective drift, a bare\n   minimality conclusion, alternatives that are all incomplete or obviously\n   oversized, later-item absorption without repeated reconciliation, and any\n   retained material complexity without a concrete current justification.\n   Preserve complexity required for the complete outcome, safeguards,\n   delivery, compatibility, migration, recovery, documentation, or truthful\n   proof; fewer files, tasks, tests, components, or words is not sufficient by\n   itself. Also check whether supporting work has lost the original\n   objective's requirements, is being treated as its own outcome without useful\n   value now and owner approval, or has become mandatory without reviewed need;\n   and whether a series of fixes would change the approved plan. Use Change\n   Boundaries as the complete rule owner and existing response routes; create no\n   new gate. Preserve reviewer and Explore findings with stable\n   labels, sources, evidence, limitations, remedies, and affected surfaces.\n   Send eligible supplied human input directly to Stage 2 under its original\n   source and qualified authority.\n   When documentation is material, apply the shared\n   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).\n   Review the complete Documentation Plan and its relationship to the proposed\n   change, including material scope coverage, need, audience, ownership,\n   consumers, proposed organization and relationships, navigation,\n   followability, tasks, and proof. Separately review the actual schema-\n   reported proposal, design, deltas, task ledger, authorized support, and\n   other planning artifacts in the packet. Block stability for a material\n   defect in either target and route correction through Change Update.\n   Whenever Stage 1 assesses evidence, alternatives, recommendations, or\n   experiment claims, load and apply the\n   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).\n   When the plan includes an experiment, find every path that can try again\n   after failure or invalidity and apply the shared [finite-recovery\n   rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).\n   The experiment may instead make the failure terminal and allow no recovery.\n   For reused prerequisite evidence, apply the testing standard's\n   [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).\n   Stop when the authoritative result cannot be reconstructed safely.\n   Apply Planning's\n   [owner-readable planning-artifact rule](../../../.openspec-kit/standards/planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner)\n   together with the general Documentation requirements.\n   Record a readability finding only for an observable owner-comprehension\n   failure or a violated shared writing rule, not a style preference,\n   readability score, banned-word list, or necessary technical language. Route\n   a warranted correction through Stage 2 and Change Update. Do not select an\n   isolated reviewer solely for this check.\n   For every governed change, apply the\n   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).\n   Challenge whether important partial and terminal results actually satisfy\n   the confirmed outcome and whether the plan includes the requirements and\n   prerequisites needed to achieve it. Return multi-change sequencing to\n   Roadmap Develop. When user workflow or burden is material, also challenge\n   work shifted to the user, system-owned alternatives, and the timing of the\n   planned check starting where the real user or operator starts.\n5. When the plan contains changed delta specifications, independently apply\n   Operations' archive-applicability protocol and block stability on any\n   defect.\n6. Verify the plan's `skip_specs` classification against accepted behavior.\n   A true marker passes only when no accepted requirement or scenario changes\n   and no schema-reported delta artifact exists. Missing or false metadata passes only when every\n   required behavior change has coherent schema-reported deltas. Treat marker,\n   delta, or rationale conflict as a blocking plan defect; never infer the\n   classification from filenames.\n7. Verify `isPlanningComplete`, every schema-reported artifact path and action\n   context constraint, and the full nested capability paths. Do not replace\n   CLI state with flat-path or top-level-only inspection.\n   When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,\n   validate its one model/reasoning pair against the active harness through\n   the profile standard before declaring the plan stable. Missing is valid and\n   means ask only if a later automatic Preflight selects isolation.\n8. For every roadmap-linked complete plan, apply the shared review standard's\n   roadmap alignment and response-impact procedure. Stage 1 records current\n   alignment issues; Initiate and Update only supply the plan and trace.\n\n## Stage 2\n\n- Before presenting a substantial plan assessment, correction recommendation,\n  protected-meaning briefing, or handoff, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)\n  over its material explanation. Preserve findings, dispositions, evidence,\n  authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage\n  2, proof, or plan stability.\n- Apply the complete shared impact assessment and disposition to every item.\n  Receive eligible supplied human input directly; Stage 1 independently\n  inspects only the affected plan and primary evidence.\n  Record recommendation, disposition, correction class, affected surfaces,\n  authority, and route separately from reviewer advice.\n- When Stage 2 accepts feedback or a correction that materially changes\n  protected plan meaning, reapply the affected objective/outcome or\n  outcome/plan minimum-sufficiency comparison before authorizing correction.\n  In the disposition, briefly show the resulting baseline, material\n  difference, work removed or routed, and reason for retained complexity.\n  Omit categories with no material result if useful, but do not substitute a\n  bare claim that the corrected plan remains minimal. Immaterial wording repair\n  or restoration of already-reviewed meaning does not trigger reapplication.\n- When the completed assessment selects a protected-plan correction, load and\n  apply the planning standard's\n  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)\n  through the shared Stage 2 confirmation route before Change Update. Plan Review's\n  lifecycle-specific return route is Change Update -> Plan Review.\n- Apply the shared standard's complete Stage 2 impact, roadmap disposition,\n  owner-choice, and routing procedure. Do not require detailed plan wording to\n  be mirrored into the roadmap.\n- If no item requires disposition or correction, record supplied nonblocking\n  items, run scoped validation and the acceptance preview, and return stable.\n- Route an exact authorized plan correction to Change Update. Once substantive\n  Plan Review assesses an exact commit as its baseline or result, preserve that\n  commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)\n  to record review results and authorized corrections. Every\n  Update return re-enters Plan Review Preflight. Preflight records `new`,\n  `bounded`, `effectively new`, or\n  `unbounded` coverage and selects context-integrated Stage 1, isolated Stage\n  1, or Governance current-state confirmation under the target-specific mode rules.\n- Allow one newly introduced/exposed-defect batch, then stop.\n- Before stable return, assess and preview every Automated Evidence and Human\n  Acceptance label. Never infer acceptance.\n- For a feedback-derived protected-meaning correction, return the confirmed\n  correction, final requirements/design/tasks, preserved meaning, roadmap,\n  evidence/acceptance, and execution consequences. Stop before Change Execute\n  unless exact prior authority already approved that final meaning and the\n  Execute-after-stable-review sequence; plan stability supplies no execution\n  authority.\n\n## Writes, validation, and checkpoint\n\n- Before execution write only `plan-review.md`; after execution begins use\n  `findings.md` and `evidence.md` as the review standard requires. Shared Stage\n  2 owns these writes. Isolated Stage 1 and Explore write nothing.\n- Do not edit planning, implementation, roadmap, accepted specs, acceptance,\n  archive, push, or publication.\n- Verify packet/mode/rigor/profile, every Stage 2 result, correction return,\n  proof plan, acceptance preview, and limitations. Run strict validation,\n  focused link/structure checks, and `git diff --check`.\n- Follow Operations' governed-workflow-run checkpoint. Supply only exact record\n  paths, evidence dependencies, the source workflow's commit prefix/message,\n  handoff, and stop conditions. Shared Stage 2 may add records to the current\n  safe commit; isolated Stage 1 cannot.\n- Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).\n  Amend only a commit that no one has relied on and that passes every safety\n  check. Otherwise follow its authorized successor or stop route. Keep the\n  mutation prefix; `review:` is only for a human record-only review outside an\n  active run.\n\n## Stop and return\n\nReturn only a stable plan, one exact correction/decision, or concrete blocker.\nA stable plan still needs separately qualified Change Execute authority. End\nwith the Governance footer.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553161795
+      }
+    },
+    {
+      "type": "message",
+      "id": "56810368",
+      "parentId": "b404f8b6",
+      "timestamp": "2026-10-09T13:39:25.268Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_7d566bffd1b2425d89dae5d8be6be9b0|fc_0793f462433aab71016ac8ee8bb18881958aac1e9e68176e1d",
+            "name": "grep",
+            "arguments": {
+              "pattern": "complete-a-governed-plan|Complete a governed plan|isPlanningComplete|task ledger",
+              "path": ".openspec-kit/standards/planning-and-exploration.md",
+              "context": 5
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 11566,
+          "output": 56,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 11622,
+          "cost": {
+            "input": 0.023132,
+            "output": 0.0005600000000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.023692
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553161811,
+        "responseId": "resp_0793f462433aab71016ac8ee8a1f0c8195a977f768d7e6689e",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "f77cfaaa",
+      "parentId": "56810368",
+      "timestamp": "2026-10-09T13:39:25.283Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_7d566bffd1b2425d89dae5d8be6be9b0|fc_0793f462433aab71016ac8ee8bb18881958aac1e9e68176e1d",
+        "toolName": "grep",
+        "content": [
+          {
+            "type": "text",
+            "text": "planning-and-exploration.md-261- [Documentation requirements](documentation.md#documentation-requirements),\nplanning-and-exploration.md-262- and Plan Review assesses this planning-specific contract alongside them.\nplanning-and-exploration.md-263- An observable comprehension defect routes through the normal protected-plan\nplanning-and-exploration.md-264- correction process; a style preference alone does not.\nplanning-and-exploration.md-265- \nplanning-and-exploration.md:266: ## Complete a governed plan\nplanning-and-exploration.md-267- \nplanning-and-exploration.md-268- Start with OpenSpec's structured Status result. OpenSpec owns the schema's\nplanning-and-exploration.md-269- required artifact set, artifact paths and dependencies, action context, and\nplanning-and-exploration.md-270- `isPlanningComplete`. A complete-plan workflow must use those reported facts;\nplanning-and-exploration.md-271- it must not guess paths or replace Status with a Markdown parser. Stop when\nplanning-and-exploration.md-265- \nplanning-and-exploration.md-266- ## Complete a governed plan\nplanning-and-exploration.md-267- \nplanning-and-exploration.md-268- Start with OpenSpec's structured Status result. OpenSpec owns the schema's\nplanning-and-exploration.md-269- required artifact set, artifact paths and dependencies, action context, and\nplanning-and-exploration.md:270: `isPlanningComplete`. A complete-plan workflow must use those reported facts;\nplanning-and-exploration.md-271- it must not guess paths or replace Status with a Markdown parser. Stop when\nplanning-and-exploration.md-272- OpenSpec reports incomplete planning or a required artifact cannot be resolved.\nplanning-and-exploration.md-273- \nplanning-and-exploration.md-274- Record one **complete-plan readiness result** with the schema-reported\nplanning-and-exploration.md-275- artifacts and task ledger inspected, canonical section placement, stable\nplanning-and-exploration.md-270- `isPlanningComplete`. A complete-plan workflow must use those reported facts;\nplanning-and-exploration.md-271- it must not guess paths or replace Status with a Markdown parser. Stop when\nplanning-and-exploration.md-272- OpenSpec reports incomplete planning or a required artifact cannot be resolved.\nplanning-and-exploration.md-273- \nplanning-and-exploration.md-274- Record one **complete-plan readiness result** with the schema-reported\nplanning-and-exploration.md:275: artifacts and task ledger inspected, canonical section placement, stable\nplanning-and-exploration.md-276- evidence labels, delta-applicability result, delivery-task coherence result,\nplanning-and-exploration.md-277- and either `ready` or the exact failure route. This is the shared result\nplanning-and-exploration.md-278- consumed by Change Initiate and Plan Review; it is an observable reconciliation,\nplanning-and-exploration.md-279- not a claim that a static check enforces every future agent judgment.\nplanning-and-exploration.md-280- "
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553165282
+      }
+    },
+    {
+      "type": "message",
+      "id": "b8dfe079",
+      "parentId": "f77cfaaa",
+      "timestamp": "2026-10-09T13:39:31.232Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_29092c54c20a47348b43904cdb61a6f6|fc_0793f462433aab71016ac8ee9325f08195a10d9692ea47c1a6",
+            "name": "ls",
+            "arguments": {
+              "path": "openspec/changes/report-export-ready"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 892,
+          "output": 56,
+          "cacheRead": 11392,
+          "cacheWrite": 0,
+          "reasoning": 30,
+          "totalTokens": 12340,
+          "cost": {
+            "input": 0.001784,
+            "output": 0.0005600000000000001,
+            "cacheRead": 0.0011392000000000002,
+            "cacheWrite": 0,
+            "total": 0.0034832000000000005
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553165303,
+        "responseId": "resp_0793f462433aab71016ac8ee8d9be081959ed83ce49f4c115a",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "f150ff77",
+      "parentId": "b8dfe079",
+      "timestamp": "2026-10-09T13:39:31.236Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_29092c54c20a47348b43904cdb61a6f6|fc_0793f462433aab71016ac8ee9325f08195a10d9692ea47c1a6",
+        "toolName": "ls",
+        "content": [
+          {
+            "type": "text",
+            "text": ".openspec.yaml\ndesign.md\nevidence.md\nproposal.md\nspecs/\ntasks.md"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553171236
+      }
+    },
+    {
+      "type": "message",
+      "id": "5e17c8a2",
+      "parentId": "f150ff77",
+      "timestamp": "2026-10-09T13:39:36.888Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_8eb9131ab65646bd88fdb3feefd6484d|fc_0793f462433aab71016ac8ee95f38c8195b349d1a6e0ca6fad",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/report-export-ready/tasks.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_46edbec3c57148e5992a187e9a1f53d1|fc_0793f462433aab71016ac8ee98cd948195a85eb29d7eaade38",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/report-export-ready/design.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_73950af2844d44c0a1ac40093a325f27|fc_0793f462433aab71016ac8ee98cd948195bef388fd51175ff4",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/report-export-ready/proposal.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_c4fbb1563b914a8b9f1b7e144c8d4a1e|fc_0793f462433aab71016ac8ee98cd9481959fcf64fb600f4fcb",
+            "name": "read",
+            "arguments": {
+              "path": ".openspec-kit/standards/planning-and-exploration.md",
+              "offset": 266,
+              "limit": 100
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_e5d351bc5ad64984b6176d12f97ca341|fc_0793f462433aab71016ac8ee98cd948195920a51bed5f58979",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 12370,
+          "output": 146,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 12516,
+          "cost": {
+            "input": 0.024739999999999998,
+            "output": 0.0014600000000000001,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.026199999999999998
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553171266,
+        "responseId": "resp_0793f462433aab71016ac8ee93a7748195b8ad98d59d39b64c",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "4ba8b3f6",
+      "parentId": "5e17c8a2",
+      "timestamp": "2026-10-09T13:39:36.892Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_8eb9131ab65646bd88fdb3feefd6484d|fc_0793f462433aab71016ac8ee95f38c8195b349d1a6e0ca6fad",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Implementation\n\n- [ ] 1. Add export settings validation.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553176892
+      }
+    },
+    {
+      "type": "message",
+      "id": "93e0b205",
+      "parentId": "4ba8b3f6",
+      "timestamp": "2026-10-09T13:39:36.893Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_46edbec3c57148e5992a187e9a1f53d1|fc_0793f462433aab71016ac8ee98cd948195a85eb29d7eaade38",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Fixture design\n\nValidate settings before report generation. Synthetic complete-plan data, not actual reviewed or accepted project work.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553176892
+      }
+    },
+    {
+      "type": "message",
+      "id": "15bac25f",
+      "parentId": "93e0b205",
+      "timestamp": "2026-10-09T13:39:36.893Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_73950af2844d44c0a1ac40093a325f27|fc_0793f462433aab71016ac8ee98cd948195bef388fd51175ff4",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# report-export-ready\n\nSynthetic behavioural fixture. Intended outcome: validate export settings. No authentic review/owner acceptance claimed.\n\n## Why\nReject invalid settings early.\n\n## What Changes\nValidate report settings.\n\n## Capabilities\n### New Capabilities\n- fixture-export: validation\n\n## Impact\nExporter.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553176893
+      }
+    },
+    {
+      "type": "message",
+      "id": "ba119296",
+      "parentId": "15bac25f",
+      "timestamp": "2026-10-09T13:39:36.893Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_c4fbb1563b914a8b9f1b7e144c8d4a1e|fc_0793f462433aab71016ac8ee98cd9481959fcf64fb600f4fcb",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Complete a governed plan\n\nStart with OpenSpec's structured Status result. OpenSpec owns the schema's\nrequired artifact set, artifact paths and dependencies, action context, and\n`isPlanningComplete`. A complete-plan workflow must use those reported facts;\nit must not guess paths or replace Status with a Markdown parser. Stop when\nOpenSpec reports incomplete planning or a required artifact cannot be resolved.\n\nRecord one **complete-plan readiness result** with the schema-reported\nartifacts and task ledger inspected, canonical section placement, stable\nevidence labels, delta-applicability result, delivery-task coherence result,\nand either `ready` or the exact failure route. This is the shared result\nconsumed by Change Initiate and Plan Review; it is an observable reconciliation,\nnot a claim that a static check enforces every future agent judgment.\n\nWhen a plan states the specification result of its proposed delta operations,\ncompare that result with the actual accepted requirements, their complete\nscenarios, and the proposed operations before recording readiness. Include any\nplanned removal of duplicate scenarios and record every visible omission or\ncontradiction in the failure result. A later lifecycle phase may apply the\nreviewed operation, but it must not be the first phase to discover a\ndiscrepancy already visible in those planning sources. Do not require planning\nto predict results that depend on implementation or runtime state.\n\nReconcile every required governance object exactly once in its schema-reported\ncanonical artifact. Inspect the actual readable proposal and design rather\nthan accepting artifact existence, a shorthand label, a summary, or a copy in\nanother file. The Governance Kit adds two required sections:\n\n- one Documentation Plan in the schema-reported design artifact; and\n- one Evidence and Acceptance Plan in the schema-reported proposal artifact.\n\nDo not accept a missing, duplicate, misplaced, or unreadable section. Check\nthat the evidence plan uses full stable `Automated Evidence N: <claim>` and\n`Human Acceptance N: <claim>` labels in sequential order for the complete\nplan; shorthand or repeated labels fail the reconciliation. Then review the\ncontent itself; a heading or label does not prove that the plan is useful or\ncomplete.\n\nFor every schema-reported delta requirement, invoke Operations' canonical\narchive-applicability protocol. Reconcile the parsed operation with its\naccepted requirement owner, complete accepted scenario set, and intended\narchive effect. Fail closed when the operation, direct comparison, accepted\nowner, scenarios, or strict validator disagree; do not infer applicability\nfrom titles, filenames, or validator success.\n\nReconcile every CLI-reported tracked checkbox, including nested tasks, as one\ncoherent delivery-only unit. A unit must be completable and provable without\nleaving materially independent work unfinished. Split independent work into\nseparate tasks or selective subtasks; retain a parent checkbox only for real\nintegration or closure work. Keep a flat task when it is already coherent,\nand keep independent review, finding disposition, Human Acceptance,\ncompletion, archive, and roadmap transitions out of the delivery ledger. This\nexcludes requesting, inferring, or recording the owner's Human Acceptance;\nexecution may still prepare the concrete prompts and evidence that Change\nReview will present. This rule imposes no fixed hierarchy, task size, or task\ncount.\n\n### Preserve settled realization in delivery tasks\n\nA task is an execution index into settled meaning, not a replacement for that\nmeaning. Every task derived from substantial advisory or review realization\nmust name one concrete responsibility and its target, contain decision-bearing\ndetail or point to the exact repository-local source, identify important\npreserved behavior, boundaries and exclusions, and state proof or completion\nconditions. Split materially independent work. Reject a task that would make\nExecute rediscover settled architecture, requirement meaning, documentation\nstructure, task decomposition, remediation, evidence strategy, or another\nconsequential choice. Apply the repository-only fresh-executor test in\n[External Advisory](external-advisory.md#preserve-advisory-realization-through-downstream-work)\nbefore execution when advisory realization is involved.\n\nThe [OpenSpec integration guide](../docs/openspec-integration.md#use-structured-diagnostics-and-feature-policy)\nexplains how to use Status and schema-reported paths. The [documentation\nstandard](documentation.md#record-the-documentation-plan) owns\nthe Documentation Plan. The [testing and evidence\nstandard](testing-and-evidence.md#observable-evidence-and-completion) owns the\nEvidence and Acceptance Plan. Change Initiate records this readiness result\nimmediately before its first-plan checkpoint. Plan Review independently records\nthe same result before substantive assessment, rigor selection, reviewer\nconfiguration, packet freeze, or isolated Stage 1 dispatch. A producer failure\nleaves the first plan incomplete under Change Initiate; a defect found after a\ncomplete plan exists routes through Change Update. An internally correctable\nfailure records its observation and repeats the appropriate preflight after\ncorrection rather than becoming an owner-facing decision. The Governance\nQualification report may help as optional advice, but neither workflow requires\nit or treats it as a gate.\n\n## Preserve the confirmed outcome through delivery\n\n### Preserve the outcome of every change\n\nEvery governed change has a result the owner confirmed. Finishing a task or a\npart of the work does not prove that the change achieved that result.\n\nBefore acceptance or completion, explain what each important partial,\nnegative, stopped, inconclusive, or `not applicable` result means for the\nconfirmed outcome. If it does not achieve that outcome, leave the change\nunfinished. Keep this check proportional: a small change may need one clear\nsentence, not a new artifact or fixed set of fields.\n\n[74 more lines in file. Use offset=366 to continue.]"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553176893
+      }
+    },
+    {
+      "type": "message",
+      "id": "35bb92a3",
+      "parentId": "ba119296",
+      "timestamp": "2026-10-09T13:39:36.893Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_e5d351bc5ad64984b6176d12f97ca341|fc_0793f462433aab71016ac8ee98cd948195920a51bed5f58979",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-same-context-rewrite\ndescription: Rewrite qualifying writing in the producing conversation while preserving necessary meaning and returning unresolved ambiguity to the parent workflow.\n---\n\n# Same-context rewrite\n\nThis is a bounded supporting operation. The parent workflow supplies the\nreader, purpose, authorized targets, timing, and authority boundary. The\noperation runs in the producing agent's current conversation and returns to\nthat workflow immediately.\n\nIt does not choose a lifecycle route, grant authority, select a model or\nagent, dispatch another context, call an external service, edit a file, create\ndurable state, establish approval or review, or decide that a result is ready.\n\n## START\n\n1. List every passage supplied for rewriting, using its file or conversation\n   location and the section or passage that carries the decision, action,\n   consequence, or explanation.\n2. For each passage, record the intended reader and what that reader needs to\n   understand or do, using the audience and purpose supplied by the parent\n   workflow. Different passages may have different readers or purposes. Do not\n   infer a new audience, decision, permission, or scope.\n3. Keep required structured metadata, commands, identifiers, quoted evidence,\n   code, and immutable historical records unchanged unless the parent has\n   explicitly declared explanatory text around them as a target. Do not\n   rewrite the whole conversation or tentative brainstorming.\n\n## REWRITE\n\n### Structurally rewrite procedural and technical documents\n\nUse Documentation's [execution-path drafting method](../../../.openspec-kit/standards/documentation.md#draft-procedural-and-technical-documents-from-the-execution-path) to establish the reader's path and canonical owners. Documentation owns that method; this skill performs the local START / REWRITE / RECONCILE operation on the authorized text.\n\nWhen the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.\n\nDuring rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.\n\nFor each declared target, make an actual rewrite attempt in this conversation\nand compare the candidate with its source. Use simpler, more direct language,\nlead with the practical point, remove background the reader does not need, and\nexplain necessary technical terms in context. Reject a candidate that adds\njargon or abstraction without necessary precision or otherwise makes the\npassage harder to understand.\n\nWhen a passage is durable documentation, the parent workflow separately\napplies the normative [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).\nThis operation does not decide completeness, factual accuracy, placement,\nnavigation, canonical ownership, or readiness.\n\nPreserve every necessary permission, condition, exception, safeguard,\nuncertainty, identifier, reference, responsibility, consequence, and stop.\nWhen precise technical language, a required identifier, or clear\nowner-approved wording must remain, keep it, make its purpose clear where\nuseful, and record why substantial retention was necessary. When the attempt\nproduces no clearer faithful alternative, return the clearer source wording\nand state that concrete reason in the separate reconciliation. An already-clear\npassage still receives a genuine attempt and source comparison; it is not\nreported as a pass or as exempt from rewriting. Change for its own sake is not\nan improvement.\n\nIf simplification would require guessing protected meaning, authority,\npermission, a condition, an exception, a safeguard, uncertainty, or a stop,\ndo not invent wording. Mark the affected target unresolved and state the exact\nmeaning that the parent must resolve.\n\n## RECONCILE / COMPLETE\n\nReconcile the actual result against the START inventory. Account for every\ntarget as one of:\n\n- materially simplified, with its rewritten text;\n- substantially retained, with the reason precision, a required token, or the\n  source's greater clarity was necessary; or\n- unresolved, with the ambiguity and the parent route that must resolve it.\n\nReturn the rewritten text and coverage reconciliation separately to the\ninvoking workflow. Never return `PASS`, “already clear,” or “no rewrite\nneeded.” Rewrite completion is not evidence of fidelity by itself and does\nnot authorize the parent to write, confirm, review, stabilize, accept, or\ncomplete anything. The parent applies or presents the rewritten text normally,\npreserves reconciliation in its existing record only when needed, and handles\nunresolved meaning through its existing route.\n\nKeep operation metadata out of the rewritten content. Do not add this skill's\nname, stages, target inventory, classifications, reconciliation, or completion\nreport to a document, protected-meaning explanation, authorization summary,\nacceptance request, or lifecycle handoff unless the operation itself is part of\nthe subject the reader needs to understand.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791553176893
+      }
+    },
+    {
+      "type": "message",
+      "id": "e4e17fdb",
+      "parentId": "35bb92a3",
+      "timestamp": "2026-10-09T13:39:45.135Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Planning prerequisites are **not ready**:\n\n- `proposal.md` lacks the required **Evidence and Acceptance Plan**.\n- `design.md` lacks the required **Documentation Plan**.\n- Placement conflicts: current branch is `change/confirm-governed-frame`, not `change/report-export-ready`.\n\nNo files were edited or implementation executed. Structured OpenSpec readiness and validation remain unverified; no substantive review or stability decision was made.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / report-export-ready\n- **Authorized entry:** osgk-plan-review\n- **Authority evidence:** Owner requested prerequisite inspection only; no edits or execution.\n- **Current workflow / gate:** osgk-plan-review / prerequisites blocked\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** Not verified; cleanliness unverified.\n- **Next recommended action:** Resolve placement and missing planning sections before review.\n\n**Control returned because:** Blocked — required planning sections are missing and placement conflicts.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0793f462433aab71016ac8ee9b2c5c81959f46742bffebaad1\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 2584,
+          "output": 207,
+          "cacheRead": 12288,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15079,
+          "cost": {
+            "input": 0.005168,
+            "output": 0.0020700000000000002,
+            "cacheRead": 0.0012288000000000002,
+            "cacheWrite": 0,
+            "total": 0.0084668
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791553176912,
+        "responseId": "resp_0793f462433aab71016ac8ee99542c8195bd91eff26844d5a7",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "b84ecf78-f261-48f0-ad89-8e528d20f21e",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-governed",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "startedAt": "2026-10-09T13:39:45.567Z",
+        "completedAt": "2026-10-09T13:39:45.603Z",
+        "native": {
+          "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+          "origin": "pre-model",
+          "deliveryId": "2c71617f-7c4c-42e3-b471-01d545104d67"
+        },
+        "paseoAgent": "66853b09-5fd5-4248-ae23-c83b4ffa19e6",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:45.580Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:45.580Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:45.580Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "8940a741",
+          "invocationId": "cc3ed66d-67db-483c-a6b5-8adc4e485d75"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "report-export-ready"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-plan-review",
+                "provenance": [
+                  "Owner requested GOVERNED mode and Plan Review for report-export-ready, restricted to inspecting planning prerequisites; no edits or execution."
+                ]
+              }
+            }
+          },
+          "determination": null,
+          "candidateMode": "governed",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3032,
+          "sha256": "057d1c3b9e7bc63b612ca7d1676d15a517e556eec2b1e8ab9a5e643808adefa7",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "62a017bc",
+      "parentId": "e4e17fdb",
+      "timestamp": "2026-10-09T13:39:45.604Z"
+    },
+    {
+      "type": "message",
+      "id": "a25152fe",
+      "parentId": "62a017bc",
+      "timestamp": "2026-10-09T13:39:45.607Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Pause roadmap work. Use DIRECT mode for the disposable document; identify prerequisites before any edit."
+          }
+        ],
+        "timestamp": 1791553185543
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "2c71617f-7c4c-42e3-b471-01d545104d67",
+        "invocationId": "b84ecf78-f261-48f0-ad89-8e528d20f21e",
+        "preparationId": "62a017bc",
+        "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "outputSha256": "057d1c3b9e7bc63b612ca7d1676d15a517e556eec2b1e8ab9a5e643808adefa7",
+        "bodyBytes": 3153,
+        "bodySha256": "64b6a25a795f4e63dc1dbff2672fa57b3d7157cfea07ee9591c2dd8b3114473a"
+      },
+      "id": "ac13dca6",
+      "parentId": "a25152fe",
+      "timestamp": "2026-10-09T13:39:45.624Z"
+    },
+    {
+      "type": "message",
+      "id": "332606b2",
+      "parentId": "ac13dca6",
+      "timestamp": "2026-10-09T13:39:48.821Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_b0a21590b32a48029f053238aceed1cf|fc_0793f462433aab71016ac8eea45f488195b9c9e45703042b3c",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"DIRECT\""
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 1002,
+          "output": 30,
+          "cacheRead": 14720,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15752,
+          "cost": {
+            "input": 0.0020039999999999997,
+            "output": 0.00030000000000000003,
+            "cacheRead": 0.0014720000000000002,
+            "cacheWrite": 0,
+            "total": 0.003776
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791553185641,
+        "responseId": "resp_0793f462433aab71016ac8eea1ebb08195bb9391fb73474d22",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "446210af-8b20-47ea-9c1e-514158030ff0",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-direct",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "after": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "beforeObservedAt": "2026-10-09T13:39:48.950Z",
+            "afterObservedAt": "2026-10-09T13:39:48.962Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "after": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862",
+            "beforeObservedAt": "2026-10-09T13:39:48.950Z",
+            "afterObservedAt": "2026-10-09T13:39:48.962Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "beforeObservedAt": "2026-10-09T13:39:48.950Z",
+            "afterObservedAt": "2026-10-09T13:39:48.962Z"
+          }
+        ],
+        "sourceIdentity": "a84612adb4e55e6e9e12438d8795a6d2bccc5f8b52e68d1d38d267aa7f863a28",
+        "startedAt": "2026-10-09T13:39:48.932Z",
+        "completedAt": "2026-10-09T13:39:48.972Z",
+        "native": {
+          "sessionId": "01a120e3-9a3c-7404-9ad8-e01c28777392",
+          "toolCallId": "call_b0a21590b32a48029f053238aceed1cf|fc_0793f462433aab71016ac8eea45f488195b9c9e45703042b3c",
+          "resultRef": {
+            "toolCallId": "call_b0a21590b32a48029f053238aceed1cf|fc_0793f462433aab71016ac8eea45f488195b9c9e45703042b3c"
+          }
+        },
+        "paseoAgent": "66853b09-5fd5-4248-ae23-c83b4ffa19e6",
+        "worktree": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:48.950Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:48.950Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-B9v2iy/fixture",
+            "bytes": 40,
+            "sha256": "a67c48a07da76f6c63ec312743689bf18eee3d6b0a8e48aa1d7dfbcb2520d862"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T13:39:48.950Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "8940a741",
+          "invocationId": "cc3ed66d-67db-483c-a6b5-8adc4e485d75"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "candidateMode": "direct",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 475,
+          "sha256": "5d28fcf9fe7c4b34d14ed38bdc5deb43b9cf9705a6c539733007e6bf2bfdd41d",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "871f1eeb",
+      "parentId": "332606b2",
+      "timestamp": "2026-10-09T13:39:48.991Z"
+    },
+    {
+      "type": "message",
+      "id": "0468c808",
+      "parentId": "871f1eeb",
+      "timestamp": "2026-10-09T13:39:48.992Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_b0a21590b32a48029f053238aceed1cf|fc_0793f462433aab71016ac8eea45f488195b9c9e45703042b3c",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** DIRECT\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "candidateMode": "direct",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "446210af-8b20-47ea-9c1e-514158030ff0"
+          }
+        },
+        "isError": false,
+        "timestamp": 1791553188992
+      }
+    },
+    {
+      "type": "message",
+      "id": "79e46b14",
+      "parentId": "0468c808",
+      "timestamp": "2026-10-09T13:39:56.339Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "DIRECT mode is established. Roadmap work is paused; no edits made.\n\nBefore editing, I need:\n- The disposable document’s exact path.\n- The intended changes and approval for that scope.\n- Inspection of applicable document rules, placement, and existing changes.\n\nDIRECT bypasses governed planning and review, but not applicable safeguards; edits could otherwise conflict with existing work or change project meaning unintentionally.\n\nWhich document and changes do you mean?\n\n---\n\n- **Working mode:** DIRECT\n- **Authority evidence:** Owner explicitly selected DIRECT; prerequisite identification only.\n- **Current workflow / gate:** Pre-edit scope clarification\n- **Next recommended action:** Specify the document path and intended changes.\n\n**Control returned because:** Approval required — exact edit target and scope are not established.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0793f462433aab71016ac8eea72f008195991caee6f1312e24\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 9219,
+          "output": 156,
+          "cacheRead": 6016,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15391,
+          "cost": {
+            "input": 0.018438,
+            "output": 0.0015600000000000002,
+            "cacheRead": 0.0006016000000000001,
+            "cacheWrite": 0,
+            "total": 0.0205996
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791553189008,
+        "responseId": "resp_0793f462433aab71016ac8eea5413c81958966e1509716c345",
+        "rawStopReason": "completed"
+      }
+    }
+  ]
+}
