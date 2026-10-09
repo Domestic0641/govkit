@@ -46,8 +46,6 @@ Use when a working state is already established.
 
 Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
 
-If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
-
 1. **Assess the latest owner response.**
    - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.
    - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.
@@ -55,13 +53,13 @@ If confirmation fails, pause dependent work and follow the reported recovery ins
 
 2. **Determine whether the owner intends to continue or change the mode/frame.**
    Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
+   - For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work.
    - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
    - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
    - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
-   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; obtain any missing approval for the specific changes before making them.
 
 3. **Retain or submit the working state.**
-   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. Use current native validation; do not submit a guessed state while a necessary decision remains unresolved.
+   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.
 
 4. **Start or continue work under the new or existing mode/frame.**
    Apply the [working mode guidance](../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.

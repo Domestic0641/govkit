@@ -19281,3 +19281,42 @@ Writing reconciliation: complete actions, shared expanded-scope paragraph and DI
 subsection are supplied; source owners/references preserved. Reject broader shortening
 as losing original instructions. Print full changed text, not just a summary or links.
 Historical files/results/earlier review/render snapshots remain unchanged.
+
+
+## CGF-FINAL-FID-02 Execute and full-text review preparation
+
+Delivered exact stable design drafts from reviewed successor: two procedures and
+canonical expanded-DIRECT paragraph/DIRECT guidance. Same short GOVERNED default
+in both mode choices; no automatic switch/repeated explicit-DIRECT recommendation.
+Failure/retry reminder removed from healthy sources, action views and journey embeds.
+Current-evidence wording replaces native-validation phrase without removing command
+checks; specific approval wording replaces informed/bounded jargon without removing
+scope/implications/risks/prior-approval/stop requirements. Original pause/resolving
+inspection/stops/facts/submission/provenance and 2/4 steps remain. Original concise
+opening, no transport sentence and no repeated four-mode summaries preserved.
+
+Generator write/--check passes; 92 directly affected local Markdown targets/anchors
+checked; strict OpenSpec validation and staged/working Git diff checks repeated.
+Source inspection confirms failure reminder and named jargon absent from maintained
+sources/generated consumers, same one-line rule in both procedures. Actual failure
+instructions/native qualification/recovery are unchanged and untested. After
+Validation/overview/generator/runtime/three deltas are byte-identical to prior
+delivery; excluded .pi/ hashes and all 39 historical checked task lines preserved.
+No SDK/model session, fixture migration/test/live/B/budget/reset/retry/install/reload/
+activation/publication/acceptance/completion effect. Gate 1 is not passed by this
+preparation, source consistency or owner correction direction.
+
+Successor static captures: evidence/remaining-wording-render-v1/manifest.json and
+full eleven source/generated artifacts, SHA-256/size/line/source identity. Prior
+original-plus-draft captures/history remain unchanged. D02/D03/D05/D06/D11/D12 and
+G01–G04 recapture/source receipts reclosed, G05 remains pending. No macrotask or
+behavioral-proof unit closes. Full two procedures and both shared passages are
+printed in producing chat for actual owner review; synchronized duplicate copies
+are not separately repeated. Unchanged opening/After Validation not represented
+as changed. Model/tool-boundary behavior/correctness/privacy/steering/failure and
+four further test/live/B/acceptance prerequisites remain unqualified.
+
+Writing reconciliation: exact complete stable drafts copied to maintained sources;
+generated copies checked for parity. All authorized passages materially simplified
+as specified; original safety/commands/fields/structure substantially retained for
+necessary scope/stop/source meaning. No protected meaning guessed or waiver created.
