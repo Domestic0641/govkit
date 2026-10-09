@@ -20581,3 +20581,25 @@ Same-context rewrite covered assessment, this record and review handoff. Generic
 source scope, waived constraints and cumulative spend. IDs, commands, exact prompts,
 accounting and separate acceptance decisions retained. Return scope is this bounded
 correction only; automatically enter context-integrated Change Review after checkpoint.
+
+
+### Originating Change Review — bounded residual return
+
+Automatic bounded review baseline: 283191db. Actual-session placement and structured
+Status/Apply inspected; progress 123/142 complete, 19 remaining. Context-integrated
+Verify assessed completion of this two-unit correction, not the incomplete whole
+change. Independent manifest SHA-256/byte verification passed for all v2 files.
+Primary native tool sequences and actual replies were inspected; admitted request
+count, context user/body counts, steering receipt order and actual cleanup match
+assessment. Scope introduces no production/runtime/plan delta; independent archive-
+applicability and full-target Verify remain for whole-delivery acceptance, not rerun
+or claimed here. Strict validation and whitespace checks passed.
+
+Findings CGF-RESIDUAL-01–03 separate supported safety/delivery conditions from actual
+unprompted DIRECT guidance and incomplete frame-footer deviations. No private packet
+was found in the captured live/replay timeline check; this retains sampled scope.
+No new tests/models were dispatched in Review. No whole-change acceptance or waiver
+of writing/behavior requirements. Review records only findings.md/evidence.md.
+Same-context rewrite reconciled the finding and owner-facing result: replace blanket
+“pass” with narrow observed outcomes, named deviations and remaining decisions;
+retain source, numeric waiver, cumulative accounting and no-acceptance boundary.

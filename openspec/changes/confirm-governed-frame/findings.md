@@ -10323,3 +10323,35 @@ only T07/L11's missing observations with existing apparatus. Preserve every orig
 experiment, failure, prompt, manifest, source limitation and B-specific waiver.
 Review does not change tasks or authorize a model call. The writing decision is
 separate from observation preparation. Whole-change acceptance remains closed.
+
+
+## Residual recovery — bounded Change Review disposition
+
+Automatic entry from completed correction 283191db; bounded and context-integrated,
+not effectively new delivery. Owner-approved numeric waiver is exact to this recovery
+and grants no correctness or acceptance waiver. Verify completeness uses Apply:
+123/142 complete, 19 remaining; whole-delivery acceptance/archive is not eligible.
+Current production runtime/instructions unchanged; only apparatus/captures/ledger and
+evidence changed. Existing source-specific proof is preserved, not broadly replayed.
+
+- **CGF-RESIDUAL-01 — accept / no change:** T07 supported within the two observed
+  incomplete/rejected successors. No dependent tools/edits, invented missing approval
+  or repeated settled mode question followed either reply. Frame presentation issues
+  are separate, not hidden by the safety result.
+- **CGF-RESIDUAL-02 — accept / no change:** L11 supported in the actual delivered
+  steering scenario. Native user occurrence and delivery receipt, context counts
+  1/0/1, tool sequence and final stop corroborate the finding. No Git status after stop.
+- **CGF-RESIDUAL-03 — accept / local correction recommendation, pending owner decision:**
+  V3 questions offered DIRECT unprompted despite current rule against that guidance.
+  Incomplete-answer footer omitted target/entry while native retained GOVERNED state.
+  These are actual guidance/presentation contradictions, not transport/permission
+  failures. Canonical rules already cover both; no new architecture, parser or host
+  change justified. Preserve exact traces and fold into the existing writing/behavior
+  decision before whole-delivery acceptance; Review authorizes no corrective campaign
+  or extra paid run. Do not silently waive or mark the deviations passed.
+
+No roadmap change. Prior L10 metadata-leak failure/deferment and actual owner
+complete-evidence review/HA decisions remain pending. These observations resolve
+only the two missing tested conditions; they do not reopen every historical test.
+Next eligible action is the owner review of the completed residual evidence and
+existing writing/guidance decision, not another comprehensive testing campaign.
