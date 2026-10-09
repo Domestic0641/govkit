@@ -20282,3 +20282,41 @@ The audience is the owner and next closure/review agent. The draft's generic
 “T13 untested” was rejected in favor of actual snapshot support and unresolved
 breadth. IDs, source paths, hashes/byte-verification meaning, waiver boundaries
 and pending owner decisions are retained. No acceptance criterion is changed.
+
+
+## Human-entry review of remaining coverage — 39e27693
+
+Scope: completed bookkeeping/source reconciliation at `39e27693`, with whole-change
+incompleteness explicitly retained. Owner approved this assessment; current confirmed
+entry is osgk-change-review. Human input enters context-integrated Stage 2. No fresh
+reviewer/model, broad Verify replay or whole-delivery acceptance claim.
+
+Current exact OpenSpec 1.8.0 preflight: ready/healthy. Status and Apply inspected;
+Apply reports 119/142 complete, 23 remaining. Actual-session verification used the
+exact immutable tip and passed. The first helper call used symbolic HEAD, which the
+helper refused; corrected to the exact hash without mutation or workspace creation.
+Git status retains only the three excluded .pi paths before review writes.
+
+Independent inspection compared design human-occurrence/steering clauses, current
+adapter projectDelivery/getSystemPrompt/retainedBinding safeguards, v2 assessment's
+explicit notExercised live-steering entry and the immediately preceding C01/D14
+record. Current strict validation and whitespace checks pass. The correction from
+400e9f80 to 39e27693 contains only tasks.md/evidence.md, so it invalidates no runtime,
+parser, collector or privacy source proof. Earlier Gate 2 and live-source hash
+verification is reused with its exact stated applicability, not rerun/relabelled.
+
+Stage 2 dispositions CGF-CLOSURE-01–06 are in findings.md. T13 has native SDK plus
+actual public live/replay snapshot support; no continuous-UI requirement is invented.
+L02 has source-bound historical readiness. T07's untested rejection/incompleteness
+and L11's explicitly unexercised live delivery remain genuine required conditions.
+L10 remains observed failed/deferred. Readiness, owner evidence review, Human
+Acceptance and activation are independent. No proof-gap waiver is inferred from
+the owner's comprehensive-testing statement or approval of this assessment.
+
+Same-context rewrite covered the six findings, return scope and owner-facing
+assessment. Reader: owner deciding the bounded next route and the next Execute
+agent. Draft “remaining coverage adjudication” became concrete existing-proof versus
+missing-condition decisions. Source pins, finding IDs, required permission safeguards,
+writing failure, no-dispatch boundary and separate lifecycle routes were retained.
+All targets reconciled without changing protected meaning. Checkpoint is a record-only
+human review successor; only findings.md/evidence.md are staged, leaving .pi untouched.

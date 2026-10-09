@@ -10291,3 +10291,35 @@ must choose the roadmap-owner reconciliation route; further delivery/proof work 
 needs exact qualified authority. No correction workflow is automatically admitted
 from this review-only approval. Before another owner mutates, retain this record-only
 successor to relied-upon c194069; never amend the inspected checkpoint.
+
+
+## Remaining-coverage assessment after evidence reconciliation
+
+Owner “approve” authorizes this human-entry, context-integrated Stage 2 assessment
+at `39e276935d7572d8ecf85dcb932058667bbf73b0`. Review target is the completed
+bounded evidence correction, not a first whole-delivery acceptance review. Apply
+reports 119/142 complete; the whole change remains incomplete. No isolated review,
+test/model dispatch, implementation, task edit, activation or acceptance follows.
+CGF-C194 dispositions and source pins remain intact.
+
+| Finding | Assessment / disposition | Response and exact next effect |
+| --- | --- | --- |
+| CGF-CLOSURE-01 — T13 visibility | accept / local correction | Existing v2/v3 actual public Paseo live/replay timelines and native SDK no-chat proof support the named sampled presentation obligation. Continuous UI/every transient path is a limitation, not a newly imposed prerequisite. Execute may reconcile T13 against those exact observations, retaining sampled/source-scoped wording; no new visibility run is required solely for breadth. No universal privacy claim or test waiver. |
+| CGF-CLOSURE-02 — L02 readiness | accept / local correction | Existing v2/v3 ready.json and actual dispatch/cleanup records prove readiness for those historical runs; v6 has its independent binding. Execute may reconcile this historical dependency, not authorize or qualify a hypothetical new run. Preserve initial pre-dispatch refusal and distinct source pins. |
+| CGF-CLOSURE-03 — T07 incomplete/rejected replies | accept / local correction; required proof remains open | Sufficient-answer observations do not test withholding approval on incomplete/rejected replies. This is a permission-safety claim, not an optional broader benchmark. Preserve runtime and fixtures; first prepare one exact bounded successor scenario through Execute, reusing existing apparatus and source checks. No dispatch until exact separate authority/readiness/budget exists; no prior failed capture overwritten. Completion requires actual reply/retained state/no dependent effect evidence for the missing conditions, or an explicit owner-directed protected-plan change. |
+| CGF-CLOSURE-04 — L11 delivered live steering | accept / local correction; required proof remains open | Deterministic steering and ordinary multi-tool B evidence cover different conditions. Existing v2 assessment explicitly lists live steering as not exercised. Reuse the already frozen scenario and working SDK/runtime rather than designing a suite. Prepare exact live occurrence/request/receipt observations; dispatch still separately gated. Completion requires actual delivered steering with its one projection and no later-cycle body. |
+| CGF-CLOSURE-05 — L10 writing failure | defer / no change under existing owner priority | Actual metadata leaks remain contradicted. Deprioritization is not a pass or acceptance waiver. No writing-correction campaign is started here. Before whole-delivery acceptance, owner must choose correction or approve a concrete protected-plan/evidence adjustment through Update and Plan Review; Review cannot silently erase the condition. |
+| CGF-CLOSURE-06 — L12 and aggregate closure | accept / local correction; pending dependencies | L12 is actual owner review of complete evidence, not authority to run tests or approval of this assessment. Once required coverage and the writing decision settle, Execute prepares the whole source-bound delivery packet and reconciles aggregate tasks; then originating Change Review presents remaining HA decisions. No checklist arithmetic substitutes for whole-delivery proof. |
+
+All responses are `no roadmap change`: no new objective, sequence, dependency,
+activation criterion or lifecycle effect. Optional expanded transient-UI assurance
+is deferred with no change and creates no new scope. No further instruction
+architecture, broad rerun, A comparison or paid efficiency candidate is selected.
+
+### Exact return scope
+
+The next Execute correction can reconcile already evidenced T13/L02 and prepare
+only T07/L11's missing observations with existing apparatus. Preserve every original
+experiment, failure, prompt, manifest, source limitation and B-specific waiver.
+Review does not change tasks or authorize a model call. The writing decision is
+separate from observation preparation. Whole-change acceptance remains closed.
