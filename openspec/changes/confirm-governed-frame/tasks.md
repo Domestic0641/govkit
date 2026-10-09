@@ -280,7 +280,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.B01 — **Owner:** 65.8. Freeze one exact corrected source checkpoint and dependency/runtime versions.
 - [x] 65.8.B02 — **Owner:** 65.8. Reuse original five prompts/model/reasoning/tools/fixtures/settings/runner; disclose source pin/evidence destination only or qualify changed runner.
 - [x] 65.8.B03 — **Owner:** 65.8. Qualify no-model frozen-source/workspace/isolation/model/limits/cleanup readiness under separate authority.
-- [ ] 65.8.B04 — **Owner:** 65.8. Obtain exact separate one-run numeric B authority, not planning or live-correctness approval.
+- [x] 65.8.B04 — **Owner:** 65.8. Obtain exact separate one-run numeric B authority, not planning or live-correctness approval.
 - [x] 65.8.B05 — **Owner:** 65.8. Execute one candidate B only; no A rerun/retry/result-driven prompt edits/optimization.
 - [x] 65.8.B06 — **Owner:** 65.8. Verify all five useful outcomes, modes/frames/no redundant submissions/no repeated projections/tool pairs/unchanged source.
 - [x] 65.8.B07 — **Owner:** 65.8. Reconcile request alignment/uncached/cached/write/output/total native tokens/cost/time/request-tool counts and behavior/source limits.
@@ -289,11 +289,11 @@ completion continues to the next eligible unit, not a control-return point.
 ### Final evidence and return
 
 - [ ] 65.8.C01 — **Owner:** 65.8. Reconcile AE1–AE5/HA1–HA3 changed/preserved applicability without invented acceptance.
-- [ ] 65.8.C02 — **Owner:** 65.8. Preserve original experiments/transcripts/prompts/manifests/failed outcomes.
-- [ ] 65.8.C03 — **Owner:** 65.8. Adjudicate product concerns as fixed/untested/genuinely failed/deferred, source-bound.
-- [ ] 65.8.C04 — **Owner:** 65.8. Broaden tests only for named new risk/systemic targeted regression/explicit acceptance dependency.
+- [x] 65.8.C02 — **Owner:** 65.8. Preserve original experiments/transcripts/prompts/manifests/failed outcomes.
+- [x] 65.8.C03 — **Owner:** 65.8. Adjudicate product concerns as fixed/untested/genuinely failed/deferred, source-bound.
+- [x] 65.8.C04 — **Owner:** 65.8. Broaden tests only for named new risk/systemic targeted regression/explicit acceptance dependency.
 - [ ] 65.8.C05 — **Owner:** 65.8. Prepare return to originating Change Review with implementation/checks/efficiency and exact HA/activation decisions; receiving Review owns handoff admission.
-- [ ] 65.8.C06 — **Owner:** 65.8. Preserve activation/acceptance/completion boundary; none follows without separate owner decision.
+- [x] 65.8.C06 — **Owner:** 65.8. Preserve activation/acceptance/completion boundary; none follows without separate owner decision.
 
 ### Progress interpretation
 

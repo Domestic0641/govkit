@@ -20160,3 +20160,54 @@ settings.before-governance-pause.json 2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a
 These settings are outside review writes, not host qualification evidence; no live
 host dispatch relies on them. Commit-stage validation/result is reported in the
 handoff; no self-referential commit hash or separate evidence registry is added.
+
+
+## Bounded Execute bookkeeping closure after roadmap reconciliation
+
+### Authority and scope
+
+Owner “Approve” authorized bounded delivery/evidence closure through Change
+Execute after roadmap checkpoint `5e31606f097903d69cd727b0fa9d56152b9739c4`.
+This run changes only this evidence record and the task ledger. It dispatches no
+tests or models and changes no implementation, approved plan, historical capture,
+activation, acceptance or publication state. Existing `.pi/` dirt is excluded.
+
+### Completed obligations and exact basis
+
+| Unit | Result | Inspected basis and limitation |
+| --- | --- | --- |
+| 65.8.B04 | waived, not passed | Existing B06/v6 authority recorded above and CGF-C194 claim map: separate artificial numeric ceiling withdrawn; correctness/prior-review prerequisites waived for B only. No new run or rollout waiver. |
+| 65.8.C02 | historical evidence preserved | Git path comparison from `0bf65cc6` to `5e31606f` shows no changes under this change, runtime kit or tests; this run touches only tasks.md/evidence.md. Original experiments, prompts, transcripts, manifests and failed outcomes remain unchanged. Prior independent D7/B manifest verification retains its stated scope; no blanket rehash claimed. |
+| 65.8.C03 | source-bound concern dispositions reconciled | CGF-C194 claim map and findings CGF-C194-01–08 remain controlling: D7 resolved narrowly by v1/v2; T07 inconclusive, T13 snapshot-supported but broader proof open, L11 untested, L10 contradicted and owner-deferred. B benefit remains unproved. No failed or deferred concern becomes a pass. |
+| 65.8.C04 | no broadening warranted or performed | No runtime or test delta since the inspected Stage 2 checkpoint; these bookkeeping edits introduce no named new behavioral risk. Existing proof is reused within its source limits. Remaining focused observations are separately gated, not replaced by a broad rerun. |
+| 65.8.C06 | independent boundaries preserved | No activation, Human Acceptance, whole-change acceptance, completion, archive or publication decision is recorded or inferred. Independent owning decisions remain pending. |
+
+These five checkmarks record fulfilled preservation/disposition obligations or the
+explicit B04 waiver. They do not close a macro-task or a missing behavioral proof.
+
+### Current checks and remaining work
+
+Resumed placement/preflight/status/Apply inspections qualify the current branch
+and checkpoint; exact OpenSpec 1.8.0 preflight is ready with Doctor healthy.
+`openspec validate confirm-governed-frame --strict`, current catalog generator
+`--check` and `git diff --check` succeeded. These structural checks are not a
+fixture rerun or whole-delivery review. No source changed since the prior local
+review other than the separately authorized roadmap documentation corrections.
+Those corrections resolve the retired clarification paragraph and architecture
+brief; they do not supply missing delivery proof.
+
+C01, C05, D14, L02, L12 and all incomplete macro-units remain open. The CGF-C194
+claim map is reused, but its grouped AE/HA reconciliation is not treated as a
+complete C01 roll-up. T07, T13 and L11 remain genuine focused proof gaps; L10 stays
+failed/deferred, not silently waived. No completed-delivery packet or automatic
+Change Review handoff is claimed while those obligations remain incomplete.
+Further test/host observations require exact separate authority and readiness.
+
+### Writing reconciliation
+
+Same-context rewrite covered this new section and the owner-facing handoff in the
+producing conversation. “Closure reconciliation” was replaced with completed units,
+exact evidence bases and explicit remaining work. Task IDs, checkpoint, commands,
+source-specific limitations and waived-not-passed wording were retained for fidelity.
+The ledger's original task wording is unchanged; only the five checkmarks change.
+No wording ambiguity or plan change is introduced.
