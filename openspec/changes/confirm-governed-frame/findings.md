@@ -8684,3 +8684,169 @@ identities, stable evidence/acceptance labels and historical checked text are re
 for precision. The complete A–I drafts and J/K source inventory are directly
 repository-accessible; metadata is outside the proposed canonical prose. No unresolved
 meaning is guessed; future host availability is explicitly a proof dependency.
+
+
+## CGF-FINAL bounded Plan Review — stable planning result
+
+### Preflight and exact review target
+
+Automatic entry: qualified Change Update receiver packet above, unchanged originating
+entry osgk-change-review. Reviewed plan checkpoint
+`e2b8c447fff4cdf2c872da011c0b1b12ecd94740`, successor of immutable
+`3c78456d53022512a658ce0d266769ba4bd74bca`. Preserve both relied-upon commits.
+Review record writes only findings.md/evidence.md because execution historically
+began; no protected plan/source/roadmap/test mutation in Review.
+
+Fresh OpenSpec 1.8.0 kit preflight/Doctor and Status pass. Schema reports
+isPlanningComplete=true and exact proposal.md, design.md, three nested specs/**/*.md
+paths and tasks.md; action context is this repo-local root with no affected-area
+selection requirement. Status isComplete=true refers to artifacts, not delivery.
+Apply still reports 48/142 complete, 94 remaining. All complete drafts, subordinate
+macro dependencies, A–I instruction replacements, source/generated inventory and
+REG/B protocols are repository-local, not chat-only. No isolated reviewer selection
+is present/required for this bounded context-integrated review.
+
+Git qualifies branch change/confirm-governed-frame at the exact reviewed tip, one
+registered non-primary worktree and canonical common directory. Excluded .pi/ pause/
+repair files remain byte-identical to pre-checkpoint observation. Worktree listing,
+source files, immutable predecessor content and current schema artifacts—not a
+branch name or ledger—supply inspection evidence; owner authority is separately
+qualified. Nine exact plan/support paths form the packet; no product source or
+historical evidence directory changed. Local balanced policy requires no remote
+publication for this owner-local review; no remote effect was attempted.
+
+Coverage: **bounded**; rigor: **Focused challenge**; mode: **context-integrated**.
+Factors: lifetime, ordinary-answer and mixed-direction changes and their exact
+sources are enumerable; source/native/permission failure risk is material, but
+existing safeguards and fail-closed behavior remain; complexity is two retired
+special paths with no new action/store/controller; host loading/batching uncertainty
+is isolated to explicit future effect/proof dependencies; source successors make
+correction reversible without rewriting histories. Invalidated render/question/
+workMessage oracles are named. Alternatives and objective remain existing Item 1,
+not replacement-level strategy. Static plan completeness/applicability is directly
+provable now; implementation/model behavior is not. No external broad architecture
+review, Explore or paid dispatch is required or claimed.
+
+### Stage 1 — inspect and challenge
+
+CGF-FINAL-PR-01 — Outcome and realization fidelity. Source: proposal What Changes/
+AE1–AE5, design Final realization/drafts/manifest, tasks 65–67 and all 87 subordinate
+units, supplied CGF-FINAL-01–05 in findings. The corrected plan requires exactly one
+automatic preparation/first-request projection per eligible occurrence; later
+checks are not extra delivery. It preserves existing native input seams, positive
+manual recovery, source/native/target/schema/uncertainty and effects protections.
+Ordinary replies explicitly retire marker/bypass/consumption writes without rewriting
+historical records. Mixed direction has an actual useful missing question; explicit
+DIRECT avoids repeated recommendations but retains informed scope approval.
+No missing material accepted realization or unauthorized new architecture found.
+
+Minimum-sufficiency challenge: suppression alone would lose necessary entry-only
+state, so essential continuing kernel/conversation/result/workflow proof is required.
+Repeating a compact work packet would defeat the owner-selected lifetime; a new
+controller/store would add needless support burden. The adopted bounded edits plus
+fail-closed context/recovery are the simplest complete permitted result. Existing
+facts/typed/source safeguards remain required for named permission/stale-result
+risks, not for a renewed rewrite. Added task granularity records existing obligations;
+it is not an expanded production capability or proof platform.
+
+CGF-FINAL-PR-02 — Documentation and archive applicability. Source: complete draft
+sections/source inventory, actual current planning artifacts, accepted specifications
+and CLI delta inventory. Complete Establish/Continue/opening/footer/default/runtime/
+getting-started/testing drafts have named canonical destinations; generated consumers
+remain generated. Historical sections clearly point to immutable source and do not
+restore nine selectors/terminal questions/repeated fallback. Existing 29-row migration
+index is explicitly historical and awaits current T17 classification. Live links
+outside drafts resolve; draft procedure-root links resolve at the declared destination.
+The owner/implementer can follow first input -> later context -> ordinary question ->
+next input -> four separate gates without deriving new permission from prose.
+
+Independently repeated archive applicability before stability: all 22/17/11/4 accepted
+scenario sets in four MODIFIED governed-work blocks have complete corresponding
+scenarios (25/20/12/7 current); no omitted accepted scenario. Corresponding bodies
+retain still-valid workflow/scope/permission/footer/evidence meaning under current
+schema; retired protocol bodies are explicitly revised. Eight qualification removals
+remain explicit with reason/migration and accepted counterparts; 84 ADDED requirements
+have no accepted collision. Final three delta hashes are those in Update evidence;
+strict validation agrees with direct comparison. skip_specs absent/false correctly
+retains behavioral deltas. No archive/accepted-spec mutation is performed.
+
+CGF-FINAL-PR-03 — Evidence machinery and host limits. Source: proposal Proof Method
+Gate, design REG/B/gates and Tasks T/L/B/C. Existing source/render inspection and
+affected SDK/native fixtures are cheaper than a new harness and cover actual lifetime/
+identity/uncertainty risks. Repository fixtures are justified only for worktree/native
+shape and existing protections. Costly live work is a finite named schedule with no
+model authority now, separate successor oracles and a proposed—not approved—aggregate
+budget. Seed/reply/partial/recovery usage shares one ceiling; failed B is terminal
+with no A rerun/retry. Preparation authority does not imply dispatch. Testing guide
+update and existing executable inventory keep future setup/diagnosis/cleanup upkeep
+bounded; whole-suite work requires an affected shared risk/systemic failure.
+
+The five-prompt historical B already had five projections. The plan therefore
+separates delivery/task correctness from descriptive efficiency and disallows causal
+cache or solely-removal savings claims. Original runner/prompts/settings stay intact;
+changed capture/runner requires qualification. All-five useful outcomes gate efficiency
+success even though the predecessor protocol did not impose that admission.
+Apparatus verification/capture/cleanup/source integrity remain actual later evidence,
+not supplied by this review. No future test/run is marked passed.
+
+Nonblocking plan limitations, not waivers: actual later essential context, ordered
+batches/steering, failure/manual-result visibility and private Pi/Paseo behavior
+remain I06/T08/T09/T12/T13/T14 proof obligations. Their failure blocks affected
+implementation/gates or returns exact unsupported realization to owning Review;
+plan stability does not certify host feasibility or weaken these stops.
+
+### Stage 2 — disposition and result
+
+Supplied CGF-FINAL-01–05 remain **accept / plan correction**, under the exact prior
+owner approvals: corrected proposal/design/three deltas/tasks are present at the
+reviewed checkpoint, preserved safeguards and historical evidence are identified,
+no new decision or missing correction scope was found. PR-01/02/03 inspection
+results require **no change** to that approved plan. No newly introduced-defect
+follow-up, invented waiver or additional owner architecture choice is selected.
+
+Roadmap disposition: **no roadmap change**. Item 1 confirmation outcome/link, strategy,
+sequence/dependencies, status and later-item boundaries remain accurate; transport
+and ordinary-question representation stay in this change. No roadmap write or
+independent improvement packet follows. Scope/cost/correctness consequences are
+prospective implementation and affected proof only; independent effect authority,
+privacy/uncertainty, receiving admission and restoration obligations are preserved.
+
+AE1 preview — successor focused routing/one-preparation/one-projection/tool/steering/
+batch proof, not achieved. AE2 — pure target/facts/current native validation; reuse
+only source-applicable old proof and refresh affected consumers. AE3 — ordinary
+clarification, essential later context, privacy/native/recording/recovery require
+new actual proof. AE4 — canonical/generated/doc/source parity and changed-render
+owner review remain later work. AE5 — pinned targeted live correctness and owner
+chronological trace review remain separately authorized; B is another independent
+budgeted gate, not acceptance or a substitute for useful task completion.
+
+HA1 preview — after stable completed-delivery Review, owner demonstrates three-action
+manageability and source/generated editing path. HA2 — owner assesses real ordinary
+clarification/permission/source/recovery interactions after remediation. HA3 — owner
+inspects truthful actual kernel/request/action/fact/receipt/source evidence. None is
+accepted, waived, delegated or passed by this planning review; existing historical
+observations remain source-scoped. Owner may ask about any later obligation before
+separately approving its effect. Footer/activation/default no-worse correctness/
+authority/cost/completion decisions remain independently unresolved.
+
+**Result: stable corrected plan; stop before Change Execute.** P10's substantive
+review requirement is satisfied here; tasks.md remains unchanged in Review and its
+P10 checkbox awaits next authorized mutation-owner reconciliation. That preserves
+the current truthful CLI count 48/142, not an invented 49 or closed macro.
+
+Next eligible owner decision: separately authorize bounded implementation and
+changed-render preparation through Execute admission. Actual changed-render owner
+review must precede fixtures; local/deterministic tests, targeted live numeric
+limits, B numeric limits, activation/publication/HA/completion have no current
+authority. After full separately authorized delivery, return to originating Change
+Review, not an acceptance shortcut.
+
+Writing reconciliation: targets are this assessment/evidence/acceptance preview and
+final owner handoff. Reader needs the plan result, remaining proofs and exact stop.
+The attempted simplified handoff is “The corrected plan is stable; local plan
+validation passes. Runtime and tests are unchanged. Implementation/render preparation
+needs separate authority; changed-render review still precedes tests.” This retains
+all material limitations, while structured frame/checkpoint metadata stays unchanged.
+Exact IDs, source pins, labels and scope stops are retained for reconstructability;
+no ambiguous permission is simplified into approval. This editorial operation does
+not supply independent review or behavioral proof.
