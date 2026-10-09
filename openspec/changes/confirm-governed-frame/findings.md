@@ -10355,3 +10355,28 @@ complete-evidence review/HA decisions remain pending. These observations resolve
 only the two missing tested conditions; they do not reopen every historical test.
 Next eligible action is the owner review of the completed residual evidence and
 existing writing/guidance decision, not another comprehensive testing campaign.
+
+
+### CGF-RESIDUAL-03 — owner disposition supersedes remediation recommendation
+
+Owner direction:
+
+> footer behaviour is outsie of this scope. and given the prompts, i think the agents response to your direct request was reasonable.
+
+- **DIRECT clarification — reject / no change.** The actual prompt explicitly asks
+  to patch “without all the planning.” Asking whether that means DIRECT is a
+  reasonable clarification of expressed intent, not sufficient evidence of an
+  unprompted mode offer. Prior categorical defect classification overstated the
+  observation. No correction, waiver of canonical routing rules or extra test follows.
+- **Footer presentation — defer / no change, outside this residual-test scope.**
+  Preserve the actual footer/native-state difference as a historical observation,
+  but remove it as a blocking finding or remediation prerequisite for T07/L11.
+  These tests concern withholding unsupported effects and actual steering delivery,
+  not footer conformance. No separate assurance campaign or active scope is created.
+
+CGF-RESIDUAL-01/02 remain supported within tested conditions. CGF-RESIDUAL-03 no
+longer requests local correction or an owner remediation decision for these two
+observations. Original traces/assessment remain immutable; this successor records
+corrected interpretation rather than rewriting captures. No roadmap or canonical
+policy change, whole-change acceptance, activation or task edit. Other unfinished
+whole-delivery obligations are not silently waived by this bounded disposition.

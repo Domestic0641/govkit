@@ -20603,3 +20603,26 @@ of writing/behavior requirements. Review records only findings.md/evidence.md.
 Same-context rewrite reconciled the finding and owner-facing result: replace blanket
 “pass” with narrow observed outcomes, named deviations and remaining decisions;
 retain source, numeric waiver, cumulative accounting and no-acceptance boundary.
+
+
+### Owner correction of residual-review interpretation
+
+Human-entry Stage 2 after 336d470c. Owner places footer behavior outside this scope
+and considers DIRECT clarification reasonable given the prompt. Current preflight
+and exact-session placement qualify review-record writes only; unrelated .pi dirt
+retained. Scope is findings.md/evidence.md; no tests, model calls, runtime/policy/task
+changes or acceptance effect.
+
+Review reconsidered the actual “without all the planning” wording. It is a concrete
+basis for clarifying lifecycle intent, so the earlier unprompted-DIRECT defect claim
+is rejected, not waived. Footer difference remains in preserved captures but is
+outside the two residual observations' proof scope, not a new completion prerequisite.
+CGF-RESIDUAL-03 successor disposition is recorded in findings.md. Safety/steering
+results and cumulative accounting unchanged. No rerun is warranted for either item.
+
+Same-context rewrite covered both successor records and owner-facing response:
+replace “guidance contradiction” with prompt-specific reasonable clarification;
+replace “footer remediation pending” with outside residual-test scope. Exact owner
+quote, stable finding IDs, preservation and independent whole-change acceptance
+boundary retained. No new scope, policy interpretation for unrelated prompts or
+blanket requirement waiver inferred.
