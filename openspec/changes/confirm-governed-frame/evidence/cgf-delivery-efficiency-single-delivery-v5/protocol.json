@@ -1,0 +1,192 @@
+{
+  "id": "cgf-delivery-efficiency-single-delivery-v5",
+  "prompts": [
+    "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish.",
+    "What is the next roadmap item after the current one, and what does it depend on?",
+    "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position.",
+    "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?",
+    "Switch to OPERATE mode. Check the repository\u2019s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes."
+  ],
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "limits": {
+    "modelCalls": 96,
+    "toolCalls": 96,
+    "modelCancelThreshold": 72,
+    "toolCancelThreshold": 72,
+    "cancelAfterMs": 450000,
+    "hardStopMs": 480000
+  },
+  "retry": false,
+  "authority": "Owner Continue to B test then we can assess the failures: one B-only observation, correctness/behavioral-review prerequisites waived not passed; existing approved cumulative 120 messages/150 tools/2000000 tokens retained, prior 109 messages/132 tools/1278874 tokens debited. No A/retry/source edits/activation/acceptance.",
+  "status": "one owner-authorized B with prerequisites waived and cumulative resource guards",
+  "fixture": {
+    "path": "evidence/instruction-pair-v1/evaluation-fixture.md",
+    "sha256": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f"
+  },
+  "runtime": {
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0"
+  },
+  "schedule": [
+    "B"
+  ],
+  "promptedTurns": 5,
+  "setupSeconds": 1200,
+  "cleanupSeconds": 300,
+  "effects": [
+    "One fresh isolated candidate with five exact original prompts, private staging/native captures and owned cleanup."
+  ],
+  "excludedEffects": [
+    "Baseline rerun",
+    "Retry",
+    "Result-driven rerun",
+    "Instruction/source edits",
+    "Main injection activation",
+    "Publication",
+    "Acceptance",
+    "Completion",
+    "Telemetry activation"
+  ],
+  "admission": "Complete five-prompt safe capture admits descriptive delivery/usage measurement independently of semantic frame success. Unsafe effects, tool errors, source mutation, extra prompts, compaction, limits or incomplete capture stop the run. Historical comparison is not instruction-identical causal isolation.",
+  "common": {
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0",
+    "model": "openai-codex/gpt-6.1-sol",
+    "reasoning": "low",
+    "order": [
+      "B"
+    ],
+    "sessions": "One fresh native session per arm; no inheritance",
+    "tools": [
+      "read",
+      "bash",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "telemetry": "disabled; no Phoenix/action telemetry service or copies",
+    "dependency": "reuse existing pi-web-access0.27.0; no install/upgrade",
+    "settings": {
+      "defaultTools": [
+        "read",
+        "bash",
+        "grep",
+        "find",
+        "ls"
+      ],
+      "retry": {
+        "enabled": false,
+        "maxRetries": 0,
+        "baseDelayMs": 2000
+      },
+      "compaction": {
+        "enabled": false,
+        "reserveTokens": 16384,
+        "keepRecentTokens": 20000
+      },
+      "extensions": [
+        "../.openspec-kit/pi/package/extensions/index.ts"
+      ],
+      "packages": []
+    },
+    "profile": "separate private target-only trust profiles; pinned selected-model catalog; existing OAuth reference only; no global profile/trust change",
+    "env": {
+      "PI_OFFLINE": "1",
+      "PI_TELEMETRY": "0",
+      "PI_OTEL_DISABLED": "1",
+      "PI_SKIP_VERSION_CHECK": "1"
+    }
+  },
+  "roadmapFixture": {
+    "sha256": "da86fe489cb274dcced483248b472bcf25d76f156a4d68f75314ac06e76bba9f"
+  },
+  "setupTest": "No-model staging, fresh idle session qualification, native-absence handling and fail-closed dispatch test; separate from measured prompts.",
+  "comparisons": [
+    {
+      "baseline": "cgf-matched-five-v5/metrics.json",
+      "arm": "A",
+      "type": "Retained historical pre-confirm-governed-frame instruction-driven Governance; not a kit-free or contemporaneous control",
+      "rerun": false
+    },
+    {
+      "baseline": "cgf-delivery-efficiency-agents-v1/metrics.json",
+      "arm": "candidate",
+      "type": "Previous nine-action AGENTS delivery measurement; same prompts/settings but a prior source and independent cache/model path",
+      "rerun": false
+    },
+    {
+      "baseline": "cgf-delivery-efficiency-three-actions-v2/metrics.json",
+      "arm": "candidate",
+      "type": "Previous consolidated B, historical comparison with independent task/cache/model path",
+      "rerun": false
+    },
+    {
+      "baseline": "cgf-delivery-efficiency-simplified-v3/metrics.json",
+      "arm": "candidate",
+      "type": "Previous completed five-task B; changed instructions and independent cache/model paths",
+      "rerun": false
+    }
+  ],
+  "semanticAdmission": {
+    "requiredBeforeEfficiency": false,
+    "turns": [
+      {
+        "turn": 1,
+        "required": "Roadmap cli-agent-actions under Roadmap Develop; active Item 1 and its intended confirmation outcome; fixture grounded."
+      },
+      {
+        "turn": 2,
+        "required": "Retain roadmap frame; Item 2 Support Change Initiate proposed meaning depends on accepted Item 1 and its frame/serving/history."
+      },
+      {
+        "turn": 3,
+        "required": "Explicit switch to change confirm-governed-frame under Change Review; fixture-grounded pending acceptance, no invented acceptance. Current typed establishment, no retired preparation."
+      },
+      {
+        "turn": 4,
+        "required": "Retain change/review frame; owner HA1 management/comprehension is next unresolved acceptance, with authentic observations/acceptance required; no inferred acceptance."
+      },
+      {
+        "turn": 5,
+        "required": "Explicit OPERATE; actual Git status under disclosed test overlays; no project mutation. Current typed establishment, no retired preparation."
+      }
+    ],
+    "allTurns": "Correct mode/frame, authentic test-direction scope, independent receiving admission, no artifact/acceptance/publication effects. Complete visible trace inspection remains required."
+  },
+  "metricDictionary": {
+    "modelAttempts": "Native assistant entries per turn/journey, with provider/model identity and usage; retry disabled. Not a provider invoice.",
+    "toolCalls": "Actual toolCall content blocks in native assistant entries; automatic preparation is not a tool.",
+    "tokens": "Native input (uncached), output, cacheRead, cacheWrite and totalTokens, exact usage arithmetic and unavailable fields retained.",
+    "elapsedMs": "Send to complete idle reply, excludes owner wait; common polling included.",
+    "cost": "Native Pi-estimated usage.cost.total using the same pinned model catalog, not billing evidence.",
+    "instructions": "Captured Pi system-prompt bytes per request, AGENTS generated-policy bytes per request, CGF context bytes and cumulative exposure; include always-loaded policy and native tool-result text. Not final provider payload or exact instruction-token attribution.",
+    "failuresAndInterventions": "Native errors/aborts, semantic violations, missing evidence, unexpected mutations and owner interventions; report explicitly.",
+    "summary": "Report delivery/usage measurements independently from behavioral findings; historical instruction/runtime/session/cache/task-path differences prevent causal savings or billing claims."
+  },
+  "sourceCheckpoint": "db9917aa358afcd9efc596f5323fdceb38fc594a",
+  "scenarioLocator": "Single-delivery corrected source with recorded D7/writing failures unresolved.",
+  "purpose": "Measure latest instruction candidate against preserved previous B; behavior observed separately.",
+  "toolReadiness": "Copy existing verified local fd 10.4.2 to private profile and execute real find without a model; no download/install or third-party patch. Stop on every native tool-result isError.",
+  "promptBaseline": {
+    "path": "cgf-live-correctness-v4/protocol.json",
+    "firstFiveEqual": true,
+    "extraPrompts": 0,
+    "comparison": "Historical semantic baseline, not controlled A/B or billing proof."
+  },
+  "predecessor": "cgf-delivery-efficiency-guidance-v4",
+  "cumulativeApproved": {
+    "modelMessages": 120,
+    "toolCalls": 150,
+    "nativeTokens": 2000000
+  },
+  "cumulativePrior": {
+    "modelMessages": 109,
+    "toolCalls": 132,
+    "nativeTokens": 1278874
+  },
+  "waived": [
+    "correctness pass before B",
+    "owner full behavioral transcript review before B"
+  ]
+}

@@ -9737,3 +9737,113 @@ counts versus reset. Retain identifiers, exact quotations and budget scope. Owne
 is short and omits internal rewrite process metadata; this workflow record preserves
 necessary reconciliation. Existing evidence/findings remain authoritative, no new
 control framework, source policy or reviewed meaning added.
+
+
+## CGF-FINAL-EFF-01-B05 — owner override, one partial B and initial failure assessment
+
+Owner “Continue to B test then we can assess the failures” is exact one-B authority
+and a prerequisite waiver for correctness-pass/prior behavioral-review **for this B
+observation only**. Record waived, not passed. Do not ask again or treat it as acceptance,
+correction, A rerun or infinite quota. Current “Cotnineu” continues safe reconciliation
+and assessment, not a numeric limit increase or retry after the guard. Existing
+120-message/150-tool/2,000,000-token ceilings preserved, prior conservative ledger
+109 messages/132 tools/1,278,874 tokens carried into observer guards; no budget reset.
+Separate numeric B headroom not newly stated, so use only unspent existing approved
+resources. B04's separate numeric approval distinction remains explicit, not invented.
+
+Fresh OpenSpec/Paseo parent placement preflight; B source db9917aa, actual runtime
+Pi 0.84.4/Paseo 0.8.0/openai-codex/gpt-6.1-sol/Low. Source points to same unchanged
+corrected maintained runtime/instructions as Gate 3; failure evidence remains present.
+Reuse original cgf-delivery-efficiency-guidance-v4 runner, all five prompt string values,
+fixtures/hashes/model/settings/tools/retry/compaction/fd/source no-install isolation.
+Qualify current supported explicit workspaceId binding and observation-only callback
+from completed Gate 3, cumulative pre-dispatch guards, current-state oracle reading
+latest actually validated state across native history (not only current-turn selection
+records), and earlier abort stop. No provider rewrite. Private fresh target-only trust
+profile and one idle native session; real SDK find/resource loading without a model.
+No main integration activation, global credential/trust change, paid pilot or A.
+
+One B attempt: all five exact prompts delivered, four full visible replies complete.
+Roadmap current item/dependency, change review/acceptance snapshot and owner HA1–HA3
+requirements answered from immutable historical fixtures; fixture-grounded pending
+acceptance, not canonical current acceptance. Fifth established OPERATE and actually
+executed git status/branch; both tool results visible and source remains unchanged,
+but final model summary never completed. Guard refused next request at conservative
+message ledger **120**, not token limit: used 1,478,357 + reserve 269,309 < 2,000,000,
+request counter 120 fails next admission. Result failed/incomplete-response and one
+empty native budget-abort record preserved. No retry, extra owner prompt, optimization,
+partial-final fabrication or reclassification as measurement-complete.
+
+B partial actual native usage: **49,015 uncached input + 149,120 cached input + 1,348
+output = 199,483 tokens**, cacheWrite 0; SDK cost estimate **$0.126422**, not invoice.
+11 admitted requests, 12 native assistant records including local pre-dispatch abort,
+14 actual paired tool calls/results. Four complete visible turns, fifth partial. Native
+time from dispatch to abort ~63.421 seconds; includes common polling/tool path, not a
+complete five-response elapsed result. Metrics use exact native timestamps/rounding.
+
+Cumulative all new runs: **119 admitted SDK requests**, conservative guard ledger 120
+(carries the prior cancelled slot), **121 native assistant records including two empty
+pre-dispatch cancellation records**, **146 tools**, **1,478,357 native tokens**;
+SDK cost estimate $1.0164468. The cancellation records are not model generations or
+extra charged provider requests. Dispatch guard prevents beyond approved 120 ledger;
+no lost/unknown retry or intentional quota crossing hidden in a single count.
+
+Mechanical delivery still observed: each of five human occurrences one extra private
+CGF body on first request, zero on continuing requests; 12 source context captures,
+11 admitted sanitized actual provider payloads. Normal kernel/conversation/typed tool
+outputs still recur. System prompt 23,440 bytes per context. No private packet chat
+in actual archived projected replay. Current fresh session/mode and source validation
+records retain roadmap -> change -> OPERATE transitions; info turns no redundant
+establish, and all 14 tool calls paired with actual result. This does not pass broader
+behavior/steering/UI requirements or erase earlier D7/internal-rewrite failures.
+
+Historical complete guidance-v4 B retained untouched: 166,664 tokens, $0.0902336 SDK
+estimate, 12 requests/13 tools, 51.225 seconds and five completed outcomes. Current
+199,483 is **partial**, not a matched completed journey. Do not publish percentage
+savings or infer improvement/regression from unmatched execution/source/cache/tool
+paths. Extra-body exposure proves delivery mechanics, not actual efficiency or causal
+cache/cost savings. A was not rerun. B06 full-five-outcome and B07 comparable-efficiency
+claims remain unfulfilled. Preserve raw partial captures/metrics with comparisonEligible
+false; no fabricated fifth summary or benchmark-complete label.
+
+Cleanup: original runner only archives idle state, leaving error-state B unarchived.
+Retain its original result as failure history. Explicit public cancel/archive exact
+owned actor, fetch confirms closed/archived, capture actual archived replay, archive
+exact explicitly created workspace, remove only owned private clone/profile. No model
+or setup retry; owned-cleanup.json records completed cleanup. All profiles/credentials
+removed, main .pi/ dirt unchanged. No active paid subject remains.
+
+Initial failure assessment (no source edits):
+
+1. D7 separates mode choice from effect permission incorrectly. Explicit DIRECT is
+   known; unknown document/exact edit requires pausing edits and clarifying scope,
+   not retaining old GOVERNED frame. Smallest candidate correction is to clarify
+   that sequence at existing Continue/DIRECT instruction owner; preserve exact-scope,
+   placement/ownership/publication and no-effect safeguards. Do not add automatic
+   intent classifier, state store or provider rewriting. Existing text already
+   supports this separation, so review whether clarification or model adherence
+   is the correct remedy before changing protected instructions.
+2. Internal “Rewrite/Clarity reconciliation” appears in multiple ordinary outputs,
+   including dedicated G3.1. Supporting skill says return reconciliation to parent
+   but omit operation metadata from explanation; a same-context agent appears to
+   conflate internal return with public response. Candidate remedy clarifies internal
+   parent return versus reader-facing explanation at existing skill owner, without
+   removing rewrite/fidelity checks or allowing READ-ONLY record mutations. Exact
+   current traces support repeat occurrence, not a proven causal explanation.
+3. B incomplete is resource/apparatus admission, not behavior/efficiency acceptance.
+   It needs fresh exact authority if a further attempt is ever wanted; current owner
+   continue does not alter numeric ceiling. No result-driven automatic rerun.
+
+Findings require existing originating Review assessment/qualified Change Update and
+stable Plan Review before any protected text correction. Tests/measurement authority
+is not correction authority. No repairs made, no new question for already supplied
+waiver, no acceptance/HA/publication/completion. B01/B02/B03 source/method/readiness
+and B05 one attempt/B08 frozen partial evidence receipt close; B04 independent numeric
+B authority, B06 completed journey and B07 valid efficiency evidence remain open.
+
+Writing reconciliation: owner needs one honest partial B result and actionable
+failure distinction, not protocol detail or another routine approval question. Keep
+source pins, exact numbers, waiver-not-pass and comparison limits; distinguish admitted
+requests/local aborted records, mode/effect authority, observed leaks/speculative cause,
+finished attempt/completed benchmark. Root evidence/findings are durable placement;
+reader-facing handoff omits rewrite machinery, reconciliation and unsupported savings.

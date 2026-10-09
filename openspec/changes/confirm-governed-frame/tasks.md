@@ -277,14 +277,14 @@ completion continues to the next eligible unit, not a control-return point.
 
 ### Gate 4 — B-only token-efficiency observation
 
-- [ ] 65.8.B01 — **Owner:** 65.8. Freeze one exact corrected source checkpoint and dependency/runtime versions.
-- [ ] 65.8.B02 — **Owner:** 65.8. Reuse original five prompts/model/reasoning/tools/fixtures/settings/runner; disclose source pin/evidence destination only or qualify changed runner.
-- [ ] 65.8.B03 — **Owner:** 65.8. Qualify no-model frozen-source/workspace/isolation/model/limits/cleanup readiness under separate authority.
+- [x] 65.8.B01 — **Owner:** 65.8. Freeze one exact corrected source checkpoint and dependency/runtime versions.
+- [x] 65.8.B02 — **Owner:** 65.8. Reuse original five prompts/model/reasoning/tools/fixtures/settings/runner; disclose source pin/evidence destination only or qualify changed runner.
+- [x] 65.8.B03 — **Owner:** 65.8. Qualify no-model frozen-source/workspace/isolation/model/limits/cleanup readiness under separate authority.
 - [ ] 65.8.B04 — **Owner:** 65.8. Obtain exact separate one-run numeric B authority, not planning or live-correctness approval.
-- [ ] 65.8.B05 — **Owner:** 65.8. Execute one candidate B only; no A rerun/retry/result-driven prompt edits/optimization.
+- [x] 65.8.B05 — **Owner:** 65.8. Execute one candidate B only; no A rerun/retry/result-driven prompt edits/optimization.
 - [ ] 65.8.B06 — **Owner:** 65.8. Verify all five useful outcomes, modes/frames/no redundant submissions/no repeated projections/tool pairs/unchanged source.
 - [ ] 65.8.B07 — **Owner:** 65.8. Reconcile request alignment/uncached/cached/write/output/total native tokens/cost/time/request-tool counts and behavior/source limits.
-- [ ] 65.8.B08 — **Owner:** 65.8. Freeze native/visible/context evidence, host/source integrity/owned cleanup and descriptive noncausal comparison.
+- [x] 65.8.B08 — **Owner:** 65.8. Freeze native/visible/context evidence, host/source integrity/owned cleanup and descriptive noncausal comparison.
 
 ### Final evidence and return
 
