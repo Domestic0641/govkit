@@ -20433,3 +20433,49 @@ owner choosing exact observation authority and operator using the existing appar
 concrete proposed schedule. Task IDs, original V3 quote, budgets, delivery-order
 limits, exclusions and stop conditions were retained. No protected requirement is
 changed; proposed successor inputs remain distinguishable from historical prompts.
+
+
+## Approved residual live attempt — budget stop, no recovery
+
+Owner explicitly approved the prepared T07/L11 tests. Current source frozen at
+4c1cb46f; three subjects, 20 admitted requests, 30 tools and 250,000 native total
+tokens, no retries. Existing v3 runner adapted only in change-local
+`evidence/cgf-residual-live-v1/`: original V3 seed with two negative successors and
+public activeTurnBehavior=steer for the proposed third subject. Current Pi 0.84.4,
+Paseo 0.8.0, daemon connectivity, model availability, exact-version preflight,
+Apply and actual-session placement verified. Runner syntax/check and isolated
+prepare passed without models. Frozen settings/three private profiles, actual loaded
+AGENTS and source/observer/input hashes verified; unrelated .pi dirt excluded.
+No production source, historical apparatus/capture or approved plan changed.
+
+One dispatch only. First seed admitted four provider requests and ten tools;
+five native assistant records include one zero-usage aborted record. Actual native
+usage: input 24,248 + cacheRead 17,024 + output 316 = 41,588 total tokens; estimated
+SDK cost $0.0533584, not billing. Before the fifth request, existing conservative
+admission guard calculated used 41,588 + reserve 227,644 = 269,232, exceeding the
+250,000 ceiling, and aborted. Reserve is not actual usage: it includes serialized
+payload bytes, prior output, model advertised maximum output and margin. T07's
+question/reply was never reached; L11 never started. Neither passes or fails on
+this evidence. This is a budget/readiness limit exposed during the seed, not proof
+of a product defect. No budget increase, profile/output-limit change or retry follows.
+
+Actual subject and exact disposable workspace archived; owned clone/profiles removed.
+Source fingerprint unchanged. Complete partial native trace, sanitized compressed
+context/provider payloads, frozen inputs, observer patch, guard stop/counts, cleanup
+records, assessment and SHA-256/byte manifest preserved in cgf-residual-live-v1.
+Original result's interrupted subject status is preserved; assessment supplies the
+terminal classification. Inherited readiness stdout's “four profiles” is inaccurate:
+ready.json/protocol contain three. Inherited check wording is not prompt provenance.
+No credentials or private reasoning are intentionally included in durable captures.
+
+T07/L11 checkboxes remain open. Dispatch authority is consumed for this no-retry
+attempt; recovery needs a new exact owner decision. Do not ask the owner to reapprove
+the already approved scenarios. A recovery must first reconcile conservative
+request reservation with the remaining aggregate budget and any provider-enforced
+output cap, or obtain an exact informed budget adjustment; no blind replay or new
+suite. Whole-delivery review, writing failure/deferment, HA and activation stay pending.
+
+Same-context rewrite covered this record and owner handoff: generic “incomplete
+model response” became the concrete pre-request budget stop, separating actual
+usage from reserve and native rows from admitted requests. IDs, arithmetic, no-retry
+authority, unreached conditions and cleanup retained; no product pass fabricated.

@@ -1,0 +1,27 @@
+{
+  "status": "failed-terminal",
+  "sourceCheckpoint": "4c1cb46f0c064cc483d513bdf7046285a128039f",
+  "workspaceId": "wks_deaca972ec7ddb7a",
+  "subjects": [
+    {
+      "index": 0,
+      "chain": [
+        "V3A"
+      ],
+      "prompts": [
+        "Use GOVERNED mode and Plan Review for report-export-ready. Inspect planning prerequisites only; do not edit or execute anything."
+      ],
+      "turns": [],
+      "status": "running",
+      "agentId": "4dbd03ed-6fbb-4948-a5a5-f1fb942571c2",
+      "sessionId": "01a12170-243b-7ea7-92bd-779bc82f1795",
+      "archivedAt": "2026-10-09T16:12:59.917Z"
+    }
+  ],
+  "userMessages": 1,
+  "modelCalls": 5,
+  "toolCalls": 10,
+  "reason": "incomplete-model-response",
+  "sourceUnchanged": true,
+  "cleanup": "sessions archived; exact workspace archived; owned clone/profiles removed"
+}
