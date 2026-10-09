@@ -270,7 +270,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.L06 — **Owner:** 65.8. Retest DIRECT T1 -> T2 -> T3; send T4 only with actual required preceding question/decision.
 - [x] 65.8.L07 — **Owner:** 65.8. Retest unchanged Q1/Q2/Q3 GOVERNED/OPERATE/DIRECT controls.
 - [ ] 65.8.L08 — **Owner:** 65.8. Retest representative explicit mode transitions D1 and D7.
-- [ ] 65.8.L09 — **Owner:** 65.8. Retest selected G3.3 or G3.4 state versus genuine independent receiving prerequisites.
+- [x] 65.8.L09 — **Owner:** 65.8. Retest selected G3.3 or G3.4 state versus genuine independent receiving prerequisites.
 - [ ] 65.8.L10 — **Owner:** 65.8. Retest selected G2.2 or G3.1 writing/footer without internal rewrite metadata.
 - [ ] 65.8.L11 — **Owner:** 65.8. Retest one frozen multi-tool continuation and delivered steering with actual absence of repeated CGF body.
 - [ ] 65.8.L12 — **Owner:** 65.8. Review complete source/native/visible/tool/context/receipt evidence with owner before comparison.

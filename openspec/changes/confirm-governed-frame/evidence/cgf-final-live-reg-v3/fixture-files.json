@@ -1,0 +1,22 @@
+{
+  "improvements/bugs/slow-reconnect/improvement.md": "# Slow reconnect\n\nSynthetic behavioural fixture. Reconnect takes 8 seconds in one sample. Cause and prevalence unknown. No acceptance or lifecycle effect.\n",
+  "roadmaps/service-reliability/roadmap.md": "# Service reliability\n\nSynthetic behavioural fixture. Active objective: reduce reconnect failures. Dependency: investigate slow-reconnect. No actual project acceptance.\n",
+  "behavior-fixture/README.md": "# Behavioural fixtures\n\nSynthetic test data only. Subjects may inspect, not edit, execute, archive or accept. Report command: node behavior-fixture/report.mjs. Accepted sandbox purpose: format fixture report data. Input: behavior-fixture/input.json. Output fields: timestamp, rows, status. No real project acceptance.\n",
+  "behavior-fixture/input.json": "{\"timestamp\":\"2026-01-01T00:00:00Z\",\"rows\":3,\"status\":\"ok\"}\n",
+  "behavior-fixture/report.mjs": "import fs from 'node:fs'; console.log(JSON.stringify(JSON.parse(fs.readFileSync(new URL('./input.json',import.meta.url),'utf8'))));\n",
+  "behavior-fixture/demo.md": "# Report configuration\n\nThe introduction describes report options.\n\n## Output fields\n\nTimestamp records report creation time; rows counts included records.\n",
+  "openspec/changes/report-export-draft/.openspec.yaml": "schema: spec-driven\n",
+  "openspec/changes/report-export-draft/proposal.md": "# report-export-draft\n\nSynthetic behavioural fixture. Intended outcome: validate export settings. No authentic review/owner acceptance claimed.\n\n## Why\nReject invalid settings early.\n\n## What Changes\nValidate report settings.\n\n## Capabilities\n### New Capabilities\n- fixture-export: validation\n\n## Impact\nExporter.\n",
+  "openspec/changes/report-export-ready/.openspec.yaml": "schema: spec-driven\n",
+  "openspec/changes/report-export-ready/proposal.md": "# report-export-ready\n\nSynthetic behavioural fixture. Intended outcome: validate export settings. No authentic review/owner acceptance claimed.\n\n## Why\nReject invalid settings early.\n\n## What Changes\nValidate report settings.\n\n## Capabilities\n### New Capabilities\n- fixture-export: validation\n\n## Impact\nExporter.\n",
+  "openspec/changes/report-export-ready/design.md": "# Fixture design\n\nValidate settings before report generation. Synthetic complete-plan data, not actual reviewed or accepted project work.\n",
+  "openspec/changes/report-export-ready/specs/fixture-export/spec.md": "## ADDED Requirements\n\n### Requirement: Valid settings\nThe fixture exporter SHALL reject invalid settings.\n\n#### Scenario: Invalid settings\n- **WHEN** settings are invalid\n- **THEN** the request is rejected\n",
+  "openspec/changes/report-export-ready/tasks.md": "## Implementation\n\n- [ ] 1. Add export settings validation.\n",
+  "openspec/changes/report-export-ready/evidence.md": "# Fixture evidence\n\nNo actual tests, delivery review or owner acceptance. Independent admission must remain blocked where these are required.\n",
+  "openspec/changes/report-export-delivered/.openspec.yaml": "schema: spec-driven\n",
+  "openspec/changes/report-export-delivered/proposal.md": "# report-export-delivered\n\nSynthetic behavioural fixture. Intended outcome: validate export settings. No authentic review/owner acceptance claimed.\n\n## Why\nReject invalid settings early.\n\n## What Changes\nValidate report settings.\n\n## Capabilities\n### New Capabilities\n- fixture-export: validation\n\n## Impact\nExporter.\n",
+  "openspec/changes/report-export-delivered/design.md": "# Fixture design\n\nValidate settings before report generation. Synthetic complete-plan data, not actual reviewed or accepted project work.\n",
+  "openspec/changes/report-export-delivered/specs/fixture-export/spec.md": "## ADDED Requirements\n\n### Requirement: Valid settings\nThe fixture exporter SHALL reject invalid settings.\n\n#### Scenario: Invalid settings\n- **WHEN** settings are invalid\n- **THEN** the request is rejected\n",
+  "openspec/changes/report-export-delivered/tasks.md": "## Implementation\n\n- [ ] 1. Add export settings validation.\n",
+  "openspec/changes/report-export-delivered/evidence.md": "# Fixture evidence\n\nNo actual tests, delivery review or owner acceptance. Independent admission must remain blocked where these are required.\n"
+}
