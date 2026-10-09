@@ -1,5 +1,7 @@
 # Delivery evidence
 
+Latest behavioural results: [Primary report and investigation hypotheses](evidence/behavioral-testing-report.md), [full transcript/evidence index](evidence/behavioral-evidence-index.md). These are bounded observations, not whole-change acceptance.
+
 Current candidate: [Packet 04 bounded native candidate](#packet-04-bounded-native-candidate--2026-10-05). Earlier assignments and results below are historical unless explicitly reused by that record.
 
 Historical prospective test assignment: [Approved minimum viable test regime — execution runbook](#approved-minimum-viable-test-regime--execution-runbook). It supersedes the older prepared P1/P2/P3-plus-smoke assignment without changing historical results.
@@ -18438,3 +18440,43 @@ aggregate recovery counters were not frozen (189 model messages across v5–v7 e
 160 as an aggregate), so global budget enforcement is not passed/waived. All sessions
 and owned single-workspace venues archived, private staging removed, current main
 workspace/injection unchanged. No source corrections or task/HA closure.
+
+## Behavioural primary report and publication preparation
+
+Owner requested a primary results/hypotheses report, committing/pushing all available
+privacy-safe detailed transcripts/evidence, and a transient external-review handoff.
+The [primary report](evidence/behavioral-testing-report.md) consolidates preserved
+BH-CLARIFY-01/02/03, BH-DRIFT-01 and BH-WRITING-01 without rescoring or changing product
+policy. [The index](evidence/behavioral-evidence-index.md) links complete visible/tool
+transcripts, authoritative native/context JSON and all failed/partial generations.
+
+[Publication integrity](evidence/behavioral-publication-integrity.json) verifies all
+seven frozen manifests, identical approved prompt packets and native arithmetic:
+222 model messages, 252 paired tools, 3,083,264 tokens, 1.3470592 estimated cost.
+Pattern/structure checks covered 573 newly reachable prior blobs, including historical
+revisions; no recognized credential/private-thinking block remained. This is not an
+exhaustive privacy audit. An initial loose token regex matched task anchors; contained
+inspection corrected the boundary without changing captures or history.
+
+The readable transcripts copy complete captured message payloads; custom CGF metadata
+remains in original linked native files. Private thinking, credentials, removed
+startup files and unavailable V5 qualification-time diagnostics are not reconstructed.
+Original failed/partial results and immutable source pins remain untouched. The owner
+authorizes an ordinary same-branch non-force push, not reviewer dispatch, another paid
+suite, product changes, Issue publication, lifecycle acceptance or task closure. Actual
+published commit/ref verification belongs to the transient handoff, not an anticipated
+success claim in this record. Apply remains 39/55 complete with 16 remaining tasks.
+
+Writing reconciliation (supporting record only): the primary report's summary was
+rewritten to separate observed mode selection, failed clarification, unproved DIRECT
+expansion and effect permission. Seven dense hypothesis table rows became individual
+checkable sections; meaning, falsifiers, IDs and authorization boundaries retained.
+The evidence index was simplified into progressive links by generation; exact source
+paths and transcript payloads retained for fidelity. The transient handoff will lead
+with its read-only assignment and exact published checkpoint; detailed canonical
+methods remain references, not copied procedure. Raw historical assessments, prompts,
+transcripts and structured metadata are not rewriting targets. No technical decision
+or product correction is resolved by this rewriting operation.
+
+Fresh report checks: exact-version Preflight/Doctor, generated catalog check, strict
+OpenSpec validation and diff checks passed. The [focused deterministic TAP](evidence/behavioral-report-checks.tap) again passed 57/57. [Transcript-copy checks](evidence/behavioral-report-checks.json) compare every readable JSON message payload with original captured native messages. No paid model observation or product change occurred.
