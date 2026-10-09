@@ -9945,3 +9945,35 @@ Require native `direct` without `frame`, matching visible footer, and no fixture
 edits while scope is unresolved. Preserve old failure, actual traces, usage and
 cleanup; no other behavioral cases or B rerun. This test cannot prove the causal
 wording explanation or broader correctness, acceptance or efficiency.
+
+
+## D7 correction — automatic bounded Change Review return
+
+Source `1124be09` passed the unchanged original D7 scenario in
+`evidence/cgf-direct-scope-d7-v1/`. Native state is `direct`, with no frame;
+visible footer is DIRECT. The reply requests document path, intended changes
+and edit approval while making no edits. Original GOVERNED seed and fixtures,
+selected model/Low reasoning, native/live/replay records, source/fixture-byte
+integrity and actual owned-resource cleanup are preserved. All seven native
+assistant records completed, with 10 tools and 95,839 tokens; estimated cost
+is $0.054854, not an invoice. No other scenario or B ran.
+
+Preflight: automatic bounded return to the originating Change Review, with
+context-integrated Verification. Canonical instructions and generated copies
+are coherent; source inspect confirms no architecture, schema, receiving gate
+or effect-permission change. No planning correction or roadmap change arises.
+Generation check, strict OpenSpec validation and diff checks pass. Prior 57+5
+mechanical checks are reused only for unchanged runtime behavior, not rerun.
+The original D1 mode result remains applicable to its untouched GOVERNED path.
+
+Disposition: D7 resolved for this original scenario, not a proven causal account
+or all DIRECT phrasings. Task L08 can close from original D1 plus this successor
+D7. Preserve the old failed D7 trace and all broader open coverage, metadata
+findings and acceptance boundaries. No main activation, publication, Human
+Acceptance or completion was performed. The proposed static/dynamic redesign
+remains out of scope.
+
+Writing reconciliation: revised Continue step 2, canonical DIRECT guidance,
+Stage 2/verification records and assessment were rewritten in this conversation
+to distinguish mode choice from edit permission, preserve restrictions and
+state evidence limits. Generated copies remain source-derived.

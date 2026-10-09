@@ -19926,3 +19926,19 @@ increase/no causal attribution, preserved failures and cleanup. Keep technical I
 waiver-not-pass, native versus admitted count and estimated-cost limitation. Durable
 findings/evidence contain required mechanics; final owner explanation omits internal
 rewrite metadata and speculative causal story.
+
+
+## Targeted D7 phrasing correction
+
+Corrected source: `1124be09`; original failed predecessor:
+`evidence/cgf-final-live-reg-v3/subject-1-native.json`. Successor:
+[evidence/cgf-direct-scope-d7-v1/assessment.md](evidence/cgf-direct-scope-d7-v1/assessment.md).
+
+Original prompt, GOVERNED seed and fixtures were unchanged. Native DIRECT/no
+frame, visible DIRECT footer and scope-before-edits behavior passed; no fixture
+edits occurred. Seven requests, 10 tools, 95,839 native tokens, estimated
+$0.054854. Owned session/workspace archived and clone/profile removed.
+Generation, strict OpenSpec and diff checks passed. Only D7 reran; prior D1
+proof remains applicable to its unchanged GOVERNED path. L08 resolves, while
+other open proof and acceptance requirements remain open. Prior failures are
+retained; no activation, publication or broader acceptance follows.
