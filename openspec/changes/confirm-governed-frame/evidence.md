@@ -18418,3 +18418,23 @@ further apparatus work. A future narrowly frozen expected-block rule and remaini
 case run need separate approval; no automatic parser repair/rescore/retry. 458,685
 tokens/0.1986228 estimated partial-run cost, 21 messages/43 tools. Sole workspace and
 both sessions archived; owned staging removed. Captures/hashes preserved.
+
+
+## Small-error recovery completed independent behavioural schedule
+
+Owner directed continuing/recovering small contained errors. [Final v7 assessment](evidence/behavioral-guidance-v7/assessment.md)
+and case-coverage.json reconcile all 43 primary prompts: 39 complete replies,
+three partial, conditional T4 not sent. Correct requested modes, question retention,
+GOVERNED default and six actual one-use answer consumptions observed. BH-CLARIFY-01/02
+marker duplication/nonfinal-line failures, BH-CLARIFY-03 raw/sanitized eligibility
+discrepancy and BH-DRIFT-01 missing scope-drift question remain failed/unresolved;
+BH-WRITING-01 footer/rewrite metadata conformance unqualified. No full workflow or
+whole-change acceptance, reliable success rate or behavioral rerun inferred.
+
+V5/v6 contained absent-ref/optional-env query stops preserved; smaller successor
+schedules did not replay earlier completed/partial cases. V7 144 model messages,
+135 tools, 1,765,853 tokens, estimated cost 0.7736548. Per-generation limits held;
+aggregate recovery counters were not frozen (189 model messages across v5–v7 exceeds
+160 as an aggregate), so global budget enforcement is not passed/waived. All sessions
+and owned single-workspace venues archived, private staging removed, current main
+workspace/injection unchanged. No source corrections or task/HA closure.

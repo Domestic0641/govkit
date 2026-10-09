@@ -1,0 +1,16 @@
+{
+  "kind": "Native actual observation costs, not efficiency comparison",
+  "modelMessages": 20,
+  "toolCalls": 27,
+  "toolResults": 27,
+  "errorResults": 1,
+  "unpairedCalls": [],
+  "usage": {
+    "input": 36387,
+    "output": 1727,
+    "cacheRead": 356096,
+    "cacheWrite": 0,
+    "totalTokens": 394210,
+    "costTotal": 0.1256536
+  }
+}

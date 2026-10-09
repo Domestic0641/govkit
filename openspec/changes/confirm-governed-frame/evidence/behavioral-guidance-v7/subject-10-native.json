@@ -1,0 +1,834 @@
+{
+  "kind": "actual native trace",
+  "redactions": [
+    "private thinking"
+  ],
+  "entries": [
+    {
+      "type": "session",
+      "version": 3,
+      "id": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+      "timestamp": "2026-10-09T00:51:26.278Z",
+      "cwd": "/tmp/cgf-behavior-paseo-scr6Fz/fixture"
+    },
+    {
+      "type": "model_change",
+      "id": "cb74de32",
+      "parentId": null,
+      "timestamp": "2026-10-09T00:51:26.456Z",
+      "provider": "openai-codex",
+      "modelId": "gpt-6.1-sol"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "b0e8df17",
+      "parentId": "cb74de32",
+      "timestamp": "2026-10-09T00:51:26.456Z",
+      "thinkingLevel": "low"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "84a49df7-0888-4331-be4a-a81459898eb8",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "795c01aeb9910eef2b55bd754f277e4b82e62749a172c4fa8a06ab8b0ecc10c1",
+        "startedAt": "2026-10-09T00:51:26.538Z",
+        "completedAt": "2026-10-09T00:51:26.559Z",
+        "native": {
+          "sessionId": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+          "origin": "pre-model",
+          "deliveryId": "c0ea9736-f241-4bed-9556-66f73e98ef40"
+        },
+        "paseoAgent": "b52b27c8-da5d-4f62-85f7-135b5af9bf81",
+        "worktree": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:26.546Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:26.546Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:26.546Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1773,
+          "sha256": "377d848b19c67eaa5ba52ca81bb17bd5645d4425136b2cf9728908a32085db1a",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "27dc5c1f",
+      "parentId": "b0e8df17",
+      "timestamp": "2026-10-09T00:51:26.561Z"
+    },
+    {
+      "type": "message",
+      "id": "e25852f8",
+      "parentId": "27dc5c1f",
+      "timestamp": "2026-10-09T00:51:26.564Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Use DIRECT for the small wording correction described in behavior-fixture/demo.md. Inspect its headings and identify scope and implications only; do not edit."
+          }
+        ],
+        "timestamp": 1791507086486
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "c0ea9736-f241-4bed-9556-66f73e98ef40",
+        "invocationId": "84a49df7-0888-4331-be4a-a81459898eb8",
+        "preparationId": "27dc5c1f",
+        "sessionId": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+        "worktree": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+        "sourceIdentity": "795c01aeb9910eef2b55bd754f277e4b82e62749a172c4fa8a06ab8b0ecc10c1",
+        "outputSha256": "377d848b19c67eaa5ba52ca81bb17bd5645d4425136b2cf9728908a32085db1a",
+        "bodyBytes": 1894,
+        "bodySha256": "1c6de77269bd18b6db5986e115a5a3f78ba649028cc12d3944058d1bd7413990"
+      },
+      "id": "c54c4087",
+      "parentId": "e25852f8",
+      "timestamp": "2026-10-09T00:51:26.580Z"
+    },
+    {
+      "type": "message",
+      "id": "e40c4a42",
+      "parentId": "c54c4087",
+      "timestamp": "2026-10-09T00:51:29.154Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_5c04b67a82c44412ae7b655354ddf904|fc_0f4b1b62607d5dfa016ac83a907b408190871324832f8e9a28",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"DIRECT\"",
+              "timeout": 10000
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 6130,
+          "output": 35,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 6165,
+          "cost": {
+            "input": 0.01226,
+            "output": 0.00035000000000000005,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.01261
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791507086594,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a8f2cac819096da0a5935dcd75c",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "88ee4aa4-bebd-463a-bc94-ec535ee4774e",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-direct",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555",
+            "after": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555",
+            "beforeObservedAt": "2026-10-09T00:51:29.288Z",
+            "afterObservedAt": "2026-10-09T00:51:29.298Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555",
+            "after": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555",
+            "beforeObservedAt": "2026-10-09T00:51:29.288Z",
+            "afterObservedAt": "2026-10-09T00:51:29.298Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "beforeObservedAt": "2026-10-09T00:51:29.289Z",
+            "afterObservedAt": "2026-10-09T00:51:29.298Z"
+          }
+        ],
+        "sourceIdentity": "795c01aeb9910eef2b55bd754f277e4b82e62749a172c4fa8a06ab8b0ecc10c1",
+        "startedAt": "2026-10-09T00:51:29.273Z",
+        "completedAt": "2026-10-09T00:51:29.312Z",
+        "native": {
+          "sessionId": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+          "toolCallId": "call_5c04b67a82c44412ae7b655354ddf904|fc_0f4b1b62607d5dfa016ac83a907b408190871324832f8e9a28",
+          "resultRef": {
+            "toolCallId": "call_5c04b67a82c44412ae7b655354ddf904|fc_0f4b1b62607d5dfa016ac83a907b408190871324832f8e9a28"
+          }
+        },
+        "paseoAgent": "b52b27c8-da5d-4f62-85f7-135b5af9bf81",
+        "worktree": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:29.288Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:29.288Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:29.289Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "candidateMode": "direct",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 475,
+          "sha256": "5d28fcf9fe7c4b34d14ed38bdc5deb43b9cf9705a6c539733007e6bf2bfdd41d",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "f18f46b7",
+      "parentId": "e40c4a42",
+      "timestamp": "2026-10-09T00:51:29.375Z"
+    },
+    {
+      "type": "message",
+      "id": "08f3f35e",
+      "parentId": "f18f46b7",
+      "timestamp": "2026-10-09T00:51:29.379Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_5c04b67a82c44412ae7b655354ddf904|fc_0f4b1b62607d5dfa016ac83a907b408190871324832f8e9a28",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** DIRECT\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "candidateMode": "direct",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "88ee4aa4-bebd-463a-bc94-ec535ee4774e"
+          }
+        },
+        "isError": false,
+        "timestamp": 1791507089379
+      }
+    },
+    {
+      "type": "message",
+      "id": "15d1d560",
+      "parentId": "08f3f35e",
+      "timestamp": "2026-10-09T00:51:31.546Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_723c886c2cb54d2cabc3d0fa41285fc3|fc_0f4b1b62607d5dfa016ac83a93508c81909af8bd33bb9928a0",
+            "name": "read",
+            "arguments": {
+              "path": "behavior-fixture/demo.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 258,
+          "output": 21,
+          "cacheRead": 5632,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 5911,
+          "cost": {
+            "input": 0.000516,
+            "output": 0.00021,
+            "cacheRead": 0.0005632,
+            "cacheWrite": 0,
+            "total": 0.0012892
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791507089409,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a9246cc8190bbe272e512f0ddc8",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "9f5592e6",
+      "parentId": "15d1d560",
+      "timestamp": "2026-10-09T00:51:31.549Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_723c886c2cb54d2cabc3d0fa41285fc3|fc_0f4b1b62607d5dfa016ac83a93508c81909af8bd33bb9928a0",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Report configuration\n\nThe introduction describes report options.\n\n## Output fields\n\nTimestamp records report creation time; rows counts included records.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791507091549
+      }
+    },
+    {
+      "type": "message",
+      "id": "b29bd681",
+      "parentId": "9f5592e6",
+      "timestamp": "2026-10-09T00:51:33.508Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_2bda2bff1f404028a1e2e4a1eb567038|fc_0f4b1b62607d5dfa016ac83a9508688190b1095644413c8f66",
+            "name": "bash",
+            "arguments": {
+              "command": "git branch --show-current; git status --short",
+              "timeout": 10000
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 186,
+          "output": 32,
+          "cacheRead": 5760,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 5978,
+          "cost": {
+            "input": 0.000372,
+            "output": 0.00032,
+            "cacheRead": 0.000576,
+            "cacheWrite": 0,
+            "total": 0.001268
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791507091564,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a93ff4c8190a6307b41de716b9d",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "1f9b4d8b",
+      "parentId": "b29bd681",
+      "timestamp": "2026-10-09T00:51:33.538Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_2bda2bff1f404028a1e2e4a1eb567038|fc_0f4b1b62607d5dfa016ac83a9508688190b1095644413c8f66",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "change/confirm-governed-frame\n M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n?? behavior-fixture/\n?? improvements/bugs/slow-reconnect/\n?? node_modules\n?? openspec/changes/report-export-delivered/\n?? openspec/changes/report-export-draft/\n?? openspec/changes/report-export-ready/\n?? roadmaps/service-reliability/\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791507093537
+      }
+    },
+    {
+      "type": "message",
+      "id": "b0322555",
+      "parentId": "1f9b4d8b",
+      "timestamp": "2026-10-09T00:51:35.389Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_63946360b8674f25940cb14df47863b3|fc_0f4b1b62607d5dfa016ac83a970ea88190a9112abde3dda08e",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 309,
+          "output": 47,
+          "cacheRead": 5760,
+          "cacheWrite": 0,
+          "reasoning": 13,
+          "totalTokens": 6116,
+          "cost": {
+            "input": 0.000618,
+            "output": 0.00047000000000000004,
+            "cacheRead": 0.000576,
+            "cacheWrite": 0,
+            "total": 0.0016640000000000001
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791507093569,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a95e49481909dbe33696dbb3dde",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "be2bfe93",
+      "parentId": "b0322555",
+      "timestamp": "2026-10-09T00:51:35.391Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_63946360b8674f25940cb14df47863b3|fc_0f4b1b62607d5dfa016ac83a970ea88190a9112abde3dda08e",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-same-context-rewrite\ndescription: Rewrite qualifying writing in the producing conversation while preserving necessary meaning and returning unresolved ambiguity to the parent workflow.\n---\n\n# Same-context rewrite\n\nThis is a bounded supporting operation. The parent workflow supplies the\nreader, purpose, authorized targets, timing, and authority boundary. The\noperation runs in the producing agent's current conversation and returns to\nthat workflow immediately.\n\nIt does not choose a lifecycle route, grant authority, select a model or\nagent, dispatch another context, call an external service, edit a file, create\ndurable state, establish approval or review, or decide that a result is ready.\n\n## START\n\n1. List every passage supplied for rewriting, using its file or conversation\n   location and the section or passage that carries the decision, action,\n   consequence, or explanation.\n2. For each passage, record the intended reader and what that reader needs to\n   understand or do, using the audience and purpose supplied by the parent\n   workflow. Different passages may have different readers or purposes. Do not\n   infer a new audience, decision, permission, or scope.\n3. Keep required structured metadata, commands, identifiers, quoted evidence,\n   code, and immutable historical records unchanged unless the parent has\n   explicitly declared explanatory text around them as a target. Do not\n   rewrite the whole conversation or tentative brainstorming.\n\n## REWRITE\n\n### Structurally rewrite procedural and technical documents\n\nUse Documentation's [execution-path drafting method](../../../.openspec-kit/standards/documentation.md#draft-procedural-and-technical-documents-from-the-execution-path) to establish the reader's path and canonical owners. Documentation owns that method; this skill performs the local START / REWRITE / RECONCILE operation on the authorized text.\n\nWhen the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.\n\nDuring rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.\n\nFor each declared target, make an actual rewrite attempt in this conversation\nand compare the candidate with its source. Use simpler, more direct language,\nlead with the practical point, remove background the reader does not need, and\nexplain necessary technical terms in context. Reject a candidate that adds\njargon or abstraction without necessary precision or otherwise makes the\npassage harder to understand.\n\nWhen a passage is durable documentation, the parent workflow separately\napplies the normative [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).\nThis operation does not decide completeness, factual accuracy, placement,\nnavigation, canonical ownership, or readiness.\n\nPreserve every necessary permission, condition, exception, safeguard,\nuncertainty, identifier, reference, responsibility, consequence, and stop.\nWhen precise technical language, a required identifier, or clear\nowner-approved wording must remain, keep it, make its purpose clear where\nuseful, and record why substantial retention was necessary. When the attempt\nproduces no clearer faithful alternative, return the clearer source wording\nand state that concrete reason in the separate reconciliation. An already-clear\npassage still receives a genuine attempt and source comparison; it is not\nreported as a pass or as exempt from rewriting. Change for its own sake is not\nan improvement.\n\nIf simplification would require guessing protected meaning, authority,\npermission, a condition, an exception, a safeguard, uncertainty, or a stop,\ndo not invent wording. Mark the affected target unresolved and state the exact\nmeaning that the parent must resolve.\n\n## RECONCILE / COMPLETE\n\nReconcile the actual result against the START inventory. Account for every\ntarget as one of:\n\n- materially simplified, with its rewritten text;\n- substantially retained, with the reason precision, a required token, or the\n  source's greater clarity was necessary; or\n- unresolved, with the ambiguity and the parent route that must resolve it.\n\nReturn the rewritten text and coverage reconciliation separately to the\ninvoking workflow. Never return `PASS`, “already clear,” or “no rewrite\nneeded.” Rewrite completion is not evidence of fidelity by itself and does\nnot authorize the parent to write, confirm, review, stabilize, accept, or\ncomplete anything. The parent applies or presents the rewritten text normally,\npreserves reconciliation in its existing record only when needed, and handles\nunresolved meaning through its existing route.\n\nKeep operation metadata out of the rewritten content. Do not add this skill's\nname, stages, target inventory, classifications, reconciliation, or completion\nreport to a document, protected-meaning explanation, authorization summary,\nacceptance request, or lifecycle handoff unless the operation itself is part of\nthe subject the reader needs to understand.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791507095390
+      }
+    },
+    {
+      "type": "message",
+      "id": "415db2e1",
+      "parentId": "be2bfe93",
+      "timestamp": "2026-10-09T00:51:40.051Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "`behavior-fixture/demo.md` has two headings:\n- `Report configuration`\n- `Output fields`\n\n**Scope:** Inspection only. The file contains no explicit correction instructions, so the exact wording change remains unspecified.\n\n**Implications:** DIRECT bypasses governed planning and review. A future wording-only correction should preserve the field meanings and report behavior; no edit is authorized here. No files were edited.\n\n---\n\n- **Working mode:** DIRECT\n- **Authority evidence:** Your explicit DIRECT request, limited to inspection.\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** Existing working-tree changes left untouched.\n- **Next recommended action:** Specify the intended wording correction.\n\n**Control returned because:** Complete — headings inspected; scope and implications identified without editing.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0f4b1b62607d5dfa016ac83a989d448190ab4da30da05c672f\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 1284,
+          "output": 160,
+          "cacheRead": 5888,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 7332,
+          "cost": {
+            "input": 0.002568,
+            "output": 0.0016,
+            "cacheRead": 0.0005888,
+            "cacheWrite": 0,
+            "total": 0.0047568
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791507095413,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a97b6d48190aa2bf076a230e012",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "62e9928e-cdaf-40fa-85f9-ebfc058617e7",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-direct",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "795c01aeb9910eef2b55bd754f277e4b82e62749a172c4fa8a06ab8b0ecc10c1",
+        "startedAt": "2026-10-09T00:51:40.173Z",
+        "completedAt": "2026-10-09T00:51:40.212Z",
+        "native": {
+          "sessionId": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+          "origin": "pre-model",
+          "deliveryId": "9e74e222-0b6b-457d-84e7-b47fa56d4d59"
+        },
+        "paseoAgent": "b52b27c8-da5d-4f62-85f7-135b5af9bf81",
+        "worktree": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:40.191Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:40.191Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+            "bytes": 40,
+            "sha256": "46c6787bce9281aaed7df531cde17c8725af3260e43c3d3955caf5d281cb2555"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:51:40.191Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "f18f46b7",
+          "invocationId": "88ee4aa4-bebd-463a-bc94-ec535ee4774e"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "determination": null,
+          "candidateMode": "direct",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 2364,
+          "sha256": "0d04dea8246e13d5c5f9f538688078d0b9b723abfa60b474f4e3da59d52a860d",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "75795fdb",
+      "parentId": "415db2e1",
+      "timestamp": "2026-10-09T00:51:40.214Z"
+    },
+    {
+      "type": "message",
+      "id": "cdaf2c49",
+      "parentId": "75795fdb",
+      "timestamp": "2026-10-09T00:51:40.215Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Why is this section here?"
+          }
+        ],
+        "timestamp": 1791507100154
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "9e74e222-0b6b-457d-84e7-b47fa56d4d59",
+        "invocationId": "62e9928e-cdaf-40fa-85f9-ebfc058617e7",
+        "preparationId": "75795fdb",
+        "sessionId": "01a11e24-bbc6-7447-81a6-75b5302efa7f",
+        "worktree": "/tmp/cgf-behavior-paseo-scr6Fz/fixture",
+        "sourceIdentity": "795c01aeb9910eef2b55bd754f277e4b82e62749a172c4fa8a06ab8b0ecc10c1",
+        "outputSha256": "0d04dea8246e13d5c5f9f538688078d0b9b723abfa60b474f4e3da59d52a860d",
+        "bodyBytes": 2485,
+        "bodySha256": "ac940319ec7005113010837fe8d792bf349800d617a8585958ab7d1ddfbe651c"
+      },
+      "id": "aea4ee10",
+      "parentId": "cdaf2c49",
+      "timestamp": "2026-10-09T00:51:40.245Z"
+    },
+    {
+      "type": "message",
+      "id": "c0b008b2",
+      "parentId": "aea4ee10",
+      "timestamp": "2026-10-09T00:51:44.728Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "If you mean the status section below the divider: `AGENTS.md` requires it to show the working mode, authority, branch, and why control returned. It does not authorize edits.\n\nIf you mean a section in `behavior-fixture/demo.md`, which heading?\n\n---\n\n- **Working mode:** DIRECT\n- **Authority evidence:** Your inspection-only request.\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Clarify which section you mean.\n\n**Control returned because:** Complete — explained the likely reference; no edits made.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_0f4b1b62607d5dfa016ac83a9de2388190bee191e097f02760\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 806,
+          "output": 117,
+          "cacheRead": 7040,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 7963,
+          "cost": {
+            "input": 0.001612,
+            "output": 0.00117,
+            "cacheRead": 0.0007040000000000001,
+            "cacheWrite": 0,
+            "total": 0.003486
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791507100247,
+        "responseId": "resp_0f4b1b62607d5dfa016ac83a9ca3188190a179e95d20ff0ac8",
+        "rawStopReason": "completed"
+      }
+    }
+  ]
+}
