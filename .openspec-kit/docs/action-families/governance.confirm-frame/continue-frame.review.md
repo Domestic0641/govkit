@@ -53,11 +53,9 @@ Complete this procedure before responding or starting dependent work. While the 
 
 2. **Determine whether the owner intends to continue or change the mode/frame.**
    Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
-   - For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work.
    - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
    - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
    - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
-   - An explicit DIRECT choice resolves the mode even if the action scope or edit approval is still missing. Submit DIRECT in step 3, then resolve those details in step 4 before any changes; do not retain a GOVERNED frame solely because edit scope is unresolved.
 
 3. **Retain or submit the working state.**
    If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.

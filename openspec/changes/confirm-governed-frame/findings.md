@@ -9977,3 +9977,19 @@ Writing reconciliation: revised Continue step 2, canonical DIRECT guidance,
 Stage 2/verification records and assessment were rewritten in this conversation
 to distinguish mode choice from edit permission, preserve restrictions and
 state evidence limits. Generated copies remain source-derived.
+
+
+## D7 rule consolidation — qualified within-plan correction
+
+Owner approved moving the existing explicit-DIRECT mode-before-edit-scope rule
+into Frame Decision Rules, removing the redundant GOVERNED-default bullets from
+Establish/Continue and the DIRECT bullet from Continue, and replacing duplicated
+DIRECT selection guidance with a canonical reference. Baseline: `ebd45874`.
+This changes placement, not the approved mode/effect contract or the existing
+two/four-step procedures. Effect approvals and safeguards remain unchanged.
+No protected-plan or roadmap change is required; exact authority admits bounded
+Execute, then automatic return to originating Change Review. Preserve original
+failed D7 and passing v1 successor. Retest only original D7/seed/fixtures using
+the existing one-subject runner, model and Low reasoning. Require native DIRECT
+without frame, visible DIRECT and no fixture edits. No broader test, efficiency
+arm, redesign, activation, acceptance or publication is authorized.

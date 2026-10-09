@@ -42,7 +42,6 @@ Complete this procedure before responding or starting dependent work. While the 
 
 1. **Determine the intended working mode/frame.**
    Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
-   - For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work.
    - For standalone questions or information requests outside active authorized work, select READ-ONLY.
    - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.
    - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
