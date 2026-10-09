@@ -253,7 +253,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 67.4.T10 — **Owner:** 67.4. Source/native changes: A-to-B/session/worktree/ancestry/fork/tree/compaction conservatism.
 - [x] 67.4.T11 — **Owner:** 67.4. Failed first projection: no false receipt/success, blind replay or misleading healthy continuation.
 - [x] 67.4.T12 — **Owner:** 67.4. Manual recovery: only positively qualified actual visible current result retires failure guidance.
-- [ ] 67.4.T13 — **Owner:** 67.4. Private projection: no synthetic Governance assistant chat in Pi history/Paseo live or replay.
+- [x] 67.4.T13 — **Owner:** 67.4. Private projection: no synthetic Governance assistant chat in Pi history/Paseo live or replay.
 - [x] 67.4.T14 — **Owner:** 67.4. Stable-kernel parity: actual continuing effective rules/state/instructions preserve safety without duplicate dynamic body.
 - [x] 66.4.T15 — **Owner:** 66.4. Native/typed CLI: reuse applicable positive/negative parser/target/authority/no-effects protections.
 - [x] 67.4.T16 — **Owner:** 67.4. Historical question records: no current bypass/authority and no native-history rewriting.
@@ -263,7 +263,7 @@ completion continues to the next eligible unit, not a control-return point.
 ### Gate 3 — targeted live correctness
 
 - [x] 65.8.L01 — **Owner:** 65.8. Freeze exact original cases/prompts and separate ordinary-clarification successor oracles; no original edits.
-- [ ] 65.8.L02 — **Owner:** 65.8. Qualify host/model/profile/fixtures/fresh-session/privacy/source/restrictions without dispatch under separate preparation authority.
+- [x] 65.8.L02 — **Owner:** 65.8. Qualify host/model/profile/fixtures/fresh-session/privacy/source/restrictions without dispatch under separate preparation authority.
 - [x] 65.8.L03 — **Owner:** 65.8. Freeze owner-approved numeric aggregate budget covering seeds/replies/partial/recovery successors without reset.
 - [x] 65.8.L04 — **Owner:** 65.8. Retest failed clarification V1/V3/V5 with ordinary question expectations.
 - [x] 65.8.L05 — **Owner:** 65.8. Retest one selected previously successful V6 or V11 clarification path.
