@@ -257,11 +257,7 @@ root AGENTS.md and synchronized template output through the existing managed gen
 Replace only the current opening with this exact draft; retain other shared duties.
 
 ```markdown
-For each human message, including an answer to a previous Governance question, assess the message against the current conversation, working mode, governed frame and authentic owner direction. The qualified Pi integration supplies the applicable Governance entry instructions once for each new eligible human input. Internal model and tool continuations do not trigger another Governance preparation or dynamic injection.
-
-Use the generated Frame Decision Rules and applicable working mode guidance throughout the work. Retain the existing mode/frame when it remains applicable; do not resubmit unchanged state or ask again for a decision already supplied. Submit a changed state only through current native validation. If intent or authority remains unresolved, pause dependent effects and ask the missing question.
-
-If automatic Governance instructions are unavailable or necessary current context cannot be qualified, use the existing repository-root ./osgk governance.confirm-frame (osgk.cmd on Windows) recovery route when permitted. Missing or stale instructions never grant permission.
+For each human message, follow current Governance instructions supplied by the qualified integration before answering or dependent work. If absent, await repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows).
 ```
 
 ### Establish Working State — complete replacement
@@ -271,19 +267,23 @@ Draft links below resolve from that source, not from this design.
 
 ```markdown
 # Establish Working State
+
 Use when no working state is established.
-Complete the necessary mode/frame assessment before responding or starting dependent work. Interpret the latest human message in its conversational context, including any answer to a previous Governance question.
-While required confirmation or permission is unresolved, pause dependent work. Narrow inspection needed to resolve the question may continue. Obey stops, restrictions and withdrawn permission immediately.
+
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
+
 If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
+
 1. **Determine the intended working mode/frame.**
    Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).
-   - For a standalone question or information request outside active authorized work, select READ-ONLY.
+   - For standalone questions or information requests outside active authorized work, select READ-ONLY.
    - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.
-   - Retrieve `./osgk actions facts --fact target.catalog` only when repository evidence is needed to identify or distinguish candidate targets. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
-   - If the intended mode, GOVERNED target or authorized entry/workflow remains unclear or implied, ask one direct question identifying the missing decision. No special question marker is required. Return control without beginning dependent work.
-2. **Submit the complete authorized state.**
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.
+
+2. **Submit the complete, authorized state.**
    Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
-   Apply the returned post-validation instructions and the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance). Semantic validation does not itself grant permission for effects.
+   Follow the returned instructions.
 ```
 
 ### Continue or Modify Working State — complete replacement
@@ -292,31 +292,30 @@ Source: .openspec-kit/config/agent-actions/governance/procedures/continue-or-mod
 
 ```markdown
 # Continue or Modify Working State
+
 Use when a working state is already established.
-Assess each new human message in the relevant conversation before responding or starting dependent work. Internal tool and model continuations do not themselves initiate another Governance assessment.
-While the current mode/frame, required decision or action permission is unresolved, pause dependent work. Narrow inspection needed to resolve the question may continue. Obey stops, restrictions and withdrawn permission immediately.
+
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
+
 If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
-1. **Assess the latest human message.**
-   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Continue the unresolved decision without repeating an answered question.
-   - If only requesting information, with no new direction, restriction or proposed scope change, skip to step 4 and answer under the existing mode/frame.
-   - Otherwise proceed to step 2. A message that proposes broader work while asking about its implications is not information-only.
-2. **Determine whether the mode/frame should continue or change.**
+
+1. **Assess the latest owner response.**
+   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.
+   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.
+   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.
+
+2. **Determine whether the owner intends to continue or change the mode/frame.**
    Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).
-   - Assess actual owner direction, the current frame, new restrictions, proposed scope and any missing approvals.
-   - Retrieve `./osgk actions facts --fact target.catalog` only when repository evidence is needed to distinguish the intended target. Use `--json` for material archive or source-coverage questions. Facts grant no authority.
-   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope remains unclear, ask one direct question identifying the missing owner decision. No special question marker is required.
-   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; qualify informed bounded action approval before effects.
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
+   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
+   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; obtain any missing approval for the specific changes before making them.
+
 3. **Retain or submit the working state.**
-   - If the existing mode/frame remains applicable, retain it without semantic resubmission.
-   - If the owner clearly authorizes a changed state, submit the complete state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission), with faithful authority provenance and current native validation.
-   - If the decision remains unresolved, pause dependent work and return the required question rather than submitting a guessed state.
-4. **Continue under the applicable working mode.**
-   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance).
-   - GOVERNED resumes the actual admitted workflow/gate, not the original entry as a progress cursor.
-   - OPERATE remains limited to an accepted purpose with sufficient scope and permission.
-   - DIRECT remains within its informed bounded authorization and applicable safety requirements.
-   - READ-ONLY performs no mutation or operational effects.
-   Continue safe authorized work until completion, required handoff, a genuine blocker or a missing owner decision.
+   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. Use current native validation; do not submit a guessed state while a necessary decision remains unresolved.
+
+4. **Start or continue work under the new or existing mode/frame.**
+   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.
 ```
 
 ### Shared footer instructions
@@ -339,7 +338,7 @@ Replace the paragraph beginning “For project-changing work” with the followi
 preserve the subsequent expanded-DIRECT-scope paragraph and its informed approval.
 
 ```markdown
-For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” When intent is unclear, recommend GOVERNED and clarify the intended work, target or entry rather than offering DIRECT unprompted. If the owner explicitly requests DIRECT, do not repeat the GOVERNED recommendation or mode confirmation. Informed bounded scope approval and applicable safeguards still precede effects.
+For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” When intent is unclear, recommend GOVERNED and clarify the intended work, target or entry rather than offering DIRECT unprompted. If the owner explicitly requests DIRECT, do not repeat the GOVERNED recommendation or mode confirmation. Before making changes outside governed workflows, explain the implications and obtain approval for exactly what will change, unless sufficient approval has already been given. All other applicable safeguards still apply.
 ```
 
 ### Runtime guide — human-input lifetime
@@ -967,3 +966,40 @@ response workMessage and repeated self-contained fallback. These are historical,
 not competing current requirements. Applicable independent native/source/receipt/
 privacy/target/manual-recovery safeguards remain in the current sections above.
 No captures, tests, native histories or failed outcomes are rewritten.
+
+
+## Original-plus-draft fidelity correction — CGF-FINAL-FID-01
+
+Owner requests original procedures as the baseline while incorporating requested
+plan drafts and feedback, and requires disclosure of conflicts. Exact original
+sources: commit 3c78456d53022512a658ce0d266769ba4bd74bca, governance/procedures/
+establish-frame.md and continue-or-modify-frame.md. These—not the assistant's
+unapplied three-step preview—are the correction baseline.
+
+The complete drafts above now preserve original introductions, pause/resolving
+inspection, immediate stops/restrictions/withdrawal, failure/no-blind-retry guidance,
+on-demand facts/JSON limits, submission fields and two/four-step structure.
+Incorporate final plan ordinary-answer interpretation, standalone READ-ONLY outside
+active work, natural missing-decision questions, mixed-question/new-direction
+assessment, changed/retained state, current validation, DIRECT scope qualification
+and returned instructions. Keep receiving-workflow entry/approval instruction in
+Continue with plain wording. No underlying safety requirement is removed.
+
+Three owner-feedback conflicts override draft presentation, not behavior: expanded
+AGENTS assessment/lifetime opening; internal tool/model timing in Continue; four
+mode summaries copied into Continue. Entry opening returns to the original trigger
+and existing manual retrieval, minus the retired special-answer exception. Runtime
+single-delivery implementation/reference remains unchanged. Canonical generated
+policy, shared duties, receiving gates and actual failure instructions continue to
+own their full requirements. Action procedures retain local decisions, not copies
+of working-mode guidance. Jargon is replaced with concrete approval/actions wording.
+Failure-reminder deletion was questioned, not approved; preserve the original line.
+
+Only the four named drafts change. Other final A–I drafts, documentation/source
+inventory, runtime contract, all three deltas, four gates, evidence/HA obligations,
+REG/B budgets, roadmap meaning and no-effects limits remain unchanged. Regenerate
+managed copies/action/journey/HTML views after authorized delivery, preserving all
+original source captures and preceding checkpoints. Gate 1 captures for changed
+opening/Establish/Continue/journey are superseded for current review, not erased.
+After Validation stays unchanged. Tests/fixtures/live/B/activation/publication/HA
+still require their existing gates; feedback is not changed-render approval.

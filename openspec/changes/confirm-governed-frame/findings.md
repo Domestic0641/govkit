@@ -9020,3 +9020,59 @@ is inspected, with owner/render/affected fixture evidence still pending; AE5, al
 HA labels, B observation and activation/completion remain open. No macro-task is
 closed until its full delivery/proof conditions hold. Execute is incomplete and
 therefore does not yet hand off completed delivery to Change Review.
+
+
+## CGF-FINAL-FID-01 — owner-directed original-plus-draft correction
+
+### Supplied direction and Stage 2 disposition
+
+Owner first requested original procedures with only changes requested by plan or
+feedback, then clarified: “I said you can incorporate the changes from the drafts,
+from the drafts in the plan as well. And if they conflict with my feedback, let me
+know.” Earlier feedback identifies repetitive opening, transport mechanics, mode
+summaries and jargon. Assistant's broad three-step preview was not applied or
+approved and is rejected as this correction baseline.
+
+Human input enters Plan Review Stage 2 during incomplete Execute. Authentic
+original source at 3c78456d is inspected directly, with current delivery 91f2e873
+and complete approved design drafts. Disposition **accept / plan correction**:
+rewrite only four named design drafts to original structure plus required final
+plan decisions, removing the three disclosed presentation conflicts and clarifying
+jargon. Owner's exact direction authorizes bounded reconciliation through Update ->
+Plan Review -> previously authorized Execute/render preparation. No new outcome,
+scope/controller/action/store/strategy/testing or remote authority follows.
+
+Minimum sufficiency: pure reversion loses ordinary answers/mixed direction and
+preserves the retired marker; abbreviated preview loses local original safeguards.
+Original-plus-draft edits retain all decision-bearing requirements while removing
+extra presentation/timing copies. Needed context/permission/receiving/failure/native
+protections remain because they prevent concrete unauthorized or stale work.
+No roadmap change. Original source, failed evidence, prior captures/native histories
+remain intact. Test/host behavior is not reassessed or passed here.
+
+### Update scope and actual validation
+
+Changed plan paths: design.md, tasks.md and findings/evidence owning records only.
+Drafts are complete source-edit replacements, not chat-only guidance. Proposal and
+three deltas remain accurate: same behavior/permission/native and ordinary-input
+contract; no accepted scenario/requirement operation changes, skip_specs remains
+absent/false. Exact text/source placement is the corrected protected realization.
+Already captured renders and completed document-source unit receipts are historical;
+affected source/render tasks are reopened until corrected delivery. All runtime
+code and test/protocol/budget/HA duties remain unchanged.
+
+Fresh OpenSpec 1.8.0 preflight/Doctor/Status and strict validation qualify the current
+repo-local change; Git/Paseo full-checkpoint session verification qualifies the same
+registered non-primary change/confirm-governed-frame worktree. The initial Paseo
+check used abbreviated 91f2e873 and correctly refused checkpoint-mismatch; repeating
+with the actual full SHA qualifies placement, not a bypass or a new workspace.
+Excluded .pi/ dirt is unchanged. Delta content is not mutated; direct applicability
+at prior plan remains source-identical and strict validation is repeated.
+
+Writing reconciliation: original procedures are the writing targets for agents
+choosing mode/frame and continuing authorized work; opening is an entry trigger,
+not another procedure. Exact owner draft IDs/commands/link origins/native/submission
+fields and original safety text are retained. Over-shortened alternatives omit
+local safety; use the complete original-based replacements with only named edits.
+Plain wording clarifies action approval without deleting it. No new ambiguity or
+host-success assumption is invented. No source or generated effect occurs in Update.
