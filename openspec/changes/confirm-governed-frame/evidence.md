@@ -19952,3 +19952,30 @@ DIRECT, scope-before-edits and source/fixture integrity passed. 8 requests,
 10 tools, 95,179 native tokens; estimated $0.101475. Owned
 resources cleaned up. Source/generation/OpenSpec/diff checks passed. Original
 failed v3 and passing v1 preserved; no other case/B, redesign or acceptance.
+
+
+## External review readiness and evidence accounting
+
+Latest test bundles are fully committed in `ebd45874` and `585040bb`.
+Manifest hashes and compressed files in both `cgf-direct-scope-d7-v1/` and
+`cgf-direct-scope-d7-v2/` were reverified without model dispatch. Each includes
+24 manifest-listed files, native/live/replay/provider/context records, metrics,
+frozen original cases and actual cleanup receipts. Generator check, strict
+OpenSpec validation and diff checks passed. Current CLI Apply: 112/142 complete,
+30 remaining; whole-change acceptance stays unavailable.
+
+For efficiency review, guidance-v4 and single-delivery-v6 metrics both record
+five nonzero bodies (12,194 versus 15,249 exposure bytes). Their accounting
+shows 81.6% versus 72.9% cached input share, not proof injection caused a cache
+change. See findings “Correction to the repeated-injection efficiency rationale”
+for the explicit withdrawal of unsupported B-pair repetition/savings attribution.
+The external reviewer should inspect actual request captures and distinguish
+whole-agent resource differences from delivery-only effects before recommending
+a costly static/unified-instructions candidate. No new model observation ran.
+
+Publication preparation inspected 19 unpublished commits, 389 changed blob/path
+versions (60,013,975 compressed/raw stored bytes); credential-pattern screening
+found no candidates. No unpublished .pi diff exists; local .pi dirt stays
+excluded. Exact remote ancestor/destination is qualified for one ordinary
+checkpoint publication under the owner-requested external assignment. Remote
+publication will be called successful only after independent exact-ref read-back.

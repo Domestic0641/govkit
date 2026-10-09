@@ -10019,3 +10019,85 @@ Writing reconciliation: canonical rule text, its replacement reference and
 bounded result/assessment were rewritten in this conversation to consolidate
 ownership, preserve the mode/effect distinction and avoid expanded proof claims.
 Generated copies remain source-derived.
+
+
+## External review preparation — evidence and efficiency question
+
+Owner requests external review of the current delivered changes and all evidence,
+including behavior, residual gaps and opportunities to reduce duplication. They
+also request a go/no-go recommendation on one further candidate: static rules and
+a unified branched Establish/Continue procedure in AGENTS.md or one referenced
+document, with only qualified current mode/frame and a document direction
+injected. Another round is worthwhile only for warranted token/cost savings or
+a meaningful cache benefit relative to substantial development/test burden.
+This authorizes an advisory assignment, not candidate implementation or new tests.
+
+Latest evidence is already committed: `ebd45874` (D7 wording) and `585040bb`
+(consolidated decision rules), source checkpoints `1124be09` and `4a1d4e0a`.
+All manifest hashes in both 24-file bundles and compressed captures were verified
+again; cleanup records remain valid. Existing strict OpenSpec, generator and diff
+checks pass. Current CLI Apply reports 112/142 complete, 30 remaining: the whole
+change is not delivery-complete or acceptance-ready. The completed D7 correction
+is reviewable; accumulated evidence must be challenged, not assumed to certify
+all untested conditions.
+
+### Correction to the repeated-injection efficiency rationale
+
+The completed historical guidance-v4 B and current single-delivery-v6 B each
+show five nonzero private-body requests, once per human turn. Recorded exposures
+are 12,194 and 15,249 bytes respectively. Therefore that B pair does not
+demonstrate old internal-continuation repetition, its elimination, or savings
+from eliminating it. Withdraw any interpretation of the earlier “smaller repeated
+private-body presence” wording as an observed B-pair reduction. Separate runtime
+and fixture proof of 1/0/0 delivery remains valid; code capability is not evidence
+that the historical benchmark exercised the repetition path. Ask the reviewer to
+audit the original rationale against actual historical provider/native traces.
+
+Historical v4: 166,664 total tokens, 30,414 uncached input, 134,656 cache-read,
+12 requests, SDK-estimated $0.0902336. Current v6: 227,175 total tokens,
+61,090 uncached input, 164,480 cache-read, 14 requests, estimated $0.154678.
+Cached share of input is about 81.6% versus 72.9%; this is a token-weighted
+accounting ratio, not a measured request hit rate or a cache-causation verdict.
+Instructions, document reads, tool batching, request counts and cache conditions
+differ. No efficiency improvement is demonstrated by these two whole-agent runs.
+Original A is instruction-driven Governance, not a Governance-free baseline.
+
+### Advisory focus and limits
+
+Assess actual provider-message placement, stable prefixes and whether ephemeral
+packet insertion/removal changes an otherwise reusable prefix. Do not assume
+injection inherently busts caches or that source-text relocation removes token
+exposure. AGENTS content repeats on every request; a read document stays in
+history and can add a model round trip. Distinguish total/uncached/cached tokens,
+estimated cost, latency, cache-input share and request hit rate. A larger cached
+prefix alone is not net value. Require a plausible benefit range, assumptions,
+break-even against construction/test/maintenance effort and a cheapest faithful
+next check before recommending another live comparison. “Do not explore” and
+“inconclusive; inspect existing captures first” are legitimate recommendations.
+
+Preserve native/source/session/worktree binding, compaction/missing-context refusal,
+ordinary clarification, receiving-workflow admission, exact effect permission and
+private non-chat delivery. Distinguish canonical/generated copies from redundant
+model-visible instructions. General document loading and tool batching are not
+new Governance defects. Owner deprioritized writing-process commentary; historical
+metadata failures remain recorded, not silently converted into passes. Other open
+T07/T13/L11/L12 and acceptance requirements remain open; no further test or
+architecture change occurs during handoff preparation.
+
+### Transfer qualification
+
+External Advisory's governed-agent-start route and this explicit owner assignment
+authorize one safe ordinary publication attempt of the exact checkpoint to
+origin / change/confirm-governed-frame, for independent remote inspection.
+Canonical fetch/push endpoints match Domestic0641/openspec-governance-kit; full
+remote-head listing matches prior topic `3c78456d53022512a658ce0d266769ba4bd74bca`,
+an ancestor of local HEAD. Nineteen unpublished commits and 389 changed blob/path
+versions were inspected; credential-pattern screening found no candidate secrets.
+The diff contains the intended change, evidence and guidance; no .pi changes will
+be published. Unrelated .pi dirt is excluded. This is not acceptance, default-branch
+integration, PR, force, remote deletion or authority to publish a review Issue.
+The external handoff itself stays transient, outside repository artifacts.
+
+Writing reconciliation: assignment/record text was rewritten in this conversation
+to lead with the review decision, identify exact evidence and unknowns, separate
+cache accounting from causation and make the no-new-experiment boundary explicit.
