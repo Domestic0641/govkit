@@ -18382,3 +18382,19 @@ absence from active inventory verified. No automatic retry, source correction,
 main activation or acceptance. Deterministic 57/57 remains a narrower valid result.
 A fresh, separately authorized pre-model assignment/cleanup repair is needed before
 another live attempt; unchanged approved limits and case words remain frozen.
+
+
+## One authorized behavioural successor — partial observations, terminal venue failure
+
+Owner approved bounded workspace-binding repair and one successor. Preserved v2
+pre-model local-kind correction separately; [v3 assessment](evidence/behavioral-guidance-v3/assessment.md)
+records G1.1/G1.2 correct new/existing improvement frames and no duplicate confirmation,
+with 41 cases not exercised. Next idle session received a different workspace ID at
+same unchanged checkout; guard stopped before its first prompt. Failed generation,
+not full-suite evidence. 12 model attempts/19 paired successful tools; 224,914 tokens,
+0.0867192 estimated partial-run cost; no comparative savings/reliability inference.
+Both sessions and exact owned workspace records archived; staging removed; main
+workspace/injection unchanged. No post-dispatch product/runner correction or paid
+retry. Inspect supported association and qualify two sequential idle sessions before
+any further separately authorized live successor. Historical failure and approved
+case words remain unchanged.
