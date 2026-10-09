@@ -9076,3 +9076,64 @@ fields and original safety text are retained. Over-shortened alternatives omit
 local safety; use the complete original-based replacements with only named edits.
 Plain wording clarifies action approval without deleting it. No new ambiguity or
 host-success assumption is invented. No source or generated effect occurs in Update.
+
+
+## CGF-FINAL-FID-01 bounded Plan Review — original-plus-draft fidelity
+
+Automatic Update return at exact checkpoint
+762553c690ba64befd8d6cff1b0fdc94867c502c, predecessor delivered candidate
+91f2e873e696cd0861c961a6ae69d8ff75df7e3c. Current owner explicitly confirms originals
+for three conflicts: expanded AGENTS assessment/lifetime opening, Continue internal
+model/tool timing and Continue repeated four-mode summaries. This matches corrected
+plan drafts already at 762553c6; no further protected-plan change is required.
+
+Preflight: OpenSpec 1.8.0 fresh preflight/Doctor, current Status complete artifacts
+and Apply ledger; branch/worktree/base/owner scope reliable, excluded .pi/ dirt
+unchanged. Coverage bounded; Verification rigor; context-integrated Stage 1. This
+is a wording/source-placement correction, not a fresh architecture or host review.
+Changed plan paths are known; same roadmap Item 1, requirements/three deltas/runtime
+contract/four gates/REG/B/HA and source histories remain unchanged. No isolation.
+
+Stage 1 independently compares complete original procedures at 3c78456d, current
+candidate and corrected design drafts. Originals' complete pause/resolving inspection,
+immediate stop/restriction/withdrawal, failure/no-blind-retry, on-demand facts/JSON,
+compatible entry/provenance submission and 2/4-step structures remain. Required
+ordinary-answer/natural-question/standalone READ-ONLY/mixed direction/expanded DIRECT/
+authorized changed versus retained state/current validation/returned guidance are
+incorporated without resurrecting marker/consumption. Original Continue scope and
+receiving-entry instruction is restored with plain wording; current four mode
+summaries and timing sentence are absent. Complete source-local draft locators
+supply Execute, not the rejected three-step preview. Opening returns to original
+concise trigger/manual recovery, with obsolete special-answer bypass clause removed
+under unchanged CGF-FINAL-03; this is not restoration of old native exception logic.
+
+Challenge: exact blanket reversion would retain retired protocol; ignoring drafts
+would omit mixed direction and answer continuity. Broad shortened preview removed
+original local safety and is not selected. Original plus named draft/feedback
+amendments is the smallest complete correction. No new source/controller/store/
+policy engine or proof apparatus; no changed native/permission/failure requirement.
+Shared canonical policy remains canonical, with local decision instructions retained.
+
+Stage 2: accept original-plus-draft fidelity result; no additional correction.
+No roadmap-layer effect. Supplied owner preference is resolved for each of the three
+conflicts, not a blanket instruction to abandon all drafts. Original recovery
+reminder remains because its deletion was not requested/approved and no host proof
+establishes equivalent automatic enforcement. No wording/source changes to accepted
+specs, no delta mutation/applicability change; prior direct applicability is reused
+by exact identical source and strict validation passes. skip_specs remains false.
+
+AE1/AE3 runtime candidate remains untested. AE2 target/parser basis unchanged.
+AE4 affected source/render units reopened pending corrected regeneration and owner
+review; earlier captures stay historical. AE5 live correctness/B/HA1/HA2/HA3/activation/
+publication/completion remain independent, none passed or waived here. All planned
+labels/expected results retain existing timing/method; tests are not authorized
+by this wording review. No product/source or test effect occurs in Plan Review.
+
+Result: **stable corrected plan**; existing owner Execute authority covers these
+bounded procedure/source/render corrections after fresh Execute admission. Return
+to incomplete Execute, then actual owner changed-render review before fixtures.
+No completed-delivery Change Review or acceptance shortcut. Rewrite reconciliation:
+material explanation is simplified to original text plus only named plan/feedback
+changes; complete original safety sentences, command/link tokens and source pins
+are retained for exact fidelity. This comparison is plan/source judgment only,
+not model compliance or behavior proof.
