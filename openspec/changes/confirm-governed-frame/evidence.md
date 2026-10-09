@@ -20211,3 +20211,74 @@ exact evidence bases and explicit remaining work. Task IDs, checkpoint, commands
 source-specific limitations and waived-not-passed wording were retained for fidelity.
 The ledger's original task wording is unchanged; only the five checkmarks change.
 No wording ambiguity or plan change is introduced.
+
+
+## Existing-evidence and final-source reconciliation — continued Execute
+
+### Result and applicability
+
+Owner directed continued existing-evidence closure, not another test campaign.
+This record completes C01's applicability reconciliation; it does not claim that
+all AE requirements pass or that any HA decision has occurred.
+
+| Label | Current applicability and evidence | Remaining limitation |
+| --- | --- | --- |
+| AE1 | Gate 2 final manifest: 57 runtime checks plus 5 consumer checks; first-only projection, later no-body contexts and typed routes. Current runtime and runtime-test bytes match the frozen source hashes. | SDK conditions do not prove every model judgment or delivered live-steering journey. L11 remains open. |
+| AE2 | Existing pure target/facts and native typed validation proof retained by unchanged collector/parser basis documented in CGF-C194; no collector/parser change in this run. | No new host, target or authority guarantee inferred; facts remain distinct from effect permission. |
+| AE3 | Gate 2 ordinary-input/source/native/result/manual-recovery safeguards retained on unchanged runtime; v2 ordinary clarification and v3 receiving-gate observations retain their source pins. | T07 incomplete/rejected answer behavior remains inconclusive. T13 has actual live/replay snapshot support, not universal transient-display coverage. |
+| AE4 | Current generator --check, strict validation, managed root/template parity and 44 local policy/procedure links verified. Five frozen consumer checks reused only for unchanged interfaces, with current generation inspected separately. | Old generated HTML/kernel/procedure renders are superseded by later D7 consolidation, not retroactively current; no semantic-comprehension claim. |
+| AE5 | v2/v3 live records, D7 v1/v2 successors and B v6 retain exact source-specific outcomes in CGF-C194. D7 original failure resolved narrowly; B outcomes supported descriptively. | L10 writing failure/deferment retained; L11 live steering open; no causal efficiency benefit or rollout eligibility established. |
+| HA1 | Three-action owner-management/editing observations remain for the owning review and owner. | Render approval is not independent Human Acceptance. |
+| HA2 | Ordinary clarification, permission and recovery evidence is available for owner assessment after stable review. | Execution does not infer owner acceptance from successful tests or approval to run them. |
+| HA3 | Actual-fact/source/receipt and descriptive B accounting available for inspection. | Inspection, truthful arithmetic and snapshot visibility are not an owner acceptance decision. |
+
+### D14 structural-check roll-up
+
+Current exact-version preflight and actual-session verification resumed the bound
+`400e9f80` checkpoint. Strict OpenSpec validation and current catalog generator
+--check passed. Managed root/template blocks are byte-identical. Read-only link
+inspection resolved 44 local policy/procedure links and anchors. Initial inspection
+incorrectly resolved template links relative to its storage directory; rerunning
+with its installed repository-root base resolved them all. This was an inspection
+error, not a product defect or source repair.
+
+All capture files listed in the Gate 2 manifest were independently verified for
+SHA-256 and byte size. Its runtime, runtime tests, testing guide, inventory and
+runtime guide source hashes still match. HTML, AGENTS, template and governed-routing
+hashes differ as expected after D7 consolidation; current generator/parity/link
+checks and the already recorded source-bound D7 review replace old text projections.
+Existing 5/5 consumer results are not relabelled as a fresh run.
+
+The distribution declaration remains `.openspec-kit/`, `.agents/skills/osgk-*/`,
+`osgk`, `osgk.cmd`; this continuation changes no payload membership or installer
+contract. Existing distribution proof is reused on that unchanged boundary.
+D14 closes as a structural/source-check reconciliation, not as proof of model
+behavior or whole-delivery completion. Final whitespace validation precedes commit.
+
+### Visibility evidence and remaining decisions
+
+Direct inspection of `cgf-final-live-reg-v2/assessment.json` finds eighteen actual
+live/replay observation rows with privateProjectionInChat=false; v3 has eight
+rows with privatePacketChat=false. Both ready.json records preserve exact source,
+workspace, profiles, observer hash and pre-dispatch modelCalls. B v6 also retains
+its exact ready.json source/model/profile/settings/runner bindings. These records
+are historical readiness/visibility evidence, not authority for another run.
+T13 must not be described as wholly untested. Its unresolved breadth belongs to
+owning review; no expanded continuous-UI test requirement is invented here.
+
+T07, L11, L10's failed/deferred writing result, owner transcript-review dependency
+L12, and whole-delivery macro/freeze conditions remain unresolved. C05 cannot be
+represented as a completed-delivery handoff while those conditions remain open.
+No further paid candidate or broad test rerun is recommended. Existing proof
+supports resolving review scope and exact remaining requirements before requesting
+any observation authority. L02 remains source-specific historical readiness rather
+than an unqualified readiness approval for a hypothetical new dispatch.
+
+### Writing reconciliation
+
+Same-context rewrite was invoked for this section and the owner-facing result.
+The audience is the owner and next closure/review agent. The draft's generic
+“AE/HA roll-up” was rewritten as one row per claim with evidence and limits;
+“T13 untested” was rejected in favor of actual snapshot support and unresolved
+breadth. IDs, source paths, hashes/byte-verification meaning, waiver boundaries
+and pending owner decisions are retained. No acceptance criterion is changed.

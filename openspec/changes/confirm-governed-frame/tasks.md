@@ -229,7 +229,7 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
 - [x] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
 - [x] 65.7.D13 — **Owner:** 65.7. Audit named active README/Pi/install/test/source-integrity/delta consumers; correct only contradictions/links.
-- [ ] 65.7.D14 — **Owner:** 65.7. Verify existing generation/root-template/source-integrity/links/distribution/strict OpenSpec/diff checks under admitted authority.
+- [x] 65.7.D14 — **Owner:** 65.7. Verify existing generation/root-template/source-integrity/links/distribution/strict OpenSpec/diff checks under admitted authority.
 
 ### Gate 1 — changed-render owner review
 
@@ -288,7 +288,7 @@ completion continues to the next eligible unit, not a control-return point.
 
 ### Final evidence and return
 
-- [ ] 65.8.C01 — **Owner:** 65.8. Reconcile AE1–AE5/HA1–HA3 changed/preserved applicability without invented acceptance.
+- [x] 65.8.C01 — **Owner:** 65.8. Reconcile AE1–AE5/HA1–HA3 changed/preserved applicability without invented acceptance.
 - [x] 65.8.C02 — **Owner:** 65.8. Preserve original experiments/transcripts/prompts/manifests/failed outcomes.
 - [x] 65.8.C03 — **Owner:** 65.8. Adjudicate product concerns as fixed/untested/genuinely failed/deferred, source-bound.
 - [x] 65.8.C04 — **Owner:** 65.8. Broaden tests only for named new risk/systemic targeted regression/explicit acceptance dependency.
