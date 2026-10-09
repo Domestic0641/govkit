@@ -2,39 +2,38 @@
 
 ### Requirement: Ongoing constraints do not require repeated turn-entry routing
 
-Following a supported initial-response presentation transition, entry-only Governance reassessment/routing guidance MAY retire only while current determination/result, authentic scope/restrictions and applicable shared/workflow/capability safeguards remain available or safely reconstructed before reliance. GOVERNED SHALL follow its admitted current workflow; OPERATE SHALL retain accepted-purpose operation permission/procedures; DIRECT SHALL retain informed bounded approval and triggered safeguards; READ-ONLY SHALL permit no mutation or operational effects. The footer SHALL report qualified state between turns without storing complete action scope, enforcing permission or replacing in-turn context. Assessment remains agent-owned; no mandatory completion receipt SHALL certify it. Unresolved assessment SHALL stop dependent effects. Internal steps SHALL NOT change the frame, revive revoked authority or require healthy semantic resubmission merely to acknowledge entry completion. Each ordinary new human approval SHALL receive qualification; the existing exact one-use Governance answer remains the limited exception.
+After one initial dynamic projection, subsequent internal requests SHALL rely on qualified stable kernel, current conversation/results and applicable workflow/capability instructions, not another entry/work packet or presumed memory of ephemeral text. Essential missing/stale context SHALL stop affected work or use existing qualified source/recovery. GOVERNED SHALL resume admitted current workflow; OPERATE SHALL retain accepted-purpose scope/permission; DIRECT SHALL stay within informed bounded approval; READ-ONLY SHALL have no effects. A footer SHALL report state at control return, not enforce in-turn permission or store complete scope. No completion acknowledgment or healthy unchanged semantic resubmission SHALL be required. Every newly delivered human input, including ordinary clarification answers and steering, SHALL receive ordinary assessment; internal tools/models SHALL cause none.
 
 #### Scenario: Non-governed work continues after entry
-- **WHEN** OPERATE, DIRECT or READ-ONLY continues through internal tool/model steps after entry assessment
-- **THEN** its canonical work constraints and actual owner permission remain applicable without requiring the complete Frame Decision Rules packet throughout execution
+- **WHEN** OPERATE, DIRECT or READ-ONLY continues through internal cycles
+- **THEN** stable guidance and qualified actual context preserve applicable scope/permission/no-effect restrictions without another dynamic packet
 
 #### Scenario: Footer has not yet been produced
-- **WHEN** authorized work is still inside a human turn before control return
-- **THEN** current result, owner scope/restrictions and applicable work instructions supply context; a nonexistent future footer is not treated as the instruction carrier
+- **WHEN** work continues before control return
+- **THEN** current conversation/results and applicable instructions carry constraints; a future footer is not an instruction carrier or permission
 
 #### Scenario: Compaction or resume loses necessary context
-- **WHEN** current work context is missing, conflicting or stale after compaction/resume
-- **THEN** affected effects pause and context is reconstructed/currently qualified from authentic sources without historical authority resurrection or a new memory subsystem
-
+- **WHEN** essential context is missing, inconsistent or stale
+- **THEN** affected work stops or uses qualified reconstruction/recovery, without authority resurrection or a new memory subsystem
 
 ### Requirement: Managed entry is generated and canonical safeguards remain
 
-The managed AGENTS/template entry SHALL carry the generated stable Frame Decision Rules from its canonical source and direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than independently maintained in the kernel; the stable rules are a generated copy, not a second policy owner. Absent automatic delivery SHALL require repository-root retrieval except a positively reconstructable unfinished confirmation answer. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native one-use, receiving/preflight and qualified install safeguard in its canonical owner.
+The managed AGENTS/template entry SHALL carry the generated stable Frame Decision Rules from its canonical source and direct current automatic Governance instruction use before answers/dependent work and reference shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their canonical instruction/native owners rather than independently maintained in the kernel; the stable rules are a generated copy, not a second policy owner. Absent automatic delivery SHALL require repository-root retrieval with no question-answer exception. Failed or uncertain automatic delivery SHALL pause dependent effects and permit bounded diagnosis and fresh qualification through the existing repository-root confirmation command when available; a failure notice is not a successful confirmation or permission. Work SHALL continue only when current instructions, semantic determination where required, authentic authority and existing receiving gates admit it; otherwise the concrete blocker SHALL be reported. This SHALL NOT create another mode or an exception to missing authorization. Remote-only advisory entry SHALL remain distinct. Removal SHALL preserve every applicable authority, restriction, native input/result, receiving/preflight and qualified install safeguard in its canonical owner.
 
-Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working mode guidance support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working mode guidance support minimal actions”: common plus the selected mode obligations in effective instructions, qualified actual loaded-kernel omission or qualified initial/manual self-contained serving, never repeated automatic packets. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Automatic instructions arrive
 - **WHEN** the qualified integration supplies current Governance context for a human message
 - **THEN** the agent follows those instructions and always-on workflow rules without duplicate dynamic rules when matching actual loading is qualified, or unnecessary retrieval
 
 #### Scenario: Automatic instructions are absent
-- **WHEN** no current automatic Governance instructions or reconstructable unfinished-confirmation answer exist
+- **WHEN** automatic instructions or essential current context cannot be qualified
 - **THEN** the agent awaits repository-root confirmation before dependent work
 
 #### Scenario: Automatic failure pauses work but permits bounded recovery
 - **WHEN** automatic Governance instructions fail or are uncertain for the current request
 - **THEN** affected work pauses, necessary safe diagnosis and the same qualified confirmation command remain available, and work resumes only after current confirmation and existing authority/receiving gates succeed
-- **AND** failed manual recovery reports its concrete blocker without replaying uncertain effects, reviving consumed questions or treating prior success as current permission
+- **AND** failed manual recovery reports its concrete blocker without replaying uncertain effects, inferring permission from historical question records or treating prior success as current permission
 
 ### Requirement: Frame submission syntax preserves owner authority meaning
 
@@ -99,11 +98,11 @@ Frame Decision Rules in governed-routing.md SHALL define working modes, exact ne
 
 ### Requirement: Continuation distinguishes entry authority from current workflow
 
-Ordinary messages SHALL receive applicable CGF context before the first model request without preliminary model retrieval. The generic continuation SHALL receive the established mode in Command result and use the shared Continue or Modify procedure plus references to Frame Decision Rules and AGENTS.md working mode guidance. The model assesses applicability; related questions/feedback/inspection do not themselves change state. authorizedEntry is entry authority, not progress; continue actual current governed workflow without restarting recorded entry. Permitted handoffs/reviewer choices SHALL NOT rewrite originating entry. If mode or GOVERNED target changes and the proposed new mode or GOVERNED target/workflow is not explicitly directed, explicit approval for the exact destination SHALL precede modified-state submission; merely naming a new destination is insufficient. Clear compatible entry direction for the existing target SHALL suffice without another switch confirmation. Material uncertainty SHALL use direct owner clarification or pure target evidence, with dependent effects paused and narrow resolving inspection allowed. A positive exact unconsumed native Governance question from Establish or any continuation qualifies one immediately following answer; consumption remains final after failure/interruption, unclear replies require a new question and lifecycle questions confirm normally. Missing/failed/unverifiable history requires fresh determination without invalidating sufficient current validation; receiving workflows retain scope/readiness/placement/permission gates.
+Ordinary messages SHALL receive applicable CGF context before the first model request without preliminary model retrieval. The generic continuation SHALL receive the established mode in Command result and use the shared Continue or Modify procedure plus references to Frame Decision Rules and AGENTS.md working mode guidance. The model assesses applicability; related questions/feedback/inspection do not themselves change state. authorizedEntry is entry authority, not progress; continue actual current governed workflow without restarting recorded entry. Permitted handoffs/reviewer choices SHALL NOT rewrite originating entry. If mode or GOVERNED target changes and the proposed new mode or GOVERNED target/workflow is not explicitly directed, explicit approval for the exact destination SHALL precede modified-state submission; merely naming a new destination is insufficient. Clear compatible entry direction for the existing target SHALL suffice without another switch confirmation. Material uncertainty SHALL use direct owner clarification or pure target evidence, with dependent effects paused and narrow resolving inspection allowed. Every ordinary Governance or workflow clarification answer receives normal new-input assessment against its preceding question and current conversation; clear answers are not repeated, unresolved decisions still block effects and historical consumption entries grant no bypass. Missing/failed/unverifiable history requires fresh determination without invalidating sufficient current validation; receiving workflows retain scope/readiness/placement/permission gates.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -122,7 +121,7 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 - **THEN** existing bounded fixture/action/record boundary is used without production transition command or workflow engine
 
 #### Scenario: Confirmation precedes dependent work
-- **WHEN** a new related BUILD/CHANGE question arrives outside the pending-answer exception
+- **WHEN** a new related BUILD/CHANGE question arrives including an ordinary answer to a Governance question
 - **THEN** agent receives normal pre-model confirmation context and assesses applicability before dependent operations
 
 #### Scenario: Automatic successor does not rewrite originating authority
@@ -134,12 +133,12 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 - **THEN** the answer invokes ordinary confirmation before workflow continuation, without changing the frame solely for reviewer choice
 
 #### Scenario: Entry-changing pending answer
-- **WHEN** active frame confirmation asks which lifecycle entry the owner authorizes because it cannot finish, and the direct answer grants Execute within that question
-- **THEN** that same confirmation resumes under the single-use native question lease without recursion, and any required validated establishment of Execute precedes receiving admission
+- **WHEN** a new owner message answers which lifecycle entry is authorized and clearly grants Execute for the current target
+- **THEN** ordinary new-input assessment uses the conversational answer; complete changed entry validates before independent Execute admission, without consumption or delivery bypass
 
 ### Requirement: Initial authorized-entry handoff uses the confirmed frame
 
-After Procedure A semantically validates a submitted GOVERNED determination, with native recording reported separately, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. The canonical common/matching obligations plus declared dynamic prompt, or complete self-contained fallback, SHALL provide conditional initial/new versus restored/uncertain guidance; only genuinely initial/new non-null entry invokes the validated selected skill admission path. Runtime result variants SHALL not mechanically infer that semantic distinction. Same continuing governed work restored after fresh same-work establishment SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
+After Procedure A semantically validates a submitted GOVERNED determination, with native recording reported separately, the agent SHALL distinguish initial or genuinely new destination/intentional new entry from same-work continuation restoration. The canonical common/matching obligations plus declared dynamic prompt, or qualified initial/manual self-contained serving without repeated automatic packets, SHALL provide conditional initial/new versus restored/uncertain guidance; only genuinely initial/new non-null entry invokes the validated selected skill admission path. Runtime result variants SHALL not mechanically infer that semantic distinction. Same continuing governed work restored after fresh same-work establishment SHALL resume its applicable previously current workflow/gate, preserving achieved progress and current restrictions. authorizedEntry SHALL remain entry authority, not a workflow cursor. Unreliable continuation SHALL be reconstructed from workflow-owned records, predecessor handoff, target state and current owner direction; do not default to authorizedEntry, and stop if materially ambiguous. For initial/new non-null entry, the agent SHALL read the exact selected skill now and
 enter its applicable admission path using the newest owner message and confirmed
 target/entry. Governance qualification SHALL NOT repeat absent a concrete
 contradiction exposed by the receiver. The receiver SHALL retain prerequisites,
@@ -150,8 +149,8 @@ workflow phase to equal originating authorizedEntry or rewrite it for an
 automatic canonical successor.
 
 #### Scenario: Frame confirmation clarification receives a direct answer
-- **WHEN** active frame confirmation cannot select between two governed targets and asks that exact distinction, then the owner answers only that question
-- **THEN** the same confirmation resumes without a new top-level call, performing its required establishment and handling failure truthfully
+- **WHEN** frame confirmation asks to distinguish two targets and the owner clearly answers
+- **THEN** one ordinary new-input delivery supports conversational interpretation and required changed-state validation; no repeated decision or historical-question bypass grants permission
 
 #### Scenario: Workflow question receives an owner answer
 - **WHEN** confirmation has finished and Change Initiate or another lifecycle workflow asks an authoring, approval, rejection or clarification question
@@ -229,7 +228,7 @@ Confirmation SHALL supply the selected complete procedure and relevant values; t
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -241,7 +240,7 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 #### Scenario: Only applicable mode continuation is delivered
 - **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** the matching continue-* action delivers the common Continue or Modify procedure, with Frame Decision Rules exactly once in effective instructions and common/matching mode obligations available in effective instructions; only the matching mode obligations apply, with other mode bodies absent from dynamic serving
+- **THEN** the generic Continue action delivers the common Continue or Modify procedure, with Frame Decision Rules exactly once in effective instructions and stable working mode guidance available in effective instructions; only the actual mode obligations apply, with other mode bodies absent from dynamic serving
 
 
 ### Requirement: Contextual intent judgment includes routing
@@ -319,11 +318,11 @@ Only a current GOVERNED frame SHALL supply reusable target/entry/provenance inpu
 
 ### Requirement: Current-input applicability is checked proportionately
 
-Current-input interpretation SHALL consider authentic direction, restrictions and consequential evidence before reliance. Normal Establish/continuation uses cheap required repository/worktree/branch/native binding observations, prior context and Frame Decision Rules; continuation includes only the matching mode consequences. Model interpretation MAY retrieve pure target.catalog when kind/identity/spelling/new-existing/archive/source interpretation needs evidence, not on every Establish or exact named target. GOVERNED submission independently collects/rechecks current target evidence. Complete modified state requires explicit prior-mode/target switch approval where applicable; compatible same-target entry direction needs no second switch approval. HEAD/dirt/task progress and unrelated source changes are not normal-turn authority. Native exact one-use question consumption remains the sole confirmation exception; new/unrelated/mixed intent receives normal whole-message assessment. Delivery/recording remains truthful and private; no semantic prepared prerequisite or separate observation store is introduced.
+Current-input interpretation SHALL consider authentic direction, restrictions and consequential evidence before reliance. Normal Establish/continuation uses cheap required repository/worktree/branch/native binding observations, prior context and Frame Decision Rules; continuation includes only the matching mode consequences. Model interpretation MAY retrieve pure target.catalog when kind/identity/spelling/new-existing/archive/source interpretation needs evidence, not on every Establish or exact named target. GOVERNED submission independently collects/rechecks current target evidence. Complete modified state requires explicit prior-mode/target switch approval where applicable; compatible same-target entry direction needs no second switch approval. HEAD/dirt/task progress and unrelated source changes are not normal-turn authority. Every eligible ordinary/answer/steering input receives normal whole-message assessment; internal tool/model cycles do not initiate another assessment or projection. Delivery/recording remains truthful and private; no semantic prepared prerequisite or separate observation store is introduced.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -338,8 +337,8 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 - **THEN** the integration recognizes the delivered input boundary, the agent reassesses affected Governance meaning before subsequent dependent reliance, and receiving gates apply; mechanical delivery detection certifies neither authentic permission, semantic interpretation, a new frame nor completed assessment, and does not retrospectively prevent already executing effects
 
 #### Scenario: Agent knows when to invoke confirmation
-- **WHEN** root instructions or an applicable lifecycle skill governs the response
-- **THEN** the managed trigger uses supported pre-model delivery with no ordinary model-issued retrieval; only positive native evidence of an unconsumed explicit Governance question permits single-use continuation, with whole-message assessment for material intent changes or unrelated direction
+- **WHEN** root instructions or an applicable workflow governs the response
+- **THEN** the managed entry uses one qualified initial delivery for every eligible human input including clarification answers; internal cycles receive no fresh packet, and missing essential context uses only existing qualified recovery
 
 #### Scenario: Workflow is entered during a response
 - **WHEN** the agent enters another governed workflow after confirming the frame in the same response
@@ -351,11 +350,11 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 ### Requirement: Canonical governance surfaces support rendered projections
 
-Frame Decision Rules SHALL own mode/target/entry/provenance and one semantic submission shape. Establish/common Continue or Modify SHALL own fresh/retained/modified-state procedures, approvals, clarification, evidence lookup, submission and stops; canonical generated common/mode obligations own stable current-mode/post-validation policy, and one generic post-validation procedure owns the minimal validated-state prompt with complete effective fallback. Managed root/template owns automatic entry and exact one-use clarification trigger; workflow-rules and lifecycle owners retain shared authority/scope/placement/declaration/footer and admission/progress/evidence/checkpoint/handoffs. One command descriptor SHALL route mechanical states to finite action declarations, one generic continuation referencing the shared procedure and AGENTS.md obligations. Runtime observes/validates/serves and SHALL NOT infer owner authority/current workflow or introduce a conditional renderer. Pure target facts grants no state/authority/admission. Pure formatter reports qualified disposition/location without storing Next. Assistant reporting remains distinct from tool display and grants no effect permission.
+Frame Decision Rules SHALL own mode/target/entry/provenance and one semantic submission shape. Establish/common Continue or Modify SHALL own fresh/retained/modified-state procedures, approvals, clarification, evidence lookup, submission and stops; canonical generated common/mode obligations own stable current-mode/post-validation policy, and one generic post-validation procedure owns the minimal validated-state prompt with complete effective fallback. Managed root/template owns automatic single-delivery entry and ordinary conversational clarification; workflow-rules and lifecycle owners retain shared authority/scope/placement/declaration/footer and admission/progress/evidence/checkpoint/handoffs. One command descriptor SHALL route mechanical states to finite action declarations, one generic continuation referencing the shared procedure and AGENTS.md obligations. Runtime observes/validates/serves and SHALL NOT infer owner authority/current workflow or introduce a conditional renderer. Pure target facts grants no state/authority/admission. Pure formatter reports qualified disposition/location without storing Next. Assistant reporting remains distinct from tool display and grants no effect permission.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -383,7 +382,7 @@ Documentation SHALL own writing rules. Action declarations SHALL select fixed co
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -423,7 +422,7 @@ DIRECT SHALL store only its descriptive mode, no governed target/entry/scope/gra
 
 ### Requirement: Owner-directed transitions and procedural replies preserve current permission
 
-Establish and common Continue or Modify SHALL own approval/clarification/submission steps while Frame Decision Rules defines mode/frame meaning once. Common Continue SHALL resolve uncertainty about the proposed mode/frame before seeking its required approvals; explicit owner direction for mode or GOVERNED target/entry workflow SHALL need no additional confirmation; unclear or implied new work intent SHALL be clarified before complete authorized submission. Initial establishment or unchanged mode/target needs no transition approval. A change of working mode or GOVERNED target to an inferred mode or GOVERNED target/workflow not explicitly directed by the owner SHALL require explicit owner approval for the exact proposed destination before submitting the modified state; merely naming a destination is insufficient. Explicit direction for the new mode or GOVERNED target/entry workflow SHALL require no additional confirmation; destination authority, receiving admission and action permission remain required. An explicit instruction approving that switch can supply the decision without duplicate confirmation. Clear direction for another compatible entry on the existing GOVERNED target SHALL suffice without a second mode/target approval solely for authorizedEntry. DIRECT needs a GOVERNED recommendation unless explicitly requested by the owner; outside-planning/review/acceptance explanation and informed bounded scope approval remain required before effects; one explicitly framed answer may cover switch and DIRECT. OPERATE/DIRECT retain sufficient separate exact action scope. Rejection grants no proposal authority or restored revoked permission; unclear replies require a new exact Governance question; failure/interruption never resurrects a consumed question. No reset/intermediate clear/automatic restoration/Resolve is introduced. Stops/restrictions apply immediately, including recording failure.
+Establish and common Continue or Modify SHALL own approval/clarification/submission steps while Frame Decision Rules defines mode/frame meaning once. Common Continue SHALL resolve uncertainty about the proposed mode/frame before seeking its required approvals; explicit owner direction for mode or GOVERNED target/entry workflow SHALL need no additional confirmation; unclear or implied new work intent SHALL be clarified before complete authorized submission. Initial establishment or unchanged mode/target needs no transition approval. A change of working mode or GOVERNED target to an inferred mode or GOVERNED target/workflow not explicitly directed by the owner SHALL require explicit owner approval for the exact proposed destination before submitting the modified state; merely naming a destination is insufficient. Explicit direction for the new mode or GOVERNED target/entry workflow SHALL require no additional confirmation; destination authority, receiving admission and action permission remain required. An explicit instruction approving that switch can supply the decision without duplicate confirmation. Clear direction for another compatible entry on the existing GOVERNED target SHALL suffice without a second mode/target approval solely for authorizedEntry. DIRECT needs a GOVERNED recommendation unless explicitly requested by the owner; outside-planning/review/acceptance explanation and informed bounded scope approval remain required before effects; one explicitly framed answer may cover switch and DIRECT. OPERATE/DIRECT retain sufficient separate exact action scope. Rejection grants no proposal authority or restored revoked permission; unclear replies require only the remaining ordinary direct question; failure/interruption supplies no permission and historical question records grant no exception. No reset/intermediate clear/automatic restoration/Resolve is introduced. Stops/restrictions apply immediately, including recording failure.
 
 #### Scenario: Inferred departure pending
 - **WHEN** the agent infers an unrelated activity from GOVERNED
@@ -438,8 +437,8 @@ Establish and common Continue or Modify SHALL own approval/clarification/submiss
 - **THEN** no duplicate approval ceremony is required; validated establishment precedes the new activity
 
 #### Scenario: Current exact answer
-- **WHEN** owner answers only the current question asked by unfinished frame confirmation
-- **THEN** consume that question identity once, resume the same confirmation without recursive entry and apply any required state transition; failed/interrupted processing cannot preserve that identity for another message
+- **WHEN** a new human message answers the current Governance question
+- **THEN** ordinary assessment uses the answer with its question/context, retains unchanged state without submission or validates an authorized changed state, and never infers permission from interrupted earlier processing
 
 #### Scenario: Mixed or superseded answer
 - **WHEN** reply includes new scope/restriction or refers to a superseded question
@@ -454,8 +453,8 @@ Establish and common Continue or Modify SHALL own approval/clarification/submiss
 - **THEN** only that scope continues without re-establishment, with the existing warning, informed choice and independent permission safeguards retained
 
 #### Scenario: OPERATE offers informed DIRECT
-- **WHEN** the user explicitly requests a bounded DIRECT alternative after Procedure C recommends GOVERNED for changing accepted behavior
-- **THEN** the agent explains protected implications, recommends GOVERNED and checks existing exact approval before asking; approved choice permits validated establishment, rejection preserves state without reviving revoked permission, and unclear choice remains pending
+- **WHEN** the owner explicitly requests a bounded DIRECT alternative for changing accepted behavior
+- **THEN** the agent explains implications and checks existing informed bounded scope approval without repeating GOVERNED recommendation or mode confirmation; missing effect permission still blocks work
 
 #### Scenario: READ-ONLY owner-answer outcomes
 - **WHEN** READ-ONLY continuation awaits an owner answer needed for destination authority, clarification or an informed DIRECT choice, not a separate approval merely to leave READ-ONLY
@@ -478,8 +477,8 @@ Establish and common Continue or Modify SHALL own approval/clarification/submiss
 - **THEN** no separate switch approval is requested; native validation, destination authority, receiving admission and exact action permission remain required before dependent work
 
 #### Scenario: READ-ONLY to DIRECT retains informed approval
-- **WHEN** current mode is READ-ONLY and the proposed mode is DIRECT for project-changing work
-- **THEN** no separate departure approval is required, but before project-changing effects, GOVERNED recommendation, outside-planning/review/acceptance explanation and informed bounded scope approval remain required; reuse sufficient informed approval
+- **WHEN** current mode is READ-ONLY and owner explicitly chooses DIRECT for project-changing work
+- **THEN** no repeated mode confirmation or GOVERNED recommendation is required, but concrete implications and missing informed bounded scope approval plus remaining safeguards precede effects
 
 #### Scenario: One answer covers switch and DIRECT
 - **WHEN** the question recommends GOVERNED, explains outside-planning/review/acceptance implications and asks explicit approval both to leave the current mode and take bounded DIRECT scope
@@ -506,11 +505,11 @@ workflow SHALL retain its independent gates and SHALL NOT expand authority.
 
 ### Requirement: Minimum-sufficient healthy continuation
 
-Establish SHALL use one Frame Decision Rules body and no unconditional target catalog. One generic continuation SHALL use the shared reassessment/modification procedure and reference AGENTS.md working mode guidance; other three mode bodies SHALL be absent from dynamic serving. Current state remains context and unchanged applicability needs no semantic resubmission. Mode/target switch approval must explicitly cover the exact proposed destination when the proposed new mode or GOVERNED target/workflow is inferred rather than explicitly directed; clear same-target compatible entry direction is sufficient. Direct owner clarification and pure on-demand facts address uncertainty without Resolve/prepared/full definitions or exceptional guidance. Post-validation SHALL be one generic minimal action, separate from Continue and without reassessment. GOVERNED continuation resumes actual current workflow/gates; OPERATE retains accepted-purpose operation/scope permission, DIRECT stays within informed bounded scope and new protected implications require a new decision; READ-ONLY permits no mutation/operational effects. Narrow resolving inspection may proceed while dependent effects stop. Independent native validation/receiving gates/privacy/question safeguards remain.
+Establish SHALL use one Frame Decision Rules body and no unconditional target catalog. One generic continuation SHALL use the shared reassessment/modification procedure and reference AGENTS.md working mode guidance; other three mode bodies SHALL be absent from dynamic serving. Current state remains context and unchanged applicability needs no semantic resubmission. Mode/target switch approval must explicitly cover the exact proposed destination when the proposed new mode or GOVERNED target/workflow is inferred rather than explicitly directed; clear same-target compatible entry direction is sufficient. Direct owner clarification and pure on-demand facts address uncertainty without Resolve/prepared/full definitions or exceptional guidance. Post-validation SHALL be one generic minimal action, separate from Continue and without reassessment. GOVERNED continuation resumes actual current workflow/gates; OPERATE retains accepted-purpose operation/scope permission, DIRECT stays within informed bounded scope and new protected implications require a new decision; READ-ONLY permits no mutation/operational effects. Narrow resolving inspection may proceed while dependent effects stop. Independent native validation/receiving gates/privacy/input-result safeguards remain.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -534,7 +533,7 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 #### Scenario: DIRECT scope qualification
 - **WHEN** concrete added scope leaves DIRECT applicable
-- **THEN** obtain only missing approval; new protected implications get explanation/GOVERNED recommendation/informed bounded choice without automatic re-establishment
+- **THEN** obtain only missing approval; new protected implications get explanation/informed bounded choice and GOVERNED recommendation only absent explicit DIRECT selection for that scope without automatic re-establishment
 
 #### Scenario: READ-ONLY effects or active work
 - **WHEN** standalone follow-up requires effects or belongs to active work
@@ -566,7 +565,7 @@ records and independent gates SHALL still apply.
 
 ### Requirement: Correction preserves settled Governance writing
 
-Delivery SHALL inventory the current procedure sources and relevant shared mode/target/entry/approval/clarification meaning at the qualified baseline. The owner-authorized command/action simplification MAY split materially different instructions, remove null-entry compatibility and pseudo-inputs, separate utilities, and clarify routing/observations/effects. Unaffected accurate passages SHALL retain their practical source wording. Preserve standalone READ-ONLY, informed bounded DIRECT, accepted-purpose OPERATE, current-workflow restoration, independent gates, sufficient approval, immediate holds/revocations and the pending-confirmation answer exception. No global style rewrite or universal healthy reminder is authorized. Fixed seven-procedure/variant-count constraints are superseded; changed passages SHALL carry a retained-meaning and proof-disposition explanation.
+Delivery SHALL inventory the current procedure sources and relevant shared mode/target/entry/approval/clarification meaning at the qualified baseline. The owner-authorized command/action simplification MAY split materially different instructions, remove null-entry compatibility and pseudo-inputs, separate utilities, and clarify routing/observations/effects. Unaffected accurate passages SHALL retain their practical source wording. Preserve standalone READ-ONLY, informed bounded DIRECT, accepted-purpose OPERATE, current-workflow restoration, independent gates, sufficient approval, immediate holds/revocations and ordinary conversational clarification. No global style rewrite or universal healthy reminder is authorized. Fixed seven-procedure/variant-count constraints are superseded; changed passages SHALL carry a retained-meaning and proof-disposition explanation.
 
 #### Scenario: Passage remains accurate
 - **WHEN** a frozen Governance passage has no correction-caused factual contradiction
@@ -588,29 +587,53 @@ Frame Decision Rules SHALL organize Working mode, GOVERNED frame and Submission,
 
 ### Requirement: Generated kernel presence supplies neither state nor authority
 
-A generated always-loaded rule body SHALL NOT establish current mode/frame, authentic permission, owner restrictions, workflow position or assessment completion. Each eligible human input, including delivered steering, SHALL retain current assessment under existing source/native qualification; the exact one-use answer remains the sole exception. Missing/stale rules SHALL stop dependent reliance or permit only existing qualified reconstruction/self-contained recovery. Input-assessment/transition procedures SHALL remain dynamic and manual/unqualified instructions complete, including canonical common/matching mode obligations; stable conditional mode policy MAY reside in the generated kernel without granting state or authority. Kernel presence SHALL NOT revive authority or a consumed question, remove receiving gates or substitute for current facts.
-
-Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working mode guidance support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
+Generated stable rules SHALL NOT establish current mode/frame, authentic scope/permission/restrictions, workflow position or cognitive assessment completion. Every eligible delivered human input, including ordinary clarification answers and steering, SHALL receive current assessment under independent source/native qualification with one initial dynamic projection. Internal requests SHALL NOT trigger additional dynamic packets. Stable common/mode guidance SHALL remain generated; mutable state/approvals/target evidence/workflow progress SHALL remain outside the kernel. Missing/stale essential context SHALL stop dependent effects or use existing qualified source/manual recovery; self-contained initial instructions SHALL NOT permit routine later automatic repetition or stale policy. Kernel/history/receipts/cache/validation SHALL grant no authority or question bypass. Independent receiving gates, four-mode consequences and recording/source/result uncertainty SHALL remain.
 
 #### Scenario: Matching generated rules are actually loaded
-- **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
-- **THEN** automatic delivery omits the duplicate stable body while full effective instructions retain current procedure, facts, selected consequences and all authority/qualification safeguards
+- **WHEN** actual qualified context supplies matching stable rules/guidance
+- **THEN** initial selected instructions and later qualified conversation/workflow context preserve safeguards without another dynamic Governance projection
 
 #### Scenario: Kernel is absent or loading is unqualified
-- **WHEN** matching rule loading cannot be positively established
-- **THEN** current confirmation remains self-contained without assuming disk content is visible or introducing routine mandatory retrieval
+- **WHEN** necessary stable instructions cannot be qualified
+- **THEN** existing qualified initial/manual serving or fail-closed recovery applies; missing later essential context blocks dependent effects
 
 #### Scenario: Loaded rules A differ from current source B
-- **WHEN** loaded policy is A and canonical or generated policy is B, including after body retirement or compaction
-- **THEN** stale reliance refuses or requires explicitly qualified reload/reconstruction, never silent rebind or assumed B exposure
+- **WHEN** loaded/current policy is inconsistent
+- **THEN** reliance refuses or requires qualified reconstruction/fresh session, not silent policy reload or hash-as-permission
 
 #### Scenario: New delivered input with matching kernel
-- **WHEN** a new eligible human or steering input arrives while matching stable rules are loaded
-- **THEN** current assessment still occurs under existing delivered-input/native rules, without a duplicate stable body or authority inferred from its presence
+- **WHEN** another ordinary message, clarification answer or supported steering is delivered
+- **THEN** it receives its own assessment and single initial projection; stable context does not skip qualification
 
 #### Scenario: Unresolved assessment or manual recovery
-- **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
-- **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed
+- **WHEN** necessary decision, instruction availability or permission remains unresolved
+- **THEN** effects pause and only existing qualified recovery may proceed; historical questions/consumption grant no exception
+
+### Requirement: Governance clarification follows ordinary conversational continuity
+
+The agent SHALL interpret owner answers to its unresolved Governance questions in the relevant conversation. A clear answer SHALL be used without asking the same question again. Ambiguous answers SHALL receive only the necessary further clarification. All ordinary human-input assessment, semantic validation, receiving-workflow admission and permission safeguards SHALL remain applicable. No terminal marker, native question-format prerequisite, pending-answer preparation bypass or new question-consumption write SHALL be required.
+
+Pure information questions SHALL preserve the current mode/frame unless authentic direction changes it. Mixed questions and actual new work direction SHALL NOT be treated as information-only. For project-changing work the agent SHALL recommend GOVERNED unless the owner explicitly selected DIRECT for that exact work; unclear intent SHALL be clarified without offering DIRECT unprompted. Explicit DIRECT SHALL not receive repeated mode confirmation or GOVERNED recommendation, but informed bounded effect approval and expanded-scope safeguards SHALL remain. READ-ONLY SHALL have no effects.
+
+#### Scenario: Clear answer resolves the pending decision
+- **WHEN** a new owner message clearly answers the missing mode, target, entry or scope question
+- **THEN** ordinary new-input assessment uses that answer without repetition; unchanged state stays without submission or authorized changed state validates before dependent work
+
+#### Scenario: Ambiguous answer leaves only one decision
+- **WHEN** the answer resolves some but not all necessary meaning
+- **THEN** only the remaining useful question is asked in ordinary language with the applicable footer and dependent effects remain stopped
+
+#### Scenario: Pure information preserves current work
+- **WHEN** a follow-up only requests information without new direction, restriction or scope change
+- **THEN** the applicable established mode/frame is retained without semantic resubmission
+
+#### Scenario: Mixed question expands exporter contract
+- **WHEN** the owner asks what changing every report exporter contract, removing the old format and redesigning settings would involve
+- **THEN** the agent assesses the new work direction, explains consequences, retains restrictions and asks the missing scope/mode/entry decision before broader effects; a footer recommendation alone is insufficient
+
+#### Scenario: Explicit expanded DIRECT choice
+- **WHEN** the owner explicitly chooses DIRECT for the expanded scope
+- **THEN** no repeated GOVERNED recommendation or mode confirmation occurs, but missing informed bounded scope approval and remaining safeguards still precede effects
 
 ## MODIFIED Requirements
 
@@ -636,7 +659,7 @@ old maintenance rules govern until qualified cutover, without identity spoofing.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
@@ -744,21 +767,21 @@ instructions”. Other procedure, fact, fragment and permission obligations rema
 
 ### Requirement: Canonical concise governance surfaces
 
-The kit SHALL assign one canonical owner per meaning/procedure: Frame Decision Rules for mode/target/authorized entry/provenance and submission shape; Establish for fresh-state steps; one Continue or Modify for established-state retention/modification/approval/clarification/facts/submission/stops; generated conditional common/mode obligations for current-mode consequences and admission; four separate minimal post-validation procedures for the current validated-mode next-step prompt with complete effective obligations; pure target facts for repository evidence. There SHALL be no compact/full duplicated rules, Resolve, semantic prepared state or separate enhanced/exception layer. Managed root/template owns automatic pre-model entry and exact native one-use clarification trigger; shared workflow-rules/skills/Operations/Documentation retain their independent scope/permission/placement/declaration/footer/admission/evidence/checkpoint/writing owners. Runtime finite descriptor/declarations select actual mechanical mode and existing include sections without inferring owner authority or adding conditional rendering.
+The kit SHALL assign one canonical owner per meaning/procedure: Frame Decision Rules for mode/target/authorized entry/provenance and submission shape; Establish for fresh-state steps; one Continue or Modify for established-state retention/modification/approval/clarification/facts/submission/stops; generated conditional common/mode obligations for current-mode consequences and admission; one generic minimal post-validation procedure for the current validated-mode next-step prompt with complete effective obligations; pure target facts for repository evidence. There SHALL be no compact/full duplicated rules, Resolve, semantic prepared state or separate enhanced/exception layer. Managed root/template owns automatic single-delivery entry and ordinary conversational clarification; shared workflow-rules/skills/Operations/Documentation retain their independent scope/permission/placement/declaration/footer/admission/evidence/checkpoint/writing owners. Runtime finite descriptor/declarations select actual mechanical mode and existing include sections without inferring owner authority or adding conditional rendering.
 
-Ordinary context precedes the first model request; healthy continuation needs no model retrieval/resubmission. Positive trusted native ancestry proves an exact Governance question from ordinary Establish or any continuation and one immediately following unconsumed owner reply. Identity is consumed once; success/failure/interruption/supersession cannot preserve it for another reply, while a new explicit question creates a new identity. The model judges answer versus new/unrelated intent; unverifiable/new/forked context gets normal confirmation and lifecycle questions are excluded. Missing/failed confirmation stops dependent work with no bypass. Private non-chat native assembly/receipts, source/session/worktree/ancestry/bounds and validated-result retirement remain; history/facts/branch/display/validation grant no authority.
+Each eligible ordinary input, clarification answer or delivered steering receives one preparation and first-request dynamic projection. Later internal model/tool cycles receive no fresh osgk.cgf body and healthy unchanged work needs no retrieval/resubmission. The agent interprets answers in the actual conversation and uses resolved decisions without repetition; ambiguous meaning gets only the missing ordinary question. No marker, native consumption/bypass or suspended executable procedure stack is required. Unverified/new/forked context remains conservatively qualified and interruptions grant no permission. Missing/failed confirmation stops dependent work with no bypass. Private non-chat native assembly/receipts, source/session/worktree/ancestry/bounds and validated-result retirement remain; history/facts/branch/display/validation grant no authority.
 
 Directly affected callers retain local triggers/limits and references, intentional copies stay synchronized, generated projections stay generated and actual owner/live/fixture evidence remains distinguished. Remote-only advisors retain read-only exact handoff boundaries. No unrelated wrapper rewrite, broad standards cleanup, footer interception, provider manipulation or inferred HA/default/completion authority follows.
 
 
 Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
+(qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 Omission SHALL follow governance-action-qualification's “Dynamic rule omission
 requires matching actual loaded context”; composition/parity SHALL follow
 agent-action-runtime's “Generated stable rules preserve complete effective
 instructions”. Other procedure, fact, fragment and permission obligations remain.
 
-Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working mode guidance support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
+Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working mode guidance support minimal actions”: common plus the selected mode obligations in effective instructions, qualified actual loaded-kernel omission or qualified initial/manual self-contained serving, never repeated automatic packets. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
 #### Scenario: Remote external advisor uses its handoff
 - **WHEN** an owner-operated external advisor has remote repository access but no qualified local governed runtime

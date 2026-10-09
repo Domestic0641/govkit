@@ -18480,3 +18480,212 @@ or product correction is resolved by this rewriting operation.
 
 Fresh report checks: exact-version Preflight/Doctor, generated catalog check, strict
 OpenSpec validation and diff checks passed. The [focused deterministic TAP](evidence/behavioral-report-checks.tap) again passed 57/57. [Transcript-copy checks](evidence/behavioral-report-checks.json) compare every readable JSON message payload with original captured native messages. No paid model observation or product change occurred.
+
+
+## CGF-FINAL admission and authority — 2026-10-09
+
+Owner source: “OSGK — Final Governed-Frame Simplification and Verification Handoff”
+in this conversation. Its closing no-effects statement controls the packet alone.
+The first subsequent “Yes” approves CGF-FINAL-01–05 as controlling planning meaning,
+bounded correction of the named existing plan/review/evidence files, required local
+plan validation and successor checkpoint through Plan Review, stopping before
+implementation or testing. The second “Yes” separately permits the current
+openai-codex/gpt-6.1-sol session for that same planning-only scope. Neither approval
+permits test/model dispatch, injection activation, acceptance, completion or publication.
+
+P01 admission: branch change/confirm-governed-frame; exact HEAD and immutable
+external baseline 3c78456d53022512a658ce0d266769ba4bd74bca. Git NUL worktree inventory,
+OpenSpec 1.8.0 Preflight/Doctor, schema Status/Apply and read-only Paseo
+--verify-session qualify the one registered non-primary checkout and actual
+startup/PASEO_AGENT_CWD. Status reports complete proposal/design/three deltas/tasks;
+Apply reports historical 39/55 complete, 16 pending before subordinate additions.
+Only .pi/settings.json, .pi/osgk-repair-only.ts and
+.pi/settings.before-governance-pause.json are dirty; their existing pause/repair
+state is outside the write set and will not be staged, altered or reactivated.
+No concurrent planning-file dirt is observed. Those settings do not prove host
+behavior and are not needed for plan-only structural validation.
+
+P02 routing: supplied completed-delivery feedback enters originating Change Review
+Stage 2; removal of required repeated projection and native question consumption
+changes protected requirements/design/proof, so correction belongs to Change Update
+-> Plan Review -> stop before separately authorized Execute -> originating Change
+Review after complete authorized delivery. Feedback alone did not grant correction
+permission; the two exact approvals supply the present bounded authority.
+
+Source inspection: index.ts registerActionBash currently appends selected entry or
+workMessage on each context event; prepareDelivery calls pendingQuestion and writes
+osgk.cgf-question-consumed. confirmation.mjs owns marker/consumption interpretation
+and independent nativeDeliveries receipt qualification. These are observed source
+facts, not executed host results. The adapter explicitly notes missing actual
+loaded-kernel proof. I06/T14 must establish required later instruction availability
+using supported effective context; inability to do so blocks dependent delivery,
+not grounds for a new controller or routine full-packet repetition.
+
+Scope: CGF-FINAL-01–05 planning contract and downstream realization only.
+Authority: owner approvals described above.
+Intended mutation surfaces: existing proposal.md, design.md, three specs/*/spec.md,
+tasks.md, findings.md, plan-review.md and evidence.md in this change.
+Excluded authority: implementation/generation of product views, fixture/host/model
+runs, live correctness/B measurement, activation, publication, acceptance, completion.
+Authorized sequence: Change Review Stage 2 -> Change Update -> local Plan Review
+-> stop before Execute. No broad external architecture review or isolated dispatch.
+
+Minimum sufficient result: retain current three-action/four-mode router, typed
+submission, generated stable policy and native qualification; change only projection
+lifetime and conversational clarification. Suppression alone without later essential
+context is incomplete; a full work packet on every request over-retains routing;
+ordinary replies remove marker/consumption machinery without weakening identity,
+source, target or effect checks. Existing focused proof is needed for exactly those
+changed assumptions, not a new harness or whole-suite mandate. Same Item 1 outcome;
+no roadmap strategy, dependency, status or allocation effect. Existing roadmap
+semantic question continuity remains; changed transport representation belongs here.
+
+Same-context writing reconciliation: inventory covers proposal outcome/proof,
+design execution/drafts, three normative deltas, task realization and these records.
+Reader is the owner deciding scope and the executor following repository-local
+instructions. Rewrite replaces contradictory layered mandates with a current
+execution path and source-scoped historical locators. Exact owner drafts, identifiers,
+CLI/schema values and preserved historical evidence remain unchanged. This writing
+operation grants no stability, effect permission or acceptance.
+
+
+### P04 — proposal correction receipt
+
+Source: proposal.md. Added the exact final controlling draft; independently reconciled
+AE1–AE5, HA1–HA3, four gates, B-only comparison and delivery boundary. Prior active
+correction sections are explicit source-pinned history links, not contradictory
+current mandates. Read-back/source comparison checks the two-input examples,
+no-effects approvals, three actions/four modes and preserved default-promotion gates.
+Planning receipt only; no runtime, render or behavioral proof is claimed.
+
+
+### P05 — design correction receipt
+
+Source: design.md. Replaced obsolete active instruction layers with the final
+execution contract, exact owner A–I instruction drafts, authored/generated inventory,
+J/K view/consumer obligations, runtime preservation/removal manifest and both frozen
+protocols. Requested six lifetime/kernel/recovery anchors remain current; prior
+composition/clarification draft anchors redirect to explicit source-pinned history.
+Independent target discovery, typed CLI and bounded recovery/29-row assertion
+identities are retained; index repair proposals are historical, not current oracles.
+Read-back checks distinguish before_agent_start, native context/steering, first versus
+later projection, semantic results, recording and authority. Safe continuing-context
+and batched-occurrence invariants remain explicit later qualification dependencies.
+No runtime/host proof, generated render review or paid observation is claimed.
+
+
+### P06 — runtime delta receipt
+
+Source: specs/agent-action-runtime/spec.md. Added the exact one-projection contract
+with first/later/tool/retirement/steering/duplicate/failure/missing-context scenarios;
+replaced the prospective ADDED native single-use requirement by ordinary clarification
+with resolved/retained/incomplete/rejected/withdrawn/historical/interrupted cases.
+Reconciled native history, receipt, three-action and generated-policy consumers.
+Read-back verifies independent source/result/privacy/permission protections remain;
+no accepted capability or historical test/result is rewritten. Strict validation and
+archive applicability are recorded after the complete three-delta correction.
+
+
+### P07 — qualification delta receipt
+
+Source: specs/governance-action-qualification/spec.md. Replaced loaded-context
+omission contract and ordered gate obligations; qualified first initial/manual
+serving cannot become routine later fallback. Current target/archive/entry/stability
+and native source/session/worktree/ancestry/result/receipt checks remain separate
+from projection. Removed clarification-consumption preconditions. Read-back checks
+known loaded-A/source-B refusal and no cache/hash/history authority.
+
+
+### P08 — governed-work delta receipt
+
+Source: specs/governed-work/spec.md. Added ordinary conversational clarification
+and mixed-request scenarios; removed one-use exceptions from kernel/intention/
+continuation/managed-entry and current canonical-surface behavior. Retained explicit
+DIRECT selection, informed bounded expanded scope, GOVERNED default, READ-ONLY
+no-effects and independent receiving/permission/source gates. MODIFIED requirement
+scenario names are preserved for direct accepted-spec applicability comparison;
+no canonical accepted specs are edited. Read-back checks a clear answer is not asked
+again and footer recommendation cannot replace a missing useful question.
+
+
+### P09 — task reconciliation receipt
+
+Source: tasks.md. Reconciled all 16 existing unchecked Tasks 65–67 with three actions,
+ordinary answers and first-request-only projection; preserved every checked historical
+task line. Added all 87 owner P/I/D/G/T/L/B/C subordinate units with explicit owning
+macro IDs and repository-local design/draft/protocol references. P01–P09 record
+planning completion only; no runtime/test/render/live/B/HA work is closed. P10
+review disposition stays with Review records; later authorized ledger reconciliation
+cannot manufacture a review pass. OpenSpec nested progress is checked below.
+
+
+## CGF-FINAL Change Update validation and receiver packet
+
+Actor/source: current owner-permitted Codex session; independent inspection within
+the presiding context, not an isolated reviewer or product/host execution.
+OpenSpec 1.8.0 fresh kit preflight/Doctor and Status admit this selected change.
+Strict `openspec validate confirm-governed-frame --strict` passes; `openspec show
+confirm-governed-frame --json --deltas-only` reports 96 operations: 42 runtime ADDED;
+19 qualification ADDED/8 explicit REMOVED; 23 governed-work ADDED/4 MODIFIED.
+
+Direct accepted/delta applicability comparison (not merely validator inference):
+Phase-first operating-mode routing preserves all 22 accepted scenario names with
+25 current scenarios; Canonical concise governance surfaces preserves all 17 with
+20; Owner input uses Question, Feedback, and Direction preserves all 11 with 12;
+Accepted project operation is distinct from Governance Kit development preserves
+all 4 with 7. Full corresponding bodies retain valid permission/entry/phase/receipt
+safeguards under current four-mode/schema policy; changed bodies explicitly replace
+obsolete phase labels, marker/bypass, repeated packet and duplicate recommendation
+meaning, rather than omit scenarios. All eight qualification REMOVED requirements
+have accepted counterparts and explicit reason/migration; no ADDED title collides
+with accepted requirements. No accepted-spec mutation or archive operation occurred.
+
+- governed-work: delta SHA-256 `788bcac4afc082bfc7e98d92ac25d806aa4e1a3d4e181ca4b1725e5b098476d7`; accepted SHA-256 `8ef530bdbd813a2248e24f490ab3cb2fdeb08007340728bb706e8296cd12a7f2`.
+- agent-action-runtime: delta SHA-256 `3447b84f99107bbdbd13dd2b497c93328c3f8fd0a74d769b1de6006bfbcae8f9`; accepted SHA-256 `absent (new capability)`.
+- governance-action-qualification: delta SHA-256 `da7f7486b8493b64f0a3bb6c57336d9a81e5aa43c0513804321f920d898c8fa9`; accepted SHA-256 `bebccaf88e04ad10f931e69dbbe19bf3ca591fbfcd54298d2171384d03572fea`.
+
+Focused local document inspection finds 47 live links outside complete fenced
+instruction drafts, all resolving to current files/anchors. Draft procedure links
+are intentionally relative to their declared destination owner, not design.md;
+root AGENTS anchors exist at the runtime procedure-relative paths. Two controlling
+findings links were corrected to their actual generated anchor. Git diff check
+passes after trimming two added EOF blanks. No generator, fixtures, SDK/host/live
+or model experiment was run. A temporary comparison helper had two implementation
+errors (multiline scenario-name capture and absent new capability accepted file);
+these were corrected before the actual comparison result, not product failures.
+
+Exact historical preservation check compares all 39 original checked task lines
+byte-for-byte with the first 39 current checked lines. Apply reports 48/142 complete,
+94 remaining: 16 original macro-units and 78 subordinate units including pending
+P10 ledger reconciliation; no delivery/proof unit is complete. Historical 39/55 is
+not used as the current denominator.
+
+Receiver scope: unchanged originating Change Review frame; automatic Change Update
+return to Plan Review. Exact bounded focus is CGF-FINAL-01–05, P01–P09 plan changes
+and their direct runtime/instruction/proof consequences, three delta applicability,
+Tasks 65–67 plus 87 subordinate units, AE1–AE5 and HA1–HA3 preview. Runtime source
+still implements predecessor behavior; none of the new drafts is activated.
+
+Preserved evidence: immutable baseline 3c78456d53022512a658ce0d266769ba4bd74bca,
+all historical native/result/failed transcripts/prompts/runners/settings, checked
+tasks, source-pinned prior assessments and independent native/target/CLI permission
+protections. Invalidated current proof: marker/one-use and repeated workMessage
+oracles, old changed renders, any claimed newer effective-context/behavior/cost
+result. Retained old architecture/target/typed-source proof is reusable only where
+its exact source assumptions are unchanged; no old pass certifies successor code.
+
+Dependencies/limits: actual continuing essential context and steering/batching
+remain future I06/T08/T09/T14 host proof, not assumed by plan validation. Gates 1–4
+are separate; numeric live and B limits need exact approval. All five benchmark
+outcomes precede efficiency success; old B already had five projections. No causal
+cache claim, A rerun or retry. Stop after Plan Review before Execute; no publication,
+activation, HA, acceptance, completion, external dispatch or roadmap mutation.
+
+Writing reconciliation: rewrite targets are the proposal/design/spec/task decision
+passages and this validation/handoff for the owner and implementer. Execution order
+(first input -> later context -> ordinary question -> independent gates) replaces
+conflicting stacked current drafts; exact owner decisions, command tokens, native
+identities, stable evidence/acceptance labels and historical checked text are retained
+for precision. The complete A–I drafts and J/K source inventory are directly
+repository-accessible; metadata is outside the proposed canonical prose. No unresolved
+meaning is guessed; future host availability is explicitly a proof dependency.

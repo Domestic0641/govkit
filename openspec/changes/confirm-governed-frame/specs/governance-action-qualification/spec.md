@@ -5,8 +5,8 @@
 A presentation-stage transition SHALL NOT certify completed assessment or grant permission. Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
 
 #### Scenario: Same delivery appears in another request
-- **WHEN** another provider request includes the same Governance delivery
-- **THEN** request exposure creates no new approval or permission and is counted separately from semantic assembly
+- **WHEN** an internal provider request follows the successful first projection with no new eligible human input
+- **THEN** no new dynamic Governance body is projected; static policy residency/requests are counted separately and repeated exposure or hooks create no approval or permission
 
 #### Scenario: Retired entry body leaves source evidence applicable
 - **WHEN** entry guidance retires but subsequent submission depends on its instructions
@@ -27,7 +27,7 @@ Current source-derived journey SHALL show automatic pre-model Establish delivery
 
 ### Requirement: CLI-derived target kind retains independent qualification
 
-Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and one-use question protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
 
 #### Scenario: Derived kind is not target existence
 - **WHEN** syntactically valid governed flags identify a target and entry
@@ -140,7 +140,7 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 
 ### Requirement: Presentation and direct submission preserve current qualification integrity
 
-Pure fact presentation SHALL preserve actual value/provenance/limitations and grant no semantic state or authority. Semantic submission SHALL independently validate complete current input, required location/source and GOVERNED selected target/entry/archive/stability facts. Native identity qualifies history reuse, not authority. No semantic prepared status, prior.preparation fact hash/source binding or no-state preparation is a submission prerequisite. Automatic private pre-model delivery/receipts and source identity SHALL remain, as SHALL currentDelivery retirement on successful validation, history/context checks, one-use native question/consumption and failure/no-resurrection. Source integrity changes and consequential named current recheck changes SHALL refuse without silent rebase; no public copied hash/generation token, note, hot reload or version service is introduced. Unverified history/overlap disables reuse without blocking otherwise sufficient independent current validation or claiming unproved protection.
+Pure fact presentation SHALL preserve actual value/provenance/limitations and grant no semantic state or authority. Semantic submission SHALL independently validate complete current input, required location/source and GOVERNED selected target/entry/archive/stability facts. Native identity qualifies history reuse, not authority. No semantic prepared status, prior.preparation fact hash/source binding or no-state preparation is a submission prerequisite. Automatic private pre-model delivery/receipts and source identity SHALL remain, as SHALL currentDelivery retirement on successful validation, history/context checks, ordinary input qualification and failure/no-authority-resurrection. Source integrity changes and consequential named current recheck changes SHALL refuse without silent rebase; no public copied hash/generation token, note, hot reload or version service is introduced. Unverified history/overlap disables reuse without blocking otherwise sufficient independent current validation or claiming unproved protection.
 
 #### Scenario: Bounded source integrity differs before write
 - **WHEN** loaded definition/source identity changes after loading
@@ -157,7 +157,7 @@ Pure fact presentation SHALL preserve actual value/provenance/limitations and gr
 #### Scenario: Fresh manual confirmation follows automatic failure
 - **WHEN** automatic delivery is absent, failed or uncertain and fresh manual confirmation is invoked through the existing CLI
 - **THEN** current semantic/source/native session/worktree/ancestry and relevant target/entry/archive/stability qualification apply independently; a historical frame or failure sentinel supplies no mode-switch, target-switch, entry or effect permission
-- **AND** failed-source instructions are not rebound silently, consumed questions remain consumed and unknown recording/result visibility cannot certify reusable history
+- **AND** failed-source instructions are not rebound silently, historical question records grant no bypass and unknown recording/result visibility cannot certify reusable history
 
 ### Requirement: Make fact declarations enforceable
 
@@ -364,58 +364,51 @@ Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity
 
 ### Requirement: Governance qualification uses ordered proof gates
 
-Qualification SHALL follow four owner-required gates: actual rendered Establish/four Continue/four post-validation/target facts/representative journey for explicit owner review; then focused fixtures including conditional composition/manual-injected parity and native safety; then separately authorized isolated live correctness/full trace review; then separately authorized controlled A/B after correctness and applicable footer/telemetry/readiness gates. Preparing source renders/syntax checks SHALL NOT close fixture qualification or infer owner review. Matched source/state/observations SHALL produce identical selected action/procedure/rules/facts in complete effective instructions on manual and injected paths, except explicitly enumerated truthful transport metadata; extra instructions SHALL NOT be normalized away. Each continuation SHALL share one procedure/rules once in effective instructions and only its matching dynamic fragment; post-validation only matching mode. Live chronological prompts/tools/results/replies/failures and separately labelled private context SHALL be preserved with source association and synthetic/capture distinctions. Failures, missing evidence or unreviewed owner journey fidelity SHALL stop advancement. Process/plan approval supplies no implementation/run/HA/acceptance/default authority and no automatic retry/optimization loop.
+Qualification SHALL follow four distinct gates: actual changed generated-kernel/three-action/journey renders for explicit owner review; then authorized affected deterministic/native SDK fixtures; then separately authorized frozen targeted live correctness with actual owner chronological evidence review; then one independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure. Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
 
-
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus dynamic delivery, or self-contained fallback).
-Omission SHALL follow governance-action-qualification's “Dynamic rule omission
-requires matching actual loaded context”; composition/parity SHALL follow
-agent-action-runtime's “Generated stable rules preserve complete effective
-instructions”. Other procedure, fact, fragment and permission obligations remain.
+Manual/automatic paths SHALL preserve canonical effective instruction meaning and enumerate truthful transport differences, not normalize away missing safeguards. Actual first/later request contents, delivered native identities, preparation/projection receipts and semantic results SHALL be observed separately; hooks SHALL NOT count as injections. Original prompts/failed evidence SHALL remain immutable; ordinary clarification successor oracles SHALL be separate. Aggregate live numeric limits SHALL be approved before dispatch and cover seeds/replies/partial/recovery attempts without budget reset. Full visible/native/tool/request-context evidence SHALL remain source-scoped and distinct from previews/provider acceptance. Task correctness SHALL precede an efficiency-success claim; all native token/cache/cost/time/request/tool/recovery measures and comparison limits SHALL remain truthful.
 
 #### Scenario: Mechanical parity exposes additional instructions
-- **WHEN** injected and manually invoked Governance outputs are compared under matched inputs
-- **THEN** added or missing semantic content fails the mechanical gate even if both paths use shared assembly or otherwise pass SDK delivery checks
+- **WHEN** effective manual/automatic initial or continuing instructions differ under matched qualified conditions
+- **THEN** a missing safeguard or unapproved semantic addition blocks qualification despite a shared renderer or old SDK pass
 
 #### Scenario: Owner inspects live journey fidelity
-- **WHEN** the existing approved live scenario completes after parity and qualified run admission
-- **THEN** the owner receives actual transcripts and per-turn approved-versus-observed journey evidence, with injected context separate from agent-authored responses
+- **WHEN** the separately approved targeted schedule yields actual results
+- **THEN** the owner reviews chronological prompts/responses/tool pairs/native receipts and separate private context before B measurement, without inferring HA
 
 #### Scenario: Comparative evaluation waits for transcript review
-- **WHEN** live correctness fails or the owner has not reviewed the actual transcripts for journey fidelity
-- **THEN** comparative evaluation does not start, regardless of technical completion or projected efficiency
+- **WHEN** required targeted correctness, owner behavioral review or separate B authority is absent
+- **THEN** no B dispatch occurs regardless of projected savings or planning approval
 
 #### Scenario: Owner rendered review precedes fixtures
-- **WHEN** the corrected source has generated all nine action views, pure target facts and representative journey
-- **THEN** those actual renders and each continuation's other-fragment absence are presented for explicit owner review before fixture qualification begins
-
+- **WHEN** changed kernel, three action renders and lifetime/question/steering/failure journey are captured
+- **THEN** explicit actual owner review precedes affected fixture qualification and renders are not relabeled host or behavioral proof
 
 ### Requirement: Dynamic rule omission requires matching actual loaded context
 
-Before omitting a duplicate stable rule body, supported native/context evidence SHALL positively establish which generated rules were actually loaded for the current session/worktree/context, matching current canonical and generated meaning. Disk content/hash, prior history, model assertion or cache counters alone SHALL NOT establish loaded availability. Missing/unqualified context SHALL retain complete self-contained serving; known stale loaded rules SHALL preserve refusal or explicitly qualified reload/reconstruction. Evidence SHALL remain applicable after entry retirement and SHALL be requalified when compaction/resume makes it uncertain. Existing source/native/question/receipt/target/stability protections SHALL remain. Unsupported loaded-context qualification SHALL return only the omission realization for review before adoption, with no fabricated source protection.
+Stable Governance rules in generated AGENTS SHALL supply common policy only when actual qualified host loading is established. Dynamic Governance entry instructions SHALL be sent once per eligible delivered human input, not repeatedly on later internal requests. An unqualified or missing kernel SHALL NOT be presumed available. The initial delivery MAY use existing self-contained instructions when necessary, but failure to establish essential later context SHALL stop affected work or use existing qualified recovery; it SHALL NOT silently authorize repetitive automatic injection or stale-policy reliance.
 
-Stable post-establishment/continuing policy SHALL follow agent-action-runtime’s “Stable working-state obligations support minimal actions”: common plus the selected mode obligations in effective instructions, qualified both-section loaded-kernel omission or complete self-contained fallback. Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
+A known loaded-A/current-source-B mismatch SHALL refuse or require qualified reconstruction. No source hash, cache hit or historical record SHALL grant owner authority. Source/session/worktree/ancestry, current target/archive/entry/stability, native receipt/result and uncertainty qualification SHALL remain independent of body projection. No native question consumption or terminal formatting SHALL be a precondition for an ordinary clarification answer. No policy hot reload, new receipt database/controller or routine per-turn policy reread SHALL be introduced.
 
 #### Scenario: Matching generated rules are actually loaded
-- **WHEN** supported current native evidence establishes loaded rules matching canonical and generated sources
-- **THEN** automatic delivery omits the duplicate stable body while full effective instructions retain current procedure, facts, selected consequences and all authority/qualification safeguards
+- **WHEN** supported actual context establishes matching complete generated rules/guidance
+- **THEN** initial selected delivery and subsequent stable/conversation/workflow context retain essential instructions without repeated dynamic entry/work projection
 
 #### Scenario: Kernel is absent or loading is unqualified
-- **WHEN** matching rule loading cannot be positively established
-- **THEN** current confirmation remains self-contained without assuming disk content is visible or introducing routine mandatory retrieval
+- **WHEN** essential host loading cannot be qualified
+- **THEN** existing qualified initial/manual self-contained serving is permitted, but absent essential later context stops affected work or uses qualified recovery
 
 #### Scenario: Loaded rules A differ from current source B
-- **WHEN** loaded policy is A and canonical or generated policy is B, including after body retirement or compaction
-- **THEN** stale reliance refuses or requires explicitly qualified reload/reconstruction, never silent rebind or assumed B exposure
+- **WHEN** known loaded policy A differs from relevant current source B
+- **THEN** reliance refuses or requires qualified reconstruction/fresh session; hashes and disk B cannot silently rebind policy or grant permission
 
 #### Scenario: New delivered input with matching kernel
-- **WHEN** a new eligible human or steering input arrives while matching stable rules are loaded
-- **THEN** current assessment still occurs under existing delivered-input/native rules, without a duplicate stable body or authority inferred from its presence
+- **WHEN** a clarification answer, ordinary turn or supported steering is newly delivered
+- **THEN** ordinary source/native qualification supplies one initial preparation/projection for that occurrence, without native question bypass
 
 #### Scenario: Unresolved assessment or manual recovery
-- **WHEN** assessment is unresolved or automatic delivery requires qualified manual recovery
-- **THEN** complete current instructions remain available through existing safeguards, dependent effects stop while unresolved, and no uncertain effect or consumed question is replayed
+- **WHEN** assessment, required instruction availability or authority is unresolved
+- **THEN** dependent work stops while existing bounded current-source recovery remains available when qualified; uncertain effects and historical authority are not replayed
 
 ## REMOVED Requirements
 

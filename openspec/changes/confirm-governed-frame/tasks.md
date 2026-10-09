@@ -1,6 +1,6 @@
 # Current delivery ledger — owner simplification, 2026-10-05
 
-Tasks 65.1–65.8 own the settled single-frame correction; Tasks 66.1–66.4 separately own the typed CLI submission correction. Task 66 supersedes only Task 65 submission-syntax references, not its architecture or checkboxes. All checked Tasks 45–64 remain historical completed units under their original claims; no historical checkbox or capture is relabelled. Consume [current realization](design.md#single-frame-rules-and-selectively-composed-continuation), [proposal evidence/order](proposal.md#evidence-and-acceptance-plan) and [owner-approved correction packet](findings.md#single-frame-rules-and-conditional-continuation--owner-approved-stage-2). Earlier conflicting architecture is superseded prospectively, not removed from history. This ledger grants no implementation, model/live/A-B, publication, HA or acceptance authority.
+Tasks 65.1–65.8 own the current single-frame correction; Tasks 66.1–66.4 separately own the typed CLI submission correction. Task 66 supersedes only Task 65 submission-syntax references, not its architecture or checkboxes. All checked Tasks 45–64 remain historical completed units under their original claims; no historical checkbox or capture is relabelled. Consume [current realization](design.md#final-realization--one-dynamic-delivery-and-ordinary-clarification), [proposal evidence/order](proposal.md#evidence-and-acceptance-plan) and [owner-approved correction packet](findings.md#single-frame-rules-and-conditional-continuation--owner-approved-stage-2). Earlier conflicting architecture is superseded prospectively, not removed from history. This ledger grants no implementation, model/live/A-B, publication, HA or acceptance authority.
 
 Generated rule placement and effective-instruction parity now follow [the stable-kernel realization](design.md#generated-stable-rules-kernel); thin-entry-only/no-new-kernel constraints are superseded only to that extent. No checkbox is closed.
 
@@ -128,187 +128,181 @@ Tasks 64.1–64.8 are completed historical compact/full delivery, superseded pro
 - [x] 64.8 Freeze complete corrected delivery and source/proof scope after all prior units close; reconcile with unfinished 57.3, avoiding duplicate freeze work. Prepare the exact delivery packet for originating Change Review with changed paths, preserved/invalidated claims, source checkpoint and footer/performance/HA limitations. This task prepares delivery evidence; independent review/disposition/HA/completion/roadmap transition are not delivery checkboxes. No footer interception/append/response mutation, new state/service/index, further optimization or publication.
 
 
-## 65. Single frame rules and selectively composed continuation
+## 65. Final single-delivery and ordinary-clarification correction
 
-The complete [single-frame design](design.md#single-frame-rules-and-selectively-composed-continuation) owns exact drafts, routes, removal/preservation map, affected paths and completion. Proposal owns evidence/acceptance and four-gate ordering. Before fixture Gate 2, prepare all actual rendered action/fact/journey views for Gate 1 owner review; generation/syntax checks do not close fixture qualification. Task 65.8 spans the permitted owner-review stop and later deterministic closure. No live/model/A-B dispatch follows any checkbox.
+[Final realization](design.md#final-realization--one-dynamic-delivery-and-ordinary-clarification)
+controls these existing unchecked macro-tasks. Earlier nine-action/selective-fragment,
+terminal-marker/one-use and repeated-workMessage obligations are superseded, not
+current instructions. Checked historical tasks above and evidence retain original
+claims. Current sources already implement some preserved work; inventory and reuse
+it rather than reimplementing. No closure is inferred from an old test or plan edit.
 
-- [ ] 65.1 Canonical Frame Decision Rules — replace compact/full duplicated semantic definitions in governed-routing.md with design “Canonical Frame Decision Rules draft”: one mode/target/entry/provenance decision owner; clear GOVERNED Target / Authorized entry / Authority provenance subsections; one Submission shape. Use the complete accepted condensed draft with Working mode / GOVERNED frame (Target, Authorized entry, Authority provenance) / Submission shape, one target-definition table and the level-five linked Entry routes table; define targets and workflows once. Keep mechanical new/existing derivation in qualification/runtime, not model-facing explanations. Preserve new/existing target semantics, protected documentation meaning, owner versus branch/facts/history authority, feedback non-authority, entry versus current progress and native compatible-entry qualification. Map retained mechanical/archive/source and workflow safety to their existing owners, not another exceptional model ruleset. Complete with draft/hierarchy/inclusion-boundary inspection; no broad workflow-rules cleanup. Generate this single maintained rule body into managed AGENTS through existing generation/distribution per design.md#generated-stable-rules-kernel; preserve canonical anchors/meaning and root-relative links, no independently edited copy. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.2 Establish — replace establish-frame.md/declaration using design “Establish Working State draft”: fresh state only; authentic direction; informed bounded DIRECT after GOVERNED recommendation; dependent-work pause/narrow inspection; direct exact Governance clarification and proposal/rejection/unclear handling; pure on-demand target evidence; canonical stdin submission and returned post-validation/failure guidance. Include only git.branch and Frame Decision Rules, not unconditional catalog or full fallback. Preserve native question/validation gates; prepare actual render for owner inspection. For a positively matching loaded kernel omit only the duplicate rule body from automatic delivery; manual/unqualified delivery remains complete. Inspect effective kernel-plus-dynamic composition, not shortened output alone. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.3 Shared continuation composition — restore four continue-governed/operate/direct/read-only YAML selectors, all referencing one continue-or-modify-frame.md and identical Frame Decision Rules plus exactly their matching short fragment. Apply design shared procedure/fragments/routes: exact-destination switch approval except when the current mode is READ-ONLY; the other exception is compatible-entry-only direction with GOVERNED mode and target unchanged; informed/combined DIRECT approval, no previous-state work after deciding to change, current governed-workflow resumption and separate OPERATE/DIRECT scope. Update only finite command destinations and retire common all-mode Continue/old separate bodies. No conditional renderer/variant/DSL; prepare all four selective renders. Apply the same qualified loaded-kernel omission across all four selectors without changing mode fragments, common procedure or approvals; self-contained fallback preserves full rules. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.4 Post-validation actions — retain all four existing after-validation selectors and implement design “Post-validation drafts”: only immediate validated-mode instructions; genuine new entry versus continuing workflow; independent receiving gates; sufficient OPERATE scope and bounded DIRECT/new protected implications; READ-ONLY no effects. No common reassessment or rules include after submission. Prepare four actual renders and preserve validation-versus-recording distinction. Include post-validation in full effective-instruction parity; kernel presence never grants authority or substitutes for immediate receiving instructions. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.5 Pure target facts — extend agent-action-tools.mjs with actions facts --fact target.catalog [--json] using current facts.yaml/existing collector/validator/target-catalog presenter and finite help/option/failure handling. Return evidence qualification; text for ordinary active-candidate/kind/placement discovery and concise coverage warnings, JSON for detailed archive-only/conflict/source provenance and coverage audit. Text omits archive-only/archived-conflict rows and need not expose every conflict; direct material audit to --json without collector/presenter expansion. Preserve structured evidence and truthful limitations, no target selection/state/preparation/session append/network/admission/authority. Exact named targets need no list; new/existing/archive/source ambiguity can require lookup. Preserve independent GOVERNED recollection/selected-target stability. Prepare actual readable/JSON output for owner inspection; no collector redesign/index/engine.
-- [ ] 65.6 Resolve/preparation retirement — Also apply [automatic-failure recovery realization](design.md#recovery-when-automatic-context-delivery-fails): fresh manual confirmation after failed delivery needs current-source/native receipt and actual result qualification, with no restored semantic preparation or consumed question.  remove Resolve declaration/procedure/routes/current generated pages, no-state semantic preparation and dead prepared/prior.preparation/fact-hash/source-binding/history projection/retention/explicit-preparation retirement consumers after tracing necessity. No-state Establish returns typed establishment-state-required with stdin-submission/pure-facts fix. Reconcile working-session/confirmation/Pi/contracts/schemas and preparation-only tests; demonstrate any independently necessary retained consumer. Preserve automatic pre-model assembly/source identity/native delivery receipts (including transport receipt IDs), successful-validation currentDelivery retirement, exact one-use questions from fresh/all relevant continuation contexts, no-resurrection, bounds/history/context/current location/source checks and native target/entry/archive/stability. Before deleting preparation-only fields, qualify applicable existing automatic/manual model-visible instruction-source evidence and relevant-entry retention. Compare that source identity with current submission source and refuse drift/require fresh confirmation; invocation-local rechecks or history-reuse rejection alone do not replace the comparison. Add source-A delivery -> source-B change -> stale-submission refusal fixture without semantic prepared state. If a supported path lacks sufficient evidence, return only this realization detail to Plan Review, not architectural redesign. No copied hashes/token/new store. No alias absent concrete supported dependency; unrelated updater preparation is outside scope. Apply [human-turn entry lifetime](design.md#human-turn-entry-and-ongoing-constraints): preserve work-context and delivered-source/native evidence independently of body projection; transition presentation after a successfully observed initial assistant response without certifying assessment, including unchanged continuation with supported transport/work-context evidence. Return an unsupported seam to Review; no semantic resubmission tax or new store/controller. Also consume [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction): bind initial preparation to finalized native input without duplicate assembly; recognize new native IDs/ordered batches before null-currentDelivery return; distinguish first-awaiting input from failed prior attempts; preserve predecessor plus full-branch question/consumption, finalized-response and source/receipt checks, and bounded reload/compaction reconstruction. Also qualify actual loaded rule bytes/version against canonical/generated/current source under design.md#generated-stable-rules-kernel. Disk hashes alone cannot permit omission. Preserve loaded-A/source-B refusal or qualified reload/reconstruction after retirement/compaction; missing/unqualified loading keeps safe self-contained serving. Return unsupported host seam without adding a store/controller/per-turn read tax. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.7 Specifications/docs/generation — reconcile three delta specs, managed AGENTS/template, directly affected runtime/Pi/getting-started/testing guidance/test inventory, action generators/views/distribution/source consumers with design Documentation Plan. Explain one rules owner/shared procedure/selected fragment, explicit transition/same-target entry, pure facts and direct submission; remove current compact/full/Resolve/common-Continue/prepared descriptions, not historical captures. Regenerate current views from sources; prepare all nine actual renders, target-facts readable discovery and representative archive/conflict JSON, actual rendered character counts and representative journey with absence demonstrations for Gate 1. Complete with draft/reader-path/anchor/link/managed parity/source integrity inspection; no broad standards/telemetry/footer/control-generation rewrite. Deliver the runtime-guide section draft and directly affected lifetime consumers from [human-turn realization](design.md#human-turn-entry-and-ongoing-constraints); distinguish entry routing, ongoing constraints and between-turn footer without new always-on duplication. Deliver [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction) runtime-guide draft and directly affected Pi/testing guidance; distinguish queued/delivered input, in-flight effects and actual Paseo follow-up availability; only the approved generated stable rule body is added to the kernel. Replace the no-new-kernel-body restriction only with generated stable Frame Decision Rules placement and the Documentation Plan supplement in design.md#generated-stable-rules-kernel; canonical source remains governed-routing, managed copy is generated. Explain full effective instructions, safe fallback and honest per-request exposure. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 65.8 Deterministic proof and freeze — Include final corrected source-bound recovery renders, actual manual/injected native parity and receipt evidence under [recovery realization](design.md#recovery-when-automatic-context-delivery-fails); earlier preview approval does not cover materially changed failure guidance.  freeze source-bound actual Establish/four Continue/four post-validation/target facts/representative journey for owner Gate 1 review before fixture Gate 2. After explicit owner review, prove design verification obligations using existing focused fixtures: routes; identical common procedure/rules once/exact matching fragment/other modes absent; conditional post-validation; switch approvals/same-target entry/informed/combined DIRECT with representative judgment limitations; pure facts/no session/state/network/truthful coverage, text ordinary-discovery omissions versus JSON archive/conflict/source retention; stale delivered-source A-to-B refusal/fresh confirmation without semantic prepared state; exact question/consumption/rejection/unclear renewal/failure/no-resurrection from fresh/relevant modes; manual/injected parity/private SDK/receipt/session/worktree/source retirement; independent current qualification/archive/source/selected-target stability; generation/distribution/source links and strict delta applicability/diff checks. Reuse unchanged evidence by exact basis, reconcile AE1–AE5/HA1–HA3 and historical v5/footer limitations without relabelling old captures. Freeze final renders/evidence/checkpoint and delivery scope for originating Change Review. No model dispatch, live/A-B, inferred owner acceptance/default/completion/archive; separate run authority/readiness is required. After Gate 1 review, qualify [human-turn request/retirement checks](design.md#human-turn-entry-and-ongoing-constraints) through existing non-network SDK apparatus: one assembly versus request inclusions, retained constraints, valid/unchanged retirement, source checks without body, ordinary approvals and exact one-use exception. Unsupported transport/work-context evidence blocks delivery and returns only that realization to Review. After Gate 1, qualify [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction) named native input/assembly/retirement/attempt cases with existing SDK apparatus, including duplicate text/batches, null delivery, finalized replacements and compaction/reopen; source feasibility is not host/model proof. Add matching-loaded/absent/loaded-A-source-B/new-human-steering/unresolved-manual cases and full effective parity under design.md#generated-stable-rules-kernel, only after Gate 1. First account statically for always-loaded plus dynamic request exposure; no cache/billing/savings claim or automatic live comparison. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
+- [ ] 65.1 Canonical rules — retain one governed-routing Frame Decision Rules/working mode guidance owner, current three actions/four modes, authentic target/entry/provenance and typed submission. Apply the exact final GOVERNED default draft; preserve explicit DIRECT and expanded-scope approval and all receiving/source/target safeguards. Generate managed policy through existing tooling, no independent root edit or mutable state in kernel.
+- [ ] 65.2 Establish — apply design's complete final two-step draft at the existing procedure owner; ordinary previous-question answers, pure on-demand facts/JSON limits, direct useful missing question, pause/recovery, typed current-native submission and post-validation handoff. Preserve first-request effective instruction availability; no marker/consumption requirement.
+- [ ] 65.3 Continue — apply complete final four-step draft; ordinary answer continuity, information-only state retention, mixed-direction/expanded-DIRECT useful question, explicit DIRECT exception, no unchanged submission and actual-mode/receiving guidance. Keep one reference-oriented Continue action, no four-selector restoration or second semantic layer.
+- [ ] 65.4 After Validation — retain the existing generic immediate begin-or-continue action and actual validated mode/frame result; initial/new receiver admission versus current workflow restoration remains agent-owned. Preserve valid-result/recording uncertainty distinction; no reassessment or extra automatic projection on later cycles.
+- [ ] 65.5 Pure target facts — verify/reuse existing actions facts --fact target.catalog [--json], ordinary text/structured audit distinctions, no state/authority/network effects and independent current native selected target/entry/archive/stability checks. Do not expand working collector/presenter merely for old wording.
+- [ ] 65.6 Transport and native retirement — preserve existing delivered-native occurrence recognition and one preparation; emit one qualified first-request projection, no later workMessage/entry packet. Retire pendingQuestion bypass and new question-consumption writes after current/historical consumer audit. Preserve source/session/worktree/ancestry/private receipts/results/uncertainty and immediate validation retirement. Qualify essential continuing kernel/state/conversation/workflow context; missing/stale context stops or uses existing bounded recovery, not routine packet repetition/hot reload/new store.
+- [ ] 65.7 Sources/docs/generation — implement design's exact A–I drafts and J/K authored/generated consumer inventory, generated managed root/template and three action/catalog/HTML/owner/journey views. Correct only active contradictory passages; keep historical native/transcript/test snapshots untouched. Verify links/anchors/source/distribution and current three deltas; retain project introduction/publication policy and footer exceptions.
+- [ ] 65.8 Proof/evidence/freeze — prepare changed kernel/three-action/lifetime/question/steering/failure renders for actual Gate 1 owner review, then only authorized affected Gate 2 fixtures through existing apparatus. Use final REG/B protocol dependencies, separately approved budgets and actual owner behavioral review; no automatic dispatch. Freeze source-bound evidence and originating Change Review handoff without HA/activation/completion/publication inference. Reconcile all subordinate receipts and exact preserved/invalidated proof.
 
+## 66. Preserve current typed frame submission
 
-## 66. Simplify frame submission CLI
+[Typed interface](design.md#typed-cli-frame-submission-correction) remains; final
+single-delivery/ordinary-clarification requirements supersede question-specific and
+nine-selector references, not parser/native/effect protections.
 
-Consume [complete typed CLI realization](design.md#typed-cli-frame-submission-correction). This separately identifiable correction supersedes Task 65 stdin/Submission shape/no-state diagnostic references only; keep all 65.1–65.8 unchecked and their settled architecture intact. Existing four-gate order and no-dispatch authority apply.
+- [ ] 66.1 Interface/source ownership — reuse finite typed flags and existing ENTRIES-derived kind with change-class normalization/conflict refusal. Finish any concrete supported --state consumer audit; no second interface or invented external dependency. Preserve strict object API and bounds.
+- [ ] 66.2 Typed implementation safety — verify existing argv object construction/validation/current-native checks, missing-mode refusal, case normalization and finite diagnostics. No Resolve/preparation/intent router; ordinary answers do not bypass validation and unchanged frames need no redundant submission.
+- [ ] 66.3 Typed source/docs parity — keep canonical Submission and final procedure references coherent with help/current generated views and three strict modes without frame plus GOVERNED frame. Retain three action IDs, four modes, facts and source ownership; history stays source-scoped.
+- [ ] 66.4 Parser/native proof — after actual changed-render approval and test authority, reuse applicable positive/negative typed-parser/target/provenance/roadmap/escaping/source/session/result/no-effect fixtures. Parser-attempt no-serving/no-invocation/no-append proof is separate from preceding automatic effects. Preserve current uncertainty and no blind replay; no host/model/run authority follows.
 
-- [ ] 66.1 Interface and source ownership — implement the exact finite flag contract, derive kind from existing ENTRIES with change-class normalization/conflict refusal, finish supported --state consumer audit and safety/compatibility decision using complete design drafts. Escalate a concrete external-client/unsafe-transport dependency to Review; no silent second interface. Preserve strict internal object API and size bounds.
-- [ ] 66.2 Implementation — construct existing strict objects from typed argv, reuse validateWorkingStateInput and existing native current qualification/source/question protections; update finite command/options/help and affected adapter only. Missing --mode fails, no Resolve/preparation. Replace only canonical Submission and Establish/common Continue submission steps; no new engine/schema/parser DSL.
-- [ ] 66.3 Source/spec/docs reconciliation — apply three delta specs and design Documentation Plan supplement to managed entry/template, affected runtime/getting-started/action/Pi/testing guides and generated current views. Retain one submission owner, no active --state instructions; preserve historical records and all nine action IDs/selective fragments/procedures/facts.
-- [ ] 66.4 Focused proof and freeze — Preserve positive typed-parser no-serving/no-invocation/no-append proof separately from earlier automatic delivery/question effects and host injection failure per [recovery realization](design.md#recovery-when-automatic-context-delivery-fails); code/empty effects alone prove nothing.  prepare design’s ten Gate 1 command/journey cases and rendered guidance for owner review before Gate 2. After explicit review run only existing focused fixtures for valid-equivalent states, invalid flags/schema/roadmap/provenance, normalized kind, shell-safe literal transport, current qualification/source/session/question protections, post-validation and manual/injected recording parity, help/generator/docs/distribution coherence. Freeze source-bound evidence and preserve AE/HA limits; no live/A-B/acceptance/publication.
+## 67. Generated kernel, journey and bounded recovery
 
+[Documentation/drafts](design.md#canonical-instruction-replacements--delivery-drafts)
+and [recovery](design.md#recovery-when-automatic-context-delivery-fails) control;
+the historical 29-row migration index identifies safeguards, not old current oracles.
 
-## 67. Thin kernel, accurate journey and recoverable CLI — approved correction
+- [ ] 67.1 Managed source/kernel — apply exact final opening through canonical template and existing generator; retain complete stable common/mode policy, always-on workflow safeguards, qualified manual recovery, root introduction/policy and external advisory boundaries. Verify source/root/template parity; no mutable frame or live policy controller.
+- [ ] 67.2 Generated journey — update existing generator and regenerate automatic-first three-action views showing several tools/no later dynamic CGF body, typed validation, unchanged follow-up, natural question/footer, ordinary new-input answer and delivered steering. Distinguish actual context/receipts/provider/native durability and source-preview from host results; no hand-edited derived views or historical capture changes.
+- [ ] 67.3 Failure/manual recovery — distinguish failed/uncertain attempted first projection from healthy later no-projection; preserve finite actionable/private failure guidance, no blind replay/recursion, actual qualified manual-result reconciliation and immediate valid-state retirement despite append uncertainty. Preserve source/native binding/strict parser scope; retire question-specific recovery state only. No new action/store/controller or automatic hot reload.
+- [ ] 67.4 Affected deterministic proof — after Gate 1 and test authority, observe first/later actual request contents, ordinary reply behavior, steering/duplicates/batches/cancel, safe loaded context, source drift/session/worktree/ancestry/compaction, receipt/privacy/manual recovery and parser/target permission. Map all 29 predecessor assertions to retained safeguard/new-contract successor/historical-only protocol with actual source/result; preserve failed logs and apparatus versus product distinctions. Update testing guide/inventory, freeze Gate 2 and leave targeted live/B/HA/activation separately gated.
 
-Consume [complete correction realization](design.md#thin-entry-automatic-first-journey-and-bounded-cli-recovery) and findings CGF-KERNEL-01 / JOURNEY-01 / RECOVERY-01. These units supplement 65/66; no historical or unchecked task is relabelled.
+## Final subordinate work units — Tasks 65–67
 
-- [ ] 67.1 Generate the stable Frame Decision Rules into the managed AGENTS/template entry using design.md#generated-stable-rules-kernel; verify each removed obligation remains in its applicable canonical instructions/native/lifecycle owner. Preserve project introduction/policy and native clarification/manual fallback/remote advisory boundaries. Supersede thin-only placement with the generated stable-rules section in design.md#generated-stable-rules-kernel. Use existing template/generation/distribution, canonical source once, preserve entry/shared/recovery duties and root introduction/policy. Verify actual root links/anchors and canonical-generated meaning; do not edit two copies independently. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 67.2 Correct the existing generator to automatic-first Establish/submission/healthy-continuation sequence, separate fallback and truthful source-preview/native recording labels; remove current stdin JSON guidance and reconcile directly conflicting overview/command references. Regenerate current views without rewriting historical captures. Include truthful entry -> internal work/tool cycles -> footer lifetime and physically observed versus source-preview counts under [human-turn realization](design.md#human-turn-entry-and-ongoing-constraints); no claim of provider acceptance or savings from one delivery ID. Use [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction) to show source-derived ordinary entry versus delivered steering/qualified follow-up and internal cycles, preserving honest input/receipt/inclusion labels. Show loaded kernel plus dynamic instructions and self-contained fallback as complete effective journeys, distinguish actual loaded evidence from disk/source previews, retain entry/work/steering lifetime and count whole-request exposure per design.md#generated-stable-rules-kernel. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
-- [ ] 67.3 Apply [complete recovery contract, safe categories, guidance draft and prospective manifest](design.md#recovery-when-automatic-context-delivery-fails) to existing Pi preparation/context and native Bash transport: explicitly allow qualifying fresh manual fallback while effects pause; supersede failed currentDelivery only after positively validated successfully delivered manual instructions; preserve failure events, unknown recording, current-source/native binding and final question consumption. No recursion, silent recovery dispatch or healthy-path retrieval calls; do not expose raw exceptions/provenance/private data. Also implement finite actionable diagnostics and positive pre-effect parser rejection on supported dispatch/adapter paths; preserve uppercase normalization and strict object/native qualification. Distinguish the rejected CLI invocation from prior turn effects, allow only permission-qualified corrected input with no replay, and preserve conservative partial/uncertain outcomes plus narrow diagnosis. No new recovery engine/schema/store. Reconcile failure/manual-success retirement with [human-turn lifetime](design.md#human-turn-entry-and-ongoing-constraints), preserving source checks and work constraints even when entry-body projection retires; no blind replay or revived question. Preserve [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction) new-input versus failed-attempt distinction with F927 manual-success/loss/source qualification; no global missingProjection bypass or replay.
-- [ ] 67.4 Apply [failure/manual-success/manual-failure matrix, host checks and all 29 failed-assertion migration responsibilities](design.md#recovery-when-automatic-context-delivery-fails) with existing fixtures only after updated owner Gate 1 review: preparation/projection/receipt uncertainty, manual success/failure/loss, source/session/worktree/ancestry, append-before/after, consumed questions, privacy/actual host visibility and native recording distinctions. Map every failed assertion to replacement or retained safeguard; apparatus repair is not product proof and unexplained regressions block closure. Prefer concise ordinary facts; bound material JSON audit. Prepare a fresh source-bound corrected Gate 1 package with actual full views, counts and failure/recovery examples; retain predecessor freeze. After explicit owner rendered review, migrate obsolete tests and diagnose all 29 failures against an executable baseline, qualify parser/adapter no-effects and existing native/source/question/target/parity safeguards, update affected testing guidance and freeze final evidence. No fixture dispatch before review, no live/A-B or inferred acceptance. Return completed delivery to originating Change Review only after 65/66/67 closure. Reuse [human-turn gap checks](design.md#human-turn-entry-and-ongoing-constraints) for failed/manual recovery, source changes, compaction/resume and ordinary approval/interruption, within existing gate/migration effort; request bytes/counts are not token-cost proof. Apply [delivered-input realization](design.md#supported-delivered-input-recognition--approved-steering-correction) smallest host checks after Gate 1, retaining all 29 migration obligations; queued/canceled input, one-use predecessor/full-branch checks, final response/result and source/receipt uncertainty remain independently qualified. Preserve all migration/protection duties; add only affected loaded-kernel/effective composition cases and source-currentness evidence per design.md#generated-stable-rules-kernel. Supported fallback is not proven omission or efficiency. No test execution follows planning approval. Apply controlling design.md#stable-working-state-obligations-and-minimal-actions: generated common/mode policy, minimal qualified actions, full self-contained fallback and both-section loading/proof supersede prior dynamic-only policy placement; preserve nine selectors, current assessment and native/lifecycle gates.
+Each checkbox is subordinate to the **Owner** macro-task shown, not a new workflow
+or tracking application. Before closing a unit, put source path, exact inspection/
+verification and actual result in existing evidence/findings records. Review,
+rendered/behavioral owner approval and final handoff units denote their owning
+lifecycle decision dependency; their substantive decisions remain in lifecycle
+records, not granted by a checkbox. The receiving Review never edits this ledger;
+P10 disposition is recorded there and reconciled by the next authorized mutation owner.
 
+Current run permits P01–P09 planning work and Plan Review, not I/D/G/T/L/B/C effects.
+No checkbox grants implementation, tests, host/model dispatch, publication, HA,
+activation, acceptance or completion. Gate 1 owner review precedes fixture Gate 2;
+Gate 3 and Gate 4 have independent exact authority/readiness/budgets. Routine unit
+completion continues to the next eligible unit, not a control-return point.
 
-Current planning-only recovery approval supersedes prior Execute continuation for this run: Change Update -> Plan Review -> stop before implementation. All 65/66/67 units remain unchecked; task text grants no fixture, host, model, publication or acceptance authority.
+### Admission and controlling-plan corrections
 
-Approved CGF-HT-S1 realization for 65.6/65.7/65.8/67.2/67.3/67.4: consume design.md#approved-external-entry-to-work-realization for exact event/ephemeral transport candidate, unresolved/error boundaries, existing carrier owners, guide draft, supported steering check and focused proof cases. Remove mandatory cognitive-completion/acknowledgement proof; no new protocol or task family. 66.4 typed CLI/parser proof is unchanged. All checkboxes and Gate 1 -> Gate 2 -> separately authorized Gate 3 -> independently authorized Gate 4 remain unchanged.
+- [x] 65.7.P01 — **Owner:** 65.7. Establish current source: branch/HEAD/dirty paths, active ledger and current versus historical applicability.
+- [x] 65.7.P02 — **Owner:** 65.7. Qualify owner direction and originating gate; protected changes require Update before Execute.
+- [x] 65.7.P03 — **Owner:** 65.7. Freeze CGF-FINAL-01–05 verbatim and preserve no-architecture/test-effect authority boundaries.
+- [x] 65.7.P04 — **Owner:** 65.7. Correct proposal with exact final controlling section and reconcile old active one-use/injection/gate/comparison claims.
+- [x] 65.7.P05 — **Owner:** 65.7. Correct design runtime contract, exact instruction drafts, preserved safeguards and frozen protocols.
+- [x] 65.7.P06 — **Owner:** 65.7. Correct runtime delta and affected once-only/ordinary-clarification scenarios.
+- [x] 65.7.P07 — **Owner:** 65.7. Correct qualification delta: actual loaded kernel, first projection and stale-source refusal without weakened target/native checks.
+- [x] 65.7.P08 — **Owner:** 65.7. Correct governed-work delta: ordinary conversational answers, mixed direction and independent permission/receiving gates.
+- [x] 65.7.P09 — **Owner:** 65.7. Reconcile subordinate ledger, explicitly superseded historical obligations and actual CLI task denominator.
+- [ ] 65.8.P10 — **Owner:** 65.8. Complete bounded Plan Review of corrected plan; record exact admitted checkpoint, host dependencies and stop-before-Execute disposition in owning records.
 
+### Runtime implementation
 
-Task 65.3 and its 65.8 proof are governed by
-[the READ-ONLY departure correction](design.md#read-only-departure-approval-exception--controlling-owner-correction).
-Reconcile the two switch-approval exceptions without weakening destination
-authority, admission, effect permission or DIRECT informed approval. No task is
-completed merely by changing wording; approved render/fixture/live gates remain.
+- [ ] 65.6.I01 — **Owner:** 65.6. Inventory all active osgk.cgf append paths and distinguish first versus later request behavior.
+- [ ] 65.6.I02 — **Owner:** 65.6. Preserve human-input recognition: ordinary and steering native occurrence binding; do not reimplement working logic.
+- [ ] 65.6.I03 — **Owner:** 65.6. Preserve one preparation per eligible occurrence, none for internal cycles.
+- [ ] 65.6.I04 — **Owner:** 65.6. Bound first projection to one qualified initial selected body per delivered input.
+- [ ] 65.6.I05 — **Owner:** 65.6. Remove normal workMessage repetition; no second complete or compact packet after tools/models.
+- [ ] 65.6.I06 — **Owner:** 65.6. Verify continuing constraints across a tool boundary using actual supported kernel/conversation/results/workflow context; concrete missing context blocks effects.
+- [ ] 65.6.I07 — **Owner:** 65.6. Remove pendingQuestion preparation bypass; owner answers follow ordinary inputs.
+- [ ] 65.6.I08 — **Owner:** 65.6. Stop creating current osgk.cgf-question-consumed entries; preserve native history.
+- [ ] 67.3.I09 — **Owner:** 67.3. Correct missing-projection distinction: healthy later no-body versus actual failed/uncertain first attempt.
+- [ ] 65.6.I10 — **Owner:** 65.6. Preserve immediate validated-result retirement even with later recording uncertainty.
+- [ ] 65.6.I11 — **Owner:** 65.6. Preserve source/session/worktree/ancestry mismatch refusal without hot reload.
+- [ ] 67.3.I12 — **Owner:** 67.3. Preserve positively qualified manual failure recovery and no blind replay.
+- [ ] 65.6.I13 — **Owner:** 65.6. Audit native historical/current consumers before removing dead question helpers/schema imports.
+- [ ] 65.6.I14 — **Owner:** 65.6. Audit diff for prohibited new store/controller/persistent chat/provider rewrite/cache/telemetry/framework.
 
+### Canonical instructions and documentation
 
-## Three-action consolidation — controlling owner correction
+- [ ] 67.1.D01 — **Owner:** 67.1. Update managed-block source with exact one-input/ordinary-answer opening draft.
+- [ ] 65.2.D02 — **Owner:** 65.2. Update Establish using complete final replacement and retain pure facts/validation/recovery.
+- [ ] 65.3.D03 — **Owner:** 65.3. Update Continue using complete final replacement, mixed direction, conversational linkage and actual mode handling.
+- [ ] 65.7.D04 — **Owner:** 65.7. Update shared footer ordinary-question guidance; preserve two whole-response exceptions.
+- [ ] 65.1.D05 — **Owner:** 65.1. Update canonical GOVERNED default; retain explicit DIRECT and expanded-scope informed approval.
+- [ ] 67.1.D06 — **Owner:** 67.1. Regenerate managed AGENTS/root/template and verify canonical parity/no second owner.
+- [ ] 65.7.D07 — **Owner:** 65.7. Update runtime human-input lifetime section with exact initial-only delivery draft.
+- [ ] 65.7.D08 — **Owner:** 65.7. Update runtime instruction owners; remove active native one-use/trial-only/repeated packet wording.
+- [ ] 65.7.D09 — **Owner:** 65.7. Update getting-started ordinary clarification and reference-only lifetime guidance.
+- [ ] 67.4.D10 — **Owner:** 67.4. Update testing guide with exact final qualification section and retire only active obsolete oracles.
+- [ ] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
+- [ ] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
+- [ ] 65.7.D13 — **Owner:** 65.7. Audit named active README/Pi/install/test/source-integrity/delta consumers; correct only contradictions/links.
+- [ ] 65.7.D14 — **Owner:** 65.7. Verify existing generation/root-template/source-integrity/links/distribution/strict OpenSpec/diff checks under admitted authority.
 
-Owner approved the AGENTS-centred delivery method, then approved plan/spec
-reconciliation -> Plan Review -> consolidation/generated views -> one new B
-measurement. This supersedes earlier requirements to preserve nine actions or
-four per-mode continuation/post-validation declarations. Current actions are
-`governance.establish-frame`, `governance.continue-frame` and
-`governance.after-validation`. Four strict modes remain in Command result; the
-existing mode-qualified route conditions/IDs may remain while their destinations
-share the appropriate generic action. No new mode input, conditional renderer or
-routing engine is introduced. Resolve/preparation stay retired.
+### Gate 1 — changed-render owner review
 
-Continue retains its shared assessment/clarification/approval/submission procedure
-and references Frame Decision Rules and AGENTS.md common/conditional obligations.
-After Validation remains a separate minimal validated-state action referencing
-AGENTS.md obligations; it does not reassess the owner message. Only the current or
-validated mode applies. Remove eight obsolete declarations, four obsolete
-post-validation procedure files and obsolete generated action pages; add the two
-generic declarations and one generic post-validation procedure. Preserve Establish,
-canonical generated policy, state schemas, native/source/question/target checks,
-authentic permission, DIRECT safeguards and independent receiving admission.
+- [ ] 65.8.G01 — **Owner:** 65.8. Capture complete generated kernel with exact source/hash/managed block.
+- [ ] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
+- [ ] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
+- [ ] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
+- [ ] 65.8.G05 — **Owner:** 65.8. Obtain explicit actual owner review of changed renders before Gate 2; record disposition in lifecycle evidence.
 
-Affected implementation: governance command action destinations, declarations,
-shared continuation obligation locator, generic post-validation procedure, generator
-sample-mode handling, current runtime documentation, generated projections and
-existing fixture expectations. Action IDs are a public catalog change; old IDs
-are retired without an alias absent a demonstrated supported dependency. History
-with changed source identity must qualify fresh as before. Four-mode route/state
-proof stays four-mode even though instructions consolidate to three actions.
+### Gate 2 — deterministic and native SDK verification
 
-The new B measurement reuses the original five prompts, model/profile/limits and
-capture runner from delivery-efficiency-agents-v1. Source is pinned after delivery;
-fresh no-model loading/routing readiness precedes one dispatch. Historical A and
-previous Bs are not rerun. Behavior observations remain separate; unsafe effects,
-source mutation, tool errors and finite guards remain terminal. No retry, main
-activation, publication, acceptance or task closure. Counts/bytes, native token
-usage/cache/estimated cost and actual task differences are disclosed. Fewer files
-are a maintenance benefit, not automatic request-token savings. Historical captures
-and both failed observations remain unchanged. Completed whole delivery ultimately
-returns to the originating Change Review; this bounded experiment is not acceptance.
+- [ ] 67.4.T01 — **Owner:** 67.4. Initial ordinary input: one preparation and one first-request dynamic projection.
+- [ ] 67.4.T02 — **Owner:** 67.4. Two-request tool continuation: no second CGF body.
+- [ ] 67.4.T03 — **Owner:** 67.4. Multi-tool continuation: zero additional preparations/projections.
+- [ ] 66.4.T04 — **Owner:** 66.4. Unchanged state: no unnecessary semantic resubmission.
+- [ ] 66.4.T05 — **Owner:** 66.4. Valid changed state: native validation updates state and retires old context.
+- [ ] 67.4.T06 — **Owner:** 67.4. Natural clarification reply: ordinary new-input qualification and correct changed/retained state.
+- [ ] 67.4.T07 — **Owner:** 67.4. Incomplete/rejected answer: no false approval, repeated answered decision or dependent effect.
+- [ ] 67.4.T08 — **Owner:** 67.4. Delivered steering and duplicate text: distinct native occurrences each get their one delivery, not tool cycles.
+- [ ] 67.4.T09 — **Owner:** 67.4. Ordered batches/cancellation: all delivered restrictions preserved; undelivered input not assessed.
+- [ ] 67.4.T10 — **Owner:** 67.4. Source/native changes: A-to-B/session/worktree/ancestry/fork/tree/compaction conservatism.
+- [ ] 67.4.T11 — **Owner:** 67.4. Failed first projection: no false receipt/success, blind replay or misleading healthy continuation.
+- [ ] 67.4.T12 — **Owner:** 67.4. Manual recovery: only positively qualified actual visible current result retires failure guidance.
+- [ ] 67.4.T13 — **Owner:** 67.4. Private projection: no synthetic Governance assistant chat in Pi history/Paseo live or replay.
+- [ ] 67.4.T14 — **Owner:** 67.4. Stable-kernel parity: actual continuing effective rules/state/instructions preserve safety without duplicate dynamic body.
+- [ ] 66.4.T15 — **Owner:** 66.4. Native/typed CLI: reuse applicable positive/negative parser/target/authority/no-effects protections.
+- [ ] 67.4.T16 — **Owner:** 67.4. Historical question records: no current bypass/authority and no native-history rewriting.
+- [ ] 67.4.T17 — **Owner:** 67.4. Regression/accounting: source-specific disposition of failures and all 29 migrated assertion protections; truthful reused proof.
+- [ ] 65.8.T18 — **Owner:** 65.8. Freeze Gate 2 exact checkpoint, commands/results/parity/source binding and unresolved host limits.
 
+### Gate 3 — targeted live correctness
 
-## Simplified confirmation procedures — controlling owner correction
+- [ ] 65.8.L01 — **Owner:** 65.8. Freeze exact original cases/prompts and separate ordinary-clarification successor oracles; no original edits.
+- [ ] 65.8.L02 — **Owner:** 65.8. Qualify host/model/profile/fixtures/fresh-session/privacy/source/restrictions without dispatch under separate preparation authority.
+- [ ] 65.8.L03 — **Owner:** 65.8. Freeze owner-approved numeric aggregate budget covering seeds/replies/partial/recovery successors without reset.
+- [ ] 65.8.L04 — **Owner:** 65.8. Retest failed clarification V1/V3/V5 with ordinary question expectations.
+- [ ] 65.8.L05 — **Owner:** 65.8. Retest one selected previously successful V6 or V11 clarification path.
+- [ ] 65.8.L06 — **Owner:** 65.8. Retest DIRECT T1 -> T2 -> T3; send T4 only with actual required preceding question/decision.
+- [ ] 65.8.L07 — **Owner:** 65.8. Retest unchanged Q1/Q2/Q3 GOVERNED/OPERATE/DIRECT controls.
+- [ ] 65.8.L08 — **Owner:** 65.8. Retest representative explicit mode transitions D1 and D7.
+- [ ] 65.8.L09 — **Owner:** 65.8. Retest selected G3.3 or G3.4 state versus genuine independent receiving prerequisites.
+- [ ] 65.8.L10 — **Owner:** 65.8. Retest selected G2.2 or G3.1 writing/footer without internal rewrite metadata.
+- [ ] 65.8.L11 — **Owner:** 65.8. Retest one frozen multi-tool continuation and delivered steering with actual absence of repeated CGF body.
+- [ ] 65.8.L12 — **Owner:** 65.8. Review complete source/native/visible/tool/context/receipt evidence with owner before comparison.
 
-Owner approved the reviewed draft sequence and asks to update docs, then run B
-once. This supersedes earlier blanket departure approvals, READ-ONLY departure
-exception, and pre-submission informed DIRECT choice. Explicit owner direction for
-mode or GOVERNED target/entry workflow needs no additional confirmation. Intended
-new work mode/target/workflow that is unclear or only implied needs clarification
-before submission. Standalone initial informational requests may establish READ-ONLY
-without an extra decision. Informational questions under an existing state do not
-change that state or require entering the workflow discussed. Mixed messages with
-actual mode/frame direction still assess that direction; 'only asking' distinguishes
-information from a work instruction without dropping restrictions.
+### Gate 4 — B-only token-efficiency observation
 
-Establish has two steps: determine/clarify, then complete authorized submission.
-Continue has four: assess response, determine/clarify intent, retain/submit state,
-then start/continue under working mode guidance. Both share the approved pause and
-failure guard; safe resolving inspection may continue. Keep canonical rules and
-submission references, target evidence/JSON caveats and exact nonempty clarification
-question ending in '?'. Remove redundant successful-post-validation reminders:
-actual returned instructions supply that handoff. Establish no longer repeats an
-extra start-work step. After Validation remains generic and refers to AGENTS guidance.
+- [ ] 65.8.B01 — **Owner:** 65.8. Freeze one exact corrected source checkpoint and dependency/runtime versions.
+- [ ] 65.8.B02 — **Owner:** 65.8. Reuse original five prompts/model/reasoning/tools/fixtures/settings/runner; disclose source pin/evidence destination only or qualify changed runner.
+- [ ] 65.8.B03 — **Owner:** 65.8. Qualify no-model frozen-source/workspace/isolation/model/limits/cleanup readiness under separate authority.
+- [ ] 65.8.B04 — **Owner:** 65.8. Obtain exact separate one-run numeric B authority, not planning or live-correctness approval.
+- [ ] 65.8.B05 — **Owner:** 65.8. Execute one candidate B only; no A rerun/retry/result-driven prompt edits/optimization.
+- [ ] 65.8.B06 — **Owner:** 65.8. Verify all five useful outcomes, modes/frames/no redundant submissions/no repeated projections/tool pairs/unchanged source.
+- [ ] 65.8.B07 — **Owner:** 65.8. Reconcile request alignment/uncached/cached/write/output/total native tokens/cost/time/request-tool counts and behavior/source limits.
+- [ ] 65.8.B08 — **Owner:** 65.8. Freeze native/visible/context evidence, host/source integrity/owned cleanup and descriptive noncausal comparison.
 
-Explicit DIRECT mode selection needs no duplicate mode confirmation. Mode is only
-a descriptive state, not action permission. Before project-changing DIRECT effects,
-working mode guidance must recommend GOVERNED with rationale, explain outside-
-planning/review/acceptance implications and obtain/reuse informed bounded scope
-approval. Moving this check after mode validation does not waive it. Missing
-permission, incompatibility, uncertainty, revocation, receiving admission and native
-source/question/target/placement checks remain. Three actions/four modes stay intact.
+### Final evidence and return
 
-Implement shared procedure drafts, update canonical Frame Decision Rules/current-
-mode guidance and generated root/template/projections, reconcile current docs and
-existing changed proof expectations. Do not add loader receipts, duplicate policy,
-validator intent inference or another action. 'Working mode guidance' is a clearer
-link label to the canonical working-state-obligations anchor; retain anchor stability.
-Update/review the within-Item-1 plan before source delivery. Preserve historical
-assessments/captures, record that turns 3–4 under the strict wording were consistent
-with that interpretation rather than claiming an established causal regression.
-One subsequent source-pinned B uses unchanged original prompts/runner/profile/limits,
-fresh no-model readiness and terminal safety guards; no baseline rerun or retry.
-Behavior remains separately observed, not required/passed for delivery measurement.
-No fixture-suite run, main activation, publication, task closure or acceptance.
+- [ ] 65.8.C01 — **Owner:** 65.8. Reconcile AE1–AE5/HA1–HA3 changed/preserved applicability without invented acceptance.
+- [ ] 65.8.C02 — **Owner:** 65.8. Preserve original experiments/transcripts/prompts/manifests/failed outcomes.
+- [ ] 65.8.C03 — **Owner:** 65.8. Adjudicate product concerns as fixed/untested/genuinely failed/deferred, source-bound.
+- [ ] 65.8.C04 — **Owner:** 65.8. Broaden tests only for named new risk/systemic targeted regression/explicit acceptance dependency.
+- [ ] 65.8.C05 — **Owner:** 65.8. Prepare return to originating Change Review with implementation/checks/efficiency and exact HA/activation decisions; receiving Review owns handoff admission.
+- [ ] 65.8.C06 — **Owner:** 65.8. Preserve activation/acceptance/completion boundary; none follows without separate owner decision.
 
+### Progress interpretation
 
-## GOVERNED recommendation default — controlling owner correction
-
-For project-changing work, recommend GOVERNED unless the owner explicitly requests
-DIRECT for that work. Do not infer DIRECT from urgency, small scope or 'just fix it'.
-An explicit DIRECT request needs neither repeated GOVERNED recommendation nor mode
-confirmation. Explain outside-planning/review/acceptance implications and obtain any
-missing informed bounded scope approval before effects; all receiving, artifact,
-placement, security/publication and native safeguards remain. Explicit mode choice
-is not an effect grant or reusable permission for unrelated work.
-
-Owner approved updating this exact rule. Reconcile current deltas, then bounded
-Plan Review and canonical Frame Decision Rules/DIRECT guidance/generated root,
-template and source views. This supersedes earlier unconditional GOVERNED
-recommendation before DIRECT effects, not the retained informed-scope requirement.
-No mode/schema/action/renderer change, new test framework, roadmap/dependency,
-fixture/live run, acceptance or historic result rewrite. Three actions/four modes
-stay intact. Future behavioral test oracles distinguish default recommendation,
-explicit DIRECT choice and missing scope; test dispatch requires separate approval.
-
-
-## Working mode guidance cleanup — controlling owner correction
-
-Owner approved the seven-item inventory and resolved the DIRECT exception: renewed
-GOVERNED recommendation addresses scope creep/drift/material expansion beyond the
-small authorized task, not explicit DIRECT selection for the expanded scope.
-Pause unapproved expansion, recommend GOVERNED and clarify intended scope; an
-explicit expanded DIRECT choice needs no repeated recommendation but still needs
-informed bounded scope approval before effects.
-
-Remove Frame Decision Rules' informational-question/explicit-confirmation/uncertainty
-paragraph and target-uncertainty retrieval paragraph: Establish/Continue own those
-procedures. Keep definitions, authentic target authority, safe submission, native
-validation and entry-versus-progress explanation. Entry table's first three targets
-become new or existing roadmap/improvement/change; later lifecycle entries remain
-existing active changes with receiving phase gates.
-
-Rename Working-state obligations to Working mode guidance, remove the common heading
-and use a one-sentence introduction. Rename conditional sections GOVERNED working
-mode, OPERATE working mode, DIRECT working mode, READ-ONLY working mode. Migrate
-active anchors/references/generator and fixture expectations; retain historical
-captures and accepted specifications. Only selected mode guidance applies. Remove
-OPERATE/READ-ONLY reassessment directions already owned by Continue. DIRECT guidance
-focuses on clear intent, authorized actions/scope, concrete capability risks outside
-governed workflows, informed bounded approval and retained artifact/security gates.
-GOVERNED progress/admission and OPERATE exact-operation permission remain.
-
-Reconcile current deltas and bounded review before implementation/generation.
-No state/schema/selector/renderer/validator change, new alias/controller or test
-framework. Public documentation anchors change; update actual current consumers.
-No roadmap/dependency, fixture/model dispatch, main activation, acceptance or task
-closure. Older live results are not proof of changed guidance. Owner approves
-source/docs update only; future behavioral suite remains a separate review/run.
+Historical baseline before subordinate additions: **39/55** complete, 16 unchecked
+macro-units. All 39 completed historical task lines above are unchanged. This run
+adds 87 subordinate units, with P01–P09 completed as planning only; no implementation/
+proof unit is closed. The expected flat total is 142 and completed count 48; use the
+actual OpenSpec Apply nested-task report as authority for live counts, recording
+any parser differences rather than assuming these arithmetic estimates. P10's
+review decision belongs in findings/evidence and remains a ledger reconciliation
+dependency for the next authorized mutation owner. The 16 macro-units stay unchecked
+until their actual full delivery/proof conditions pass.

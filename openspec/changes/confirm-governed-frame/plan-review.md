@@ -3719,3 +3719,70 @@ admission. Synthetic reference test retains generic dedup/anchor failure coverag
 four actual outputs must have no redundant list. Stage 2: stable bounded plan for Execute
 under exact current owner approval, return to originating Change Review after checkpoint.
 No new live/comparative call, acceptance or roadmap effects.
+
+
+## CGF-FINAL admission and authority — 2026-10-09
+
+Owner source: “OSGK — Final Governed-Frame Simplification and Verification Handoff”
+in this conversation. Its closing no-effects statement controls the packet alone.
+The first subsequent “Yes” approves CGF-FINAL-01–05 as controlling planning meaning,
+bounded correction of the named existing plan/review/evidence files, required local
+plan validation and successor checkpoint through Plan Review, stopping before
+implementation or testing. The second “Yes” separately permits the current
+openai-codex/gpt-6.1-sol session for that same planning-only scope. Neither approval
+permits test/model dispatch, injection activation, acceptance, completion or publication.
+
+P01 admission: branch change/confirm-governed-frame; exact HEAD and immutable
+external baseline 3c78456d53022512a658ce0d266769ba4bd74bca. Git NUL worktree inventory,
+OpenSpec 1.8.0 Preflight/Doctor, schema Status/Apply and read-only Paseo
+--verify-session qualify the one registered non-primary checkout and actual
+startup/PASEO_AGENT_CWD. Status reports complete proposal/design/three deltas/tasks;
+Apply reports historical 39/55 complete, 16 pending before subordinate additions.
+Only .pi/settings.json, .pi/osgk-repair-only.ts and
+.pi/settings.before-governance-pause.json are dirty; their existing pause/repair
+state is outside the write set and will not be staged, altered or reactivated.
+No concurrent planning-file dirt is observed. Those settings do not prove host
+behavior and are not needed for plan-only structural validation.
+
+P02 routing: supplied completed-delivery feedback enters originating Change Review
+Stage 2; removal of required repeated projection and native question consumption
+changes protected requirements/design/proof, so correction belongs to Change Update
+-> Plan Review -> stop before separately authorized Execute -> originating Change
+Review after complete authorized delivery. Feedback alone did not grant correction
+permission; the two exact approvals supply the present bounded authority.
+
+Source inspection: index.ts registerActionBash currently appends selected entry or
+workMessage on each context event; prepareDelivery calls pendingQuestion and writes
+osgk.cgf-question-consumed. confirmation.mjs owns marker/consumption interpretation
+and independent nativeDeliveries receipt qualification. These are observed source
+facts, not executed host results. The adapter explicitly notes missing actual
+loaded-kernel proof. I06/T14 must establish required later instruction availability
+using supported effective context; inability to do so blocks dependent delivery,
+not grounds for a new controller or routine full-packet repetition.
+
+Scope: CGF-FINAL-01–05 planning contract and downstream realization only.
+Authority: owner approvals described above.
+Intended mutation surfaces: existing proposal.md, design.md, three specs/*/spec.md,
+tasks.md, findings.md, plan-review.md and evidence.md in this change.
+Excluded authority: implementation/generation of product views, fixture/host/model
+runs, live correctness/B measurement, activation, publication, acceptance, completion.
+Authorized sequence: Change Review Stage 2 -> Change Update -> local Plan Review
+-> stop before Execute. No broad external architecture review or isolated dispatch.
+
+Minimum sufficient result: retain current three-action/four-mode router, typed
+submission, generated stable policy and native qualification; change only projection
+lifetime and conversational clarification. Suppression alone without later essential
+context is incomplete; a full work packet on every request over-retains routing;
+ordinary replies remove marker/consumption machinery without weakening identity,
+source, target or effect checks. Existing focused proof is needed for exactly those
+changed assumptions, not a new harness or whole-suite mandate. Same Item 1 outcome;
+no roadmap strategy, dependency, status or allocation effect. Existing roadmap
+semantic question continuity remains; changed transport representation belongs here.
+
+Same-context writing reconciliation: inventory covers proposal outcome/proof,
+design execution/drafts, three normative deltas, task realization and these records.
+Reader is the owner deciding scope and the executor following repository-local
+instructions. Rewrite replaces contradictory layered mandates with a current
+execution path and source-scoped historical locators. Exact owner drafts, identifiers,
+CLI/schema values and preserved historical evidence remain unchanged. This writing
+operation grants no stability, effect permission or acceptance.
