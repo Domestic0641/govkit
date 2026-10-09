@@ -179,8 +179,12 @@ or approval, then follow applicable operational procedures and safeguards.
 
 ### DIRECT working mode
 
-Ensure the owner's intention, exact action and scope are clear and authorized.
-Before making project changes, explain DIRECT's implications for the project
+An explicit DIRECT choice resolves the working mode. Establish DIRECT even if
+the action scope or edit approval still needs clarification; do not retain a
+GOVERNED frame for that reason.
+
+Before making project changes, ensure the owner's intention, exact action and
+scope are clear and authorized. Explain DIRECT's implications for the project
 capabilities and the specific risks of changes outside governed workflows.
 Obtain any missing approval for the specific changes before acting; reuse sufficient
 approval already given. An earlier request does not authorize unrelated work.

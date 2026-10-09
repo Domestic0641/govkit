@@ -102,7 +102,7 @@ Begin or continue work in the newly established working mode or GOVERNED frame i
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;057dd9056bdd612da8e65f1619778158d37dee8e60170721f676db1608396b7b&quot;,
+  &quot;sourceIdentity&quot;: &quot;814e801eb9194b93b5ce1f14b48a7ae514b8c1bf2ebeedf64f47be1b8ad9cca4&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -150,7 +150,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;057dd9056bdd612da8e65f1619778158d37dee8e60170721f676db1608396b7b&quot;,
+  &quot;sourceIdentity&quot;: &quot;814e801eb9194b93b5ce1f14b48a7ae514b8c1bf2ebeedf64f47be1b8ad9cca4&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -196,6 +196,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
    - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
    - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
+   - An explicit DIRECT choice resolves the mode even if the action scope or edit approval is still missing. Submit DIRECT in step 3, then resolve those details in step 4 before any changes; do not retain a GOVERNED frame solely because edit scope is unresolved.
 
 3. **Retain or submit the working state.**
    If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.
@@ -220,7 +221,7 @@ Use: Branch identity does not activate a phase.
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;057dd9056bdd612da8e65f1619778158d37dee8e60170721f676db1608396b7b&quot;,
+  &quot;sourceIdentity&quot;: &quot;814e801eb9194b93b5ce1f14b48a7ae514b8c1bf2ebeedf64f47be1b8ad9cca4&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -243,7 +244,7 @@ Use: Branch identity does not activate a phase.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;057dd9056bdd612da8e65f1619778158d37dee8e60170721f676db1608396b7b&quot;,
+  &quot;sourceIdentity&quot;: &quot;814e801eb9194b93b5ce1f14b48a7ae514b8c1bf2ebeedf64f47be1b8ad9cca4&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -399,7 +400,7 @@ Use: Branch identity does not activate a phase.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.\n   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work.\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n\n3. **Retain or submit the working state.**\n   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.\n   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work.\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n   - An explicit DIRECT choice resolves the mode even if the action scope or edit approval is still missing. Submit DIRECT in step 3, then resolve those details in step 4 before any changes; do not retain a GOVERNED frame solely because edit scope is unresolved.\n\n3. **Retain or submit the working state.**\n   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n&quot;
     }
   },
   &quot;factCatalog&quot;: {

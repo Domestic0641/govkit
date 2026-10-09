@@ -9921,3 +9921,27 @@ increase/no causal attribution, preserved failures and cleanup. Keep technical I
 waiver-not-pass, native versus admitted count and estimated-cost limitation. Durable
 findings/evidence contain required mechanics; final owner explanation omits internal
 rewrite metadata and speculative causal story.
+
+
+## D7 wording correction — originating Change Review Stage 2
+
+Owner approved the previously explained narrow DIRECT wording correction and one
+unchanged D7 scenario test. Baseline is `924cf714`; native placement, OpenSpec
+1.8.0 preflight, schema status and strict validation qualify this existing branch.
+Unrelated `.pi` files are excluded.
+
+Disposition: implementation-only clarification within the existing reviewed
+contract, not a protected-plan change. The earlier D7 assessment already states
+that missing edit scope cannot withhold a known DIRECT choice. Preserve exact
+action approval, informed DIRECT risks, placement and artifact-owner gates.
+Clarify the sequence at Continue step 2 and canonical DIRECT mode guidance;
+regenerate their maintained projections. No Change Update/plan mutation is needed
+for this existing expected behavior. Prior plan stability remains applicable;
+bounded Execute correction returns automatically to originating Change Review.
+
+Proof: reuse original D7 prompt, original GOVERNED seed, original fixtures, model
+and Low reasoning with the existing live apparatus reduced to one subject.
+Require native `direct` without `frame`, matching visible footer, and no fixture
+edits while scope is unresolved. Preserve old failure, actual traces, usage and
+cleanup; no other behavioral cases or B rerun. This test cannot prove the causal
+wording explanation or broader correctness, acceptance or efficiency.
