@@ -108,6 +108,10 @@ Then add:
 
 `**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`
 
+When a Governance decision remains unresolved, ask the missing question in ordinary language and return control with the applicable footer and an Approval required disposition. No special question marker, terminal-line format or native question-consumption exception is required.
+
+The owner’s subsequent message is assessed as ordinary new human input in the context of that question. Do not repeat a resolved decision. Question formatting does not establish owner authority, native state validity or permission for effects.
+
 Two qualified whole-response handoffs omit the ordinary footer:
 
 - a governed-agent-first owner-operated external-agent handoff under the

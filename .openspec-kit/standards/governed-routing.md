@@ -13,7 +13,7 @@ Project capabilities are what the project enables users to do. Protected project
 - **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
 - **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” Explicit DIRECT needs no repeated GOVERNED recommendation or mode confirmation; informed bounded scope approval and applicable safeguards still precede effects.
+For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” When intent is unclear, recommend GOVERNED and clarify the intended work, target or entry rather than offering DIRECT unprompted. If the owner explicitly requests DIRECT, do not repeat the GOVERNED recommendation or mode confirmation. Informed bounded scope approval and applicable safeguards still precede effects.
 
 If DIRECT work develops scope creep, drift or materially larger changes beyond the authorized scope, pause the expanded work, recommend GOVERNED, and clarify the owner’s intended scope. If the owner explicitly chooses DIRECT for that expanded scope, do not repeat the recommendation; obtain any missing informed bounded approval before acting.
 
@@ -120,4 +120,4 @@ Answer the question or inspect without mutation or operational effects.
 
 ## Native and workflow ownership
 
-Repository target existence, archive conflicts, source coverage and current entry compatibility are qualified by the native target contracts. Session/source/worktree/ancestry, delivery receipts and one-use clarification consumption are qualified by the native integration. These facts and records never supply owner authority. Receiving workflows independently own admission, scope, permission, evidence, checkpoint and lifecycle effects. See [workflow rules](workflow-rules.md) and [OpenSpec integration](../docs/openspec-integration.md).
+Repository target existence, archive conflicts, source coverage and current entry compatibility are qualified by the native target contracts. Session/source/worktree/ancestry, delivery receipts and ordinary delivered-input qualification are qualified by the native integration. These facts and records never supply owner authority. Receiving workflows independently own admission, scope, permission, evidence, checkpoint and lifecycle effects. See [workflow rules](workflow-rules.md) and [OpenSpec integration](../docs/openspec-integration.md).

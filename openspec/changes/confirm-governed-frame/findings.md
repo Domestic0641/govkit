@@ -8850,3 +8850,173 @@ all material limitations, while structured frame/checkpoint metadata stays uncha
 Exact IDs, source pins, labels and scope stops are retained for reconstructability;
 no ambiguous permission is simplified into approval. This editorial operation does
 not supply independent review or behavioral proof.
+
+
+## CGF-FINAL Execute — changed-render gate, not verified delivery
+
+### Authority and placement
+
+Owner said “Execute” after stable plan bd41abe1. After tooling clarification the
+owner said “No ignore that… that was instruction for another agent”; that removes
+the other-agent Codex restriction for this Pi session. No recurring provider
+confirmation is required here. Scope remains reviewed implementation/documentation/
+generation/render preparation and local structural validation. Actual owner render
+review precedes fixtures; live correctness/B numeric authority, activation,
+publication, acceptance and completion remain separate. No stop was waived.
+
+Fresh OpenSpec 1.8.0 preflight/Doctor/Status and Apply qualify the same repo-local
+change. Paseo --verify-session and NUL Git worktree inspection qualify the actual
+registered non-primary change/confirm-governed-frame checkout at bd41abe1.
+Existing .pi/settings.json, repair extension and pre-pause settings are excluded
+and remain unchanged. Original behavioral prompts/results/native histories/failed
+runs/benchmark runner/protocol/fixtures and accepted specs are not edited.
+
+### Runtime implementation receipts (proof still pending)
+
+I01 inventory: index.ts was the only active automatic osgk.cgf construction/append
+owner. Initial/failure projection, later workMessage, ordinary pendingQuestion
+bypass and native question-consumption writes were identified. Confirmation.mjs
+owned the special parser and independent nativeDeliveries receipt validator.
+
+I04/I05/I07/I08/I09 implementation: index.ts projectDelivery reuses the existing
+receipt/source/size/native boundary and returns no packet after successful initial
+projection. Removed response/stage/workMessage logic and pendingQuestion selection/
+append; ordinary answers now always traverse ordinary preparation. Removed
+question-specific missingProjection exception; newly awaiting input remains
+distinct from failed first projection. Failure guidance remains bounded, private
+and recoverable without inferred approval or uncertain replay. No runtime unit
+requiring behavioral/native proof is marked closed by this source edit.
+
+I02/I03/I06/I10–I12 preservation/delivery: existing finalized input correlation and
+source/session/worktree/ancestry checks remain; ordinary hook preparation is reused
+for the first occurrence. Additional delivered batch occurrences each prepare/project
+in native order at that same first boundary; failures mark the batch observed before
+processing, suppressing automatic reattempt. The existing context-only ephemeral
+projection remains private; validated results still retire old delivery before
+append, independent of recording success. Qualified manual recovery requires exact
+visible native/outgoing result and source/native bindings plus necessary current
+policy. No ordinary later body or synthetic chat is added.
+
+The small qualifiedKernel helper uses canonical sections through the existing
+source loader/section extractor and checks Pi's actual getSystemPrompt() string.
+It retains source-bound expected bodies in existing ephemeral delivery/binding
+objects for later availability checks, not a native store or a copied semantic
+controller. Known kernel/source mismatch fails closed; no policy reload. This is
+actual candidate logic, not a proven host result. Getter availability alone proves
+no final provider payload and does not establish sufficient later mutable state/
+conversation/workflow context; I06/T14 must inspect actual supported request context
+after a tool boundary. All batch/steering/compaction/failure/receipt/privacy/source
+proof remains gated.
+
+I13 consumer audit: repository search found no other active runtime imports/users
+of pendingQuestion/QUESTION_MARKER/CGF_CONSUMPTION. Removed the dead special parser
+and its crypto import; nativeDeliveries and its exact receipt/schema/native/action
+checks remain unchanged. Historical question records are not rewritten. Existing
+test expectations remain historical until affected Gate 2 migration; no test has
+run. Effects YAML now describes only current invocation/result/projection evidence,
+with matching regenerated views; native append semantics are unchanged.
+
+I14 plan-relative BASELINE -> CHALLENGE -> RECONCILE: removing repeated packets is
+small but incomplete without delivered-input and continuing-policy safety. Reuse
+existing context/receipts and one small projection seam for batches rather than
+add a queue controller, persistent chat/store/action family or provider rewrite.
+Keep current typed/native target validation unchanged. Diff/source audit finds no
+new configuration, controller, load-receipt store, telemetry, cache optimizer,
+provider manipulation, supported harness or test framework.
+
+### Documentation unit receipts
+
+D01 — templates/agents-block.md: complete approved opening draft delivered; root
+authored opening is synchronised from that source, and existing generation owns
+canonical policy/root/template outputs. Independent root policy is not authored.
+D02 — establish-frame.md: complete two-step approved draft delivered with procedure-
+relative source links. D03 — continue-or-modify-frame.md: complete four-step approved
+draft delivered, including ordinary answers, mixed direction, explicit DIRECT and
+independent scope/permission/current-workflow handling.
+D04 — workflow-rules.md: exact ordinary-question/footer addition; both whole-response
+exceptions and existing footer structure unchanged. D05 — governed-routing.md: exact
+GOVERNED default draft, preserved expanded-DIRECT paragraph and native qualification;
+retired consumption wording corrected only at its active contract reference.
+D06 — generation: managed canonical Frame Decision Rules/Working mode guidance
+regenerated through existing generator, root/template parity inspected. Project
+introduction/publication policy is unchanged.
+D07/D08 — agent-action-runtime.md: delivered the full approved lifetime/instruction-
+ownership replacements, reconciled selected generated policy and active contradictory
+fallback/question/procedure-count wording; preserved native/CLI/privacy/environment/
+receipt/recovery limits. D09 — getting-started.md: ordinary-question and single-
+delivery drafts plus concise runtime reference; removed repeated-work context claims.
+D10 — docs/testing.md: full final qualification draft and affected older active
+oracle descriptions reconciled, retaining apparatus/cost/risk/migration obligations.
+D11 — actual three-action source views regenerated; After Validation is unchanged
+semantically and captured with the other two. D12 — generator source/journey shows
+multi-tool later absence, ordinary question/footer/answer and delivered steering;
+static sample labels, source/native/provider/effect distinctions remain explicit.
+D13 — direct active consumer audit: kit README required no change; Pi package README
+and install-or-upgrade guide corrected conflicting lifetime/consumption/old anchors.
+Effects catalog/views corrected from their source. No generated OpenSpec skills,
+unrelated standards, historical test inventory/result snapshots or manifests were
+edited. D14 remains pending full affected integrity/distribution/fixture qualification,
+not assumed from successful generation or link inspection.
+
+### Gate 1 captured actual source renders
+
+G01: complete managed kernel is in root AGENTS/template. G02: the three actual
+current-source generated action views and HTML are captured below. G03/G04: current
+generated journey has first/later-request multi-tool lifetime, delivered steering,
+ordinary question with full footer and new-input answer, plus qualified failure/
+manual recovery descriptions. These are actual generated **source previews**,
+not observed host/model delivery or owner approval; code failure guidance is
+source-visible at index.ts failureDelivery. Original captures remain immutable.
+
+- `AGENTS.md`: 14195 characters; 14217 UTF-8 bytes; SHA-256 `95a0b121a8c79d464bf4201797dc5969a1a068f95f9e089e781966965876f72e`.
+- `.openspec-kit/templates/agents-block.md`: 12479 characters; 12501 UTF-8 bytes; SHA-256 `476538ed658f6300e534851dbf3d592d8f0f62e649d49e7969824be9d8648f4f`.
+- `.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md`: 4039 characters; 4046 UTF-8 bytes; SHA-256 `7d2d6736571d460038d6b78971c103632b3039148c37163d75ab45ac88a1a965`.
+- `.openspec-kit/docs/action-families/governance.confirm-frame/continue-frame.review.md`: 5821 characters; 5834 UTF-8 bytes; SHA-256 `3eaa41f71590d83104e6dbada48c15594c7becdbf6a3b379d1ceb365d09a8ec6`.
+- `.openspec-kit/docs/action-families/governance.confirm-frame/after-validation.review.md`: 2483 characters; 2489 UTF-8 bytes; SHA-256 `9fa46fd7a0783a8ddecc4ba1b2822c8ca006292146b501069742325e014f76fc`.
+- `.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md`: 22301 characters; 22340 UTF-8 bytes; SHA-256 `b8f5f5ab458a104e6fdb706e0207be59d728924feee03b6d035d316d9f63c1a2`.
+- `.openspec-kit/docs/generated/governance-actions.html`: 46999 characters; 47035 UTF-8 bytes; SHA-256 `819cab21677629df1aaa8363da875a38a3c7116809ecaa4b5bf346d7c882e0c2`.
+- `.openspec-kit/pi/package/extensions/index.ts`: 41376 characters; 41376 UTF-8 bytes; SHA-256 `a3396b96b62817b04bae1c90fa13c3a7ec8546b83be13aa473e0bcc65666cddd`.
+
+**G05 awaits the owner's review.** Review the kernel, three action pages and generated
+journey at this checkpoint, including lifetime/question/steering/failure guidance.
+An approval permits the next ordered gate only with applicable test authority; it
+does not grant live/B dispatch, activation, HA, publication or completion.
+
+### Local preparation verification and limits
+
+Commands actually run: existing generate-agent-action-catalog.mjs write and --check;
+node --check for generator/confirmation.mjs; node --experimental-strip-types --check
+for index.ts; strict openspec validate; git diff --check. All pass. These are syntax/
+generation/plan preparation checks, not runtime tests. A focused 139-link/anchor
+inspection of changed source/derived documents resolves all current links. The
+first link helper incorrectly interpreted distributed-template root-relative links
+as template-directory-relative; correcting that interpretation removes the false
+diagnostics, without changing the intended installed link convention.
+
+Repository search finds no active pendingQuestion, workMessage, terminal Governance
+marker or current consumption writer in the changed kit payload. Generator output
+source hashes include actual current runtime/action/rule/effects sources. No tests,
+fixtures, SDK session, host observation, model experiment, installation/reload,
+activation or remote command ran. No behavior/efficiency/acceptance pass is claimed.
+
+Writing reconciliation: START targets include actual opening/Establish/Continue/
+footer/default drafts (agent decision path), runtime/Pi/installation guide passages
+(maintainer source/host limits), getting-started (owner interaction), testing guide
+(verifier gated methods), effects prose and generated journey/examples (owner
+inspection), plus this gate handoff. Attempted terse procedure alternatives omitted
+needed permission/recovery distinctions, so complete owner-approved drafts are
+substantially retained with exact command/link tokens. Runtime/Pi/testing history-
+layer duplication is materially simplified into current path and precise runtime
+references; replaced trial/repeated-work prose is not retained as an active rule.
+The example question/footer is clearly synthetic and grants no authority. Schema/
+source/receipt labels and immutable evidence are retained for precision. Returned
+owner handoff rewrite: “Candidate changes and renders are ready for your review.
+Only generation/syntax/plan checks have passed. Tests and host behavior are unverified.”
+No unresolved semantic question was guessed or new safety waiver invented.
+
+AE1/AE3 candidate code is changed but unverified; AE2 parser/target source is unchanged
+and old evidence remains source-applicable only; AE4 generated/source/doc portion
+is inspected, with owner/render/affected fixture evidence still pending; AE5, all
+HA labels, B observation and activation/completion remain open. No macro-task is
+closed until its full delivery/proof conditions hold. Execute is incomplete and
+therefore does not yet hand off completed delivery to Change Review.

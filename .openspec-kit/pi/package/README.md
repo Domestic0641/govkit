@@ -51,7 +51,7 @@ therefore recognizes every new native user occurrence in order, including after
 valid-determination retirement. Identical text is not an occurrence identity.
 
 `message_end` is not final persistence: later handlers can replace a message.
-Presentation transition and manual-recovery reconciliation instead require
+Input recognition and manual-recovery reconciliation instead require
 finalized native and outgoing messages plus applicable fresh binding checks.
 Queue acceptance and successful responses grant no permission or retrospective
 control of in-flight tools. Native follow-up support does not prove Paseo-facing
@@ -60,36 +60,12 @@ availability. Internal cycles need no reassessment, resubmission or acknowledgem
 These are source-level candidate contracts, not established host behavior.
 Injection remains suspended during repair. Owner changed-render review precedes
 fixtures; live correctness, comparison and restoration/reload require their own
-authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-during-an-active-pi-run).
+authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-and-single-delivery-lifetime).
 
-## Generated-rules trial boundary
+## Generated policy and single initial delivery
 
-The managed AGENTS rules now include generated Frame Decision Rules and conditional
-Working mode guidance from one governed-routing owner. Actions reference their
-relevant AGENTS sections and retain full common/matching-mode fallback bodies.
-The adapter still serves complete rules dynamically, including the source-bound
-prepared instructions after body retirement; it does not yet omit duplicates.
-That continuing context is neither a fresh human input nor an assessment receipt.
-Pinned Pi exposes loaded context inputs and a current host prompt getter, but source
-inspection alone does not qualify actual loading or later prompt/payload changes.
-No host observation, restoration or activation follows this source change. See the
-[runtime trial contract](../../docs/agent-action-runtime.md#generated-stable-rules--trial-placement)
-for editing, missing/stale fallback, effective instructions and exposure accounting.
+The three actions reference stable Frame Decision Rules and Working mode guidance generated from governed-routing.md into managed AGENTS. Each eligible delivered human input gets one preparation and initial private projection, including ordinary clarification answers and delivered steering. Later internal requests get no additional dynamic CGF body.
 
+The candidate checks the required canonical kernel against Pi's effective system-prompt string and retains independent source/session/worktree/ancestry/receipt checks. Missing or stale essential context stops affected work or uses existing qualified manual recovery, not repeated normal packets. No provider payload rewriting, live reload, new controller or persistent chat is introduced. Actual state/conversation/workflow availability and downstream prompt changes still need affected host verification; the getter is not final provider acceptance.
 
-### Reference-only actions and stable project policy
-
-Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All three action rule declarations use reference delivery:
-action and journey views contain procedures and AGENTS references, not rule bodies.
-This supersedes earlier full-insertion candidate descriptions above. No routine
-policy reread or additional loaded-policy qualification is required for thin actions.
-The existing Pi work context reuses reference-only prepared instructions; injection
-is not activated by these source changes.
-
-When kit self-development changes policy during evaluation, use explicit inspection
-of the changed sections or a fresh test session where necessary. Keep evaluated
-snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
-project machinery or an automatic reload. Existing admission, permission and native
-source/result/question safeguards remain. Actual host/model observations and fixtures
-still require their own gates; smaller action text alone establishes no savings.
+See [the runtime guide](../../docs/agent-action-runtime.md#generated-stable-rules) for source ownership, qualification and accounting. Source inspection, generation and small action size are not host behavior, model compliance or token savings. Changed-render owner review precedes fixtures; live checks, B-only measurement and activation remain separately gated. Existing pause settings are not changed.

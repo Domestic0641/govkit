@@ -130,8 +130,7 @@ Shared action.mjs owns safe loading, source integrity and serving; facts.mjs own
 collectors and reuse; template/governance-family render source-owned procedures and
 included rules. Every member and referenced rule participates in source integrity.
 No dynamic executor, second registry, permanent observation store or telemetry
-service is introduced. The initial instruction inventory has seven meaningful
-actions; that count is not a generic contract.
+service is introduced. The Governance family has three actions; four modes share their procedures.
 
 ## Pi adapter and context
 
@@ -169,13 +168,12 @@ append/read/reopen behavior. Actual project-trust loading and the ordinary
 Paseo launch/resume route remain separately gated qualification. These fixture
 results do not certify product support or a Codex compatibility promise.
 
-## Generated stable rules — trial placement
+## Generated stable rules
 
 Hosted projects load repository AGENTS at session initialization and ordinarily
 keep Governance policy stable during work. The three Governance actions contain
 procedures and references to the relevant AGENTS sections, not inserted rule bodies.
-There is no routine policy reread, loaded-policy receipt or matching-loader protocol
-required to use these reference-only actions.
+Actual effective policy must be qualified before reliance. Missing or stale essential context stops dependent work; no routine policy reread or new loaded-policy receipt store is introduced.
 
 The managed entry and distributed template carry Frame Decision Rules and
 [Working mode guidance](../standards/governed-routing.md#working-mode-guidance)
@@ -187,7 +185,7 @@ remain outside generation. Do not maintain independent policy copies.
 Only obligations for the established or validated mode apply. GOVERNED initial/new
 entry admission is distinct from continuing-workflow resumption. Authentic owner
 permission, applicable receiving safeguards, typed submission and existing native
-source/result/question checks remain independent of these references.
+source/result/input checks remain independent of these references.
 
 Kit self-development is the exceptional case: when maintainers change the policy
 being evaluated, explicitly inspect the changed sections or use a fresh test session
@@ -196,7 +194,7 @@ policy with newly generated source in test evidence. This is development-time
 mitigation, not a new hosted-project controller, per-turn read or automatic reload.
 No reload or activation is performed merely by generation.
 
-The [generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
+The [generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules)
 shows current reference-only delivery. Source generation does not prove actual host
 behavior or model compliance. Owner changed-render review still precedes fixtures;
 actual host/model/comparison observations and injection activation remain separately
@@ -208,38 +206,17 @@ contain every branch; the predecessor six-entry/fourteen-request 6R→14R illust
 is not an expanded-placement measurement. No token, cache or billing saving follows
 from these source views.
 
-## Human input during an active Pi run
-
-Governance confirmation follows delivered human input, not internal tool cycles.
-Ordinary requests prepare through `before_agent_start`; the next `context` boundary
-binds that preparation to finalized native user entries without assembling again.
-Direct Pi steering/follow-up can bypass that preparation hook. The candidate
-recognizes their finalized active-branch user identities before returning for an
-absent previous delivery. Identical text remains distinct; ordered batches retain
-every occurrence and restriction. Queue admission is not delivery or permission.
-
-The agent assesses the whole delivered input. Unchanged state needs no semantic
-resubmission or acknowledgement. Internal assistant/tool cycles do not restart
-assessment. Entry presentation transitions only after a successful finalized
-assistant response is visible in native ancestry and outgoing context. This
-observation proves neither completed assessment nor permission; unresolved
-assessment and missing necessary instructions still stop dependent effects.
-
-Queued Governance answers require the exact native predecessor question and full
-current-branch consumption, failure and supersession checks. Ordinary approvals
-are new inputs, not exceptions. New input awaiting first projection is distinct
-from an earlier failed attempt; failure and uncertain history remain conservative.
-Manual recovery requires the unique exact successful native and outgoing result,
-fresh source/session/worktree and active-ancestry qualification. Lost, modified,
-aborted or stale results cannot clear failure guidance. Recording uncertainty and
-consumed questions remain unchanged by recovery.
-
-Delivered restrictions govern subsequent affected reliance, not tools already in
-flight. Existing interruption/queue/permission controls remain separate. Native Pi
-follow-up support does not establish Paseo-facing availability. These are candidate
-source contracts, not qualified installed-host behavior. Changed-render owner review
-precedes deterministic fixtures; live correctness and comparison each need separate
-authority. No reload or activation follows from this documentation.
+## Human input and single-delivery lifetime
+Governance confirmation follows delivered human input, not internal tool execution.
+An ordinary human message is prepared through Pi's `before_agent_start` hook. Supported steering or follow-up may enter through a queued native path instead. The adapter recognizes finalized delivered human-message occurrences at the qualified request-context boundary. Queue acceptance, tool results and assistant continuation are not new owner input.
+Each eligible human input receives one automatic Governance preparation and one initial dynamic model-context projection. The adapter may continue observing session/source state on later requests, but it does not re-inject entry or work-context instructions merely because another model request or tool call occurs.
+Shared Frame Decision Rules and working mode guidance are supplied through generated AGENTS project context. Current mode/frame information comes from qualified native results and applicable conversation/tool evidence. The agent must complete any unresolved assessment before dependent effects. When necessary instructions or authority are absent or stale, stop affected work and use existing qualified recovery rather than repeating the automatic packet.
+A clarification reply is an ordinary new human input. The agent interprets it together with the preceding question and relevant context. The reply has no special delivery exception or native question-consumption protocol.
+Distinct native human messages remain distinct even when their text matches. Mid-run steering takes effect when delivered at the supported Pi boundary; it does not retroactively prevent a tool call already executing.
+Successful semantic validation retires obsolete context independently of recording durability. Native source, session, worktree, ancestry, receipt and uncertainty checks remain active without requiring a continuing dynamic instruction projection.
+The model-bound Governance delivery remains private rather than a persistent custom agent-chat message. Delivery receipts establish observed local projection, not provider acceptance, semantic compliance or disk durability.
+Normal project use does not implement automatic policy hot-reloading. Known stale or inconsistent source/context stops affected work or requires qualified reconstruction. Missing context never grants permission.
+Assembly count, first-request projection, repeated system-prompt residency and provider token usage are separately reported. A model request containing stable AGENTS rules is not a new dynamic Governance injection.
 
 ## History and limits
 
@@ -268,14 +245,14 @@ entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
 Receipt visibility proves prepared request projection, not provider acceptance or
 disk durability. The automatic adapter adds only a transport label and truthful
 recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. Establish and selective Continue include the same Frame Decision Rules and branch only; continuation includes canonical common and only its matching mode obligations; post-validation uses a minimal prompt with the same complete common/matching fallback. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
+the same assembly as manual invocation. Establish and Continue reference generated Frame Decision Rules and working mode guidance. Only current-mode obligations apply. Initial dynamic delivery is not repeated on later internal requests. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
 semantic parity; transport metadata must not add instructions. A user turn may
 contain several model requests. Once a native tool validates a determination,
 the adapter retires the initial preparation before the next request. It does not
 replay an older mode/frame after the successful result or collect a replacement
 preparation. Retirement depends on semantic validation, not append success;
 uncertain or unavailable recording still forces fresh context on the next user
-turn. Missing-mode establishment refuses without retiring valid current context. Ordinary tools and default retrieval do not retire current projection. Failure/uncertainty/missing projection disables reuse across
+turn. Missing-mode establishment refuses without retiring valid current context. Ordinary tools do not cause another dynamic projection; qualified manual retrieval remains separately visible tool evidence. Failure/uncertainty/missing projection disables reuse across
 reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
 fabricated tool call or tool result. Real tools keep their existing call/result
 correlation. The context hook removes only obsolete injected CGF messages from
@@ -346,30 +323,11 @@ branch and trusted checkpoint are presentation context. Unknown fields and
 mode/frame contradictions refuse.
 
 ## Confirmation instruction owners
-
-The managed entry uses current automatic context or, when absent, standalone CLI
-retrieval. The model decides whether the context still applies, checks permission and enters the receiving workflow under its own gates.
-A fresh or changed determination can be submitted directly with complete semantic
-input and current validation; Establish and selective Continue share Frame Decision Rules, with direct clarification and pure facts for ambiguity.
-
-A real unfinished question ends with `Governance clarification: <specific question>?`
-outside quotations/code blocks. Its exact completed native assistant entry is the
-question identity. Bounded reconstruction requires current source/session/worktree,
-a visible instruction preparation and no consuming reply or later terminal event.
-Before the hook grants one reply without preparation, it appends and verifies an
-immutable `osgk.cgf-question-consumed` entry. Failed or ambiguous append defaults to
-normal preparation. The model judges whether the reply answers or supersedes the
-question. Only a new completed explicit question renews the exception. Consumption
-survives restart and interruption before Pi appends the owner message. There is no
-pending file, mutable pending flag, timeout or independent state store.
-
-Establish and the common continuation procedure contain clarification, proposed-step
-approval/rejection, pending answers and dependent-work restrictions. Narrow
-inspection to resolve the choice is allowed; dependent edits or dispatch pause.
-Stops, limits and withdrawn permission apply even if recording is unavailable.
-The renderer includes declared semantic rules without special clarification
-insertion. The receiving workflow owns its own decision after confirmation.
-
+Canonical Frame Decision Rules and working mode guidance are maintained in governed-routing.md and generated into the managed AGENTS entry. Establish and Continue provide conditional assessment procedures; After Validation supplies immediate instructions following a valid changed determination.
+Each eligible human message is assessed once. An informational follow-up retains its applicable frame. A clear changed destination is submitted through current native validation. An unresolved decision results in one direct question and a normal owner response.
+There is no terminal Governance question marker or special answer-consumption bypass. The owner's reply is a new human input and is interpreted with the preceding question. An unchanged state does not need resubmission.
+The stable kernel provides the common rules needed during internal model/tool continuation; the initial dynamic delivery provides turn-specific instructions. No additional dynamic work-context packet is required for ordinary internal continuations.
+The receiving workflow separately owns scope, admission, permission, evidence, placement and stopping requirements. Validation and prompt delivery do not grant effect permission. Failed or stale essential context invokes the existing bounded stop/recovery procedures.
 
 ## Local target discovery and branch labels
 
@@ -398,28 +356,14 @@ not a globally current remote inventory or atomic cross-worktree transaction.
 
 ## Correct rejected CLI input without replaying effects
 
-Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts or question consumption in the same turn.
+Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts in the same turn.
 
-Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or consume a question again. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
+Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or infer approval from a historical question. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
 
 
 ### Reference-only actions and stable project policy
 
-Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All three action rule declarations use reference delivery:
-action and journey views contain procedures and AGENTS references, not rule bodies.
-This supersedes earlier full-insertion candidate descriptions above. No routine
-policy reread or additional loaded-policy qualification is required for thin actions.
-The existing Pi work context reuses reference-only prepared instructions; injection
-is not activated by these source changes.
-
-When kit self-development changes policy during evaluation, use explicit inspection
-of the changed sections or a fresh test session where necessary. Keep evaluated
-snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
-project machinery or an automatic reload. Existing admission, permission and native
-source/result/question safeguards remain. Actual host/model observations and fixtures
-still require their own gates; smaller action text alone establishes no savings.
-
+The three actions reference the generated policy. See [Generated stable rules](#generated-stable-rules) and [Human input and single-delivery lifetime](#human-input-and-single-delivery-lifetime) for actual context qualification, first-only dynamic delivery and bounded recovery. Generation does not activate injection or qualify host behavior.
 
 ### Simplified confirmation and working mode guidance
 
@@ -432,5 +376,4 @@ work direction. Both procedures pause dependent work while unresolved and retain
 safe resolving inspection and failure recovery. Returned After Validation applies
 [working mode guidance](../../AGENTS.md#working-mode-guidance); validation grants
 no action permission. DIRECT mode may validate without duplicate mode confirmation,
-but GOVERNED recommendation, implications and informed bounded scope approval remain
-required before project-changing effects. Native/receiving gates remain independent.
+but implications and informed bounded scope approval remain required before project-changing effects. Recommend GOVERNED only when DIRECT was not explicitly selected for that work. Native/receiving gates remain independent.

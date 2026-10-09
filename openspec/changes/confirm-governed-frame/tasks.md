@@ -178,7 +178,7 @@ lifecycle decision dependency; their substantive decisions remain in lifecycle
 records, not granted by a checkbox. The receiving Review never edits this ledger;
 P10 disposition is recorded there and reconciled by the next authorized mutation owner.
 
-Current run permits P01–P09 planning work and Plan Review, not I/D/G/T/L/B/C effects.
+The original planning-only run permitted P01–P09 and Plan Review. Subsequent owner Execute authority permits the reviewed implementation/docs and G01–G04 render preparation; G05 remains pending before fixtures. Live/B/activation/publication/acceptance effects remain separately gated.
 No checkbox grants implementation, tests, host/model dispatch, publication, HA,
 activation, acceptance or completion. Gate 1 owner review precedes fixture Gate 2;
 Gate 3 and Gate 4 have independent exact authority/readiness/budgets. Routine unit
@@ -195,11 +195,11 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.7.P07 — **Owner:** 65.7. Correct qualification delta: actual loaded kernel, first projection and stale-source refusal without weakened target/native checks.
 - [x] 65.7.P08 — **Owner:** 65.7. Correct governed-work delta: ordinary conversational answers, mixed direction and independent permission/receiving gates.
 - [x] 65.7.P09 — **Owner:** 65.7. Reconcile subordinate ledger, explicitly superseded historical obligations and actual CLI task denominator.
-- [ ] 65.8.P10 — **Owner:** 65.8. Complete bounded Plan Review of corrected plan; record exact admitted checkpoint, host dependencies and stop-before-Execute disposition in owning records.
+- [x] 65.8.P10 — **Owner:** 65.8. Complete bounded Plan Review of corrected plan; record exact admitted checkpoint, host dependencies and stop-before-Execute disposition in owning records.
 
 ### Runtime implementation
 
-- [ ] 65.6.I01 — **Owner:** 65.6. Inventory all active osgk.cgf append paths and distinguish first versus later request behavior.
+- [x] 65.6.I01 — **Owner:** 65.6. Inventory all active osgk.cgf append paths and distinguish first versus later request behavior.
 - [ ] 65.6.I02 — **Owner:** 65.6. Preserve human-input recognition: ordinary and steering native occurrence binding; do not reimplement working logic.
 - [ ] 65.6.I03 — **Owner:** 65.6. Preserve one preparation per eligible occurrence, none for internal cycles.
 - [ ] 65.6.I04 — **Owner:** 65.6. Bound first projection to one qualified initial selected body per delivered input.
@@ -211,32 +211,32 @@ completion continues to the next eligible unit, not a control-return point.
 - [ ] 65.6.I10 — **Owner:** 65.6. Preserve immediate validated-result retirement even with later recording uncertainty.
 - [ ] 65.6.I11 — **Owner:** 65.6. Preserve source/session/worktree/ancestry mismatch refusal without hot reload.
 - [ ] 67.3.I12 — **Owner:** 67.3. Preserve positively qualified manual failure recovery and no blind replay.
-- [ ] 65.6.I13 — **Owner:** 65.6. Audit native historical/current consumers before removing dead question helpers/schema imports.
-- [ ] 65.6.I14 — **Owner:** 65.6. Audit diff for prohibited new store/controller/persistent chat/provider rewrite/cache/telemetry/framework.
+- [x] 65.6.I13 — **Owner:** 65.6. Audit native historical/current consumers before removing dead question helpers/schema imports.
+- [x] 65.6.I14 — **Owner:** 65.6. Audit diff for prohibited new store/controller/persistent chat/provider rewrite/cache/telemetry/framework.
 
 ### Canonical instructions and documentation
 
-- [ ] 67.1.D01 — **Owner:** 67.1. Update managed-block source with exact one-input/ordinary-answer opening draft.
-- [ ] 65.2.D02 — **Owner:** 65.2. Update Establish using complete final replacement and retain pure facts/validation/recovery.
-- [ ] 65.3.D03 — **Owner:** 65.3. Update Continue using complete final replacement, mixed direction, conversational linkage and actual mode handling.
-- [ ] 65.7.D04 — **Owner:** 65.7. Update shared footer ordinary-question guidance; preserve two whole-response exceptions.
-- [ ] 65.1.D05 — **Owner:** 65.1. Update canonical GOVERNED default; retain explicit DIRECT and expanded-scope informed approval.
-- [ ] 67.1.D06 — **Owner:** 67.1. Regenerate managed AGENTS/root/template and verify canonical parity/no second owner.
-- [ ] 65.7.D07 — **Owner:** 65.7. Update runtime human-input lifetime section with exact initial-only delivery draft.
-- [ ] 65.7.D08 — **Owner:** 65.7. Update runtime instruction owners; remove active native one-use/trial-only/repeated packet wording.
-- [ ] 65.7.D09 — **Owner:** 65.7. Update getting-started ordinary clarification and reference-only lifetime guidance.
-- [ ] 67.4.D10 — **Owner:** 67.4. Update testing guide with exact final qualification section and retire only active obsolete oracles.
-- [ ] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
-- [ ] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
-- [ ] 65.7.D13 — **Owner:** 65.7. Audit named active README/Pi/install/test/source-integrity/delta consumers; correct only contradictions/links.
+- [x] 67.1.D01 — **Owner:** 67.1. Update managed-block source with exact one-input/ordinary-answer opening draft.
+- [x] 65.2.D02 — **Owner:** 65.2. Update Establish using complete final replacement and retain pure facts/validation/recovery.
+- [x] 65.3.D03 — **Owner:** 65.3. Update Continue using complete final replacement, mixed direction, conversational linkage and actual mode handling.
+- [x] 65.7.D04 — **Owner:** 65.7. Update shared footer ordinary-question guidance; preserve two whole-response exceptions.
+- [x] 65.1.D05 — **Owner:** 65.1. Update canonical GOVERNED default; retain explicit DIRECT and expanded-scope informed approval.
+- [x] 67.1.D06 — **Owner:** 67.1. Regenerate managed AGENTS/root/template and verify canonical parity/no second owner.
+- [x] 65.7.D07 — **Owner:** 65.7. Update runtime human-input lifetime section with exact initial-only delivery draft.
+- [x] 65.7.D08 — **Owner:** 65.7. Update runtime instruction owners; remove active native one-use/trial-only/repeated packet wording.
+- [x] 65.7.D09 — **Owner:** 65.7. Update getting-started ordinary clarification and reference-only lifetime guidance.
+- [x] 67.4.D10 — **Owner:** 67.4. Update testing guide with exact final qualification section and retire only active obsolete oracles.
+- [x] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
+- [x] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
+- [x] 65.7.D13 — **Owner:** 65.7. Audit named active README/Pi/install/test/source-integrity/delta consumers; correct only contradictions/links.
 - [ ] 65.7.D14 — **Owner:** 65.7. Verify existing generation/root-template/source-integrity/links/distribution/strict OpenSpec/diff checks under admitted authority.
 
 ### Gate 1 — changed-render owner review
 
-- [ ] 65.8.G01 — **Owner:** 65.8. Capture complete generated kernel with exact source/hash/managed block.
-- [ ] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
-- [ ] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
-- [ ] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
+- [x] 65.8.G01 — **Owner:** 65.8. Capture complete generated kernel with exact source/hash/managed block.
+- [x] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
+- [x] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
+- [x] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
 - [ ] 65.8.G05 — **Owner:** 65.8. Obtain explicit actual owner review of changed renders before Gate 2; record disposition in lifecycle evidence.
 
 ### Gate 2 — deterministic and native SDK verification
@@ -299,10 +299,8 @@ completion continues to the next eligible unit, not a control-return point.
 
 Historical baseline before subordinate additions: **39/55** complete, 16 unchecked
 macro-units. All 39 completed historical task lines above are unchanged. This run
-adds 87 subordinate units, with P01–P09 completed as planning only; no implementation/
-proof unit is closed. The expected flat total is 142 and completed count 48; use the
+adds 87 subordinate units, with completed units recorded by source in evidence.md. No macro-task or behavioral
+proof unit is closed. The flat total is 142; use the current CLI completed count, use the
 actual OpenSpec Apply nested-task report as authority for live counts, recording
-any parser differences rather than assuming these arithmetic estimates. P10's
-review decision belongs in findings/evidence and remains a ledger reconciliation
-dependency for the next authorized mutation owner. The 16 macro-units stay unchecked
+any parser differences rather than assuming these arithmetic estimates. P10's review decision remains in findings/evidence; Execute has reconciled that completed planning dependency without claiming a new review. The 16 macro-units stay unchecked
 until their actual full delivery/proof conditions pass.

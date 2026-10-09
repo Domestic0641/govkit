@@ -143,11 +143,11 @@ request. They also check request-only projection, bounded non-chat receipts, mis
 projection across reopen, zero native guidance-message events/history rows,
 pre-model versus tool origin, explicit validated submission, healthy
 continuation without retrieval, filtering old context without history edits, and
-exact single-use questions after renewal, failed append, source drift or
-interruption. Run these checks when changing delivery or question handling. Reuse
+ordinary clarification answers after interruption, failed append, source drift or
+rejection. Run these checks when changing delivery or question handling. Reuse
 the existing bounded fixture; reconsider its setup if Pi exposes a smaller native
 contract. Synthetic responses do not prove model judgment or cost improvement;
-the frozen three-arm comparison remains a separate delivery obligation.
+the historical three-arm comparison remains source-scoped; the successor B-only observation requires separate authority.
 
 The matched parity check reuses that fixture and rewinds the same native session
 to its identical baseline leaf before exercising each transport. It compares actual
@@ -171,25 +171,13 @@ model-run acceptance claim.
 The existing runtime fixture also checks preparation lifetime across multiple
 requests within one user turn. A validated native establishment removes the
 old private preparation, including append failure, listener failure after append
-and oversize unrecorded valid results. Ordinary tools and retrieval do not retire
-it; uncertain recording still establishes fresh on the next turn. This closes the
-post-validation stale-context gap exposed by the failed live correctness journey.
+and oversize unrecorded valid results. The successor omits dynamic CGF on later requests, independently of tools; uncertain recording still establishes fresh on the next turn. The prior result covered the
+post-validation stale-context gap at its original source; successor proof remains pending.
 It proves deterministic delivery behavior, not that a live model will stop looping;
 a replacement live run remains separately authorized and transcript-reviewed.
 
 
-Compact frame checks use the existing runtime fixture, not a second harness.
-Fresh Establish and common Continue include the same canonical compact body and
-branch only; full Resolve includes authoritative definitions and target catalog.
-Clear authorized changes can submit directly, while native GOVERNED validation
-still collects current evidence and refuses incompatible, archived or changed targets.
-Matched manual/injected parity covers fresh and all reusable modes. Explicit full
-preparation retires older compact projection without validating a frame; exact
-native questions consume once. Run for compact rules, action destinations,
-fact selection, preparation retirement or question-source changes. These are
-no-model interface and native-binding checks, not proof of model judgment,
-footer conformance, performance or owner acceptance. Live observations require
-separate authority; historical preparation-first comparisons remain historical.
+The predecessor compact/Resolve/full-preparation/question-consumption fixture expectations are historical only. Migrate affected assertions to the three-action, ordinary-answer and initial-only contract below while preserving parser/target/native/source/permission safeguards. No old pass certifies the successor source; ordinary prose presence is not proof of model judgment.
 
 
 Local-worktree discovery extends the existing bounded runtime fixture rather than
@@ -211,7 +199,7 @@ Matched-source old/new render sizes show characters only, not model tokens or co
 
 ### Single-frame typed CLI successor
 
-For Task 65/66, owner rendered-action/journey Gate 1 precedes fixture Gate 2. The current runtime suite needs migration from public --state/prepared/Resolve expectations to typed arguments, selective continuation and pure facts. No successor pass is implied by generating previews. Reuse existing bounded SDK/native fixtures for delivered-source A-to-B refusal/fresh recovery, exact one-use questions, argv validation and independent target qualification; do not add a new harness or infer model judgment from prose assertions. Live correctness and A/B remain separate authorized gates.
+For Task 65/66, owner rendered-action/journey Gate 1 precedes fixture Gate 2. The current runtime suite needs migration from public --state/prepared/Resolve expectations to typed arguments, selective continuation and pure facts. No successor pass is implied by generating previews. Reuse existing bounded SDK/native fixtures for delivered-source A-to-B refusal/fresh recovery, ordinary conversational answers, argv validation and independent target qualification; do not add a new harness or infer model judgment from prose assertions. Targeted live correctness and one B-only observation remain separately authorized gates.
 
 ### Delivered-input repair qualification
 
@@ -219,8 +207,8 @@ The existing runtime/SDK apparatus owns the candidate's delivered-input risks:
 ordinary preparation binds once; direct steering is recognized after native
 persistence and after delivery retirement; identical messages and ordered batches
 retain all occurrences/restrictions; new-awaiting input is not a failed prior
-attempt. Queued-question checks need exact predecessor ancestry and full-current-
-branch consumption/failure/supersession evidence. Finalized assistant and manual
+attempt. Clarification answers use ordinary new-input qualification and actual conversational
+linkage without marker or consumption exceptions. Finalized assistant and manual
 results, source drift, receipts, recording uncertainty, compaction/reopen and
 canceled queues remain independently qualified.
 
@@ -234,49 +222,11 @@ apparatus; add no controller, store or generalized input framework.
 
 ### Generated working mode guidance candidate
 
-The existing runtime group must now account for generated Frame Decision Rules
-and Working mode guidance, with common plus exactly the matching mode in full
-Continue/post-validation fallback. Post-validation declarations no longer have an
-empty rules list; continuation includes three sections rather than two. Earlier
-assertions about those declarations are obsolete expectations, not evidence that
-admission or permission may be dropped. Migrate them within the existing group
-only after owner changed-render review; keep all prior 29 migration duties.
-
-Check action-to-AGENTS links and canonical/generated ownership with direct source
-inspection and generation before that gate. Existing SDK/native fixtures later
-qualify both-section matching loading, partial/absent loading, stale A/B, delivered
-new input and unresolved/manual recovery. Compare complete effective instructions,
-not only shortened dynamic bytes. All four static branches are available, but only
-the current mode applies; other three bodies stay absent from dynamic output.
-GOVERNED admission/resumption, OPERATE scope, informed bounded DIRECT/new protected
-implications and READ-ONLY no-effects must survive reduced prompts.
-
-Generation and source renders are not fixture success, actual host loading or
-model compliance. The current adapter retains full prepared instructions after body retirement,
-without creating a new human input or assessment receipt, and uses complete serving;
-duplicate omission remains unimplemented/unqualified. No new test group or harness,
-provider observation, activation or run authority follows from this guide. Revisit
-only affected composition/source/consumer assumptions when omission is implemented;
-reuse unchanged target/typed-parser/native safeguards by exact evidence basis.
-
+Generated Frame Decision Rules and Working mode guidance supply stable policy; three actions reference it. Qualify actual effective initial and later context, source mismatch, missing/partial loading, delivered inputs and manual recovery through the existing SDK/native apparatus after changed-render approval. Only the current mode applies. No repeated work packet is a permitted fallback for missing essential later instructions. Update affected declaration/source oracles without weakening receiving admission or informed scope approval.
 
 ### Reference-only actions and stable project policy
 
-Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All nine action rule declarations use reference delivery:
-action and journey views contain procedures and AGENTS references, not rule bodies.
-This supersedes earlier full-insertion candidate descriptions above. No routine
-policy reread or additional loaded-policy qualification is required for thin actions.
-The existing Pi work context reuses reference-only prepared instructions; injection
-is not activated by these source changes.
-
-When kit self-development changes policy during evaluation, use explicit inspection
-of the changed sections or a fresh test session where necessary. Keep evaluated
-snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
-project machinery or an automatic reload. Existing admission, permission and native
-source/result/question safeguards remain. Actual host/model observations and fixtures
-still require their own gates; smaller action text alone establishes no savings.
-
+Source references and disk hashes do not prove actual loading. The adapter qualifies the required canonical kernel against Pi's effective system-prompt string and retains independent native/source/receipt checks without a new store, provider rewriting, per-turn policy reread or hot reload. Later request captures must qualify necessary state/conversation/workflow context too; the kernel check alone is not complete proof. Generation does not activate injection or certify model behavior. Preserve all 29 source-specific migration obligations and unchanged target/parser proof.
 
 ### Reference-only fixture migration after owner review
 
@@ -293,3 +243,17 @@ parity plus ambiguous markers, entry drift and symlink refusal. No new harness,
 tier or inventory membership is needed. This checks a named managed-entry ownership
 and navigation risk cheaply; it does not prove actual host loading or agent judgment.
 Narrow these cases if the generation/entry boundary is retired or moves upstream.
+
+## Final CGF single-delivery and conversational-clarification qualification
+
+The current qualification target is one dynamic automatic Governance projection for each eligible delivered human input, including clarification replies and supported steering. Internal model/tool requests produce no additional automatic Governance projection.
+
+Existing SDK and native fixtures shall observe actual request-context contents, delivered native input identities, preparation records and projection receipts separately. An event-hook count is not an injection count.
+
+Clarification is evaluated as ordinary human-input continuation. Retired terminal-marker, native question-consumption and bypass assertions are historical proof, not current acceptance requirements. Current tests still preserve source/session/worktree/ancestry validity, no repeated question after a sufficient answer, semantic validation, effect permission and recovery safety.
+
+Qualify the changed host/context behavior through the existing bounded test apparatus. Preserve unchanged checks by exact source applicability. No new framework or blanket suite rerun is required.
+
+After changed-render owner review and deterministic qualification, conduct separately authorized focused behavioral correctness with complete chronological native, visible and request-context evidence. Review actual results before one independently authorized B-only measurement using the frozen original five-prompt benchmark.
+
+Whole-task efficiency includes model requests, tools, cached/uncached input, output, total native tokens, elapsed time, actual or consistently estimated cost, recoveries and semantic correctness. Instruction bytes alone are descriptive. Failed or incomplete work is not a successful efficiency result.

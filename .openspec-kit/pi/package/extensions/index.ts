@@ -371,9 +371,12 @@ export function registerActionBash(pi: ExtensionAPI) {
     const deliveryIds = nativeDeliveries(branch);
     const lastDetermination = branch.findLastIndex((entry: any) => entry.customType === "osgk.action" && entry.data?.result?.determination);
     const lastOwner = branch.findLastIndex((entry: any) => entry.type === "message" && entry.message?.role === "user");
-    const priorMessage = branch.slice(0,lastOwner).findLastIndex((entry: any) => entry.type === "message");
-    const continuedQuestion = branch.slice(priorMessage+1).some((entry: any) => entry.customType === "osgk.cgf-question-consumed" && entry.data?.questionId === branch[priorMessage]?.id);
-    const missingProjection = lastOwner > lastDetermination && !continuedQuestion && !(awaitingUsers.includes(branch[lastOwner]?.id) && !branch.slice(lastOwner+1).some((entry: any) => entry.customType === "osgk.action" || entry.customType === "osgk.cgf-failed")) && !branch.slice(lastOwner+1).some((entry: any) => entry.customType === "osgk.cgf-delivery" && deliveryIds.includes(entry.data?.deliveryId));
+    // A newly delivered occurrence awaiting its first attempt is not a failed
+    // projection. Historical question-consumption entries grant no exception.
+    const awaitingFirst = awaitingUsers.includes(branch[lastOwner]?.id)
+      && !branch.slice(lastOwner+1).some((entry: any) => entry.customType === "osgk.action" || entry.customType === "osgk.cgf-failed");
+    const missingProjection = lastOwner > lastDetermination && !awaitingFirst
+      && !branch.slice(lastOwner+1).some((entry: any) => entry.customType === "osgk.cgf-delivery" && deliveryIds.includes(entry.data?.deliveryId));
     const failedDelivery = missingProjection || branch.some((entry: any, index: number) => index > lastDetermination && entry.type === "custom" && entry.customType === "osgk.cgf-failed");
     let entries = branch.filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action").map((entry: any) => ({id: entry.id, data: entry.data}));
     const {relevantNativeEntries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/working-session.mjs")).href);
@@ -392,7 +395,7 @@ export function registerActionBash(pi: ExtensionAPI) {
   }
   function failureDelivery(code: string) {
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
-      content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or reuse a consumed clarification question. If fresh qualification is unavailable, report the concrete blocker.`}};
+      content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker.`}};
   }
   function markProjectionFailure(ctx: any, diagnostic: string) {
     // Never project or retain host exception text, paths or private arguments.
@@ -401,8 +404,46 @@ export function registerActionBash(pi: ExtensionAPI) {
     try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024)}); }
     catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
   }
+  async function qualifiedKernel(ctx: any) {
+    const base = resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime");
+    const {readInstructionSource, instructionSection} = await import(pathToFileURL(resolve(base, "template.mjs")).href);
+    const policy = await readInstructionSource(ctx.cwd, ".openspec-kit/standards/governed-routing.md");
+    const kernel = ["frame-decision-rules", "working-mode-guidance"].map(anchor =>
+      instructionSection(policy, anchor, true).replaceAll("](../../.agents/", "](.agents/").replaceAll("](../../AGENTS.md#", "](#"));
+    if (!kernel.every(body => ctx.getSystemPrompt?.().includes(body))) throw new Error("osgk-context-binding-changed");
+    return kernel;
+  }
+  async function projectDelivery(ctx: any, delivery: any) {
+    if (delivery.projected && !delivery.failed) return null;
+    if (ctx.signal?.aborted) throw new Error("osgk-context-receipt-uncertain");
+    if (!delivery.failed && (!delivery.record || delivery.historyRecorded !== true)) throw new Error("osgk-context-receipt-uncertain");
+    if (Buffer.byteLength(delivery.message.content) > 64 * 1024) throw new Error("osgk-context-body-too-large");
+    if (delivery.record && delivery.historyRecorded === true) {
+      const {createHash} = await import("node:crypto");
+      const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+      if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree
+        || await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
+      const receipt = {schema:"osgk-cgf-delivery/v1",scope:"model-bound-context-projection",providerAcceptance:"not-observed",durability:"unknown",deliveryId:delivery.record.native.deliveryId,invocationId:delivery.record.invocationId,
+        preparationId:delivery.preparationId,sessionId:delivery.record.native.sessionId,worktree:delivery.record.worktree,
+        sourceIdentity:delivery.record.sourceIdentity,outputSha256:delivery.record.output.sha256,
+        bodyBytes:Buffer.byteLength(delivery.message.content),bodySha256:createHash("sha256").update(delivery.message.content).digest("hex")};
+      let visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
+      if (visible.length === 0) {
+        pi.appendEntry("osgk.cgf-delivery", receipt);
+        visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
+      }
+      if (visible.length !== 1 || JSON.stringify(visible[0].data) !== JSON.stringify(receipt)) throw new Error("osgk-context-receipt-uncertain");
+      const {nativeDeliveries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/confirmation.mjs")).href);
+      if (!nativeDeliveries(ctx.sessionManager.getBranch()).includes(receipt.deliveryId)) throw new Error("osgk-context-receipt-unverified");
+      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel};
+    }
+    delivery.projected = delivery.historyRecorded === true && !delivery.failed;
+    // Ephemeral initial projection only; no chat event or persistent message.
+    return delivery.message;
+  }
   pi.on("context", async (event: any, ctx: any) => {
     const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
+    const initialProjections: any[] = [];
     try {
       // Native persistence, not message_end, owns occurrence and final content.
       const users = userEntries(ctx);
@@ -426,13 +467,19 @@ export function registerActionBash(pi: ExtensionAPI) {
             || await actionSourceIdentity(ctx.cwd, currentDelivery.loaded) !== currentDelivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
           if (!awaitingOrdinaryInput && !currentDelivery.projected) historyUncertain = true;
         }
-        if (!awaitingOrdinaryInput) await prepareDelivery(ctx, incoming);
+        // Reuse the ordinary hook preparation for the first occurrence only.
+        // Every additional delivered occurrence gets its own initial projection,
+        // in native order; do not collapse a batch into its newest message.
+        const reuseOrdinaryPreparation = awaitingOrdinaryInput;
         awaitingOrdinaryInput = false;
-        coveredUsers = ids;
-        if (currentDelivery) {
-          currentDelivery.users = incoming.map((entry: any) => entry.id);
-          currentDelivery.responseAfter = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && entry.message?.role === "assistant").map((entry: any) => entry.id);
-          currentDelivery.stage = "entry";
+        coveredUsers = ids; // Failed attempts remain observed; never replay a batch.
+        for (let index = 0; index < incoming.length; index++) {
+          if (!reuseOrdinaryPreparation || index > 0) await prepareDelivery(ctx, incoming);
+          if (!currentDelivery) throw new Error("osgk-context-receipt-unverified");
+          currentDelivery.users = [incoming[index].id];
+          const projected = await projectDelivery(ctx, currentDelivery);
+          if (projected) initialProjections.push(projected);
+          if (currentDelivery.failed) throw new Error("osgk-context-receipt-uncertain");
         }
       } else if (awaitingOrdinaryInput) {
         throw new Error("osgk-context-receipt-unverified");
@@ -441,9 +488,10 @@ export function registerActionBash(pi: ExtensionAPI) {
         const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
         if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree
           || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
+          || !retainedBinding.kernel?.every((body: string) => ctx.getSystemPrompt?.().includes(body))
           || await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-binding-changed");
       }
-      if (!currentDelivery) return {messages};
+      if (!currentDelivery) return {messages: [...messages, ...initialProjections]};
       const delivery = currentDelivery;
       if (delivery.failed && delivery.manual) {
         const manual = delivery.manual;
@@ -458,45 +506,15 @@ export function registerActionBash(pi: ExtensionAPI) {
             .some((entry: any) => entry.customType === "osgk.cgf-failed" || (entry.customType === "osgk.action" && entry.data?.family === "governance.confirm-frame"))
           && ctx.sessionManager.getSessionId() === manual.sessionId && ctx.cwd === manual.worktree
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
-          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id};
+          const kernel = await qualifiedKernel(ctx);
+          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }
         delete delivery.manual; // Lost, modified or stale results cannot certify recovery.
       }
-      if (!delivery.failed && (!delivery.record || delivery.historyRecorded !== true)) throw new Error("osgk-context-receipt-uncertain");
-      if (Buffer.byteLength(delivery.message.content) > 64 * 1024) throw new Error("osgk-context-body-too-large");
-      if (delivery.record && delivery.historyRecorded === true) {
-        const {createHash} = await import("node:crypto");
-        const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-        if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree
-          || await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
-        const receipt = {schema:"osgk-cgf-delivery/v1",scope:"model-bound-context-projection",providerAcceptance:"not-observed",durability:"unknown",deliveryId:delivery.record.native.deliveryId,invocationId:delivery.record.invocationId,
-          preparationId:delivery.preparationId,sessionId:delivery.record.native.sessionId,worktree:delivery.record.worktree,
-          sourceIdentity:delivery.record.sourceIdentity,outputSha256:delivery.record.output.sha256,
-          bodyBytes:Buffer.byteLength(delivery.message.content),bodySha256:createHash("sha256").update(delivery.message.content).digest("hex")};
-        let visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
-        if (visible.length === 0) {
-          pi.appendEntry("osgk.cgf-delivery", receipt);
-          visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.cgf-delivery" && entry.data?.deliveryId === receipt.deliveryId);
-        }
-        if (visible.length !== 1 || JSON.stringify(visible[0].data) !== JSON.stringify(receipt)) throw new Error("osgk-context-receipt-uncertain");
-        const {nativeDeliveries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/confirmation.mjs")).href);
-        if (!nativeDeliveries(ctx.sessionManager.getBranch()).includes(receipt.deliveryId)) throw new Error("osgk-context-receipt-unverified");
-        retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id};
-      }
-      // Receipt/body identity remains bound to initial entry, independent of stage.
-      // No transition on a mere context call, failed response or tool boundary.
-      const finalizedResponse = ctx.sessionManager.getBranch().findLast((entry: any) => entry.type === "message"
-        && entry.message?.role === "assistant" && delivery.responseAfter && !delivery.responseAfter.includes(entry.id));
-      if (delivery.projected && finalizedResponse && !ctx.signal?.aborted
-        && ["stop", "toolUse"].includes(finalizedResponse.message.stopReason)
-        && messages.some((message: any) => JSON.stringify(message) === JSON.stringify(finalizedResponse.message))) delivery.stage = "work";
-      const projected = delivery.stage === "work" ? delivery.workMessage : delivery.message;
-      if (!projected || Buffer.byteLength(projected.content) > 64 * 1024) throw new Error("osgk-context-body-too-large");
-      delivery.projected = delivery.historyRecorded === true && !delivery.failed;
-      // Projection only: no Pi message event or persistent custom-message row.
-      return {messages:[...messages,projected]};
+      const projected = await projectDelivery(ctx, delivery);
+      return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : [])]};
     } catch (error) {
       markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
       currentDelivery = failureDelivery("osgk-context-projection-unavailable");
@@ -510,22 +528,10 @@ export function registerActionBash(pi: ExtensionAPI) {
       const {randomUUID} = await import("node:crypto");
       const {nativeContext} = await import(pathToFileURL(resolve(base, "session.mjs")).href);
       const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(base, "action.mjs")).href);
-      const {pendingQuestion, CGF_CONSUMPTION} = await import(pathToFileURL(resolve(base, "confirmation.mjs")).href);
       const loaded = await loadAction(ctx.cwd);
       const sourceIdentity = await actionSourceIdentity(ctx.cwd, loaded);
       const envelope = await envelopeFor(ctx, {origin: "pre-model", deliveryId: randomUUID()}, incoming.map((entry: any) => entry.id));
       const native = await nativeContext(ctx.cwd, {OSGK_PI_ACTION_CONTEXT: JSON.stringify(envelope)});
-      if (native.verified && !native.forceFreshContext) {
-        const question = pendingQuestion(ctx.sessionManager.getBranch(), {...native, worktree: ctx.cwd, sourceIdentity}, incoming.length === 1 ? incoming[0].id : incoming.length ? "" : undefined);
-        if (question) {
-          try {
-            pi.appendEntry(CGF_CONSUMPTION, question);
-            const visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "custom" && entry.customType === CGF_CONSUMPTION && entry.data?.questionId === question.questionId);
-            if (visible.length === 1 && JSON.stringify(visible[0].data) === JSON.stringify(question) && await actionSourceIdentity(ctx.cwd, loaded) === sourceIdentity) return;
-          } catch { /* Ambiguous consumption never grants the exception. */ }
-          historyUncertain = true;
-        }
-      }
       const {runConfirmFrame} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/config/agent-actions/governance/command.mjs")).href);
       const result = await runConfirmFrame([], ctx.cwd, () => {throw new Error("unexpected-pre-model-input");}, {native, loaded, sourceIdentity});
       const record = result.invocation;
@@ -544,15 +550,8 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (historyRecorded !== true) historyUncertain = true;
       else forceFresh = false;
       const {renderActionDelivery} = await import(pathToFileURL(resolve(base, "render.mjs")).href);
-      const state = result.state ?? null;
-      // No actual loaded-kernel proof is available. Reuse the source-bound full
-      // instructions, not a mode-only fragment, after body retirement as well.
-      const fallbackInstructions = result.presentation.instructions;
-      const workMessage = {role: "custom", customType: "osgk.cgf", display: false,
-        content: "Continuing Governance work context (not a new human input or completed-assessment receipt).\n\nCurrent contextual determination: " + JSON.stringify(state) +
-          "\nAuthentic owner restrictions and permission remain in the current conversation. Follow applicable shared workflow rules and the admitted workflow/capability instructions. This transport transition does not certify assessment: if confirmation remains unresolved or material context is missing/contradictory, stop dependent effects and finish the existing procedure using its canonical instructions or fresh qualified manual confirmation. No unchanged-frame submission or acknowledgement is required.\n\n" + fallbackInstructions +
-          "\nInstruction owners: .openspec-kit/standards/workflow-rules.md; .openspec-kit/standards/governed-routing.md; .openspec-kit/config/agent-actions/governance/procedures/" + (state ? "continue-or-modify-frame.md" : "establish-frame.md") + ". Read needed instructions before affected reliance; references alone do not prove available context."};
-      currentDelivery = {record, loaded, preparationId, historyRecorded, responseAfter: ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && entry.message?.role === "assistant").map((entry: any) => entry.id), workMessage, stage: "entry", projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
+      const kernel = await qualifiedKernel(ctx);
+      currentDelivery = {record, loaded, preparationId, historyRecorded, kernel, projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
         content: "Automatic pre-model Governance context (not a tool invocation).\n\n" + renderActionDelivery(result.presentation, {historyRecorded, reason}),
         details: {deliveryId: envelope.deliveryId, invocationId: record?.invocationId ?? null, osgk: {...result, renderedAgent: undefined, presentation: undefined, invocation: undefined, historyRecorded, historyReason: reason, historyDurability: "unknown", effects: [{id:"native-action-entry-append",attempted:Boolean(record && native.verified),outcome:historyRecorded===true?"performed":historyRecorded===false?"unavailable":"uncertain",durability:"unknown",reason}]}}}};
       return;

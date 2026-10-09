@@ -13,9 +13,9 @@ continuing and asks when a missing decision affects what it may do.
 
 Confirmation keeps the agent working within the mode, target and authority that currently apply. GOVERNED covers capability or protected-meaning change and related work for a target. OPERATE uses accepted capabilities for their accepted purposes. DIRECT is explicitly instructed and approved project-changing work outside the governed lifecycle. READ-ONLY is standalone information/inspection without mutation or operational effects and outside active work in the other modes.
 
-The qualified Pi integration supplies internal confirmation context before the first model request, without a preliminary tool call or an injected agent message in live/replayed chat. The agent still judges your intent and submits a fresh or changed determination through validation. Ordinary later confirmation is intentionally small: current state, the meaning of its mode, the important boundaries and what to do next. It does not repeat the full Governance decision tree. Establish and the generic continuation reference Frame Decision Rules. The continuation uses the shared procedure and references common and matching-mode obligations in AGENTS.md. The candidate generated AGENTS contains stable post-establishment obligations, conditional by mode; action instructions link to their relevant sections. Hosted projects load stable AGENTS.md at session initialization; no rule bodies or routine loading receipts are added to actions. Submit complete authorized states using establish --mode plus GOVERNED target/entry/provenance arguments. Uncertainty asks the owner directly or retrieves pure target evidence; no Resolve or semantic preparation is required. Native validation still checks current target evidence independently.
+The qualified Pi integration supplies Governance instructions once when a new human message is delivered. The generated AGENTS rules remain available during normal work. Internal tool calls and model continuations do not cause another automatic Governance injection. Missing or unqualified required context stops dependent work rather than authorizing it. See [the runtime guide](agent-action-runtime.md#human-input-and-single-delivery-lifetime) for context qualification and native recording. Submit a changed authorized state through current validation; unchanged state needs no resubmission.
 
-An unfinished Governance clarification can continue for one reply. Pi records consumption of the exact question before granting that exception; interruption or failure cannot make it reusable. An unclear answer needs a new explicit question. Normal preparation resumes when the question is no longer verifiable.
+When the agent needs a missing Governance decision, it asks a direct question and waits for your answer. Your reply is treated as a new message and assessed together with the question and current conversation. There is no special confirmation phrase or reply format. A clear answer proceeds without repeating the question; an unclear answer may require only the remaining decision. An unchanged mode/frame does not need to be submitted again.
 
 Related questions stay with their work. Different accepted operations can stay OPERATE. Additional DIRECT scope may need approval without requiring another mode. New protected implications still receive an explanation and an informed choice about DIRECT versus GOVERNED.
 
@@ -77,21 +77,7 @@ active phase or granting new authority.
 
 ### Reference-only actions and stable project policy
 
-Hosted projects load AGENTS when the session starts and normally keep Governance
-policy stable during work. All three action rule declarations use reference delivery:
-action and journey views contain procedures and AGENTS references, not rule bodies.
-This supersedes earlier full-insertion candidate descriptions above. No routine
-policy reread or additional loaded-policy qualification is required for thin actions.
-The existing Pi work context reuses reference-only prepared instructions; injection
-is not activated by these source changes.
-
-When kit self-development changes policy during evaluation, use explicit inspection
-of the changed sections or a fresh test session where necessary. Keep evaluated
-snapshots distinct in evidence. This is a maintainer mitigation, not normal hosted-
-project machinery or an automatic reload. Existing admission, permission and native
-source/result/question safeguards remain. Actual host/model observations and fixtures
-still require their own gates; smaller action text alone establishes no savings.
-
+The three actions reference generated AGENTS policy. Required current context must be qualified; missing or stale instructions stop dependent work. See [the runtime guide](agent-action-runtime.md#generated-stable-rules). No live reload or activation follows from generation.
 
 ### Simplified confirmation and working mode guidance
 
@@ -104,5 +90,4 @@ work direction. Both procedures pause dependent work while unresolved and retain
 safe resolving inspection and failure recovery. Returned After Validation applies
 [working mode guidance](../../AGENTS.md#working-mode-guidance); validation grants
 no action permission. DIRECT mode may validate without duplicate mode confirmation,
-but GOVERNED recommendation, implications and informed bounded scope approval remain
-required before project-changing effects. Native/receiving gates remain independent.
+but implications and informed bounded scope approval remain required before project-changing effects. Recommend GOVERNED only when DIRECT was not explicitly selected for that work. Native/receiving gates remain independent.

@@ -39,7 +39,7 @@ after the project installation is applied.
 Installation and upgrade project the governed-frame action files but do not
 create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
 credentials, or global harness settings. The Pi adapter appends bounded native evidence during qualified pre-model
-preparation, private request projection, question consumption and explicit tool calls.
+preparation, private request projection, ordinary clarification answers and explicit tool calls.
 Automatic guidance is model-only context, not an agent-written chat message; Pi
 display:false alone is not sufficient on Paseo. Installation creates no action history, changes no global
 trust or authentication, and does not purge owner snapshots or old private files.

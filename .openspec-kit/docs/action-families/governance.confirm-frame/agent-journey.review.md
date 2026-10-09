@@ -9,7 +9,7 @@ This is a realistic source-derived walkthrough, not a live-agent transcript. Eve
 
 An owner wants an agent to Execute an already reviewed change called example-change. The worktree is on change/example-change. First we start with no usable confirmation history, then submit a resolved determination, then continue on a later turn. This example does not grant permission or prove that an agent actually followed the instructions.
 
-Managed AGENTS directs the agent to follow current Governance instructions supplied before answers or dependent work. The qualified Pi integration assembles Establish or the matching continuation before the first model request for each human message. An answer needed to finish an unresolved confirmation question continues that confirmation under the shared exception; an ordinary workflow answer confirms normally. Fresh automatic context supplies Establish; healthy unchanged continuation requires no retrieval or re-establishment. Clear complete authorized states may submit directly; uncertainty requires owner clarification or pure on-demand target evidence.
+Managed AGENTS directs the agent to follow current Governance instructions supplied before answers or dependent work. The qualified Pi integration assembles Establish or the matching continuation before the first model request for each human message. A clarification answer is ordinary new human input, interpreted with its preceding question; no marker or consumption bypass is required. Fresh automatic context supplies Establish; healthy unchanged continuation requires no retrieval or re-establishment. Clear complete authorized states may submit directly; uncertainty requires owner clarification or pure on-demand target evidence.
 
 ## 1. Governance instructions arrive automatically
 
@@ -59,22 +59,19 @@ governance.establish-frame
 ## Agent instructions
 
 ### Establish Working State
-
 Use when no working state is established.
-
-Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
-
+Complete the necessary mode/frame assessment before responding or starting dependent work. Interpret the latest human message in its conversational context, including any answer to a previous Governance question.
+While required confirmation or permission is unresolved, pause dependent work. Narrow inspection needed to resolve the question may continue. Obey stops, restrictions and withdrawn permission immediately.
 If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
-
 1. **Determine the intended working mode/frame.**
    Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
-   - For standalone questions or information requests, select READ-ONLY.
-   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
-   - Ask for clarification if the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:
-     `Governance clarification: <specific question>?`
-
-2. **Submit the complete, authorized state.**
+   - For a standalone question or information request outside active authorized work, select READ-ONLY.
+   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.
+   - Retrieve `./osgk actions facts --fact target.catalog` only when repository evidence is needed to identify or distinguish candidate targets. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - If the intended mode, GOVERNED target or authorized entry/workflow remains unclear or implied, ask one direct question identifying the missing decision. No special question marker is required. Return control without beginning dependent work.
+2. **Submit the complete authorized state.**
    Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
+   Apply the returned post-validation instructions and the applicable [working mode guidance](../../../../AGENTS.md#working-mode-guidance). Semantic validation does not itself grant permission for effects.
 
 ### Facts
 
@@ -209,28 +206,31 @@ governance.continue-frame
 ## Agent instructions
 
 ### Continue or Modify Working State
-
 Use when a working state is already established.
-
-Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
-
+Assess each new human message in the relevant conversation before responding or starting dependent work. Internal tool and model continuations do not themselves initiate another Governance assessment.
+While the current mode/frame, required decision or action permission is unresolved, pause dependent work. Narrow inspection needed to resolve the question may continue. Obey stops, restrictions and withdrawn permission immediately.
 If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
-
-1. **Assess the latest owner response.**
-   - If only asking a question or requesting information, skip to step 4 and respond directly under the current mode/frame.
-   - If providing feedback, direction or other comments, proceed to step 2.
-
-2. **Determine whether the owner intends to continue or change the mode/frame.**
+1. **Assess the latest human message.**
+   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Continue the unresolved decision without repeating an answered question.
+   - If only requesting information, with no new direction, restriction or proposed scope change, skip to step 4 and answer under the existing mode/frame.
+   - Otherwise proceed to step 2. A message that proposes broader work while asking about its implications is not information-only.
+2. **Determine whether the mode/frame should continue or change.**
    Use the [Frame Decision Rules](../../../../AGENTS.md#frame-decision-rules).
-   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
-   - Ask for clarification if the intended mode, GOVERNED target or authorized entry/workflow is unclear or only implied. End with:
-     `Governance clarification: <specific question>?`
-
+   - Assess actual owner direction, the current frame, new restrictions, proposed scope and any missing approvals.
+   - Retrieve `./osgk actions facts --fact target.catalog` only when repository evidence is needed to distinguish the intended target. Use `--json` for material archive or source-coverage questions. Facts grant no authority.
+   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope remains unclear, ask one direct question identifying the missing owner decision. No special question marker is required.
+   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; qualify informed bounded action approval before effects.
 3. **Retain or submit the working state.**
-   If the owner intends to continue under the existing mode/frame, skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
-
-4. **Start or continue work under the new or existing mode/frame.**
-   Apply the [working mode guidance](../../../../AGENTS.md#working-mode-guidance) for the selected mode. Resolve required action-scope approval and receiving-workflow admission before effects.
+   - If the existing mode/frame remains applicable, retain it without semantic resubmission.
+   - If the owner clearly authorizes a changed state, submit the complete state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission), with faithful authority provenance and current native validation.
+   - If the decision remains unresolved, pause dependent work and return the required question rather than submitting a guessed state.
+4. **Continue under the applicable working mode.**
+   Apply the [working mode guidance](../../../../AGENTS.md#working-mode-guidance).
+   - GOVERNED resumes the actual admitted workflow/gate, not the original entry as a progress cursor.
+   - OPERATE remains limited to an accepted purpose with sufficient scope and permission.
+   - DIRECT remains within its informed bounded authorization and applicable safety requirements.
+   - READ-ONLY performs no mutation or operational effects.
+   Continue safe authorized work until completion, required handoff, a genuine blocker or a missing owner decision.
 
 ### Facts
 
@@ -254,7 +254,7 @@ The agent checks the latest owner message for stops, restrictions, changed mode/
 
 ## Manual fallback
 
-If current automatic context is absent, the agent runs and awaits `./osgk governance.confirm-frame` from the repository root before dependent work. Only a reconstructable answer to unfinished Governance confirmation may continue without retrieval. This fallback is not the ordinary automatic path.
+If current automatic context is absent, the agent runs and awaits `./osgk governance.confirm-frame` from the repository root before dependent work. An ordinary answer uses its conversational context; unresolved meaning still blocks dependent work. This fallback is not the ordinary automatic path.
 
 ## When the path changes
 
@@ -267,16 +267,37 @@ These examples show source-derived automatic delivery and typed CLI submission, 
 
 Ordinary before_agent_start preparation is bound once to finalized native user input at context. Direct queued steering/follow-up may bypass that hook; context recognizes new active-branch native user IDs even after previous delivery retirement. Distinct identical inputs and ordered batches retain every restriction. Queue acceptance is not delivery, permission or retrospective control of in-flight tools. Native Pi follow-up does not establish Paseo-facing availability.
 
-Internal tool/model cycles do not assemble another entry. A finalized successful native assistant response, also present in outgoing context, permits entry-to-work presentation only; it proves neither completed assessment nor permission. Unchanged continuation needs no semantic submission or acknowledgement. Source/session/worktree/ancestry and receipt checks remain, including after body retirement.
+Internal tool/model cycles do not prepare or project another Governance body. For example, the agent may read a file, inspect Git status and read a workflow instruction: all later requests use the loaded kernel, actual conversation/tool results and necessary workflow instructions, with no second dynamic CGF body. Missing/stale essential context blocks effects or uses existing qualified manual recovery. An assistant response or receipt proves neither completed assessment nor permission.
 
-A queued Governance answer needs its exact predecessor and full-current-branch consumption/failure/supersession checks. Failed automatic delivery pauses dependent effects while permitting bounded qualified manual recovery. Only the exact successful finalized native and outgoing current manual result can supersede failure guidance; lost/modified/stale results cannot. Failure history and recording uncertainty remain.
+If the agent asks “Which change should I execute?”, it returns the applicable footer. The owner's answer is a new eligible input; ordinary assessment links it to that question, uses the supplied decision without repetition and retains unchanged state without submission or validates an authorized changed state. No terminal marker or new question-consumption record is created.
+
+Delivered steering gets its own initial preparation/projection, including identical-text occurrences and ordered batches. Undelivered or canceled queue entries get none. Tool results are not owner inputs. Failed first projection is distinct from healthy later no-projection. Only positively qualified actual visible manual results supersede failure guidance; lost/stale output and recording uncertainty remain conservative.
+
+### Ordinary clarification — illustrative response
+
+Which change should I execute?
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized entry:** osgk-change-execute
+- **Authority evidence:** SAMPLE: previously approved example work; new target unresolved.
+- **Current workflow / gate:** Execute / target clarification pending.
+- **Branch:** change/example-change
+- **Checkpoint / commit:** SAMPLE only; no actual mutation or checkpoint.
+- **Next recommended action:** Identify the intended change.
+
+**Control returned because:** Approval required — the new target is unresolved.
+
+The owner's “Continue example-change” reply is ordinary new input. Its actual authority and prior question determine applicability; this sample grants no effects.
 
 This walkthrough has no observed occurrence, assembly, receipt or request-inclusion counts. Those are distinct later proof obligations, not inferred from this preview. Changed-render owner review precedes fixtures; live correctness and comparison each require separate authorization. Injection remains suspended.
 
-## Generated stable rules — trial placement
+## Generated stable rules
 
 The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working mode guidance generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-mode-guidance). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
 
-The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; there is no routine rereading or loaded-policy receipt prerequisite. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules--trial-placement) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
+The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; actual required loaded policy and continuing context must be qualified; no routine reread or new receipt store is introduced. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
-Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. Reference-only action sizes do not establish that the effective host request contains the required policy. Counts are source text, not measured tokens, cache behavior, billing or savings. Actual host observations, full effective parity and all five trial cases remain gated; reference-only source delivery does not depend on a new loading qualifier. Injection stays suspended; no activation follows generation.
+Count the complete request, not just injected text. The predecessor fourteen-request/six-entry 6R-to-14R illustration applied only to shared Frame Decision Rules. Expanded R includes common and all four mode branches; old entries did not each contain every branch. Recompute whole-request exposure rather than claiming that earlier illustration measures the expanded placement. Reference-only action sizes do not establish that the effective host request contains the required policy. Counts are source text, not measured tokens, cache behavior, billing or savings. Actual host observations, full effective parity and all five trial cases remain gated; missing or stale essential context blocks dependent work; source text and cache counters alone do not prove loading. Injection stays suspended; no activation follows generation.
