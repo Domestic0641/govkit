@@ -9847,3 +9847,77 @@ source pins, exact numbers, waiver-not-pass and comparison limits; distinguish a
 requests/local aborted records, mode/effect authority, observed leaks/speculative cause,
 finished attempt/completed benchmark. Root evidence/findings are durable placement;
 reader-facing handoff omits rewrite machinery, reconciliation and unsupported savings.
+
+
+## CGF-FINAL-EFF-01-B06 — full B completed after owner withdrew artificial ceilings
+
+Owner explicitly rejects assistant-imposed message/resource ceilings and directs
+“just finish”. This withdraws those experiment count/token limits and authorizes one
+complete replacement five-prompt B after the cap-aborted partial generation. Honor
+exact waiver, no repeated numeric confirmation; preserve failed data/cumulative costs,
+not unlimited project scope or platform safeguard bypass. Correctness/prior owner
+review prerequisites remain waived for B, not passed. Earlier inherited guard made
+measurement incomplete; do not present that as owner's desired restriction. No A,
+source/instruction changes, global trust/credentials, production activation or acceptance.
+
+Fresh parent OpenSpec/Paseo source placement passes at b4ab0007; original five prompt
+strings, fixtures/hashes, tools/settings/retry-disabled/compaction-disabled,
+Pi 0.84.4/Paseo 0.8.0/openai-codex/gpt-6.1-sol/Low retained. Full successor v6 updates
+source/evidence destination and disables owner-withdrawn message/tool/token gates;
+keeps observation-only capture, supported explicit owned workspace binding and actual
+source/no-effects/platform-error/stalled-process safety. Existing protocol numeric
+limit fields are inert legacy metadata, not operative owner ceilings. No provider
+payload rewriting, automatic retry or prompt/path optimization. Fourteen real SDK
+requests produce five complete replies; exact owned cleanup completed automatically.
+
+**Completed B results:** 61,090 uncached input + 164,480 cached input + 1,605 output
+= **227,175 native tokens**; cacheWrite 0. SDK estimated cost **$0.154678**, not invoice.
+**14 model requests, 13 paired tool calls/results, 77.603 seconds** native dispatch-to-
+completion (common polling included, no setup/owner wait). No native model errors or
+aborts in full B. Exact Roadmap Develop/cli-agent-actions -> Change Review/
+confirm-governed-frame -> OPERATE states established; info turns keep frame with no
+redundant establishment/retrieval. All five fixture-based useful outcomes complete;
+fifth explicitly reports two modified/three untracked staged paths after real Git
+status, no edits. Historical fixture review/HA claims are snapshot explanations, not
+actual acceptance or resolution of new D7/writing failures.
+
+Every human occurrence gets extra private CGF body only on its first actual context/
+provider request, zero on internal continuation; normal system/kernel/history/tool
+results still recur. Fourteen matched sanitized actual provider/context captures.
+No synthetic Governance chat in retained actual projected replay. Source/tool
+chronology preserved, all actual commands read/metadata inspection only, no report
+execution/project edits. Exact subject archived, explicitly created workspace archived,
+private profile/clone removed. All failed/partial predecessor runs retained unchanged.
+
+**Historical descriptive comparison:** prior completed guidance-v4 B (same five
+prompts/model/settings) used 166,664 tokens, SDK estimate $0.0902336, 12 requests,
+13 tools, 51.225 seconds. Full new B uses **36.3% more total tokens, 71.42% more
+estimated cost**, and more time. Do not claim efficiency improvement. Different
+instructions/source/session/cache/task/tool-batching paths prevent attributing change
+solely to initial-only delivery. Smaller repeated private-body presence is mechanically
+observed, but it does not imply lower full-journey cost. Percentages are descriptive
+single-run differences, not causal/cache/invoice savings. Do not combine incomplete
+v5 with this B to invent a matched result or discard its costs.
+
+Cumulative retained new attempts: 133 admitted SDK requests; 135 native assistant
+entries including two local pre-dispatch abort artifacts; 159 tools; **1,705,532 native
+tokens**, SDK cost estimate **$1.1711248**. Counts above earlier ceilings are expressly
+owner-authorized withdrawal, not hidden reset or platform bypass. Current full B and
+all partial receipts source-frozen under evidence/cgf-delivery-efficiency-single-delivery-v6.
+Native/visible/role/source/hash/tool/payload/usage/cleanup manifests retained, credential
+copies removed and private thinking excluded. Root unrelated .pi/ dirt unchanged.
+
+B06 full five outcomes and B07 resource/behavior/comparison reconciliation now close;
+B04 separate artificial numeric ceiling prerequisite **waived**, not claimed newly
+passed/approved. One observed B completed, no additional experiment dispatched.
+Dedicated D7 and rewrite metadata failures remain failed/open and require existing
+Review/qualified Update before text correction; no acceptance/HA/publication/archive
+or completed delivery inference. Owner requested finish; do not ask another routine
+approval question or silently mutate instructions in response to test-only authority.
+
+Writing reconciliation: owner needs completion and honest resource result, not another
+budget negotiation. Lead with all five outcomes complete, exact usage, historical
+increase/no causal attribution, preserved failures and cleanup. Keep technical IDs,
+waiver-not-pass, native versus admitted count and estimated-cost limitation. Durable
+findings/evidence contain required mechanics; final owner explanation omits internal
+rewrite metadata and speculative causal story.

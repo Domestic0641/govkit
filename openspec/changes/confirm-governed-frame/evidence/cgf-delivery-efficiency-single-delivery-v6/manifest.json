@@ -1,0 +1,102 @@
+{
+  "sourceCheckpoint": "b4ab0007562c0326216a09c92637599541e96584",
+  "kind": "complete owner-authorized B, counts withdrawn, original prompts preserved",
+  "artifacts": [
+    {
+      "path": "context-readiness.json",
+      "sha256": "19268a8421c9975a948e8d28cf55fb79131e3d7f664a2cdfc51ccf3fa6198dbe",
+      "bytes": 302
+    },
+    {
+      "path": "dispatch-start.json",
+      "sha256": "1f7db9ab7b94a6b62b20eb2f90a4d87b20805e098aed9a030d92650e0931c797",
+      "bytes": 234
+    },
+    {
+      "path": "injected-context.jsonl.gz",
+      "sha256": "4bee25c061dca83aaeb36b84c9555a4100967e218c699fe2f5d6d55fde2dcdac",
+      "bytes": 322396
+    },
+    {
+      "path": "metrics.json",
+      "sha256": "d44f82c26a915105b76e8ea07f5d72a1c599491884b547d189e70301fd0bc333",
+      "bytes": 6605
+    },
+    {
+      "path": "native-transcript.json",
+      "sha256": "e80481ce3aab2751ae621ffcdef58f3235f5c3814c0b42eb071e980a93683e40",
+      "bytes": 165516
+    },
+    {
+      "path": "observer-overlay.patch.gz",
+      "sha256": "e0761a593f21d5bbdc7a7367aa2b357d48029ca32133f6bdefd9f8eb60dae46e",
+      "bytes": 1434
+    },
+    {
+      "path": "payloads.jsonl.gz",
+      "sha256": "52e355719e78627934792640c29688315be44f948ed9fd8dae10b5feb621fb64",
+      "bytes": 319035
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "4d0589bea87919a198acfd055d9e688d4d51c23e963ed738baffa05e8d3618c2",
+      "bytes": 8728
+    },
+    {
+      "path": "ready.json",
+      "sha256": "a06b32d444263dcf707cbe8aad053de96f4f4f38e8f9117d404dd063f786d3a8",
+      "bytes": 1215
+    },
+    {
+      "path": "replay-timeline.json",
+      "sha256": "e47a2e29c675a3fa99e638d571f4cd50853f1944c8f9578b60371e52a0164def",
+      "bytes": 93334
+    },
+    {
+      "path": "request-count.json",
+      "sha256": "c140744ca8d316b5ef573ccadc4489699b51f249a121482d10a56031a0250543",
+      "bytes": 13
+    },
+    {
+      "path": "result.json",
+      "sha256": "aeae0e7cb455959b8b429b714518914db8415ff0639367265167a7e72e0d0b42",
+      "bytes": 6255
+    },
+    {
+      "path": "run-error.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "run-output.jsonl",
+      "sha256": "8ed6b201d4ab241cd6caa195f5784f47a7458f4e4b726016bafc0677cf621d9a",
+      "bytes": 5918
+    },
+    {
+      "path": "run.mjs",
+      "sha256": "c0486cc96204ae27d813baa5d59dd04ed5eb560014dd2d9aab28daae42891ae1",
+      "bytes": 16270
+    },
+    {
+      "path": "tool-count.json",
+      "sha256": "d4b8277f0d8d7571e0417de5af31815d1446091c640a293b7de2afb06263cbe0",
+      "bytes": 13
+    },
+    {
+      "path": "tool-readiness.json",
+      "sha256": "d5fc3c5295ff799f9e61ac726fcc703bc227fd31f4d9c3096d2492f1693c10cc",
+      "bytes": 256
+    },
+    {
+      "path": "workspace-archive.json",
+      "sha256": "e1046838f25e0fdddec9f70ab23d305789a8ed8bf667ece464ba8ab4c9e580d0",
+      "bytes": 160
+    },
+    {
+      "path": "workspace-created.json",
+      "sha256": "1a1becd528a78e2955fc3ca9a4b78f853614ed7d6d3e705000828591961d58df",
+      "bytes": 1251
+    }
+  ],
+  "privacy": "Private thinking/credentials excluded, no global profile/trust changes or retained credential files."
+}
