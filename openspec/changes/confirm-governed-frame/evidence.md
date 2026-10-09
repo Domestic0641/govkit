@@ -18398,3 +18398,23 @@ workspace/injection unchanged. No post-dispatch product/runner correction or pai
 retry. Inspect supported association and qualify two sequential idle sessions before
 any further separately authorized live successor. Historical failure and approved
 case words remain unchanged.
+
+
+## Explicit single-workspace remaining-case attempt — terminal expected-refusal guard
+
+[Preserved v4 assessment](evidence/behavioral-guidance-v4/assessment.md): two idle
+sessions and subsequent scope bound explicitly to one verified workspace. G2.1/G2.2/
+G3.1 completed correct frames/inspection; G3.2 native existing-change frame correct,
+then receiving placement/lineage preflight refused as expected in the synthetic
+one-branch fixture. Generic isError guard cancelled response and made batch terminal;
+37 cases never attempted. No model mode failure inferred, no full workflow/case
+completion or 5/43 reliability claim. Rewrite metadata leaked in G2.2 reply: retain
+that writing limitation. Current total distinct completed frame cases is five with
+v3 improvements, one partial, 37 unattempted. No completed-case rerun.
+
+Workspace repair worked; expected receiving refusal is not transport failure or
+permission to bypass placement. Apply recorded parent-relative proof reset before
+further apparatus work. A future narrowly frozen expected-block rule and remaining-
+case run need separate approval; no automatic parser repair/rescore/retry. 458,685
+tokens/0.1986228 estimated partial-run cost, 21 messages/43 tools. Sole workspace and
+both sessions archived; owned staging removed. Captures/hashes preserved.
