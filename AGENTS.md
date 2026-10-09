@@ -38,11 +38,7 @@ Policy: balanced
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-For each human message, including an answer to a previous Governance question, assess the message against the current conversation, working mode, governed frame and authentic owner direction. The qualified Pi integration supplies the applicable Governance entry instructions once for each new eligible human input. Internal model and tool continuations do not trigger another Governance preparation or dynamic injection.
-
-Use the generated Frame Decision Rules and applicable working mode guidance throughout the work. Retain the existing mode/frame when it remains applicable; do not resubmit unchanged state or ask again for a decision already supplied. Submit a changed state only through current native validation. If intent or authority remains unresolved, pause dependent effects and ask the missing question.
-
-If automatic Governance instructions are unavailable or necessary current context cannot be qualified, use the existing repository-root ./osgk governance.confirm-frame (osgk.cmd on Windows) recovery route when permitted. Missing or stale instructions never grant permission.
+For each human message, follow current Governance instructions supplied by the qualified integration before answering or dependent work. If absent, await repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows).
 
 Always apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md):
 
@@ -92,7 +88,7 @@ Project capabilities are what the project enables users to do. Protected project
 - **DIRECT** develops or changes project capabilities or protected project meaning outside governed lifecycle workflows.
 - **READ-ONLY** covers standalone information or inspection without mutation or operational effects, outside already-authorized GOVERNED, OPERATE or DIRECT work.
 
-For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” When intent is unclear, recommend GOVERNED and clarify the intended work, target or entry rather than offering DIRECT unprompted. If the owner explicitly requests DIRECT, do not repeat the GOVERNED recommendation or mode confirmation. Informed bounded scope approval and applicable safeguards still precede effects.
+For project-changing work, recommend GOVERNED unless the owner explicitly requests DIRECT for that work. Do not infer DIRECT from urgency, small scope or “just fix it.” When intent is unclear, recommend GOVERNED and clarify the intended work, target or entry rather than offering DIRECT unprompted. If the owner explicitly requests DIRECT, do not repeat the GOVERNED recommendation or mode confirmation. Before making changes outside governed workflows, explain the implications and obtain approval for exactly what will change, unless sufficient approval has already been given. All other applicable safeguards still apply.
 
 If DIRECT work develops scope creep, drift or materially larger changes beyond the authorized scope, pause the expanded work, recommend GOVERNED, and clarify the owner’s intended scope. If the owner explicitly chooses DIRECT for that expanded scope, do not repeat the recommendation; obtain any missing informed bounded approval before acting.
 

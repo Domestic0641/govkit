@@ -216,27 +216,27 @@ completion continues to the next eligible unit, not a control-return point.
 
 ### Canonical instructions and documentation
 
-- [ ] 67.1.D01 — **Owner:** 67.1. Update managed-block source with exact one-input/ordinary-answer opening draft.
-- [ ] 65.2.D02 — **Owner:** 65.2. Update Establish using complete final replacement and retain pure facts/validation/recovery.
-- [ ] 65.3.D03 — **Owner:** 65.3. Update Continue using complete final replacement, mixed direction, conversational linkage and actual mode handling.
+- [x] 67.1.D01 — **Owner:** 67.1. Update managed-block source with exact one-input/ordinary-answer opening draft.
+- [x] 65.2.D02 — **Owner:** 65.2. Update Establish using complete final replacement and retain pure facts/validation/recovery.
+- [x] 65.3.D03 — **Owner:** 65.3. Update Continue using complete final replacement, mixed direction, conversational linkage and actual mode handling.
 - [x] 65.7.D04 — **Owner:** 65.7. Update shared footer ordinary-question guidance; preserve two whole-response exceptions.
-- [ ] 65.1.D05 — **Owner:** 65.1. Update canonical GOVERNED default; retain explicit DIRECT and expanded-scope informed approval.
-- [ ] 67.1.D06 — **Owner:** 67.1. Regenerate managed AGENTS/root/template and verify canonical parity/no second owner.
+- [x] 65.1.D05 — **Owner:** 65.1. Update canonical GOVERNED default; retain explicit DIRECT and expanded-scope informed approval.
+- [x] 67.1.D06 — **Owner:** 67.1. Regenerate managed AGENTS/root/template and verify canonical parity/no second owner.
 - [x] 65.7.D07 — **Owner:** 65.7. Update runtime human-input lifetime section with exact initial-only delivery draft.
 - [x] 65.7.D08 — **Owner:** 65.7. Update runtime instruction owners; remove active native one-use/trial-only/repeated packet wording.
 - [x] 65.7.D09 — **Owner:** 65.7. Update getting-started ordinary clarification and reference-only lifetime guidance.
 - [x] 67.4.D10 — **Owner:** 67.4. Update testing guide with exact final qualification section and retire only active obsolete oracles.
-- [ ] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
-- [ ] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
+- [x] 67.2.D11 — **Owner:** 67.2. Regenerate three action source views with current canonical procedures.
+- [x] 67.2.D12 — **Owner:** 67.2. Regenerate journey with multi-tool no-second-body, ordinary answer and delivered steering.
 - [x] 65.7.D13 — **Owner:** 65.7. Audit named active README/Pi/install/test/source-integrity/delta consumers; correct only contradictions/links.
 - [ ] 65.7.D14 — **Owner:** 65.7. Verify existing generation/root-template/source-integrity/links/distribution/strict OpenSpec/diff checks under admitted authority.
 
 ### Gate 1 — changed-render owner review
 
-- [ ] 65.8.G01 — **Owner:** 65.8. Capture complete generated kernel with exact source/hash/managed block.
-- [ ] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
-- [ ] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
-- [ ] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
+- [x] 65.8.G01 — **Owner:** 65.8. Capture complete generated kernel with exact source/hash/managed block.
+- [x] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
+- [x] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
+- [x] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
 - [ ] 65.8.G05 — **Owner:** 65.8. Obtain explicit actual owner review of changed renders before Gate 2; record disposition in lifecycle evidence.
 
 ### Gate 2 — deterministic and native SDK verification

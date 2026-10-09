@@ -19142,3 +19142,59 @@ material explanation is simplified to original text plus only named plan/feedbac
 changes; complete original safety sentences, command/link tokens and source pins
 are retained for exact fidelity. This comparison is plan/source judgment only,
 not model compliance or behavior proof.
+
+
+## CGF-FINAL-FID-01 corrected Execute/render receipt
+
+Stable plan checkpoint f7b254daff60c8caaccacf721a21b86d6988c8ba returned automatically
+to incomplete Execute with owner original-plus-draft and three-conflict preference.
+Fresh exact-version preflight/Doctor/Status/Apply qualified the same bound branch
+and worktree; no branch switch/new workspace/install/reload/activation occurred.
+
+Delivered exact four reviewed drafts to maintained owners: agents-block template,
+Establish, Continue and governed-routing default. Root managed opening is synchronized
+from its maintained template to satisfy the existing generator's root/template parity
+guard; no independent root wording or generator/runtime mutation. Catalog generator
+regenerates action pages, journey, HTML and canonical mode copies. Both original
+procedure introductions, failure and facts text and two/four-step structures remain.
+Opening is original concise trigger with only retired special-answer exception
+removed per unchanged ordinary-answer plan. Native ordinary-answer/runtime remains
+unchanged; reverting exception logic is not owner preference for the three specific
+presentation conflicts. Original facts/source/permission safeguards stay explicit.
+
+The first/later/ordinary-answer/steering journey narrative and natural-question/
+footer/answer/failure sections are recaptured as static generated renders, not an
+execution of that journey or proof of model/host compliance. After Validation remains
+byte-identical to 91f2e873; action overview also unchanged. Preserved scenario source,
+original fixtures/questions/native history/failure records/previous captures and
+all excluded .pi/ files. No test migration, deterministic/native fixture, SDK/model
+session, live experiment, B observation, budget approval, activation/publication/HA
+or completion. Gate 1 owner review is still required before Gate 2 authority.
+
+Successor static evidence: evidence/original-plus-draft-render-v1/manifest.json,
+complete eleven source/generated artifacts, original two procedures and exact
+original-to-corrected procedure diff. Each artifact has source path, SHA-256, size
+and line count; no historic evidence is replaced. G01–G04 preparation/source capture
+and D01–D03/D05/D06/D11/D12 source/regeneration receipts are reclosed for this version;
+G05 and all behavioral proof/macrotask units remain open. Claims are preparation
+only, not gate acceptance. All 39 original checked task lines remain byte-identical.
+
+Preparation validation: generator write then --check; generator Node syntax;
+83 affected local Markdown target/anchor inspections; strict OpenSpec validation;
+Git diff checks; exact 3c78456d source comparison preserving original local safety
+and step structures, proving marker retirement and three conflict resolutions;
+unchanged After Validation/source/spec/runtime and excluded .pi/ hashes checked.
+Actual behavioral/kernel/tool-boundary/privacy/steering/failure qualification remains
+unproved. Scope is not broadened beyond original source realization and captures.
+Writing reconciliation: source and embedded/generated consumers match complete
+reviewed drafts; original commands/links/check prerequisites retained, plain
+approval wording clarifies rather than drops safeguards. No unresolved wording
+ambiguity requiring an extra mode confirmation or unrequested redesign.
+
+
+Final receipt correction: staged Git whitespace check initially flagged literal
+blank context lines in the verbatim unified-diff evidence attachment, not instruction
+sources. Preserve the exact diff in original-to-corrected-procedures.json with SHA-256
+and escaped text instead; no source/draft change. Repeat staged diff checks before
+amending the unreviewed delivery checkpoint. Excluded .pi/ SHA-256 values and unchanged
+action-overview source verified directly against preserved baseline/prior delivery.
