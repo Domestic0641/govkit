@@ -9315,3 +9315,154 @@ Writing reconciliation: exact complete stable drafts copied to maintained source
 generated copies checked for parity. All authorized passages materially simplified
 as specified; original safety/commands/fields/structure substantially retained for
 necessary scope/stop/source meaning. No protected meaning guessed or waiver created.
+
+
+## CGF-FINAL-G2-01 — owner-approved text and affected deterministic/native tests
+
+Owner: “Approve the text continue to the tests.” This approves the complete current
+wording at a3b590ca4445ea1602cb0b35cf07726583fa5cf9 and authorizes affected Gate 2
+fixture migration/verification. Owner's token-efficiency question is not approval
+of a paid model dispatch, numeric aggregate budget, B rerun or activation. G05 closed
+for approved agent text; subsequent HTML change is source-identity metadata only,
+no healthy action/journey/kernel wording change needing repeated owner approval.
+
+Fresh exact-version preflight/Doctor/Status/Apply and unchanged bound worktree/base
+qualify resumed Execute; excluded .pi/ hashes unchanged. No dependency installation
+was needed: pinned Pi SDK/jiti dependencies already resolve from qualified common
+checkout dependency root. Historical ERR_MODULE_NOT_FOUND is not relabelled passed.
+
+Method: reuse existing one-disposable-Git-fixture/native Bash/SessionManager/synthetic
+stream test group, no model. Freeze the existing reviewed T01–T18 expectations, map
+all 29 retained historical failure identities, observe real SDK context boundary and
+apply negative missing-context tests. Cheaper source inspection cannot establish
+hook order/actual continuing request content. No new runner/store/framework/telemetry/
+provider rewriting/history rewrite/persistent Governance chat; only existing tests,
+source binding, guide/inventory and lifecycle/evidence records. Stop at mechanical
+qualification or a real missing-contract/authority barrier; no blanket suite replay.
+
+Initial current run: 50 tests, 36 pass/14 fail. Missing getSystemPrompt/noContextFiles
+fixtures did not load the now-required stable policy; retired marker, consumption,
+repeat-projection and collapsed-batch expectations were obsolete. Preserve baseline
+TAP, migrate those assertions to ordinary-input successors, actual loaded AGENTS
+and one projection per native occurrence; do not weaken qualification to pass fixtures.
+Three formerly vacuous question-protocol cases now assert actual fresh qualification
+or real action append uncertainty rather than merely existence of a failure notice.
+Four direct internal object-API test calls drop irrelevant retired --state argv;
+real CLI helper already uses current typed flags. Current non-null object API remains.
+
+First migrated run: 50/50 pass. Three-request real SDK synthetic turn executes Read
+and typed READ-ONLY validation, then final response. Stream contexts contain a single
+initial CGF body and none after either tool; system prompt retains exact canonical
+Frame Decision Rules/working-mode guidance, original user restriction persists and
+third context includes actual newly validated state result. Steering separately
+produces one new preparation/body per delivered input. Native events/session history
+contain no synthetic Governance chat. This is SDK boundary proof, not actual model
+judgment/final provider payload/Paseo live-display proof.
+
+Boundary negative: 52 pass/1 fail; removing the current validated state tool result
+silently continued with only the policy kernel. Genuine within-plan I06/T14 product
+gap, not an obsolete oracle. Smallest correction: add current validation tool-call
+reference to existing ephemeral retainedBinding, derive inherited reference from
+already qualified priorDeterminationRef, update reference immediately on a new valid
+state even with uncertain recording. Later no-body context requires one actual visible
+non-error outgoing/current native result with matching content; missing/modified/
+duplicate/errored/compacted result selects existing bounded failure/recovery. No state
+snapshot, new persistence/action/controller or repeated healthy prompt. Manual recovery
+retains its exact qualified result/source checks and relevant state reference. Existing
+receiving workflow still owns scope/approval/progress; no automatic proof of model
+understanding or detection of every possible missing workflow condition is claimed.
+
+Plan-relative baseline/challenge/reconcile: policy-only binding fails actual current-
+state availability. Repeating workMessage violates accepted single delivery; adding
+new state/session stores is unnecessary. Existing ephemeral reference plus native/
+outgoing content check completely covers the concrete lost-state regression without
+changing approved scope/contracts/frame schema/three actions/four modes/roadmap.
+Existing actual failure wording unchanged; no renewed render gate for source hashes.
+Additional negative cases preserve before/after append, modified/duplicate/error and
+latest-state versus older result, plus native SessionManager compaction. Macro/semantic
+workflow-compliance claims remain open. No consequential redesign was introduced.
+
+Final runtime result: **56/56 passed**. Affected documentation/fact catalog consumers:
+first 4/5 (generated HTML source hash stale after runtime correction), regenerate
+through canonical generator, then **5/5 passed**. Both failed outputs retained.
+Generator --check, Node TS syntax, strict OpenSpec and Git diff checks pass. No complete
+repository suite or irrelevant SDK/model/profile tests were run. Historical 29-row
+assertion map records exact current successor names/numbers/dispositions and passed
+independent safeguards; retired protocols explicitly historical-only, not retro-passed.
+
+Freeze: evidence/single-delivery-gate2-v1 contains complete TAP (baseline/development/
+negative/final), compressed synthetic SDK request/native-call/parity/retirement captures,
+request-content counts and 29-row mapping. Source hashes/capture manifest bind exact
+current runtime/test/docs/generated/kernel files; final delivery commit reported in
+footer is the immutable carrier. Original prompts/histories/failed logs/39 original
+checked task lines preserved. No authentic user/private transcript or credential data
+is collected by these synthetic fixtures. SDK fixture/session directories disposed.
+
+Token finding: requests 3/4/5 have dynamic-body counts 1/0/0, first body 2180 characters,
+then zero CGF characters. This does NOT measure tokens saved: old later workMessage
+was not necessarily the same size, cached versus uncached pricing differs and ordinary
+kernel/conversation/tool outputs still recur. Synthetic usage/cost zero by construction,
+not a real efficiency result. No A/B observation, causal cache saving, dollar figure or
+whole-request token improvement asserted. Historical B remains untouched; source/
+semantic-aligned single B successor still separately gated after live correctness.
+
+Completion: G05, I02–I12 and mechanical T01–T06/T08–T12/T14–T18 receipts close with
+explicit SDK scope. T07 remains open for actual repeated-question/model behavior;
+T13 remains open for actual Paseo live/replay visibility. They are not waived/passed
+by source or fixture output. Macro tasks and all L/B/C/HA units remain open; no claim
+of entire Gate 2/implementation/host acceptance. Next live/host qualification requires
+exact source/route/readiness and separately approved aggregate budgets before dispatch.
+No installation/reload/activation/publication/acceptance/completion effect occurs.
+
+Writing reconciliation: maintained runtime reference explains current-result binding;
+project test guide/inventory explain ordinary replies and concrete missing-state risks
+without retired single-use obligation. Readers need what to test, when blocked and
+what evidence cannot prove. Commands, stable IDs, historical evidence and original
+approval/stop requirements retained. Summary reports 61 passing affected tests and
+partial host/semantic limits, not blanket compliance or measured token savings.
+
+
+### Final Gate 2 fixture freeze and recovery follow-up
+
+Final delivery freeze supersedes intermediate 56/56 summary: **57/57 runtime +
+5/5 affected consumers = 62 passing tests**, zero failed at final source. Complete
+final TAP and exact final SDK/native/parity/retirement captures/source hashes live
+in evidence/single-delivery-gate2-v1/manifest.json. request-content.json references
+final capture and confirms 1/0/0 bodies across read/validation/response requests.
+
+One follow-up verifies qualified manual recovery after a missing-state result,
+with repeated context calls and an ordinary next input. Initial test incorrectly
+expected fresh manual retrieval to reconstruct old GOVERNED state despite uncertain
+history; actual fresh result correctly has state=null and kind=instructions-served.
+Failure retained in delivery-runtime.tap; explicit state-null assertion preserves
+safeguard rather than resurrecting old authority. Final test confirms no stale-stop
+loop, no fabricated state and no new determination/permission. Avoided speculative
+cross-turn fallback pointer after inspecting this actual fresh-state behavior;
+initial binding derives qualified prior reference, manual recovery uses its actual
+state-bearing result if any, never old/guessed state. Still only one existing
+in-memory binding; no new store/controller/history mutation or healthy packet.
+
+All historical 29 identities and current successors retained; final TAP numbers for
+those 29 unchanged by appended follow-up. Gate 2 source/capture freeze and checkbox
+receipts remain bounded mechanical proof; T07 actual model question behavior and
+T13 actual Paseo live/replay visibility still open, not waived or passed. No final
+provider request tokenizer, live semantic test, B efficiency dispatch, installation,
+activation, publication or Human Acceptance occurred. Existing safeguards sentence
+and owner-approved procedures are unchanged by test work; current literal full-text
+review approval is not repurposed as approval for a separate explanatory suggestion.
+
+Frozen limits before further observations: approved affected non-model tests only.
+Live/host readiness, exact route/source/prompts, aggregate budget and later owner
+behavioral transcript review remain prerequisites. Proposed prior ceilings of 75
+model messages, 90 tools and 1,000,000 native tokens are not yet owner-approved.
+B-only observation remains separately gated after correctness and owner trace review,
+with no A rerun/no causal cache claim. No additional proof hardening earns cost here;
+stop at the existing authority/readiness gate rather than adding new apparatus.
+
+
+Evidence formatting receipt: staged whitespace check found Node TAP's indented empty
+assertion lines in failed outputs. Retain every exact raw TAP byte in *.tap.raw.gz;
+readable *.tap views strip only trailing whitespace. Manifest records raw SHA-256
+and this view treatment; no result/exception/failed observation is erased or rescored.
+Final staged checks repeated successfully before checkpoint. Fixture/native JSON
+archives remain exact gzip copies. This is capture formatting, not another test run.

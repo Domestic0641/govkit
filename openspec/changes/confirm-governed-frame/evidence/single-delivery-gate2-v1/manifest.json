@@ -1,0 +1,309 @@
+{
+  "kind": "affected non-model synthetic native SDK verification",
+  "approvedTextCheckpoint": "a3b590ca4445ea1602cb0b35cf07726583fa5cf9",
+  "runtimeTests": {
+    "passed": 57,
+    "failed": 0,
+    "tap": "delivery-runtime-freeze.tap"
+  },
+  "consumerTests": {
+    "passed": 5,
+    "failed": 0,
+    "tap": "delivery-consumers-freeze.tap"
+  },
+  "SDKRuntime": "Pi 0.84.4 with synthetic stream and disabled catalog network; tools actually execute in disposable fixture",
+  "limits": "SDK stream context only, not model judgment/final provider payload/actual Paseo live-replay qualification or real token/cost measurement. T07 and T13 pending. Prior intermediate captures remain distinct.",
+  "sources": [
+    {
+      "path": ".openspec-kit/pi/package/extensions/index.ts",
+      "sha256": "c6920b5e143cc6799c9cfb2c985b04e38d713bc35470123c897ce2f71fe8ee6c",
+      "bytes": 42919
+    },
+    {
+      "path": "tests/agent-action-runtime.test.mjs",
+      "sha256": "37b719cf6c7f4f04c1d20c28b46c263c3e5509db4258aea73fd409187aa1d838",
+      "bytes": 96139
+    },
+    {
+      "path": "docs/testing.md",
+      "sha256": "ddd61210c52e7ae7b11010540dee3683007e9e6fdd04215085faaba9ffb5b402",
+      "bytes": 26947
+    },
+    {
+      "path": "scripts/test-inventory.mjs",
+      "sha256": "ffe4137d2fdeb7584777a87df0366f984209d00fb648b19f2bac218cdcb1de03",
+      "bytes": 1363
+    },
+    {
+      "path": ".openspec-kit/docs/agent-action-runtime.md",
+      "sha256": "86d3d5e39bfe64e0b7b0e9a30865bb126a6b3ef2f453df697f1ec2947c722076",
+      "bytes": 29465
+    },
+    {
+      "path": ".openspec-kit/docs/generated/governance-actions.html",
+      "sha256": "6f17f62ee97a2587fdc8aa2900a570a176652eb50f61be9b548a3bf178c0f753",
+      "bytes": 45073
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "b47ea06a963aac9edbb47da8bee8185dbbadf60b45e27ca31b2765e8f1faef77",
+      "bytes": 13541
+    },
+    {
+      "path": ".openspec-kit/templates/agents-block.md",
+      "sha256": "a12efb06d2654653630cd4d0501231d2a217354a9fa9a152a00b3bce34ac7f9d",
+      "bytes": 11825
+    },
+    {
+      "path": ".openspec-kit/standards/governed-routing.md",
+      "sha256": "8d25e8db50c56cdcd77e72d0e4dd2e7378f282caa2dcfbea9e3e735c4abcb3d4",
+      "bytes": 8058
+    }
+  ],
+  "captures": [
+    {
+      "path": "affected-consumers-final.tap",
+      "sha256": "411e6e27f4c5b1d5eba99de414c070263008850b84982aa62cdb9fa25ac891df",
+      "bytes": 1165
+    },
+    {
+      "path": "affected-consumers-final.tap.raw.gz",
+      "sha256": "089aede66f8544b31956c88cba3e2dbb6472a463b838798987c44a76ae4f3295",
+      "bytes": 430
+    },
+    {
+      "path": "affected-consumers.tap",
+      "sha256": "4feaa11d5fdb8215324e3e0be4c944acd328eedd01066bc013619e139dc1e28f",
+      "bytes": 2013
+    },
+    {
+      "path": "affected-consumers.tap.raw.gz",
+      "sha256": "4525dfd0eedce4abef9c1fb1711f680903079c60ff2a362b73420240d5da211e",
+      "bytes": 772
+    },
+    {
+      "path": "baseline.tap",
+      "sha256": "07777e4f4734fb8177df5b990ed2a58ba0941cd87bc77f24564d3a5e1d02f661",
+      "bytes": 31005
+    },
+    {
+      "path": "baseline.tap.raw.gz",
+      "sha256": "b221f23564d35da5427d7d252e91783ed2f5121e5efe2bddf35530af59946e09",
+      "bytes": 4281
+    },
+    {
+      "path": "boundary.tap",
+      "sha256": "41c64e8838bef0dfb2926d9aaf50625c8a913912f3a17b4fadbad439ed094558",
+      "bytes": 13375
+    },
+    {
+      "path": "boundary.tap.raw.gz",
+      "sha256": "65026231847527595eea141d0711a155dd6c7e4612fe19c74e44b7b99acf26a0",
+      "bytes": 3399
+    },
+    {
+      "path": "delivery-consumers-final.tap",
+      "sha256": "740289d168eb39de583fec97f19ad008fc2c999fe721f6df5f1dc58cf58b8001",
+      "bytes": 1165
+    },
+    {
+      "path": "delivery-consumers-final.tap.raw.gz",
+      "sha256": "3ce06598112a0079f7ae6ca109473ec1cb8dbe7537eed558c33a615a1c7f1339",
+      "bytes": 427
+    },
+    {
+      "path": "delivery-consumers-freeze.tap",
+      "sha256": "0ff9acff0ed12dac2782bfacb31c38e1bc28ddba5ea5a7c400a93740e4596129",
+      "bytes": 1165
+    },
+    {
+      "path": "delivery-consumers-freeze.tap.raw.gz",
+      "sha256": "da0d7ec6e32534bd3cb52058cf003559942da3aa298d3303d86c9120232684d1",
+      "bytes": 428
+    },
+    {
+      "path": "delivery-runtime-final.tap",
+      "sha256": "906eba14e84cb45995490342982ff986af0a08afa8b4d1b33c3ab299581b02bc",
+      "bytes": 13776
+    },
+    {
+      "path": "delivery-runtime-final.tap.raw.gz",
+      "sha256": "f80d83616fb42034ff8a9d3b2408c6abdda0f47c5274ecc40e040eb43817bec3",
+      "bytes": 3328
+    },
+    {
+      "path": "delivery-runtime-freeze.tap",
+      "sha256": "44e4871b69779907225556be963aac380edbcde26fa4846d09e34477a06d0106",
+      "bytes": 13758
+    },
+    {
+      "path": "delivery-runtime-freeze.tap.raw.gz",
+      "sha256": "c70086394c64a3a507bd661b10351c59c89af1bbf5f97035f32f8a1a8e304994",
+      "bytes": 3326
+    },
+    {
+      "path": "delivery-runtime.tap",
+      "sha256": "0d6c738c843d42836321cbf2060181e447a0454178b30f4c296058606a6d4586",
+      "bytes": 14337
+    },
+    {
+      "path": "delivery-runtime.tap.raw.gz",
+      "sha256": "e6f81fec07b33f9ad9fbdafe9d3247282491c3c164e1971288da307a74f18efa",
+      "bytes": 3601
+    },
+    {
+      "path": "final-runtime.tap",
+      "sha256": "023e08feb01754398c617b929a3f23033109085aea395eb95fe577b325179f33",
+      "bytes": 13509
+    },
+    {
+      "path": "final-runtime.tap.raw.gz",
+      "sha256": "dfcbd68eb05ce5c3350e2536a54c7abe0c856c5bc49adfad1ab1682ba6ed0484",
+      "bytes": 3274
+    },
+    {
+      "path": "historical-assertion-mapping.json",
+      "sha256": "f52f1f5fd522a5e8fedd79801493952ccbe61ef98d893689910ed188e4c235e6",
+      "bytes": 15837
+    },
+    {
+      "path": "migration.tap",
+      "sha256": "087fc6628ec8a27beb374637fcdb196b1e63a7707898a22dd0ef97a327122a3a",
+      "bytes": 12110
+    },
+    {
+      "path": "migration.tap.raw.gz",
+      "sha256": "f91981c66ecec968be4582cab8bf8f730bf34471ab749c257f54bdd37cc64dcf",
+      "bytes": 2978
+    },
+    {
+      "path": "native-calls-delivery-final.json.gz",
+      "sha256": "bf0a106dec8da34ca810d1cf975013cf03617c7f91ac51040f326e3b225bae57",
+      "bytes": 51172
+    },
+    {
+      "path": "native-calls-final.json.gz",
+      "sha256": "0c0906a17d6c5f4df800fbca421ba2cd98d7a49ad3de51fff26b644464af1a82",
+      "bytes": 49793
+    },
+    {
+      "path": "parity-delivery-final.json.gz",
+      "sha256": "061d8c224ea6e2ac667a70e6cb88c3f326d783e8241416bfde74b27bebb30042",
+      "bytes": 5993
+    },
+    {
+      "path": "parity-final.json.gz",
+      "sha256": "13ec4e324751634ddb57ec7c150969b3080954e46248c722cba740c6717be5dd",
+      "bytes": 5999
+    },
+    {
+      "path": "request-content.json",
+      "sha256": "b1ebe38fab35420e59fdeff59957019a07ec4b1dbc5cf948bb937532792ffb98",
+      "bytes": 2328
+    },
+    {
+      "path": "retirement-delivery-final.json.gz",
+      "sha256": "31442c0d2b9fa0872eb316e4540558071170af02fd03d155a9991d3175ab55a4",
+      "bytes": 1967
+    },
+    {
+      "path": "retirement-final.json.gz",
+      "sha256": "31442c0d2b9fa0872eb316e4540558071170af02fd03d155a9991d3175ab55a4",
+      "bytes": 1967
+    },
+    {
+      "path": "sdk-requests-delivery-final.json.gz",
+      "sha256": "4767076062e25ccdbd9f1ed7a783671190998a02f1ab4c112940600238b1e1f9",
+      "bytes": 21294
+    },
+    {
+      "path": "sdk-requests-final.json.gz",
+      "sha256": "08b57e413f6fe895f731454cc36bcc5cd1833a506434b8f339b08eaf1a61e58f",
+      "bytes": 21283
+    },
+    {
+      "path": "state-binding.tap",
+      "sha256": "2d46a4d1b917bee6dc1f1d940b56afdbbc066c67453503ef136d223607a013c9",
+      "bytes": 12749
+    },
+    {
+      "path": "state-binding.tap.raw.gz",
+      "sha256": "a45668f1c574d026db3df975029b98c51ce3bb1bb885f404fc812c743641dc30",
+      "bytes": 3110
+    }
+  ],
+  "tapViews": [
+    {
+      "view": "migration.tap",
+      "raw": "migration.tap.raw.gz",
+      "rawSha256": "087fc6628ec8a27beb374637fcdb196b1e63a7707898a22dd0ef97a327122a3a",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "state-binding.tap",
+      "raw": "state-binding.tap.raw.gz",
+      "rawSha256": "2d46a4d1b917bee6dc1f1d940b56afdbbc066c67453503ef136d223607a013c9",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "baseline.tap",
+      "raw": "baseline.tap.raw.gz",
+      "rawSha256": "dc810c39ca0370d953abc13caca787f49bb3f01b83dce9d3af01c1b3256780fb",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "boundary.tap",
+      "raw": "boundary.tap.raw.gz",
+      "rawSha256": "41c64e8838bef0dfb2926d9aaf50625c8a913912f3a17b4fadbad439ed094558",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "delivery-runtime-final.tap",
+      "raw": "delivery-runtime-final.tap.raw.gz",
+      "rawSha256": "906eba14e84cb45995490342982ff986af0a08afa8b4d1b33c3ab299581b02bc",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "delivery-consumers-freeze.tap",
+      "raw": "delivery-consumers-freeze.tap.raw.gz",
+      "rawSha256": "0ff9acff0ed12dac2782bfacb31c38e1bc28ddba5ea5a7c400a93740e4596129",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "affected-consumers-final.tap",
+      "raw": "affected-consumers-final.tap.raw.gz",
+      "rawSha256": "411e6e27f4c5b1d5eba99de414c070263008850b84982aa62cdb9fa25ac891df",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "affected-consumers.tap",
+      "raw": "affected-consumers.tap.raw.gz",
+      "rawSha256": "21d8bcda46ea62d6fa3ea0cdf2949533a5ed2e4dc0ca88b60aa27d7b4577c699",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "delivery-runtime-freeze.tap",
+      "raw": "delivery-runtime-freeze.tap.raw.gz",
+      "rawSha256": "44e4871b69779907225556be963aac380edbcde26fa4846d09e34477a06d0106",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "delivery-consumers-final.tap",
+      "raw": "delivery-consumers-final.tap.raw.gz",
+      "rawSha256": "740289d168eb39de583fec97f19ad008fc2c999fe721f6df5f1dc58cf58b8001",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "delivery-runtime.tap",
+      "raw": "delivery-runtime.tap.raw.gz",
+      "rawSha256": "0d6c738c843d42836321cbf2060181e447a0454178b30f4c296058606a6d4586",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    },
+    {
+      "view": "final-runtime.tap",
+      "raw": "final-runtime.tap.raw.gz",
+      "rawSha256": "023e08feb01754398c617b929a3f23033109085aea395eb95fe577b325179f33",
+      "viewTreatment": "Only trailing spaces/tabs stripped for Git whitespace checks; raw bytes preserved in gzip."
+    }
+  ]
+}

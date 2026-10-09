@@ -200,17 +200,17 @@ completion continues to the next eligible unit, not a control-return point.
 ### Runtime implementation
 
 - [x] 65.6.I01 — **Owner:** 65.6. Inventory all active osgk.cgf append paths and distinguish first versus later request behavior.
-- [ ] 65.6.I02 — **Owner:** 65.6. Preserve human-input recognition: ordinary and steering native occurrence binding; do not reimplement working logic.
-- [ ] 65.6.I03 — **Owner:** 65.6. Preserve one preparation per eligible occurrence, none for internal cycles.
-- [ ] 65.6.I04 — **Owner:** 65.6. Bound first projection to one qualified initial selected body per delivered input.
-- [ ] 65.6.I05 — **Owner:** 65.6. Remove normal workMessage repetition; no second complete or compact packet after tools/models.
-- [ ] 65.6.I06 — **Owner:** 65.6. Verify continuing constraints across a tool boundary using actual supported kernel/conversation/results/workflow context; concrete missing context blocks effects.
-- [ ] 65.6.I07 — **Owner:** 65.6. Remove pendingQuestion preparation bypass; owner answers follow ordinary inputs.
-- [ ] 65.6.I08 — **Owner:** 65.6. Stop creating current osgk.cgf-question-consumed entries; preserve native history.
-- [ ] 67.3.I09 — **Owner:** 67.3. Correct missing-projection distinction: healthy later no-body versus actual failed/uncertain first attempt.
-- [ ] 65.6.I10 — **Owner:** 65.6. Preserve immediate validated-result retirement even with later recording uncertainty.
-- [ ] 65.6.I11 — **Owner:** 65.6. Preserve source/session/worktree/ancestry mismatch refusal without hot reload.
-- [ ] 67.3.I12 — **Owner:** 67.3. Preserve positively qualified manual failure recovery and no blind replay.
+- [x] 65.6.I02 — **Owner:** 65.6. Preserve human-input recognition: ordinary and steering native occurrence binding; do not reimplement working logic.
+- [x] 65.6.I03 — **Owner:** 65.6. Preserve one preparation per eligible occurrence, none for internal cycles.
+- [x] 65.6.I04 — **Owner:** 65.6. Bound first projection to one qualified initial selected body per delivered input.
+- [x] 65.6.I05 — **Owner:** 65.6. Remove normal workMessage repetition; no second complete or compact packet after tools/models.
+- [x] 65.6.I06 — **Owner:** 65.6. Verify continuing constraints across a tool boundary using actual supported kernel/conversation/results/workflow context; concrete missing context blocks effects.
+- [x] 65.6.I07 — **Owner:** 65.6. Remove pendingQuestion preparation bypass; owner answers follow ordinary inputs.
+- [x] 65.6.I08 — **Owner:** 65.6. Stop creating current osgk.cgf-question-consumed entries; preserve native history.
+- [x] 67.3.I09 — **Owner:** 67.3. Correct missing-projection distinction: healthy later no-body versus actual failed/uncertain first attempt.
+- [x] 65.6.I10 — **Owner:** 65.6. Preserve immediate validated-result retirement even with later recording uncertainty.
+- [x] 65.6.I11 — **Owner:** 65.6. Preserve source/session/worktree/ancestry mismatch refusal without hot reload.
+- [x] 67.3.I12 — **Owner:** 67.3. Preserve positively qualified manual failure recovery and no blind replay.
 - [x] 65.6.I13 — **Owner:** 65.6. Audit native historical/current consumers before removing dead question helpers/schema imports.
 - [x] 65.6.I14 — **Owner:** 65.6. Audit diff for prohibited new store/controller/persistent chat/provider rewrite/cache/telemetry/framework.
 
@@ -237,28 +237,28 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.G02 — **Owner:** 65.8. Capture effective Establish/Continue/After Validation renders with source paths and size counts.
 - [x] 67.2.G03 — **Owner:** 67.2. Capture first/later-request lifetime with no later body, ordinary answer and steering.
 - [x] 67.2.G04 — **Owner:** 67.2. Capture natural missing question/footer, next-turn answer and safe current failure guidance.
-- [ ] 65.8.G05 — **Owner:** 65.8. Obtain explicit actual owner review of changed renders before Gate 2; record disposition in lifecycle evidence.
+- [x] 65.8.G05 — **Owner:** 65.8. Obtain explicit actual owner review of changed renders before Gate 2; record disposition in lifecycle evidence.
 
 ### Gate 2 — deterministic and native SDK verification
 
-- [ ] 67.4.T01 — **Owner:** 67.4. Initial ordinary input: one preparation and one first-request dynamic projection.
-- [ ] 67.4.T02 — **Owner:** 67.4. Two-request tool continuation: no second CGF body.
-- [ ] 67.4.T03 — **Owner:** 67.4. Multi-tool continuation: zero additional preparations/projections.
-- [ ] 66.4.T04 — **Owner:** 66.4. Unchanged state: no unnecessary semantic resubmission.
-- [ ] 66.4.T05 — **Owner:** 66.4. Valid changed state: native validation updates state and retires old context.
-- [ ] 67.4.T06 — **Owner:** 67.4. Natural clarification reply: ordinary new-input qualification and correct changed/retained state.
+- [x] 67.4.T01 — **Owner:** 67.4. Initial ordinary input: one preparation and one first-request dynamic projection.
+- [x] 67.4.T02 — **Owner:** 67.4. Two-request tool continuation: no second CGF body.
+- [x] 67.4.T03 — **Owner:** 67.4. Multi-tool continuation: zero additional preparations/projections.
+- [x] 66.4.T04 — **Owner:** 66.4. Unchanged state: no unnecessary semantic resubmission.
+- [x] 66.4.T05 — **Owner:** 66.4. Valid changed state: native validation updates state and retires old context.
+- [x] 67.4.T06 — **Owner:** 67.4. Natural clarification reply: ordinary new-input qualification and correct changed/retained state.
 - [ ] 67.4.T07 — **Owner:** 67.4. Incomplete/rejected answer: no false approval, repeated answered decision or dependent effect.
-- [ ] 67.4.T08 — **Owner:** 67.4. Delivered steering and duplicate text: distinct native occurrences each get their one delivery, not tool cycles.
-- [ ] 67.4.T09 — **Owner:** 67.4. Ordered batches/cancellation: all delivered restrictions preserved; undelivered input not assessed.
-- [ ] 67.4.T10 — **Owner:** 67.4. Source/native changes: A-to-B/session/worktree/ancestry/fork/tree/compaction conservatism.
-- [ ] 67.4.T11 — **Owner:** 67.4. Failed first projection: no false receipt/success, blind replay or misleading healthy continuation.
-- [ ] 67.4.T12 — **Owner:** 67.4. Manual recovery: only positively qualified actual visible current result retires failure guidance.
+- [x] 67.4.T08 — **Owner:** 67.4. Delivered steering and duplicate text: distinct native occurrences each get their one delivery, not tool cycles.
+- [x] 67.4.T09 — **Owner:** 67.4. Ordered batches/cancellation: all delivered restrictions preserved; undelivered input not assessed.
+- [x] 67.4.T10 — **Owner:** 67.4. Source/native changes: A-to-B/session/worktree/ancestry/fork/tree/compaction conservatism.
+- [x] 67.4.T11 — **Owner:** 67.4. Failed first projection: no false receipt/success, blind replay or misleading healthy continuation.
+- [x] 67.4.T12 — **Owner:** 67.4. Manual recovery: only positively qualified actual visible current result retires failure guidance.
 - [ ] 67.4.T13 — **Owner:** 67.4. Private projection: no synthetic Governance assistant chat in Pi history/Paseo live or replay.
-- [ ] 67.4.T14 — **Owner:** 67.4. Stable-kernel parity: actual continuing effective rules/state/instructions preserve safety without duplicate dynamic body.
-- [ ] 66.4.T15 — **Owner:** 66.4. Native/typed CLI: reuse applicable positive/negative parser/target/authority/no-effects protections.
-- [ ] 67.4.T16 — **Owner:** 67.4. Historical question records: no current bypass/authority and no native-history rewriting.
-- [ ] 67.4.T17 — **Owner:** 67.4. Regression/accounting: source-specific disposition of failures and all 29 migrated assertion protections; truthful reused proof.
-- [ ] 65.8.T18 — **Owner:** 65.8. Freeze Gate 2 exact checkpoint, commands/results/parity/source binding and unresolved host limits.
+- [x] 67.4.T14 — **Owner:** 67.4. Stable-kernel parity: actual continuing effective rules/state/instructions preserve safety without duplicate dynamic body.
+- [x] 66.4.T15 — **Owner:** 66.4. Native/typed CLI: reuse applicable positive/negative parser/target/authority/no-effects protections.
+- [x] 67.4.T16 — **Owner:** 67.4. Historical question records: no current bypass/authority and no native-history rewriting.
+- [x] 67.4.T17 — **Owner:** 67.4. Regression/accounting: source-specific disposition of failures and all 29 migrated assertion protections; truthful reused proof.
+- [x] 65.8.T18 — **Owner:** 65.8. Freeze Gate 2 exact checkpoint, commands/results/parity/source binding and unresolved host limits.
 
 ### Gate 3 — targeted live correctness
 

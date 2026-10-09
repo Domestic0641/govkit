@@ -435,7 +435,10 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (visible.length !== 1 || JSON.stringify(visible[0].data) !== JSON.stringify(receipt)) throw new Error("osgk-context-receipt-uncertain");
       const {nativeDeliveries} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/confirmation.mjs")).href);
       if (!nativeDeliveries(ctx.sessionManager.getBranch()).includes(receipt.deliveryId)) throw new Error("osgk-context-receipt-unverified");
-      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel};
+      const prior = delivery.record.priorDeterminationRef;
+      const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
+      if (prior && !stateEntry?.data?.native?.toolCallId) throw new Error("osgk-context-binding-changed");
+      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
     // Ephemeral initial projection only; no chat event or persistent message.
@@ -490,6 +493,15 @@ export function registerActionBash(pi: ExtensionAPI) {
           || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
           || !retainedBinding.kernel?.every((body: string) => ctx.getSystemPrompt?.().includes(body))
           || await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-binding-changed");
+        // The initial body supplies current state once. Later requests need the
+        // actual current validation result, not just a loaded policy kernel.
+        if (!initialProjections.length && retainedBinding.stateToolCallId) {
+          const matches = (message: any) => message?.role === "toolResult" && message.toolCallId === retainedBinding.stateToolCallId;
+          const outgoing = messages.filter(matches);
+          const visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && matches(entry.message));
+          if (outgoing.length !== 1 || visible.length !== 1 || outgoing[0].isError || visible[0].message.isError
+            || JSON.stringify(outgoing[0].content) !== JSON.stringify(visible[0].message.content)) throw new Error("osgk-context-binding-changed");
+        }
       }
       if (!currentDelivery) return {messages: [...messages, ...initialProjections]};
       const delivery = currentDelivery;
@@ -507,7 +519,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           && ctx.sessionManager.getSessionId() === manual.sessionId && ctx.cwd === manual.worktree
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
           const kernel = await qualifiedKernel(ctx);
-          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel};
+          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, stateToolCallId: manual.stateToolCallId};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }
@@ -600,7 +612,10 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (transport.invocation === null) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);
-            if (result.determination) currentDelivery = null; // Valid state, even without reusable recording.
+            if (result.determination) {
+              currentDelivery = null; // Valid state, even without reusable recording.
+              if (retainedBinding) retainedBinding.stateToolCallId = toolCallId;
+            }
             historyUncertain = true;
             return {...toolResult,content:[{type:"text",text:transport.presentation?(await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded:false,reason:result.historyReason}):transport.renderedAgent}],details:{...toolResult?.details,osgk:result}};
           }
@@ -609,7 +624,10 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd) throw new Error("osgk-native-result-context-mismatch");
           // Validated state supersedes current confirmation context.
           // Retire it before append: recording uncertainty does not undo validity.
-          if (record.result.determination) currentDelivery = null;
+          if (record.result.determination) {
+            currentDelivery = null;
+            if (retainedBinding) retainedBinding.stateToolCallId = toolCallId;
+          }
           let historyRecorded: boolean | "unknown" = false;
           let reason = "Native append unavailable.";
           try {
@@ -634,7 +652,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
             if (record.sourceIdentity === await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd))) {
               // Reconcile only against the finalized native and outgoing result.
-              currentDelivery.manual = {toolCallId, rendered, sessionId: envelope.sessionId, worktree: ctx.cwd, sourceIdentity: record.sourceIdentity, leafId: manager.getLeafId()};
+              currentDelivery.manual = {toolCallId, rendered, sessionId: envelope.sessionId, worktree: ctx.cwd, sourceIdentity: record.sourceIdentity, leafId: manager.getLeafId(), stateToolCallId: record.result.state ? toolCallId : null};
             }
           }
           return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};

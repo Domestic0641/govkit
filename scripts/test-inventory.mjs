@@ -9,7 +9,7 @@ export const FAST_TEST_FILES = Object.freeze([
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
-  // Shared routes, observations, real SDK private first-request context/receipts and single-use questions; synthetic streams do not prove model judgment.
+  // Shared routes, observations, real SDK initial-only context/receipts, ordinary replies and continuing state binding; synthetic streams do not prove model judgment.
   'tests/agent-action-runtime.test.mjs',
   'tests/governance-fact-catalog.test.mjs',
   'tests/governed-workspace.test.mjs',

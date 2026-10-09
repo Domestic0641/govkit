@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: Documentation links and generated locators resolve to the canonical owner
+ok 1 - Documentation links and generated locators resolve to the canonical owner
+  ---
+  duration_ms: 69.486779
+  type: 'test'
+  ...
+# Subtest: instruction authoring aid is linked from its canonical documentation owner
+ok 2 - instruction authoring aid is linked from its canonical documentation owner
+  ---
+  duration_ms: 3.062316
+  type: 'test'
+  ...
+# Subtest: one catalog has explicit non-overclaiming consumer selections
+ok 3 - one catalog has explicit non-overclaiming consumer selections
+  ---
+  duration_ms: 9.079187
+  type: 'test'
+  ...
+# Subtest: target-dependent facts remain catalogued without a separate Plan Review consumer
+ok 4 - target-dependent facts remain catalogued without a separate Plan Review consumer
+  ---
+  duration_ms: 4.645175
+  type: 'test'
+  ...
+# Subtest: generated catalog is stable and check mode detects drift
+ok 5 - generated catalog is stable and check mode detects drift
+  ---
+  duration_ms: 342.403596
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 552.847356
