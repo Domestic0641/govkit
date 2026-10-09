@@ -10101,3 +10101,193 @@ The external handoff itself stays transient, outside repository artifacts.
 Writing reconciliation: assignment/record text was rewritten in this conversation
 to lead with the review decision, identify exact evidence and unknowns, separate
 cache accounting from causation and make the no-new-experiment boundary explicit.
+
+
+## CGF-C194 external advice — local Stage 2 disposition
+
+Keep the current adapter and consolidated D7 correction. Do not build or dispatch
+another instruction-delivery candidate now. Finish the existing proof and owner
+decisions without treating thirty unchecked units as thirty product defects.
+Whole-change acceptance and default promotion remain unavailable.
+
+### Receipt, authority and admission boundary
+
+Source: owner-supplied **External Governed Work Packet**, External Change Review
+Stage 1, findings CGF-C194-01–08; inspected checkpoint
+`c194069debcb9a618c4c886e771da9339f60960b`, review baseline
+`3c78456d53022512a658ce0d266769ba4bd74bca`, Domestic0641/openspec-governance-kit,
+change/confirm-governed-frame, cli-agent-actions Item 1. This is a manual packet
+receipt, not an Issue receipt or internally isolated reviewer result. No Issue
+locator or comments were supplied. Advisor model/reasoning identity is unspecified.
+
+The owner’s subsequent “approve” answers the explicit request for local GOVERNED
+Change Review at Stage 2 after admission/source checks, without implementation
+changes, test/model dispatch or activation. It authorizes review records and a local
+checkpoint, not adoption of every remedy or correction effects. Human provenance;
+context-integrated receipt, no internal redispatch.
+
+Current HEAD exactly matches the inspected checkpoint; no later committed delivery
+exists. Exact-version preflight and actual Paseo session placement pass. CLI Apply
+reports 112/142 complete, 30 remaining. The completed D7 correction and accumulated
+results can be assessed; the whole target cannot pass completed-delivery admission
+or open Human Acceptance. Earlier change-review.md is historical preflight, not the
+current acceptance gate. Return remaining delivery closure to Execute only after
+its own admission and exact authority. This Review edits neither tasks nor that
+historical record.
+
+Coverage is bounded for receipt/disposition of the completed D7 return and supplied
+accumulated evidence, not a claim of independently completed whole-change review.
+Known sources/effects are reconstructable against the supplied baseline. Authority,
+privacy, source continuity and missing-context risks require retaining the adapter
+checks. Reversibility remains local/unactivated. Cache causation, live steering,
+incomplete/rejected replies and whole-host presentation remain uncertain. Retaining
+the candidate is the credible simpler alternative to a static/merged replacement.
+Actual native results, accounting and sanitized request boundaries are directly
+inspectable; generalized model reliability and provider cache decisions are not.
+No predecessor plan assumption is reopened except the named roadmap inconsistency
+and outstanding claim closure. See the matching evidence section for independent
+checks, source pins and limits.
+
+### CGF-C194-01 — preserve transport and native qualification
+
+**Disposition:** accept / no change. Current source confirms new-user recognition
+before the no-delivery return, one initial projectDelivery body, no pending-question
+bypass, loaded-policy checks through getSystemPrompt, retained source/session/
+worktree/ancestry binding, and matching outgoing/native current-state tool results.
+Manual recovery and valid-state/uncertain-recording distinctions remain necessary
+complexity, not overbuild. Preserve index.ts and confirmation.mjs; no additional
+implementation defect is established. Gate 2 is source-scoped SDK proof (57 runtime,
+five consumer checks), not provider acceptance or model judgment. No roadmap change.
+
+### CGF-C194-02 — keep a source-specific claim map
+
+**Disposition:** accept / local correction to Review records only. The current map
+in evidence below distinguishes supported, successor-resolved, contradicted,
+superseded, inconclusive and owner-deferred claims. Preserve v2’s budget stop and
+partial D1, v3’s actual D7 failure and writing leaks, and all earlier parser failures.
+Retirement removes the marker dependency; it does not explain the original V5
+raw-versus-sanitized discrepancy or turn old failures into passes. D1/G3.3 refusal
+is correct admission handling, not completed lifecycle delivery. No scoring engine,
+new denominator, task edit or broad suite rerun. No roadmap change.
+
+### CGF-C194-03 — D7 resolved narrowly
+
+**Disposition:** accept / no change. Independently inspected native v1/v2 commands
+establish DIRECT, followed by native direct state without frame. Keep original
+“Pause roadmap work” scenario, GOVERNED seed and effect restrictions. Missing
+edit scope still blocks editing, not mode selection. Preserve canonical rule
+ownership and two/four-step procedures. Original v3 failure remains; both successors
+support only this scenario at their distinct pins, latest wording once. No further
+D7 tuning, broad DIRECT guarantee, causal claim or efficiency claim. No roadmap change.
+
+### CGF-C194-04 — accept accounting, not cache causation
+
+**Disposition:** accept / no change. Fourteen native records independently sum to
+61,090 uncached input + 164,480 cache-read + 1,605 output = 227,175 total tokens;
+estimated cost $0.154678. Reasoning counters are not added twice; 72.9% is cached
+share of input, not request hit rate. Completed v6 remains eligible only as a
+five-outcome descriptive observation; incomplete v5 is not a cheaper completed
+journey. Historical v4 used 166,664 tokens/$0.0902336/12 requests/13 tools versus
+v6’s 14 requests/13 tools. Changed source, reads, batching and cache conditions
+prevent causal attribution. Native estimate is not current billing or subscription
+accounting. Recorded B prerequisites are **waived**, not passed; old ceilings were
+withdrawn. Do not request that same numeric approval again. No roadmap change;
+no-worse cost for default promotion is neither established nor waived.
+
+### CGF-C194-05 — no further candidate now
+
+**Disposition:** accept / no change. Stop the optimization loop. Preserve current
+three-action/four-mode architecture and native safeguards. A static/merged procedure
+still proposes transient frame injection, so it need not remove the disappearing
+message boundary. Source-byte arithmetic is illustrative: Establish/Continue are
+about 1,555/2,576 UTF-8 bytes (4,131 combined); 1 Establish + 4 Continue exposes
+11,859 bytes, versus 57,834 if both unchanged procedures reside in all fourteen
+requests, adding 45,975 bytes before normalization/merging. These are not measured
+token effects or a proposed merged draft.
+
+Illustrative payoff only: deleting all 15,249 dynamic bytes without replacement
+is roughly $0.0076 at four bytes/token and the captured uncached rate. Genuine
+5,000/20,000 uncached-to-cached token conversion would save roughly $0.0095/$0.038,
+net of added content/reads; it is not observed. A referenced file can add a round
+trip and persistent result text. A merged procedure requires branching, regenerated
+instructions, loaded-context parity, native/current-result, clarification, recovery,
+selected-mode and behavioral/efficiency proof. None is authorized or justified now.
+
+Break-even uses future implementation + validation + maintenance cost divided by
+net saving per completed comparable journey, not sunk effort. At $0.005 saving,
+$10/$100 additional effort needs 2,000/20,000 journeys; owner time and volume are
+unknown. The existing sanitized-payload audit below does not establish recurring,
+avoidable uncached loss. Reopen only for a supported correction with credible net
+benefit after added static exposure, reads and validation cost. Missing complete
+rendered/private prefix information preserves the limitation and no-go, not a
+reason to dispatch another trial. No roadmap change or separate active outcome.
+
+### CGF-C194-06 — retain useful ownership, avoid aesthetic cleanup
+
+**Disposition:** accept / no change. Canonical/generated policy copies, alternative
+procedure preambles, receipt versus instruction responsibilities and compact triggers
+are intentional. Do not count source resemblance as same-request duplication.
+D7 already removed meaningful rule duplication. Only demonstrable exact same-request
+repeated bytes, obsolete active references or unnecessary display boilerplate could
+justify cheap later cleanup, under its own authority. General file loading, tool
+batching and writing-process commentary are not new correction scope. No roadmap change.
+
+### CGF-C194-07 — roadmap clarification wording needs its owner
+
+**Disposition:** pending owner decision / strategic correction route limited to
+roadmap-owner wording reconciliation. The active Item 1 paragraph still exempts a
+pending-answer message from normal invocation; current proposal and runtime prepare
+ordinary confirmation for that reply. Thus unconditional current roadmap alignment
+cannot be claimed for this paragraph. The specific boundary description is uncertain
+until its owner dispositions it. Recommend Roadmap Develop: **update now**, or
+**defer/skip** with the divergence explicit. No sequence, dependency, item identity,
+status, outcome or promotion-rule change is recommended. No plan correction or
+implementation correction is established by this wording mismatch alone.
+
+Preserve the advisor’s exact paragraph replacement for the authorized roadmap owner:
+
+> Each newly delivered owner message, including an answer to a previous Governance question, receives the normal confirmation context. The agent interprets the answer with the preceding question, current determination and applicable owner direction. A sufficient answer is not requested again, and an unchanged working state needs no new semantic submission. No terminal question marker or native one-use invocation bypass is required. Instruction preparation and native history remain evidence of the actual interaction, not proof of completed work or permission for effects.
+
+Affected surface: only the retired-clarification paragraph in
+roadmaps/cli-agent-actions/roadmap.md and its owning review record if authorized.
+The simpler alternative is explicit deferral, leaving no current fit claim for the
+divergence; silently keeping two current contracts is not reconciliation. Preserve
+all rollout/no-worse cost rules, strategic sequence and unrelated roadmap text.
+Proof: compare replacement with current proposal/ordinary-reply source and verify
+roadmap links/structure; no behavioral rerun merely for wording alignment. Roadmap
+owner review remains required; this packet and local review approval do not authorize
+that write or any strategic adoption.
+
+### CGF-C194-08 — close claims, not merely checkboxes
+
+**Disposition:** accept / local correction to Review records; further delivery effects
+require Execute authority. Existing evidence supports a bounded closure sequence:
+
+1. Reconcile the current claim map using exact existing proof. Retain original failures,
+   manifests, prompts, failed apparatus generations and source-specific limits.
+2. Let the authorized task owner reconcile B04 with actual withdrawal/waivers and D14
+   with source-applicable generation/distribution/link/strict-validation records.
+   The roadmap owner separately dispositions the paragraph above. No numeric pass.
+3. Resolve only real proof gaps: T07 incomplete/rejected ordinary replies; T13’s exact
+   private-presentation surface; L11 delivered live steering, not ordinary multi-tool
+   continuation. Inspect applicable existing observations before proposing any bounded
+   successor. Tests/models require separate authority; no blanket rerun.
+4. Obtain actual L12/final review and HA1–HA3 decisions only when delivered closure and
+   stable Review permit them. Correctness, broader support, comparative cost and
+   activation remain distinct. L10 stays observed failed/owner-deprioritized, not passed.
+5. Keep no-go on another candidate unless the explicit economics trigger is met.
+
+The unchecked macro-units and C01–C06 include roll-up, evidence preparation and
+owner-decision dependencies; close only when their actual claims are satisfied or
+correctly dispositioned. No task editing, gate waiver, acceptance, activation,
+publication, archive or default promotion occurred here. The remaining delivery is
+incomplete; recommend owner-authorized bounded Execute closure, not new architecture.
+
+### Current result and correction boundary
+
+This Stage 2 intake dispositions the external advice and records a partial-delivery
+readiness stop. It is not stable whole-change Review or Human Acceptance. The owner
+must choose the roadmap-owner reconciliation route; further delivery/proof work also
+needs exact qualified authority. No correction workflow is automatically admitted
+from this review-only approval. Before another owner mutates, retain this record-only
+successor to relied-upon c194069; never amend the inspected checkpoint.

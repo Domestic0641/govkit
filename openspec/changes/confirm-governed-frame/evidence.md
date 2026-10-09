@@ -19979,3 +19979,184 @@ found no candidates. No unpublished .pi diff exists; local .pi dirt stays
 excluded. Exact remote ancestor/destination is qualified for one ordinary
 checkpoint publication under the owner-requested external assignment. Remote
 publication will be called successful only after independent exact-ref read-back.
+
+
+## CGF-C194 local Stage 2 — independent checks and current claim map
+
+### Source, method and authority
+
+This record supports [the external-advice dispositions](findings.md#cgf-c194-external-advice--local-stage-2-disposition).
+Reader: owner deciding closure and next route, and a later authorized correction
+agent. Owner supplied the full eight-item External Governed Work Packet, then
+“approve” authorized local Change Review intake without implementation changes,
+test/model dispatch or activation. The advisor’s analysis is external Stage 1;
+local disposition is human-entry Stage 2, not a second isolated run. Advisor did
+not execute tests, dispatch models, inspect local dirt, independently rehash all
+artifacts or finish the compressed-prefix audit. Preserve those limits as supplied;
+local checks below are separately attributed, not retroactive external verification.
+
+Run identity: CGF-C194 local Stage 2 in this Pi conversation; target
+confirm-governed-frame, roadmap cli-agent-actions Item 1. Inspected/result baseline
+`c194069debcb9a618c4c886e771da9339f60960b`; immutable supplied comparison base
+`3c78456d53022512a658ce0d266769ba4bd74bca` is an ancestor. Current tip matches the
+advisor pin exactly. Git changed-path inventory against that base is known, covering
+runtime/native retirement, canonical/generated instructions, tests, plan/deltas and
+accumulated captures; no later delivery delta exists. Existing reviewed planning
+and D7 bounded-return records remain source-specific, not whole-delivery completion.
+
+Runtime source for the completed B is
+`b4ab0007562c0326216a09c92637599541e96584` (single-delivery-v6), not c194069.
+D7 v1 uses `1124be0917fbe5fe976eae89ab1c3330acdb9a67`; D7 v2 uses
+`4a1d4e0aa8383aee7e300724980585faad0c4258`. Compared B-source to current:
+index.ts and confirmation.mjs unchanged; later D7 consolidation changes canonical
+policy and Establish/Continue prose. Do not label B a measurement of latest D7 wording.
+
+### Actual checks, no test/model dispatch
+
+- `git status --short`, `git rev-parse HEAD`, worktree inventory, baseline ancestry
+  and changed-path inventory verified canonical branch/checkpoint. Exact-version
+  preflight independently qualifies registered non-primary placement using Git.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame`:
+  ready, exact @fission-ai/openspec 1.8.0; Doctor healthy with empty status/warnings;
+  selected nearest root/schema and instructions contracts pass. Repeated freshly
+  immediately before record writes. No runtime install/repair.
+- `openspec status --change confirm-governed-frame --json` reports complete planning
+  artifacts; `openspec instructions apply --change confirm-governed-frame --json`
+  reports 112/142 nested units complete, 30 remaining, including unfinished macro
+  delivery and named proof gaps. Planning isComplete is not implementation completion.
+- `node .openspec-kit/bin/paseo-workspace.mjs --change confirm-governed-frame
+  --checkpoint c194069debcb9a618c4c886e771da9339f60960b --verify-session`:
+  placed-here; actual startup cwd/PASEO_AGENT_CWD equal this canonical worktree.
+  Read-only verification makes no daemon operation. Fresh check before writes passes.
+- `openspec validate confirm-governed-frame --strict`: valid.
+  `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`: exit 0.
+  `git diff --check`: exit 0. These are structural/source checks, not test execution
+  or behavioral proof. No generated files were changed.
+- Python3 read-only SHA-256/byte verification: all 24 manifest-listed files in
+  each D7 v1/v2 bundle and all 19 v6 B artifacts match recorded hashes and sizes,
+  including compressed payload/context/observer captures. Original frozen files
+  untouched. This verifies file integrity, not completeness of the provider payload
+  or historical model acceptance. Other manifests are not independently rehashed.
+- Independent extraction from both D7 native traces finds actual establish DIRECT
+  tool calls and following native workingMode=direct with no frame. Source and
+  assessment records preserve visible DIRECT footer, no edits and unchanged scenario.
+- Independent v6 native usage extraction finds fourteen usage-bearing assistant
+  records and totals 61,090/164,480/1,605/227,175 for input/cacheRead/output/totalTokens;
+  sum cost.total = $0.154678. Separate reasoning is not added again.
+- Gate 2 manifest hashes still match current index.ts, runtime tests, test guide,
+  inventory and runtime guide. Generated HTML, AGENTS/template and governed-routing
+  changed after freeze; their old hash/render proof is superseded for current text,
+  not silently reused. Current generator check and D7 source-specific returns cover
+  the relevant later consolidation; no blanket consumer/model pass claimed.
+
+Inspection command failures were non-product outcomes: `python` was absent (use
+python3); first verifier expected artifacts but D7 manifests use files (adapted
+read-only); helper --help returned usage (used documented --verify-session).
+No tests/models, source repair, replay or new apparatus followed these failures.
+
+### Existing-payload boundary audit — bounded, not complete rendered-prefix proof
+
+Read-only Python3 analysis of existing v6 payloads.jsonl.gz,
+injected-context.jsonl.gz, native-transcript.json and observer-overlay.patch.gz,
+after recorded hash verification. Fourteen payload/context rows align with fourteen
+native usage records in capture order. Human-turn identity is the count of ordinary
+user messages in each context. Compare parsed visible payload items, not serialized
+complete rendered provider tokens. Model, all captured non-input settings (including
+reasoning and cache key), tools and instructions are equal for each pair below.
+
+| Requests; human turns | Longest equal visible input-item prefix / plausible boundary | First visible difference (1-based item) | Uncached/cache-read input, before → after | Meaning and limit |
+| --- | --- | --- | --- | --- |
+| 1→2; 1→1 | 1 complete item; boundary after item 1 | Item 2: injected user entry replaced by function_call; dynamic body 1→0 | 6,163/0 → 5,979/0 | Entry removal changes visible suffix; no saved cache boundary established |
+| 7→8; 3→3 | 19 complete items; boundary after item 19 | Item 20: injected user entry replaced by function_call; body 1→0 | 1,212/13,696 → 806/13,696 | Earlier visible items retained despite entry removal; no provider reuse guarantee |
+| 8→9; 3→3 | All 21 earlier items; boundary after item 21 | Item 22 newly appended function_call; body 0→0 | 806/13,696 → 15,079/5,504 | Cache-read drop occurs without dynamic-body change or changed earlier visible items; cause unknown |
+| 10→11; 3→4 | All 27 earlier items; boundary after item 27 | Item 28 newly appended assistant message; new turn later adds owner input/entry, body 0→1 | 218/20,480 → 7,309/14,336 | Visible history extends across human-turn boundary; cannot isolate entry influence |
+
+Each reported prefix is only complete equal **visible input items**; equal system
+instructions/tool/settings are separate observations. The first difference in these
+pairs is neither an earlier visible-content mutation nor a newly appended tool result:
+it is entry replacement or appended call/message. Private thinking/reasoning and
+signature/encrypted fields are removed by the observer; hidden regions and complete
+provider-rendered order/tokenization/cache-boundary eligibility remain unknown.
+No private reasoning was reconstructed or retained. The observer records sanitized
+before_provider_request construction, not every accepted provider byte or cache key
+semantics. General matching-prefix guidance in the packet remains external context,
+not independently retrieved API documentation or exact Pi/Codex cache proof.
+
+This compact audit supports the no-go threshold: it does not establish a recurring
+avoidable uncached burden that a larger static document would cure. It rules out
+blaming every miss solely on dynamic entry insertion/removal. Do not infer that a
+higher cached share from added cached text is net value. Reopen only a concrete
+source-binding, behavior, comparison or payoff contradiction; preserve no-go if
+necessary raw rendered comparisons are unavailable. No complete compressed-payload
+prefix/token audit or new experiment is claimed.
+
+### Current source-scoped claim map
+
+This map reconciles present claims, not a new scoring engine or task registry.
+Task owner remains responsible for updating the canonical task ledger.
+
+| Claim / obligation | Current meaning | Exact existing basis and remaining boundary |
+| --- | --- | --- |
+| Initial-only body; later policy/state | supported within tested conditions | single-delivery-gate2-v1 57+5 SDK checks, unchanged runtime; v2/v3 and v6 selected contexts; not all hosts/failure/steering combinations or cognitive compliance |
+| Ordinary V1/V3/V5/V6 clarification | supported at named source | cgf-final-live-reg-v2 actual question/reply/operator records, source 1427926e; not original V5 parser-cause explanation |
+| Retired marker failures | superseded mechanism; historical failures retained | behavioral-guidance-v1 and preserved historical records; no retroactive parser pass |
+| Q1–Q3 unchanged modes; DIRECT T1–T4 | supported at named source | cgf-final-live-reg-v2; original conditional T4 reached; no statistical reliability claim |
+| D1/G3.3 receiving gates | supported refusal, not lifecycle delivery | v2 partial D1 retained; v3 completed D1/G3.3 frame/prerequisite observations |
+| D7 | original contradicted; resolved by two successors within scenario | v3 subject-1 failure; d7-v1 at 1124be09, d7-v2 at 4a1d4e0a; no all-DIRECT guarantee |
+| B five-outcome journey | supported descriptive v6; v5 incomplete | v6 at b4ab0007, original prompts; earlier four full replies/terminal stop retained |
+| B efficiency/cache benefit | inconclusive causation; worse observed burden | v4/v6 accounting, both five nonzero bodies; no demonstrated savings/default-cost condition |
+| B04 authority | waived, not passed | existing B06 record and v6 protocol: owner withdrew ceilings; correctness/prior-review waived only for B; no renewed approval required |
+| T07 incomplete/rejected reply | inconclusive / genuine remaining proof gap | Gate 2 explicitly leaves model behavior open; ordinary sufficient-answer observations do not close rejection/incomplete matrix |
+| T13 private presentation | supported snapshot scope; broader obligation open | v2/v3 native/live-after-turn/replay and v6 replay; no continuous UI or every transient path |
+| T08/T09 deterministic steering/batches | supported SDK scope | Gate 2 unchanged runtime; no substitute for actual delivered live L11 |
+| L11 live delivered steering | untested in named live schedule | frozen/approved exact scenario and supported host observation still needed; ordinary multi-tool B is not steering |
+| L10 writing | contradicted and owner-deferred priority | v2 V3/V6 and v3 G3.1 metadata leaks; owner deprioritization in prior findings; no pass or corrective campaign |
+| L02 readiness | source-specific apparatus/qualification history | v1 pre-dispatch refusal remains; v2/v3 actual binding qualification supports those runs, not universal host readiness |
+| D14 final document/source checks | partial existing proof; roll-up remains open | current generator/strict/diff and prior source-specific records; generation/distribution/links must be reconciled by authorized task owner, not refreshed wholesale for a count |
+| L12, C01–C06, macros and HA1–HA3 | pending owning closure/decisions | CLI 112/142; records provide partial proof, not owner approval or whole-delivery freeze |
+| Roadmap contract | contradicted current paragraph; owner route pending | cli-agent-actions Item 1 retired exception vs current ordinary-input proposal/source; exact replacement retained in findings |
+| Default promotion/activation | not established or authorized | no-worse correctness/authority/cost roadmap rule remains; B waiver does not waive rollout, HA, telemetry-dependent evaluation or activation |
+
+### Remaining owner and workflow boundary
+
+Recommended next decision: authorize the narrow roadmap-owner paragraph reconciliation
+(**update now**) or explicitly **defer/skip** it. No other strategic change is proposed.
+After its owner route and independent admission, only exact authorized delivery
+closure returns to Execute, then originating Review. Reuse source-applicable proof;
+T07/T13/L11 and true final-source gaps are the only potential focused observations,
+not thirty new defects or a new instruction architecture. No observation dispatch
+is authorized by this record. Human Acceptance waits for complete stable Review.
+
+Preserve all source captures/failed runs, private receipts, manifests, prompts,
+waivers and apparatus outcomes. No original evidence was rewritten. Review-record
+writes affect neither runtime behavior, permissions, plan/proof criteria, roadmap,
+tasks, acceptance nor source identity. Strict validation and generation check do not
+substitute for direct delta archive-applicability comparison; acceptance readiness
+was not attempted and that protocol remains for the actual readiness gate.
+
+### Writing reconciliation and checkpoint scope
+
+Same-context rewrite invoked in the producing conversation for three target groups:
+findings intake/eight dispositions/roadmap draft and closure route; evidence provenance,
+checks/audit/claim map; owner-facing result and next-decision handoff. Audience is
+owner/later correction agent; purpose is retaining source limits and actionable
+closure without architecture expansion. Draft “admit supported packet conclusions
+conditionally” was rewritten to “Keep the current adapter and consolidated D7
+correction”; draft “cache-prefix noncausality” became “cache-read drop occurs without
+dynamic-body change; cause unknown.” Record explanations and final decision are
+materially simplified. Required IDs, source pins, commands, exact advisor paragraph,
+usage numbers, waiver language and structured state/footer are substantially retained
+for fidelity. No target is unresolved; roadmap authority remains a workflow decision,
+not wording ambiguity. Rewrite is not review success or acceptance.
+
+Checkpoint: one coherent review-record successor, only findings.md/evidence.md,
+linked to relied-upon c194069; preserve predecessor execute: prefix/message
+“execute: reconcile test evidence and scope external review.” No amendment or remote
+publication. Expected tree differs only in these two records. Immutable comparison
+base remains an ancestor. The three unrelated .pi paths are excluded and retained:
+settings.json SHA-256 f8e449de68f8bbc756cb042d1dbc492a04c36313d43cbc8d41abc3d189d0b473;
+osgk-repair-only.ts 543b19027a84ffeab30b7f2e5d85571804951065e4cb4857c9ebd281284851bf;
+settings.before-governance-pause.json 2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc.
+These settings are outside review writes, not host qualification evidence; no live
+host dispatch relies on them. Commit-stage validation/result is reported in the
+handoff; no self-referential commit hash or separate evidence registry is added.
