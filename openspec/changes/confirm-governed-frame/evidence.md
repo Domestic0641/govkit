@@ -23534,3 +23534,70 @@ lineage, never amend b62412d0. Stage only the two owning records. Unrelated .pi
 settings/override/backup remain excluded and unchanged. No push is authorized or
 needed for this shared-local receipt. The checkpoint records assessment and a
 plan-only owner decision request, not an adopted plan or completed correction.
+
+
+## CGF-DOC-UPDATE — planning mutation evidence
+
+Immutable run base and trusted predecessor: 5d7af473db675cb510e8553ed9551297f2162509.
+Current originating frame/entry remains Change Review for confirm-governed-frame;
+Update is its approved internal successor. The owner explicitly approves the
+concrete plan correction, automatic Plan Review and stop before Execute, requiring
+full detailed packet drafts. Inherited owner explanation and authorization summary
+are preserved in findings.md; no repeat briefing or new outcome choice.
+
+OpenSpec 1.8.0 structured Status resolves existing proposal/design/tasks and all
+three nested delta paths under this repo-local change, with complete planning.
+Upstream Update supplies artifact discovery/reconciliation; design/tasks instructions
+were retrieved for the substantial amendment. Five exact owned paths: design.md,
+tasks.md, proposal.md, findings.md and evidence.md. Existing .pi settings/repair/backup
+are excluded, unchanged, unrelated to prose writes; they limit host claims only.
+Exact-version healthy Doctor and canonical registered worktree/Paseo startup-cwd
+checks pass at predecessor. No source-loading helper/policy/runtime is edited.
+
+Draft preservation: E1–E7 remain the exact retained source block from 5d7af473.
+Design names each full document/section and unique local E-label; every corresponding
+task references it and preserves source/permission/support constraints. E2/E6 path
+fixes are recorded adaptations, not changes to the original block. E7 is subsection
+replacement, not replacement of root README. No authored guide is created here.
+
+Same-context rewrite inventory: design controlling correction and reader path, draft
+locators/adaptation, owner/consumer table, transfer manifest, support/isolation limits,
+proof/reader journeys and task completion; proposal AE4 clarification; task intro and
+all ten units; findings/evidence update and final plan handoff. Reader is the owner
+and fresh executor. Rewriting moved practical paths/authority first, consolidated
+shared safeguards, replaced implicit task work with explicit target/draft/proof.
+Retained exact source identifiers, full immutable draft text and necessary detailed
+transfer/support distinctions rather than shorten them into generic references.
+No unresolved protected meaning was guessed. Original E-text is attributed source,
+not a new documentation delivery or a claim of performing its historical rewrite.
+
+
+### CGF-DOC-UPDATE — validation and frozen mutation scope
+
+Strict validation and generator --check pass; git diff --check passes. CLI Apply
+reports 155 units: 145 historical complete, ten new documentation units incomplete.
+Historical task bytes are an unchanged prefix; one canonical Documentation Plan and
+Evidence and Acceptance Plan remain. Full E1–E7 source remains byte-for-byte equal
+to predecessor: 90,712 characters, SHA256
+33fa1aeeaf97ca4bfde895b774ec882d2530a0d7bcca1cc455f9f9ad34ac5107.
+
+Three delta files are byte-identical to the trusted predecessor. OpenSpec Show
+delta inventory and direct source-owner inspection were used; an initial inspection
+incorrectly assumed an accepted file exists for the new agent-action-runtime
+capability and stopped with FileNotFoundError after checking the four MODIFIED
+scenario sets. The corrected inspection treats that new capability as absent.
+It confirms ADDED titles have no accepted collision and REMOVED blocks have
+existing owners/Reason/Migration. MODIFIED scenario retention is 22/25, 17/20,
+11/12 and 4/7, agreeing with the preserved prior independent substantive comparison.
+No requirement/scenario meaning is changed by this documentation plan. skip_specs
+remains absent/false for the overall behavioral change; this correction does not
+remove/reclassify existing deltas or claim archive execution.
+
+Automatic Plan Review packet: immutable base 5d7af473, qualified owner correction
+CGF-DOC-01–06/DF01–DF37, five changed planning/record paths, no runtime/generator/
+policy/spec/roadmap/source-host mutation. Documentation ownership, transfer, tasks
+and affected reader proof change; runtime evidence, HA1–HA3, four gates, exact
+waivers/deferred results and host limits are preserved. Source-checks above support
+planning fidelity only; ten units are still unimplemented. Review must independently
+check exact full-draft locators, task realization, ownership, proof and absence of
+unsupported promises, then stop before Execute. No publication/model/reload effect.

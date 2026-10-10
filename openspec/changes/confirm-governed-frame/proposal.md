@@ -53,6 +53,21 @@ Clarification replies receive ordinary fresh input assessment. Prove resolved ch
 
 Reconcile canonical instruction drafts, three deltas and Tasks 65–67 plus subordinate obligations. Source-authored owners are governed-routing, managed template, procedures, runtime/getting-started/testing guidance and the existing catalog generator; root managed AGENTS, synchronized template output and action/catalog/HTML/owner/journey views are generated consumers. Preserve source/copy ownership, links/anchors, distribution, exact source identity and historical snapshots. Gate 1 freezes the complete generated kernel, three actual action renders, request-lifetime/clarification/steering/failure journey and actual byte/character counts. Explicit owner review precedes affected Gate 2 fixtures. Source checks and generation are not behavioral success, comprehension or acceptance.
 
+### Documentation-feedback proof clarification — CGF-DOC-RETURN
+
+For the owner-approved documentation correction, AE4 gains the exact
+[Documentation Plan](design.md#documentation-plan--final-delivery), complete locally
+retained E1–E7 drafts, section-transfer map and Tasks 69.1–69.10. Verify accurate
+source/support claims, one explanation owner, installed/source links and anchors,
+generated-output/distribution boundaries and strict validation/diff. Earlier
+mechanical checks do not prove comprehension: affected owner reading journeys
+follow later authorized delivery and independent Change Review, with observed
+answers/confusion recorded rather than inferred from prose presence. No new HA
+label, runtime proof gate, live model/SDK campaign or host certification is added.
+HA1–HA3 approvals, exact waivers, failed evidence and LF/CRLF limitations remain.
+Current authority is Change Update -> Plan Review -> stop before Execute; completion
+remains held for documentation correction and owner reading assessment.
+
 ### Automated Evidence 5: Actual supported route
 
 Separately authorize Gate 3 CGF-FINAL-REG-01 on qualified pinned Pi/Paseo with source-bound chronological native/visible/tool/request-context traces. Use the original behavioral-guidance-v1 case prompts verbatim with a separate successor oracle for ordinary clarification. Retest named failed and control paths only, including mixed DIRECT expansion, explicit mode changes, unchanged states, receiving prerequisites, writing, multi-tool continuation and delivered steering. Debit all seeds, replies, partial attempts and recoveries against one owner-approved numeric aggregate ceiling. No automatic retry or source/result-driven prompt substitution. Owner review of actual outcomes precedes separately authorized Gate 4. Historical source-scoped proof is descriptive or reused only where assumptions are unchanged.

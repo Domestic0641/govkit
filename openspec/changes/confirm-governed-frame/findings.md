@@ -11136,3 +11136,28 @@ cross-worktree governance or new acceptance gate is proposed.
   roadmap edits, setup/trust/reload/model experiments, activation, publication,
   merge, acceptance, completion and archive.
 - **Requested sequence:** Change Update -> Plan Review -> stop before Execute.
+
+
+## CGF-DOC-UPDATE — owner-approved plan correction
+
+Owner replied “Yes and make sure the retain the full detail drafts recoded by the
+packet” to the concrete plan-only correction briefing and Change Update -> Plan
+Review sequence, stopping before Execute. This resolves the pending architecture/
+planning decision in CGF-DOC-RETURN; earlier pending descriptions remain history,
+not current blockers. Complete E1–E7 are adopted as the drafting baseline with the
+recorded mechanical path fixes and candidate/host limits. Their full attributed
+source remains unchanged in evidence.md; no summary replaces it.
+
+Changed protected meaning: design Documentation Plan now assigns exact owner/
+consumer/transfer/proof responsibilities; ten unchecked Task 69 delivery units point
+to full local drafts and concrete safeguards/proof. Proposal AE4 gains a scoped
+documentation-proof clarification distinguishing owner reading from mechanical
+checks. No runtime/spec/policy/roadmap, HA or four-gate change. Owner approval
+authorizes Update then Plan Review only; Execute and later effects remain excluded.
+
+Minimum-sufficiency basis is inherited from Review: local wording-only fixes do not
+separate competing explanation owners; one authored confirmation sibling plus the
+retained framework reference satisfies the requested paths without new engine,
+directory, generator feature or host experiments. Full drafts are necessary retained
+realization, not new runtime authority. Ultimate delivery returns to originating
+Change Review after independently admitted Execute.
