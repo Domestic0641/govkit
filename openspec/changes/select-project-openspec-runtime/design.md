@@ -4,7 +4,7 @@ See [proposal](proposal.md#why) for the need and [planning context](planning-con
 
 ## Goals / Non-Goals
 
-One actual package identity serves the project pin across direct and supported agent calls. Preserve upstream artifact, schema, task, generated-skill and lifecycle ownership, Git placement, meaningful preflight boundaries and separate setup approval. A user approves setup once for a needed generation; the system performs reproducible preparation and selects it on ordinary calls. It must not shift per-worktree extraction or per-task environment setup back to that user.
+One actual package identity serves selected-package callers and the supported native Pi Bash route. Retained Codex generated bare calls keep their legacy/global 1.8.0 admission; they are not guaranteed to use the shared generation. Preserve upstream artifact, schema, task, generated-skill and lifecycle ownership, Git placement, meaningful preflight boundaries and separate setup approval. A user approves setup once for a needed generation; the system performs reproducible preparation and selects it on ordinary calls. It must not shift per-worktree extraction or per-task environment setup back to that user.
 
 No general package/version manager, arbitrary shell parser, invocation-time download, real candidate activation, old-project upgrade requirement, global retirement, telemetry work or future delegation. Task groups are working increments, not owner acceptance gates.
 
@@ -20,7 +20,7 @@ Use immutable store directories keyed by exact version plus full qualified manif
 
 Linux: XDG_DATA_HOME/osgk/rt or ~/.local/share/osgk/rt. Windows: LOCALAPPDATA/osgk/rt. Canonicalize roots, verify ownership/privacy for supported hosts and ensure selected files stay within the qualified generation. POSIX store mode is 0700; Windows uses user-private access without machine-policy changes. Do not rely on a private-looking parent name or promise same-user tamper resistance.
 
-Expose ./osgk runtime prepare and osgk.cmd runtime prepare over one Node setup entry; the operation defaults to the invoking project contract. An explicitly verified incoming-contract input is available to the updater's disclosed preparation guidance, not to ordinary invocation as a silent alternate selector. Normal calls never call setup. Use npm ci --ignore-scripts --no-audit --no-fund with qualified metadata and approved cache/network settings.
+Expose ./osgk runtime prepare and osgk.cmd runtime prepare over one Node setup entry; the operation defaults to the invoking project contract. For a blank target or older kit, the verified incoming bundle provides an executable entry to the same preparer before payload application. It reads verified incoming descriptors/profile, not the installed target pin or operator cwd; approved preparation writes only its external store/cache, never the target or global installation. Missing generation stops with this executable guidance; separately approved preparation is followed by fresh updater admission. Exact entry flags are mechanical. This incoming-contract input is not an ordinary invocation alternate selector. Normal calls never call setup. Use npm ci --ignore-scripts --no-audit --no-fund with qualified metadata and approved cache/network settings.
 
 Use one exclusive generation-scoped writer marker, unique staging directory and publication by same-store rename only after actual package/version, Node, lock and harmless CLI/contract checks succeed. Write one small external receipt binding the immutable descriptor, actual package/CLI and completed preparation. Do not publish a readiness marker before checks. Readers use only complete generations, never staging. On interruption, retain owned staging and report recovery; a live/unknown writer is never automatically stolen. After confirming the writer is gone, separately approved recovery may discard only that exact incomplete staging and retry pinned preparation. Do not delete complete generations; repairing a damaged generation prepares a qualified replacement and refuses ambiguous replacement while in use. Existing known-good other versions remain usable. No daemon, database, global GC, leases or per-task dependency-tree scan.
 
@@ -30,7 +30,14 @@ Implement a narrow kit-owned resolver under .openspec-kit/lib/openspec-runtime/ 
 
 Invoke the known JavaScript CLI with process.execPath or an explicitly qualified Node executable and an argument array; propagate intended cwd, env, streams, exit codes and abort handling. Keep the restricted Windows .cmd serializer unchanged for non-JavaScript callers. An explicit maintenance entry ./osgk runtime exec -- <OpenSpec argv> uses the same resolver; it is not a task engine or OpenSpec parser.
 
-Integrate preflight first and require complete report objects from its consumers. Recheck actual package/generation identity at the existing before/after meaningful boundary, not the stable dispatcher's path. Keep Doctor, root/store resolution, bootstrap versus existing change, schema/template provenance and strict validation semantics intact. Invocation selection uses the Git checkout associated with actual cwd; it does not replace OpenSpec's planning-root/store logic or confer authority.
+Integrate preflight first and require complete report objects from its consumers. Recheck actual package/generation identity at the existing before/after meaningful boundary, not the stable dispatcher's path. Keep Doctor, root/store resolution, bootstrap versus existing change, schema/template provenance and strict validation semantics intact. Caller identity follows the table below; runtime identity does not replace OpenSpec planning-root/store logic or confer Git placement authority.
+
+| Caller | Package authority | Project execution context |
+| --- | --- | --- |
+| Native Pi Bash | Qualified project at each invocation PWD | Actual invoking cwd; select again after cd |
+| runtime exec / suppliers | Qualified explicit target/root if offered, otherwise intended project cwd | Same qualified project; refuse unsafe or conflicting identity |
+| Preflight --root | Qualified explicit inspected project root, otherwise invoking project | Same target for package and Doctor/Status/Instructions; caller placement remains independently qualified |
+| Updater | Verified incoming descriptors/profile | Qualified isolated target; installed pin and operator cwd cannot substitute for incoming version |
 
 ### 4. Native Bash composition and support
 
@@ -38,7 +45,7 @@ Compose the existing createBashTool spawnHook with a bounded shell initializatio
 
 Preserve OSGK_PI_ACTION_CONTEXT, toolCallId, overflow handling, cancellation and typed confirmation transport. Check this seam cheaply through the existing native SDK fixture early, then qualify ordinary fresh Pi/Paseo loading on both hosts. User-supplied shadow definitions, direct CMD/PowerShell functions, pi.exec and arbitrary subprocesses are not silently classified supported. Windows selection in the native Git Bash route still launches the actual JS package with Node argv; CMD cwd lookup is avoided on that selected path.
 
-Keep Codex selectedTools and generated discovery intact; this change does not introduce a Codex command interceptor or fork its skills. The automatic changed-cwd promise is the qualified Pi Bash boundary. Explicit runtime exec supplies package-bound maintenance/direct use elsewhere. Existing client claims outside that boundary retain their current admission guarantee, not an invented continuous binding. A demonstrable loss of an existing qualified client behaviour stops for a conscious support decision, not a silent narrowing.
+Keep Codex selectedTools and generated discovery intact; this change does not introduce a Codex command interceptor or fork its skills. The automatic changed-cwd promise is the qualified Pi Bash boundary. Explicit runtime exec supplies package-bound maintenance/direct use elsewhere. Route guarantees are explicit: preflight, updater and direct suppliers bind the selected package; native Pi Bash binds automatically; runtime exec binds explicit maintenance elsewhere. Retained Codex generated bare commands keep legacy/global 1.8.0 behavior, not shared-generation or automatic cross-version binding. Item 3 must revisit Codex before claiming newer-pin operation. Existing client claims outside that boundary retain their current admission guarantee, not an invented continuous binding. A demonstrable loss of an existing qualified client behaviour stops for a conscious support decision, not a silent narrowing.
 
 ### 5. Installer and old contract transition
 
@@ -46,7 +53,7 @@ Identify the new contract by a declared revision/marker, not presence of an arbi
 
 Reconcile runOpenSpecIntegration with incoming selectedTools and the tracked custom skills-only profile, isolated XDG_CONFIG_HOME/CODEX_HOME and public init/update calls. Do not silently use the global core profile. Preserve unchanged-integration fast paths, isolated target preparation and recoverable failures. Prove a complete actual local candidate transaction, not an updater-equivalent command.
 
-For the user-level Pi extension, contract detection must preserve otherwise compatible old-kit operation without importing new helpers into an old checkout. New-kit missing helpers refuse. Retain global 1.8.0 throughout. Coordinate with the separate project-scoped Pi extension plan; do not adopt its unaccepted activation design or change this roadmap's sequence.
+For the user-level Pi extension, contract detection must preserve otherwise compatible old-kit operation without importing new helpers into an old checkout. New-kit missing helpers refuse. Retain global 1.8.0 throughout. Before hook edits, record the accepted extension source/integration identity and the faithful old-kit fixture version/contract. Before candidate bundle proof, qualify the existing release-binding rule. The overlap branch was inspected at 235435a6 but is not integrated into this baseline. If accepted source is unchanged, proceed; material replacement pauses only overlapping code/proof for normal plan response. Do not adopt unaccepted activation designs or create a coordination gate.
 
 ## Risks / Trade-offs
 

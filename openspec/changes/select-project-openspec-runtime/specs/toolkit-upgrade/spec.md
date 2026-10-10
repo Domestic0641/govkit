@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Incoming runtime selection is independent from installed recognition
-The updater SHALL recognize installed state before applying the verified incoming runtime contract. Preparation and integration SHALL select its exact package/generation and tracked profile, not the operator checkout or installed pin. Equal integration inputs SHALL retain generated content. Runtime preparation SHALL require separate approval; failure SHALL preserve the active target and report recoverable isolated state without remote or global effects.
+The updater SHALL recognize installed state before applying the verified incoming runtime contract. Preparation and integration SHALL select its exact package/generation and tracked profile, not the operator checkout or installed pin. Equal integration inputs SHALL retain generated content. Missing generations SHALL stop with an executable verified-bundle preparation entry usable by older targets before new commands exist; approved preparation SHALL be followed by fresh admission, never substitute installed pin or operator cwd. Runtime preparation SHALL require separate approval; failure SHALL preserve the active target and report recoverable isolated state without remote or global effects.
 
 #### Scenario: Incoming and installed contracts differ
 - **WHEN** a recognized target is prepared against a verified incoming bundle with changed runtime inputs

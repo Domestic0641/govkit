@@ -235,7 +235,7 @@ configuration and may clean legacy agent files, generation SHALL point
 `XDG_CONFIG_HOME` and every applicable agent home/configuration variable,
 including `CODEX_HOME`, to isolated owned roots while running supported `init`
 or `update`. The tracked OpenSpec configuration SHALL select the exact custom
-workflow set and skills-only delivery. Ordinary status, instructions, validation, apply, verify and archive execution SHALL use the project-selected package without generation overrides under the new shared-runtime contract; older kits retain their accepted global path. Generation SHALL NOT read,
+workflow set and skills-only delivery. Ordinary status, instructions, validation, apply, verify and archive execution through selected-package callers and the supported native Pi Bash boundary SHALL use the project-selected package without generation overrides under the new shared-runtime contract. Retained Codex generated bare commands SHALL retain their legacy/global 1.8.0 admission, without a shared-generation or automatic cross-version guarantee; explicit runtime exec provides package-bound maintenance outside Pi Bash. Older kits retain their accepted global path. Generation SHALL NOT read,
 modify, or depend on the user's normal OpenSpec profile or agent files.
 
 Because the generated skills declare and invoke bare `openspec`, the source

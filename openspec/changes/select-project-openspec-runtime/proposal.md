@@ -5,6 +5,8 @@ One mutable global OpenSpec command cannot independently serve projects with dif
 ## What Changes
 
 - **BREAKING for new-kit admission:** replace global-only resolution with the exact project-selected external package/dependency generation; missing or inconsistent state refuses without fallback or downloads.
+- Retain Codex generated bare calls as legacy/global 1.8.0 operation without a shared-generation guarantee; no Codex interceptor or automatic newer-version support is added.
+- Provide a verified incoming-bundle preparer before blank/old-target installation, with separate approval and fresh admission.
 - Share one resolver across preflight, updater, direct Status/Apply suppliers and the supported native Pi Bash boundary, including cwd changes; leave upstream-generated bare commands unchanged.
 - Add separately approved user-scoped preparation/recovery, preserving complete generations and the existing global installation. Keep otherwise qualified older-kit operation usable.
 - Require actual package identity and a complete structured preflight result, not dispatcher identity or exit zero alone.
@@ -46,7 +48,7 @@ Focused tests and actual negative controls cover wrong/missing/incomplete packag
 
 ### Automated Evidence 3: Caller and incoming-contract integration
 
-Exercise real suppliers and preflight against the selected package, then full disposable candidate installer and recognized-current upgrade transactions. Expected: exact verified incoming contract and tracked custom skills-only profile govern generation, unchanged integration inputs preserve generated content, failed preparation is recoverable, active target/global tooling remain unchanged and no remote effect occurs.
+Exercise real suppliers and preflight against the selected package, then full disposable candidate installer and recognized-current upgrade transactions. Expected: exact verified incoming contract and tracked custom skills-only profile govern generation, unchanged integration inputs preserve generated content, failed preparation is recoverable, active target/global tooling remain unchanged and no remote effect occurs. Missing generation must stop before a blank/old target needs new commands; after separately approved verified-bundle preparation, fresh admission and the actual transaction succeed. Observe subprocess cwd/env and CLI-reported target root, not exit status alone.
 
 ### Automated Evidence 4: Preparation, interruption and concurrent use
 
@@ -54,7 +56,7 @@ Within an approved isolated store/cache, qualify staged npm ci with scripts disa
 
 ### Automated Evidence 5: Fresh supported agent and older-kit coexistence
 
-After separate session/effect approval, run the production-intended OSGK native Bash route on Linux and Windows without environment preludes. Observe version/Status/Apply, changed project cwd, a refusal control and retained Governance tool-call/context/cancellation semantics. Qualify a faithful old-kit/1.8.0 consumer against the new user-level extension; no Dagster write. Preserve current Codex support through unchanged generation/discovery and the documented explicit selected-package maintenance route; automatic Codex tool interception is not claimed.
+After separate session/effect approval, run the production-intended OSGK native Bash route on Linux and Windows without environment preludes. Observe version/Status/Apply, changed project cwd, a refusal control and retained Governance tool-call/context/cancellation semantics. Qualify a faithful old-kit/1.8.0 consumer against the new user-level extension; no Dagster write. Inspect a faithful retained Codex/old-contract generated-command route and record its actual package identity: legacy/global 1.8.0 admission is preserved, not shared-generation binding. Explicit runtime exec provides package-bound maintenance outside Pi Bash. No automatic Codex interception or cross-version safety is claimed.
 
 ### Automated Evidence 6: Payload and operator documentation
 

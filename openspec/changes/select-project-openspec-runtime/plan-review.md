@@ -116,3 +116,10 @@ Checkpoint scope for this stopped Stage 2 run is only plan-review.md, one initia
 ### Writing reconciliation
 
 Same-context rewrite invoked for this receipt/disposition/proposed-route record and the owner correction briefing. Owner briefing rewritten from finding-by-finding technical commentary into concrete before/after consequences and one correction-and-review decision. Durable record retains labels, source-signature rebuttal, effective-root distinctions, targeted task edits and proof/authority limits so a repository-only executor need not rediscover advice. Identifiers and exact API signature substantially retained for precision; no substantive ambiguity resolved by guessing. The proposed legacy support limitation remains an owner decision, not an approved narrowing.
+
+
+## Owner approval and Update packet
+
+The owner replied **“Approve”** to the immediately preceding four-part correction-and-review briefing. This confirms the exact Stage 2 recommendation and Change Update → Plan Review sequence, stopping before execution; it is not model, dispatch, publication, setup or acceptance authority. Review-owned content in this successor is this approval/route record, included with authorized planning corrections in one update checkpoint. Immutable run base is f6cd7008c2cfbf42b2a1d8904ddd27fcff29b9ea. Findings PR-01–04 are applied with the recorded PR-02/03 rebuttals. Unchanged distribution delta, roadmap, accepted sources, generated skills, task count and effect boundaries remain preserved.
+
+Same-context rewrite covered all revised proposal/design/requirement/task/draft/support passages: route guarantees and operator entries were made explicit at point of use, root ownership consolidated in one table, exact task checks retained beside their deliverables. Review identifiers/source rebuttals remain in the record, not operator prose. No new protected choice is introduced.
