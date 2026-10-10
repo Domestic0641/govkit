@@ -21384,3 +21384,16 @@ Reviewed Execute checkpoint 1a48236527a4b587d7d9ec87379363be5b063fe9 against ext
 Native junction evidence closes the outstanding host dependency. F1/F2 are resolved within the stated proof boundaries. Human Acceptance and the earlier owner-selected external/whole-target review boundary remain separate; this bounded return does not approve them. No model dispatch, publication or further implementation is authorized by this result. The earlier temporary Apply-summary read failed because Node did not map Bash /tmp; parsing the CLI JSON through stdin subsequently verified the complete task count.
 
 Writing reconciliation: the findings and evidence return were rewritten to separate scope, inspected behavior, disposition and owner gates; identifiers, waived status and proof limitations are retained.
+
+
+## Owner Human Acceptance — HA1, HA2 and HA3
+
+The owner explicitly stated “Approve ha1,2,3” after the Change Review continuation presented all three labels and retained evidence limitations. This records the owner's acceptance of the delivered change at 62b4d0f9fbf42b1919f318b8507d2c88727b486d, not a new assistant-observed walkthrough or host test.
+
+- HA1 — approved by owner: owner management of the three actions, policy sources, current state, pure facts and bounded editing/regeneration.
+- HA2 — approved by owner: authority, ordinary clarification, continuity, receiving admission and bounded recovery behavior under the recorded evidence conditions.
+- HA3 — approved by owner: truthful inspection and the distinctions between generated views, context, receipts, results and recording.
+
+Current-host provider acceptance, complete final request contents and exact steering remain unproved. Historical failures, LF/CRLF identities, source-bound reuse and unsupported Windows cases remain unchanged. G3.1/L10 remains waived, not passed. Owner approval does not convert unavailable observations into test passes or establish broad platform certification or causal efficiency improvement.
+
+This approval resolves the three owner acceptance decisions only. It grants no activation, installation, reload, completion/archive, merge, release or publication permission. Change Complete requires its own owner-authorized entry and independent admission checks. Exact OpenSpec 1.8.0 preflight admitted this record mutation; strict validation and diff checks accompany the local checkpoint. Writing reconciliation: the acceptance statement was rewritten to separate the exact owner decision from unobserved activity, retained limitations and later lifecycle authority; labels and checkpoint identity were preserved.
