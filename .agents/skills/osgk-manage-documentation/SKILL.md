@@ -22,11 +22,19 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading
-  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
-  contract. If an input below contradicts the inherited frame, stop and read
-  Governance before requalification or mutation.
+- Read root `AGENTS.md` and confirm each new owner message, including answers
+  to this activity's questions.
+  After normal confirmation, this skill owns how approval, rejection or
+  clarification affects its pending decision. Apply current stops and limits
+  immediately. No stored mode or frame supplies admission.
+  Standalone documentation assessment is READ-ONLY when it continues no
+  current activity; an approved standalone edit batch is a DIRECT
+  specialization with this skill's exact gate. Establish or transition under
+  the returned procedure; create no fake target, documentation entry or scope
+  ledger. A mode label does not authorize edits. Additional approved scope in
+  the same DIRECT task needs no reset. Governed documentation retains its
+  target and lifecycle owner. Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md)
+  when meaning or exact scope is conflicting or untrusted.
 - Read the project documentation index or local map when present.
 - Select one document, one topic or feature across related documents, one
   bounded documentation area, or an explicitly named whole-repository
@@ -80,8 +88,8 @@ kit behavior.
 - **Pass for assessment:** The target set, direct relationships, exclusions,
   depth, limitations, and evidence dependencies are clear.
 - **Pass for mutation:** The owner selects an exact recorded prompt-driven
-  batch whose result preserves behavior and governed decisions, and its paths
-  and overlap checks pass.
+  batch whose result preserves behavior and governed decisions, the checkout
+  is qualified default/main, and its paths and overlap checks pass.
 - **Return:** Clarify a materially ambiguous scope; route kit behavior,
   lifecycle records, active-change defects, broad redesign, or another
   governed result to its owning workflow.
@@ -89,16 +97,17 @@ kit behavior.
 - **Stop:** The initial request always stops after the recommendation report.
   Do not infer edit authority from assessment scope.
 
-Before an approved prompt-driven batch mutates files, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before an approved prompt-driven batch mutates files, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** None
-- **Lifecycle position / gate:** approved documentation-only update
-- **Approval evidence:** `<owner-selected recorded edit batch>`
-- **Mode:** prompt-driven
-- **Change / roadmap:** None
+- **Working mode:** `<confirmed working mode>`
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; owner-selected recorded edit batch>`
+- **Current workflow / gate:** osgk-manage-documentation / approved documentation-only update
 - **Approved scope:** `<exact project-owned documentation paths and links>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Procedure
@@ -191,4 +200,4 @@ with these exact values:
 - Remain at `Phase: None`; do not enter planning, execution, review,
   completion, roadmap development, installation, upgrade, push, publication,
   or deployment. End with the
-  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
+  [shared footer](../../../.openspec-kit/standards/workflow-rules.md#handoff-and-final-footer).

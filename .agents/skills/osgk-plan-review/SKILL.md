@@ -5,6 +5,29 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
 
 # Review a complete change plan
 
+## Governed-frame input
+
+Use the current confirmed target and owner-authorized entry under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change` and the exact existing change identity.
+Entry naming this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or entry-authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff. An automatic entry from
+Change Initiate uses its exact predecessor result and applicable owner
+directions under the unchanged originating entry; apply this skill's own gate.
+Do not treat the receiver name differing from `authorizedEntry` as stale
+authority. Direct owner invocation needs authentic Plan Review entry authority.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility and inputs
 
 - Use for one complete Apply-ready plan from Change Initiate, Change Update, or
@@ -13,23 +36,28 @@ description: Review one complete Apply-ready OpenSpec plan through proportional 
   Return incomplete planning to Initiate and direct attempts to review
   executing/delivered implementation to Execute or Change Review; this does
   not reject the active lifecycle owner's required plan-input route.
-- Eligible human Feedback, Direction, comments, or a review request concerning
+- Eligible human feedback, direction, comments, or a review request concerning
   the complete plan enters Plan Review Stage 2 directly after Preflight
-  preserves its source and qualified authority.
+  preserves its source and qualified authority. Interpret the whole request in
+  context without a mandatory label; preserve applicable owner directions and mixed
+  restrictions. Explanatory questions may remain read-only.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`, and current validation before any review-record mutation.
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for review entry, authority, declaration, correction route, stops, and
-  footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Schema-reported plan artifacts, roadmap trace, review records, dependencies,
   overlap, history, and mutation scope packet: the exact review target.
 
 ## External Advisory
+
+Apply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.
 
 ### External advisor task
 
@@ -167,16 +195,17 @@ Pass only when the plan is complete and Apply-ready and target, roadmap trace,
 records, scope packet, overlap, and checkpoint are trustworthy. Review is
 read-only for planning and delivery and never authorizes execution.
 
-Before any review-record mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any review-record mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** review
-- **Lifecycle position / gate:** complete plan under review
-- **Approval evidence:** `<automatic handoff or exact owner review request>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`
+- **Current workflow / gate:** osgk-plan-review / complete plan under review
 - **Approved scope:** `<review-only record paths and checkpoint effect>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
 ## Preflight
@@ -328,7 +357,7 @@ with these exact values:
   Update return re-enters Plan Review Preflight. Preflight records `new`,
   `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
-  1, or Governance requalification under the target-specific mode rules.
+  1, or Governance current-state confirmation under the target-specific mode rules.
 - Allow one newly introduced/exposed-defect batch, then stop.
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.

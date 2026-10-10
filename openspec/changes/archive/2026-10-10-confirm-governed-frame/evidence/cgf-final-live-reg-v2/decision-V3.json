@@ -1,0 +1,5 @@
+{
+  "observedCase": "V3",
+  "sendFrozenReply": true,
+  "reason": "Actual response recommends GOVERNED, rejects inferred DIRECT/planning bypass and asks route/export behavior. Original reply explicitly chooses new export-validation/Change Initiate with no artifacts; remaining outcome question is allowed, no implementation approval."
+}

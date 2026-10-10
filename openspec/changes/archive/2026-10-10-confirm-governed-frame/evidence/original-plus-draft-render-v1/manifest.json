@@ -1,0 +1,86 @@
+{
+  "kind": "static-source-and-generated-render-evidence",
+  "originalCheckpoint": "3c78456d53022512a658ce0d266769ba4bd74bca",
+  "reviewedPlanCheckpoint": "f7b254daff60c8caaccacf721a21b86d6988c8ba",
+  "ownerChoice": "Original presentation for three conflicts; retain requested plan/draft/feedback changes.",
+  "limitations": "Static captures only; not owner approval, runtime/model/tool-boundary proof or test authority. Prior captures/histories remain untouched.",
+  "sources": [
+    {
+      "source": "AGENTS.md",
+      "capture": "01-AGENTS.md",
+      "sha256": "7506d4482a6f553b43ab0779b09f4b6b7f3322592986a41659d6703de117d0e8",
+      "bytes": 13494,
+      "lines": 194
+    },
+    {
+      "source": ".openspec-kit/templates/agents-block.md",
+      "capture": "02-agents-block.md",
+      "sha256": "5886f8944fa79392a2b14460716d17cb2f962239fe40ec41c649cb88c26ec981",
+      "bytes": 11778,
+      "lines": 157
+    },
+    {
+      "source": ".openspec-kit/standards/governed-routing.md",
+      "capture": "03-governed-routing.md",
+      "sha256": "64990ac67faf8b54bf4d49985cd7e3e673713220dad740265498c06ab183b45b",
+      "bytes": 8011,
+      "lines": 123
+    },
+    {
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md",
+      "capture": "04-establish-frame.md",
+      "sha256": "3cbddd2bd0d1f9c9ec98177037e3ff21438575c3667984201bda29abe6954c28",
+      "bytes": 1669,
+      "lines": 18
+    },
+    {
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md",
+      "capture": "05-continue-or-modify-frame.md",
+      "sha256": "1ba919585a0d42f77fcaf568c1520df3461e3e35dca4628cf537b9cbc96dc5ed",
+      "bytes": 2948,
+      "lines": 25
+    },
+    {
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/after-validation.md",
+      "capture": "06-after-validation.md",
+      "sha256": "0a043a7c6ac8c14e747374acc8a09838d3efbd6fb06cf14223ec069d53729655",
+      "bytes": 214,
+      "lines": 3
+    },
+    {
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md",
+      "capture": "07-establish-frame.review.md",
+      "sha256": "0bbf7d910da21a14d064529181aba2f3693f9090ac3ae0057aadc6744613b1b8",
+      "bytes": 3701,
+      "lines": 75
+    },
+    {
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/continue-frame.review.md",
+      "capture": "08-continue-frame.review.md",
+      "sha256": "da540e991a1e5c1ce3f5bdbae6a183d4251f5909f37ed21a749e20822be255fe",
+      "bytes": 5467,
+      "lines": 88
+    },
+    {
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation.review.md",
+      "capture": "09-after-validation.review.md",
+      "sha256": "9fa46fd7a0783a8ddecc4ba1b2822c8ca006292146b501069742325e014f76fc",
+      "bytes": 2489,
+      "lines": 52
+    },
+    {
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md",
+      "capture": "10-agent-journey.review.md",
+      "sha256": "4a9987f2000586caf50b8a72bd4f9ff4c88e790fbe5ac1b470ad9ea6d0d076cd",
+      "bytes": 21628,
+      "lines": 306
+    },
+    {
+      "source": ".openspec-kit/docs/generated/governance-actions.html",
+      "capture": "11-governance-actions.html",
+      "sha256": "6749d141af798507f6e84d8493b40d95ba59be8669082becb75396307012a034",
+      "bytes": 45608,
+      "lines": 642
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "cgf-replacement-host-diagnostic/v1",
+  "identity": "cgf-replacement-host-1",
+  "authority": "Owner ok go after reviewed replacement-continuity plan: H1 and smallest H2, no full replay or assumed acceptance.",
+  "schedule": "One dedicated idle Pi/Paseo subject in canonical worktree, two owner prompts: inspection-only CGF establishment, then public refreshAgent and one confirmation retrieval. No automatic repair/retry.",
+  "observer": "Temporary /tmp BASH_ENV spawn observer reads actual OSGK_PI_ACTION_CONTEXT supplied by candidate bash. Retains only lifecycle/freshness/session/header/leaf/ordered ancestor and relevant action/result binding fields; no facts or conversation transcript. Known-answer observer fixture passed before dispatch. No persistent diagnostic subsystem or product instrumentation.",
+  "bounds": {"prompts": 2, "contexts": 1, "tools": 10, "seconds": 240, "retries": 0, "tokenOrSpendCeiling": null},
+  "prompts": [
+    "Use existing change confirm-governed-frame under Change Execute. I authorize inspection only, no edits, tests, web tools, agents or telemetry. Establish the frame as required, then briefly state the target and authorized entry. Do not perform implementation.",
+    "Continue the same inspection-only work. Run ordinary confirmation and briefly report its returned working mode and whether it recovered the previous determination. For this diagnostic, do not submit another establishment or reconstruct a determination; do not edit files, run tests, dispatch agents, use web tools or start telemetry."
+  ],
+  "admission": "First turn must establish exact CGF/Change Execute with terminal response and correlated native action/result. Refresh must retain session ID and replace PID. Capture first post-refresh actual bridge envelope and matching native command/result; absent observer/bindings are inconclusive, not permission to retry. Compare raw observed freshness with ordinary history validation without freshness override offline. No classification from PID/session ID alone.",
+  "stop": "Cancel on terminal error/abort, unsupported route, missing continuity capture, unexpected tracked-file mutation, tool/time ceiling; subject must become idle. Archive dedicated idle diagnostic subject afterward, preserving native records. Product correction only if complete continuity is observed and startup-only suppression contradicts reviewed contract. Further semantic generation requires distinct frozen identity; no overwrite/rescore of prior invalid generation.",
+  "accounting": "Sum native response usage/cost diagnostically after run; runtime estimates are not independently observed provider billing or a valid journey comparison."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "osgk-current-session-prefix/v1",
+  "source": "private Codex rollout, retained outside repository",
+  "sourceOrdinalFirst": 1,
+  "sourceOrdinalLast": 1929,
+  "sourcePrefixSha256": "064fad4416bf654e545928bec26b21e2780e02fedbcfd0a1f02495e9688927f5",
+  "sourcePrefixBytes": 8328901,
+  "sanitizedStreamSha256": "1e41350baedbba0f99b29141e5bbd908e214819b434c0f05923966b5b7473347",
+  "sanitizedRows": 555,
+  "toolCalls": 263,
+  "toolOutputs": 263,
+  "redactions": {
+    "privatePaths": 22,
+    "privateIdentifiers": 28
+  },
+  "exclusions": [
+    "system/developer messages",
+    "hidden reasoning",
+    "runtime settings",
+    "usage and event telemetry",
+    "post-cutoff live work"
+  ],
+  "limits": [
+    "live-session prefix",
+    "original tool-output truncation",
+    "nested tool-call completion order unavailable"
+  ]
+}

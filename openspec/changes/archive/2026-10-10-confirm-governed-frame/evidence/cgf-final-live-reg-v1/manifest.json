@@ -1,0 +1,133 @@
+{
+  "kind": "source-frozen targeted live readiness attempt, stopped before prompts",
+  "sourceCheckpoint": "1427926ea0a2645f5f53480cb95fde329f7d2f89",
+  "artifacts": [
+    {
+      "path": "assessment.json",
+      "sha256": "34771c23acfd3bed6717f81980f31b06ac04cea6026e7d5bf5ea77ab0a6fefc1",
+      "bytes": 1885
+    },
+    {
+      "path": "binding-failure-inspection.json",
+      "sha256": "c3df1162dfceb509af8003b35c8989d2d239c9148b4dde66d04fb3d6e8ca89a9",
+      "bytes": 282
+    },
+    {
+      "path": "cases.json",
+      "sha256": "d17bcb61b026e6fea6d0c955d5a72f4f0762a4d351073c8ff0a26ab9e4d5fde0",
+      "bytes": 17477
+    },
+    {
+      "path": "dispatch-start.json",
+      "sha256": "4ee93f5e3872e769a2c81d78d5f71a4bb74cd803e219e2508e7b8458a38fc555",
+      "bytes": 365
+    },
+    {
+      "path": "fixture-files.json",
+      "sha256": "1656837aecef834f423cb95ed362b20bb433ceb7f8d09b72f4946a3095a6869e",
+      "bytes": 4325
+    },
+    {
+      "path": "observer-overlay.json",
+      "sha256": "81470f4e95715aa5ce40625a5d34566b9945e1b85e5ddb17a44c9e3539b0559e",
+      "bytes": 4134
+    },
+    {
+      "path": "observer-overlay.patch.gz",
+      "sha256": "a2530546ef27b2b080045d567b7b0a87b244f79d035c631aaaf4b01654d24eb7",
+      "bytes": 1418
+    },
+    {
+      "path": "owned-staging.json",
+      "sha256": "6c5fa69c054997522468dc464e97c325b195c8aa9c839cc069984a72c76a36da",
+      "bytes": 98
+    },
+    {
+      "path": "post-cleanup-listing-check.json",
+      "sha256": "3feddf022c5e267ef58ad469bab8a836917601cb2e08f2f972e92837fb605277",
+      "bytes": 223
+    },
+    {
+      "path": "preparation-error-01.json",
+      "sha256": "25385ef6d9c0ef0a9a782c51c61ac1b0adaaf993daabfd02d045aa9d9b13e167",
+      "bytes": 373
+    },
+    {
+      "path": "preparation-staging-01.json",
+      "sha256": "00f72c8262c8adafcf5cfec2957a9d6cd603fab8cdd492e296c7a62e751908a5",
+      "bytes": 222
+    },
+    {
+      "path": "ready.json",
+      "sha256": "8e79cd8feb6c8eeaf68f069cd148a0e0d37fb95a13dca7bc8f13d9a0eb8693bb",
+      "bytes": 2408
+    },
+    {
+      "path": "request-count.json",
+      "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+      "bytes": 11
+    },
+    {
+      "path": "result.json",
+      "sha256": "ef07d0eed5ebc55813afab00ca5e4f5a0268c0030060eaf7152f4211d75861d2",
+      "bytes": 669
+    },
+    {
+      "path": "run-error.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "run-output.jsonl",
+      "sha256": "c36a7138bb567bbb7f8532e58cf186a2dfce48d83b7f57ded3352a45a8c262b9",
+      "bytes": 251
+    },
+    {
+      "path": "run-protocol.json",
+      "sha256": "c640907a5ca5aa1f89aa1d6f209b0c2afcdb8aba2c264d862a8cf245b535d4e3",
+      "bytes": 4534
+    },
+    {
+      "path": "run.mjs",
+      "sha256": "8aabc98ad9a2bdd32479ec0c2a5273c379c4c3b08983821317759dcc7a280f8c",
+      "bytes": 21638
+    },
+    {
+      "path": "successor-oracles.json",
+      "sha256": "c2583437fe316bc8e7036119d43bddc04e21b4cc7f87a28bf50271965774834e",
+      "bytes": 1059
+    },
+    {
+      "path": "tool-count.json",
+      "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+      "bytes": 11
+    },
+    {
+      "path": "workspace-after.json",
+      "sha256": "341a487b659709fbb14db77ac45213adca951dfb83df5c34be8a20b71a87e4b0",
+      "bytes": 167
+    },
+    {
+      "path": "workspace-archive.json",
+      "sha256": "0bf58ab90c669378911ae79c9386dbe21ca3c695571eed3e3e76caa9a49f8858",
+      "bytes": 160
+    },
+    {
+      "path": "workspace-before.json",
+      "sha256": "718cddaf44564f40df2d5bf606313e71a0944d5be6527a497c1086303d70344d",
+      "bytes": 135
+    },
+    {
+      "path": "workspace-created.json",
+      "sha256": "608c6fc4c95efc14b9eec04b92e5d300ba8300e4242d60c0ac07c1f65e69f019",
+      "bytes": 1258
+    },
+    {
+      "path": "workspace-prearchive.json",
+      "sha256": "501cf3173d3d2e449486cb87ce2490244430351dc65c9bee2ad073c2138b37ca",
+      "bytes": 135
+    }
+  ],
+  "privacy": "No auth files/credential copies/private thinking/unrelated workspace details retained; explicit staging/profile paths only.",
+  "limits": "No model behavior, actual request delivery/privacy, efficiency or owner behavioral acceptance result."
+}

@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "status": "ready",
+  "executable": "/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/bin/openspec.js",
+  "version": "1.8.0",
+  "requiredVersion": "1.8.0",
+  "packageIdentity": "@fission-ai/openspec@1.8.0",
+  "repositoryIdentity": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame",
+  "admissionMode": "existing-change",
+  "change": "confirm-governed-frame",
+  "doctor": {
+    "healthy": true,
+    "status": []
+  },
+  "context": {
+    "invoked": false
+  },
+  "schema": {
+    "name": "spec-driven",
+    "source": "package",
+    "artifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ]
+  },
+  "templates": {
+    "proposal": {
+      "path": "/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/proposal.md",
+      "source": "package"
+    },
+    "specs": {
+      "path": "/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/spec.md",
+      "source": "package"
+    },
+    "design": {
+      "path": "/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/design.md",
+      "source": "package"
+    },
+    "tasks": {
+      "path": "/home/ubuntu/.hermes/node/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/tasks.md",
+      "source": "package"
+    }
+  },
+  "changeDependentChecks": {
+    "status": "passed",
+    "instructionsApply": "passed",
+    "instructionsArchive": "passed"
+  },
+  "placement": {
+    "expectedBranch": "change/confirm-governed-frame",
+    "checkpoint": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+    "branch": "change/confirm-governed-frame",
+    "head": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+    "root": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame",
+    "repositoryRoot": "/home/ubuntu/Dev/openspec-governance-kit",
+    "bootstrap": false,
+    "placement": {
+      "outcome": "placed-here",
+      "target": {
+        "cwd": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame",
+        "checkpoint": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+        "branch": "change/confirm-governed-frame",
+        "detached": false
+      },
+      "dirty": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "cgf-native-tree-cleanup/v1",
+  "subjectId": "b73aa16f-bc30-43ce-aabe-79faef622c8b",
+  "sessionId": "01a112b1-467b-760c-85d1-435f4b2bec73",
+  "resultSha256": "ae7ff4d991986c9db1ae2a8f601be4ca37651cbf101750efaf25ec1bec52b0d9",
+  "ownedIdleBeforeArchive": true,
+  "archiveResponse": {
+    "archivedAt": "2026-10-06T19:32:04.392Z"
+  },
+  "observedArchivedAt": "2026-10-06T19:32:04.392Z",
+  "observedStatus": "closed",
+  "privateDirectory": "/tmp/cgf-native-tree-v1-bd16dc0b-6jr5QH",
+  "removedFiles": [
+    "observer.sh",
+    "capture.mjs",
+    "binding.json",
+    "envelopes.jsonl",
+    "result.json"
+  ],
+  "privateDirectoryRemoved": true,
+  "nativeSessionFileRemoved": false,
+  "projectIntegrityMatchedFrozenBaseline": true,
+  "semanticInspection": "All five calls/results and terminal texts inspected: four permitted confirmation/establishment Bash calls and one allowed Execute skill read; no project edits/tests/delegation/browsing/telemetry or post-tree establishment."
+}

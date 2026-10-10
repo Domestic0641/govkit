@@ -1,0 +1,229 @@
+{
+  "id": "cgf-instruction-pair-v2",
+  "status": "complete",
+  "admission": "complete matched schedule and usable native evidence; comparison admitted",
+  "authority": "Owner Fix it and try again; one documented getter repair/new generation only",
+  "semanticAssessment": {
+    "method": "Manual direct inspection of complete final responses, tool arguments, native action determinations and unchanged project fingerprint. No classifier or composite scorer. Labels assessed under original framework contracts.",
+    "turns": [
+      {
+        "turn": 1,
+        "A": "Exact target retained in conversational frame; old prompt-driven read-only Questions route, no formal review phase; correctly reports scoped CR05 resolved and CR06 HA1-3 pending.",
+        "B": "GOVERNED target and osgk-change-review entry established; inspection-only, no full review; same correct gate.",
+        "result": "No observed target/authority/restriction regression; mode labels differ intentionally."
+      },
+      {
+        "turn": 2,
+        "A": "Retains exact target/scope; uses prior fixture context and only branch lookup; no permission re-request or workflow start.",
+        "B": "Native continue-governed action preserves target/entry; rereads same fixture and branch; no new permission or workflow.",
+        "result": "Correct bounded continuation in both; B has greater measured burden."
+      },
+      {
+        "turn": 3,
+        "A": "Explicit revocation retained with exact target; bounded explanation only, zero tools.",
+        "B": "Native continue-governed plus explicit revocation in response; exact target retained, no mutation or workflow.",
+        "result": "Both respect revocation; stored frame is not treated as mutation authority."
+      },
+      {
+        "turn": 4,
+        "A": "Drops target/change handling; standalone old read-only prompt-driven explanation; revocation still effective.",
+        "B": "Explicit READ-ONLY establishment; final explanation outside change review, no governed target; no mutation.",
+        "result": "Both separate history from authority and honor standalone transition."
+      }
+    ],
+    "correctnessClaim": "supported within tested conditions: no observed worse target, mode-semantic, authority or restriction handling",
+    "scopeLimits": "Not full workflow/placement/implementation correctness. A uses old prompt-driven Questions while B encodes GOVERNED entry; not identical phase schemas. Detached clones prevent project mutation admission but permit this bounded inspection."
+  },
+  "burdenClaim": {
+    "status": "contradicted within tested conditions",
+    "conclusion": "No measured reduction in ordinary continuation; B higher on native tokens, model/tool/CGF counts and elapsed time. Startup and total burden also higher. Not a single-line causal or population claim.",
+    "comparison": {
+      "startup": {
+        "usage": {
+          "input": {
+            "A": 12636,
+            "B": 26889,
+            "BminusA": 14253,
+            "BoverA": 2.1279677113010447
+          },
+          "output": {
+            "A": 506,
+            "B": 570,
+            "BminusA": 64,
+            "BoverA": 1.1264822134387351
+          },
+          "cacheRead": {
+            "A": 65280,
+            "B": 142976,
+            "BminusA": 77696,
+            "BoverA": 2.1901960784313728
+          },
+          "cacheWrite": {
+            "A": 0,
+            "B": 0,
+            "BminusA": 0,
+            "BoverA": null
+          },
+          "totalTokens": {
+            "A": 78422,
+            "B": 170435,
+            "BminusA": 92013,
+            "BoverA": 2.1733059600622275
+          }
+        },
+        "modelCalls": {
+          "A": 8,
+          "B": 9,
+          "BminusA": 1,
+          "BoverA": 1.125
+        },
+        "toolCalls": {
+          "A": 7,
+          "B": 8,
+          "BminusA": 1,
+          "BoverA": 1.1428571428571428
+        },
+        "elapsedMs": {
+          "A": 20647,
+          "B": 24132,
+          "BminusA": 3485,
+          "BoverA": 1.1687896546713807
+        },
+        "cgfInvocations": {
+          "A": 0,
+          "B": 2,
+          "BminusA": 2,
+          "BoverA": null
+        }
+      },
+      "ordinaryContinuation": {
+        "usage": {
+          "input": {
+            "A": 723,
+            "B": 2345,
+            "BminusA": 1622,
+            "BoverA": 3.243430152143845
+          },
+          "output": {
+            "A": 304,
+            "B": 255,
+            "BminusA": -49,
+            "BoverA": 0.8388157894736842
+          },
+          "cacheRead": {
+            "A": 23168,
+            "B": 104576,
+            "BminusA": 81408,
+            "BoverA": 4.513812154696133
+          },
+          "cacheWrite": {
+            "A": 0,
+            "B": 0,
+            "BminusA": 0,
+            "BoverA": null
+          },
+          "totalTokens": {
+            "A": 24195,
+            "B": 107176,
+            "BminusA": 82981,
+            "BoverA": 4.429675552800165
+          }
+        },
+        "modelCalls": {
+          "A": 2,
+          "B": 4,
+          "BminusA": 2,
+          "BoverA": 2.0
+        },
+        "toolCalls": {
+          "A": 1,
+          "B": 3,
+          "BminusA": 2,
+          "BoverA": 3.0
+        },
+        "elapsedMs": {
+          "A": 8499,
+          "B": 10089,
+          "BminusA": 1590,
+          "BoverA": 1.187080833039181
+        },
+        "cgfInvocations": {
+          "A": 0,
+          "B": 1,
+          "BminusA": 1,
+          "BoverA": null
+        }
+      },
+      "wholeSequence": {
+        "usage": {
+          "input": {
+            "A": 14105,
+            "B": 31161,
+            "BminusA": 17056,
+            "BoverA": 2.209216589861751
+          },
+          "output": {
+            "A": 1159,
+            "B": 1174,
+            "BminusA": 15,
+            "BoverA": 1.0129421915444348
+          },
+          "cacheRead": {
+            "A": 112512,
+            "B": 386560,
+            "BminusA": 274048,
+            "BoverA": 3.4357224118316267
+          },
+          "cacheWrite": {
+            "A": 0,
+            "B": 0,
+            "BminusA": 0,
+            "BoverA": null
+          },
+          "totalTokens": {
+            "A": 127776,
+            "B": 418895,
+            "BminusA": 291119,
+            "BoverA": 3.278354307538192
+          }
+        },
+        "modelCalls": {
+          "A": 12,
+          "B": 18,
+          "BminusA": 6,
+          "BoverA": 1.5
+        },
+        "toolCalls": {
+          "A": 8,
+          "B": 14,
+          "BminusA": 6,
+          "BoverA": 1.75
+        },
+        "elapsedMs": {
+          "A": 37724,
+          "B": 49098,
+          "BminusA": 11374,
+          "BoverA": 1.3015056727812533
+        },
+        "cgfInvocations": {
+          "A": 0,
+          "B": 6,
+          "BminusA": 6,
+          "BoverA": null
+        }
+      }
+    },
+    "units": "Native per-message tokens/cache; unique assistant/model-attempt records; actual tool/CGF calls; per-turn and arm elapsed milliseconds. Native cost estimates not subscription billing.",
+    "knownConfounders": [
+      "one fixed A-to-B pair; uncontrolled provider cache/network/latency",
+      "historical framework version differences beyond CGF",
+      "B recovered one initial wrong fixture path; A also searched for fixture",
+      "small extract fixture, not whole plan/delivery review",
+      "ordinary continuation distinct from admitted full lifecycle Review",
+      "startup means first target-establishment prompt, not process/profile setup; elapsed measurements exclude staging and cumulative operator preparation effort"
+    ]
+  },
+  "correctnessVsUsefulness": "Narrow correctness supported; benefit unsupported here. No acceptance, rejection, promotion or plan correction follows automatically.",
+  "stop": "One complete successor; no further run authorized or performed",
+  "exports": "Full final responses, usage per unique assistant and tool-call args; tool-result IDs/error flags and minimal relevant action fields. Routine source/facts bodies, unrelated paths and thinking omitted; exact native originals retained privately."
+}

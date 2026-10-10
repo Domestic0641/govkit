@@ -1,0 +1,31 @@
+// Change-local, non-model proof of the qualified Paseo presentation boundary.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const capture=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const installed='/home/ubuntu/.local/share/node-runtime/lib/node_modules/@getpaseo/cli/node_modules/@getpaseo/server';
+const root=installed+'/dist/server/server/agent/providers/pi/';
+const version=JSON.parse(fs.readFileSync(installed+'/package.json','utf8')).version;
+assert.equal(version,'0.8.0');
+const {PiHistoryMapper}=await import(pathToFileURL(root+'history-mapper.js').href);
+const {PiRpcAgentSession}=await import(pathToFileURL(root+'agent.js').href);
+const history=new PiHistoryMapper('pi').mapMessages(capture.historyMessages);
+const live=[];
+for(const message of capture.messageEvents) PiRpcAgentSession.prototype.handleMessageEnd.call({provider:'pi',activeTurnStarted:true,emit:event=>live.push(event)}, {message}, 'synthetic-no-model-turn');
+const marker='Automatic pre-model Governance context';
+assert.equal(capture.requests.length,3);
+for(const request of capture.requests.slice(0,2))assert.equal(request.messages.filter(m=>Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes(marker))).length,1);
+assert.equal(capture.receipts.length,2);
+assert.ok(JSON.stringify(capture.requests[2]).includes('Automatic Governance context projection failed'));
+assert.ok(!JSON.stringify(history).includes('Automatic Governance context projection failed'));
+assert.ok(!JSON.stringify(live).includes('Automatic Governance context projection failed'));
+assert.ok(!capture.messageEvents.some(m=>m.role==='custom'));
+assert.ok(!capture.historyMessages.some(m=>m.role==='custom'));
+assert.ok(!JSON.stringify(history).includes(marker));assert.ok(!JSON.stringify(live).includes(marker));
+// Positive control: display:false would leak through these actual mapper methods.
+const old={role:'custom',customType:'osgk.cgf',display:false,content:marker};
+assert.ok(JSON.stringify(new PiHistoryMapper('pi').mapMessages([old])).includes(marker));
+const prior=[];PiRpcAgentSession.prototype.handleMessageEnd.call({provider:'pi',activeTurnStarted:true,emit:e=>prior.push(e)}, {message:old},'synthetic-positive-control');assert.ok(JSON.stringify(prior).includes(marker));
+const hashes=Object.fromEntries(['agent.js','history-mapper.js'].map(file=>[file,createHash('sha256').update(fs.readFileSync(root+file)).digest('hex')]));
+console.log(JSON.stringify({kind:'Actual installed Paseo live/history mapper methods with real SDK synthetic-stream capture; no model or daemon change',Paseo:version,requests:3,healthyRequests:2,failedProjectionRequests:1,nonChatReceipts:2,CGFMessageEvents:0,CGFHistoryRows:0,CGFLiveTimelineItems:0,CGFReplayTimelineItems:0,displayFalsePositiveControl:'both mapper paths emit old custom message as assistant chat',hashes,limits:'No new live model run; SDK stream synthetic. Methods are actual installed host mapping contracts, not UI screenshot or provider acceptance proof.'},null,2));

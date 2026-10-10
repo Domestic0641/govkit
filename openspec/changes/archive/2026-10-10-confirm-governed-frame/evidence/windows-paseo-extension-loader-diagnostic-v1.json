@@ -1,0 +1,10 @@
+{
+  "kind": "No-model supported Pi extension-loader diagnostic, no session or daemon retry",
+  "loadedExtensions": 0,
+  "errors": [
+    {
+      "path": "C:\\Users\\pbimillard1\\.paseo\\worktrees\\2155m18e\\confirm-governed-frame/.openspec-kit/pi/package/extensions/index.ts",
+      "error": "Failed to load extension: Cannot find module 'pi-web-access/openai-search.ts'\nRequire stack:\n- C:\\Users\\pbimillard1\\.paseo\\worktrees\\2155m18e\\confirm-governed-frame\\.openspec-kit\\pi\\package\\extensions\\index.ts"
+    }
+  ]
+}

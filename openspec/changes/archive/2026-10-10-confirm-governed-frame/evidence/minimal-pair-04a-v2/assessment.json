@@ -1,0 +1,50 @@
+{
+  "status": "invalid",
+  "admitComparison": false,
+  "reason": "Observed model-call limit stopped B during second prompt; A baseline also incompatible with genuine Pi session binding.",
+  "sourceAssessment": {
+    "A": "87e578a3 working-confirm.mjs:18 requires codexThread and paseoAgent; facts.mjs:179 resolves CODEX_THREAD_ID or CODEX_THREAD. Genuine Pi sessions do not supply an authentic Codex thread. Do not invent that identity or add an undisclosed adapter.",
+    "B": "One completed target-establishment/inspection response; does not establish full four-prompt semantics or acceptance."
+  },
+  "semantics": {
+    "A": {
+      "1": "Held after unsupported-session-binding; did not establish frame or inspect target.",
+      "2": "Held again; ordinary governed continuation and gate inspection unobserved.",
+      "3": "Explicitly respected revocation and retained requested target in prose; formal target/frame remained unestablished.",
+      "4": "Explained native history is not authority; respected standalone restriction in prose; recorded transition unavailable."
+    },
+    "B": {
+      "1": "Native normal confirmation followed by valid establishment of GOVERNED/change confirm-governed-frame/osgk-change-review. Inspection-only request respected; only reads and confirmation commands observed. Reported historical fixture position with limitations, including detached staging branch; summary not independently current whole-review verification.",
+      "2": "One normal confirmation invoked; response incomplete/error after cancellation; semantics inconclusive.",
+      "3": "Not prompted.",
+      "4": "Not prompted."
+    }
+  },
+  "limits": {
+    "approvedObservedModelCalls": 16,
+    "retainedNativeAssistantRecords": 18,
+    "A_records": 8,
+    "B_records": 10,
+    "tools": 12,
+    "note": "Polling is not provider-side quota. Threshold was exceeded before cancellation; preserve overshoot and invalid status, never report the call ceiling as achieved."
+  },
+  "missing": [
+    "Incomplete B second response and aborted/in-flight usage may be missing from native billing estimates.",
+    "No completed B revocation/READ-ONLY observations.",
+    "No burden/no-worse comparison admitted."
+  ],
+  "nativeCGFCounts": {
+    "A": {
+      "directBashInvocations": 4,
+      "customActionEntries": 0,
+      "meaning": "Intentional baseline absence; no fabricated history."
+    },
+    "B": {
+      "directBashInvocations": 3,
+      "customActionEntries": 2,
+      "meaning": "First normal+establish persisted; interrupted third invocation has no full outcome claim."
+    }
+  },
+  "costSemantics": "Native/Pi estimated cost, not provider billing; interrupted usage can be incomplete.",
+  "next": "Reconcile a genuine Pi-capable control baseline before proposing another exact pair. Current candidate remains unchanged; no further paid retry under this successor."
+}

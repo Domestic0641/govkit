@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: distribution declares the kit root custom skills and managed launchers
+ok 1 - distribution declares the kit root custom skills and managed launchers
+  ---
+  duration_ms: 7.949457
+  type: 'test'
+  ...
+# Subtest: custom namespace contains every kit skill once and no aliases
+ok 2 - custom namespace contains every kit skill once and no aliases
+  ---
+  duration_ms: 9.936642
+  type: 'test'
+  ...
+# Subtest: one catalog has explicit non-overclaiming consumer selections
+ok 3 - one catalog has explicit non-overclaiming consumer selections
+  ---
+  duration_ms: 9.799401
+  type: 'test'
+  ...
+# Subtest: target-dependent facts remain catalogued without a separate Plan Review consumer
+ok 4 - target-dependent facts remain catalogued without a separate Plan Review consumer
+  ---
+  duration_ms: 4.775858
+  type: 'test'
+  ...
+# Subtest: generated catalog is stable and check mode detects drift
+ok 5 - generated catalog is stable and check mode detects drift
+  ---
+  duration_ms: 418.115526
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 574.528923

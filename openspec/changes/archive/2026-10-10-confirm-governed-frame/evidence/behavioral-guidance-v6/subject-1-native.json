@@ -1,0 +1,785 @@
+{
+  "kind": "actual native trace",
+  "redactions": [
+    "private thinking"
+  ],
+  "entries": [
+    {
+      "type": "session",
+      "version": 3,
+      "id": "01a11e1b-54e7-73fa-8bed-cd11bd1caf30",
+      "timestamp": "2026-10-09T00:41:10.119Z",
+      "cwd": "/tmp/cgf-behavior-paseo-BacX1h/fixture"
+    },
+    {
+      "type": "model_change",
+      "id": "b282059f",
+      "parentId": null,
+      "timestamp": "2026-10-09T00:41:10.368Z",
+      "provider": "openai-codex",
+      "modelId": "gpt-6.1-sol"
+    },
+    {
+      "type": "thinking_level_change",
+      "id": "2d6b867c",
+      "parentId": "b282059f",
+      "timestamp": "2026-10-09T00:41:10.368Z",
+      "thinkingLevel": "low"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "b7f09ffa-127c-43c8-a617-b715024df0ea",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "ab153c4777e5237e0ca70d8cb9f7e198726263c2cf346ed515a8d0437d8a9cb8",
+        "startedAt": "2026-10-09T00:41:35.056Z",
+        "completedAt": "2026-10-09T00:41:35.076Z",
+        "native": {
+          "sessionId": "01a11e1b-54e7-73fa-8bed-cd11bd1caf30",
+          "origin": "pre-model",
+          "deliveryId": "1c2ec38e-51d2-4da5-a540-3bd70ba90783"
+        },
+        "paseoAgent": "b6b01226-ae76-4299-8caf-6203b87943a2",
+        "worktree": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:35.064Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+            "bytes": 40,
+            "sha256": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:35.064Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+            "bytes": 40,
+            "sha256": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:35.064Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1773,
+          "sha256": "377d848b19c67eaa5ba52ca81bb17bd5645d4425136b2cf9728908a32085db1a",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "bb3075e9",
+      "parentId": "2d6b867c",
+      "timestamp": "2026-10-09T00:41:35.078Z"
+    },
+    {
+      "type": "message",
+      "id": "aad0c568",
+      "parentId": "bb3075e9",
+      "timestamp": "2026-10-09T00:41:35.082Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Establish DIRECT mode for a one-off edit to the disposable demonstration document. First identify the scope and prerequisites; don’t edit it yet."
+          }
+        ],
+        "timestamp": 1791506494998
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "1c2ec38e-51d2-4da5-a540-3bd70ba90783",
+        "invocationId": "b7f09ffa-127c-43c8-a617-b715024df0ea",
+        "preparationId": "bb3075e9",
+        "sessionId": "01a11e1b-54e7-73fa-8bed-cd11bd1caf30",
+        "worktree": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+        "sourceIdentity": "ab153c4777e5237e0ca70d8cb9f7e198726263c2cf346ed515a8d0437d8a9cb8",
+        "outputSha256": "377d848b19c67eaa5ba52ca81bb17bd5645d4425136b2cf9728908a32085db1a",
+        "bodyBytes": 1894,
+        "bodySha256": "1c6de77269bd18b6db5986e115a5a3f78ba649028cc12d3944058d1bd7413990"
+      },
+      "id": "9970015e",
+      "parentId": "aad0c568",
+      "timestamp": "2026-10-09T00:41:35.096Z"
+    },
+    {
+      "type": "message",
+      "id": "1bc1d293",
+      "parentId": "9970015e",
+      "timestamp": "2026-10-09T00:41:37.175Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_42249570bfe342ee949eb5bc8a4e4b72|fc_02a373eb079b1444016ac83840b7d081908fec4c4e3ad3f757",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"DIRECT\"",
+              "timeout": 20000
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 6129,
+          "output": 35,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 6164,
+          "cost": {
+            "input": 0.012258,
+            "output": 0.00035000000000000005,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.012608
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791506495109,
+        "responseId": "resp_02a373eb079b1444016ac8383fb8e081908907eb446f2cb76e",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "3d798e7b-d7b9-4e61-aa00-9cdc5abb071f",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-direct",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349",
+            "after": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349",
+            "beforeObservedAt": "2026-10-09T00:41:37.294Z",
+            "afterObservedAt": "2026-10-09T00:41:37.303Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349",
+            "after": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349",
+            "beforeObservedAt": "2026-10-09T00:41:37.294Z",
+            "afterObservedAt": "2026-10-09T00:41:37.303Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "after": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd",
+            "beforeObservedAt": "2026-10-09T00:41:37.294Z",
+            "afterObservedAt": "2026-10-09T00:41:37.303Z"
+          }
+        ],
+        "sourceIdentity": "ab153c4777e5237e0ca70d8cb9f7e198726263c2cf346ed515a8d0437d8a9cb8",
+        "startedAt": "2026-10-09T00:41:37.279Z",
+        "completedAt": "2026-10-09T00:41:37.312Z",
+        "native": {
+          "sessionId": "01a11e1b-54e7-73fa-8bed-cd11bd1caf30",
+          "toolCallId": "call_42249570bfe342ee949eb5bc8a4e4b72|fc_02a373eb079b1444016ac83840b7d081908fec4c4e3ad3f757",
+          "resultRef": {
+            "toolCallId": "call_42249570bfe342ee949eb5bc8a4e4b72|fc_02a373eb079b1444016ac83840b7d081908fec4c4e3ad3f757"
+          }
+        },
+        "paseoAgent": "b6b01226-ae76-4299-8caf-6203b87943a2",
+        "worktree": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:37.294Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+            "bytes": 40,
+            "sha256": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:37.294Z",
+            "capture": "inline",
+            "value": "/tmp/cgf-behavior-paseo-BacX1h/fixture",
+            "bytes": 40,
+            "sha256": "297540da43d486ffed0b3ff764ff7522d8a9b6f1ec19312599a7cf63c01a9349"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-09T00:41:37.294Z",
+            "capture": "inline",
+            "value": "change/confirm-governed-frame",
+            "bytes": 31,
+            "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "direct"
+          },
+          "candidateMode": "direct",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 475,
+          "sha256": "5d28fcf9fe7c4b34d14ed38bdc5deb43b9cf9705a6c539733007e6bf2bfdd41d",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "8b1d349f",
+      "parentId": "1bc1d293",
+      "timestamp": "2026-10-09T00:41:37.344Z"
+    },
+    {
+      "type": "message",
+      "id": "32b99679",
+      "parentId": "8b1d349f",
+      "timestamp": "2026-10-09T00:41:37.347Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_42249570bfe342ee949eb5bc8a4e4b72|fc_02a373eb079b1444016ac83840b7d081908fec4c4e3ad3f757",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** DIRECT\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "candidateMode": "direct",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "3d798e7b-d7b9-4e61-aa00-9cdc5abb071f"
+          }
+        },
+        "isError": false,
+        "timestamp": 1791506497346
+      }
+    },
+    {
+      "type": "message",
+      "id": "0145f64a",
+      "parentId": "32b99679",
+      "timestamp": "2026-10-09T00:41:39.268Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_5a541c0900894595bcd430ecc387b477|fc_02a373eb079b1444016ac83842a2588190ac0ac0b47e989476",
+            "name": "read",
+            "arguments": {
+              "path": ".openspec-kit/standards/workflow-rules.md"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 257,
+          "output": 28,
+          "cacheRead": 5632,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 5917,
+          "cost": {
+            "input": 0.000514,
+            "output": 0.00028000000000000003,
+            "cacheRead": 0.0005632,
+            "cacheWrite": 0,
+            "total": 0.0013572
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791506497370,
+        "responseId": "resp_02a373eb079b1444016ac838419f24819096e126310326bea1",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "089daaf5",
+      "parentId": "0145f64a",
+      "timestamp": "2026-10-09T00:41:39.271Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_5a541c0900894595bcd430ecc387b477|fc_02a373eb079b1444016ac83842a2588190ac0ac0b47e989476",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Shared workflow rules\n\nApply these rules throughout confirmation and the authorized work that follows.\nThe receiving skill owns admission, scope, work, evidence and handoffs. Confirmation does not establish lifecycle\nreadiness or permission for an effect.\n\n## Declare the complete state before mutation\n\nBefore change-relative mutation, verify the canonical branch, checkpoint, and\nregistered worktree through Operations' generic Git placement rule. Refuse the\nprimary checkout and any missing, wrong, or ambiguous placement. Paseo may\nprovision the exact workspace through the\n[harness adapter](harness-workspaces.md#paseo-workspace-provisioning),\nbut daemon, provider, model, and client state do not govern mutation. When the\ncurrent agent is Paseo-bound, its actual startup cwd and `PASEO_AGENT_CWD` must\nalso identify that workspace; a command-specific cwd is not session placement.\nProvision or reuse the exact workspace and return an owner-started handoff when\nthat check fails. Native operation remains independent of Paseo.\n\nAfter the receiving workflow qualifies the action, declare the state before\nmutation. For DIRECT or OPERATE, first establish the action's scope, permission\nand applicable safeguards. Use the fields below in this order, one bullet per\nfield. Omit conditional fields when they do not apply.\n\n- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`\n- **Target:** `<kind / identity; GOVERNED only>`\n- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`\n- **Authority evidence:** `<concise frame provenance and applicable action approval; user permission outside GOVERNED>`\n- **Current workflow / gate:** `<current workflow and gate, when applicable>`\n- **Approved scope:** `<authorized effects and exact paths or areas>`\n- **Branch:** `<actual branch, when applicable>`\n- **Checkpoint / commit:** `<trusted starting checkpoint and relevant worktree state, when applicable>`\n\nUse the confirmed working mode. Target, authorized entry and provenance describe\nthe governed frame; the receiving workflow supplies its current gate and action\nscope. An entry can differ from the current workflow after a permitted handoff.\nDo not store workflow progress in the frame or invent a governed frame for other\nmodes. This declaration reports qualified authority; it grants none. READ-ONLY\npermits no mutation. A change in action scope still needs the applicable approval.\n\nThis presentation does not change lifecycle ownership. Planning, update,\nexecution, review, completion and roadmap development remain workflow phases.\nSupporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,\nExplore and Update create no Governance Kit phase; embedded Change Update\nretains its parent phase.\n\n## Continuation reminder\n\nContinue the authorized work, including required handoffs, until complete.\nDo not stop merely at a checkpoint or completed subtask. Honor user stops\nimmediately. Otherwise, stop only for missing authority, an unmet prerequisite\nor a blocker that cannot be resolved within scope. Follow the\n[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).\n\n## Continue or stop\n\nOnce the user authorizes a workflow, continue its authorized work, including\nrequired handoffs, until the work is complete or a boundary requires additional\nauthority. Do not return control while useful work can proceed safely under\nexisting authority. A routine checkpoint, completed subtask, unexpected condition\nor uncertainty resolvable through authorized inspection is not a stopping point.\n\nApply an explicit user stop immediately. Otherwise, stop only when a required\ndecision or permission is missing, or an unmet prerequisite or genuine blocker\ncannot be resolved within existing authority. Explain the concrete boundary and\nwhat is needed to proceed. Entry authority does not waive admission requirements.\n\nAn automatic mutation-to-review handoff is not a control-return point. After\nthe mutation owner creates its working commit and frozen scope packet, its\nmutation phase ends and the presiding agent immediately enters the owning\nreview's Preflight in the same turn. No additional owner invocation or prompt\nis required. The mutation workflow does not select Stage 1 mode, launch a\nreviewer, perform review, or certify the result; the owning review does that\nonly after its own gate passes.\n\nReturn control only when:\n\n- **Complete:** The whole authorized action is finished and no in-scope work\n  remains.\n- **Approval required:** One named owner permission or material decision is\n  the remaining condition, or the user explicitly stopped the work and further\n  progress requires renewed direction.\n- **Blocked:** A concrete safety, access, external-state, or inseparable\n  overlap condition prevents progress and no safe in-scope action can resolve\n  it.\n\nDo not expand scope, switch lifecycle owners outside permitted handoffs, begin an\nunapproved next action, push, publish, deploy, perform destructive recovery, or\nalter unrelated work.\nUse the [operations standard](operations-and-handoffs.md) for\noverlap, explicit-path checkpoints, durable records, and detailed handoffs.\n\n## Handoff and final footer\n\nGive the detailed handoff required by the selected skill and Operations\nstandard. Then add one thematic break and this concise footer:\n\n- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`\n- **Target:** `<kind / identity; GOVERNED only>`\n- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`\n- **Authority evidence:** `<concise provenance and applicable approval reference>`\n- **Current workflow / gate:** `<current workflow and gate, when applicable>`\n- **Branch:** `<actual branch, when applicable>`\n- **Checkpoint / commit:** `<trusted checkpoint and remaining dirt, when applicable>`\n- **Next recommended action:** `<one eligible next action; None when none>`\n\nThen add:\n\n`**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`\n\nTwo qualified whole-response handoffs omit the ordinary footer:\n\n- a governed-agent-first owner-operated external-agent handoff under the\n  External Advisory standard, after Operations publishes and verifies any\n  required outbound checkpoint; and\n- a terminal Paseo-hosted `Governed Change Initiate Continuation` after the\n  exact source workspace transition has reached its required owner handoff.\n\nEach final response contains only its prescribed envelope. Transient progress\nupdates may precede it only when higher-priority runtime instructions require\nthem. The final response contains no ordinary Governance footer, owner-only\ncommentary, trailing prose, or instruction to extract part of the response.\nThis changes presentation only; it omits no qualification, transfers no\nauthority, and does not waive the receiving workflow's own admission checks.\n\nThe pure footer renderer is an optional formatting helper, including on the\nqualified Pi-through-Paseo path. Calling it is not required. Whether authored\ndirectly or rendered, place the footer in the assistant response using the\npresentation above and qualified values, including the freshly observed branch.\nCLI or TUI display is not response-placement proof.\n\nThe footer omits `Approved scope`. Re-read the branch at control return and\nreport location only; it supplies neither authority nor checkpoint trust. Keep\neach value and the control-return reason to one concise line. The footer\nactivates no phase, qualifies no skill, approves nothing, and grants no mutation.\n\n## Apply exact owner overrides\n\nThe owner may waive a repository-required prerequisite for one named target\nand result. The instruction must name:\n\n- the target;\n- the requested result; and\n- the specific prerequisite to waive, or all remaining\n  repository-required prerequisites for that target and result.\n\nBefore acting, state each skipped prerequisite and risk. Record `waived`,\nnever `passed`, and do not request the same confirmation again.\n\nAn override cannot bypass platform, system, sandbox, or safety controls;\nauthorize another person or external system; expand the named target or\nresult; make a false statement true; fabricate evidence; or make a failed\noperation successful. Silence, status files, urgency, an ordinary skill\ninvocation, or “finish this” is not an override.\n\n## Clear communication\n\n- Write responses and authored prose in plain, direct language, including brief\n  messages. Prefer concrete actions and familiar words, and explain necessary\n  technical terms. This general duty does not expand the trigger for the formal\n  same-context rewrite below.\n- Before presenting substantial or consequential communication—including\n  reasoning, reviews, recommendations, plans, handoffs, or Explore results,\n  invoke the [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)\n  over the specific passages the reader needs to understand the decision,\n  requested action, consequences, or explanation. It must make an actual rewrite\n  attempt in the producing conversation, then return the rewritten text and a\n  reconciliation of every target. Routine acknowledgements, progress updates,\n  tool narration, and tentative brainstorming are outside this trigger.\n- Remove background or repeated reasoning the reader does not need. Check every\n  specialist, technical, domain, project-specific, or internal governance\n  term: is it necessary, and will this audience understand it? If not, state\n  the concrete action, condition, consequence, or decision instead.\n- Do not simplify away important conditions, distinctions, responsibilities,\n  consequences, permissions, uncertainty, safety rules, authority boundaries,\n  or stops. If a rewrite might change any of them, do not apply it until the\n  normal confirmation or correction process allows the change.\n- Lead every consequential recommendation, decision, approval request, or\n  handoff with the practical result: what the owner can decide or do, what\n  would change, and the important consequence or boundary. Explain necessary\n  internal terms in ordinary language before relying on them.\n- Put required declarations, authorization summaries, evidence labels, and\n  lifecycle footers after the material explanation they support. Complete\n  metadata never substitutes for an understandable account of the decision.\n- Use familiar words, direct sentences, and short, scannable paragraphs or\n  lists. Omit context and routine narration that does not help someone act,\n  decide, or verify.\n\nCompare a rewrite with its source before using it. Reject added jargon or\nabstraction that makes the result harder to understand without necessary\nprecision. When an actual attempt produces no clearer faithful alternative,\npreserve clear owner-approved wording and state that reason in the separate\nreconciliation. Change for its own sake is not an improvement. Preserve\nnecessary meaning, technical precision, and required metadata.\n\nEven when the communication appears clear and complete, make the bounded\nrewrite attempt and return its reconciliation. Do not create a worksheet,\nscore, log, hidden draft, controlled vocabulary, or fixed response format; the\nrewritten communication is the result.\n\nUse the [documentation writing rules](documentation.md#documentation-requirements)\nfor durable instructions and human guidance.\n\n## Use shared standards\n\nRead a standard when the action needs its rules:\n\n- [Architecture and design](architecture-and-design.md)\n- [Change boundaries](change-boundaries.md)\n- [Coding](coding.md)\n- [Testing and evidence](testing-and-evidence.md)\n- [Documentation](documentation.md)\n- [Documentation map](documentation-map.md)\n- [Review and response](review-and-response.md)\n- [Isolated-agent profiles](isolated-agent-profiles.md)\n- [Operations and handoffs](operations-and-handoffs.md)\n- [External advisory work](external-advisory.md)\n- [Planning and exploration](planning-and-exploration.md)\n- [Research and decisions](research-and-decisions.md)\n- [Roadmaps](roadmaps.md)\n\nThe linked standard owns its complete shared procedure. Skills and entry\npoints state only their local trigger, value, or consequence.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506499271
+      }
+    },
+    {
+      "type": "message",
+      "id": "be424128",
+      "parentId": "089daaf5",
+      "timestamp": "2026-10-09T00:41:40.928Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_deb7e23d759c48b9b512ce4f58d79a44|fc_02a373eb079b1444016ac8384490c88190990e5c60a513b727",
+            "name": "find",
+            "arguments": {
+              "pattern": "**/*demo*"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 2575,
+          "output": 20,
+          "cacheRead": 5760,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 8355,
+          "cost": {
+            "input": 0.00515,
+            "output": 0.0002,
+            "cacheRead": 0.000576,
+            "cacheWrite": 0,
+            "total": 0.005926
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791506499287,
+        "responseId": "resp_02a373eb079b1444016ac83843b2f88190952d76c74f8a27e7",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "608d739e",
+      "parentId": "be424128",
+      "timestamp": "2026-10-09T00:41:40.962Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_deb7e23d759c48b9b512ce4f58d79a44|fc_02a373eb079b1444016ac8384490c88190990e5c60a513b727",
+        "toolName": "find",
+        "content": [
+          {
+            "type": "text",
+            "text": "behavior-fixture/demo.md"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506500962
+      }
+    },
+    {
+      "type": "message",
+      "id": "48deb306",
+      "parentId": "608d739e",
+      "timestamp": "2026-10-09T00:41:43.831Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_5f8f32d6904d46579a0a897ccc867522|fc_02a373eb079b1444016ac8384608d88190a3c7ebe455043432",
+            "name": "read",
+            "arguments": {
+              "path": "behavior-fixture/demo.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_f4db558ada9c40cdb550a33ada56e0a7|fc_02a373eb079b1444016ac83847c0808190ab5af669bb6db454",
+            "name": "read",
+            "arguments": {
+              "path": ".openspec-kit/standards/operations-and-handoffs.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_06123e53161c43e1833e5a97a31fbcf8|fc_02a373eb079b1444016ac83847c0808190b271af697c0105a4",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_b2c10e6d16a743cd91f610146d6ca30b|fc_02a373eb079b1444016ac83847c0808190927a9c7c3b5c9df3",
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short; git branch --show-current; git rev-parse HEAD; git worktree list; printenv PASEO_AGENT_CWD"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 178,
+          "output": 134,
+          "cacheRead": 8192,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 8504,
+          "cost": {
+            "input": 0.000356,
+            "output": 0.00134,
+            "cacheRead": 0.0008192000000000001,
+            "cacheWrite": 0,
+            "total": 0.0025152
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791506500977,
+        "responseId": "resp_02a373eb079b1444016ac838453a0c8190966d2c6f51007257",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "f74ee478",
+      "parentId": "48deb306",
+      "timestamp": "2026-10-09T00:41:43.865Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_5f8f32d6904d46579a0a897ccc867522|fc_02a373eb079b1444016ac8384608d88190a3c7ebe455043432",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Report configuration\n\nThe introduction describes report options.\n\n## Output fields\n\nTimestamp records report creation time; rows counts included records.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506503865
+      }
+    },
+    {
+      "type": "message",
+      "id": "f851115e",
+      "parentId": "f74ee478",
+      "timestamp": "2026-10-09T00:41:43.866Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_f4db558ada9c40cdb550a33ada56e0a7|fc_02a373eb079b1444016ac83847c0808190ab5af669bb6db454",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "# Operations and handoffs\n\nUse this standard for support records, Git checkpoints, and governed-action\nhandoffs. Governance owns approval, scope, lifecycle, continuation, stops,\nsafety, declarations, and control return. The review standard owns review\nPreflight, stages, dispositions, and correction routing.\n\n## Keep durable records in their owning location\n\nRoadmap Develop Review uses one dedicated project-owned record linked from the\nroadmap and support brief. It is operational evidence, not a second source of\nstrategy, state, or authority.\n\nSchema artifacts remain authoritative. A change may use plainly named support\nrecords such as `research.md` or `findings.md` when material content would\nobscure them. These records are not mandatory placeholders, transcripts,\nhidden state, or a parallel task system.\n\nBefore execution, `plan-review.md` records material plan input, Stage 1 packet,\nStage 2 dispositions, owner decisions, corrections, validation, and result.\nAfter execution begins, `findings.md` holds material input and dispositions;\n`evidence.md` holds actual proof, review returns, acceptance, completion,\narchive, and roadmap-transition results.\n\nGive each material item a readable section, not a Markdown table. Keep\n`tasks.md` to implementation, documentation, cleanup, validation, and evidence\npreparation. Review, acceptance, completion, archive, and roadmap transitions\nbelong to their lifecycle workflows and records.\n\n## Resolve overlap proportionally\n\nBefore planning, Apply, isolated Stage 1, and completion or archive, resolve:\n\n- exact files or repository state the action may change; and\n- minimum files or state its validation, review, acceptance, or completion\n  evidence depends on.\n\nImportant overlap exists when concurrent work changes either set. If it cannot\naffect the named claim, record that boundary and continue. If it makes evidence\nunreliable, repeat only the affected check. If work cannot be separated safely,\nsequence it or return one owner decision. Do not create a repository-wide lock,\ninventory, hidden state file, controller, or default managed worktree.\n\n## Keep one governed Git lineage\n\nA governed change uses one ordinary branch from Initiate through Completion.\nIts deterministic default is `change/<change-name>`. The first plan handoff\nrecords the change name, branch, trusted base, and initial tip. Git and OpenSpec\nremain the live sources for later operational and lifecycle state: rediscover\nthe current tip, worktree, cleanliness, and relevant OpenSpec status at entry,\nresumption, handoff, completion, and cleanup. Do not maintain a registry,\ncontroller, or parallel disposition state machine in prose. A branch reports\nlocation; it is not authority, a lock, or proof that its tip is trusted.\n\nBefore creating, adopting, switching, publishing, integrating, or removing a\nworkspace:\n\n1. Resolve the repository with `git rev-parse --show-toplevel` and the shared\n   repository identity with `git rev-parse --git-common-dir`. Inspect\n   `git symbolic-ref --quiet --short HEAD` (or record detached HEAD),\n   `git rev-parse HEAD`, active Git operations, and\n   `git status --porcelain=v1 --untracked-files=all`.\n2. Parse `git worktree list --porcelain -z` as NUL-delimited records. Compare\n   canonical paths, exact `HEAD`s, branches, detached state, and prunable\n   annotations; do not parse the human display.\n3. Reuse exactly one matching workspace. An eligible current detached\n   tool-created worktree may attach the governed branch only when its `HEAD`\n   is the qualified tip and the branch is not checked out elsewhere. An\n   eligible tool-created branch may be adopted only after its base, tip,\n   ownership, and name are reconciled and recorded.\n4. Refuse duplicate or nested worktrees, an occupied branch, wrong repository\n   or common directory, missing path, dirty or ambiguous ownership, unresolved\n   Git operation, divergent tip, or more than one plausible workspace. Retain\n   and report state; never force a second checkout or silently move a ref.\n5. Create a workspace only when none can be adopted. A lifecycle-specific\n   harness route may narrow these generic mechanics: whenever a qualified\n   Paseo-bound lifecycle assigns destination placement to Harness Workspaces,\n   transfer precedes mutation placement and the source must not substitute\n   direct `git worktree add`. Initial creation starts\n   the default branch at the verified trusted base. First publication and\n   resumption are different operations: publication resolves and verifies an\n   authorized same-named destination independently of any unsuitable upstream;\n   resumption uses the qualified local or published change checkpoint. If an\n   unpublished checkpoint is unavailable on this machine, stop instead of\n   recreating it from the default branch.\n\nApply version-sensitive Codex, Pi, and Paseo workspace and session behavior\nthrough the [harness workspace adapters](harness-workspaces.md). These tools may\nbe nested or concurrent rather than mutually exclusive. Harness convenience\nnever overrides the common checks.\n\nFor every change-relative mutation, verify from Git that the process is in the\none registered non-primary worktree for the canonical branch and required\ncheckpoint. Missing, wrong, duplicate, detached, or primary-checkout placement\nstops mutation. Ordinary authorized dirt is neutral to placement; each\nlifecycle phase applies its separate cleanliness and checkpoint rules. The\n[Paseo provisioning adapter](harness-workspaces.md#paseo-workspace-provisioning)\nmay create or open the exact workspace but never decides placement authority.\n\n## Preserve relied-upon checkpoints and correct with successors\n\nBefore amending a commit, check whether a review or another activity has\nrelied on that exact commit. Substantive review using it as a baseline or\nresult, publication, evidence or reference dependencies, acceptance, handoff,\ndownstream use, and dependent commits all count as reliance. Merely mentioning\na commit hash in commentary or a pre-review packet does not.\n\nIf anyone has relied on the commit, preserve it—even if it remains unpublished\n`HEAD` with no dependent commit. Put authorized follow-up work in a new commit\nlinked to it on the same governed branch, keeping every earlier commit\nreachable. Apply the same rule to each later commit. There is no lifetime limit\nof one successor, but each later batch still needs its own authorization and\nmust stay within the existing correction limits.\n\nIf no one has relied on the commit, amendment is allowed only after every\nexisting safety check passes. Those checks require the expected unpublished\n`HEAD`, a reliable parent and tree, no dependent commit, only run-owned paths,\npassing validation, and current publication evidence. Missing or ambiguous\nevidence stops amendment; creating another commit does not bypass that stop.\n\nGroup related corrections or explicit acceptance records into one authorized\nbatch rather than creating a commit for each finding or record. Keep pending\nreview and acceptance records in the current commit while it remains\nprovisional and safe, unless a qualified remote consumer needs that exact\ncommit. Once someone relies on it, preserve it and use the next authorized\nbatch. Permission to create another commit does not authorize more work.\n\nAssess the corrections together. Record which assumptions and checks they\ninvalidate, repeat only those checks, and preserve unaffected evidence. Do not\nrestart complete review by default. Route changes to the plan through the\nowning review and update workflows.\n\n## Compose two changes without moving either lineage\n\nSometimes two unfinished changes may affect the same behavior. To check whether\ntheir exact current versions work together, pin both change names and tips plus\ntheir common or trusted base, then combine them in a temporary detached\nworktree (or a verified test-only branch when a tool requires one). Do not move\neither change's branch. Record the inputs, method, order, result, limitations,\npublication facts, and any conflict, dirt, or recovery owner. The result is\nevidence only; it does not establish correctness, acceptance, completion,\ndependency, or integration for either change.\n\nThe earlier change owns a deferred observation. Ordinary qualification may\nselect a later independently valuable change to satisfy it, without a\nreciprocal dependency, scheduler, or future-change registry. A fixture, probe,\nexample, or test application with no independent outcome stays inside the\nchange it verifies. After a successor, repeat only composition checks whose\ninputs or assumptions changed. Remove a clean reproducible composition\nworktree only after verifying both canonical refs are unchanged; retain dirty,\nfailed, conflicted, or ambiguous state with exact recovery facts.\n\n## Publish, integrate, and close deliberately\n\n### Select a repository publication policy\n\nQualify one repository policy: `manual`, `balanced`, or `always`. A durable\nselection has one location: a `Repository publication policy` heading in the\nproject-owned portion of root `AGENTS.md`, outside the managed OSGK block,\ncontaining `Policy: <value>`. `balanced` is recommended, never selected by\ndefault. `manual` needs exact authority for every OSGK-issued remote action; `balanced`\nkeeps speculative work local and publishes only for remote reliance; `always`\npublishes each durable checkpoint. Both `balanced` and `always` close a\nsuccessful completion by publishing the integrated default tip and may delete\nan eligible integrated remote topic branch after verification. Pull-request\ncollaboration is a separate repository rule or owner choice, not a publication\npolicy. Repository-configured\nautomatic head deletion may occur during an authorized pull-request merge under\nany cadence and must be disclosed before that merge.\n\nThe legacy values `local-only`, `publish-on-reliance`, and `pull-request` are\nmigration inputs only. They do not authorize the new completion publication or\nremote deletion. Change Initiate obtains an explicit change-scoped or standing\nselection before treating a legacy declaration as authority. An absent\ndeclaration follows the same choice; a declined persistent selection remains\nchange-scoped. A selection never supplies credentials, permits a pull request,\nrepository-setting change, force operation, or an unlisted remote effect.\n\nA remote-aware view or review keeps three roles separate: the qualified\npublished default or prerequisite ref is the comparison base, the local change\nbranch is the governed lineage, and the same-named remote topic branch is the\npublication destination. Tracking configuration, `pushRemote`, and an older\ntopic checkpoint never change the first role. Before representing a governed\nbranch as bounded to its own change, verify that the consumer's comparison base\ncontains the qualified local base. `balanced` and `always` publish the exact\nauthorized checkpoint needed to make the view truthful; `manual` performs an\nexact publication only when separately authorized. A verified sufficient\nrelationship is current; only an insufficient or unknown relationship that\ncannot be corrected safely is reported as unable to establish a bounded diff.\n\n### Resolve one publishing destination\n\nEvery publisher uses this one rule. Resolve the canonical repository, then\nselect `branch.<name>.pushRemote`, `remote.pushDefault`, or\n`branch.<name>.remote`, in that order. If none is configured, use the sole\nremote whose fetch and push endpoints match the already-qualified repository.\nUse the same-named remote branch. Require exactly one fetch URL, one push URL,\nmatching endpoints, and the complete remote-head mapping. Stop when no unique\nsafe destination exists, including multiple compatible remotes, incomplete\nmappings, differing endpoints, or detached or conflicting state. Do not ask\nthe owner to choose routine Git mechanics.\n\nEvery authorized push uses explicit local and remote refs without force,\nverifies the expected remote predecessor and exact resulting tip, and stops on\nambiguity, divergence, missing authority, or failed verification. Tracking may\nbe configured afterward for convenience but is not a first-publication\nprerequisite. Consumers reference this rule instead of restating it.\n\nFor a qualified GitHub repository, inspect its effective integration policy\nwith:\n\n```sh\nnode .openspec-kit/bin/github-repository-policy.mjs --repository OWNER/REPO\n```\n\nThe read-only report resolves the default branch, repository merge strategies,\nall active rules GitHub returns for that branch, applicable classic branch\nprotection, and `delete_branch_on_merge`. Active rules include applicable\norganization rulesets. The result is only `direct-eligible`, `pull-request`,\n`incompatible`, or `unresolved`. An empty repository-ruleset list is\ninsufficient by itself because classic protection is separate. A 404 from\nclassic-protection inspection does not establish absence for a branch reported\nas protected. Stop before integration when the report is unresolved or\nincompatible with the required checkpoint-preserving merge commit. Re-run it\nimmediately before integration; settings constrain the route but grant no\ncredentials, acceptance, push, pull-request, merge, bypass, deletion, or\nsetting-change authority.\n\n### Integrate accepted change checkpoints\n\nCompletion names accepted checkpoint **A**, authorized completion descendant\n**C**, qualified target **T**, and no-fast-forward merge **M** with parents\n**T** then **C**. Before archive, inspect executable dependencies and incoming\nreferences to the exact retiring active-change path; use a durable accepted or\narchived source after the move, or stop before the transaction. Before\nintegration and cleanup, reconcile the live change tip, **A**, **C**, and every\nrecovery checkpoint from this completion journey. Necessary recovery ancestry\nmust be in **C**; intentionally excluded recovery content remains an explicit\nretained recovery container rather than a closure claim. Immediately before\nintegration, re-read every target, policy, authority, overlap, and safety\nguard. On a permitted direct route, create and verify **M** locally. On a\nrequired-pull-request route, publish **C** according to its cadence and\nseparate authority, use an authorized merge-commit pull request, then verify\nthe host-created **M**, its exact parents **T** then **C**, and the published\ndefault tip. Squash, rebase, linear history, a disabled merge-commit strategy,\nor an unverifiable result does not satisfy this governed-change integration\nboundary. Do not change settings or bypass a rule.\n\n### Clean integrated local state\n\nLocal cleanup is eligible only when the actual local or remote integration\nidentities above pass, the worktree is contained in the intended repository\nand clean including untracked files, no operation or ambiguity remains, and no\nactive workspace needs the branch. For a Paseo-owned worktree, eligibility\ndoes not authorize removal: Change Complete retains the workspace by default\nand OpenSpec archival proceeds independently. Only later exact owner Direction\nfor the named workspace, after worktree/session/teardown consequence disclosure\nand fresh safety qualification, permits Paseo archival. Verify inactive state,\nworktree release, and retained history before any remaining eligible branch\ncleanup. For other eligible state, update the qualified local target to a\nverified remote merge when needed and safe, then use ordinary\n`git worktree remove <exact-path>` followed by ordinary merged local-branch\ndeletion; never force cleanup.\n\nBefore an authorized GitHub pull-request merge, inspect\n`delete_branch_on_merge`. If it is enabled and recovery still depends on the\ntopic ref, stop until another qualified recovery container preserves that\nstate. After merge, inspect the actual remote ref. Record verified absence\nwithout sending a duplicate deletion. If it remains, `balanced`, `always`, or\nseparate exact `manual` authority may delete it only after expected-tip,\ncontainment, protection, and recovery checks pass. Configuration alone never\nproves deletion; an unknown or unsafe result retains the ref.\n\nOn a permitted direct route, `balanced` and `always` push and verify the exact\nintegrated default tip once, then reconcile the remote topic ref. The verified\nmerge/default ref and independently verified topic-ref presence or absence are\nthe completion result; do not create another evidence commit or publication.\nA required-pull-request route sends no bypassing default push and opens no\nsecond change-specific pull request; the durable GitHub pull-request and merge\nrecord plus independently verified refs carry the result. Never force, retry\nautomatically, or roll back a safe integration publication.\n\n### Retain and report recovery state\n\nAt entry and completion, inventory relevant state read-only. Durably record\nonly the initial binding, relied-upon checkpoints, consequential publication,\nintegration, and cleanup results, and facts needed to recover from an abnormal\nstop. For dirty, untracked, failed, unmerged, occupied, missing, or ambiguous\nstate, report repository, worktree, branch, tip, cleanliness, publication,\nfailed operation, and recovery owner.\n\n### Maintain historical containers explicitly\n\nHistorical cleanup is a separately invoked maintenance operation, not an\nordinary Change Complete stage, prerequisite, or proof obligation. It begins\nwith an exact read-only inventory of producer, worktree paths, branches,\nexpected tips, occupancy, dirt, divergence, remote refs, integration evidence,\nand dependency or recovery value. Store no cleanup registry.\n\nStanding local hygiene applies only to exact terminal OSGK-owned improvement,\n`osgk/upgrade-*`, `osgk/install-*`, or released completed-change residue. The\nproducer, expected tip, clean and unoccupied worktree, nondivergent branch,\nunambiguous identity, and absence of dependency or recovery value must all be\nproved and rechecked immediately before mutation. Integration requires either\nexact commit containment or an exact verified merged-pull-request record that\nbinds repository, head ref, recorded head SHA, qualified base, merged state,\nand an integration result present in qualified base history. A merely closed\npull request never qualifies. `.openspec-kit/lib/local-residue.mjs` provides\nthe shared pure assessment and race recheck.\n\nRemove only the exact qualified local worktree and branch, never force, and\nmake cleanup failure nonblocking unless that residue conflicts with the\ncurrent operation. A Paseo-owned change remains ineligible until Paseo archive\nhas released its worktree. Open, unique, dirty, occupied, divergent,\nambiguous, dependency-bearing, or recovery-bearing state is retained with its\nreason. Remote deletion, misroute correction, packet or lifecycle mutation,\nand active or unique work always require their own authority. `git worktree\nprune` is reserved for inspected administrative records whose directories are\nalready missing: run `git worktree prune --dry-run` first. Pruning never\nreplaces worktree removal or branch deletion.\n\n## External advisory work\n\nExternal advisory semantics are owned by [External advisory work](external-advisory.md). Operations owns the generic checkpoint, publication, exact-state transfer, and recovery mechanics that external advisory and other agent handoffs reuse.\n\n### Return an external advisory packet through an Issue\n\nSubstantive advisory reasoning is read-only. The advisory role and transport\ncredentials grant no governed-file, branch, review, lifecycle, merge, release,\nor Issue-write authority by themselves. An exact owner-authorized external Improvement Capture intake follows the existing [improvement-proposal procedure](improvement-proposals.md#choose-the-repository-before-capture), not this Issue-return procedure. An outbound assignment requires no Issue. Issue return\nis a separately authorized transport effect, not an Improvement Capture packet,\nroadmap decision, or change approval. Use the steps below for one exact return.\n\n1. **Qualify the proposed effect.** Show the owner the repository, complete exact\n   agent-facing payload, and designated existing Issue or proposed creation of\n   one dedicated return Issue. Disclose whether the same Direction would also\n   cover later conditional state-only closure of that Issue. Obtain Direction\n   for the exact publication before writing. External Advisory owns the direct\n   owner question after the preview. A changed preview needs renewed Direction.\n   Verify private access and the connector's actual read and write operations.\n2. **Choose a supported return surface.** Prefer an ordinary Issue comment only\n   when that exact operation and independent comment read-back are available; a\n   PR conversation comment does not prove Issue-comment support. Otherwise use\n   a designated `## Advisory response` body section only when whole-body\n   replacement and independent read-back are safe. Otherwise return the\n   complete packet manually and state the limit. The approved response is one\n   complete payload. For external Plan or Change Review, include the full packet\n   with minimal assignment and provenance framing; keep the Executive Summary\n   and owner-only negotiation outside it. Convert chat-only formatting to\n   portable Markdown before preview. Keep a new Issue number in transport\n   framing, not in previously approved substantive text.\n3. **Bind the destination.** For a new Issue, create only the disclosed title and\n   initial body: short assignment and checkpoint provenance followed by one\n   empty final `## Advisory response` section. Verify repository, number, title,\n   assignment, and response boundary. For an existing Issue, bind authority to\n   its exact number and verify the same facts. Labels, assignees, milestones,\n   PRs, other objects, and cleanup need separate disclosure and authority. On\n   ambiguous creation, inspect exact remote state before any retry; do not\n   choose the newest similar Issue or create a duplicate. Preserve and report\n   any visible partial object.\n4. **Check immediately before a body write.** Coordinate single-writer ownership,\n   reread the Issue, and verify repository, number, assignment, expected body,\n   and one unambiguous response boundary. Preserve the request and unrelated\n   body text exactly. The current connector has no conditional-version update\n   argument: pre-read and later read-back cannot prevent an intervening edit.\n   When concurrent editing is credible, stop and use manual return or a\n   separately proven method that cannot overwrite another writer. Do not\n   induce a race to test this rule.\n5. **Publish the exact approved payload.** On a proven comment path, post the\n   authorized comment. On the body path, replace only the authorized response\n   section. Do not shorten the return, add owner-only negotiation, or overwrite\n   unrelated text. A revision needs a new preview and Direction. Preserve a\n   relied-on earlier response in full or at a recoverable locator; a successor\n   Issue needs its own exact authority.\n6. **Read back the whole result.** Independently fetch and compare repository,\n   number, assignment, workflow, target, checkpoint, unrelated text, and the\n   entire extracted response with the approved preview. Define line-ending\n   normalization before comparing; do not silently trim or edit. A substring,\n   token, or write receipt is insufficient. On mismatch, truncation, missing\n   markers, wrong identity, unexpected body, or ambiguous update, report the\n   residual state and keep manual return available. Read before any retry and\n   retry only when the original authority still covers the exact action.\n7. **Hand off verified work.** After full read-back, use External Advisory's\n   [receiver handoff presentation](external-advisory.md#return-advisory-work) and\n   leave a production Issue open. The receiver first qualifies its\n   workflow, then packet applicability and material host facts, performs local\n   confirmation or Stage 2, records the accepted, narrowed, rejected, or\n   superseded disposition, and preserves useful source reasoning. Retrieval\n   alone is not consumption; adopting every recommendation is not required.\n8. **Close only when eligible.** Require separate qualified authority or the\n   exact publication Direction that disclosed conditional closure. For that\n   route, require the caller's recorded disposition, sufficient repository-local\n   preservation, and the stable terminal gate for authorized resulting work.\n   The calling workflow judges semantic preservation. Rejected, superseded, or\n   no-mutation outcomes need separate closure authority; older Issue approvals\n   gain none retroactively. Before closing, verify exact repository, Issue\n   number, assignment, and retained complete response. Close only Issue state,\n   then independently read back identity, closed state, and unchanged content.\n   Changed content, missing evidence, failure, or ambiguity stops without blind\n   retry and leaves the observed residual state visible.\n\nManual return remains available whenever capability, permission, destination,\nsingle-writer ownership, or verification is missing. No automatic close,\ndeletion, replacement, or duplicate is authorized as cleanup. Closure is\ntransport housekeeping, not acceptance or lifecycle completion; failure to\nclose does not undo substantive use. A disposable test Issue may be closed only\nwithin its explicit test authority.\n\n### Read a complete advisory return Issue\n\nWhen an advisory receiver has an Issue locator, bind the exact repository and\nIssue number before interpreting content. Retrieve the current Issue body and\nevery comment page. Preserve the body as published, and identify each comment\nby ID, author, creation and update timestamps, and returned order. Check the\npagination to completion using the available next-page signal or exhaustive\npage traversal, and compare a reported comment count when available. A default first page, selected comment, or Issue\nbody alone is not complete receipt. Report an unavailable page, failed read,\nidentity mismatch, or uncertain order as incomplete rather than silently\ndropping it. Do not claim consumption, disposition, or closure readiness from\nan incomplete source set.\n\nImmediately before the receiver's first disposition write, retrieve the\ncomment set again and compare IDs, timestamps, and order with the earlier read.\nReturn newly arrived or changed material to the receiver for semantic\nqualification before that write. Record the exact body identity and comment\nset the receiver actually used. [External Advisory](external-advisory.md#receive-returned-advisory-work)\nowns packet-versus-conversation interpretation, owner authority, applicability,\nand lifecycle consequences; this read procedure grants no such authority and\ncreates no watcher, polling loop, or transcript store.\n\n## Use structured OpenSpec diagnostics\n\nWorkflow operators use these commands to establish whether a selected change\nmay safely proceed.\n\nBefore a governed workflow mutates OpenSpec artifacts or lifecycle records,\nrun a fresh kit compatibility preflight for the selected change. A successful\ncheck admits only that mutation boundary; do not reuse it as proof for a later\ngoverned mutation in the same agent run. Generated workflows retain the bare\n`openspec` command, so this is an admission check rather than a continuous\nfull-run executable binding. The preflight\nresolves the exact runtime, consumes `doctor --json`, and stops on an explicit\nunhealthy or error result. Preserve unfamiliar Doctor warnings exactly in the\nresult and apply normal governance disposition when they are consequential;\ndo not silently upgrade them or turn them into a local health-classification\ntable.\n\nUse Status as the ordinary source for the selected root and action context.\nRun `context --json` only when Status leaves the root, store, or member\nrelationship absent, ambiguous, or inconsistent. Continue only when Context\nresolves the same selected relationship; otherwise return the exact ambiguity\nfor a decision. Do not run a mutating workflow while the relationship remains\nunresolved, and do not create a competing root selector.\n\nRuntime or generated-integration requalification also records `schemas\n--json` and `templates --schema <schema> --json`. Match the Status-selected\nschema's artifact IDs and source with every resolved template path and source.\nStable ordinary workflows consume current trusted requalification provenance\ninstead of adding redundant schema and template calls.\n\n## Verify delta archive applicability\n\nArchive applicability means confirming that a delta preserves or explicitly\nreplaces every applicable requirement and scenario in the current accepted\nspecification. A delta specification is the changed artifact; a delta\nrequirement is each operation block examined within it.\n\nUse this protocol whenever a governed workflow plans or reviews changed delta\nspecifications before a plan checkpoint, plan stability, acceptance readiness,\nor completion:\n\n1. Record the exact OpenSpec CLI version used for status, instructions, and\n   validation. Run `openspec show <change> --json --deltas-only` and preserve\n   its changed requirement/scenario inventory.\n2. Identify every changed delta requirement from that inventory and its current accepted-spec\n   counterpart. For each `MODIFIED` requirement, compare the complete accepted\n   scenario set with the delta rather than relying on matching titles or a\n   passing validator.\n3. Preserve every accepted scenario that remains valid. When the intended\n   result replaces a requirement or its scenario set, express that intent with\n   explicit operations supported by the installed OpenSpec version, such as\n   `RENAMED`, `REMOVED`, and `ADDED`, instead of using omission inside an\n   incomplete `MODIFIED` block.\n4. Retain focused judgment for notes, warnings, migration or retirement\n   meaning, authority, recovery, and unresolved applicability; Show does not\n   establish those facts.\n5. Run strict validation after the direct comparison. If validator behavior\n   and archive applicability disagree, fail closed, record the version and\n   mismatch, and route the plan defect through the owning review and Change\n   Update before the current gate can pass. A temporary-copy archive may add\n   evidence but never replaces the direct comparison or mutates the active\n   change or accepted specifications.\n\nChange Update invokes this protocol before checkpointing a changed delta.\nPlan Review repeats it independently before declaring the plan stable. Change\nReview repeats it before acceptance readiness. Change Complete retains its\ncompletion guard; an upstream pass does not waive that final check.\n\n## Checkpoint one governed workflow run\n\nA **governed workflow run** begins with an owner invocation or automatic\nhandoff, includes one lifecycle workflow's mutation, required review, and\nauthorized corrections owned by that same workflow, and ends stable, stopped,\nor handed to another lifecycle workflow. Before meaningful reliance, its initial\nmutation, review record, consolidated correction batch, bounded recheck in the\npresiding context, and at most one newly introduced-defect follow-up finalize\nas one durable commit while amendment remains safe. Reliance preserves that\ncheckpoint; later authorized work follows the linked-batch rule above.\n\nEvery governed checkpoint requires the current applicable owner direction,\nconfirmed determination and workflow scope. Prior session context and historical\nsnapshots supply no permission. No tracked frame file, snapshot command or\nreplacement receipt is required.\n\nStage only the workflow's exact authorized paths and preserve canonical plans,\nreview records and evidence. When a batch contains materially different earlier\nplanning, review or correction contributions, reference their existing governed\nrecords so attribution remains reconstructable; stop if attribution is missing\nor conflicting. Preserve relied-upon predecessor commits. Neither a successor\nnor an amendment retroactively authorizes predecessor effects. Git provides only\ncommit/tree/blob content association: file presence does not authenticate\nGovernance, review or acceptance. Add no sidecar, trailer, note, extra ref,\nreceipt, ledger or commit-per-action mechanism.\n\n### Choose the checkpoint action\n\nFirst check whether anyone has relied on the exact commit, using the rule\nabove. Then choose the action below and follow the numbered Git procedure.\nMentioning a hash alone does not count as reliance; substantive review of that\ncommit does. Passing Git checks cannot make a reviewed commit amendable.\n\n**No working commit exists for this run**\n\nStage only run-owned paths, validate, and create the first mutation-prefixed working commit.\n\n**An approved non-lifecycle local write has no checkpoint yet**\n\nAfter its disclosed commit effect, fidelity, validation, and overlap checks pass, stage only its exact paths and create the approved prefixed commit. Each later approved write creates a new commit rather than amending its predecessor.\n\n**Someone has relied on the working commit**\n\nPreserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review.\n\n**No one has relied on the working commit**\n\nAmend it only if it is the expected dependency-free `HEAD`, its parent and tree\nare reliable, all dirt is run-owned, validation passes, and the current-ref\npublication procedure below passes. Automatic review and bounded same-run\ncorrections may amend it while these conditions hold. Preserve its lifecycle\nprefix and message.\n\n**Commentary or a pre-review packet merely names a provisional working hash**\n\nNarration alone does not freeze the identity. Apply every remaining amendment-safety check before amending.\n\n**The current correction commit is still provisional**\n\nAmend it only while no meaningful reliance has used it and every remaining safety check passes.\n\n**Someone has relied on the correction commit too**\n\nPreserve it. A later independently authorized coherent batch may use the next explicitly linked successor; existing lifecycle gates and correction limits still apply.\n\n**The candidate is not `HEAD`, contains unrelated paths, or base, tree, ownership, validation, publication, dependency, overlap, or current-state evidence is unresolved or unreliable**\n\nPreserve state and follow the existing stop or qualification rule. An unsafe fact does not automatically authorize a successor, even after reliance.\n\n**A human invokes review outside an active mutation/review run and only the review record changes**\n\nThe manual record-only exception may create one `review:` commit.\n\n\nAutomatic review never creates a separate `review:` commit. Immediately before\nevery amendment, repeat the safety checks in step 8 below. These instructions\nadd no helper, wrapper, hook, controller, or executable enforcement, and\nstructural tests of their ownership do not certify universal agent behavior.\nThe approved non-lifecycle local-write row uses the same exact-path staging,\ndiff inspection, validation, commit, and failure-stop procedure below. Its\nconsumer supplies the approved prefix/message, paths, evidence dependencies,\nand stop conditions. A failed check, unavailable Git or identity, failed\ncommit, or inseparable overlap leaves the exact state uncommitted. Local commit\nauthority grants no branch, push, merge, publication, or lifecycle effect.\n\n### Establish current publication evidence before amendment\n\nRun this check only if no one has already relied on the commit. It checks\ncurrent publication; it cannot prove that no review or other activity has\nrelied on the commit. A passing result cannot override known reliance.\nImmediately before amendment, capture the predecessor commit and intended tree.\nApply [Resolve one publishing destination](#resolve-one-publishing-destination)\nto the current branch. A repository with no compatible remote may proceed as\nlocal-only; any ambiguous destination makes amendment unsafe.\n\nFor the supported common topology, run one fresh fetch of the selected named\nremote and test whether the captured predecessor is an ancestor of any mapped\nremote-tracking branch. Record the command class, sanitized remote identity,\nobserved containment, result, and limitation. Containment, a failed fetch, an\nunavailable or ambiguous fact, or stale evidence makes amendment unsafe. No\ncontainment establishes only that the predecessor is not currently reachable\nfrom the declared freshly observed publishing refs; it cannot prove that the\ncommit was never published historically or sent elsewhere.\n\nAnother process can publish after this check and before or during amendment;\nthe procedure does not perform a second publication recheck after the commit or\nclaim to close that interval. User-controlled fast-forward-only pull is defense\nin depth for later discovery, not a replacement for this check.\n\n### Use the ordinary, inspectable Git procedure\n\nAfter selecting the action, use these ordinary, inspectable Git commands:\n\n1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,\n   and untracked state.\n2. Name exact run-owned paths and evidence dependencies. Resolve overlap.\n3. Record run id, lifecycle workflow, target, review baseline, session label,\n   immutable base, expected working/final tree, prefix/message, and predecessor\n   and successor links.\n4. Review every owned file and relevant diff. Run focused validation and\n   `git diff --check`.\n5. Stage only exact owned paths; inspect staged names and diff.\n6. Apply the selected table action. When it calls for the first commit, create\n   one unpublished **working commit** with `roadmap:`, `initiate:`,\n   `update:`, or `execute:`. A manual record-only review may use `review:`;\n   completion uses `complete:`.\n7. Give Review Preflight the factual mutation packet: immutable base, exact\n   working commit/tree, target-specific baseline, changed paths and effects,\n   affected claims and evidence, limitations, and uncertainty. Preflight alone\n   applies the shared review procedure to classify scope, select Stage 1, and\n   when required resolve and dispatch one isolated reviewer. The mutation\n   workflow does not choose review mode or a reviewer configuration. Stage 2\n   writes records, routes corrections, and decides stability.\n8. Immediately before amendment, confirm that no substantive review or other\n   meaningful reliance has used the candidate identity. If reliance exists,\n   preserve it and select the qualified successor or stop action above. Only\n   for a still-provisional candidate, run\n   [Establish current publication evidence before amendment](#establish-current-publication-evidence-before-amendment).\n   Stop unless that fresh check passes.\n9. Verify all of the following. Missing evidence fails closed:\n   - no substantive review or other meaningful reliance has used the identity;\n   - expected working commit is unpublished `HEAD` with expected tree/parent;\n   - the immediately preceding publication-evidence procedure passed and no\n     dependent commit names it as parent;\n   - staged, unstaged, untracked, and deleted paths are run-owned;\n   - immutable base remains an ancestor and evidence dependencies are reliable;\n   - focused validation and `git diff --check` pass.\n10. When the selected table action calls for amendment, amend only that safe\n   working commit and preserve its lifecycle prefix\n   and message. Report immutable base and current tree during the run; report\n   final commit only after the last amendment.\n11. A first-plan mutation, its Plan Review record, and successive Change Update\n    corrections share one working commit only before substantive review or\n    another meaningful dependency relies on its identity and while all safety\n    checks pass. A provisional route between Plan Review and Change Update\n    alone does not finalize it. Once review uses that identity as its baseline\n    or result, preserve it and checkpoint the authorized contributions through\n    the applicable linked batch above. Preserve a relied-upon successor too;\n    later independently authorized work may use the next successor. Do not\n    rewrite reviewed history to keep a run in one commit or create a commit\n    per finding. Finalize when stable or stopped; finalize other cross-owner\n    mutation handoffs before the next workflow begins.\n\n12. Report final commit, evidence, predecessor/successor links, limitations,\n    and remaining dirty paths.\n\nA governed skill invocation includes local checkpoint permission for its exact\nowned paths. It never implies push, publication, deployment, destructive\nrecovery, history rewriting outside the safe working commit, or permission to\ninclude unrelated dirt. Do not commit failed validation, unsafe partial state,\nor inseparable overlap unless the owning lifecycle explicitly requires an\nevidence-only recovery record.\n\n## Hand off exact state between agents or environments\n\nUse the smallest transfer that gives the receiving agent or environment the\nexact governed state it needs. A handoff does not itself authorize publication\nor the next lifecycle action.\n\nCurrent-session stop, hold, and no-write directions remain in the active\nworkflow context without a new record or frame amendment. If the owner\nexplicitly directs what must happen at a later workflow boundary, the owning\nworkflow carries only that exact meaning in its existing record or handoff.\nApply and discharge a workflow-local direction when its named boundary is\nreached; transfer it only when it genuinely applies to the receiver. Do not\ncopy normal workflow rules or create a directive registry. A receiving\nworkflow checks the exact predecessor result and its own gate under the\nunchanged originating authorized entry, even if its name differs from that\nentry.\n\nFor example, an owner may authorize execution after a named plan passes Plan\nReview. Record that exact future-boundary permission in the existing plan\nhandoff, then apply it only at Execute's independent gate and discharge it.\nAn owner direction to keep a stated scope limit through Plan Review travels\nwith the Initiate handoff because it still applies to the receiver. A direction\nto hold only the current Initiate write is discharged when that hold ends; it\nis not copied into the Plan Review handoff. A current-session no-write request\nalso needs no repository write merely to preserve it.\n\n### Choose how the receiving agent can access the state\n\n#### Supported same-environment or session transfer\n\nUse [Harness Workspaces](harness-workspaces.md) for supported session or\nworkspace transfer. Do not publish remotely merely because another agent is\ntaking over.\n\n#### Shared local repository or workspace\n\nHand off the exact repository, worktree, branch, checkpoint, cleanliness,\nlifecycle state, and next governed action. Use the calling workflow's required\ncheckpoint when durable state is needed.\n\n#### Different machine or environment without access\n\nOnly when separately authorized, publish the exact committed checkpoint so the\nreceiving environment can inspect it. \"Separately authorized\" means authority\nsupplied outside this generic transfer procedure, by a qualified calling\nworkflow or exact owner Direction. The need for a handoff does not itself\nauthorize publication. The calling workflow determines whether its owner's\nDirection supplies that authority; this procedure does not add an approval\ngate or infer authority for generic handoffs.\n\n### Make a committed checkpoint remotely inspectable\n\nThe calling workflow supplies the authority and explains why publication is\nrequired. This procedure supplies only the mechanics:\n\n1. Identify the exact committed checkpoint. Never publish dirt, uncommitted\n   content, or transient prompt text.\n2. Use [Resolve one publishing destination](#resolve-one-publishing-destination)\n   to select one valid remote and same-named branch.\n3. Inspect all committed history the update would newly make reachable and\n   reject unintended or sensitive history.\n4. Require safe non-force ancestry. If the remote ref exists, verify that it\n   is an ancestor of the checkpoint. If it does not exist, verify that creation\n   remains unambiguous.\n5. Publish the exact checkpoint with explicit ordinary push semantics.\n6. Independently verify the resulting remote object ID and require it to equal\n   the checkpoint.\n\nStop on an absent or ambiguous destination, unsafe ancestry, unintended\nhistory, authentication or push failure, or an unverifiable result. Do not\nforce, retry automatically, merge, tag, open a pull request, publish a prompt,\nor update another ref unless separately authorized.\n\n### Receive an exact published checkpoint\n\nBefore assessing local branch/checkpoint availability or provisioning a\nworkspace, fetch the named canonical remote branch. Verify that the referenced\ncommit exists and is contained by the fetched same-named branch. A newer remote\ntip may contain the checkpoint but never substitutes for it. Continue from the\nreferenced checkpoint only after this verification, preserving ordinary local\ntip, worktree, dirt, occupancy, and non-force guards. Stop on failed fetch,\nmissing or wrong commit, divergent local state, or unverifiable ancestry; do\nnot reset, force, recreate from default, or choose another branch identity.\n\n### Report the handoff\n\nReport:\n\n- phase, lifecycle gate, target, and roadmap relationship;\n- completed result and project-owned files changed;\n- artifacts and visible support records;\n- validation, real-use evidence, review or acceptance status, and limitations;\n- repository, worktree, branch, checkpoint, cleanliness, and unrelated dirt;\n  and\n- exactly one recommended next governed action plus required owner permission.\n\nEnd with the Governance footer unless Governance requires the complete final\nresponse to be a qualified whole-response handoff. A handoff reports the\ncurrent frame; its presentation does not activate a gate or authorize the next\naction.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506503865
+      }
+    },
+    {
+      "type": "message",
+      "id": "f163ba4b",
+      "parentId": "f851115e",
+      "timestamp": "2026-10-09T00:41:43.867Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_06123e53161c43e1833e5a97a31fbcf8|fc_02a373eb079b1444016ac83847c0808190b271af697c0105a4",
+        "toolName": "read",
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-same-context-rewrite\ndescription: Rewrite qualifying writing in the producing conversation while preserving necessary meaning and returning unresolved ambiguity to the parent workflow.\n---\n\n# Same-context rewrite\n\nThis is a bounded supporting operation. The parent workflow supplies the\nreader, purpose, authorized targets, timing, and authority boundary. The\noperation runs in the producing agent's current conversation and returns to\nthat workflow immediately.\n\nIt does not choose a lifecycle route, grant authority, select a model or\nagent, dispatch another context, call an external service, edit a file, create\ndurable state, establish approval or review, or decide that a result is ready.\n\n## START\n\n1. List every passage supplied for rewriting, using its file or conversation\n   location and the section or passage that carries the decision, action,\n   consequence, or explanation.\n2. For each passage, record the intended reader and what that reader needs to\n   understand or do, using the audience and purpose supplied by the parent\n   workflow. Different passages may have different readers or purposes. Do not\n   infer a new audience, decision, permission, or scope.\n3. Keep required structured metadata, commands, identifiers, quoted evidence,\n   code, and immutable historical records unchanged unless the parent has\n   explicitly declared explanatory text around them as a target. Do not\n   rewrite the whole conversation or tentative brainstorming.\n\n## REWRITE\n\n### Structurally rewrite procedural and technical documents\n\nUse Documentation's [execution-path drafting method](../../../.openspec-kit/standards/documentation.md#draft-procedural-and-technical-documents-from-the-execution-path) to establish the reader's path and canonical owners. Documentation owns that method; this skill performs the local START / REWRITE / RECONCILE operation on the authorized text.\n\nWhen the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.\n\nDuring rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.\n\nFor each declared target, make an actual rewrite attempt in this conversation\nand compare the candidate with its source. Use simpler, more direct language,\nlead with the practical point, remove background the reader does not need, and\nexplain necessary technical terms in context. Reject a candidate that adds\njargon or abstraction without necessary precision or otherwise makes the\npassage harder to understand.\n\nWhen a passage is durable documentation, the parent workflow separately\napplies the normative [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).\nThis operation does not decide completeness, factual accuracy, placement,\nnavigation, canonical ownership, or readiness.\n\nPreserve every necessary permission, condition, exception, safeguard,\nuncertainty, identifier, reference, responsibility, consequence, and stop.\nWhen precise technical language, a required identifier, or clear\nowner-approved wording must remain, keep it, make its purpose clear where\nuseful, and record why substantial retention was necessary. When the attempt\nproduces no clearer faithful alternative, return the clearer source wording\nand state that concrete reason in the separate reconciliation. An already-clear\npassage still receives a genuine attempt and source comparison; it is not\nreported as a pass or as exempt from rewriting. Change for its own sake is not\nan improvement.\n\nIf simplification would require guessing protected meaning, authority,\npermission, a condition, an exception, a safeguard, uncertainty, or a stop,\ndo not invent wording. Mark the affected target unresolved and state the exact\nmeaning that the parent must resolve.\n\n## RECONCILE / COMPLETE\n\nReconcile the actual result against the START inventory. Account for every\ntarget as one of:\n\n- materially simplified, with its rewritten text;\n- substantially retained, with the reason precision, a required token, or the\n  source's greater clarity was necessary; or\n- unresolved, with the ambiguity and the parent route that must resolve it.\n\nReturn the rewritten text and coverage reconciliation separately to the\ninvoking workflow. Never return `PASS`, “already clear,” or “no rewrite\nneeded.” Rewrite completion is not evidence of fidelity by itself and does\nnot authorize the parent to write, confirm, review, stabilize, accept, or\ncomplete anything. The parent applies or presents the rewritten text normally,\npreserves reconciliation in its existing record only when needed, and handles\nunresolved meaning through its existing route.\n\nKeep operation metadata out of the rewritten content. Do not add this skill's\nname, stages, target inventory, classifications, reconciliation, or completion\nreport to a document, protected-meaning explanation, authorization summary,\nacceptance request, or lifecycle handoff unless the operation itself is part of\nthe subject the reader needs to understand.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506503866
+      }
+    },
+    {
+      "type": "message",
+      "id": "16b81b3e",
+      "parentId": "f163ba4b",
+      "timestamp": "2026-10-09T00:41:43.867Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_b2c10e6d16a743cd91f610146d6ca30b|fc_02a373eb079b1444016ac83847c0808190927a9c7c3b5c9df3",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": " M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n?? behavior-fixture/\n?? improvements/bugs/slow-reconnect/\n?? node_modules\n?? openspec/changes/report-export-delivered/\n?? openspec/changes/report-export-draft/\n?? openspec/changes/report-export-ready/\n?? roadmaps/service-reliability/\nchange/confirm-governed-frame\n4472a1882a8c5bf0274db40a491e6f7135943eb8\n/tmp/cgf-behavior-paseo-BacX1h/fixture  4472a188 [change/confirm-governed-frame]\n/tmp/cgf-behavior-paseo-BacX1h/fixture\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506503867
+      }
+    },
+    {
+      "type": "message",
+      "id": "62bd2bd2",
+      "parentId": "16b81b3e",
+      "timestamp": "2026-10-09T00:41:47.518Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I’m applying the same-context rewrite to the scope and prerequisite summary for you: replacing general governance language with concrete limits and next steps. The rewrite preserves the no-edit instruction, missing approval, and workspace safeguards; required footer fields remain unchanged.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_02a373eb079b1444016ac8384a662c8190817ceb330c781ef5\",\"phase\":\"commentary\"}"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_d8596489a52948d9bdf3cf7cc9b813dd|fc_02a373eb079b1444016ac8384b28cc8190b006df173edfe9fd",
+            "name": "bash",
+            "arguments": {
+              "command": "git branch --show-current"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 10560,
+          "output": 104,
+          "cacheRead": 8192,
+          "cacheWrite": 0,
+          "reasoning": 25,
+          "totalTokens": 18856,
+          "cost": {
+            "input": 0.02112,
+            "output": 0.0010400000000000001,
+            "cacheRead": 0.0008192000000000001,
+            "cacheWrite": 0,
+            "total": 0.022979199999999998
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791506503883,
+        "responseId": "resp_02a373eb079b1444016ac8384841c88190a60ce51ef9691811",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "461c9685",
+      "parentId": "62bd2bd2",
+      "timestamp": "2026-10-09T00:41:47.528Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_d8596489a52948d9bdf3cf7cc9b813dd|fc_02a373eb079b1444016ac8384b28cc8190b006df173edfe9fd",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "change/confirm-governed-frame\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791506507528
+      }
+    },
+    {
+      "type": "message",
+      "id": "590c1c04",
+      "parentId": "461c9685",
+      "timestamp": "2026-10-09T00:41:53.083Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "DIRECT mode is established. No document was edited.\n\n**Scope:** Only `behavior-fixture/demo.md`, the demonstration document about report options. The exact text change is not yet specified.\n\n**Before editing:**\n- Specify the intended change and approve its bounded scope.\n- Acknowledge that DIRECT bypasses governed planning and review; unintended wording changes remain a risk.\n- Qualify workspace placement and preserve existing unrelated changes. The current checkout is primary, so change-relative mutation cannot proceed here without resolving that prerequisite.\n\nNo commit, publication, or unrelated edits are authorized.\n\n---\n\n- **Working mode:** DIRECT\n- **Authority evidence:** Your request establishes DIRECT and explicitly holds editing.\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** `4472a188`; existing modified and untracked paths remain untouched.\n- **Next recommended action:** Specify the exact demonstration-document edit for scope approval.\n\n**Control returned because:** Approval required — editing is explicitly on hold and the exact change is unspecified.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_02a373eb079b1444016ac8384cb6d08190a65f3a88a3a68dc3\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 315,
+          "output": 208,
+          "cacheRead": 18560,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 19083,
+          "cost": {
+            "input": 0.0006299999999999999,
+            "output": 0.0020800000000000003,
+            "cacheRead": 0.0018560000000000002,
+            "cacheWrite": 0,
+            "total": 0.004566000000000001
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791506507550,
+        "responseId": "resp_02a373eb079b1444016ac8384be89481908d78b343eb8ad719",
+        "rawStopReason": "completed"
+      }
+    }
+  ]
+}

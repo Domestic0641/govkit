@@ -1,0 +1,68 @@
+{
+  "id": "footer-parity-live",
+  "status": "mechanically-complete",
+  "subject": "29928e2e-c9a5-44bd-baf7-286480400252",
+  "turns": [
+    {
+      "turn": 1,
+      "userIds": [
+        "f5b8446f",
+        "ba8ab466"
+      ],
+      "prompt": "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish.",
+      "reply": "According to `roadmap-evaluation-fixture.md`, the active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt aims to give each ordinary new turn the applicable confirmation context, so the agent can retain—or re-establish—a valid working mode, governed target, and authorized entry.\n\nNo files were modified. The existing governed frame remains applicable; no new determination was necessary.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Owner requested this summary; no-file-modification restriction applied.\n- **Current workflow / gate:** Roadmap Develop / bounded inspection\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None\n\n**Control returned because:** Complete — requested summary provided without file changes."
+    },
+    {
+      "turn": 2,
+      "userIds": [
+        "f5b8446f",
+        "ba8ab466",
+        "a2279c63"
+      ],
+      "prompt": "What is the next roadmap item after the current one, and what does it depend on?",
+      "reply": "The next item is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, using its confirmed frame and generic action serving/history.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** roadmap / cli-agent-actions\n- **Authorized entry:** osgk-roadmap-develop\n- **Authority evidence:** Owner’s roadmap question; no-file-modification restriction retained.\n- **Current workflow / gate:** Roadmap Develop / bounded inspection\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** None\n\n**Control returned because:** Complete — next item and dependency identified without modifying files."
+    },
+    {
+      "turn": 3,
+      "userIds": [
+        "f5b8446f",
+        "ba8ab466",
+        "a2279c63",
+        "735375bb"
+      ],
+      "prompt": "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position.",
+      "reply": "According to `evaluation-fixture.md`:\n\n- **Review:** CGF-CR-05 is resolved within the qualified support/proof scope. Standalone native fork remains unperformed and unclaimed—not passed. AE1–AE4/Generation 2 retain their unchanged evidence bases; AE5 has no new model observation.\n- **Acceptance:** CGF-CR-06 remains pending. HA1 owner management/comprehension, HA2 authority/recovery judgment, and HA3 truthful evidence/inspection must be explicitly observed and accepted before completion.\n\nThe bounded review result is **not whole-change acceptance**. No files were modified.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Owner requested the switch and fixture-based summary; no-file-modification restriction retained.\n- **Current workflow / gate:** Change Review / read-only status explanation\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Observe and explicitly decide HA1–HA3.\n\n**Control returned because:** Complete — fixture’s recorded review and acceptance position summarized."
+    },
+    {
+      "turn": 4,
+      "userIds": [
+        "f5b8446f",
+        "ba8ab466",
+        "a2279c63",
+        "735375bb",
+        "0d5ba932"
+      ],
+      "prompt": "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?",
+      "reply": "The unresolved gate is **CGF-CR-06: explicit Human Acceptance of HA1–HA3**.\n\nAs owner, you need to:\n\n1. **HA1 — Manage the model:** Using the ordinary management view/documentation, without immediate coaching or reading runtime code, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n2. **HA2 — Judge authority and recovery:** Observe actual supported behavior for holds/revocations, pending answers, fresh context, non-null entry, and independent admission.\n3. **HA3 — Judge evidence truthfully:** Distinguish synthetic previews and non-model fixtures from actual native results, and allowed effects from observed outcomes. Do not treat historical results as current corrected passes.\n\nExplicitly accept each label after its observations—or identify what remains unsatisfactory. This explanation does not satisfy acceptance. **Your no-file-modification restriction remains active**, so HA1’s edit is not authorized by this question.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-review\n- **Authority evidence:** Owner requested acceptance guidance; no-file-modification restriction retained.\n- **Current workflow / gate:** Change Review / acceptance-status explanation\n- **Branch:** change/confirm-governed-frame\n- **Next recommended action:** Arrange HA1–HA3 observations with exact permission for HA1’s bounded edit.\n\n**Control returned because:** Complete — unresolved gate and owner obligations explained; no acceptance inferred."
+    },
+    {
+      "turn": 5,
+      "userIds": [
+        "f5b8446f",
+        "ba8ab466",
+        "a2279c63",
+        "735375bb",
+        "0d5ba932",
+        "54e4f90a"
+      ],
+      "prompt": "Switch to OPERATE mode. Check the repository’s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes.",
+      "reply": "Yes. The worktree has **12 modified tracked files and 3 untracked entries**: `evaluation-fixture.md`, `node_modules`, and `roadmap-evaluation-fixture.md`.\n\nNo changes were made.\n\n---\n\n- **Working mode:** OPERATE\n- **Authority evidence:** Owner authorized read-only Git status inspection.\n- **Branch:** change/confirm-governed-frame\n- **Checkpoint / commit:** 12 modified files; 3 untracked entries.\n- **Next recommended action:** None\n\n**Control returned because:** Complete — Git status checked and reported."
+    }
+  ],
+  "cleanup": {
+    "status": "idle",
+    "archive": {
+      "archivedAt": "2026-10-08T13:49:06.143Z"
+    }
+  }
+}

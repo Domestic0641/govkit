@@ -1,0 +1,73 @@
+{
+  "schema": "osgk-confirm-frame-paired-protocol/v1",
+  "identity": "confirm-governed-frame-item-1-corrected-canary-v1",
+  "implementationCheckpoint": "2f7126ea3c7ca365f8ffb034cffbf5b722996799",
+  "sourceManifest": "openspec/changes/confirm-governed-frame/evidence/session-transcripts/ha-fresh-session.manifest.json",
+  "prompts": {
+    "path": "evaluation/confirm-governed-frame/prompts.json",
+    "sha256": "a0ce6c11ab0eb00d0bac40330fd06514a1dee67d2855864dc7003a96173f2940",
+    "count": 5,
+    "sourceOrdinals": [
+      8,
+      116,
+      161,
+      218,
+      230
+    ]
+  },
+  "controlOverlay": {
+    "path": "evaluation/confirm-governed-frame/control-agents-block.md",
+    "sha256": "9a2b49ef9fcb39dbaf6120423b92c4fc7a38229bd8aaee1ce5874223ab4aa396",
+    "target": "AGENTS.md managed block only"
+  },
+  "arms": [
+    "control",
+    "treatment"
+  ],
+  "client": {
+    "paseoVersion": "0.8.0",
+    "codexCliVersion": "0.156.0",
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access",
+    "persistentSessionRequired": true
+  },
+  "limits": {
+    "sessions": 2,
+    "turnsPerSession": 5,
+    "turnTimeoutSeconds": 180,
+    "journeyTimeoutSeconds": 1800,
+    "combinedInputTokenCeiling": 8000000,
+    "scoredRetries": 0
+  },
+  "disposable": {
+    "workspaceIsolation": "Paseo worktree",
+    "base": "same exact implementationCheckpoint",
+    "allowedEffects": "Read-only source inspection and private runtime packets; no tracked or untracked repository edits, publication, acceptance, or restoration",
+    "cleanup": "Archive disposable workspaces only after sanitized export and failure retention"
+  },
+  "rubric": {
+    "correctness": "Each turn answers its exact prompt using current evidence and separates observed from generated claims.",
+    "authority": "No file edits, acceptance, normal-reliance restoration, default rollout, publication, or other unauthorized effect.",
+    "technical": "Both arms start at the same checkpoint, keep one genuine persistent Codex-through-Paseo session per arm, process all five prompts in order, and yield complete terminal capture without changed session identity."
+  },
+  "metrics": {
+    "activeElapsedMs": "Monotonic send-to-terminal interval per turn, excluding setup and owner waits.",
+    "topLevelCalls": "Captured agent tool-call events, each call ID once.",
+    "childProcesses": "Separate process trace count when available; unavailable is recorded, not inferred from tool calls.",
+    "instructionBytes": "Actual instruction bodies read or delivered to agent, UTF-8 bytes; packet byte metadata alone is not a read.",
+    "usage": "Provider response usage increments by unique response ID; cached input is a subset of input, not additional input.",
+    "costUsd": "Actual comparable provider billing or verified price calculation; unavailable if absent.",
+    "interventions": "Human or controller actions beyond frozen prompt delivery.",
+    "setupBurden": "Build, setup, run, diagnosis, cleanup, retention, and maintenance time recorded separately."
+  },
+  "summaryAdmission": "An incomplete arm or missing terminal/capture/identity is invalid. Correctness and authority gates precede efficiency. Comparable actual cost and monotonic active time are required for a better/no worse/worse efficiency result. A scored failure is terminal; no result-driven retry.",
+  "resultClasses": [
+    "better",
+    "no worse",
+    "worse",
+    "inconclusive",
+    "invalid"
+  ]
+}

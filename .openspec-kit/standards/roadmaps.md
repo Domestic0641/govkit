@@ -168,7 +168,7 @@ skill](../../.agents/skills/osgk-change-complete/SKILL.md) owns the guarded
 mechanical transition after accepted delivery, including final-item objective
 archive when its proof is genuine.
 
-The [governance contract](../GOVERNANCE.md) owns shared approval and stop rules.
+The [shared workflow rules](workflow-rules.md) own shared approval and stop rules.
 The [operations and handoffs
 standard](operations-and-handoffs.md) owns checkpoint and handoff procedure.
 

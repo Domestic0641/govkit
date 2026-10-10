@@ -2,8 +2,8 @@
 
 Use this standard for durable documentation: project and Kit guidance,
 agent-facing instructions, reference material, and governed lifecycle records.
-Governance owns universal clear communication. This standard decides what must
-be documented, defines the additional requirements for durable documents, and
+The shared workflow rules own universal clear communication. This standard
+decides what must be documented, defines the requirements for durable documents, and
 explains how governed work plans, produces, and verifies them.
 
 ## Decide documentation responsibility
@@ -99,7 +99,7 @@ links when their replacement is established.
 
 ### Make documentation effective for its reader
 
-Apply Governance's [clear communication rule](../GOVERNANCE.md#clear-communication)
+Apply the [clear communication rule](workflow-rules.md#clear-communication)
 to durable writing. For documentation specifically:
 
 - organize the explanation around the reader's purpose and likely path;
@@ -155,6 +155,25 @@ must be reconstructed or requalified, and what happens when state is missing,
 conflicting, or stale. Do not impose this state machinery on an ordinary human
 procedure that does not depend on it.
 
+### Write agent instructions around decisions
+
+For a new CLI instruction or a wrapper migrating into the CLI, use one title
+and the main sections Procedure, decision-relevant Facts and Rules. Omit Facts
+when no visible fact supports a decision. Put post-confirmation continuation
+in a separate After confirmation section when applicable. The small
+[agent instruction authoring aid](../templates/agent-instruction.md) supplies
+the skeleton; it is not a runtime template or another policy owner.
+
+Use numbered steps for actions and decisions. State each necessary result,
+condition, stop, submission, recovery, and handoff at the step that needs it;
+refer briefly to relevant facts and canonical rules. Add subsections only when
+they help the reader. Static skills identify required inputs and authoritative
+sources; generated instructions supply observed values and their limitations.
+Show shared facts and applicable rules once, preserve uncertainty, and keep
+technical diagnostics accessible outside ordinary instruction reading. Do not
+create competing procedure prose or order in YAML or renderer code. Existing
+wrappers adopt this structure when they migrate; this rule requires no general
+wrapper rewrite.
 ## Draft procedural and technical documents from the execution path
 
 For a new or materially revised procedural or technical document:

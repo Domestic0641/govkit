@@ -1,0 +1,20 @@
+[
+  {
+    "id": "wks_7ad4968ed6622241",
+    "result": {
+      "requestId": "6a7ef881-c8b9-4ae3-832a-fcd1f403e291",
+      "workspaceId": "wks_7ad4968ed6622241",
+      "archivedAt": "2026-10-09T00:08:58.172Z",
+      "error": null
+    }
+  },
+  {
+    "id": "wks_8a9b0575870c624b",
+    "result": {
+      "requestId": "61335352-34eb-4774-b90d-396fba2116fd",
+      "workspaceId": "wks_8a9b0575870c624b",
+      "archivedAt": "2026-10-09T00:08:58.182Z",
+      "error": null
+    }
+  }
+]

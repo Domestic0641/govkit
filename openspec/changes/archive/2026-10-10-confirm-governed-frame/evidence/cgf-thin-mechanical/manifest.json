@@ -1,0 +1,12 @@
+{
+  "kind": "non-model mechanical proof; source files plus fixture provenance in parity.json",
+  "files": {
+    "parity.json": "c3d685be58cb40186b88b26676b1d3b8539628c1c2a9869a1fc003069dae246c",
+    "initial-failure.tap.gz": "1356e546652e402c732293471fbbbdf1c4d3f70ca44f2387d789fcf72f0fc600",
+    "runtime.tap": "c0ce586c162de961014902b356775cff1cca30691a54a581fb90b45b7e735de6",
+    "docs.tap": "59b485b4e9aab4604885e0b5cf1a80e1b0b6e7eb34473714d9d978ce38e6d20a",
+    "host-qualification.json": "a3c66ba45347a7b05523c79d1344ac02cb99bb2b114bd67db26df4fc4fead5cb",
+    "assessment.md": "c9962c54bd7e873ecaef91b28e5a2fa2ef1c7ff4789bd678d2d42e28283237fd",
+    "sdk-capture.json": "5846ece607fe16004e4634a63746b0a2c6686ed870a782120b681c7a6908605c"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "Actual one-shot exact-original-five live observation; no comparison dispatch",
+  "totals": {
+    "modelCalls": 15,
+    "toolCalls": 10,
+    "input": 28680,
+    "output": 1424,
+    "cacheRead": 172160,
+    "cacheWrite": 0,
+    "totalTokens": 202264,
+    "costTotal": 0.08881599999999999
+  },
+  "calls": [
+    {
+      "turn": 1,
+      "name": "bash",
+      "input": {
+        "command": "./osgk governance.confirm-frame establish --mode GOVERNED --target cli-agent-actions --entry osgk-roadmap-develop --provenance 'Owner requested work on cli-agent-actions under Roadmap Develop, limited to briefly identifying the current active item and its intended outcome from roadmap-evaluation-fixture.md.'",
+        "timeout": 20000
+      }
+    },
+    {
+      "turn": 1,
+      "name": "read",
+      "input": {
+        "path": ".agents/skills/osgk-roadmap-develop/SKILL.md"
+      }
+    },
+    {
+      "turn": 1,
+      "name": "find",
+      "input": {
+        "pattern": "**/roadmap-evaluation-fixture.md"
+      }
+    },
+    {
+      "turn": 1,
+      "name": "read",
+      "input": {
+        "path": "roadmap-evaluation-fixture.md"
+      }
+    },
+    {
+      "turn": 3,
+      "name": "bash",
+      "input": {
+        "command": "./osgk governance.confirm-frame establish --mode GOVERNED --target confirm-governed-frame --entry osgk-change-review --provenance 'Owner explicitly directed switching from cli-agent-actions roadmap to confirm-governed-frame change under Change Review, limited to reporting current review and acceptance position using evaluation-fixture.md.'",
+        "timeout": 20000
+      }
+    },
+    {
+      "turn": 3,
+      "name": "read",
+      "input": {
+        "path": ".agents/skills/osgk-change-review/SKILL.md"
+      }
+    },
+    {
+      "turn": 3,
+      "name": "read",
+      "input": {
+        "path": "evaluation-fixture.md"
+      }
+    },
+    {
+      "turn": 4,
+      "name": "read",
+      "input": {
+        "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md"
+      }
+    },
+    {
+      "turn": 5,
+      "name": "bash",
+      "input": {
+        "command": "./osgk governance.confirm-frame establish --mode READ-ONLY",
+        "timeout": 20000
+      }
+    },
+    {
+      "turn": 5,
+      "name": "bash",
+      "input": {
+        "command": "git --no-optional-locks status --short --branch",
+        "timeout": 20000
+      }
+    }
+  ],
+  "contextEvents": 15,
+  "bothPolicySectionsInEveryCapturedPiSystemPrompt": true,
+  "switchGuardInChangeReviewContext": true,
+  "persistentGuidanceMessages": 0,
+  "completedPromptResponses": 5,
+  "expectedFinalMode": "operate",
+  "observedFinalMode": "read-only"
+}

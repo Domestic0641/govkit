@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-working-state/v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "workingMode",
+        "schema",
+        "frame"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workingMode": {
+          "const": "governed"
+        },
+        "schema": {
+          "const": "osgk-working-state/v1"
+        },
+        "frame": {
+          "$ref": "governed-frame.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "workingMode",
+        "schema"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workingMode": {
+          "const": "operate"
+        },
+        "schema": {
+          "const": "osgk-working-state/v1"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "workingMode",
+        "schema"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workingMode": {
+          "const": "direct"
+        },
+        "schema": {
+          "const": "osgk-working-state/v1"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "workingMode",
+        "schema"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workingMode": {
+          "const": "read-only"
+        },
+        "schema": {
+          "const": "osgk-working-state/v1"
+        }
+      }
+    }
+  ]
+}

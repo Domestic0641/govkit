@@ -5,6 +5,25 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 # Complete a change
 
+## Governed-frame input
+
+Use the current confirmed target and authority under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change` and the exact existing change identity.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility
 
 - Use this skill for exactly one executed change after fresh independent
@@ -19,11 +38,12 @@ description: Guard, synchronize, archive, and apply only the authorized roadmap 
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading
-  [Governance](../../../.openspec-kit/GOVERNANCE.md); otherwise read that
-  contract. If an input below contradicts the inherited frame, stop and read
-  Governance before requalification or mutation.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
@@ -56,7 +76,7 @@ not load it merely because it is listed.
   [cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#clean-integrated-local-state),
   [recovery](../../../.openspec-kit/standards/operations-and-handoffs.md#retain-and-report-recovery-state),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
-  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):
   exact-path completion checkpoint and return.
 - Exact OpenSpec 1.8 `archive <change> --json --yes`: accepted-spec merge,
   retirement, validation, transactional move, rollback, and diagnostics.
@@ -109,16 +129,17 @@ repeat Change Review's substantive assessment. An exact owner waiver may record
 an unresolved result, authority, risk, and limitation, but it never converts
 missing outcome proof into a pass.
 
-When it passes, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+When it passes, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** completion
-- **Lifecycle position / gate:** accepted delivery at completion guard
-- **Approval evidence:** `<exact completion instruction and Human Acceptance>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact completion instruction and Human Acceptance>`
+- **Current workflow / gate:** osgk-change-complete / accepted delivery at completion guard
 - **Approved scope:** `<exact sync, archive, roadmap, link, evidence, checkpoint, integration, and cleanup paths/effects>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
 ## Procedure
@@ -267,4 +288,4 @@ authority needed.
   remains.
 - Do not start a successor, documentation management, installation, upgrade,
   improvement capture, push, publication, deployment, or release. End with the
-  [Governance footer](../../../.openspec-kit/GOVERNANCE.md#handoff-and-final-footer).
+  [shared footer](../../../.openspec-kit/standards/workflow-rules.md#handoff-and-final-footer).

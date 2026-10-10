@@ -1,0 +1,13 @@
+{
+  "pageInfo": {
+    "nextCursor": null,
+    "prevCursor": null,
+    "hasMore": false
+  },
+  "entriesCount": 7,
+  "queriedOwnedIds": [
+    "wks_f162fcaf501e845d",
+    "wks_364d6671d9b5ae32"
+  ],
+  "ownedIdsFound": false
+}

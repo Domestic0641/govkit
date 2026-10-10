@@ -5,6 +5,21 @@ and Paseo. Git placement remains authoritative. Paseo supplies a visible
 workspace and owns its managed worktree; it does not decide whether governed
 mutation is allowed.
 
+## Classify target placement
+
+After Governance acquires a target, classify its Git location before lifecycle
+mutation. Roadmap work and qualified supporting direct or standalone
+documentation work belong on the qualified default/main branch. An existing
+change belongs on `change/<identity>` in its exact registered worktree. Change
+Initiate owns the existing route for creating a new change branch and
+workspace. If current and required placement differ, report both and use only
+an already qualified handoff or stop. The frame never stores placement.
+
+This classification does not decide a universal improvement branch or move an
+agent between workspaces. The separate placement foundation owns improvement
+topology, generalized Paseo movement, default return, duplicate worktree
+handling, and cross-workspace reconstruction.
+
 ## Paseo workspace provisioning
 
 Keep the repository's primary checkout on its real default branch. Its

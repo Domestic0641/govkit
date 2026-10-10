@@ -1,0 +1,10 @@
+{
+  "selectedPids": [
+    1867445
+  ],
+  "changedEpochRefused": true,
+  "changedSubjectRefused": true,
+  "controllerExcluded": true,
+  "signal": "test-only recording callback; no process signaled",
+  "actualActiveModelTermination": "not tested"
+}

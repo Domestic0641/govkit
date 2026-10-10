@@ -1,0 +1,91 @@
+{
+  "agents": [
+    {
+      "id": "7f63cfbf-ba3d-45d1-92c0-90e880948acd",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:47:03.611Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "bca73a40-bcb8-4784-a3f2-7db438ec242b",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:47:32.887Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "c48b6218-81c0-4d96-82bc-71e2e46c9e3b",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:53:20.091Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "b33187da-6041-436c-9a49-62db62b6e11e",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:53:20.091Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "4d92de23-ded9-4052-9c29-6d113d12ad00",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:49:02.611Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "3bd19155-aeca-4851-93da-7cdd678b9703",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:49:21.814Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "03f5f2c2-3b52-44bc-a21e-fa1b5563c80a",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:49:52.851Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "be81afcf-2254-4971-a96b-4c82c630b277",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:50:18.278Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "e62c14c7-f641-45eb-9abd-6b0ef8fef1e5",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:50:48.745Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "4a61d38c-bd92-4d2b-8e0e-20fd4fe72a16",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:51:25.535Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "b52b27c8-da5d-4f62-85f7-135b5af9bf81",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:51:45.102Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "19799c86-e116-48db-a36b-a19628eb99ea",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:52:20.729Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "c8d358ff-9b20-4387-8ea4-e4dc49a106bf",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:52:51.312Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    },
+    {
+      "id": "26f353a5-ee35-4835-b825-d8db2dd37321",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:53:19.998Z",
+      "workspaceId": "wks_75b1ad3b0d85af53"
+    }
+  ],
+  "activeOwnedWorkspaces": 0,
+  "ownedStagingRemoved": true,
+  "oneWorkspace": "wks_75b1ad3b0d85af53"
+}

@@ -22,7 +22,7 @@ Each ordinary new turn receives applicable confirmation context: bounded prior-s
 
 Private invocation history is scoped to the actual Pi session and repository/worktree. A genuine resume can use matching same-session history as context. A new or forked session establishes its own determination from authentic applicable owner direction, durable workflow evidence and current facts. It cannot activate another session's frame, a Phoenix record or a tracked snapshot.
 
-An unfinished confirmation may span an owner clarification without becoming two semantic confirmations. A direct answer continues the pending procedure; materially new or mixed direction requires ordinary turn qualification and a new invocation. The action-history representation must preserve this continuation without treating a missing second invocation as evidence that later work completed.
+Clarification replies follow [Item 1’s ordinary-message rule](roadmap.md#1-confirm-governed-context-within-an-agent-session). A sufficient answer is not requested again, and an unchanged working state needs no new semantic submission. Preparation and history provide interaction evidence, not permission or proof of completed work.
 
 Changed determinations become new results. There is no reset/clear transition, separate mutable accepted-state store or observation-note store. Absence, interrupted confirmation and unavailable history are evidence conditions, not a fifth mode or a reason to invent permission. Healthy unchanged continuation takes one normal invocation; recording the served continuation does not attest that the agent obeyed it or completed later work.
 

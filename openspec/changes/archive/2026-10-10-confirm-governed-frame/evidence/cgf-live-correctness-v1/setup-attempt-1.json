@@ -1,0 +1,8 @@
+{
+  "stage": "no-model clone readiness",
+  "error": "Clone already has canonical branch; checkout -b refused existing name.",
+  "subjectsCreated": 0,
+  "modelRequests": 0,
+  "correction": "Checkout existing canonical branch and assert exact pin; not a live-run retry.",
+  "cleanup": "Removed only owned unused /tmp/cgf-live-correctness-LpIGkb scaffold."
+}

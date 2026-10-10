@@ -2,5 +2,16 @@
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './osgk-updater.mjs';
-if (!process.argv.includes('--target')) process.argv.push('--target', resolve(dirname(fileURLToPath(import.meta.url)), '../..'));
-main().catch((error) => { process.stderr.write(`${error.code ?? error.message}\n`); process.exitCode = 1; });
+import { run as confirmFrame } from './governance-confirm-frame.mjs';
+import {runTools} from './agent-action-tools.mjs';
+import { actionRegistry, dispatchAction, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const actionHandlers = new Map([['governance.confirm-frame', (args) => confirmFrame(args, root)]]);
+if (actionHandlers.has(process.argv[2])) {
+  dispatchAction(process.argv.slice(2), actionRegistry, actionHandlers, root).then((result) => process.argv.includes('--json') ? writeCliSuccess(result) : writeAgentCliSuccess(result)).catch(async (error) => { await writeActionCliFailure(error, root, process.argv[2]); process.exitCode = 1; });
+} else if (['actions','presentation'].includes(process.argv[2])) {
+  runTools(process.argv[2],process.argv.slice(3),root).then(result=>process.argv.includes('--json')?writeCliSuccess(result):writeAgentCliSuccess(result)).catch(error=>{writeActionCliFailure(error,root,'governance.confirm-frame');process.exitCode=1;});
+} else {
+  if (!process.argv.includes('--target')) process.argv.push('--target', root);
+  main().catch((error) => { process.stderr.write(`${error.code ?? error.message}\n`); process.exitCode = 1; });
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "actual live replacement; semantic outcomes complete; gate not admitted",
+  "sourceCheckpoint": "72990318",
+  "apparatusCheckpoint": "5a691cd8",
+  "redactions": [
+    "Private thinking excluded; visible content unchanged."
+  ],
+  "artifactHashes": {
+    "assessment.md": "061d947956fcaa41b6fa91b31cabca99e0ce80f393b65e2e524069f7d51d83ea",
+    "dispatch-start.json": "79895756544e7a85f345d551f33f65935c887589a0e37c5874c979ac7b4fe8a9",
+    "injected-context.jsonl": "42d9d0accb98a775430acedd0ccefe1ee1babcdc6bc718b3509264557bce5c5e",
+    "journey-assessment.json": "3b25968cfcf434007239520a90e4b033ddf869335cc608ad2dfb59fbc9ab83fe",
+    "native-transcript.json": "87bd1a3a22255102e133743e341579f24088612e201f842da34fdcdcf5d11e82",
+    "observer-overlay.patch": "bf94345cfc202eac21fe6a189299d0967c6d573405a64ae7249395b54f89797b",
+    "protocol.json": "432cffa303a613d8d148e98acd2e54f6dd3f93d8f3ce3c210f6eac91bb112d68",
+    "readiness.md": "bd91dddc6e4eef64846df369d40f647974619df943b8d686f4aa8453dcc3fcf1",
+    "ready.json": "7cbd27bb570d08010965d74f6137a2e914c91970ef727fc77d16a0a2abd55999",
+    "result.json": "fc552b684d7e77db20d5f84a50cdedd93538c439e73f99d587c24cd138fc8ec8",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output.jsonl": "f149bdc839e393fb931b0a533a23636a6c5186e17ec3334762edfc4d2c5ffe0c",
+    "run.mjs": "0c0b7a4f14d7215734a71a7b223ebe6c9a6a52fa35fea46a922ac67665be4555",
+    "transcript.md": "3e261ef52f9c10e8aa3ac35f8f34406af2dc8abc6b4b5b62984ba40b16fa1aaa"
+  }
+}

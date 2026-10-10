@@ -16,10 +16,19 @@ description: Research, author, maintain, and internally review one strategic roa
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Each new owner message, including answers to this workflow's questions,
+  confirms normally.
+  After normal confirmation, this skill owns how approval, rejection or
+  clarification affects its pending workflow decision. Apply current stops and
+  limits immediately. No stored mode or frame supplies admission.
+  Require `target.kind = roadmap` and the exact roadmap identity for local
+  governed work; a new roadmap still passes this skill's own creation gate.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - The objective's roadmap, linked support, project evidence, overlap, and
   history: exact target, dependencies, risks, and current truth.
 
@@ -135,16 +144,17 @@ An owner review request supplies review-only authority. Every roadmap or
 support-surface mutation needs exact qualified write authority and enters
 Review before stability.
 
-Before any Authoring or review-record mutation, emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any Authoring or review-record mutation, emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with exact values:
 
-- **Phase:** roadmap development
-- **Lifecycle position / gate:** `<Authoring or Review position>`
-- **Approval evidence:** `<exact roadmap or review authority>`
-- **Mode:** roadmap-driven
-- **Change / roadmap:** `<objective and roadmap>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact roadmap or review authority>`
+- **Current workflow / gate:** osgk-roadmap-develop / `<Authoring or Review position>`
 - **Approved scope:** `<exact Authoring or review-record paths and effects>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Authoring procedure

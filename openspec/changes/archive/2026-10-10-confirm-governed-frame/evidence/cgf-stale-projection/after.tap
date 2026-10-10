@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: in-turn validation retires stale private preparation before the next request
+ok 1 - in-turn validation retires stale private preparation before the next request
+  ---
+  duration_ms: 2164.534997
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4475.875445

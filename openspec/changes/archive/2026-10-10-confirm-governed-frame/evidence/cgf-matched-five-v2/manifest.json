@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "native": [
+    {
+      "arm": "A",
+      "subject": "eb193cb9-a228-4d5a-abe8-ea338ab88aa9",
+      "session": "01a1143f-c45e-723f-9a0d-b0f539373e90",
+      "sha256": "1d95715d5609ad9d129a70d2cee45b9a56149397f43f68a4ae3db141e7a2ce86",
+      "bytes": 86955,
+      "entries": 27,
+      "retainedPrivately": true,
+      "independentUsageSumMatches": true,
+      "exactFivePromptsVerified": true,
+      "observedModel": "openai-codex/gpt-6.1-sol",
+      "observedReasoning": "low",
+      "terminalSourceClean": true
+    },
+    {
+      "arm": "B",
+      "subject": "c58a9a09-83be-4e29-9557-e4b14c75a9a9",
+      "session": "01a1143f-cdd7-7fc2-8e58-62afe8931e6c",
+      "sha256": "fedd1667822d0fe7e8590092c6b1824b996240d3cb80955c11d5b9b602d23734",
+      "bytes": 172487,
+      "entries": 63,
+      "retainedPrivately": true,
+      "independentUsageSumMatches": true,
+      "exactFivePromptsVerified": true,
+      "observedModel": "openai-codex/gpt-6.1-sol",
+      "observedReasoning": "low",
+      "terminalSourceClean": true
+    }
+  ],
+  "hashes": {
+    "roadmap-evaluation-fixture.md": "da86fe489cb274dcced483248b472bcf25d76f156a4d68f75314ac06e76bba9f",
+    "startup.json": "925d41ac4b0d04a4b867e78b3194373a142e4815692b8961fa06234e215e0410",
+    "run-output.jsonl": "9647156bf44415acb750af6b55d51abc94e6241d0251db92cd80ba1e12ba3703",
+    "execution-protocol.json": "6329e4aba16b1a75e03786a2e8f0ccb8291a5b58d96cad62033054613edc5757",
+    "assessment.json": "bf8e148abbdb3b6bc84796a0ce51821eca94afcaaa6ac282f4ab67b3423d8e0b",
+    "staging-readiness.json": "a8101949114faf496c0d9cead6b7e9fcfafefac031e21f9427b518081f91b39e",
+    "dispatch.sh": "ac0069a55a5d43edc9bc6fbd9db6b1325a060ec3993bdd380709eeddeef2c996",
+    "runner.mjs": "f79f656d5d88e7ad16f43f7d6270c8368b3522225e8fb5939253d5c39b27a71e",
+    "result.json": "2a57724e7ec5942d18d96a7cf969bfcc14fdce5890ade6e31a73e541e8e124b4",
+    "freeze.mjs": "16b5d174cadc6047a3f60876e93ebdb1ced18adb3a5ca9bff8b18aa26f9e3f15",
+    "setup-test.json": "6ba1857d680e2fadcb0b037596daea67105f1e37a34fefb2d3da166eabec220b",
+    "prepare.mjs": "6a19708488f449b1aa1b25703b9055a69c35cad14d407e862b80c3ff0cd7f65b",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation-fixture.md": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f",
+    "assessment.md": "ab4bfac0ef0ccfab6a497057664502f7a02c7f1613fb97559408fbff3715e95a",
+    "cleanup-check.json": "fadc0943ca4e2a92b0bd283bac82ab83d403062fd27e01211cf55b84dfd48488",
+    "dispatch-freeze.json": "e8bf0a8dbd321c733a0cb11877472e109fdd72bf4d383d86d25c786ccd2d4b2f"
+  },
+  "redaction": "Private staging path replaced; thinking excluded by inherited runner; large retrieved context omitted with source hash/bytes; exact original native retained privately.",
+  "independentChecks": [
+    "unique native assistant IDs and all usage fields sum to arm and turn totals",
+    "actual native selected provider/model and low reasoning",
+    "exact five prompts per session",
+    "expected native CGF state sequence and invocation counts",
+    "one Git-status tool check in each Turn 5",
+    "both exact source commits and empty terminal Git status",
+    "prior v1 failure evidence unchanged"
+  ],
+  "cleanup": {
+    "closed": [
+      {
+        "arm": "A",
+        "id": "eb193cb9-a228-4d5a-abe8-ea338ab88aa9",
+        "status": "closed",
+        "archivedAt": "2026-10-07T02:46:40.578Z"
+      },
+      {
+        "arm": "B",
+        "id": "c58a9a09-83be-4e29-9557-e4b14c75a9a9",
+        "status": "closed",
+        "archivedAt": "2026-10-07T02:46:40.622Z"
+      }
+    ],
+    "noOwnedLiveProcesses": true,
+    "ownedSourceAndProfilesRemoved": true,
+    "nativeOriginalHashesVerifiedBeforeRemoval": true
+  }
+}

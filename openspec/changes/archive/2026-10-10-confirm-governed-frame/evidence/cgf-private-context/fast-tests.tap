@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: known turns pair calls and outputs, count usage once, and exclude owner wait
+ok 1 - known turns pair calls and outputs, count usage once, and exclude owner wait
+  ---
+  duration_ms: 5.651867
+  type: 'test'
+  ...
+# Subtest: missing output, malformed stream, changed prompt, and truncated output are visible
+ok 2 - missing output, malformed stream, changed prompt, and truncated output are visible
+  ---
+  duration_ms: 1.300536
+  type: 'test'
+  ...
+# Subtest: summary admission precedes cost and frozen result classes
+ok 3 - summary admission precedes cost and frozen result classes
+  ---
+  duration_ms: 0.480286
+  type: 'test'
+  ...
+# Subtest: redaction removes declared paths and refuses common secret forms
+ok 4 - redaction removes declared paths and refuses common secret forms
+  ---
+  duration_ms: 1.283015
+  type: 'test'
+  ...
+# Subtest: nested process intervals are not double counted and changed session identity fails
+ok 5 - nested process intervals are not double counted and changed session identity fails
+  ---
+  duration_ms: 0.631647
+  type: 'test'
+  ...
+# Subtest: distribution declares the kit root custom skills and managed launchers
+ok 6 - distribution declares the kit root custom skills and managed launchers
+  ---
+  duration_ms: 6.72708
+  type: 'test'
+  ...
+# Subtest: custom namespace contains every kit skill once and no aliases
+ok 7 - custom namespace contains every kit skill once and no aliases
+  ---
+  duration_ms: 7.232166
+  type: 'test'
+  ...
+# Subtest: Documentation links and generated locators resolve to the canonical owner
+ok 8 - Documentation links and generated locators resolve to the canonical owner
+  ---
+  duration_ms: 86.012019
+  type: 'test'
+  ...
+# Subtest: instruction authoring aid is linked from its canonical documentation owner
+ok 9 - instruction authoring aid is linked from its canonical documentation owner
+  ---
+  duration_ms: 4.399092
+  type: 'test'
+  ...
+# Subtest: qualified outbound review request publishes once and verifies before handoff
+ok 10 - qualified outbound review request publishes once and verifies before handoff
+  ---
+  duration_ms: 89.688583
+  type: 'test'
+  ...
+# Subtest: generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff
+ok 11 - generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff
+  ---
+  duration_ms: 491.892389
+  type: 'test'
+  ...
+# Subtest: one catalog has explicit non-overclaiming consumer selections
+ok 12 - one catalog has explicit non-overclaiming consumer selections
+  ---
+  duration_ms: 9.692355
+  type: 'test'
+  ...
+# Subtest: target-dependent facts remain catalogued without a separate Plan Review consumer
+ok 13 - target-dependent facts remain catalogued without a separate Plan Review consumer
+  ---
+  duration_ms: 4.27653
+  type: 'test'
+  ...
+# Subtest: generated catalog is stable and check mode detects drift
+ok 14 - generated catalog is stable and check mode detects drift
+  ---
+  duration_ms: 429.254167
+  type: 'test'
+  ...
+# Subtest: publication policy distinguishes direct, PR, incompatible and unresolved routes
+ok 15 - publication policy distinguishes direct, PR, incompatible and unresolved routes
+  ---
+  duration_ms: 1.966303
+  type: 'test'
+  ...
+# Subtest: automatic remote deletion never substitutes for recovery and local safety
+ok 16 - automatic remote deletion never substitutes for recovery and local safety
+  ---
+  duration_ms: 1.260695
+  type: 'test'
+  ...
+# Subtest: publication documentation retains cadence and separates workspace provisioning
+ok 17 - publication documentation retains cadence and separates workspace provisioning
+  ---
+  duration_ms: 9.678395
+  type: 'test'
+  ...
+# Subtest: checkpoint guidance preserves reliance and permits only qualified coherent successors
+ok 18 - checkpoint guidance preserves reliance and permits only qualified coherent successors
+  ---
+  duration_ms: 1.874742
+  type: 'test'
+  ...
+# Subtest: lifecycle consumers use generic placement and keep provisioning bounded
+ok 19 - lifecycle consumers use generic placement and keep provisioning bounded
+  ---
+  duration_ms: 3.266999
+  type: 'test'
+  ...
+# Subtest: active improvement packets use the supported classes and metadata field
+ok 20 - active improvement packets use the supported classes and metadata field
+  ---
+  duration_ms: 19.559232
+  type: 'test'
+  ...
+# Subtest: shared improvement owner, consumers, and links resolve
+ok 21 - shared improvement owner, consumers, and links resolve
+  ---
+  duration_ms: 64.744728
+  type: 'test'
+  ...
+# Subtest: known disposition archive remains intact and linked
+ok 22 - known disposition archive remains intact and linked
+  ---
+  duration_ms: 2.52683
+  type: 'test'
+  ...
+# Subtest: active roadmaps are self-contained collections
+ok 23 - active roadmaps are self-contained collections
+  ---
+  duration_ms: 7.333927
+  type: 'test'
+  ...
+# Subtest: roadmap-owned review and reference history remains with its collection
+ok 24 - roadmap-owned review and reference history remains with its collection
+  ---
+  duration_ms: 4.517493
+  type: 'test'
+  ...
+# Subtest: migrated roadmap links resolve from their final locations
+ok 25 - migrated roadmap links resolve from their final locations
+  ---
+  duration_ms: 40.015474
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1770.966625

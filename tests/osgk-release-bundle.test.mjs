@@ -242,8 +242,8 @@ test('release builder rejects invalid predecessor identities before writing a bu
 });
 
 test('Linux and Windows launchers forward to the same Node entry points', () => {
-  assert.match(readFileSync('osgk', 'utf8'), /\.openspec-kit\/bin\/osgk-updater\.mjs/);
-  assert.match(readFileSync('osgk.cmd', 'utf8'), /\.openspec-kit\\bin\\osgk-updater\.mjs/);
+  assert.match(readFileSync('osgk', 'utf8'), /\.openspec-kit\/bin\/osgk\.mjs/);
+  assert.match(readFileSync('osgk.cmd', 'utf8'), /\.openspec-kit\\bin\\osgk\.mjs/);
   assert.match(readFileSync('osgk-release', 'utf8'), /scripts\/release\.mjs/);
   assert.match(readFileSync('osgk-release.cmd', 'utf8'), /scripts\\release\.mjs/);
 });

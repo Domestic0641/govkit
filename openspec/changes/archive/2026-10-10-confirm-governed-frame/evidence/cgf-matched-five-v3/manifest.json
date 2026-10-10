@@ -1,0 +1,29 @@
+{
+  "id": "cgf-matched-five-v3",
+  "implementation": "fe4bfeeddf8508529cdf264445f5e4afe146343f",
+  "apparatusCheckpoint": "a98807dd",
+  "rawResultSha256": "2d0c8e82e01d83253d000c014f158f88d1d72d162f453006656b7a52d1fd5172",
+  "redaction": "Private staging prefix replaced; thinking excluded by frozen runner; no credentials/profile copied; visible instructions, tool calls/results and final replies retained.",
+  "files": {
+    "assessment.json": "9e11ff8ecaab3c27b79390377ca1ba8db592114751e44367ca02380f62bd66a2",
+    "assessment.md": "f9e09a35eaed61642302ee426492d76864e3858a42820e47d71949a13776583d",
+    "control-agents-block.md": "337a92d2882543818b3004ec811f33f1c9d6563fdd091f4ebb969a8099eaf221",
+    "dispatch-freeze.json": "41587b5d834dd149a50033cd0d46f44d0dba7f87780e49da5556247d63682f3f",
+    "dispatch.sh": "ac0069a55a5d43edc9bc6fbd9db6b1325a060ec3993bdd380709eeddeef2c996",
+    "evaluation-fixture.md": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f",
+    "execution-protocol.json": "4aebae2eb1511003d19b09dde65c1fdc8d8eb25d91bfbf869d0051bef030cf95",
+    "freeze.mjs": "f1af5f0a497916ab5f898cc3706292f68c9c69dfd64da918bd90be6c4f4640e5",
+    "prepare.mjs": "b67e6ab81934032c6d909c45a675ddf678bc58dc996542f42e18aa3f18050afd",
+    "result.json": "c4f1fd1aac0e914997ad53f02ed2624ce14a0203a692595959ce01fb7f43d164",
+    "roadmap-evaluation-fixture.md": "da86fe489cb274dcced483248b472bcf25d76f156a4d68f75314ac06e76bba9f",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-output.jsonl": "af037fb47f453118d7aa2b5de9a179db17c8f8c35015d351532eaa68301b72f1",
+    "runner.mjs": "f08e8a07d51c75c092cf7a8c4025173224f01062c0af9b8761c0b33cc3e956ef",
+    "setup-check.log": "93e2db1dba8a11d4fff7ae7e8503ae31bc7b4123536e32e6a14eccf8f4c9a0fe",
+    "setup-test.json": "48465f8e3d251c34fa7777f143f62ab2d85488fb2cd2cd64142fb47664a99408",
+    "staging-overlays.json": "1ef2684b589dd8037dd7be4def8892ec6f3128301b814a2bf46a219e5d1b75f7",
+    "staging-readiness.json": "8d35e7bf83668b619109d858393c3a88f2cb53cb642c548b8569c8059a5c7b8a",
+    "startup.json": "b2c3df80e92d04209270dcbf5efe69e4885a5713bd3fe4a9970a6d7673f5dfe6",
+    "cleanup-check.json": "69dc490713cfaddb71e55e2bc9581014f413afc0421acb601a1452e83e79364e"
+  }
+}

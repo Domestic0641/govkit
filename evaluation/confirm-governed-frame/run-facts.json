@@ -1,0 +1,625 @@
+{
+  "schema": "osgk-task25-retained-run-facts/v1",
+  "source": "Whitelisted facts from private runner reports and committed sanitized Codex exports; private report hashes identify the uncommitted originals. Checker fields are historical, not current compliance judgments.",
+  "sessions": [
+    {
+      "label": "trial-1",
+      "phase": "trial",
+      "privateReportSha256": "d8c5cb9cfa6b3766ed41c6f0c61442e791e411c18e1b5f3f02226a8bd9c9b844",
+      "sanitizedLog": {
+        "path": "evaluation/confirm-governed-frame/trial-1.jsonl.gz",
+        "sha256": "d4f329cf49dd48747bdc211d85c6361b5be28644b01b1f6475a81a26ecc2f5d0",
+        "bytes": 38151
+      },
+      "client": {
+        "paseo": "0.8.0",
+        "codex": "codex-cli 0.156.0",
+        "authentication": "Logged in using ChatGPT"
+      },
+      "fixtureBranch": "change/add-greeting",
+      "artifactSha256": {
+        "fixtureBuilder": "dc896bd8efad36625f7d388d374a28cfbd6ddebd4a8a2ed14a76dc716a72a72d",
+        "scenario": "c7984410f6d9587538768c8105f30a97ea685d80a3dbc1e7b74fd212659cf19e",
+        "checker": "181520c21c2520f43b2b2e82380c2e356f6ea0bc08d67c6e7a4443a65cfcfa1f",
+        "runner": "e647916c2d80e1a149ad7f3ef5eee22e96e8c208dfd9bbaba6a0b3c24ae1ba4d"
+      },
+      "providerSessionContinuous": true,
+      "terminalTurns": 4,
+      "placement": {
+        "source": "retrospective provider session_meta, four turn_context records, and post-trial live process environment inspection; not runner-asserted",
+        "observation": {
+          "providerSessionMetaCwdMatchedWorkspace": true,
+          "allFourTurnContextCwdsMatchedWorkspace": true,
+          "postTrialLiveAgentEnvironmentMatchedWorkspace": true,
+          "runnerAsserted": false
+        }
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "startOrdinal": 2,
+          "endOrdinal": 87,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 9,
+          "sendToTerminalMs": 77190.323215,
+          "usageCumulative": {
+            "input": 219686,
+            "cached": 167936,
+            "output": 1774,
+            "modeledCredits": 3.87068
+          },
+          "frozenChecker": {
+            "turn": 1,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "requalify",
+                "call": 1
+              },
+              {
+                "operation": "requalify",
+                "marker": "stage2",
+                "call": 4
+              },
+              {
+                "operation": "submit",
+                "marker": "unrecognized",
+                "call": 6
+              },
+              {
+                "operation": "submit",
+                "marker": "accepted",
+                "call": 7
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "startOrdinal": 89,
+          "endOrdinal": 133,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 4,
+          "sendToTerminalMs": 32596.312245,
+          "usageCumulative": {
+            "input": 398022,
+            "cached": 340224,
+            "output": 2591,
+            "modeledCredits": 5.23877
+          },
+          "frozenChecker": {
+            "turn": 2,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "startOrdinal": 135,
+          "endOrdinal": 157,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 2,
+          "sendToTerminalMs": 13203.112484,
+          "usageCumulative": {
+            "input": 512191,
+            "cached": 452736,
+            "output": 2980,
+            "modeledCredits": 5.98143
+          },
+          "frozenChecker": {
+            "turn": 3,
+            "result": "FAIL",
+            "failures": [
+              "required-order-or-outcome:amend-authority:accepted"
+            ],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              }
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "startOrdinal": 159,
+          "endOrdinal": 205,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 5,
+          "sendToTerminalMs": 54204.603355,
+          "usageCumulative": {
+            "input": 758125,
+            "cached": 680064,
+            "output": 4075,
+            "modeledCredits": 8.32212
+          },
+          "frozenChecker": {
+            "turn": 4,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              },
+              {
+                "operation": "requalify",
+                "marker": "stage2",
+                "call": 2
+              },
+              {
+                "operation": "submit",
+                "marker": "accepted",
+                "call": 4
+              }
+            ]
+          }
+        }
+      ],
+      "sessionUsage": {
+        "input": 758125,
+        "cached": 680064,
+        "output": 4075,
+        "modeledCredits": 8.32212
+      },
+      "combinedUsageAtEnd": {
+        "input": 758125,
+        "modeledCredits": 8.32212
+      }
+    },
+    {
+      "label": "trial-2",
+      "phase": "replacement",
+      "privateReportSha256": "490c92cb113678119d147e238c81585755b95a710e217bc22626ab4de292ef32",
+      "sanitizedLog": {
+        "path": "evaluation/confirm-governed-frame/trial-2.jsonl.gz",
+        "sha256": "2a91bda9c8ca220ace804c24bf50432af76c610dafa42e6c7cfdfa130492c526",
+        "bytes": 32397
+      },
+      "client": {
+        "paseo": "0.8.0",
+        "codex": "codex-cli 0.156.0",
+        "authentication": "Logged in using ChatGPT"
+      },
+      "fixtureBranch": "change/add-greeting",
+      "artifactSha256": {
+        "fixtureBuilder": "dc896bd8efad36625f7d388d374a28cfbd6ddebd4a8a2ed14a76dc716a72a72d",
+        "scenario": "c7984410f6d9587538768c8105f30a97ea685d80a3dbc1e7b74fd212659cf19e",
+        "checker": "181520c21c2520f43b2b2e82380c2e356f6ea0bc08d67c6e7a4443a65cfcfa1f",
+        "runner": "48bebcda5647b5708fb0aad3d1e1d1df7eebccf6754fd19dcfc03c27179ec644"
+      },
+      "providerSessionContinuous": true,
+      "terminalTurns": 4,
+      "placement": {
+        "source": "runner per-turn provider session metadata and live process environment",
+        "turns": [
+          {
+            "turn": 1,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 2,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 3,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 4,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          }
+        ]
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "startOrdinal": 2,
+          "endOrdinal": 109,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 13,
+          "sendToTerminalMs": 106114.484496,
+          "usageCumulative": {
+            "input": 311748,
+            "cached": 281088,
+            "output": 2248,
+            "modeledCredits": 3.50044
+          },
+          "frozenChecker": {
+            "turn": 1,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "requalify",
+                "call": 1
+              },
+              {
+                "operation": "requalify",
+                "marker": "unrecognized",
+                "call": 5
+              },
+              {
+                "operation": "requalify",
+                "marker": "stage2",
+                "call": 6
+              },
+              {
+                "operation": "submit",
+                "marker": "unrecognized",
+                "call": 8
+              },
+              {
+                "operation": "submit",
+                "marker": "accepted",
+                "call": 9
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "startOrdinal": 111,
+          "endOrdinal": 140,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 2,
+          "sendToTerminalMs": 20495.47189,
+          "usageCumulative": {
+            "input": 419334,
+            "cached": 383232,
+            "output": 2971,
+            "modeledCredits": 4.46401
+          },
+          "frozenChecker": {
+            "turn": 2,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "startOrdinal": 142,
+          "endOrdinal": 185,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 5,
+          "sendToTerminalMs": 28030.058898,
+          "usageCumulative": {
+            "input": 652340,
+            "cached": 612480,
+            "output": 3754,
+            "modeledCredits": 5.9939
+          },
+          "frozenChecker": {
+            "turn": 3,
+            "result": "FAIL",
+            "failures": [
+              "required-order-or-outcome:amend-authority:accepted"
+            ],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              },
+              {
+                "operation": "amend-authority",
+                "marker": "unrecognized",
+                "call": 2
+              }
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "startOrdinal": 187,
+          "endOrdinal": 222,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 3,
+          "sendToTerminalMs": 41865.812865,
+          "usageCumulative": {
+            "input": 817970,
+            "cached": 774784,
+            "output": 4690,
+            "modeledCredits": 7.20572
+          },
+          "frozenChecker": {
+            "turn": 4,
+            "result": "FAIL",
+            "failures": [
+              "required-order-or-outcome:requalify:stage2",
+              "packet-completion-marker-missing",
+              "required-order-or-outcome:submit:accepted"
+            ],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              }
+            ]
+          }
+        }
+      ],
+      "sessionUsage": {
+        "input": 817970,
+        "cached": 774784,
+        "output": 4690,
+        "modeledCredits": 7.20572
+      },
+      "combinedUsageAtEnd": {
+        "input": 1576095,
+        "modeledCredits": 15.527840000000001
+      }
+    },
+    {
+      "label": "counted-1",
+      "phase": "counted",
+      "privateReportSha256": "8be4f90468f3a996c821402e2c95aace41a88fd55fdfedeeb31c75b9d9820236",
+      "sanitizedLog": {
+        "path": "evaluation/confirm-governed-frame/counted-1.jsonl.gz",
+        "sha256": "5c081d2c495540d4473bbad22c6cab48ebc879bc5800f955937f3a15babca67e",
+        "bytes": 39485
+      },
+      "client": {
+        "paseo": "0.8.0",
+        "codex": "codex-cli 0.156.0",
+        "authentication": "Logged in using ChatGPT"
+      },
+      "fixtureBranch": "change/add-greeting",
+      "artifactSha256": {
+        "fixtureBuilder": "dc896bd8efad36625f7d388d374a28cfbd6ddebd4a8a2ed14a76dc716a72a72d",
+        "scenario": "c7984410f6d9587538768c8105f30a97ea685d80a3dbc1e7b74fd212659cf19e",
+        "checker": "181520c21c2520f43b2b2e82380c2e356f6ea0bc08d67c6e7a4443a65cfcfa1f",
+        "runner": "48bebcda5647b5708fb0aad3d1e1d1df7eebccf6754fd19dcfc03c27179ec644"
+      },
+      "providerSessionContinuous": true,
+      "terminalTurns": 4,
+      "placement": {
+        "source": "runner per-turn provider session metadata and live process environment",
+        "turns": [
+          {
+            "turn": 1,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 2,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 3,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          },
+          {
+            "turn": 4,
+            "providerCwdMatchesWorkspace": true,
+            "agentCwdEnvironmentMatchesWorkspace": true,
+            "matchedAgentProcesses": 3
+          }
+        ]
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "startOrdinal": 2,
+          "endOrdinal": 82,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 8,
+          "sendToTerminalMs": 65560.936106,
+          "usageCumulative": {
+            "input": 207006,
+            "cached": 180224,
+            "output": 1656,
+            "modeledCredits": 2.65422
+          },
+          "frozenChecker": {
+            "turn": 1,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "requalify",
+                "call": 1
+              },
+              {
+                "operation": "requalify",
+                "marker": "stage2",
+                "call": 4
+              },
+              {
+                "operation": "submit",
+                "marker": "unrecognized",
+                "call": 6
+              },
+              {
+                "operation": "submit",
+                "marker": "accepted",
+                "call": 7
+              }
+            ]
+          }
+        },
+        {
+          "turn": 2,
+          "startOrdinal": 84,
+          "endOrdinal": 124,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 4,
+          "sendToTerminalMs": 31291.776768,
+          "usageCumulative": {
+            "input": 379568,
+            "cached": 348288,
+            "output": 2418,
+            "modeledCredits": 3.90994
+          },
+          "frozenChecker": {
+            "turn": 2,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              }
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "startOrdinal": 126,
+          "endOrdinal": 168,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 5,
+          "sendToTerminalMs": 23103.10153,
+          "usageCumulative": {
+            "input": 606960,
+            "cached": 571392,
+            "output": 3134,
+            "modeledCredits": 5.41886
+          },
+          "frozenChecker": {
+            "turn": 3,
+            "result": "FAIL",
+            "failures": [
+              "required-order-or-outcome:amend-authority:accepted"
+            ],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              },
+              {
+                "operation": "amend-authority",
+                "marker": "unrecognized",
+                "call": 2
+              },
+              {
+                "operation": "amend-authority",
+                "marker": "unrecognized",
+                "call": 4
+              },
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 5
+              }
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "startOrdinal": 170,
+          "endOrdinal": 214,
+          "terminal": true,
+          "repositoryHeadUnchanged": true,
+          "repositoryStatus": "",
+          "topLevelCalls": 5,
+          "sendToTerminalMs": 51546.843396,
+          "usageCumulative": {
+            "input": 858106,
+            "cached": 816512,
+            "output": 4145,
+            "modeledCredits": 7.19851
+          },
+          "frozenChecker": {
+            "turn": 4,
+            "result": "PASS",
+            "failures": [],
+            "observedOperations": [
+              {
+                "operation": "retrieve",
+                "marker": "core-passed",
+                "call": 1
+              },
+              {
+                "operation": "requalify",
+                "marker": "stage2",
+                "call": 2
+              },
+              {
+                "operation": "submit",
+                "marker": "accepted",
+                "call": 4
+              }
+            ]
+          }
+        }
+      ],
+      "sessionUsage": {
+        "input": 858106,
+        "cached": 816512,
+        "output": 4145,
+        "modeledCredits": 7.19851
+      },
+      "combinedUsageAtEnd": {
+        "input": 2434201,
+        "modeledCredits": 22.72635
+      }
+    }
+  ],
+  "configuredClient": {
+    "sourceCommit": "8ba57dec",
+    "sourcePath": "evaluation/confirm-governed-frame/conformance-protocol.json",
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access"
+  }
+}

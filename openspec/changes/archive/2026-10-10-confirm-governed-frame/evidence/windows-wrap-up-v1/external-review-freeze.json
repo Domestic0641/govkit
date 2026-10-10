@@ -1,0 +1,57 @@
+{
+  "kind": "Execution proof freeze with exact owner waiver; not review or acceptance",
+  "runtimeSourceIdentity": "083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6",
+  "predecessor": "d78bc153407c695c4e81f013673bebf47059b4c5",
+  "historicalMapping": {
+    "path": "evidence/single-delivery-gate2-v1/historical-assertion-mapping.json",
+    "rows": 29,
+    "sha256": "044cde30c3fdd0a75c3af920e7fe4c0c7359ac61df8cb5acf141dcadfb186cb9",
+    "scope": "Preserved source-specific safeguards and historical-only retired assertions; no automatic promotion to Windows proof"
+  },
+  "currentObservations": {
+    "fullSDK": {
+      "pass": 48,
+      "fail": 9,
+      "total": 57
+    },
+    "selected": {
+      "pass": 5,
+      "fail": 1,
+      "skip": 4,
+      "total": 10
+    },
+    "finalLocal": {
+      "pass": 1
+    },
+    "consumers": {
+      "pass": 15
+    },
+    "finalDocs": {
+      "pass": 2
+    },
+    "cleanFinalFullRunClaimed": false
+  },
+  "ownerDisposition": {
+    "G3_1": "WAIVED, not passed; outside Governance scope",
+    "L12": "Deferred to owner-selected external review; not actual owner transcript review; no new comparison",
+    "review": "External Change Review Stage 1; local Stage 2/HA pending"
+  },
+  "proofLimitations": [
+    "Four Windows host skips",
+    "No current-host provider acceptance or complete final request proof",
+    "No current Paseo 0.10.3 exact steer RPC proof",
+    "Outer native Governance correlation unavailable; bootstrap checks waived"
+  ],
+  "preservedCaptures": [
+    "consumers.log.gz",
+    "final-documentation.log.gz",
+    "focused.log.gz",
+    "generation.log.gz",
+    "local-final.log.gz",
+    "one.log.gz",
+    "runtime-final.log.gz",
+    "runtime.log.gz",
+    "targeted-final.log.gz"
+  ],
+  "scopePacket": "delivery-review.md"
+}

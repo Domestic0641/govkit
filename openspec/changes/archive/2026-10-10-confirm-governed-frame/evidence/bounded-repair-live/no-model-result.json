@@ -1,0 +1,34 @@
+{
+  "status": "BLOCKED live admission; component-only no-model qualifications",
+  "subject": "f6e72880-5834-4c32-9b84-8ab31bc7e6d4",
+  "sessionId": "01a11b9c-0303-7882-9a32-35c30fbd4e5a",
+  "before": "idle",
+  "after": "idle",
+  "modelCalls": 0,
+  "nativeMessageCount": 0,
+  "configuredTools": [
+    "read",
+    "bash",
+    "grep",
+    "find",
+    "ls"
+  ],
+  "actualTools": [
+    "read",
+    "bash",
+    "grep",
+    "find",
+    "ls",
+    "web_search",
+    "web_read",
+    "osgk_isolated_review"
+  ],
+  "unlistedTools": [
+    "web_search",
+    "web_read",
+    "osgk_isolated_review"
+  ],
+  "preparationHandlerCount": 3,
+  "modelDispatch": "none; no grant or dispatch-start",
+  "next": "Plan Review Stage 2; no silent test-runtime change"
+}

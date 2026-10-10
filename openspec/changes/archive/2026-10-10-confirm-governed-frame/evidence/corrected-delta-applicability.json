@@ -1,0 +1,660 @@
+{
+  "deltaCount": 65,
+  "operations": {
+    "ADDED": 53,
+    "REMOVED": 8,
+    "MODIFIED": 4
+  },
+  "directComparison": [
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Current working state has a strict four-mode union",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "The governed frame contains target and owner-authorized entry",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Target acquisition enforces owner-entry compatibility without workflow admission",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Confirmation leaves immediate action to the agent and workflow",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Successful establishment renders one canonical initial handoff",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Per-turn confirmation and genuine native sessions preserve semantic judgment",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "History is session context rather than authority",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Ordinary healthy confirmation uses one actual invocation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Reuse a finite declarative action foundation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Invocation and pure rendering have distinct truthful effects",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Session history is bounded safe and sequential",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Preparation and submission reuse actual records with fresh facts",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Confirmation and checkpoints have different owners",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Pi through Paseo is the sole initial qualification target",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Optional telemetry consumes a versioned observational seam",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Instructions contain only referenced facts and rules",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Every failure states its fix",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Confirmation failure stops dependent work without a bypass",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Individually inspectable Governance action family",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Parameterization preserves the decision contract",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Preserve YAML meaning",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Stable session rules and valid sources",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Owner inspection preserves writing and proof distinctions",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "No-state acquisition receives a compact governed-target catalog",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Each fact owns one reusable presentation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Presentation participates in current qualification integrity",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Make fact declarations enforceable",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Preserve applicable facts and diagnostics",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Catalog facts resolve through a validated supplier registry",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "One YAML fact catalog supplies applicable Governance facts",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Observation provenance controls reuse",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Facts never establish semantic authority",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Catalog projections remain generated and testable",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Selected target facts invoke only required source operations",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "ADDED",
+      "requirement": "Native Pi facts distinguish session and orchestration identity",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "Qualification begins from an explicit operation request",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "Neutral facts compose authoritative structured suppliers",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "The fact contract is versioned, neutral, and explainable",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "The first policy checks only Plan Review Preflight structure",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "One manifest owns the deterministic fact definitions",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "Generated machine and human fact projections cannot drift",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "Qualification is read-only and fail-closed",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governance-action-qualification",
+      "operation": "REMOVED",
+      "requirement": "Later shadow qualification has a bounded evidence contract",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Working mode definitions distinguish project work from standalone information",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Governed frame meaning has one canonical shared owner",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Continuation distinguishes entry authority from current workflow",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Initial authorized-entry handoff uses the confirmed frame",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Non-governed working modes retain continuity without a frame",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Complete canonical procedure and conditional consumers",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Contextual intent judgment includes routing",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "A confirmed governed frame is reusable action input",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Current-input applicability is checked proportionately",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Canonical governance surfaces support rendered projections",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Shared instruction authoring has one documentation owner",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Supporting direct and documentation paths remain outside governed frame authority",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Owner-directed transitions and procedural replies preserve current permission",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Authorized continuation reaches a real boundary",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Minimum-sufficient healthy continuation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Session results never activate cross-session authority",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "ADDED",
+      "requirement": "Correction preserves settled Governance writing",
+      "acceptedScenarios": [],
+      "deltaScenarios": [],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "MODIFIED",
+      "requirement": "Phase-first operating-mode routing",
+      "acceptedScenarios": [
+        "Work is routed",
+        "Candidate target is ineligible",
+        "Roadmap change uses another governed skill",
+        "Standalone change uses repository evidence",
+        "Follow-up continues the current session phase",
+        "Related turn preserves the governed frame",
+        "Exact next action advances the governed frame",
+        "Material trigger requalifies the governed frame",
+        "Repository status does not activate a phase",
+        "Direct question has no governed context",
+        "Question continues an unfinished phase",
+        "Footer remains brief",
+        "Footer does not grant authority",
+        "State-changing work declares full scope",
+        "Phase transition is declared",
+        "Prompt-driven write is declared",
+        "Consequential prompt-driven bypass is approved",
+        "Governed skill entry point is needed",
+        "Every response preserves visible state",
+        "Small direct work remains lightweight",
+        "Durable core functionality needs a change",
+        "Durable direction needs a roadmap"
+      ],
+      "deltaScenarios": [
+        "Work is routed",
+        "Candidate target is ineligible",
+        "Roadmap change uses another governed skill",
+        "Standalone change uses repository evidence",
+        "Follow-up continues the current session phase",
+        "Related turn preserves the governed frame",
+        "Exact next action advances the governed frame",
+        "Update inherits its return route",
+        "Later action is preauthorized",
+        "Blocker limits current permission",
+        "Material trigger requalifies the governed frame",
+        "Repository status does not activate a phase",
+        "Direct question has no governed context",
+        "Question continues an unfinished phase",
+        "Footer remains brief",
+        "Footer does not grant authority",
+        "State-changing work declares full scope",
+        "Phase transition is declared",
+        "Prompt-driven write is declared",
+        "Consequential prompt-driven bypass is approved",
+        "Governed skill entry point is needed",
+        "Every response preserves visible state",
+        "Small direct work remains lightweight",
+        "Durable core functionality needs a change",
+        "Durable direction needs a roadmap"
+      ],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "MODIFIED",
+      "requirement": "Canonical concise governance surfaces",
+      "acceptedScenarios": [
+        "Shared instruction has one owner",
+        "Always-loaded trigger differs from the full contract",
+        "Reliable-frame work uses only the managed kernel",
+        "Requalification work loads the complete contract",
+        "Skill input invalidates an inherited frame",
+        "Governance is shortened without semantic loss",
+        "Shared instruction interface changes",
+        "Governance front door stays cohesive",
+        "Phase-specific authority procedure accumulates in governance",
+        "Agent communication becomes dense or repetitive",
+        "Consequential owner decision is explained before metadata",
+        "Administrative fields are complete but the result is opaque",
+        "Simple handoff stays proportional",
+        "Roadmap guidance mixes audiences",
+        "Template is considered for shared policy",
+        "Operational skill is read from entry to stop",
+        "Restructuring preserves workflow ownership"
+      ],
+      "deltaScenarios": [
+        "Remote external advisor uses its handoff",
+        "Template delivery does not establish client readiness",
+        "Shared instruction has one owner",
+        "Always-loaded trigger differs from the full contract",
+        "Reliable-frame work uses only the managed kernel",
+        "Requalification work loads the complete contract",
+        "Skill input invalidates an inherited frame",
+        "Governance is shortened without semantic loss",
+        "Shared instruction interface changes",
+        "Governance front door stays cohesive",
+        "Phase-specific authority procedure accumulates in governance",
+        "Agent communication becomes dense or repetitive",
+        "Consequential owner decision is explained before metadata",
+        "Administrative fields are complete but the result is opaque",
+        "Simple handoff stays proportional",
+        "Roadmap guidance mixes audiences",
+        "Template is considered for shared policy",
+        "Operational skill is read from entry to stop",
+        "Restructuring preserves workflow ownership"
+      ],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "MODIFIED",
+      "requirement": "Owner input uses Question, Feedback, and Direction",
+      "acceptedScenarios": [
+        "Related question is read-only",
+        "Feedback requests assessment",
+        "Related feedback stays in the active frame",
+        "Direction names a clear correction",
+        "Recorded owner decision resumes qualified work",
+        "Approval follows a stopped proposal",
+        "Frame is requalified before phase prequalification",
+        "Phase request is clearly incompatible",
+        "Confirmed frame permits wrapper candidacy",
+        "Current phase alone does not decide prequalification",
+        "Sequence preserves named gates"
+      ],
+      "deltaScenarios": [
+        "Feedback concerns a development contract",
+        "Related question is read-only",
+        "Feedback requests assessment",
+        "Related feedback stays in the active frame",
+        "Direction names a clear correction",
+        "Recorded owner decision resumes qualified work",
+        "Approval follows a stopped proposal",
+        "Frame is requalified before phase prequalification",
+        "Phase request is clearly incompatible",
+        "Confirmed frame permits wrapper candidacy",
+        "Current phase alone does not decide prequalification",
+        "Sequence preserves named gates"
+      ],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "governed-work",
+      "operation": "MODIFIED",
+      "requirement": "Accepted project operation is distinct from Governance Kit development",
+      "acceptedScenarios": [
+        "Accepted capability performs its ordinary effect",
+        "Operation exits before governed mode selection",
+        "Operation requires contract change",
+        "Operation lacks authority"
+      ],
+      "deltaScenarios": [
+        "Operation leaves development evidence unchanged",
+        "Operation changes relevant evidence",
+        "Accepted capability performs its ordinary effect",
+        "Operation exits before governed mode selection",
+        "Operation requires contract change",
+        "Operation lacks authority",
+        "Operation also revokes development permission"
+      ],
+      "directOwnerCheck": "passed"
+    },
+    {
+      "spec": "agent-action-runtime",
+      "operation": "ADDED",
+      "requirement": "Command outcomes and action instructions have separate presentation",
+      "acceptedScenarios": [],
+      "deltaScenarios": [
+        "Owner reads a submitted determination",
+        "Owner edits requested facts",
+        "Pending-answer invocation boundary",
+        "Literal pending-work instructions"
+      ],
+      "directOwnerCheck": "passed"
+    }
+  ]
+}

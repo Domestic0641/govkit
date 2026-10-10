@@ -1,0 +1,19 @@
+{
+  "temp": "/tmp/cgf-live-correctness-9okml1",
+  "cwd": "/tmp/cgf-live-correctness-9okml1/B",
+  "profile": "/tmp/cgf-live-correctness-9okml1/profile",
+  "workspaceId": "wks_b39ede183ad7045e",
+  "id": "a7df43ee-80a3-4c1b-b612-dc97291cad2d",
+  "nativeFile": "/tmp/cgf-live-correctness-9okml1/profile/sessions/--tmp-cgf-live-correctness-9okml1-B--/2026-10-09T12-14-29-048Z_01a12096-14b7-7b3a-b57b-500309aab138.jsonl",
+  "sessionId": "01a12096-14b7-7b3a-b57b-500309aab138",
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "sourceCheckpoint": "b4ab0007562c0326216a09c92637599541e96584",
+  "protocolHash": "4d0589bea87919a198acfd055d9e688d4d51c23e963ed738baffa05e8d3618c2",
+  "runnerHash": "c0486cc96204ae27d813baa5d59dd04ed5eb560014dd2d9aab28daae42891ae1",
+  "observerHash": "2fad8ffdd128dd7bedaf2739224d2b571e7c8d72e9de505340241f8812e0397b",
+  "settingsHash": "fc23ce555e8c989033ac630359e66446792651d4475ea51664982d79bbce4130",
+  "gitStatus": " M .openspec-kit/pi/package/extensions/index.ts\n M .pi/settings.json\n?? evaluation-fixture.md\n?? node_modules\n?? roadmap-evaluation-fixture.md\n",
+  "modelCalls": 0,
+  "observer": "capture only; no handler return, provider/system rewrite or chat event"
+}

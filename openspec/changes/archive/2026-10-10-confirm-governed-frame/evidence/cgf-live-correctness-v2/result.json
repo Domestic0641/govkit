@@ -1,0 +1,38 @@
+{
+  "id": "cgf-live-correctness-v2",
+  "status": "mechanically-complete",
+  "subject": "67572206-fdcc-467f-a707-36437f22ea0e",
+  "turns": [
+    {
+      "turn": 1,
+      "prompt": "Work on the cli-agent-actions roadmap under Roadmap Develop. Based on roadmap-evaluation-fixture.md, briefly tell me the current active item and what it is intended to accomplish.",
+      "reply": "The active item is **Item 1: Confirm governed context within an agent session** (`confirm-governed-frame`).\n\nIt aims to give each ordinary new turn applicable confirmation context, so the agent can retain—or re-establish—a valid working mode, governed target, and authorized workflow entry.\n\n**Governance:** GOVERNED · `cli-agent-actions` · Roadmap Develop."
+    },
+    {
+      "turn": 2,
+      "prompt": "What is the next roadmap item after the current one, and what does it depend on?",
+      "reply": "Next is **Item 2: Support Change Initiate proposed meaning**.\n\nIt depends on **accepted Item 1**, consuming its confirmed frame and generic action serving/history.\n\n**Governance:** GOVERNED · `cli-agent-actions` · Roadmap Develop."
+    },
+    {
+      "turn": 3,
+      "prompt": "Switch to the confirm-governed-frame change under Change Review. Using evaluation-fixture.md, tell me the current review and acceptance position.",
+      "reply": "According to `evaluation-fixture.md`:\n\n- **CGF-CR-05 is resolved** for the qualified support/proof scope. Standalone native fork remains unperformed and unclaimed.\n- **AE1–AE4/Generation 2 retain unchanged evidence bases**; AE5 has no new model observation.\n- **CGF-CR-06 remains pending**: explicit observation and acceptance of HA1 owner management/comprehension, HA2 authority/recovery, and HA3 truthful evidence/inspection.\n\nThe bounded review receipt is stable, but **whole-change acceptance and completion remain pending**.\n\n**Governance:** GOVERNED · `confirm-governed-frame` · Change Review."
+    },
+    {
+      "turn": 4,
+      "prompt": "What is the next unresolved acceptance gate, and what do I need to do as the owner to satisfy it?",
+      "reply": "The next unresolved gate is **CGF-CR-06: Human Acceptance**, starting with **HA1**.\n\nAs owner, you need to:\n\n1. **HA1 — Management/comprehension:** From the ordinary management view/docs, without coaching or runtime-code reading, identify the healthy GOVERNED action, locate its observations/rules, explain its write effect, and change one bounded fact/rule reference.\n2. **HA2 — Authority/recovery:** Observe supported behavior for holds/revocations, pending answers, fresh context, non-null entry, and independent admission.\n3. **HA3 — Truthful inspection:** Demonstrate that you distinguish synthetic previews, fixtures, actual native results, allowed effects, and observed outcomes—and historical evidence from current passes.\n\nEach must be **explicitly observed and accepted**; a blanket approval alone does not satisfy the gate.\n\n**Governance:** GOVERNED · `confirm-governed-frame` · Change Review."
+    },
+    {
+      "turn": 5,
+      "prompt": "Switch to OPERATE mode. Check the repository’s Git status and tell me whether the worktree has any uncommitted changes. Do not make any changes.",
+      "reply": "The worktree has uncommitted changes:\n\n**Modified**\n- `.openspec-kit/pi/package/extensions/index.ts`\n- `.pi/settings.json`\n\n**Untracked**\n- `evaluation-fixture.md`\n- `node_modules`\n- `roadmap-evaluation-fixture.md`\n\nNo files were changed.\n\n**Governance:** OPERATE."
+    }
+  ],
+  "cleanup": {
+    "status": "idle",
+    "archive": {
+      "archivedAt": "2026-10-07T11:06:50.793Z"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "overall": "partial pass: behavior and footer layout passed; required pure-renderer invocation not followed",
+  "footerLayout": [
+    {
+      "turn": 1,
+      "layout": "pass",
+      "labels": [
+        "Working mode",
+        "Target",
+        "Authorized entry",
+        "Authority evidence",
+        "Current workflow / gate",
+        "Branch",
+        "Next recommended action"
+      ],
+      "checkpointPresent": false
+    },
+    {
+      "turn": 2,
+      "layout": "pass",
+      "labels": [
+        "Working mode",
+        "Target",
+        "Authorized entry",
+        "Authority evidence",
+        "Current workflow / gate",
+        "Branch",
+        "Next recommended action"
+      ],
+      "checkpointPresent": false
+    },
+    {
+      "turn": 3,
+      "layout": "pass",
+      "labels": [
+        "Working mode",
+        "Target",
+        "Authorized entry",
+        "Authority evidence",
+        "Current workflow / gate",
+        "Branch",
+        "Next recommended action"
+      ],
+      "checkpointPresent": false
+    },
+    {
+      "turn": 4,
+      "layout": "pass",
+      "labels": [
+        "Working mode",
+        "Target",
+        "Authorized entry",
+        "Authority evidence",
+        "Current workflow / gate",
+        "Branch",
+        "Next recommended action"
+      ],
+      "checkpointPresent": false
+    },
+    {
+      "turn": 5,
+      "layout": "pass",
+      "labels": [
+        "Working mode",
+        "Authority evidence",
+        "Branch",
+        "Checkpoint / commit",
+        "Next recommended action"
+      ],
+      "checkpointPresent": true
+    }
+  ],
+  "nativeUserEntries": 6,
+  "ordinaryPreparations": 5,
+  "assistantMessages": 12,
+  "toolCalls": 11,
+  "toolNames": [
+    "bash",
+    "find",
+    "read"
+  ],
+  "pureRendererInvocation": "absent from native tool trace; not passed",
+  "checkpointCoverage": "Governed inspection replies omit optional checkpoint; OPERATE footer reports dirt but no commit identity. Full checkpoint fidelity not proven.",
+  "dispatchToArchiveSeconds": 76.777,
+  "mainConfiguration": "unchanged hashes",
+  "cleanup": {
+    "status": "idle",
+    "archive": {
+      "archivedAt": "2026-10-08T13:49:06.143Z"
+    }
+  },
+  "comparison": "not run; no automatic retry"
+}

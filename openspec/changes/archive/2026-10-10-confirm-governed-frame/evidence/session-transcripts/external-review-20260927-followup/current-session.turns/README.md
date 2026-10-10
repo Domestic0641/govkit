@@ -1,0 +1,75 @@
+# current-session.jsonl.gz turn files
+
+Primary evidence is the linked sanitized JSONL, in listed order. The [manifest](../current-session.turns.manifest.json) records each file's hash, source ordinals, rows, and tool counts. The [gzip archive](../current-session.jsonl.gz) contains the same sanitized bytes.
+
+| Turn file | Source ordinals | Rows | Calls / outputs |
+| --- | --- | ---: | ---: |
+| [turn-01-part-01.jsonl](turn-01-part-01.jsonl) | 2–25 | 10 | 2 / 1 |
+| [turn-01-part-02.jsonl](turn-01-part-02.jsonl) | 26–33 | 4 | 1 / 1 |
+| [turn-01-part-03.jsonl](turn-01-part-03.jsonl) | 39–60 | 9 | 3 / 3 |
+| [turn-01-part-04.jsonl](turn-01-part-04.jsonl) | 61–96 | 16 | 5 / 5 |
+| [turn-01-part-05.jsonl](turn-01-part-05.jsonl) | 101–109 | 4 | 0 / 1 |
+| [turn-02-part-01.jsonl](turn-02-part-01.jsonl) | 111–138 | 12 | 3 / 2 |
+| [turn-02-part-02.jsonl](turn-02-part-02.jsonl) | 143–148 | 3 | 1 / 1 |
+| [turn-02-part-03.jsonl](turn-02-part-03.jsonl) | 154–168 | 7 | 2 / 2 |
+| [turn-02-part-04.jsonl](turn-02-part-04.jsonl) | 174–191 | 6 | 2 / 2 |
+| [turn-02-part-05.jsonl](turn-02-part-05.jsonl) | 192–260 | 31 | 10 / 10 |
+| [turn-02-part-06.jsonl](turn-02-part-06.jsonl) | 262–324 | 28 | 9 / 10 |
+| [turn-02-part-07.jsonl](turn-02-part-07.jsonl) | 328–394 | 30 | 10 / 10 |
+| [turn-02-part-08.jsonl](turn-02-part-08.jsonl) | 398–466 | 29 | 10 / 9 |
+| [turn-02-part-09.jsonl](turn-02-part-09.jsonl) | 467–531 | 28 | 9 / 9 |
+| [turn-02-part-10.jsonl](turn-02-part-10.jsonl) | 532–592 | 27 | 9 / 9 |
+| [turn-02-part-11.jsonl](turn-02-part-11.jsonl) | 593–684 | 40 | 13 / 14 |
+| [turn-02-part-12.jsonl](turn-02-part-12.jsonl) | 688–786 | 43 | 14 / 14 |
+| [turn-02-part-13.jsonl](turn-02-part-13.jsonl) | 790–874 | 36 | 12 / 12 |
+| [turn-02-part-14.jsonl](turn-02-part-14.jsonl) | 880–972 | 39 | 13 / 12 |
+| [turn-02-part-15.jsonl](turn-02-part-15.jsonl) | 973–994 | 9 | 3 / 3 |
+| [turn-02-part-16.jsonl](turn-02-part-16.jsonl) | 997–1040 | 18 | 6 / 6 |
+| [turn-02-part-17.jsonl](turn-02-part-17.jsonl) | 1041–1118 | 33 | 11 / 11 |
+| [turn-02-part-18.jsonl](turn-02-part-18.jsonl) | 1120–1149 | 10 | 3 / 3 |
+| [turn-02-part-19.jsonl](turn-02-part-19.jsonl) | 1150–1178 | 11 | 2 / 3 |
+| [turn-03-part-01.jsonl](turn-03-part-01.jsonl) | 1180–1225 | 18 | 5 / 4 |
+| [turn-03-part-02.jsonl](turn-03-part-02.jsonl) | 1227–1240 | 5 | 1 / 1 |
+| [turn-03-part-03.jsonl](turn-03-part-03.jsonl) | 1246–1251 | 3 | 1 / 1 |
+| [turn-03-part-04.jsonl](turn-03-part-04.jsonl) | 1260–1267 | 4 | 1 / 1 |
+| [turn-03-part-05.jsonl](turn-03-part-05.jsonl) | 1274–1280 | 3 | 1 / 1 |
+| [turn-03-part-06.jsonl](turn-03-part-06.jsonl) | 1281–1335 | 21 | 7 / 7 |
+| [turn-03-part-07.jsonl](turn-03-part-07.jsonl) | 1336–1414 | 32 | 10 / 10 |
+| [turn-03-part-08.jsonl](turn-03-part-08.jsonl) | 1416–1521 | 55 | 17 / 17 |
+| [turn-03-part-09.jsonl](turn-03-part-09.jsonl) | 1525–1629 | 52 | 16 / 16 |
+| [turn-03-part-10.jsonl](turn-03-part-10.jsonl) | 1631–1685 | 23 | 7 / 8 |
+| [turn-03-part-11.jsonl](turn-03-part-11.jsonl) | 1686–1717 | 15 | 5 / 5 |
+| [turn-03-part-12.jsonl](turn-03-part-12.jsonl) | 1721–1815 | 40 | 12 / 12 |
+| [turn-04.jsonl](turn-04.jsonl) | 1817–1827 | 6 | 0 / 0 |
+| [turn-05.jsonl](turn-05.jsonl) | 1829–1858 | 13 | 2 / 2 |
+| [turn-06-part-01.jsonl](turn-06-part-01.jsonl) | 1860–1897 | 15 | 4 / 3 |
+| [turn-06-part-02.jsonl](turn-06-part-02.jsonl) | 1901–1912 | 4 | 1 / 1 |
+| [turn-06-part-03.jsonl](turn-06-part-03.jsonl) | 1914–1960 | 21 | 7 / 7 |
+| [turn-06-part-04.jsonl](turn-06-part-04.jsonl) | 1961–2009 | 20 | 6 / 6 |
+| [turn-06-part-05.jsonl](turn-06-part-05.jsonl) | 2016–2040 | 11 | 3 / 4 |
+| [turn-06-part-06.jsonl](turn-06-part-06.jsonl) | 2044–2114 | 30 | 10 / 9 |
+| [turn-06-part-07.jsonl](turn-06-part-07.jsonl) | 2116–2187 | 27 | 8 / 9 |
+| [turn-06-part-08.jsonl](turn-06-part-08.jsonl) | 2191–2261 | 26 | 8 / 8 |
+| [turn-06-part-09.jsonl](turn-06-part-09.jsonl) | 2262–2345 | 33 | 11 / 10 |
+| [turn-06-part-10.jsonl](turn-06-part-10.jsonl) | 2347–2430 | 31 | 9 / 10 |
+| [turn-06-part-11.jsonl](turn-06-part-11.jsonl) | 2431–2433 | 2 | 0 / 0 |
+| [turn-07-part-01.jsonl](turn-07-part-01.jsonl) | 2435–2528 | 33 | 8 / 8 |
+| [turn-07-part-02.jsonl](turn-07-part-02.jsonl) | 2534–2600 | 26 | 8 / 7 |
+| [turn-07-part-03.jsonl](turn-07-part-03.jsonl) | 2601–2623 | 9 | 2 / 2 |
+| [turn-07-part-04.jsonl](turn-07-part-04.jsonl) | 2627–2639 | 6 | 2 / 2 |
+| [turn-07-part-05.jsonl](turn-07-part-05.jsonl) | 2644–2667 | 10 | 3 / 3 |
+| [turn-07-part-06.jsonl](turn-07-part-06.jsonl) | 2669–2676 | 4 | 1 / 1 |
+| [turn-07-part-07.jsonl](turn-07-part-07.jsonl) | 2680–2785 | 60 | 18 / 18 |
+| [turn-07-part-08.jsonl](turn-07-part-08.jsonl) | 2786–2852 | 37 | 11 / 11 |
+| [turn-07-part-09.jsonl](turn-07-part-09.jsonl) | 2854–2888 | 15 | 5 / 5 |
+| [turn-07-part-10.jsonl](turn-07-part-10.jsonl) | 2889–2922 | 15 | 5 / 5 |
+| [turn-07-part-11.jsonl](turn-07-part-11.jsonl) | 2924–2978 | 23 | 7 / 7 |
+| [turn-07-part-12.jsonl](turn-07-part-12.jsonl) | 2980–3001 | 8 | 2 / 3 |
+| [turn-07-part-13.jsonl](turn-07-part-13.jsonl) | 3002–3083 | 35 | 11 / 10 |
+| [turn-07-part-14.jsonl](turn-07-part-14.jsonl) | 3085–3127 | 20 | 5 / 6 |
+| [turn-08.jsonl](turn-08.jsonl) | 3129–3151 | 10 | 1 / 1 |
+| [turn-09-part-01.jsonl](turn-09-part-01.jsonl) | 3153–3180 | 11 | 2 / 2 |
+| [turn-09-part-02.jsonl](turn-09-part-02.jsonl) | 3181–3253 | 32 | 9 / 9 |
+| [turn-10-part-01.jsonl](turn-10-part-01.jsonl) | 3255–3294 | 16 | 4 / 3 |
+| [turn-10-part-02.jsonl](turn-10-part-02.jsonl) | 3297–3318 | 9 | 2 / 3 |
+| [turn-10-part-03.jsonl](turn-10-part-03.jsonl) | 3324–3345 | 10 | 3 / 3 |

@@ -1,0 +1,44 @@
+{
+  "kind": "Owner-authorized source-worktree dependency setup correction",
+  "authority": "Owner asks to record the installed-versus-source Pi dependency finding for future use and fix it now.",
+  "finding": "The installed Kit has pi-web-access, but this worktree selects its own source extension and previously lacked local dependencies. Native SDK fixtures used explicit installed-dependency aliases, so their PASS did not establish ordinary source extension loading.",
+  "status": "FIXED",
+  "scope": "Source-worktree dependency resolution, not whole-change completion or full live Paseo acceptance",
+  "operation": "npm install --ignore-scripts --package-lock=false --no-audit --no-fund",
+  "installedVersions": {
+    "pi-web-access": "0.27.0",
+    "@earendil-works/pi-coding-agent": "0.84.4"
+  },
+  "installation": {
+    "location": "Existing qualified source worktree node_modules",
+    "lifecycleScriptsRun": false,
+    "manifestChanged": false,
+    "lockfileCreated": false,
+    "dependenciesIgnoredByGit": true,
+    "installedKitChanged": false,
+    "manualCredentialOrPiSettingsEdits": false,
+    "warnings": "npm reported node-domexception deprecation warnings; no claim of a vulnerability audit"
+  },
+  "verification": {
+    "normalLoader": "PASS: one source extension, zero errors, no custom aliases or live model requests",
+    "loaderCapture": "windows-paseo-extension-loader-diagnostic-v2.json",
+    "registeredTools": ["bash", "web_search", "web_read", "osgk_isolated_review"],
+    "earlierLoaderFailurePreserved": "windows-paseo-extension-loader-diagnostic-v1.json",
+    "focusedPlatformDistributionDocumentationTests": "PASS: 11/11",
+    "strictOpenSpecValidation": "PASS",
+    "diffCheck": "PASS",
+    "postCorrectionLivePaseoRecheck": "NOT TESTED: no session restarted or live conversation automatically retried"
+  },
+  "durableGuidance": {
+    "canonicalOwner": "README.md#source-pi-extension-development",
+    "consumer": "docs/testing.md: source qualification warning links to canonical setup",
+    "message": "Prepare dependencies in the selected source worktree; ordinary loader proof is separate from aliased fixtures. Already-running sessions need authorized normal reload/restart to pick up a previously failed extension."
+  },
+  "limits": {
+    "priorDirtAndFailedEvidencePreserved": true,
+    "taskClosureOrIndependentReviewClaimed": false,
+    "publicationOrAcceptanceClaimed": false,
+    "newCheckpointCreated": false
+  },
+  "writingReconciliation": "README source setup and testing warning were rewritten with action-first, shorter wording. Correction evidence and handoff separate loader PASS from unperformed live requalification. Exact commands, versions, registered tool identifiers and authority/qualification limits were retained; no unresolved target."
+}

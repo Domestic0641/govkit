@@ -3,7 +3,7 @@ context: |-
   validation, and archive mechanics. When a Governance Kit workflow is
   active, its governed frame and wrapper retain authority, lifecycle routing,
   review, acceptance, evidence, roadmap, and checkpoint ownership. Canonical
-  requirements remain in root AGENTS.md, .openspec-kit/GOVERNANCE.md, the
+  requirements remain in root AGENTS.md, .openspec-kit/standards/governed-routing.md, the
   applicable standards selected there, and the active osgk-* wrapper; this
   context summarizes rather than replaces those owners. Context and artifact
   rules are prompt-level constraints, and operation guidance is advisory;

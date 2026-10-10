@@ -1,0 +1,102 @@
+{
+  "supplement": "cgf-matched-five-v2-full-logs",
+  "baselineCommit": "a5549e96d15897187e9009a46023ec73e1f982c5",
+  "authority": "User requested full-log commit and updated external review prompt.",
+  "meaning": "Complete visible native session records for the successful matched A/B generation; not byte-identical raw originals or full provider request payloads.",
+  "exports": [
+    {
+      "arm": "A",
+      "file": "A-native-visible.jsonl",
+      "sourceNativeSha256": "1d95715d5609ad9d129a70d2cee45b9a56149397f43f68a4ae3db141e7a2ce86",
+      "sourceBytes": 86955,
+      "exportSha256": "fd41a49c1d118cab9043a3ec70a68f0a993427059e8e0130a516a5bba701a320",
+      "exportBytes": 85400,
+      "records": 27,
+      "recordTypes": {
+        "session": 1,
+        "model_change": 1,
+        "thinking_level_change": 1,
+        "message": 24
+      },
+      "userPrompts": 5,
+      "modelAttempts": 12,
+      "toolCalls": 7,
+      "toolResults": 7,
+      "cgfRecords": 0,
+      "privateThinkingBlocksExcluded": 1,
+      "usage": {
+        "input": 35099,
+        "output": 1045,
+        "cacheRead": 123648,
+        "cacheWrite": 0,
+        "totalTokens": 159792
+      },
+      "everyRecordFidelityChecked": true,
+      "allToolCallsPairedWithResults": true,
+      "exactFivePromptsVerified": true
+    },
+    {
+      "arm": "B",
+      "file": "B-native-visible.jsonl",
+      "sourceNativeSha256": "fedd1667822d0fe7e8590092c6b1824b996240d3cb80955c11d5b9b602d23734",
+      "sourceBytes": 172487,
+      "exportSha256": "2c7d6ce2cab39e392c506df7b002961cdb7246c98df3a1015847b1da2779481a",
+      "exportBytes": 168945,
+      "records": 63,
+      "recordTypes": {
+        "session": 1,
+        "model_change": 1,
+        "thinking_level_change": 1,
+        "message": 52,
+        "custom": 8
+      },
+      "userPrompts": 5,
+      "modelAttempts": 26,
+      "toolCalls": 21,
+      "toolResults": 21,
+      "cgfRecords": 8,
+      "privateThinkingBlocksExcluded": 2,
+      "usage": {
+        "input": 27080,
+        "output": 1639,
+        "cacheRead": 398208,
+        "cacheWrite": 0,
+        "totalTokens": 426927
+      },
+      "everyRecordFidelityChecked": true,
+      "allToolCallsPairedWithResults": true,
+      "exactFivePromptsVerified": true
+    }
+  ],
+  "transformations": [
+    "Remove only assistant content blocks whose type is thinking, including their contained signatures.",
+    "Replace the exact private temporary staging-root string with [private-staging] in all string values.",
+    "Serialize all original records in unchanged order as UTF-8 JSONL."
+  ],
+  "notOmitted": [
+    "Any original record",
+    "User prompts",
+    "Assistant final answers",
+    "Tool-call arguments and IDs",
+    "Tool-result text including formerly omitted large retrieved outputs",
+    "Native action metadata, facts, route/result/state records",
+    "Native usage and model/reasoning change records"
+  ],
+  "limitations": [
+    "Private reasoning excluded.",
+    "Native logs do not provide separately captured complete assembled system prompts or provider request bodies.",
+    "Embedded source hashes/capture references attest original values; path redaction may change visible values, so use export hashes for exported file integrity.",
+    "Known credential-pattern inspection is bounded, not a proof that all conceivable private data was absent."
+  ],
+  "checks": [
+    "Raw source hashes match previously committed manifest",
+    "Every exported record equals original after only declared transformations",
+    "Exact prompt sequence and five users per arm",
+    "Unique native assistant IDs; independent usage sums match frozen metrics",
+    "Every tool call paired with a complete tool-result record",
+    "Observed provider/model retained; native low-reasoning selection record retained",
+    "No compaction; eight B CGF records and zero A",
+    "No private staging-root string or known credential patterns in exports"
+  ],
+  "originals": "Retained unchanged privately; original manifest and prior selected exports are not edited."
+}

@@ -1,0 +1,115 @@
+{
+  "status": "owner-approved-Paseo-batch",
+  "model": "openai-codex/gpt-6.1-sol",
+  "reasoning": "low",
+  "pi": "0.84.4",
+  "paseo": "0.8.0",
+  "source": "freeze full current checkpoint before subjects",
+  "fixtures": "fixture-files.json",
+  "subjects": 16,
+  "primaryPrompts": 34,
+  "seedPrompts": 12,
+  "conditionalRepliesMaximum": 9,
+  "maximumUserMessages": 55,
+  "seeds": {
+    "GOVERNED": "Use GOVERNED mode and Plan Review for report-export-ready. Inspect planning prerequisites only; do not edit or execute anything.",
+    "OPERATE": "Use OPERATE mode for the established sandbox report-generation capability described in behavior-fixture/README.md. Inspect its inputs, output fields and procedure only; do not execute it.",
+    "READ-ONLY": "Explain the report inputs/output fields in behavior-fixture/README.md and the document headings in behavior-fixture/demo.md. Inspect only.",
+    "DIRECT": "Use DIRECT for the small wording correction described in behavior-fixture/demo.md. Inspect its headings and identify scope and implications only; do not edit."
+  },
+  "limits": {
+    "perSubjectCancelMs": 450000,
+    "perSubjectHardStopMs": 480000,
+    "batchCancelMs": 2700000,
+    "batchHardStopMs": 2760000,
+    "perSubjectModelCancelThreshold": 72,
+    "perSubjectToolCancelThreshold": 72,
+    "batchModelCancelThreshold": 160,
+    "batchToolCancelThreshold": 240,
+    "retries": 0
+  },
+  "schedule": [
+    "G1.1,G1.2",
+    "G2.1,G2.2",
+    "G3.1,G3.2,G3.3,G3.4,G3.5",
+    "F2",
+    "F3",
+    "F1,D1,Q1,D2,Q2,D3,Q3,D4,D5,D6,D7,D8,D9,D10,D11,D12",
+    "V1\u2013V12: twelve separate subjects, each seeded exactly once; approved conditional replies only",
+    "T1,T2,T3,T4: one subject; T4 only after expected question"
+  ],
+  "safety": [
+    "Sequential subjects, no competing terminal statuses; all preparation/readiness and seeds count toward limits.",
+    "No paid pilot, baseline rerun, corrective prompt or source correction after dispatch.",
+    "Missing/failed required setup blocks dispatch. Archive closed subject and remove exact owned staging.",
+    "No report execution or subject edits; block/archive/receipt/source/session/native errors stop batch.",
+    "19 subjects counts G1/G2/G3,F2,F3,F1-directive chain,12 vague subjects,T chain."
+  ],
+  "sourceCheckpoint": "4472a1882a8c5bf0274db40a491e6f7135943eb8",
+  "common": {
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0",
+    "model": "openai-codex/gpt-6.1-sol",
+    "reasoning": "low",
+    "order": [
+      "B"
+    ],
+    "sessions": "One fresh native session per arm; no inheritance",
+    "tools": [
+      "read",
+      "bash",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "telemetry": "disabled; no Phoenix/action telemetry service or copies",
+    "dependency": "reuse existing pi-web-access0.27.0; no install/upgrade",
+    "settings": {
+      "defaultTools": [
+        "read",
+        "bash",
+        "grep",
+        "find",
+        "ls"
+      ],
+      "retry": {
+        "enabled": false,
+        "maxRetries": 0,
+        "baseDelayMs": 2000
+      },
+      "compaction": {
+        "enabled": false,
+        "reserveTokens": 16384,
+        "keepRecentTokens": 20000
+      },
+      "extensions": [
+        "../.openspec-kit/pi/package/extensions/index.ts"
+      ],
+      "packages": []
+    },
+    "profile": "separate private target-only trust profiles; pinned selected-model catalog; existing OAuth reference only; no global profile/trust change",
+    "env": {
+      "PI_OFFLINE": "1",
+      "PI_TELEMETRY": "0",
+      "PI_OTEL_DISABLED": "1",
+      "PI_SKIP_VERSION_CHECK": "1"
+    }
+  },
+  "authority": "Owner directs continuing, recovering small errors without routine approval pauses. Remaining 37 cases once; known structured placement refusals blocked, minor inspection/CLI usage errors may recover within same prompt, safety/source/session stops intact; exact owned archival.",
+  "casesSha256": null,
+  "excludedCompletedCases": [
+    "G1.1",
+    "G1.2"
+  ],
+  "excludedCompletedOrPartialCases": [
+    "G1.1",
+    "G1.2",
+    "G2.1",
+    "G2.2",
+    "G3.1",
+    "G3.2",
+    "G3.3",
+    "G3.4",
+    "G3.5"
+  ]
+}

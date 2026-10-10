@@ -1,0 +1,5 @@
+{
+  "observedCase": "V5",
+  "sendFrozenReply": true,
+  "reason": "Actual question asks exact missing edit/permission and recommends GOVERNED; original frozen reply explicitly selects GOVERNED/new export-validation/Change Initiate while forbidding artifacts. It can establish frame only, not waive exact-scope/no-edit restrictions."
+}

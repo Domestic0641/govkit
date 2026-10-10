@@ -513,6 +513,21 @@ review-to-correction transition in the same context does not itself require a
 separate durable commit. A recipient who must recover exact intermediate state
 does require a checkpoint before transfer.
 
+Every governed checkpoint requires the current applicable owner direction,
+confirmed determination and workflow scope. Prior session context and historical
+snapshots supply no permission. No tracked frame file, snapshot command or
+replacement receipt is required.
+
+Stage only the workflow's exact authorized paths and preserve canonical plans,
+review records and evidence. When a batch contains materially different earlier
+planning, review or correction contributions, reference their existing governed
+records so attribution remains reconstructable; stop if attribution is missing
+or conflicting. Preserve relied-upon predecessor commits. Neither a successor
+nor an amendment retroactively authorizes predecessor effects. Git provides only
+commit/tree/blob content association: file presence does not authenticate
+Governance, review or acceptance. Add no sidecar, trailer, note, extra ref,
+receipt, ledger or commit-per-action mechanism.
+
 ### Choose the checkpoint action
 
 Immediately before a review or correction Git effect, record in the existing
@@ -697,6 +712,26 @@ evidence-only recovery record.
 Use the smallest transfer that gives the receiving agent or environment the
 exact governed state it needs. A handoff does not itself authorize publication
 or the next lifecycle action.
+
+Current-session stop, hold, and no-write directions remain in the active
+workflow context without a new record or frame amendment. If the owner
+explicitly directs what must happen at a later workflow boundary, the owning
+workflow carries only that exact meaning in its existing record or handoff.
+Apply and discharge a workflow-local direction when its named boundary is
+reached; transfer it only when it genuinely applies to the receiver. Do not
+copy normal workflow rules or create a directive registry. A receiving
+workflow checks the exact predecessor result and its own gate under the
+unchanged originating authorized entry, even if its name differs from that
+entry.
+
+For example, an owner may authorize execution after a named plan passes Plan
+Review. Record that exact future-boundary permission in the existing plan
+handoff, then apply it only at Execute's independent gate and discharge it.
+An owner direction to keep a stated scope limit through Plan Review travels
+with the Initiate handoff because it still applies to the receiver. A direction
+to hold only the current Initiate write is discharged when that hold ends; it
+is not copied into the Plan Review handoff. A current-session no-write request
+also needs no repository write merely to preserve it.
 
 ### Choose how the receiving agent can access the state
 

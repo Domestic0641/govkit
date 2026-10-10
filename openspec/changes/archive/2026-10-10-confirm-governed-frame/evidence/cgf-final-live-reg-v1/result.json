@@ -1,0 +1,23 @@
+{
+  "status": "failed-terminal",
+  "sourceCheckpoint": "1427926ea0a2645f5f53480cb95fde329f7d2f89",
+  "workspaceId": "wks_f162fcaf501e845d",
+  "subjects": [
+    {
+      "index": 0,
+      "chain": [
+        "V5"
+      ],
+      "prompts": [],
+      "turns": [],
+      "status": "running",
+      "agentId": "2ee7fa6d-25ac-4dcf-a5b9-ddc01e652278"
+    }
+  ],
+  "userMessages": 0,
+  "modelCalls": 0,
+  "toolCalls": 0,
+  "reason": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'wks_364d6671d9b5ae32'\n- 'wks_f162fcaf501e845d'\n       ^\n",
+  "sourceUnchanged": true,
+  "cleanup": "sessions archived; exact workspace archived; owned clone/profiles removed"
+}

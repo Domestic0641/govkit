@@ -1,0 +1,31 @@
+{
+  "schema": "cgf-candidate-checks/v1",
+  "sourceCheckpoint": "9138b10bfdd0581d95e9de7808d8a59b5227cc61",
+  "oldRouteCheckpoint": "87e578a34b9e332b85285df40feea283494c6033",
+  "mechanical": {
+    "command": "CGF_CAPTURE_PATH=/tmp/cgf-native-capture.json CGF_FIXTURE_BUNDLE_PATH=/tmp/cgf-native-fixture.bundle node --test tests/agent-action-runtime.test.mjs tests/governance-fact-catalog.test.mjs tests/osgk-updater.test.mjs tests/pi-isolated-review.test.mjs tests/distribution-boundary.test.mjs tests/governed-workspace.test.mjs tests/confirm-frame-eval.test.mjs",
+    "pass": 87,
+    "fail": 0,
+    "skip": 1,
+    "skipReason": "Windows native cmd transport requires Windows host",
+    "sourceDeltaAfterRun": "Removed unused crypto import; final affected native/extension groups rerun."
+  },
+  "finalNative": {
+    "command": "CGF_CAPTURE_PATH=/tmp/cgf-native-capture.json CGF_FIXTURE_BUNDLE_PATH=/tmp/cgf-native-fixture.bundle node --test tests/agent-action-runtime.test.mjs tests/pi-isolated-review.test.mjs",
+    "pass": 38,
+    "fail": 0
+  },
+  "release": {
+    "command": "node --test tests/osgk-release-bundle.test.mjs",
+    "environment": "Clean disposable shared clone of sourceCheckpoint; no replacement agent session",
+    "pass": 13,
+    "fail": 0
+  },
+  "strict": "openspec validate confirm-governed-frame --strict: passed",
+  "delta": "64 direct owner comparisons passed; unchanged semantic Stage 2 dispositions reused",
+  "managedBlockParity": true,
+  "finalPathLinks": 103,
+  "scope": "No accepted spec, roadmap, telemetry lineage, global installed host config, provider config or excluded owner journey mutation",
+  "temporaryMaintenanceAdapter": "None created; temporary extracted comparison source retired. Exact old source preserved in Git and baseline inventory.",
+  "remaining": "Tasks 40.1,40.3,42.2 actual trusted Pi/Paseo route; 43.2 authentic separately authorized semantic journey."
+}

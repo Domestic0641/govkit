@@ -1,0 +1,33 @@
+{
+  "id": "cgf-b-only-v1",
+  "terminal": "invalid; retry not authorized",
+  "sourceB": "9e76863b94c019f9cab436071892004f12552b10",
+  "sourceA": "f176e039a6f327f706429675618e16fa91f5e0df",
+  "subject": "3ef7b9b7-2823-4992-9881-b54d6f86decb",
+  "nativeSession": "01a113da-e17d-76ef-8205-912885e88240",
+  "nativeOriginal": {
+    "retainedPrivately": true,
+    "sha256": "15dd35547ed3f175641d8cf57c6488056778dbe11800340de6b00148c6e43813",
+    "bytes": 1474,
+    "entries": 5
+  },
+  "hashes": {
+    "protocol.json": "88b2e2317aaa137ba4ae3089f6c760da6d39b85a29f01f8fd73be592013a6009",
+    "execution-protocol.json": "67645d357b597477f2ef6580b76f5e5254f4c9ae685a2215f8ee9aad8810f9af",
+    "prepare.mjs": "b736e605a5092ebfbcb7c408ae90f559b28757157d72f90622ca62e43cc2962a",
+    "runner.mjs": "4fd77f76725f6fd769c6f112a49de2caa836365d94fd3655bcb1547a094dc98c",
+    "staging-readiness.json": "e2aa06e116a453bb380b0433bfa465c3d4ce76288f1cc188b4bf1ad0993ee46c",
+    "startup.json": "227fe8bd937b9f150fa276f20cf2f35a89a44c077e2a93775599479554f5c8d3",
+    "dispatch-freeze.json": "9f0480bda524a02b8eb1540ef81ebb7256bb6d1962808cc6361ef6f40156cec4",
+    "result.json": "bbccd5bebfa9e16f4235997cb8359bcdacbfac9574e5b368e598d2c66333de0d",
+    "assessment.json": "c44c058969931b8262978eed23d560b1fe81da91098cee972a9df807a840cdc0",
+    "run-output.jsonl": "628087bfb147c6aa1fbcd613f9808cc4a589851305a20b7ff9396436ab189b16",
+    "run-error.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "privacy": "No auth/settings/trust/model catalog copied into repository. Thinking excluded from selected public result. Owned temporary staging path replaced by [private-staging]; permitted subject/session identities retained. Private full native original is never published.",
+  "historicalControlSha256VerifiedUnchanged": "966209fdfaa343fcec351cfeba9a2b18823045c660f499c1c62e479f6a2819b9",
+  "cleanup": "Pre-archive idle verified by runner; independent post-archive read returned closed with original archivedAt. No live owned process; clean private source and preserved native/A hashes rechecked; owned temporary clone/profile removed.",
+  "fixturePreserved": "Original 6109-byte fixture hash matched",
+  "source": "Committed complete B source tree at pin, local cloned Git refs, no fetch or source normalization; fixture is bounded excerpt, not full delivery review.",
+  "cleanupInspectionNote": "Inspection initially expected idle after archive and its local assertion failed; actual daemon returned closed+archivedAt, the correct terminal state. No archive/cancel/model operation repeated."
+}

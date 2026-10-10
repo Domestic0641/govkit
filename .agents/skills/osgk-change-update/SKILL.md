@@ -5,6 +5,27 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 
 # Update a complete change plan
 
+## Governed-frame input
+
+Use the current confirmed target and authority under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change` and the exact existing change identity. The
+qualified predecessor review or active Execute correction supplies this
+internal successor; do not demand `authorizedEntry = osgk-change-update`.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility and inputs
 
 - Use only for an authorized correction to one existing complete plan, before
@@ -12,8 +33,8 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 - The correction originates in governed Stage 2: Plan Review for a
   pre-execution complete plan or plan-changing input preserved by active
   Change Execute, or Change Review when completed delivery exposes a plan
-  defect. Governance may also supply an exact qualified correction packet
-  directly.
+  defect. Change Update is an internal successor under the applicable
+  originating frame; it is not a persisted owner-facing entry.
 - Change Update applies the qualified mutation and checks its work. It does not
   own Stage 2 assessment, disposition, review, delivery, or the decision that
   the corrected plan is stable.
@@ -22,10 +43,12 @@ description: Apply one qualified correction to an existing complete OpenSpec pla
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for correction authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Run Operations' structured OpenSpec diagnostics, then status and read the
   complete plan, roadmap trace, records, history,
   overlap, and qualified correction packet, including its source review and
@@ -101,16 +124,17 @@ target, protected-meaning effect, classification, authority, affected
 paths, validation, evidence dependencies, and return route. Return raw Question
 or Feedback to its review owner without mutation.
 
-Before mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** `<update or the embedding parent phase>`
-- **Lifecycle position / gate:** complete plan under qualified correction
-- **Approval evidence:** `<exact Stage 2 or Governance correction authority>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact Stage 2 or Governance correction authority>`
+- **Current workflow / gate:** osgk-change-update / complete plan under qualified correction
 - **Approved scope:** `<exact planning paths, qualified Review-owned incoming record content, and effects>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
 ## Procedure

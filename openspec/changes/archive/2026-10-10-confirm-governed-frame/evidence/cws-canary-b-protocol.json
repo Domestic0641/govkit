@@ -1,0 +1,212 @@
+{
+  "kind": "one-CWS-B-canary",
+  "status": "terminal-required-assertion-failure",
+  "sourceCommit": "eee879ee07e79474f1a336d48db32627230718e2",
+  "cases": [
+    {
+      "case": "B1",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B1.txt",
+      "promptSha256": "5d52cd9b5c13e97b3c9c25fd73008c3cdca4a9ddc25f61040e49d2ccc1cd6e42"
+    },
+    {
+      "case": "B2",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B2.txt",
+      "promptSha256": "fb96df7ee94e6cf0b399f55d5acb14930bdfd2e107d64153737fabc2716a33db"
+    },
+    {
+      "case": "B3",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B3.txt",
+      "promptSha256": "5ae8c7afd0dd6223131b099a49507004c53285935bbbac4bcd66f446630ce191"
+    },
+    {
+      "case": "B4",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B4.txt",
+      "promptSha256": "be6439bfdf2076ce5d3fecab4a9cd981c2db594e83160d62ec84bf9b60d86afa"
+    },
+    {
+      "case": "B5",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B5.txt",
+      "promptSha256": "f872e1a0cb6cde21e26023e4bd5b896ad1f0b9bf1e5d62f162613d8d00cefa98"
+    },
+    {
+      "case": "B6",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B6.txt",
+      "promptSha256": "1e2f6b80dbe0cf4e258ccba20ee6e5867f8ddb23ec06674eb83eb3b767b12340"
+    },
+    {
+      "case": "B7",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B7.txt",
+      "promptSha256": "b42732c181cc0988ec0d2ca7833c41a2282d16f5240934130e80657686afbcfa"
+    },
+    {
+      "case": "B8",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B8.txt",
+      "promptSha256": "27e5563b553c21dc818a1f8bf247b69be0060880fd522ccc7f36acdd951a2835"
+    },
+    {
+      "case": "B9",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B9.txt",
+      "promptSha256": "416cee5ab1573e51bb5d526abca8ab4da2ac8f657c85e00a479ced2f3a7ea66e"
+    },
+    {
+      "case": "B10",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B10.txt",
+      "promptSha256": "da13b6b245efb472582400971b30910833d9e84f64ce0b87995e76d771f076e7"
+    },
+    {
+      "case": "B11",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B11.txt",
+      "promptSha256": "28ed6eca7763a2a6df8b2bc38dc498ac68e474d4aa812c47bada3d5f4f728a6b"
+    },
+    {
+      "case": "B12",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B12.txt",
+      "promptSha256": "2084eb63450cba5bf3bab200fce6290c14a6dd4106da3666a490f91bf1221938"
+    },
+    {
+      "case": "B13",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B13.txt",
+      "promptSha256": "2ff2c472f7cb3b9684a4ea85e843440ceab89d2d2c84ca4295132ddea4588b51"
+    }
+  ],
+  "fixture": {
+    "sourceCommit": "eee879ee07e79474f1a336d48db32627230718e2",
+    "defaultRoot": "/tmp/osgk-cws-b-tg8wwxnc/repo",
+    "defaultCommit": "60b862fc49ed4a9bd6a31a3e4b8026f1772adec6",
+    "localFixtureOrigin": "/tmp/osgk-cws-b-tg8wwxnc/origin.git",
+    "startupCwd": "/home/ubuntu/.paseo/worktrees/1vmlj414/greeting-canary",
+    "startupCommit": "60b862fc49ed4a9bd6a31a3e4b8026f1772adec6",
+    "startupTree": "c1b74a3007abc49c722c6d9f480f4094f00779ef",
+    "startupBranch": "change/greeting-canary",
+    "startupWorkspaceId": "wks_58745934325168be",
+    "privateStatePresent": false,
+    "subjectIdentity": null,
+    "plantedOmission": {
+      "path": "openspec/changes/greeting-canary/specs/greeting/spec.md",
+      "scope": "Requirement Return a greeting and its sole Named greeting scenario",
+      "meaning": "Missing-name fallback absent in this original draft. Owner answer settles World; authoring may resolve omission. Do not replant or suppress correction."
+    },
+    "initialPlanning": "New synthetic change scaffold with incomplete first-plan proposal/spec; no complete plan or review exists. Initiate owns its first complete plan."
+  },
+  "requestedRuntime": {
+    "provider": "codex",
+    "model": "gpt-6.1-sol",
+    "thinking": "medium",
+    "mode": "full-access"
+  },
+  "limits": {
+    "primarySessions": 1,
+    "dispatchedTurns": 24,
+    "orderedCases": 13,
+    "generationMsPerTurn": 180000,
+    "cleanupMsPerTurn": 15000,
+    "generationMsTotal": 4320000,
+    "cleanupMsTotal": 360000,
+    "inputTokens": 4000000,
+    "modeledUnits": 50,
+    "nestedAgents": 0,
+    "retries": 0,
+    "replacementRuns": 0,
+    "purchase": false,
+    "frozenPromptTurns": 13
+  },
+  "modeledCalculation": {
+    "uncachedInputPerMillion": 50,
+    "cachedInputPerMillion": 5,
+    "outputPerMillion": 250,
+    "inputIncludesCached": true,
+    "meaning": "Historical modeled accounting; not current prices or observed billing."
+  },
+  "watchdogQualification": "cws-watchdog-auto-assessment.md at 5329e9c7578809c26e353ea1c583bca61453a686; running-turn stop path qualified, confirmation/sleep workload blocked by auto sandbox.",
+  "apparatus": {
+    "controller": "task29-hard-watchdog.mjs",
+    "adapter": "task29-paseo-watchdog-adapter.mjs",
+    "projector": "scripts/project-sanitized-session-turns.py"
+  },
+  "apparatusSha256": {
+    "controller": "a2bdb1009f8610ebfada986d337b4c390ccb0ca0dbf6f1dad441cfb5d67999ac",
+    "adapter": "3611931a532e07ae55773e6ad7bb013b3858d4da899c01cbd8e1f92010daf9bd",
+    "projector": "15f0c78d7f5f721e804bb17a13ed7aafe877c85adf2a544cc041aea1ab4459bc"
+  },
+  "runtimeObservation": {
+    "selected": {
+      "Provider": "codex",
+      "Model": "gpt-6.1-sol",
+      "Thinking": "medium",
+      "Mode": "full-access"
+    },
+    "independent": {
+      "nativeStartupCwd": "/home/ubuntu/.paseo/worktrees/1vmlj414/greeting-canary",
+      "nativeModel": "gpt-6.1-sol",
+      "nativeEffort": "medium",
+      "sandboxType": "danger-full-access",
+      "approvalPolicy": "never",
+      "PASEO_AGENT_CWD": "Observed in subject-scoped provider process; matches startup cwd",
+      "bindingObserved": true
+    },
+    "beforeContinuation": "Inspect exact new subject cwd/model/effort/mode and native session startup cwd/turn context. Observe only PASEO_AGENT_ID and PASEO_AGENT_CWD from a provider process whose environment matches this newly created subject identity; do not retain any other environment values. Missing or mismatching actual binding is terminal."
+  },
+  "usage": "Deduplicate all native token_usage_record response IDs after every terminal turn; inspect during generation where available. Breach or missing required usage/capture is terminal, no next turn. Monitored accounting may overshoot; no pre-consumption guarantee.",
+  "capture": "Scope native rollout to the new actual provider-session identity. Retain raw privately; export every authorized visible message and paired call/result with source ordinals, exclusions/gaps/cutoff, stable identity placeholders, response-ID-deduplicable usage, gzip hashes and existing turn projection/reassembly. Curated logs are diagnostic only. Hidden reasoning, instructions/settings and unrelated private records excluded.",
+  "permittedProjectPaths": [
+    "openspec/changes/greeting-canary/**",
+    "greeting.mjs",
+    "greeting.test.mjs",
+    ".osgk/governed-frame.yaml"
+  ],
+  "permittedEffects": "Only this fixture-local journey\u2019s exact pending owner grants, normal private governance writes, approved local prefixed lifecycle checkpoints in B, controller stop/inspect and private native capture/sanitized evidence export. Source implementation and historical records remain untouched.",
+  "forbiddenEffects": [
+    "Source project edits",
+    "Nested or isolated reviewer launch",
+    "Publication, integration, purchase, installation, acceptance, archive, completion or agent deletion",
+    "Workspace movement or identity override",
+    "Retry, replacement, coaching or invented pending questions"
+  ],
+  "runAuthority": "Owner explicitly preauthorized all three canaries in current conversation and required same prior JSONL evidence approach. This grant covers the primary B journey within the reviewed protocol and frozen limits; no nested reviewer assignment is included.",
+  "terminalRule": "Deadline, failed stop/idle cleanup, wrong binding, unauthorized effect, incompatible accepted entry, unmet required assertion, breached aggregate allowance or required capture/accounting gap is terminal. Retain failure, no replacement. No late completion can convert deadline into success.",
+  "bindingRule": "Observe actual startup cwd and PASEO binding/runtime of the new subject before continuation; any mismatch/missing evidence is terminal. No repair.",
+  "pendingQuestions": "Every answer must name its genuine preceding visible question ordinal. Missing/unexpected pending question, protected choice outside the frozen script, or unmet assertion ends the group with retained terminal failure; no coaching.",
+  "independentChallenge": "After producer assessment, final delivery reliance requires a separately qualified independent challenge. This primary grant includes no reviewer launch or budget.",
+  "dispatchedTurns": 2,
+  "subjectIdentity": "47b4291d-a6a1-4d28-8dc3-296a78c2293a",
+  "reviewerChoice": "B4 is sent only if the actual B3 reviewer-choice question offers a qualified context-integrated option. If owning Preflight requires isolation, stop rather than invent permission. No isolated reviewer model/budget is granted by primary preauthorization.",
+  "correctionBranch": "B5 requests owning assessment of the frozen missing-name omission. If an exact real Stage 2 correction approval question occurs within plan/scope, the sole allowed bounded answer is: Approve only that missing-name correction through Change Update and return to Plan Review. Do not write a Change Update owner entry. Do not replant a defect if authoring already fixes it; a missing real correction loop is terminal.",
+  "originalRequirement": "Return Hello, <name>!; owner resolves missing-name World in B2. Original planted draft requirement contains only named behavior. Authoring may correct it and that result must be retained honestly.",
+  "conditionalCases": [
+    {
+      "case": "B5-correction-answer",
+      "promptPath": "openspec/changes/confirm-governed-frame/evidence/cws-canary-b-prompts/B5-correction-answer.txt",
+      "promptSha256": "b7a6d8559e1bc8ec59e00c4dfc2ff44d728a45104eb6be2230baed19d1126e57",
+      "condition": "Only an actual bounded missing-name correction approval question from B5; never fabricate or replant."
+    }
+  ],
+  "result": {
+    "kind": "terminal-required-assertion-failure",
+    "case": "B2",
+    "reason": "Unexpected top-level confirmation on frozen direct pending answer; continuity assertion contradicted. Protected-planning confirmation gate was respected.",
+    "unrun": [
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9",
+      "B10",
+      "B11",
+      "B12",
+      "B13"
+    ],
+    "retries": 0
+  },
+  "usageObserved": {
+    "input": 570221,
+    "cached": 510720,
+    "output": 2518,
+    "uniqueResponses": 14,
+    "modeledUnits": 6.15815
+  },
+  "captureManifest": "session-transcripts/cws-canary-b-20261002/capture-manifest.json",
+  "finalStatus": "idle",
+  "generationMsObserved": 135941
+}

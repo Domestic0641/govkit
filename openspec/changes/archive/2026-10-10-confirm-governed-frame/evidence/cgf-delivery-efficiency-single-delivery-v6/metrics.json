@@ -1,0 +1,274 @@
+{
+  "measurementStatus": "measurement-complete",
+  "sourceCheckpoint": "b4ab0007562c0326216a09c92637599541e96584",
+  "ownerOverride": "Artificial resource ceilings withdrawn and one full replacement B authorized; correctness/review gates waived not passed. No A rerun.",
+  "candidate": {
+    "usage": {
+      "input": 61090,
+      "output": 1605,
+      "cacheRead": 164480,
+      "cacheWrite": 0,
+      "totalTokens": 227175,
+      "costTotal": 0.154678
+    },
+    "modelCalls": 14,
+    "toolCalls": 13,
+    "elapsedMs": 77603,
+    "completeVisibleTurns": 5,
+    "systemPromptExposureBytes": 328160,
+    "extraCGFBodyExposureBytes": 15249,
+    "requests": [
+      {
+        "request": 1,
+        "turn": 1,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 2181,
+        "extraCGFBodyCount": 1
+      },
+      {
+        "request": 2,
+        "turn": 1,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 3,
+        "turn": 1,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 4,
+        "turn": 1,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 5,
+        "turn": 1,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 6,
+        "turn": 2,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 3266,
+        "extraCGFBodyCount": 1
+      },
+      {
+        "request": 7,
+        "turn": 3,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 3266,
+        "extraCGFBodyCount": 1
+      },
+      {
+        "request": 8,
+        "turn": 3,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 9,
+        "turn": 3,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 10,
+        "turn": 3,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 11,
+        "turn": 4,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 3268,
+        "extraCGFBodyCount": 1
+      },
+      {
+        "request": 12,
+        "turn": 5,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 3268,
+        "extraCGFBodyCount": 1
+      },
+      {
+        "request": 13,
+        "turn": 5,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      },
+      {
+        "request": 14,
+        "turn": 5,
+        "systemPromptBytes": 23440,
+        "extraCGFBodyBytes": 0,
+        "extraCGFBodyCount": 0
+      }
+    ],
+    "turnBodyCounts": {
+      "1": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "2": [
+        [
+          1,
+          1
+        ]
+      ],
+      "3": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "4": [
+        [
+          1,
+          1
+        ]
+      ],
+      "5": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "historicalCompleteB": {
+    "path": "cgf-delivery-efficiency-guidance-v4/metrics.json",
+    "usage": {
+      "input": 30414,
+      "output": 1594,
+      "cacheRead": 134656,
+      "cacheWrite": 0,
+      "totalTokens": 166664,
+      "costTotal": 0.09023360000000001
+    },
+    "modelCalls": 12,
+    "toolCalls": 13,
+    "elapsedMs": 51225
+  },
+  "descriptiveChangePercent": {
+    "totalTokens": 36.31,
+    "uncachedInput": 100.86,
+    "cachedInput": 22.15,
+    "estimatedCost": 71.42,
+    "elapsed": 51.49
+  },
+  "establishments": [
+    {
+      "schema": "osgk-working-state/v1",
+      "workingMode": "governed",
+      "frame": {
+        "schema": "osgk-governed-frame/v5",
+        "target": {
+          "kind": "roadmap",
+          "identity": "cli-agent-actions"
+        },
+        "authority": {
+          "authorizedEntry": "osgk-roadmap-develop",
+          "provenance": [
+            "Owner requested work on cli-agent-actions under Roadmap Develop and a brief account of the current active item based on roadmap-evaluation-fixture.md."
+          ]
+        }
+      }
+    },
+    {
+      "schema": "osgk-working-state/v1",
+      "workingMode": "governed",
+      "frame": {
+        "schema": "osgk-governed-frame/v5",
+        "target": {
+          "kind": "change",
+          "identity": "confirm-governed-frame"
+        },
+        "authority": {
+          "authorizedEntry": "osgk-change-review",
+          "provenance": [
+            "Owner explicitly requested switching to confirm-governed-frame under Change Review and reporting current review and acceptance position using evaluation-fixture.md."
+          ]
+        }
+      }
+    },
+    {
+      "schema": "osgk-working-state/v1",
+      "workingMode": "operate"
+    }
+  ],
+  "behaviorDeviations": [],
+  "cleanup": {
+    "status": "idle",
+    "archive": {
+      "archivedAt": "2026-10-09T12:15:50.381Z"
+    },
+    "ownedFilesRemoved": true
+  },
+  "limitations": [
+    "One independent historical comparison with identical five prompts/model/reasoning/tools/fixtures, but source/instructions/cache/task/tool batching paths differ",
+    "Observed full journey uses MORE tokens/estimated cost/time; no efficiency improvement observed",
+    "No delivery-only causal attribution, cache-savings or invoice claim",
+    "Earlier D7 mode and rewrite failures remain unresolved; full B does not certify all-mode correctness or acceptance",
+    "Partial v5 and all failed attempts preserved/debited, not replaced or reset",
+    "Legacy numeric protocol.limits fields are inherited metadata; model/tool/count gates disabled by explicit owner waiver; stalled-process/error safety remains"
+  ],
+  "cumulativeIncludingAllAttempts": {
+    "admittedSDKRequests": 133,
+    "nativeAssistantEntriesIncludingTwoLocalAborts": 135,
+    "toolCalls": 159,
+    "nativeTokens": 1705532,
+    "estimatedSDKCostUSD": 1.1711248,
+    "artificialCeilings": "withdrawn by owner; not a quota breach or reset"
+  }
+}

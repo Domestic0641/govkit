@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: four-mode semantic union rejects scope, frame leaks and approval tokens
+ok 1 - four-mode semantic union rejects scope, frame leaks and approval tokens
+  ---
+  duration_ms: 4.355332
+  type: 'test'
+  ...
+# Subtest: minimal definitions and safe sources share one pure renderer
+ok 2 - minimal definitions and safe sources share one pure renderer
+  ---
+  duration_ms: 149.570683
+  type: 'test'
+  ...
+# Subtest: ordinary native bash round trip records typed result and one-call continuation
+ok 3 - ordinary native bash round trip records typed result and one-call continuation
+  ---
+  duration_ms: 576.664156
+  type: 'test'
+  ...
+# Subtest: matching resume/reload can continue; new/fork/tree remain fresh
+ok 4 - matching resume/reload can continue; new/fork/tree remain fresh
+  ---
+  duration_ms: 1814.170941
+  type: 'test'
+  ...
+# Subtest: missing or failed native history does not refuse a valid current determination
+ok 5 - missing or failed native history does not refuse a valid current determination
+  ---
+  duration_ms: 695.533197
+  type: 'test'
+  ...
+# Subtest: lost native result, duplicate identity, source drift, malformed records and cross-worktree exclude reuse
+ok 6 - lost native result, duplicate identity, source drift, malformed records and cross-worktree exclude reuse
+  ---
+  duration_ms: 567.087164
+  type: 'test'
+  ...
+# Subtest: retired operations fail clearly and pure inspection has no session effects
+ok 7 - retired operations fail clearly and pure inspection has no session effects
+  ---
+  duration_ms: 264.917122
+  type: 'test'
+  ...
+# Subtest: unbridged and malformed adapters use fresh current checks without invented Pi IDs
+ok 8 - unbridged and malformed adapters use fresh current checks without invented Pi IDs
+  ---
+  duration_ms: 93.497862
+  type: 'test'
+  ...
+# Subtest: current determination survives post-append ambiguity, and stale preparation is rejected
+ok 9 - current determination survives post-append ambiguity, and stale preparation is rejected
+  ---
+  duration_ms: 532.986361
+  type: 'test'
+  ...
+# Subtest: compact limits and optional telemetry exclude private payload without network dependency
+ok 10 - compact limits and optional telemetry exclude private payload without network dependency
+  ---
+  duration_ms: 575.32474
+  type: 'test'
+  ...
+# Subtest: existing shared serving can serve a disposable non-Governance action without another engine
+ok 11 - existing shared serving can serve a disposable non-Governance action without another engine
+  ---
+  duration_ms: 25.911905
+  type: 'test'
+  ...
+# Subtest: native disk failure and deferred persistence disclose ambiguity without invalidating current judgment
+ok 12 - native disk failure and deferred persistence disclose ambiguity without invalidating current judgment
+  ---
+  duration_ms: 286.372615
+  type: 'test'
+  ...
+# Subtest: public native bash cancellation terminates a disposable child without a model
+ok 13 - public native bash cancellation terminates a disposable child without a model
+  ---
+  duration_ms: 120.997426
+  type: 'test'
+  ...
+# Subtest: all three target kinds retain compatible entry checks and mismatches refuse
+ok 14 - all three target kinds retain compatible entry checks and mismatches refuse
+  ---
+  duration_ms: 1008.726488
+  type: 'test'
+  ...
+# Subtest: native anchor ordering and declared single-execution concurrency refuse ambiguity
+ok 15 - native anchor ordering and declared single-execution concurrency refuse ambiguity
+  ---
+  duration_ms: 510.089171
+  type: 'test'
+  ...
+# Subtest: one command descriptor drives reachable routes and pure projection
+ok 16 - one command descriptor drives reachable routes and pure projection
+  ---
+  duration_ms: 14.518531
+  type: 'test'
+  ...
+# Subtest: routing and action assembly reuse facts; consequential recheck is explicit
+ok 17 - routing and action assembly reuse facts; consequential recheck is explicit
+  ---
+  duration_ms: 113.527218
+  type: 'test'
+  ...
+# Subtest: typed failures select no recovery action and adapter reports actual write outcomes
+ok 18 - typed failures select no recovery action and adapter reports actual write outcomes
+  ---
+  duration_ms: 633.242343
+  type: 'test'
+  ...
+# Subtest: declared rules are served as bodies or deduplicated references and anchors fail closed
+ok 19 - declared rules are served as bodies or deduplicated references and anchors fail closed
+  ---
+  duration_ms: 29.523187
+  type: 'test'
+  ...
+# Subtest: owner visible-fact edit preserves continuation route without command edits
+ok 20 - owner visible-fact edit preserves continuation route without command edits
+  ---
+  duration_ms: 775.298778
+  type: 'test'
+  ...
+# Subtest: operate and read-only continuations have native SDK capture examples
+ok 21 - operate and read-only continuations have native SDK capture examples
+  ---
+  duration_ms: 599.04194
+  type: 'test'
+  ...
+# Subtest: exposed structural schemas match current native records and reject malformed nested shapes
+ok 22 - exposed structural schemas match current native records and reject malformed nested shapes
+  ---
+  duration_ms: 348.354865
+  type: 'test'
+  ...
+# Subtest: reopened matching native session resumes through the existing history validator
+ok 23 - reopened matching native session resumes through the existing history validator
+  ---
+  duration_ms: 395.291978
+  type: 'test'
+  ...
+# Subtest: replacement continuity projection preserves verified history and rejects every broken binding
+ok 24 - replacement continuity projection preserves verified history and rejects every broken binding
+  ---
+  duration_ms: 438.287806
+  type: 'test'
+  ...
+# Subtest: replacement startup reuses verified persisted matching session
+ok 25 - replacement startup reuses verified persisted matching session
+  ---
+  duration_ms: 393.134353
+  type: 'test'
+  ...
+# Subtest: selected target recheck captures success and refusal without recollecting catalog
+ok 26 - selected target recheck captures success and refusal without recollecting catalog
+  ---
+  duration_ms: 225.279335
+  type: 'test'
+  ...
+# Subtest: confirmation entry and literal procedure have one owner with no retired-anchor consumers
+ok 27 - confirmation entry and literal procedure have one owner with no retired-anchor consumers
+  ---
+  duration_ms: 15.618224
+  type: 'test'
+  ...
+# Subtest: concise catalog discovers fetched targets, pins titles, deduplicates and preserves archive/coverage safety
+ok 28 - concise catalog discovers fetched targets, pins titles, deduplicates and preserves archive/coverage safety
+  ---
+  duration_ms: 550.528809
+  type: 'test'
+  ...
+# Subtest: identifier display separates packet classes and distinguishes confirmed default from actual or unknown placement
+ok 29 - identifier display separates packet classes and distinguishes confirmed default from actual or unknown placement
+  ---
+  duration_ms: 0.709528
+  type: 'test'
+  ...
+# Subtest: pre-model first-request context has truthful origin and fresh/direct/healthy behavior
+ok 30 - pre-model first-request context has truthful origin and fresh/direct/healthy behavior
+  ---
+  duration_ms: 820.56463
+  type: 'test'
+  ...
+# Subtest: natural answers get ordinary qualification with no consumption records after failure or interruption
+ok 31 - natural answers get ordinary qualification with no consumption records after failure or interruption
+  ---
+  duration_ms: 527.184773
+  type: 'test'
+  ...
+# Subtest: repeated replies and quoted or errored questions are all ordinary inputs
+ok 32 - repeated replies and quoted or errored questions are all ordinary inputs
+  ---
+  duration_ms: 500.830262
+  type: 'test'
+  ...
+# Subtest: ordinary replies retain discontinuity and actual append uncertainty protections
+ok 33 - ordinary replies retain discontinuity and actual append uncertainty protections
+  ---
+  duration_ms: 499.78269
+  type: 'test'
+  ...
+# Subtest: real Pi SDK delivers CGF before first stream request and removes only old injected context
+ok 34 - real Pi SDK delivers CGF before first stream request and removes only old injected context
+  ---
+  duration_ms: 664.34135
+  type: 'test'
+  ...
+# Subtest: historical question-consumption entries are ignored and preserved without new writes
+ok 35 - historical question-consumption entries are ignored and preserved without new writes
+  ---
+  duration_ms: 190.582806
+  type: 'test'
+  ...
+# Subtest: answers and new restrictions get ordinary instructions without granting authority
+ok 36 - answers and new restrictions get ordinary instructions without granting authority
+  ---
+  duration_ms: 1006.674424
+  type: 'test'
+  ...
+# Subtest: question formatting grants no bypass while source drift and lost delivery require fresh qualification
+ok 37 - question formatting grants no bypass while source drift and lost delivery require fresh qualification
+  ---
+  duration_ms: 661.218072
+  type: 'test'
+  ...
+# Subtest: private receipts fail closed on loss/duplicates/append uncertainty and reopen
+ok 38 - private receipts fail closed on loss/duplicates/append uncertainty and reopen
+  ---
+  duration_ms: 794.360522
+  type: 'test'
+  ...
+# Subtest: injected and manual confirmation have exact semantic parity at matched native baselines
+ok 39 - injected and manual confirmation have exact semantic parity at matched native baselines
+  ---
+  duration_ms: 1932.112051
+  type: 'test'
+  ...
+# Subtest: in-turn validation retires stale private preparation before the next request
+ok 40 - in-turn validation retires stale private preparation before the next request
+  ---
+  duration_ms: 2227.925458
+  type: 'test'
+  ...
+# Subtest: valid oversize determination retires preparation without claiming reusable history
+ok 41 - valid oversize determination retires preparation without claiming reusable history
+  ---
+  duration_ms: 388.014013
+  type: 'test'
+  ...
+# Subtest: fresh manual recovery retires failure guidance without validating a determination
+ok 42 - fresh manual recovery retires failure guidance without validating a determination
+  ---
+  duration_ms: 2028.381705
+  type: 'test'
+  ...
+# Subtest: local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots
+ok 43 - local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots
+  ---
+  duration_ms: 1287.261851
+  type: 'test'
+  ...
+# Subtest: compact target labels prefer default and evidenced own location without local-origin repetition
+ok 44 - compact target labels prefer default and evidenced own location without local-origin repetition
+  ---
+  duration_ms: 0.83561
+  type: 'test'
+  ...
+# Subtest: default presence includes fetched origin main even when local main lacks the target
+ok 45 - default presence includes fetched origin main even when local main lacks the target
+  ---
+  duration_ms: 214.142524
+  type: 'test'
+  ...
+# Subtest: single frame selectors share canonical rules and native qualification stays independent
+ok 46 - single frame selectors share canonical rules and native qualification stays independent
+  ---
+  duration_ms: 344.868865
+  type: 'test'
+  ...
+# Subtest: delivered native batches preserve identical occurrences after valid retirement
+ok 47 - delivered native batches preserve identical occurrences after valid retirement
+  ---
+  duration_ms: 367.523172
+  type: 'test'
+  ...
+# Subtest: final responses create no repeat body and queued answers each get ordinary projection
+ok 48 - final responses create no repeat body and queued answers each get ordinary projection
+  ---
+  duration_ms: 278.145078
+  type: 'test'
+  ...
+# Subtest: manual recovery requires exact outgoing result and retained source binding after retirement
+ok 49 - manual recovery requires exact outgoing result and retained source binding after retirement
+  ---
+  duration_ms: 399.063703
+  type: 'test'
+  ...
+# Subtest: generated stable policy has one owner and refuses ambiguous or drifting managed entry
+ok 50 - generated stable policy has one owner and refuses ambiguous or drifting managed entry
+  ---
+  duration_ms: 30.333917
+  type: 'test'
+  ...
+# Subtest: missing or stale loaded kernel blocks continuing context and fresh projection
+ok 51 - missing or stale loaded kernel blocks continuing context and fresh projection
+  ---
+  duration_ms: 107.285265
+  type: 'test'
+  ...
+# Subtest: cancelled delivered batch is not replayed or certified as healthy
+ok 52 - cancelled delivered batch is not replayed or certified as healthy
+  ---
+  duration_ms: 117.205262
+  type: 'test'
+  ...
+# Subtest: continuation cannot silently lose its current validated state result
+ok 53 - continuation cannot silently lose its current validated state result
+  ---
+  duration_ms: 318.293431
+  type: 'test'
+  ...
+# Subtest: current-state binding rejects modified, duplicated or errored outgoing results
+ok 54 - current-state binding rejects modified, duplicated or errored outgoing results
+  ---
+  duration_ms: 672.718568
+  type: 'test'
+  ...
+# Subtest: new validated mode, including uncertain recording, must remain visible rather than old state
+ok 55 - new validated mode, including uncertain recording, must remain visible rather than old state
+  ---
+  duration_ms: 1477.895178
+  type: 'test'
+  ...
+# Subtest: native compaction omitting current state blocks rather than trusting the policy alone
+ok 56 - native compaction omitting current state blocks rather than trusting the policy alone
+  ---
+  duration_ms: 302.398444
+  type: 'test'
+  ...
+# Subtest: qualified manual reconstruction resolves missing-state failure without a continuing stop loop
+ok 57 - qualified manual reconstruction resolves missing-state failure without a continuing stop loop
+  ---
+  duration_ms: 659.852776
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 32684.25868

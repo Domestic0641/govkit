@@ -1,0 +1,33 @@
+{
+  "countsByTurn": {
+    "1": {
+      "calls": 6,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "2": {
+      "calls": 0,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "3": {
+      "calls": 7,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "4": {
+      "calls": 0,
+      "operateSubmissions": 0,
+      "gitStatusCalls": 0
+    },
+    "5": {
+      "calls": 55,
+      "operateSubmissions": 55,
+      "gitStatusCalls": 0
+    }
+  },
+  "requestContextObservations": 73,
+  "lastContextAction": "governance.continue-governed",
+  "lastContextContainsPriorChangeFrame": true,
+  "turn5ContextStillPriorGovernedAfterOperateValidation": "See ordered request capture and native validated OPERATE results; stale per-turn projection is not refreshed after tool validation."
+}

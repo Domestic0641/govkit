@@ -1,0 +1,11 @@
+{
+  "kind": "actual no-model resource loading, not provider acceptance",
+  "contextFiles": [
+    {
+      "path": "/tmp/cgf-live-correctness-Q3gznp/B/AGENTS.md",
+      "sha256": "5646b0101c1784793ea7fe4909962c7879d6f7f1b9a6470bcbc2b0ec68ff533c",
+      "characters": 13277
+    }
+  ],
+  "modelCalls": 0
+}

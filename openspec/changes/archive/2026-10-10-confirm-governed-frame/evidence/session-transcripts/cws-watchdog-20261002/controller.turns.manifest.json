@@ -1,0 +1,41 @@
+{
+  "schema": "osgk-sanitized-turn-projection/v1",
+  "archive": {
+    "path": "controller.jsonl.gz",
+    "sha256": "35eddc2c22dd47cec363444d8c4abd34fcb231d19035d99a259783b47862b498",
+    "bytes": 485
+  },
+  "sanitizedStream": {
+    "sha256": "ef7949098fbf3247bc4ea92f2c5f0b01228faf2bb6c956c337f81cf3ec75f51d",
+    "bytes": 1522,
+    "rows": 5,
+    "sourceOrdinalFirst": 1,
+    "sourceOrdinalLast": 5,
+    "toolCalls": 0,
+    "toolOutputs": 0,
+    "unpairedCalls": 0
+  },
+  "turnBoundary": "user message",
+  "maximumFileBytes": 49152,
+  "files": [
+    {
+      "path": "controller.turns/turn-01.jsonl",
+      "sha256": "ef7949098fbf3247bc4ea92f2c5f0b01228faf2bb6c956c337f81cf3ec75f51d",
+      "bytes": 1522,
+      "turn": 1,
+      "part": 1,
+      "sourceOrdinalFirst": 1,
+      "sourceOrdinalLast": 5,
+      "rows": 5,
+      "toolCalls": 0,
+      "toolOutputs": 0
+    }
+  ],
+  "verified": {
+    "utf8Jsonl": true,
+    "strictlyAscendingSourceOrdinals": true,
+    "callOutputIdsPairedExceptRecordedUnpairedCalls": true,
+    "concatenatedFilesEqualSanitizedStream": true,
+    "decompressedArchiveEqualsSanitizedStream": true
+  }
+}

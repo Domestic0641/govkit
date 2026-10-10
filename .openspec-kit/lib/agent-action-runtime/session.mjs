@@ -1,0 +1,28 @@
+import { realpath } from 'node:fs/promises';
+import { isAbsoluteIdentity } from './paths.mjs';
+
+export const CONTEXT_LIMIT = 64 * 1024;
+export const PI_VERSION = '0.84.4';
+const text = value => typeof value === 'string' && value.length > 0;
+export async function nativeContext(root, env = process.env) {
+  const unavailable = reason => ({ verified: false, reason, forceFreshContext: true, history: null });
+  const raw = env.OSGK_PI_ACTION_CONTEXT;
+  if (!raw) return unavailable('Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.');
+  if (Buffer.byteLength(raw) > CONTEXT_LIMIT) return unavailable('Native adapter envelope exceeds 64 KiB.');
+  try {
+    const context = JSON.parse(raw);
+    const preModel = context.origin === 'pre-model';
+    const correlation = preModel ? ['origin','deliveryId'] : ['toolCallId'];
+    const required = [...correlation, 'schema','piVersion','sessionId','sessionFile','headerId','cwd','leafId','ancestors','eventReason','forceFreshContext','history','paseoAgent'];
+    if (Object.keys(context).some(k => !required.includes(k)) || required.some(k => !Object.hasOwn(context,k))
+      || context.schema !== 'osgk-pi-action-context/v1' || context.piVersion !== PI_VERSION
+      || ['sessionId','headerId','cwd','eventReason',preModel?'deliveryId':'toolCallId'].some(k => !text(context[k]))
+      || context.headerId !== context.sessionId || context.sessionFile !== null && !isAbsoluteIdentity(context.sessionFile)
+      || context.leafId !== null && !text(context.leafId) || !Array.isArray(context.ancestors)
+      || context.ancestors.some(id => !text(id)) || new Set(context.ancestors).size !== context.ancestors.length
+      || context.leafId !== null && context.ancestors.at(-1) !== context.leafId
+      || typeof context.forceFreshContext !== 'boolean' || context.paseoAgent !== null && !text(context.paseoAgent)
+      || await realpath(context.cwd) !== await realpath(root)) return unavailable('Unverified native identity or worktree; establish fresh.');
+    return { ...context, verified: true, reason: context.sessionFile ? null : 'Ephemeral native session; reuse is disabled.', forceFreshContext: context.forceFreshContext || !context.sessionFile };
+  } catch { return unavailable('Malformed or unavailable native context; establish fresh.'); }
+}

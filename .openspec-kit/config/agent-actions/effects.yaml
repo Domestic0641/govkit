@@ -1,0 +1,6 @@
+effects:
+  - id: "native-action-entry-append"
+    meaning: "Append bounded invocation/result, model-context projection evidence to the verified native Pi session."
+    owner: ".openspec-kit/pi/package/extensions/index.ts#registerActionBash"
+    applicability: "Qualified native adapter and valid bounded invocation, model-context projection evidence."
+    evidence: "Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence."

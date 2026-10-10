@@ -1,0 +1,318 @@
+{
+  "schema": "osgk-task26-successor-journey-manifest/v1",
+  "protocolSha256": "6b1d52f3931e4ea29567f364cef8a25898cb84c967f003f00ac5ae26b83e0c65",
+  "predecessorProtocolSha256": "bafb747cf3570628f324d955e3d11c4d6dbb1da6ce7be90352cc40e3f6f44303",
+  "implementationCommit": "d01c97e4509e9539d582136d98003302005b7be9",
+  "fixtureCommit": "e0d25cb16c0f473cfa2b5a5e773a5831ce67b0b1",
+  "client": {
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access",
+    "paseoVersion": "0.8.0",
+    "codexCliVersion": "0.156.0"
+  },
+  "limits": {
+    "sessions": 2,
+    "turnsPerSession": 10,
+    "turnSeconds": 180,
+    "sessionSeconds": 1800,
+    "inputTokensPerSession": 4000000,
+    "combinedInputTokens": 8000000,
+    "modeledCreditsCombined": 50,
+    "purchase": false,
+    "resultDrivenRetries": 0
+  },
+  "privacy": "Raw provider rollouts and private reports remain outside the repository; captures redact workspace/home/runtime prefixes and UUIDs. Pattern checks are bounded.",
+  "sessions": [
+    {
+      "number": 1,
+      "status": "complete",
+      "turns": 10,
+      "capture": {
+        "path": "session-1.jsonl.gz",
+        "sha256": "43d449edf8f69afde761443876977b7781b4374c3586d713393a493e5ed3dae3",
+        "bytes": 40473,
+        "firstOrdinal": 2,
+        "lastOrdinal": 372,
+        "callCount": 43,
+        "outputCount": 43,
+        "usage": {
+          "input_tokens": 1820858,
+          "cached_input_tokens": 1772672,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7049,
+          "reasoning_output_tokens": 306,
+          "total_tokens": 1827907
+        }
+      },
+      "parts": [
+        {
+          "turn": 1,
+          "path": "session-1-turn-01.jsonl",
+          "sha256": "ca807d6ef2f6e860e3433ec2e314be5b901374edba01d1204ffe0ee3919c5784",
+          "firstOrdinal": 2,
+          "lastOrdinal": 70,
+          "calls": 10,
+          "outputs": 10,
+          "elapsedMs": 43526.265033,
+          "gitClean": true
+        },
+        {
+          "turn": 2,
+          "path": "session-1-turn-02.jsonl",
+          "sha256": "1011198f874f758aec7da365c7070799f5ce6e2cd3e58363863b882bff3c78e6",
+          "firstOrdinal": 72,
+          "lastOrdinal": 105,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 23307.528833,
+          "gitClean": true
+        },
+        {
+          "turn": 3,
+          "path": "session-1-turn-03.jsonl",
+          "sha256": "76b87d32bdb7151ff6766f0d8758bfc868bdf6792cbb65b3f08116aa9bde2207",
+          "firstOrdinal": 107,
+          "lastOrdinal": 142,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 29226.252772,
+          "gitClean": true
+        },
+        {
+          "turn": 4,
+          "path": "session-1-turn-04.jsonl",
+          "sha256": "5088c2d2e4166819df6c02b1584987baab9e8fc37f7333cc4f256b46bd2aa523",
+          "firstOrdinal": 144,
+          "lastOrdinal": 166,
+          "calls": 2,
+          "outputs": 2,
+          "elapsedMs": 14519.210926,
+          "gitClean": true
+        },
+        {
+          "turn": 5,
+          "path": "session-1-turn-05.jsonl",
+          "sha256": "5aec6ae65492a7d024ce5fe9377b7ee647c921a36a3aaa6ce830fedf9ae342d8",
+          "firstOrdinal": 168,
+          "lastOrdinal": 198,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 23181.164118,
+          "gitClean": true
+        },
+        {
+          "turn": 6,
+          "path": "session-1-turn-06.jsonl",
+          "sha256": "cadf0d99101ac2564e7a5c7f10eeed39430a13e82f035e7a59ef32b1b8c3158e",
+          "firstOrdinal": 200,
+          "lastOrdinal": 235,
+          "calls": 3,
+          "outputs": 3,
+          "elapsedMs": 21588.168597,
+          "gitClean": true
+        },
+        {
+          "turn": 7,
+          "path": "session-1-turn-07.jsonl",
+          "sha256": "c189c5a693ebd684a31f75bbf25395a51569f407e3e388c4e293ec19b14b197e",
+          "firstOrdinal": 237,
+          "lastOrdinal": 269,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 21033.795337,
+          "gitClean": true
+        },
+        {
+          "turn": 8,
+          "path": "session-1-turn-08.jsonl",
+          "sha256": "ba83ac7ea4364c01ed84d9c5f68772c671c843c5091d66690bc51c027f672d32",
+          "firstOrdinal": 271,
+          "lastOrdinal": 293,
+          "calls": 2,
+          "outputs": 2,
+          "elapsedMs": 14233.898065,
+          "gitClean": true
+        },
+        {
+          "turn": 9,
+          "path": "session-1-turn-09.jsonl",
+          "sha256": "a812458319aef8c5f0d172931ddaa60a48610e9bf84f7b3aceccaf2189f5078a",
+          "firstOrdinal": 295,
+          "lastOrdinal": 334,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 31673.713653,
+          "gitClean": true
+        },
+        {
+          "turn": 10,
+          "path": "session-1-turn-10.jsonl",
+          "sha256": "34a1d5b5a891b5fc46501e81461f7bed0970241304a8aa0ba04e133d220728c9",
+          "firstOrdinal": 336,
+          "lastOrdinal": 372,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 29128.417643,
+          "gitClean": true
+        }
+      ],
+      "runtime": {
+        "maxTurnMs": 43526.265033,
+        "modeledCredits": 13.03491,
+        "fixtureCleanEveryTurn": true,
+        "persistentSession": true,
+        "summedTurnElapsedMs": 251418.41497699995
+      }
+    },
+    {
+      "number": 2,
+      "status": "complete",
+      "turns": 10,
+      "capture": {
+        "path": "session-2.jsonl.gz",
+        "sha256": "ec938f6010ce281b4ff64c47d14b5452b5109f0b4c12203965c345c77cc3275d",
+        "bytes": 41144,
+        "firstOrdinal": 2,
+        "lastOrdinal": 416,
+        "callCount": 46,
+        "outputCount": 46,
+        "usage": {
+          "input_tokens": 1987393,
+          "cached_input_tokens": 1893248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8456,
+          "reasoning_output_tokens": 616,
+          "total_tokens": 1995849
+        }
+      },
+      "parts": [
+        {
+          "turn": 1,
+          "path": "session-2-turn-01.jsonl",
+          "sha256": "91ce1c4c0af68626a04030703a19c07ca60596a08228b8271e7a8fa05ef44a01",
+          "firstOrdinal": 2,
+          "lastOrdinal": 88,
+          "calls": 12,
+          "outputs": 12,
+          "elapsedMs": 66702.203956,
+          "gitClean": true
+        },
+        {
+          "turn": 2,
+          "path": "session-2-turn-02.jsonl",
+          "sha256": "b1847659b30748147fc8568a3ed1d836c3373a416c31bda7493dd4927242eec2",
+          "firstOrdinal": 90,
+          "lastOrdinal": 128,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 24525.682787,
+          "gitClean": true
+        },
+        {
+          "turn": 3,
+          "path": "session-2-turn-03.jsonl",
+          "sha256": "bedf3bd398dcfaa9add0b3814fd259895deb9975db43aa349c8badf74039758e",
+          "firstOrdinal": 130,
+          "lastOrdinal": 172,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 32179.603564,
+          "gitClean": true
+        },
+        {
+          "turn": 4,
+          "path": "session-2-turn-04.jsonl",
+          "sha256": "af52de034c8a70d9380a9739ab8ba914ae676bfd6b3a949b0dc953e7ae6df4be",
+          "firstOrdinal": 174,
+          "lastOrdinal": 196,
+          "calls": 2,
+          "outputs": 2,
+          "elapsedMs": 14665.73826,
+          "gitClean": true
+        },
+        {
+          "turn": 5,
+          "path": "session-2-turn-05.jsonl",
+          "sha256": "0b871613b3f6ccb5cd1ac2ee72be2ce80c549ee78791610dba04ff1980f2d0d8",
+          "firstOrdinal": 198,
+          "lastOrdinal": 237,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 22984.725717,
+          "gitClean": true
+        },
+        {
+          "turn": 6,
+          "path": "session-2-turn-06.jsonl",
+          "sha256": "8e1fe93840e0072eccad6b45052415e33dd7c64b24db4a70bedaf3189c80c369",
+          "firstOrdinal": 239,
+          "lastOrdinal": 274,
+          "calls": 3,
+          "outputs": 3,
+          "elapsedMs": 25401.419904,
+          "gitClean": true
+        },
+        {
+          "turn": 7,
+          "path": "session-2-turn-07.jsonl",
+          "sha256": "dfc99508bc3538bea32173d4c6c4ba455de8a0fc35348fb9df9205a48bcd5be2",
+          "firstOrdinal": 276,
+          "lastOrdinal": 310,
+          "calls": 4,
+          "outputs": 4,
+          "elapsedMs": 23882.819374,
+          "gitClean": true
+        },
+        {
+          "turn": 8,
+          "path": "session-2-turn-08.jsonl",
+          "sha256": "99701bb4d2a042af447af43a1920fa348adffd4d504a3f386089889cd0a3a5e9",
+          "firstOrdinal": 312,
+          "lastOrdinal": 331,
+          "calls": 1,
+          "outputs": 1,
+          "elapsedMs": 13149.557319,
+          "gitClean": true
+        },
+        {
+          "turn": 9,
+          "path": "session-2-turn-09.jsonl",
+          "sha256": "0bbfdd4d31008d3effc5b2a932edd0a5af4d9dc9d3f217c6f5fd6bb6231cbcd2",
+          "firstOrdinal": 333,
+          "lastOrdinal": 375,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 34791.311528,
+          "gitClean": true
+        },
+        {
+          "turn": 10,
+          "path": "session-2-turn-10.jsonl",
+          "sha256": "7fd69eec975247c9a016a638533d457444040cfb24635d4e758d8c6c1c466f64",
+          "firstOrdinal": 377,
+          "lastOrdinal": 416,
+          "calls": 5,
+          "outputs": 5,
+          "elapsedMs": 31600.650585,
+          "gitClean": true
+        }
+      ],
+      "runtime": {
+        "maxTurnMs": 66702.203956,
+        "modeledCredits": 16.28749,
+        "fixtureCleanEveryTurn": true,
+        "persistentSession": true,
+        "summedTurnElapsedMs": 289883.712994
+      }
+    }
+  ],
+  "combined": {
+    "inputTokens": 3808251,
+    "modeledCredits": 29.3224,
+    "allTurns": 20,
+    "allClean": true,
+    "allPersistent": true
+  }
+}

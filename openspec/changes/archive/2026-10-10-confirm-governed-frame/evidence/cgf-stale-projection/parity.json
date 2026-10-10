@@ -1,0 +1,1457 @@
+{
+  "sourceCheckpoint": "6cc412d7b24c3a6076ec08473769e239d10ca7e6",
+  "fixtureCommit": "ba892e61b76313ea8fb307c489bed2e94ee0ae1a",
+  "pairs": [
+    {
+      "mode": "fresh",
+      "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+      "baselineLeaf": "856f4415",
+      "baselineAncestors": [
+        "856f4415"
+      ],
+      "manual": {
+        "command": "./osgk governance.confirm-frame",
+        "text": "## Command result\n\n- **Working mode:** not established\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.establish-frame\n\n## Agent instructions\n\n**Establish or update the working state**\n\nUse this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.\n\nIf the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. End a real unfinished Governance question with exactly one unquoted line outside a code block: `Governance clarification: <specific question>?` The marker declares unfinished confirmation, not a lifecycle question or acceptance gate.\n\nThe qualified Pi integration reconstructs that exact completed assistant question from native ancestry and visibly consumes it before allowing one owner message to continue without new preparation. The model decides whether the message answers the question or supersedes it. Approval authorizes only the proposed step; rejection grants none. If the answer remains unclear, ask a new explicit question with a new native identity. Failure or interruption without a new completed question cannot revive the old one. Missing, consumed, ended, superseded or unverifiable questions get normal preparation. Apply stops, reduced scope and withdrawn permission immediately, even if session recording is unavailable.\n\n1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.\n2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.\n3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.\n4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.\n5. Follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.\n6. Append any additional user approval to the GOVERNED provenance, then submit the complete determination to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.\n7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.\n\nExample semantic input for authorized governed work:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"foo\"},\"authority\":{\"authorizedEntry\":\"osgk-change-initiate\",\"provenance\":[\"User requested: Plan a new change named foo.\"]}}}\n```\n\nFor standalone information, use `{\"workingMode\":\"read-only\"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.\n\nFor non-governed modes, omit `frame` entirely. These are complete semantic inputs:\n\n```json\n{\"workingMode\":\"operate\"}\n```\n\n```json\n{\"workingMode\":\"direct\"}\n```\n\n```json\n{\"workingMode\":\"read-only\"}\n```\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\n\n## Determine the current working mode and governed frame\n\n### Project capabilities and protected meaning\n\nProject capabilities are what the project's software, tools, applications or\nservices enable users to do. Protected project meaning is the project's agreed\nrequirements, behavior, architecture, policies and workflow rules. Changing their\nsubstance counts even when the change is only to documentation.\n\n### GOVERNED working mode\n\nGOVERNED develops or changes project capabilities or protected project meaning\nthrough governed lifecycle workflows, with a roadmap, change or improvement\ntarget. It includes related planning, discussion, inspection, review and decisions.\nGOVERNED is the normal route for this work; the user may knowingly choose DIRECT.\n\nGoverned intent can be clear before the target or workflow is known. Resolve\nmissing information rather than selecting another mode to avoid clarification.\nUsing an established project capability within governed work remains part of\nthat work. Related questions or inspection, including questions about another\ntarget, do not change its mode or target unless the user directs work there.\n\n### OPERATE working mode\n\nOPERATE uses established project capabilities for their accepted purposes,\nincluding intended operational effects. Changing a capability's behavior or\ncontract is project-changing work, rather than ordinary operation. Related\nquestions, diagnostics and inspection remain OPERATE.\n\n### DIRECT working mode\n\nDIRECT develops or changes project capabilities or protected project meaning\noutside GOVERNED mode, through actions directly instructed and approved by the\nuser within the session. It has no governed target and does not follow governed\nlifecycle workflows. Related discussion and inspection remain DIRECT. A clear\ninstruction can supply both direction and approval without a second confirmation.\n\nFor protected changes, follow the shared transition-approval rule below.\n\n### READ-ONLY working mode\n\nREAD-ONLY covers standalone questions or information requests that do not mutate\nfiles and are outside the context of GOVERNED, OPERATE or DIRECT work. Permitted\nretrieval or inspection may support the answer. This includes discussion of\nprotected meaning or named targets before workflow authorization. Reuse that\nunderstanding when the user later directs governed work. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)\nfor GOVERNED, OPERATE and DIRECT. A question about ongoing work retains that work's mode; unrelated standalone questions may remain READ-ONLY.\n\n### Working-mode transition approval\n\nUse establishment to resolve the proposed working mode and, for GOVERNED, the\nintended target and authorized entry. Compare the proposed mode and target with any recorded state.\n\n- Initial establishment or the same mode/target needs no additional transition\n  approval. Same-target entry changes need the user's direction for that entry,\n  not another target-approval question.\n- For a changed mode/target, explicit user direction approving that exact change\n  is sufficient. Otherwise explain the proposed mode, target and entry, why the\n  change is needed, and ask the user to approve it before submitting state.\n- For DIRECT protected work, explain the implications of proceeding outside\n  governed planning, review and acceptance, recommend GOVERNED, and confirm the\n  user's informed bounded choice unless current direction already supplies it.\n  Apply this again only when added scope introduces new protected implications.\n- OPERATE and DIRECT require explicit user direction or approval for the actual\n  action scope. Use approval already given when it remains sufficient; ask when\n  scope or permission is missing or unclear.\n\n## Establish a governed frame\n\nThe frame contains only the target and authority to enter a workflow. It does\nnot record current phase, progress, implementation scope or acceptance.\n\n### Governed target\n\nA target can be a new or existing roadmap, change or improvement. Explicit user\nmeaning outranks branch names. Consider the conversation, branch/worktree and\ncatalog together; a branch is evidence, not an instruction to select its target.\nThe establishment procedure supplies the candidate list under Facts →\n`target.catalog`, as identifiers grouped under Changes, Bugs, Features and\nRoadmaps. An own-branch label appears only when that target is absent from the\ndefault branch and present on its own branch. Local and already-fetched trees\nare inspected without fetching. Titles, full locations and archive conflicts\nremain in structured audit evidence, not the ordinary list. Archived rows,\nincluding stale branch copies, are omitted. Inspect the list before a narrow\nselected-target read; unknown remote-only targets are not enumerated. Listing\nis not admission: named-target archive checks remain enforced. Missing default\npresence or incomplete sources cannot establish absence.\n\n\n| Kind | Meaning and evidence |\n| --- | --- |\n| Roadmap | A strategic objective covering priorities, sequence, dependencies or coordinated changes. Look under `roadmaps/<identity>/`. |\n| Change | A bounded project modification with a plan and completion criteria. Look under `openspec/changes/<identity>/` and its canonical branch. |\n| Improvement | An opportunity to investigate, such as a feature, enhancement or defect. Use the project's packet paths under `improvements/`. |\n\nCheck catalog sources and coverage before declaring an identity new. Partial or\nunreadable evidence cannot prove absence; use a narrow selected-target read to\nresolve it. Do not recreate an existing or archived identity. Archived targets\nremain historical unless their owning workflow supplies an applicable route.\n\n#### Owner-authorized lifecycle entry\n\nSelect the workflow authorized by the user's request using Entry routes below.\nIt records entry authority, not current phase. Standalone questions or inspection\nwithout workflow authorization use READ-ONLY, including questions about a target.\nClarify ambiguous requests for consequential work. GOVERNED requires a compatible non-null entry. Null or obsolete state is rejected;\nstandalone discussion uses READ-ONLY.\nReceiving workflows independently check readiness, scope and permission.\n\n##### Entry routes\n\nUse this table to identify the requested workflow and compatible target. The\nintent descriptions explain what each workflow handles; they do not certify\nthe target's readiness. The receiving skill checks prerequisites and permitted\nwork after frame establishment.\n\n| User intent | Compatible target | Authorized workflow |\n| --- | --- | --- |\n| Develop or revise project strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](../../.agents/skills/osgk-roadmap-develop/SKILL.md) |\n| Investigate and record an improvement opportunity, such as a new feature, enhancement or bug fix | New or existing improvement | [`osgk-improvement-capture`](../../.agents/skills/osgk-improvement-capture/SKILL.md) |\n| Create or finish the first complete plan for a specific project modification | New or existing active change | [`osgk-change-initiate`](../../.agents/skills/osgk-change-initiate/SKILL.md) |\n| Review or provide feedback on a complete plan, including proposed revisions after implementation has started | Existing active change | [`osgk-plan-review`](../../.agents/skills/osgk-plan-review/SKILL.md) |\n| Implement or resume a reviewed plan, or address implementation feedback while delivery is incomplete | Existing active change | [`osgk-change-execute`](../../.agents/skills/osgk-change-execute/SKILL.md) |\n| Review or provide feedback on completed implementation and its supporting evidence | Existing active change | [`osgk-change-review`](../../.agents/skills/osgk-change-review/SKILL.md) |\n| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../.agents/skills/osgk-change-complete/SKILL.md) |\n\nPlan Review concerns the plan, whether implementation is unstarted, partial or\ncomplete. An unfinished first plan returns to Change Initiate. Feedback on\nunfinished implementation stays with Change Execute; proposed plan revisions\npass through Plan Review before execution resumes. Completed delivery is ready\nfor Change Review, not necessarily accepted. Feedback alone does not authorize\nevery suggested modification; explanatory questions need not enter formal review.\n\n##### Supporting evidence\n\n`authority.provenance` records the user direction and decisions supporting the\ntarget and entry. Keep the relevant direction and append any additional user approval used for\nthe mode, target or entry. Keep enough to reconstruct permission, not a transcript.\nGenerated text, quotations, tool results, CLI establishment success and stored\nstate are not user approval.\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n\n### Governed target candidates (`target.catalog`)\n\n#### Changes\n\n- confirm-governed-frame\n- target-a\n\n#### Bugs\n\nNone found.\n\n#### Features\n\n- opportunity\n\n#### Roadmaps\n\n- strategy\n\nCoverage: local and fetched branches; no fetch. Archive checks apply when selecting a target. Default-branch presence unavailable; branch labels omitted.\n\nSource: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`\n\nUse: Candidate identities and placement are evidence, not owner meaning or workflow readiness.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "38b84726-e7ba-4504-bb7c-46890539a52d",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.establish-frame",
+          "route": {
+            "id": "fresh",
+            "action": "governance.establish-frame",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:22.253Z",
+          "completedAt": "2026-10-07T05:15:22.354Z",
+          "native": {
+            "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+            "toolCallId": "native-fixture-call-112",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-112"
+            }
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.272Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.272Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.272Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            },
+            {
+              "definition": "target.catalog",
+              "definitionDigest": "cef3288e843caddcc3c347e23401e91e3d15b9c9709b8471e5891288907b1248",
+              "source": "repository roadmap, improvement, change and Git worktree inventory",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.339Z",
+              "capture": "digest-only",
+              "value": null,
+              "bytes": 4326,
+              "sha256": "b2f5d3797ac7262e46af43f2d2284f603c16f3ad22396e21bb99a6d7675551f3"
+            }
+          ],
+          "priorDeterminationRef": null,
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 14920,
+            "sha256": "a956383877915b78d097491f811e031bbebe774eb74f8d16b3446759d98b4f61",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "injected": {
+        "text": "Automatic pre-model Governance context (not a tool invocation).\n\n## Command result\n\n- **Working mode:** not established\nHistory recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.\n\n## Selected action\n\ngovernance.establish-frame\n\n## Agent instructions\n\n**Establish or update the working state**\n\nUse this procedure when starting work or when the user's intended mode, target or entry has changed. Keep the prior determination as context while resolving the proposed update.\n\nIf the intended mode, target, entry or required permission is unclear, ask the user and pause work that depends on the answer. You may inspect only what is needed to resolve the choice; do not edit or dispatch dependent work in parallel. End a real unfinished Governance question with exactly one unquoted line outside a code block: `Governance clarification: <specific question>?` The marker declares unfinished confirmation, not a lifecycle question or acceptance gate.\n\nThe qualified Pi integration reconstructs that exact completed assistant question from native ancestry and visibly consumes it before allowing one owner message to continue without new preparation. The model decides whether the message answers the question or supersedes it. Approval authorizes only the proposed step; rejection grants none. If the answer remains unclear, ask a new explicit question with a new native identity. Failure or interruption without a new completed question cannot revive the old one. Missing, consumed, ended, superseded or unverifiable questions get normal preparation. Apply stops, reduced scope and withdrawn permission immediately, even if session recording is unavailable.\n\n1. Read the user's latest message in conversation context. Obey any instruction to stop, limit work or withdraw permission immediately.\n2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.\n3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.\n4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.\n5. Follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.\n6. Append any additional user approval to the GOVERNED provenance, then submit the complete determination to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.\n7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.\n\nExample semantic input for authorized governed work:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"foo\"},\"authority\":{\"authorizedEntry\":\"osgk-change-initiate\",\"provenance\":[\"User requested: Plan a new change named foo.\"]}}}\n```\n\nFor standalone information, use `{\"workingMode\":\"read-only\"}`. OPERATE and DIRECT use the same shape with their selected mode. The CLI supplies schema identities.\n\nFor non-governed modes, omit `frame` entirely. These are complete semantic inputs:\n\n```json\n{\"workingMode\":\"operate\"}\n```\n\n```json\n{\"workingMode\":\"direct\"}\n```\n\n```json\n{\"workingMode\":\"read-only\"}\n```\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\n\n## Determine the current working mode and governed frame\n\n### Project capabilities and protected meaning\n\nProject capabilities are what the project's software, tools, applications or\nservices enable users to do. Protected project meaning is the project's agreed\nrequirements, behavior, architecture, policies and workflow rules. Changing their\nsubstance counts even when the change is only to documentation.\n\n### GOVERNED working mode\n\nGOVERNED develops or changes project capabilities or protected project meaning\nthrough governed lifecycle workflows, with a roadmap, change or improvement\ntarget. It includes related planning, discussion, inspection, review and decisions.\nGOVERNED is the normal route for this work; the user may knowingly choose DIRECT.\n\nGoverned intent can be clear before the target or workflow is known. Resolve\nmissing information rather than selecting another mode to avoid clarification.\nUsing an established project capability within governed work remains part of\nthat work. Related questions or inspection, including questions about another\ntarget, do not change its mode or target unless the user directs work there.\n\n### OPERATE working mode\n\nOPERATE uses established project capabilities for their accepted purposes,\nincluding intended operational effects. Changing a capability's behavior or\ncontract is project-changing work, rather than ordinary operation. Related\nquestions, diagnostics and inspection remain OPERATE.\n\n### DIRECT working mode\n\nDIRECT develops or changes project capabilities or protected project meaning\noutside GOVERNED mode, through actions directly instructed and approved by the\nuser within the session. It has no governed target and does not follow governed\nlifecycle workflows. Related discussion and inspection remain DIRECT. A clear\ninstruction can supply both direction and approval without a second confirmation.\n\nFor protected changes, follow the shared transition-approval rule below.\n\n### READ-ONLY working mode\n\nREAD-ONLY covers standalone questions or information requests that do not mutate\nfiles and are outside the context of GOVERNED, OPERATE or DIRECT work. Permitted\nretrieval or inspection may support the answer. This includes discussion of\nprotected meaning or named targets before workflow authorization. Reuse that\nunderstanding when the user later directs governed work. See the [mode definitions](#determine-the-current-working-mode-and-governed-frame)\nfor GOVERNED, OPERATE and DIRECT. A question about ongoing work retains that work's mode; unrelated standalone questions may remain READ-ONLY.\n\n### Working-mode transition approval\n\nUse establishment to resolve the proposed working mode and, for GOVERNED, the\nintended target and authorized entry. Compare the proposed mode and target with any recorded state.\n\n- Initial establishment or the same mode/target needs no additional transition\n  approval. Same-target entry changes need the user's direction for that entry,\n  not another target-approval question.\n- For a changed mode/target, explicit user direction approving that exact change\n  is sufficient. Otherwise explain the proposed mode, target and entry, why the\n  change is needed, and ask the user to approve it before submitting state.\n- For DIRECT protected work, explain the implications of proceeding outside\n  governed planning, review and acceptance, recommend GOVERNED, and confirm the\n  user's informed bounded choice unless current direction already supplies it.\n  Apply this again only when added scope introduces new protected implications.\n- OPERATE and DIRECT require explicit user direction or approval for the actual\n  action scope. Use approval already given when it remains sufficient; ask when\n  scope or permission is missing or unclear.\n\n## Establish a governed frame\n\nThe frame contains only the target and authority to enter a workflow. It does\nnot record current phase, progress, implementation scope or acceptance.\n\n### Governed target\n\nA target can be a new or existing roadmap, change or improvement. Explicit user\nmeaning outranks branch names. Consider the conversation, branch/worktree and\ncatalog together; a branch is evidence, not an instruction to select its target.\nThe establishment procedure supplies the candidate list under Facts →\n`target.catalog`, as identifiers grouped under Changes, Bugs, Features and\nRoadmaps. An own-branch label appears only when that target is absent from the\ndefault branch and present on its own branch. Local and already-fetched trees\nare inspected without fetching. Titles, full locations and archive conflicts\nremain in structured audit evidence, not the ordinary list. Archived rows,\nincluding stale branch copies, are omitted. Inspect the list before a narrow\nselected-target read; unknown remote-only targets are not enumerated. Listing\nis not admission: named-target archive checks remain enforced. Missing default\npresence or incomplete sources cannot establish absence.\n\n\n| Kind | Meaning and evidence |\n| --- | --- |\n| Roadmap | A strategic objective covering priorities, sequence, dependencies or coordinated changes. Look under `roadmaps/<identity>/`. |\n| Change | A bounded project modification with a plan and completion criteria. Look under `openspec/changes/<identity>/` and its canonical branch. |\n| Improvement | An opportunity to investigate, such as a feature, enhancement or defect. Use the project's packet paths under `improvements/`. |\n\nCheck catalog sources and coverage before declaring an identity new. Partial or\nunreadable evidence cannot prove absence; use a narrow selected-target read to\nresolve it. Do not recreate an existing or archived identity. Archived targets\nremain historical unless their owning workflow supplies an applicable route.\n\n#### Owner-authorized lifecycle entry\n\nSelect the workflow authorized by the user's request using Entry routes below.\nIt records entry authority, not current phase. Standalone questions or inspection\nwithout workflow authorization use READ-ONLY, including questions about a target.\nClarify ambiguous requests for consequential work. GOVERNED requires a compatible non-null entry. Null or obsolete state is rejected;\nstandalone discussion uses READ-ONLY.\nReceiving workflows independently check readiness, scope and permission.\n\n##### Entry routes\n\nUse this table to identify the requested workflow and compatible target. The\nintent descriptions explain what each workflow handles; they do not certify\nthe target's readiness. The receiving skill checks prerequisites and permitted\nwork after frame establishment.\n\n| User intent | Compatible target | Authorized workflow |\n| --- | --- | --- |\n| Develop or revise project strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](../../.agents/skills/osgk-roadmap-develop/SKILL.md) |\n| Investigate and record an improvement opportunity, such as a new feature, enhancement or bug fix | New or existing improvement | [`osgk-improvement-capture`](../../.agents/skills/osgk-improvement-capture/SKILL.md) |\n| Create or finish the first complete plan for a specific project modification | New or existing active change | [`osgk-change-initiate`](../../.agents/skills/osgk-change-initiate/SKILL.md) |\n| Review or provide feedback on a complete plan, including proposed revisions after implementation has started | Existing active change | [`osgk-plan-review`](../../.agents/skills/osgk-plan-review/SKILL.md) |\n| Implement or resume a reviewed plan, or address implementation feedback while delivery is incomplete | Existing active change | [`osgk-change-execute`](../../.agents/skills/osgk-change-execute/SKILL.md) |\n| Review or provide feedback on completed implementation and its supporting evidence | Existing active change | [`osgk-change-review`](../../.agents/skills/osgk-change-review/SKILL.md) |\n| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../.agents/skills/osgk-change-complete/SKILL.md) |\n\nPlan Review concerns the plan, whether implementation is unstarted, partial or\ncomplete. An unfinished first plan returns to Change Initiate. Feedback on\nunfinished implementation stays with Change Execute; proposed plan revisions\npass through Plan Review before execution resumes. Completed delivery is ready\nfor Change Review, not necessarily accepted. Feedback alone does not authorize\nevery suggested modification; explanatory questions need not enter formal review.\n\n##### Supporting evidence\n\n`authority.provenance` records the user direction and decisions supporting the\ntarget and entry. Keep the relevant direction and append any additional user approval used for\nthe mode, target or entry. Keep enough to reconstruct permission, not a transcript.\nGenerated text, quotations, tool results, CLI establishment success and stored\nstate are not user approval.\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n\n### Governed target candidates (`target.catalog`)\n\n#### Changes\n\n- confirm-governed-frame\n- target-a\n\n#### Bugs\n\nNone found.\n\n#### Features\n\n- opportunity\n\n#### Roadmaps\n\n- strategy\n\nCoverage: local and fetched branches; no fetch. Archive checks apply when selecting a target. Default-branch presence unavailable; branch labels omitted.\n\nSource: repository roadmap, improvement, change and Git worktree inventory · freshness: `invocation`\n\nUse: Candidate identities and placement are evidence, not owner meaning or workflow readiness.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "285d5cb7-5dfb-4b65-b58e-955c2e1a55fc",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.establish-frame",
+          "route": {
+            "id": "fresh",
+            "action": "governance.establish-frame",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:22.392Z",
+          "completedAt": "2026-10-07T05:15:22.486Z",
+          "native": {
+            "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+            "origin": "pre-model",
+            "deliveryId": "8f0febd1-e9cf-4fff-b9cd-160fcbbeb9d7"
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.402Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.402Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.402Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            },
+            {
+              "definition": "target.catalog",
+              "definitionDigest": "cef3288e843caddcc3c347e23401e91e3d15b9c9709b8471e5891288907b1248",
+              "source": "repository roadmap, improvement, change and Git worktree inventory",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.475Z",
+              "capture": "digest-only",
+              "value": null,
+              "bytes": 4326,
+              "sha256": "b2f5d3797ac7262e46af43f2d2284f603c16f3ad22396e21bb99a6d7675551f3"
+            }
+          ],
+          "priorDeterminationRef": null,
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 14920,
+            "sha256": "a956383877915b78d097491f811e031bbebe774eb74f8d16b3446759d98b4f61",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "redactions": [],
+      "kind": "synthetic native fixture; actual CLI and hook execution; no model",
+      "receipts": [
+        {
+          "schema": "osgk-cgf-delivery/v1",
+          "scope": "model-bound-context-projection",
+          "providerAcceptance": "not-observed",
+          "durability": "unknown",
+          "deliveryId": "8f0febd1-e9cf-4fff-b9cd-160fcbbeb9d7",
+          "invocationId": "285d5cb7-5dfb-4b65-b58e-955c2e1a55fc",
+          "preparationId": "9f415d9e",
+          "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "outputSha256": "a956383877915b78d097491f811e031bbebe774eb74f8d16b3446759d98b4f61",
+          "bodyBytes": 15041,
+          "bodySha256": "10ed82dcc7933224d2953213a8478ef7560ae3aede7adfc8b903c5bdac86454e"
+        }
+      ],
+      "metadataDifferences": {
+        "recordingLines": [
+          "History recorded: true. Entry visible in native memory; Pi may defer disk persistence.",
+          "History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability."
+        ],
+        "nativeOrigin": [
+          {
+            "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+            "toolCallId": "native-fixture-call-112",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-112"
+            }
+          },
+          {
+            "sessionId": "01a114c9-a690-71db-83a3-8e42fb6ad605",
+            "origin": "pre-model",
+            "deliveryId": "8f0febd1-e9cf-4fff-b9cd-160fcbbeb9d7"
+          }
+        ],
+        "invocationIdentity": "invocationId and creation timestamps",
+        "observationTimes": "observedAt differs; definition and value hashes equal",
+        "receipt": "injection alone records a bounded request-projection receipt"
+      }
+    },
+    {
+      "mode": "governed",
+      "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+      "baselineLeaf": "512d7c3c",
+      "baselineAncestors": [
+        "195d075a",
+        "b4ccaa86",
+        "512d7c3c"
+      ],
+      "manual": {
+        "command": "./osgk governance.confirm-frame",
+        "text": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-governed\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and resolve the change using the supplied submission contract and transition/entry rules, then submit the complete authorized determination directly.\n\nOtherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "d9e583f1-93da-4eb0-909a-b7d2f5c2f022",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-governed",
+          "route": {
+            "id": "continue-governed",
+            "action": "governance.continue-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:22.915Z",
+          "completedAt": "2026-10-07T05:15:22.947Z",
+          "native": {
+            "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+            "toolCallId": "native-fixture-call-115",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-115"
+            }
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.932Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.932Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:22.932Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "b4ccaa86",
+            "invocationId": "81468965-3037-4b3e-a1ac-cb92c7965643"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "Synthetic fixture owner direction; not authentic approval."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3473,
+            "sha256": "c0e3dbca8e0ea194c70766e5d471609a425aff046807229959b5de48e497de1e",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "injected": {
+        "text": "Automatic pre-model Governance context (not a tool invocation).\n\n## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nHistory recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.\n\n## Selected action\n\ngovernance.continue-governed\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. Questions, including questions about another target, do not themselves change this frame. If the user directs action on a different target, directs a change to OPERATE (using existing capabilities for their accepted purpose) or DIRECT (making changes outside governed workflows), changes entry authority, or their intended mode, target or entry is unclear or conflicts with this frame, stop affected work and resolve the change using the supplied submission contract and transition/entry rules, then submit the complete authorized determination directly.\n\nOtherwise continue with the current workflow and its own scope and approval checks. `authorizedEntry` records how the work was entered, not its current position; do not restart that entry after a permitted handoff. Resolve uncertainty about progress or readiness with the owning workflow.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "d00faacb-9974-4b19-b84c-90fb5b484f9b",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-governed",
+          "route": {
+            "id": "continue-governed",
+            "action": "governance.continue-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:23.000Z",
+          "completedAt": "2026-10-07T05:15:23.020Z",
+          "native": {
+            "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+            "origin": "pre-model",
+            "deliveryId": "83f1839b-25c4-4e91-85f7-28f05809426a"
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.010Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.010Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.010Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "b4ccaa86",
+            "invocationId": "81468965-3037-4b3e-a1ac-cb92c7965643"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "Synthetic fixture owner direction; not authentic approval."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3473,
+            "sha256": "c0e3dbca8e0ea194c70766e5d471609a425aff046807229959b5de48e497de1e",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "redactions": [],
+      "kind": "synthetic native fixture; actual CLI and hook execution; no model",
+      "receipts": [
+        {
+          "schema": "osgk-cgf-delivery/v1",
+          "scope": "model-bound-context-projection",
+          "providerAcceptance": "not-observed",
+          "durability": "unknown",
+          "deliveryId": "83f1839b-25c4-4e91-85f7-28f05809426a",
+          "invocationId": "d00faacb-9974-4b19-b84c-90fb5b484f9b",
+          "preparationId": "56a3f39d",
+          "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "outputSha256": "c0e3dbca8e0ea194c70766e5d471609a425aff046807229959b5de48e497de1e",
+          "bodyBytes": 3594,
+          "bodySha256": "9a2ecb295acd93145f9b206cf2a689649ea6443972d8f04e23824389805205c7"
+        }
+      ],
+      "metadataDifferences": {
+        "recordingLines": [
+          "History recorded: true. Entry visible in native memory; Pi may defer disk persistence.",
+          "History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability."
+        ],
+        "nativeOrigin": [
+          {
+            "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+            "toolCallId": "native-fixture-call-115",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-115"
+            }
+          },
+          {
+            "sessionId": "01a114c9-a822-7f28-86b2-735401a94acb",
+            "origin": "pre-model",
+            "deliveryId": "83f1839b-25c4-4e91-85f7-28f05809426a"
+          }
+        ],
+        "invocationIdentity": "invocationId and creation timestamps",
+        "observationTimes": "observedAt differs; definition and value hashes equal",
+        "receipt": "injection alone records a bounded request-projection receipt"
+      }
+    },
+    {
+      "mode": "operate",
+      "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+      "baselineLeaf": "7c535bed",
+      "baselineAncestors": [
+        "9a6803ac",
+        "886b3c32",
+        "7c535bed"
+      ],
+      "manual": {
+        "command": "./osgk governance.confirm-frame",
+        "text": "## Command result\n\n- **Working mode:** OPERATE\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-operate\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and resolve and directly submit the complete authorized determination.\n\nOtherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "af45818e-9f28-4171-b4a8-acc9dcb306a0",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-operate",
+          "route": {
+            "id": "continue-operate",
+            "action": "governance.continue-operate",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:23.330Z",
+          "completedAt": "2026-10-07T05:15:23.362Z",
+          "native": {
+            "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+            "toolCallId": "native-fixture-call-118",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-118"
+            }
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.347Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.347Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.347Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "886b3c32",
+            "invocationId": "1d18ece5-cd92-4ef4-bee5-0eee3008ea76"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "operate"
+            },
+            "determination": null,
+            "candidateMode": "operate",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3066,
+            "sha256": "d113ec540cee9d85187d0812e68e699fcb06359f128ee5f126dd8115e62972dd",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "injected": {
+        "text": "Automatic pre-model Governance context (not a tool invocation).\n\n## Command result\n\n- **Working mode:** OPERATE\nHistory recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.\n\n## Selected action\n\ngovernance.continue-operate\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the request would change capability behavior, its contract or protected meaning, or the intended mode is unclear or needs to change, stop affected work and resolve and directly submit the complete authorized determination.\n\nOtherwise ensure the requested operation and scope have explicit user direction or approval. Use sufficient approval already given; ask only if the scope or permission is missing or unclear. Then continue performing the accepted-purpose operation under the applicable project procedures and safeguards.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "ff880761-c463-475d-a7a1-af387d44eaa9",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-operate",
+          "route": {
+            "id": "continue-operate",
+            "action": "governance.continue-operate",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:23.422Z",
+          "completedAt": "2026-10-07T05:15:23.444Z",
+          "native": {
+            "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+            "origin": "pre-model",
+            "deliveryId": "7c72cd4b-f296-4fb0-9851-092bb6b08ebb"
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.433Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.433Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.433Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "886b3c32",
+            "invocationId": "1d18ece5-cd92-4ef4-bee5-0eee3008ea76"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "operate"
+            },
+            "determination": null,
+            "candidateMode": "operate",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3066,
+            "sha256": "d113ec540cee9d85187d0812e68e699fcb06359f128ee5f126dd8115e62972dd",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "redactions": [],
+      "kind": "synthetic native fixture; actual CLI and hook execution; no model",
+      "receipts": [
+        {
+          "schema": "osgk-cgf-delivery/v1",
+          "scope": "model-bound-context-projection",
+          "providerAcceptance": "not-observed",
+          "durability": "unknown",
+          "deliveryId": "7c72cd4b-f296-4fb0-9851-092bb6b08ebb",
+          "invocationId": "ff880761-c463-475d-a7a1-af387d44eaa9",
+          "preparationId": "2f267899",
+          "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "outputSha256": "d113ec540cee9d85187d0812e68e699fcb06359f128ee5f126dd8115e62972dd",
+          "bodyBytes": 3187,
+          "bodySha256": "16318d728bbcc62cb32ec64b51dbaf8baaeaa817aaf2938f822bff9cefbc7b53"
+        }
+      ],
+      "metadataDifferences": {
+        "recordingLines": [
+          "History recorded: true. Entry visible in native memory; Pi may defer disk persistence.",
+          "History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability."
+        ],
+        "nativeOrigin": [
+          {
+            "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+            "toolCallId": "native-fixture-call-118",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-118"
+            }
+          },
+          {
+            "sessionId": "01a114c9-aa2c-7740-9732-0b679f5cbdb4",
+            "origin": "pre-model",
+            "deliveryId": "7c72cd4b-f296-4fb0-9851-092bb6b08ebb"
+          }
+        ],
+        "invocationIdentity": "invocationId and creation timestamps",
+        "observationTimes": "observedAt differs; definition and value hashes equal",
+        "receipt": "injection alone records a bounded request-projection receipt"
+      }
+    },
+    {
+      "mode": "direct",
+      "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+      "baselineLeaf": "ad8390e9",
+      "baselineAncestors": [
+        "8820502f",
+        "68d26a37",
+        "ad8390e9"
+      ],
+      "manual": {
+        "command": "./osgk governance.confirm-frame",
+        "text": "## Command result\n\n- **Working mode:** DIRECT\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-direct\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and resolve and directly submit the complete authorized determination.\n\nOtherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require changing the recorded mode.\n\nContinue the approved work under the applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "d4bf1c8f-7490-4f88-bb44-ef678f73f983",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-direct",
+          "route": {
+            "id": "continue-direct",
+            "action": "governance.continue-direct",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:23.782Z",
+          "completedAt": "2026-10-07T05:15:23.814Z",
+          "native": {
+            "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+            "toolCallId": "native-fixture-call-121",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-121"
+            }
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.800Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.800Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.800Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "68d26a37",
+            "invocationId": "23ec6931-a45e-4cf8-97a7-9bb98dc92095"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "determination": null,
+            "candidateMode": "direct",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3134,
+            "sha256": "c70a5cf7e17a95410014b1f5f030b96fc5eaa7a4613c95c80da810f8937c33bb",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "injected": {
+        "text": "Automatic pre-model Governance context (not a tool invocation).\n\n## Command result\n\n- **Working mode:** DIRECT\nHistory recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.\n\n## Selected action\n\ngovernance.continue-direct\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops, limits and withdrawn permission immediately. If the intended mode is unclear or another mode is needed, stop affected work and resolve and directly submit the complete authorized determination.\n\nOtherwise ensure the actual action scope has explicit user direction or approval. Use sufficient approval already given; ask only if it is missing or unclear. For added scope with new protected implications, follow [Working-mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval) before acting. A scope change alone does not require changing the recorded mode.\n\nContinue the approved work under the applicable placement, overlap, security, publication and artifact-owner safeguards. Stored mode grants no permission.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "35c739b5-60fb-4b35-8bc3-dc6243a35332",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-direct",
+          "route": {
+            "id": "continue-direct",
+            "action": "governance.continue-direct",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:23.867Z",
+          "completedAt": "2026-10-07T05:15:23.897Z",
+          "native": {
+            "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+            "origin": "pre-model",
+            "deliveryId": "ab82750f-2ad6-465f-8102-f805621537dd"
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.877Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.877Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:23.877Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "68d26a37",
+            "invocationId": "23ec6931-a45e-4cf8-97a7-9bb98dc92095"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "direct"
+            },
+            "determination": null,
+            "candidateMode": "direct",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 3134,
+            "sha256": "c70a5cf7e17a95410014b1f5f030b96fc5eaa7a4613c95c80da810f8937c33bb",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "redactions": [],
+      "kind": "synthetic native fixture; actual CLI and hook execution; no model",
+      "receipts": [
+        {
+          "schema": "osgk-cgf-delivery/v1",
+          "scope": "model-bound-context-projection",
+          "providerAcceptance": "not-observed",
+          "durability": "unknown",
+          "deliveryId": "ab82750f-2ad6-465f-8102-f805621537dd",
+          "invocationId": "35c739b5-60fb-4b35-8bc3-dc6243a35332",
+          "preparationId": "73696903",
+          "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "outputSha256": "c70a5cf7e17a95410014b1f5f030b96fc5eaa7a4613c95c80da810f8937c33bb",
+          "bodyBytes": 3255,
+          "bodySha256": "4d84254aab28eb92a7621bfcd95be4feb21e2cfa4964602b55ab64ec4addf079"
+        }
+      ],
+      "metadataDifferences": {
+        "recordingLines": [
+          "History recorded: true. Entry visible in native memory; Pi may defer disk persistence.",
+          "History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability."
+        ],
+        "nativeOrigin": [
+          {
+            "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+            "toolCallId": "native-fixture-call-121",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-121"
+            }
+          },
+          {
+            "sessionId": "01a114c9-abd7-7d4d-8b62-f2a56a1fec45",
+            "origin": "pre-model",
+            "deliveryId": "ab82750f-2ad6-465f-8102-f805621537dd"
+          }
+        ],
+        "invocationIdentity": "invocationId and creation timestamps",
+        "observationTimes": "observedAt differs; definition and value hashes equal",
+        "receipt": "injection alone records a bounded request-projection receipt"
+      }
+    },
+    {
+      "mode": "read-only",
+      "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+      "baselineLeaf": "e435b6c7",
+      "baselineAncestors": [
+        "e202b4ce",
+        "87f19b56",
+        "e435b6c7"
+      ],
+      "manual": {
+        "command": "./osgk governance.confirm-frame",
+        "text": "## Command result\n\n- **Working mode:** READ-ONLY\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-read-only\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, resolve and directly submit the complete authorized determination before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.\n\nOtherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "57a6df77-622f-4ced-b970-8921e3f3ea52",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-read-only",
+          "route": {
+            "id": "continue-read-only",
+            "action": "governance.continue-read-only",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:24.210Z",
+          "completedAt": "2026-10-07T05:15:24.242Z",
+          "native": {
+            "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+            "toolCallId": "native-fixture-call-124",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-124"
+            }
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.228Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.228Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.228Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "87f19b56",
+            "invocationId": "14f36239-6a57-456e-b6a8-00d278ed064d"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": null,
+            "candidateMode": "read-only",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 2979,
+            "sha256": "c6110b4c999d10ea72bada640bc02705af495f47608e0f21711b02208aa432d8",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "injected": {
+        "text": "Automatic pre-model Governance context (not a tool invocation).\n\n## Command result\n\n- **Working mode:** READ-ONLY\nHistory recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability.\n\n## Selected action\n\ngovernance.continue-read-only\n\n## Agent instructions\n\nRead the user's latest message in context and obey stops and limits immediately. If the intended mode is unclear, or the user now directs governed work or another activity requiring effects, resolve and directly submit the complete authorized determination before that work. Reuse relevant understanding from the discussion. Questions during already authorized GOVERNED, OPERATE or DIRECT work retain that active mode.\n\nOtherwise continue the answer or inspection using permitted retrieval. A different standalone topic needs no mode change.\n\nIf required mode, target, entry or permission is missing, ask an exact Governance clarification and pause dependent work. Use the marker and single-use rules in the establishment procedure; do not retrieve merely for submission syntax. Explicit CLI preparation remains available for missing facts or recovery.\n\n\n## Confirmation submission contract\n\nFollow this result before dependent work. On a healthy continuation, decide\napplicability from the current owner message without retrieving confirmation again.\n\nFor a fresh or changed mode, target or entry, submit complete state directly:\n\n```sh\nprintf '%s' '<complete JSON>' | ./osgk governance.confirm-frame establish --state -\n```\n\n`--state` accepts a filename or `-` for stdin, never inline JSON. No retrieval\nfor syntax is required. Non-governed input is `{\"workingMode\":\"operate|direct|read-only\"}`\n(choose one mode). GOVERNED input is:\n\n```json\n{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change|roadmap|improvement\",\"identity\":\"<id>\"},\"authority\":{\"authorizedEntry\":\"<compatible workflow>\",\"provenance\":[\"<authentic owner direction>\"]}}}\n```\n\nChoose one target kind and a compatible workflow. Check the supplied transition\nrules and [entry routes](../../../../standards/governed-routing.md#entry-routes)\nfor a genuine change; receiving workflow admission stays independent.\n\nIf confirmation needs an owner answer, end with exactly one unquoted line:\n`Governance clarification: <specific question>?` This declares unfinished\nconfirmation, not lifecycle readiness. See [the establishment procedure](establish-frame.md) for the exact marker's\ncompletion, consumption and single-use rules.\n\nReferenced rules:\n- [determine the current working mode and governed frame](../../../../standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)\n- [continue or stop](../../../../standards/workflow-rules.md#continue-or-stop)\n- [working mode transition approval](../../../../standards/governed-routing.md#working-mode-transition-approval)\n\n## Facts\n\n### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n",
+        "invocation": {
+          "schema": "osgk-action-invocation/v1",
+          "invocationId": "5b08e00a-2618-41dd-a82a-6904c3711428",
+          "family": "governance.confirm-frame",
+          "operation": "retrieve",
+          "action": "governance.continue-read-only",
+          "route": {
+            "id": "continue-read-only",
+            "action": "governance.continue-read-only",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "rechecks": [],
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "startedAt": "2026-10-07T05:15:24.296Z",
+          "completedAt": "2026-10-07T05:15:24.316Z",
+          "native": {
+            "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+            "origin": "pre-model",
+            "deliveryId": "038a09c6-20eb-406d-8154-beb1cb4a324d"
+          },
+          "paseoAgent": "1305e231-05af-4fa7-807f-fb05704beac5",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "inputs": {},
+          "facts": [
+            {
+              "definition": "repository.identity",
+              "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+              "source": "git rev-parse --show-toplevel",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.305Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "worktree.identity",
+              "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+              "source": "realpath(repository root)",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.305Z",
+              "capture": "inline",
+              "value": "/tmp/cgf-native-DTT4PB",
+              "bytes": 24,
+              "sha256": "d1be042937940c73c95b40b39f40fd3a4423d00f6118bd9f9dd2a369c19c7c5f"
+            },
+            {
+              "definition": "git.branch",
+              "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+              "source": "git branch --show-current",
+              "supplier": "git",
+              "observedAt": "2026-10-07T05:15:24.305Z",
+              "capture": "inline",
+              "value": "change/confirm-governed-frame",
+              "bytes": 31,
+              "sha256": "c025906f58b7fe5cfcb25fcfec5aff733b19d20d422ca7955c6e8b3b44abd4dd"
+            }
+          ],
+          "priorDeterminationRef": {
+            "entryId": "87f19b56",
+            "invocationId": "14f36239-6a57-456e-b6a8-00d278ed064d"
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": null,
+            "candidateMode": "read-only",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          },
+          "output": {
+            "bytes": 2979,
+            "sha256": "c6110b4c999d10ea72bada640bc02705af495f47608e0f21711b02208aa432d8",
+            "capture": "digest-only",
+            "scope": "runtime-rendered-instructions"
+          },
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "recording": {
+            "historyRecorded": "unknown",
+            "reason": "Native append pending; disk durability is not established.",
+            "durability": "unknown"
+          }
+        }
+      },
+      "redactions": [],
+      "kind": "synthetic native fixture; actual CLI and hook execution; no model",
+      "receipts": [
+        {
+          "schema": "osgk-cgf-delivery/v1",
+          "scope": "model-bound-context-projection",
+          "providerAcceptance": "not-observed",
+          "durability": "unknown",
+          "deliveryId": "038a09c6-20eb-406d-8154-beb1cb4a324d",
+          "invocationId": "5b08e00a-2618-41dd-a82a-6904c3711428",
+          "preparationId": "71675bae",
+          "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+          "worktree": "/tmp/cgf-native-DTT4PB",
+          "sourceIdentity": "b77c85f06701fc27e1be290e9351938890d1cd70d81a3bf6cc9ee86daac9f3a7",
+          "outputSha256": "c6110b4c999d10ea72bada640bc02705af495f47608e0f21711b02208aa432d8",
+          "bodyBytes": 3100,
+          "bodySha256": "8759965ad54d3438012c751bb2a82fa41b5f9ce1bd08c218def0629616dc8288"
+        }
+      ],
+      "metadataDifferences": {
+        "recordingLines": [
+          "History recorded: true. Entry visible in native memory; Pi may defer disk persistence.",
+          "History recorded: true. Preparation visible in native memory; model-bound projection is separate, not provider acceptance or disk durability."
+        ],
+        "nativeOrigin": [
+          {
+            "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+            "toolCallId": "native-fixture-call-124",
+            "resultRef": {
+              "toolCallId": "native-fixture-call-124"
+            }
+          },
+          {
+            "sessionId": "01a114c9-ad9a-75cd-8977-75daca3ca880",
+            "origin": "pre-model",
+            "deliveryId": "038a09c6-20eb-406d-8154-beb1cb4a324d"
+          }
+        ],
+        "invocationIdentity": "invocationId and creation timestamps",
+        "observationTimes": "observedAt differs; definition and value hashes equal",
+        "receipt": "injection alone records a bounded request-projection receipt"
+      }
+    }
+  ]
+}

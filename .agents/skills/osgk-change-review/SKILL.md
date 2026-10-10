@@ -5,14 +5,35 @@ description: Verify one completed OpenSpec delivery through context-integrated o
 
 # Review completed delivery
 
+## Governed-frame input
+
+Use the current confirmed target and authority under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change` and the exact existing change identity.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility and inputs
 
 - Use after Change Execute completes first delivery or a later correction, or
   for an exact owner request to review eligible completed delivery. Return
   incomplete execution to Change Execute and planning/strategy to their owners.
-- Eligible human Feedback, Direction, comments, or a review request concerning
+- Eligible human feedback, direction, comments, or a review request concerning
   completed delivery enters Change Review Stage 2 directly after Preflight
-  preserves its source and qualified authority.
+  preserves its source and qualified authority. Interpret the whole request in
+  context without a mandatory label; preserve exact prior grants and mixed
+  restrictions. Explanatory questions may remain read-only.
 - For automatic entry, the frozen Execute result and scope packet are
   sufficient review-entry authority. Enter Preflight immediately without a
   new owner invocation; Change Review still performs its own eligibility,
@@ -25,15 +46,18 @@ description: Verify one completed OpenSpec delivery through context-integrated o
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for review entry, authority, declaration, correction route, stops, and
-  footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Read the complete plan, stable Plan Review, roadmap trace, tasks, delivery,
   findings, evidence, history, dependencies, overlap, and delivery scope packet.
 
 ## External Advisory
+
+Apply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.
 
 ### External advisor task
 
@@ -153,16 +177,17 @@ packet, evidence dependencies, records, overlap, and checkpoint. Review has no
 implementation, planning, roadmap, acceptance, completion, push, or publication
 authority unless separately qualified.
 
-Before any review-record mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+Before any review-record mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** review
-- **Lifecycle position / gate:** completed delivery under review
-- **Approval evidence:** `<automatic handoff or exact owner review request>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`
+- **Current workflow / gate:** osgk-change-review / completed delivery under review
 - **Approved scope:** `<review-only findings/evidence paths and checkpoint effect>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted delivery checkpoint and current status>`
 
 ## Preflight
@@ -343,6 +368,7 @@ with these exact values:
   otherwise use its authorized successor or stop route. Retain the `execute:`
   prefix and message. Only a human record-only review outside an active
   Execute/Review run may use `review:`.
+
 
 ## Stop and return
 

@@ -1,0 +1,39 @@
+{
+  "requestId": "eb2bbe86-9d6e-42eb-a3a1-cbb65588e1fd",
+  "workspace": {
+    "id": "wks_a8e1ef5436633cc9",
+    "projectId": "prj_111e7e207b3c2c64",
+    "projectDisplayName": "B",
+    "projectCustomName": null,
+    "projectCustomIconRevision": null,
+    "projectRootPath": "/tmp/cgf-live-correctness-aUBUmq/B",
+    "workspaceDirectory": "/tmp/cgf-live-correctness-aUBUmq/B",
+    "projectKind": "git",
+    "workspaceKind": "local_checkout",
+    "name": "cgf-delivery-efficiency-single-delivery-v5",
+    "title": "cgf-delivery-efficiency-single-delivery-v5",
+    "pinnedAt": null,
+    "archivingAt": null,
+    "status": "done",
+    "statusEnteredAt": null,
+    "activityAt": null,
+    "diffStat": null,
+    "scripts": [],
+    "project": {
+      "projectKey": "prj_111e7e207b3c2c64",
+      "projectName": "B",
+      "workspaceName": "cgf-delivery-efficiency-single-delivery-v5",
+      "checkout": {
+        "cwd": "/tmp/cgf-live-correctness-aUBUmq/B",
+        "currentBranch": "change/confirm-governed-frame",
+        "remoteUrl": null,
+        "worktreeRoot": "/tmp/cgf-live-correctness-aUBUmq/B",
+        "isGit": true,
+        "isPaseoOwnedWorktree": false,
+        "mainRepoRoot": null
+      }
+    }
+  },
+  "setupTerminalId": null,
+  "error": null
+}

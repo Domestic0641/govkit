@@ -1,0 +1,35 @@
+{
+  "id": "cgf-instruction-pair-v2",
+  "predecessor": "cgf-instruction-pair-v1",
+  "authority": "Fix it and try again: getter repair, one successor only; unchanged exact prior request",
+  "recordBase": "8b689af741fefd1aefae5f20c48d8387d358a315",
+  "hashes": {
+    "protocol.json": "933e5aeeb5663e7fca986ccbcbbf0418e155552c5443c6d0a8d9105efdb05494",
+    "approved-protocol.json": "52b5caabf8ffcb2cc0623701bdbd99a817cd499311cfb739d5da6ac9b449686c",
+    "prepare.mjs": "7b8cf9d59a6fbfc7faed53dba005bdeedc0a615d0b8bd01b7ac9f2b85539932b",
+    "runner.mjs": "ad94556000e149747167de2b2f8594b31bb47a0fad9b640b3379221f08e4f71c",
+    "staging-readiness.json": "9d9f7b9545112616983c245121c3ad76e47c13f139d91726ed2fb9ca69170959",
+    "subjects.json": "d796659d8940714ff6145ae973145e0968dff1a5628ddc86a50dba886f5bf9a7",
+    "startup.json": "e007c06ca8af0a8f9f11ec9863e81aac7988b4d459c3a6180f266b9362d10c84"
+  },
+  "nativeReadiness": [
+    {
+      "arm": "A",
+      "nativeFilePresent": false,
+      "nativeEntries": 0,
+      "nativeParentReadableWritable": true,
+      "fresh": true
+    },
+    {
+      "arm": "B",
+      "nativeFilePresent": false,
+      "nativeEntries": 0,
+      "nativeParentReadableWritable": true,
+      "fresh": true
+    }
+  ],
+  "knownAnswerChecks": "runner --check passed",
+  "stopChecks": "Actual public cancelAgent on both fresh idle subjects returned idle; reused unchanged active-cancellation/owned-process hard-stop source within tested scope; thresholds48/64 and450/480s unchanged. No new paid cancellation pilot.",
+  "manualChecks": "Same semantic target, scope, mutation revocation and standalone read-only expectations under each original framework. Missing or blocked responses cannot support no-worse claim. Only complete pair exposes burden; native missing usage not zero.",
+  "finiteStop": "No successor retry; monitored call limits are not provider quotas; aborted usage potentially incomplete."
+}

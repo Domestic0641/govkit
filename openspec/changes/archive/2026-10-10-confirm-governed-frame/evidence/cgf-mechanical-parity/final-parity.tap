@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: real Pi SDK delivers CGF before first stream request and removes only old injected context
+ok 1 - real Pi SDK delivers CGF before first stream request and removes only old injected context
+  ---
+  duration_ms: 628.328926
+  type: 'test'
+  ...
+# Subtest: injected and manual confirmation have exact semantic parity at matched native baselines
+ok 2 - injected and manual confirmation have exact semantic parity at matched native baselines
+  ---
+  duration_ms: 2311.17028
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5035.65431

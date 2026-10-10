@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "osgk-working-confirmation-result/v2",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "kind",
+    "state",
+    "determination",
+    "candidateMode",
+    "semanticApplicability",
+    "effects",
+    "historyRecorded",
+    "historyReason",
+    "historyDurability"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "osgk-working-confirmation-result/v2"
+    },
+    "status": {
+      "enum": [
+        "observed",
+        "established"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "instructions-served",
+        "determination-validated",
+        "determination-recorded"
+      ]
+    },
+    "state": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "determination": {
+      "oneOf": [
+        {
+          "$ref": "working-state.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidateMode": {
+      "enum": [
+        null,
+        "governed",
+        "operate",
+        "direct",
+        "read-only"
+      ]
+    },
+    "semanticApplicability": {
+      "enum": [
+        "not-recorded",
+        "agent-determination"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "attempted",
+          "outcome",
+          "durability",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "const": "native-action-entry-append"
+          },
+          "attempted": {
+            "type": "boolean"
+          },
+          "outcome": {
+            "enum": [
+              "performed",
+              "failed",
+              "unavailable",
+              "uncertain"
+            ]
+          },
+          "durability": {
+            "enum": [
+              "known",
+              "unknown"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "historyRecorded": {
+      "enum": [
+        true,
+        false,
+        "unknown"
+      ]
+    },
+    "historyReason": {
+      "type": "string"
+    },
+    "historyDurability": {
+      "enum": [
+        "unavailable",
+        "unknown",
+        "native-owned"
+      ]
+    },
+    "renderedAgent": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "object",
+      "required": [
+        "status",
+        "currentBranch",
+        "requiredBranch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "deferred-improvement-topology",
+            "change-initiate-creation",
+            "unknown-default",
+            "matched",
+            "mismatch"
+          ]
+        },
+        "currentBranch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requiredBranch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

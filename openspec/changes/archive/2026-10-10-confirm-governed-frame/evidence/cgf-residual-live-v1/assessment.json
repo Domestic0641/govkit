@@ -1,0 +1,31 @@
+{
+  "status": "budget-stopped-before-required-observations",
+  "sourceCheckpoint": "4c1cb46f0c064cc483d513bdf7046285a128039f",
+  "authority": "Owner explicitly approved prepared T07/L11 tests under 3 subjects, 20 requests, 30 tools, 250000 native tokens; no retries",
+  "observed": {
+    "subjectsStarted": 1,
+    "seedMessages": 1,
+    "admittedProviderRequests": 4,
+    "nativeAssistantRecords": 5,
+    "tools": 10,
+    "nativeTokens": 41588,
+    "estimatedSDKCostUSD": 0.0533584
+  },
+  "stop": {
+    "used": 41588,
+    "conservativeReserve": 227644,
+    "combined": 269232,
+    "approved": 250000
+  },
+  "classification": "apparatus/budget admission stop; no product pass or failure for T07/L11",
+  "T07": "not reached",
+  "L11": "not started",
+  "cleanup": "subject and exact workspace archived; owned clone/profiles removed",
+  "limitations": [
+    "Native aborted assistant record is not a fifth admitted paid request.",
+    "Reserve uses serialized payload bytes, prior output, advertised maximum output and margin; reserve is not actual token usage.",
+    "Seed needed additional requests; neither clarification nor steering scenario reached.",
+    "Inherited readiness stdout says four profiles, but actual protocol/ready profiles contain three; inherited --check wording says original schedule, but cases are new approved residual successors.",
+    "No automatic recovery or limit increase."
+  ]
+}

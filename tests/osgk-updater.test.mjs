@@ -1,3 +1,4 @@
+import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
@@ -251,4 +252,30 @@ test('platform journey prepares an isolated committed upgrade without touching d
   execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
   const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
   assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
+});
+
+test('instruction migration installs the authored sources and removes only retired managed templates', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-instruction-install-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const target = join(root, 'target'); const bundle = join(root, 'bundle');
+  const {loadAction}=await import('../.openspec-kit/lib/agent-action-runtime/action.mjs');
+  const {action}=await loadAction(process.cwd());
+  const paths=[action.commandPath,'.openspec-kit/config/agent-actions/effects.yaml'];
+  for(const child of Object.values(action.actions))paths.push(child.declaration,child.procedure);
+  paths.push('.openspec-kit/templates/agent-instruction.md', '.openspec-kit/standards/governed-routing.md');
+  const files = [];
+  for (const path of paths) {
+    const content = await readFile(path, 'utf8'); await put(bundle, path, content);
+    files.push({ path, source: path, type: 'regular-file', sha256: digest(content), executable: false });
+  }
+  await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
+  const retired = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
+  retired.push('.openspec-kit/GOVERNANCE.md', '.openspec-kit/standards/governed-frame.md');
+  for (const path of retired) await put(target, path, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched'); await put(target, '.osgk/governed-frame.yaml', 'owner historical snapshot');
+  const old = state(retired.map(path => ({ path, type: 'regular-file', sha256: digest('old'), executable: false })));
+  await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(files), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
+  for (const path of paths) assert.equal(await readFile(join(target, path), 'utf8'), await readFile(path, 'utf8'));
+  for (const path of retired) await assert.rejects(readFile(join(target, path)), /ENOENT/);
+  assert.equal(await readFile(join(target, 'keep.txt'), 'utf8'), 'untouched');
+  assert.equal(await readFile(join(target, '.osgk/governed-frame.yaml'), 'utf8'), 'owner historical snapshot');
 });

@@ -1,0 +1,71 @@
+{
+  "protocol": "cgf-minimal-pair-04A-v1",
+  "runBase": "0bc0e7ca13af10f2c512b512861def9b35bd27f9",
+  "authority": "Owner APPROVE of the consolidated operating request including token/spend waiver",
+  "pins": {
+    "A": "87e578a34b9e332b85285df40feea283494c6033",
+    "B": "44b5e66aa6ce71cf06d80f238279a5c424373f88"
+  },
+  "preparation": {
+    "A_payload_files_verified": 98,
+    "B_payload_files_verified": 128,
+    "common_fixture_files_verified": 824,
+    "Pi": "0.84.4",
+    "Paseo": "0.8.0",
+    "model": "openai-codex/gpt-6.1-sol",
+    "reasoning": "low",
+    "retry": false,
+    "telemetry": "disabled",
+    "private_profiles_only": true
+  },
+  "hashes": {
+    "terminal-result.json": "912da198afe4b1b6a2ec92b0ba7aedfe0f834ff4c2207856738aea88330bcc7c",
+    "protocol.json": "dfca1bddf2f48c3b6e76771e747299f664c4803fcf9b3d81c2616d4dc5045d37",
+    "runner.mjs": "04df6b89626836a8457801599c8047798966d17ec8ce368613f924d4a5600c73",
+    "loading-readiness.json": "29c43700e0fb7c5b72473369a4977aaeefddeb3ac6e2c1b055136ea95aeb00e6",
+    "failure.txt": "0ecc84f46e6203c749ba9a76f777166065a85048949ff162fdc397becdde4fe5"
+  },
+  "stagingSettings": {
+    "A": {
+      "packages": [],
+      "extensions": [
+        "../.openspec-kit/pi/package/extensions/index.ts"
+      ],
+      "retry": {
+        "enabled": false,
+        "maxRetries": 0
+      },
+      "compaction": {
+        "enabled": false
+      },
+      "defaultTools": [
+        "read",
+        "bash",
+        "grep",
+        "find",
+        "ls"
+      ]
+    },
+    "B": {
+      "packages": [],
+      "extensions": [
+        "../.openspec-kit/pi/package/extensions/index.ts"
+      ],
+      "retry": {
+        "enabled": false,
+        "maxRetries": 0
+      },
+      "compaction": {
+        "enabled": false
+      },
+      "defaultTools": [
+        "read",
+        "bash",
+        "grep",
+        "find",
+        "ls"
+      ]
+    }
+  },
+  "cleanup": "Subjects confirmed idle and archived; selected evidence preserved before removing exact private staging. Original native session files never existed; no model prompts."
+}

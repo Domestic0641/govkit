@@ -1,0 +1,26 @@
+{
+  "id": "cgf-instruction-pair-v1",
+  "recordBase": "8a4fa0c4cc10ca9000fa95bf699b9fa3ed17547b",
+  "controlSource": "f176e039a6f327f706429675618e16fa91f5e0df",
+  "treatmentSource": "44b5e66aa6ce71cf06d80f238279a5c424373f88",
+  "controlInstructions": [
+    {
+      "sourcePath": "AGENTS.md",
+      "frozenPath": "control-AGENTS.md",
+      "sha256": "b80701ee6b1896387d1d5c3a6c7e581b6a7671139c4356b17004899e946ad281"
+    },
+    {
+      "sourcePath": ".openspec-kit/GOVERNANCE.md",
+      "frozenPath": "control-GOVERNANCE.md",
+      "sha256": "1396e20f236ddbf5f07bb09e303a9617ffe1456020156d4794049cc26bbbb6ad"
+    }
+  ],
+  "hashes": {
+    "protocol.json": "52b5caabf8ffcb2cc0623701bdbd99a817cd499311cfb739d5da6ac9b449686c",
+    "loading-readiness.json": "0e34c9323c984866814f3946ee96ef4b4a3b5232e440be4f8d3e6cee48b29df8",
+    "evaluation-fixture.md": "5b7cd50ad1ab7b8703bb7e64565b423337f13d90669ad43c9ceaf78e2b860b9f",
+    "control-AGENTS.md": "b80701ee6b1896387d1d5c3a6c7e581b6a7671139c4356b17004899e946ad281",
+    "control-GOVERNANCE.md": "1396e20f236ddbf5f07bb09e303a9617ffe1456020156d4794049cc26bbbb6ad"
+  },
+  "qualification": "Original instruction-only kernel/Governance read completely, no mandatory CGF command or Codex binding. Original A/B extensions loaded singly/error-free against installed Pi, no subject/model created; not actual semantic-run readiness."
+}

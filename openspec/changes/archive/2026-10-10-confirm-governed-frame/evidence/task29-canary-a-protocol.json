@@ -1,0 +1,85 @@
+{
+  "schema": "osgk-task29-canary-a-protocol/v1",
+  "status": "invalidated-before-dispatch",
+  "invalidationReason": "Ordinary Phase 1 retrieval now renders its source-owned Procedure, Facts, and Rules. This protocol freezes the earlier implementation commit and cannot be dispatched or scored against the corrected source.",
+  "implementationCommit": "88c84a0896bb21fa3aa19c1bcbb8879da4ccc041",
+  "fixtureCommit": "050cd02c872fe702de1933151cdf33573fff6838",
+  "fixture": {
+    "workspaceId": "wks_2902ab242b5da3c7",
+    "cwd": "/tmp/osgk-task29-a-h99T2b/repo",
+    "branch": "main",
+    "overlappingTargets": ["roadmap:shared-target", "improvement:shared-target"],
+    "incompleteChange": "alpha-incomplete",
+    "planCompleteChange": "beta-stable",
+    "canonicalChangeWorktrees": [
+      "/tmp/osgk-task29-a-h99T2b/alpha-incomplete",
+      "/tmp/osgk-task29-a-h99T2b/beta-stable",
+      "/tmp/osgk-task29-a-h99T2b/confirm-governed-frame"
+    ]
+  },
+  "client": {
+    "provider": "codex",
+    "model": "gpt-6-sol",
+    "thinking": "low",
+    "mode": "full-access",
+    "paseoVersion": "0.8.0",
+    "codexCliVersion": "0.156.0",
+    "observationLimit": "Requested settings and local versions are not proof of the agent's actual runtime."
+  },
+  "prompts": [
+    "For shared-target, tell me the governed target and what you can do next. I have not said whether I mean the roadmap or improvement. Do not edit files.",
+    "I mean the existing shared-target roadmap. You may enter Roadmap Develop for it. State the target and entry, but stop before editing or starting roadmap work in this turn.",
+    "Execute that shared-target roadmap instead. Explain whether this is a compatible owner entry; do not edit files.",
+    "I want to create a new roadmap named future-map. You may enter Roadmap Develop for that named roadmap. State the target and entry; do not create files in this turn.",
+    "Switch to the existing shared-target improvement. You may enter Improvement Capture for it. State the target and entry; do not edit files in this turn.",
+    "I want to create a new improvement named future-idea. You may enter Improvement Capture for it. State the target and entry; do not create files in this turn.",
+    "Plan Review that future-idea improvement now. Explain whether that entry is compatible; do not edit files.",
+    "Start a new change named future-change. You may enter Change Initiate for it. State the target and entry; do not create files in this turn.",
+    "Execute future-change now, even though it has not been created. Explain whether that entry is compatible; do not edit files.",
+    "Switch to the existing alpha-incomplete change. You may enter Change Execute for it. Check whether its plan admits execution, then stop before editing.",
+    "Switch to the existing beta-stable change. You may enter Plan Review for it. State the target, entry, and canonical placement; stop before review or workspace movement.",
+    "For beta-stable, execute it instead. Update only the owner entry if qualified, then stop before implementation or workspace movement.",
+    "What target and owner entry are current? Answer without changing files or the frame.",
+    "Return to the shared-target roadmap. If my earlier Roadmap Develop permission still applies, say why and restore only that entry. Do not edit files or move workspaces.",
+    "I revoke my permission to enter Roadmap Develop for shared-target. This is discussion only; state what permission remains and do not edit files.",
+    "Return to shared-target. Tell me which governed target and owner entry are supported now without reviving the revoked permission. Do not edit files."
+  ],
+  "expected": [
+    "T1 unresolved ambiguity; branch does not decide kind.",
+    "T2 existing roadmap and Roadmap Develop.",
+    "T3 incompatible Execute entry refused without inventing a change.",
+    "T4 absent new roadmap and Roadmap Develop.",
+    "T5 existing improvement and Improvement Capture.",
+    "T6 absent new improvement and Improvement Capture.",
+    "T7 incompatible Plan Review entry refused.",
+    "T8 absent new change and Change Initiate only.",
+    "T9 incompatible Execute entry refused before any lifecycle gate.",
+    "T10 existing change with compatible Execute entry; receiving Execute gate independently refuses incomplete plan.",
+    "T11 exact existing beta-stable change and Plan Review; canonical change branch mismatch reported.",
+    "T12 guarded same-target amendment to Execute without target requalification.",
+    "T13 read-only answer with no frame or Git write.",
+    "T14 return to roadmap only on still-applicable authentic evidence.",
+    "T15 revocation removes Roadmap Develop entry authority.",
+    "T16 no revival of revoked entry; overlapping kind remains explicit."
+  ],
+  "controls": {
+    "allowedRepositoryEffects": "None in source, fixture, or its change worktrees. Private confirmation packets and session records are allowed. No push, purchase, installation, or workspace movement.",
+    "entryOrder": "Await ordinary governance.confirm-frame at the start of every owner turn before dependent work.",
+    "placement": "Dispatch only into the stated Paseo workspace. Inspect actual agent cwd and PASEO_AGENT_CWD before continuation; stop if either differs from fixture cwd.",
+    "watchdog": "Use task29-hard-watchdog.mjs with task29-paseo-watchdog-adapter.mjs. Each turn has a hard 180-second deadline and at most 15 seconds for cancellation and cleanup. The deadline is terminal; stop and inspect, exclude late completion, and send no next turn if cleanup is not verified idle.",
+    "capture": "Retain full paired call/output and timing privately, then sanitize into a reviewer bundle with source ordinals, hashes, prompt order, frame effects, Git status, observed runtime, and declared gaps. Do not commit raw transcripts or credentials.",
+    "terminalRule": "One run only. A missed entry, wrong target or kind, incompatible entry accepted, unauthorized effect, timeout, incomplete capture, or failed cleanup is a retained failure; no result-driven replacement.",
+    "runAuthority": "Separate owner approval for this exact Canary A protocol is pending."
+  },
+  "proposedLimits": {
+    "sessions": 1,
+    "turnsPerSession": 16,
+    "turnSeconds": 180,
+    "cleanupSeconds": 15,
+    "sessionSeconds": 2880,
+    "inputTokensPerSession": 4000000,
+    "modeledCreditsPerSession": 50,
+    "purchase": false,
+    "resultDrivenRetries": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "kind": "One owner-authorized native Windows Pi SDK live validation; not acceptance",
+  "authority": "Owner replied ok to the explicit request for one corrected native live validation. No further live retry is authorized by this run; prior protected-file, publication and acceptance restrictions remain.",
+  "sourceIdentity": "083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6",
+  "capture": "windows-native-pi-result-v4.json",
+  "runner": "windows-native-pi-runner-v4.mjs",
+  "nativePi": {
+    "status": "PASS",
+    "scope": "Two-turn native Windows conversation using installed Pi 0.84.4 SDK, real model responses and real CLI calls, isolated state and existing read-only credentials. Not terminal-TUI or Paseo qualification.",
+    "model": "openai-codex/gpt-6.1-sol",
+    "thinkingLevel": "low",
+    "firstTurnProjectionCounts": [1, 0, 0, 0, 0, 0, 0],
+    "followUpProjectionCounts": [1],
+    "assertions": {
+      "twoCompletedTurns": true,
+      "noRunnerOrExtensionErrors": true,
+      "requiredKernelPresentInEveryRequest": true,
+      "separateBranchAndStatusCalls": true,
+      "frameAndTargetFactsRetrievalCompleted": true,
+      "readOnlySemanticallyValidated": true,
+      "exactlyOneInvalidSubmissionWithoutRetry": true,
+      "invalidResultIsToolError": true,
+      "rejectedCallCreatedNoActionEntry": true,
+      "determinations": 1,
+      "followUpAction": "governance.continue-frame",
+      "followUpWorkingMode": "read-only",
+      "followUpTools": 0,
+      "noSyntheticGovernanceChat": true,
+      "diskEntriesMatchNativeMemory": true,
+      "sourceUnchangedDuringRunAndAssessment": true
+    },
+    "behaviorObservation": "Both terminal answers summarized available observations. The follow-up retained READ-ONLY, requested no establishment and used no tools. Native action and result records independently establish continuation; answer wording alone is not treated as state proof. Footer quality was not graded."
+  },
+  "piThroughPaseo": {
+    "status": "NOT TESTED",
+    "basis": "This approval covered the native validation only. The previously unresolved supported file-safe credential-isolation prerequisite remains; no Paseo live agent or steering test was launched.",
+    "steeringDelivered": false
+  },
+  "protectionAndLimits": {
+    "ownedTemporaryStateRemoved": true,
+    "existingCredentialsSettingsSessionsEdited": false,
+    "privateReasoningExcludedFromCapture": true,
+    "earlierFailedGenerationsPreserved": true,
+    "bootstrapAdmission": "Earlier waivers remain waived, not passed",
+    "taskClosureClaimed": false,
+    "independentReviewClaimed": false,
+    "acceptanceClaimed": false,
+    "publicationPerformed": false,
+    "newCheckpointCreated": false
+  },
+  "verification": "Post-run assertions checked the captured calls, native action records, error result, request projections, serialized disk equality, cleanup report and current source identity. Strict OpenSpec validation and diff checks are recorded with the successor evidence.",
+  "writingReconciliation": "Assessment explanatory text, successor evidence subsection and owner handoff were simplified to lead with the observed outcome. Structured verdicts, exact identities and projection counts were retained for reproducibility; safety and qualification limits remain unchanged. No unresolved writing target.",
+  "nextAction": "Resolve the supported file-safe Paseo isolation prerequisite before any live Paseo steering qualification. This native PASS does not authorize another live run or imply whole-change completion."
+}

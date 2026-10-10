@@ -38,6 +38,14 @@ test('publication documentation retains cadence and separates workspace provisio
   assert.doesNotMatch(`${operations}\n${guide}\n${harness}`, /paseo-workspace-admission|missing-capability:|providerQualification/u);
 });
 
+test('checkpoint guidance preserves reliance and permits only qualified coherent successors', async () => {
+  const operations = await readFile('.openspec-kit/standards/operations-and-handoffs.md', 'utf8');
+  assert.match(operations, /Narration alone does not freeze the identity/u);
+  assert.match(operations, /Once review uses that identity as its baseline\n?\s*or result, preserve it/u);
+  assert.match(operations, /later independently authorized coherent batch may use the next explicitly linked successor/u);
+  assert.match(operations, /or create a commit\s+per finding/u);
+});
+
 test('lifecycle consumers use generic placement and keep provisioning bounded', async () => {
   const names = ['change-initiate', 'change-update', 'change-execute', 'plan-review', 'change-review', 'change-complete'];
   const skills = await Promise.all(names.map(name => readFile(`.agents/skills/osgk-${name}/SKILL.md`, 'utf8')));

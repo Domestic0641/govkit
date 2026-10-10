@@ -82,8 +82,8 @@ function treeEntries(root, commit) {
 }
 
 function batchBlobs(root, entries) {
-  const result = spawnSync('git', ['-C', root, 'cat-file', '--batch'], { input: `${entries.map(({ object }) => object).join('\n')}\n`, encoding: null, env: { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' } });
-  if (result.status !== 0) throw coded('git-failed', { operation: 'cat-file' });
+  const result = spawnSync('git', ['-C', root, 'cat-file', '--batch'], { maxBuffer: 16 * 1024 * 1024, input: `${entries.map(({ object }) => object).join('\n')}\n`, encoding: null, env: { PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0' } });
+  if (result.status !== 0) throw coded('git-failed', { operation: 'cat-file', cause: result.error?.code });
   const values = new Map(); let offset = 0;
   for (const entry of entries) {
     const newline = result.stdout.indexOf(10, offset);

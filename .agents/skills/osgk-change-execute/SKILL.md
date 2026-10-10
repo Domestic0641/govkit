@@ -5,6 +5,25 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 # Execute a change
 
+## Governed-frame input
+
+Use the current confirmed target and authority under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change` and the exact existing change identity.
+Routing to this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility and inputs
 
 - Use for one complete stable Plan-Reviewed plan under exact execution
@@ -15,10 +34,12 @@ description: Implement or resume one stable Plan-Reviewed OpenSpec change throug
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for execution authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate.
 - Run status and supported Apply instructions. Read the stable plan, roadmap,
   records, delivery history, overlap, evidence dependencies, and project
   standards. Before the first execution mutation, run Operations' structured
@@ -73,7 +94,7 @@ not load it merely because it is listed.
   [publication and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),
   [harness workspace adapters](../../../.openspec-kit/standards/harness-workspaces.md),
   [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),
-  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state):
+  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):
   records, working commit, finalization, and exact return.
 - Installed `openspec-apply-change`: status, context discovery, task execution,
   and ledger mechanics.
@@ -90,16 +111,17 @@ directly. Execute never launches or monitors a replacement agent.
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths
-and overlap are safe. Before mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+and overlap are safe. Before mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** execution
-- **Lifecycle position / gate:** stable reviewed plan under execution
-- **Approval evidence:** `<exact execution authority>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; exact execution authority>`
+- **Current workflow / gate:** osgk-change-execute / stable reviewed plan under execution
 - **Approved scope:** `<exact implementation, documentation, evidence, and record paths>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted reviewed-plan base and current status>`
 
 Before this gate, use the shared lineage procedure to distinguish initial
@@ -248,8 +270,10 @@ Paseo entry behavior only through that shared procedure.
   exact-scope inspection, and `git diff --check`.
 - Follow Operations for the governed workflow run. Supply exact paths,
   dependencies, `execute:` message, handoff, and stops. Shared Change Review
-  Stage 2 may amend review records into the safe working commit and route
-  already-authorized remediation back to Execute for bounded recheck. Review
+  Stage 2 may amend review records into the safe, unrelied-upon working commit.
+  After publication, substantive review, handoff, or another reliance boundary,
+  it preserves that checkpoint and uses Operations' linked-successor rule.
+  Stage 2 may route already-authorized remediation back to Execute for bounded recheck. Review
   every changed surface and repeat only proof whose evidence or assumptions
   changed.
 

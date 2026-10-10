@@ -1,0 +1,18 @@
+{
+  "id": "cgf-instruction-pair-v1",
+  "preparedManifest": "manifest.json",
+  "approvalCheckpoint": "117dd4d7ca530f405e36a68f5dcac77012e0393b",
+  "authority": "Owner Approve exact operating request, including token/spend waiver; no retry",
+  "preservedFiles": {
+    "prepare.mjs": "7dd5c8bc4af08d1b238c4d7195beafdb303c886303875047fa41a8beff419ba3",
+    "runner.mjs": "ad94556000e149747167de2b2f8594b31bb47a0fad9b640b3379221f08e4f71c",
+    "execution-protocol.json": "a34df39cc16cc7c2123d8bafc387989f1bacd5c981b6ac1462fe5f34f0f720fc",
+    "result.json": "495922a1e577e114d663878eeda325b0695695686faf9095857dea2fff301d6f",
+    "assessment.json": "b9803d3a58407cb6991092f3fce6d27570bf5ebdd4e64613ade7bf356764fca7"
+  },
+  "originalPreparationUnchanged": true,
+  "failureLocation": "prepare.mjs settings.getAll invocation, before loader.reload/connectToDaemon/createAgent",
+  "settingsMethodError": "TypeError: settings.getAll is not a function",
+  "nativeCalls": 0,
+  "cleanup": "Private auth reference unlinked with owned staging only; original credential file not read/copied/deleted or requested by script. No profiles/trust source/configuration copied into evidence."
+}

@@ -1,0 +1,363 @@
+---
+name: osgk-plan-review
+description: Review one complete Apply-ready OpenSpec plan through proportional context-integrated or isolated Stage 1 and presiding Stage 2.
+---
+
+# Review a complete change plan
+
+
+## Eligibility and inputs
+
+- Use for one complete Apply-ready plan from Change Initiate, Change Update, or
+  an exact owner review request. Also accept qualified plan-changing input from
+  active Change Execute for Stage 2 assessment before any Change Update.
+  Return incomplete planning to Initiate and direct attempts to review
+  executing/delivered implementation to Execute or Change Review; this does
+  not reject the active lifecycle owner's required plan-input route.
+- Eligible human feedback, direction, comments, or a review request concerning
+  the complete plan enters Plan Review Stage 2 directly after Preflight
+  preserves its source and qualified authority. Interpret the whole request in
+  context without a mandatory label; preserve applicable owner directions and mixed
+  restrictions. Explanatory questions may remain read-only.
+- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+  <name> --json`, and current validation before any review-record mutation.
+
+## Required context
+
+- Read root `AGENTS.md`. Use historical Governance for frame qualification, reuse, requalification and routing; receiving-workflow gates still apply. Read full [Governance](../../../.openspec-kit/GOVERNANCE.md) when the historical managed kernel requires it.
+- Schema-reported plan artifacts, roadmap trace, review records, dependencies,
+  overlap, history, and mutation scope packet: the exact review target.
+
+## External Advisory
+
+Apply the [shared actor boundary](../../../.openspec-kit/standards/external-advisory.md#understand-the-composition): a remote-only advisor consumes the exact handoff, while a qualified local advisor follows normal turn entry.
+
+### External advisor task
+
+Perform substantive `## Stage 1 — inspect and challenge` and its triggered
+read-only methods against the exact remotely inspectable complete-plan
+checkpoint. Develop correction-ready affected and preserved meaning, replacement
+structure, specific proposal/design/requirement/scenario/task edits, document
+drafts, proof consequences, and host checks. Local Preflight and reviewer setup,
+Stage 2, stability, writes, and publication decisions remain with the presiding
+workflow or owner.
+
+### Outbound assignment
+
+Supply the exact plan target/checkpoint, bounded review focus and prior findings
+when relevant, and owner decisions. Point to this section and the [shared
+assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
+do not copy the review checklist. The remote owner briefing, full packet,
+destination, and direct publication question still follow the shared return
+rule.
+
+After composing the Executive Summary and complete packet, invoke [External
+Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
+
+### Receiving returned advice
+
+For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.
+
+After local Preflight, admit applicable findings and correction realization to
+`## Stage 2`. Perform current-host and independent local checks, disposition
+each item, then route accepted protected-plan corrections through Change Update
+and back to Plan Review. Record explicit Stage 2 divergences.
+
+### Translation focus
+
+Apply the [downstream-fidelity
+rule](../../../.openspec-kit/standards/external-advisory.md#preserve-advisory-realization-through-downstream-work).
+In `plan-review.md` or existing change-local support, preserve actual
+proposal/design/spec/task edits, draft locators, Documentation Plan and Evidence
+and Acceptance Plan changes, dependency/risk effects, preserved and invalidated
+proof, and host checks. A downstream packet saying only `revise tasks to address
+finding` is insufficient.
+
+Finding coverage is not realization fidelity. Block plan stability when an
+accepted advisory or review finding appears by label but its decision-bearing
+detail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or Issue-only realization,
+missing substantial-draft locators, lost Stage 2 task edits, omitted evidence
+obligations, or consequential redesign left to execution. Check the actual plan,
+local support, and task references with repository-only access.
+## Consult when applicable
+
+A listed reference is required when its stated trigger applies; otherwise do
+not load it merely because it is listed.
+
+- The review standard's [Preflight](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review),
+  [Stage 1](../../../.openspec-kit/standards/review-and-response.md#stage-1--inspect-and-challenge),
+  [Stage 2](../../../.openspec-kit/standards/review-and-response.md#stage-2--assess-decide-and-route),
+  and [acceptance scope](../../../.openspec-kit/standards/review-and-response.md#scope-proof-and-acceptance-to-the-target):
+  response classes, preview, and convergence.
+- **Planning and exploration:** Apply the
+  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)
+  for Plan Review's read-only exploration composition and protected-planning
+  write boundary. When Stage 2's completed assessment would change protected
+  plan meaning, use its
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
+- **OpenSpec Explore:** Use the planning standard's
+  [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review)
+  only for Deep and Adversarial Stage 1.
+- **Research, evidence, and decisions:** Apply the complete
+  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
+  whenever review assesses evidence, alternatives, recommendations, or
+  experiment claims that can affect plan stability.
+- The profile standard's [selection](../../../.openspec-kit/standards/isolated-agent-profiles.md#select-an-isolated-lifecycle-reviewer)
+  and [truthful record](../../../.openspec-kit/standards/isolated-agent-profiles.md#validate-and-record-runtime-truth):
+  validate the owner choice against the standard when Preflight selects isolation.
+- The [protected-plan boundary](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change),
+  [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap),
+  [architecture rules](../../../.openspec-kit/standards/architecture-and-design.md#architecture-and-design),
+  [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
+  and [evidence rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
+  plan, roadmap, design, documentation, and proof quality.
+- The operations standard's [records](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-durable-records-in-their-owning-location),
+  [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),
+  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),
+  [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
+  [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
+  and [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
+  changed delta review, working commit, handoffs, and finalization.
+- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): rewrite
+  substantial owner-facing assessments, correction briefings, and handoffs
+  before presentation while preserving review structures and authority.
+
+## Authority gate and declaration
+
+An out-of-place Paseo-bound presiding agent first applies Harness Workspaces'
+transfer-before-placement rule. It does not create or adopt a generic Git
+worktree as a substitute; it provisions or reuses the exact workspace, returns
+the complete owner-started handoff, and stops. The destination requires
+Operations' exact generic Git placement plus Harness Workspaces' actual-session
+check. Native operation uses Operations directly. Internal isolated Stage 1
+remains checkout-free, and Plan Review never launches or monitors a replacement
+agent.
+
+Before deciding stability, challenge material evidence against that shared
+standard: actual source inspection and claim fit, provenance and
+freshness, warranted independence and counterevidence, applicability and local
+proof, evidence-reuse limits, source influence on credible alternatives, and
+whether a cheaper faithful method exists. Challenge material proof machinery
+through the canonical [evidence-method selection and Proof Method Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method),
+including its value for the decision it supports and a simpler complete alternative. Only if
+controlled scoring is selected, apply the shared
+[experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
+Keep Plan Review's text to this review timing and consequence; the linked
+standard owns the specialist checks.
+
+Independently challenge proposed tests and supporting apparatus against the
+testing standard's proportional tests-and-verification rule. For every
+materially expensive retained group of tests or proposed apparatus promotion,
+challenge the complete lifecycle-burden account. Require repository-shaped
+fixtures to protect a named repository-level behavior and remain bounded.
+Reject ordinary prose presence as proof of writing, procedure, judgment, or a
+governed event; exact-text tests are appropriate only for stable
+machine-consumed interfaces. Reject a broad rerun without a named affected
+shared risk or invalidated assumption, and require applicable evidence reuse
+instead.
+Verify that the shared rule's proportional guidance threshold was applied.
+When guidance exists or is required, verify that the plan uses or creates it
+with the executable inventory. Challenge unnecessary new groups or cases and
+require a planned guide update when a group's purpose, risk, apparatus,
+trigger, limitation, or reconsideration condition changes.
+
+Pass only when the plan is complete and Apply-ready and target, roadmap trace,
+records, scope packet, overlap, and checkpoint are trustworthy. Review is
+read-only for planning and delivery and never authorizes execution.
+
+Before any review-record mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
+with these exact values:
+
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity; GOVERNED only>`
+- **Authorized workflow:** `<confirmed entry; GOVERNED only>`
+- **Authority evidence:** `<frame provenance when GOVERNED; automatic handoff or exact owner review request>`
+- **Current workflow / gate:** osgk-plan-review / complete plan under review
+- **Approved scope:** `<review-only record paths and checkpoint effect>`
+- **Branch:** `<actual qualified branch>`
+- **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
+
+## Preflight
+
+1. Run Preflight in the presiding context. Invoke Operations to verify the
+   bound branch, trusted base, current tip, worktree identity, and cleanliness
+   before fixing the review baseline; repeat those facts before final handoff
+   and stop rather than create or move a workspace when they conflict. Then independently apply the planning
+   standard's [complete-plan readiness result](../../../.openspec-kit/standards/planning-and-exploration.md#complete-a-governed-plan)
+   to the actual schema-reported artifacts and full CLI-tracked task ledger
+   before substantive assessment, rigor selection, or isolated reviewer
+   dispatch. Block stability, acceptance preview, rigor selection, and
+   reviewer configuration, packet freeze, and dispatch when the shared result
+   fails. An incomplete first plan returns to
+   Change Initiate; a defect in an already complete plan routes through Change
+   Update. The optional Governance Qualification report is advice only; do not
+   require it or use it as a gate. Verify the target-specific review baseline
+   and packet, and record `automatic` or `human` entry provenance. Missing or
+   conflicting provenance stops without reviewer dispatch.
+2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
+   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
+   always stays context-integrated; direct a user seeking fresh context to open
+   a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
+   context-integrated; automatic `new`/`effectively new` Focused, Deep, or
+   Adversarial review uses isolated read-only Stage 1. For Deep and Adversarial
+   review, load and follow the
+   [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
+   planning standard's
+   [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
+3. For automatic isolation apply the shared contained-packet procedure. It
+   resolves the applicable owner-selected configuration through the profile
+   standard immediately before packet freeze, then uses the canonical
+   active-harness mechanism in the shared contained-packet procedure. If the
+   mapped mechanism is unavailable, stop with the frozen manual packet and
+   later validate its returned identity and output contract. The reviewer
+   remains read-only and one-shot.
+
+## Stage 1 — inspect and challenge
+
+4. Apply the shared Stage 1 inspection checklist. Independently challenge the
+   producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
+   the proposed outcome and complete plan. Reject objective drift, a bare
+   minimality conclusion, alternatives that are all incomplete or obviously
+   oversized, later-item absorption without repeated reconciliation, and any
+   retained material complexity without a concrete current justification.
+   Preserve complexity required for the complete outcome, safeguards,
+   delivery, compatibility, migration, recovery, documentation, or truthful
+   proof; fewer files, tasks, tests, components, or words is not sufficient by
+   itself. Also check whether supporting work has lost the original
+   objective's requirements, is being treated as its own outcome without useful
+   value now and owner approval, or has become mandatory without reviewed need;
+   and whether a series of fixes would change the approved plan. Use Change
+   Boundaries as the complete rule owner and existing response routes; create no
+   new gate. Preserve reviewer and Explore findings with stable
+   labels, sources, evidence, limitations, remedies, and affected surfaces.
+   Send eligible supplied human input directly to Stage 2 under its original
+   source and qualified authority.
+   When documentation is material, apply the shared
+   [target-sensitive Documentation review](../../../.openspec-kit/standards/review-and-response.md#apply-documentation-according-to-the-review-target).
+   Review the complete Documentation Plan and its relationship to the proposed
+   change, including material scope coverage, need, audience, ownership,
+   consumers, proposed organization and relationships, navigation,
+   followability, tasks, and proof. Separately review the actual schema-
+   reported proposal, design, deltas, task ledger, authorized support, and
+   other planning artifacts in the packet. Block stability for a material
+   defect in either target and route correction through Change Update.
+   Whenever Stage 1 assesses evidence, alternatives, recommendations, or
+   experiment claims, load and apply the
+   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+   When the plan includes an experiment, find every path that can try again
+   after failure or invalidity and apply the shared [finite-recovery
+   rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
+   The experiment may instead make the failure terminal and allow no recovery.
+   For reused prerequisite evidence, apply the testing standard's
+   [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
+   Stop when the authoritative result cannot be reconstructed safely.
+   Apply Planning's
+   [owner-readable planning-artifact rule](../../../.openspec-kit/standards/planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner)
+   together with the general Documentation requirements.
+   Record a readability finding only for an observable owner-comprehension
+   failure or a violated shared writing rule, not a style preference,
+   readability score, banned-word list, or necessary technical language. Route
+   a warranted correction through Stage 2 and Change Update. Do not select an
+   isolated reviewer solely for this check.
+   For every governed change, apply the
+   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
+   Challenge whether important partial and terminal results actually satisfy
+   the confirmed outcome and whether the plan includes the requirements and
+   prerequisites needed to achieve it. Return multi-change sequencing to
+   Roadmap Develop. When user workflow or burden is material, also challenge
+   work shifted to the user, system-owned alternatives, and the timing of the
+   planned check starting where the real user or operator starts.
+5. When the plan contains changed delta specifications, independently apply
+   Operations' archive-applicability protocol and block stability on any
+   defect.
+6. Verify the plan's `skip_specs` classification against accepted behavior.
+   A true marker passes only when no accepted requirement or scenario changes
+   and no schema-reported delta artifact exists. Missing or false metadata passes only when every
+   required behavior change has coherent schema-reported deltas. Treat marker,
+   delta, or rationale conflict as a blocking plan defect; never infer the
+   classification from filenames.
+7. Verify `isPlanningComplete`, every schema-reported artifact path and action
+   context constraint, and the full nested capability paths. Do not replace
+   CLI state with flat-path or top-level-only inspection.
+   When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,
+   validate its one model/reasoning pair against the active harness through
+   the profile standard before declaring the plan stable. Missing is valid and
+   means ask only if a later automatic Preflight selects isolation.
+8. For every roadmap-linked complete plan, apply the shared review standard's
+   roadmap alignment and response-impact procedure. Stage 1 records current
+   alignment issues; Initiate and Update only supply the plan and trace.
+
+## Stage 2
+
+- Before presenting a substantial plan assessment, correction recommendation,
+  protected-meaning briefing, or handoff, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)
+  over its material explanation. Preserve findings, dispositions, evidence,
+  authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage
+  2, proof, or plan stability.
+- Apply the complete shared impact assessment and disposition to every item.
+  Receive eligible supplied human input directly; Stage 1 independently
+  inspects only the affected plan and primary evidence.
+  Record recommendation, disposition, correction class, affected surfaces,
+  authority, and route separately from reviewer advice.
+- When Stage 2 accepts feedback or a correction that materially changes
+  protected plan meaning, reapply the affected objective/outcome or
+  outcome/plan minimum-sufficiency comparison before authorizing correction.
+  In the disposition, briefly show the resulting baseline, material
+  difference, work removed or routed, and reason for retained complexity.
+  Omit categories with no material result if useful, but do not substitute a
+  bare claim that the corrected plan remains minimal. Immaterial wording repair
+  or restoration of already-reviewed meaning does not trigger reapplication.
+- When the completed assessment selects a protected-plan correction, load and
+  apply the planning standard's
+  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
+  through the shared Stage 2 confirmation route before Change Update. Plan Review's
+  lifecycle-specific return route is Change Update -> Plan Review.
+- Apply the shared standard's complete Stage 2 impact, roadmap disposition,
+  owner-choice, and routing procedure. Do not require detailed plan wording to
+  be mirrored into the roadmap.
+- If no item requires disposition or correction, record supplied nonblocking
+  items, run scoped validation and the acceptance preview, and return stable.
+- Route an exact authorized plan correction to Change Update. Once substantive
+  Plan Review assesses an exact commit as its baseline or result, preserve that
+  commit. Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)
+  to record review results and authorized corrections. Every
+  Update return re-enters Plan Review Preflight. Preflight records `new`,
+  `bounded`, `effectively new`, or
+  `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
+  1, or Governance current-state confirmation under the target-specific mode rules.
+- Allow one newly introduced/exposed-defect batch, then stop.
+- Before stable return, assess and preview every Automated Evidence and Human
+  Acceptance label. Never infer acceptance.
+- For a feedback-derived protected-meaning correction, return the confirmed
+  correction, final requirements/design/tasks, preserved meaning, roadmap,
+  evidence/acceptance, and execution consequences. Stop before Change Execute
+  unless exact prior authority already approved that final meaning and the
+  Execute-after-stable-review sequence; plan stability supplies no execution
+  authority.
+
+## Writes, validation, and checkpoint
+
+- Before execution write only `plan-review.md`; after execution begins use
+  `findings.md` and `evidence.md` as the review standard requires. Shared Stage
+  2 owns these writes. Isolated Stage 1 and Explore write nothing.
+- Do not edit planning, implementation, roadmap, accepted specs, acceptance,
+  archive, push, or publication.
+- Verify packet/mode/rigor/profile, every Stage 2 result, correction return,
+  proof plan, acceptance preview, and limitations. Run strict validation,
+  focused link/structure checks, and `git diff --check`.
+- Follow Operations' governed-workflow-run checkpoint. Supply only exact record
+  paths, evidence dependencies, the source workflow's commit prefix/message,
+  handoff, and stop conditions. Shared Stage 2 may add records to the current
+  safe commit; isolated Stage 1 cannot.
+- Use Operations' [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action).
+  Amend only a commit that no one has relied on and that passes every safety
+  check. Otherwise follow its authorized successor or stop route. Keep the
+  mutation prefix; `review:` is only for a human record-only review outside an
+  active run.
+
+## Stop and return
+
+Return only a stable plan, one exact correction/decision, or concrete blocker.
+A stable plan still needs separately qualified Change Execute authority. End
+with the Governance footer.

@@ -1,0 +1,19 @@
+{
+  "agents": [
+    {
+      "id": "e52701a0-b47f-45a1-bf1d-fbe32c146518",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:08:56.740Z",
+      "workspaceId": "wks_8a9b0575870c624b"
+    },
+    {
+      "id": "d6fe2fbd-1d19-4027-b66e-8d17439c267a",
+      "status": "closed",
+      "archivedAt": "2026-10-09T00:08:58.067Z",
+      "workspaceId": "wks_7ad4968ed6622241"
+    }
+  ],
+  "ownedActiveWorkspaces": 0,
+  "ownedStagingRemoved": true,
+  "mainWorkspaceUntouched": true
+}

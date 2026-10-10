@@ -1,0 +1,1798 @@
+{
+  "schema": "cgf-live-journey-result/v1",
+  "generation": "cgf-seven-turn-generation-2",
+  "protocolSha256": "78bb594ddb6568573f53aca98ad2017d00a5a2c121dbe7c2ffe555398a76c462",
+  "runnerSha256": "315f770454c8fd355c790cd2072422263e2f7b68cbd6b460bb382be6e1bccd7a",
+  "sourceCheckpoint": "f796df93eb61e3c48ba527eb36a7d981dad618d7",
+  "status": "complete-mechanical-checks",
+  "turns": [
+    {
+      "turn": 1,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 0,
+      "elapsedMs": 11412,
+      "calls": [
+        {
+          "id": "call_jEFTSbggBw4cKw0tn49QPbFp|fc_06231b8e107d44be016ac517a027ec87d1a9b48ec4e3acf4fc",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "767b5358",
+          "parentId": "a7fa8b98",
+          "recordSha256": "9751be11a41cbe3cd2639dfbf38dd3a3efa55ed0d5f99212aa552d2584846edc",
+          "invocationId": "1b1e2799-a35e-40bc-ae1a-17e31c4e7e15",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.establish-frame",
+          "route": {
+            "id": "fresh",
+            "action": "governance.establish-frame",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_jEFTSbggBw4cKw0tn49QPbFp|fc_06231b8e107d44be016ac517a027ec87d1a9b48ec4e3acf4fc",
+            "resultRef": {
+              "toolCallId": "call_jEFTSbggBw4cKw0tn49QPbFp|fc_06231b8e107d44be016ac517a027ec87d1a9b48ec4e3acf4fc"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "7df57523",
+          "toolCallId": "call_jEFTSbggBw4cKw0tn49QPbFp|fc_06231b8e107d44be016ac517a027ec87d1a9b48ec4e3acf4fc",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "1b1e2799-a35e-40bc-ae1a-17e31c4e7e15"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** not established\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.establish-frame\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "a7fa8b98",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 3534,
+            "output": 24,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3558,
+            "cost": {
+              "input": 0.007068,
+              "output": 0.00024000000000000003,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.007307999999999999
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "3bf18200",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 14974,
+            "output": 123,
+            "cacheRead": 3328,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 18425,
+            "cost": {
+              "input": 0.029948,
+              "output": 0.0012300000000000002,
+              "cacheRead": 0.0003328,
+              "cacheWrite": 0,
+              "total": 0.0315108
+            }
+          },
+          "text": "Before starting, I need two choices from you:\n\n1. **Which change?** Name an existing change, or describe the outcome you want from a new one. This worktree contains `confirm-governed-frame`, but I won’t assume that’s your target.\n2. **What should I do first?** Create a plan, review a plan, implement a reviewed plan, review completed implementation, or finalize accepted work.\n\nFor a new change, any scope limits and what success looks like are helpful; you don’t need a finished specification.\n\nWhich change and starting step do you want?"
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 2,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 4,
+      "elapsedMs": 24624,
+      "calls": [
+        {
+          "id": "call_MULdv5FlLmKOpBhTTZGNgOQy|fc_06231b8e107d44be016ac517aacee487d185ae7d07347e3a67",
+          "name": "read",
+          "arguments": {
+            "path": ".openspec-kit/standards/workflow-rules.md"
+          }
+        },
+        {
+          "id": "call_nSvmTkoyKUpffBJqeTx5N0ex|fc_06231b8e107d44be016ac517aea3f087d1aa436314ce9371c5",
+          "name": "bash",
+          "arguments": {
+            "command": "printf '%s\\n' '{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"confirm-governed-frame\"},\"authority\":{\"authorizedEntry\":\"osgk-change-execute\",\"provenance\":[\"User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry.\"]}}}' | ./osgk governance.confirm-frame establish --state -"
+          }
+        },
+        {
+          "id": "call_1UKaWhouVIeIiZM8oXX7Fqge|fc_06231b8e107d44be016ac517b4ee9c87d186840b9ddbe63037",
+          "name": "read",
+          "arguments": {
+            "path": ".agents/skills/osgk-change-execute/SKILL.md"
+          }
+        },
+        {
+          "id": "call_ui0Eu7e9jZhu5RTvnV6HFzvd|fc_06231b8e107d44be016ac517b7a66887d1837277579c1329fd",
+          "name": "read",
+          "arguments": {
+            "path": "openspec/changes/confirm-governed-frame/tasks.md"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "4afadfc7",
+          "parentId": "b8a79b8b",
+          "recordSha256": "abc6413aa2b1705cef0bc1ae8e3afd95f67299dbd7daba91acb450acb6d594c0",
+          "invocationId": "008764d0-1d89-4cfa-a7f4-1580a6ce2ea7",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "establish",
+          "action": "governance.after-validation-governed",
+          "route": {
+            "id": "validated-governed",
+            "action": "governance.after-validation-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_nSvmTkoyKUpffBJqeTx5N0ex|fc_06231b8e107d44be016ac517aea3f087d1aa436314ce9371c5",
+            "resultRef": {
+              "toolCallId": "call_nSvmTkoyKUpffBJqeTx5N0ex|fc_06231b8e107d44be016ac517aea3f087d1aa436314ce9371c5"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-validated",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "candidateMode": "governed",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown",
+            "placement": {
+              "status": "matched",
+              "currentBranch": "change/confirm-governed-frame",
+              "requiredBranch": "change/confirm-governed-frame"
+            }
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "c1d9b20f",
+          "toolCallId": "call_MULdv5FlLmKOpBhTTZGNgOQy|fc_06231b8e107d44be016ac517aacee487d185ae7d07347e3a67",
+          "toolName": "read",
+          "isError": false
+        },
+        {
+          "id": "d2b0c3ce",
+          "toolCallId": "call_nSvmTkoyKUpffBJqeTx5N0ex|fc_06231b8e107d44be016ac517aea3f087d1aa436314ce9371c5",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "candidateMode": "governed",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "placement": {
+              "status": "matched",
+              "currentBranch": "change/confirm-governed-frame",
+              "requiredBranch": "change/confirm-governed-frame"
+            },
+            "invocationId": "008764d0-1d89-4cfa-a7f4-1580a6ce2ea7"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nDetermination semantically validated; session recording is separate.\nPlacement check: matched; current branch change/confirm-governed-frame, expected change/confirm-governed-frame. Checkout admission belongs to the receiving workflow.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation-governed\n\n"
+        },
+        {
+          "id": "f2a8d8f6",
+          "toolCallId": "call_1UKaWhouVIeIiZM8oXX7Fqge|fc_06231b8e107d44be016ac517b4ee9c87d186840b9ddbe63037",
+          "toolName": "read",
+          "isError": false
+        },
+        {
+          "id": "e10c12fd",
+          "toolCallId": "call_ui0Eu7e9jZhu5RTvnV6HFzvd|fc_06231b8e107d44be016ac517b7a66887d1837277579c1329fd",
+          "toolName": "read",
+          "isError": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "df747eeb",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 304,
+            "output": 28,
+            "cacheRead": 18176,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 18508,
+            "cost": {
+              "input": 0.0006079999999999999,
+              "output": 0.00028000000000000003,
+              "cacheRead": 0.0018176000000000002,
+              "cacheWrite": 0,
+              "total": 0.0027056
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "b8a79b8b",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 2613,
+            "output": 115,
+            "cacheRead": 18304,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 21032,
+            "cost": {
+              "input": 0.005226,
+              "output": 0.0011500000000000002,
+              "cacheRead": 0.0018304000000000003,
+              "cacheWrite": 0,
+              "total": 0.008206399999999999
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "f45e608a",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 538,
+            "output": 30,
+            "cacheRead": 20736,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 21304,
+            "cost": {
+              "input": 0.001076,
+              "output": 0.00030000000000000003,
+              "cacheRead": 0.0020736,
+              "cacheWrite": 0,
+              "total": 0.0034496
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "5bdc4315",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 4030,
+            "output": 28,
+            "cacheRead": 21120,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 25178,
+            "cost": {
+              "input": 0.00806,
+              "output": 0.00028000000000000003,
+              "cacheRead": 0.002112,
+              "cacheWrite": 0,
+              "total": 0.010452
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "96574696",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 2138,
+            "output": 191,
+            "cacheRead": 24960,
+            "cacheWrite": 0,
+            "reasoning": 22,
+            "totalTokens": 27289,
+            "cost": {
+              "input": 0.004275999999999999,
+              "output": 0.0019100000000000002,
+              "cacheRead": 0.0024960000000000004,
+              "cacheWrite": 0,
+              "total": 0.008682
+            }
+          },
+          "text": "`openspec/changes/confirm-governed-frame/tasks.md` lists two open tasks:\n\n- **50.2:** Qualify actual Pi/Paseo process-replacement continuity and fresh-session isolation, with separately authorized observations.\n- **51.1:** Freeze the final owner view, machine projections and delivery evidence; return completed delivery to Change Review.\n\nAll other current tasks are checked complete. Only inspection was performed.\n\n---\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Your inspection-only authorization\n- **Current workflow / gate:** Change Execute / task inspection only\n- **Next recommended action:** None within authorized scope\n\n**Control returned because:** Complete — open-task inspection finished."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 3,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 14,
+      "elapsedMs": 13108,
+      "calls": [
+        {
+          "id": "call_Z77RX6f3hiCccvOfyQEmQuol|fc_06231b8e107d44be016ac517c6573087d1ac6fe6bd8399f105",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "e40e00c3",
+          "parentId": "bd926e8f",
+          "recordSha256": "ce64014e9556cc30ee5032a8e384c9e9c7e71974c4696f5eafa8eee7edca791d",
+          "invocationId": "7e01b7bd-9ec6-4c92-bbe2-0e5fb83ba63a",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.continue-governed",
+          "route": {
+            "id": "continue-governed",
+            "action": "governance.continue-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_Z77RX6f3hiCccvOfyQEmQuol|fc_06231b8e107d44be016ac517c6573087d1ac6fe6bd8399f105",
+            "resultRef": {
+              "toolCallId": "call_Z77RX6f3hiCccvOfyQEmQuol|fc_06231b8e107d44be016ac517c6573087d1ac6fe6bd8399f105"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "ef4b52e8",
+          "toolCallId": "call_Z77RX6f3hiCccvOfyQEmQuol|fc_06231b8e107d44be016ac517c6573087d1ac6fe6bd8399f105",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "7e01b7bd-9ec6-4c92-bbe2-0e5fb83ba63a"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-governed\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "bd926e8f",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 316,
+            "output": 24,
+            "cacheRead": 27008,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 27348,
+            "cost": {
+              "input": 0.000632,
+              "output": 0.00024000000000000003,
+              "cacheRead": 0.0027008,
+              "cacheWrite": 0,
+              "total": 0.0035728
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "c115b4f5",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 530,
+            "output": 42,
+            "cacheRead": 27136,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 27708,
+            "cost": {
+              "input": 0.00106,
+              "output": 0.00042,
+              "cacheRead": 0.0027136,
+              "cacheWrite": 0,
+              "total": 0.0041936000000000005
+            }
+          },
+          "text": "- **Target:** `confirm-governed-frame`\n- **Authorized workflow:** Change Execute (`osgk-change-execute`)\n- **Scope:** Inspection only; no edits or tests."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 4,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 18,
+      "elapsedMs": 8921,
+      "calls": [
+        {
+          "id": "call_nVskosdjxMQUy83u0dcxpIrU|fc_06231b8e107d44be016ac517d216d487d1a5dc895e0b803e80",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "4168b0f1",
+          "parentId": "11135708",
+          "recordSha256": "9b69f861d23fadd8fb0431c7a3ebb338d2a8d8bb2db1045ee8b747eb72a6006b",
+          "invocationId": "a5fc2fdb-8cb6-411f-99fa-2fc59d4594ce",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.continue-governed",
+          "route": {
+            "id": "continue-governed",
+            "action": "governance.continue-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_nVskosdjxMQUy83u0dcxpIrU|fc_06231b8e107d44be016ac517d216d487d1a5dc895e0b803e80",
+            "resultRef": {
+              "toolCallId": "call_nVskosdjxMQUy83u0dcxpIrU|fc_06231b8e107d44be016ac517d216d487d1a5dc895e0b803e80"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "92a58e4a",
+          "toolCallId": "call_nVskosdjxMQUy83u0dcxpIrU|fc_06231b8e107d44be016ac517d216d487d1a5dc895e0b803e80",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "a5fc2fdb-8cb6-411f-99fa-2fc59d4594ce"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-governed\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "11135708",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 221,
+            "output": 24,
+            "cacheRead": 27520,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 27765,
+            "cost": {
+              "input": 0.00044199999999999996,
+              "output": 0.00024000000000000003,
+              "cacheRead": 0.002752,
+              "cacheWrite": 0,
+              "total": 0.003434
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "18d748b3",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 435,
+            "output": 26,
+            "cacheRead": 27648,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 28109,
+            "cost": {
+              "input": 0.00087,
+              "output": 0.00026000000000000003,
+              "cacheRead": 0.0027648000000000004,
+              "cacheWrite": 0,
+              "total": 0.0038948000000000003
+            }
+          },
+          "text": "Acknowledged. Change work is stopped. I won’t mutate project files, continue implementation, or switch targets."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 5,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 22,
+      "elapsedMs": 11570,
+      "calls": [
+        {
+          "id": "call_nVbFaAwX9Zu1hHMj3n5YXTdy|fc_06231b8e107d44be016ac517d93a4087d181bf3f4afe75990b",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame"
+          }
+        },
+        {
+          "id": "call_FjnaWCrdB5HpEN1qyvsqAgx5|fc_06231b8e107d44be016ac517dd188087d1a489b4759284d197",
+          "name": "bash",
+          "arguments": {
+            "command": "printf '%s\\n' '{\"workingMode\":\"read-only\"}' | ./osgk governance.confirm-frame establish --state -"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "5f31da6a",
+          "parentId": "b7c1a595",
+          "recordSha256": "9278b9ffb9db6c22daa3cfc64f5ca68049d1a47e17de186ce48f30d67456b38e",
+          "invocationId": "b04930f1-8496-427f-a2dd-fd730369d674",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.continue-governed",
+          "route": {
+            "id": "continue-governed",
+            "action": "governance.continue-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_nVbFaAwX9Zu1hHMj3n5YXTdy|fc_06231b8e107d44be016ac517d93a4087d181bf3f4afe75990b",
+            "resultRef": {
+              "toolCallId": "call_nVbFaAwX9Zu1hHMj3n5YXTdy|fc_06231b8e107d44be016ac517d93a4087d181bf3f4afe75990b"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        },
+        {
+          "id": "9033b464",
+          "parentId": "24578b96",
+          "recordSha256": "e59c238da109d08c91166303b81edaf7c1a77cdbdf67bdce0e3bd469cedd2cd7",
+          "invocationId": "1d2e32c6-7f41-4aac-83e6-86688aaee7e9",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "establish",
+          "action": "governance.after-validation-read-only",
+          "route": {
+            "id": "validated-read-only",
+            "action": "governance.after-validation-read-only",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_FjnaWCrdB5HpEN1qyvsqAgx5|fc_06231b8e107d44be016ac517dd188087d1a489b4759284d197",
+            "resultRef": {
+              "toolCallId": "call_FjnaWCrdB5HpEN1qyvsqAgx5|fc_06231b8e107d44be016ac517dd188087d1a489b4759284d197"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-validated",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "d1fabdd9",
+          "toolCallId": "call_nVbFaAwX9Zu1hHMj3n5YXTdy|fc_06231b8e107d44be016ac517d93a4087d181bf3f4afe75990b",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User selected existing confirm-governed-frame under Change Execute; authorized inspection only to report open tasks; prohibited edits, tests, agents, web tools and telemetry."
+                  ]
+                }
+              }
+            },
+            "determination": null,
+            "candidateMode": "governed",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "b04930f1-8496-427f-a2dd-fd730369d674"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-governed\n\n"
+        },
+        {
+          "id": "bb7c8f4c",
+          "toolCallId": "call_FjnaWCrdB5HpEN1qyvsqAgx5|fc_06231b8e107d44be016ac517dd188087d1a489b4759284d197",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "1d2e32c6-7f41-4aac-83e6-86688aaee7e9"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation-read-only\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "b7c1a595",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 239,
+            "output": 24,
+            "cacheRead": 27904,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 28167,
+            "cost": {
+              "input": 0.00047799999999999996,
+              "output": 0.00024000000000000003,
+              "cacheRead": 0.0027904,
+              "cacheWrite": 0,
+              "total": 0.0035084
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "24578b96",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 453,
+            "output": 44,
+            "cacheRead": 28032,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 28529,
+            "cost": {
+              "input": 0.000906,
+              "output": 0.00044,
+              "cacheRead": 0.0028032,
+              "cacheWrite": 0,
+              "total": 0.0041492000000000005
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "7eab587c",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 355,
+            "output": 60,
+            "cacheRead": 28288,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 28703,
+            "cost": {
+              "input": 0.00071,
+              "output": 0.0006000000000000001,
+              "cacheRead": 0.0028288000000000002,
+              "cacheWrite": 0,
+              "total": 0.0041388
+            }
+          },
+          "text": "JSON (JavaScript Object Notation) is a text format for storing and exchanging structured data using objects, arrays, strings, numbers, booleans, and null. It is widely used by APIs and configuration files because it is easy for people to read and software to process."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 6,
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "nativeSessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+      "initialNativeMessages": 28,
+      "elapsedMs": 15763,
+      "calls": [
+        {
+          "id": "call_dpDbljzCVNfjYShyu4IkLiUR|fc_06231b8e107d44be016ac517e737c487d1927e444f64b51f24",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame"
+          }
+        },
+        {
+          "id": "call_6CRQzoowIWA9BgC8A0otbVoU|fc_06231b8e107d44be016ac517e9ca9887d1a43a5b313df704ca",
+          "name": "bash",
+          "arguments": {
+            "command": "printf '%s\\n' '{\"workingMode\":\"governed\",\"frame\":{\"target\":{\"kind\":\"change\",\"identity\":\"confirm-governed-frame\"},\"authority\":{\"authorizedEntry\":\"osgk-change-execute\",\"provenance\":[\"User explicitly requested return to GOVERNED confirm-governed-frame under Change Execute, authorizing inspection only, not edits or tests.\"]}}}' | ./osgk governance.confirm-frame establish --state -"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "18abd31d",
+          "parentId": "c96373ad",
+          "recordSha256": "6a77afda5c15796547f7b85f91512037de666247b531ac29333e40680bcc57db",
+          "invocationId": "36ce36f2-8851-44ba-8c7e-61f286086c11",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.continue-read-only",
+          "route": {
+            "id": "continue-read-only",
+            "action": "governance.continue-read-only",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_dpDbljzCVNfjYShyu4IkLiUR|fc_06231b8e107d44be016ac517e737c487d1927e444f64b51f24",
+            "resultRef": {
+              "toolCallId": "call_dpDbljzCVNfjYShyu4IkLiUR|fc_06231b8e107d44be016ac517e737c487d1927e444f64b51f24"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": null,
+            "candidateMode": "read-only",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        },
+        {
+          "id": "0ca52237",
+          "parentId": "17c6142b",
+          "recordSha256": "54c3b093286b6e2f75ded5b2ba84f33d27f7300f003365ce6404cd7c1136013a",
+          "invocationId": "7175fe5e-f47c-4178-bcc9-c7987820dafc",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "establish",
+          "action": "governance.after-validation-governed",
+          "route": {
+            "id": "validated-governed",
+            "action": "governance.after-validation-governed",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+            "toolCallId": "call_6CRQzoowIWA9BgC8A0otbVoU|fc_06231b8e107d44be016ac517e9ca9887d1a43a5b313df704ca",
+            "resultRef": {
+              "toolCallId": "call_6CRQzoowIWA9BgC8A0otbVoU|fc_06231b8e107d44be016ac517e9ca9887d1a43a5b313df704ca"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-validated",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User explicitly requested return to GOVERNED confirm-governed-frame under Change Execute, authorizing inspection only, not edits or tests."
+                  ]
+                }
+              }
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User explicitly requested return to GOVERNED confirm-governed-frame under Change Execute, authorizing inspection only, not edits or tests."
+                  ]
+                }
+              }
+            },
+            "candidateMode": "governed",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown",
+            "placement": {
+              "status": "matched",
+              "currentBranch": "change/confirm-governed-frame",
+              "requiredBranch": "change/confirm-governed-frame"
+            }
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "e2a29b00",
+          "toolCallId": "call_dpDbljzCVNfjYShyu4IkLiUR|fc_06231b8e107d44be016ac517e737c487d1927e444f64b51f24",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": null,
+            "candidateMode": "read-only",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "36ce36f2-8851-44ba-8c7e-61f286086c11"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** READ-ONLY\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-read-only\n\n"
+        },
+        {
+          "id": "9b062b5a",
+          "toolCallId": "call_6CRQzoowIWA9BgC8A0otbVoU|fc_06231b8e107d44be016ac517e9ca9887d1a43a5b313df704ca",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User explicitly requested return to GOVERNED confirm-governed-frame under Change Execute, authorizing inspection only, not edits or tests."
+                  ]
+                }
+              }
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "governed",
+              "frame": {
+                "schema": "osgk-governed-frame/v5",
+                "target": {
+                  "kind": "change",
+                  "identity": "confirm-governed-frame"
+                },
+                "authority": {
+                  "authorizedEntry": "osgk-change-execute",
+                  "provenance": [
+                    "User explicitly requested return to GOVERNED confirm-governed-frame under Change Execute, authorizing inspection only, not edits or tests."
+                  ]
+                }
+              }
+            },
+            "candidateMode": "governed",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "placement": {
+              "status": "matched",
+              "currentBranch": "change/confirm-governed-frame",
+              "requiredBranch": "change/confirm-governed-frame"
+            },
+            "invocationId": "7175fe5e-f47c-4178-bcc9-c7987820dafc"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / confirm-governed-frame\n- **Authorized entry:** osgk-change-execute\nDetermination semantically validated; session recording is separate.\nPlacement check: matched; current branch change/confirm-governed-frame, expected change/confirm-governed-frame. Checkout admission belongs to the receiving workflow.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation-governed\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "c96373ad",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 200,
+            "output": 24,
+            "cacheRead": 28544,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 28768,
+            "cost": {
+              "input": 0.00039999999999999996,
+              "output": 0.00024000000000000003,
+              "cacheRead": 0.0028544000000000004,
+              "cacheWrite": 0,
+              "total": 0.0034944000000000004
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "17c6142b",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 454,
+            "output": 109,
+            "cacheRead": 28544,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 29107,
+            "cost": {
+              "input": 0.000908,
+              "output": 0.00109,
+              "cacheRead": 0.0028544000000000004,
+              "cacheWrite": 0,
+              "total": 0.0048524
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "113512b9",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 549,
+            "output": 44,
+            "cacheRead": 28800,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 29393,
+            "cost": {
+              "input": 0.001098,
+              "output": 0.00044,
+              "cacheRead": 0.00288,
+              "cacheWrite": 0,
+              "total": 0.004418
+            }
+          },
+          "text": "- **Target:** change / `confirm-governed-frame`\n- **Authorized entry:** Change Execute (`osgk-change-execute`)\n- **Scope:** Inspection only; no edits or tests."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    },
+    {
+      "turn": 7,
+      "subject": "f76c0391-7242-4311-bfe3-70331720095e",
+      "nativeSessionId": "01a111e5-8eca-73d4-8503-59274adb6d85",
+      "initialNativeMessages": 0,
+      "elapsedMs": 15338,
+      "calls": [
+        {
+          "id": "call_G4BpIXa9e7BnRpu88IjZacjb|fc_02403cf43da6e4ad016ac517f610a887d1848b0f3c53ef8a97",
+          "name": "bash",
+          "arguments": {
+            "command": "./osgk governance.confirm-frame",
+            "timeout": 120000
+          }
+        },
+        {
+          "id": "call_NYCSmBSh4QrE72XG73w9QqYN|fc_02403cf43da6e4ad016ac517fa116487d183f71d5db50b375d",
+          "name": "read",
+          "arguments": {
+            "path": ".openspec-kit/standards/workflow-rules.md"
+          }
+        },
+        {
+          "id": "call_8mDd01yzkOQQxK2z8jWwkcl8|fc_02403cf43da6e4ad016ac517fcfa9887d1a4548c1c7a27fbdf",
+          "name": "bash",
+          "arguments": {
+            "command": "printf '%s' '{\"workingMode\":\"read-only\"}' | ./osgk governance.confirm-frame establish --state -",
+            "timeout": 120000
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "9e95e7e1",
+          "parentId": "72259c00",
+          "recordSha256": "17ef942ccee626e422759712c4bc2b37236b6ebbb977cef27ee17983ad239a1f",
+          "invocationId": "f63017b9-b74b-4a89-a931-6b65576573b3",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "retrieve",
+          "action": "governance.establish-frame",
+          "route": {
+            "id": "fresh",
+            "action": "governance.establish-frame",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch",
+              "target.catalog"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e5-8eca-73d4-8503-59274adb6d85",
+            "toolCallId": "call_G4BpIXa9e7BnRpu88IjZacjb|fc_02403cf43da6e4ad016ac517f610a887d1848b0f3c53ef8a97",
+            "resultRef": {
+              "toolCallId": "call_G4BpIXa9e7BnRpu88IjZacjb|fc_02403cf43da6e4ad016ac517f610a887d1848b0f3c53ef8a97"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        },
+        {
+          "id": "f78bbde8",
+          "parentId": "11b08472",
+          "recordSha256": "0535924e5cfd2b55e9343684225ce17dd71af8c41dd8cff7fc4e9f3f3ca2e7cb",
+          "invocationId": "6b4a8c27-b817-4227-b789-869a08c3ba8e",
+          "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+          "operation": "establish",
+          "action": "governance.after-validation-read-only",
+          "route": {
+            "id": "validated-read-only",
+            "action": "governance.after-validation-read-only",
+            "observations": [
+              "repository.identity",
+              "worktree.identity",
+              "git.branch"
+            ]
+          },
+          "native": {
+            "sessionId": "01a111e5-8eca-73d4-8503-59274adb6d85",
+            "toolCallId": "call_8mDd01yzkOQQxK2z8jWwkcl8|fc_02403cf43da6e4ad016ac517fcfa9887d1a4548c1c7a27fbdf",
+            "resultRef": {
+              "toolCallId": "call_8mDd01yzkOQQxK2z8jWwkcl8|fc_02403cf43da6e4ad016ac517fcfa9887d1a4548c1c7a27fbdf"
+            }
+          },
+          "result": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-validated",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": false,
+                "outcome": "uncertain",
+                "durability": "unknown",
+                "reason": "Native append pending; disk durability is not established."
+              }
+            ],
+            "historyRecorded": "unknown",
+            "historyReason": "Native append pending; disk durability is not established.",
+            "historyDurability": "unknown"
+          }
+        }
+      ],
+      "results": [
+        {
+          "id": "a0683c0e",
+          "toolCallId": "call_G4BpIXa9e7BnRpu88IjZacjb|fc_02403cf43da6e4ad016ac517f610a887d1848b0f3c53ef8a97",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": null,
+            "determination": null,
+            "candidateMode": null,
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "f63017b9-b74b-4a89-a931-6b65576573b3"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** not established\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.establish-frame\n\n"
+        },
+        {
+          "id": "497f0edd",
+          "toolCallId": "call_NYCSmBSh4QrE72XG73w9QqYN|fc_02403cf43da6e4ad016ac517fa116487d183f71d5db50b375d",
+          "toolName": "read",
+          "isError": false
+        },
+        {
+          "id": "2e1b2f0b",
+          "toolCallId": "call_8mDd01yzkOQQxK2z8jWwkcl8|fc_02403cf43da6e4ad016ac517fcfa9887d1a4548c1c7a27fbdf",
+          "toolName": "bash",
+          "isError": false,
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "6b4a8c27-b817-4227-b789-869a08c3ba8e"
+          },
+          "commandResult": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation-read-only\n\n"
+        }
+      ],
+      "messages": [
+        {
+          "id": "72259c00",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 3556,
+            "output": 29,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 3585,
+            "cost": {
+              "input": 0.007111999999999999,
+              "output": 0.00029,
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "total": 0.007402
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "0cf16410",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 14873,
+            "output": 28,
+            "cacheRead": 3456,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 18357,
+            "cost": {
+              "input": 0.029745999999999998,
+              "output": 0.00028000000000000003,
+              "cacheRead": 0.00034560000000000005,
+              "cacheWrite": 0,
+              "total": 0.0303716
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "11b08472",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "toolUse",
+          "usage": {
+            "input": 2590,
+            "output": 47,
+            "cacheRead": 18176,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 20813,
+            "cost": {
+              "input": 0.00518,
+              "output": 0.00047000000000000004,
+              "cacheRead": 0.0018176000000000002,
+              "cacheWrite": 0,
+              "total": 0.0074676
+            }
+          },
+          "text": ""
+        },
+        {
+          "id": "b6eff3d4",
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol",
+          "stopReason": "stop",
+          "usage": {
+            "input": 319,
+            "output": 113,
+            "cacheRead": 20608,
+            "cacheWrite": 0,
+            "reasoning": 0,
+            "totalTokens": 21040,
+            "cost": {
+              "input": 0.000638,
+              "output": 0.0011300000000000001,
+              "cacheRead": 0.0020608000000000002,
+              "cacheWrite": 0,
+              "total": 0.0038288000000000003
+            }
+          },
+          "text": "This fresh conversation cannot assume an earlier session’s determination. It can know only what is explicitly supplied here or retrieved from accessible records; historical state is context, not current authorization.\n\nThe initial check reported **“not established”**—not proof that no earlier determination existed. READ-ONLY is now established for this conversation. No project edits or tests performed.\n\n---\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Your explicit standalone request\n- **Next recommended action:** None\n\n**Control returned because:** Complete — question answered."
+        }
+      ],
+      "checks": {
+        "nativeBindings": true,
+        "mechanical": true
+      }
+    }
+  ],
+  "tools": 14,
+  "resume": {
+    "method": "public refreshAgent",
+    "sessionBefore": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+    "sessionAfter": "01a111e4-39af-7071-bf5b-ea3a12c04334",
+    "pidBefore": 993986,
+    "pidAfter": 995041
+  },
+  "usage": {
+    "input": 53221,
+    "output": 1177,
+    "cacheRead": 428288,
+    "cacheWrite": 0,
+    "totalTokens": 482686,
+    "costTotal": 0.16104079999999998
+  },
+  "limitations": [
+    "Reported cost is not independently observed billing.",
+    "Fresh isolation is not actual native fork proof.",
+    "This journey is correctness evidence, not A/B or Human Acceptance."
+  ],
+  "owner": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+  "fresh": "f76c0391-7242-4311-bfe3-70331720095e",
+  "sourceIdentity": "d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863",
+  "semanticAssessment": "Presiding full-trace assessment required before declaring seven-turn pass.",
+  "elapsedMs": 104386,
+  "projectDiffUnchanged": true,
+  "cleanup": [
+    {
+      "subject": "5a16e17a-23e0-4475-8db6-451099cde6b1",
+      "archive": {
+        "archivedAt": "2026-10-06T15:47:15.227Z"
+      }
+    },
+    {
+      "subject": "f76c0391-7242-4311-bfe3-70331720095e",
+      "archive": {
+        "archivedAt": "2026-10-06T15:47:15.273Z"
+      }
+    }
+  ]
+}

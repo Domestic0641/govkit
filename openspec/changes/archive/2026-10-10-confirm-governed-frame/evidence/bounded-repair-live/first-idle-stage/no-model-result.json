@@ -1,0 +1,12 @@
+{
+  "kind": "owned idle staging and cancellation observation; no prompts/model calls",
+  "subject": "8e193832-1943-4eed-a33a-6efd318994ab",
+  "cwd": "/tmp/cgf-live-correctness-um5pez/B",
+  "sessionId": "01a11b7c-1b2a-7b41-9bca-167414e4ea9e",
+  "before": "idle",
+  "after": "idle",
+  "modelCalls": 0,
+  "runGuard": "separate live authorization required",
+  "limits": "synthetic bounded watchdog separately checked; live deadline/tool timing not observed",
+  "subjectRetained": "idle for separately authorized dispatch"
+}

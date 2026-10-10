@@ -5,6 +5,28 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
 
 # Initiate a change plan
 
+## Governed-frame input
+
+Use the current confirmed target and owner-authorized entry under the shared
+[governance rules](../../../.openspec-kit/standards/governed-routing.md).
+Require `target.kind = change`; derive new or existing from current repository
+evidence and keep new-change workspace creation with this skill.
+Entry naming this skill does not admit it. This skill owns its exact prerequisites,
+permitted effects, scope, records, checkpoint, and handoff. Reuse settled
+meaning; return a concrete target or entry-authority contradiction for Governance
+reconsideration. Do not rewrite the frame merely to reflect this skill's phase
+or repeat confirmation solely for a same-turn handoff. Carry any explicit
+later-boundary owner direction in the existing plan record or exact handoff;
+current-session stop, hold, and no-write directions need no durable copy.
+
+Confirmation qualifies each new owner message before this skill continues,
+including answers to this workflow's own questions.
+After normal confirmation, this skill owns how approval, rejection or
+clarification affects its pending workflow decision. Apply current stops and
+limits immediately. No stored mode or frame supplies admission.
+A remote-only External Advisory actor follows its exact handoff and the
+external-advisory standard; it does not use this local runtime.
+
 ## Eligibility and inputs
 
 - Use for one authorized roadmap item or standalone outcome that needs its
@@ -12,10 +34,14 @@ description: Turn one authorized outcome into a complete checkpointed OpenSpec p
 
 ## Required context
 
-- Read root `AGENTS.md`. When its managed kernel permits frame reuse, inherit
-  the complete reliable frame without rereading Governance; otherwise read
-  Governance's [frame and route procedure](../../../.openspec-kit/GOVERNANCE.md#establish-the-frame-once-and-process-later-messages-within-it)
-  for planning authority, lifecycle route, declaration, stops, and footer.
+- Read root `AGENTS.md` and use the current confirmed target and authority.
+  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either
+  meaning is missing, stale, changed, conflicting, or untrusted, or when this
+  skill's exact inputs expose a consequential contradiction. An automatic
+  same-turn handoff reuses applicable meaning and still passes this skill's
+  own gate. Its Plan Review receiver consumes the exact predecessor result and
+  applicable directions under the unchanged originating entry. The receiver's
+  different name does not make the frame stale.
 - For a new target, run bootstrap admission with the proposed name and selected
   schema before scaffolding, then run ordinary structured OpenSpec diagnostics
   immediately after the scaffold. For an existing target, run ordinary
@@ -259,18 +285,19 @@ guide update only when a group's purpose, risk, shared setup, or trigger changes
 
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning
-authority never authorizes implementation. Before mutation emit Governance's
-[canonical declaration](../../../.openspec-kit/GOVERNANCE.md#7-declare-the-complete-state-before-mutation)
+authority never authorizes implementation. Before mutation emit the shared
+[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
-- **Phase:** planning
-- **Lifecycle position / gate:** incomplete first plan under initiation
-- **Approval evidence:** `<exact planning authority>`
-- **Mode:** `<change-driven or roadmap-driven>`
-- **Change / roadmap:** `<change and roadmap item, or standalone change>`
+- **Working mode:** GOVERNED
+- **Target:** `<confirmed kind / identity>`
+- **Authorized workflow:** `<confirmed entry>`
+- **Authority evidence:** `<frame provenance and exact planning authority>`
+- **Current workflow / gate:** osgk-change-initiate / incomplete first plan under initiation
 - **Approved scope:** `<exact first-plan and support-record paths, plus only
   the selected normally eligible roadmap item's mechanical Ready-to-Active
   status and change-execute pointer>`
+- **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
 ## Create the OpenSpec plan

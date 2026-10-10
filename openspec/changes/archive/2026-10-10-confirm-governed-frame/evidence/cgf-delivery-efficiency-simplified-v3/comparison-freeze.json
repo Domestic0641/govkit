@@ -1,0 +1,179 @@
+{
+  "sourceCheckpoint": "3d7b47ab4e5a6c80d1a73c30dff99433cbc2c3e7",
+  "ownerScope": "one updated-docs B; no historical rerun or retries",
+  "protocolSha256": "a7467683e953c8bc2b3923057d0f92efa67417453766b6ae7b1c94d24db7b2db",
+  "runnerSha256": "3e791ede10e6cb8250c435e06196e155f506e6808dacc072ecb31b5a5a42bf98",
+  "unchangedRunner": true,
+  "baselineMetricsSha256": "f20586374a28fceb304c0cd009b1b0987ff0239dab0c85f8b937721218069bac",
+  "baseline": {
+    "usage": {
+      "input": 28475,
+      "output": 1152,
+      "cacheRead": 141952,
+      "cacheWrite": 0,
+      "totalTokens": 171579,
+      "costTotal": 0.08266520000000001
+    },
+    "modelCalls": 13,
+    "toolCalls": 8,
+    "elapsedMs": 73257
+  },
+  "previousBMetricsSha256": "23859c0f6a50ba7d3dcc1cb78fd58fa217fe689d118d03e53648c8b4f75becef",
+  "previousB": {
+    "usage": {
+      "input": 19371,
+      "output": 785,
+      "cacheRead": 92544,
+      "cacheWrite": 0,
+      "totalTokens": 112700,
+      "costTotal": 0.05584639999999999
+    },
+    "modelCalls": 9,
+    "toolCalls": 7,
+    "elapsedMs": 38667,
+    "totalInputExposure": 111915,
+    "systemPromptExposureBytes": 210024,
+    "cgfContextExposureBytes": 14298,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2730
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2892
+      }
+    ]
+  },
+  "earlierB": {
+    "usage": {
+      "input": 40033,
+      "output": 1456,
+      "cacheRead": 120576,
+      "cacheWrite": 0,
+      "totalTokens": 162065,
+      "costTotal": 0.10668359999999998
+    },
+    "modelCalls": 11,
+    "toolCalls": 11,
+    "elapsedMs": 72022,
+    "totalInputExposure": 160609,
+    "systemPromptExposureBytes": 256696,
+    "cgfContextExposureBytes": 14858,
+    "requests": [
+      {
+        "request": 1,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 2730
+      },
+      {
+        "request": 2,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 3,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 4,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 5,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 6,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3031
+      },
+      {
+        "request": 7,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3031
+      },
+      {
+        "request": 8,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 9,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 0
+      },
+      {
+        "request": 10,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3033
+      },
+      {
+        "request": 11,
+        "systemPromptBytes": 23336,
+        "generatedPolicyBytes": 7208,
+        "cgfContextBytes": 3033
+      }
+    ]
+  },
+  "originalPromptsEqual": true
+}

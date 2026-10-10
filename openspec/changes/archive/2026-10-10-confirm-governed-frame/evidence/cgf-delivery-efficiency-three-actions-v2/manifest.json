@@ -1,0 +1,86 @@
+{
+  "kind": "Actual approved three-action candidate measurement; previous observations frozen",
+  "sourceCheckpoint": "2ab410e938739c9c812121371c7bc4c8a49108b6",
+  "files": {
+    "assessment.md": {
+      "bytes": 4323,
+      "sha256": "2cbb490c89951b26782ac92fa45956ecf9e84ffd5f32000eafd8bcbfead5b7c5"
+    },
+    "cleanup.json": {
+      "bytes": 221,
+      "sha256": "ab4075c707d7d2fd5b3b33d61f6ccf665d594f82b07d3fbcbbf0d9917b2c1fa2"
+    },
+    "comparison-freeze.json": {
+      "bytes": 2831,
+      "sha256": "8423ac47dcfd97d6c403bbeab6ab9c966bbff0af8333e67348d852f41ec9d205"
+    },
+    "context-readiness.json": {
+      "bytes": 302,
+      "sha256": "7a3dfd74612f838e0ff3b8e3824d3d1c49186861093a150e7ef7fdf330ce54f0"
+    },
+    "dispatch-start.json": {
+      "bytes": 234,
+      "sha256": "490ca6ea3ab51a2ae055b72b1a98ce50835178bf365d1b2a7a21bdaf739fca17"
+    },
+    "injected-context.jsonl": {
+      "bytes": 229130,
+      "sha256": "47ec7dd75607783a6fe964976bda7c43dd46f9716afa6648bc0ae21da15e4813"
+    },
+    "metrics.json": {
+      "bytes": 5218,
+      "sha256": "23859c0f6a50ba7d3dcc1cb78fd58fa217fe689d118d03e53648c8b4f75becef"
+    },
+    "native-session.jsonl": {
+      "bytes": 81540,
+      "sha256": "b8e77f2d65a9f2723291265da0a989790e6f87df40523000854b22962386613a"
+    },
+    "native-session.jsonl.gz": {
+      "bytes": 20021,
+      "sha256": "553ca8654c96edd1f0df24f07c5556a9d0ab9222555ebc1f8df1607b60d1763d"
+    },
+    "native-transcript.json": {
+      "bytes": 100447,
+      "sha256": "e6fdb494c08049f68d963a9f23fd7b35fc098e22a40d8795fc1cd4d3fde0ce1c"
+    },
+    "observer-overlay.patch": {
+      "bytes": 1409,
+      "sha256": "f25ee8d1ae079448901b763b25b713b0644c010a205ac77e23023eb0a372957d"
+    },
+    "protocol.json": {
+      "bytes": 7675,
+      "sha256": "c362942a00f1a266c7711825abcb1df56469f3a24cda70c279fc3a516a46af8c"
+    },
+    "protocol.md": {
+      "bytes": 1105,
+      "sha256": "a0f2b590a18ce79339bf8b7a47d79ff0a2f5883a818e432699eaa8f00f7f4701"
+    },
+    "ready.json": {
+      "bytes": 1174,
+      "sha256": "a36586109ddc628608f2125a3345e889651cf82c7c8b6fc4fd51658c8d1a998b"
+    },
+    "result.json": {
+      "bytes": 3843,
+      "sha256": "cf12fb903e2b14b043559f80ddd8b97a7d807a24a2ba86f520efa9adb55dc181"
+    },
+    "run-error.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-output.jsonl": {
+      "bytes": 3043,
+      "sha256": "50b80dc8a710ec65356c29f2bd9912334358dbce269921003957aaa3a7ed82b3"
+    },
+    "run.mjs": {
+      "bytes": 12615,
+      "sha256": "3e791ede10e6cb8250c435e06196e155f506e6808dacc072ecb31b5a5a42bf98"
+    },
+    "temporary-cleanup.json": {
+      "bytes": 56,
+      "sha256": "9e4bb82b1c5e40e52679eddeafaa0cb70cc6c7c300fe2b738e427d7f3cb201ad"
+    },
+    "tool-readiness.json": {
+      "bytes": 256,
+      "sha256": "d5fc3c5295ff799f9e61ac726fcc703bc227fd31f4d9c3096d2492f1693c10cc"
+    }
+  }
+}

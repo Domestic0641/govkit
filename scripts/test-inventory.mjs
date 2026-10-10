@@ -1,15 +1,19 @@
 export const FAST_TEST_FILES = Object.freeze([
+  'tests/agent-action-runtime-platform.test.mjs',
   'tests/documentation-target-review.test.mjs',
   'tests/distribution-boundary.test.mjs',
   'tests/improvement-organization.test.mjs',
   'tests/roadmap-organization.test.mjs',
   'tests/governed-publication-policy.test.mjs',
   'tests/external-advisory-publication.test.mjs',
+  'tests/confirm-frame-eval.test.mjs',
 ]);
 
 export const INTEGRATION_TEST_FILES = Object.freeze([
+  // Shared routes, observations, real SDK initial-only context/receipts, ordinary replies and continuing state binding; synthetic streams do not prove model judgment.
+  'tests/agent-action-runtime.test.mjs',
+  'tests/governance-fact-catalog.test.mjs',
   'tests/governed-workspace.test.mjs',
-  'tests/governance-qualification.test.mjs',
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
   'tests/openspec-archive-transaction.test.mjs',

@@ -1,0 +1,642 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Governance actions</title><style>body{font:16px/1.5 system-ui;max-width:1000px;margin:2rem auto;padding:1rem;color:#172b45}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:1rem}section{border-top:1px solid #ccd}summary{cursor:pointer}details{margin:1rem 0}</style><h1>Governance actions</h1><p>Reads are observations. Effects change session state. History is context; authority stays with the user and workflows.</p><h2>Command</h2><p><strong>governance.confirm-frame</strong>: Select confirmation instructions from current observations and optional native context.</p><ul><li>retrieve</li><li>establish — --mode, --target, --entry, --provenance, --roadmap</li></ul><details><summary>Failure diagnostics and mechanical guards</summary><pre>{
+  &quot;guards&quot;: [
+    {
+      &quot;id&quot;: &quot;sources&quot;,
+      &quot;description&quot;: &quot;Safe current family, procedure, rule, schema and command sources are required.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;binding&quot;,
+      &quot;description&quot;: &quot;Verified native session/worktree/ancestry and visible terminal results are required only for history reuse.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;input&quot;,
+      &quot;description&quot;: &quot;Submission requires strict complete mode and non-null compatible GOVERNED entry.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;current&quot;,
+      &quot;description&quot;: &quot;Known preparation, source identity, selected target and consequential current-fact checks must agree.&quot;
+    }
+  ],
+  &quot;failures&quot;: {
+    &quot;working-source-context-changed&quot;: &quot;Retrieve fresh confirmation before submitting changed sources.&quot;,
+    &quot;current-facts-changed&quot;: &quot;Stop dependent work; retrieve current confirmation before a new submission.&quot;,
+    &quot;selected-target-source-changed&quot;: &quot;Retrieve current target evidence before submitting again.&quot;,
+    &quot;target-entry-incompatible&quot;: &quot;Resolve the compatible target and authorized workflow with the owner.&quot;,
+    &quot;required-fact-unavailable&quot;: &quot;Resolve the reported repository/worktree/branch observation before dependent work.&quot;,
+    &quot;establishment-schema-invalid&quot;: &quot;Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.&quot;,
+    &quot;obsolete-confirm-frame-operation&quot;: &quot;Use retrieve or establish; old operations and compatibility are retired.&quot;,
+    &quot;unsupported-agent-action-operation&quot;: &quot;Use ./osgk governance.confirm-frame --help; inspection is ./osgk actions catalog --json and formatting is ./osgk presentation render-footer.&quot;
+  }
+}</pre></details><h2>Routing</h2><p>Submitted GOVERNED determination passed current checks. → <a href="#governance.after-validation">governance.after-validation</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;validated-governed&quot;,
+  &quot;description&quot;: &quot;Submitted GOVERNED determination passed current checks.&quot;,
+  &quot;action&quot;: &quot;governance.after-validation&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Submitted OPERATE determination passed current checks. → <a href="#governance.after-validation">governance.after-validation</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;validated-operate&quot;,
+  &quot;description&quot;: &quot;Submitted OPERATE determination passed current checks.&quot;,
+  &quot;action&quot;: &quot;governance.after-validation&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Submitted DIRECT determination passed current checks. → <a href="#governance.after-validation">governance.after-validation</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;validated-direct&quot;,
+  &quot;description&quot;: &quot;Submitted DIRECT determination passed current checks.&quot;,
+  &quot;action&quot;: &quot;governance.after-validation&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Submitted READ-ONLY determination passed current checks. → <a href="#governance.after-validation">governance.after-validation</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;validated-read-only&quot;,
+  &quot;description&quot;: &quot;Submitted READ-ONLY determination passed current checks.&quot;,
+  &quot;action&quot;: &quot;governance.after-validation&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>No reusable current determination; establish fresh. → <a href="#governance.establish-frame">governance.establish-frame</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;fresh&quot;,
+  &quot;description&quot;: &quot;No reusable current determination; establish fresh.&quot;,
+  &quot;action&quot;: &quot;governance.establish-frame&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Reusable GOVERNED determination is available as context. → <a href="#governance.continue-frame">governance.continue-frame</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;continue-governed&quot;,
+  &quot;description&quot;: &quot;Reusable GOVERNED determination is available as context.&quot;,
+  &quot;action&quot;: &quot;governance.continue-frame&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Reusable OPERATE determination is available as context. → <a href="#governance.continue-frame">governance.continue-frame</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;continue-operate&quot;,
+  &quot;description&quot;: &quot;Reusable OPERATE determination is available as context.&quot;,
+  &quot;action&quot;: &quot;governance.continue-frame&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Reusable DIRECT determination is available as context. → <a href="#governance.continue-frame">governance.continue-frame</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;continue-direct&quot;,
+  &quot;description&quot;: &quot;Reusable DIRECT determination is available as context.&quot;,
+  &quot;action&quot;: &quot;governance.continue-frame&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><p>Reusable READ-ONLY determination is available as context. → <a href="#governance.continue-frame">governance.continue-frame</a></p><details><summary>Route evidence and implementation</summary><pre>{
+  &quot;id&quot;: &quot;continue-read-only&quot;,
+  &quot;description&quot;: &quot;Reusable READ-ONLY determination is available as context.&quot;,
+  &quot;action&quot;: &quot;governance.continue-frame&quot;,
+  &quot;source&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+  &quot;capturedCalls&quot;: []
+}</pre></details><h2>Facts delivered to the agent</h2><p>Exact fact-owned rendering is shown separately from sample instruction previews. This view cannot infer owner comprehension or agent compliance.</p><p>No actual repository capture supplied. The previews below use illustrative data, not repository-scale collector output.</p><h2>Actions</h2><section id="governance.after-validation"><h3>governance.after-validation</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized entry:** osgk-change-execute
+Determination semantically validated; session recording is separate.
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+## Selected action
+
+governance.after-validation
+
+## Agent instructions
+
+### After validation
+
+Begin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](../../../../../AGENTS.md#working-mode-guidance).
+</pre><p>Requested observations</p><p>No additional visible observations.</p><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+  &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
+  &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
+  &quot;inputs&quot;: {},
+  &quot;sourceIdentity&quot;: &quot;5e2cf87ae47d8423e324c6cd9dcf0f6c4d0b0ccc9ec104adcd0309d6a08c7e8b&quot;,
+  &quot;facts&quot;: []
+}</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
+
+- **Working mode:** not established
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+## Selected action
+
+governance.establish-frame
+
+## Agent instructions
+
+### Establish Working State
+
+Use when no working state is established.
+
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
+
+If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
+
+1. **Determine the intended working mode/frame.**
+   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).
+   - For standalone questions or information requests outside active authorized work, select READ-ONLY.
+   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.
+
+2. **Submit the complete, authorized state.**
+   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
+   Follow the returned instructions.
+
+### Facts
+
+#### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+  &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
+  &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
+  &quot;inputs&quot;: {},
+  &quot;sourceIdentity&quot;: &quot;5e2cf87ae47d8423e324c6cd9dcf0f6c4d0b0ccc9ec104adcd0309d6a08c7e8b&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
+}</pre></details></section><section id="governance.continue-frame"><h3>governance.continue-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
+
+- **Working mode:** GOVERNED
+- **Target:** change / example-change
+- **Authorized entry:** osgk-change-execute
+History recorded: unknown. SAMPLE: native append pending; actual result supplied by the Pi adapter.
+
+## Selected action
+
+governance.continue-frame
+
+## Agent instructions
+
+### Continue or Modify Working State
+
+Use when a working state is already established.
+
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
+
+If confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.
+
+1. **Assess the latest owner response.**
+   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.
+   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.
+   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.
+
+2. **Determine whether the owner intends to continue or change the mode/frame.**
+   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
+   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
+   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; obtain any missing approval for the specific changes before making them.
+
+3. **Retain or submit the working state.**
+   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. Use current native validation; do not submit a guessed state while a necessary decision remains unresolved.
+
+4. **Start or continue work under the new or existing mode/frame.**
+   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.
+
+### Facts
+
+#### Git branch (`git.branch`)
+
+Branch:
+
+```
+change/example-change
+```
+
+Source: git branch --show-current · freshness: `every-confirmation`
+
+Use: Branch identity does not activate a phase.
+</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+  &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
+  &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
+  &quot;inputs&quot;: {},
+  &quot;sourceIdentity&quot;: &quot;5e2cf87ae47d8423e324c6cd9dcf0f6c4d0b0ccc9ec104adcd0309d6a08c7e8b&quot;,
+  &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;git.branch&quot;,
+      &quot;label&quot;: &quot;Git branch&quot;,
+      &quot;presenter&quot;: &quot;branch&quot;,
+      &quot;implementation&quot;: &quot;git.branch&quot;,
+      &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;git branch --show-current&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    }
+  ]
+}</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append bounded invocation/result, model-context projection evidence to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
+  &quot;id&quot;: &quot;native-action-entry-append&quot;,
+  &quot;meaning&quot;: &quot;Append bounded invocation/result, model-context projection evidence to the verified native Pi session.&quot;,
+  &quot;owner&quot;: &quot;.openspec-kit/pi/package/extensions/index.ts#registerActionBash&quot;,
+  &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection evidence.&quot;,
+  &quot;evidence&quot;: &quot;Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
+}</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
+  &quot;sourceIdentity&quot;: &quot;5e2cf87ae47d8423e324c6cd9dcf0f6c4d0b0ccc9ec104adcd0309d6a08c7e8b&quot;,
+  &quot;family&quot;: &quot;governance.confirm-frame&quot;,
+  &quot;command&quot;: {
+    &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+    &quot;purpose&quot;: &quot;Select confirmation instructions from current observations and optional native context.&quot;,
+    &quot;operations&quot;: {
+      &quot;retrieve&quot;: {
+        &quot;options&quot;: [],
+        &quot;effects&quot;: [
+          &quot;native-action-entry-append&quot;
+        ]
+      },
+      &quot;establish&quot;: {
+        &quot;options&quot;: [
+          &quot;--mode&quot;,
+          &quot;--target&quot;,
+          &quot;--entry&quot;,
+          &quot;--provenance&quot;,
+          &quot;--roadmap&quot;
+        ],
+        &quot;effects&quot;: [
+          &quot;native-action-entry-append&quot;
+        ]
+      }
+    },
+    &quot;observations&quot;: [
+      &quot;repository.identity&quot;,
+      &quot;worktree.identity&quot;,
+      &quot;git.branch&quot;
+    ],
+    &quot;guards&quot;: [
+      {
+        &quot;id&quot;: &quot;sources&quot;,
+        &quot;description&quot;: &quot;Safe current family, procedure, rule, schema and command sources are required.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;binding&quot;,
+        &quot;description&quot;: &quot;Verified native session/worktree/ancestry and visible terminal results are required only for history reuse.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;input&quot;,
+        &quot;description&quot;: &quot;Submission requires strict complete mode and non-null compatible GOVERNED entry.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;current&quot;,
+        &quot;description&quot;: &quot;Known preparation, source identity, selected target and consequential current-fact checks must agree.&quot;
+      }
+    ],
+    &quot;failures&quot;: {
+      &quot;working-source-context-changed&quot;: &quot;Retrieve fresh confirmation before submitting changed sources.&quot;,
+      &quot;current-facts-changed&quot;: &quot;Stop dependent work; retrieve current confirmation before a new submission.&quot;,
+      &quot;selected-target-source-changed&quot;: &quot;Retrieve current target evidence before submitting again.&quot;,
+      &quot;target-entry-incompatible&quot;: &quot;Resolve the compatible target and authorized workflow with the owner.&quot;,
+      &quot;required-fact-unavailable&quot;: &quot;Resolve the reported repository/worktree/branch observation before dependent work.&quot;,
+      &quot;establishment-schema-invalid&quot;: &quot;Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.&quot;,
+      &quot;obsolete-confirm-frame-operation&quot;: &quot;Use retrieve or establish; old operations and compatibility are retired.&quot;,
+      &quot;unsupported-agent-action-operation&quot;: &quot;Use ./osgk governance.confirm-frame --help; inspection is ./osgk actions catalog --json and formatting is ./osgk presentation render-footer.&quot;
+    },
+    &quot;routes&quot;: [
+      {
+        &quot;id&quot;: &quot;validated-governed&quot;,
+        &quot;description&quot;: &quot;Submitted GOVERNED determination passed current checks.&quot;,
+        &quot;action&quot;: &quot;governance.after-validation&quot;
+      },
+      {
+        &quot;id&quot;: &quot;validated-operate&quot;,
+        &quot;description&quot;: &quot;Submitted OPERATE determination passed current checks.&quot;,
+        &quot;action&quot;: &quot;governance.after-validation&quot;
+      },
+      {
+        &quot;id&quot;: &quot;validated-direct&quot;,
+        &quot;description&quot;: &quot;Submitted DIRECT determination passed current checks.&quot;,
+        &quot;action&quot;: &quot;governance.after-validation&quot;
+      },
+      {
+        &quot;id&quot;: &quot;validated-read-only&quot;,
+        &quot;description&quot;: &quot;Submitted READ-ONLY determination passed current checks.&quot;,
+        &quot;action&quot;: &quot;governance.after-validation&quot;
+      },
+      {
+        &quot;id&quot;: &quot;fresh&quot;,
+        &quot;description&quot;: &quot;No reusable current determination; establish fresh.&quot;,
+        &quot;action&quot;: &quot;governance.establish-frame&quot;
+      },
+      {
+        &quot;id&quot;: &quot;continue-governed&quot;,
+        &quot;description&quot;: &quot;Reusable GOVERNED determination is available as context.&quot;,
+        &quot;action&quot;: &quot;governance.continue-frame&quot;
+      },
+      {
+        &quot;id&quot;: &quot;continue-operate&quot;,
+        &quot;description&quot;: &quot;Reusable OPERATE determination is available as context.&quot;,
+        &quot;action&quot;: &quot;governance.continue-frame&quot;
+      },
+      {
+        &quot;id&quot;: &quot;continue-direct&quot;,
+        &quot;description&quot;: &quot;Reusable DIRECT determination is available as context.&quot;,
+        &quot;action&quot;: &quot;governance.continue-frame&quot;
+      },
+      {
+        &quot;id&quot;: &quot;continue-read-only&quot;,
+        &quot;description&quot;: &quot;Reusable READ-ONLY determination is available as context.&quot;,
+        &quot;action&quot;: &quot;governance.continue-frame&quot;
+      }
+    ]
+  },
+  &quot;actions&quot;: {
+    &quot;governance.after-validation&quot;: {
+      &quot;id&quot;: &quot;governance.after-validation&quot;,
+      &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
+      &quot;facts&quot;: [],
+      &quot;rules&quot;: [
+        {
+          &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
+          &quot;anchor&quot;: &quot;working-mode-guidance&quot;,
+          &quot;delivery&quot;: &quot;reference&quot;
+        }
+      ],
+      &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
+      &quot;source&quot;: &quot;# After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](../../../../../AGENTS.md#working-mode-guidance).\n&quot;
+    },
+    &quot;governance.establish-frame&quot;: {
+      &quot;id&quot;: &quot;governance.establish-frame&quot;,
+      &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
+      &quot;rules&quot;: [
+        {
+          &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
+          &quot;anchor&quot;: &quot;frame-decision-rules&quot;,
+          &quot;delivery&quot;: &quot;reference&quot;
+        }
+      ],
+      &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
+      &quot;source&quot;: &quot;# Establish Working State\n\nUse when no working state is established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\nIf confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.\n\n1. **Determine the intended working mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - For standalone questions or information requests outside active authorized work, select READ-ONLY.\n   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.\n\n2. **Submit the complete, authorized state.**\n   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\n   Follow the returned instructions.\n&quot;
+    },
+    &quot;governance.continue-frame&quot;: {
+      &quot;id&quot;: &quot;governance.continue-frame&quot;,
+      &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
+      &quot;facts&quot;: [
+        &quot;git.branch&quot;
+      ],
+      &quot;rules&quot;: [
+        {
+          &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
+          &quot;anchor&quot;: &quot;frame-decision-rules&quot;,
+          &quot;delivery&quot;: &quot;reference&quot;
+        },
+        {
+          &quot;path&quot;: &quot;.openspec-kit/standards/governed-routing.md&quot;,
+          &quot;anchor&quot;: &quot;working-mode-guidance&quot;,
+          &quot;delivery&quot;: &quot;reference&quot;
+        }
+      ],
+      &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\nIf confirmation fails, pause dependent work and follow the reported recovery instructions; do not retry blindly.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.\n   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n   - For project-changing work without explicit DIRECT selection, recommend GOVERNED. Do not infer DIRECT from urgency, small scope or “just fix it.” For explicit DIRECT, do not repeat the recommendation; obtain any missing approval for the specific changes before making them.\n\n3. **Retain or submit the working state.**\n   If the owner intends to continue under the existing mode/frame and it remains applicable, retain it without resubmitting and skip to step 4. Otherwise, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. Use current native validation; do not submit a guessed state while a necessary decision remains unresolved.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n&quot;
+    }
+  },
+  &quot;factCatalog&quot;: {
+    &quot;schema&quot;: &quot;osgk-fact-catalog/v1&quot;,
+    &quot;supplierImplementations&quot;: {
+      &quot;git&quot;: &quot;.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts&quot;,
+      &quot;environment&quot;: &quot;.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts&quot;,
+      &quot;caller&quot;: &quot;.openspec-kit/lib/agent-action-runtime/facts.mjs#observeFrameFacts&quot;,
+      &quot;osgk-preflight&quot;: &quot;.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction&quot;,
+      &quot;openspec&quot;: &quot;.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction&quot;,
+      &quot;openspec-status&quot;: &quot;.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction&quot;,
+      &quot;openspec-apply&quot;: &quot;.openspec-kit/lib/governance-qualification/suppliers.mjs#observeProduction&quot;
+    },
+    &quot;baseSelection&quot;: [
+      &quot;repository.identity&quot;,
+      &quot;worktree.identity&quot;,
+      &quot;git.branch&quot;,
+      &quot;git.head&quot;,
+      &quot;git.changes&quot;,
+      &quot;runtime.pi-paseo&quot;,
+      &quot;session.binding&quot;,
+      &quot;target.catalog&quot;
+    ],
+    &quot;facts&quot;: [
+      {
+        &quot;id&quot;: &quot;repository.identity&quot;,
+        &quot;label&quot;: &quot;Repository root&quot;,
+        &quot;presenter&quot;: &quot;path&quot;,
+        &quot;implementation&quot;: &quot;repository.identity&quot;,
+        &quot;valueContract&quot;: &quot;absolute repository-root path string&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;git rev-parse --show-toplevel&quot;,
+        &quot;freshness&quot;: &quot;session-binding&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Identifies the local filesystem root, not a remote or global repository identity; grants no authority.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;worktree.identity&quot;,
+        &quot;label&quot;: &quot;Canonical worktree&quot;,
+        &quot;presenter&quot;: &quot;path&quot;,
+        &quot;implementation&quot;: &quot;worktree.identity&quot;,
+        &quot;valueContract&quot;: &quot;canonical absolute worktree path string&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;realpath(repository root)&quot;,
+        &quot;freshness&quot;: &quot;session-binding&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Identifies the canonical worktree only.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;git.branch&quot;,
+        &quot;label&quot;: &quot;Git branch&quot;,
+        &quot;presenter&quot;: &quot;branch&quot;,
+        &quot;implementation&quot;: &quot;git.branch&quot;,
+        &quot;valueContract&quot;: &quot;branch-name string or null for detached HEAD&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;git branch --show-current&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;git.head&quot;,
+        &quot;label&quot;: &quot;Observed commit&quot;,
+        &quot;presenter&quot;: &quot;scalar&quot;,
+        &quot;implementation&quot;: &quot;git.head&quot;,
+        &quot;valueContract&quot;: &quot;40-character lowercase hexadecimal commit ID&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;git rev-parse HEAD&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Observed HEAD is distinct from the trusted checkpoint.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;git.changes&quot;,
+        &quot;label&quot;: &quot;Worktree changes&quot;,
+        &quot;presenter&quot;: &quot;git-porcelain&quot;,
+        &quot;implementation&quot;: &quot;git.changes&quot;,
+        &quot;valueContract&quot;: &quot;array of Git porcelain-v1 status lines&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;git status --porcelain=v1 --untracked-files=all&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Dirt requires semantic attribution; presence alone proves no authority.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;runtime.pi-paseo&quot;,
+        &quot;label&quot;: &quot;Pi through Paseo adapter&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;runtime.pi-paseo&quot;,
+        &quot;valueContract&quot;: &quot;qualified Pi adapter status and nullable native session/call identities&quot;,
+        &quot;supplier&quot;: &quot;environment&quot;,
+        &quot;source&quot;: &quot;project-trusted pinned Pi bash context and separately observed Paseo identity&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;unsupported&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Native identity permits correlation only; no support or authority is inferred from environment IDs.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;session.binding&quot;,
+        &quot;label&quot;: &quot;Session binding&quot;,
+        &quot;presenter&quot;: &quot;binding&quot;,
+        &quot;implementation&quot;: &quot;session.binding&quot;,
+        &quot;valueContract&quot;: &quot;repository/worktree and nullable native Pi session/call object&quot;,
+        &quot;supplier&quot;: &quot;caller&quot;,
+        &quot;source&quot;: &quot;repository, worktree and qualified native Pi session/call metadata&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;A matching binding permits lookup, not inheritance or authority.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;target.catalog&quot;,
+        &quot;label&quot;: &quot;Governed target candidates&quot;,
+        &quot;presenter&quot;: &quot;target-catalog&quot;,
+        &quot;implementation&quot;: &quot;target.catalog&quot;,
+        &quot;valueContract&quot;: &quot;compact governed target and placement inventory&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;current checkout, registered local worktrees and local/already-fetched Git branch target inventory&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Candidate identities and placement are evidence, not owner meaning or workflow readiness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;openspec.runtime&quot;,
+        &quot;label&quot;: &quot;OpenSpec runtime&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;openspec.runtime&quot;,
+        &quot;valueContract&quot;: &quot;structured OpenSpec version and compatibility status&quot;,
+        &quot;supplier&quot;: &quot;osgk-preflight&quot;,
+        &quot;source&quot;: &quot;OpenSpec compatibility preflight&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;openspec-target&quot;,
+        &quot;limitation&quot;: &quot;Runtime identity does not establish plan quality.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;openspec.health&quot;,
+        &quot;label&quot;: &quot;OpenSpec health&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;openspec.health&quot;,
+        &quot;valueContract&quot;: &quot;structured Doctor health status&quot;,
+        &quot;supplier&quot;: &quot;osgk-preflight&quot;,
+        &quot;source&quot;: &quot;OpenSpec Doctor&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;blocker&quot;,
+        &quot;applicability&quot;: &quot;openspec-target&quot;,
+        &quot;limitation&quot;: &quot;Health does not establish readiness.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;openspec.schema&quot;,
+        &quot;label&quot;: &quot;OpenSpec schema agreement&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;openspec.schema&quot;,
+        &quot;valueContract&quot;: &quot;selected schema identity and source&quot;,
+        &quot;supplier&quot;: &quot;osgk-preflight&quot;,
+        &quot;source&quot;: &quot;OpenSpec schema diagnostics&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;conflict&quot;,
+        &quot;applicability&quot;: &quot;openspec-target&quot;,
+        &quot;limitation&quot;: &quot;Schema identity does not establish plan quality.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;change.identity&quot;,
+        &quot;label&quot;: &quot;Change identity agreement&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;change.identity&quot;,
+        &quot;valueContract&quot;: &quot;matching selected change identity and root&quot;,
+        &quot;supplier&quot;: &quot;openspec&quot;,
+        &quot;source&quot;: &quot;Status and Apply Instructions&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;conflict&quot;,
+        &quot;applicability&quot;: &quot;openspec-change&quot;,
+        &quot;limitation&quot;: &quot;Identity agreement grants no authority.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;plan.artifacts&quot;,
+        &quot;label&quot;: &quot;Planning artifacts&quot;,
+        &quot;presenter&quot;: &quot;table&quot;,
+        &quot;implementation&quot;: &quot;plan.artifacts&quot;,
+        &quot;valueContract&quot;: &quot;ordered structured artifact inventory&quot;,
+        &quot;supplier&quot;: &quot;openspec-status&quot;,
+        &quot;source&quot;: &quot;Status artifact inventory&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;openspec-change&quot;,
+        &quot;limitation&quot;: &quot;Artifact presence is structural only.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;plan.progress&quot;,
+        &quot;label&quot;: &quot;Apply progress&quot;,
+        &quot;presenter&quot;: &quot;fields&quot;,
+        &quot;implementation&quot;: &quot;plan.progress&quot;,
+        &quot;valueContract&quot;: &quot;structured total complete remaining tasks and state&quot;,
+        &quot;supplier&quot;: &quot;openspec-apply&quot;,
+        &quot;source&quot;: &quot;Apply task progress&quot;,
+        &quot;freshness&quot;: &quot;invocation&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;openspec-change&quot;,
+        &quot;limitation&quot;: &quot;Task state is not proof review or acceptance.&quot;
+      }
+    ]
+  },
+  &quot;effects&quot;: [
+    {
+      &quot;id&quot;: &quot;native-action-entry-append&quot;,
+      &quot;meaning&quot;: &quot;Append bounded invocation/result, model-context projection evidence to the verified native Pi session.&quot;,
+      &quot;owner&quot;: &quot;.openspec-kit/pi/package/extensions/index.ts#registerActionBash&quot;,
+      &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection evidence.&quot;,
+      &quot;evidence&quot;: &quot;Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
+    }
+  ],
+  &quot;sourcePaths&quot;: [
+    &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
+    &quot;.openspec-kit/config/agent-actions/facts.yaml&quot;,
+    &quot;.openspec-kit/config/agent-actions/effects.yaml&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/working-state-input.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/action-invocation.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/action-history-context.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/working-state.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/action-invocation-result.schema.json&quot;,
+    &quot;.openspec-kit/config/agent-actions/schemas/governed-frame.schema.json&quot;,
+    &quot;.openspec-kit/standards/governed-routing.md&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
+    &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;
+  ]
+}</pre></details></html>

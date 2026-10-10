@@ -1,0 +1,25 @@
+{
+  "status": "blocked-before-first-model-prompt",
+  "classification": "test venue binding / apparatus admission failure, not a behavioral product result",
+  "approvedBudget": {
+    "modelMessages": 75,
+    "toolCalls": 90,
+    "nativeTokens": 1000000
+  },
+  "consumed": {
+    "userPrompts": 0,
+    "modelRequests": 0,
+    "toolCalls": 0,
+    "nativeTokens": 0
+  },
+  "expectedWorkspace": "wks_f162fcaf501e845d",
+  "actualWorkspace": "wks_364d6671d9b5ae32",
+  "sourceCheckpoint": "1427926ea0a2645f5f53480cb95fde329f7d2f89",
+  "cases": "All selected cases/answers not exercised; no budget reset or automatic repeat.",
+  "cleanup": "Agent confirmed closed/archived; explicitly created workspace archived; exact owned clone/private profiles removed; complete active workspace listing has neither workspace ID. No unspecified/shared workspace archived.",
+  "initialPreparation": "Missing catch in observation-only overlay caused extension admission failure; retained, corrected before readiness and any dispatch.",
+  "recovery": "Qualify Git-backed fixture workspace identity consistently with agent placement using supported current API, without removing binding check; owner must authorize bounded successor/retry. Preserve this attempted protocol/result and reuse approved numeric ceilings unchanged.",
+  "protocolMetadataLimit": "Exact schedule is 12 subjects, at most 15 primary cases (including conditional T4), 11 original seeds and 4 clarification replies = 30 user messages. Legacy descriptive primary/seed counts carried from predecessor are not actual current results; failed original protocol remains frozen.",
+  "livePromptsLimit": "Multi-tool/steering live prompts remain separately frozen/approval-gated, no invented prompts dispatched.",
+  "efficiency": "No real token/cost comparison observed; previous SDK 1/0/0 request-body result remains scoped mechanical evidence."
+}

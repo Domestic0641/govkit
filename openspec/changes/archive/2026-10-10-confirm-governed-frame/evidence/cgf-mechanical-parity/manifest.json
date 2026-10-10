@@ -1,0 +1,39 @@
+{
+  "kind": "synthetic mechanical/native SDK evidence; no model dispatch",
+  "baseCheckpoint": "c8e331a014cd96034867d6d609138b09e67c892c",
+  "captureSource": "working correction atop base; exact executable fixture source identities in each invocation; current delivery source hashes below",
+  "pairCount": 5,
+  "redactions": [],
+  "sources": {
+    ".openspec-kit/config/agent-actions/governance/continue-direct.yaml": "7bfc8a57f944f7ec8bb6a5d95318cd2946cb65902377d714ef1c51e2a74b852d",
+    ".openspec-kit/config/agent-actions/governance/continue-governed.yaml": "559cc7f279624e777445510b930a5743682d46a22c912f5ddd566e791c6b70ba",
+    ".openspec-kit/config/agent-actions/governance/continue-operate.yaml": "4d2112d0739d7f9b63849b76bcf78e94fb214951d89b3fa4a6161a70a28fd200",
+    ".openspec-kit/config/agent-actions/governance/continue-read-only.yaml": "077f04020516ec31d442143654f27b1640a18f4c3355a93fcf919a0ebfa2032c",
+    ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md": "d401d7dd6b18dfa0833bac6c90853cf5288ef23fa4a6b64737697e49d18fde12",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md": "e5cdb2b8abf4b02d6f6c9cca51124e467a4367924665dd70e3e2809b75aa7591",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-direct.review.md": "e57464f815db5d66888616be638fb1cf745793fc4b81eb3f389a6ec0a2f83b5a",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-governed.review.md": "f951f85755c9d15f09ad8fa2edd4f84f2193cfe103f5b10093219088440f0503",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-operate.review.md": "c713f49c4826b34f377619c0c00b1056b064a66f87365e136fa01c16157686a2",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/continue-read-only.review.md": "dc2055555ff82f6114e6c30171a66334f8cdd5be3079ba8825d61c87c3838097",
+    ".openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md": "8d41edc9c708df21ba692acae5fb92a2ebdf7f8f0a327c7bc2daf570b0b055ec",
+    ".openspec-kit/docs/agent-action-runtime.md": "6a881b4dad5e3cf849a063dbcd874c320d7cf127c2f64eab89ae94bd56a9a38e",
+    ".openspec-kit/docs/generated/governance-actions.html": "f6d048a5a82047a577d950e941e7d5be6e0c8f196743125a3a1c580a92489eb0",
+    ".openspec-kit/pi/package/extensions/index.ts": "bea438ef330d418ba9e9b3ca920214aebed47b1b117f84e7b332e88156981bf2",
+    "docs/testing.md": "359d6055b5f1f1e7097a0bd1a2b7b9d0d2ba8897433c00995241d4ea69357a85",
+    "tests/agent-action-runtime.test.mjs": "15deaaad90c4507773fef63ffd1e6e3af718816ca3fa74c2906f05266f043a81"
+  },
+  "artifacts": {
+    "after.json": "f77dd103d52149d3b1549c92595b9748ca72549dbe5c6981ec65df928aab24b4",
+    "after.tap": "19f730e8b94b206ff60260d66af3f5fcb2a1b4aff81e236a28730b2a456586f3",
+    "assessment.md": "ab591bc065dde0f43e7678e92993049ae4caef930af8bc98100d2d3c084c58d6",
+    "before.json": "ebe5c08e4532f4d3a0d354ce92aa64a59aaec71db62ba1e64a3bba4b3803c918",
+    "before.tap": "fdb5f14ceeb6e2118b57bf835a03165002acd8263290d90c3c880bdd2b8c87c5",
+    "catalog-docs.tap": "757b4395fca0fb7a6e0a2cd9f50ffc1d7c0afdc99e977cc3ce14a901741eb074",
+    "final-parity.tap": "1d429e21151675945b58413c3670c57455bcb52283e60ecb485455eae116908c",
+    "focused-assertion-failure.tap.gz": "d0ef405497e82439fd81f7ff5a46f892e65109ef0fd5089fcfb739decd8de550",
+    "host-qualification.json": "a3c66ba45347a7b05523c79d1344ac02cb99bb2b114bd67db26df4fc4fead5cb",
+    "received-content.md": "374f24fb546e87549e7db47a2617da1400c1ebf419f612c723a87a4b27bf4377",
+    "runtime.tap": "3b1f45a11a4a1f1df887e92f581cc402a118fe1c8c6532eab15dabb2f353ff8e",
+    "sdk-capture.json": "6ff52b60eb242b2aa03a5ff26516d43eaf43ae3ca782002689d039c8cdcc9f17"
+  }
+}
