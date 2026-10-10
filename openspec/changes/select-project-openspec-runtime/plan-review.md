@@ -1,6 +1,10 @@
-# Plan Review — awaiting isolated Stage 1 configuration
+# Plan Review — external Stage 1 requested
 
 ## Current result
+
+The owner requested external review of the complete plan. The current route is owner-operated, read-only external Stage 1 Deep challenge; the initial internal model/dispatch question below is superseded for this route. Plan stability remains pending. No internal reviewer was dispatched, external result received, or Stage 2 stability decision made.
+
+## Initial automatic Preflight result
 
 The complete first plan passes receiving Preflight readiness. **Plan stability is pending**, not established. Automatic new-plan review requires isolated Stage 1 at the selected Deep challenge rigor; neither the controlling plan nor current owner Direction supplies a model/reasoning choice or applicable dispatch grant. No reviewer was dispatched and no independent findings or Stage 2 stability decision exist.
 
@@ -46,3 +50,18 @@ Stage 1 may return findings and correction-ready realization only. Stage 2 retai
 Checkpoint decision: automatic review entry from Change Initiate; source prefix/message initiate: plan project-selected shared OpenSpec runtimes. The committed plan identity e7fbda87 is relied upon for the complete receiving-readiness result and exact handoff; preserve it. Select one terminal pending-review record successor, still initiate-prefixed, containing only this record. No amendment, remote fetch/publication or planning correction is needed. Readiness/validation and exact-path staged diff checks precede this successor; final tip/remaining dirt are reported to the owner.
 
 Same-context rewrite targets: current result, readiness explanation, factor assessment, reviewer-selection stop and next-action briefing. Rewrite led with pending stability and the single missing owner decision, separated observed admission from future proof, and shortened technical commentary. Exact hashes, canonical task/evidence labels, profile/authority limits and inherited waiver provenance were substantially retained for precision. No protected-plan edits or independent review finding was invented.
+
+
+## Owner-directed external Stage 1 route
+
+Owner Direction: route the complete plan to an external reviewer. Apply the external-advisory standard and Plan Review External Advisory section. The advisor inspects the complete plan and develops correction-ready realization; local receipt, current-host checks, Stage 2 dispositions, protected correction confirmation, Change Update, stability and acceptance remain local. No implementation, runtime preparation, candidate activation, migration, agent dispatch or paid-call authority is inferred.
+
+Preserve complete-plan checkpoint `e7fbda87cc39b36eed37b7b28e02ef40ba61e15e` and initial review-record checkpoint `086e99ac8725acce5caf62407e62b1fe72d7d468`. One `initiate: route runtime plan review to external advisor` successor changes only this record. Its exact Git identity is the outbound inspectable checkpoint; proposal/design/deltas/tasks/support and selected roadmap status/pointer are unchanged. The transient handoff is not a repository artifact. Review scope is the complete change collection and its trace; use immutable base `9ee7b5d3bd60e72301ae80d044ad526b13539b16` for the changed-path comparison. There are no previous independent complete-plan findings.
+
+Current receiving checks: exact-version 1.8.0 preflight passes; Status reports planning complete, spec-driven/repo-local; strict validation returns one valid change and zero issues. The registered workspace/session verifier reports placed-here, correct branch/checkpoint and clean. These refresh admission, not substantive review or delivered correctness.
+
+The qualified owner request permits one ordinary non-force publication attempt for this external assignment. Destination is uniquely `origin`, same-named `change/select-project-openspec-runtime`, matching fetch/push endpoints `https://github.com/Domestic0641/openspec-governance-kit.git`, complete remote-head mapping. The remote topic does not exist. Remote main advanced to `5712a3e987bb0469f90f33ae926b2c4afa2ebd49`; it does not contain the qualified local base. Therefore no bounded default-branch comparison is claimed. The assignment uses the explicit immutable base and checkpoint. Publishing the topic also exposes prerequisite roadmap review/closure commits `810a9ca482d773e3b94d997c3c852ae3be60b006` and `9ee7b5d3bd60e72301ae80d044ad526b13539b16`: inspected, approved source context, not Item 1 changes or new review targets. Their tree difference from the prior published roadmap checkpoint comprises only roadmap review-history, review record and the completion-status sentence. No sensitive or unintended history is selected. No default-branch publication, integration, merge, force, retry, PR or setting change is authorized here.
+
+Publish only the clean committed successor and independently require remote topic equality before handing off. Failure or ambiguity stops without a success handoff or automatic retry. Success makes the plan inspectable, not stable or accepted. The advisor must follow the canonical return-completion procedure: Executive Summary, complete External Governed Work Packet and exact proposed Issue destination/publication question, unless a concrete manual-return reason applies. This outbound direction grants no Issue publication or closure authority.
+
+Writing reconciliation: same-context rewrite covered the current-result replacement, external-route record and outbound handoff for owners, external reviewers and later receivers. Lead with pending review, separate the explicit plan baseline from prerequisite history and newer remote main, and point to canonical review/return methods rather than duplicate checklists. Preserve exact identifiers, 1.8.0/1.14.1 limits, effect boundaries and local decision ownership. Initial Preflight text is retained as dated prior state, not retroactively rewritten into a completed review.
