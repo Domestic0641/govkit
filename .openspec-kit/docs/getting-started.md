@@ -113,7 +113,16 @@ For example:
 
 > Develop a roadmap for moving our reporting processes from Power BI transformations to a reusable ETL framework.
 
-A roadmap helps decide what to tackle, in what order and why.
+A roadmap helps decide what to tackle, in what order and why. Its item statuses
+are informational snapshots, not lifecycle gates or command pointers.
+
+You may request a strategy correction while working on a change. The agent
+preserves that change and qualifies a separate default-based roadmap workspace,
+or gives one exact owner-started destination/return handoff if the host cannot
+move safely. The strategy uses its existing confirmation and Review; publication
+is separately authorized and verified or remains pending. Return to your
+unchanged change without repairing pointers or synchronizing branches. See the
+[owner journey](governed-git-lineage.md#correct-strategy-without-disrupting-an-active-change).
 
 Roadmap Develop is not a mandatory step before every change. An individual change can be initiated without a roadmap when no roadmap is applicable.
 
@@ -142,6 +151,11 @@ An individual project change moves through the following lifecycle.
 [Change Complete](../../.agents/skills/osgk-change-complete/SKILL.md) performs eligible final reconciliation, accepted-specification synchronization and archival after its exact completion and integration gates are satisfied.
 
 These are distinct workflows, but you do not need to invoke each transition manually.
+Completion checks the prospective merge tree so historical roadmap content cannot
+silently replace current strategy. It preserves accepted change truth and, once
+at the end, returns any warranted strategic correction separately. Pending
+strategy work is not failed delivery; final-objective archive belongs to Roadmap
+Develop. See [completion safety](governed-git-lineage.md#complete-without-promoting-historical-strategy).
 
 #### When the plan needs correction
 

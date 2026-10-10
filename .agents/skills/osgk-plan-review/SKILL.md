@@ -314,9 +314,11 @@ with these exact values:
    validate its one model/reasoning pair against the active harness through
    the profile standard before declaring the plan stable. Missing is valid and
    means ask only if a later automatic Preflight selects isolation.
-8. For every roadmap-linked complete plan, apply the shared review standard's
-   roadmap alignment and response-impact procedure. Stage 1 records current
-   alignment issues; Initiate and Update only supply the plan and trace.
+8. Assess captured origin, change-owned requirements, actual prerequisites and
+   authentic approval under the shared review procedure. Do not require current
+   roadmap fit, status/pointer maintenance or repeated strategy reads. Route
+   an independent strategic correction separately; it does not reclassify the
+   initiated change or waive genuine change-layer defects.
 
 ## Stage 2
 

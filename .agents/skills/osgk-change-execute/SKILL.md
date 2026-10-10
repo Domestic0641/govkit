@@ -40,8 +40,8 @@ external-advisory standard; it does not use this local runtime.
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's
   own gate.
-- Run status and supported Apply instructions. Read the stable plan, roadmap,
-  records, delivery history, overlap, evidence dependencies, and project
+- Run status and supported Apply instructions. Read the stable plan, captured
+  origin and genuine prerequisites, records, delivery history, overlap, evidence dependencies, and project
   standards. Before the first execution mutation, run Operations' structured
   OpenSpec diagnostics for the selected change.
 - Before implementing an approved task, resolve its exact repository-local
@@ -221,19 +221,11 @@ Paseo entry behavior only through that shared procedure.
    When the selected method is a controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
 7. Mark tasks complete only after implementation and required proof exist.
-8. For a roadmap-linked change, verify that the applicable roadmap, selected
-   item, current Active status, and target `change-review <change>` pointer are
-   exact and unambiguous. In the same delivery checkpoint, leave that item
-   Active without changing any other item's state and advance only its
-   canonical next-action pointer to Change Review.
-   Do not require a separate Roadmap Develop action for this phase-caused
-   mechanical effect. A standalone change receives no roadmap mutation. Stop
-   and route the exact decision through Roadmap Develop if any relationship,
-   item, status, pointer, or consequence is absent, conflicting, or strategic;
-   never change objective, sequence, dependencies, scope, another item,
-   accepted completion, or successor selection here.
-9. Create one `execute:` working commit through Operations, including the
-   qualified mechanical roadmap edit when applicable, and hand its exact
+8. Qualify delivery against the reviewed change artifacts, authentic authority
+   and actual prerequisites. No roadmap status, pointer repair, recurring read
+   or phase-caused roadmap write is required. Independent strategy work remains
+   separate; it cannot retroactively invalidate change-owned meaning.
+9. Create one `execute:` working commit through Operations and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
@@ -263,7 +255,7 @@ Paseo entry behavior only through that shared procedure.
 
 - Write only approved implementation, documentation, cleanup,
   validation-support, tasks, evidence, conditional findings, checkpoint paths,
-  and the exact mechanical roadmap item/pointer effect qualified above. Do not
+  without roadmap item/status/command/link effects. Do not
   edit accepted specs, other roadmap meaning, generated upstream skills,
   acceptance, completion, archive, push, publication, or deployment.
 - Run narrow then broader risk-justified checks, strict OpenSpec validation,

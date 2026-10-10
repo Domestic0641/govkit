@@ -35,9 +35,10 @@ test('active roadmaps are self-contained collections', async () => {
   );
   const active = activeEntries.filter((entry) => entry.isDirectory());
 
-  assert.deepEqual(active.map((entry) => entry.name).sort(), [
-    'cli-agent-actions',
-  ]);
+  for (const entry of active) {
+    assert.match(entry.name, /^[a-z0-9][a-z0-9-]*$/u, 'active collections use date-free identities');
+    assert.doesNotMatch(entry.name, /^\d{4}-\d{2}-\d{2}-/u, 'dated collections belong in archive');
+  }
 
   for (const entry of active) {
     const collection = path.join(roadmaps, entry.name);

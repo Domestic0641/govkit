@@ -229,6 +229,69 @@ immediately before integration; settings constrain the route but grant no
 credentials, acceptance, push, pull-request, merge, bypass, deletion, or
 setting-change authority.
 
+### Publish reviewed roadmap-only work
+
+This is Roadmap Develop's separately authorized Git effect, not Change Complete.
+Use the narrow Harness roadmap destination and one publishing destination above.
+Inputs: verified default-base **B**, stable reviewed roadmap-only tip **R**, fresh
+current default **T**, and resulting published merge **P**. A roadmap: checkpoint
+or push of R is not publication to default or change acceptance.
+
+1. Verify R's exact stable review result, owner publication authority, repository,
+   branch/worktree ownership, full B..R history and changed paths. Admit only the
+   selected roadmap-owned collection and necessary approved links; stop on
+   unfinished change files, sensitive/unintended history or ambiguous scope.
+2. Refresh T, effective direct/PR policy, expected remote tips, occupancy,
+   operations, overlap and cleanliness. If T advances, reconcile only changed
+   strategy/directly invalidated review claims under existing Roadmap Develop
+   Authoring/Review; harmless unrelated default changes do not require re-review.
+3. Inspect the complete prospective result. A permitted direct route constructs
+   one merge P with first parent T and second parent R. Preserve unrelated T
+   content and introduce only approved reviewed strategy/links. Conflicts need
+   exact authorized source-bounded resolution or a recoverable stop, not automatic
+   overwrite. Verify tree, scoped diff and parents before publication.
+4. A required-PR route needs separate PR/merge authority and an allowed merge
+   commit realizing the same parents/tree/scope. Verify host-created P and exact
+   published default identity. If the host/policy cannot realize or verify this
+   contract, retain reviewed R pending and stop. No squash/rebase/FF substitution,
+   bypass, settings change or assumed custom-tree capability.
+5. Use only eligible ordinary non-force effects with fresh expected tips. Read
+   back exact default object and complete strategy tree before reporting current.
+   On drift, failure or ambiguous result retain B/R/T/P and recovery facts;
+   no force, automatic retry, source deletion or rollback. Cleanup needs its own
+   authority and safety; retain a still-needed roadmap branch.
+
+Do not invent change A/C, run OpenSpec archive, cherry-pick mixed history, edit the
+active change or synchronize branch-local strategy. Review/pending publication
+and an unrelated initiated change retain independent authority and truth.
+
+### Protect historical roadmap content in change integration
+
+Before archive when the unsafe condition is knowable, and again immediately
+before direct integration or PR merge, compare the actual three-way prospective
+T/C merge tree against freshly qualified T across all roadmap-owned paths and
+necessary strategy links. Inspect historical additions, edits and deletions,
+not only the latest commit's changed paths; conflict-free is not safety proof.
+Preserve T strategy unless distinct confirmed/reviewed roadmap publication
+explicitly authorizes the difference. Change acceptance alone never does.
+
+When policy and exact authority permit a source-bounded preservation resolution,
+construct M with parents T then C without changing relied-upon A/C. Inspect
+accepted non-roadmap result, unrelated T content, source overlaps, exact tree,
+ancestry and evidence before publication. Do not use wholesale tree replacement
+to hide actual accepted-result conflicts, automatically resolve conflicts,
+rewrite history or put strategic repair in C or a second post-merge publication.
+A genuine accepted-result conflict routes to its owner; unavailable resolution
+retains exact refs/tree differences and stops recoverably.
+
+For a required-PR route, inspect its actual allowed merge result capability. A
+normal host merge is not proof that T strategy survives. If the permitted route
+cannot realize and verify the required preserved tree with exact T/C parents,
+stop before archive/integration and retain pending recovery state. Do not merge
+default into the topic, manufacture replacement history, bypass protection or
+assume a custom host tree. Changed T invalidates the comparison: repeat only
+its affected safety/meaning/authority checks before effect.
+
 ### Integrate accepted change checkpoints
 
 Completion names accepted checkpoint **A**, authorized completion descendant
@@ -241,7 +304,10 @@ recovery checkpoint from this completion journey. Necessary recovery ancestry
 must be in **C**; intentionally excluded recovery content remains an explicit
 retained recovery container rather than a closure claim. Immediately before
 integration, re-read every target, policy, authority, overlap, and safety
-guard. On a permitted direct route, create and verify **M** locally. On a
+guard, including the historical-roadmap prospective-tree check above. Default
+drift reopens genuine change-owned prerequisites, accepted requirements,
+compatibility, approved effects, evidence premises or accepted results; a later
+roadmap-only status/pointer/item-link/strategy revision is not itself a veto. On a permitted direct route, create and verify **M** locally. On a
 required-pull-request route, publish **C** according to its cadence and
 separate authority, use an authorized merge-commit pull request, then verify
 the host-created **M**, its exact parents **T** then **C**, and the published

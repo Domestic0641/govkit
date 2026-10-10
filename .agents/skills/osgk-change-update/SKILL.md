@@ -50,7 +50,7 @@ external-advisory standard; it does not use this local runtime.
   same-turn handoff reuses applicable meaning and still passes this skill's
   own gate.
 - Run Operations' structured OpenSpec diagnostics, then status and read the
-  complete plan, roadmap trace, records, history,
+  complete plan, captured origin and change-owned prerequisites, records, history,
   overlap, and qualified correction packet, including its source review and
   ultimate return route.
 - When Stage 2 accepts detailed correction realization, preserve it from any
@@ -168,7 +168,8 @@ with these exact values:
 3. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
-   and roadmap-trace surface. Edit existing planning artifacts, with only the
+   and captured-origin surface. Retain attribution; do not reread current strategy,
+   require a roadmap-fit gate or write roadmap status/commands/links. Edit existing planning artifacts, with only the
    completed-glob child exception below. Keep corrected detailed meaning
    canonical in the initiated change and do not
    bundle a roadmap edit to mirror it. Apply only the exact correction packet

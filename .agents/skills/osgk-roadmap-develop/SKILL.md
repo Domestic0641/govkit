@@ -157,6 +157,28 @@ with exact values:
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
+## Placement and separate publication
+
+A request may arrive from any context; it does not authorize writes in an active
+change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
+before Authoring: verified published default base, one qualified roadmap-only
+lineage/worktree, exact collection/link scope, source preservation and actual
+session admission. Preliminary Governance default-placement evidence is
+superseded only by this independent narrow admission, never a branch name.
+Unsupported creation/transfer returns one exact owner-started destination and
+return handoff, without provider launch or command-cwd substitution.
+
+After stable Review, publication is separately authorized under
+[Operations' roadmap-only contract](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work):
+verified B, reviewed R, fresh T and result P with parents T then R, scoped tree,
+policy and read-back, or reviewed R pending. No change A/C/archive analogue or
+active-change edit. Reconcile only drift that changes strategy or invalidates
+review claims before affected Authoring/Review; unrelated drift adds no gate.
+
+Roadmap Develop owns separately confirmed objective realization,
+abandonment/supersession and intact archive under Roadmaps. Change Complete
+supplies accepted evidence or pending input, not an automatic archive grant.
+
 ## Authoring procedure
 
 1. Verify one owner-visible functional outcome and audience, its functional
