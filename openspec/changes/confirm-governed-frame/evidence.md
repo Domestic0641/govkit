@@ -21375,3 +21375,12 @@ At the tested checkpoint, action.mjs and template.mjs have LF index and working-
 An attempted record write failed before execution because shell backticks substituted the test command into JavaScript; that incidental test rerun also passed, but no record was written by that failed command. The quoted-heredoc successor preserves the intended text.
 
 Task 68.3 is complete within these conditions. Return F1/F2 correction and this dependent proof to bounded Change Review; independent disposition remains pending. Writing reconciliation: evidence and delivery handoff were rewritten to lead with the native result, preserving exact source, error and limitation identifiers; the task checkbox retains reviewed task text.
+
+
+## Bounded Change Review — F1/F2 Windows return
+
+Reviewed Execute checkpoint 1a48236527a4b587d7d9ec87379363be5b063fe9 against external reviewed baseline 38e682eb and accepted F1/F2 realization. Preflight found automatic, bounded coverage and selected context-integrated Stage 1; factor evidence and Stage 2 dispositions are in findings.md. Exact OpenSpec 1.8.0 diagnostics passed. Apply reports 145/145 units complete, zero remaining. Runtime/test/generated diffs were inspected; no plan, delta, roadmap, permission or activation changes occurred. Existing broader review and delta evidence is preserved, not represented as newly rerun or as whole-target acceptance readiness.
+
+Native junction evidence closes the outstanding host dependency. F1/F2 are resolved within the stated proof boundaries. Human Acceptance and the earlier owner-selected external/whole-target review boundary remain separate; this bounded return does not approve them. No model dispatch, publication or further implementation is authorized by this result. The earlier temporary Apply-summary read failed because Node did not map Bash /tmp; parsing the CLI JSON through stdin subsequently verified the complete task count.
+
+Writing reconciliation: the findings and evidence return were rewritten to separate scope, inspected behavior, disposition and owner gates; identifiers, waived status and proof limitations are retained.
