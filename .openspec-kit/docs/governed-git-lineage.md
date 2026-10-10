@@ -86,7 +86,11 @@ then receives its normal confirmation, Authoring checkpoint and Review.
 A stable reviewed tip R remains unpublished until you separately authorize
 publication. OSGK inspects full B..R scope/history, fresh default T and policy.
 An eligible merge result P has parents T then R, only reviewed strategy changes
-and necessary links, and all unrelated T content preserved. An incompatible PR
+and necessary links, any exact separately approved roadmap-owned improvement
+packet adoption/disposition, and all unrelated T content preserved. Packet
+permission is explicit—not implied by the roadmap branch or publication grant.
+Its intact move, disposition, source absence and roadmap reference remain
+subject to the existing improvement contract and full review/tree checks. An incompatible PR
 route or missing permission retains R pending; pushing R is not default
 publication. OSGK verifies the actual published tree before calling it current.
 Published-but-review-pending bytes also remain explicitly attributed; a default

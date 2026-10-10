@@ -239,15 +239,26 @@ or push of R is not publication to default or change acceptance.
 
 1. Verify R's exact stable review result, owner publication authority, repository,
    branch/worktree ownership, full B..R history and changed paths. Admit only the
-   selected roadmap-owned collection and necessary approved links; stop on
-   unfinished change files, sensitive/unintended history or ambiguous scope.
+   selected roadmap-owned collection and necessary approved links, plus only
+   exact separately owner-approved roadmap-owned packet adoption/disposition
+   under [Improvement Proposals](improvement-proposals.md#adopt-or-disposition-a-packet-intact).
+   For each packet verify selected active source, unique slug/collision checks,
+   absent archive destination before adoption, intact archived bytes, disposition,
+   exact source removal and required roadmap reference against its approved
+   predecessor and review evidence. Reject unrelated improvement edits,
+   unauthorized/historical unreviewed packet effects, unfinished change files,
+   sensitive/unintended history or ambiguous scope.
 2. Refresh T, effective direct/PR policy, expected remote tips, occupancy,
    operations, overlap and cleanliness. If T advances, reconcile only changed
    strategy/directly invalidated review claims under existing Roadmap Develop
    Authoring/Review; harmless unrelated default changes do not require re-review.
+   Recheck every approved packet source/archive/disposition/reference path for
+   changed-default overlap; a stale T comparison authorizes no effect.
 3. Inspect the complete prospective result. A permitted direct route constructs
    one merge P with first parent T and second parent R. Preserve unrelated T
-   content and introduce only approved reviewed strategy/links. Conflicts need
+   content and introduce only approved reviewed strategy/links and the exact
+   authorized reviewed packet effects from step 1. Verify the complete scoped
+   packet tree, original bytes, source absence and reference closure. Conflicts need
    exact authorized source-bounded resolution or a recoverable stop, not automatic
    overwrite. Verify tree, scoped diff and parents before publication.
 4. A required-PR route needs separate PR/merge authority and an allowed merge
@@ -274,6 +285,19 @@ necessary strategy links. Inspect historical additions, edits and deletions,
 not only the latest commit's changed paths; conflict-free is not safety proof.
 Preserve T strategy unless distinct confirmed/reviewed roadmap publication
 explicitly authorizes the difference. Change acceptance alone never does.
+
+Inspect attributable accompanying roadmap-owned packet adoption/disposition
+history too: use disposition destination/authority, roadmap references and
+source/archive changes across the complete inherited history, not just links
+remaining after roadmap preservation. Match any prospective packet effect to
+exact current authorization and accepted result. Preserving roadmap paths alone
+must not promote unauthorized active-source removals, archived packets or
+dispositions. Reuse existing scope guards only when evidence demonstrates this
+exact distinction; otherwise stop recoverably before archive/integration with
+packet identities, paths and the missing authority. Preserve legitimate
+change-owned adoption and accepted non-roadmap meaning. Do not restore whole
+improvement trees, silently repair packets or introduce a generalized file
+filter. A genuine accepted-result conflict retains its owning correction route.
 
 When policy and exact authority permit a source-bounded preservation resolution,
 construct M with parents T then C without changing relied-upon A/C. Inspect
