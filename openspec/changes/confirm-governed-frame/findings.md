@@ -11528,3 +11528,50 @@ Original draft-use condition is supported by the retained full source, Execute
 source-fidelity trace and independent local/external comparison of all E1–E7 bodies.
 The two new index labels are outside the seven original draft targets and do not
 invalidate their use. Leave final waiver/hold disposition to originating Review.
+
+
+## CGF-DOC-ST1-01 — originating Review and reading-waiver disposition
+
+Automatic review of exact completed correction
+936d938c7446da53dd5185b89580ca2cb836b5b2 against immutable base 4350186b.
+Fresh exact-version and actual canonical worktree/session preflight pass; nested
+Apply all_done, 155/155. Coverage bounded, Stage 1 context-integrated: two
+reversible maintainer-index labels with unchanged destinations; no new/effectively
+new behavior or protected-plan/architecture mechanism. Credible smaller complete
+result is the exact two labels, not another skill catalog. Main risk is inaccurate
+index scope, directly provable from actual linked seven-entry overview/ten skill
+directories. No uncertainty needs isolation or live-host tests. Source dependency
+and prior full-draft findings remain unchanged; no cognitive redispatch.
+
+Upstream Verify composition: complete authorized correction, correct precise
+labels and coherent owner navigation. Independently inspected actual two rows,
+linked overview scope and the existing skill-set locator. Link destinations and
+all other product paths unchanged; no claim of an exhaustive index remains.
+CGF-DOC-ST1-01 is resolved; no blocking or new correction finding. Stable delivery
+with no second Update/Plan Review or expanded Execute cycle. No roadmap change;
+Item 1 remains Active with its already-correct Change Review pointer.
+
+Owner reading waiver: accepted and effective. Exact condition is confirmed use
+of original packet drafts, not an assertion that adapted documents are verbatim.
+Full original 90,712-character E1–E7 source is unchanged at recorded hash; prior
+Execute's detailed adaptation/fidelity evidence and independent local and external
+full-body comparison establish use. No change to those seven targets in this
+correction. Owner reports already reviewing and accepting those drafts. Record
+planned adapted-guide reading assessment as waived, not passed. Do not request
+it again or infer a fresh comprehension observation. Residual risk: final adapted
+guide comprehension has not been measured; host loading/support/isolation remain
+unqualified. Waiver is exact to this reading hold, not other tests/permissions.
+
+AE4 source/document/navigation/generation/distribution remains supported within
+inspected conditions; fresh owner comprehension component is waived rather than
+passed. Existing HA1–HA3 approvals, G3.1/L10 waived-not-passed, L12 deferral,
+historical failures and LF/CRLF limits remain. AE1–AE3/AE5 and unchanged delta
+archive applicability/roadmap alignment are reused only on their preserved basis.
+No new runtime/host success is implied.
+
+The documentation correction's reading hold is removed by exact owner waiver;
+no remaining documentation blocker is known. Ready to recommend separately
+authorized Change Complete under its own full admission and acceptance gates,
+not to archive automatically. Owner's approval/waiver supplies the stated
+documentation acceptance decision but does not authorize merge, archive, push,
+installation, activation, runtime repair or other unrequested effects.

@@ -24206,3 +24206,35 @@ Correction proof results: four existing tests passed, zero failures; generator
 --check, strict validation and git diff --check passed. Exact-scope inspection
 confirms two table-row replacements and only three owned paths; unrelated .pi
 settings/extension/backup are excluded and unchanged.
+
+
+## CGF-DOC-ST1-01 — final bounded Review evidence
+
+Frozen source result 936d938c, immutable correction base 4350186b; automatic
+originating Change Review preflight passes exact-version diagnostics and actual
+canonical Paseo placement. Independent Git range contains exactly docs/README.md
+and findings.md/evidence.md. Actual labels match the approved correction; link
+destinations are unchanged and consistent with the principal-entry overview.
+Nested Apply reports all_done and 155/155. Original complete draft body hash
+repeated unchanged at
+33fa1aeeaf97ca4bfde895b774ec882d2530a0d7bcca1cc455f9f9ad34ac5107.
+
+Reuse immediately preceding four focused test passes, generator parity and strict
+validation for the exact unchanged delivery; Review records do not change their
+basis. Direct Review scope/label/hash inspection is independent of producer
+reconciliation and supports the approved prose correction and draft-use condition.
+Final strict validation and diff checks apply after these append-only records.
+No archive, remote operation, runtime/host/model or reader experiment.
+
+Same-context rewrite: final review/waiver and owner handoff lead with fixed labels,
+verified original-draft use and waived reading hold. Reader is owner deciding
+separately whether to finalize. Retain checkpoints, exact waiver condition, all
+prior HA/AE limitations and unapproved-effect stops; simpler prose must not
+promote waived to passed or ready-for-completion to actual completion. No unresolved
+meaning is guessed.
+
+Checkpoint decision: Review relies on 936d938c, so preserve its identity and
+append only findings/evidence in one linked terminal-record successor using the
+source Execute prefix/message execute: correct documentation workflow overview
+labels. No amendment, review: commit, task/plan/product edit or push. Unrelated
+.pi dirt remains excluded.
