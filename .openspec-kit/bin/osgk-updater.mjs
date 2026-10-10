@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import process from 'node:process';
 import { resolveExecutable, run as runPortableCommand } from './openspec-preflight.mjs';
+import { resolveRuntime, runtimeMetadata, storeRoot, privateStore, qualifyGeneration, runRuntime } from '../lib/openspec-runtime/index.mjs';
 import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
 
 export const REPOSITORY = 'Domestic0641/openspec-governance-kit';
@@ -470,10 +471,21 @@ export async function acquireRelease({ tag, destination, asset = DEFAULT_ASSET, 
 }
 
 async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') {
-  const command = await resolveExecutable('openspec');
-  const args = action === 'install' ? ['init', '--tools', 'codex'] : ['update', '--force'];
-  try { runPortableCommand(command, args, true, { cwd: targetRoot, env: { ...containedGitEnv(), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' } }); }
+  const runtime = resolveRuntime({ root: targetRoot });
+  const command = runtime ? null : await resolveExecutable('openspec');
+  const configuration = JSON.parse(await readFile(resolve(targetRoot, '.openspec-kit/config/openspec-compatibility.json'), 'utf8'));
+  const args = action === 'install' ? ['init', '--tools', configuration.selectedTools.join(',')] : ['update', '--force'];
+  const isolated = await mkdtemp(join(tmpdir(), 'osgk-runtime-integration-'));
+  const generationConfig = resolve(isolated, 'config');
+  await mkdir(resolve(generationConfig, 'openspec'), { recursive: true });
+  await writeFile(resolve(generationConfig, 'openspec/config.json'), await readFile(resolve(targetRoot, '.openspec-kit/config/openspec-generation/openspec/config.json')));
+  const environment = { ...containedGitEnv(), XDG_CONFIG_HOME: generationConfig, CODEX_HOME: resolve(isolated, 'codex'), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' };
+  try {
+    if (runtime) { const result = runRuntime(runtime, args, { cwd: targetRoot, env: environment }); if (result.error || result.status !== 0) throw coded('openspec-command-failed', { status: result.status, message: result.error?.message || result.stderr }); }
+    else runPortableCommand(command, args, true, { cwd: targetRoot, env: environment });
+  }
   catch (error) { throw coded('openspec-update-failed', { required: contract.openSpec, cause: error.code }); }
+  finally { await rm(isolated, { recursive: true, force: true }); }
 }
 
 export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
@@ -488,6 +500,16 @@ export function piCompatibilityRoot(operation, targetRoot) {
 export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
   const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   try {
+    // Qualify incoming generation before target creation or isolated payload writes.
+    const runtimeEntry = acquired.manifest.managedFiles.find(entry => entry.path === '.openspec-kit/config/openspec-compatibility.json');
+    if (!runtimeEntry) throw coded('incoming-runtime-contract-missing');
+    for (const entry of acquired.manifest.managedFiles.filter(entry => entry.path.startsWith('.openspec-kit/config/openspec-'))) {
+      const source = await noFollowFile(acquired.bundleRoot, entry.source);
+      if (!source || sha256(source.bytes) !== entry.sha256) throw coded('bundle-file-invalid', { path: entry.source });
+    }
+    const incomingRoot = resolve(acquired.bundleRoot, runtimeEntry.source, '../../..');
+    const metadata = runtimeMetadata(incomingRoot);
+    if (metadata) { const store = privateStore(storeRoot()); qualifyGeneration(resolve(store, metadata.generation), metadata); }
     if (action === 'install') {
       try { targetRoot = await realpath(targetRoot); }
       catch (error) {

@@ -221,3 +221,20 @@ Before acceptance, rollback is ordinary Git restoration to the reviewed-plan
 base. It never means installing, deleting, or rewriting user-global
 configuration. After acceptance and archive, changing the runtime contract or
 accepted behavior requires a new governed change.
+
+
+## Shared runtime preparation and invocation
+
+This section describes the shared-contract candidate. Current source and older consumers retain their accepted global 1.8.0 contract until separately authorized transition. Linux candidate package/SDK checks are not shipping cross-platform or fresh-session qualification; Windows and ordinary fresh loading remain pending in the active runtime change. Do not activate the candidate merely to follow this guide.
+
+For a project declaring `openspec-shared-v1`, `requiredOpenSpecVersion` remains the version authority and `runtimeDescriptor` identifies qualified manifest/lock metadata under the kit config directory. One external generation is reused across matching projects/worktrees; package trees and host receipts are not distributed. Digests cover delivered LF bytes, not platform-rewritten files.
+
+1. Inspect the required version and descriptor. Do not change the pin or select a global alternative to bypass refusal.
+2. Separately authorize disclosed package/download/cache/store effects. Installed shared-contract projects use `./osgk runtime prepare --approve` (`osgk.cmd` on Windows after that host is qualified). The flag records an explicit operation; it does not obtain owner approval itself.
+3. For a blank target or an older kit lacking runtime commands, use the same preparer from the **verified incoming bundle**, before applying its payload: `node <verified-bundle-root>/.openspec-kit/bin/openspec-runtime.mjs prepare --incoming-root <verified-bundle-root> --approve`. Verify the release/source by the normal installation procedure first; an arbitrary directory is not a trusted release. Missing generation stops installation; after approved preparation, retry fresh complete admission. Preparation never edits target/global installations.
+4. Require complete package-aware preflight, including actual package/generation identity. Missing state, malformed metadata, path escapes or incomplete receipts refuse without download or fallback. Correct a reported placement/root/structured-contract failure directly; preparing another package cannot waive it.
+5. Use the qualified native Pi Bash boundary for automatic generated bare commands. It selects at invocation PWD, including after cd, and preserves native output/cancellation and Governance context. Elsewhere use `./osgk runtime exec -- <OpenSpec argv>`. Retained Codex bare commands retain legacy/global 1.8.0 admission, not shared-generation or automatic newer-version binding. Custom tools, direct PowerShell/CMD and environment-reset shells are not intercepted.
+
+Linux storage is `$XDG_DATA_HOME/osgk/rt`, default `~/.local/share/osgk/rt`; Windows's planned location is `%LOCALAPPDATA%\osgk\rt`, pending native privacy/lock qualification. The store must be user-private. Version plus qualified manifest/lock digest distinguishes generations. Numeric version, npm success and a readiness marker alone are insufficient. A receipt does not resist malicious edits by the same user.
+
+Preparation uses scripts-disabled pinned npm ci, a generation-scoped writer, staging and qualification before rename/publication. A competing writer refuses. Failure retains exact incomplete staging for disclosed recovery. Verify that a stale writer has terminated before separately approved cleanup of its exact owned staging/marker; never steal a live/unknown writer or delete complete generations. Damaged complete generations refuse: a reviewed replacement generation is needed, not in-use overwrite. Keep working shared generations and global 1.8.0. No automatic repair or retirement occurs during invocation.
