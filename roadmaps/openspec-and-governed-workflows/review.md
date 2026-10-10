@@ -2,7 +2,7 @@
 
 ## Current result
 
-Authoring complete; automatic Review Preflight pending. Strategy is owner-confirmed but not review-stable. Item 1 is Ready only for separately directed initiation after stability; no change plan or implementation was created.
+Authoring complete; automatic Review Preflight selected isolated Deep challenge and is waiting for owner model/reasoning selection and dispatch authority. Strategy is owner-confirmed but not review-stable. Item 1 is Ready only for separately directed initiation after stability; no change plan or implementation was created.
 
 ## Authority and exact confirmed meaning
 
@@ -120,3 +120,33 @@ Authoring validation and the automatic Review Preflight result are recorded belo
 - Source applicability: current Node 22.23.3 and OpenSpec 1.8.0 were observed read-only; OpenSpec List reported no active changes in this root. No candidate runtime invocation or installation occurred. No OpenSpec mutation required an OpenSpec change-relative preflight.
 - Manual outcome/sequence/boundary/proof reconciliation: all five approved outcomes represented; four-item safe alternative retained; technical versus strategic sequencing separated; Item 1 initiation and all effects still excluded.
 - `git diff --check`: passed before exact-path staging. Review baseline is absent; this validation is producer work, not Stage 1.
+
+## Automatic Review Preflight — 2026-10-10
+
+- **Entry provenance:** automatic from the Authoring packet above, not an external Review packet or human first-review invocation. The external package performed Authoring only.
+- **Committed target:** `add9574dbd4af44b4f4fd6abd12cb0406e0e3d44`; immutable run base `cfb1507069a06e4c5f7eb6d0c77e0764107c0af2`.
+- **Coverage:** new; no prior independently reviewed strategy baseline.
+- **Scope:** exactly the committed roadmap collection and intact runtime-packet disposition. All changed paths and direct effects are enumerated by `git diff --name-status cfb1507069a06e4c5f7eb6d0c77e0764107c0af2 add9574dbd4af44b4f4fd6abd12cb0406e0e3d44`; no implementation/accepted-spec effects.
+- **Risk:** cross-project version compatibility, semantic preservation and future authority/composition boundaries are consequential, although current writes are strategy only.
+- **Complexity:** runtime selection, migration and activation interact; planning/execution outcomes need proper upstream ownership and separate sufficiency.
+- **Uncertainty:** production fresh sessions/installer transaction remain unproved; candidate adoption and Item 5 composition remain later decisions. Source reports and original V5 fidelity are locally available.
+- **Reversibility:** strategy/support writes are locally recoverable; no host activation, installation or release occurred. Adoption preserved the whole source.
+- **Invalidated claims:** no accepted product proof invalidated; historical leading option superseded as recommendation. The committed record must not imply Authoring is independent review.
+- **Credible alternative:** combine Items 2 and 3 under pre-activation semantic/strict checks; reviewer should challenge whether separating these and all five outcomes remains minimum sufficient.
+- **Direct provability:** content, ownership, archive fidelity and links are directly inspectable; later actual runtime/workflow performance is not proved by this roadmap.
+- **Rigor:** Deep challenge, not Verification: several interacting strategic boundaries and meaningful compatibility/proof uncertainty need independent premise/sequence challenge.
+- **Stage 1 mode:** isolated under automatic/new/Deep roadmap rules. Read-only OpenSpec Explore composition applies to that Stage 1. No presiding Stage 1 was substituted and no reviewer was dispatched.
+- **Owner selection:** absent. No controlling approved change plan exists and current owner approvals expressly exclude dispatch/paid calls. Supported model/reasoning must be selected explicitly; independent dispatch approval is needed. Never inherit Windows prototype or producer settings.
+- **Selected/requested/actual runtime:** unavailable; no call made. The current profile supports `gpt-5.6-luna`, `gpt-5.6-terra`, `gpt-5.6-sol` or `gpt-6-astra`, each with `low`, `medium`, `high` or `xhigh` reasoning, subject to current harness qualification.
+- **Packet freeze:** waiting for owner selection; no falsely complete frozen isolated packet exists yet. On approval, freeze only current normative sources, committed roadmap meaning, source/disposition and necessary retained realization/evidence; exclude authoring conversation and historical approvals from the reviewer's authority.
+- **Result:** pending owner decision, not stable. Stage 2 has no Stage 1 findings to disposition yet. Review episode stays open; create review-history only when it closes. Item 1 initiation is not currently admissible on a stable-roadmap basis.
+
+### Whitespace validation correction and limitation
+
+The initial unstaged `git diff --check` returned zero, but did not inspect untracked support. After staging, `git diff --cached --check` flagged whitespace in four original historical `.patch` files (context lines consisting of a space and two terminal blank-line reports). The first commit was made despite that nonzero result; do not describe the full staged check as passed. This was a producer sequencing error, not an owner waiver or product defect. Preserve the relied-on Authoring checkpoint rather than amend it or change original bytes.
+
+The retained original patches were already verified byte-identical to the supplied archive. Run the narrow authored/documentation check separately, excluding those immutable originals; retain the broad check's actual failure in this record. This classification grants no generic whitespace waiver. Stage 1 should inspect the distinction and report any material defect outside these source-shaped historical records. No product or source draft is to be rewritten simply to remove a historical diff marker.
+
+### Review-record checkpoint action
+
+Current run entered automatic Review from Authoring; source mutation owner is Roadmap Develop. The `roadmap:` Authoring checkpoint now supplies the immutable Review target and cannot be amended after reliance. This coherent successor changes only this Review-owned record to preserve Preflight, the honest validation correction and the exact pending owner decision. Prefix/message: `roadmap: record review preflight and pending reviewer selection`. No roadmap meaning, support byte, archive content or unrelated path changes. Stage 1/Stage 2 remain unfinished; the successor is a stopped-run checkpoint, not a passing review.
