@@ -4,7 +4,7 @@
 
 Complete qualified first plan received automatically from Change Initiate. Independent receiving readiness passed. Preflight selected **new coverage / Deep challenge**. The owner subsequently directed **“Route to external reviewer”**. That direction replaces the pending internal isolated-reviewer selection with owner-operated external Stage 1; no local model/reasoning selection is needed for this route.
 
-The owner has returned the complete external Stage 1 packet for d9d3039b4d49445655b4ba9274b800fed58f793a directly in conversation. Stage 2 accepts five findings and narrows the sixth as recorded below; the plan is not stable. Next decision: approve the exact bounded correction-and-Review sequence. No internal reviewer was dispatched, no paid/model call occurred, and no implementation, acceptance or additional remote effect is authorized.
+**Stable corrected plan:** owner-approved RF1–6 corrections at 1ee26bb36621545ed1b280198a392091c42f3d06 passed automatic bounded, context-integrated Focused Plan Review. Nineteen delivery tasks remain unchecked. The external first-plan baseline and six Stage 2 dispositions remain attributed below. Next eligible action is separately authorized Change Execute, not another plan approval. No implementation, acceptance or additional remote effect is authorized or claimed.
 
 ## Exact automatic entry and predecessor packet
 
@@ -146,3 +146,46 @@ Update checks: current Show consumed; complete MODIFIED owner/scenario sets comp
 Invalidated prior claims: old 17-task ordering and composite task completion, status predicates, relationship-only changed-base trigger, unqualified publication/review implication, unconditional runtime NONE and unspecified roadmap integration contract. Preserved: all unaffected reviewed decisions/scenarios, genuine authority/dependencies, A/C/M/acceptance/archive, adopted bug, standalone objective, no generic platform and all effect boundaries. New roadmap P parents T/R do not replace change M parents T/C. Local host display/journey and real integration/policy effects remain execution-time checks under exact authority, not plan-gate fabrication.
 
 Immediate receiving route: automatic Plan Review under unchanged originating Initiate frame. Update does not select coverage, rigor, reviewer or stability. Receiving Review independently consumes the actual successor checkpoint/tree, full correction scope, external baseline and original findings, examines readiness/semantic applicability and every directly affected claim before a bounded result. No second external publication or model dispatch is part of this authority.
+
+## Automatic bounded Plan Review — stable corrected result
+
+### Independent receiving Preflight
+
+- **Entry:** automatic from completed qualified Change Update under originating osgk-change-initiate.
+- **Exact inspected target:** 1ee26bb36621545ed1b280198a392091c42f3d06, coherent nine-path successor of a6d23f51; immutable authoring base c851b9af and substantive external baseline d9d3039b preserved.
+- **Placement:** freshly observed canonical change branch/registered worktree at that checkpoint, clean including untracked files; actual host cwd remains qualified. No source/spec/roadmap/implementation changes outside the approved plan batch.
+- **Readiness:** fresh exact-version OpenSpec 1.8.0 healthy preflight, complete schema Status, nine authoritative delta paths, Apply 19 tasks/zero complete, full actual task ledger and complete Documentation/Evidence/Acceptance plans independently consumed. Strict validation passes.
+- **Coverage:** bounded. Known baseline, complete exact diff, six finding-linked effects, no objective replacement or unrelated new outcome. Four deltas and directly related proposal/design/task/support/record surfaces only; five deltas, accepted specs, source, roadmap and adoption byte-unchanged against d9d3039b. Earlier unaffected Stage 1 reasoning remains settled.
+- **Rigor / mode:** Focused challenge, context-integrated. Consequential publication/placement corrections merit premise/stop examination, but the owner-approved explicit contract and narrowly traced baseline make full new Deep redispatch unnecessary. Automatic bounded coverage stays in the presiding context. No reviewer selection, isolated dispatch or paid call.
+- **Factor evidence:** scope exact and local; risk is permission/lineage/false-stop meaning, not performed remote effects; complexity limited to corrected interfaces; uncertain host display and PR capability are explicit future proof/pending limits; plan-only changes recoverable through successors; invalidated predicates/task ordering and preserved safeguards enumerated in Update packet; pointer repair/platform alternatives remain rejected for previously established reasons.
+
+### Context-integrated Stage 1 and presiding Stage 2
+
+Inspected complete d9d3039b→1ee26bb3 diff for every changed protected decision/scenario and original finding, full sequential task ledger, source-backed placement diagnostic, retained owner reconciliation and permission/failure/recovery/evidence consequences. This is a substantive bounded review of corrected claims, not merely rerunning a validator.
+
+RF1: retained titles/complete scenarios now condition planning on authentic target/prerequisites/authority rather than Ready/Active or status qualification. Body and scenarios agree; early-planning-only permission survives. RF2: genuine accepted-result drift still stops and preserves A/lineage; strategy-only relationship changes do not. Historical prospective-tree safety remains independent, so no unsafe merge is admitted by decoupling.
+
+RF3: default source identity explicitly does not prove review or permission; new-strategy acquisition has attribution/necessary-choice limits while continuing changes acquire no recurring gate. RF4: actual visible diagnostic is acknowledged as preliminary, not fabricated hard refusal. Qualified receiving admission and observed display must agree; conditional source projection scope is explicit without weakening authority, change placement or session safety. Delivering a demonstrated narrow presentation fix fits the approved task, not an unbounded runtime rewrite.
+
+RF5: B/R/T/P has one approved merge-parent/scope contract, distinct from A/C/M. Advanced default requires only affected strategy/review reconciliation; permitted direct and PR results must verify the same tree/parent/scope or stop with R retained. Credentials/push of R do not grant/default publication. No invented A/C archive analogue, FF ambiguity or cleanup effect. RF6: first checkbox is early risk proof; author/review versus publication and Operations guard versus Complete integration order now independently checkable. All 19 units have local source/output/check/expected result; no lifecycle/HA/real-publication checkbox.
+
+**Stage 1 result:** no new material finding within the bounded correction. **Stage 2 result:** RF1–3/5–6 resolved; RF4's accepted narrowed compatibility obligation fully realized in the plan, actual host proof correctly remains delivery work. No further correction or new exposed-defect batch required. Plan stability does not assert delivery compatibility, agent compliance or live GitHub operation.
+
+Archive-applicability: consumed current Show inventory and accepted owners; complete MODIFIED scenario sets retained, deliberate RF1/RF2 body replacements directly accounted for, original explicit requirement retirements/replacements still reconcile in research. Five unaffected deltas remain exactly reviewed. ADDED strategy/placement/publication scenarios do not omit applicable accepted safeguards. Strict validation, focused local link/anchor resolution, exact path boundary, sequential ledger and whitespace checks passed. No actual archive or accepted-spec mutation; no skip_specs.
+
+### Evidence and acceptance preview
+
+- **Automated Evidence 1:** sufficient planned source/OpenSpec walkthrough and genuine-authority/dependency contrasts to assess pointer-independent continuation and strategy-only versus real completion drift. Inspection is not universal model-compliance proof. Not executed as delivery evidence yet.
+- **Automated Evidence 2:** sufficient planned qualified lane/display, two-snapshot source/review-state qualification and bounded B/R/advanced-T/P topology/scope/stop contrasts. Existing tests/direct observations preferred; real host merge remains separately authorized. Not executed yet.
+- **Automated Evidence 3:** sufficient planned actual historical additions/edits/deletions, current-T preservation, accepted non-roadmap meaning, archive order/A/C/M parent identities and unsupported-PR stops; existing focused archive/workspace/publication checks reused. Not executed yet.
+- **Human Acceptance 1:** owner observes active change → separate strategy lane or exact handoff → unchanged change, understanding reviewed-unpublished/published-pending/integrated/blocked states. Safe local demonstration plus honestly pending publication may satisfy that bounded observation; no false live-publication claim. Human and overall acceptance remain later decisions.
+
+Proof burden stays proportional: no live paid dispatch, broad unrelated suite, new fake governance harness, bulk roadmap migration or consumer installation. A missing runtime observation is not falsely passed; the plan names the smallest future check and allowed bounded correction/stop. Required actual effects need their own authority. Documentation owners, audiences, affected-consumer treatment and task ID map are locally available; a fresh executor need not reconstruct external chat or Issue realization.
+
+### Stable handoff and record durability
+
+Stable protected result is the original standalone objective plus the exactly approved six corrections. Final requirements/design/tasks, preserved meaning, no roadmap consequences, evidence/acceptance limits and execution consequences are embodied in the corrected proposal/design/four deltas/19-task ledger and research/record. No roadmap item activation, status repair or separate strategic correction is needed for this plan.
+
+Select one update:-prefixed record-only successor because this Review has assessed and relied on exact 1ee26bb3; preserve it rather than amend. Scope only plan-review.md, no push or other effect. Final response rewrite leads with stable planning result and the one eligible execution-authority decision, retaining validation limits and no-delivery claim; source metadata stays in the record/footer. This reconciliation covers the revised current result, review/acceptance preview and owner handoff.
+
+Next eligible action: owner authorizes Change Execute of the corrected local kit/docs/spec-delta/test plan and its bounded disposable Git proof, subject to independent receiving admission. No standing Execute-after-stable sequence exists. Stop before implementation; plan stability grants no acceptance, completion, archive, merge, roadmap publication, session creation, model dispatch or remote authority.
