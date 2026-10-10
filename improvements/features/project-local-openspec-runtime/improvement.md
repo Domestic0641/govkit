@@ -57,7 +57,11 @@ This is **Governance Kit-owned**, not an application-project feature. Related ac
 
 - Detailed current source findings and host evidence requirements: [evidence.md](evidence.md)
 - Alternatives, design boundary, sequence and feasibility thresholds: [support-brief.md](support-brief.md)
-- Linux and Windows assignments: supplied separately in the owner's advisory ZIP. The shared F01–F10 assessment requirements are preserved in `evidence.md`; host findings remain pending.
+- Complete Linux assessment assignment: [linux-feasibility.md](linux-feasibility.md)
+- Complete Windows assessment assignment: [windows-feasibility.md](windows-feasibility.md)
+- Compare the two returned reports: [assessment-comparison.md](assessment-comparison.md)
+
+These documents preserve the full host-specific inspection, evidence-gathering, optional test-approval and report instructions from the owner's advisory ZIP. They are assignments, not completed assessments. F01–F10 remain the shared evidence contract; host findings remain pending. Each assessor starts read-only and must obtain separate approval before any disposable test writes or package downloads.
 
 ## Boundaries and limitations
 

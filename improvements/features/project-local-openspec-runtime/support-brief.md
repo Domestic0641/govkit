@@ -57,6 +57,12 @@ An optional broader integration check is justified only if the smaller case cann
 
 Do not edit accepted specifications, planning or execution instructions, default branch, or any listed file in the feasibility phase.
 
+## Host assessment assignments and comparison
+
+Give each assessor its own full assignment: [Linux feasibility](linux-feasibility.md) or [Windows feasibility](windows-feasibility.md). Each document contains the host-specific read-only inspections, optional separately approved disposable tests, F01–F10 evidence requirements and report format. Neither assignment authorizes installation, test writes, agent dispatch, implementation or publication.
+
+After both reports return, use the [assessment comparison guide](assessment-comparison.md) to compare their evidence and recommend the next owner decision. Do not treat these preserved instructions as host results or an approved implementation sequence.
+
 ## Reconsideration conditions
 
 Reconsider the preferred sequence if both host results contradict the same assumption, if the upstream stable version changes before implementation, if the new validator would force extensive reauthoring of accepted canonical specifications, if installing locally materially slows every new worktree, or if a simpler supported per-project invocation becomes available. The eventual owner decision controls scope and sequence.
