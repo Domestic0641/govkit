@@ -21362,3 +21362,16 @@ Writing reconciliation: the transfer explanation and receiving sequence were
 rewritten for the Windows maintainer around safe checkpoint receipt, one native
 proof and the exact return route. Commands, identities, limitations and owner
 permissions retained; no protected meaning change or new architecture.
+
+
+## Task 68.3 — native Windows correction proof
+
+Owner confirmed the published Windows handoff and resumed execution. The clean canonical Paseo worktree fast-forwarded from 38e682eb to e1dd8392ddf6c9d4097fcd691a1320675e4e9153 after fetch and exact remote/ancestry verification; no reset or force was used. Generic and actual-session placement checks passed.
+
+On Windows (process.platform win32), Node v24.13.0, node --test tests/agent-action-runtime-platform.test.mjs passed 10/10 with zero failures or skips. The native directory junction escaped to a sibling directory: containedFile refused with unsafe-action-path and readInstructionSource refused with action-instruction-invalid:source-path; both valid contained reads passed. The test invokes the loaders directly, not a successful projection/history transaction. Cross-drive refusal has pure win32 path coverage only; no actual other-drive filesystem proof was run.
+
+At the tested checkpoint, action.mjs and template.mjs have LF index and working-copy bytes. governance.confirm-frame actionSourceIdentity: 5246c5269be88628255ff950e7d6d4a49235c4a39fa1efe10f69d70a3f39606f. Exact OpenSpec 1.8.0 preflight, strict change validation and git diff --check passed. Existing Linux 10/10 and targeted SDK 2/2 proof is reused under its original source conditions; no blanket SDK campaign or model dispatch occurred. Historical LF/CRLF evidence and G3.1/L10 waived-not-passed remain unchanged. No installation, reload, activation, acceptance, archive or publication follows.
+
+An attempted record write failed before execution because shell backticks substituted the test command into JavaScript; that incidental test rerun also passed, but no record was written by that failed command. The quoted-heredoc successor preserves the intended text.
+
+Task 68.3 is complete within these conditions. Return F1/F2 correction and this dependent proof to bounded Change Review; independent disposition remains pending. Writing reconciliation: evidence and delivery handoff were rewritten to lead with the native result, preserving exact source, error and limitation identifiers; the task checkbox retains reviewed task text.

@@ -125,3 +125,8 @@ Do not revive waived G3.1 or silently widen the assignment into rewriting work.
 
 Change Review retains Preflight, Stage 2, correction routing and acceptance.
 External Stage 1 is read-only; its advice grants no mutation or publication power.
+
+
+## F1/F2 Windows proof successor
+
+Baseline: published correction e1dd8392ddf6c9d4097fcd691a1320675e4e9153. This successor changes only tasks.md, evidence.md and this delivery packet: task 68.3 closes on native Windows 10/10 platform proof. No runtime, test, generated, plan, delta or roadmap source changes. The evidence entry records exact host, source identity, newline state, loader refusal errors, contained reads and cross-drive limitation. Existing Linux platform and targeted SDK proof remains source-bound reuse; historical failures and G3.1/L10 waiver remain intact. Return the combined F1/F2 implementation and dependent proof to bounded Change Review, without whole-target acceptance or activation.
