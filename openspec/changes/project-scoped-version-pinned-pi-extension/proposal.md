@@ -54,7 +54,7 @@ Extend existing distribution/updater/release fixtures only for the incoming entr
 
 ### Automated Evidence 3: Compatibility diagnostics remain read-only and truthful
 
-Focused preflight cases cover absent/unsupported Pi, correct source, missing/drifted entry or extension, identifiable legacy global/local/direct-path conflicts, malformed/unknown configuration and no live evidence. Expected: source/configuration readiness is distinct from loading; no install/downgrade workaround, package/trust write or false positive. Unsupported unknown selection stays indeterminate.
+Focused preflight cases cover absent/unsupported Pi, correct source, missing/drifted entry or extension, identifiable legacy global/local/direct-path conflicts, malformed/unknown configuration and no live evidence. Expected: source/configuration readiness is distinct from loading; no install/downgrade workaround, package/trust write or false positive. Unsupported unknown selection stays indeterminate. Include an `autoload:false` delta both with and without its matching global base: the orphan is a residual project-package selection, not harmless disabled configuration. Distinguish recognized installed-consumer integrity from exact source-development qualification without consumer state; neither fabricate release identity nor universally bypass consumer integrity.
 
 ### Automated Evidence 4: Non-web isolated-review safeguards survive
 
@@ -62,11 +62,11 @@ Reuse the existing adapter fixture for exact owner-selected supported pair, prov
 
 ### Automated Evidence 5: Supported startup loads the bundled source
 
-This claim needs separately authorized host observation; a deterministic fixture cannot establish it. In a disposable representative installed project on Pi 0.84.4/Paseo 0.8.0, record trust condition, startup source path and observed tools; exercise automatic confirmation only under a bounded approved model call if no no-model observation establishes it. Expected: one local source, expected non-web tools and applicable native confirmation/session behavior. Absent loading evidence leaves this claim unresolved.
+This claim needs separately authorized host observation; a deterministic fixture cannot establish it. In a disposable representative installed project on Pi 0.84.4/Paseo 0.8.0, record trust condition, actual loaded-extension source/resource inventory, identity/cardinality and conflict diagnostics, with tool inventory only as corroboration; a single effective tool name cannot prove one instance; exercise automatic confirmation only under a bounded approved model call if no no-model observation establishes it. Expected: one local source, expected non-web tools and applicable native confirmation/session behavior. Absent loading evidence leaves this claim unresolved.
 
 ### Automated Evidence 6: Project isolation and legacy cutover work in their observed scope
 
-Separately authorized observations compare two participating projects/worktrees with distinct Kit extension sources and one designated unrelated repository. Exercise one approved legacy-host cutover if disposable supported package/configuration observations cannot faithfully prove it. Expected: respective bundled sources, no competing OSGK copy, unrelated repository receives no OSGK resources, dependent old projects dispositioned before global removal, fresh session qualification. Record partial results and residual dependencies honestly.
+Separately authorized observations compare two participating projects/worktrees with distinct Kit extension sources and one designated unrelated repository. Exercise one approved legacy-host cutover if disposable supported package/configuration observations cannot faithfully prove it. Expected: respective actual loaded bundled sources, no competing legacy instance after approved restart/reload, and zero loaded OSGK instances in the unrelated repository. Dependent old projects, filter-only declarations and independent global resources must be dispositioned before restart after global removal; fresh session qualification is required. Tool-name cardinality alone is insufficient; pre-cutover sessions remain unqualified until addressed. Record partial results and residual dependencies honestly.
 
 ### Human Acceptance 1: One integrated installation journey
 

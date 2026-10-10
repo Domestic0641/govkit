@@ -2,7 +2,7 @@
 
 ## Current result
 
-**Stage 2 complete; protected-plan correction approval required; plan not stable.** The owner supplied external Deep Stage 1 and approved local Stage 2. All three findings are accepted as plan corrections, with realization and remaining host checks below. The earlier internal reviewer-configuration stop is superseded for this assignment; no internal reviewer is needed or dispatched. Change Update and renewed Plan Review require the exact correction approval below. Implementation remains unauthorized.
+**Stage 2 corrections approved; Change Update and renewed Plan Review in progress; plan not yet stable.** The owner supplied external Deep Stage 1 and approved local Stage 2. All three findings are accepted as plan corrections, with realization and remaining host checks below. The earlier internal reviewer-configuration stop is superseded for this assignment; no internal reviewer is needed or dispatched. Change Update and renewed Plan Review require the exact correction approval below. Implementation remains unauthorized.
 
 ## Authority and exact target
 
@@ -146,7 +146,7 @@ Keep bundled discovery, optional independent web, non-web review safeguards, fiv
 - **Excluded authority:** Implementation, accepted-spec synchronization, global/configuration/trust/package/session/model effects, publication, Human Acceptance, archive or completion.
 - **Requested sequence:** Change Update, scoped validation/local successor checkpoint, then automatic renewed Plan Review; stop before Change Execute.
 
-No protected-plan correction approval has been supplied yet. Accepted findings are unresolved until correction and renewed review; acceptance of their rationale does not grant their mutation authority.
+The owner subsequently answered “Approve” to the presiding agent's matching correction scope and sequence. This confirms all three protected-plan corrections and Change Update → renewed Plan Review, stopping before implementation. Review qualifies this exact approval/result content for the same-context Update successor alongside the seven approved planning paths; no other Review content is delegated for mutation. Findings remain unresolved until the committed correction passes renewed Review.
 
 ### Record checkpoint, validation and writing reconciliation
 

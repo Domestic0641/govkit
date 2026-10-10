@@ -11,7 +11,11 @@
 ## ADDED Requirements
 
 ### Requirement: Project-local Pi discovery remains independent from OpenSpec selection
-Current Pi compatibility SHALL require the supported host runtime, authoritative installed Kit/extension source and a real trusted fresh-session discovery observation. OSGK SHALL use Pi's ordinary project-local resource mechanism and the existing shared `.agents/skills` discovery rather than duplicate `.pi/skills`, change `selectedTools` for symmetry or introduce a provider wrapper. Unsupported project resource loading SHALL remain a reported limitation. OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never infer or substitute a provider, and SHALL NOT disable unrelated user-global providers. Historical evidence SHALL remain limited to its recorded source/version/configuration.
+Current Pi compatibility SHALL require the supported host runtime, authoritative Kit/extension source qualified either through recognized consumer managed-state integrity or the documented exact OSGK source-development route, and a real trusted fresh-session discovery observation. OSGK SHALL use Pi's ordinary project-local resource mechanism and the existing shared `.agents/skills` discovery rather than duplicate `.pi/skills`, change `selectedTools` for symmetry or introduce a provider wrapper. Unsupported project resource loading SHALL remain a reported limitation. OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never infer or substitute a provider, and SHALL NOT disable unrelated user-global providers. Historical evidence SHALL remain limited to its recorded source/version/configuration.
+
+#### Scenario: A qualified source checkout lacks consumer installation state
+- **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
+- **THEN** its documented qualification may proceed using exact checkout/worktree, source protocol, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
 
 #### Scenario: Current Pi discovers shared project skills
 - **WHEN** a trusted compatible fresh session discovers root/ancestor AGENTS and canonical/generated `.agents/skills`
@@ -34,7 +38,7 @@ Current Pi compatibility SHALL require the supported host runtime, authoritative
 - **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
 
 ### Requirement: Bundled Pi diagnostics separate source preparation from loading
-The read-only compatibility preflight SHALL use the installed Kit's managed local entry and extension source as intended identity, retain supported Pi/protocol/profile checks, and distinguish configuration/source integrity from observed loading and session/runtime qualification. It SHALL report missing or drifted managed resources, absent or unsupported Pi, identifiable conflicting legacy global/local/direct-path selections, and unknown or malformed effective configuration without claiming readiness it cannot establish. Correct files alone SHALL NOT establish actual startup, trust or loaded source. Ordinary consumers SHALL require no separate OSGK Git-package release. Diagnostics SHALL NOT install, upgrade, downgrade, remove, authenticate, credential, trust, modify settings or launch a session.
+The read-only compatibility preflight SHALL use the installed consumer Kit's recognized managed local entry and extension source as intended identity, distinguish the documented exact OSGK source-development qualification when consumer installation state is absent without a universal integrity bypass, retain supported Pi/protocol/profile checks, and distinguish configuration/source integrity from observed loading and session/runtime qualification. It SHALL report missing or drifted managed resources, absent or unsupported Pi, identifiable conflicting legacy global/local/direct-path selections, and unknown or malformed effective configuration without claiming readiness it cannot establish. Correct files alone SHALL NOT establish actual startup, trust or loaded source. Ordinary consumers SHALL require no separate OSGK Git-package release. Diagnostics SHALL NOT install, upgrade, downgrade, remove, authenticate, credential, trust, modify settings or launch a session.
 
 #### Scenario: Files are prepared but startup is unobserved
 - **WHEN** managed source and supported version checks pass without live loading evidence
@@ -78,6 +82,10 @@ OSGK SHALL register no web-search or web-reading tools and require no web-access
 ### Requirement: Legacy OSGK selections have one bounded owner-authorized transition
 OSGK SHALL document and support an inspectable one-time transition from legacy separately installed OSGK extensions to bundled local loading. The procedure SHALL inventory designated host/configuration/project selections and known dependents before cutover, preserve unrelated settings/packages/trust, disclose exact package/local/session/trust effects and obtain their authority, prevent duplicate activation, and requalify actual source/session state afterward. Unknown dependencies or partial effects SHALL remain explicit limitations. It SHALL NOT silently remove global packages, grant trust, replace running sessions or implement persistent host administration. Recovery SHALL inspect actual state before further effects and require new exact approval before restoring a global selection that could re-expose unrelated projects.
 
+#### Scenario: A filtered local entry loses its global base
+- **WHEN** a project has an `autoload:false` entry filtering a legacy global OSGK Git package and approved cutover removes that global package
+- **THEN** the local entry is removed or deliberately replaced before trusted project startup so it cannot silently trigger a separate project-local OSGK package installation
+
 #### Scenario: A global selection has unconverted dependents
 - **WHEN** known projects still depend on the legacy global extension
 - **THEN** no removal occurs until those dependencies are dispositioned and the exact effect is authorized
@@ -92,7 +100,7 @@ OSGK SHALL document and support an inspectable one-time transition from legacy s
 
 #### Scenario: The host cutover completes
 - **WHEN** all designated cutover actions and required loading observations succeed
-- **THEN** participating projects have single intended bundled selections and a designated unrelated repository receives no OSGK resources from legacy global exposure
+- **THEN** participating projects have single intended bundled selections, dependent local package deltas are retired before restart, independently selected global OSGK resources have their exact approved ownership/dependency disposition, and actual loaded-source inventory and conflict diagnostics establish no competing legacy instance or OSGK exposure in the designated unrelated repository; effective tool-name inventory alone is insufficient
 
 #### Scenario: Transition is partial or uncertain
 - **WHEN** a step fails, is withheld or has unknown effects or dependent scope

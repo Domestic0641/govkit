@@ -13,7 +13,7 @@ Do not start a bundled extension beside an active legacy OSGK copy. Do not assum
 Actor: operator or agent with authorized diagnostic access; no model/session/package/trust effects.
 
 1. Identify host, Pi user/configuration identity, Pi and applicable Paseo versions and designated project/worktree roots.
-2. Inspect supported package/configuration diagnostics for global OSGK package entries, exact source/ref/clone, direct global extensions and known launch-time `-e` selections. Inspect project `.pi/settings.json` pins, direct paths, filters and autoload state. A package entry suppressed by an effective filter is not automatically an active duplicate. Unknown inheritance or launch state remains unknown.
+2. Inspect supported package/configuration diagnostics for global OSGK package entries, exact source/ref/clone, direct global extensions and known launch-time `-e` selections. Inspect project `.pi/settings.json` pins, direct paths, filters and autoload state. A package entry suppressed by an effective filter is not automatically an active duplicate, but remains a migration dependency. Classify every project declaration, including `autoload:false` deltas, against its matching global package identity. Without that base Pi 0.84.4 may resolve the declaration as a project package and acquire a missing clone. Record exact removal/replacement before trusted startup following global removal. Distinguish global package selections from independently configured paths and auto-discovered global OSGK extension files: package removal does not remove those selectors. Unknown inheritance or launch state remains unknown.
 3. Inspect designated projects' installed Kit versions/protocols and source-development exceptions. Identify every known project still relying on the global old extension.
 4. Record applicable exact-worktree trust conditions and known active/resumed sessions that may retain old loaded sources, without reading unrelated transcripts or credentials.
 5. Classify: unrelated projects that should lose OSGK exposure; bundled-ready projects; projects needing a Kit upgrade; source worktrees needing deduplication; unknown/unsupported configurations needing disposition.
@@ -33,7 +33,8 @@ Expected result: independently verified project checkpoints, not host cutover. F
 
 Before effects, disclose in one approval request:
 
-- Exact global OSGK package entry/source/ref and removal effect; exact local entries/paths/filters to correct, preserving other content.
+- Exact global OSGK package entry/source/ref and removal effect; exact local entries/paths/filter deltas to retire with it before restart, preserving other content.
+- Exact independently configured global OSGK paths or auto-discovered files requiring approved disablement/removal, their ownership and other-project dependencies, supported configuration/file action, residual dependencies and consequences if the sequence is incomplete. Unresolved ownership or dependency scope blocks completed migration; no automatic filesystem cleanup.
 - Designated projects and their resulting Kit versions/source paths; source-development exceptions; every known old dependent and its agreed disposition.
 - Sessions to quiesce/stop/reload/restart and potential interruption; unresolved exact-worktree trust and exact trust scope.
 - Projects temporarily losing automatic integration; expected resulting single selections.
@@ -45,9 +46,9 @@ One exact approval may cover the disclosed routine sequence for that host. Silen
 
 1. Finish agreed project installations/upgrades before global removal.
 2. Quiesce approved sessions before changing their extension environment.
-3. Remove only identified conflicting project-local legacy pins/direct paths; reconcile source development to one deliberate entry. Preserve all unrelated settings.
-4. Remove the exact identified global OSGK package selection through supported Pi management only after accounting for known dependents and receiving exact authority.
-5. Inspect other global OSGK files/direct paths and known launch-time selections separately; package removal does not remove them automatically.
+3. Remove or deliberately replace approved legacy project pins/direct paths and filter-only package deltas that would become project package selections without their global base. Reconcile source development to one qualified local entry; preserve unrelated settings.
+4. Remove the exact approved global OSGK package selection through supported Pi management after accounting for dependents. Do not restart affected sessions between these dependent configuration changes.
+5. Separately disposition identified global OSGK files/configured paths and known launch selections through only their exact approved supported configuration/file actions. Establish ownership/dependencies first and preserve unrelated extensions/files. Package removal does not remove these selectors; unresolved ownership or dependencies keep migration incomplete.
 6. Confirm each participating project has one intended bundled entry and no known active competing OSGK selection. Unknown effective selection stays indeterminate.
 7. Resolve only approved exact-worktree trust through normal controls, never broaden parent trust/global defaults silently.
 8. Restart/reload only approved sessions and requalify actual loaded source plus native session/source binding; do not silently reuse old evidence.
@@ -58,13 +59,15 @@ The sequence is not globally atomic. Any uncertain operation requires inspection
 
 ## E. Minimum verification
 
-Observe and preserve source path, version, applicable trust, effective selection/tool inventory and limits for:
+Observe and preserve actual loaded-extension source/resource inventory, identity and cardinality, loader conflict diagnostics, version, applicable trust and effective selection for the cases below. A single visible tool name is corroboration only: Pi can retain conflicting loaded instances behind one effective tool entry. Existing sessions remain unqualified until their approved restart/reload and source/session checks. If no-model diagnostics cannot establish consequential hook behavior, retain the limitation until a separately approved smallest faithful model-bound check; add no permanent census or instrumentation.
+
+Verify:
 
 1. Fresh bundled project: own source, no separate OSGK Git package, no OSGK web tools.
 2. Two Kit versions on one host: respective source paths without substitution.
 3. Designated unrelated repository: no OSGK tools/automatic instructions from this integration.
 4. Existing migration: qualified dependents, identified old selection removed, one new effective source.
-5. Source worktree: one deliberately selected local source, stable-governing/test-source boundary retained.
+5. Source worktree: one deliberately selected local source qualified by exact checkout/protocol/dependencies and host evidence without fabricated consumer installed state; stable-governing/test-source boundary and consumer integrity retained.
 6. New worktree: tracked local entry present, explicit trust, no second package clone.
 7. Approved resume/reload: no silent incompatible old source/session reuse.
 
