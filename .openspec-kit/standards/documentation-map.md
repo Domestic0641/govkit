@@ -93,7 +93,8 @@ installed it:
 | --- | --- |
 | Governance, shared standards, guides, and templates | `.openspec-kit/` |
 | Kit-delivered workflow skills named in the installed kit README | Their `.agents/skills/osgk-*/` directories |
-| Maintainer command, state, instruction assembly and recovery reference | `.openspec-kit/docs/agent-action-runtime.md` |
+| Shared command/action framework and source-engineering reference | `.openspec-kit/docs/agent-action-runtime.md` |
+| Authored working-mode confirmation, Pi session-history integration and bounded recovery guide | `.openspec-kit/docs/governance-confirmation.md` |
 | Agent rules for modes, frame meaning, entry selection and clarification | `.openspec-kit/standards/governed-routing.md` |
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned

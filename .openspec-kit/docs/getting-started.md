@@ -1,128 +1,213 @@
 # Get started using OSGK
 
-This guide begins after OSGK is installed in your project. For prerequisites,
-the qualified Pi/Paseo route, installation, upgrade, or recovery, use the
-canonical [install-or-upgrade guide](install-or-upgrade.md).
+OSGK helps you work with an AI agent while keeping the purpose, boundaries and decisions of project work clear.
 
-## Ask for the outcome you need
+Describe the outcome you want. You normally do not need to select internal commands.
 
-Describe the result in ordinary language. The agent checks your intent before
-continuing and asks when a missing decision affects what it may do.
+This guide assumes the Kit is installed in your project. For initial setup, the Pi extension and compatibility checks, see [Install or upgrade](install-or-upgrade.md).
+
+## Ask for the outcome you want
+
+You can begin with an ordinary request, such as:
+
+> Plan a change to add CSV export to the reporting application.
+
+The agent evaluates the request, identifies the appropriate working mode and establishes any information needed to proceed.
+
+You can also specify a mode, a particular change or an authorized workflow when you already know what you want.
+
+The agent should not require you to repeat decisions it can establish reliably from your current request and conversation.
 
 ## Choose a working mode
 
-A working mode describes the kind of work, not unlimited permission. Describe
-your outcome or name a mode explicitly:
+OSGK distinguishes four ways of working.
 
-| Mode | Purpose | Example request |
-| --- | --- | --- |
-| **GOVERNED** | Change capabilities, requirements, architecture or governing rules through the planning/review lifecycle. | “Use GOVERNED to plan a change that adds CSV export.” |
-| **OPERATE** | Use an existing capability for its accepted purpose, without changing its behavior or contract. | “Run the existing monthly report for September using these inputs.” |
-| **DIRECT** | Explicitly approved project changes outside the governed lifecycle. | “Use DIRECT to correct this typo in docs/help.md; change nothing else.” |
-| **READ-ONLY** | Standalone questions or inspection, without mutation or operational effects. | “Inspect the export implementation and explain it; make no changes.” |
+| Working mode | When to use it |
+|---|---|
+| **GOVERNED** | Develop or change project capabilities, requirements, architecture or governing rules through defined OSGK workflows. |
+| **OPERATE** | Use an established project capability for its accepted purpose, without changing its behavior or contract. |
+| **DIRECT** | Make an explicitly authorized project change outside the governed lifecycle, with the implications and exact scope understood. |
+| **READ-ONLY** | Ask standalone questions or inspect information without changing project files or producing operational effects. |
 
-The agent recommends GOVERNED for project changes unless you explicitly choose
-DIRECT. DIRECT omits that lifecycle for the work; the agent still explains the
-implications and obtains any missing approval for the exact changes. Urgency or
-a small edit does not imply DIRECT. Naming OPERATE does not approve unspecified
-operations; provide their inputs and scope.
+### Examples
 
-To change direction, say so—for example, “Stop implementation; inspect this
-failure only.” Restrictions and withdrawn permission apply immediately. Additional
-DIRECT scope can require approval without requiring another mode. Related
-informational questions stay with their authorized work; they do not automatically
-switch to READ-ONLY. Mixed or unclear requests may need one specific clarification.
+**GOVERNED**
 
-## Understand confirmation
+> Use GOVERNED to plan a change that adds an Excel export feature.
 
-Confirmation checks the current mode and authority. For GOVERNED work, it also
-identifies the exact roadmap, improvement or change, the workflow entry you
-authorized, and the source of that authority. This record is called a frame.
-It records entry authority, not current lifecycle progress.
+The agent uses the applicable change workflows and preserves planning, review, implementation and acceptance decisions.
 
-The qualified Pi extension supplies turn-specific Governance instructions once
-for each delivered human message, including clarification replies. Stable policy
-comes from project AGENTS.md. Internal tools and model continuations receive no
-additional automatic packet. Missing or stale required context stops affected
-work; it never grants permission.
+**OPERATE**
 
-Answer clarification questions naturally; no special phrase is required. The
-agent assesses your reply with the question and current conversation. A clear
-answer should not trigger the same question again. An unchanged mode/frame needs
-no resubmission. A clear authorized change is validated against current facts;
-rejection or withdrawal does not revive older permission.
+> Generate this month's report using the existing reporting tool and these inputs.
 
-Ongoing governed work resumes its actual workflow/gate rather than restarting
-the original entry. Each receiving workflow retains its own admission checks.
-Confirmation, facts, history and successful validation grant no effect permission.
+The agent uses an existing capability. OPERATE does not authorize changing that capability or performing unspecified operations.
 
-If automatic instructions are absent, explicit CLI retrieval is available. It
-is limited manual assistance, not equivalent automatic delivery or qualified
-native-history continuity. See [manual CLI recovery](agent-action-runtime.md#manual-cli-retrieval-and-recovery).
-You normally ask for an outcome; the agent runs the commands.
+**DIRECT**
 
-## Follow the lifecycle
+> Use DIRECT to correct this typo in docs/help.md. Make no other changes.
 
-For a project change, OSGK keeps the target, authority, scope, evidence,
-checkpoint, and next decision visible. Most work uses these owner actions:
+The agent explains the implications of working outside the governed lifecycle and checks that the particular edit and its scope are authorized. A small or urgent change is not automatically DIRECT.
 
-1. **Change Initiate** turns one authorized outcome into a complete plan.
-2. **Plan Review** challenges that plan before implementation.
-3. **Change Execute** implements and proves the stable plan.
-4. **Change Review** checks delivery and presents any Human Acceptance items.
-5. **Change Complete** synchronizes specifications and archives an accepted
-   change.
+**READ-ONLY**
 
-Use **Roadmap Develop** first when one strategic objective genuinely requires
-multiple sequenced changes. Use **Improvement Capture** when you want to
-preserve an evidence-backed opportunity without authorizing implementation.
+> Inspect the export implementation and explain why the output contains duplicate rows. Do not change anything.
 
-The agent continues through automatic review handoffs. It returns control when
-the requested result is complete, one exact approval or human judgment remains,
-or a concrete blocker prevents safe progress.
+The agent can inspect and explain but cannot mutate the project or perform operational effects under that standalone request.
 
-## Use an external advisor for independent reasoning
+For project-changing work, the agent recommends GOVERNED unless you explicitly request DIRECT for the work. An explicit DIRECT choice should not trigger another recommendation to use GOVERNED, although missing approval for specific effects must still be resolved.
 
-During an eligible lifecycle phase, you can ask an external agent with GitHub access to provide independent advice through the [External Advisory procedure](../standards/external-advisory.md). Its reasoning starts read-only. Improvement Capture alone can later use the existing improvement packet and draft-PR route after exact owner approvals.
+## Working mode confirmation
 
-This is particularly useful when you want a more capable or higher-reasoning model to do intensive research, exploration, planning, architecture, review, or significant document drafting. The external advisor can develop detailed recommendations or a blueprint for the governed agent to use, but the governed workflow retains local validation, required decisions, writes, acceptance, and lifecycle authority.
+For each eligible human message delivered to a session with the qualified Pi extension, the agent receives automatic Governance instructions.
 
-You can ask your governed agent to prepare the advisory assignment, or start directly with the external advisor. External Advisory is optional; the governed agent can perform the complete lifecycle without it.
+The agent reviews your latest message **in the context of the existing conversation** to determine whether it should:
 
-## Know what you control
+- Continue under the existing working mode and, where applicable, governed frame.
+- Establish a new mode or frame because you have clearly changed direction.
+- Ask a specific question when your intended work or required authority remains unclear.
 
-Planning approval does not authorize implementation. Passing tests does not
-substitute for Human Acceptance. Acceptance does not authorize completion,
-publication, deployment, or another external effect unless you grant that
-authority explicitly.
+For example, if you are already executing an approved change and ask how a test works, the agent should not automatically switch to READ-ONLY and abandon the change.
 
-Each final handoff states the current lifecycle position, checkpoint, and one
-eligible next action. You can ask a question at any time without changing the
-active phase or granting new authority.
+If you say, “Stop implementation and only investigate this problem,” the agent must assess that new direction and apply any withdrawal or restriction immediately.
 
-## Find detailed guidance
+If the agent asks a clarification question, you can answer naturally. Your answer is assessed in conversation; it does not require a special confirmation phrase.
 
-- [Kit overview](../README.md) — owner workflow and primary references.
-- [Action inspection](agent-action-runtime.md#inspect-and-edit-an-action) — source-backed commands, routing, facts, rules and effects; the catalog is not printed into every turn.
-- [Governance rules](../standards/governed-routing.md) — the decision rules used
-  by the agent, for readers who need the exact contract.
-- [Install or upgrade](install-or-upgrade.md) — the single user procedure for
-  setup, upgrade, recovery, compatible harnesses, and the Pi extension.
-- [Improvement proposals](improvement-proposals.md) — capture and disposition
-  an opportunity without silently creating roadmap or change scope.
+An unchanged mode or frame does not require resubmission.
 
+**Confirmation establishes the applicable working context. It does not itself authorize implementation, publication, installation or other effects.** Each receiving workflow and operation retains its own checks.
 
-### Reference-only actions and stable project policy
+Automatic delivery requires the compatible extension to be loaded and qualified. Installing the Kit's files alone does not provide that behavior.
 
-The three actions reference generated AGENTS policy. Required current context must be qualified; missing or stale instructions stop dependent work. See [the runtime guide](agent-action-runtime.md#generated-stable-rules). No live reload or activation follows from generation.
+For the technical explanation, see [Working mode confirmation](governance-confirmation.md).
 
-### Simplified confirmation and working mode guidance
+## GOVERNED targets
 
-Establish clarifies missing intent and validates a complete authorized state.
-Continue retains an applicable state or submits an authorized change. After
-Validation returns the matching continuation instructions. Clear explicit
-direction needs no repeated mode/target confirmation. Unresolved decisions stop
-dependent work, while safe resolving inspection and recovery remain available.
-DIRECT still requires an explanation of implications and any missing approval
-for exact changes; receiving-workflow gates remain independent. See
-[Working mode guidance](../../AGENTS.md#working-mode-guidance).
+GOVERNED work always concerns a particular target.
+
+There are three target types.
+
+| Target | Meaning |
+|---|---|
+| **Roadmap** | A strategic objective organizing priorities, dependencies or a sequence of changes. |
+| **Change** | One bounded project modification developed through planning, implementation, review and completion. |
+| **Improvement** | An opportunity, problem or idea to investigate and record before deciding whether to pursue it. |
+
+A target may already exist or may be newly created through an authorized workflow.
+
+A roadmap can coordinate multiple changes, but **not every change requires a roadmap**. A coherent standalone change can proceed through the change lifecycle on its own.
+
+When a roadmap applies, its intended relationship with a change is established during planning. The change's protected requirements and decisions are owned by the change, not inferred from a roadmap pointer.
+
+Improvement Capture records an opportunity; it does not independently authorize implementing it.
+
+## Governed lifecycle workflows
+
+The following workflows define how GOVERNED work progresses.
+
+### 1. Roadmap Develop — plan the larger direction
+
+Use [Roadmap Develop](../../.agents/skills/osgk-roadmap-develop/SKILL.md) when one strategic objective needs several coordinated or sequenced changes.
+
+For example:
+
+> Develop a roadmap for moving our reporting processes from Power BI transformations to a reusable ETL framework.
+
+A roadmap helps decide what to tackle, in what order and why.
+
+Roadmap Develop is not a mandatory step before every change. An individual change can be initiated without a roadmap when no roadmap is applicable.
+
+### 2. Change workflows — deliver a bounded outcome
+
+An individual project change moves through the following lifecycle.
+
+**Change Initiate**
+
+[Change Initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) establishes the intended result and develops a complete plan, including applicable requirements, design, tasks, evidence and acceptance expectations.
+
+**Plan Review**
+
+[Plan Review](../../.agents/skills/osgk-plan-review/SKILL.md) challenges the complete plan before implementation. The review considers correctness, sufficiency, complexity, evidence and alignment with the authorized outcome.
+
+**Change Execute**
+
+[Change Execute](../../.agents/skills/osgk-change-execute/SKILL.md) implements the reviewed plan, carries out eligible verification and records the actual result.
+
+**Change Review**
+
+[Change Review](../../.agents/skills/osgk-change-review/SKILL.md) independently assesses completed delivery and its evidence, identifies any necessary corrections and presents remaining Human Acceptance decisions.
+
+**Change Complete**
+
+[Change Complete](../../.agents/skills/osgk-change-complete/SKILL.md) performs eligible final reconciliation, accepted-specification synchronization and archival after its exact completion and integration gates are satisfied.
+
+These are distinct workflows, but you do not need to invoke each transition manually.
+
+#### When the plan needs correction
+
+**Change Update** revises an existing change plan when feedback or evidence shows that the reviewed plan is materially incomplete or inaccurate.
+
+The corrected plan returns to Plan Review before its changed meaning is implemented. Change Update is not a routine extra step in every change.
+
+Implementation-only defects can be corrected through the appropriate Execute route without necessarily changing the approved plan.
+
+### 3. Improvement Capture — investigate an opportunity
+
+Use [Improvement Capture](../../.agents/skills/osgk-improvement-capture/SKILL.md) when you have identified a possible enhancement, defect or recurring problem but are not ready to authorize a change.
+
+For example:
+
+> Capture an improvement opportunity: test plans are becoming too large for the agent to execute reliably.
+
+The agent helps investigate and present the opportunity, then requests the exact permission needed before preserving it in the repository.
+
+Capture does not add automatic roadmap or change scope. Later adoption and any external submission are separate decisions.
+
+See [Improvement proposals](improvement-proposals.md).
+
+## What happens automatically?
+
+OSGK is designed to continue authorized work without requiring your involvement at every routine transition.
+
+For example, after Change Initiate completes a plan, it can hand directly to Plan Review. After Change Execute finishes delivery, it can hand directly to Change Review.
+
+A normal checkpoint, completed subtask or question the agent can resolve through authorized inspection is not, by itself, a reason to return control to you.
+
+The agent returns control when:
+- The authorized outcome is complete.
+- A specific owner approval, acceptance decision or substantive judgment is required.
+- A genuine blocker prevents safe progress.
+
+**Automatic handoff does not mean automatic permission.**
+
+Planning approval does not automatically authorize implementation. Passing tests does not replace Human Acceptance. Acceptance does not grant unrelated publication, deployment or installation permission.
+
+If a change becomes materially broader than authorized, the affected work must return through the appropriate decision process.
+
+## Use an external advisor
+
+For research, architecture, planning, significant writing or independent review, you can ask an external advisor to examine a specific repository checkpoint.
+
+The advisor can develop a detailed analysis, document drafts, implementation recommendations and a review packet.
+
+The external advisor does not become the governed agent. Your local governed agent retains lifecycle admission, host checks, Stage 2 decisions, implementation authority and Human Acceptance.
+
+See [External Advisory](../standards/external-advisory.md).
+
+## If confirmation is unavailable
+
+If automatic Governance instructions do not arrive, the agent may use the repository-root confirmation CLI for bounded recovery when the current source and context can be qualified.
+
+Manual retrieval can provide instructions and validate explicit input, but it does not recreate the extension's automatic delivery or qualified Pi session history.
+
+Missing, stale or uncertain required context must not be treated as permission to continue affected work.
+
+See [Manual confirmation and recovery](governance-confirmation.md#manual-confirmation-and-recovery).
+
+## Further guidance
+
+- [Install or upgrade](install-or-upgrade.md) — prepare the project and Pi extension.
+- [Working mode confirmation](governance-confirmation.md) — understand mode/frame qualification and recovery.
+- [Governed branches and worktrees](governed-git-lineage.md) — understand repository placement.
+- [Governance rules](../standards/governed-routing.md) — inspect the authoritative mode and frame definitions.
+- [Agent action framework](agent-action-runtime.md) — inspect how commands, actions and rules are assembled.

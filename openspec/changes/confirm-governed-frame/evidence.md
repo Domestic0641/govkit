@@ -23667,3 +23667,365 @@ checks/errors. No plan, task, draft, guide, runtime, settings or remote mutation
 part of this bounded record correction. Fresh exact-version/placement checks admit
 this write. Same-context rewrite simplified the explanation to the task-ID mistake,
 actual completed checks and preserved limitation; required identifiers remain.
+
+
+## CGF-DOC-EXECUTE — full-draft documentation delivery
+
+### Authority, source and claim map
+
+Owner said “Execute” after the stable Plan Review return recommending docs-only
+Tasks 69.1–69.10. Fresh Governance establishes the same change under Execute entry.
+This discharges the earlier stop-before-Execute condition only for these units;
+it does not approve setup, loading/trust/dependency repair, reload, activation,
+SDK/live model work, publication, merge, archive or completion. Immutable run base
+is 1712ae23b99ebd23bad4530200e15d0d9f290819; reviewed plan 3902c21b, stable result
+984552de with honest check-chronology supplement 1712ae23.
+
+Structured OpenSpec 1.8.0 Status/Apply and healthy Doctor pass; initial Apply is
+155 total, 145 complete and ten pending (CLI IDs 146–155, ledger 69.1–69.10).
+Exact registered non-primary canonical worktree and actual Paseo startup cwd match.
+The branch is change/confirm-governed-frame. Excluded .pi/settings.json,
+.pi/osgk-repair-only.ts and .pi/settings.before-governance-pause.json retain their
+recorded hashes. Repair-only settings still suppress ordinary automatic hooks;
+no normal startup/trust/loading/cached dependency qualification is claimed.
+
+Read-only source claim checks: protocol pins Pi 0.84.4, provider openai-codex,
+compatibility floor v1.12.0 and recommendation v1.12.1; preflight's printed installed
+recommendation owns setup. Extension index.ts shows the fixed read-only child tools,
+in-memory fresh session, provider/auth/resource bounds and disposal; web_read is
+limited to sources returned by that run's search; progress is qualitative guidance.
+Same source resolves helpers/policy through ctx.cwd, writes osgk.action/delivery/
+failure entries inside Pi history and separates preparation/projection/current
+result/native correlation from acceptance/persistence. Contracts and accepted
+legacy explanation preserve 64 KiB, digest/privacy, parser-refusal and uncertainty
+limits. Root package manifest supplies worktree-local dependencies and entry.
+Updater source retains verify-asset, prepare-only/headless and branch/PR semantics.
+Pure actions catalog --json succeeded, inspecting current sources without a session
+append. No install, preflight package change, host launch or model run was performed.
+
+Upstream installed Pi README, packages/extensions (complete), settings and session
+format support source-loading, .pi-relative resources, project trust and custom-entry
+distinctions; these are bounded API/source facts, not proof of this running session's
+normal startup. Initial exploratory glob/example lookups had missing matches; no
+qualification conclusion depends on them. The actual package/source owners were
+inspected instead. Standalone Pi and stable/test source separation remain
+unqualified. Contrary future host observation reopens only dependent support text.
+
+### Delivered realization and draft divergences
+
+All complete E1–E7 draft documents/section are delivered, not outlines. The original
+90,712-character source block remains unchanged at SHA256
+33fa1aeeaf97ca4bfde895b774ec882d2530a0d7bcca1cc455f9f9ad34ac5107.
+Every original fenced command/snippet is still present verbatim in its target.
+The source is retained as historical advisory; the delivered authored pages now
+own the result. Detailed sections remain intact except the bounded adaptations:
+
+- E1: concise orientation/navigation, with explicit paused-candidate qualification
+  and activation separation. Owner journey belongs to Getting Started.
+- E2: full mode examples, target definitions, workflow/Update role, handoffs,
+  external advice and manual route. Use ../../.agents/skills/ from docs/, not
+  the plan's erroneous ../../../.agents/skills/.
+- E3: full ordered requirements/install/upgrade/extension/refusal/recovery. Add
+  official Git/Node/gh setup links, pinned no-script Pi npm syntax, and retain
+  the previous removal command and producer-aware terminal-residue restrictions.
+  Their permissions remain explicit; no setup command was executed.
+- E4: retain all four visible capability explanations and limits; make custom
+  history a subordinate unnumbered explanation, not a fifth installed component.
+- E5: complete authored confirmation sibling, with source-fidelity preservation
+  of unique legacy current-result availability/retirement, correlation, privacy,
+  overlap, stale-policy/candidate, recording/reopen and explicit parser-refusal
+  conditions. Clarify mandatory new/fork/tree fresh determination and make the
+  manual recovery path ordered. No second native history or bridge installation.
+- E6: complete framework reference, retaining detailed labelled Governance-family
+  target-discovery/presentation rules and pure fact syntax, generated HTML/journey
+  navigation and action-edit precautions. A compact generated-stable-rules
+  forwarding anchor preserves the unchanged generated journey's incoming link.
+  Source-only testing uses ../../docs/testing.md plus published-source fallback,
+  not the plan's erroneous ../../../docs/testing.md.
+- E7: full source-development subsection including source dependency comparison
+  and all seven setup/reload steps/stops. Preserve root remainder except the
+  approved generated integration heading and scoped support/navigation wording.
+
+The literal three-parent E2/E6 corrections in the prior design/tasks were wrong:
+the target .openspec-kit/docs/ is two parents below the repository root. The first
+link inspection found an outside-checkout path and stopped with ValueError before
+reporting success. Direct two-parent resolution then succeeded. This is the
+plan-permitted mechanical/current-source correction, not changed documentation
+ownership, behavior or proof meaning. Do not rewrite the retained draft or protected
+plan/history to hide it. Review independently assesses the concrete divergence.
+
+Consumers: docs/README.md now distinguishes confirmation and framework, restores
+actual workflow navigation and source-development entry. Reusable documentation map
+splits the old combined engine/state/recovery owner. docs/testing.md changes one
+same-user boundary link only; test purpose/triggers/inventory remain unchanged.
+docs/documentation-map.md is NONE: existing generic reusable-guide locations and
+root generated integration link remain accurate after restored heading. Managed
+AGENTS/template, procedures, generator/outputs, deltas and runtime are unchanged.
+Distribution manifest is NONE: the new authored sibling is inside the existing
+.openspec-kit/ payload; custom skills and root launchers retain their boundary.
+
+### Plan-relative minimality and writing reconciliation
+
+Baseline: deliver the complete accepted drafts into the assigned owners, preserve
+unique technical conditions and update actual consumers. Challenge: runtime/source
+separation mechanism, new generator reverse links, directory/ref inventory, durable
+link harness, word-presence usability test and live startup experiment are not
+needed for this accepted explanatory outcome. Reconcile: one authored sibling is
+necessary to separate family semantics from shared framework; compact forwarding
+is necessary for an unchanged generated consumer; retained native/source/setup
+conditions and reader proof prevent incomplete or misleading shortening. No new
+lasting proof apparatus or capability was added.
+
+Same-context rewrite applied to actual delivered passages before stabilization.
+Target/audience reconciliation:
+
+- E1 purpose, requirements and start/advanced navigation: owner; opening simplified
+  and candidate boundary clarified, short link groups retained for task navigation.
+- E2 requests, mode examples, target-before-workflow journey, handoffs/permission,
+  advisory and recovery: owner; request wording simplified, full examples and
+  roadmap/change/improvement reading order retained because they are the approved
+  reader path, not an implementation sequence.
+- E3 requirement checks, Bash/PowerShell install/upgrade and extension sequence,
+  preview/refusal/recovery/removal: operator; authorization sentence rewritten to
+  put permission before effects. Numbered phases and all literal commands retained;
+  compressing them would hide independent setup/loading/PR decisions.
+- E4 four capabilities, setup link, subordinate history and limits: Pi user; purpose
+  simplified and history hierarchy corrected; provider/trust/security/source limits
+  retained to distinguish tools from guarantees.
+- E5 confirmation/action flow, policy, submission/history/receipt/native/current
+  result, manual/failure recovery and source limits: owner/maintainer; opening and
+  ordered recovery simplified; precise supplemental constraints retained because
+  deleting them would weaken the transferred native and authority contract.
+- E6 shared assembly/source/examples/facts/rules/render/effect/schema/generated
+  editing/proof/telemetry: maintainer; opening simplified, family-specific discovery
+  labelled, source-only navigation made usable. Attempted shorter explanations
+  retain the complete command/source/inspection distinctions and native-owner links.
+- E7 source versus governing/test dependencies, setup and reload: maintainer; opening
+  simplified and root support paragraph split into short statements. Full source
+  table and exact setup/stops retained; a release selector is not source isolation.
+- docs/README.md entry distinction/rows: maintainer; opening simplified and actual
+  owner links reconciled. Reusable map rows and testing boundary link: agent/
+  maintainer; tested shorter alternatives retained exact owner/boundary labels
+  rather than obscure the difference. Existing testing prose is otherwise unchanged.
+- This evidence, task completion and final return: owner/future executor; practical
+  completed result, actual errors/limits and reader decision first; immutable source
+  identifiers and historical records remain unchanged.
+
+No unresolved protected meaning was guessed. Rewriting is producer editorial
+evidence, not independent Review or observed human comprehension.
+
+### Focused proof and reader-path observation
+
+Passed: node .openspec-kit/bin/generate-agent-action-catalog.mjs --check;
+node --test tests/distribution-boundary.test.mjs tests/documentation-target-review.test.mjs
+(four tests, zero failures); openspec validate confirm-governed-frame --strict;
+git diff --check. Existing tests protect distribution/owner locators, not usability.
+Temporary read-only link inspection excludes code fences, resolves file headings
+and explicit compatibility anchors: 128 local links, 68 installed-payload links,
+one explicitly source-checkout-only test-guide link with published-source fallback,
+zero missing target/anchor/escaping-payload links after correction. No installation
+fixture or package build was needed to establish that the authored sibling lies
+inside the unchanged distribution boundary.
+
+Early cheapest reader-path check starts at installed README, follows Getting
+Started without runtime prerequisite study, locates mode/target/workflow choice
+and permission stops, follows canonical setup, then optional extension and
+confirmation/framework references. Operator route has requirements before commands,
+project integration before extension setup, and distinct version/package/loading/
+host results and refusal routes. Source maintainer follows root index to full
+dependency table/setup. This is producer read-through/source/navigation evidence,
+not observation of the owner's answers or a successful dual-environment workflow.
+
+AE4 documentation mechanical/source fidelity is supported within inspected
+conditions; reader-comprehension outcome remains inconclusive pending owner
+assessment after independent Review. AE1–AE3 and AE5 are unchanged original
+source/host-qualified results, not new passes from these docs. Preserve HA1–HA3
+approvals, G3.1/L10 waived-not-passed, L12 deferral, historical failures and LF/CRLF
+limitations. No fixture/live/efficiency result is overwritten or re-run.
+
+Prepared focused reading assessment (no setup commands need to be run): begin at
+.openspec-kit/README.md and use its links. Can the owner (1) choose roadmap versus
+standalone change and find the applicable workflow; (2) understand clarification
+and approval stops; (3) locate check/install/upgrade and distinguish project files
+from extension loading; (4) understand reviewer/web/progress limits; (5) distinguish
+extension/internal bridge/custom Pi history and find engine mechanics; (6) explain
+which source files govern a development session and why isolation can remain
+unqualified? Record the page/section used and any confusion. Expected result is
+clear navigation/explanation, not scripted answer words or host certification.
+Only confused passages reopen; owner acceptance is not a task checkbox.
+
+### Frozen Execute return and checkpoint scope
+
+Execution-owned documentation/proof preparation Tasks 69.1–69.10 are complete;
+owner reader assessment and originating Change Review remain independent. All
+original DF dispositions remain unchanged; delivery trace follows below. Roadmap
+Item 1 remains Active and its next pointer is already exactly change-review
+confirm-governed-frame: NONE for roadmap mutation, no other item's effect.
+
+First run checkpoint selects one execute:-prefixed successor, never amending the
+reviewed plan/history. Exact paths are E1–E7 targets, docs/README.md, reusable
+documentation-map.md, docs/testing.md, change tasks/evidence. No Review-owned
+incoming dirt is included. Source/docs/support dependencies are frozen to this
+run basis. Expected message: execute: deliver full-draft documentation corrections.
+Balanced cadence stays local; no remote consumer or publication is required.
+Freeze actual committed tree and transfer all changed paths/DF/unit effects,
+unchanged runtime/spec/roadmap/HA proof, mechanical path divergence and host/reader
+limits to automatic Change Review Preflight. Execute does not select its mode or
+decide stability.
+
+
+### CGF-DOC-EXECUTE — individual feedback delivery trace
+
+These are delivered passage locators, not new dispositions or owner acceptance.
+Guide names below are relative to .openspec-kit/docs/ unless explicitly root.
+
+#### DF01
+
+Delivered: .openspec-kit/docs/getting-started.md — Working mode confirmation heading.
+
+#### DF02
+
+Delivered: .openspec-kit/docs/getting-started.md — Working mode confirmation: per-message conversation assessment.
+
+#### DF03
+
+Delivered: .openspec-kit/docs/getting-started.md — Choose a working mode: GOVERNED defined-workflow row.
+
+#### DF04
+
+Delivered: .openspec-kit/docs/getting-started.md — short owner confirmation with technical-owner link.
+
+#### DF05
+
+Delivered: .openspec-kit/docs/getting-started.md — Governed lifecycle workflows heading.
+
+#### DF06
+
+Delivered: .openspec-kit/docs/getting-started.md — GOVERNED targets precedes workflows.
+
+#### DF07
+
+Delivered: .openspec-kit/docs/getting-started.md — Roadmap -> change -> improvement reading order and standalone limit.
+
+#### DF08
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — Stable policy and turn-specific instructions; removed old owner-guide internal subsection.
+
+#### DF09
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — The three confirmation actions/current-result availability; removed old owner-guide summary.
+
+#### DF10
+
+Delivered: .openspec-kit/docs/install-or-upgrade.md — Automatic Pi integration and scoped Paseo requirement.
+
+#### DF11
+
+Delivered: .openspec-kit/docs/install-or-upgrade.md — Requirements/Step 7 distinguish installed project files and documented host route.
+
+#### DF12
+
+Delivered: .openspec-kit/docs/install-or-upgrade.md — Check and prepare prerequisites Steps 1–7, compatible results/setup/refusal.
+
+#### DF13
+
+Delivered: .openspec-kit/docs/install-or-upgrade.md — Requirements at a glance followed by numbered prerequisite path.
+
+#### DF14
+
+Delivered: .openspec-kit/docs/install-or-upgrade.md — project integration precedes Configure the Pi extension.
+
+#### DF15
+
+Delivered: .openspec-kit/README.md — Get started navigation first; Technical references last.
+
+#### DF16
+
+Delivered: .openspec-kit/README.md — What you need scoped OpenSpec/Pi/extension/host conditions.
+
+#### DF17
+
+Delivered: .openspec-kit/README.md — Get started short link; substantial journey lives in Getting Started.
+
+#### DF18
+
+Delivered: .openspec-kit/docs/getting-started.md — canonical requests, mode/target/workflow journey.
+
+#### DF19
+
+Delivered: .openspec-kit/docs/getting-started.md — What happens automatically? and no automatic effect permission.
+
+#### DF20
+
+Delivered: .openspec-kit/docs/getting-started.md — Improvement Capture after changes, detailed proposal link.
+
+#### DF21
+
+Delivered: .openspec-kit/README.md — purpose/requirements/task navigation; no second practical journey.
+
+#### DF22
+
+Delivered: .openspec-kit/pi/package/README.md — purpose and four visible capabilities.
+
+#### DF23
+
+Delivered: .openspec-kit/pi/package/README.md — Isolated Stage 1 review bounded read-only child.
+
+#### DF24
+
+Delivered: .openspec-kit/pi/package/README.md — Public web search and reading provider/auth/result restrictions.
+
+#### DF25
+
+Delivered: .openspec-kit/pi/package/README.md — Automatic Governance confirmation first-only message delivery.
+
+#### DF26
+
+Delivered: .openspec-kit/pi/package/README.md — Progress guidance qualitative, not timer/control return.
+
+#### DF27
+
+Delivered: .openspec-kit/pi/package/README.md — purpose/capabilities/canonical installer/limits ordering.
+
+#### DF28
+
+Delivered: .openspec-kit/pi/package/README.md — Security and permission boundaries/Session evidence limitations.
+
+#### DF29
+
+Delivered: .openspec-kit/docs/agent-action-runtime.md — Agent action framework reference title and shared-owner body.
+
+#### DF30
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — How OSGK uses Pi's session history/internal Pi Bridge.
+
+#### DF31
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — complete family owner; framework retains assembly and compact reference.
+
+#### DF32
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — authored sibling outside generated trees.
+
+#### DF33
+
+Delivered: .openspec-kit/docs/governance-confirmation.md — source precedence and generated-inspection distinction.
+
+#### DF34
+
+Delivered: .openspec-kit/docs/agent-action-runtime.md — one framework reference plus existing generated views, no new directory.
+
+#### DF35
+
+Delivered: root README.md — Source Pi extension development full qualified setup.
+
+#### DF36
+
+Delivered: root README.md — Distinguish governing and experimental environments; ctx.cwd limitation.
+
+#### DF37
+
+Delivered: root README.md — dependency table/seven-step selection/trust/restart and placement limits.
+
+Final record-write diff check caught a trailing blank line; removed before staging.
+No failing or partial checkpoint was committed.

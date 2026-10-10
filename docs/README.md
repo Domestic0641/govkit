@@ -6,9 +6,9 @@ OpenSpec Governance Kit source repository. The
 different kinds of documentation belong in this unusual project-and-kit
 worktree.
 
-Documentation under `docs/` is for maintainers of this source repository.
-Documentation for people using OSGK in their projects belongs under
-`.openspec-kit/`; begin with the [installed Kit overview](../.openspec-kit/README.md).
+Maintainers use `docs/` for source-repository guidance. Project users start at the
+[installed Kit overview](../.openspec-kit/README.md); their guides live under
+`.openspec-kit/`.
 
 ## Run source tests
 
@@ -56,17 +56,19 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
-| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owning workflow skills](../.openspec-kit/README.md#use-the-primary-actions) |
+| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owning workflow skills](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
 | Inspect frame-confirmation facts without granting authority | [Generated agent-action fact catalog](../.openspec-kit/docs/generated/agent-action-facts.md) |
-| Use or maintain the supported Codex-through-Paseo current working-state action | [Agent-action runtime guide](../.openspec-kit/docs/agent-action-runtime.md) |
+| Understand automatic Pi working-mode confirmation, custom session-history records and bounded recovery | [Working mode confirmation](../.openspec-kit/docs/governance-confirmation.md) |
+| Maintain shared command/action assembly, facts, rules, rendering and effects | [Agent action framework reference](../.openspec-kit/docs/agent-action-runtime.md) |
+| Develop the Pi extension without mistaking a released entry for source isolation | [Source Pi extension development](../README.md#source-pi-extension-development) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
 | Understand governed branches, worktrees, publication, and recovery | [Governed Git lineage guide](../.openspec-kit/docs/governed-git-lineage.md) |
 | Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |
-| Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/README.md#use-the-primary-actions) |
+| Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
 | Find current or closed roadmap-review episodes | Open the applicable folder under [`roadmaps/`](../roadmaps/); each roadmap keeps its review and owned history together |
 
 These kit-owned surfaces may change only through governed work that explicitly

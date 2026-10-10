@@ -1,133 +1,117 @@
-# Confirmation runtime reference
+# Agent action framework reference
 
-The shared command assembly serves canonical instructions and current facts.
-The qualified Pi adapter prepares them for each delivered human input and
-projects them before its first model request. Healthy continuation needs no
-model-issued retrieval. Explicit CLI retrieval remains available for diagnostics
-and recovery. The agent qualifies
-owner direction and records a changed determination when needed. Prior Pi session
-history is context; it supplies no permission and proves no later agent work.
-See [Get started](getting-started.md#understand-confirmation) and the
-[Governance rules](../standards/governed-routing.md).
+The OSGK agent action framework assembles instructions from their canonical sources,
+selects actions using observed facts and reports immediate results.
 
-## Commands and utilities
+It provides shared machinery for command routing, facts, rule inclusion, rendering, source integrity, typed results and effect reporting.
 
-| Command | Immediate result |
-| --- | --- |
-| `./osgk governance.confirm-frame` | Retrieve the selected confirmation action using current observations and optional native context. |
-| `./osgk governance.confirm-frame establish` | Refuse missing mode without semantic preparation. |
-| `./osgk governance.confirm-frame establish --mode "<mode>"` | Validate complete semantic input and current checks; serve the matching after-validation action. Recording is separate. |
-| `./osgk actions catalog --json` | Inspect the command descriptor, action sources, facts and effect definitions; no session writes. |
-| `./osgk presentation render-footer --frame <path> --disposition <path>` | Format supplied validated data; no routing, qualification or session writes. |
+The current implementation has one operational command family, `governance.confirm-frame`, with three actions. The shared mechanisms are designed to be reusable without creating a second action engine or assuming that Governance-specific semantics apply to every future command.
 
-Windows uses `osgk.cmd`. Catalog/formatting are separate utilities, not governance
-operations. The redundant partial-header operation is retired. Canonical full
-pre-mutation declarations and response footers still follow shared workflow rules;
-a formatted summary does not supply their authority, scope or checkpoint checks.
-Reset, snapshot and old formats have no execution compatibility.
+This is a maintainer reference.
 
-## Manual CLI retrieval and recovery
+For the particular working-mode confirmation behavior, including Pi delivery timing, mode/frame qualification and OSGK custom entries in Pi session history, read [Working mode confirmation](governance-confirmation.md).
 
-Use this route when automatic Governance instructions are absent or when
-inspecting a diagnostic. You normally ask for an outcome; the agent runs these
-commands and interprets their result. Examples show syntax, not permission.
+For an owner's first-use instructions, read [Getting Started](getting-started.md).
 
-1. From the repository root, run `./osgk governance.confirm-frame` (PowerShell:
-   `.\osgk.cmd governance.confirm-frame`). Follow the selected action. If it
-   requests Establish, submit the complete authorized state rather than repeatedly
-   retrieving instructions and expecting retrieval to establish a mode.
-2. Submit a missing or changed state only with sufficient owner direction.
-   Standalone inspection, for example, can use
-   `./osgk governance.confirm-frame establish --mode READ-ONLY`.
-   GOVERNED also requires `--target`, `--entry` and `--provenance`;
-   follow the [canonical submission contract](../standards/governed-routing.md#submission).
-   Quote and escape values for the actual shell. Do not interpolate untrusted
-   owner text into a command or infer unrelated approval from a mode choice.
-3. Follow returned instructions and receiving-workflow checks. Inspect recording
-   separately from semantic validation. An unavailable native binding means no
-   native recording; a valid determination is not proof of persisted history.
-4. On source, native or serving failures or uncertain results, stop affected work
-   and follow the exact diagnostic. Retrieve fresh instructions when required.
-   Do not blindly replay an effect, fabricate binding identifiers or revive old
-   authority. Safe inspection needed to resolve the failure may continue.
+## Framework overview
 
-**Without the extension:** the CLI can serve fresh instructions and validate
-explicit input. It cannot supply automatic human-input delivery or the extension's
-qualified native correlation and reusable Pi history. Unbound retrieval has no
-reusable prior native determination and can return Establish again. The agent
-must qualify actual conversation/owner context and obey missing-context stops;
-it must not report native recording as passed. This limited assistance is not a
-certified extension-free equivalent or a broad client compatibility claim.
+An action invocation follows this general structure:
 
-Manual invocation through a loaded, qualified Pi bridge is different: it may
-carry verified native context and record an actual tool result. Neither route
-proves model compliance, provider acceptance or effect permission. See
-[Pi adapter and context](#pi-adapter-and-context) and
-[Correct rejected CLI input](#correct-rejected-cli-input-without-replaying-effects).
+**Command → observations → route → selected action → instructions and immediate result**
 
-## Routing and observations
+The responsibilities are separated.
 
-The adjacent `config/agent-actions/governance/command.mjs` is the single command
-definition. Its ordered route entries contain the condition, executable predicate
-and selected action; execution and owner inspection consume the same entries.
-The command module’s finite route destinations define family membership; no second YAML index is maintained.
-It explicitly enrolls actions; files merely present in the folder are not members.
-There is no parallel command YAML, variant matrix or configurable routing DSL.
+| Component | Responsibility |
+|---|---|
+| Command | Defines operations, required observations, routing predicates and action selection. |
+| Action definition | Declares the procedure, requested facts, rule sources and action-specific options. |
+| Procedure | Contains the instructions the agent should follow for the selected action. |
+| Fact collectors | Produce bounded observations from current source, repository or applicable Pi context. |
+| Rule sources | Supply canonical policy sections as included text or references. |
+| Renderer | Produces a readable, structured presentation of selected instructions and results. |
+| Effect catalog | Identifies possible mechanical effects and provides the vocabulary for reporting outcomes. |
+| Source integrity | Validates and binds applicable action, command, procedure, rule and helper sources. |
+| Host adapter | When available, connects an action invocation with supported host/session context and recording. |
 
-| Condition | Action |
-| --- | --- |
-| Retrieval without usable context | `governance.establish-frame` |
-| Missing mode on Establish | Typed refusal; no semantic action |
-| Usable GOVERNED / OPERATE / DIRECT / READ-ONLY context | `governance.continue-frame`; current mode is in Command result |
-| Complete submitted determination passes current checks | `governance.after-validation`; validated mode is in Command result |
-| Routing/input/source/serving fails | Typed diagnostic, known outcome and fix; no recovery action |
+The command and action sources determine what is served.
 
-Reads are observations: repository/worktree/branch, native context/history,
-target catalog and selected facts. Shared catalog collectors fill one in-memory
-invocation map. Additional action facts reuse existing observations. A necessary
-submission recheck explicitly records baseline/current identity and purpose;
-a changed relevant value refuses validation. It is not another state store.
-Native conversation branch is distinct from Git branch; location grants no authority.
-Native session binding comes from the Pi host context, not a second mandatory
-runtime/session fact collection. Establish and Continue display branch only; Resolve is retired. Repository/worktree identities are command safety observations.
+A generated review page, CLI catalog or prior observation does not independently define permission or override those sources.
 
-## Semantic input
+## Current source layout
 
-GOVERNED has a target, compatible non-null entry and provenance:
+The principal reusable framework modules are under:
 
-```json
-{"workingMode":"governed","frame":{"target":{"kind":"change","identity":"example-change"},"authority":{"authorizedEntry":"osgk-change-initiate","provenance":["User requested: Plan example-change."]}}}
-```
+`.openspec-kit/lib/agent-action-runtime/`
 
-Other modes accept only `workingMode`, for example `{"workingMode":"operate"}`.
-The CLI supplies schema identities; no binding, hash, token, scope or workflow
-cursor is semantic input. Null entry and obsolete history disable reuse or reject
-submission, without migration. Applicable native delivered-instruction source evidence is compared to current submission source; known stale instructions refuse. The agent owns authentic approval judgment.
-Ordinary continuation records instructions-served, not a new determination or
-proof of agent compliance. Receiving workflows retain their independent gates.
+Current responsibilities include:
 
-## Inspect and edit an action
+| Source | Responsibility |
+|---|---|
+| `action.mjs` | Load and serve action sources; establish their applicable source identity. |
+| `routes.mjs` | Evaluate the command's declared routing behavior. |
+| `facts.mjs` | Collect and reuse bounded invocation observations. |
+| `template.mjs` | Resolve source-owned procedures and canonical rules. |
+| `render.mjs` | Format instructions and structured results. |
+| `contracts.mjs` | Validate machine-readable input, record and result contracts. |
+| `interfaces.mjs` | Support qualified transport and input-refusal interfaces. |
+| `session.mjs` | Qualify the current implementation's Pi session context. |
+| `working-session.mjs` | Handle Governance-family use of prior Pi session records. |
+| `targets.mjs` | Provide target-related observation and validation for the current Governance family. |
+| `governance-family.mjs` | Render the Governance family's selected state and instructions. |
 
-Start at the [family documentation overview](action-families/README.md).
-Its [agent journey](action-families/governance.confirm-frame/agent-journey.review.md)
-shows when instructions arrive; the command and per-action review pages live in a dedicated documentation
-folder and link to their editable sources. Previews use formatted Markdown and
-the same complete CLI instruction formatter as execution: mode/frame summary,
-Command result, Selected action, then Agent instructions with requested facts and rules. The native adapter updates the result section after append. Values
-are labelled samples; Pi adds its actual append status after execution.
-The [HTML source view](generated/governance-actions.html) also shows Command,
-Routing, Actions and Effects. Expand advanced details for schemas, source
-hashes, suppliers, raw JSON or captured fixture outputs. Synthetic previews and
-non-model SDK captures are not live agent proof. The machine JSON is comprehensive.
+Not every module is completely family-independent.
 
-To inspect one action without running confirmation:
+In particular, working-state semantics, target eligibility, mode validation and Pi session-history reuse belong to the existing Governance implementation.
 
-```sh
-./osgk actions catalog --action governance.continue-frame --json
-```
+Future action families should reuse general mechanisms where suitable rather than treating those Governance-specific behaviors as compulsory features of the framework.
 
-Its editable source is `config/agent-actions/governance/continue-frame.yaml`.
-To show the already available branch observation, change only its visible facts:
+## Command definition and routing
+
+The current Governance command is defined in:
+
+`.openspec-kit/config/agent-actions/governance/command.mjs`
+
+The command definition owns its supported operations and ordered routing entries.
+
+Each entry supplies:
+- A route identity.
+- An explanation of the route.
+- An executable condition or predicate.
+- The selected action.
+
+The same route definitions support execution and owner-inspectable projections.
+
+There is no independently maintained YAML family index or second routing registry.
+
+A file's presence in an action folder does not enroll it as an action. The command's finite destinations establish membership, and the loader validates the corresponding sources.
+
+### Current Governance routing example
+
+| Observed condition | Selected result |
+|---|---|
+| Retrieval without usable current context | `governance.establish-frame` |
+| Retrieval with qualified usable state | `governance.continue-frame` |
+| Submitted state passes the current checks | `governance.after-validation` |
+| Required mode omitted from Establish | Typed input refusal |
+| Invalid source, context, route or serving condition | Typed diagnostic and result, without inventing a recovery action |
+
+These are the current Governance command's choices, not a universal routing table for every possible action family.
+
+The complete semantics of determining a working mode and its authority belong to [Working mode confirmation](governance-confirmation.md) and the canonical [Governance rules](../standards/governed-routing.md).
+
+## Action definitions
+
+Each current Governance action has a source YAML definition under:
+
+`.openspec-kit/config/agent-actions/governance/`
+
+The definition names the action's procedure, requested facts and canonical rules.
+
+The selected procedure contains the agent instructions. The runtime assembles those instructions with the requested observations and rules.
+
+### Example: a current Governance action
+
+A simplified illustrative subset is:
 
 ```yaml
 id: governance.continue-frame
@@ -138,243 +122,78 @@ rules:
   - path: .openspec-kit/standards/governed-routing.md
     anchor: frame-decision-rules
     delivery: reference
-  - path: .openspec-kit/standards/governed-routing.md
-    anchor: working-mode-guidance
-    delivery: reference
 ```
 
-Keep the action's other applicable rules when making that bounded edit. The
-catalog validates safe sources and known fact/rule IDs. Every declared rule
-is delivered: include inserts its body, while reference supplies a canonical
-link without the body. Contextual links already in the procedure are reused
-rather than repeated. Edit the procedure for its instruction text; edit routing
-code only when intentionally changing routing.
-The three Governance actions have no dynamic mode parameter: Command result
-supplies the current or validated state, and the agent applies common and matching
-mode obligations already loaded in AGENTS.md. No mode body is inserted into the
-action. The shared renderer still validates declared scalar inputs for other
-procedures that use them; intent and permission are not pseudo-input fields.
-Regenerate views with
-`node .openspec-kit/bin/generate-agent-action-catalog.mjs` after an authorized edit.
+This is an example of the action-definition format, not a complete replacement for the live action YAML.
 
-## Effects and outcome
+The current action must retain its other applicable facts, rules and options,
+including its `working-mode-guidance` rule. The three Governance actions have no
+dynamic mode parameter: their Command result supplies the current or validated
+state. The agent applies only its mode's common/matching obligations from loaded
+policy. Intent and permission are not pseudo-input fields. The shared renderer
+still validates declared scalar inputs for other procedures that need them.
 
-The shared [effect catalog](generated/agent-action-effects.md) initially contains
-one state-changing capability: native-action-entry-append. Source/fact/history
-reads remain observations or inspection IO. Allowed capability is not an attempt
-or accomplished write. Returned adapter details report attempted yes/no,
-performed/failed/unavailable/uncertain outcome, reason and durability separately.
-The entry is built before append and truthfully carries pending/unknown status;
-the native delivery details or terminal native tool result own the later outcome. Visibility in memory does
-not prove disk persistence. Append failure does not invalidate semantic validation,
-replay an effect or restore permission. Catalog/presentation effects are none.
+To change an action's instruction wording, edit its canonical procedure.
 
-Shared action.mjs owns safe loading, source integrity and serving; facts.mjs owns
-collectors and reuse; template/governance-family render source-owned procedures and
-included rules. Every member and referenced rule participates in source integrity.
-No dynamic executor, second registry, permanent observation store or telemetry
-service is introduced. The Governance family has three actions; four modes share their procedures.
+To change the requested fact or rule selection, edit the action definition.
 
-## Pi adapter and context
+To change which action is selected, edit the governing command route.
 
-The candidate targets pinned Pi 0.84.4 through Paseo 0.8.0 on the qualified host.
-The existing project-trusted extension wraps public `createBashTool`, preserving
-parameters, cancellation, updates and upstream execution. Its spawn hook replaces
-inherited `OSGK_PI_ACTION_CONTEXT` with native session/header/call/branch metadata,
-canonical cwd and separately observed Paseo identity. It never fabricates Codex
-or Pi IDs.
+Do not create a second action selection layer in a generated page or auxiliary index.
 
-The supported bridge trusts programs run through Pi's same-user bash tool.
-When the bridge is available, every subprocess launched through that tool,
-including ordinary non-OSGK commands, can read `OSGK_PI_ACTION_CONTEXT`. The
-bounded envelope contains native session and tool-call identifiers, the
-worktree, relevant ancestry and selected governance-action history. Programs
-receiving it can read, copy, print or transmit that information. OSGK does not
-claim confidentiality from code executed through this trusted bash boundary;
-a private VPS does not isolate that code from inherited context.
+## Facts and invocation observations
 
-Receiving the envelope grants no permission. History remains context, and
-receiving workflows still check authentic authority and admission. This bridge
-also does not protect against hostile same-user code that can replace the
-extension or access session files. Subprocess isolation would require a
-separately reviewed design change; it is not part of the current bridge.
+Fact collectors provide mechanically observed information needed by an action.
 
-For bridged operational invocations, the CLI carries an explicit
-`osgk-action-transport/v1` JSON envelope through stdout. The wrapper decodes it,
-returns rendered instructions and appends a compact native entry within that
-same tool call. It does not scrape prose, parse shell commands or run a second
-command. Upstream native output owns full output; the custom entry carries its
-digest and call reference. Native overflow output remains upstream-owned.
+The shared invocation context holds the observations collected for that invocation so that multiple consumers can reuse them without independently gathering the same facts.
 
-The non-model SDK fixture proves this wrapper round trip and native
-append/read/reopen behavior. Actual project-trust loading and the ordinary
-Paseo launch/resume route remain separately gated qualification. These fixture
-results do not certify product support or a Codex compatibility promise.
+Current observations include, where applicable:
+- Git repository, branch, worktree and checkpoint information.
+- Registered local worktrees and available branch references.
+- Current target catalog and placement information.
+- Qualified Pi session context and relevant history.
+- Source identities, selected inputs and safety-relevant facts.
 
-## Generated stable rules
+The observations are evidence for routing, presentation or validation. They are not owner authority.
 
-Hosted projects load repository AGENTS at session initialization and ordinarily
-keep Governance policy stable during work. The three Governance actions contain
-procedures and references to the relevant AGENTS sections, not inserted rule bodies.
-Actual effective policy must be qualified before reliance. Missing or stale essential context stops dependent work; no routine policy reread or new loaded-policy receipt store is introduced.
+### Observation reuse
 
-The managed entry and distributed template carry Frame Decision Rules and
-[Working mode guidance](../standards/governed-routing.md#working-mode-guidance)
-from one canonical governed-routing source. Edit that source and regenerate with
-`node .openspec-kit/bin/generate-agent-action-catalog.mjs`; `--check` verifies both
-managed copies and the current views. Project introduction and publication policy
-remain outside generation. Do not maintain independent policy copies.
+The framework reuses collected values when the same observation is needed more than once within an invocation.
 
-Only obligations for the established or validated mode apply. GOVERNED initial/new
-entry admission is distinct from continuing-workflow resumption. Authentic owner
-permission, applicable receiving safeguards, typed submission and existing native
-source/result/input checks remain independent of these references.
+Where currentness matters, a command or action may explicitly recheck a value at the point of decision.
 
-Kit self-development is the exceptional case: when maintainers change the policy
-being evaluated, explicitly inspect the changed sections or use a fresh test session
-where needed to evaluate the intended checkpoint. Do not silently mix old loaded
-policy with newly generated source in test evidence. This is development-time
-mitigation, not a new hosted-project controller, per-turn read or automatic reload.
-No reload or activation is performed merely by generation.
+For example, the Governance family may compare the previously observed target identity with fresh target evidence before accepting a submitted frame.
 
-The [generated journey](action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules)
-shows current reference-only delivery. Source generation does not prove actual host
-behavior or model compliance. Owner changed-render review still precedes fixtures;
-actual host/model/comparison observations and injection activation remain separately
-gated. Existing session pause settings remain in force until authorized
-activation/reload; these source views do not change them.
+A fresh recheck should identify the earlier and current values and the purpose of the comparison.
 
-Count complete request exposure, including the always-loaded common and all four
-mode branches, rather than only the smaller action text. Old entries did not each
-contain every branch; the predecessor six-entry/fourteen-request 6R→14R illustration
-is not an expanded-placement measurement. No token, cache or billing saving follows
-from these source views.
+It is not a new persistent working-state store.
 
-## Human input and single-delivery lifetime
-Governance confirmation follows delivered human input, not internal tool execution.
-An ordinary human message is prepared through Pi's `before_agent_start` hook. Supported steering or follow-up may enter through a queued native path instead. The adapter recognizes finalized delivered human-message occurrences at the qualified request-context boundary. Queue acceptance, tool results and assistant continuation are not new owner input.
-Each eligible human input receives one automatic Governance preparation and one initial dynamic model-context projection. The adapter may continue observing session/source state on later requests, but it does not re-inject entry or work-context instructions merely because another model request or tool call occurs.
-Shared Frame Decision Rules and working mode guidance are supplied through generated AGENTS project context. Current mode/frame information comes from qualified native results and applicable conversation/tool evidence. The agent must complete any unresolved assessment before dependent effects. When necessary instructions or authority are absent or stale, stop affected work and use existing qualified recovery rather than repeating the automatic packet.
-A clarification reply is an ordinary new human input. The agent interprets it together with the preceding question and relevant context. The reply has no special delivery exception or native question-consumption protocol.
-Distinct native human messages remain distinct even when their text matches. Mid-run steering takes effect when delivered at the supported Pi boundary; it does not retroactively prevent a tool call already executing.
-Successful semantic validation retires obsolete context independently of recording durability. Native source, session, worktree, ancestry, receipt and uncertainty checks remain active without requiring a continuing dynamic instruction projection.
-The model-bound Governance delivery remains private rather than a persistent custom agent-chat message. Delivery receipts establish observed local projection, not provider acceptance, semantic compliance or disk durability.
-Normal project use does not implement automatic policy hot-reloading. Known stale or inconsistent source/context stops affected work or requires qualified reconstruction. Missing context never grants permission.
-Assembly count, first-request projection, repeated system-prompt residency and provider token usage are separately reported. A model request containing stable AGENTS rules is not a new dynamic Governance injection.
+### Target-related facts
 
-## History and limits
+Pure on-demand target inspection uses:
 
-Pi `appendEntry("osgk.action", record)` and `getBranch()` own persistence, ordering
-and lifetime. The shared schema is `osgk-action-invocation/v1`. It contains
-invocation/action/source identity, times, native correlation, bounded declared
-inputs/facts, prior determination reference, structured immediate result,
-digest-only output and recording status. Large fact values are explicitly
-digest-only; they are not exact captures. No raw dialogue, shell command,
-credentials, reasoning or transcript copy enters the custom entry.
+```sh
+./osgk actions facts --fact target.catalog
+./osgk actions facts --fact target.catalog --json
+```
 
-Each entry and relevant projection is at most 64 KiB of serialized UTF-8.
-Oversize or incomplete context is unusable, never silently truncated into
-reusable history. There is no OSGK history directory, accepted-state/note store,
-quota, expiry, cleanup lock, sequence allocator or transaction guarantee.
+Use text for concise ordinary discovery and JSON when archive conflicts, source
+coverage or provenance matters. The collector creates no determination or session
+append and performs no fetch. Exact GOVERNED submission independently validates
+and rechecks the selected target; facts never grant workflow admission.
 
-Only a matching current-branch determination with a visible terminal native tool
-result can inform continuation. Pre-model instruction invocations instead require
-a matching later non-chat native projection receipt, unique delivery identity and active ancestry.
-Preparation uses `before_agent_start`; `context` adds one ephemeral observational
-message only to the model-bound projection. No persistent guidance message or Pi
-message event is emitted. Paseo 0.8.0 live/history mappings ignore Pi display:false
-and would show persistent custom messages as agent chat; the private projection
-does not reach those mappings. Non-chat `osgk.cgf-delivery` receipts bind preparation
-entry, invocation/delivery/source/session/worktree and exact body bytes/digest.
-Receipt visibility proves prepared request projection, not provider acceptance or
-disk durability. The automatic adapter adds only a transport label and truthful
-recording metadata. Its selected action, instructions, facts and rules come from
-the same assembly as manual invocation. Establish and Continue reference generated Frame Decision Rules and working mode guidance. Only current-mode obligations apply. Initial dynamic delivery is not repeated on later internal requests. Clear authorized states submit through typed --mode, with --target, --entry and --provenance for GOVERNED and optional schema-qualified --roadmap. The command derives kind from native entry compatibility, constructs and validates the strict state. Uncertainty uses direct owner clarification or pure actions facts; --json facts supplies material archive/conflict/source audit. Safely escape shell values; double quotes do not neutralize Bash substitution. Native GOVERNED validation independently collects current catalog evidence and rechecks selected target. No Resolve or semantic preparation exists. Matched successful invocations must have exact
-semantic parity; transport metadata must not add instructions. A user turn may
-contain several model requests. Once a native tool validates a determination,
-the adapter retires the initial preparation before the next request. It does not
-replay an older mode/frame after the successful result or collect a replacement
-preparation. Retirement depends on semantic validation, not append success;
-uncertain or unavailable recording still forces fresh context on the next user
-turn. Missing-mode establishment refuses without retiring valid current context. Ordinary tools do not cause another dynamic projection; qualified manual retrieval remains separately visible tool evidence. Failure/uncertainty/missing projection disables reuse across
-reopen; explicit fresh validation can recover. Their native correlation is `{sessionId, origin:"pre-model", deliveryId}`, with no
-fabricated tool call or tool result. Real tools keep their existing call/result
-correlation. The context hook removes only obsolete injected CGF messages from
-outgoing requests, never from native history or other instructions. A later non-governed determination replaces
-earlier governed context. Missing, malformed, duplicate, uncertain or mismatched
-history requires fresh determination. New sessions, forks, tree changes and
-unverified startup establish fresh. A native resume or extension reload permits
-the existing history checks to evaluate matching session/worktree/branch/source
-context; it does not make history valid by itself or clear a known uncertain
-recording outcome. Still-live pause/reattach may retain verified branch context.
-Branch location remains evidence, not owner intent.
 
-Append return proves neither disk durability nor exactly-once completion.
-`historyRecorded` is true, false or unknown, with a reason and durability
-qualification. Pi may defer persistence; a failure can leave an in-memory entry
-or occur after persistence. A valid current determination remains usable despite
-recording failure. The next invocation suppresses uncertain reuse. The wrapper supports one active
-bash execution per native session; overlap refuses visibly instead of selecting
-an arbitrary latest result. Lost output
-is recoverable only from an actually available matching native result. Unknown
-results are never replayed and old permission is never restored.
+The current Governance family can discover target markers from available registered worktrees, local refs and already-fetched remote-tracking refs.
 
-## Lifecycle checkpoints and optional telemetry
+An observed branch label is not an authority decision.
 
-Lifecycle owners retain canonical scope, plans, reviews, evidence, trusted
-checkpoints and acceptance responsibilities. Historical snapshots remain Git
-evidence. Installation neither starts history nor purges owner snapshots or old
-private files.
+Unsafe, unreadable or uninspected sources cannot be counted as proof that a target is absent.
 
-`telemetryProjection(record)` exposes sanitized
-`osgk-action-telemetry/v1` data to a separately authorized consumer. It performs no
-network IO and cannot affect runtime correctness. Telemetry owns collection,
-filtering and any outward service; it is never confirmation input.
+Target selection and workflow admission remain governed by their canonical rules.
 
-## Machine contracts (advanced)
+For detailed target validation and working-frame application, see [Working mode confirmation](governance-confirmation.md).
 
-The JSON Schemas in `config/agent-actions/schemas/` describe the structural
-contracts below. The runtime uses them to validate accepted shapes; JavaScript
-also enforces relationships between fields, valid timestamps, matching native
-identities, source checks and byte limits.
-
-| Schema file | Contract |
-| --- | --- |
-| `governed-frame.schema.json` | GOVERNED target, non-null entry and provenance. |
-| `working-state.schema.json` | Internal four-mode determination. |
-| `working-state-input.schema.json` | Semantic submission; CLI supplies schema identities. |
-| `working-confirmation-result.schema.json` | Immediate semantic result and recording status. |
-| `action-invocation.schema.json` | Native action-history record: identity, route, fact captures, rechecks, output digest, effects and recording. |
-| `action-invocation-result.schema.json` | Allowed working-confirmation, generic instruction or typed failure result inside an invocation. |
-| `action-history-context.schema.json` | Selected native-history context, including delivered-source mismatch and prior determination reference. |
-
-For real tool invocations, schemas require a string tool-call ID; JavaScript also requires
-its result reference to name that same call. Schemas describe shape, not owner
-authority or proof of agent compliance. Collected observations use the internal
-`osgk-observation/v1` representation; the unused parallel v2 schema is retired.
-Malformed `establish --mode` arguments returns the public
-`establishment-schema-invalid` code and its submission fix.
-
-## Declarations and control return
-
-[Shared workflow rules](../standards/workflow-rules.md#declare-the-complete-state-before-mutation)
-own the declaration/footer fields. The pure renderer changes no authority,
-workflow phase or session history. Header input contains `state`; footer input
-contains a validated governed frame or JSON `null` for non-governed work.
-Disposition requires `kind`, lowercase `workingMode`, `recommendedNextAction`
-and `reason`, plus authority evidence outside GOVERNED. Optional workflow gate,
-branch and trusted checkpoint are presentation context. Unknown fields and
-mode/frame contradictions refuse.
-
-## Confirmation instruction owners
-Canonical Frame Decision Rules and working mode guidance are maintained in governed-routing.md and generated into the managed AGENTS entry. Establish and Continue provide conditional assessment procedures; After Validation supplies immediate instructions following a valid changed determination.
-Each eligible human message is assessed once. An informational follow-up retains its applicable frame. A clear changed destination is submitted through current native validation. An unresolved decision results in one direct question and a normal owner response.
-There is no terminal Governance question marker or special answer-consumption bypass. The owner's reply is a new human input and is interpreted with the preceding question. An unchanged state does not need resubmission.
-The stable kernel provides the common rules needed during internal model/tool continuation; the initial dynamic delivery provides turn-specific instructions. No additional dynamic work-context packet is required for ordinary internal continuations.
-After the initial delivery, any current validated state must remain available as its actual tool result. The existing in-memory binding keeps the relevant tool-call reference and updates it when a new state is validated, even if recording is uncertain. A missing, altered, duplicate, errored or compacted-away current result stops affected continuation through the existing failure/recovery guidance; it does not trigger another healthy Governance packet. Receiving-workflow and action-scope permission remain separate requirements.
-The receiving workflow separately owns scope, admission, permission, evidence, placement and stopping requirements. Validation and prompt delivery do not grant effect permission. Failed or stale essential context invokes the existing bounded stop/recovery procedures.
-
-## Local target discovery and branch labels
+### Current Governance-family discovery and branch labels
 
 Pure target facts and native GOVERNED validation read canonical target markers from the current checkout and each
 available Git-registered worktree of the same repository, including uncommitted
@@ -398,29 +217,281 @@ worktree/path/branch/title provenance and archive conflicts in the audit. Listin
 still grants neither authority nor workflow admission. This is a local snapshot,
 not a globally current remote inventory or atomic cross-worktree transaction.
 
+## Canonical procedures and rule sources
 
-## Correct rejected CLI input without replaying effects
+An action can assemble instructions from:
+- Its own authored procedure.
+- Requested observations.
+- Canonical rules supplied through an approved source.
+- A reference to an already available canonical rule.
 
-Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts in the same turn.
+The shared renderer supports the current declared inclusion and reference behavior.
 
-The qualified Pi adapter accepts a pre-serving parser refusal only when its explicit marker, session, tool call, worktree and current source match through the existing action transport. It then leaves earlier qualified history unchanged, returns a tool error and creates no action or determination entry for the rejected input. Missing, foreign, stale or unavailable refusal evidence, and other native failures, make history uncertain. This distinction grants no retry or effect permission.
+**Include** inserts the selected rule section's content.
 
-Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or infer approval from a historical question. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
+**Reference** supplies an applicable canonical reference rather than repeating the rule body.
 
+Every declared source remains subject to loading, integrity and applicability checks.
 
-### Reference-only actions and stable project policy
+The framework must not silently omit a declared required rule or invent an alternative policy source when a referenced source is missing.
 
-The three actions reference the generated policy. See [Generated stable rules](#generated-stable-rules) and [Human input and single-delivery lifetime](#human-input-and-single-delivery-lifetime) for actual context qualification, first-only dynamic delivery and bounded recovery. Generation does not activate injection or qualify host behavior.
+### Source ownership
 
-### Simplified confirmation and working mode guidance
+A canonical rule should have one authored owner.
 
-Establish determines/clarifies intent and submits a complete authorized state.
-Continue answers pure informational questions under the current state; actual
-work direction uses Frame Decision Rules, clarifies unclear/implied intent and
-retains or submits the state. Explicit mode or GOVERNED target/entry workflow
-direction needs no repeated confirmation. Mixed messages still assess explicit
-work direction. Both procedures pause dependent work while unresolved and retain
-safe resolving inspection and failure recovery. Returned After Validation applies
-[working mode guidance](../../AGENTS.md#working-mode-guidance); validation grants
-no action permission. DIRECT mode may validate without duplicate mode confirmation,
-but implications and informed bounded scope approval remain required before project-changing effects. Recommend GOVERNED only when DIRECT was not explicitly selected for that work. Native/receiving gates remain independent.
+For example, the Governance family's Frame Decision Rules are maintained in:
+
+`.openspec-kit/standards/governed-routing.md`
+
+The managed `AGENTS.md` content and generated views consume that source through the existing generation system.
+
+A generated output is not an independent place to edit the rule.
+
+An action procedure should contain the decision or work instruction unique to that action, not unnecessary copies of every common rule.
+
+## Rendering and action results
+
+The current renderer produces a readable action result with the relevant sections:
+
+1. Current working-state or frame summary, when applicable.
+2. Command result.
+3. Selected action.
+4. Agent instructions, including requested facts and rules.
+
+The selected action is the instruction outcome; the command result explains the mechanical determination or validation.
+
+A Pi host adapter may add truthful recording information after it handles the invocation result.
+
+The same source assembly is used for the current Governance family's manual command and automatic Pi preparation. The transport may differ without creating a competing instruction source.
+
+### Inspection versus actual execution
+
+The source catalog can render action descriptions or previews.
+
+Those presentations are useful for reviewing sources, but they are not evidence that a live agent followed the instructions.
+
+Synthetic previews and non-model SDK captures must be labelled according to what they actually observed.
+
+Do not conflate:
+- A loaded action source.
+- A generated example of selected instructions.
+- A qualified Pi-correlated invocation.
+- An observed model-bound projection.
+- Provider acceptance.
+- Agent compliance.
+- A completed project effect.
+
+These are different claims and may require different evidence.
+
+## Commands and utilities
+
+From the repository root, the current framework exposes the following inspection operations.
+
+### Inspect the action catalog
+
+```sh
+./osgk actions catalog --json
+```
+
+This reports the supported command/action sources, route-related information, facts and effect definitions in machine-readable form.
+
+### Inspect one action
+
+```sh
+./osgk actions catalog --action governance.continue-frame --json
+```
+
+This selects a particular declared action for inspection.
+
+It does not establish a working mode or mutate project state.
+
+### Confirmation command
+
+```sh
+./osgk governance.confirm-frame
+```
+
+This is the current Governance-family command.
+
+Its selection, typed mode submission and history semantics are explained in [Working mode confirmation](governance-confirmation.md).
+
+### Presentation utility
+
+```sh
+./osgk presentation render-footer --frame <path> --disposition <path>
+```
+
+This pure formatting helper uses validated input. It does not perform semantic routing, grant permission or create a session record.
+
+On Windows, use the corresponding `osgk.cmd` launcher.
+
+## Effects and outcome reporting
+
+The framework distinguishes what an action is allowed to attempt from what actually happened.
+
+The shared effect catalog presently contains one state-changing capability: `native-action-entry-append` (the current internal identifier for appending a custom OSGK entry to Pi's session history).
+
+Source reads, fact collection and history inspection are observations or inspection IO, not that append effect.
+
+The outcome report distinguishes:
+- Whether an effect was attempted.
+- Whether it was performed, failed, unavailable or uncertain.
+- The reason for the outcome.
+- The available durability qualification.
+
+A successful validation result does not automatically mean that a later Pi session-history append succeeded.
+
+An append attempt is not proof of durable disk persistence.
+
+An uncertain outcome must not be silently converted into a successful effect or a safe replay opportunity.
+
+The current Governance-specific Pi append and transport requirements are documented in [Working mode confirmation](governance-confirmation.md#how-osgk-uses-pis-session-history).
+
+## Structured contracts
+
+JSON Schemas under:
+
+`.openspec-kit/config/agent-actions/schemas/`
+
+describe accepted structural shapes.
+
+The runtime also enforces relationships between fields, Pi identities, timestamps, source references and byte limits.
+
+Current schemas include:
+
+| Contract | Purpose |
+|---|---|
+| `governed-frame.schema.json` | GOVERNED target and authority structure |
+| `working-state.schema.json` | Internal working-state determination |
+| `working-state-input.schema.json` | Typed submitted working-state input |
+| `working-confirmation-result.schema.json` | Immediate confirmation result and recording qualification |
+| `action-invocation.schema.json` | Action invocation identity, facts, effects and source evidence |
+| `action-invocation-result.schema.json` | Permitted structured invocation results |
+| `action-history-context.schema.json` | Current Governance-family Pi session-history context |
+
+The latter working-mode and frame schemas belong to the current confirmation family. Their presence does not mean the shared engine requires all future action families to use GOVERNED targets or Pi session determinations.
+
+Structural validity never supplies missing owner authority.
+
+## Pi integration
+
+The shared framework assembles and validates action results. The Pi extension connects those results to Pi's session and tool mechanisms, including OSGK's own custom entries within Pi session history.
+
+The integration is part of the extension; it does not require installing a second bridge component.
+
+The `OSGK_PI_ACTION_CONTEXT` environment envelope and `osgk-action-transport/v1` response are part of the current Pi/confirmation transport contract.
+
+They should not be described as a required interface for every future framework consumer.
+
+For Pi identities, source binding, custom OSGK records, private projection and security limitations, see [Working mode confirmation](governance-confirmation.md#how-osgk-uses-pis-session-history).
+
+## Generated inspection views
+
+The existing generator produces source-derived action-family documentation and related catalog views.
+
+Run:
+
+```sh
+node .openspec-kit/bin/generate-agent-action-catalog.mjs
+```
+
+To check whether outputs are current without rewriting them:
+
+```sh
+node .openspec-kit/bin/generate-agent-action-catalog.mjs --check
+```
+
+Current generated destinations include:
+- `.openspec-kit/docs/action-families/README.md`
+- `.openspec-kit/docs/action-families/governance.confirm-frame/`
+- `.openspec-kit/docs/generated/governance-actions.html`
+- Applicable generated fact/effect catalogs and managed-policy copies.
+
+Start at the [family overview](action-families/README.md), then the
+[agent journey](action-families/governance.confirm-frame/agent-journey.review.md)
+and command/per-action source views. The
+[HTML source view](generated/governance-actions.html) separates Command, Routing,
+Actions and Effects, with expandable schema, supplier, provenance/hash and raw JSON
+or fixture details. Machine JSON remains comprehensive; sample values are not live
+results. The exact generator output inventory remains authoritative for ownership.
+
+Generated Markdown and HTML provide current source inspection. They are not the authored human explanation of confirmation or this framework.
+
+Do not hand-edit them to correct documentation or change action behavior.
+
+If the generated result is inaccurate, correct the relevant canonical source or generator and regenerate.
+
+## Editing an action safely
+
+For an authorized action change:
+
+1. Identify the intended behavior and the exact current action/command source.
+2. Determine whether the correction belongs to routing, procedure text, facts, canonical rules, typed input or effects.
+3. Edit the canonical owner rather than a generated consumer.
+4. Keep other actions and shared source ownership unchanged unless the result genuinely requires a common correction.
+5. Regenerate affected views.
+6. Check that current-source inspection and generated presentations agree.
+7. Execute the smallest relevant source, contract and behavior checks under the receiving workflow's authority.
+8. Preserve observed failures and qualify any changed host or source assumptions before reusing previous evidence.
+
+A source change may require a protected-plan correction, separate approval or renewed review. Framework editability does not itself grant those decisions.
+
+## Verification and evidence boundaries
+
+The existing deterministic tests assess routing, serving, source integrity, typed validation, bounded facts, effects and current Pi integration under their stated conditions.
+
+A source-only change does not necessarily require a full host or model experiment.
+
+Use proportionate checks for the affected claims.
+
+For a documentation-only correction, inspect factual fidelity, canonical ownership, link relationships, generated output ownership and actual reader followability.
+
+For a changed runtime contract, select affected deterministic or Pi tests and identify what previous proof remains applicable.
+
+For actual Pi startup or model behavior claims, use separately qualified host evidence when those claims matter.
+
+Do not treat fixed strings in prose or passing link checks as proof that an ordinary reader understands the document.
+
+## Lifecycle and telemetry boundaries
+
+The framework does not own the canonical project plan, acceptance decision or roadmap outcome.
+
+Those remain with their lifecycle artifacts and workflows.
+
+Historical source snapshots and change evidence remain associated with their recorded checkpoints.
+
+The current `telemetryProjection(record)` provides a sanitized `osgk-action-telemetry/v1` representation to a separately authorized consumer.
+
+It performs no network IO and does not change confirmation correctness or runtime authority.
+
+Any telemetry collection, service activation, storage or external transmission belongs to its own authorized integration.
+
+## Current scope and future expansion
+
+The action framework currently supports the Governance family and its three declared actions.
+
+The design provides a shared assembly foundation that can be reused when a future action needs it.
+
+Do not add another command family, persistent state store, dynamic executor, configurable routing language or telemetry controller merely to make this framework reference appear more general.
+
+A new capability belongs to its own justified and authorized change.
+
+## Confirmation sections moved to their authored owner
+
+<a id="generated-stable-rules"></a>
+
+The generated journey's existing link now leads to
+[Stable policy and turn-specific instructions](governance-confirmation.md#stable-policy-and-turn-specific-instructions).
+This is a compatibility destination, not a second policy explanation.
+
+## Related documentation
+
+- [Working mode confirmation](governance-confirmation.md) — current family behavior and Pi session-history qualification.
+- [Generated action-family documentation](action-families/README.md) — current command and action projections.
+- [Governance rules](../standards/governed-routing.md) — canonical mode/frame meaning.
+- [Shared workflow rules](../standards/workflow-rules.md) — receiving-workflow and permission boundaries.
+- [Pi extension](../pi/package/README.md) — extension capabilities and host dependencies.
+- [Source repository testing guide](../../docs/testing.md) — local link for source
+  checkouts only. Installed users can read the
+  [published source guide](https://github.com/Domestic0641/openspec-governance-kit/blob/main/docs/testing.md);
+  project test guidance is owned by their project, not this installed reference.

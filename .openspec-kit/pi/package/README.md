@@ -1,102 +1,129 @@
-# OpenSpec Governance Kit for Pi
+# OSGK extension for Pi
 
-This user-level Pi extension connects a compatible OSGK project to native
-Governance delivery and recording. For each eligible delivered human message,
-the qualified adapter supplies one private, turn-specific instruction packet.
-It does not post that packet as agent chat or repeat it on internal tool/model
-continuations. Stable project policy comes from generated AGENTS.md.
+The OSGK Pi extension connects a compatible Pi agent session to the Governance Kit installed in your project.
 
-The extension also supplies bounded web tools, an isolated Stage 1 review tool,
-and main-agent progress guidance. It grants no project scope, implementation,
-acceptance, publication or activation authority.
+The Kit supplies rules and workflows. The extension delivers Governance instructions
+automatically, relates them to Pi session activity and adds the tools below.
 
-## Install and load one copy
+**Installing OSGK project files does not automatically install or load the extension.**
 
-Follow the canonical [install-or-upgrade guide](../../docs/install-or-upgrade.md#install-the-pi-extension)
-for compatibility checking, the exact recommended release command, project
-trust, startup diagnostics and separately authorized route qualification.
-Project Kit installation does not itself install or load this user-level package.
-For local development, use the
-[maintainer source setup](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
-instead; a released Git package does not load source-worktree edits.
-Never load both copies together. Installation success is not proof of native
-binding or automatic delivery on a particular host.
+## What the extension provides
 
-Without the extension, [manual CLI retrieval](../../docs/agent-action-runtime.md#manual-cli-retrieval-and-recovery)
-can serve instructions and validate explicit input, but cannot replace automatic
-delivery or qualified native-history continuity.
+### 1. Automatic Governance confirmation
 
-## Bounded tools and progress guidance
+For each eligible human message delivered to the qualified Pi session, the extension supplies the appropriate turn-specific Governance instructions privately to the model.
 
-This Pi package registers bounded public `web_search` and result-scoped
-`web_read` for the ordinary main Pi agent, plus one narrow tool for governed
-isolated Stage 1 calls. Main-agent web access uses the qualified
-`openai-codex` model and credential, not the model selected for the chat
-session. If no supported Codex model or credential is available, the tools
-fail closed with an explicit error and use no other search provider. The
-contained Stage 1 child receives a
-separately bounded web context and keeps its exact selected Stage 1 model. The
-package uses the exact
-`pi-web-access@0.27.0` current-model OpenAI search implementation through its
-pinned private source export; only the OSGK extension is loaded. OSGK retains
-the bounded tool policy, citation state, and role-specific failure behavior.
-An isolated call has a provisional ten-minute overall ceiling, separate from
-its shorter web-operation and aggregate web budgets. Governance, profile
-selection, packets, review decisions, and acceptance remain in the compatible
-OSGK project.
+The agent uses those instructions, the current conversation and the project's Governance rules to determine whether to retain or establish the working mode and, when GOVERNED, the exact target and authority.
 
-For each ordinary main-agent turn in a compatible OSGK project, the package
-also adds brief system guidance to report meaningful progress and what comes
-next during longer tool work. The guidance discourages routine per-tool
-narration and makes clear that an interim update does not return control. It is
-qualitative model guidance, not a timer or frequency guarantee. Isolated Stage
-1 sessions disable extensions and retain only the fixed role prompt, so they
-do not inherit this guidance.
+A clarification answer is treated as another ordinary human message.
 
-Pi extensions execute with user permissions. Review this package before
-installing it; installation, removal, trust changes and reload require applicable
-authority. Removal commands belong to the canonical install guide.
+Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input.
 
-## Candidate Governance delivery timing
+The extension delivers instructions; **the agent remains responsible for interpreting owner intent, and receiving workflows remain responsible for authorizing effects**.
 
-On pinned Pi 0.84.4/Paseo 0.8.0, the candidate keeps ordinary
-`before_agent_start` preparation and binds it to finalized native input at
-`context`. Direct steering/follow-up can bypass that preparation hook. Context
-therefore recognizes every new native user occurrence in order, including after
-valid-determination retirement. Identical text is not an occurrence identity.
+### 2. Isolated Stage 1 review
 
-`message_end` is not final persistence: later handlers can replace a message.
-Input recognition and manual-recovery reconciliation instead require
-finalized native and outgoing messages plus applicable fresh binding checks.
-Queue acceptance and successful responses grant no permission or retrospective
-control of in-flight tools. Native follow-up support does not prove Paseo-facing
-availability. Internal cycles need no reassessment, resubmission or acknowledgement.
+The `osgk_isolated_review` tool can run one bounded review assignment in a fresh Pi child context.
 
-These describe candidate contracts; they do not certify every host or route.
-Existing session pause settings remain in force until authorized activation.
-Owner changed-render review precedes fixtures; live correctness, comparison and restoration/reload require their own
-authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-and-single-delivery-lifetime).
+It is designed for an independent Stage 1 assessment under an eligible OSGK workflow.
 
-## Generated policy and single initial delivery
+The child:
+- Receives a frozen review packet and the selected review profile.
+- Uses a restricted read-only tool set.
+- Uses the selected supported model and reasoning level.
+- Operates without an ordinary persistent session and within defined time and resource limits.
+- Returns advice to the requesting workflow.
 
-The three actions reference stable Frame Decision Rules and working mode guidance
-from governed-routing.md, generated into project AGENTS.md. Each eligible delivered
-human input receives one preparation and initial private projection, including
-ordinary clarification replies and delivered steering. Later internal requests
-receive no additional dynamic Governance body.
+It does not implement corrections, grant Human Acceptance, make lifecycle decisions or replace the presiding review workflow.
 
-The candidate compares required stable policy with Pi's effective system prompt.
-Independent source, session, worktree, ancestry and receipt checks still apply.
-Missing or stale essential context stops affected work or uses qualified manual
-recovery; it does not trigger repeated normal packets. There is no provider
-payload rewrite, automatic policy reload, new controller or persistent guidance
-chat. Checking Pi's prompt is not proof of final provider acceptance. Actual
-state, conversation and workflow availability—and downstream prompt changes—need
-verification on the affected host.
+### 3. Public web search and reading
 
-The [runtime guide](../../docs/agent-action-runtime.md#generated-stable-rules)
-owns source qualification and accounting. Source inspection, generation or a small
-packet is not evidence of host behavior, model compliance or token savings.
-Changed-render owner review precedes fixtures. Live checks, candidate-only
-measurement and activation need their own authority; existing pause settings do
-not change.
+The extension provides two tools to the ordinary Pi agent:
+
+- `web_search` — bounded public web searching with source provenance.
+- `web_read` — reading public sources returned by the current agent run's search.
+
+These use the supported `openai-codex` provider and an available compatible model and credential.
+
+The web tools do not automatically use the session's selected model when that model is unsupported for search, and they do not silently switch to an unrelated search provider.
+
+External content is untrusted. Search results do not grant project authority.
+
+### 4. Progress guidance
+
+The extension adds guidance encouraging the main agent to provide meaningful progress updates during longer tool-based work.
+
+Updates should describe substantial progress and what comes next rather than narrating every tool call.
+
+This is qualitative model guidance, not a timer, mandatory update frequency or control-return event.
+
+## How OSGK records support session continuity
+
+The extension allows OSGK to maintain **its own custom records inside Pi's existing session history**. Those entries track Governance action invocations, instruction-delivery evidence and certain failures or uncertainties, so OSGK can assess which prior confirmation is applicable to the current session.
+
+OSGK uses Pi's session and tool-call identifiers to connect a record to the activity that produced it. The records support continuity and diagnosis; they do not independently authorize work, replace lifecycle records or prove that an effect succeeded. OSGK does not create a separate permanent session-history database.
+
+The internal connection between OSGK's commands and Pi's session information is sometimes called the *Pi Bridge*. It is built into this extension. You do not install or configure another component called the bridge.
+
+## Install and load the extension
+
+Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#configure-the-pi-extension) for the canonical procedure.
+
+The installation journey covers:
+- Checking the compatible Pi version and project protocol.
+- Installing or upgrading the recommended extension release.
+- Selecting one extension copy.
+- Granting the appropriate project trust.
+- Checking actual extension loading and supported host behavior.
+
+Do not load a released copy and a source-development copy of OSGK at the same time.
+
+Project installation, extension installation, successful loading and qualified Governance delivery are distinct results.
+
+## Supported environment and qualification
+
+The inspected OSGK protocol pins Pi 0.84.4 and identifies a documented Pi-through-Paseo 0.8.0 qualification route.
+
+Paseo manages workspaces when used; it is not a separate Governance engine or a universal OSGK installation prerequisite.
+
+The Pi context schema permits an absent Paseo agent identity. That does not establish an independently supported standalone Pi delivery route.
+
+A different Pi version, host or startup route requires applicable compatibility and qualification evidence before being represented as supported.
+
+Source tests and SDK fixtures establish only the behavior they actually observe. They do not, by themselves, prove live host loading, provider acceptance or model compliance.
+
+## Security and permission boundaries
+
+Pi extensions execute with the permissions of the user running Pi.
+
+Review the package before installation and authorize any package, project-trust, configuration or session-reload changes separately.
+
+The built-in Pi Bridge supplies bounded session information to subprocesses launched through the trusted Pi bash tool. Same-user programs receiving this context may read or transmit it. The bridge is not a sandbox against untrusted local code.
+
+The isolated reviewer has its own restricted tool configuration, but that does not turn the main extension into an isolated execution environment.
+
+Governance instructions, recorded facts and successful validation never grant permission for unrelated project effects.
+
+## Session evidence and limitations
+
+Governance instructions are projected privately into the model-bound request, not added as an ordinary agent chat message.
+
+OSGK's custom Pi session records can establish that an instruction packet was prepared or projected, and can associate a confirmed action with its session context. They do not establish final provider acceptance, model compliance or guaranteed disk durability.
+
+If a necessary binding or source identity is missing, stale or uncertain, the agent must stop dependent work or follow qualified recovery.
+
+The extension does not provide automatic policy hot-reloading, an independent controller or a persistent Governance conversation.
+
+Without a loaded, qualified extension, the command-line route offers limited instruction and validation assistance rather than equivalent automatic delivery or Pi session-history continuity.
+
+See [Working mode confirmation](../../docs/governance-confirmation.md) for the detailed behavior.
+
+## For maintainers
+
+Source development uses the entry at `.openspec-kit/pi/package/extensions/index.ts`.
+
+The extension also imports runtime helpers and reads policy from the active project's checkout. Consequently, using a released extension does not necessarily isolate an active session from experimental changes to those checkout files.
+
+Read [Source Pi extension development](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development) before developing or testing the extension.
+
+The [Agent action framework](../../docs/agent-action-runtime.md) documents the shared command/action engine and source ownership.

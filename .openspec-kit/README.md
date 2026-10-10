@@ -1,152 +1,68 @@
 # OpenSpec Governance Kit
 
-The Governance Kit helps an owner and agent plan, deliver, review, and complete
-bounded project changes with one visible record of scope, authority, evidence,
-and remaining decisions. The owner normally asks for an outcome; the kit
-selects and continues the applicable lifecycle while stopping whenever human
-authority, judgment, or acceptance is required.
+The OpenSpec Governance Kit (OSGK) helps you plan, deliver, review and complete
+project changes with an AI agent. Its workflows keep requirements, scope, authority,
+evidence and decisions visible throughout development.
 
-This copy is already installed in the current project.
+You normally describe what you want to accomplish in ordinary language. The agent identifies the appropriate working mode, follows the applicable workflows and continues authorized work until your approval or judgment is needed.
 
-## Choose what you need
+OSGK supports roadmap planning, individual project changes, improvement capture and independent external advice.
 
-- [Install, upgrade, or recover OSGK](docs/install-or-upgrade.md) — check every
-  prerequisite, qualify the Pi/Paseo route, and follow the procedure for your target's
-  current state.
-- [Get started using OSGK](docs/getting-started.md) — begin governed work after
-  installation.
-- [Use governed branches and worktrees](docs/governed-git-lineage.md) — understand
-  routine workspace mechanics, publication choices, integration, and recovery.
-- [Review command/action families](docs/action-families/README.md) — inspect
-  commands, action definitions and when instructions arrive.
-- [Pi package guide](pi/package/README.md) — understand the separately
-  installed Pi extension and its bounded tools.
+## What you need
 
-This README is an overview. The linked install-or-upgrade guide is the single
-canonical user procedure and owns its commands and recovery paths.
+The Kit uses Git and OpenSpec to maintain project records and governed changes.
 
-When Paseo manages the workspace, OSGK handles placement and verification; see
-[governed branches and worktrees](docs/governed-git-lineage.md) for the
-owner-facing behavior and recovery rules.
+**For project installation:**
+- Git, Node.js 20 or newer, GitHub CLI 2.99 or newer, a compatible `tar` utility, and OpenSpec 1.8.0.
+- A Git repository with a committed baseline and an identifiable GitHub remote.
 
-## Start using the Kit
+**For automatic Governance guidance in Pi:**
+- The compatible Pi runtime (currently qualified against Pi 0.84.4).
+- The separately installed and loaded OSGK Pi extension.
+- Project trust, a compatible project protocol and successful qualification of the actual session environment.
 
-Describe your outcome in ordinary language. The agent checks your current intent
-and uses the appropriate working mode. For governed work, it confirms the
-target and the workflow you authorized, then follows that workflow's checks.
+The documented automatic-delivery qualification uses Pi through Paseo 0.8.0. Paseo is a workspace manager, not a universal prerequisite for installing or using OSGK's project files. Standalone Pi automatic delivery has not been independently qualified by the evidence at the inspected checkpoint.
 
-See [Choose a working mode](docs/getting-started.md#choose-a-working-mode)
-for ordinary-language examples and the limits of each mode. The
-[runtime reference](docs/agent-action-runtime.md) is for maintainers inspecting
-commands, native recording and recovery.
+These descriptions do not activate a paused or experimental candidate. Loading,
+actual route qualification and any authorized activation remain separate.
 
-The qualified Pi extension supplies Governance instructions automatically for
-each delivered human message. [Manual CLI retrieval](docs/agent-action-runtime.md#manual-cli-retrieval-and-recovery)
-can serve instructions and validate input, but does not replace automatic
-delivery or qualified native-history continuity. Reading this guide does not
-authorize installation or activate a candidate.
+Other clients may use available OSGK workflows, but that does not establish equivalent automatic confirmation or Pi session-history support.
 
-## Use the primary owner actions
+See [Install or upgrade OSGK](docs/install-or-upgrade.md) for exact requirements, checks and setup.
 
-Most owner interaction centers on five actions:
+## Get started
 
-1. [Roadmap Develop](../.agents/skills/osgk-roadmap-develop/SKILL.md) — shape
-   strategy when one objective genuinely needs several sequenced changes.
-2. [Change Initiate](../.agents/skills/osgk-change-initiate/SKILL.md) — turn one
-   authorized roadmap item or standalone outcome into a complete plan.
-3. [Change Execute](../.agents/skills/osgk-change-execute/SKILL.md) — implement
-   and prove one stable Plan-Reviewed change.
-4. [Change Review](../.agents/skills/osgk-change-review/SKILL.md) — supply
-   review input, request review, or decide the Human Acceptance items presented
-   after delivery is stable.
-5. [Change Complete](../.agents/skills/osgk-change-complete/SKILL.md) — after
-   stable review and explicit acceptance, synchronize accepted specs, archive
-   the change, and apply only authorized roadmap effects.
+[Getting Started](docs/getting-started.md) is the main guide for using the Kit.
 
-Use a roadmap for a functional objective that needs multiple sequenced
-changes. One coherent outcome can proceed as a standalone change when no
-roadmap applies. When an active roadmap does apply, Change Initiate uses that
-route unless you make an informed standalone decision after seeing the
-relationship and consequences. Independent objectives may have independent
-active roadmaps, but one change always selects one exact roadmap and item; if
-more than one materially applies, the agent stops for that relationship to be
-resolved.
+It explains:
+- The four working modes: GOVERNED, OPERATE, DIRECT and READ-ONLY.
+- The three GOVERNED target types: roadmaps, changes and improvements.
+- Roadmap planning and the change lifecycle.
+- How to request work, provide approvals and respond to questions.
+- Automatic workflow transitions, Human Acceptance and independent external review.
 
-## Let automatic and correction transitions continue
+You do not need to learn the internal action commands before requesting work.
 
-You do not normally invoke every internal transition yourself:
+## Install, upgrade or maintain
 
-- Change Initiate and Change Update hand complete plans directly to Plan
-  Review.
-- Change Execute hands completed delivery directly to Change Review.
-- Plan Review and automatic Change Review are retained gates; they assess but
-  do not authorize the next mutation or infer acceptance.
-- Change Update is a correction route for an existing complete plan, not a
-  routine owner step.
+- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
+- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, isolated Stage 1 reviews, web tools and progress guidance.
+- [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 
-The agent returns control when the authorized result is complete, one exact
-owner decision or acceptance remains, or a concrete blocker prevents safe
-progress. Findings are advice: they cannot create implementation, roadmap,
-change, or external scope by themselves.
+Installing the Kit into a project and installing the Pi extension are different operations. Installing either does not automatically authorize project work, trust changes, activation or publication.
 
-## Capture a possible Kit improvement
+## Technical references
 
-When project use reveals a defect or improvement opportunity, ask the agent to
-use [Improvement Capture](../.agents/skills/osgk-improvement-capture/SKILL.md).
-The agent investigates it with you, removes sensitive information, and proposes
-the exact files to preserve under `improvements/`. Nothing is written until you
-explicitly approve that capture.
+For a deeper understanding of how OSGK works:
 
-Capturing an improvement records the opportunity; it does not add roadmap or
-change scope. Submitting it outside the repository is a separate decision. See
-the [owner improvement guide](docs/improvement-proposals.md) for that journey
-and the [improvement-proposal standard](standards/improvement-proposals.md) for
-the complete governing rules.
+- [Working mode confirmation](docs/governance-confirmation.md) — how current intent and authority are assessed, validated and related to OSGK's records in Pi session history.
+- [Agent action framework](docs/agent-action-runtime.md) — the shared command, action, fact, rule, rendering and effect machinery.
+- [Generated action-family views](docs/action-families/README.md) — inspect current action sources and rendered instructions.
+- [Governance rules](standards/governed-routing.md) — canonical mode, frame and authorized-entry definitions.
+- [Shared workflow rules](standards/workflow-rules.md) — admission, permission, communication and control return.
+- [External Advisory](standards/external-advisory.md) — obtain independent review and planning assistance while retaining local governance authority.
+- [Documentation management](docs/documentation-management.md) — understand documentation ownership and correction.
 
-## Install the Kit in another project
+This is the installed Kit's orientation guide. It is not the source repository's maintenance manual.
 
-This installed copy is not an installation source. Use the canonical
-[install-or-upgrade guide](docs/install-or-upgrade.md) to select and verify a
-release bundle for another project. Do not edit installed Kit files to perform
-setup or repair.
-
-## Use focused reference material
-
-- [Governance rules](standards/governed-routing.md) — agent criteria for modes,
-  targets, authorized entries, clarification and workflow progression.
-- [Shared workflow rules](standards/workflow-rules.md) — declarations,
-  safeguards, communication and control return after confirmation.
-- [Change boundaries](standards/change-boundaries.md) — minimum sufficient
-  roadmap, outcome, plan, and implementation decisions.
-- [Roadmaps](standards/roadmaps.md) — roadmap items, canonical state, lifecycle
-  effects, and strategy corrections.
-- [Operations and handoffs](standards/operations-and-handoffs.md) — overlap,
-  checkpoints, governed Git lineage, exact-state transfer, publication,
-  recovery, records, and workflow handoffs.
-- [External advisory work](standards/external-advisory.md) — using an external
-  advisory agent for high-value reasoning, host validation, faithful adoption,
-  and returned advisory work.
-- [Harness workspace adapters](standards/harness-workspaces.md) —
-  version-sensitive Codex, Pi, and Paseo placement, transfer, and concurrency.
-- [Improvement proposals](standards/improvement-proposals.md) — shared packet
-  classification, topology, capture, adoption, disposition, and validation.
-- [OpenSpec integration](docs/openspec-integration.md) — exact runtime,
-  generated versus governed workflows, structured diagnostics, and archive.
-- [Agent-action fact catalog](docs/generated/agent-action-facts.md) — inspect
-  shared structural observations and their limits; there is no separate Plan
-  Review fact command or authority-bearing consumer.
-- [Current working-state confirmation](docs/agent-action-runtime.md) — use the
-  Pi session context, lifecycle checkpoint, header,
-  footer, privacy, and recovery path.
-- [Documentation](standards/documentation.md) and [documentation
-  map](standards/documentation-map.md) — prospective understandable-document
-  rules, same-context rewriting, placement, and relationships. The
-  [documentation management guide](docs/documentation-management.md) explains
-  the authoring and assessment routes.
-- [Experiment readiness](docs/experiment-readiness.md) — a plain-language
-  walkthrough for a worthwhile experiment, including proportional checks,
-  finite technical recovery, and when to stop.
-
-The exact distributable payload is selected by
-[`distribution.txt`](distribution.txt). Generated `openspec-*` workflows are
-upstream project integration; distributable `osgk-*` workflows are Kit-owned.
+The exact distributable content is defined by `distribution.txt`. Projects using the Kit should not edit installed Kit-managed files directly to alter its behavior.

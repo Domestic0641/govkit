@@ -130,7 +130,7 @@ source; source is restored afterward. This proves mechanical editability, not
 owner comprehension. SDK captures include operate and read-only continuations.
 Actual ordinary Pi/Paseo resume, trust/loading and agent decisions remain live
 qualification work. The accepted same-user bash boundary is documented in the
-[runtime reference](../.openspec-kit/docs/agent-action-runtime.md#pi-adapter-and-context).
+[confirmation guide](../.openspec-kit/docs/governance-confirmation.md#same-user-security-boundary).
 
 ### Concise target discovery and actual-fact review
 
