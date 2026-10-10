@@ -21397,3 +21397,36 @@ The owner explicitly stated “Approve ha1,2,3” after the Change Review contin
 Current-host provider acceptance, complete final request contents and exact steering remain unproved. Historical failures, LF/CRLF identities, source-bound reuse and unsupported Windows cases remain unchanged. G3.1/L10 remains waived, not passed. Owner approval does not convert unavailable observations into test passes or establish broad platform certification or causal efficiency improvement.
 
 This approval resolves the three owner acceptance decisions only. It grants no activation, installation, reload, completion/archive, merge, release or publication permission. Change Complete requires its own owner-authorized entry and independent admission checks. Exact OpenSpec 1.8.0 preflight admitted this record mutation; strict validation and diff checks accompany the local checkpoint. Writing reconciliation: the acceptance statement was rewritten to separate the exact owner decision from unobserved activity, retained limitations and later lifecycle authority; labels and checkpoint identity were preserved.
+
+
+## AE1–AE5 terminal reconciliation and confirmed-outcome verdict
+
+Human-entry Change Review resumes at 9c233bd5e43d1a3e7dbe781776552d03bd3e931b. This is record reconciliation of existing evidence, not a new test generation or replacement independent whole-target audit. The supplied whole-target external review at 38e682eb and its local Stage 2 remain the review basis; F1/F2 correction review at 62b4d0f9 resolves the subsequent affected surfaces. Protected plan and deltas remain unchanged. HA1–HA3 are explicitly owner-approved at 9c233bd5, not inferred from the ledger.
+
+### AE1 — supported within tested conditions
+
+The single-delivery-gate2-v1 final runtime/consumer captures and request-content/native/parity records support typed routes, one first-request projection and no later dynamic body. The residual-live-v2 assessment independently records actual steering context counts 1/0/1 and no Git status after the delivered stop. Windows native v4 and post-trust assessments support ordinary informational continuation without tools/resubmission on their exact sources. These are distinct fixture and live observations, not universal model judgment or current-provider-request proof.
+
+### AE2 — supported within tested conditions
+
+The existing pure collector, target/archive/worktree and native typed-validation proof summarized in the source-bound C194 reconciliation remains reusable on its unchanged basis. Windows wrap-up focused platform/catalog/distribution proof covers its named consumers. F2 adds yaml and safe-files to the existing raw-byte identity list; the retained targeted SDK 2/2 successor supports source sensitivity, stability/restoration and stale-source refusal. Facts still grant no effect permission; no complete transitive-dependency certification is claimed.
+
+### AE3 — supported within tested conditions, with explicit limits
+
+Gate 2 source/native/result/private-receipt/manual-recovery captures retain their source conditions. Residual-live-v2 T07 observes incomplete and rejected replies with no invented approval or dependent edit; L11 observes real public steering and separate native input/projection. Windows native v4 and post-trust assessments support binding, correlated refusal and normal continuation. The F1 Windows successor proves both actual-loader junction refusals and contained reads (10/10 platform cases). Actual cross-drive filesystem traversal is unobserved; oversized Windows shell, POSIX PID and privileged file-symlink cases remain unsupported, not passed. Provider acceptance and full final request contents remain unproved.
+
+### AE4 — supported within tested conditions
+
+The current source/generated documentation reconciliation and Windows wrap-up captures preserve canonical/generated ownership, links, distribution, exact newline/source identities and historical records. The F1/F2 HTML diff changes source identities only; no procedure or protected rule meaning changes. Final validation remains source/document conformance evidence, not comprehension or behavior proof. Older generated snapshots remain historical, not silently current.
+
+### AE5 — supported within recorded live conditions; broader claims inconclusive
+
+Residual-live-v2 completes the named T07/L11 observations; the existing D7 successors and B v6 preserve their actual outcome and descriptive accounting evidence. Windows native v4 and post-trust live route assessments support their bounded source/session/host observations. Existing owner disposition of CGF-RESIDUAL-03 resolves its remediation recommendation; G3.1/L10 remains explicitly waived, not passed, and L12 external review is not owner transcript review. No new model runs or benchmarks occurred. Exact current-host steer RPC, provider acceptance, broad platform support and causal efficiency improvement remain inconclusive and outside the supported result. These limits do not become passes through HA approval.
+
+### Confirmed outcome and completion consequence
+
+The reviewed delivery achieves the bounded development outcome: coherent three-action governance, strict typed/current-native qualification, one dynamic delivery per observed human occurrence, safe continuation/recovery, and truthful source/evidence inspection within the recorded conditions. The system-owned correction and dependent Windows proof are complete; no implementation obligation is transferred to the owner. Owner-only HA decisions are approved. The outcome does not include default activation, production/platform certification, universal model compliance or a causal performance win; those claims remain unresolved and are not authorized by completion.
+
+No blocking implementation finding remains in this reviewed scope: F1/F2 are resolved, CGF-RESIDUAL-03 has its explicit owner disposition, and G3.1/L10 retains its exact waiver. The earlier completion stop for missing explicit AE/outcome reconciliation is resolved by this record, subject to Change Complete's independent delta, roadmap, link, Git and integration guards. Existing completion authority is preserved; no archive, acceptance-spec mutation, installation, activation or publication has occurred in this review run.
+
+Fresh OpenSpec 1.8.0 preflight passed. The unrelated untracked package-lock.json is excluded and untouched; its provenance is not attributed to this run. Writing reconciliation: the AE and outcome explanation was rewritten into one section per claim with source basis followed by limitations, separating supported delivery from unavailable production/performance claims. Labels, owner dispositions and historical identities remain intact.
