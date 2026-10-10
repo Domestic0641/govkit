@@ -44,3 +44,29 @@ conditions are retained for reproducibility; SDK-versus-Paseo distinctions
 are necessary precision, not an unresolved editorial ambiguity. Functional
 artifacts contain no rewrite-operation metadata. No host evidence or authority
 was invented by simplification. Remaining operational uncertainty is explicit.
+
+## Renewed review checks and current proof status
+
+Plan Review inspected the committed nine-path correction at `f4e17ec8` and
+used bounded Focused context-integrated Stage 1 plus local Stage 2. Fresh
+OpenSpec 1.8.0 preflight and structured Apply pass; all schema-reported six
+delta paths and 26 task units are present. Git branch/worktree match. Actual
+hosted execution placement remains waived, not passed; no native history
+recording is inferred. Strict validation, links (2/2), operation/scenario
+preservation and whitespace checks pass. No isolated reviewer, SDK load,
+RPC launch or paid model call ran during correction/review.
+
+Task 4.2's prior documentation proof must be repeated against the revised
+verification draft; only its working completion mark is reset. Existing
+implementation, owner settings and raw execution-evidence.md remain excluded
+from checkpoints. The corrected stable plan retains all six evidence and two
+acceptance labels; success of the paired observation, final same-process facts,
+consumer delivery and Human Acceptance remain unestablished.
+
+Review records follow the published, externally relied-upon predecessor and
+the substantively reviewed Update checkpoint through a local record-only
+successor. No amendment, remote push or lifecycle completion is authorized.
+Writing reconciliation: this renewed record and owner handoff lead with
+planning stability versus unfinished operational proof, retain exact scope and
+checkpoint tokens, and separate reopened document fidelity from preserved
+implementation. No unknown host fact was simplified into a success claim.
