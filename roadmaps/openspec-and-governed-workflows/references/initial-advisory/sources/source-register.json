@@ -1,0 +1,701 @@
+{
+  "as_of": "2026-10-10",
+  "source_context": {
+    "osgk": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+    "dagster": "22d3dd262cc8f050430e3825a95325e1f237ce4a",
+    "openspec_candidate": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+    "openspec_candidate_version": "1.14.1",
+    "openspec_baseline": "d57889664cab4f2f061d236ec3ff82a5578701bb",
+    "openspec_baseline_version": "1.8.0"
+  },
+  "note": "Source register is an archive index, not a runtime registry or new governance artifact. It contains no signed download URLs or credentials. Source content already owned in the repository is linked, not recopied.",
+  "sources": [
+    {
+      "id": "E01",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/improvement.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/improvement.md",
+      "role": "Existing advisory proposal; historical leading alternative is not an accepted runtime architecture",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "7bcb267c7d410456dc5072bbfbac49d7af174c50",
+      "bytes": 11483
+    },
+    {
+      "id": "E02",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/evidence.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/evidence.md",
+      "role": "Source findings and evidence provenance",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "9675580968d48ab7a52822c8c90f1edd788ea161",
+      "bytes": 14373
+    },
+    {
+      "id": "E03",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/support-brief.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/support-brief.md",
+      "role": "Original options, costs and conditional sequencing",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "d68e8a7e56759210037045a7ace84a8dfe2c820c",
+      "bytes": 9851
+    },
+    {
+      "id": "E04",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/linux-assessment.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/linux-assessment.md",
+      "role": "Original Linux host report, strict results and migration guidance",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "9c4dbd08d746c21869683aa8ebbdb2a09532ac55",
+      "bytes": 20429
+    },
+    {
+      "id": "E05",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/linux-assessment-evidence.json",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/linux-assessment-evidence.json",
+      "role": "Original Linux raw/sanitized records, 45 commands and lock data; not follow-up raw logs",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "f3e5890cca9d2fd573afdea6f7091a3a8fc337fd",
+      "bytes": 357999
+    },
+    {
+      "id": "E06",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/windows-previous-feasibility-report.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/windows-previous-feasibility-report.md",
+      "role": "Verbatim preservation of PR106 comment 6099071900",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "2e2a45122b1a193823971b2c2a1bc490300918dd",
+      "bytes": 16594
+    },
+    {
+      "id": "E07",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/linux-version-selection-followup.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/linux-version-selection-followup.md",
+      "role": "Linux shared-version feasibility; fresh agent remains untested",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "dd6780bb05c2592500b75854d830d0702b2b9546",
+      "bytes": 16736
+    },
+    {
+      "id": "E08",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/windows-version-selection-followup.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/windows-version-selection-followup.md",
+      "role": "Windows shared-version/fresh-native-Pi report and full Dagster inventory",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "538d21b82655fc7be267d0627c7ea2e65f283764",
+      "bytes": 22288
+    },
+    {
+      "id": "E09",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/windows-version-selection-evidence.json",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/windows-version-selection-evidence.json",
+      "role": "Recovered source evidence, corrections and explicit missing-evidence disclosures",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "4719c14a1d256507d871e997b17d4895c58db21b",
+      "bytes": 394336
+    },
+    {
+      "id": "E10",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/assessment-comparison.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/assessment-comparison.md",
+      "role": "Comparison contract; blank guide is not a completed comparison",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "8ad0661c60b33c29f86630d77549f86730e473ca",
+      "bytes": 3387
+    },
+    {
+      "id": "E11",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/linux-feasibility.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/linux-feasibility.md",
+      "role": "Historical Linux assignment; its permissions are not reissued",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "654c8f3a4fc3589b87a26f6c433c662d1cce2a03",
+      "bytes": 8403
+    },
+    {
+      "id": "E12",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/features/project-local-openspec-runtime/windows-feasibility.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/features/project-local-openspec-runtime/windows-feasibility.md",
+      "role": "Historical Windows assignment; not a completed assessment",
+      "retention": "canonical repository source; not duplicated in this archive",
+      "git_blob_sha": "f31fd8b21337dc594b7144480db0dc2bdfdd51bc",
+      "bytes": 8793
+    },
+    {
+      "id": "G01",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "AGENTS.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/AGENTS.md",
+      "role": "Root entry and current publication policy",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G02",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/external-advisory.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/external-advisory.md",
+      "role": "Role, receipt, downstream fidelity and authority boundaries",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G03",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-roadmap-develop/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-roadmap-develop/SKILL.md",
+      "role": "Roadmap Authoring and Review; receiving point before protected strategy confirmation",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G04",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-change-initiate/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-change-initiate/SKILL.md",
+      "role": "First change planning, local admission, protected meaning and Plan Review handoff",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G05",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/roadmaps.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/roadmaps.md",
+      "role": "Five change-sized outcomes; no premature task ledgers",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G06",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/change-boundaries.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/change-boundaries.md",
+      "role": "Minimum sufficiency and independent-change boundaries",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G07",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/planning-and-exploration.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/planning-and-exploration.md",
+      "role": "Planning, task readiness and retained outcome rules",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G08",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/documentation.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/documentation.md",
+      "role": "One owner, concise consumers, substantial-draft retention",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G09",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/documentation-map.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/documentation-map.md",
+      "role": "Documentation location ownership",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G10",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/improvement-proposals.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/improvement-proposals.md",
+      "role": "Exact adoption, intact archival and non-promotion",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G11",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/research-and-decisions.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/research-and-decisions.md",
+      "role": "Evidence, decisions and proportional research",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G12",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/testing-and-evidence.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/testing-and-evidence.md",
+      "role": "Proportional proof, evidence reuse and method reset",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G13",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/operations-and-handoffs.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/operations-and-handoffs.md",
+      "role": "Placement, checkpoints and publication; no automatic reuse of prior direct-main grants",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G14",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/review-and-response.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/review-and-response.md",
+      "role": "Existing review gates and routing",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G15",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-same-context-rewrite/SKILL.md",
+      "role": "Plain-language, same-context rewriting without meaning drift",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G16",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/governed-routing.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/governed-routing.md",
+      "role": "Working mode and target; advisor is not governing agent",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G17",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-change-execute/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-change-execute/SKILL.md",
+      "role": "Current Apply composition and correction boundary",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G18",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-plan-review/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-plan-review/SKILL.md",
+      "role": "Existing minimum-sufficiency and readiness review",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G19",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".agents/skills/osgk-change-update/SKILL.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.agents/skills/osgk-change-update/SKILL.md",
+      "role": "Current plan edit route",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G20",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/standards/architecture-and-design.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/standards/architecture-and-design.md",
+      "role": "Compose upstream, avoid duplicate implementation",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G21",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md",
+      "role": "Preferred short decision-oriented procedure style",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G22",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md",
+      "role": "Preferred short continuation procedure style",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "G23",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/docs/templates/external-governed-work-packet.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/docs/templates/external-governed-work-packet.md",
+      "role": "External packet structure",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R01",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/config/openspec-compatibility.json",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/config/openspec-compatibility.json",
+      "role": "Current exact 1.8.0 contract; existing per-project version authority",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R02",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/bin/openspec-preflight.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/bin/openspec-preflight.mjs",
+      "role": "Executable selection, package identity and structured admission",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R03",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/bin/osgk-updater.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/bin/osgk-updater.mjs",
+      "role": "Installer/update transaction and incoming integration selection",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R04",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/pi/package/extensions/index.ts",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/pi/package/extensions/index.ts",
+      "role": "Existing native Bash spawn hook; preserve Governance context",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R05",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/lib/governance-qualification/suppliers.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/lib/governance-qualification/suppliers.mjs",
+      "role": "Additional direct Status/Apply subprocess consumers to reconcile",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R06",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/distribution.txt",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/distribution.txt",
+      "role": "Distributed source boundary",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R07",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/docs/openspec-integration.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/docs/openspec-integration.md",
+      "role": "Global prerequisite, generated ownership, operation guidance semantics",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R08",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/docs/install-or-upgrade.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/docs/install-or-upgrade.md",
+      "role": "Owner journey and package-effect boundaries",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R09",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "openspec/specs/toolkit-installation/spec.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/openspec/specs/toolkit-installation/spec.md",
+      "role": "Explicit global-only requirement and private-launcher prohibition",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R10",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "openspec/specs/openspec-runtime-integration/spec.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/openspec/specs/openspec-runtime-integration/spec.md",
+      "role": "Runtime identity, preflight and upstream contract",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R11",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "openspec/specs/change-initiation/spec.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/openspec/specs/change-initiation/spec.md",
+      "role": "Planning behaviour and immutable scenario retention",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R12",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "openspec/specs/change-execution/spec.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/openspec/specs/change-execution/spec.md",
+      "role": "Uninterrupted work, existing correction authority and evidence ownership",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R13",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "openspec/config.yaml",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/openspec/config.yaml",
+      "role": "Project-owned artifact rules; not kit-wide config distribution",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R14",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "tests/openspec-preflight.test.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/tests/openspec-preflight.test.mjs",
+      "role": "Existing scoped preflight tests",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R15",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "tests/openspec-feature-policy.test.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/tests/openspec-feature-policy.test.mjs",
+      "role": "Nested progress and skip/delta canaries",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R16",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "tests/osgk-updater.test.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/tests/osgk-updater.test.mjs",
+      "role": "Installer and upgrade integration tests",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R17",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "scripts/osgk-release-bundle.mjs",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/scripts/osgk-release-bundle.mjs",
+      "role": "Release payload preparation, not automatically in scope",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "R18",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": ".openspec-kit/config/openspec-generation/openspec/config.json",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/.openspec-kit/config/openspec-generation/openspec/config.json",
+      "role": "Known generation-profile selection; not user-global defaults",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U01",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "schemas/spec-driven/schema.yaml",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/schemas/spec-driven/schema.yaml",
+      "role": "Authoring rules: tasks, verification, group tests/docs, existing-requirement split",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U02",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "skills/openspec-apply-change/SKILL.md",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/skills/openspec-apply-change/SKILL.md",
+      "role": "Latest compared Apply loop, pauses, exact task location and progress recheck",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U03",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "src/core/templates/workflows/apply-change.ts",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/src/core/templates/workflows/apply-change.ts",
+      "role": "Source of generated Apply instructions",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U04",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "src/utils/task-progress.ts",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/src/utils/task-progress.ts",
+      "role": "Native checkbox tracking; not a semantic task-decomposition validator",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U05",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "src/core/validation/task-numbering.ts",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/src/core/validation/task-numbering.ts",
+      "role": "Numbering consistency",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U06",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "src/core/validation/validator.ts",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/src/core/validation/validator.ts",
+      "role": "Strict warnings and main-spec versus MODIFIED handling",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U07",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "package.json",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/package.json",
+      "role": "Package CLI and Node prerequisite",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U08",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "docs/agent-contract.md",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/docs/agent-contract.md",
+      "role": "Structured runtime contract; check implementation where docs lag",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U09",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "87c3595ace6a2e22957f39ebe5b74c2f2316e0cb",
+      "path": "docs-lab/customize/project-config.md",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/87c3595ace6a2e22957f39ebe5b74c2f2316e0cb/docs-lab/customize/project-config.md",
+      "role": "Native artifact rules and additive operation guidance",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U10",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "d57889664cab4f2f061d236ec3ff82a5578701bb",
+      "path": "skills/openspec-apply-change/SKILL.md",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/d57889664cab4f2f061d236ec3ff82a5578701bb/skills/openspec-apply-change/SKILL.md",
+      "role": "1.8.0 comparison; generic pause exists before upgrade",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U11",
+      "repository": "Fission-AI/OpenSpec",
+      "checkpoint": "d57889664cab4f2f061d236ec3ff82a5578701bb",
+      "path": "schemas/spec-driven/schema.yaml",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/d57889664cab4f2f061d236ec3ff82a5578701bb/schemas/spec-driven/schema.yaml",
+      "role": "1.8.0 task/schema comparison",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "D01",
+      "repository": "Domestic0641/dagster-etl",
+      "checkpoint": "22d3dd262cc8f050430e3825a95325e1f237ce4a",
+      "path": ".openspec-kit/config/openspec-compatibility.json",
+      "url": "https://github.com/Domestic0641/dagster-etl/blob/22d3dd262cc8f050430e3825a95325e1f237ce4a/.openspec-kit/config/openspec-compatibility.json",
+      "role": "Dagster remains on 1.8.0; no consumer mutation authorized",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "D02",
+      "repository": "Domestic0641/dagster-etl",
+      "checkpoint": "22d3dd262cc8f050430e3825a95325e1f237ce4a",
+      "path": "openspec/specs/canonical-publication-admission/spec.md",
+      "url": "https://github.com/Domestic0641/dagster-etl/blob/22d3dd262cc8f050430e3825a95325e1f237ce4a/openspec/specs/canonical-publication-admission/spec.md",
+      "role": "Example consumer migration surface, not permission to change ETL",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "A01",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/bugs/force-compatible-openspec-workflow-generation/improvement.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/bugs/force-compatible-openspec-workflow-generation/improvement.md",
+      "role": "Adjacent improvement; inspect for overlap, do not absorb automatically",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "A02",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/bugs/canonicalize-openspec-preflight-root-identity/improvement.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/bugs/canonicalize-openspec-preflight-root-identity/improvement.md",
+      "role": "Adjacent improvement; inspect for overlap, do not absorb automatically",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "A03",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/bugs/preflight-windows-paseo-worktree-paths/improvement.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/bugs/preflight-windows-paseo-worktree-paths/improvement.md",
+      "role": "Adjacent improvement; inspect for overlap, do not absorb automatically",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "A04",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "improvements/bugs/prevent-premature-change-execute-returns/improvement.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/improvements/bugs/prevent-premature-change-execute-returns/improvement.md",
+      "role": "Adjacent improvement; inspect for overlap, do not absorb automatically",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "A05",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "checkpoint": "917d9bff1b6d41b64475a080bb8d38a6d34ed7db",
+      "path": "roadmaps/cli-agent-actions/roadmap.md",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/blob/917d9bff1b6d41b64475a080bb8d38a6d34ed7db/roadmaps/cli-agent-actions/roadmap.md",
+      "role": "Separate active roadmap; use accepted runtime foundation without expanding its scope",
+      "retention": "canonical repository source; not duplicated in this archive"
+    },
+    {
+      "id": "U12",
+      "url": "https://github.com/Fission-AI/OpenSpec/pull/2020",
+      "role": "Upstream documented existing-requirement split and strict-warning change; reported proof is external not local qualification",
+      "retention": "upstream reference"
+    },
+    {
+      "id": "U13",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v1.14.1",
+      "role": "Candidate release published 2026-10-06; latest verified 2026-10-10",
+      "retention": "upstream reference"
+    },
+    {
+      "id": "H01",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/pull/106#issuecomment-6099071900",
+      "role": "Historical Windows source comment; E06 is captured verbatim",
+      "retention": "already preserved as E06; retrieve whole discussion if receiving through PR/Issue"
+    },
+    {
+      "id": "H02",
+      "url": "https://github.com/Domestic0641/openspec-governance-kit/pull/107",
+      "role": "Windows follow-up intake lineage; no implication of architecture approval",
+      "retention": "historical locator"
+    }
+  ]
+}
