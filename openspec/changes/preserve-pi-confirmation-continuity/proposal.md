@@ -6,7 +6,7 @@ Agents have unnecessarily retrieved confirmation after receiving matching automa
 
 - Restore healthy continuation: no redundant manual retrieval or unchanged-state resubmission, and no unsolicited informational mode/target/entry switch under applicable Continue.
 - Distinguish unrelated Bash errors from genuine confirmation uncertainty without hiding errors or weakening refusal.
-- Define bounded invocation-correlated confirmation outcomes independent of arbitrary terminal-output parsing; retain standalone and unchanged-stdout `tee` support.
+- Define qualified attempt evidence before semantic serving and bounded invocation-correlated outcomes independent of arbitrary terminal-output parsing; retain standalone and unchanged-stdout `tee` support.
 - Preserve truthful validation, native visibility and unknown disk-durability distinctions, supersession and native reopen safeguards.
 - Clarify only canonical Continue and necessary managed-entry consumers; leave Establish unchanged.
 - Verify runtime mechanically and agent behavior separately through one later authorized uncoached observation.
@@ -29,7 +29,7 @@ Likely implementation owner: `.openspec-kit/pi/package/extensions/index.ts`; con
 
 On a healthy eligible follow-up, the agent uses supplied Continue directly, retaining the applicable working state without redundant CLI retrieval/resubmission or unsolicited informational switch. Independently, ordinary errors preserve qualified continuity and confirmation transitions produce recorded or explicitly uncertain outcomes. Passing only the runtime checks does not complete the behavioral outcome.
 
-The owner approved the revised protected planning preview with “Approve” after Amendment 01. The [approved explanation and sequence](planning-context.md#approved-planning-explanation) preserve its scope. Authority covers only this first plan/support, validation, local `initiate:` checkpoint and automatic Plan Review Preflight. No implementation, host/model effects or publication is authorized.
+The owner approved the revised protected planning preview with “Approve” after Amendment 01. The [approved explanation and sequence](planning-context.md#approved-planning-explanation) preserve its scope. That initial authority covered the first plan/support, validation, local `initiate:` checkpoint and automatic Plan Review Preflight. Later directions authorized external review and its exact publication, then approved the two Stage 2 corrections and Change Update → validation → local `update:` checkpoint → automatic Plan Review. See plan-review.md and planning-context.md for the exact explanation and approval. No implementation, host/model dispatch or further publication is authorized.
 
 Standalone: `cli-agent-actions` Item 1 is Done; ready Item 2 concerns a different outcome. The OpenSpec roadmap does not allocate this correction. No roadmap item/status/pointer changes. Packaging remains independently executing; confirmation-first integration is preferred, never an automatic hold or merge grant. PR #108 is inspected advisory intake, not formally adopted or archived.
 
@@ -37,15 +37,15 @@ Standalone: `cli-agent-actions` Item 1 is Done; ready Item 2 concerns a differen
 
 ### Automated Evidence 1: Ordinary errors preserve qualified state
 
-Reuse the existing real-Bash/Pi SessionManager fixture for visible exits 1 and 7 and a governed no-match search. Expected: Continue retains exact prior mode/target/entry when source/native predicates still match; no duplicate semantic submission. Assertions must test corrected behavior, not merely successful diagnostic execution.
+Reuse the existing real-Bash/Pi SessionManager fixture for visible exits 1 and 7 and a governed no-match search. Expected: Continue retains exact prior mode/target/entry when source/native predicates still match; no duplicate semantic submission. Classification depends on the established qualified invocation boundary. Verify a known unresolved confirmation is not misclassified as an unrelated error; passing exit fixtures alone is insufficient. Assertions must test corrected behavior, not merely successful diagnostic execution.
 
 ### Automated Evidence 2: Confirmation transport has truthful correlated outcomes
 
-Reuse the prior nine-case inputs selectively: standalone, extra output, redirection, unchanged `tee`, two confirmations, plus indirect invocation and literal shell-sensitive provenance. Inspect native action deltas and subsequent state, not stdout alone. Supported single calls produce one matched changed result; unsupported/ambiguous calls disclose refusal or uncertainty without old-state reuse. Retain errors and truthful append/durability metadata.
+Reuse the prior nine-case inputs selectively: standalone, extra output, redirection, unchanged `tee`, two confirmations, plus indirect invocation and literal shell-sensitive provenance. Observe the pre-serving attempt/completion distinction: no qualified attempt, one matched completion, known incomplete/conflicting attempt and multiple attempts. Inspect native action deltas and subsequent state, not stdout alone; shell composition hiding a CLI exit must not turn failure into success. Indirect coverage is bounded to the qualified canonical ingress, not arbitrary hidden shell activity. Supported single calls produce one matched changed result; unsupported/ambiguous calls disclose refusal or uncertainty without old-state reuse. Retain errors and truthful append/durability metadata.
 
 ### Automated Evidence 3: Genuine uncertainty and refusal remain effective
 
-Reuse touched parser-stage rejection, altered/missing result, failed projection, source/session mismatch and uncertain-append controls. Expected: positively verified pre-serving rejection preserves prior context; unknown effects prevent blind replay and stale recovery; validated supersession retires obsolete guidance before recording.
+Reuse touched parser-stage rejection, altered/missing result, failed projection, source/session mismatch and uncertain-append controls. Expected: positively verified pre-serving rejection preserves prior context; unknown completion is never relabeled positively verified zero-effect refusal; unknown effects prevent blind replay and stale recovery; validated supersession retires obsolete guidance before recording.
 
 ### Automated Evidence 4: Retained and reopened histories agree where qualified
 
