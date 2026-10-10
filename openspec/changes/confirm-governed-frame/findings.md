@@ -10387,3 +10387,91 @@ whole-delivery obligations are not silently waived by this bounded disposition.
 Owner explicitly declares the same-context writing case outside Governance scope, waives it and directs an external Change Reviewer. G3.1/L10 is **waived, not passed**; retain its failed native/visible captures. Do not reintroduce this writing/footer case as a CGF admission blocker or implement a rewriting feature. This does not waive documentation correctness, native safety or honest evidence.
 
 The evidence-approval exchange proposed by the producing agent is superseded for outbound routing by the owner-selected external review. L12 is deferred to that review route, not recorded as completed owner transcript review; no new comparison is performed. Local Stage 2 and Human Acceptance remain pending. `delivery-review.md` freezes exact source, whole-target baseline, supported observations, unsupported Windows cases and required review focus. No independent review verdict or accepted delivery is recorded here.
+
+
+## External return CGF-EXT-38e682eb-01 — local Stage 2
+
+The owner supplied the complete manual external Stage 1 return, then directed
+“Pull and try again”. A fast-forward-only pull reached the exact inspected
+checkpoint `38e682eb2ab7d7429892549567797202c8af4f57`. This authorizes review
+intake and its records, not implementation, installation, activation or acceptance.
+The advisor's identifier is retained for attribution, not treated as an Issue or
+repository-assigned finding number. Local checks are in the matching evidence section.
+
+### F1 — accept / local correction; blocking now
+
+Both `action.mjs#containedFile` and `template.mjs#readInstructionSource` still
+reject only exact `..` or a `../` prefix after native realpath/relative resolution.
+Windows sibling paths use backslashes; cross-drive relative results are absolute.
+The existing source boundary therefore fails to reject these escapes. Pure Node
+path-library reproduction supports the predicate defect; native Windows loader
+traversal remains untested here. No exploit or unauthorized effect is claimed.
+
+Recommend implementation-only Change Execute correction at both loaders:
+reject `isAbsolute(rel) || rel === '..' || rel.startsWith('..' + sep)`, using
+native imports and the template module's aliases. Preserve lexical checks,
+realpath resolution, valid contained loading and errors `unsafe-action-path` /
+`action-instruction-invalid:source-path`. Do not replace containment with string
+prefix matching or introduce a path-validation subsystem.
+
+Proof belongs in existing `tests/agent-action-runtime-platform.test.mjs` and
+`tests/agent-action-runtime.test.mjs`: in-root, exact parent, sibling escape and
+cross-drive path-library cases for POSIX/Windows as applicable; refusal through
+each actual loader using an ordinary Windows directory junction plus valid
+contained reads. Refusal must not serve a successful projection/history result.
+Use an actual other-drive source only on an available host; otherwise keep pure
+path coverage separate from native filesystem proof. No symlink privilege change.
+
+### F2 — accept / local correction; blocking now
+
+`action.mjs#actionSourceIdentity` omits `yaml.mjs`, although action/fact loading
+uses that parser. An isolated temporary-copy check changed parser bytes while
+retaining the identical digest. This contradicts complete binding of the named
+runtime sources; it does not establish a historical native-session bypass.
+
+Add `yaml` to the existing runtime enumeration. The requested bounded sibling
+check also found `targets.mjs` importing `safe-files.mjs#projectFile`, with
+`safe-files` absent from the enumeration. Include this directly used target-source
+safety module in the same correction. This is an explicit extension of the
+advisory's minimum enumeration edit, supported by current imports; it is not a
+request to edit either module's behavior or build a transitive scanner. Dependencies
+outside this bounded local-module check are not certified complete.
+
+Use the existing source-identity/stale-context fixture in
+`tests/agent-action-runtime.test.mjs` (currently the stale-preparation test using
+`continue-frame.yaml`) for parser-only byte drift, repeat stability, and the
+existing `working-source-context-changed` refusal. Add corresponding fingerprint
+coverage for `safe-files.mjs`. Stale instructions must not newly serve. Preserve
+raw-byte hashing, hash format, native/source correlation, and historical captures.
+
+### Consolidated correction route and retained boundaries
+
+Both defects concern current safety/source-binding requirements, not optional
+assurance or a new outcome. The smallest complete correction is the two native
+containment predicates and the two named fingerprint entries, with dependent
+regressions. No plan or roadmap meaning changes; no roadmap change. No separate
+change, general scanner, new daemon, telemetry, credentials, global trust,
+rewriting feature, broad architecture review or paid benchmark is justified.
+
+If the owner approves Execute, separate containment, fingerprint and verification
+work units within this scope. Affected implementation files are only
+`.openspec-kit/lib/agent-action-runtime/action.mjs` and `template.mjs`; tests use
+the two existing owners above. Refresh
+`.openspec-kit/docs/generated/governance-actions.html` through the existing
+`generate-agent-action-catalog.mjs` renderer, never manually. Execute owns any
+necessary task/evidence/delivery-scope updates; Review does not edit `tasks.md`,
+`delivery-review.md`, protected plans or acceptance. Record successor commit,
+actual newline state, source identity and targeted results; preserve all historical
+LF/CRLF digests and failed captures. Return the corrected scope to Change Review.
+
+Retain G3.1/L10 as waived, not passed, with no writing/footer retest. L12's external
+route is not actual owner transcript review or Human Acceptance. Reuse unaffected
+source-bound proof; require no combined whole-SDK rerun without a named invalidated
+shared assumption. Preserve 48-pass/9-fail Windows diagnostic, targeted follow-ups,
+four unsupported Windows skips, and absence of a final combined-green run. Provider
+acceptance, full final request contents and exact current-host steering remain
+unproved. Installation/loading, source selection and steering are separate facts;
+this repair-only local session does not certify the candidate extension loaded.
+
+Correction execution remains pending owner approval. Human Acceptance, activation,
+completion, archive, integration and publication are not authorized or claimed.

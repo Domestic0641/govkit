@@ -21079,3 +21079,96 @@ extraction; using the owned process cwd corrected that local apparatus only.
 qualify its actual source; byte-sensitive hashing and stale-source refusal remain.
 
 Writing reconciliation for this new scope packet and handoff is local and separate from G3.1 testing: drafts were shortened around source, waiver, evidence limits and receiver decisions while preserving exact identifiers and authority. This invokes no live writing test and changes no shared rewriting skill.
+
+
+## External return CGF-EXT-38e682eb-01 — local applicability and Stage 2 proof
+
+### Receipt, baseline and authority
+
+The complete manual packet was supplied in the owner conversation, followed by
+“Pull and try again”. No Issue locator or publication authority exists. Review
+entry is human; the supplied external Stage 1 result enters local Stage 2 without
+internal redispatch or repeated semantic review. The whole-target baseline stays
+`b8d1e665c102c99de110fcf9330df0e1667748fa`; frozen candidate is
+`38e682eb2ab7d7429892549567797202c8af4f57`. Scope is whole-target external review
+with bounded local applicability checks, not a replacement whole-target audit.
+
+`git -c pull.autostash=false pull --ff-only origin change/confirm-governed-frame`
+fast-forwarded `d78bc153407c695c4e81f013673bebf47059b4c5` to the exact candidate.
+The sole canonical registered non-primary worktree is the current startup cwd,
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`; repository/common
+Git identity resolves to Domestic0641/openspec-governance-kit. No merge/rebase,
+reset, stash, force, installation or reload was performed. Existing dirt is
+`.pi/settings.json`, `.pi/osgk-repair-only.ts` and
+`.pi/settings.before-governance-pause.json`; none overlaps review-record writes.
+It limits extension-loading claims: settings select repair-only, not the candidate.
+
+Preflight coverage: bounded intake against an exact supplied whole-target Stage 1
+result. Scope/effects are named F1/F2 source predicates/enumeration plus dependent
+proof; protected meaning remains stable. Risks are Windows source escape and
+incomplete stale-source detection. Complexity is two loaders and an explicit
+runtime list, not replacement architecture. Uncertainty is native Windows and
+provider/steering boundaries, retained rather than assumed. Correction is
+reversible; existing failed predicates/source-binding claims are invalidated,
+unrelated native-input/authority/lifetime proof is preserved by unchanged basis.
+Direct source/path/digest checks distinguish the smallest repair from no action
+or a needless scanner. This does not certify a fresh independent whole-target audit.
+
+### Commands and observations
+
+- `openspec status --change confirm-governed-frame --json`: complete planning,
+  repo-local root and expected schema/artifacts.
+- `openspec instructions apply --change confirm-governed-frame --json`: nested
+  progress 142/142, zero remaining, `all_done`; not review or acceptance proof.
+- `node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame`:
+  exact OpenSpec 1.8.0, healthy Doctor, contract and generic placement passed;
+  repeated fresh before record mutation.
+- `node .openspec-kit/bin/paseo-workspace.mjs --change confirm-governed-frame
+  --checkpoint 38e682eb2ab7d7429892549567797202c8af4f57 --verify-session`:
+  startup/hosted cwd and canonical branch/checkpoint passed; unrelated dirt retained.
+- Exact source comparison against `38e682eb` in `.openspec-kit`: no differences.
+- `git ls-files --eol` for action/template/yaml: index LF, working LF, LF attributes.
+- Direct `loadAction` / `actionSourceIdentity` read: digest
+  `55ab68b85ee69553cb20232e33ed1d6fbb6a11ed99605eb9b6027c3230cbee0b`, matching
+  frozen committed-source identity. Historical Windows CRLF digest remains distinct.
+- Isolated Node path-library reproduction: Windows in-root admitted by both
+  predicates; Windows sibling and other-drive admitted by current predicate but
+  rejected by proposed predicate; POSIX sibling rejected by both. This supports F1
+  within pure-path conditions, not native Windows junction/filesystem proof.
+- Temporary copy of enumerated source inputs: before/repeat/after parser-only
+  comment append all yielded the committed digest above. Temporary copy was removed;
+  repository parser unchanged. Supports F2 omission; no native session replay.
+- Bounded import inspection found `targets.mjs -> safe-files.mjs#projectFile`
+  absent from identity enumeration as well. Stage 2 explicitly includes that
+  named sibling in the recommended enumeration correction; no behavior change.
+- `node --test tests/agent-action-runtime-platform.test.mjs`: 8/8 passing on this
+  Linux host. These existing tests do not prove corrected F1/F2 or native Windows.
+- `openspec validate confirm-governed-frame --strict`: passed.
+- `git diff --check`: passed before record mutation; repeat required for checkpoint.
+
+### Disposition and proof boundary
+
+Both findings are accepted implementation-only blockers, with exact correction
+and dependent proof preserved in the matching findings section. Correction not
+performed; no corrected-source identity, stale-parser refusal or Windows loader
+junction pass is claimed. Preserve the packet's W1/W2/W3/W4 realization and W5
+ownership narrowed to Review's findings/evidence only. Execute may update its
+own task and delivery records only after sufficient authority; no protected-plan
+or evidence-strategy change is selected here.
+
+The imported Windows evidence remains supported only in its recorded conditions:
+48 passed / 9 failed diagnostic, targeted 15/15 and later documentation 2/2,
+four explicit skips, no clean combined final SDK rerun. Old CRLF/native captures
+are not LF-source qualification. G3.1/L10 remains waived, not passed; L12 is an
+external route, not owner transcript review. No installation, activation, paid
+model dispatch, publication, provider acceptance, exact current-host steering,
+causal efficiency win or Human Acceptance is inferred. Native Windows correction
+proof remains host-dependent; only the failing loader/case or digest/refusal claim
+reopens on a concrete contradiction.
+
+Writing reconciliation: findings disposition, evidence explanation and owner
+handoff were the bounded targets for maintainers/owner deciding the correction
+route. Rewritten around the practical defect, exact edits, retained limits and
+approval boundary; commands, hashes, errors and historical results retained for
+precision. Each target received an actual simplification attempt; no unresolved
+meaning or rewriting-feature test was introduced.
