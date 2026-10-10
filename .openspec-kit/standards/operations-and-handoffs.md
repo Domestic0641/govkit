@@ -99,11 +99,14 @@ may create or open the exact workspace but never decides placement authority.
 
 ## Preserve relied-upon checkpoints and correct with successors
 
-Before amending a commit, check whether a review or another activity has
-relied on that exact commit. Substantive review using it as a baseline or
-result, publication, evidence or reference dependencies, acceptance, handoff,
-downstream use, and dependent commits all count as reliance. Merely mentioning
-a commit hash in commentary or a pre-review packet does not.
+Before amending a commit, check whether another actor or artifact needs that
+exact identity to recover, verify, compare, reference, accept, or continue.
+Substantive review using it as a baseline or result, evidence or package
+dependencies, acceptance, exact-state transfer, downstream implementation,
+and dependent commits are meaningful reliance. Publication is separately
+amendment-unsafe because unknown external consumption cannot be disproved.
+Preserve a published identity even without a named consumer. Merely mentioning
+a hash in commentary or a pre-review packet is neither kind of reliance.
 
 If anyone has relied on the commit, preserve it—even if it remains unpublished
 `HEAD` with no dependent commit. Put authorized follow-up work in a new commit
@@ -505,7 +508,10 @@ or handed to another lifecycle workflow. Before meaningful reliance, its initial
 mutation, review record, consolidated correction batch, bounded recheck in the
 presiding context, and at most one newly introduced-defect follow-up finalize
 as one durable commit while amendment remains safe. Reliance preserves that
-checkpoint; later authorized work follows the linked-batch rule above.
+checkpoint; later authorized work follows the linked-batch rule above. A
+review-to-correction transition in the same context does not itself require a
+separate durable commit. A recipient who must recover exact intermediate state
+does require a checkpoint before transfer.
 
 Every governed checkpoint requires the current applicable owner direction,
 confirmed determination and workflow scope. Prior session context and historical
@@ -524,14 +530,22 @@ receipt, ledger or commit-per-action mechanism.
 
 ### Choose the checkpoint action
 
-First check whether anyone has relied on the exact commit, using the rule
-above. Then choose the action below and follow the numbered Git procedure.
+Immediately before a review or correction Git effect, record in the existing
+review or scope packet: entry route; source mutation owner; current prefix and
+message; whether the identity is provisional, reviewed, otherwise relied on,
+published, or unresolved; required durability; selected action; resulting
+owner and prefix; and why any exact identity must remain. Choose among safe
+amendment, same-context continuation without an interim commit, one correction
+successor, a terminal record successor, the manual `review:` exception, or a
+stop. An unresolved classification stops. Follow the numbered Git procedure.
 Mentioning a hash alone does not count as reliance; substantive review of that
 commit does. Passing Git checks cannot make a reviewed commit amendable.
 
 **No working commit exists for this run**
 
-Stage only run-owned paths, validate, and create the first mutation-prefixed working commit.
+Stage only mutation-owned paths and any exact incoming Review-owned record
+content qualified for the same-context batch; validate and create the first
+mutation-prefixed working commit.
 
 **An approved non-lifecycle local write has no checkpoint yet**
 
@@ -540,6 +554,28 @@ After its disclosed commit effect, fidelity, validation, and overlap checks pass
 **Someone has relied on the working commit**
 
 Preserve it. Put the current separately authorized coherent correction or acceptance-record batch in one explicitly linked successor. A package manifest embedding the source commit is a genuine dependency: preserve that source and use one coherent successor for package evidence and automatic review.
+
+**Review routes an already-authorized correction in the same context**
+
+Preserve the reviewed target. The Review owner may write its exact record and
+continue directly to Change Update or Execute without an intermediate record
+commit when the same agent, branch, worktree, and authority continue and no
+recipient needs an intermediate SHA. Before mutation, identify the incoming
+Review-owned record paths, their exact content change and provenance, the
+destination owner's paths, and the combined checkpoint path set. Check
+ownership, overlap, unexpected dirt, and every placement and safety predicate.
+The mutation owner may include only that qualified record content in its
+checkpoint; it cannot edit Review's disposition. Unrelated, conflicting, or
+ambiguously owned dirt stops this route. Checkpoint the corrected plan or
+delivery before substantive review.
+
+If a durable local record is needed first but no actor relies on its exact
+identity, one correction-prefixed provisional successor may contain the
+Review record. Amend it with the authorized mutation only if every ordinary
+amendment check passes. If that identity becomes relied on or published,
+preserve it and use the next qualified successor. A different session, agent,
+machine, or recovery step requiring exact intermediate state receives a
+checkpoint before transfer.
 
 **No one has relied on the working commit**
 
@@ -568,7 +604,6 @@ Preserve state and follow the existing stop or qualification rule. An unsafe fac
 **A human invokes review outside an active mutation/review run and only the review record changes**
 
 The manual record-only exception may create one `review:` commit.
-
 
 Automatic review never creates a separate `review:` commit. Immediately before
 every amendment, repeat the safety checks in step 8 below. These instructions
@@ -611,13 +646,14 @@ After selecting the action, use these ordinary, inspectable Git commands:
 
 1. Resolve the Git root and inspect branch, commit, staged, unstaged, deleted,
    and untracked state.
-2. Name exact run-owned paths and evidence dependencies. Resolve overlap.
+2. Name exact mutation-owned paths, any qualified incoming Review-owned record
+   paths and content, and evidence dependencies. Resolve overlap.
 3. Record run id, lifecycle workflow, target, review baseline, session label,
    immutable base, expected working/final tree, prefix/message, and predecessor
    and successor links.
 4. Review every owned file and relevant diff. Run focused validation and
    `git diff --check`.
-5. Stage only exact owned paths; inspect staged names and diff.
+5. Stage only exact qualified paths; inspect staged names and diff.
 6. Apply the selected table action. When it calls for the first commit, create
    one unpublished **working commit** with `roadmap:`, `initiate:`,
    `update:`, or `execute:`. A manual record-only review may use `review:`;
@@ -640,7 +676,8 @@ After selecting the action, use these ordinary, inspectable Git commands:
    - expected working commit is unpublished `HEAD` with expected tree/parent;
    - the immediately preceding publication-evidence procedure passed and no
      dependent commit names it as parent;
-   - staged, unstaged, untracked, and deleted paths are run-owned;
+   - staged, unstaged, untracked, and deleted paths are mutation-owned or exact
+     incoming Review-owned record content qualified for the same-context batch;
    - immutable base remains an ancestor and evidence dependencies are reliable;
    - focused validation and `git diff --check` pass.
 10. When the selected table action calls for amendment, amend only that safe
@@ -656,9 +693,10 @@ After selecting the action, use these ordinary, inspectable Git commands:
     the applicable linked batch above. Preserve a relied-upon successor too;
     later independently authorized work may use the next successor. Do not
     rewrite reviewed history to keep a run in one commit or create a commit
-    per finding. Finalize when stable or stopped; finalize other cross-owner
-    mutation handoffs before the next workflow begins.
-
+    per finding. Finalize when stable or stopped. For a cross-owner correction,
+    use the qualified same-context batch above or finalize exact intermediate
+    state before a durable transfer. Mutation to substantive review always
+    supplies a committed target.
 12. Report final commit, evidence, predecessor/successor links, limitations,
     and remaining dirty paths.
 
@@ -705,9 +743,21 @@ taking over.
 
 #### Shared local repository or workspace
 
-Hand off the exact repository, worktree, branch, checkpoint, cleanliness,
-lifecycle state, and next governed action. Use the calling workflow's required
-checkpoint when durable state is needed.
+Immediately before a runnable handoff, verify the recipient's exact local
+access with read-only Git checks. Confirm that the named repository is the
+qualified repository; the named worktree is registered, accessible, and on the
+named branch; and the exact required checkpoint exists locally. Confirm that
+the shared worktree and current qualified state are at that checkpoint. If
+they have moved, requalify and report the actual checkpoint rather than
+presenting stale state. Refuse a runnable handoff while an active Git
+operation, divergence, occupancy conflict, or other ambiguity makes that
+access unreliable. Apply the ordinary placement and cleanliness guards to
+these facts.
+
+After the checks pass, hand off the exact repository, worktree, branch,
+checkpoint, cleanliness, lifecycle state, and next governed action. Use the
+calling workflow's required checkpoint when durable state is needed. Verified
+shared-local access does not require a remote push or grant lifecycle authority.
 
 #### Different machine or environment without access
 

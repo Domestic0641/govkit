@@ -103,7 +103,7 @@ not load it merely because it is listed.
   [relied-upon checkpoints](../../../.openspec-kit/standards/operations-and-handoffs.md#preserve-relied-upon-checkpoints-and-correct-with-successors),
   [archive-applicability protocol](../../../.openspec-kit/standards/operations-and-handoffs.md#verify-delta-archive-applicability),
   and [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run):
-  changed delta plans, records, working commit, cross-owner successor, and
+  changed delta plans, records, working commit, qualified cross-owner batch, and
   handoff.
 - Installed `openspec-update-change`: schema artifact discovery and update
   mechanics; it creates no Governance Kit phase.
@@ -120,7 +120,7 @@ cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
 Operations directly. Never launch a replacement.
 
 Pass only when Stage 2 or Governance has supplied the exact
-target, protected-meaning effect, classification, authority, affected existing
+target, protected-meaning effect, classification, authority, affected
 paths, validation, evidence dependencies, and return route. Return raw Question
 or Feedback to its review owner without mutation.
 
@@ -133,7 +133,7 @@ with these exact values:
 - **Authorized workflow:** `<confirmed entry; GOVERNED only>`
 - **Authority evidence:** `<frame provenance when GOVERNED; exact Stage 2 or Governance correction authority>`
 - **Current workflow / gate:** osgk-change-update / complete plan under qualified correction
-- **Approved scope:** `<exact existing planning and record paths/effects>`
+- **Approved scope:** `<exact planning paths, qualified Review-owned incoming record content, and effects>`
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted plan checkpoint and current status>`
 
@@ -141,7 +141,11 @@ with these exact values:
 
 1. Invoke Operations to detect and resume the exact bound branch and worktree,
    verify the trusted base and current tip, and stop on unavailable,
-   conflicting, Git branch or worktree occupancy, dirty, or ambiguous state.
+   conflicting, Git branch or worktree occupancy, or ambiguous state. Admit
+   incoming Review-owned dirt only when the correction packet identifies each
+   record path, content change, provenance, destination path, and combined
+   checkpoint scope and Operations confirms safe same-context continuation.
+   Stop for unrelated, conflicting, or ambiguously owned dirt.
    Do not create a branch or workspace for the correction. Then verify the
    qualified correction packet and that no unresolved strategic choice,
    independent outcome, path, effect, or risk remains. A review-origin
@@ -149,7 +153,7 @@ with these exact values:
    meaning, affected paths and consequences, authority, validation and evidence
    dependencies, and Update-to-Plan-Review sequence. If any part is missing,
    fail admission and return it to the presiding Review Stage 2 or Governance
-   current-state confirmation without reconstructing or presenting an Update-owned
+   requalification without reconstructing or presenting an Update-owned
    briefing.
    Do not activate OpenSpec Explore. Load the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)
@@ -164,12 +168,22 @@ with these exact values:
 3. Invoke `openspec-update-change`, follow its artifact discovery and revision
    instructions, and reconcile every affected proposal, requirement,
    design, task, documentation, evidence, acceptance, dependency, risk, record,
-   and roadmap-trace surface. Edit only existing planning artifacts. Keep
-   corrected detailed meaning canonical in the initiated change and do not
+   and roadmap-trace surface. Edit existing planning artifacts, with only the
+   completed-glob child exception below. Keep corrected detailed meaning
+   canonical in the initiated change and do not
    bundle a roadmap edit to mirror it. Apply only the exact correction packet
    already dispositioned by Plan Review Stage 2. Preserve the roadmap trace and
    return the complete corrected plan to Plan Review under the shared review
    standard. Update does not assess or disposition roadmap consequences.
+   If an exact correction needs a missing child under an already-completed
+   schema glob and upstream Update cannot express it, resolve current Status,
+   schema artifact and supported instructions. Require exact correction
+   authority, satisfied dependencies, a concrete child path inside both the
+   existing glob and change root, absence and no collision, and no new top-level
+   artifact. Stop when instructions, containment, or `skip_specs` compatibility
+   are unresolved. Write only that child; reconcile affected existing plan
+   artifacts through upstream Update, check archive applicability, strictly
+   validate, and return to Plan Review. This grants no general file creation.
 4. Preserve stable labels and unaffected decisions. Stop for any unqualified
    consequence.
    Invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over
@@ -209,8 +223,11 @@ with these exact values:
 
 ## Writes, validation, and checkpoint
 
-- Edit only existing plan artifacts and lifecycle-appropriate
-  `plan-review.md`, `findings.md`, and `evidence.md` within the qualified set.
+- Edit existing plan artifacts, only an exact schema-qualified completed-glob
+  child when the exception above passes, and lifecycle-appropriate records
+  within the qualified set. Include incoming Review-owned record content in a
+  same-context checkpoint only after Operations qualifies it; do not change
+  Review's disposition.
   Do not implement, mutate roadmap strategy,
   review, accept, complete, archive, push, or publish.
 - Re-read affected plan coherence and run strict OpenSpec validation, focused
