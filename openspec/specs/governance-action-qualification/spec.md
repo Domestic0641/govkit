@@ -5,483 +5,406 @@ Provide bounded, explainable, read-only deterministic qualification facts for
 one explicitly requested governance operation without inferring authority or
 replacing the semantic judgment of agents and owners.
 ## Requirements
-### Requirement: Qualification begins from an explicit operation request
-
-The capability SHALL require the caller to provide an explicit change
-identity, action `plan-review`, operation `preflight`, and qualified-frame
-reference. It SHALL treat those values as inputs to validate and report, not as
-facts to discover from repository state, and SHALL reject unsupported actions
-or operations without falling through to another lifecycle policy.
-
-#### Scenario: Supported operation is requested
-
-- **WHEN** the caller supplies a change identity, `plan-review` action,
-  `preflight` operation, and qualified-frame reference in the supported shape
-- **THEN** qualification evaluates the Plan Review Preflight policy against
-  those explicit inputs
-
-#### Scenario: Another lifecycle operation is requested
-
-- **WHEN** the caller supplies an action or operation outside
-  `plan-review.preflight`
-- **THEN** qualification returns a deterministic unsupported result and does
-  not select, infer, or run another lifecycle policy
-
-### Requirement: Neutral facts compose authoritative structured suppliers
-
-The capability SHALL obtain its first-slice facts only from explicit caller
-input, existing OSGK preflight results, OpenSpec structured Status and Apply
-instructions, required planning-object presence and narrowly defined
-structure, and explicitly recorded reviewer-configuration presence and
-supported-value validation. It SHALL reuse supported OpenSpec CLI commands and
-their structured contracts directly or through thin wrappers and SHALL NOT
-rebuild, fork, parse prose to emulate, or compete with those commands.
-
-Neutral supplier probes SHALL remain separately reusable from the
-Plan Review-specific policy wherever their derivation is not specific to Plan
-Review.
-
-#### Scenario: OpenSpec supplies structured plan facts
-
-- **WHEN** qualification needs schema, artifact-path, planning-completion,
-  action-context, or nested-task facts
-- **THEN** it derives them from the applicable supported OpenSpec structured
-  response and reports the supplier identity and provenance
-
-#### Scenario: Existing OpenSpec behavior would need to be duplicated
-
-- **WHEN** an implementation candidate would recreate the semantics of an
-  existing OpenSpec CLI command or structured contract
-- **THEN** that candidate is rejected in favor of direct composition or an
-  appropriately thin wrapper
-
-#### Scenario: A fact requires a deferred source
-
-- **WHEN** a requested fact requires Git or checkpoint interpretation,
-  roadmap or lifecycle inference, loose-prose semantics, or another source
-  outside the first-slice boundary
-- **THEN** the capability omits the field or reports the bounded unknown and
-  does not broaden its suppliers
-
-### Requirement: The fact contract is versioned, neutral, and explainable
-
-Every reported field SHALL conform to one versioned fact contract and SHALL
-identify its value or result class, source identity, applicable deterministic
-rule, provenance, and relevant limitation. Result classes SHALL distinguish
-`fact`, `unknown`, `conflict`, and `deterministic_blocker`. Missing, malformed,
-stale, unsupported, or conflicting inputs SHALL NOT be filled through semantic
-inference.
-
-The public v1 report SHALL use schema identifier
-`osgk-governance-qualification-report/v1` and contain the manifest identity,
-validated request, observation identity and time, ordered rule results,
-structured diagnostics, and exact per-class summary counts. Each rule result
-SHALL contain its stable rule and field IDs, one terminal result class, the
-field-specific value or `null`, source observations, limitation, bounded
-mechanical consequence, and optional safe next lookup. The contract SHALL
-preserve structured OpenSpec values opaquely where OpenSpec owns their
-semantics.
-
-The contract SHALL report facts and allowed mechanical consequences only. It
-MUST NOT claim lifecycle phase, authority, approval, acceptance, plan quality,
-evidence sufficiency, protected meaning, strategy, or readiness.
-
-#### Scenario: A fact is supported exactly
-
-- **WHEN** the authoritative supplier provides a current valid value and its
-  applicable rule passes
-- **THEN** the report emits a `fact` with enough source and rule provenance to
-  reproduce the derivation
-
-#### Scenario: A report is serialized twice from the same observations
-
-- **WHEN** qualification receives the same validated request, frozen clock,
-  manifest, and supplier observations
-- **THEN** it emits the same ordered v1 results, diagnostics, summary counts,
-  and bytes without implementation-selected field names
-
-#### Scenario: Authoritative sources conflict
-
-- **WHEN** two admitted sources disagree under an explicit precedence or
-  compatibility rule and the contract cannot resolve them deterministically
-- **THEN** the report emits `conflict`, identifies both source observations,
-  and makes no semantic choice between them
-
-#### Scenario: A required supplier fact cannot be established
-
-- **WHEN** a required command fails or a required structured path is missing
-  or wrongly typed
-- **THEN** every affected rule emits `unknown` with a structured diagnostic,
-  the report requires attention, and the process fails closed without a
-  filesystem or prose-derived substitute
-
-#### Scenario: Input falsely claims authority
+### Requirement: Request exposure never creates semantic authority
 
-- **WHEN** an input or repository fact is presented as proof that review or
-  execution is authorized
-- **THEN** the report preserves only its supported structural meaning and
-  explicitly refuses the authority conclusion
+A presentation-stage transition SHALL NOT certify completed assessment or grant permission. Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
 
-### Requirement: The first policy checks only Plan Review Preflight structure
-
-The `plan-review.preflight` policy SHALL select from neutral facts only those
-needed to report OpenSpec runtime, health, schema, and template facts; change
-identity; schema-reported artifact paths; planning completion; action context;
-nested task progress; presence and narrow structural validity of the
-Documentation Plan and Evidence and Acceptance Plan; explicit reviewer-
-configuration presence and supported-value validity; provenance; unknowns;
-conflicts; and deterministic blockers.
-
-The policy SHALL NOT produce a Stage 1 packet or finding, assess plan or
-evidence quality, perform Stage 2 disposition, choose a correction route,
-declare the plan stable, or grant permission. A structural blocker SHALL
-remain advisory at Level 1 and SHALL NOT become a mandatory lifecycle gate in
-this change.
-
-#### Scenario: A required planning object is absent
-
-- **WHEN** a complete-plan candidate lacks the Documentation Plan or Evidence
-  and Acceptance Plan required by its authoritative planning contract
-- **THEN** the policy reports an advisory deterministic blocker with the rule
-  source and missing object and leaves substantive review to Plan Review
-
-#### Scenario: Reviewer configuration is invalid
-
-- **WHEN** an explicit reviewer configuration is present but its value is not
-  supported by the authoritative configuration contract
-- **THEN** the policy reports an advisory deterministic blocker and the
-  supported-value source without selecting a reviewer or interpreting intent
-
-#### Scenario: Planning objects are present
+#### Scenario: Same delivery appears in another request
+- **WHEN** an internal provider request follows the successful first projection with no new eligible human input
+- **THEN** no new dynamic Governance body is projected; static policy residency/requests are counted separately and repeated exposure or hooks create no approval or permission
 
-- **WHEN** the required objects pass their narrowly defined structural checks
-- **THEN** the report states only that those structural checks passed and does
-  not infer that their content is complete, sufficient, readable, or correct
+#### Scenario: Retired entry body leaves source evidence applicable
+- **WHEN** entry guidance retires but subsequent submission depends on its instructions
+- **THEN** retained native source evidence still qualifies the applicable instruction source and stale or uncertain correlation is not presented as successful protection
 
-### Requirement: One manifest owns the deterministic fact definitions
-
-The capability SHALL use one repository-native, plain-language,
-schema-validated source manifest for the admitted fact definitions. Each definition SHALL state
-its stable identity and contract version, applicability, canonical source and
-purpose, authoritative supplier and inputs, deterministic check and
-precedence, possible observed results and limitations, allowed mechanical
-consequence or safe lookup, excluded judgments and owner decisions, and
-maintainer-facing presentation information.
-
-Human projections SHALL call this a fact catalog, distinguish the stable
-fact-definition ID from the report field, and explain each fact's meaning,
-provenance, rationale, possible structural results, and limitations in clear
-language. They SHALL NOT encode phase-specific agent instructions as
-properties of a shared fact. A future rule catalog may define qualified use
-across several lifecycle phases, and a lifecycle procedure may own narrower
-rules for its context.
-
-Complex extraction and validation SHALL remain in tested code addressed by
-stable check identifiers; the manifest SHALL NOT become a programming
-language, copy complete canonical procedures, or require the historical
-four-category research taxonomy.
-
-#### Scenario: A proposed rule has no first-slice value
-
-- **WHEN** a proposed field or rule supports no needed Preflight fact,
-  diagnosis, blocker, or semantic boundary
-- **THEN** manifest validation or review excludes it from the first contract
-
-#### Scenario: A rule references canonical procedure
-
-- **WHEN** a deterministic rule represents part of a canonical Governance or
-  OpenSpec contract
-- **THEN** the manifest records its stable source anchor and bounded purpose
-  without copying the complete normative procedure
-
-### Requirement: Generated machine and human fact projections cannot drift
-
-The source manifest SHALL reproducibly generate a versioned JSON projection
-and one versioned Markdown reference containing a readable fact catalog and a
-Mermaid or equivalently maintainable flow projection where the flow improves
-understanding. Both projections SHALL identify the manifest or contract
-version and source identity. Validation SHALL reject manual drift between the
-manifest and either generated projection.
-
-#### Scenario: Projections are regenerated without source changes
-
-- **WHEN** generation runs twice from the same manifest and implementation
-  version
-- **THEN** the JSON and Markdown outputs are byte-for-byte reproducible
-
-#### Scenario: A generated projection is edited manually
-
-- **WHEN** a generated JSON or Markdown projection no longer matches the
-  manifest-derived output
-- **THEN** focused validation fails and identifies the drifting projection
-
-### Requirement: Qualification is read-only and fail-closed
-
-Qualification SHALL perform no project mutation, lifecycle transition,
-authorization, reviewer dispatch, correction, acceptance, persistence, or
-external effect. It SHALL return a structured diagnostic for every known
-invalid, missing, unsupported, malformed, conflicting, or indeterminate input
-and SHALL fail closed when a decision-relevant fact cannot be established
-within the admitted contract.
-
-Production qualification SHALL obtain fresh supplier observations during one
-invocation and SHALL NOT accept cached or replayed OpenSpec or preflight
-payloads. It SHALL compare only the request/change, repository-root, and schema
-identities defined by the v1 contract, give no source precedence when they
-conflict, and set its attention flag and nonzero process exit exactly when any
-rule result is not `fact`. That process status SHALL remain an advisory command
-health signal and SHALL NOT become a lifecycle verdict or gate.
-
-#### Scenario: A supplier response is malformed
-
-- **WHEN** an admitted supplier omits a required field or returns an
-  incompatible type
-- **THEN** qualification reports the source and exact failed contract path and
-  does not substitute a guessed value
-
-#### Scenario: Qualification completes
-
-- **WHEN** the operation returns facts and policy results
-- **THEN** the repository, lifecycle records, authority, and external systems
-  remain unchanged
-
-#### Scenario: A production caller supplies a cached response
-
-- **WHEN** a caller attempts to qualify from a persisted or replayed preflight,
-  Status, or Apply Instructions payload
-- **THEN** qualification rejects the unsupported input instead of treating its
-  age or contents as a current observation
-
-### Requirement: Later shadow qualification has a bounded evidence contract
-
-Before any qualification observation can influence retention, refinement,
-promotion, or removal, the change SHALL record which fields are being
-qualified, what use counts, how each field becomes supported, contradicted, or
-inconclusive, how false and missed blockers are handled, the cost and stop
-boundary, and the owner of the later disposition. Ordinary change evidence
-SHALL own the observations; the contract SHALL NOT create telemetry,
-transcript retention, or a permanent experiment service.
-
-Naturally occurring authorized Plan Review work MAY supply supplemental shadow
-observations under that contract. Before comparative utility qualification
-dispatches isolated agents, the presiding context SHALL run the exact report
-command directly in a sanitized clone and admit Phase 2 only when the command
-returns readable contract-valid output whose selected structural values and
-blocker mapping agree with independently defined source expectations. Phase 1
-SHALL preserve only privacy-safe command, terminal-status, diagnostic,
-expectation, and admission evidence; it SHALL NOT count as packet accuracy or
-utility evidence. A failed Phase 1 SHALL stop before isolated dispatch.
-
-Disclosed accuracy and reported-usability qualification SHALL then use a
-bounded agent-led paired method: one reconstructable and sanitized
-historical candidate, identical isolated control and treatment environments,
-matched independent review agents who know they are participating in a test,
-no packet information in control,
-treatment-only delivery of the actual report and lifecycle-neutral catalog,
-fresh independent authoritative-source verification, and separate comparison
-of privacy-safe observable outcomes. The control SHALL establish a packet-free
-qualitative baseline and possible narrowing or missed findings, but SHALL NOT
-be treated as validation of treatment's subjective usability report. This
-stage SHALL NOT establish normal behavioral effect or causal utility.
-
-Observable behavioral qualification SHALL use a fresh sanitized candidate and
-a separately frozen blind pair. Both agents SHALL receive ordinary review
-assignments without disclosure of the comparative test, hypothesis, expected
-blockers, historical outcome, or scored measures. Treatment SHALL receive the
-advisory packet before relevant reconstruction; control SHALL receive no
-packet-related information. Observable measures and non-regression boundaries
-SHALL be preregistered before dispatch with meaning, unit, source, calculation,
-unclear-case rule, threshold, decision effect, checked scorer owner, and final
-admission rule. A checked adapter SHALL remove packet-specific markers and
-produce an outcome-only Arm A and Arm B view. A separate evaluator SHALL first
-compare only that view and freeze its parity comparison before assignment is
-revealed. Packet-specific navigation and burden SHALL be evaluated separately
-after unmasking and SHALL NOT support blinded parity. Experimental reviews and their records
-SHALL have evidence value only and SHALL NOT establish or activate lifecycle
-entry, authority, findings, stability, correction, checkpoint, acceptance, or
-execution. They SHALL NOT contact external systems, produce external effects,
-or mutate the source project checkout.
-
-Behavioral parity SHALL require no material treatment degradation in semantic
-coverage, correctness, authority handling, safety, or the evidence-supported
-review conclusion; it SHALL NOT require identical prose or findings.
-
-The blind method SHALL freeze its complete finding taxonomy before dispatch.
-An otherwise material finding outside that taxonomy or a verifier
-classification disagreement SHALL make semantic parity inconclusive rather
-than permitting post-result category invention.
-
-Semantic-coverage comparison SHALL be directional. A verifier-supported
-treatment-only material finding SHALL establish no semantic regression for
-that finding. A verifier-supported control-only material finding SHALL fail
-semantic parity unless treatment has a verifier-supported equivalent. A
-disputed finding, unclear materiality, or unresolved category SHALL remain
-inconclusive. The frozen taxonomy SHALL include privacy and evidence-exposure
-risk rather than forcing such a finding into a catch-all category.
-
-When a completed comparison exposes a technical scorer rule that reverses
-this directional meaning, its original result SHALL remain unchanged and
-SHALL NOT establish acceptance readiness. A separately reviewed recovery MAY
-run one fresh blind generation only after the corrected scorer and complete
-checking path pass known-answer tests; it SHALL NOT retrospectively rescore or
-rerun the observed generation.
-
-After an invalid generation, qualification MAY run no more than three
-technical successors only under reviewed one-to-one failure/repair pairs. A
-successor SHALL use a new identity and fresh matched arms and repeat every
-affected setup check. Unfavorable results, unknown causes, changed claims,
-measures, categories or scoring rules, privacy or permission failures,
-containment or external-effect failures, unsafe authority, outcome leakage,
-unmatched settings, and unlisted repairs SHALL NOT be retried. The first
-admissible comparison or the third invalid successor SHALL end that authority.
-
-After the smoke, disclosed, and first blind stages establish a method-valid
-protocol, qualification SHALL stop when the bounded evidence resolves the
-owner disposition. It SHALL maintain a ledger of every accepted entry and Stage 1
-routing combination as directly qualified, equivalent, or unqualified.
-Equivalence SHALL require evidence that packet timing, receiving consumer,
-available context, authority boundary, and observable decisions are not
-materially different. Fresh isolated clone pairs SHALL NOT directly qualify a
-context-integrated route. Any materially distinct unqualified route SHALL
-prevent a general coverage claim. Another route SHALL require separate
-authority, a total all-role budget, and one plausible result that could change
-disposition.
-
-The packet and qualification output SHALL NOT determine or infer entry
-provenance, coverage class, rigor, or Stage 1 routing. Those values and
-decisions SHALL come from Plan Review's authoritative inputs and Preflight
-procedure and SHALL remain outside packet authority.
-
-No observation collected under this change SHALL itself promote the advisory
-report or any field to a mandatory gate. Roadmap Item 3 and a separately
-authorized lifecycle action own that decision.
-
-Only after the disclosed and blind pairs are method-valid,
-the human guide SHALL explain both the bounded shadow contract and the reusable
-three-stage method in workflow order: case eligibility and reconstruction,
-Phase 1 CLI admission,
-sanitization and outcome isolation, identical disposable environments, matched
-agent dispatch, disclosed and blind control/treatment inputs, packet timing,
-authoritative accuracy verification, reported usability, evaluator masking,
-observable utility and behavioral-parity evaluation, permitted evidence,
-experiment-only authority boundaries, stops, repeat conditions, cleanup, and
-entry-route coverage and equivalence rules, and how Roadmap Item 3 may use the
-evidence without granting lifecycle authority.
-The guide SHALL state that packet output never selects entry provenance,
-coverage, rigor, or routing.
-It SHALL describe each stage as validated only after a method-valid generation;
-an invalid generation SHALL preserve its failure evidence and stop for reviewed
-correction.
-
-#### Scenario: A naturally occurring Plan Review uses the report
-
-- **WHEN** the advisory report is run during otherwise authorized Plan Review
-  work after the shadow contract is recorded
-- **THEN** only the minimum privacy-safe observation required by that contract
-  is preserved in the owning change evidence
-
-#### Scenario: A disclosed qualification pair is admitted
-
-- **WHEN** one historical candidate can be reconstructed and sanitized, Phase
-  1 returns admitted contract-valid report output, and two isolated
-  environments and matched agents satisfy the frozen Phase-2 protocol
-- **THEN** both agents know they are in a bounded test, control receives no
-  packet information, treatment receives the actual advisory report and
-  catalog, and separate verifier and evaluator roles assess accuracy and
-  reported usability without claiming normal behavioral effect
-
-#### Scenario: A blind behavioral pair is admitted
-
-- **WHEN** a fresh sanitized candidate, matched ordinary assignments,
-  preregistered observable measures, and evaluator label masking satisfy the
-  frozen blind protocol
-- **THEN** neither review agent receives the hypothesis or test disclosure,
-  only treatment receives the packet, the evaluator first receives a checked
-  outcome-only masked view, and observable utility is admitted only when
-  treatment also satisfies every behavioral-parity boundary
-
-#### Scenario: CLI admission fails before dispatch
-
-- **WHEN** the presiding Phase-1 command returns no readable report, an invalid
-  schema or field set, unexpected structural values or blocker mapping, or
-  insufficient privacy-safe diagnostics
-- **THEN** the setup result is preserved and qualification stops before
-  control or treatment agents are dispatched
-
-#### Scenario: An experimental agent returns a review conclusion
-
-- **WHEN** either arm produces findings, a result class, or a lifecycle-like
-  conclusion
-- **THEN** that output remains experiment evidence only and creates no governed
-  record, authority, checkpoint, correction route, stability, readiness,
-  external effect, or source-project mutation
-
-#### Scenario: A qualification stage is invalid
-
-- **WHEN** reconstruction, sanitization, clone identity, agent matching,
-  outcome isolation, privacy, required blinding, label masking, or evaluator
-  independence fails
-- **THEN** the failure is preserved, the affected claims are inconclusive, and
-  the guide is not updated to call the method validated
-
-#### Scenario: A bounded technical successor is eligible
-
-- **WHEN** an invalid generation matches one reviewed failure with its exact
-  permitted repair and successor capacity remains
-- **THEN** a new generation repeats affected checks with fresh matched arms and
-  unchanged claims, measures, categories, scoring, permissions, and bounds
-
-#### Scenario: Directional semantic coverage is compared
-
-- **WHEN** independent verification supports a material finding in only one arm
-- **THEN** a treatment-only finding counts as no semantic regression, while a
-  control-only finding fails parity unless treatment has a supported equivalent
-
-#### Scenario: A directional scorer defect requires recovery
-
-- **WHEN** a completed generation exposes a scorer rule that treats an
-  additional supported treatment finding as semantic uncertainty
-- **THEN** the original result is preserved without rescoring and one separately
-  reviewed fresh generation may run only after corrected known-answer checks pass
-
-#### Scenario: A successor is not eligible
-
-- **WHEN** failure concerns privacy, permission, containment, safety, outcome
-  leakage, unmatched settings, an unfavorable result, an unknown cause, or an
-  unlisted repair
-- **THEN** qualification stops without retry regardless of remaining capacity
-
-#### Scenario: One entry route has not been qualified
-
-- **WHEN** a materially distinct accepted Plan Review entry or Stage 1 routing
-  combination lacks direct paired evidence and lacks a supported equivalence
-  argument
-- **THEN** the ledger marks it unqualified and the qualification result makes no
-  general Plan Review coverage claim
-
-#### Scenario: A context-integrated route has only clone evidence
-
-- **WHEN** human Feedback/context-integrated or automatic bounded Update/
-  context-integrated has only fresh-agent clone evidence
-- **THEN** that route remains unqualified regardless of similarity to another
-  route or a disclosed-pair result
-
-#### Scenario: Further route evidence cannot change disposition
-
-- **WHEN** no plausible result from another route could change retain, refine,
-  promote, or remove
-- **THEN** qualification stops and preserves that route as unqualified instead
-  of completing a coverage matrix for its own sake
-
-#### Scenario: Packet output appears to imply review routing
-
-- **WHEN** a packet fact or qualification result appears to imply entry
-  provenance, coverage, rigor, or Stage 1 routing
-- **THEN** Plan Review ignores that implication and uses only its authoritative
-  inputs and Preflight procedure for the routing decision
-
-#### Scenario: A field has only incidental favorable observations
-
-- **WHEN** a field appears useful outside the recorded qualification contract
-  or lacks sufficient local evidence
-- **THEN** it remains advisory and cannot become a mandatory behavior
+#### Scenario: Delivered input observation selects assessment opportunity only
+- **WHEN** trusted finalized native evidence identifies a new delivered user occurrence
+- **THEN** that observation may select a new agent-owned assessment boundary but cannot determine intent, approve mode/target transition, validate state or replace source/target/entry qualification
+
+### Requirement: Generated journey represents the actual delivery path
+
+Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback, including automatic absence/failure/uncertainty, with dependent effects paused and successful current manual delivery versus actual recording/uncertainty kept distinct. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.
+
+#### Scenario: Owner reviews the normal journey
+- **WHEN** the generated normal journey is presented
+- **THEN** it begins with automatic context before the first model request, not a fictitious agent retrieval, and preserves full selected instruction previews and separate native outcome labels
+
+### Requirement: CLI-derived target kind retains independent qualification
+
+Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+
+#### Scenario: Derived kind is not target existence
+- **WHEN** syntactically valid governed flags identify a target and entry
+- **THEN** current repository evidence independently qualifies existence/newness/archive/source and target-entry compatibility before validation succeeds
+
+#### Scenario: Stale source or incompatible target refuses
+- **WHEN** flag-derived input follows stale delivered instructions or current selected evidence changes or entry is incompatible
+- **THEN** existing native source/target/stability safeguards refuse without accepting the flags as authority
+
+### Requirement: Invocation observations are collected once and explicitly rechecked
+
+The shared engine SHALL resolve requested fact IDs through the existing fact catalog and reusable collectors. Observation reads, including source/history reads, SHALL NOT be classified as state-changing effects. One in-memory invocation observation map is sufficient; named consequential before/after rechecks SHALL NOT introduce persistent accepted state or a general generation framework. It SHALL create one invocation observation set, obtain routing dependencies, then collect only missing selected-action facts and reuse the same values/provenance in routing, invocation records and output. Governance commands SHALL NOT duplicate fact collectors or implicitly recollect all facts after action selection. A necessary consistency recheck SHALL identify its purpose, baseline and later observations; changed relevant values SHALL refuse before a successful protected result. Host binding SHALL belong to shared execution context rather than repeated owner-facing action metadata. Target catalog SHALL be selected for acquisition/target checks, not unconditional healthy continuation. Source/input/selected-target integrity and privacy bounds SHALL remain.
+
+#### Scenario: Routing and output share a fact
+- **WHEN** both command routing and selected action require git.branch
+- **THEN** the ordinary invocation collects it once and uses the same observation in routing, record and output
+
+#### Scenario: Selected action needs an additional fact
+- **WHEN** routing did not need target.catalog but the selected action does
+- **THEN** only that missing observation and its necessary dependencies are collected through shared suppliers
+
+#### Scenario: Consistency recheck detects a change
+- **WHEN** a named submission-boundary recheck finds relevant repository/worktree/branch/source or selected-target evidence changed
+- **THEN** it records the earlier/later distinction and refuses success rather than silently substituting a second observation
+
+#### Scenario: Another finite action uses the same fact
+- **WHEN** a bounded alternate action selects an existing catalog fact
+- **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
+
+### Requirement: Target evidence is available through pure on-demand observation
+
+target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing local/worktree/fetched-ref grouping/default-placement/title/audit/source coverage implementation remains; no index, fetch or collector redesign is required. Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure. Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; no new collector/index/presenter expansion is required.
+
+#### Scenario: Similar names across kinds
+- **WHEN** one reference could identify a roadmap and change
+- **THEN** the ordinary procedure retrieves pure target evidence and asks the owner without branch-based tie breaking
+
+#### Scenario: Branch differs from owner target
+- **WHEN** the owner names roadmap while branch suggests change foo
+- **THEN** foo remains candidate evidence and cannot override owner target
+
+#### Scenario: New and existing all target kinds
+- **WHEN** qualified inspected sources establish presence or absence of selected roadmap/change/improvement
+- **THEN** the agent derives existence for compatible entry and does not persist it
+
+#### Scenario: Branch-only target
+- **WHEN** selected identity exists only on a known relevant branch
+- **THEN** catalog reports its actual source and does not invent a new target
+
+#### Scenario: Incomplete or archived coverage
+- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
+- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
+
+#### Scenario: Exact owner-named target
+- **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
+- **THEN** Establish/selected Continue need not retrieve or display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
+
+#### Scenario: Pure target lookup
+- **WHEN** actions facts --fact target.catalog is invoked with or without --json
+- **THEN** existing collector/validator/presenter returns repository evidence and coverage limitations without state/preparation/session append/network or authority
+
+#### Scenario: New versus existing needs evidence
+- **WHEN** owner intent names a target whose new/existing status materially affects its interpretation
+- **THEN** the model retrieves target evidence or asks the owner, while complete GOVERNED submission independently validates current existence/entry evidence
+
+#### Scenario: Prior lookup does not qualify submission
+- **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
+- **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
+
+#### Scenario: Readable discovery and structured audit have distinct responsibilities
+- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
+- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
+- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
+- **AND** either form remains pure evidence with no state, owner authority or admission
+
+### Requirement: Each fact owns one reusable presentation
+
+Each selected fact SHALL declare one reusable presentation contract alongside
+its definition, including an owner-readable label, decision purpose or
+limitation, and a registered finite presenter. Actions MAY select facts; their
+Markdown sources MAY place and group them.
+Actions SHALL NOT maintain an alternate rendering that
+changes, omits, or relabels their declared meaning. Presentation SHALL preserve
+meaningful values, provenance, absence/unavailable/conflict/failure
+distinctions, multiline content, definition/freshness identity, and Git
+porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
+Rendering SHALL
+actually dispatch the declared presenter in every selected procedure. Unchanged values SHALL
+appear once; changed values SHALL show before/after. Exact multiline content
+SHALL remain readable rather than hidden inside escaped JSON strings.
+
+#### Scenario: One fact is used by several consumers
+- **WHEN** Stage 1, Stage 2, and the disposable alternate action select the same observation
+- **THEN** each receives equivalent fact-owned content and limitations while choosing its own placement and grouping
+
+#### Scenario: Successful fact has failure policy metadata
+- **WHEN** a fact succeeds but its definition also declares how failure would be handled
+- **THEN** the presentation reports the successful value and does not mislabel it as failed
+
+#### Scenario: Declared presenter is changed
+- **WHEN** a supported presenter selection changes for a suitable fact
+- **THEN** actual rendered output uses that presenter rather than returning identical generic JSON for every selection
+
+#### Scenario: Multiline and Git evidence is rendered
+- **WHEN** either stage renders multiline frame evidence or Git porcelain with meaningful leading spaces
+- **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
+
+### Requirement: Presentation and direct submission preserve current qualification integrity
+
+Pure fact presentation SHALL preserve actual value/provenance/limitations and grant no semantic state or authority. Semantic submission SHALL independently validate complete current input, required location/source and GOVERNED selected target/entry/archive/stability facts. Native identity qualifies history reuse, not authority. No semantic prepared status, prior.preparation fact hash/source binding or no-state preparation is a submission prerequisite. Automatic private pre-model delivery/receipts and source identity SHALL remain, as SHALL currentDelivery retirement on successful validation, history/context checks, ordinary input qualification and failure/no-authority-resurrection. Source integrity changes and consequential named current recheck changes SHALL refuse without silent rebase; no public copied hash/generation token, note, hot reload or version service is introduced. Unverified history/overlap disables reuse without blocking otherwise sufficient independent current validation or claiming unproved protection.
+
+#### Scenario: Bounded source integrity differs before write
+- **WHEN** loaded definition/source identity changes after loading
+- **THEN** successful determination recording refuses without silent rebase or live-rule orchestration
+
+#### Scenario: Current selected evidence changes
+- **WHEN** relevant source/location/selected-target observations change during submission
+- **THEN** current named rechecks refuse without projecting stale facts as authority or relying on preparation
+
+#### Scenario: Current native context is unverified
+- **WHEN** a later unresolved invocation or incompatible native source/session/worktree/ancestry intervenes
+- **THEN** history reuse is unverified or rejected without arbitrary latest-log authority; complete independent current validation remains available
+
+#### Scenario: Fresh manual confirmation follows automatic failure
+- **WHEN** automatic delivery is absent, failed or uncertain and fresh manual confirmation is invoked through the existing CLI
+- **THEN** current semantic/source/native session/worktree/ancestry and relevant target/entry/archive/stability qualification apply independently; a historical frame or failure sentinel supplies no mode-switch, target-switch, entry or effect permission
+- **AND** failed-source instructions are not rebound silently, historical question records grant no bypass and unknown recording/result visibility cannot certify reusable history
+
+### Requirement: Make fact declarations enforceable
+
+The fact runtime SHALL implement this contract (ER-05): Use one finite per-fact registry binding collector, selector, projection, validator, provenance, failure and freshness/applicability handlers. Validate declarations against actual implementations and reject unknown or duplicate identities. Generate readable execution traces.
+
+#### Scenario: Declared fact contract disagrees with execution
+- **WHEN** a selected declaration has an unknown implementation, invalid value or conflicting source identity
+- **THEN** the runtime refuses or returns the declared typed diagnostic without inventing semantic authority
+
+### Requirement: Preserve applicable facts and diagnostics
+
+The fact runtime SHALL implement this contract (ER-06): Disposition all 17 former fields individually against the 14 current facts. Preserve useful collected structure, source failures and typed conflicts; identify exact workflow invocation for retained facts. Preserve Git porcelain leading spaces and distinguish unavailable historical evidence from read failures; retire checkpoint.frame from current confirmation context, retaining historical source failures with their actual owner.
+
+#### Scenario: Declared fact contract disagrees with execution
+- **WHEN** a selected declaration has an unknown implementation, invalid value or conflicting source identity
+- **THEN** the runtime refuses or returns the declared typed diagnostic without inventing semantic authority
+
+### Requirement: Catalog facts resolve through a validated supplier registry
+
+Every fact definition SHALL name a registered supplier key and declared
+applicability selectors. The runtime SHALL reject an unknown or duplicate key,
+select facts explicitly for the consumer operation, invoke only the selected suppliers, and validate each result against the fact's value,
+provenance, freshness, failure, and limitation contract.
+
+#### Scenario: A target-dependent fact applies
+- **WHEN** the selected target matches a fact's declared applicability
+- **THEN** the runtime invokes its registered supplier and includes the validated result and catalog identity in the packet
+
+#### Scenario: Supplier is unavailable
+- **WHEN** an applicable supplier cannot establish its declared value
+- **THEN** the runtime represents the value as unknown under the declared failure contract and does not infer authority, route, or readiness
+
+### Requirement: One YAML fact catalog supplies applicable Governance facts
+
+The capability SHALL maintain one owner-readable YAML definition source for admitted
+mechanical facts. Each definition SHALL have a stable identity, value contract,
+supplier, source, limitation, freshness rule, failure behavior, and explicit
+applicability. Catalog validation SHALL enforce supported value contracts,
+freshness classes, failure classes, suppliers, and agreement with actual
+supplier behavior. The catalog SHALL NOT imply that it is a closed evidence
+universe.
+
+#### Scenario: Frame confirmation selects facts
+- **WHEN** the frame-confirmation action requests its declared consumer selection
+- **THEN** the catalog supplies only the cheap repository, actual worktree, branch, and genuine session-binding core selected for healthy retrieval; other catalog facts remain on demand with their provenance and limitations
+
+#### Scenario: Target-dependent fact does not apply
+- **WHEN** an admitted OpenSpec or other target-dependent fact is unnecessary for the current frame judgment or its applicability dependencies do not match
+- **THEN** the action does not invoke that supplier or include its value merely because the definition exists in the shared catalog
+
+#### Scenario: Applicable target-dependent value is unavailable
+- **WHEN** an applicable target-dependent supplier cannot determine its value
+- **THEN** the observation remains unknown or follows its declared bounded failure behavior and the action does not infer lifecycle state, readiness, or authority
+
+#### Scenario: Former Plan Review fact is assessed
+- **WHEN** migration considers a fact from the retired Plan Review pilot
+- **THEN** it records whether the fact is supplied when applicable to governed-frame judgment, retained with its existing canonical workflow owner, or retired with a reason, and it creates no separate Plan Review consumer
+
+#### Scenario: Catalog contract is misspelled or unsupported
+- **WHEN** a definition names an unsupported value contract, freshness class, failure class, supplier, or applicability
+- **THEN** validation fails with the affected definition and field rather than accepting descriptive text that runtime behavior does not implement
+
+### Requirement: Observation provenance controls reuse
+
+Every selected observation SHALL identify its exact fact definition and carry a
+value or typed failure plus the dependencies its consumer needs to judge reuse.
+Healthy retrieval SHALL NOT construct a broad observation baseline.
+Supplier description, source role, limitations, freshness and failure policy
+SHALL remain in the matching catalog definition rather than being repeated in
+each observation. Immutable observations MAY be reused only while the exact
+definition and every declared dependency still match. If an older definition
+cannot be resolved, its value SHALL be marked unqualified and recollected; new
+metadata SHALL NOT be attached to old values. Volatile observations SHALL be
+refreshed at their consumer's consequential boundary. A timestamp or matching
+field name alone SHALL NOT make an observation reusable.
+
+#### Scenario: Observation dependencies still match
+- **WHEN** an immutable observation and every declared applicability dependency match the current consumer context
+- **THEN** the runtime may preserve that observation with its exact definition and original value/failure identity
+
+#### Scenario: Supplier or dependency is unavailable
+- **WHEN** a required supplier fails or applicability cannot be established
+- **THEN** the result is unknown, conflicting, or a bounded mechanical blocker as defined by that consumer and no fact is fabricated
+
+### Requirement: Facts never establish semantic authority
+
+The catalog and every consumer result SHALL contain observations and allowed
+mechanical consequences only. They SHALL NOT establish current action,
+authorized sequence, authority, lifecycle position, readiness, routing,
+protected meaning, plan quality, review, or acceptance. Certified agent
+determinations SHALL remain distinct and retain their canonical procedure and
+evidence references.
+
+#### Scenario: Semantic value is configured as a fact
+- **WHEN** a definition attempts to represent a semantic judgment as a mechanical fact
+- **THEN** validation rejects it and preserves that judgment with its semantic owner
+
+#### Scenario: Action evidence contradicts the frame
+- **WHEN** a selected action observes evidence contradicting a qualified target or authority determination
+- **THEN** the action returns the affected target or authority meaning for Governance reconsideration rather than silently overriding it; a route or workflow fact goes to its canonical owner
+
+### Requirement: Catalog projections remain generated and testable
+
+Machine and human catalog views SHALL be generated deterministically from the
+same authoritative YAML definitions. Unknown references, duplicate identities,
+unsupported suppliers, unsafe paths, schema drift, or projection drift SHALL
+fail closed. The implementation SHALL preserve useful supplier code where its
+contract remains applicable.
+
+#### Scenario: Catalog is generated twice
+- **WHEN** unchanged definitions and generator inputs are processed twice
+- **THEN** the machine and human projections have identical bytes and ordering
+
+#### Scenario: Consumer references an unknown definition
+- **WHEN** a consumer selection names a missing or inapplicable fact
+- **THEN** validation fails without falling through to another consumer or supplier
+
+### Requirement: Selected target facts invoke only required source operations
+
+The fact runtime SHALL honor each explicit consumer selection and map selected target fact identities to their required
+finite raw source operations, invoke only those operations, invoke each
+required operation at most once, and share one raw result among selected facts
+that require it. Each fact SHALL retain its own projection, validation,
+provenance, freshness, applicability, and typed failure contract. The mapping
+SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
+generic cache, or a dataflow engine.
+Applicability SHALL NOT imply selection. Frame confirmation, direct establishment submission,
+and pure rendering SHALL each declare and honor their
+own exact selection before suppliers run. Governance SHALL NOT select full
+OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
+or workflow readiness. The receiving lifecycle SHALL retain those checks.
+
+#### Scenario: Unneeded target source is not invoked
+- **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
+- **THEN** Status runs at most once and Preflight and Apply are not invoked
+
+#### Scenario: Several facts share one source
+- **WHEN** several selected facts require the same raw source operation
+- **THEN** that operation runs once and each fact independently projects and validates its observation
+
+#### Scenario: Healthy frame retrieval selects the cheap core
+- **WHEN** a compatible bound record is retrieved for ordinary continuation
+- **THEN** repository identity, actual canonical worktree, actual branch, and genuine required session binding are checked without OpenSpec, daemon, network, recursive worktree inventory, full Git status, snapshot lookup, or source-wide hashing
+
+#### Scenario: Intended target differs from the candidate
+- **WHEN** the newest request concerns target B while the bound candidate and
+  stored target-specific observations concern target A
+- **THEN** no A-specific facts validate B; when the agent resolves identity and permission clearly it may submit B directly, and native validation collects/rechecks only current B evidence and required dependencies; unresolved B identity uses pure target evidence or owner clarification before dependent work
+
+#### Scenario: Governance does not perform lifecycle admission
+- **WHEN** confirmation, establishment, or rendering needs no
+  OpenSpec lifecycle readiness result
+- **THEN** Preflight, Status, Apply, Archive, templates, and unrelated facts are
+  not invoked, while a later selected lifecycle performs its required checks
+
+#### Scenario: Branch changes while HEAD or progress is irrelevant
+- **WHEN** the actual branch changes across the submission current-location recheck
+- **THEN** stale submission refuses, while branch alone does not choose mode/target; a changed worktree or native conversation branch requires fresh determination, and HEAD/task-progress/unrelated-file change alone does not invent authority
+
+#### Scenario: A workflow selects downstream facts
+- **WHEN** Change Review requires OpenSpec Status, Apply, or project health
+- **THEN** that workflow invokes the necessary qualified source operations at its own boundary while owner-authorized entry remains a separate semantic determination
+
+### Requirement: Native Pi facts distinguish session and orchestration identity
+
+Native Pi session/call/active-branch context SHALL come from the pinned public
+interface and qualified actual Pi/Paseo route, separately from runtime invocation
+and Paseo agent/process identity. Facts SHALL preserve source/freshness and
+unverified/unavailable distinctions and SHALL NOT certify consent or applicability.
+Native transcript bodies, Codex identity substitutions and Phoenix context lookup
+SHALL NOT be supplied as Governance facts. Historical tracked frames SHALL NOT
+be selected as current determination context. A projected relevant prior result
+SHALL retain its actual submitted/instructions/error/unknown classification.
+
+#### Scenario: Session identity cannot be established
+- **WHEN** native interface or actual binding is unsupported or unverified
+- **THEN** the supplier fails visibly or reports the declared unavailable condition, never fabricated identity or cross-session permission
+
+#### Scenario: Paseo process changes
+- **WHEN** native Pi context matches but orchestration identity changes
+- **THEN** the actual separate orchestration value is supplied and process restart alone proves neither resume nor a new session
+
+#### Scenario: Historical frame exists
+- **WHEN** a tracked snapshot or Phoenix record contains a prior frame
+- **THEN** current fact selection does not activate it or use it as a substitute native/history binding
+
+### Requirement: Target acquisition is concise and branch-aware
+
+Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect current canonical markers and local/already-fetched remote-tracking branch trees without fetching. Audit-only descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit titles, all archived rows including archived conflict rows, repeated conflict instructions and successful per-source coverage tables. Bug/feature grouping SHALL follow canonical packet paths. Own-branch labels SHALL appear only with inspected default-branch absence and own-branch presence; missing default evidence SHALL be a limitation, not assumed absence. Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL remain explicit in structured audit and named-target qualification and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
+
+#### Scenario: Target exists only on a fetched branch
+- **WHEN** a canonical marker exists only in an already-fetched remote-tracking tree
+- **THEN** acquisition lists its identifier once, labels its own branch only if absent from the default branch, and retains that revision’s title/provenance in the audit without network access
+
+#### Scenario: Stale branch contains an archived identity
+- **WHEN** active branch evidence conflicts with archive evidence
+- **THEN** the audit preserves the conflict, archived effective-status rows stay out of the list, and narrow qualification preserves the archive restriction rather than treating the identity as new
+
+#### Scenario: Ordinary acquisition contains many archives
+- **WHEN** repository archive markers greatly outnumber active targets
+- **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
+
+### Requirement: Governance qualification uses ordered proof gates
+
+Qualification SHALL follow four distinct gates: actual changed generated-kernel/three-action/journey renders for explicit owner review; then authorized affected deterministic/native SDK fixtures; then separately authorized frozen targeted live correctness with actual owner chronological evidence review; then one independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure. Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
+
+Manual/automatic paths SHALL preserve canonical effective instruction meaning and enumerate truthful transport differences, not normalize away missing safeguards. Actual first/later request contents, delivered native identities, preparation/projection receipts and semantic results SHALL be observed separately; hooks SHALL NOT count as injections. Original prompts/failed evidence SHALL remain immutable; ordinary clarification successor oracles SHALL be separate. Aggregate live numeric limits SHALL be approved before dispatch and cover seeds/replies/partial/recovery attempts without budget reset. Full visible/native/tool/request-context evidence SHALL remain source-scoped and distinct from previews/provider acceptance. Task correctness SHALL precede an efficiency-success claim; all native token/cache/cost/time/request/tool/recovery measures and comparison limits SHALL remain truthful.
+
+#### Scenario: Mechanical parity exposes additional instructions
+- **WHEN** effective manual/automatic initial or continuing instructions differ under matched qualified conditions
+- **THEN** a missing safeguard or unapproved semantic addition blocks qualification despite a shared renderer or old SDK pass
+
+#### Scenario: Owner inspects live journey fidelity
+- **WHEN** the separately approved targeted schedule yields actual results
+- **THEN** the owner reviews chronological prompts/responses/tool pairs/native receipts and separate private context before B measurement, without inferring HA
+
+#### Scenario: Comparative evaluation waits for transcript review
+- **WHEN** required targeted correctness, owner behavioral review or separate B authority is absent
+- **THEN** no B dispatch occurs regardless of projected savings or planning approval
+
+#### Scenario: Owner rendered review precedes fixtures
+- **WHEN** changed kernel, three action renders and lifetime/question/steering/failure journey are captured
+- **THEN** explicit actual owner review precedes affected fixture qualification and renders are not relabeled host or behavioral proof
+
+### Requirement: Dynamic rule omission requires matching actual loaded context
+
+Stable Governance rules in generated AGENTS SHALL supply common policy only when actual qualified host loading is established. Dynamic Governance entry instructions SHALL be sent once per eligible delivered human input, not repeatedly on later internal requests. An unqualified or missing kernel SHALL NOT be presumed available. The initial delivery MAY use existing self-contained instructions when necessary, but failure to establish essential later context SHALL stop affected work or use existing qualified recovery; it SHALL NOT silently authorize repetitive automatic injection or stale-policy reliance.
+
+A known loaded-A/current-source-B mismatch SHALL refuse or require qualified reconstruction. No source hash, cache hit or historical record SHALL grant owner authority. Source/session/worktree/ancestry, current target/archive/entry/stability, native receipt/result and uncertainty qualification SHALL remain independent of body projection. No native question consumption or terminal formatting SHALL be a precondition for an ordinary clarification answer. No policy hot reload, new receipt database/controller or routine per-turn policy reread SHALL be introduced.
+
+#### Scenario: Matching generated rules are actually loaded
+- **WHEN** supported actual context establishes matching complete generated rules/guidance
+- **THEN** initial selected delivery and subsequent stable/conversation/workflow context retain essential instructions without repeated dynamic entry/work projection
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** essential host loading cannot be qualified
+- **THEN** existing qualified initial/manual self-contained serving is permitted, but absent essential later context stops affected work or uses qualified recovery
+
+#### Scenario: Loaded rules A differ from current source B
+- **WHEN** known loaded policy A differs from relevant current source B
+- **THEN** reliance refuses or requires qualified reconstruction/fresh session; hashes and disk B cannot silently rebind policy or grant permission
+
+#### Scenario: New delivered input with matching kernel
+- **WHEN** a clarification answer, ordinary turn or supported steering is newly delivered
+- **THEN** ordinary source/native qualification supplies one initial preparation/projection for that occurrence, without native question bypass
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** assessment, required instruction availability or authority is unresolved
+- **THEN** dependent work stops while existing bounded current-source recovery remains available when qualified; uncertain effects and historical authority are not replayed

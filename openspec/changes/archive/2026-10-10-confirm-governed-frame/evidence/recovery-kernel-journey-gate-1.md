@@ -4,9 +4,9 @@ This replaces the earlier candidate review entry point, not its historical evide
 
 ## Review in order
 
-1. [Managed entry](../../../../.openspec-kit/templates/agents-block.md): automatic instruction use, always-on workflow rules and manual/remote fallback only.
-2. [Corrected agent journey](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md): automatic Establish, typed submission when needed, automatic continuation; manual retrieval is separate fallback.
-3. [All nine instruction views](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md), [command](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md) and [CLI recovery explanation](../../../../.openspec-kit/docs/agent-action-runtime.md#correct-rejected-cli-input-without-replaying-effects).
+1. [Managed entry](../../../../../.openspec-kit/templates/agents-block.md): automatic instruction use, always-on workflow rules and manual/remote fallback only.
+2. [Corrected agent journey](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md): automatic Establish, typed submission when needed, automatic continuation; manual retrieval is separate fallback.
+3. [All nine instruction views](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md), [command](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md) and [CLI recovery explanation](../../../../../.openspec-kit/docs/agent-action-runtime.md#correct-rejected-cli-input-without-replaying-effects).
 4. [Current source hashes, all nine rendered instruction counts and illustrative failure output](recovery-kernel-journey-gate-1.sources.json).
 5. [Actual target discovery](recovery-kernel-journey-gate-1.target-facts.md) and [complete JSON audit](recovery-kernel-journey-gate-1.target-facts.json.gz). These are pure current-repository observations, not selection or permission. Detailed archive/conflict/source decisions use JSON, not text omission as absence.
 

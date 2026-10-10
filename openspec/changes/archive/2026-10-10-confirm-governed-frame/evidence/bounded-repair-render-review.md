@@ -4,8 +4,8 @@ Base: `5822f1abc2ddb57d386d4217c98b6795eb30174b`. These are source-derived rende
 
 ## Review entry points
 
-- [Full generated journey](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md): ordinary preparation, internal continuation, delivered steering/follow-up and manual recovery.
-- [Runtime timing and limits](../../../../.openspec-kit/docs/agent-action-runtime.md#human-input-during-an-active-pi-run).
+- [Full generated journey](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md): ordinary preparation, internal continuation, delivered steering/follow-up and manual recovery.
+- [Runtime timing and limits](../../../../../.openspec-kit/docs/agent-action-runtime.md#human-input-during-an-active-pi-run).
 
 ## Nine full action renders
 
@@ -21,7 +21,7 @@ Lengths measure the formatted instruction preview, including rebased links and i
 | [continue-governed.review](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-governed.review.md) | 8892 | 8901 | `3fccd9911763cc2e236b7acb74bf3a0752c74f888fd1e3323224b6e17f9b5dee` |
 | [continue-operate.review](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-operate.review.md) | 8900 | 8909 | `ad74058bfb06902a244a73501c0519faa0381c262696f9a8c063a93671667583` |
 | [continue-read-only.review](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-read-only.review.md) | 8746 | 8755 | `e0806bcd275df34c89f9b36f051008c36ccfefab896c418cb21fff70cc2c3d85` |
-| [establish-frame.review](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md) | 8158 | 8165 | `afe6efb2ef28d586312e8590221f9e58d87daae2aaf9d54dbdcaebfc47dc5c79` |
+| [establish-frame.review](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md) | 8158 | 8165 | `afe6efb2ef28d586312e8590221f9e58d87daae2aaf9d54dbdcaebfc47dc5c79` |
 
 ## Failure projection — exact source-derived body
 

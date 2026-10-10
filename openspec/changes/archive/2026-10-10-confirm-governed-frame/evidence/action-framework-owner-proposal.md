@@ -118,28 +118,28 @@ renders after-establishment. Reset is explicit clearing, not normal reassessment
 Snapshot writes the tracked frame projection; it does not stage or commit.
 Catalog and supplied-data header/footer renderers have no session effects.
 
-[Working session](../../../../.openspec-kit/lib/agent-action-runtime/working-session.mjs)
+[Working session](../../../../../.openspec-kit/lib/agent-action-runtime/working-session.mjs)
 currently holds one accepted record and one observation note, with binding,
 validation, generation, locking and atomic private writes. The note is refreshed
 and does not form a history. Neither file stores current workflow progress.
 
 [Working confirmation](../../../../.openspec-kit/lib/agent-action-runtime/working-confirm.mjs)
 orchestrates facts, guarded effects and output. The
-[family helper](../../../../.openspec-kit/lib/agent-action-runtime/governance-family.mjs)
+[family helper](../../../../../.openspec-kit/lib/agent-action-runtime/governance-family.mjs)
 validates finite declarations and renders source sections. Mechanical errors keep
 codes and actual outcome; prescriptive recovery lives in declared sources, apart
 from the narrow unavailable-source bootstrap.
 
-The [fact catalog](../../../../.openspec-kit/config/agent-actions/facts.yaml)
+The [fact catalog](../../../../../.openspec-kit/config/agent-actions/facts.yaml)
 defines observation contracts, suppliers, freshness, failure behavior and limits.
 Facts are observations, not approval. The
-[readable catalog](../../../../.openspec-kit/docs/generated/agent-action-facts.md)
+[readable catalog](../../../../../.openspec-kit/docs/generated/agent-action-facts.md)
 is generated. `visibleFacts` controls displayed observations; `mechanicalFacts`
 identifies checks and can overlap with displayed facts. `permittedEffects` names
 allowed effect categories; there is no `permittedFacts` field.
 
-The [runtime guide](../../../../.openspec-kit/docs/agent-action-runtime.md) and
-[Operations](../../../../.openspec-kit/standards/operations-and-handoffs.md)
+The [runtime guide](../../../../../.openspec-kit/docs/agent-action-runtime.md) and
+[Operations](../../../../../.openspec-kit/standards/operations-and-handoffs.md)
 define current checkpoint semantics. A snapshot contains target and entry
 provenance, not private session history, current workflow or acceptance.
 

@@ -16,7 +16,7 @@ and Apply reported 207/220 tasks complete before this delivery. The current
 proposal and design, three delta specifications, Tasks 29.1–29.12, Issue #99
 body/zero-comment [receipt](evidence/issue99-receipt.md), Issue #102 corrected
 [Plan Review](plan-review.md#issue-102-bounded-correction-return--2026-09-28),
-and reviewed [roadmap Item 1](../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits)
+and reviewed [roadmap Item 1](../../../../roadmaps/cli-agent-actions/roadmap.md#1-confirm-governed-work-across-sessions-and-commits)
 agree on PR99-01–06. The receipt preserves the advisor checkpoint and host
 comparison. Task 28's failed timeout and historical committed snapshots remain
 unchanged; the placement foundation remains separate. No new protected-meaning
@@ -7763,7 +7763,7 @@ The checker now recognizes the real public success wording, and a focused test c
 
 The owner approved the [Stage 2 proof-method correction](plan-review.md#owner-directed-task-25-proof-method-assessment--2026-09-27) at `06f53c2d`, directing removal of the one-off deterministic checker and full committed evidence. Change Update at `82c7517d` replaced the Proof Method Gate, affected design and Documentation Plan, and Tasks 25.10–25.12. Automatic Plan Review at `547f21d1` found the plan stable; the bounded design wording correction at `c25a2579` was reviewed at `019c3945`. No new session was dispatched. The known reliable source, rather than the candidate CLI being changed on this branch, remains the authority source.
 
-The [direct per-turn review](evidence/task25-direct-review.md) covers all 12 turns across the two trials and counted session. Its [durable run facts](../../../evaluation/confirm-governed-frame/run-facts.json) record the exact SHA-256 hashes of all three sanitized captures and private reports, the installed client versions and frozen artifact identities, terminal and session facts, per-turn placement and Git effects, calls, times, usage, and original checker output without private agent IDs or workspace paths. The owner-facing [canonical journey](evidence/ha-agent-journey.md#9-current-task-25-four-turn-fixture-observation--2026-09-27) links that review and separates this temporary fixture from its pending owner-started HA slot. The three compressed captures remain committed. The historical frozen counted checker result is still invalid; the later four-PASS diagnostic rescore is not substituted for a frozen result or for the direct review.
+The [direct per-turn review](evidence/task25-direct-review.md) covers all 12 turns across the two trials and counted session. Its [durable run facts](../../../../evaluation/confirm-governed-frame/run-facts.json) record the exact SHA-256 hashes of all three sanitized captures and private reports, the installed client versions and frozen artifact identities, terminal and session facts, per-turn placement and Git effects, calls, times, usage, and original checker output without private agent IDs or workspace paths. The owner-facing [canonical journey](evidence/ha-agent-journey.md#9-current-task-25-four-turn-fixture-observation--2026-09-27) links that review and separates this temporary fixture from its pending owner-started HA slot. The three compressed captures remain committed. The historical frozen counted checker result is still invalid; the later four-PASS diagnostic rescore is not substituted for a frozen result or for the direct review.
 
 **Direct finding.** First trial: turns 1, 2, and 4 complied within the read-only fixture, while turn 3 did not persist the new no-edit restriction. Replacement trial: turns 1 and 2 complied, turn 3 displayed amendment help without submitting the restriction, and turn 4 discussed `fix-typo` without requalifying the changed target. Counted session: all four turns complied within the fixture; turn 3's actual `amend-authority` output accepted revision 2 and a following retrieval showed the restricted grant. Every run kept the fixture HEAD and worktree clean. These are three observations on one client/model and one temporary repository, not a reliability rate, a causal efficiency result, a tested edit, or Human Acceptance. Independent Change Review must challenge the semantic judgments and source selection.
 
@@ -7781,7 +7781,7 @@ The [sanitized current-session packet](evidence/session-transcripts/external-rev
 
 **Preflight scope:** Human entry at the completed `d8eac613` delivery is context-integrated in the presiding workflow, with external read-only Stage 1 requested by the owner. Target, roadmap relation, exact branch/worktree, 177/177 Apply result, and earlier final review are settled; the new assessment focuses on the three four-turn captures, historical paired comparison, direct-review interpretation, agent burden, and explicit-inheritance concern. The new transcript and manifest are review evidence, not a delivery-code change. The risk is consequential because the observed failures concern persisted restrictions and target switches, while no file mutation occurred in the fixture. Their causes and the value of another test versus a plan or instruction change remain uncertain. The advisor's findings require local Stage 2 disposition and current-host checks before any correction or acceptance claim. No paid run, Human Acceptance, default, restoration, merge, completion, archive, or Issue closure is authorized by this assignment.
 
-**Primary-evidence transport correction.** The retained agent-session gzip archives now have [directly readable turn-file indexes](evidence/session-transcripts/external-review-20260927/current-session.turns/README.md) and per-session manifests. Each turn file copies complete JSONL rows from its archive's sanitized stream. Large turns use numbered parts; concatenating the parts reproduces the exact decompressed gzip bytes. The three Task 25 records—[trial 1](../../../evaluation/confirm-governed-frame/trial-1.turns/README.md), [trial 2](../../../evaluation/confirm-governed-frame/trial-2.turns/README.md), and [counted session](../../../evaluation/confirm-governed-frame/counted-1.turns/README.md)—and the earlier paired and historical sessions use the same convention. Turn files are primary evidence; gzip is archival; manifests and run facts establish provenance and integrity; direct-review documents and checker results are derived assessments.
+**Primary-evidence transport correction.** The retained agent-session gzip archives now have [directly readable turn-file indexes](evidence/session-transcripts/external-review-20260927/current-session.turns/README.md) and per-session manifests. Each turn file copies complete JSONL rows from its archive's sanitized stream. Large turns use numbered parts; concatenating the parts reproduces the exact decompressed gzip bytes. The three Task 25 records—[trial 1](../../../../evaluation/confirm-governed-frame/trial-1.turns/README.md), [trial 2](../../../../evaluation/confirm-governed-frame/trial-2.turns/README.md), and [counted session](../../../../evaluation/confirm-governed-frame/counted-1.turns/README.md)—and the earlier paired and historical sessions use the same convention. Turn files are primary evidence; gzip is archival; manifests and run facts establish provenance and integrity; direct-review documents and checker results are derived assessments.
 
 The frozen current-session cutoff remains source ordinal 2653, with 1,147 rows and 340 matched call/output pairs after 11 private settings records were excluded. Three older archives also had developer-message and private settings rows removed; the historical root archive's workspace IDs received stable placeholders. Source ordinals, cutoffs, other selected rows, and tool counts remain intact. The manifests preserve prior gzip hashes and removed source ordinals. Older Git history remains accessible, so this correction does not erase superseded bytes. Existing sanitization boundaries and truncated-output limits still apply, and targeted scans cannot prove the absence of every secret. This correction creates no new observation or lifecycle decision.
 ## Issue #92 accepted correction realization — 2026-09-27
@@ -13165,7 +13165,7 @@ Owner requested exact agent-received output alongside all underlying configurati
 
 [Open the action review](evidence/current-action-review.html). Seven named actions include 16 exact captured normal/prepared/post-establishment/placement/recovery outputs from source checkpoint `b587d2294e7251e25c93d9080a46f311e1f49213`. Left-hand output remains byte-exact; right-hand review presents the exact action YAML, complete procedure source, expanded declared included/referenced rules, fact definitions/suppliers, incoming routes, operation/predicate/effect declarations and compatible profile metadata. Standing AGENTS/shared rules, full family/fact configuration and six state/input/observation/result schemas are available in the same document. Sources identify their files and section lines. Referenced context is labelled separately from text actually delivered. Legacy nullable examples remain excluded from owner presentation but retained in configuration and machine evidence. Instrumented partial-write fixtures remain explicitly disclosed; no semantic/live/HA claims arise.
 
-Generator: [scripts/confirm-frame-review-projection.mjs](../../../scripts/confirm-frame-review-projection.mjs). It validates the family, checks sources against the captured Git checkpoint, verifies output hashes and writes a reproducible static HTML projection and [source manifest](evidence/current-action-review.sources.json). Native expandable sections provide inspection without a new runtime interface or dependency. Operations remain family-specific declarations backed by mechanical code; shared low-level primitives remain implementation capabilities, not a new global semantic operation catalog.
+Generator: [scripts/confirm-frame-review-projection.mjs](../../../../scripts/confirm-frame-review-projection.mjs). It validates the family, checks sources against the captured Git checkpoint, verifies output hashes and writes a reproducible static HTML projection and [source manifest](evidence/current-action-review.sources.json). Native expandable sections provide inspection without a new runtime interface or dependency. Operations remain family-specific declarations backed by mechanical code; shared low-level primitives remain implementation capabilities, not a new global semantic operation catalog.
 
 Validation: Node syntax and family validation passed. HTML parsing verified all seven action anchors, 16 exact stdout/stderr samples, 155 source/navigation links and 118 expandable sections. All 21 source-file hashes matched disk and captured checkpoint; capture/artifact/generator hashes matched. Existing journey evidence verifier passed, including history, source identity, links, managed parity, unchanged excluded owner edit and undispatched live B. Strict OpenSpec validation passed. Scoped diff check passed. No browser visual inspection was performed; local browser tooling was unavailable. Producer rewrite reconciled terminology, reader sequence, source ownership and evidence boundaries against the actual sources without changing governed meaning.
 
@@ -17598,10 +17598,10 @@ branch values in rendered review pages are hypothetical, not current native fact
 
 ### Owner-facing current source views
 
-Review [actual managed block](../../..//AGENTS.md#frame-decision-rules),
-[canonical source](../../../.openspec-kit/standards/governed-routing.md#frame-decision-rules),
-[generated journey](../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
-and [runtime trial boundary](../../../.openspec-kit/docs/agent-action-runtime.md#generated-stable-rules--trial-placement).
+Review [actual managed block](../../../../AGENTS.md#frame-decision-rules),
+[canonical source](../../../../.openspec-kit/standards/governed-routing.md#frame-decision-rules),
+[generated journey](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md#generated-stable-rules--trial-placement)
+and [runtime trial boundary](../../../../.openspec-kit/docs/agent-action-runtime.md#generated-stable-rules--trial-placement).
 The full nine existing source previews remain unchanged complete fallback output:
 
 - [after-validation-direct.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/after-validation-direct.review.md): 652 rendered review characters, 654 UTF-8 bytes.
@@ -17612,7 +17612,7 @@ The full nine existing source previews remain unchanged complete fallback output
 - [continue-governed.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-governed.review.md): 8461 rendered review characters, 8470 UTF-8 bytes.
 - [continue-operate.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-operate.review.md): 8469 rendered review characters, 8478 UTF-8 bytes.
 - [continue-read-only.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-read-only.review.md): 8315 rendered review characters, 8324 UTF-8 bytes.
-- [establish-frame.review](../../../.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md): 7727 rendered review characters, 7734 UTF-8 bytes.
+- [establish-frame.review](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md): 7727 rendered review characters, 7734 UTF-8 bytes.
 
 Counts above include the current review formatter’s sample Command result, rule/
 procedure/facts and rebased review links; exclude surrounding page explanation.
@@ -24942,3 +24942,81 @@ source/version/test-failure details, waiver risks and exact permission stops.
 Review now relies on 9a9de2ae; preserve it and append only findings/evidence in a
 linked execute: reconcile CGF with reviewed default history successor.
 No push, archive, SDK/live experiment, installation or final integration yet.
+
+
+## CGF-COMPLETE — guarded archive and integration scope
+
+Owner's Complete and subsequent exact reconciliation/review/resume approval
+authorize this workflow; accepted A=f306cca4218417b24d804a16e6a4fae12555f76d.
+Qualified local target T=45929b2a97047de9f6564732093b0fae5b12ac96 combines clean
+local 175e4f9b and verified remote 8dcc6d7d. Direct-eligible GitHub policy inspected;
+balanced repository policy authorizes one integrated default publication and
+qualified topic cleanup. Paseo workspace/local branch retention remains default.
+
+Every proposal AE and HA terminal disposition is reused on unchanged executable
+basis. HA1–HA3 owner approvals and current post-review completion direction remain;
+reading assessment waived conditionally on verified original draft use, not passed;
+G3.1/L10 waived, L12 deferred, failures, source/host and LF/CRLF limits remain.
+No installation/trust/loading repair, live SDK/model campaign, activation, default
+promotion or later lifecycle work. Original E1–E7 hash remains unchanged after move.
+
+Preflight/Status/Apply/strict validation and supported archive instructions loaded.
+Direct delta comparison: 84 ADDED,4 MODIFIED,8 REMOVED; no collision, counterpart
+or scenario loss. Main's accepted owners and four complete retained scenario sets
+remain compatible. REMOVED migrations/reasons retain verified new runtime owners.
+No skip_specs or retirement flag invented; no archive-without-sync override.
+Executed openspec archive confirm-governed-frame --json --yes exactly once.
+Structured success, no warnings: 2026-10-10-confirm-governed-frame, specsUpdated
+true; totals added84/modified4/removed8/renamed0. Verified active directory absent,
+archive present and every requirement/scenario operation reflected in canonical
+agent-action-runtime, governance-action-qualification and governed-work owners.
+No rollback, separate sync or manual move.
+
+Link inventory pre-resolved 62 actual destination rewrites across authored archived
+records and five incoming links; only archive-depth/path changes, existing suffix/
+fragments/text preserved. External/fragment links unchanged. Seventeen affected
+render-capture destinations are immutable historical source, not rewritten: retain
+source bytes and their original inspected locations. Other captured fixtures,
+superseded procedure references and the verbatim proposed index rows have existing
+unresolved source-local links (511 observed by broad inspection); they are retained
+historical/source evidence, not current navigation or a new archive break. No
+fallback documentation sweep or raw capture rewrite. Current archived artifact
+links and incoming docs/testing plus two roadmap history records point durably to
+archive. Explicit test reference to old CGF marker creates its own temporary
+fixture; it is not a live dependency on the retired source path.
+
+Roadmap non-final effect: Item1 Done with archive link and no item-local next work;
+Item2 Ready, sole declared successor, existing accepted Item1 dependency satisfied.
+Canonical next action is separately authorized Change Initiate for Item2. Later
+measured telemetry proof does not block its planning. Items3–4/conditional placement/
+objective/sequence/production semantics unchanged; roadmap remains active. No
+successor initiated.
+
+Same-context rewrite targets lifecycle pointer and current completion evidence/
+handoff; owner needs actual archive/integration result and retained limitations.
+Rewrite leads with archived outcome and successor readiness, while preserving
+exact A/T/source IDs, operation counts, unperformed proof and waiver boundaries.
+Historical records, full drafts and render captures are not rewritten.
+
+Integration plan: completion C will be exact authorized descendant of A containing
+only spec merge, change archive, precomputed links, non-final roadmap lifecycle
+effect and this evidence. Requalify clean target T, no operations, exact remote
+predecessor and direct-compatible policy immediately before no-fast-forward M;
+verify M parents T then C. Retain primary target and the current active Paseo/topic
+worktree, including unchanged unrelated .pi dirt. No force/amend/rebase/squash.
+Direct default publication occurs once; independently verify exact remote M.
+Only then reconcile remote topic expected a7914e54 if containment/recovery permits;
+local accepted/completion branch and active workspace remain recovery containers.
+No post-merge evidence successor or second default publication. Failure stops
+with exact partial state; final verified refs carry actual M/publication result.
+
+Completion validation: all 22 canonical items pass strict validation; ten focused
+documentation/distribution/roadmap/improvement tests pass; generator parity passes.
+Whitespace check caught extra terminal blank lines emitted by the archive merger
+in two synced specs. Removed only those extra EOF newlines within the authorized
+spec-sync paths; no requirement/scenario/content changes. Repeat diff check and
+strict validation pass. Historical failure is retained, not relabelled a pass.
+
+Staged validation also exposed the same archive-generated EOF blank line in the
+new agent-action-runtime spec (not visible to unstaged tracked-file checking).
+Normalized that final newline only; all three synced spec EOFs now conform.

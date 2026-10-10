@@ -3,7 +3,7 @@
 ## Current CWS inspection path — pending HA1–HA3
 
 Begin with the [corrected plan and retained evidence](../evidence.md#accepted-cws-correction-realization--2026-10-02),
-the [current runtime guide](../../../../.openspec-kit/docs/agent-action-runtime.md)
+the [current runtime guide](../../../../../.openspec-kit/docs/agent-action-runtime.md)
 and the [historical A/B/C assessment](cws-canary-assessment.md). The old protocols
 and terminal outcomes remain historical. Required future evidence uses focused
 mechanics, small semantic probes and one short integration smoke; no uninterrupted
@@ -1530,7 +1530,7 @@ for the two trials and one counted session. It quotes the four requests,
 locates each CLI call and answer in the sanitized captures, records the
 accepted counted-session authority amendment that the frozen checker missed,
 and separates direct compliance judgments from the invalid historical score.
-The [run facts](../../../../evaluation/confirm-governed-frame/run-facts.json)
+The [run facts](../../../../../evaluation/confirm-governed-frame/run-facts.json)
 preserve capture hashes, original private-report hashes, placement, Git
 effects, timing, and usage without committing private paths or IDs. All three
 sessions used a temporary installed-consumer change; none was an authorized

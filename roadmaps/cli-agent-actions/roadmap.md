@@ -26,8 +26,8 @@ The same checkpoint preserves the owner's `balanced` publication-policy selectio
 
 ### 1. Confirm governed context within an agent session
 
-- **Status:** Active. **Change:** `confirm-governed-frame`.
-- **Next action:** `change-review confirm-governed-frame`.
+- **Status:** Done. **Change:** [confirm-governed-frame](../../openspec/changes/archive/2026-10-10-confirm-governed-frame/).
+- **Next action:** None for this completed item.
 - **Outcome:** Each ordinary new turn receives applicable confirmation context: bounded prior-session context, relevant current facts and canonical instructions. The agent determines whether the prior working mode/frame remains applicable or requires re-establishment. There are four working modes: GOVERNED, OPERATE, DIRECT and READ-ONLY. Only GOVERNED carries the small target/authorized-entry/provenance frame. The frame is a launchpad into governed actions and workflows, not a durable authorization object or lifecycle cursor.
 - **Why first:** Every later action needs reliable context and authentic applicable owner direction. Generic serving and private session history support this first useful outcome and let later consumers avoid rebuilding the same machinery.
 - **Dependencies and boundaries:** The action runtime owns finite definition loading, input/result validation, context assembly, rendering and an inspectable private invocation history scoped to the actual Pi session and repository/worktree. Governance owns its semantic instructions, result meaning and context-selection policy. The history is session-durable working memory, not a source of permission. A genuine resume can use matching same-session history as context. A new or forked session freshly establishes its own determination from authentic applicable owner direction, durable workflow evidence and current facts; these are inputs to qualification, not coequal authority sources. It must not activate a frame from another session, Phoenix or a tracked snapshot.
@@ -61,7 +61,8 @@ Telemetry owns policy/filtering, native capture, one retained source store, prod
 
 ### 2. Support Change Initiate proposed meaning
 
-- **Status:** Proposed.
+- **Status:** Ready.
+- **Next action:** `change-initiate` for Item 2, under separate owner authorization.
 - **Outcome:** Preserve the existing read-only Change Initiate outcome: develop the smallest sufficient exact proposal for owner consideration without scaffolding or writing OpenSpec artifacts.
 - **Why next:** It is the first useful workflow consumer and keeps proposal judgment separate from artifact-write authority.
 - **Dependencies and boundaries:** Consume the confirmed frame from accepted Item 1 and add only action-specific predicates. Use the generic action serving/history already delivered by Item 1; extend it only for an actual unmet result-reuse need. Facts/rules expansion and an action authoring guide are bounded by this consumer's needs. Remove `verify-snapshot` as a prerequisite. Existing placement checks apply where needed; a new placement capability is not required by default. Suggestions, revisions, mixed input, target changes, pauses, revocations and partial approval retain their canonical Governance effects; action selection grants no authoring permission.
@@ -115,4 +116,8 @@ Current disposition and baseline are in [review.md](review.md); closed episodes 
 
 ## Next governed action
 
-Stop at this reviewed roadmap checkpoint. Next is owner-supplied packet 02 for the existing `confirm-governed-frame` plan owner; packet 03 separately addresses telemetry. Neither plan owner may claim adoption until this reviewed source is actually available in its proper lineage. Qualify exact-state transfer and source reconciliation; do not reset, force or merge the source branch wholesale. This roadmap run writes neither plan and authorizes no execution, experiment, service, Human Acceptance, rollout, publication, archive or completion.
+Item 1 is accepted and archived. Item 2, Support Change Initiate proposed meaning,
+is the one eligible next item and is Ready for separately authorized Change
+Initiate. Completion starts no successor work, experiment, activation or default
+promotion; measured and telemetry-specific decisions retain their own evidence
+and authority gates. The objective remains active through Items 2–4.

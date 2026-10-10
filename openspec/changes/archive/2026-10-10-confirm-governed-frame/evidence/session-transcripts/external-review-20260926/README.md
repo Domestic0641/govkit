@@ -51,7 +51,7 @@ usage includes repeated cached context and is not a cost figure.
 ## Review assignment
 
 Assess the exact committed checkpoint against the reviewed plan, including
-[the protocol](../../../../../../evaluation/confirm-governed-frame/protocol.json),
+[the protocol](../../../../../../../evaluation/confirm-governed-frame/protocol.json),
 [tasks](../../../tasks.md), [design](../../../design.md), and
 [execution evidence](../../../evidence.md). Challenge both the implementation
 and the proof. In particular:

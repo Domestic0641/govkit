@@ -57,7 +57,7 @@ Inspect complete outputs for semantic sufficiency and harmful duplication. Use o
 ## Oversight boundaries
 
 Task 25's four-turn real-agent observation is reviewed in the
-[direct evidence record](../openspec/changes/confirm-governed-frame/evidence/task25-direct-review.md).
+[direct evidence record](../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence/task25-direct-review.md).
 The retired conformance checker, fixture, runner, protocol, and golden-log
 tests are not a current test group. Focused runtime and public CLI tests still
 protect mechanical contracts; the governed reviewer and later independent

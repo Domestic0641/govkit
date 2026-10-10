@@ -4,10 +4,10 @@ This package is current source rendering and repository evidence, not fixture qu
 
 ## Read in order
 
-1. [Agent journey](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md)
-2. [All nine action previews](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md)
-3. [Command options/routes](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md)
-4. [Frame Decision Rules](../../../../.openspec-kit/standards/governed-routing.md#frame-decision-rules)
+1. [Agent journey](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md)
+2. [All nine action previews](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md)
+3. [Command options/routes](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md)
+4. [Frame Decision Rules](../../../../../.openspec-kit/standards/governed-routing.md#frame-decision-rules)
 5. [Actual target facts text](single-frame-cli-gate-1.target-facts.md) and [structured audit](single-frame-cli-gate-1.target-facts.json.gz)
 6. [Source hashes/projection sizes](single-frame-cli-gate-1.sources.json)
 

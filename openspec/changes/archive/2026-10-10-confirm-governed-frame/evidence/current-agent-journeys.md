@@ -2,7 +2,7 @@
 
 Source checkpoint: `5a389d3b05250ffd846e6cee483a10682b3ebaf8`; source identity: `d381c55b0f7faacdd9f240853c3d9b6967f0a1f9e3dbe895615145f0ad32e863`. The [capture](current-agent-journeys.capture.json) contains 58 SDK calls; the [manifest](current-action-review.sources.json) binds source/output bytes.
 
-This is an authored non-model SDK scenario, not a live-agent conversation or authentic permission. It shows the full visible stdout received through the Pi tool, including mode/frame, instructions, fact values and post-append status. Relative links below are rebased for this document; the [JSON capture](current-agent-journeys.capture.json) preserves exact original bytes. The [family documentation](../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md) remains the reusable management home.
+This is an authored non-model SDK scenario, not a live-agent conversation or authentic permission. It shows the full visible stdout received through the Pi tool, including mode/frame, instructions, fact values and post-append status. Relative links below are rebased for this document; the [JSON capture](current-agent-journeys.capture.json) preserves exact original bytes. The [family documentation](../../../../../.openspec-kit/docs/action-families/governance.confirm-frame/README.md) remains the reusable management home.
 
 ## 1. Fresh confirmation
 
@@ -55,7 +55,7 @@ If the intended mode, target, entry or required permission is unclear, ask the u
 2. Identify the intended working mode using the rules below. For GOVERNED, continue with steps 3 and 4. For READ-ONLY, OPERATE or DIRECT, skip to step 5.
 3. For GOVERNED, identify the user's intended roadmap, change or improvement. Look for matching existing targets in Facts → `target.catalog`. If none matches, or the user wants a new target, propose a new one and ask them to confirm unless their direction already identifies and authorizes it. Resolve ambiguous names. If the supplied target list is incomplete, check the relevant target location before concluding no matching target exists. Read target records only when needed to identify the intended target or its compatible entry.
 4. Identify the workflow the user has authorized using the Entry routes table. Record the applicable direction in `authority.provenance`, including any additional user approval for the mode, target or entry. The receiving workflow checks its own readiness and placement.
-5. Follow [Working-mode transition approval](../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.
+5. Follow [Working-mode transition approval](../../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval) below to determine whether approval is needed.
 6. Append any additional user approval to the GOVERNED provenance, then submit the complete determination to `./osgk governance.confirm-frame establish --state -`. For GOVERNED, supply the target, authorized entry and provenance. For other modes, supply only `workingMode`.
 7. Read the result and follow the returned after-validation instructions. On failure, follow the reported recovery outcome; a write may already have succeeded. Do not blindly repeat the submission.
 
@@ -193,13 +193,13 @@ work after frame establishment.
 
 | User intent | Compatible target | Authorized workflow |
 | --- | --- | --- |
-| Develop or revise project strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
-| Investigate and record an improvement opportunity, such as a new feature, enhancement or bug fix | New or existing improvement | [`osgk-improvement-capture`](../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
-| Create or finish the first complete plan for a specific project modification | New or existing active change | [`osgk-change-initiate`](../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
-| Review or provide feedback on a complete plan, including proposed revisions after implementation has started | Existing active change | [`osgk-plan-review`](../../../../.agents/skills/osgk-plan-review/SKILL.md) |
-| Implement or resume a reviewed plan, or address implementation feedback while delivery is incomplete | Existing active change | [`osgk-change-execute`](../../../../.agents/skills/osgk-change-execute/SKILL.md) |
-| Review or provide feedback on completed implementation and its supporting evidence | Existing active change | [`osgk-change-review`](../../../../.agents/skills/osgk-change-review/SKILL.md) |
-| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../.agents/skills/osgk-change-complete/SKILL.md) |
+| Develop or revise project strategy, priorities, sequencing or dependencies | New or existing roadmap | [`osgk-roadmap-develop`](../../../../../.agents/skills/osgk-roadmap-develop/SKILL.md) |
+| Investigate and record an improvement opportunity, such as a new feature, enhancement or bug fix | New or existing improvement | [`osgk-improvement-capture`](../../../../../.agents/skills/osgk-improvement-capture/SKILL.md) |
+| Create or finish the first complete plan for a specific project modification | New or existing active change | [`osgk-change-initiate`](../../../../../.agents/skills/osgk-change-initiate/SKILL.md) |
+| Review or provide feedback on a complete plan, including proposed revisions after implementation has started | Existing active change | [`osgk-plan-review`](../../../../../.agents/skills/osgk-plan-review/SKILL.md) |
+| Implement or resume a reviewed plan, or address implementation feedback while delivery is incomplete | Existing active change | [`osgk-change-execute`](../../../../../.agents/skills/osgk-change-execute/SKILL.md) |
+| Review or provide feedback on completed implementation and its supporting evidence | Existing active change | [`osgk-change-review`](../../../../../.agents/skills/osgk-change-review/SKILL.md) |
+| Finalize and archive reviewed, accepted work | Existing active change | [`osgk-change-complete`](../../../../../.agents/skills/osgk-change-complete/SKILL.md) |
 
 Plan Review concerns the plan, whether implementation is unstarted, partial or
 complete. An unfinished first plan returns to Change Initiate. Feedback on
@@ -384,9 +384,9 @@ Otherwise continue with the current workflow and its own scope and approval chec
 
 
 Referenced rules:
-- [determine the current working mode and governed frame](../../../../.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
-- [continue or stop](../../../../.openspec-kit/standards/workflow-rules.md#continue-or-stop)
-- [working mode transition approval](../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval)
+- [determine the current working mode and governed frame](../../../../../.openspec-kit/standards/governed-routing.md#determine-the-current-working-mode-and-governed-frame)
+- [continue or stop](../../../../../.openspec-kit/standards/workflow-rules.md#continue-or-stop)
+- [working mode transition approval](../../../../../.openspec-kit/standards/governed-routing.md#working-mode-transition-approval)
 
 </details>
 

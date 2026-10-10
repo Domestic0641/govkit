@@ -28,7 +28,7 @@ not recoverable “full” proof. The primary report explicitly distinguishes th
 - [Current deterministic 57/57](behavioral-guidance-v1/gate2-after.tap), [failed 56/57 raw TAP](behavioral-guidance-v1/gate2-before.tap.gz) and [lossless integrity](behavioral-guidance-v1/gate2-before-integrity.json). One mistaken native-route expectation was restored; no runtime change.
 - [Fixtures](behavioral-guidance-v1/fixture-files.json) and [actual no-model catalog check](behavioral-guidance-v1/fixture-readiness.json).
 - [Known workspace-association diagnosis](behavioral-guidance-v3/association-diagnosis.md); failed generations remain frozen.
-- Canonical [governed-routing](../../../../.openspec-kit/standards/governed-routing.md), [Continue procedure](../../../../.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md), [native question helper](../../../../.openspec-kit/lib/agent-action-runtime/confirmation.mjs).
+- Canonical [governed-routing](../../../../../.openspec-kit/standards/governed-routing.md), [Continue procedure](../../../../../.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md), [native question helper](../../../../../.openspec-kit/lib/agent-action-runtime/confirmation.mjs).
 - [Latest original-five B](cgf-delivery-efficiency-guidance-v4/assessment.md) and [native transcript](cgf-delivery-efficiency-guidance-v4/native-transcript.json), preserved independently.
 
 `behavioral-publication-integrity.json` records per-generation manifest/case/context/
