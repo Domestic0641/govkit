@@ -1,8 +1,8 @@
-# Change Review — bounded plan correction pending approval
+# Change Review — bounded plan correction
 
 ## Current result
 
-Owner forwarded the complete external Stage 1 packet for b51d92f40c79cac5f8e45afa239e1afecb5e46f1. Presiding Stage 2 admits that exact completed-delivery assessment, accepts its single material finding as a plan correction, and records O1–O5 without added delivery scope. Protected correction approval is missing; no plan, delivery, roadmap or remote correction is performed. Delivery is not stable or acceptance-ready. Host compressed-capture checks are complete; preserve the original two bounded positive observations and their limits. Detailed accepted realization and requested authority are below.
+Owner forwarded the complete external Stage 1 packet for b51d92f40c79cac5f8e45afa239e1afecb5e46f1. Presiding Stage 2 admits that exact completed-delivery assessment, accepts its single material finding as a plan correction, and records O1–O5 without added delivery scope. The owner's subsequent “Approve” authorizes the bounded planning correction and Change Update → Plan Review; approved plan edits are now applied and awaiting their automatic bounded review. No implementation, roadmap or remote correction is authorized or performed. Delivery is not stable or acceptance-ready. Host compressed-capture checks are complete; preserve the original two bounded positive observations and their limits. Detailed accepted realization and requested authority are below.
 
 ## Original Preflight result (historical)
 
@@ -103,7 +103,7 @@ Completion: the existing authorized same-workflow improvement adoption and scope
 
 The new roadmap lane is too narrow: it allows roadmap files/links but excludes the intact improvement-packet move that existing Roadmap Develop already permits. Proposed correction allows only those exact separately approved packet moves/dispositions, verifies them through roadmap review/publication, and prevents unauthorized historical adoption records from leaking through change integration. This keeps separate strategy ownership and all Git/authority safeguards; it grants no real adoption, publication or new live testing. Planning writes are the affected design/proposal/research, two deltas and named existing task wording, followed by Change Update → Plan Review. Subsequent bounded local procedure/docs correction and disposable proof must pass qualified Execute → originating Change Review with execution authority checked independently. Human Acceptance/completion/publication remain separate. Approval of the packet's receipt or finding is not approval of this protected correction.
 
-Owner decision pending: approve that bounded planning correction and Change Update → Plan Review sequence, or revise it. Existing execution authority is not assumed to cover newly changed protected effects; no correction is started now.
+Owner decision received: “Approve” confirms that exact bounded planning correction and Change Update → Plan Review sequence. It is not an implementation/effect grant. Existing execution authority is not assumed to cover newly changed protected effects. Change Update now applies only the approved planning writes, carries this presiding approval receipt without changing RF1/O1–O5 dispositions, and returns automatically to Plan Review. Execution remains a later authority decision.
 
 ### Records and rewrite reconciliation
 
