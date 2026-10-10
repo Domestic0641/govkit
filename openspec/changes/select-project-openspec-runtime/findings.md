@@ -14,7 +14,7 @@ The full modified `Exact global OpenSpec runtime prerequisite` in `specs/openspe
 
 ### Stage 2 assessment and proposed correction
 
-Disposition: **pending owner decision / plan correction**. The ambiguity blocks the affected Windows helper/preflight and dependent installer proofs now; it does not invalidate native package/Node/SDK observations recorded in evidence.md. No global tooling, live project/store, host extension, roadmap or accepted specification changes occurred.
+Initial disposition: **pending owner decision / plan correction**; the approval and correction return below supersede that pending authority, not the historical observations. The ambiguity blocks the affected Windows helper/preflight and dependent installer proofs now; it does not invalidate native package/Node/SDK observations recorded in evidence.md. No global tooling, live project/store, host extension, roadmap or accepted specification changes occurred.
 
 Recommend an explicit narrow exception: Windows PowerShell may inspect store ACLs and, only during separately approved preparation, initialize the ACL of a newly created owned store. Use fixed scripts, environment-carried paths, no profiles and no execution-policy bypass. Missing/unusable PowerShell or unsafe ACLs must refuse. Existing store permissions must not be repaired implicitly. OpenSpec itself must still launch through Node argv or the retained restricted CMD adapter, never PowerShell.
 
@@ -27,3 +27,9 @@ Requested route: owner confirms this exact protected correction → Change Updat
 ### Checkpoint and overlap
 
 Current branch/worktree remains the exact registered non-primary change workspace. No Pi hook edits or concurrent design imports were made; accepted-extension source/release binding still needs requalification before that surface changes or candidate proof proceeds. Source compatibility remains legacy. Preserve the published predecessor; create only one execute-prefixed evidence-only recovery successor containing findings.md and the Windows evidence addition. Do not stage the provisional implementation/test/descriptor changes into that successor. Their exact paths and retained scratch recovery location are reported separately. This record does not review or accept those bytes.
+
+### Owner approval and qualified Update packet
+
+The owner replied **“Yes”** to the immediately preceding practical recommendation and authorization summary. Exact confirmed result: fixed PowerShell ACL inspection and initialization only of newly created approved stores; no policy bypass, implicit existing-store repair or OpenSpec launch through PowerShell; unavailable PowerShell refuses. Authorized sequence: Change Update → Plan Review → resume Execute after stable review within the existing Windows envelope. Disposition: **accept / plan correction**. No fresh/paid session, live activation, global change, publication or acceptance permission is added.
+
+Incoming Review-owned content for the same-context Update batch is this approval/disposition packet in findings.md only. Update-owned paths are the six named existing plan/support files; retained execution dirt is separately owned and excluded. Immutable Update base is `b2a31d0501d7da87889a293d225558eb0046fbab`; preserve it and all earlier relied-upon checkpoints. One update-prefixed successor carries the confirmed correction and this exact record. Return the complete corrected plan automatically to Plan Review; Update does not declare stability.

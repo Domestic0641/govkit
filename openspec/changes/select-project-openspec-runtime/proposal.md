@@ -44,7 +44,7 @@ Run a harmless real CLI command and ordinary/bootstrap preflight through candida
 
 ### Automated Evidence 2: Refusal and complete admission
 
-Focused tests and actual negative controls cover wrong/missing/incomplete package, descriptor/lock disagreement and missing guard, with a different global runtime still available. Expected: no fallback/download, actionable diagnosis and no mutation; complete package-aware reports are required and exit-zero empty output is rejected. Preserve root-alias and Windows shadowing caveats.
+Focused tests and actual negative controls cover wrong/missing/incomplete package, descriptor/lock disagreement and missing guard, with a different global runtime still available. Expected: no fallback/download, actionable diagnosis and no mutation; complete package-aware reports are required and exit-zero empty output is rejected. Preserve root-alias and Windows shadowing caveats. For Windows privacy, check the fixed PowerShell ACL prerequisite, missing/unusable refusal and preservation of unsafe existing permissions without implicit repair; CLI transport remains Node argv or restricted CMD, never PowerShell.
 
 ### Automated Evidence 3: Caller and incoming-contract integration
 

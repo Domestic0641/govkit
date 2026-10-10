@@ -15,8 +15,8 @@ launcher path, and accepting only fixed flags plus dynamic identifiers matching
 launch when a command-script path contains a double quote, percent sign, CR, or
 LF, or when a dynamic argument falls outside that supported contract; it SHALL NOT attempt
 general-purpose shell escaping or pass an argument array with `shell: true`.
-It SHALL NOT use PowerShell, change or bypass execution policy, or interpolate
-unrestricted input into a shell command. Remote
+It SHALL NOT launch OpenSpec through PowerShell, change or bypass execution policy, or interpolate
+unrestricted input into a shell command. Windows shared-store privacy MAY use fixed Windows PowerShell/.NET ACL operations with no profiles or execution-policy bypass: admission may inspect ownership/access, and separately approved preparation may initialize only a newly created owned store. Paths SHALL be supplied as data rather than interpolated script text. Missing/unusable PowerShell or unsafe ACLs SHALL refuse; existing store permissions SHALL NOT be repaired implicitly. This exception does not change OpenSpec's Node argv or restricted CMD launch contract. Remote
 Desktop and local sessions SHALL use the same Windows behavior; connection
 method and PowerShell policy SHALL NOT select alternate preflight contracts.
 
