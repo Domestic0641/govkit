@@ -23,7 +23,7 @@ Read-only inspection of `Domestic0641/openspec-governance-kit` at remote checkpo
 - The distribution includes `.openspec-kit/`, `osgk*` launchers and `osgk-*` skills, **not** OSGK source `package.json` dependencies or generated upstream skills. Adding a dependency only to the OSGK source root would not install OpenSpec in consumer projects.
 - OSGK currently has no per-project OpenSpec runtime and explicitly treats global OpenSpec as a separate prerequisite. Independent worktrees do not automatically share untracked `node_modules`.
 
-Upstream OpenSpec **1.14.1** was the latest verified release on 2026-10-10. Its npm package declares a CLI (`bin/openspec.js`) and Node.js `>=20.19.0`. Compared with 1.8.0, it preserves the essential `spec-driven` and Apply mechanics while adding clearer per-task verification, task-group-owned tests/docs, task source path/line handling and blocked/completed-state guidance. New strict warnings for requirement bodies over 500 characters may affect OSGK's existing accepted specifications. These are **source-level findings only**; Linux and Windows local runtime behaviour has not been qualified.
+Upstream OpenSpec **1.14.1** was the latest verified release on 2026-10-10. Its npm package declares a CLI (`bin/openspec.js`) and Node.js `>=20.19.0`. Compared with 1.8.0, it preserves the essential `spec-driven` and Apply mechanics while adding clearer per-task verification, task-group-owned tests/docs, task source path/line handling and blocked/completed-state guidance. New strict warnings for requirement bodies over 500 characters may affect OSGK's existing accepted specifications. The original advisory findings were **source-level only**. The subsequent [Linux assessment](linux-assessment.md) now supplies bounded host observations: pinned local execution and core CLI checks passed, but strict validation failed for all 21 copied canonical specs. Real-agent/installer integration and Windows feasibility remain unqualified.
 
 Related active packets cover compatible OpenSpec workflow generation, variant installations, root/path preflight and Windows Paseo worktree paths. They are relevant dependencies or adjacent defects, but the inspected canonical `main` packet inventory contained no exact duplicate of this per-project runtime outcome. The receiving agent reconfirmed the canonical repository, unique packet identity and absence of a matching open intake PR on 2026-10-10 at `main` commit `a78eeff78fee987cce610a730775bcf48774a460`.
 
@@ -43,7 +43,11 @@ A project-local pin must not be treated as sufficient on its own. The decisive q
 
 Complete comparable Linux and Windows feasibility assessments first, combining current-host inspection with **separately authorized, isolated disposable smoke tests** only if necessary. Prefer the smallest project-local, exact-version installation and executable-resolution path that preserves OSGK's managed distribution, upgrade and source-trust contracts. Avoid modifying project application manifests or global user tooling.
 
-If both hosts establish reliable local resolution, reasonable worktree cost and manageable compatibility remediation, recommend one coherent governed change to introduce the local runtime and upgrade OpenSpec in the same qualified transition, **before** the planned OSGK planning and Change Execute improvements. Otherwise recommend a narrower upgrade or defer localization, stating the concrete blocker and keeping those workflow improvements version-neutral.
+Prioritize a compatible upgrade and prevent additional oversized requirement descriptions rather than letting specification debt grow. The owner requested preservation of a bounded agent revision followed by a check that meaning is unchanged: preserve every obligation, condition, exception and existing scenario; add scenarios for extracted requirements; compare original and revised meaning, then validate structure and delta/archive applicability. Stop for genuine ambiguity or material scope changes, not for each mechanical revision already covered by approval.
+
+If both hosts establish reliable local resolution, acceptable worktree cost and a qualified meaning-preserving migration, recommend the local runtime and upgrade as a coherent transition before the proposed planning and Change Execute improvements when that sequence is justified. The Linux strict findings mean the transition is not yet ready, not that the upgrade should be abandoned. Keep the existing 1.8.0 runtime until separately approved delivery. If remaining evidence instead supports a narrower transition, state the concrete reason without making workflow improvements depend on unproven integration.
+
+OSGK-enabled consumer projects can encounter the same strict-validation change when their runtime advances. Their specifications were not included in the 249 Linux findings. Cleaning this source repository does not migrate consumer projects; a later upgrade design must qualify target-owned inspection, repair, approvals and recovery.
 
 The external advisory packet describes a planning draft and proposed Change Execute corrections; their approval or readiness is not established by this capture. If the upgrade is later adopted, avoid reimplementing upstream task or Apply mechanics. Retire overlapping `rules.tasks` prompts only through that separately approved work, while retaining OSGK-specific governing requirements. Preserve independent review, execution authority and proper distinction between routine within-scope fixes and genuinely owner-facing stops.
 
@@ -56,12 +60,14 @@ This is **Governance Kit-owned**, not an application-project feature. Related ac
 ## Optional supporting material
 
 - Detailed current source findings and host evidence requirements: [evidence.md](evidence.md)
+- Linux results, migration guidance and remaining gaps: [linux-assessment.md](linux-assessment.md)
+- Full sanitized commands, outputs, timings, lock and fixture scripts: [linux-assessment-evidence.json](linux-assessment-evidence.json)
 - Alternatives, design boundary, sequence and feasibility thresholds: [support-brief.md](support-brief.md)
 - Complete Linux assessment assignment: [linux-feasibility.md](linux-feasibility.md)
 - Complete Windows assessment assignment: [windows-feasibility.md](windows-feasibility.md)
 - Compare the two returned reports: [assessment-comparison.md](assessment-comparison.md)
 
-These documents preserve the full host-specific inspection, evidence-gathering, optional test-approval and report instructions from the owner's advisory ZIP. They are assignments, not completed assessments. F01–F10 remain the shared evidence contract; host findings remain pending. Each assessor starts read-only and must obtain separate approval before any disposable test writes or package downloads.
+These documents preserve the full host-specific inspection, evidence-gathering, optional test-approval and report instructions from the owner's advisory ZIP. They are assignments, not completed assessments. F01–F10 remain the shared evidence contract. Bounded Linux findings are recorded separately; Windows findings remain pending. Each assessor starts read-only and must obtain separate approval before any disposable test writes or package downloads.
 
 ## Boundaries and limitations
 

@@ -70,6 +70,25 @@ Use matching **F01–F10** identifiers for Linux and Windows so results can be c
 
 Evidence statuses are **Observed on host**, **Source-supported only**, **Proposed/not tested**, **Blocked/unsafe**, or **Not applicable**. A visible task count or passing mock alone is not host proof.
 
+## Recorded Linux assessment and subsequent owner direction
+
+The owner separately approved a bounded disposable Linux test after read-only assessment. [Linux assessment](linux-assessment.md) records F01–F10, current-host/source identities, actual results, limits, cleanup and the later owner disposition. [Detailed sanitized evidence](linux-assessment-evidence.json) preserves all 45 command records, outputs and timings, the frozen npm lock, generated workflow inventory, configured-field checks and reproduction scripts. Initial unsuccessful probes are retained with their limitations; the scripts and outputs are evidence, not execution instructions or authority.
+
+Key observed results on Ubuntu 24.04.5 ARM64, Node 22.23.3 and npm 10.9.7:
+
+- Exact local OpenSpec 1.14.1 installation, scoped noninteractive bare-command resolution, nested task progress, scratch archive and explicit scratch-worktree reuse succeeded without the global launcher in the scoped PATH.
+- Supplied tracked generation configuration produced all ten selected skills. An unconfigured custom-profile init did not produce the complete set, so package isolation alone is insufficient.
+- A scratch copy of preflight with only its required version changed passed bootstrap admission using the explicit local executable. This does not prove a real OSGK install/upgrade transaction or actual agent-session integration.
+- On the same unchanged copied 21-spec set, 1.8.0 normal and strict validation passed all files. 1.14.1 normal validation passed with 251 warnings; strict validation failed all 21 files, with 249 long-description and two purpose-placeholder warnings. No accepted specification was edited.
+- Missing package/command, wrong version, empty offline cache and an inconsistent lock were refused; frozen-lock offline recovery succeeded. Actual interrupted installation, concurrent provisioning and corrupt-package recovery remain untested.
+- Test-owned packages, caches and disposable repositories/worktrees were removed. Only the sanitized report/evidence were retained for capture. The real source and packet checkouts remained clean, and the global command still reported 1.8.0.
+
+The receiver then inspected [1.14.1 release notes](https://github.com/Fission-AI/OpenSpec/releases/tag/v1.14.1), [Issue #1976](https://github.com/Fission-AI/OpenSpec/issues/1976), [PR #1978](https://github.com/Fission-AI/OpenSpec/pull/1978), [PR #2020](https://github.com/Fission-AI/OpenSpec/pull/2020) and the tagged schema on 2026-10-10. They establish that the existing recommended 500-character limit became a strict-failing warning, explicitly flag the upgrade impact, and document splitting existing requirements in an owner-requested change while preserving their headers, all scenarios and extracted behaviors. Those sources shape the repair recommendation, not host feasibility proof.
+
+The owner directed the receiver to record these findings and the recommended bounded agent revision followed by original-to-revised meaning review and strict validation. The owner also highlighted preventing further debt and consumer-project impact. Accordingly the proposal prioritizes compatible adoption rather than indefinite deferral, while retaining the unresolved Windows, installer/agent integration and governed-migration dependencies. The 249 count concerns this source only; no consumer project was tested. This direction authorizes advisory recording, not the migration or upgrade itself. The complete reasoning, example and owner disposition are in the Linux report.
+
+The existing support brief remains conditional strategy: its rejection of an extensive unrelated rewrite is not a rejection of an owner-approved, directly necessary meaning-preserving migration. The new report records the updated advisory priority without treating it as a delivered or approved implementation sequence.
+
 ## Sensitive data and reproducibility limits
 
 Do not reproduce credentials, tokens, PATH contents with private locations, private clone URLs, private user names, or raw agent sessions. Show sanitized paths and retain exact commands where safe. Do not disturb an active checkout, run globally mutating npm commands, or change a project version pin to evaluate feasibility. If a reproducible disposable test needs writing files or downloading packages, obtain one separately qualified, bounded approval for the entire test envelope; otherwise leave F02–F09 visibly unverified as applicable.
