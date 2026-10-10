@@ -21439,3 +21439,12 @@ Owner approved the bounded correction of scripts/confirm-frame-paired-run.mjs an
 Both syntax checks pass. Five focused no-model assertions pass: explicit protocol read, missing-protocol refusal, live-dispatch refusal, missing-output refusal and archive-output refusal. No capture, benchmark, model dispatch or archive write occurred. This validates the bounded argument/refusal contract, not a complete replay of the historical projection, which retains its historical scenario assumptions. The prior combined command was interrupted after expected refusals; the subsequent assertion-based checks completed. Strict OpenSpec validation and diff checks accompany the checkpoint. No protected plan, runtime, roadmap or acceptance decision changes; HA1–HA3 and AE terminal reconciliation remain applicable. The unrelated untracked package-lock.json is untouched and excluded.
 
 Writing reconciliation: usage and evidence were rewritten to separate protocol reads from writable projections, explicit directory prerequisites, archive refusal and proof limits. Exact command and environment identifiers are retained.
+
+
+## Script correction review and integration admission stop
+
+Bounded context-integrated review of 7c46c22e resolves the two-script archive dependency under its explicit-path/refusal contract; findings.md records source scope, limitations and Stage 2 result. Fresh OpenSpec 1.8.0 preflight and strict validation pass; diff checks are repeated for the record checkpoint. No model, projection generation, archive or remote mutation occurred.
+
+The qualified main tip is a78eeff78fee987cce610a730775bcf48774a460, matching the freshly fetched origin/main and clean primary checkout. The read-only command git merge-tree <merge-base> main HEAD reveals conflict markers in six workflow/roadmap paths listed in findings.md. GitHub policy reports direct-eligible and merge-commit-compatible, but policy does not resolve these content conflicts. Completion must not auto-resolve or archive before its integration guard is qualified. Accepted change records and both branches remain intact; unrelated package-lock.json is retained and excluded. Existing Complete authority is preserved, not permission to revise conflicting protected strategy/workflow meaning.
+
+Writing reconciliation: review and stop were rewritten to distinguish the resolved executable-path issue from the new exact integration blocker, retaining hashes, six conflict paths, no-effect observations and required authority.
