@@ -9,21 +9,57 @@ canonical [install-or-upgrade guide](install-or-upgrade.md).
 Describe the result in ordinary language. The agent checks your intent before
 continuing and asks when a missing decision affects what it may do.
 
+## Choose a working mode
+
+A working mode describes the kind of work, not unlimited permission. Describe
+your outcome or name a mode explicitly:
+
+| Mode | Purpose | Example request |
+| --- | --- | --- |
+| **GOVERNED** | Change capabilities, requirements, architecture or governing rules through the planning/review lifecycle. | “Use GOVERNED to plan a change that adds CSV export.” |
+| **OPERATE** | Use an existing capability for its accepted purpose, without changing its behavior or contract. | “Run the existing monthly report for September using these inputs.” |
+| **DIRECT** | Explicitly approved project changes outside the governed lifecycle. | “Use DIRECT to correct this typo in docs/help.md; change nothing else.” |
+| **READ-ONLY** | Standalone questions or inspection, without mutation or operational effects. | “Inspect the export implementation and explain it; make no changes.” |
+
+The agent recommends GOVERNED for project changes unless you explicitly choose
+DIRECT. DIRECT omits that lifecycle for the work; the agent still explains the
+implications and obtains any missing approval for the exact changes. Urgency or
+a small edit does not imply DIRECT. Naming OPERATE does not approve unspecified
+operations; provide their inputs and scope.
+
+To change direction, say so—for example, “Stop implementation; inspect this
+failure only.” Restrictions and withdrawn permission apply immediately. Additional
+DIRECT scope can require approval without requiring another mode. Related
+informational questions stay with their authorized work; they do not automatically
+switch to READ-ONLY. Mixed or unclear requests may need one specific clarification.
+
 ## Understand confirmation
 
-Confirmation keeps the agent working within the mode, target and authority that currently apply. GOVERNED covers capability or protected-meaning change and related work for a target. OPERATE uses accepted capabilities for their accepted purposes. DIRECT is explicitly instructed and approved project-changing work outside the governed lifecycle. READ-ONLY is standalone information/inspection without mutation or operational effects and outside active work in the other modes.
+Confirmation checks the current mode and authority. For GOVERNED work, it also
+identifies the exact roadmap, improvement or change, the workflow entry you
+authorized, and the source of that authority. This record is called a frame.
+It records entry authority, not current lifecycle progress.
 
-The qualified Pi integration supplies Governance instructions once when a new human message is delivered. The generated AGENTS rules remain available during normal work. Internal tool calls and model continuations do not cause another automatic Governance injection. Missing or unqualified required context stops dependent work rather than authorizing it. See [the runtime guide](agent-action-runtime.md#human-input-and-single-delivery-lifetime) for context qualification and native recording. Submit a changed authorized state through current validation; unchanged state needs no resubmission.
+The qualified Pi extension supplies turn-specific Governance instructions once
+for each delivered human message, including clarification replies. Stable policy
+comes from project AGENTS.md. Internal tools and model continuations receive no
+additional automatic packet. Missing or stale required context stops affected
+work; it never grants permission.
 
-When the agent needs a missing Governance decision, it asks a direct question and waits for your answer. Your reply is treated as a new message and assessed together with the question and current conversation. There is no special confirmation phrase or reply format. A clear answer proceeds without repeating the question; an unclear answer may require only the remaining decision. An unchanged mode/frame does not need to be submitted again.
+Answer clarification questions naturally; no special phrase is required. The
+agent assesses your reply with the question and current conversation. A clear
+answer should not trigger the same question again. An unchanged mode/frame needs
+no resubmission. A clear authorized change is validated against current facts;
+rejection or withdrawal does not revive older permission.
 
-Related questions stay with their work. Different accepted operations can stay OPERATE. Additional DIRECT scope may need approval without requiring another mode. New protected implications still receive an explanation and an informed choice about DIRECT versus GOVERNED.
+Ongoing governed work resumes its actual workflow/gate rather than restarting
+the original entry. Each receiving workflow retains its own admission checks.
+Confirmation, facts, history and successful validation grant no effect permission.
 
-When mode or target changes, the agent compares the proposal with current state and checks approval before submitting a new determination. Your existing approval of the exact destination avoids a duplicate question. Rejection leaves the prior determination as context, while withdrawn permission stays withdrawn. A changed determination is recorded as a new result; no reset is required. Standalone discussion of a target or protected meaning uses READ-ONLY until you authorize work.
-
-A GOVERNED frame records entry authority, not current workflow progress. Restoring the same continuing work resumes its applicable workflow/gate rather than restarting the original entry. Restrictions and revocations apply immediately, and every receiving workflow keeps its own gate.
-
-The owner view shows Command, Routing, Actions and Effects; implementation details expand when needed. Reads are observations; native session-history append is the current write effect. Inspect the source-backed [action guide](agent-action-runtime.md#inspect-and-edit-an-action) and shared catalog. The catalog is an owner/maintainer view; it is not printed into every ordinary agent turn. You do not need to run confirmation commands or supply JSON yourself.
+If automatic instructions are absent, explicit CLI retrieval is available. It
+is limited manual assistance, not equivalent automatic delivery or qualified
+native-history continuity. See [manual CLI recovery](agent-action-runtime.md#manual-cli-retrieval-and-recovery).
+You normally ask for an outcome; the agent runs the commands.
 
 ## Follow the lifecycle
 
@@ -67,6 +103,7 @@ active phase or granting new authority.
 ## Find detailed guidance
 
 - [Kit overview](../README.md) — owner workflow and primary references.
+- [Action inspection](agent-action-runtime.md#inspect-and-edit-an-action) — source-backed commands, routing, facts, rules and effects; the catalog is not printed into every turn.
 - [Governance rules](../standards/governed-routing.md) — the decision rules used
   by the agent, for readers who need the exact contract.
 - [Install or upgrade](install-or-upgrade.md) — the single user procedure for
@@ -81,13 +118,11 @@ The three actions reference generated AGENTS policy. Required current context mu
 
 ### Simplified confirmation and working mode guidance
 
-Establish determines/clarifies intent and submits a complete authorized state.
-Continue answers pure informational questions under the current state; actual
-work direction uses Frame Decision Rules, clarifies unclear/implied intent and
-retains or submits the state. Explicit mode or GOVERNED target/entry workflow
-direction needs no repeated confirmation. Mixed messages still assess explicit
-work direction. Both procedures pause dependent work while unresolved and retain
-safe resolving inspection and failure recovery. Returned After Validation applies
-[working mode guidance](../../AGENTS.md#working-mode-guidance); validation grants
-no action permission. DIRECT mode may validate without duplicate mode confirmation,
-but implications and informed bounded scope approval remain required before project-changing effects. Recommend GOVERNED only when DIRECT was not explicitly selected for that work. Native/receiving gates remain independent.
+Establish clarifies missing intent and validates a complete authorized state.
+Continue retains an applicable state or submits an authorized change. After
+Validation returns the matching continuation instructions. Clear explicit
+direction needs no repeated mode/target confirmation. Unresolved decisions stop
+dependent work, while safe resolving inspection and recovery remain available.
+DIRECT still requires an explanation of implications and any missing approval
+for exact changes; receiving-workflow gates remain independent. See
+[Working mode guidance](../../AGENTS.md#working-mode-guidance).

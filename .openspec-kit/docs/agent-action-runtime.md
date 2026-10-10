@@ -1,6 +1,10 @@
 # Confirmation runtime reference
 
-The shared command assembly serves canonical instructions and current facts. The qualified Pi `before_agent_start` hook delivers them before the first model request; healthy continuation needs no model-issued retrieval. Explicit CLI retrieval remains available for diagnostics and recovery. The agent qualifies
+The shared command assembly serves canonical instructions and current facts.
+The qualified Pi adapter prepares them for each delivered human input and
+projects them before its first model request. Healthy continuation needs no
+model-issued retrieval. Explicit CLI retrieval remains available for diagnostics
+and recovery. The agent qualifies
 owner direction and records a changed determination when needed. Prior Pi session
 history is context; it supplies no permission and proves no later agent work.
 See [Get started](getting-started.md#understand-confirmation) and the
@@ -21,6 +25,45 @@ operations. The redundant partial-header operation is retired. Canonical full
 pre-mutation declarations and response footers still follow shared workflow rules;
 a formatted summary does not supply their authority, scope or checkpoint checks.
 Reset, snapshot and old formats have no execution compatibility.
+
+## Manual CLI retrieval and recovery
+
+Use this route when automatic Governance instructions are absent or when
+inspecting a diagnostic. You normally ask for an outcome; the agent runs these
+commands and interprets their result. Examples show syntax, not permission.
+
+1. From the repository root, run `./osgk governance.confirm-frame` (PowerShell:
+   `.\osgk.cmd governance.confirm-frame`). Follow the selected action. If it
+   requests Establish, submit the complete authorized state rather than repeatedly
+   retrieving instructions and expecting retrieval to establish a mode.
+2. Submit a missing or changed state only with sufficient owner direction.
+   Standalone inspection, for example, can use
+   `./osgk governance.confirm-frame establish --mode READ-ONLY`.
+   GOVERNED also requires `--target`, `--entry` and `--provenance`;
+   follow the [canonical submission contract](../standards/governed-routing.md#submission).
+   Quote and escape values for the actual shell. Do not interpolate untrusted
+   owner text into a command or infer unrelated approval from a mode choice.
+3. Follow returned instructions and receiving-workflow checks. Inspect recording
+   separately from semantic validation. An unavailable native binding means no
+   native recording; a valid determination is not proof of persisted history.
+4. On source, native or serving failures or uncertain results, stop affected work
+   and follow the exact diagnostic. Retrieve fresh instructions when required.
+   Do not blindly replay an effect, fabricate binding identifiers or revive old
+   authority. Safe inspection needed to resolve the failure may continue.
+
+**Without the extension:** the CLI can serve fresh instructions and validate
+explicit input. It cannot supply automatic human-input delivery or the extension's
+qualified native correlation and reusable Pi history. Unbound retrieval has no
+reusable prior native determination and can return Establish again. The agent
+must qualify actual conversation/owner context and obey missing-context stops;
+it must not report native recording as passed. This limited assistance is not a
+certified extension-free equivalent or a broad client compatibility claim.
+
+Manual invocation through a loaded, qualified Pi bridge is different: it may
+carry verified native context and record an actual tool result. Neither route
+proves model compliance, provider acceptance or effect permission. See
+[Pi adapter and context](#pi-adapter-and-context) and
+[Correct rejected CLI input](#correct-rejected-cli-input-without-replaying-effects).
 
 ## Routing and observations
 
@@ -198,7 +241,8 @@ The [generated journey](action-families/governance.confirm-frame/agent-journey.r
 shows current reference-only delivery. Source generation does not prove actual host
 behavior or model compliance. Owner changed-render review still precedes fixtures;
 actual host/model/comparison observations and injection activation remain separately
-gated. Injection stays suspended.
+gated. Existing session pause settings remain in force until authorized
+activation/reload; these source views do not change them.
 
 Count complete request exposure, including the always-loaded common and all four
 mode branches, rather than only the smaller action text. Old entries did not each

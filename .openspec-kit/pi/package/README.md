@@ -1,5 +1,33 @@
 # OpenSpec Governance Kit for Pi
 
+This user-level Pi extension connects a compatible OSGK project to native
+Governance delivery and recording. For each eligible delivered human message,
+the qualified adapter supplies one private, turn-specific instruction packet.
+It does not post that packet as agent chat or repeat it on internal tool/model
+continuations. Stable project policy comes from generated AGENTS.md.
+
+The extension also supplies bounded web tools, an isolated Stage 1 review tool,
+and main-agent progress guidance. It grants no project scope, implementation,
+acceptance, publication or activation authority.
+
+## Install and load one copy
+
+Follow the canonical [install-or-upgrade guide](../../docs/install-or-upgrade.md#install-the-pi-extension)
+for compatibility checking, the exact recommended release command, project
+trust, startup diagnostics and separately authorized route qualification.
+Project Kit installation does not itself install or load this user-level package.
+For local development, use the
+[maintainer source setup](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
+instead; a released Git package does not load source-worktree edits.
+Never load both copies together. Installation success is not proof of native
+binding or automatic delivery on a particular host.
+
+Without the extension, [manual CLI retrieval](../../docs/agent-action-runtime.md#manual-cli-retrieval-and-recovery)
+can serve instructions and validate explicit input, but cannot replace automatic
+delivery or qualified native-history continuity.
+
+## Bounded tools and progress guidance
+
 This Pi package registers bounded public `web_search` and result-scoped
 `web_read` for the ordinary main Pi agent, plus one narrow tool for governed
 isolated Stage 1 calls. Main-agent web access uses the qualified
@@ -25,22 +53,9 @@ qualitative model guidance, not a timer or frequency guarantee. Isolated Stage
 1 sessions disable extensions and retain only the fixed role prompt, so they
 do not inherit this guidance.
 
-Follow the project's canonical [install-or-upgrade guide](../../docs/install-or-upgrade.md)
-for harness prerequisites and project setup. From the compatible OSGK project,
-ask its preflight whether this user-level package needs installation or upgrade:
-
-```sh
-node .openspec-kit/bin/pi-compatibility-preflight.mjs
-```
-
-Run the exact `pi install` command only when the human-readable result
-recommends installation or upgrade. An extension that stays inside the
-project's compatibility generation keeps working; a newer extension is only
-recommended. The compatibility protocol—not this README—owns the compatibility
-generation and the recommended release.
-
 Pi extensions execute with user permissions. Review this package before
-installing it. Remove it with `pi remove git:github.com/Domestic0641/openspec-governance-kit`.
+installing it; installation, removal, trust changes and reload require applicable
+authority. Removal commands belong to the canonical install guide.
 
 ## Candidate Governance delivery timing
 
@@ -57,15 +72,31 @@ Queue acceptance and successful responses grant no permission or retrospective
 control of in-flight tools. Native follow-up support does not prove Paseo-facing
 availability. Internal cycles need no reassessment, resubmission or acknowledgement.
 
-These are source-level candidate contracts, not established host behavior.
-Injection remains suspended during repair. Owner changed-render review precedes
-fixtures; live correctness, comparison and restoration/reload require their own
+These describe candidate contracts; they do not certify every host or route.
+Existing session pause settings remain in force until authorized activation.
+Owner changed-render review precedes fixtures; live correctness, comparison and restoration/reload require their own
 authorization. See the [runtime guide](../../docs/agent-action-runtime.md#human-input-and-single-delivery-lifetime).
 
 ## Generated policy and single initial delivery
 
-The three actions reference stable Frame Decision Rules and Working mode guidance generated from governed-routing.md into managed AGENTS. Each eligible delivered human input gets one preparation and initial private projection, including ordinary clarification answers and delivered steering. Later internal requests get no additional dynamic CGF body.
+The three actions reference stable Frame Decision Rules and working mode guidance
+from governed-routing.md, generated into project AGENTS.md. Each eligible delivered
+human input receives one preparation and initial private projection, including
+ordinary clarification replies and delivered steering. Later internal requests
+receive no additional dynamic Governance body.
 
-The candidate checks the required canonical kernel against Pi's effective system-prompt string and retains independent source/session/worktree/ancestry/receipt checks. Missing or stale essential context stops affected work or uses existing qualified manual recovery, not repeated normal packets. No provider payload rewriting, live reload, new controller or persistent chat is introduced. Actual state/conversation/workflow availability and downstream prompt changes still need affected host verification; the getter is not final provider acceptance.
+The candidate compares required stable policy with Pi's effective system prompt.
+Independent source, session, worktree, ancestry and receipt checks still apply.
+Missing or stale essential context stops affected work or uses qualified manual
+recovery; it does not trigger repeated normal packets. There is no provider
+payload rewrite, automatic policy reload, new controller or persistent guidance
+chat. Checking Pi's prompt is not proof of final provider acceptance. Actual
+state, conversation and workflow availability—and downstream prompt changes—need
+verification on the affected host.
 
-See [the runtime guide](../../docs/agent-action-runtime.md#generated-stable-rules) for source ownership, qualification and accounting. Source inspection, generation and small action size are not host behavior, model compliance or token savings. Changed-render owner review precedes fixtures; live checks, B-only measurement and activation remain separately gated. Existing pause settings are not changed.
+The [runtime guide](../../docs/agent-action-runtime.md#generated-stable-rules)
+owns source qualification and accounting. Source inspection, generation or a small
+packet is not evidence of host behavior, model compliance or token savings.
+Changed-render owner review precedes fixtures. Live checks, candidate-only
+measurement and activation need their own authority; existing pause settings do
+not change.

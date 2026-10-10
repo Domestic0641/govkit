@@ -29,16 +29,22 @@ When Paseo manages the workspace, OSGK handles placement and verification; see
 [governed branches and worktrees](docs/governed-git-lineage.md) for the
 owner-facing behavior and recovery rules.
 
-## How the agent activates the kit
+## Start using the Kit
 
 Describe your outcome in ordinary language. The agent checks your current intent
 and uses the appropriate working mode. For governed work, it confirms the
 target and the workflow you authorized, then follows that workflow's checks.
 
-See [Understand confirmation](docs/getting-started.md#understand-confirmation)
-for the four modes, establishment, clarification and examples. The
+See [Choose a working mode](docs/getting-started.md#choose-a-working-mode)
+for ordinary-language examples and the limits of each mode. The
 [runtime reference](docs/agent-action-runtime.md) is for maintainers inspecting
-commands, storage and recovery.
+commands, native recording and recovery.
+
+The qualified Pi extension supplies Governance instructions automatically for
+each delivered human message. [Manual CLI retrieval](docs/agent-action-runtime.md#manual-cli-retrieval-and-recovery)
+can serve instructions and validate input, but does not replace automatic
+delivery or qualified native-history continuity. Reading this guide does not
+authorize installation or activate a candidate.
 
 ## Use the primary owner actions
 

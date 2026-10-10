@@ -21476,3 +21476,63 @@ Source basis: root package.json declares the exact local extension path, pi-web-
 ### Maintainer README bounded review
 
 Automatic context-integrated Stage 1 reviews 181715002d1ccfcc72f53f03e75d8adc75293363 against d524f07b. Scope is an execution-path explanation for one source-maintenance entry; no runtime or support contract changes. Native/source loading, duplicate extensions and project trust are the relevant risks; direct manifest/upstream documentation comparison and two documentation checks provide proportionate evidence. Command/JSON paths match root manifest and project-relative Pi settings semantics. Explicit one-run loading is correctly distinguished from installed package selection and normal Paseo qualification. Instructions preserve dependency, owner trust, reload and retry safeguards. Source-versus-release guidance stays in root maintainer README and links to the canonical consumer installer rather than duplicating it. Stage 2 finds no blocking defect in this bounded text. Strict validation and diff checks pass; no live loading test, model call, installation, acceptance or activation is inferred. Completion remains held for the requested human-facing docs review; the five-document consumer clarification batch still needs its own exact edit approval. Unrelated package-lock.json remains excluded. Reviewed wording was retained where exact CLI/settings identifiers are needed; owner-facing summary was simplified without changing setup authority.
+
+## Owner documentation clarification — execution successor
+
+Owner direction: update all six discussed guides, review/rewrite in the producing
+conversation against Documentation and clear communication, then return the
+reading list before integration/archive. This continues the existing change and
+entry; it approves explanations, not installation, trust, activation or support
+expansion. Predecessor: ced295d24f8d5edbe30f7818ed9ce6e45d43ac98.
+
+This is bounded realization of design's Documentation Plan and tasks 65.7.D13,
+65.7.D14/67.3, not a new runtime or plan. Getting Started owns mode examples;
+install-or-upgrade owns consumer setup; runtime owns manual CLI recovery; root
+README owns local-source maintenance. Overview/package pages retain audience
+orientation and pre-action safety with canonical links. Historical evidence,
+145/145 terminal task dispositions, HA1–HA3 and G3.1/L10 waived status remain.
+
+Same-context rewrite inventory and reconciliation (reader/purpose):
+- .openspec-kit/README.md, start section: owner orientation materially simplified;
+  activation language replaced by use, with mode and recovery references.
+- getting-started.md, mode/confirmation/continuation sections: owner decisions
+  materially simplified into examples and natural clarification. Preserved exact
+  DIRECT/GOVERNED and effect/receiving gates; lifecycle details retained because
+  the bounded rewrite did not improve their already precise action sequence.
+- install-or-upgrade.md, prerequisites and extension setup: consumer procedure
+  materially simplified into ordered project/package/trust/loading steps, outcomes
+  and stops. Bundle/download/updater commands and recovery safeguards retained;
+  they are canonical and not changed by this explanation correction.
+- agent-action-runtime.md, introduction/recovery/pause qualification: agent and
+  maintainer recovery materially simplified; exact command table/schema identifiers
+  and technical native/source contracts retained for precision. Manual unbound
+  assistance is explicitly not automatic delivery or reusable native continuity.
+- pi/package/README.md, orientation/setup/policy/timing: consumer and maintainer
+  explanation materially simplified, Governance first; duplicate install commands
+  removed. Bounded web/Stage 1 implementation identifiers retained for precision.
+- root README.md, overview/source selection/recovery: maintainer explanation
+  materially simplified; exact dependency/source entry/settings/trust/loading
+  safeguards retained after comparison because an abbreviated recipe would hide
+  prerequisites or double-loading risks. No unresolved protected meaning remains.
+
+Actual checks: exact-version preflight reported OpenSpec 1.8.0 healthy and matched
+change branch/worktree. Status/Apply reported complete plan and all 145 task units
+done. Strict validation passed; focused documentation-target/distribution tests
+passed 4/4; one-off local link/anchor inspection checked 79 links with zero errors;
+git diff --check passed. Reread revised procedures from owner/project/source
+starting points; corrected the PowerShell launcher spelling and removed duplicate
+consumer setup prose before checkpointing. No installation procedure was executed.
+
+Generation limitation: raw Windows generator --check reports pre-existing HTML
+source-identity drift against the committed LF projection, from CRLF source bytes.
+An isolated temporary copy with LF source bytes passed generator --check (exit 0).
+The local exploratory regeneration changed only raw-source projection/newlines;
+its outputs were restored to their existing committed baseline, not delivered or
+used as fresh native qualification. This preserves historical LF/CRLF identities;
+no generation/host claim is promoted or source policy changed.
+
+Only six guides plus owning records are checkpointed. package-lock.json remains
+untracked and excluded; unrelated Pi state is untouched. No package install,
+credential/trust change, dispatch, reload, activation, merge, archive or publication
+was performed. Automatic bounded context-integrated Change Review follows this
+execution checkpoint; requested owner document review still holds completion.

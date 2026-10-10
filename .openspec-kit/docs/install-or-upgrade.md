@@ -7,8 +7,9 @@ worktree; they do not change the active branch.
 
 ## Check the prerequisites
 
-The corrected confirmation candidate targets Pi through Paseo; route qualification remains a delivery gate. Before you begin, install and
-configure:
+Project installation and Pi extension setup are separate operations. Current
+confirmation delivery targets Pi through Paseo; installation alone does not
+qualify that route or authorize activation. Before project setup, provide:
 
 - Git;
 - Node.js 20 or newer;
@@ -30,24 +31,24 @@ The target must have a committed baseline and one unambiguous GitHub remote.
 Uncommitted project-owned work may remain, but a change to an OSGK-managed file
 or the managed `AGENTS.md` block stops the operation.
 
-Codex discovers OSGK's repository-local workflows under `.agents/skills/` and
-needs no additional OSGK package. Pi also requires Pi 0.84.4, explicit project
-trust, an authenticated `openai-codex` provider, and the separately installed
-user-level OSGK Pi extension. [Install the Pi extension](#install-the-pi-extension)
+Pi additionally requires the qualified Pi version (this source uses 0.84.4),
+explicit project trust, and the separately installed user-level OSGK extension.
+Tools using `openai-codex`, including the package web tools, need suitable
+provider authentication. Workflow discovery in other maintenance clients does
+not prove equivalent confirmation runtime support. [Install the Pi extension](#install-the-pi-extension)
 after the project installation is applied.
 
-Installation and upgrade project the governed-frame action files but do not
-create `.osgk/governed-frame.yaml`, temporary session records, hooks, plugins,
-credentials, or global harness settings. The Pi adapter appends bounded native evidence during qualified pre-model
-preparation, private request projection, ordinary clarification answers and explicit tool calls.
-Automatic guidance is model-only context, not an agent-written chat message; Pi
-display:false alone is not sufficient on Paseo. Installation creates no action history, changes no global
-trust or authentication, and does not purge owner snapshots or old private files.
-The managed entry uses automatic context on the qualified Pi route and explicit
-retrieval when that context is absent. It does not qualify other clients or enable
-default rollout. Client/platform
-qualification and the paired pre-default gate remain separate. See [governed
-frame confirmation](agent-action-runtime.md) for runtime and recovery limits.
+Installation places the Kit's action files in the project. It does not create
+a mutable frame file, temporary session records, hooks, plugins, credentials or
+global harness settings. It neither starts native action history nor removes old
+owner snapshots/private files. Qualified Pi delivery and tool calls record their
+own bounded native evidence separately.
+
+Automatic Governance guidance is private model context, not an agent-written
+chat message. Project installation does not qualify other clients, enable default
+rollout, change trust/authentication or activate a candidate. Host/platform checks
+and any required pre-default comparison remain separate gates. See the
+[runtime reference](agent-action-runtime.md) for delivery, recording and recovery.
 
 ## Fresh or new installation
 
@@ -236,37 +237,56 @@ user installation procedure.
 
 ## Install the Pi extension
 
-Skip this section when using Codex only. The supported installer/updater runs
-this read-only check after install, upgrade, and an already-current result and
-includes its recommendation in the operation result. To repeat it directly,
-run this from the installed repository:
+This procedure installs a released extension for a project using OSGK. Developing
+the extension in the Kit repository uses a different
+[maintainer source setup](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development).
+Extensions execute with user permissions: review the source before installation.
+An agent needs applicable approval before changing packages, trust, credentials
+or running-session loading.
 
-```sh
-node .openspec-kit/bin/pi-compatibility-preflight.mjs
-```
+1. Apply the project installation/upgrade first. Its read-only compatibility
+   check also runs for an already-current result. To repeat it from the project:
 
-The project protocol owns the compatibility generation and the recommended
-extension release. The check separates them:
+   ```sh
+   node .openspec-kit/bin/pi-compatibility-preflight.mjs
+   ```
 
-- the extension is absent: install the recommended release;
-- the extension is below the compatibility generation: upgrade is required;
-- the extension is inside the generation but older than the recommendation: the
-  extension stays compatible, so the project is ready and the upgrade is only
-  recommended;
-- the extension is the recommended release: no action;
-- the extension is newer than the Kit knows about: the check reports
-  compatibility as indeterminate and recommends no package change.
+   The project protocol owns the compatibility generation and recommended release:
 
-Run the printed `pi install` command only when the check recommends install or
-upgrade. OSGK never changes user-level Pi packages, credentials, or project
-trust automatically.
+   - **Absent:** install the recommended release.
+   - **Below the compatibility generation:** upgrade is required.
+   - **Compatible but older than recommended:** it stays compatible; upgrade is recommended, not required.
+   - **Recommended release:** no package change is needed.
+   - **Newer than the Kit knows:** compatibility is indeterminate; no package change is recommended.
+2. When the check recommends install or upgrade, run its exact printed
+   `pi install` command. It selects the recommended release; do not substitute
+   an unpinned latest-source command. This user-level package operation is separate
+   from project installation. Stop on failure or indeterminate compatibility;
+   do not silently downgrade or retry a different source.
+3. Start Pi in the exact project/worktree and resolve trust through normal Pi
+   controls. Trust permits project settings/resources to load. Interactive Pi
+   can ask; non-interactive Paseo/RPC startup cannot present that prompt. Apply
+   only the approved folder scope, not parent/global trust. An existing session
+   may need an authorized restart before trust changes affect its loading.
+4. Check startup diagnostics for the selected extension and dependency/load
+   errors. Select one OSGK copy, not released and maintainer-local copies together.
+   Compatibility or installation success does not prove automatic delivery or
+   native binding. Qualify the actual route through separately authorized checks.
+5. Authenticate providers needed by the tools you use; never copy credentials
+   into the project. Reload/restart only the intended session with applicable
+   authority. Installation does not update every running agent or authorize
+   automatic live-test retries.
 
-Before using Pi review, trust the project in Pi and authenticate the
-`openai-codex` provider. To remove the extension later, run:
+If automatic instructions are unavailable, use
+[manual CLI recovery](agent-action-runtime.md#manual-cli-retrieval-and-recovery).
+It provides limited instruction/validation assistance, not extension-equivalent
+automatic delivery and session history.
+
+To remove the released extension later, with approval for that user-level change:
 
 ```sh
 pi remove git:github.com/Domestic0641/openspec-governance-kit
 ```
 
-The [Pi package guide](../pi/package/README.md) explains the extension's
-bounded tools and security model.
+The [Pi package guide](../pi/package/README.md) describes Governance delivery,
+bounded tools, security boundaries and source-scoped evidence limits.

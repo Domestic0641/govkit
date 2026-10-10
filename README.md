@@ -8,13 +8,15 @@ ordinary language.
 
 The Kit separates strategy, change planning, execution, review, Human
 Acceptance, and completion. The agent selects the applicable workflow and
-stops when your authority or judgment is required. OSGK supports Codex and Pi.
+stops when your authority or judgment is required. Current confirmation delivery
+targets Pi through Paseo; source/host qualification and activation remain separate
+from the availability of maintenance workflows.
 
 ## Use OSGK in a project
 
 - [Install or upgrade OSGK](.openspec-kit/docs/install-or-upgrade.md) — check
   prerequisites and choose the exact fresh-install, ordinary-upgrade, or
-  recovery procedure for Codex or Pi.
+  recovery procedure for your project and released Pi extension.
 - [Get started using OSGK](.openspec-kit/docs/getting-started.md) — begin work
   after installation.
 - [Installed Kit overview](.openspec-kit/README.md) — understand the owner
@@ -47,11 +49,11 @@ maintaining them.
 
 ### Source Pi extension development
 
-**Choose the extension source deliberately.** For maintenance using a released
-extension, follow the [consumer installation guide](.openspec-kit/docs/install-or-upgrade.md#install-the-pi-extension).
-For developing or testing the extension in this repository, load the extension
-from the exact qualified source worktree instead. Installing the published Git
-package does not select your worktree's edits.
+**For source development, load the worktree entry—not the published package.**
+Use the exact qualified source worktree when developing or testing this extension.
+The published Git package does not load your worktree edits. For maintenance
+using a released extension, follow the
+[consumer installation guide](.openspec-kit/docs/install-or-upgrade.md#install-the-pi-extension).
 
 The source entry is `.openspec-kit/pi/package/extensions/index.ts`; root
 `package.json` declares its Pi manifest and dependencies. A separate worktree
@@ -113,7 +115,9 @@ are explicit owner-controlled setup, not implied by reading these instructions.
 
 These commands describe setup; they grant no installation, trust, reload, model
 run or candidate activation permission to an agent maintaining the repository.
-Manual CLI recovery is not proof that the source extension loaded.
+[Manual CLI recovery](.openspec-kit/docs/agent-action-runtime.md#manual-cli-retrieval-and-recovery)
+is not proof that the source extension loaded, and cannot replace its automatic
+delivery or qualified native-history continuity.
 
 For example, `pi-web-access` can exist in the installed release while missing
 from this worktree. That is a source-dependency setup gap, not evidence that
