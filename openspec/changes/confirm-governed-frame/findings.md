@@ -10568,3 +10568,206 @@ raw Windows byte identity is not promoted to committed-LF qualification.
 Return the six-document reading list for the requested owner review. Completion
 remains held until that review is resolved; do not merge/archive automatically
 in this documentation turn. No publication/install/trust/activation effect follows.
+
+## CGF-DOC-FEEDBACK — owner feedback catalog and preliminary responses
+
+### Source and scope
+
+This record catalogs 37 feedback items and preliminary replies. The next step is
+an external correction plan, not immediate document edits.
+
+Human-entry Change Review Stage 2 assesses the owner's feedback on six delivered
+guides at f3b355f00c49cbc9cbd510e53b9cbf06350b9b48. The full supplied text is
+preserved in evidence.md under “CGF-DOC-FEEDBACK — original owner message”.
+The owner authorizes recording, initial analysis, commit and an external assignment
+to develop a correction plan. This record does not authorize guide, plan, runtime,
+trust, loading, installation, activation, merge or archive changes.
+
+The 37 IDs below separate requests, questions and tentative placement preferences.
+They are catalog entries, not 37 required implementation tasks. Each response is
+preliminary: the external advisor should challenge it against actual sources and
+return a coherent plan, preserving every item or explaining its disposition.
+“Govern” is interpreted as GOVERNED and “Passio” as Paseo in analysis only; the
+original wording is preserved. No container/prerequisite claim is inferred.
+
+### Getting Started — DF01–DF09
+
+Target: .openspec-kit/docs/getting-started.md. Reader: project owner choosing work.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF01 | Rename “Understand confirmation” to working mode confirmation. | Prefer “Working mode confirmation”; keep the old heading link working or update the links that point to it. |
+| DF02 | Explain automatic assessment at every human turn: latest response in conversation determines intended mode. | Lead with this concise owner-facing behavior. Say the agent reviews whether to retain or establish the intended mode/frame, not that it resubmits each turn. Make clear automatic delivery requires a loaded, qualified integration; installing files alone is not enough. |
+| DF03 | GOVERNED definition should say it follows defined workflows described below. | Add the short workflow connection and exact local link, without copying the full workflow inventory into the mode table. |
+| DF04 | Remove confirmation mechanics here; move how-it-works material elsewhere. | Keep only the practical automatic-assessment explanation and necessary missing-context/approval limits; make the detailed confirmation guide its canonical destination (DF31–DF34). |
+| DF05 | Rename “Follow the lifecycle” to governed lifecycle workflows or GOVERNED mode. | Prefer “Governed lifecycle workflows”, so the heading does not imply all four modes use the change lifecycle. |
+| DF06 | Define GOVERNED targets before describing workflows. | Briefly distinguish roadmap (strategy), change (bounded delivery), improvement (opportunity investigation/capture), with new/existing distinctions only where useful. Preserve exact target/entry authority. |
+| DF07 | Present Roadmap Develop, then change workflows, then improvement. | Use that reading order, not a mandatory execution sequence. Roadmap work is not a prerequisite for every standalone change; capture does not authorize implementation. Include Plan Review and Change Update's actual correction role without making internal handoffs routine owner steps. |
+| DF08 | “Reference-only actions” is not understandable and can be removed. | Remove this implementation-specific subsection from the owner guide; preserve necessary context qualification in the brief explanation and technical detail in the proper reference. |
+| DF09 | “Simplified confirmation and working mode guidance” is not understandable and can be removed. | Remove this internal action-name summary from the owner guide. Transfer any uniquely necessary explanation rather than merely deleting safeguards. |
+
+### Installation and prerequisites — DF10–DF14
+
+Target: .openspec-kit/docs/install-or-upgrade.md. Reader: owner/operator setting up.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF10 | “Current confirmation delivery targets Pi through Paseo” is unclear; is Paseo a hard prerequisite/container? | Separate execution requirement from the route actually qualified. Source presently emits paseoAgent as nullable and accepts null; that does not prove standalone Pi qualification. Paseo is a host/workspace integration, not established here as a required container. Advisor must inspect source and scoped evidence before recommending a support statement. |
+| DF11 | List Paseo as a prerequisite if it really is required. | State what is required, optional or only tested after DF10 is resolved. Do not silently make it mandatory or claim new standalone support. Record any remaining host qualification gap. |
+| DF12 | Make prerequisites a step-by-step check, including installing missing components. | For each actual prerequisite give its check, expected result, installation route when absent and stop when incompatible. Commands are instructions, not permission for the agent to install or change host configuration. |
+| DF13 | Separate prerequisite overview from individual check/install steps. | Use one requirements summary followed by one ordered canonical procedure. Prefer platform-appropriate official installation references where a safe common command is not supported; avoid a second installer manual in the overview. |
+| DF14 | Move extension installation next to Kit installation; it is essential. | Treat the extension as required for the promised automatic Pi experience, not for every unbound CLI observation. Join project installation and extension setup into one visible journey while preserving separate scopes and the fact that project installation prepares an isolated branch/worktree before integration. |
+
+### Installed Kit README — DF15–DF21
+
+Target: .openspec-kit/README.md. Reader: owner deciding whether and how to begin.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF15 | Remove “Review command/action families”; link to workflows instead. | Replace the prominent internal-engine link with the owner workflow guide. Keep action inspection discoverable from technical documentation, not a primary owner action. |
+| DF16 | State key prerequisites in README: compatible Pi, extension, OpenSpec. | Add a short compatibility/requirements summary and link to the canonical install guide. Exact checks/install commands stay there. Do not turn tested version pins into an invented support range. |
+| DF17 | Move “Start Using the Kit” material into Getting Started. | Keep a short README entry link; make Getting Started own the practical first-use path and mode choice. |
+| DF18 | Move primary interactions/actions into Getting Started. | Consolidate workflow orientation there, with links to the actual skills; avoid two full action inventories. |
+| DF19 | Move automatic correction/transition explanation into Getting Started. | Explain there which handoffs continue automatically and which later effects still need authority. Retain a short README pointer only if useful. |
+| DF20 | Move possible Kit improvement capture guidance into Getting Started. | Include improvement use after the change workflow overview, linking to the improvement guide for complete capture/publication safeguards. |
+| DF21 | Keep README thinner overall. | Limit it to purpose, essential requirements and navigation. Consolidate by ownership and task, not by deleting pre-action constraints or applying an arbitrary word limit. |
+
+### Pi package README — DF22–DF28
+
+Target: .openspec-kit/pi/package/README.md. Reader: Pi user deciding what loads.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF22 | Clearly explain what the package is for, why needed and what it does. | Lead with the extension's purpose and the automatic/native capabilities it adds to the project Kit; distinguish package installation from actual loading. |
+| DF23 | Explicitly list isolated-context reviewer capability. | Give one capability bullet: contained, read-only Stage 1 review under the governed workflow; it is not an unrestricted agent launcher or acceptance decision. |
+| DF24 | Explicitly list web search. | Give one capability bullet covering bounded public search and result-scoped reading, with provider/credential and provenance limitations where needed. |
+| DF25 | Explicitly list governance confirmation at each user turn. | Give one capability bullet for each eligible delivered human message; internal cycles do not reinject. The agent assesses owner intent; the extension does not decide permission. |
+| DF26 | Include system/progress guidance. | Give one bullet for meaningful progress updates during longer work, distinguishing qualitative guidance from a timing guarantee or control return. |
+| DF27 | Replace wall of text with point-by-point capabilities. | Use purpose paragraph, short capability list, canonical setup link and clearly separated technical detail. Do not reorganize into another duplicated install procedure. |
+| DF28 | Keep only relevant technical details. | Retain user-permission security, bounded tools, compatibility/loading and important native/evidence limits; link detailed hook/receipt/source machinery to its canonical owner. Exact private-source/dependency facts remain discoverable where maintainers need them. |
+
+### Runtime and confirmation references — DF29–DF34
+
+Targets: .openspec-kit/docs/agent-action-runtime.md and directly related indexes,
+action-family/generated views. Readers: human inspecting confirmation and maintainer
+working on the shared framework; these are different tasks.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF29 | “Agent Action Runtime Reference” label/file is misleading for confirmation-specific content. | The current file title is “Confirmation runtime reference”, but its path and incoming runtime links describe a broader engine. Treat this as a real mismatch between the name and contents; choose paths/titles and replacement links with DF31/DF34, not just retitle one heading. |
+| DF30 | Explain Pi bridge versus Pi extension. | The extension is the loaded package; the bridge is its native-context/tool transport mechanism, not a second separately installed component. Confirm the exact term boundary in source and explain it at first use. |
+| DF31 | Separate how confirmation works from generic action-runtime documentation. | Propose one authored confirmation guide and a distinct framework reference. Inventory sections by owner and move rather than copy content; the generic guide must not present family-specific rules as universal engine behavior. |
+| DF32 | Confirmation guide may belong near generated documents; placement is uncertain. | Keep discovery near the governance family but choose a non-generated path outside generator output ownership. Offer a justified location and navigation plan; the owner has not fixed a directory. |
+| DF33 | Make clear confirmation documentation is authored, not generated, and important for humans. | Give it an authored human-guide identity; link generated source views as different artifacts. Generated pages remain generated and are never hand-edited to achieve this. |
+| DF34 | Provide a separate document set for the general action framework/engine. | Cover command/action assembly, routing, facts, rules, effects, validation and serving ownership in the smallest coherent set. Decide whether one reference plus existing projections is enough before adding files. Preserve family-specific examples as clearly labelled examples. |
+
+### Maintainer development — DF35–DF37
+
+Target: root README.md source-development section and project-owned maintainer
+guidance. Reader: maintainer modifying the extension without destabilizing governance.
+
+| ID | Feedback item | Preliminary response |
+| --- | --- | --- |
+| DF35 | Clearly explain checkout/setup specifically for modifying the extension. | Draft an ordered source-development path: qualified repository/worktree, baseline and extension entry, worktree-local dependencies, deliberate test-session loading, scoped trust and verification. Avoid an ad hoc worktree command bypassing governed placement. |
+| DF36 | Use the current Kit for development without live extension edits affecting the governing environment. | Check which source each environment actually loads; “load the release” is not enough. The extension dynamically imports helper modules from ctx.cwd and reads current project policy; a separate session or installed release alone may not isolate target-source edits. Advisor must trace the loaded extension, helpers, policy, dependencies and session/worktree relationships, then identify a supported stable governing setup versus experimental setup or an explicit product limitation. |
+| DF37 | Explain how installation/selection fits that stable-versus-experimental setup. | Give a side-by-side explanation of governing and test environments, which files each reads and how changes become effective. Include safe loading/reload boundaries and rollback/revisit conditions; no credential, global trust, duplicate loading, session launch or code isolation mechanism is approved by this request. |
+
+### Overarching themes and preliminary disposition
+
+1. **Organize for the reader's task.** README should answer what this is, what is
+   required and where to start. Getting Started should answer which mode/target
+   and which workflow to request. Installation should answer what to check and
+   what to do next. Technical material must not interrupt these journeys.
+2. **Use one owner per explanation.** Move detailed confirmation out of Getting
+   Started, move practical owner workflow orientation out of README, and separate
+   confirmation from the generic framework. Choose actual paths, redirects/anchors
+   and index changes as one document relationship plan; do not create copies.
+3. **State prerequisites and support precisely.** Required software, a loaded
+   extension, tested host combinations and optional tool authentication are
+   different facts. Resolve the Paseo question from source/evidence before writing
+   a categorical requirement. Package presence is not delivery/load proof.
+4. **Present extension value concretely.** A short capability list should explain
+   confirmation, isolated reviews, web access and progress guidance before technical
+   detail. Preserve narrow tool, read-only, provenance and permission boundaries.
+5. **Separate authored guides from generated inspection.** Humans need coherent
+   explanation; machine projections remain source-derived evidence/reference,
+   not the substitute guide or hand-editable policy owner. The generic engine's
+   documentation must not absorb all governance-family behavior.
+6. **Make self-development isolation truthful.** Stable governing runtime and
+   experimental extension/source need clear selection, dependencies and timing.
+   A second session or a released package alone is not sufficient evidence of
+   isolation. No automatic reload or new configuration trick is approved here.
+7. **Evaluate comprehension separately from checks.** Owner confusion is direct
+   counterevidence to the affected passages' earlier usefulness/followability
+   claims. Link/tests/strict validation remain mechanical evidence; they cannot
+   resolve DF01–DF37. Repeat only affected reader journeys after correction.
+
+Initial Stage 2 accepts the reported comprehension problems as evidence requiring
+correction planning. It preserves tentative options as options and source-dependent
+questions as unresolved. It does not approve a particular replacement structure,
+new support matrix or isolation design. The proposed reorganization may change the
+approved Documentation Plan, task decomposition or documentation architecture;
+the returned external plan must classify that boundary. If protected plan meaning
+changes, route through Change Update -> Plan Review -> Execute -> originating
+Change Review rather than editing guides from advice alone. If isolation requires runtime changes, identify that separate scope rather than
+hiding it in documentation edits.
+No roadmap change is approved or performed. Existing HA1–HA3, runtime evidence,
+historical failures, raw-byte identities and G3.1/L10 waiver are preserved. The
+owner has not revoked them. Completion remains held for this documentation return.
+
+### Repository observations for the external correction planner
+
+- Extension source: .openspec-kit/pi/package/extensions/index.ts, registerActionBash,
+  envelopeFor and qualifiedKernel. Native envelope sets paseoAgent from the host
+  environment or null. session.mjs accepts null; this is source evidence against
+  inferring a mandatory non-null host binding, not proof of standalone Pi support.
+- The extension imports confirmation.mjs, working-session.mjs and other helper
+  sources under ctx.cwd and reads the current governed-routing.md. Trace all
+  decision-bearing dependencies for DF36–DF37; module caching and an unchanged
+  top-level extension do not prove a frozen governing environment.
+- docs/README.md, the directly related maintainer index, still describes a
+  Codex-through-Paseo working-state action and links to the old use-the-primary-actions
+  anchor. The installed README currently uses use-the-primary-owner-actions.
+  These are additional navigation/label observations, not owner-authored DF items;
+  include directly affected index and anchor repair in the relationship assessment.
+- documentation-map.md currently assigns the runtime path broad command/state/
+  assembly/recovery ownership. Reconcile that map if the plan splits/renames it.
+- Action-family pages and governance-actions.html are generated by the existing
+  generator; do not manually turn their output into authored guides. Inspect the
+  generator's output set before proposing an adjacent authored path.
+
+### Required external correction-plan substance
+
+Perform Change Review Stage 1 under the owning skill's External Advisory section
+against the exact published successor, using the delivered six-guide baseline
+7e8d98e6 and local review f3b355f0. The newly committed records add owner evidence;
+they do not implement any correction. Inspect proposal/design/current deltas,
+Documentation Plan, related human/maintainer navigation and source/evidence needed
+for the disputed claims, proportionately to the documentation focus.
+
+Return one External Governed Work Packet and faithful Executive Summary. Include:
+- Every DF01–DF37 with assessment, response, source basis and exact disposition;
+  identify any missed/overlapping item instead of silently dropping or merging it.
+- A coherent document map with audience, purpose, complete canonical owner,
+  retained/moved/removed content, exact paths/titles and authored/generated boundaries.
+- Remediation-ready plan: exact affected and preserved plan/document/requirement
+  surfaces; task additions/changes with repository-local draft/source requirements;
+  evidence/acceptance consequences and correction-route classification.
+- Coherent replacement sections/documents where source supports faithful drafting,
+  not just “simplify” or an outline. Keep runtime/support uncertainty explicit.
+- Source-grounded answers on Pi versus Paseo, bridge versus extension, and stable
+  versus experimental self-development. For unavailable host facts state the
+  unknown, expected result if supported, minimal authorized local check, dependent
+  conclusion and exactly what reopens if contradicted.
+- Proportional proof: source/claim comparison, navigation/anchor/generation/distribution
+  checks and actual owner reading journeys. No prescribed-word tests as usability
+  proof, whole SDK campaign, installation, trust change or live model run by default.
+- Preserve authentic owner choices, old failed evidence, approvals and waivers;
+  distinguish correction advice from local permission and final acceptance.
+
+Return through External Advisory's ordered return procedure: preview Executive
+Summary and exact packet, identify/propose a dedicated return Issue and ask the
+owner's direct publication question. No Issue publication/closure permission is
+pregranted. The governed receiver owns complete body/comment receipt, host checks,
+Stage 2 disposition, later plan/edit admission and acceptance. This section is
+durable problem/realization context, not a versioned outbound handoff prompt.

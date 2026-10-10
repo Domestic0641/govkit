@@ -21561,3 +21561,101 @@ Stage 2 disposition is recorded in findings.md#cgf-docs-owner--bounded-completed
 Reviewed delivery is stable within this correction scope. Owner documentation
 feedback/review remains requested; existing completion authority resumes only
 after that hold is resolved and its integration/archive gates are requalified.
+
+## CGF-DOC-FEEDBACK — original owner message
+
+Source: the human feedback message following the six-document path list at
+f3b355f00c49cbc9cbd510e53b9cbf06350b9b48. The following quotation preserves
+the supplied wording, including tentative suggestions and questions. Paragraph
+breaks group the supplied reading sequence; analysis normalization appears only
+in findings.md. Recording this source does not give its tentative statements
+new approval or establish any missing runtime/support fact.
+
+> Here is my feedback on the documentation. Can you please record my feedback? Do an initial itemization analysis and itemization of it to make sure you've cataloged each item. Develop some preliminary, a preliminary response to each item. Consider each item individually and consider overarching themes, and then please commit all of that and route to an external reviewer to develop a correction plan.
+>
+> So for getting started, the understand confirmation section should just be updated to say... It should probably be working mode confirmation, and it should say that once the kit is installed, at every human turn, the agent will be instructed to review, follow a confirmation process, which reviews the latest human response in the context of the conversation to assess what mode should be established. And the explanation of governed under choose a working mode, there should be a reference to the fact that Govern follows defined workflows, which are described below. There doesn't need to be a discussion about confirmation. It can just be referenced that it happens at every turn automatically to ensure that the agent knows exactly what working mode is intended. How it works can be moved into other documentation. Follows lifecycle, change that to governed lifecycle workflows. Or you could say govern mode, and then I think you need definitions of what a Govern targets and then the Govern workflows. Or I guess you're right. It can be roadmap. It should start with roadmap develop, then it should go through the change workflows and then it should go through improvement. I don't know what reference-only actions mean. Simplified confirmation and working mode guidance. I don't know what that means. That can probably be removed.
+>
+> Okay, now I'm reading the installer upgrade instructions. It's a bit unclear what current confirmation delivery targets Pi through Passio. So are we saying Passio is actually a hard prerequisite to use the kit? It doesn't work without the Passio container? So then it should Passio be listed as a prerequisite? Can you make the section, check the prerequisites? Can you make it more of a step-by-step that, and I think that includes installing them when they don't exist? I think installing the Pi extension should be moved up closer to installing the kit because now it's an essential component of the kit. I think maybe there should be a section that describes what the prerequisites are and then how to check and install them one by one.
+>
+> Review command and action family shouldn't be in the README. It should link to whatever the instructions are around the workflows themselves. Probably the prerequisites should be listed in the README, I think. It should say at least it's compatible with Pi, it needs the extension, it requires OpenSpec. Like those are kind of key things. But yeah, I think the README is good and I'm wondering whether some of the information in the README that says under Start Using the Kit, use primary interactions and let automatic correction and transitions continue, capture possible kit improvement, I wonder if those should be just what should exist under Getting Started. Keep the README a bit thinner.
+>
+> So now I'm reading the OpenSpec governance kit for Pi README. I think this should be rewritten a little bit to be a little bit clearer about what it's for, why it's needed, and what it does. That it enables isolated context reviewer, that it enables web search, and that it enables governance confirmation at each user turn. And then there can be maybe a little bit of technical information. Oh yeah, and the system guidance. So if you could just make it a little bit more clear, like less of a wall of text and more just point by point what it includes, and just any relevant technical details, that would be good, I think.
+>
+> I'm now, I'm now reading the... So I'm reading the Agent Action Runtime Reference. It's just the title of it, Agent Action Runtime Reference. The named file name is a bit misleading because it's actually about governance confirmation. What's the difference between the Pi Bridge and the Pi Extension? Okay, so I think there's a problem. Like I think the documentation for how confirmation works needs to be separate from the Action Agent Runtime documentation, and I'm noticing that they're merged. We might want to keep the confirmation documentation around where the generated documents are. I'm not sure where they belong. We want to make sure that it's clear that this is not generated automatically, but it is key human documentation for understanding how it works. And then the overall just general documentation for how the action framework action, agent action engine works, that has to be separate, separate set of documents.
+>
+> For the developer, the maintenance maintainer documentation, I think it would be helpful to understand if you could just write out clearly how to check out the package in a way that you can modify the extension specifically. And also, wait, how do you install the... So I would normally be using the current version of OSGK to develop it, but I wouldn't want the live changes I'm making to the extension to impact the live development environment. So maybe I just need you to explain that to me a little bit.
+
+## CGF-DOC-FEEDBACK — initial assessment, coverage and transfer preparation
+
+Preflight: human feedback about completed six-guide delivery; current qualified
+branch/worktree is change/confirm-governed-frame at f3b355f0. Retain that reviewed
+identity. Source mutation owner remains Execute in this active Execute/Review run;
+select one terminal record successor, prefix execute:, not amendment or a new
+implementation commit. Its exact owned paths are findings.md and evidence.md.
+Durability is required because the owner requests an external correction planner.
+No unrelated files are staged; package-lock.json remains untracked and excluded.
+
+Findings records DF01–DF37 individually, one preliminary response per item, plus
+seven themes: reader journeys, single explanation ownership, precise prerequisites,
+concrete extension value, authored/generated separation, truthful self-development
+isolation and comprehension separate from mechanical checks. Options stay options;
+questions are not converted into support requirements or final decisions. The
+catalog's “current Kit” does not assume the owner chose a released package rather
+than an existing qualified source baseline. Final path/structure/isolation choices
+are reserved for supported external analysis and local Stage 2 disposition.
+
+Source inspection includes extension registerActionBash/envelopeFor/qualifiedKernel,
+session.mjs validation, root manifest/source-development guidance, current six
+guides, generated action-family index, generator output ownership, docs/README.md
+and documentation-map.md. Nullable paseoAgent is not native standalone-Pi host
+qualification. Dynamic imports from ctx.cwd explain why a released top-level
+extension alone may not isolate governing runtime from edits. No installation,
+loading, credential, trust, live-model or SDK experiment was performed.
+
+Coverage check reports exactly 37 unique sequential DF rows, each with its own
+preliminary response. This checks catalog completeness/shape, not writing quality
+or implementation. Compare rows with the preserved source: the nine Getting
+Started items, five installation items, seven README items, seven package items,
+six runtime/reference items and three maintainer items cover the supplied comments.
+Cross-document subjects remain connected by references rather than silently merged.
+Exact OpenSpec 1.8.0 structured diagnostics admitted this record work; status/Apply
+remain complete on the unchanged ledger. Strict validation and diff checks pass.
+No new tests/claims of reader comprehension are inferred.
+
+Same-context rewrite inventory: findings source/scope, six groups of item responses,
+seven themes, preliminary disposition and external-plan requirements; evidence
+assessment/transfer explanation; outgoing owner/advisor handoff. Readers are the
+owner verifying coverage and the external reviewer needing correction substance.
+The actual rewrite compared each authored passage with its candidate: simplified
+intro, link-language, requirements wording, naming mismatch and governing-runtime
+selection; rejected wording that assumed “current” meant “released”. Retained other
+item responses and required IDs/paths/authority constraints where shortening would
+lose a distinct request, source-dependent question or safety condition. Themes and
+required realization separate the practical correction from technical details.
+Original owner quotation is protected source, not a rewriting target. Unresolved
+Paseo support, document placement and runtime isolation facts are expressly routed
+to the reviewer; they are not ambiguities concealed by the prose. The final transient
+handoff leads with the committed catalog and requested correction plan, keeping
+exact checkpoint/branch and no-authority/return boundaries intact.
+
+Transfer preparation: sole canonical origin fetch/push endpoint is
+https://github.com/Domestic0641/openspec-governance-kit, with complete heads mapping.
+Fresh remote inspection found change/confirm-governed-frame at
+ e1dd8392ddf6c9d4097fcd691a1320675e4e9153, an ancestor of local HEAD. Inspected the
+12 newly reachable reviewed predecessors: native correction proof/records,
+explicit owner acceptance, AE reconciliation, inert archive-script fixes,
+approved workflow reconciliation and six-guide documentation/review. They contain
+intended governed work, not unrelated Pi settings, dependency installation or
+credentials. One exact-path successor will add only these feedback records.
+The qualified governed-agent-first external-assignment request supplies one safe
+ordinary non-force publication attempt under External Advisory; independent
+remote-tip verification is required before a runnable external handoff. At this
+record's freeze publication has not yet been attempted. No Issue, PR, merge, retry,
+tag, closure or other branch publication is authorized by this transfer.
+
+The owner feedback reopens affected documentation usefulness/followability claims
+from CGF-DOCS-OWNER; the earlier favorable assessment remains historical, not final
+against this counterevidence. Mechanical link/test/strict-validation results retain
+their limited meanings. HA1–HA3 and prior Complete direction remain intact, but
+completion stays held for correction-plan receipt, qualified correction and review.
+G3.1/L10 remains waived, not passed. No plan, task, delta, roadmap or guide was edited.
