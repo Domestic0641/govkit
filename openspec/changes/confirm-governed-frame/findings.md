@@ -11509,3 +11509,22 @@ comprehension from producer/advisor inspection. Preserve unaffected HA approvals
 Recommend approving the exact two-row wording correction, or expressly deferring
 it and proceeding with the reading assessment. No other implementation or
 completion permission is requested or inferred.
+
+
+## CGF-DOC-ST1-01 — owner-approved index correction delivery
+
+Owner approved the exact two-row correction followed by focused proof and
+automatic originating Review. Previous pending-owner disposition becomes accept /
+local correction; no roadmap change. Execute replaced only the two approved rows
+in docs/README.md using the exact locally retained advisory wording. Destinations,
+all skills, guides, source drafts, protected plan/tasks/deltas, runtime, generator,
+policy and roadmap remain unchanged. No additional inventory or test fixture.
+
+Owner additionally stated: “I waive the reading assessment as long as you've used
+the original drafts that were provided in the packet. I've already reviewed those
+and I'm okay with them.” This is an exact conditional waiver of the documentation
+reading assessment, not a new runtime or host waiver and not archive authority.
+Original draft-use condition is supported by the retained full source, Execute
+source-fidelity trace and independent local/external comparison of all E1–E7 bodies.
+The two new index labels are outside the seven original draft targets and do not
+invalidate their use. Leave final waiver/hold disposition to originating Review.

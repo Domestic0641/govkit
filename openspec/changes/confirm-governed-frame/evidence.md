@@ -24158,3 +24158,51 @@ its exact factual scope packet to this originating Review.
 First record-only whitespace validation caught one trailing space in the new
 findings paragraph and stopped before staging/commit. Removed that space; repeated
 strict validation and whitespace checks below pass. No delivery surface changed.
+
+
+## CGF-DOC-ST1-01 — exact correction and conditional reading waiver
+
+Immutable correction base 4350186b1fec942a6eacef717b7f88cd96e8c306; authority is
+the owner's approval of the two-row docs/README.md correction/check/review route
+and exact reading-assessment waiver. Fresh exact OpenSpec diagnostics, Status,
+Apply and actual qualified worktree/session placement pass before mutation.
+
+Before edits, independently extracted the complete CGF-DOC-RETURN advisory draft
+body from evidence.md: 90,712 characters, SHA256
+33fa1aeeaf97ca4bfde895b774ec882d2530a0d7bcca1cc455f9f9ad34ac5107. Full original
+source remains unchanged. Prior Execute compared every full draft, preserved
+original fenced snippets and recorded adaptations; local Review and returned
+external Stage 1 independently corroborated source use and no material detail
+loss. Waiver condition is use of originals, not byte-identical final guides:
+reviewed path/source/safeguard adaptations remain transparent and preserved.
+
+Same-context rewrite targets the two approved table rows, correction explanation,
+waiver explanation and final handoff. Maintainer reader needs the overview scope
+without believing it exhaustively indexes all skills; owner needs exact correction
+and skipped-assessment consequences. Attempted shorter alternative for the skill
+row, “Find main workflows — other skills elsewhere,” loses the concrete locator
+and useful scope. Retain the approved two-row advisory wording substantially for
+precision; links and directories unchanged. Records/handoff simplify to correction
+complete and waiver conditional on verified original draft use, preserving native
+identities, risks and all effect stops. No guessed or changed protected meaning.
+
+Cheapest faithful proof: inspect exactly the two rows and link destination,
+confirm skills/source draft/other guides unchanged, repeat existing documentation/
+distribution tests, generator parity, strict validation and diff checks. No new
+prose oracle, harness, host or reader experiment. Planned reader assessment is
+skipped under owner waiver; comprehension remains unobserved, not passed. Owner
+reports prior review/acceptance of original drafts; adapted-guide comprehension
+and live-host qualifications must not be inferred. Earlier HA1–HA3, waived
+G3.1/L10, deferred L12, failures and LF/CRLF limits remain unchanged.
+
+Frozen scope packet for originating Change Review: exactly docs/README.md plus
+findings.md/evidence.md, two product row edits only; original remedy fully realized;
+no tasks, plan, specifications, runtime, dependencies or roadmap changes. Apply
+remains 155/155. Automatic Review must assess the correction and conditional waiver,
+not require another prompt or infer Execute itself decided stability. No push,
+installation, trust/reload, activation, model experiment, merge or archive.
+
+Correction proof results: four existing tests passed, zero failures; generator
+--check, strict validation and git diff --check passed. Exact-scope inspection
+confirms two table-row replacements and only three owned paths; unrelated .pi
+settings/extension/backup are excluded and unchanged.

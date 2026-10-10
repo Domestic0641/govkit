@@ -56,7 +56,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Apply the complete documentation rules | [Documentation standard](../.openspec-kit/standards/documentation.md) |
 | Choose default documentation locations | [Default documentation map](../.openspec-kit/standards/documentation-map.md) |
 | Apply the shared review procedure | [Review and response standard](../.openspec-kit/standards/review-and-response.md) |
-| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owning workflow skills](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
+| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owner-facing workflow overview](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
 | Configure isolated Stage 1 reviewers | [Isolated-agent profile standard](../.openspec-kit/standards/isolated-agent-profiles.md) |
 | Maintain Codex, Pi, and Paseo workspace/session adapters | [Harness workspace standard](../.openspec-kit/standards/harness-workspaces.md) |
 | Operate supported OpenSpec diagnostics, feature policy, and archive | [OpenSpec integration guide](../.openspec-kit/docs/openspec-integration.md) |
@@ -68,7 +68,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
 | Understand governed branches, worktrees, publication, and recovery | [Governed Git lineage guide](../.openspec-kit/docs/governed-git-lineage.md) |
 | Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |
-| Find the reusable workflow procedures | [Kit-delivered `osgk-*` workflow index](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
+| Find the principal governed workflows | [Governed lifecycle workflows](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) — an owner-facing overview with links to the main entry skills. Other Kit-owned skills are under `.agents/skills/osgk-*/`. |
 | Find current or closed roadmap-review episodes | Open the applicable folder under [`roadmaps/`](../roadmaps/); each roadmap keeps its review and owned history together |
 
 These kit-owned surfaces may change only through governed work that explicitly
