@@ -2,7 +2,7 @@
 
 ## Current result
 
-Authoring complete; automatic Review Preflight selected isolated Deep challenge and is waiting for owner model/reasoning selection and dispatch authority. Strategy is owner-confirmed but not review-stable. Item 1 is Ready only for separately directed initiation after stability; no change plan or implementation was created.
+Authoring complete; initial automatic Review Preflight selected Deep challenge. The owner subsequently directed external Stage 1 review; the local receiver is waiting for its returned advisory packet, not an internal model selection. Strategy is owner-confirmed but not review-stable. Item 1 is Ready only for separately directed initiation after stability; no change plan or implementation was created.
 
 ## Authority and exact confirmed meaning
 
@@ -150,3 +150,15 @@ The retained original patches were already verified byte-identical to the suppli
 ### Review-record checkpoint action
 
 Current run entered automatic Review from Authoring; source mutation owner is Roadmap Develop. The `roadmap:` Authoring checkpoint now supplies the immutable Review target and cannot be amended after reliance. This coherent successor changes only this Review-owned record to preserve Preflight, the honest validation correction and the exact pending owner decision. Prefix/message: `roadmap: record review preflight and pending reviewer selection`. No roadmap meaning, support byte, archive content or unrelated path changes. Stage 1/Stage 2 remain unfinished; the successor is a stopped-run checkpoint, not a passing review.
+
+## Owner-directed external Stage 1 route
+
+The owner's subsequent Direction is **“Route to external reviewer”**. Under External Advisory, this selects an owner-operated external Roadmap Review Stage 1 assignment, not an internally dispatched reviewer. The initial internal configuration question is superseded for this route; no model, paid call or agent launch is inferred. The advisor performs read-only Stage 1 Deep challenge and supported correction realization; local receipt/applicability checks, Stage 2, protected correction confirmation, writes, checkpoints and stable-review disposition remain with the receiving workflow. Returned external work enters through the normal human receipt route with its original provenance, without internal redispatch.
+
+The exact review target is this collection's committed roadmap and retained support, with Authoring baseline `add9574dbd4af44b4f4fd6abd12cb0406e0e3d44` and operational-record successor `c851b9afdd3315e91a7ef99a14907ea15e9428e4`; roadmap/support meaning and intact archive are unchanged by this route record. There is still no previous independently reviewed roadmap baseline. The final route-record successor is the published review checkpoint; Git supplies its exact identity. The external handoff is transient and will not be written as a repository artifact.
+
+Direction to prepare this external assignment permits one safe non-force publication attempt when the exact checkpoint is not already remotely reachable. Canonical destination resolves uniquely to `origin`, same-named `main`, with matching fetch/push endpoints `https://github.com/Domestic0641/openspec-governance-kit.git`; complete mapped heads use `+refs/heads/*:refs/remotes/origin/*`. Remote main was independently observed at `917d9bff1b6d41b64475a080bb8d38a6d34ed7db` and is an ancestor of the local checkpoint. Effective GitHub policy returned `direct-eligible`, unprotected main, zero active rules, no incompatible merge requirement. No PR, merge, force, retry, deletion or repository setting change is authorized by this route.
+
+Newly reachable history was inspected: the approved evidence-preserving merge retains local instruction-ownership packet commits `9638eeb3`, `ee01f023` and `12a04f0e`; their final packet content already matches canonical main. The complete tree difference from remote main contains only the approved roadmap/support and intact runtime-improvement move. There are no implementation, runtime or Dagster differences. Historical sources retain their attribution and inactive approvals; publication is to the same canonical repository, not a new public destination or evidence export.
+
+Checkpoint action: preserve both relied-on predecessors; one `roadmap: route strategy review to external advisor` successor changes only this Review-owned record. Validate exact staged scope and authored whitespace before publication. Independently verify remote ref equality after the single push. A failed or ambiguous push stops without a success handoff or automatic retry. Publication success does not complete roadmap review or make Item 1 admissible before stable review.
