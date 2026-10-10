@@ -11575,3 +11575,46 @@ authorized Change Complete under its own full admission and acceptance gates,
 not to archive automatically. Owner's approval/waiver supplies the stated
 documentation acceptance decision but does not authorize merge, archive, push,
 installation, activation, runtime repair or other unrequested effects.
+
+
+## CGF-RECONCILE — approved default and functional-source reconciliation
+
+Owner approved bounded reconciliation preserving both histories, current CGF
+functional rules plus compatible upstream safeguards, reviewed supporting records,
+whole-result validation, originating Review and resumption of completion when safe.
+Immutable CGF base 592c8334; clean local main 175e4f9b and published main 8dcc6d7d
+merged without conflicts into local 45929b2a. That main merge adds exactly eight
+project-local OpenSpec advisory/evidence files and changes no toolchain.
+
+Qualified main then merged into CGF with seven expected conflicts. Resolve only
+the overlapping Update declaration in favor of current CGF form, keeping the
+qualified incoming Review-record scope; Operations retains current CGF authority/
+checkpoint safeguards. Both functional files end byte-identical to accepted CGF:
+compatible upstream logic was already present; no competing design or executable
+change is introduced. Nonconflicting Review/Execute/Initiate/Plan Review instructions,
+shared planning/review guidance and previously accepted specification/archives
+remain from the automatic combination and were inspected, not discarded.
+
+Roadmap combines CGF's approved ordinary-message clarification and current pointer
+with main's independently reviewed initial-comparison evaluation dependency.
+Missing decision-required observations block that comparison, not missing Phoenix
+alone; telemetry-specific proof still requires telemetry qualification. This is
+adoption of settled meaning, not a new strategy, experiment, default promotion or
+source sufficiency claim. Complete October 6 evaluation episode is restored;
+history index unions both sets of episodes and current baseline explains adoption.
+No later item, operating contract or implementation changes.
+
+Respect main's supersession of durable-session-provenance into the broader
+observability proposal. Preserve complete unique updated predecessor improvement
+and support bodies in change-local evidence before removing the duplicate active
+entry. Existing adopted improvement dispositions and archived converge-governed-
+review-corrections collection are restored from main rather than reactivated.
+Broader active proposals and all eight new OpenSpec assessment files are advisory
+only, not new prerequisites or implementation/upgrade scope.
+
+No Update-required consequential redesign was found. Existing four MODIFIED CGF
+delta requirements retain every current accepted scenario (22/25,17/20,11/12,4/7);
+all three deltas and approved plan/task bodies are unchanged. Runtime, extension,
+original E1–E7 drafts and delivered seven guides are unchanged. Reading waiver
+condition and historical HA/AE/waiver/failure/host limitations remain exact.
+Leave stability and completion eligibility to originating Review.

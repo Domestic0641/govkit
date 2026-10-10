@@ -2,6 +2,8 @@
 
 Closed Roadmap Review episodes are retained here without semantic rewriting. The current review baseline remains in [`review.md`](../review.md).
 
+- [Initial CGF evaluation dependency review](2026-10-06-evaluation-dependency-review.md) — owner Packet 01 correction from reviewed base `e4e867f69816f173b5089d76ce2634eeb6b1aaf6`; initial comparison may use sufficient native Pi evidence, with full telemetry qualification separately owned. Reviewed immutable Authoring checkpoint: `8f14a07f5c07541462f8337cdb99be9296e0b147`; bounded Verification closed with no material remaining finding.
+
 - [Host-conditional fork proof review](2026-10-06-host-conditional-fork-proof-review.md) — owner-approved Item 1 proof reconciliation from main `9dc4cd6722d4a77b826cc6f4bf6db797c81acb59`; preserves CGF tree evidence and returns plan obligations to their owner. The immutable Authoring checkpoint is recorded in the episode.
 
 - [Initial CLI agent actions roadmap review](2026-09-12-cli-agent-actions-roadmap-review.md) — external owner-operated Focused Stage 1 and presiding Stage 2 for working checkpoint `ae5673a695e7f580589d7ff0ad2d5ad686ec4d18`.

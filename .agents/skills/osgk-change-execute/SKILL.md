@@ -248,6 +248,12 @@ Paseo entry behavior only through that shared procedure.
   plan edit and resume only after stable Plan Review.
 - Preserve stable Feedback/Review Finding labels. Continue separable safe work
   while one surface waits.
+- For an already-authorized same-context Change Review remediation, receive
+  only the exact Review-owned record paths, content and provenance qualified by
+  Operations. Check destination delivery paths, overlap, unexpected dirt, and
+  the combined checkpoint scope. Include that record content in the
+  `execute:` correction checkpoint without editing Review dispositions. Keep
+  initial delivery and durable-transfer checkpoint routes unchanged.
 - Return completed task/finding labels, exact paths and direct effects,
   invalidated and preserved proof/risk claims, evidence dependencies,
   limitations, and uncertainty. Change Review Preflight verifies these facts,

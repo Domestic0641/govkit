@@ -238,6 +238,8 @@ independent review is complete, findings have governing dispositions, every
 planning-stage owner decision is resolved, and the exact current checkpoint
 and limitations are recorded. Neither gate SHALL begin implementation.
 
+Initiation SHALL reconcile material planned behavior to relevant accepted owners as well as each proposed delta to its accepted owner. An affected owner missing from the delta set without a supported unchanged-compatible conclusion SHALL leave the first plan incomplete.
+
 #### Scenario: First complete plan passes
 - **WHEN** every schema-reported artifact and required governance object is
   reconciled, each planned delta operation preserves its intended accepted-spec
@@ -281,6 +283,10 @@ and limitations are recorded. Neither gate SHALL begin implementation.
 - **WHEN** the selected upstream workflow already owns an artifact or exploration mechanic
 - **THEN** Initiation follows that workflow and adds only Governance Kit qualification, authority, standards, review, validation, checkpoint, and handoff behavior
 
+#### Scenario: First plan omits a materially affected accepted owner
+- **WHEN** all listed deltas are valid but planned behavior affects an unrepresented accepted requirement
+- **THEN** Initiation identifies the owner and withholds the first-plan checkpoint and Plan Review handoff
+
 ### Requirement: Execution-approved initiation boundary
 
 The pending plan SHALL NOT authorize implementation until automatic Plan
@@ -289,16 +295,18 @@ that current complete unchanged checkpoint or explicitly requests plan-only
 approval. Execution invocation SHALL constitute plan-and-execute approval only
 after the Plan Review and Change Execute gates pass.
 
-After Change Initiate creates one unpublished governed-workflow-run working commit and
-automatically hands off the first complete plan, initiation SHALL be terminal
-for that change. Plan Review Stage 2 MAY fold its review record
-into that commit and finalize one durable commit, but SHALL NOT fold any plan
-mutation into the Initiation-owned run. If Plan Review routes Change Update, it
-SHALL first finalize the Initiation-owned
-predecessor run; Change Update SHALL open a linked `update:` successor run, and the
-presiding review owner MAY bounded-review that successor without
-resuming the isolated reviewer. Later planning
-revision SHALL use `change-update` and return automatically to Plan Review.
+After Change Initiate creates one unpublished governed-workflow-run working
+commit and automatically hands off the first complete plan, initiation SHALL
+be terminal for that change. Plan Review Stage 2 MAY fold its review record
+into that commit when Operations' safety checks permit, but SHALL NOT fold plan
+mutation into the Initiation-owned run. Later planning revision SHALL use
+`change-update` and return automatically to Plan Review. Passing control from
+Plan Review to an authorized same-context correction SHALL NOT by itself
+require a new record-only checkpoint. Operations SHALL determine whether
+reliance, transfer, recovery, or another safety boundary instead requires a
+durable checkpoint; every previously relied-upon identity SHALL remain
+immutable. The presiding review owner MAY bounded-review a corrected successor
+without resuming an isolated reviewer when Preflight qualifies that mode.
 
 Any authorization covering a sequence through execution SHALL record action
 permission separately from whether work may continue immediately in the same
@@ -329,6 +337,14 @@ available for a later invocation.
 #### Scenario: Implementation is requested before review stabilizes
 - **WHEN** the owner asks to implement a plan that has not reached a stable Plan Review result
 - **THEN** the request returns to Plan Review instead of bypassing the gate
+
+#### Scenario: Qualified same-context correction follows initiation
+- **WHEN** Plan Review routes an authorized correction in the same qualified context without an identity-bearing transfer
+- **THEN** Initiation remains terminal, Update owns the plan edit, and Operations may combine the identified Review record with the correction checkpoint without a procedural record-only predecessor
+
+#### Scenario: Review state needs a durable transfer
+- **WHEN** another session or environment must recover the exact review state before Update
+- **THEN** Operations preserves the applicable checkpoint and supplies it before transfer without reopening Initiation
 
 ### Requirement: Delivery-only tasks and evidence dependencies
 Initiation SHALL map only implementation, required documentation, cleanup,

@@ -177,6 +177,8 @@ runtime demonstrably requires temporary pre-archive multiplicity and the
 stable plan contains one exact Completion-owned post-synchronization
 normalization with direct final-inventory proof.
 
+Corrected-plan stability SHALL require closure across materially affected authoritative owners, not only edited-file coherence. Same-context Review-to-Update continuation alone SHALL NOT demand an intermediate durable commit; Update-to-Review SHALL commit the corrected target.
+
 #### Scenario: Modified requirement contains duplicate scenario meaning
 - **WHEN** delta reconciliation finds repeated scenario names whose blocks differ
 - **THEN** Plan Review blocks stability until the plan identifies the reviewed occurrence to retain and any runtime-required temporary multiplicity has one exact normalization and final-inventory proof
@@ -260,6 +262,10 @@ procedure rather than copy it into the skill.
 - **THEN** Plan Review Preflight verifies the producer boundary before selecting
   context-integrated or isolated Stage 1 from the recorded proportional rigor
 
+#### Scenario: Changed meaning leaves another accepted owner unresolved
+- **WHEN** a bounded correction fixes the named finding but an affected accepted owner still conflicts
+- **THEN** Plan Review withholds stability and routes the complete affected correction
+
 ### Requirement: Every Plan Review records proportional rigor
 
 Plan Review SHALL calibrate every isolated and bounded review from scope, risk,
@@ -321,6 +327,8 @@ choice remains. Otherwise it SHALL stop for authority, human judgment, or
 requalification. Findings SHALL NOT grant authority and Plan Review SHALL NOT
 mutate planning artifacts.
 
+The exact correction packet SHALL state changed and preserved protected meaning, the smallest materially affected owner set and each owner’s correction or no-change result, invalidated and preserved proof, direct contradictions, and minimum-sufficiency consequences.
+
 #### Scenario: AI finding identifies a plan inaccuracy
 - **WHEN** Stage 2 verifies a bounded inaccuracy already covered by qualified planning authority
 - **THEN** Plan Review routes Change Update automatically and sends its factual return through Preflight before reviewing the correction
@@ -340,6 +348,10 @@ mutate planning artifacts.
 #### Scenario: Owner comments on a complete plan
 - **WHEN** eligible human Feedback or qualified Direction concerns a complete pre-execution plan
 - **THEN** Plan Review preserves it for Stage 2 directly while Stage 1 independently inspects the scoped plan
+
+#### Scenario: Correction packet omits an affected owner
+- **WHEN** the proposed correction changes meaning that an accepted scenario depends on but the packet has no reconciliation for it
+- **THEN** Stage 2 keeps the packet incomplete before mutation
 
 ### Requirement: Plan Review previews planned evidence and acceptance gates
 
@@ -755,7 +767,7 @@ NOT require irrelevant categories or claim Stage 2 authority.
 
 When inspectable evidence supports it, external Plan Review SHALL precompute correction meaning for affected proposal, design, requirement, scenario, task, evidence, and documentation surfaces, naming valid content to preserve and exact local checks. Stage 2 retains disposition, and accepted correction realization SHALL be prior work for Change Update unless explicitly changed.
 
-An external Plan Review Stage 1 response SHALL present a plain-language `# Executive Summary` before its complete correction-ready `# External Governed Work Packet`. The summary SHALL cover the overall assessment, each material finding and why it matters, likely correction, valid plan content, material uncertainty and local checks, and the next governed step without claiming Stage 2 authority.
+An external Plan Review Stage 1 response SHALL present a plain-language, scan-first `# Executive Summary` before its complete correction-ready `# External Governed Work Packet`. It SHALL begin with the overall assessment and then summarize each material finding in concise point form, including the finding, what it means, why it matters, likely correction, and risks or practical implications. It SHALL identify valid plan content, material uncertainty and local checks, and the next governed step succinctly without duplicating the detailed packet or claiming Stage 2 authority.
 
 Plan Review SHALL inspect whether accepted advisory or review realization survives at execution fidelity. It SHALL block vague advisory-derived tasks, inaccessible or remote-only realization, missing substantial-draft locators, lost Stage 2 task edits, omitted proof obligations, and execution that requires consequential redesign. Finding-label coverage alone SHALL NOT establish realization fidelity.
 
@@ -778,6 +790,10 @@ Plan Review SHALL inspect whether accepted advisory or review realization surviv
 #### Scenario: External Plan Review is owner-readable
 - **WHEN** external Plan Review Stage 1 completes
 - **THEN** its response presents a faithful Executive Summary first and the complete correction-ready External Governed Work Packet second
+
+#### Scenario: External Plan Review summary is scan-first
+- **WHEN** external Plan Review Stage 1 returns one or more material findings
+- **THEN** the Executive Summary presents the overall conclusion first and one concise point-form block per material finding covering its meaning, importance, likely correction, and practical risks before the complete correction-ready packet
 
 ### Requirement: Plan Review assesses proposed documentation and actual planning artifacts
 
@@ -837,6 +853,8 @@ plan is stable.
 
 Presiding Plan Review SHALL retain mutation in the exact plan checkpoint's canonical branch and unique registered worktree. A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route and SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When eligible, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop. The owner-started destination then verifies generic Git placement, process cwd, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence. Its review baseline and result SHALL become immutable reliance boundaries. Corrections SHALL stay on the same branch through Change Update, use a linked successor, and repeat only invalidated review checks. Plan Review SHALL NOT create a reviewer branch or durable reviewer workspace, duplicate the canonical workspace, automatically attach an occupied foreign checkout, launch a provider or replacement agent, or accept command-specific cwd as session placement. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable reviewer checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access.
 
+The substantively reviewed baseline SHALL remain immutable. Same-context correction routing alone SHALL NOT require a durable handoff; external transfer SHALL verify an exact accessible checkpoint. The corrected target SHALL be committed before substantive re-review; a terminal record successor MAY remain necessary.
+
 #### Scenario: Review begins on the bound branch
 - **WHEN** Preflight receives a complete first plan on its governed branch
 - **THEN** Plan Review records that exact tip as the review baseline and keeps every presiding review and correction return on the same branch and registered worktree
@@ -856,6 +874,10 @@ Presiding Plan Review SHALL retain mutation in the exact plan checkpoint's canon
 #### Scenario: Presiding review placement is wrong or ambiguous
 - **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or checkpoint, or a conflicting same-branch worktree exists
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction
+
+#### Scenario: Corrected target enters substantive re-review
+- **WHEN** Update has committed the corrected plan
+- **THEN** Plan Review freezes that exact identity and preserves any later terminal record as a successor
 
 ### Requirement: Plan Review challenges proposed and retained tests and verification proportionality
 Plan Review SHALL verify that the shared rule's proportional guidance threshold was applied and, when guidance is required but absent, SHALL require its planned creation or reuse before stability.

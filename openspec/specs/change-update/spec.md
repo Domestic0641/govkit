@@ -236,10 +236,11 @@ The Governance Kit SHALL use `change-update` for every authorized edit to an
 existing complete OpenSpec plan, regardless of whether execution has begun or
 feedback arrives in the same session. Change Update SHALL invoke
 `openspec-update-change` and follow its artifact discovery and revision
-instructions. It SHALL leave incomplete artifact
-creation with Change Initiate and the selected upstream creation workflow,
-retain the active parent phase when embedded, edit no implementation, authorize
-no delivery, and review or certify no correction.
+instructions. It SHALL leave incomplete artifact creation with Change Initiate
+and the selected upstream creation workflow, retain the active parent phase
+when embedded, edit no implementation, authorize no delivery, and review or
+certify no correction. Only the separately qualified completed-glob child
+exception in `Update composes upstream OpenSpec Update` may create a new child.
 
 The qualified correction packet SHALL identify its source review: Plan Review
 for a pre-execution complete plan, or Change Review when completed delivery
@@ -249,16 +250,24 @@ through Change Execute remediation and back to that Change Review after Plan
 Review stabilizes the corrected plan.
 
 Every complete-plan mutation SHALL return the governed-workflow-run base,
-current unpublished working commit, the implemented finding labels, changed
-planning surfaces, directly affected context,
-invalidated and preserved claims, limitations, unresolved uncertainty, and
-one factual packet containing changed paths, direct effects, affected claims,
-evidence and assumptions, limitations, and unresolved uncertainty. It SHALL
-amend the scope-clean working commit when safe and hand
-the result automatically to Plan Review. When invoked from another lifecycle
-review, Change Update SHALL begin only after that predecessor governed workflow
-run is finalized, SHALL own one linked `update:` successor run commit, and SHALL
-return its final commit and successor link without amending the predecessor.
+current unpublished working commit, implemented finding labels, changed
+planning surfaces, directly affected context, invalidated and preserved
+claims, limitations, unresolved uncertainty, and one factual packet containing
+changed paths, direct effects, affected claims, evidence and assumptions,
+limitations, and unresolved uncertainty. It SHALL amend a scope-clean working
+commit only when Operations' safety checks pass and SHALL hand the exact
+committed corrected target automatically to Plan Review.
+
+When invoked from another lifecycle review, Change Update SHALL qualify through
+Operations whether the transition is same-context procedural continuation or an
+identity-bearing durable handoff. It SHALL preserve every previously relied-upon
+checkpoint. An authorized same-context correction MAY carry the identified,
+Review-owned record content into one combined correction checkpoint without a
+separate record-only checkpoint merely because mutation ownership changes.
+Change Update SHALL NOT alter the review's decisions; it SHALL write only its
+authorized planning surfaces. A real transfer, recovery boundary, qualified
+stop, or other reliance SHALL retain the applicable durable checkpoint. The
+corrected plan SHALL be committed before substantive Plan Review.
 
 When a correction changes a delta specification, Change Update SHALL invoke
 Operations' canonical archive-applicability protocol before checkpointing and
@@ -293,6 +302,14 @@ procedure rather than copy it into the skill.
 - **WHEN** Change Update changes a `MODIFIED` requirement in a delta specification
 - **THEN** it applies Operations' canonical archive-applicability protocol before checkpointing and returns the result to Plan Review
 
+#### Scenario: Same-context review correction carries an authorized record
+- **WHEN** an already-authorized correction arrives in the same qualified context with only identified Review-owned record changes
+- **THEN** Update verifies their provenance, ownership, and combined checkpoint scope, edits only its planning surfaces, and commits the corrected review target without a procedural record-only checkpoint
+
+#### Scenario: Durable transfer requires a recoverable predecessor
+- **WHEN** another session or environment needs the exact intermediate review state
+- **THEN** Operations preserves and supplies the applicable checkpoint before transfer and Update does not bypass that boundary by combining unqualified changes
+
 ### Requirement: Update composes upstream OpenSpec Update
 
 Change Update SHALL explicitly invoke or follow `openspec-update-change`.
@@ -303,6 +320,8 @@ qualification, phase identity, feedback interpretation, authority, records,
 applicable standards, strict validation, checkpoint, handoff, and
 execution-resumption rules. The wrapper SHALL NOT duplicate upstream
 artifact-reconciliation mechanics.
+
+If exact correction authority requires a new child beneath a schema-reported completed glob that upstream Update cannot create, Change Update MAY create only that child using current authoritative artifact instructions after verifying authority, path, containment, absence, collision, and dependencies. It SHALL reconcile affected existing artifacts through ordinary Update and strictly validate the result.
 
 #### Scenario: Existing artifacts need coherent revision
 - **WHEN** an authorized correction changes one or more existing planning artifacts
@@ -315,6 +334,10 @@ artifact-reconciliation mechanics.
 #### Scenario: Implemented behavior no longer matches
 - **WHEN** upstream Update reports that implemented work may no longer match the revised plan
 - **THEN** the wrapper routes the authorized correction back to Change Execute under the applicable lifecycle authority
+
+#### Scenario: Qualified completed-glob child is required
+- **WHEN** an authorized correction needs an absent child under an existing completed glob and current instructions are available
+- **THEN** Change Update creates only that child and reconciles and validates the full affected plan
 
 ### Requirement: Update interprets input and intended result
 
@@ -363,7 +386,7 @@ narration of a provisional hash SHALL NOT by itself establish reliance. Change
 Update SHALL NOT create a new intermediate commit for each returned correction.
 
 Once substantive review uses the checkpoint as its baseline or result, or
-publication, reference, acceptance, handoff, downstream use, an actual dependent
+publication, reference, acceptance, identity-bearing durable handoff, downstream use, an actual dependent
 commit, or another meaningful dependency relies on its identity, Update SHALL
 preserve it even if it remains unpublished, dependency-free `HEAD`. The current
 coherent authorized correction batch SHALL use one explicitly linked successor.
@@ -380,6 +403,8 @@ checkpoint decision and safety procedure.
 For a post-execution source, Change Update SHALL NOT treat stable Plan Review
 as a delivery-review result. Stable Plan Review gates Change Execute
 remediation, which then returns automatically to the originating Change Review.
+
+Change Update SHALL consume the correction packet’s affected-authority set and preserve same-context correction-batch semantics. Only an identity-bearing durable handoff, substantive review, publication, or other genuine reliance SHALL freeze a checkpoint; procedural routing alone SHALL NOT.
 
 #### Scenario: Feedback identifies an apparent defect
 - **WHEN** the owner or a review workflow supplies an observation without a qualified correction packet
@@ -441,6 +466,10 @@ remediation, which then returns automatically to the originating Change Review.
 - **WHEN** no meaningful reliance establishes qualified continuation and ordinary amendment-safety evidence is unavailable, ambiguous, or unreliable
 - **THEN** Change Update preserves state and follows the existing stop or qualification rule without treating a successor as automatic permission
 
+#### Scenario: Correction packet carries affected owners
+- **WHEN** Plan Review returns changed meaning and its authoritative owner set
+- **THEN** Update reconciles those owners before returning a corrected plan
+
 ### Requirement: Update uses lifecycle-specific records
 
 Before execution, Change Update SHALL use `plan-review.md` to preserve material
@@ -470,6 +499,8 @@ dependent, or otherwise relied-upon checkpoint and place one coherent
 correction batch in a linked successor commit. It SHALL NOT create a branch or
 worktree per correction, agent, review, phase, or session.
 
+One update-prefixed successor SHALL represent one coherent correction batch. An authorized Review record already present in the worktree or safe provisional successor MAY be included in the final checkpoint, but Update SHALL edit only its authorized planning surfaces and SHALL preserve reviewed or published predecessors.
+
 #### Scenario: Controlling checkpoint is immutable
 - **WHEN** an authorized plan correction follows review or another reliance boundary
 - **THEN** Change Update preserves the controlling checkpoint and creates one linked `update:` successor on the same governed branch
@@ -477,6 +508,10 @@ worktree per correction, agent, review, phase, or session.
 #### Scenario: Existing workspace is resumable
 - **WHEN** exactly one matching bound workspace exists
 - **THEN** Change Update resumes it and refreshes the binding tip instead of creating another workspace
+
+#### Scenario: Same-context record accompanies correction
+- **WHEN** an authorized Review record is present before Change Update edits
+- **THEN** Update modifies only its owned planning files and checkpoints the combined corrected target before Plan Review
 
 ### Requirement: Change Update resumes the established branch through generic placement
 Change Update SHALL preserve the established canonical branch, base, and checkpoints; qualify the current repository/worktree through generic Git placement; and reuse the shared bounded provisioning operation only when that branch genuinely lacks a workspace. It SHALL return the same verified provider-start handoff or exact manual-command fallback when provisioning is required and SHALL NOT create a suffix branch, launch a provider, ask the owner to repair Git, or treat Paseo health as update authority.

@@ -24238,3 +24238,686 @@ append only findings/evidence in one linked terminal-record successor using the
 source Execute prefix/message execute: correct documentation workflow overview
 labels. No amendment, review: commit, task/plan/product edit or push. Unrelated
 .pi dirt remains excluded.
+
+
+## CGF-RECONCILE — preserved superseded provenance realization
+
+Main records supersession of durable-agent-session-provenance by the broader
+establish-cross-agent-observability-and-provenance proposal. The old CGF tree
+retained updated predecessor material. Preserve its complete two bodies below
+from accepted CGF 592c8334 before respecting main's active-packet removal. This
+is attributed historical advisory realization, not another active proposal,
+implementation scope, consent to capture sessions or a new transcript store.
+Broader proposal and support remain intact. Raw Git predecessor identity and
+this local source preserve unique content without resurrecting duplicate scope.
+
+### Preserved predecessor: improvements/features/durable-agent-session-provenance/improvement.md
+
+`````text
+# Associate governed Git checkpoints with durable agent sessions
+
+This is an advisory preserved packet. Completing it grants no roadmap, change,
+implementation, or other lifecycle authority.
+
+- **Title:** Associate governed Git checkpoints with durable agent sessions
+- **Classification:** feature
+- **Likely owner:** Governance Kit
+- **Status:** active
+
+## Observation and desired outcome
+
+The Governance Kit preserves substantial repository and workflow provenance,
+including governed-run identity, target, immutable baseline, Git checkpoints,
+session labels, lineage, and later-agent evidence. A later authorized agent can
+usually reconstruct what changed and why, but cannot necessarily locate the
+native Pi or Codex session state that produced one checkpoint.
+
+This affects owners and maintainers investigating defects, review gaps,
+agent behavior, or recovery after an originating environment is lost. Native
+harness sessions may contain useful observable evidence such as prompts, tool
+interactions, command output, compaction state, and branch or turn identity.
+They do not expose hidden reasoning, provider-side transient state, model
+randomness, or every condition needed to replay an execution exactly.
+
+The desired outcome is:
+
+> An owner may opt into durable native-session capture outside Git, and a
+> future authorized agent can use a finalized governed Git checkpoint to
+> retrieve the exact retained observable Pi or Codex session point associated
+> with it.
+
+The repository must not become a transcript archive, and distributed OSGK
+must remain neutral by default.
+
+## Current understanding and evidence
+
+Current Operations already records the run, workflow, target, review baseline,
+session label, immutable base, expected working or final tree, checkpoint
+message, and predecessor or successor links. It keeps durable evidence with
+its existing owner and rejects transcripts, hidden state, and universal
+registries. That provides a natural seam for one optional provenance rule; it
+does not justify making OSGK own session storage or observability.
+
+Native storage plus ordinary backup preserves evidence, but it does not by
+itself provide deterministic lookup from a Git commit to the applicable native
+session point. Session identity alone is also insufficient when one session
+produces several commits, continues after a commit, or contains branches.
+
+Pi currently has the clearer native boundary. Its documented JSONL sessions
+form trees through entry `id` and `parentId` values. Its SessionManager exposes
+the persisted file, session ID, current leaf, entries, branch, and tree, while
+extensions can observe session and agent lifecycle events. These interfaces
+make session-plus-leaf provenance plausible. A bounded experiment must still
+establish which leaf is correct when a commit occurs within an active turn.
+
+Current official Codex documentation gives hooks a session ID, transcript
+path, model, and working directory, with a turn ID on turn-scoped events. It
+also states that the transcript format is not a stable hooks interface. The
+Codex app-server supports stored-thread reads and resume, identifies thread and
+session roots, lists turns, and can fork through a named turn. Supported IDs
+and event boundaries should therefore be authoritative; a copied transcript
+may be retained as native source evidence without making its internal schema a
+Governance Kit contract. The available documentation does not establish that
+an arbitrarily relocated rollout can be resumed, and a turn ID may be too
+coarse for a commit made partway through a turn.
+
+External research and detailed source limitations are preserved in
+[support-brief.md](support-brief.md). This evidence establishes a credible
+thin integration seam, not outcome value or implementation readiness.
+
+## Exploration, ideas, and options
+
+The smallest-complete challenge produced these credible choices:
+
+1. **Use native storage and backup with no OSGK change.** This protects the
+   source record but leaves commit-to-session-point lookup implicit and prone
+   to timestamp matching or guesswork.
+2. **Add a native archive and tiny external manifest.** An owner- or
+   project-operated store retains native evidence and one machine-readable
+   record maps a finalized Git commit to the harness session point and archive
+   object. This closes the observed gap with ordinary infrastructure.
+3. **Add Phoenix through OpenTelemetry and OpenInference.** Phoenix can group,
+   query, and visualize normalized traces and sessions. It creates another
+   sensitive representation and adds a service that exact commit lookup does
+   not need.
+4. **Use a richer observability platform such as Langfuse.** Session replay,
+   filtering, and evaluation may help a larger observability program, but its
+   service and storage dependencies are disproportionate to this opportunity.
+5. **Build an OSGK session service.** This would make OSGK own storage,
+   authentication, indexing, retention, backup, and recovery without evidence
+   that existing infrastructure is insufficient.
+
+Git trailers, notes, custom refs, and committed session manifests were also
+considered. Trailers and committed manifests cannot naturally include the
+hash of the commit containing them, and amendment makes provisional hashes
+brittle. Notes and custom refs add synchronization and publication behavior.
+All four would duplicate the external manifest if treated as another source
+of truth.
+
+## Recommendation and likely value
+
+Capture option 2 as the smallest credible architecture, then prove it before
+general implementation.
+
+### Keep one narrow ownership boundary
+
+- The harness owns creation and interpretation of its native session.
+- Owner or project infrastructure owns archive storage, access, isolation,
+  retention, deletion, backups, and recovery.
+- A thin Pi or Codex adapter copies native evidence and publishes stable
+  provenance through supported harness interfaces.
+- OSGK owns only the rule that associates a finalized governed checkpoint
+  with that external provenance and tells a later authorized agent how to
+  resolve it.
+
+OSGK should not own universal telemetry, transcript storage, a database,
+session registry, observability service, provider logging, backup
+infrastructure, or retention policy.
+
+### Use a final commit as the lookup key
+
+When durable capture is enabled, one external manifest is the durable source
+of the commit-to-session association. The Git commit identifies the record;
+project or owner configuration identifies the resolver. A conceptual record
+contains only the fields proved necessary by the experiment:
+
+- manifest schema version;
+- a non-sensitive repository or project discriminator;
+- final Git commit;
+- harness and relevant harness version;
+- native session or thread ID;
+- point kind and identifier, such as a Pi leaf or Codex turn;
+- opaque archive object locator;
+- native-record format or version when known;
+- content digest; and
+- capture result and creation time.
+
+Do not standardize a finer Codex item identifier or any optional field until
+the bounded experiment shows it is needed and supported.
+
+Record only finalized durable checkpoints. A working commit that remains safe
+to amend has provisional identity and should not create a durable mapping. If
+checkpoint policy preserves a working checkpoint as an immutable review or
+reliance boundary, it becomes eligible once that identity is final. This keeps
+the provenance correct through same-run amendment and consolidated-successor
+behavior.
+
+### Keep configuration smaller than a policy taxonomy
+
+Distributed OSGK should leave capture disabled. An owner or project may select
+one durable provenance profile outside the repository transcript boundary.
+The profile supplies the resolver and adapter configuration. A separate
+project evidence policy may require capture for a particular environment; a
+three-state universal OSGK setting is not justified yet.
+
+Ordinary durable capture should be nonblocking. If storage is unavailable,
+export fails, the source disappears, point identity is imprecise, integrity
+fails, the adapter is unsupported, or policy prohibits archiving, governed
+work may finish but must not claim durable session provenance. Where a project
+explicitly requires this evidence, failure prevents an evidence-complete
+success claim; it does not erase an existing commit or authorize history
+rewriting. Policy-prohibited material fails closed for archive creation.
+
+### Use ordinary secure storage first
+
+The initial archive should be a project- or owner-controlled VPS filesystem
+reached through SSH/SFTP, optionally using `rclone` as a transfer convenience.
+Use restrictive filesystem permissions, isolated project or owner namespaces,
+dedicated least-privilege credentials, encrypted transport, explicit
+retention and backup, and an independently recorded cryptographic digest.
+Storage or backup encryption should follow the owner's threat model rather
+than require a custom security platform.
+
+Raw sessions can contain prompts, repository content, commands, output,
+private paths, credentials, personal information, proprietary material, and
+external tool responses. The adapter must minimize metadata, avoid placing
+credentials or private infrastructure details in Git, and refuse material
+that policy prohibits archiving. A normalized trace creates another sensitive
+copy and needs its own later justification.
+
+### Run one bounded proof before planning a general capability
+
+A later separately authorized experiment should cover one Pi run and one
+Codex run, multiple commits from one session, continued work after a commit,
+resume, Pi branch selection, Codex turn granularity, working-commit amendment,
+fresh-agent retrieval by final Git commit, deliberate loss of local sessions,
+unavailable storage, integrity failure, and confirmation that Git contains no
+raw transcript.
+
+The result is supported only if a fresh agent can retrieve the exact retained
+observable session branch or turn associated with the selected commit without
+timestamps or guesswork. An inconclusive harness result should narrow or
+reject that adapter rather than trigger a larger service.
+
+This capability could materially shorten future provenance investigations and
+environment-loss recovery. Actual owner value remains a hypothesis until a
+real retrospective, recovery, or review-gap investigation uses the retrieved
+record.
+
+## Related proposals and roadmap fit
+
+The active
+[`governed-change-git-lineage`](../../archive/2026-09-15-governed-change-git-lineage/improvement.md)
+packet and completed Item 7 of the archived
+[`deterministic-governance-action-packets`](../../../roadmaps/archive/2026-09-12-deterministic-governance-action-packets/roadmap.md)
+roadmap are complementary. They address durable Git lineage, reviewed
+checkpoint identity, and isolated change work. They do not own native harness
+archives or commit-to-session lookup, so enhancing that packet would combine
+two independently deferrable outcomes.
+
+Archived evidence-led development, experiment, and Pi-compatibility work
+supports proportional evidence, harness qualification, and external evidence
+ownership. It does not establish demand for session archival or make this
+proposal a prerequisite for the current CLI roadmap.
+
+The active [`cli-agent-actions`](../../../roadmaps/cli-agent-actions/roadmap.md)
+roadmap keeps durable external session archival outside its live frame-continuity
+objective. No current roadmap adoption is recommended. Roadmap Develop or Change
+Initiate becomes credible only after both initial harnesses expose a supported
+precise-enough point, retrieval survives local-state loss, privacy and failure
+semantics are acceptable, and a real investigation demonstrates useful value.
+If the work then requires several sequenced outcomes, use Roadmap Develop;
+otherwise one coherent standalone change may be sufficient.
+
+## Optional supporting material
+
+- Detailed evidence: inline above
+- Extended research, architecture, alternatives, security, and experiment:
+  [support-brief.md](support-brief.md)
+- Optional sanitized references: none
+
+## Boundaries and limitations
+
+This packet does not authorize a roadmap, OpenSpec change, adapter, hook,
+service, tracing deployment, VPS change, data collection, archive operation,
+push, pull request, or implementation.
+
+It does not claim recovery of hidden reasoning or unavailable internal state,
+exact replay of nondeterministic execution, stable parsing of Codex rollout
+JSONL, or supported Codex resumption from an arbitrary archived file. Pi leaf
+timing and Codex within-turn identity remain empirical questions.
+
+No raw session, credential, private path, owner hostname, sensitive archive
+locator, or proprietary content belongs in this repository. Future planning
+must retain the ordinary evidence/privacy architecture and use one external
+manifest as the source of truth rather than duplicate provenance across Git
+mechanisms.
+
+`````
+
+### Preserved predecessor: improvements/features/durable-agent-session-provenance/support-brief.md
+
+`````text
+# Durable agent session provenance support brief
+
+This brief preserves the research and architecture reasoning behind the
+advisory [improvement proposal](improvement.md). It is not a specification,
+plan, implementation decision, infrastructure instruction, or authority to
+collect agent sessions.
+
+External sources were inspected on 2026-09-07. Upstream behavior may change;
+future planning must requalify the versions and supported interfaces it will
+use.
+
+## Decision question
+
+Can OSGK let a future authorized agent start with a governed Git checkpoint
+and retrieve the exact retained observable Pi or Codex session state behind
+it, while keeping raw sessions out of Git and avoiding a custom storage or
+observability platform?
+
+The decision is not whether agent telemetry is generally useful. It is whether
+one narrow provenance association adds enough value beyond repository evidence
+to justify an optional integration seam.
+
+## What reconstruction can and cannot mean
+
+The useful retained state may include native prompts, visible assistant
+messages, tool requests and results, command output, persisted summaries,
+model or harness metadata, and the native branch, entry, turn, or item
+identifiers actually stored by the harness.
+
+Reconstruction does not mean recovering hidden chain-of-thought,
+provider-side transient state, unavailable tool state, sampling randomness,
+deleted external resources, or an exact deterministic replay. A digest can
+show that a retrieved archive matches the bytes originally recorded by the
+adapter; it cannot prove that the harness captured every real-world condition
+or that all archived content is true.
+
+## Current OSGK seam
+
+The canonical Operations checkpoint procedure already binds a governed run to
+its workflow, target, session label, immutable base, expected tree, final Git
+checkpoint, and predecessor or successor links. After execution begins,
+`evidence.md` owns actual proof and later lifecycle results. Support records
+are explicitly not transcripts or a parallel state system.
+
+That architecture supports two conclusions:
+
+1. The native archive belongs outside the repository under owner or project
+   infrastructure.
+2. The per-commit association should have one machine-readable owner rather
+   than be copied into evidence, commit messages, notes, custom refs, and a
+   database.
+
+A future OSGK rule can invoke the adapter after checkpoint identity becomes
+final and report success or failure in the ordinary handoff. The external
+manifest remains the durable association. A project-level resolver profile is
+enough for a later authorized agent to query it by commit.
+
+## Pi interface assessment
+
+Pi documentation describes native sessions as JSONL files. The header includes
+a session UUID, timestamp, and working directory. Later entries have IDs and
+parent IDs, producing a tree with one current leaf. The documented
+SessionManager can:
+
+- open a stored path or continue a recent session;
+- return the session ID, file, directory, header, entries, leaf, branch, and
+  tree;
+- move to an earlier entry or create a branched session; and
+- rebuild the current context from the selected branch.
+
+Pi extensions can observe session start, switch, fork, tree navigation,
+compaction, agent completion, and shutdown. A configurable session directory
+and supported selection of a session file or ID make ordinary archival and
+later opening plausible.
+
+These are strong ingredients for an adapter, but they do not alone prove the
+checkpoint boundary. If a Git commit is created by a tool during an active
+agent turn, the adapter must establish whether the correct identifier is the
+leaf before the tool call, the tool result entry, the later settled leaf, or
+another supported entry. Multiple commits inside one turn also need distinct
+points or an explicit limitation.
+
+Primary sources:
+
+- [Pi session file format and SessionManager API](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/session.md)
+- [Pi extension lifecycle and session events](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/extensions.md)
+- [Pi coding-agent CLI and native session options](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/README.md)
+
+Repository evidence currently includes a Pi 0.84.4 compatibility journey and
+local Pi reports 0.84.4. That version observation qualifies this investigation
+only; it is not a future compatibility floor.
+
+## Codex interface assessment
+
+Official OpenAI Hooks documentation currently defines common hook fields for
+the Codex session ID, transcript path, working directory, event name, and
+model. Turn-scoped events add a Codex turn ID. The documented events include
+session start and end, user-prompt submission, tool use, compaction, stop,
+interrupt, and subagent lifecycle. This is a supported place to export stable
+identity without parsing transcript contents.
+
+The same documentation warns that `transcript_path` is a convenience and that
+the transcript format is not a stable hooks interface. A native snapshot may
+still preserve source evidence, but OSGK must not define meaning by parsing an
+undocumented rollout schema.
+
+The app-server protocol provides a stronger supported retrieval surface for a
+client that uses it. It can start, read, resume, and fork threads, list stored
+turns, and return thread, session-root, and turn identities. A fork may name a
+`lastTurnId`. Official documentation distinguishes a live session-tree root
+from a forked thread ID, so an adapter must preserve rather than flatten that
+difference.
+
+Two limitations remain material:
+
+- A commit can occur partway through a Codex turn, so a turn ID may not locate
+  the precise observable point when later tool calls occur in the same turn.
+  The experiment must determine whether a supported item, tool-use, or event
+  identifier is necessary and available.
+- Supported resume acts on a stored thread ID. The inspected documentation
+  does not establish importing an arbitrary copied rollout into a new Codex
+  installation. Native archival therefore preserves source evidence, while
+  native resumption after machine loss remains unproved.
+
+Primary OpenAI sources:
+
+- [Codex Hooks](https://learn.chatgpt.com/docs/hooks)
+- [Codex App Server](https://learn.chatgpt.com/docs/app-server)
+- [Codex CLI](https://learn.chatgpt.com/docs/codex/cli)
+- [Codex environment variables](https://learn.chatgpt.com/docs/config-file/environment-variables)
+
+Local Codex reports version 0.153.4. That observation does not establish which
+documented features every Codex surface or future version supports.
+
+## Smallest architecture comparison
+
+### A. Native archive and tiny manifest
+
+```text
+supported harness identity + native session
+                  |
+                  v
+       owner/project VPS filesystem
+          native object + digest
+                  |
+                  v
+        one commit-keyed manifest
+```
+
+This is the recommended first surface. A plain filesystem and authenticated
+transfer can retain the native source after the originating machine is lost.
+The manifest closes the one gap that backup leaves: exact lookup from final
+Git commit to harness session point.
+
+The archive object should be opaque and immutable for the recorded digest. A
+live session can continue after a commit, but later growth must not make the
+meaning of the selected point ambiguous. The implementation experiment should
+compare a content-addressed checkpoint snapshot with one safely append-only
+native object plus a stable point ID; choose the cheaper approach only if it
+preserves exact retrieval.
+
+### B. Native archive plus Phoenix
+
+OpenTelemetry represents operations as traces made of spans with IDs,
+attributes, events, status, and parent relationships. OpenInference supplies
+LLM-oriented semantic attributes such as `session.id`. Phoenix accepts OTLP,
+groups traces into sessions, and offers programmatic and visual analysis.
+
+Phoenix can be self-hosted with a persistent SQLite volume for a small
+deployment or PostgreSQL for larger production use. It also supports access
+controls and retention policies. Those capabilities become useful when owners
+need repeated cross-session search, trace visualization, evaluations, or
+normalized queries.
+
+They do not improve the fidelity of the native source and are not required to
+resolve an exact commit key. Instrumentation also makes a second sensitive
+copy whose omissions and schema differ from the harness-native record.
+Phoenix should therefore be an optional derived index reconsidered only after
+the filesystem experiment demonstrates repeated search or visualization
+burden.
+
+Primary sources:
+
+- [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [OpenTelemetry baggage and its security limitations](https://opentelemetry.io/docs/concepts/signals/baggage/)
+- [OpenInference semantic conventions](https://github.com/Arize-ai/openinference/blob/main/spec/semantic_conventions.md)
+- [Phoenix session grouping](https://arize.com/docs/phoenix/tracing/how-to-tracing/setup-tracing/setup-sessions)
+- [Phoenix self-hosting](https://arize.com/docs/phoenix/self-hosting/deploying-phoenix)
+- [Phoenix authentication](https://arize.com/docs/phoenix/deployment/authentication)
+- [Phoenix retention](https://arize.com/docs/phoenix/settings/data-retention)
+
+### C. Richer observability platform
+
+Langfuse provides traces, observations, sessions, filtering, replay,
+annotations, and evaluations. Its current self-hosted architecture includes
+web and worker applications plus PostgreSQL, ClickHouse, Redis or Valkey, and
+S3-compatible blob storage. Those dependencies may be justified for a broader
+LLM observability program but not for one commit-to-object lookup.
+
+Primary sources:
+
+- [Langfuse sessions](https://langfuse.com/docs/observability/features/sessions)
+- [Langfuse observability data model](https://langfuse.com/docs/observability/data-model)
+- [Langfuse self-hosted architecture](https://langfuse.com/self-hosting)
+
+No materially better platform was found that changes the minimum result. A
+broader market survey would not resolve the remaining harness-identity
+questions.
+
+### D. Bespoke OSGK service
+
+A custom service could centralize ingestion and lookup, but it would also need
+authentication, authorization, storage, indexing, schema migration, retention,
+deletion, backup, recovery, monitoring, and its own security lifecycle. Option
+A supplies the required capability without those owners. Reject this option
+unless a later demonstrated access or query need cannot be met through
+ordinary files and a small manifest.
+
+## Git mechanism assessment
+
+### Commit messages and trailers
+
+A trailer can record a session ID or opaque locator known before commit, but
+the commit cannot contain its own resulting hash. It would also expose
+provenance in every clone and would have to be rewritten when an amendable
+working checkpoint changes. A session ID alone does not select a point.
+
+Trailers may become a derived convenience if a later retrieval problem proves
+their value. They should not own the mapping.
+
+### Git notes and custom refs
+
+Notes can be attached after a commit exists, and custom refs can carry an
+external mapping. Both require explicit fetch, push, authorization,
+synchronization, and loss or conflict handling outside normal branch history.
+They solve no problem that the external manifest does not already solve.
+
+### Committed manifests
+
+A committed per-session manifest risks sensitive locators, creates repository
+churn, and cannot naturally bind the commit containing it to its own hash. A
+later commit containing the mapping would make lookup depend on locating a
+successor and would duplicate external ownership.
+
+### External commit index
+
+The external manifest is the preferred source. It is written after checkpoint
+identity is final, can preserve multiple checkpoints from one session, can
+represent missing or refused capture without raw content, and remains under
+the same infrastructure authority as the archive.
+
+## Transfer, integrity, and access
+
+Ordinary SSH/SFTP is sufficient for the first proof. Each environment should
+use a dedicated credential limited to the intended archive namespace. Future
+agents receive read access only when authorized. Server-side filesystem
+permissions and owner/project directories provide the initial isolation
+boundary; a larger multi-tenant authorization service is not justified.
+
+`rclone` may simplify transfer from local machines and other VPSs. Its SFTP
+documentation states that SFTP itself does not provide checksums. Remote hash
+support depends on permitted shell access and compatible remote commands.
+Therefore the adapter should calculate and store its own digest rather than
+assume transport verification. If `rclone` is allowed remote shell access, its
+shell type and command boundary must be configured deliberately.
+
+Primary source:
+
+- [rclone SFTP backend and checksum behavior](https://rclone.org/sftp/)
+
+An HTTPS or API upload surface is unnecessary until an environment cannot use
+authenticated file transfer or access policy requires it. Credentials,
+hostnames, private paths, and raw locators remain outside Git.
+
+## Privacy, retention, and duplication
+
+Native sessions may reproduce nearly everything visible to the agent. The
+archive policy must address:
+
+- least-privilege write and read access;
+- encrypted transport and, where the threat model requires it, encrypted disk
+  or backup storage;
+- separation between owners or projects;
+- refusal or redaction before upload when policy prohibits retention;
+- explicit retention and deletion, including backup expiry;
+- integrity verification on retrieval; and
+- incident handling for accidentally archived secrets.
+
+Redacting the only native copy may reduce evidentiary fidelity. The owner must
+choose between refusing the archive, retaining an access-restricted native
+source, or producing a separately identified sanitized derivative. A sanitized
+derivative must never be represented as the untouched native record.
+
+OpenTelemetry or observability ingestion can multiply sensitive content across
+collectors, databases, caches, object stores, exports, and backups. That is an
+additional privacy cost, not a neutral lookup convenience.
+
+## Failure semantics
+
+| Condition | Default optional behavior | Explicit stronger evidence policy |
+| --- | --- | --- |
+| Store unreachable or transfer fails | Finish governed work; report no durable provenance | Do not claim evidence-complete success; preserve the commit |
+| Native source disappeared | Record capture unavailable without guessing | Stop the evidence claim and require owner recovery or waiver |
+| Precise point cannot be established | Record imprecise/unsupported; do not use timestamps | Fail the provenance requirement |
+| Digest mismatch | Reject retrieved object | Fail closed pending owner-operated recovery |
+| Unsupported harness | Continue without provenance | Fail qualification before claiming required capture |
+| Policy prohibits content | Do not archive | Fail closed for capture; never override policy |
+
+Failure must not cause automatic deletion, history rewriting, fabricated
+mapping, or silent downgrade. A commit can exist while the workflow honestly
+reports that optional session provenance is absent.
+
+## Bounded experiment contract
+
+The experiment should freeze these claims before results are known:
+
+- **Decision:** whether a tiny common provenance contract and two narrow
+  adapters are sufficient, or whether the opportunity should be narrowed or
+  rejected.
+- **Claim:** a fresh authorized agent can use a final Git commit and configured
+  resolver to retrieve the exact retained observable Pi or Codex session point
+  without timestamps or local source state.
+- **Support:** both harnesses return supported session and precise-enough point
+  identities; the archive digest verifies; raw session content is absent from
+  Git.
+- **Contradiction:** either harness cannot identify the applicable point,
+  retrieval depends on transcript-schema parsing or timestamps, the archive
+  cannot survive local loss, or the minimal security boundary is inadequate.
+- **Inconclusive:** the proof exercises only session identity, only one commit,
+  or no amendment/resume/local-loss case.
+- **Stop:** do not add Phoenix, Langfuse, a service, or broader harness support
+  merely to repair an unproved basic adapter.
+
+The smallest scenario set is:
+
+1. one governed Pi run and one governed Codex run;
+2. multiple commits from one session;
+3. continued session activity after a commit;
+4. a resumed session;
+5. a Pi tree branch and selected leaf;
+6. a Codex commit followed by more work in the same turn, if supported;
+7. an OSGK working commit amended through same-run review or correction;
+8. publication of provenance only for the resulting final checkpoint;
+9. retrieval by a fresh agent using only that commit and the resolver;
+10. deletion of the originating local session directory;
+11. unreachable archive and digest mismatch; and
+12. inspection proving that Git contains no native transcript or sensitive
+    infrastructure detail.
+
+The result should report each harness as supported within tested conditions,
+contradicted, or inconclusive. Feasibility alone does not prove useful value.
+Before general adoption, one real retrospective, recovery, or review-gap
+investigation should show that the native record materially improved the
+future agent's work beyond existing repository evidence.
+
+## Reconsideration conditions
+
+Reconsider Phoenix or another normalized index only when repeated real use
+shows that file-and-manifest retrieval is insufficient because owners need
+cross-session search, filtering, visualization, evaluation, or collaborative
+annotation.
+
+Reconsider a richer service only when ordinary authenticated transfer or file
+access cannot meet a demonstrated environment, scale, or authorization need.
+
+Reconsider the common contract when Pi leaf semantics or Codex turn semantics
+cannot express the selected checkpoint without hiding a material harness
+difference. Preserve harness-specific point kinds rather than invent a false
+universal checkpoint abstraction.
+
+Reconsider roadmap placement only after the harness proof and a real-use value
+signal. This proposal is not currently a dependency of the active CLI roadmap
+or governed Git-lineage packet.
+
+`````
+
+
+## CGF-RECONCILE — mutation and proof scope packet
+
+Exact-version and actual canonical Paseo placement qualified before mutation.
+Default local reconciliation 45929b2a has parents 175e4f9b then 8dcc6d7d; clean
+primary checkout and remote tips inspected. No push. CGF merge preserves HEAD
+592c8334 as first parent and 45929b2a as second parent; no rebase/reset/force.
+Automatic incoming content, seven conflicts and all resolved paths inspected.
+Exact Update/Operations bodies match accepted CGF; incoming accepted specifications
+match main. Unique superseded proposal bodies retained above before removal.
+Removing files left an empty predecessor directory, causing one organization-test
+ENOENT during the initial 79-test run (78 pass/1 fail). Removed only that now-empty
+directory; organization/roadmap/documentation recheck passes all eight tests.
+Other 78 initial checks include runtime, archive transaction, feature policy and
+publication safeguards; do not rewrite that first run as entirely passing.
+Generator --check, strict change validation and staged whitespace checks pass.
+Direct changed-source inspection finds no executable runtime or package change.
+Four MODIFIED requirement scenario sets fully preserve current accepted scenarios.
+No broader test, SDK/live/model/installation/activation campaign is needed.
+
+Same-context rewrite targets current roadmap adoption note and reconciliation/
+proof/owner handoff explanations; intended reader is owner and future completion
+agent. Rewrite leads with actual overlapping declaration versus missing paragraph,
+then exact restored upstream content and limits; preserve SHA/source bodies,
+failed first test, waiver identities and permission stops. Proposed shorter
+“merge fixed” loses attribution and proof consequences; retain precise scope and
+source distinction instead. Historical episodes and complete predecessor bodies
+are immutable source, not rewritten prose. No protected meaning guessed.
+
+Frozen factual return: completed bounded source reconciliation with both ancestors
+and exact owned staged paths; plan/task/delta/runtime/guide sources unchanged,
+restored canonical main prerequisites, corrected composite roadmap/history and
+source attribution. Only scoped current source/applicability proof changed; prior
+HA1–HA3, waived reading assessment/G3.1-L10, deferred L12, failures and LF/CRLF/
+host qualification limits persist. Automatic Change Review receives this packet
+without another owner prompt and decides stability. No merge into final default,
+publication, archive, activation or successor work yet. .pi files remain excluded.

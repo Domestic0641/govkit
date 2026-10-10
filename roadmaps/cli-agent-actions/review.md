@@ -1,5 +1,25 @@
 # CLI agent actions roadmap review baseline
 
+## Current reconciliation of independently reviewed sources
+
+Owner approved bounded default/CGF reconciliation after completion found divergent
+history. Sources: CGF 592c8334 and main 45929b2a (preserving reviewed local roadmap
+175e4f9b and published proposal-only addition 8dcc6d7d). Retain the accepted
+ordinary-message clarification correction and its complete episode below. Adopt
+the independently reviewed initial-CGF evaluation dependency from main, with its
+[complete episode](review-history/2026-10-06-evaluation-dependency-review.md).
+Only missing observations necessary for the initial comparison block that decision;
+qualified telemetry is still required for telemetry-specific claims. This neither
+qualifies native evidence nor dispatches an experiment or promotes a default.
+
+Both decisions now coexist in roadmap.md and architecture-brief.md. Union history
+retains each closed episode and source attribution. Item 1 remains Active under
+confirm-governed-frame with its current Change Review pointer until separately
+guarded completion. Historical receiving tips and earlier “not adopted” statements
+below retain their original time/source meaning, not current branch identity.
+No successor work, telemetry implementation, new strategy or activation is granted.
+
+
 ## Current ordinary-clarification baseline — stable bounded correction
 
 The [closed ordinary-clarification episode](review-history/ordinary-clarification-review.md)
