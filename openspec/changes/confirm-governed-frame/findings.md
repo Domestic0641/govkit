@@ -11382,3 +11382,130 @@ and unaffected approvals are not requested again.
 This review grants no setup, trust/reload, runtime change, activation, publication,
 merge/archive or completion authority. Stable delivery is ready for that reading
 decision; it is not a completion declaration.
+
+
+## CGF-DOC-EXTERNAL-RETURN — manual independent delivery review
+
+### Receipt, applicability and authority
+
+Source: owner-supplied complete External Governed Work Packet, returned manually
+after the exact outbound assignment for a7914e546ce36b413e7dd476e52c23a03b10d3b4
+against 1712ae23b99ebd23bad4530200e15d0d9f290819. Advisor reports read-only
+Change Review Stage 1 under osgk-change-review and the canonical external, review,
+documentation, boundaries, research and evidence methods. No advisor model or
+authenticated identity is claimed beyond this owner-returned source. The packet
+is complete for its substantive assignment: findings, rationale, detailed remedy,
+proof effects, host dependencies, receiving instructions and limits. Its conclusion
+provides the review summary even without a separate Executive Summary heading;
+that presentation difference does not hide missing decision-bearing work.
+
+Normal Governance confirms Change Review; current HEAD and source remain the exact
+inspected checkpoint. Fresh exact-version diagnostics, nested Apply and actual
+canonical Paseo placement pass. Human-return provenance, bounded coverage; supplied
+Stage 1 enters Stage 2 directly, not another reviewer dispatch. No concrete
+source/target contradiction invalidates external cognitive conclusions. No Issue
+exists or is requested; complete Issue retrieval and closure are inapplicable.
+
+The outbound request previously authorized and verified one ordinary publication
+of a7914e54. Read the packet's no-mutation/no-external-effect wording as its advisor
+and receipt authority boundary, not as revocation of that already-qualified
+publication history. Receipt grants only Review records, not new guide edits,
+installation, trust/reload, activation, live/SDK work, push, merge or archive.
+
+### Stage 2 — positive assessment and preserved realization
+
+Accept the source-grounded E1–E7 fidelity and distinct-owner assessment. Existing
+complete drafts, their producer divergences, DF01–DF37 delivery trace and local
+Review remain repository-local controlling detail; no remote locator or summary
+replaces them. The external review reports complete draft-body comparison and
+no material loss, invented capability or competing canonical technical owner.
+E1 is concise orientation with candidate limits; E2 preserves modes/targets/
+workflow sequence and owner boundaries; E3 preserves full setup commands and
+ordered trust/loading/recovery; E4 leads with four capabilities and subordinate
+custom history; E5 restores current-result/source/native correlation/privacy/
+uncertainty/rejection conditions; E6 preserves framework/fact/source/generated/
+inspection detail and forwarded anchor; E7 preserves actual source/dependency/
+loading/placement/reload limits. The index/map/testing consumers remain coherent
+except the two index labels below. All 37 feedback items have actual delivered
+responses; support/isolation items DF10–11/35–37 are addressed by bounded truthful
+explanation, not certified host success. No broad Update or architecture redo.
+
+Accept the two-parent link correction: ../../.agents/skills/ and ../../docs/testing.md
+resolve from .openspec-kit/docs/. The old three-parent proposal and failed first
+inspection remain historical evidence. No protected meaning changes and no new
+Update/Plan Review are needed solely for this mechanical correction.
+
+Keep external source inspection separate from tests. The advisor did not execute
+local OpenSpec, generator, four tests or live hosts and did not inspect unpublished
+.pi files. Locally repeated applicability/scoped checks support their bounded
+claims, not independent host or reader comprehension. Existing AE1–AE3/AE5 proof
+retains its original qualified basis. AE4 source/navigation/distribution proof is
+supported within inspected conditions; comprehension remains inconclusive.
+HA1–HA3 remain approved; G3.1/L10 waived, not passed; L12 deferred, failures and
+LF/CRLF limitations preserved. Unchanged delta applicability/roadmap alignment
+is reused, not re-proved by the external packet.
+
+### CGF-DOC-ST1-01 — overview incorrectly described as exhaustive index
+
+Disposition: pending owner decision. Response: local correction, optional and
+nonblocking; no active correction work until authorized. The specific label
+accuracy improvement belongs to the same documentation target, not a new runtime
+outcome. Its useful but low-consequence scope does not turn it into a completion
+prerequisite or invalidate a satisfactory owner reading result.
+
+Primary evidence: docs/README.md rows at current lines 59 and 71 point to Getting
+Started's governed-lifecycle-workflows section. That section links seven principal
+entry skills; the repository has ten osgk-* skills. Update, documentation management
+and same-context rewrite are not indexed there. Both links resolve, but calling
+the destination the full Kit-delivered osgk-* workflow index overstates it.
+Confidence: direct local source inspection corroborates the advisor; no host
+uncertainty is needed to establish this wording defect.
+
+Exact proposed remedy, preserved verbatim from the advisory realization:
+
+| Use optional external advice in a governed workflow | [External Advisory procedure](../.openspec-kit/standards/external-advisory.md) and [owner-facing workflow overview](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) |
+
+| Find the principal governed workflows | [Governed lifecycle workflows](../.openspec-kit/docs/getting-started.md#governed-lifecycle-workflows) — an owner-facing overview with links to the main entry skills. Other Kit-owned skills are under `.agents/skills/osgk-*/`. |
+
+Affected delivery path: docs/README.md, exactly two table rows. Preserve link
+destinations, Getting Started, all skills, generated docs, ownership architecture,
+requirements, implementation, test inventory, original E1–E7 source and prior
+proof. No behavior/interface/state/dependency/security/permission/migration/
+recovery/rollback changes; no installation or runtime effects. No roadmap change:
+Item 1 remains Active with its existing Change Review pointer. No plan/strategy
+correction or new acceptance label. Reversible prose-only change, no .pi overlap.
+
+If approved, bounded documentation-only Change Execute changes those two rows,
+checks final descriptions against the actual destination, verifies no skill or
+other product path changed, repeats existing affected documentation/link and
+whitespace checks, checkpoints exact correction/records and returns automatically
+to this originating Change Review. Retain substantive prior proof; no new test
+fixture, exhaustive inventory, broad SDK/live campaign or Plan Review. Completion
+condition: index explicitly describes principal owner workflows rather than an
+exhaustive Kit skill index. Execute must qualify exact authorization first. If
+deferred, record defer/no change, keep the stable delivery and proceed with the
+existing reading assessment; no improvement packet or task is created automatically.
+
+### Host dependencies, hold and next decision
+
+Accept the external dependency limits. Normal loading requires actual selected
+entry/cwd/trust/dependencies/startup diagnostics if separately authorized operation
+relies on it. Standalone automatic delivery needs its exact host contract qualified
+only before broader support claims. Stable/test separation requires actual source/
+dependency/session/placement qualification before relying on that operational
+procedure. Excluded repair settings affect only local host applicability. These
+are not prerequisites for accepting guidance that explicitly states uncertainty.
+Contradiction reopens only the dependent claim or separately proposed procedure,
+not all CGF reasoning or a new model campaign.
+
+Stable substantive delivery is retained. The remaining completion hold is still
+owner reading, not external examiner approval. Begin at installed README and follow
+its links to assess the six already prepared journeys: mode/target/workflow;
+confirmation/clarification/permission; setup versus loading; reviewer/web/progress
+limits; Pi-history versus bridge/framework; source selection versus isolation.
+Record page/section and concrete difficulty or a clear result. Do not infer
+comprehension from producer/advisor inspection. Preserve unaffected HA approvals.
+
+Recommend approving the exact two-row wording correction, or expressly deferring
+it and proceeding with the reading assessment. No other implementation or
+completion permission is requested or inferred.

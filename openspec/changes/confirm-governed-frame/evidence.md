@@ -24094,3 +24094,67 @@ commit. No fresh remote fetch/publication check is needed to overturn already-kn
 review reliance; no push/remote reliance is authorized or required. Record-only
 return changes no delivery, task, plan or acceptance meaning and does not initiate
 another correction cycle. Unrelated .pi dirt remains excluded.
+
+
+## CGF-DOC-EXTERNAL-RETURN — local receipt and scoped verification
+
+Owner returned the complete manual packet for a7914e54 compared with 1712ae23.
+Canonical Change Review frame, exact-version preflight and registered actual
+Paseo worktree/session placement confirmed. HEAD a7914e54 on
+change/confirm-governed-frame. Unrelated modified .pi/settings.json and untracked
+.pi/osgk-repair-only.ts / .pi/settings.before-governance-pause.json remain excluded.
+Advisor-provided conclusions are attributed assertions of external source review,
+not invented fresh host/model results. No Issue transport or effects.
+
+Local commands: openspec-preflight.mjs --change confirm-governed-frame;
+paseo-workspace.mjs --change confirm-governed-frame --checkpoint a7914e54
+--verify-session (full SHA supplied); openspec instructions apply --change
+confirm-governed-frame --json; direct Git range/path inspection; direct index/skill
+inspection. Results: Apply all_done, 155 complete/0 remaining; exact delivery range
+is two commits/13 paths, matching the packet. The section links seven principal
+entry skills against ten existing directories; missing index entries are Update,
+Manage Documentation and Same Context Rewrite. This directly supports the minor
+label finding, not a missing workflow capability. Two-parent skill/testing paths
+resolve in the actual tree; protected plan/source history remains unchanged.
+
+Repeated commands: openspec validate confirm-governed-frame --strict (valid);
+node --test tests/documentation-target-review.test.mjs
+tests/distribution-boundary.test.mjs (four pass, zero failures);
+node .openspec-kit/bin/generate-agent-action-catalog.mjs --check (pass);
+git diff --check (pass). These only recheck bounded applicability and structural
+proof. Earlier focused full-link/source/fidelity checks apply unchanged; the
+advisor's link inspection is not promoted to a new locally executed full-link run.
+No local setup, trust, reload, activation, SDK/live model experiment or archive.
+
+Durable fidelity: findings now preserve exact original finding label, complete
+two-row remediation, affected/preserved paths, rationale, permission stop,
+verification/reuse/return route and completion condition. Existing full E1–E7 source
+and individual DF01–DF37 realization remain the repository-local detailed baseline.
+Positive external ownership/fidelity/path conclusions, proof distinctions, all
+material support/host dependency bounds, reopen conditions and owner reading hold
+are recorded there. A fresh agent needs no external packet retrieval to perform
+the proposed correction once authorized. No unsupported summary-only replacement
+of accepted detailed drafts, new plan/task/roadmap scope, or external authority.
+
+Same-context rewrite inventory: findings receipt/provenance, positive disposition,
+minor-label impact/remediation/route, host-gap/owner-reading explanation and final
+owner response. Reader: owner deciding the exact optional correction, then later
+executor applying only approved wording. Rewrite replaces internal procedure-led
+recommendation with practical two-row correction first; groups preserved limits
+and separates pending reading from guide/test proof. Retain exact SHA/source/
+finding labels and proposed table rows substantially: their literal wording is
+required for faithful approval and execution. Comparison confirms permissions,
+conditions, uncertainty, return route and waiver identities remain intact. No
+unresolved protected meaning is guessed and no implementation wording is changed
+by Review.
+
+Checkpoint: record-only linked successor to the externally relied-on and published
+a7914e54. Preserve execute: deliver full-draft documentation corrections prefix/
+message; stage only findings.md/evidence.md. No amendment, second push, publication,
+remote sync or guide correction is authorized or necessary for this local receipt.
+The next source mutation, if approved, belongs to Change Execute and must return
+its exact factual scope packet to this originating Review.
+
+First record-only whitespace validation caught one trailing space in the new
+findings paragraph and stopped before staging/commit. Removed that space; repeated
+strict validation and whitespace checks below pass. No delivery surface changed.
