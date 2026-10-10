@@ -56,8 +56,8 @@ another roadmap item.
 - **THEN** the skill continues only unfinished initial planning and redirects an approved-plan revision to `change-update` or implementation to `change-execute`
 
 #### Scenario: Owner initiates one roadmap item
-- **WHEN** the owner invokes initiation for one Ready or Active roadmap item
-- **THEN** the skill targets only that item and its authorized planning, documentation, evidence, and checkpoint paths
+- **WHEN** the owner authorizes one identifiable roadmap-origin outcome, regardless of its informational Proposed/Ready/Active snapshot, and actual planning prerequisites and authority qualify
+- **THEN** Initiate targets that outcome and only its authorized change planning, documentation, evidence and checkpoint paths; it changes no roadmap bytes
 
 #### Scenario: Owner initiates one standalone change
 - **WHEN** the owner explicitly requests one coherent outcome outside a roadmap
@@ -68,5 +68,5 @@ another roadmap item.
 - **THEN** initiation recommends roadmap development first unless the owner explicitly authorizes a standalone change
 
 #### Scenario: Eligible initiation begins
-- **WHEN** qualification establishes one new or unfinished target, its roadmap status, and exact planning scope
+- **WHEN** qualification establishes one new or unfinished target, its authentic strategic origin or informed standalone relationship, genuine prerequisites, and exact planning authority and scope
 - **THEN** initiation declares its state and edits only the authorized planning, support, documentation, evidence, and checkpoint paths

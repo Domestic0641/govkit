@@ -26,7 +26,7 @@ A roadmap SHALL own objective, candidate outcome, sequence, rationale, actual de
 - **THEN** its own plan and actual prerequisite evidence govern the dependent effect
 
 ### Requirement: Published roadmap source and attributable pending strategy
-A qualified reader that needs current strategy SHALL resolve the unique trusted repository/default ref, verify its current object identity and read that tree rather than a topic checkout. Branch-local roadmaps SHALL be historical snapshots. Explicitly owner-authorized unpublished reviewed strategy MAY inform planning only with source/checkpoint/authority attribution and an unpublished label; it SHALL NOT be represented as current published strategy. Missing or ambiguous default evidence SHALL stop the affected strategy-dependent effect without assuming another source.
+A qualified reader that needs current strategy SHALL resolve the unique trusted repository/default ref, verify its current object identity and read that tree rather than a topic checkout. Branch-local roadmaps SHALL be historical snapshots. Explicitly owner-authorized unpublished reviewed strategy MAY inform planning only with source/checkpoint/authority attribution and an unpublished label; it SHALL NOT be represented as current published strategy. Missing or ambiguous default evidence SHALL stop the affected strategy-dependent effect without assuming another source. Published identifies the latest verified shared Git tree, not completed Roadmap Review, owner decision, dependency proof or action permission. When acquiring decision-bearing strategic input whose review/approval state is pending or unresolved, the reader SHALL report that state and use the content only within applicable existing owner authority and attributed provisional limits; publication alone SHALL NOT establish accepted sequencing or a satisfied dependency. A necessary unresolved choice SHALL stop only its dependent action. This qualification SHALL NOT impose recurring roadmap freshness or stability gates on an initiated change.
 
 #### Scenario: Different topic snapshots
 - **WHEN** two working contexts request the same current roadmap
@@ -36,12 +36,16 @@ A qualified reader that needs current strategy SHALL resolve the unique trusted 
 - **WHEN** the owner separately authorizes pending reviewed strategy as planning input
 - **THEN** the consumer preserves attribution and unpublished status without silently making it default
 
+#### Scenario: Published but review pending
+- **WHEN** verified default bytes contain decision-bearing strategy whose review or approval is pending
+- **THEN** the reader attributes that state, uses it only within actual planning authority and provisional limits, and stops only a dependent action requiring an unresolved choice; continuing initiated work acquires no recurring strategy gate
+
 #### Scenario: Default source unavailable
 - **WHEN** repository or default/ref evidence is ambiguous or inaccessible
 - **THEN** the strategy-dependent effect stops with exact facts and required recovery
 
 ### Requirement: Isolated roadmap authoring and reviewed publication
-Roadmap Develop SHALL create or revise an owner-approved date-free collection at roadmaps/<identity>/ with roadmap.md, review.md and only necessary owned support. It SHALL link externally owned sources rather than copy them, propose substantial support paths before writing, and ship blank templates with informational item statuses. A request from any working context SHALL use a separately qualified roadmap-only lineage derived from freshly verified default, preserving source worktree, branch, dirt, checkpoint and session. Authoring SHALL obtain protected-strategy confirmation, validate and checkpoint with roadmap: and enter existing Roadmap Review automatically. Existing proportional rigor, human/automatic entry, two stages, one-shot isolation, bounded correction and record-only review rules SHALL remain unchanged; no second review gate SHALL be added. Only stable reviewed strategy, scoped files and necessary links SHALL be eligible for separately authorized policy-qualified non-force default integration. The publisher SHALL recheck default identity, changed meaning, scope, authority and policy, reconcile/re-review affected changes, and verify the published tree before calling it current. Unsupported placement SHALL return one exact owner-started destination/context/return instruction, without an agent launch or commands pretending to move the source session. Roadmap work SHALL NOT initiate or implement a change.
+Roadmap Develop SHALL create or revise an owner-approved date-free collection at roadmaps/<identity>/ with roadmap.md, review.md and only necessary owned support. It SHALL link externally owned sources rather than copy them, propose substantial support paths before writing, and ship blank templates with informational item statuses. A request from any working context SHALL use a separately qualified roadmap-only lineage derived from freshly verified default, preserving source worktree, branch, dirt, checkpoint and session. Authoring SHALL obtain protected-strategy confirmation, validate and checkpoint with roadmap: and enter existing Roadmap Review automatically. Existing proportional rigor, human/automatic entry, two stages, one-shot isolation, bounded correction and record-only review rules SHALL remain unchanged; no second review gate SHALL be added. Only stable reviewed strategy, scoped files and necessary links SHALL be eligible for separately authorized policy-qualified non-force default integration. The publisher SHALL identify verified default-base B, stable reviewed roadmap-only tip R, fresh current default T and publication result P; qualify exact review/scope/authority/policy/ownership and full B..R history and changed paths. A permitted direct route SHALL produce a verifiable merge P with parents T then R, preserving unrelated T content and introducing only approved roadmap-owned changes and necessary links. A required-PR route SHALL use a separately authorized policy-compatible merge and verify the same parent order, tree/scope and published default identity; otherwise it SHALL retain R pending and stop. Publishing R alone SHALL NOT make its strategy current. The publisher SHALL NOT invoke change-specific A/C completion or archive, force, bypass policy, cherry-pick mixed history, delete needed source state or mutate the active change. The publisher SHALL recheck default identity, changed meaning, scope, authority and policy, reconcile/re-review only affected strategy or directly invalidated review claims, and read back the final published tree before calling it current. Unsupported placement SHALL return one exact owner-started destination/context/return instruction, without an agent launch or commands pretending to move the source session. Roadmap work SHALL NOT initiate or implement a change.
 
 #### Scenario: Owner approves new collection
 - **WHEN** confirmed new strategy and exact collection/support paths are admitted
@@ -58,6 +62,14 @@ Roadmap Develop SHALL create or revise an owner-approved date-free collection at
 #### Scenario: Default advances before publication
 - **WHEN** the latest default differs from the reviewed source base
 - **THEN** the publisher inspects changed meaning and repeats only affected reconciliation/review before any authorized integration
+
+#### Scenario: Roadmap publication preserves exact scope and lineage
+- **WHEN** reviewed R from B and fresh T qualify under explicit publication authority and compatible policy
+- **THEN** publication verifies P with parents T then R, only approved roadmap changes and links, unchanged unrelated T content and exact published default identity; harmless default drift does not alone trigger re-review
+
+#### Scenario: Policy cannot realize roadmap publication
+- **WHEN** the permitted host route cannot produce and verify the required parents, tree or exact scope
+- **THEN** reviewed R remains pending without force, bypass, change-completion machinery or a false current-strategy claim
 
 #### Scenario: Publication unavailable
 - **WHEN** reviewed strategy lacks authority, eligible placement or compatible policy

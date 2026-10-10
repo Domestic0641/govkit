@@ -3,6 +3,12 @@
 ### Requirement: Roadmap-only placement is a narrow default-based exception
 Roadmap Develop SHALL permit a separate short-lived roadmap/<identity> lineage and unique isolated workspace derived from the freshly verified default checkpoint for the exact approved roadmap-owned files and necessary links. It SHALL retain repository/common-directory, worktree ownership, occupancy, active-operation, branch/checkpoint, scope and host-session safety. This exception SHALL not qualify change mutation in a roadmap workspace or allow commands in another cwd to stand in for actual session placement. The source active change, dirt and session SHALL remain untouched. Unsupported host creation/transfer SHALL return one exact owner-started destination instruction and expected requalification/return, without provider launch, duplicate checkout, force, registry or generalized movement.
 
+The qualified roadmap Authoring exception SHALL supersede preliminary generic default-branch placement evidence only after independent destination admission, never from a branch name alone. Confirmation display and receiving workflow guidance SHALL present a coherent route; actual authority, selected-target discovery, change placement and host-session safety SHALL remain unchanged. Any required compatibility correction SHALL be limited to existing placement/presentation projection and directly affected tests, not a general workspace manager.
+
+#### Scenario: Placement guidance agrees with qualified destination
+- **WHEN** a roadmap-only destination independently qualifies under the exception
+- **THEN** the confirmation display and Roadmap Develop admission together identify the permitted route without contradictory default-return instructions; an unqualified or wrong-branch destination still fails its real admission checks
+
 #### Scenario: Scoped roadmap lane qualifies
 - **WHEN** a separate unique default-based lineage contains only approved roadmap-owned files and required links
 - **THEN** Roadmap Develop may author/review there under its existing authority and host safety checks

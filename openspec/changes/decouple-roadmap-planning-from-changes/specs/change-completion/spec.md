@@ -258,8 +258,8 @@ Before integration, Completion SHALL apply the historical-roadmap merge-tree pro
 - **THEN** Change Complete performs no remote mutation and records the retained remote state and its comparison-base consequence
 
 #### Scenario: Changed base can affect accepted truth
-- **WHEN** the default branch advanced in a way that changes a dependency, accepted requirement, assumption, evidence basis, roadmap relationship, or owner-visible result
-- **THEN** Change Complete retains the branch and worktree and routes only affected reconciliation and proof through existing lifecycle owners before integration
+- **WHEN** the latest default branch changes a genuine change-owned prerequisite, accepted requirement, source/API compatibility, approved effect, evidence premise or owner-visible accepted result
+- **THEN** Change Complete preserves A and the unfinished lineage, retains the branch and worktree, and requalifies only affected accepted meaning and proof through existing lifecycle owners before integration; an unrelated or later roadmap-only status, pointer, item-link or strategic revision is not by itself a completion stop
 
 #### Scenario: Remote completion predicate fails
 - **WHEN** the integrated default update diverges, cannot be verified, or the remote governed branch is not the expected contained tip
