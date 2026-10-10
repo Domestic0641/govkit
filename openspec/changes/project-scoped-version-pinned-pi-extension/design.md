@@ -1,0 +1,117 @@
+## Context
+
+See proposal.md for the problem and confirmed result. The authoritative extension already ships under `.openspec-kit/pi/package/extensions/index.ts`. Its main third-party runtime import is `pi-web-access/openai-search.ts`; native Pi/typebox modules are host-loader imports. The distribution declaration currently excludes `.pi/extensions/`; the updater's allowlist must narrowly admit the new entry. Release construction currently prepares a separate plugin recommendation, while preflight reads user-level packages. All three must change coherently rather than leave obsolete fields behind.
+
+Source `.pi/settings.json` currently selects the implementation directly and suppresses an inherited released package. A second discovered entry would duplicate loading. The migration and source-development route must converge on one effective source while preserving unrelated settings. This project's development checkout is not a safe frozen governing runtime when its helpers/policy are being edited.
+
+Evidence: current implementation sources agree with advisory checkpoint `917d9bff1b6d41b64475a080bb8d38a6d34ed7db`; current base `12a04f0ebc8cfa685efccc4f7962760c2b5d45c3` only adds improvement-record changes. Current executable version probes report Pi 0.84.4 and Paseo 0.8.0. This is not loading, trust, installed-package or session-binding proof. The advisory inspected upstream Pi v0.84.4 commit `b79e4cc834970cca69daebffab7df1da7d1e52c4` discovery, settings, trust and loader sources; that is upstream source support, not local execution proof. Attribution, accepted realization, replacement-spec reconciliation and the exact approved preview are in planning-context.md.
+
+## Goals / Non-Goals
+
+**Goals:** one extension source selected by the installed Kit; native trusted local discovery; ordinary managed-file installation/upgrade; optional independent research tooling; no duplicate activation; practical one-time migration; no unsupported loaded/readiness claims.
+
+**Non-goals:** extension manager, registry/cache/daemon, generalized migration framework, research worker, replacement web facade, new provider support, OpenSpec runtime selection, Windows long-path remediation, automatic trust or global package edits, hot replacement or session activation, release/rollout. Older pre-bundled Kit versions keep their documented manual route where integration is unavailable. This plan does not claim standalone-Pi parity beyond current accepted supported-host evidence.
+
+## Decisions
+
+### Connect native discovery with one thin managed entry
+
+Lead with `.pi/extensions/osgk.ts` forwarding to `../../.openspec-kit/pi/package/extensions/index.ts`. The exact supported import/export syntax is an implementation choice; the entry contains no Governance behavior, version map, download logic, provider selector or web code. Its release-manifest bytes/digest/mode belong to the Kit. Keep the authoritative implementation at its existing distributed path.
+
+Outcome baseline: a project chooses one Kit release and gets its compatible extension, while unrelated projects do not receive it. Plan baseline: remove web dependency, supply one discovery entry, reuse manifests/updater/trust, report honest compatibility, document/verify bounded migration. A discovery shim alone is incomplete: it risks collisions and legacy double loading. A project settings reference could deliver the same outcome, but introduces JSON merge/ownership handling unnecessary if native discovery works. Use it only after the leading import/loading path is contradicted by qualified evidence; if it materially changes protected surfaces or ownership, return through plan correction before mutation. Independent project-local Git packages still require another version/install choice. Global opt-in still retains global installation coupling. Reject both for this outcome.
+
+Run the cheapest real supported loading observation early, after web-free extension and thin entry are ready, before expanding updater/release work. Source evidence is sufficient to plan a candidate; it does not certify the host. If that observation needs ungranted effects, prepare the bounded request and stop those effects rather than claim the assumption proven.
+
+### Reuse managed distribution and collision refusal
+
+Add only the exact local entry exception to `.openspec-kit/distribution.txt` and release/updater path validation. Do not make all `.pi/` Kit-owned. Keep release manifests and installed current-state inventory unchanged in structure unless the existing ordinary-path format demonstrably cannot represent the entry. Preserve user-owned `.pi/settings.json`, resources and generated integration.
+
+Fresh install rejects existing unowned entry/unsafe parents. Old-to-new upgrade checks incoming paths absent from the old inventory against the exact committed target base and relevant active-checkout overlap; verifying only the old manifest is insufficient. Known managed predecessor bytes are eligible for ordinary replacement. Refuse drift/unowned collisions, do not adopt by matching names or silently repair. Use existing staging/isolation and safe file checks; introduce no transaction framework or migration database.
+
+### Make the Kit source the only extension version selection
+
+Retire root `package.json` Pi package advertisement that lets new global Git installs register OSGK in unrelated projects. Keep source/test metadata actually needed, remove `pi-web-access` dependency and corresponding imports. Older tags remain installable and are not uninstalled by this source change.
+
+Replace plugin source/tag/installSpec floor/recommendation semantics together in protocol, extension guards, preflight, builder and affected fixtures. The exact finite schema/revision identifiers are mechanical, but old/new incompatible combinations must fail closed. Retain Pi 0.84.4, provider/profile/model compatibility and current action/source/session checks. The release asset owns expected entry/extension bytes and protocol; installed state verifies managed integrity. No second release manager or per-project plugin tag is needed.
+
+Diagnostics distinguish: Pi absent/unsupported; missing/drifted managed entry/source; prepared configuration with actual loading outstanding; identifiable legacy conflict; indeterminate effective selection; actually observed compatible loaded source with applicable host/session qualifications. Read-only preflight cannot observe a running session merely from files. Do not add persistent loaded-state receipts; existing startup/native evidence is the authority for loading claims, never effect permission.
+
+Inspect supported Pi configuration/package diagnostics only within designated host/configuration identities. Identify global package entries, local pins, direct extension paths and known launch-time selections without building a package resolver or claiming complete host coverage. An autoload-disabled entry is not automatically an active duplicate; account for effective filters and unknown inheritance, reporting uncertainty when needed. Do not invent global removal instructions for an unidentified source/ref.
+
+### Remove web without weakening the reviewer
+
+Delete main web registration, child web tools, upstream import, search-only budgets/allowlists/provider code and web-specific fixture expectations. The child keeps only `read`, `grep`, `find`, `ls`; no write/edit/bash/network expansion. Keep fresh in-memory session, fixed cwd/task/provider, exact owner-selected supported model/reasoning, auth, disabled extensions/skills/templates/themes/context discovery, input/output/runtime validation, ten-minute ceiling, parent cancellation and late-created-child disposal. Preserve existing coarse event diagnostics; add no polling.
+
+A host's chosen web extension is never inherited by the child. Missing external evidence is a limitation for presiding review/manual or external advisory handling, not a reason to fabricate facts or build a research worker. Provider authentication remains needed for model execution. Preserve the already selected narrow AgentSession child route; do not reopen pi-subagents research absent changed evidence.
+
+### Preserve source development and governing-session isolation
+
+Converge source `.pi/settings.json` on the tracked local entry: remove only the duplicate direct OSGK path and reconcile the legacy resource filter according to inspected effective selection. Preserve unrelated models/tools/session controls. Do not remove global packages needed elsewhere. Source documentation keeps the separate stable-governing and edited-test-worktree boundary: both loaded extension and project runtime source must be qualified, and a session cannot silently consume edited policy/helpers. No new development loader or source hot reload.
+
+### Retain only proof needed for these changed contracts
+
+Use existing Pi adapter, distribution, updater and release-bundle test families. Registration and package inspection precede host smoke; collision fixtures precede broad install/upgrade integration. Related documentation accompanies each increment. Separate final integration only for installed loading, two-source isolation and approved legacy cutover that a subsystem fixture cannot establish.
+
+The Pi group has material dependency/session setup cost but protects cancellation, isolation and runtime identity; remove web apparatus, preserve non-web cases. Updater/release repository fixtures are necessary for owned-path collision, committed-base isolation and immutable digest binding; add only the new-path/source cases. Run affected integration for shared release/transform assumptions when combined behavior is ready, not every checkbox. Existing `docs/testing.md` and executable inventory own rationale and membership. No new exhaustive ecosystem fixture or controlled scored experiment is justified.
+
+## Risks / Trade-offs
+
+- Relative TypeScript forwarding does not load on supported host → early separately authorized startup; evaluate native settings reference before custom machinery. A changed ownership surface requires correction/review.
+- Global legacy selection still serves old projects → inventory only designated projects, disclose exact incomplete cutover and ask once for its consequential disposition; never silently enable duplicates.
+- New incoming path overwrites project content → committed-base and active-overlap new-path collision checks with existing fixture.
+- Session retains earlier loaded source → authorized quiesce/restart/reload and fresh native/source qualification; no hot replacement claim.
+- Effective configuration or integrity cannot be established → report indeterminate; no replacement package or inferred readiness.
+- Removed dependency hides another requirement → inspect exact remaining import/loader requirement and choose minimum supported satisfaction; broader dependency/architecture returns to planning.
+- Distribution path changes affect platform handling → existing affected integration and release platform safeguards remain; no universal matrix or waived Windows-sensitive journey is implied.
+- Parallel telemetry work touches extension/native seams → qualify overlapping implementation/evidence before Execute and repeat only affected checks. Planning writes here do not change its source or evidence.
+
+## Migration Plan
+
+The complete one-time procedure is [transition plan](transition-plan.md), not a new admin subsystem. Implement it in the canonical installation guide using the supporting section draft below.
+
+1. Read-only inventory per owner-designated host/Pi identity and participating projects: versions, actual package/source selections, local paths/filters, Kit versions, trust and known sessions/dependents.
+2. Separately install/upgrade participating projects through normal release gates and isolated Git integration. Refuse new-path collisions; do not claim safe activation while legacy conflicts remain.
+3. Present one bounded per-host cutover preview: exact removals/local corrections, source exceptions, quiesce/reload/restart, exact trust scope, dependent-project disposition, verification/recovery and network/credential effects.
+4. After exact authority, quiesce approved sessions, correct only disclosed local legacy selections, remove identified global OSGK selection through supported Pi management after accounting for dependents, inspect other global/direct/-e selections, qualify trust and restart only approved sessions.
+5. Observe one bundled source per participating project and none in a designated unrelated repository; record partial results and residual dependencies.
+6. On failure, inspect actual state and preserve verified project upgrades/settings. Do not blindly retry or reinstall global OSGK; specific restoration requires new exact approval because it may reactivate unrelated repositories. Use the existing manual Governance route without claiming session continuity.
+
+These phases are not globally atomic. An unresolved host remains incomplete. After successful one-time transition, ordinary Kit upgrades manage local extension files without recurring global administration.
+
+## Anticipated permissions
+
+Normal later Change Execute scope can cover repository source/configuration edits, deterministic local tests and local staging/bundle verification, subject to its admission. This planning approval covers none of them now.
+
+Request separately, when needed, a bounded disposable-host observation covering exact directories/config identity, resource execution, trust decision, no-model startup or specific model call, limits, capture, cleanup and stop condition. Paid confirmation/reviewer inference is not implicit in startup permission. A real legacy cutover needs one disclosed grouped authorization for designated projects/global entry/settings/session/trust operations, dependent-project effects, supported package-manager/network route and recovery boundaries. Uncertain effects prohibit blind retry.
+
+Release creation, package download, push/PR/merge/publication, actual application-project upgrades, private inventory beyond designated configuration, service interruption and global package removal require exact later authority. No per-command approvals are needed within an already approved routine bounded sequence. Safety, authorization gaps or consequential architecture changes still stop affected work.
+
+## Documentation Plan
+
+### Canonical install and one-time transition
+
+Audience: project owners installing/upgrading/migrating. Owner: `.openspec-kit/docs/install-or-upgrade.md`. Replace `## Configure the Pi extension` using [installation section draft](pi-installation-draft.md#pi-extension-included-with-osgk), a section replacement, and [complete transition](transition-plan.md). Reconcile introduction, prerequisite table, Step 7, troubleshooting and the existing “Remove the released extension” section with the one-time migration route; retain Git/OpenSpec/release/trust/authority procedures. Keep the existing heading anchor where useful or fix directly affected links. Ordinary install, upgrade, legacy migration and recovery must each have an ordered followable path. The guide owns the complete procedure; consumers link rather than duplicate it. Tasks 2.5 and 4.2 deliver this. Proof: inspect complete paths from the operator's starting condition and compare approved draft/transition; no conflicting global-install recommendation or hot-reload claim.
+
+### Extension and profile consumers
+
+Audience: Pi users/review maintainers. `.openspec-kit/pi/package/README.md` gives capabilities, bundled identity/dependency limits and links to canonical installation; remove web/separate-install instructions (task 1.7). `.openspec-kit/standards/isolated-agent-profiles.md` owns role permission/selection, retains auth, packet/isolation/timeout/manual rules, removes web obligations and points missing evidence to eligible advice without a new worker (task 1.8). Proof: actual tool/profile inventories and complete reader-path inspection agree with the changed contracts. Do not copy the full host migration into these consumers.
+
+### Source development
+
+Audience: maintainers governing stable sources while testing changes. Root `README.md#source-pi-extension-development` replaces separate manifest/dependency/direct-selection steps with one effective managed entry while preserving stable/test-worktree boundaries and actual-loading qualification (task 1.6). Proof: one documented source route, no duplicate selection or assumption that a stable extension freezes edited helpers/policy. Other root orientation changes only where directly stale.
+
+### Runtime and release consumers
+
+Audience: operators and maintainers. `.openspec-kit/docs/governance-confirmation.md` and `.openspec-kit/docs/openspec-integration.md` retain canonical authority/native/OpenSpec contracts and correct only bundled selection, optional-web and loading assumptions (task 3.4). `docs/release-readiness.md` and `docs/toolkit-setup.md` correct release binding and exact managed-path architecture, link the canonical installation procedure and preserve platform/release gates (task 2.6). Proof: no independently required package pin, mandatory OSGK web or unsupported hot replacement; links resolve and canonical procedure is not copied.
+
+### Test rationale and navigation
+
+Audience: source maintainers. Update affected Pi/release/updater purposes, setup and trigger limitations in `docs/testing.md` when changed (task 3.5); keep file membership in `scripts/test-inventory.mjs` rather than duplicate it. Existing `docs/README.md` and installed `.openspec-kit/README.md` are thin entry points: correct directly stale package wording or links in the same documentation task that changes their targets (tasks 1.7/2.6). No new guide/index is required. Proof: actual canonical links resolve, group burden remains bounded and no prose-presence test substitutes for followability.
+
+General Research and Decisions, workflow instructions, OpenSpec selection/configuration and unrelated guidance: `NONE`, because evidence/authority obligations remain valid and this change only decouples one optional tool. Any concrete contradictory direct consumer discovered during delivery joins the owning bounded documentation task only within approved behavior; material scope expansion returns through correction.
+
+## Execution-readiness and specification reconciliation
+
+Tasks use numbered working-result groups, one independently verifiable checkbox per output, inline simplest checks/expected results, and exact local sources. The early loader observation precedes substantial release/updater work; docs/checks are distributed beside owning increments. Incidental syntax, fixture arrangement and commands remain execution choices. Live effects are separately authorized, not extra task-group gates. No delivery checkbox represents review, acceptance, completion, archive, roadmap or release publication.
+
+[Planning context](planning-context.md#accepted-owner-reconciliation) maps all changed accepted requirements and scenario replacements. Explicit REMOVED/ADDED operations retire package/web-specific scenario sets instead of silently omitting scenarios under MODIFIED. Retained non-web obligations are carried into the replacements; unchanged action/source/native owners stay compatible. Strict validation and direct archive-applicability comparison must agree before the first-plan checkpoint. The complete readiness result and exact mutation packet will be recorded there; Plan Review repeats them independently.

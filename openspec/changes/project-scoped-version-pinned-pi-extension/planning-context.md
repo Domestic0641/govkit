@@ -1,0 +1,129 @@
+# Planning context and Initiate handoff
+
+## Provenance and applicability
+
+Owner-supplied manual External Governed Work Packet, workflow `osgk-change-initiate`, external read-only advice before protected-meaning confirmation, target `project-scoped-version-pinned-pi-extension`, title “Bundle the project-scoped Pi extension with OSGK.” Advisor-inspected repository `Domestic0641/openspec-governance-kit`, remote-main checkpoint `917d9bff1b6d41b64475a080bb8d38a6d34ed7db`, verified October 10, 2026. This is planning advice, not external Plan Review Stage 1 or approval evidence by itself. No Issue/publication transport and no captured improvement.
+
+Current canonical source base: `12a04f0ebc8cfa685efccc4f7962760c2b5d45c3`, local main and this clean initial change branch. The intervening three commits concern improvement records; `git diff --stat` reports only improvement-record changes. Cited implementation/spec/roadmap sources are unchanged. The matching target catalog had no change or improvement; no packet adoption/disposition is performed. Active `cli-agent-actions` was inspected and the informed standalone decision explicitly approved.
+
+Current worktree is the existing uniquely registered non-primary `change/project-scoped-version-pinned-pi-extension` Paseo destination. Bootstrap OpenSpec 1.8.0 reported healthy Doctor, spec-driven schema/templates and unused name. `paseo-workspace.mjs --verify-session` with exact base and canonical primary repository passed startup/canonical `PASEO_AGENT_CWD` and Git placement; no workspace creation/attachment/provider launch occurred. Upstream scaffold succeeded and ordinary existing-change preflight immediately passed before substantive writing. Executable read-only probes: Pi 0.84.4; Paseo 0.8.0. No project trust, host package inventory, actual proposed loader execution, model call or tests were performed as delivery proof.
+
+## Approved planning explanation
+
+The following is the exact decision-bearing explanation presented before owner approval; subsequent approval is recorded below. Administrative footer is not protected planning meaning.
+
+### Confirm the planning scope
+
+I recommend proceeding with **a standalone change** for `project-scoped-version-pinned-pi-extension`.
+
+The repository is `Domestic0641/openspec-governance-kit`, on the clean branch `change/project-scoped-version-pinned-pi-extension` at `12a04f0e`. Changes since the advisory checkpoint affect improvement records, not its cited implementation sources. No matching change or improvement was found.
+
+#### Intended result
+
+Replace separate OSGK Pi-package installation with an extension bundled and versioned with each project’s installed Kit:
+
+- Prefer one managed `.pi/extensions/osgk.ts` entry pointing to the bundled source.
+- Remove OSGK web tools and the `pi-web-access` dependency; recommend independently selected, optional web access.
+- Preserve Governance confirmation, source/session qualification and all non-web isolated-review safeguards.
+- Include safe new-path collision handling and a bounded, owner-controlled legacy migration and recovery procedure.
+- Distinguish installed-file readiness from evidence that Pi actually loaded the intended extension.
+
+The smallest complete plan reuses native Pi discovery, the existing updater, release manifests and focused tests. A settings-based entry remains an alternative only if the thin entry fails supported-host verification. Separate Git packages retain the burden this change is intended to remove.
+
+Migration is necessary to prevent duplicate extensions and disruption to older projects. No package manager, migration database, research worker or Windows path-remediation work is included.
+
+#### Standalone relationship and limitations
+
+The `cli-agent-actions` roadmap supplies the Pi-through-Paseo context but assigns no packaging item. This change would not advance its items, change their sequence or claim their measured/default-promotion results. It overlaps their integration sources, so the plan must preserve those accepted contracts. Supported-host qualification remains a dependency; bypassing roadmap allocation risks integration drift, which specification reconciliation and Plan Review must address.
+
+Actual loading, trust, legacy selections and session behavior remain unverified. The plan will identify the later permissions and proof needed; this confirmation will not authorize those operations.
+
+#### Requested authorization
+
+- **Scope:** Create the first complete plan for the outcome above, including migration, recovery, documentation and proportional evidence.
+- **Authority:** Confirm both the standalone relationship and this protected planning meaning.
+- **Intended mutation surfaces:** `openspec/changes/project-scoped-version-pinned-pi-extension/`: schema-reported proposal, design, specification deltas and tasks, plus change-local supporting advisory realization and documentation draft.
+- **Excluded authority:** Implementation, installation, package removal, trust/settings changes, agent dispatch, session operations, release or publication; no roadmap mutation.
+- **Requested sequence:** Qualify OpenSpec and Paseo placement; scaffold and write the plan; validate and create the `initiate:` checkpoint; automatically hand off to Plan Review.
+
+**Do you approve this standalone planning scope and sequence?**
+
+## Owner confirmation and supplemental preferences
+
+The owner's next message on October 10, 2026: “I approve and please observe the additional guidelines,” followed by Temporary Supplemental Planning Instructions. This confirms the exact standalone result and disclosed planning/checkpoint/automatic-review sequence, not implementation or host effects. The authorized sequence is the requested sequence above. No isolated reviewer model/reasoning was selected; the excluded agent-dispatch authority remains relevant at review configuration, not a waiver of automatic review.
+
+Applicable supplemental meaning: smallest complete outcome/current baseline/first useful result; numbered coherent task groups; each checkbox has one deliverable, simplest faithful verification and expected result; split materially independent outcomes without mechanical file/command splitting; early build–check–fix; checks/docs alongside increments; separate integration only for combined claims; avoid incidental protected algorithms/fixtures/commands; anticipate effects and grouped routine approvals; inspect execution-readiness without a new gate/checklist artifact; no review/acceptance/archive/roadmap lifecycle tasks in delivery ledger. These preferences supplement, never supersede, canonical authority/safety/OpenSpec rules.
+
+## Accepted advisory realization and divergences
+
+Accepted: release-bundled project-local activation, authoritative existing extension location, native one-file discovery candidate, exact managed-path exception, source-development deduplication, coherent retirement of package manifest/web dependency/package-version recommendations, retained non-web reviewer/main-agent safeguards, collision checks for incoming previously unmanaged paths, complete bounded host migration/recovery, independent optional research, small numbered working increments and existing focused test reuse.
+
+Local ownership: proposal holds outcome/authority/evidence; design holds architecture/alternatives/risks/documentation/permissions; six capability deltas hold normative behavior; tasks index exact delivery sources; transition-plan.md preserves the complete operator transition; pi-installation-draft.md preserves the substantial section replacement. These local documents replace any need to retrieve the source conversation during execution.
+
+Narrowed/adapted: advisory task candidates are split where metadata, non-web child behavior, release binding or documentation are independently verifiable. An early loading proof is separated from entry construction because actual resource execution requires later authority; it is ordered before substantial updater development. Final host checks combine overlapping observations rather than create a large framework. Live obligations are stable Automated Evidence 5–6 sections (explicitly not deterministic tests), not a second evidence label hierarchy. No implementation syntax or version identifier is frozen unnecessarily.
+
+Not adopted: separate Git-package fallbacks, custom loader/provider machinery, research-worker orchestration, generalized migration administration, universal host/provider/Windows matrix, OpenSpec runtime migration. No rejected material creates a task. Source-only claims remain qualified assumptions until the early host check; a failed import reopens only discovery mechanism/ownership and dependent tasks, not owner-selected bundling/web removal/isolation outcome.
+
+Advisory upstream source support: Pi v0.84.4 commit `b79e4cc834970cca69daebffab7df1da7d1e52c4`, coding-agent docs extensions/packages/settings/security and source package-manager/resource-loader/trust-manager/extensions loader. Advisor reports trusted project-local discovery, relative settings paths and virtual core Pi/typebox modules. Receiver did not claim independent upstream execution or certify loading. Reinspect only if host evidence or exact version changes materially contradict this basis. The extension's current direct import and package metadata confirm the removed web dependency locally.
+
+No prior governed delivery result is delegated as passing evidence. Existing tests were source context, not executed proof. Historical profile/child choices remain accepted contract rather than reopened research.
+
+## Accepted-owner reconciliation
+
+Each delta is against the complete current accepted capability, not a guessed filename. The following replacements deliberately retire entire obsolete requirement/scenario sets; they do not rely on omitted scenarios inside MODIFIED blocks.
+
+### distribution-boundary
+
+MODIFIED `One release bundle is the install and upgrade distribution unit`: all three accepted scenarios retained, adding only the local entry exception and same-release source; maintenance exclusion, launchers and finite manifests remain. REMOVED separate narrow plugin requirement (five legacy package-floor/recommendation/generation scenarios), replaced by bundled identity, multi-version/worktree/absent-host/unrelated-project scenarios. Read-only host boundaries, narrow protocol and fail-closed compatibility persist. Other namespace, maintenance and ordinary-projection requirements remain compatible: the entry is an ordinary file, not another skill root or state schema.
+
+### toolkit-installation
+
+REMOVED `Installation exposes the Pi extension follow-up`: its Pi-present/absent/recommended-action cases explicitly become bundled present/absent/conflict guidance. ADDED bundled integration protects occupied incoming path and unrelated settings, preserves successful Kit installation when optional Pi is absent and performs no host effect. Exact OpenSpec, acquisition, installed-state, isolated Git, managed-block and residue contracts remain unchanged and compatible.
+
+### toolkit-upgrade
+
+REMOVED package-tag compatibility reporting: legacy upgrade/current/indeterminate cases become bundled update/prepared-current/indeterminate without package actions. ADDED incoming-new-path collision requirement strengthens ordinary deterministic transformation without ownership inference or arbitrary merge. Historical source catalog, global OpenSpec, normal PR/preparation, recognition and residue contracts remain unchanged; no legacy Kit recognition scope broadening.
+
+### openspec-runtime-integration
+
+REMOVED discovery/web requirement; replacement retains actual trusted discovery, shared `.agents/skills`, unchanged source selection, fixed provider/fail-closed behavior, stale-doc correction, historical-source limits and failed-discovery stop. The two old web success/failure scenarios are retired in favor of optional independent research/unavailable-evidence disclosure; no provider search facade remains. REMOVED exact package-action requirement retires all seven tag/floor/absence/recommendation scenarios, replacing them with source integrity, host version, identifiable conflicts, unknown effective config and observed-vs-configured loading scenarios. ADDED one-time transition requirement makes designated inventory, dependent disposition, grouped exact approval, no duplicate activation, session requalification, partial-state truth and separately approved global restoration normative. MODIFIED Stage-1-only requirement retains both accepted scenarios and all non-web safeguards, replacing hosted research with explicit no-web/inherited-resource prohibition. Existing progress requirement uses “package” as extension identity, not a mandatory user-global installation, and remains semantically compatible with bundled loading; consumer terminology is corrected. Exact OpenSpec/tool generation/guidance-mapping/discrete-adoption/lifecycle-feature/placement contracts are untouched.
+
+### governed-review
+
+REMOVED `Isolated review roles use one harness-extensible profile interface`: explicitly replaces its full scenario set. All web-specific main/child search/read, authentication reuse, citation state/budgets, private import, library-only dependency and unavailable-search scenarios are retired. Non-web scenario meaning is preserved in the replacement: context-integrated no-question/no-producer lookup; owner plan/Direction precedence/conflict; ambiguous/unsupported/no prior choice stop; no superseded/producer/xhigh mapping; repeated valid choice; internal sanctioned-only dispatch and no direct CLI; Pi/Codex harness definitions; requested/actual unavailable/mismatch; fixed packet/read-only permission; deadline/cancellation/output/cleanup/manual fallback; unchanged historical/no active Fresh Reader; future harness mapping. External-content injection duties remain with general evidence/authority standards when an approved packet contains external evidence; removing an OSGK web tool does not authorize executing packet instructions. Overall deadline preserves coarse existing-event diagnostics and cancellation but retires separate web-operation budgets.
+
+REMOVED `Pi support remains bounded by plugin and child qualification evidence`: replacement retains the bounded pi-subagents acceptance/rejection and already selected narrow AgentSession route, supported-host loading/host suppression, visualization nonblocking and broader-architecture/manual stop. User-package/web activation becomes project-bundled non-web activation. No redesign or retry of historical subagent research is requested. All automatic review, selection authority, rigor, two-stage handling, checkpoints, planning confirmation, acceptance and external advisory contracts remain unchanged. Accepted spec contains historical producer-mapping prose elsewhere; current canonical owner-selected profile rules govern and this change neither restores mapping nor broadens into unrelated cleanup.
+
+### release-readiness
+
+REMOVED `changed Pi surfaces bind compatibility and recommended release consistently`: its six candidate/stale pin/generation/no-delta scenarios explicitly replaced by candidate bundled-byte/protocol coherence, missing entry refusal, mismatch refusal, breaking coordinated revision and unchanged behavior without second tag. Green-source, immutability, approval, platform-sensitive journeys, proportional release evidence and finite predecessor catalogs remain unchanged.
+
+### Other relevant accepted owners
+
+`agent-action-runtime` and `governance-action-qualification`: automatic once-per-human projection, native context/result/receipt/source/session/ancestry safeguards, stable policy, failure recovery and Bash transport remain unchanged-compatible. Project-local activation changes selection ownership, not these semantics; actual loaded identity still needs qualification. `harness-workspaces`: placement/trust/session distinctions retained. No delta needed merely to correct “package” terminology in documentation. No roadmap/improvement adoption or completion rules change. Any concrete later contradiction returns only the affected owner through planning correction.
+
+## Minimum-sufficient and execution-readiness account
+
+Outcome comparison: bundling-only is incomplete without isolation, web dependency removal and safe legacy transition; full global extension management is unnecessary. One ordinary entry plus existing Kit transformation is the complete low-burden baseline. Settings merging is credible but more costly; independent Git package versions fail the one-selection objective.
+
+Plan comparison: retain one entry to reach discovery, narrow manifest changes for delivery/integrity, collision checks for newly acquired namespace, diagnostics for truthful qualification, migration for old dependents/duplicate prevention, and actual host observations where files/fixtures cannot prove behavior. Remove new selector/state service, generalized package administration, web facade, broad model experiments and future-worker machinery. Existing tests earn cost for changed registration/isolation/path/transformation/release contracts; no new harness.
+
+Fresh-executor inspection: each tasks.md checkbox has a concrete deliverable, proof and expected result, local decision-bearing references, preserved behavior and ordered dependencies. Documentation drafts exist before final tasks. Incidental syntax, version IDs, fixture internals and command arrangement remain mechanical. Operational effects require exact later bounded authority and uncertain effects stop without retry. No lifecycle acceptance/review/archive/publication task is included. This inspection adds no separate gate.
+
+## Writing reconciliation
+
+Same-context rewrite invoked in the producing conversation over proposal, design, six normative deltas, transition procedure, section draft, task ledger and this planning context. Readers are the owner deciding scope and executors/operators reconstructing delivery. Proposal/context were simplified around the practical one-selection outcome and concrete approval boundary; design consolidates architecture/permissions with canonical owners instead of duplicating the advisory. Transition and section draft were rewritten as ordered operator phases, with authority and stop conditions before cutover/recovery. Tasks use deliverable/check/expected-result wording; the entry and protocol outputs and the test-guide and combined-validation outputs were split into independently verifiable units. Candidate wording “Despite the label” became the direct host-proof limitation; the profile permission sentence now explicitly says SHALL NOT inherit arbitrary extensions. All six delta operations, identifiers and immutable quoted approval-preview wording are substantially retained because machine/historical fidelity requires them; their normative content was compared with simpler replacement phrasing without losing safeguards. No unresolved protected-meaning ambiguity is guessed; host discovery remains an explicit conditional assumption. Reconciliation is supporting evidence, not proof of review/stability.
+
+## Complete-plan readiness result
+
+Result: **ready for first-plan checkpoint and independent Plan Review**, not stable or authorized for execution. OpenSpec 1.8.0 structured Status reports spec-driven proposal.md, design.md, tasks.md and six concrete specs/<capability>/spec.md paths done, repo-local action context, isPlanningComplete=true. Apply Instructions reports 26 tracked delivery checkboxes, all pending, grouped in five working increments. Every checkbox was inspected for one output, cheapest faithful check, expected result, dependencies, local realization and effects; no independent review/acceptance/archive/roadmap/publication task exists. The proposal contains exactly one Evidence and Acceptance Plan with sequential Automated Evidence 1–6 and Human Acceptance 1–2; design contains exactly one Documentation Plan. Host evidence is explicitly distinct from deterministic proof. Full support/drafts are accessible locally and tasks name their implementing targets/portions, preserved content, mechanical adaptation and correction conditions.
+
+OpenSpec Show --json --deltas-only reports 21 operations: 11 ADDED, 2 MODIFIED, 8 REMOVED across the six capability owners. Direct accepted-owner/scenario comparison is recorded above: both MODIFIED requirements retain their complete scenario-title sets (3 distribution and 2 Stage-1-only); explicit REMOVED/ADDED replacements retire obsolete package/web scenarios and preserve non-web meaning. Readable-file inspection plus the structured inventory exposed a repeated ADDED header that caused the CLI to omit the second upgrade requirement despite validation success; it was consolidated and all 21 intended operations now appear. The planned transition requirement is present. This illustrates why validator success was not treated as applicability proof. Changed behavior was also checked against the relevant unchanged accepted owners in the reverse direction; no omitted materially changed owner was found. skip_specs is absent because contracts change; no capability is retired.
+
+Fresh ordinary runtime preflight and exact Paseo session/Git placement passed at the bound base. Strict validation reports valid=true with no issues; focused local Markdown file/anchor inspection reports no broken links; git diff --check is clean. These are planning/source diagnostics only, not implementation tests or actual loading/cutover. No Git/host/global/remote effects outside planning have occurred. Required host gaps remain the planned separately authorized early and final observations, not fabricated successes.
+
+## Frozen mutation packet
+
+Entry route: owner-authorized Change Initiate with prior inbound read-only planning advice. Run identity: project-scoped-version-pinned-pi-extension first-plan authoring, October 10, 2026; session is the current qualified Pi-through-Paseo change-worktree session. Immutable base and first-plan comparison base: `12a04f0ebc8cfa685efccc4f7962760c2b5d45c3`; no prior complete-plan review baseline exists. Source mutation owner/prefix: osgk-change-initiate / initiate:. No working commit exists for this run; the bound base remains unchanged and relied on. Required durability is the complete first plan before automatic Review transfer. Selected Operations action: create the first local unpublished `initiate: plan project-scoped bundled Pi extension` commit after exact-path staging/validation, owned by Change Initiate; no amendment or successor is being attempted. The exact resulting commit/tree is supplied by Git at the automatic handoff, not embedded self-referentially here. Root publication policy is balanced; no remote reliance/publication is needed or authorized by this planning packet.
+
+Exact changed set: this change's .openspec.yaml scaffold, proposal.md, design.md, tasks.md, six specs/<capability>/spec.md files, planning-context.md, transition-plan.md and pi-installation-draft.md. Direct effect: a complete first plan and locally preserved accepted advisory realization; no implementation, accepted-spec synchronization, roadmap/improvement mutation, host config/package/session/trust or remote effect. Claims changed prospectively are bundled identity/distribution/installation/upgrade, readiness, web removal, retained reviewer boundaries and one-time migration. Existing automatic confirmation/action/native/authority semantics and unrelated accepted contracts are preserved. Evidence dependencies are those six accepted owners, relevant action/source/native owners, current implementation/configuration, test guide/inventory, approved explanation and local support. Parallel telemetry work is outside these planning writes but may overlap later extension seams; Execute must qualify that overlap. No prior delivery proof is invalidated or relabeled as passed. Host discovery/source/trust/effective-selection/migration and permission uncertainty remain explicit. No reviewer configuration, Stage 1 result, stability or implementation authority is inferred. Plan Review receives these facts and independently selects coverage/rigor/Stage 1 after repeating readiness.

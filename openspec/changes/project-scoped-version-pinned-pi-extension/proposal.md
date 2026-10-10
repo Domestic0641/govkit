@@ -1,0 +1,83 @@
+## Why
+
+Installing OSGK currently requires a second, user-global Pi extension selection. That selection couples unrelated repositories and can mismatch projects using different Kit releases; bundling the existing extension makes each project's Kit the single version choice.
+
+## What Changes
+
+- **BREAKING:** Replace ordinary separate OSGK Git-package installation with release-bundled, project-local activation, subject to Pi trust and observed loading.
+- Manage one thin local discovery entry with the existing release manifest and updater; refuse collisions and preserve unrelated Pi settings.
+- **BREAKING:** Remove OSGK main-agent and isolated-review web tools and `pi-web-access`; recommend optional project-selected web access instead.
+- Replace separate package-tag recommendations with bundled-source integrity, host compatibility and truthful loading diagnostics.
+- Provide one-time, explicitly authorized legacy selection migration and recovery. Kit file installation never silently administers global packages, trust or running sessions.
+- Preserve automatic per-input Governance, native action/Bash/session integration, progress guidance and bounded Stage 1 review without web.
+
+## Capabilities
+
+### New Capabilities
+
+None. This changes existing distribution and integration contracts rather than adding an extension-management capability.
+
+### Modified Capabilities
+
+- `distribution-boundary`: one managed project-local entry and same-release extension; retire separate plugin distribution contract.
+- `toolkit-installation`: deliver bundled integration and report readiness without separate OSGK installation.
+- `toolkit-upgrade`: safely add/update the entry, protect incoming new paths, and report bundled compatibility.
+- `openspec-runtime-integration`: project-local source identity, optional independent web, truthful diagnostics and web-free Stage 1.
+- `governed-review`: remove mandatory sanctioned web from OSGK profiles while retaining selection, containment and manual fallback safeguards.
+- `release-readiness`: bind bundled extension/protocol to the Kit asset rather than prepare a separate Git-package recommendation.
+
+## Impact
+
+Implementation targets include `.openspec-kit/pi/package/extensions/index.ts`, protocol and compatibility preflight, updater managed-path/transformation logic, `.openspec-kit/distribution.txt`, `scripts/osgk-release-bundle.mjs`, root package metadata and `.pi/settings.json`. The leading entry is `.pi/extensions/osgk.ts`; exact thin syntax remains mechanical. Documentation targets and test rationale are in design.md. No generated OpenSpec integration or global OpenSpec runtime changes are planned.
+
+## Confirmed outcome and authority
+
+The first useful result is one trusted compatible project loading its own bundled OSGK extension exactly once, without an OSGK Git-package installation or OSGK web dependency. The complete outcome includes safe release installation/upgrade, multiple-project isolation, truthful compatibility, and practical legacy transition/recovery. Files alone do not establish loading or session continuity.
+
+Standalone relationship: the owner approved this route after disclosure that `cli-agent-actions` supplies the supported Pi-through-Paseo context but no packaging item. This change does not advance its items, modify sequence/dependencies or claim measured/default promotion. Overlapping extension/action sources must preserve accepted behavior. No improvement packet is adopted or manufactured.
+
+The complete owner-visible explanation approved on October 10, 2026 is preserved in [planning context](planning-context.md#approved-planning-explanation). Approval source: the owner's next message, “I approve and please observe the additional guidelines,” followed by Temporary Supplemental Planning Instructions. Those preferences require numbered working increments, independently verifiable checkboxes, short feedback cycles and proportional proof; they grant no implementation authority.
+
+Authorized sequence: qualify OpenSpec and existing Paseo placement; scaffold and author only this change's first plan/support; validate; create `initiate:` checkpoint; automatically enter Plan Review. Excluded: implementation, package acquisition/removal, settings/trust changes, model dispatch except separately qualified review authority, session operation, release and publication. Plan Review still owns its reviewer-selection decision. No reviewer pair is selected by this plan.
+
+## Evidence and Acceptance Plan
+
+Primary real-use scenario: an owner installs or upgrades one project through the normal verified Kit route, then a separately approved trusted Pi-through-Paseo startup loads that project's bundled source exactly once. The owner does not perform a second OSGK package installation. Later observations extend this to a second Kit version, an unrelated repository and one bounded legacy-host transition.
+
+### Automated Evidence 1: Bundled source has no OSGK web dependency
+
+Use existing extension/isolated-review fixtures and import/package inspection. Expected: Governance tools and hooks remain, no OSGK `web_search`/`web_read` registers, no removed dependency is needed, and child tool inventory remains repository-read only with arbitrary resource discovery disabled. Fixtures prove registration and child contracts, not actual normal loading.
+
+### Automated Evidence 2: Release and updater manage the local entry safely
+
+Extend existing distribution/updater/release fixtures only for the incoming entry, its digest/mode/source, fresh install, old-to-new new-path collisions, managed replacement and unrelated settings preservation. Expected: exact payload/state, safe refusal before overwrite, no global Pi effects. Existing repository-shaped fixtures are necessary because manifest and committed-base behavior depend on repository shape.
+
+### Automated Evidence 3: Compatibility diagnostics remain read-only and truthful
+
+Focused preflight cases cover absent/unsupported Pi, correct source, missing/drifted entry or extension, identifiable legacy global/local/direct-path conflicts, malformed/unknown configuration and no live evidence. Expected: source/configuration readiness is distinct from loading; no install/downgrade workaround, package/trust write or false positive. Unsupported unknown selection stays indeterminate.
+
+### Automated Evidence 4: Non-web isolated-review safeguards survive
+
+Reuse the existing adapter fixture for exact owner-selected supported pair, provider/auth, fixed cwd/packet, fresh in-memory child, permitted repository tools, disabled inherited resources, runtime identity, output validation, timeout/cancellation/disposal and manual failure. Expected: no substitution or automatic host web inheritance. Do not rerun paid reviewer trials solely to prove web removal.
+
+### Automated Evidence 5: Supported startup loads the bundled source
+
+This claim needs separately authorized host observation; a deterministic fixture cannot establish it. In a disposable representative installed project on Pi 0.84.4/Paseo 0.8.0, record trust condition, startup source path and observed tools; exercise automatic confirmation only under a bounded approved model call if no no-model observation establishes it. Expected: one local source, expected non-web tools and applicable native confirmation/session behavior. Absent loading evidence leaves this claim unresolved.
+
+### Automated Evidence 6: Project isolation and legacy cutover work in their observed scope
+
+Separately authorized observations compare two participating projects/worktrees with distinct Kit extension sources and one designated unrelated repository. Exercise one approved legacy-host cutover if disposable supported package/configuration observations cannot faithfully prove it. Expected: respective bundled sources, no competing OSGK copy, unrelated repository receives no OSGK resources, dependent old projects dispositioned before global removal, fresh session qualification. Record partial results and residual dependencies honestly.
+
+### Human Acceptance 1: One integrated installation journey
+
+After stable Change Review, the owner uses or inspects the demonstrated normal install/upgrade and startup journey. Expected: no second OSGK extension download/version choice, understandable trust/loading limitations, and a practical operator experience. Earlier planning approval is not acceptance.
+
+### Human Acceptance 2: Bounded migration and recovery are practical
+
+After stable Change Review, present pre/post inventory and one approved observed or safely representative transition, including preserved unrelated settings and any unconverted projects. Expected: understandable cutover/recovery, grouped routine approval rather than per-command ceremony, no hidden global change or interruption. An unresolved migration cannot be presented as completed.
+
+### Proof Method Gate
+
+Decision: whether native project discovery and existing release/updater machinery deliver isolation and safe transition. Select focused existing fixtures plus the smallest separately approved supported-host observations. Inspection cannot prove actual loading; fixtures cannot prove cross-project host selection or live cutover. Introduce no new test framework, scorer, persistent proof venue or migration state. Existing expensive Pi/updater/release groups retain distinct contract value; narrow changed cases first and run affected integration only when ready. Consult `docs/testing.md` and `scripts/test-inventory.mjs`; update group rationale where web/package assumptions change. Stop/reframe if repeated setup does not approach loading/cutover, host boundaries are unknown, or proof requires broader unapproved effects. No controlled scored experiment is warranted.
+
+Evidence limitations: advisory sources and focused tests were inspected, not run as delivery proof. Current executables report Pi 0.84.4/Paseo 0.8.0, but this session does not certify the proposed entry, trust, host package inventory or migration. Freeze each later host observation's exact targets, predicted result, failure/inconclusive criteria, authority, limits and cleanup before effects; no blind retry after uncertain package/session outcomes.
