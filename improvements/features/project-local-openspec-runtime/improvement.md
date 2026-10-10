@@ -65,6 +65,9 @@ This is **Governance Kit-owned**, not an application-project feature. Related ac
 - Alternatives, design boundary, sequence and feasibility thresholds: [support-brief.md](support-brief.md)
 - Complete Linux assessment assignment: [linux-feasibility.md](linux-feasibility.md)
 - Complete Windows assessment assignment: [windows-feasibility.md](windows-feasibility.md)
+- Independent Windows Option 3 S1–S7 report and Dagster strict-validation inventory: [Windows shared-version follow-up](windows-version-selection-followup.md)
+- Recovered Windows test sources, corrections, command outputs and explicit missing-evidence disclosure: [Windows source evidence](windows-version-selection-evidence.json)
+- Complete preserved PR #106 comment 6099071900: [previous Windows feasibility report](windows-previous-feasibility-report.md)
 - Compare the two returned reports: [assessment-comparison.md](assessment-comparison.md)
 
 These documents preserve the full host-specific inspection, evidence-gathering, optional test-approval and report instructions from the owner's advisory ZIP. They are assignments, not completed assessments. F01–F10 remain the shared evidence contract. Bounded Linux findings are recorded separately; Windows findings remain pending. Each assessor starts read-only and must obtain separate approval before any disposable test writes or package downloads.
