@@ -36,7 +36,29 @@ Replace plugin source/tag/installSpec floor/recommendation semantics together in
 
 Consumer qualification uses recognized installed state and managed entry/source integrity. Qualified OSGK source development may lack consumer installation-state provenance: qualify its exact checkout/worktree, source protocol, intended local entry, documented dependencies and applicable host/source evidence instead. Missing installation state alone never enables a consumer integrity bypass, and source loading never establishes immutable installed-release readiness. Do not require fabricated consumer state for legitimate source-development invocation. Preserve stable-governing versus edited-test-source boundaries without a mode database or generalized selector.
 
-One effective tool name does not prove one loaded extension instance. Pi may keep conflicting extensions loaded while later registrations replace effective tool entries. Use actual loaded-extension source/resource inventory and conflict diagnostics to establish the intended single OSGK instance; tool inventory only corroborates. If decision-critical hook behavior cannot be established without model execution, retain the limitation until the separately approved smallest faithful check. Add no permanent census, counters or instrumentation framework.
+One effective tool name does not prove one loaded extension instance: Pi may
+retain competing extensions behind a deduplicated tool registry. Pi 0.84.4 RPC
+does not expose the complete loaded-extension array. Its public SDK exposes
+`DefaultResourceLoader.getExtensions()` after a real resource load, including
+all entries and loader errors in that SDK process.
+
+For early loading qualification, pair actual no-model Paseo RPC tool
+`sourceInfo` with a complete SDK resource inventory under demonstrably matched
+cwd, Pi version, agent directory, trust, settings, package availability and
+explicit extension paths. Account for CLI built-ins and any temporary Paseo
+integration extension; differences must be identified rather than presumed
+irrelevant. See [paired loading proof realization](planning-context.md#paired-loading-proof-realization)
+for the supported sequence, safety conditions and stopping rules. The SDK
+inventory is direct evidence about its own process, never direct enumeration
+of the Paseo process. Missing/skipped relevant packages or unequal inputs make
+the paired qualification inconclusive.
+
+The early gate establishes native-entry feasibility, not every final migration
+claim. Retain unresolved exact Paseo-instance cardinality and final isolation
+obligations in group 5; never mark unavailable evidence passed. Decision-critical
+hook behavior still needs separately approved faithful model-bound evidence
+when no-model methods cannot establish it. Add no custom loader/provider,
+permanent census, counters or instrumentation framework.
 
 Diagnostics distinguish: Pi absent/unsupported; missing/drifted managed entry/source; prepared configuration with actual loading outstanding; identifiable legacy conflict; indeterminate effective selection; actually observed compatible loaded source with applicable host/session qualifications. Read-only preflight cannot observe a running session merely from files. Do not add persistent loaded-state receipts; existing startup/native evidence is the authority for loading claims, never effect permission.
 

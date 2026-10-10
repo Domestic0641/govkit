@@ -59,7 +59,14 @@ The sequence is not globally atomic. Any uncertain operation requires inspection
 
 ## E. Minimum verification
 
-Observe and preserve actual loaded-extension source/resource inventory, identity and cardinality, loader conflict diagnostics, version, applicable trust and effective selection for the cases below. A single visible tool name is corroboration only: Pi can retain conflicting loaded instances behind one effective tool entry. Existing sessions remain unqualified until their approved restart/reload and source/session checks. If no-model diagnostics cannot establish consequential hook behavior, retain the limitation until a separately approved smallest faithful model-bound check; add no permanent census or instrumentation.
+Observe and preserve actual startup and effective OSGK source provenance,
+complete loaded-resource inventory, identity/cardinality, conflict diagnostics,
+version, trust and effective selection for the cases below. Where hosting RPC
+cannot enumerate resources, pair actual host provenance with a public native
+SDK load only under qualified equivalent configuration. Identify direct versus
+cross-process evidence and retain unresolved instance, selector, skipped-package
+or unequal-input limits; the matched SDK array is not direct host introspection.
+Do not require this SDK method on every ordinary installation. A single visible tool name is corroboration only: Pi can retain conflicting loaded instances behind one effective tool entry. Existing sessions remain unqualified until their approved restart/reload and source/session checks. If no-model diagnostics cannot establish consequential hook behavior, retain the limitation until a separately approved smallest faithful model-bound check; add no permanent census or instrumentation.
 
 Verify:
 

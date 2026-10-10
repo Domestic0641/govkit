@@ -62,11 +62,24 @@ Reuse the existing adapter fixture for exact owner-selected supported pair, prov
 
 ### Automated Evidence 5: Supported startup loads the bundled source
 
-This claim needs separately authorized host observation; a deterministic fixture cannot establish it. In a disposable representative installed project on Pi 0.84.4/Paseo 0.8.0, record trust condition, actual loaded-extension source/resource inventory, identity/cardinality and conflict diagnostics, with tool inventory only as corroboration; a single effective tool name cannot prove one instance; exercise automatic confirmation only under a bounded approved model call if no no-model observation establishes it. Expected: one local source, expected non-web tools and applicable native confirmation/session behavior. Absent loading evidence leaves this claim unresolved.
+This claim needs separately authorized host observation, not a deterministic
+fixture. For Pi 0.84.4/Paseo 0.8.0, pair actual startup and effective OSGK tool
+`sourceInfo` with the public native SDK's complete extension inventory and
+loader diagnostics under qualified equivalent inputs, following design.md and
+planning-context.md “Paired loading proof realization.” Record trust, settings,
+package availability and launch differences, and distinguish direct observations
+in each process from cross-process inference. A registered tool alone is
+insufficient; unknown equivalence or relevant offline omissions leave proof
+inconclusive. Expected early result: intended native entry/interface without
+another OSGK package, mandatory web or model inference. Preserve unproved exact
+Paseo-process cardinality for final isolation qualification. Consumer installation
+and applicable native confirmation/session evidence remain required later;
+model-bound confirmation requires its own approval. Reuse valid unchanged early
+loading evidence without claiming it proves the installed-consumer journey.
 
 ### Automated Evidence 6: Project isolation and legacy cutover work in their observed scope
 
-Separately authorized observations compare two participating projects/worktrees with distinct Kit extension sources and one designated unrelated repository. Exercise one approved legacy-host cutover if disposable supported package/configuration observations cannot faithfully prove it. Expected: respective actual loaded bundled sources, no competing legacy instance after approved restart/reload, and zero loaded OSGK instances in the unrelated repository. Dependent old projects, filter-only declarations and independent global resources must be dispositioned before restart after global removal; fresh session qualification is required. Tool-name cardinality alone is insufficient; pre-cutover sessions remain unqualified until addressed. Record partial results and residual dependencies honestly.
+Separately authorized observations compare two participating projects/worktrees with distinct Kit extension sources and one designated unrelated repository. Exercise one approved legacy-host cutover if disposable supported package/configuration observations cannot faithfully prove it. Expected: respective actual loaded bundled sources, no competing legacy instance after approved restart/reload, and zero loaded OSGK instances in the unrelated repository. Dependent old projects, filter-only declarations and independent global resources must be dispositioned before restart after global removal; fresh session qualification is required. Tool-name cardinality alone is insufficient; pre-cutover sessions remain unqualified until addressed. Where hosting RPC cannot enumerate resources, use complete native loader inventory paired with actual Paseo tool-source provenance only under documented equivalent inputs. State the cross-process limit; unknown selectors, relevant missing/skipped packages, unequal inputs or stale sessions prevent complete isolation qualification. Unobserved same-process cardinality is not passed or waived. Record partial results and residual dependencies honestly.
 
 ### Human Acceptance 1: One integrated installation journey
 

@@ -44,6 +44,10 @@ The read-only compatibility preflight SHALL use the installed consumer Kit's rec
 - **WHEN** managed source and supported version checks pass without live loading evidence
 - **THEN** diagnostics report configuration/source preparation and leave actual loading qualification outstanding
 
+#### Scenario: A no-model host observation has limited inventory
+- **WHEN** authorized supported Pi/Paseo startup establishes a registered OSGK tool but its public RPC does not expose every loaded extension instance
+- **THEN** qualification records observed tool-source provenance separately from complete resource proof, may use a configuration-matched public native Pi loader observation with explicit equivalence conditions and process boundaries, and SHALL NOT infer exact same-process cardinality from tool names or report unavailable inventory as passed; this scenario authorizes no diagnostic effects
+
 #### Scenario: Managed source is missing or drifted
 - **WHEN** the intended entry or extension differs from qualified managed identity
 - **THEN** diagnostics refuse a positive source readiness claim and identify the limitation

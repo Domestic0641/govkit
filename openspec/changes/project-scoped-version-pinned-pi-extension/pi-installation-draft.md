@@ -25,7 +25,16 @@ The check does not install packages, change trust/settings or start/reload sessi
 
 1. Before approved startup, resolve the applicable project trust decision using normal Pi controls and the approved exact folder scope. Project extension code executes with Pi's privileges; do not silently trust a parent directory or change global defaults.
 2. Interactive Pi may ask for trust. Noninteractive Pi/Paseo startup needs appropriate previously approved trust or a separately approved supported override. A fresh worktree may need its own qualification even though the entry is tracked.
-3. After Kit integration and with required authority, start or reload only the intended session. Inspect actual loaded-extension source/resource inventory and conflict diagnostics for project cwd, compatible Pi and exactly one intended OSGK instance with no legacy competitor. Expected tools corroborate this result, but one effective tool name alone cannot prove uniqueness. If consequential hook behavior remains unobservable without a model call, leave it unresolved until the smallest separately approved faithful check.
+3. After Kit integration and with required authority, start or reload only the
+   intended session. Qualify actual startup, effective OSGK source provenance,
+   complete loaded-resource inventory and conflict diagnostics. Where hosting
+   RPC cannot expose the complete inventory, qualification may pair it with a
+   public native SDK load under demonstrably equivalent configuration. State
+   the two process boundaries and any unresolved instance/legacy-selector
+   evidence; one effective tool name cannot prove uniqueness. This is a bounded
+   qualification method, not a recurring SDK step for every installation.
+   Consequential hook behavior stays unresolved until a separately approved
+   faithful check if no-model evidence cannot establish it.
 4. Qualify applicable native session/history and Governance source binding. The checkout supplies runtime helpers and policies; selecting an extension path does not prove instruction delivery or revive earlier determinations.
 
 A running session does not automatically replace its loaded extension when project files change. Source or session changes require the existing requalification route, not hot reload assumptions.

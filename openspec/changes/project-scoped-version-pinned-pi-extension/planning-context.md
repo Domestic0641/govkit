@@ -147,3 +147,94 @@ Update validation: exact OpenSpec 1.8.0 preflight and actual Paseo-session place
 Entry route: owner-authorized Change Initiate with prior inbound read-only planning advice. Run identity: project-scoped-version-pinned-pi-extension first-plan authoring, October 10, 2026; session is the current qualified Pi-through-Paseo change-worktree session. Immutable base and first-plan comparison base: `12a04f0ebc8cfa685efccc4f7962760c2b5d45c3`; no prior complete-plan review baseline exists. Source mutation owner/prefix: osgk-change-initiate / initiate:. No working commit exists for this run; the bound base remains unchanged and relied on. Required durability is the complete first plan before automatic Review transfer. Selected Operations action: create the first local unpublished `initiate: plan project-scoped bundled Pi extension` commit after exact-path staging/validation, owned by Change Initiate; no amendment or successor is being attempted. The exact resulting commit/tree is supplied by Git at the automatic handoff, not embedded self-referentially here. Root publication policy is balanced; no remote reliance/publication is needed or authorized by this planning packet.
 
 Exact changed set: this change's .openspec.yaml scaffold, proposal.md, design.md, tasks.md, six specs/<capability>/spec.md files, planning-context.md, transition-plan.md and pi-installation-draft.md. Direct effect: a complete first plan and locally preserved accepted advisory realization; no implementation, accepted-spec synchronization, roadmap/improvement mutation, host config/package/session/trust or remote effect. Claims changed prospectively are bundled identity/distribution/installation/upgrade, readiness, web removal, retained reviewer boundaries and one-time migration. Existing automatic confirmation/action/native/authority semantics and unrelated accepted contracts are preserved. Evidence dependencies are those six accepted owners, relevant action/source/native owners, current implementation/configuration, test guide/inventory, approved explanation and local support. Parallel telemetry work is outside these planning writes but may overlap later extension seams; Execute must qualify that overlap. No prior delivery proof is invalidated or relabeled as passed. Host discovery/source/trust/effective-selection/migration and permission uncertainty remain explicit. No reviewer configuration, Stage 1 result, stability or implementation authority is inferred. Plan Review receives these facts and independently selects coverage/rigor/Stage 1 after repeating readiness.
+
+## Paired loading proof realization
+
+Source: owner-supplied manual external focused Stage 1 packet inspected at
+`ecb68182be150cbbeb4427ebb22401981a470876`; findings PSP-LOAD-S1-01–03.
+The owner approved Stage 2 → bounded Update → renewed Plan Review and then
+requested continuation. [Local dispositions](findings.md) qualify the accepted
+meaning. No host/model observation or implementation edit is authorized here.
+
+### Supported sources and their limits
+
+External source basis: Pi v0.84.4 commit
+`b79e4cc834970cca69daebffab7df1da7d1e52c4`, especially coding-agent
+`src/core/resource-loader.ts`, `src/core/sdk.ts`, `src/core/agent-session.ts`,
+`src/core/extensions/types.ts`, `src/modes/rpc/rpc-types.ts`, `rpc-mode.ts`,
+`docs/extensions.md`, `docs/rpc.md` and `examples/sdk/06-extensions.ts`;
+Paseo v0.8.0 commit `b8e24677e12b226c7c38c1c3a40649daa9f1152f`,
+`packages/server/src/server/agent/providers/pi/{cli-runtime,runtime,agent}.ts`.
+These are version-qualified external support, not a third local observation.
+Local installed-source inspection confirms public exports of SettingsManager,
+DefaultResourceLoader and getAgentDir, the trusted settings creation option,
+getExtensions() and PI_OFFLINE package control. RPC lacks a full instance array.
+Interactive listings filter hidden entries and are not Paseo RPC introspection;
+`rpc-ui` is not an accepted native Pi 0.84.4 CLI mode.
+
+### Execute only after exact disposable-host approval
+
+1. Reuse preserved startup output and launch construction before any new
+   session. The corrected earlier observer emitted only names, selecting
+   `source` rather than `sourceInfo`; its deleted scratch files contain no
+   recoverable full metadata. Preserve the successful idle startup separately
+   from the understood first local-origin refusal. No third test has occurred.
+2. Freeze actual executable/version, cwd and Git/source identity, entry/source
+   bytes, effective agent directory, applicable settings/trust, package clone
+   presence, explicit extension paths and environment. Use buildPiLaunch inputs,
+   not guessed defaults. Preserve owner settings; inspect only designated
+   configuration. Unknown global-base-dependent autoload:false state stays
+   unknown and cannot support a conflict-free real-host claim.
+3. Where missing, capture actual Paseo tool provenance with a uniquely named
+   temporary ordinary --extension command. It reads pi.getAllTools(), emits the
+   relevant tool's complete sourceInfo through ctx.ui.notify(), and performs no
+   tool/model/network operation. Verify command registration before invoking
+   its slash command; unrecognized text must never be sent as an ordinary prompt.
+4. In a separate approved disposable process with the same actual cwd and
+   relevant inputs, use SettingsManager.create(cwd, agentDir,
+   { projectTrusted: observedTrust }), construct DefaultResourceLoader with
+   that settings manager, cwd, agentDir and observed additionalExtensionPaths,
+   await loader.reload(), then read loader.getExtensions(). Enumerate its
+   unfiltered extensions array: path, resolvedPath, sourceInfo, hidden,
+   per-entry tool names and handler names; retain loader errors. Identify all
+   recognized OSGK aliases (local, legacy package, global/direct and hook-only)
+   rather than count one effective tool. Account for non-OSGK observer,
+   CLI built-ins and Paseo integration extensions without assuming the SDK
+   defaults reproduce the full CLI/provider route.
+5. Compare versions, cwd, source bytes, agent directory, settings, trust,
+   package presence and OSGK-related explicit paths without intervening changes.
+   Expected: one intended OSGK entry in the complete SDK load, matching actual
+   Paseo tool provenance, and no competing OSGK selector in fully known inputs.
+   State that instance cardinality was directly observed in the SDK process,
+   not the Paseo process. Unknown equivalence leaves task 1.9 incomplete.
+
+Resource reload executes extension factories and can resolve/install packages;
+it is not passive inspection. Use PI_OFFLINE=1 to prevent automatic package
+network acquisition where approved, but inspect required package presence:
+a relevant missing/skipped source makes the clean inventory inconclusive.
+Offline mode does not sandbox extension code. Use exact disposable trust,
+configuration, resource-execution, capture, cleanup and stopping authority.
+No credentials, host settings change, model call or downloads are implied.
+
+Stop on unexpected source/duplicates, unknown or unequal inputs, relevant
+missing/skipped package, byte drift, unrecognized command, unattributable
+output, unapproved credential/download/model activity or uncertain cleanup.
+Preserve partial results; do not blindly retry or add loader/provider machinery.
+
+### Early versus final proof
+
+The paired method can qualify early native-entry feasibility and permit group
+2 after task 1.9's expected matched result exists. It does not waive exactly
+one intended integration instance as the final outcome. Tasks 5.1–5.3 still
+own consumer installation, native/session behavior, two-project/unrelated
+isolation and approved migration/resume proof. Report cross-process inference
+and any unobserved exact same-process cardinality; if that fact remains
+material, final qualification stays incomplete. Model-bound confirmation
+requires separate approval. No repeated early loader test is required merely
+for another label. Consumer integrity, package/filter-dependent cleanup,
+collision refusal, web-free safeguards, recovery and Human Acceptance remain.
+
+No permanent diagnostic command, provider fork, debugger, census, trace store
+or resolver is accepted. The temporary supported command and public loader
+are the minimum supported combination; tool-only proof is incomplete and a
+new introspection product would expand the approved outcome unnecessarily.
