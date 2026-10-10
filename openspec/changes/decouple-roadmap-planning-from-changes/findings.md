@@ -1,0 +1,41 @@
+# Change Review — pending independent Stage 1
+
+## Current result
+
+First complete local delivery received automatically from Change Execute. Preflight selects **new delivery / isolated read-only Stage 1**. No independent reviewer has been dispatched, no Stage 2 verdict or delivery stability claim is made, and Human Acceptance/overall acceptance remain pending. Required next owner choice: one supported reviewer model and reasoning level. The controlling approved plan contains no Isolated Stage 1 reviewer choice; the owner has not selected one for this delivery. Earlier external Plan Review direction was target-specific and does not automatically authorize external Change Review publication.
+
+Supported Pi/Codex models: gpt-5.6-luna, gpt-5.6-terra, gpt-5.6-sol, gpt-6-astra; reasoning low, medium, high or xhigh. No producer/default/prior reviewer is inferred. Selected/requested/actual configuration unavailable; no model call, fallback or remote effect performed. Qualified runtime/contained-packet checks still apply immediately before a later authorized dispatch.
+
+## Exact predecessor and frozen delivery scope
+
+- **Repository:** Domestic0641/openspec-governance-kit, canonical origin https://github.com/Domestic0641/openspec-governance-kit.git.
+- **Target / entry:** change decouple-roadmap-planning-from-changes / osgk-change-execute.
+- **Authority:** owner “Execute” responds to reviewed local delivery plus bounded disposable Git proof; remote/real-roadmap/paid/session-transfer effects excluded.
+- **Immutable execution base:** 437407ccde1a3f1454647df9fad493cdc1f68bba; stable corrected plan 1ee26bb36621545ed1b280198a392091c42f3d06.
+- **Exact delivered target:** 8911dc11509da6ddad6e91fe12a504527a26b701, tree e8e9d071fc09ce19b9a1592239d80478c1194466.
+- **Workspace / branch:** /home/ubuntu/.paseo/worktrees/2zzjpg1o/decouple-roadmap-planning-from-changes / change/decouple-roadmap-planning-from-changes; registered non-primary qualified actual host cwd, clean including untracked files.
+- **Changed manifest:** seven osgk lifecycle/strategy SKILL.md files; canonical roadmaps/harness-workspaces/operations-and-handoffs/change-boundaries/review-and-response standards; roadmap template; governed-git-lineage/getting-started guides; docs/testing.md; tests/roadmap-organization.test.mjs; change-local tasks.md/evidence.md. Exact 19 paths are independently reconstructable with git diff --name-only 437407cc 8911dc11.
+- **Effects:** instruction/procedure/docs delivery, one existing topology test repair and actual local disposable proof, not an executable general publisher/placement engine. No runtime projection correction needed under observed native conditions.
+- **Unchanged:** accepted specs, all nine reviewed plan deltas, proposal/design/research/Plan Review meaning, actual roadmap collections, bug archive, root frame/schema, generated integration, runtime/config/installer, other change branches and all real remote refs.
+
+## Independent receiving Preflight
+
+Fresh post-delivery exact-version preflight passes OpenSpec 1.8.0, healthy Doctor, selected local schema/root, action context and actual branch/worktree placement. Current Status/Apply consumed: complete planning, 19 CLI-tracked tasks all complete, no nested remaining tasks. Strict validation passes. Exact base→target manifest and clean Git state inspected. Governance semantic qualification passed at owner entry; native history recording remains unavailable and is not claimed recorded.
+
+Evidence dependencies: unchanged accepted-owner/delta contract, stable approved plan/RF1–6 realization, current local Git tree/refs, focused tests and exact disposable Git/CLI observations in evidence.md. Real hosted provider/session and GitHub policy/merge behavior are explicitly not observed. No source ref advanced in the real repository through proof; only the authorized execute: successor was created afterward. Plan-only historical facts stay attributed; fresh effect-time source/policy qualification remains required.
+
+Coverage **new**, not bounded: the prior external review independently assessed planning, not delivered instruction semantics or proof. Same plan does not turn first delivery into a revision baseline. Scope/risk: seven workflow consumers and shared strategy/placement/Git rules interact with authority and merge safety; incorrect retained copies or lost safeguards could cause false stops or unsafe promotion. Complexity is bounded procedural ownership; uncertainty is live host behavior, intentionally represented by exact pending paths. Reversibility is local successors, but later publication/destructive effects are consequential. Preserved claims include genuine prerequisites, review/acceptance/archive, source/session preservation and A/C/M; retired claims are canonical cursor maintenance and recurring roadmap fit. Credible cheaper implementation was coherent instructions/direct Git observation rather than new runtime/framework; native diagnostic evidence supports keeping runtime unchanged. These factors require first-delivery independent challenge rather than presiding format-only verification.
+
+## Necessary Stage 1 packet inputs and focus
+
+After owner configuration, freeze exact target/base, changed-path manifest, controlling plan/deltas and minimal RF1–6 realized meaning, evidence results/limitations and current governing review/profile/method sources. Inspect actual delivered files and necessary unchanged accepted owner blocks. Exclude owner transcript, unrelated foundation support/telemetry/Pi work and producer deliberation; do not present producer completion claims as an independent verdict.
+
+Challenge complete plan fidelity, actual dependency/authority stops, retained consumer contradictions, published-versus-reviewed attribution, source-preserving lane/session and owner-started handoff, exact B/R/T/P versus A/C/M contracts, historical-content preservation-or-stop, completion reconciliation/archive ownership, scoped adoption/support links on a roadmap-only lane, documentation canonical ownership/followability and proof sufficiency/burden. Test results/CLI validation do not prove model judgment. The declared procedural walkthrough is not a live independent agent run; native fixture is not actual Paseo movement; temporary tree proof is not live PR publication. Confirm these limits are sufficient for the approved local delivery outcome without silently accepting or weakening it.
+
+Reviewer composes installed openspec-verify-change and shared read-only Stage 1; returns exact inspected identity, material Review Finding N entries with primary evidence/violated claim/consequence/minimum remedy/affected-preserved proof, or none, and explicit limitations. Stage 1 writes nothing and grants no stability/acceptance/effect authority. Presiding Stage 2 owns independent receiving checks/disposition; actual protected-plan changes route Update → Plan Review → Execute → this Review, while exact within-plan implementation fixes need the receiving correction authority.
+
+## Durability and control return
+
+Preserve 8911dc11 as the relied-upon completed-delivery handoff checkpoint. Select one execute:-prefixed record-only successor for this pending Preflight so a fresh session can reconstruct review target and missing decision; no review: prefix, amendment, push or other effect. This record is not Stage 1 output. The owner-facing rewrite leads with local implementation/test result, separates new-delivery review from prior plan review and asks only missing reviewer configuration; exact checkpoints/model tokens and permission/pending limits retained. Review evidence/findings metadata remains here rather than burdening the practical explanation.
+
+Next eligible action: select one supported model/reasoning pair, qualify actual isolated profile/runtime and freeze contained packet, run one read-only Stage 1, then presiding Stage 2. Alternatively an exact later owner external-Change-Review direction must independently qualify that route; current record grants neither external publication nor automatic inheritance of the old Plan Review direction. Stop before acceptance/completion/merge/archive or further implementation absent its applicable authority.
