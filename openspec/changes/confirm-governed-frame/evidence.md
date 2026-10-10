@@ -24029,3 +24029,68 @@ Delivered: root README.md — dependency table/seven-step selection/trust/restar
 
 Final record-write diff check caught a trailing blank line; removed before staging.
 No failing or partial checkpoint was committed.
+
+
+## CGF-DOC-DELIVERY-REVIEW — independent evidence return
+
+Reviewed exact complete delivery cebfcf0db3416b359b3c24f383f09feae0bd1e99 against
+1712ae23 and the accepted detailed plan/source. Automatic bounded context-integrated
+Change Review composes upstream Verify; no reviewer child or model run. Fresh
+Doctor/Status/Apply establish complete schema plan and 155/155 tracked units.
+Three nested spec paths are preserved; no optional planning or incomplete task is
+inferred away. Exact worktree/session placement and ten-unit task-only flag changes
+pass; all historical tasks otherwise byte-identical.
+
+Independent source/tree check confirms proposal/design/three delta bytes and
+runtime/config/policy/extension/generator/templates/managed AGENTS/tests/scripts/
+roadmap/accepted specs unchanged against 1712ae23. Earlier evidence is an unchanged
+prefix. Full draft hash/command-fidelity and exact .pi hashes remain unchanged.
+Review inspected the actual document set and source/host conditions against the
+plan rather than treating source preservation or writing reconciliation as approval.
+
+Repeated four existing distribution/documentation tests: 4 passed, 0 failures.
+Generator --check and strict OpenSpec validation pass; git diff --check passes.
+The producer's 128-link/68-installed-link observations apply unchanged to these
+committed link destinations; direct Review inspection also confirms the forwarded
+generated-stable-rules and root/generated integration/navigation destinations.
+The source testing link has explicit source-checkout-only scope plus published
+fallback, not an assumed installed project guide. These are link/fidelity results,
+not usability or host/runtime evidence.
+
+Independent current Show inventory contains 96 delta operations: 84 ADDED, four
+MODIFIED and eight REMOVED. Direct accepted-source comparison confirms ADDED has
+no collision, REMOVED names current owners with Reason/Migration, and all accepted
+MODIFIED scenarios survive (22/25, 17/20, 11/12, 4/7). Exact unchanged substantive
+scenario/replacement rationale remains delegated to the prior complete independent
+archive-applicability review; no documentation change alters its basis. Strict
+validation agrees. skip_specs remains absent/false for the overall behavioral
+change; this documentation correction neither adds deltas nor changes that policy.
+No archive transaction or isolated temporary archive was run.
+
+AE1–AE3 and AE5: delegated, unchanged original source/host-conditioned results,
+including failures/waivers. AE4: passed for current source/document/link/generator/
+distribution proof; owner comprehension inconclusive and intentionally pending.
+HA1–HA3: existing owner approvals preserved, not performed again. G3.1/L10 waived,
+L12 deferred and LF/CRLF bounds stay exact. Host loading/trust/cached dependencies,
+standalone Pi and stable/test source isolation remain unqualified; no instruction
+or runtime availability is inferred from a successful docs check.
+
+Same-context rewrite targets Review's factor assessment, Verify completeness/
+correctness/coherence, document-system and minimality assessment, path disposition,
+AE/HA/reading decision and final handoff. Intended reader: owner choosing the reading
+result and future executor preserving scope. Actual rewrite leads with complete
+full-draft delivery and remaining reading decision, separates machine results from
+comprehension, and replaces repetitive internal IDs with exact paths/conditions.
+Retain native terms, stable labels, checkpoints/waivers, literal source identities
+and all permission stops. No unresolved protected meaning was guessed; no product
+document is edited by Review.
+
+Checkpoint action: automatic Review owns findings/evidence only. Source mutation
+owner is Execute; prefix/message is execute: deliver full-draft documentation
+corrections. Substantive review relies on cebfcf0d, so preserve that exact delivery
+identity even though unpublished. Create one linked terminal-record successor with
+the same execute: prefix/message and two record paths, not an amendment or review:
+commit. No fresh remote fetch/publication check is needed to overturn already-known
+review reliance; no push/remote reliance is authorized or required. Record-only
+return changes no delivery, task, plan or acceptance meaning and does not initiate
+another correction cycle. Unrelated .pi dirt remains excluded.

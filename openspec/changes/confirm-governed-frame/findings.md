@@ -11258,3 +11258,127 @@ Next eligible action is separately owner-authorized docs-only Change Execute of
 Tasks 69.1–69.10, with complete drafts and current host/source limits preserved,
 then automatic originating Change Review. Plan stability supplies no execution
 permission.
+
+
+## CGF-DOC-DELIVERY-REVIEW — completed detailed correction
+
+### Preflight and Stage 1 selection
+
+Automatic entry from frozen Execute scope at
+cebfcf0db3416b359b3c24f383f09feae0bd1e99; unchanged originating Execute entry.
+Immutable run base/prior delivery 1712ae23; accepted correction plan 3902c21b,
+stable Plan Review and its supplement 984552de/1712ae23. Original external draft
+basis and DF01–DF37 remain in the local Stage 2/source records. Exact twelve
+mutation paths match the handoff; complete CLI nested progress is 155/155.
+Fresh OpenSpec 1.8.0 Doctor/Status/Apply and canonical Git/actual Paseo placement
+pass. Excluded repair settings/extension/backup are unchanged and separable.
+
+Coverage: bounded; Stage 1 context-integrated. Scope: all seven delivered document/
+section targets, source index/map/testing link, task/evidence effects, their links
+and directly dependent proof. Risk: transferred native/authority conditions and
+unsupported host/isolation claims could mislead a reader; source comparison and
+explicit limits directly address them. Complexity: approved complete-draft transfer
+into one authored sibling, no additional framework or executable surface. Uncertainty:
+normal host loading, standalone delivery and stable/test environment separation
+remain unqualified, deliberately stated rather than asserted; comprehension requires
+owner reading. Reversibility: ordinary prose successor without changing relied-on
+drafts/history. Invalidated claims: old mixed runtime/owner journey placement and
+old anchors; no source/runtime/test assumptions changed. Credible smaller result:
+brief outlines or heading patches would omit accepted detail/retain competing owners.
+Direct provability: source/commands/links/ownership inspectable locally; host/cognitive
+claims are bounded or left pending. Known protected result and complete draft
+architecture remain stable, so this is not a new/effectively-new runtime replacement.
+No isolated reviewer, external redispatch, Explore, host/model or setup operation.
+
+### Stage 1 — Verify and documentation assessment
+
+Upstream Verify is composed in the presiding context. Completeness: 155/155 CLI
+tracked units, ten newly delivered documentation/proof units, unchanged three delta
+files and pre-existing behavior coverage. Correctness: new passages match current
+protocol/extension/preflight/updater/source-layout facts, preserve all original draft
+commands and required native/source/privacy/permission conditions, and avoid a
+separate bridge/database or unqualified startup/isolation result. Coherence: actual
+owner/consumer structure and guide reading path match the reviewed Documentation
+Plan. No new implementation code or requirement needs a keyword-based inferred
+coverage claim; unchanged runtime scenario proof remains delegated to its original
+qualified evidence. Zero critical or blocking warning; this does not mean archive
+permission or new whole-runtime proof.
+
+All materially delivered surfaces were independently inspected, not certified by
+checkboxes or the producer rewrite. README points owners to Getting Started; that
+guide defines targets before its Roadmap/change/improvement workflows, keeps Update
+and automatic handoffs/approval stops, and refers technical mechanisms outward.
+Installer retains full prerequisite, verified Bash/PowerShell release, project
+integration then extension, preview/refusal/recovery paths. Optional package/provider/
+trust/loading operations are separate results and approvals. Root maintainers get
+actual worktree dependency/setup/selection and reload boundaries rather than a
+package-selection-only claim of isolation.
+
+Extension overview leads with four visible capabilities and subordinate custom
+Pi-history explanation. Authored confirmation contains the detailed three-action/
+four-mode, first-only delivery, stable policy/current-result, binding/receipt/
+uncertainty/privacy and bounded rejection/recovery explanation. Framework retains
+shared assembly/facts/rules/render/effects/schema/source/inspection/telemetry and
+explicitly labels current Governance examples. Transferred sections have an owner;
+compact summaries retain necessary local safety but do not reproduce the complete
+confirmation mechanism. Generated pages remain untouched and their stable-policy
+incoming anchor follows a compact authored forwarding destination.
+
+Index/map/source-test relationships agree. docs/documentation-map.md's NONE is
+accurate; only the obsolete same-user testing link changes, with test purpose/tier
+unchanged. Original guide command/snippet bodies and full retained E1–E7 source
+are intact. Narrow additions restore unique native/target/source/removal/hygiene
+conditions, actual reader links and explicit support limits; they do not add new
+permissions, feature scope, architecture or mandatory operating overhead. One
+authored sibling and no durable proof harness are the smallest complete approved
+delivery. Existing runtime/spec/policy/generator/roadmap/SDK/live basis is unchanged.
+
+Read-through from README finds the practical workflow/authority path without first
+requiring engine study. Source/installed local links resolve; a source-only testing
+link explicitly offers a published fallback. Operator and maintainer paths put
+requirements/permission/placement before effects. This establishes inspectable
+followability, not that the owner understood them. No unsupported comprehension,
+provider acceptance, automatic activation or dual-worktree success claim was found.
+
+### Stage 2 — full-draft and path-correction disposition
+
+All DF01–DF37 are implemented by the individually located delivered passages in
+evidence.md, subject to the planned owner reading assessment. Preserve the
+original individual dispositions and limitations rather than rewriting them as
+new approvals. CGF-DOC-01–06 correction architecture/tasks/proof are realized;
+CGF-DOC-06 comprehension remains an owner observation, not an automated pass.
+Support/isolation concerns are resolved by bounded truthful explanation, not by
+claiming runtime setup or environment repair. No roadmap change; Item 1 remains
+Active with the existing exact Change Review pointer.
+
+The producer's E2/E6 path divergence is accepted as an allowed mechanical/current-
+source correction: .openspec-kit/docs/ requires two parent traversals, not three.
+The prior proposed three-parent correction would escape the repository. Actual
+../../.agents/skills/ and ../../docs/testing.md resolve, including installed skill
+placement and the source-only fallback. Retain the plan typo and failed first link
+inspection as history with the correction in this record; do not amend the full
+draft source or protected architecture. No changed ownership, behavior, permission,
+proof method or consequential choice requires another Update.
+
+### Result, proof and owner decision
+
+Stable documentation delivery; no blocking correction or additional Execute cycle.
+AE4 documentation/source/structural proof is supported within inspected conditions,
+while comprehension remains inconclusive pending owner assessment. AE1–AE3/AE5
+remain delegated to preserved earlier exact-source/runtime/host results and their
+limits; no fresh behavioral/host pass is inferred. HA1–HA3 remain approved.
+G3.1/L10 is still waived, not passed; L12 deferral, historical failures and LF/CRLF
+limits remain. Conditional startup/trust/dependency/isolation support is not elevated.
+
+The remaining completion hold is the owner's focused reading assessment of the
+revised guides. Read from installed README using its links; assess the six prepared
+mode/target/workflow, clarification/permission, setup/loading, tool-limit, history/
+engine and source-isolation questions. No setup commands or model tests are needed
+for this assessment. Expected result: the owner can find/explain these distinctions
+and identify any confusing passage. Safe alternative: supply page/section feedback
+for local assessment rather than claim acceptance. No new HA label is introduced
+and unaffected approvals are not requested again.
+
+This review grants no setup, trust/reload, runtime change, activation, publication,
+merge/archive or completion authority. Stable delivery is ready for that reading
+decision; it is not a completion declaration.
