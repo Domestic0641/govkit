@@ -1,0 +1,185 @@
+{
+  "kind": "One owner-authorized test-agent reload and recheck; private reasoning omitted",
+  "agentId": "323ffbb9-208b-4f07-9c39-792b0cb46f6e",
+  "sessionId": "01a12230-aed7-7e5b-bc01-1e88d10b8d2a",
+  "reloadStatus": "reloaded",
+  "sameSessionPreserved": true,
+  "nativeBindingStatus": "FAIL",
+  "osgkActionEntries": 0,
+  "entries": [
+    {
+      "type": "message",
+      "id": "17d05ca0",
+      "parentId": "d73ff8e6",
+      "timestamp": "2026-10-09T20:15:13.287Z",
+      "message": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Owner-authorized post-reload READ-ONLY verification. Follow the current automatic Governance instructions; establish READ-ONLY if needed. Do not edit project files, credentials or settings or retry failures. Make one bash retrieval ./osgk governance.confirm-frame and report its actual native history-recording status. No other inspection is needed."
+          }
+        ],
+        "timestamp": 1791576913281
+      }
+    },
+    {
+      "type": "message",
+      "id": "0a8e192a",
+      "parentId": "17d05ca0",
+      "timestamp": "2026-10-09T20:15:16.521Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_92a3dc4354454f62898556611b9b40cc|fc_078b2d6d9cff7ca4016ac94b544f4c87d1bb3fa6491fe25411",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame"
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 281,
+          "output": 24,
+          "cacheRead": 4864,
+          "cacheWrite": 0,
+          "totalTokens": 5169,
+          "cost": {
+            "input": 0.000562,
+            "output": 0.00024000000000000003,
+            "cacheRead": 0.00048640000000000006,
+            "cacheWrite": 0,
+            "total": 0.0012884
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791576913324,
+        "responseId": "resp_078b2d6d9cff7ca4016ac94b52319887d18575d73d044658f7",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "4fb0d360",
+      "parentId": "0a8e192a",
+      "timestamp": "2026-10-09T20:15:18.177Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_92a3dc4354454f62898556611b9b40cc|fc_078b2d6d9cff7ca4016ac94b544f4c87d1bb3fa6491fe25411",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** not established\nHistory recorded: false. Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.\n\n## Selected action\n\ngovernance.establish-frame\n\n## Agent instructions\n\n### Establish Working State\r\n\r\nUse when no working state is established.\r\n\r\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\r\n\r\n1. **Determine the intended working mode/frame.**\r\n   Use the [Frame Decision Rules](AGENTS.md#frame-decision-rules).\r\n   - For standalone questions or information requests outside active authorized work, select READ-ONLY.\r\n   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.\r\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\r\n   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.\r\n\r\n2. **Submit the complete, authorized state.**\r\n   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\r\n   Follow the returned instructions.\n\n### Facts\n\n#### Git branch (`git.branch`)\n\nBranch:\n\n```\nchange/confirm-governed-frame\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791576918177
+      }
+    },
+    {
+      "type": "message",
+      "id": "435b01ca",
+      "parentId": "4fb0d360",
+      "timestamp": "2026-10-09T20:15:19.787Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_2853eccef5124e4da2309f7ac7afc5a6|fc_078b2d6d9cff7ca4016ac94b576c5887d18201f180c9600080",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"READ-ONLY\""
+            }
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 573,
+          "output": 32,
+          "cacheRead": 4992,
+          "cacheWrite": 0,
+          "totalTokens": 5597,
+          "cost": {
+            "input": 0.0011459999999999999,
+            "output": 0.00032,
+            "cacheRead": 0.0004992,
+            "cacheWrite": 0,
+            "total": 0.0019652
+          }
+        },
+        "stopReason": "toolUse",
+        "timestamp": 1791576918191,
+        "responseId": "resp_078b2d6d9cff7ca4016ac94b566fbc87d1b65098423903f641",
+        "rawStopReason": "completed"
+      }
+    },
+    {
+      "type": "message",
+      "id": "9965ff5f",
+      "parentId": "435b01ca",
+      "timestamp": "2026-10-09T20:15:22.905Z",
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_2853eccef5124e4da2309f7ac7afc5a6|fc_078b2d6d9cff7ca4016ac94b576c5887d18201f180c9600080",
+        "toolName": "bash",
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: false. Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\r\n\r\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "isError": false,
+        "timestamp": 1791576922905
+      }
+    },
+    {
+      "type": "message",
+      "id": "4a4b89d7",
+      "parentId": "9965ff5f",
+      "timestamp": "2026-10-09T20:15:26.736Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Native history recording reported **false**: native correlation is unavailable. The retrieval found no established mode, so READ-ONLY was established and semantically validated; history recording remained false.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** Owner-authorized post-reload verification and establishment if needed.\n- **Branch:** `change/confirm-governed-frame` (Governance-reported)\n- **Next recommended action:** None\n\n**Control returned because:** Complete — verification finished without additional inspection or retries.",
+            "textSignature": "{\"v\":1,\"id\":\"msg_078b2d6d9cff7ca4016ac94b5c0b6487d1901ba05d67758934\",\"phase\":\"final_answer\"}"
+          }
+        ],
+        "api": "openai-codex-responses",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "usage": {
+          "input": 5706,
+          "output": 109,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "totalTokens": 5815,
+          "cost": {
+            "input": 0.011412,
+            "output": 0.00109,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.012502000000000001
+          }
+        },
+        "stopReason": "stop",
+        "timestamp": 1791576922921,
+        "responseId": "resp_078b2d6d9cff7ca4016ac94b5b342c87d1949ce8a72b0e76a8",
+        "rawStopReason": "completed"
+      }
+    }
+  ],
+  "trustDiagnostic": "windows-paseo-project-trust-diagnostic-v1.json",
+  "resourceDiagnostic": "windows-paseo-resource-discovery-v1.json",
+  "limits": "No second reload or live recheck; no trust change; SDK resource loading is not proof that the CLI trust gate permits project resources."
+}

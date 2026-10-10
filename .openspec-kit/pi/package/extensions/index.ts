@@ -406,11 +406,11 @@ export function registerActionBash(pi: ExtensionAPI) {
   }
   async function qualifiedKernel(ctx: any) {
     const base = resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime");
-    const {readInstructionSource, instructionSection} = await import(pathToFileURL(resolve(base, "template.mjs")).href);
+    const {readInstructionSource, instructionSection, instructionPresent} = await import(pathToFileURL(resolve(base, "template.mjs")).href);
     const policy = await readInstructionSource(ctx.cwd, ".openspec-kit/standards/governed-routing.md");
     const kernel = ["frame-decision-rules", "working-mode-guidance"].map(anchor =>
       instructionSection(policy, anchor, true).replaceAll("](../../.agents/", "](.agents/").replaceAll("](../../AGENTS.md#", "](#"));
-    if (!kernel.every(body => ctx.getSystemPrompt?.().includes(body))) throw new Error("osgk-context-binding-changed");
+    if (!kernel.every(body => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
     return kernel;
   }
   async function projectDelivery(ctx: any, delivery: any) {
@@ -489,9 +489,10 @@ export function registerActionBash(pi: ExtensionAPI) {
       }
       if (retainedBinding && !currentDelivery?.failed) {
         const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+        const {instructionPresent} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/template.mjs")).href);
         if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree
           || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
-          || !retainedBinding.kernel?.every((body: string) => ctx.getSystemPrompt?.().includes(body))
+          || !retainedBinding.kernel?.every((body: string) => instructionPresent(ctx.getSystemPrompt?.(), body))
           || await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-binding-changed");
         // The initial body supplies current state once. Later requests need the
         // actual current validation result, not just a loaded policy kernel.
@@ -609,6 +610,21 @@ export function registerActionBash(pi: ExtensionAPI) {
         let transport: any;
         try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK bash output. */ }
         if (bounded && transport?.schema === "osgk-action-transport/v1") {
+          if (transport.inputRejectedBeforeServing === true) {
+            let rejectionVerified = false;
+            try {
+              const {verifiedInputRejection} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/interfaces.mjs")).href);
+              const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+              rejectionVerified = Boolean(nativeError) && verifiedInputRejection(transport, envelope, await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)));
+            } catch { /* Unavailable qualification must not preserve reuse. */ }
+            if (!rejectionVerified) {
+              historyUncertain = true;
+              throw new Error("osgk-native-input-rejection-context-mismatch");
+            }
+            // Rejected argv does not invalidate an earlier qualified result.
+            // Preserve the tool error, and create no native action/result entry.
+            throw Object.assign(new Error(JSON.stringify(transport.failure)), {osgk: transport.failure});
+          }
           if (transport.invocation === null) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);

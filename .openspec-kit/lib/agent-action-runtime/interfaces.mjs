@@ -56,9 +56,35 @@ export function writeCliFailure(error,stream=process.stderr){stream.write(JSON.s
 export async function writeActionCliFailure(error,root,id,stream=process.stderr) {
   const failure=error.failure??commandFailure(error);
   if(error.invocation&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:error.invocation,failure,renderedAgent:JSON.stringify(failure,null,2)+'\n'})+'\n');
-  else stream.write(JSON.stringify(failure)+'\n');
+  else {
+    // A parser refusal has no invocation to carry its native correlation.
+    // Preserve that distinction without recording a semantic result or effect.
+    if (error.inputRejectedBeforeServing === true && !error.invocation && !error.effects) {
+      const {nativeContext} = await import('./session.mjs');
+      const native = await nativeContext(root);
+      if (native.verified && native.toolCallId) {
+        const {loadAction, actionSourceIdentity} = await import('./action.mjs');
+        const sourceIdentity = await actionSourceIdentity(root, await loadAction(root, id));
+        stream.write(JSON.stringify({schema:'osgk-action-transport/v1',inputRejectedBeforeServing:true,invocation:null,
+          native:{sessionId:native.sessionId,toolCallId:native.toolCallId},worktree:native.cwd,sourceIdentity,failure})+'\n');
+        return;
+      }
+    }
+    stream.write(JSON.stringify(failure)+'\n');
+  }
 }
 
+export function verifiedInputRejection(transport, context, sourceIdentity) {
+  return transport?.schema === 'osgk-action-transport/v1'
+    && transport.inputRejectedBeforeServing === true && transport.invocation === null
+    && Object.keys(transport).every(key => ['schema','inputRejectedBeforeServing','invocation','native','worktree','sourceIdentity','failure'].includes(key))
+    && typeof transport.native?.sessionId === 'string' && typeof transport.native?.toolCallId === 'string'
+    && transport.native.sessionId === context?.sessionId && transport.native.toolCallId === context?.toolCallId
+    && Object.keys(transport.native).length === 2 && transport.worktree === context?.cwd
+    && transport.sourceIdentity === sourceIdentity && /^[a-f0-9]{64}$/u.test(sourceIdentity)
+    && transport.failure?.status === 'error' && ['code','diagnostic','knownOutcome','fix'].every(key => typeof transport.failure[key] === 'string')
+    && Array.isArray(transport.failure.effects) && transport.failure.effects.length === 0;
+}
 
 // Typed argv only: never interpret shell syntax or maintain a second state schema.
 export function frameInputFromArgs(args) {

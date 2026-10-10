@@ -10380,3 +10380,10 @@ observations. Original traces/assessment remain immutable; this successor record
 corrected interpretation rather than rewriting captures. No roadmap or canonical
 policy change, whole-change acceptance, activation or task edit. Other unfinished
 whole-delivery obligations are not silently waived by this bounded disposition.
+
+
+## CGF-WAIVER-G3.1 — owner-directed external Change Review
+
+Owner explicitly declares the same-context writing case outside Governance scope, waives it and directs an external Change Reviewer. G3.1/L10 is **waived, not passed**; retain its failed native/visible captures. Do not reintroduce this writing/footer case as a CGF admission blocker or implement a rewriting feature. This does not waive documentation correctness, native safety or honest evidence.
+
+The evidence-approval exchange proposed by the producing agent is superseded for outbound routing by the owner-selected external review. L12 is deferred to that review route, not recorded as completed owner transcript review; no new comparison is performed. Local Stage 2 and Human Acceptance remain pending. `delivery-review.md` freezes exact source, whole-target baseline, supported observations, unsupported Windows cases and required review focus. No independent review verdict or accepted delivery is recorded here.

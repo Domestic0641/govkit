@@ -77,7 +77,7 @@ export async function loadAction(root,id='governance.confirm-frame') {
   return {action,catalog,effects,sourcePaths:action.sourcePaths};
 }
 export async function actionSourceIdentity(root,loaded) {
-  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets','confirmation'];
+  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets','confirmation','paths'];
   const paths=[...new Set([...loaded.sourcePaths,...runtime.map(n=>`.openspec-kit/lib/agent-action-runtime/${n}.mjs`),'.openspec-kit/pi/package/extensions/index.ts'])].sort();
   const hash=createHash('sha256');for(const path of paths)hash.update(path).update(await readFile(await containedFile(root,path))).update('\0');return hash.digest('hex');
 }

@@ -245,7 +245,10 @@ async function main() {
     ...await renderMarkdownProjections(root,loaded),
   };
   for(const [path,expected] of Object.entries(outputs))if(process.argv.includes('--check')) {
-    if(await readFile(resolve(root,path),'utf8').catch(()=> '')!==expected){process.stderr.write(path+' drift\n');process.exitCode=1;}
+    // A checkout's CRLF policy does not constitute generated content drift.
+    // Compare complete text, ignoring only CRLF versus LF, without rewriting it.
+    const actual=await readFile(resolve(root,path),'utf8').catch(()=> '');
+    if(actual.replaceAll('\r\n','\n')!==expected.replaceAll('\r\n','\n')){process.stderr.write(path+' drift\n');process.exitCode=1;}
   }else {await mkdir(resolve(root,posix.dirname(path)),{recursive:true});await writeFile(resolve(root,path),expected);}
 }
 if(process.argv[1]?.endsWith('generate-agent-action-catalog.mjs'))await main();

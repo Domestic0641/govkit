@@ -1,4 +1,5 @@
 export const FAST_TEST_FILES = Object.freeze([
+  'tests/agent-action-runtime-platform.test.mjs',
   'tests/documentation-target-review.test.mjs',
   'tests/distribution-boundary.test.mjs',
   'tests/improvement-organization.test.mjs',

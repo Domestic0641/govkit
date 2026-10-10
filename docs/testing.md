@@ -20,6 +20,7 @@ every ordinary case added within an unchanged group.
 
 | Group | Purpose and credible risk | Apparatus and total burden | Trigger, limitation, and reconsideration |
 | --- | --- | --- | --- |
+| `agent-action-runtime-platform` | Protect CRLF parsing/kernel checks, portable absolute identities, correlated parser refusals and source-repository line-ending rules. | Pure checks plus one temporary Git checkout with local `autocrlf=true`; no model or live daemon. | Run for those boundaries or `.gitattributes`/`.editorconfig` changes. Proves checkout endings, one binary-preservation case and matching editor configuration text, not actual editor saves, CLI trust or live judgment. |
 | `governed-workspace` | Protect accurate new-branch comparison setup, existing-branch checkout with a Git-authoritative diff warning, foreign-checkout refusal, exact reuse/identity, transfer order, all-stage session placement, native Git independence, manual parity, and fail-safe one-shot behavior. | Small deterministic cases plus bounded temporary Git/remote repositories and portable fake launchers; native Windows CMD transport runs only on Windows. Setup and diagnosis are material but contained. | Run for workspace helper, Harness/Operations transfer or placement, launcher, comparison metadata, or lifecycle admission changes. It proves helper and Git behavior, not live UI visibility or unavailable native platforms/providers; reconsider when Paseo exposes a smaller stable public creation/session contract. |
 | `distribution-boundary` | Protect distributable roots, the custom-skill namespace, and manifest names consumed by installation and discovery. | Manifest and filesystem reads; no repository fixture or subprocess. Low burden. | Run for payload, installation, or discovery changes. It proves structure, not documentation quality; revisit if payload or discovery format changes. |
 | `documentation-target-review` | Protect resolvable documentation anchors and generated agent-action fact locators consumed by software. | Link, anchor, and generated JSON parsing; no repository fixture. Low burden. | Run for documentation ownership, link-target, or locator changes. It does not prove prose quality or compliance; reconsider if these stop being stable machine interfaces. |
@@ -249,7 +250,33 @@ tier or inventory membership is needed. This checks a named managed-entry owners
 and navigation risk cheaply; it does not prove actual host loading or agent judgment.
 Narrow these cases if the generation/entry boundary is retired or moves upstream.
 
+### Running the native SDK fixture on Windows
+
+Install this worktree's declared dependencies first. The existing fixture resolves
+those packages from the test module, uses directory junctions on Windows, and
+canonicalizes temporary Git roots with `realpath`. Its direct CLI probes use the
+Node entry point; native Bash round trips still exercise the SDK tool. The
+Windows per-command timeout is 30 seconds, versus 10 on other hosts; neither
+is a live-model budget.
+
+Kernel and generated-text parity ignore only CRLF versus LF. Complete content
+changes still fail, and source-identity checks still hash actual bytes. The
+fixture restores any generated files it temporarily edits. Windows Git marks
+worktree `.git` files hidden; the negative fixture edits its existing owned file
+without changing attributes or permissions.
+
+Unsupported checks remain visible as skips: oversized shell arguments exceed
+Windows's process command-line limit; POSIX `$$`/`kill(pid,0)` do not prove
+Windows child termination; file-symlink refusal requires symlink privileges.
+Directory-junction refusal is tested without changing machine policy. Do not
+report these skips as passes or enable privileges merely to complete the suite.
+SDK fixture results are not CLI trust admission, live judgment or provider acceptance.
+
 ## Final CGF single-delivery and conversational-clarification qualification
+
+Before source Pi/Paseo qualification, follow the [source-extension dependency setup](../README.md#source-pi-extension-development). Verify normal loading separately: fixture aliases can hide missing worktree dependencies.
+
+For native-Windows corrections, use the executable inventory's focused platform group to check CRLF instruction/kernel comparison, portable identities and correlated parser refusals. It also verifies the [repository line-ending policy](../README.md#repository-line-endings) through a fresh temporary checkout with `autocrlf=true`: LF text, CRLF batch files and preserved binary bytes. This fixture must not stage or renormalize the source worktree. A proven pre-serving refusal must preserve qualified history without a new determination; generic or uncertain failures must not. The change-local no-model SDK observation uses real CLI calls, quoted typed arguments and disk readback. Scripted assistant calls prove transport behavior, not live judgment or Paseo steering. Preserve failed apparatus observations. Obtain applicable owner authority for new live attempts; never retry them automatically.
 
 The current qualification target is one dynamic automatic Governance projection for each eligible delivered human input, including clarification replies and supported steering. Internal model/tool requests produce no additional automatic Governance projection.
 

@@ -1,0 +1,8 @@
+{
+  "kind": "Read-only reproduction of Pi non-interactive CLI project trust decision; no trust update",
+  "cwd": "C:\\Users\\pbimillard1\\.paseo\\worktrees\\2155m18e\\confirm-governed-frame",
+  "requiresProjectTrust": true,
+  "savedDecision": null,
+  "defaultProjectTrust": "ask",
+  "nonInteractiveDecision": false
+}

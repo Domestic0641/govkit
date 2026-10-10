@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFile, realpath } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { isAbsoluteIdentity } from './paths.mjs';
 import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
@@ -14,8 +15,8 @@ function object(value) { return value !== null && typeof value === 'object' && !
 function text(value) { return typeof value === 'string' && value.length > 0; }
 function integer(value) { return Number.isInteger(value) && value >= 0; }
 const validators = {
-    'repository.identity': (value) => typeof value === 'string' && value.startsWith('/'),
-    'worktree.identity': (value) => typeof value === 'string' && value.startsWith('/'),
+    'repository.identity': isAbsoluteIdentity,
+    'worktree.identity': isAbsoluteIdentity,
     'git.branch': (value) => value === null || text(value),
     'git.head': (value) => typeof value === 'string' && /^[a-f0-9]{40}$/u.test(value),
     'git.changes': (value) => Array.isArray(value) && value.every((line) => typeof line === 'string' && line.length >= 3),
@@ -42,7 +43,7 @@ const validators = {
     'openspec.runtime': (value) => object(value) && text(value.executable) && text(value.version) && text(value.requiredVersion) && ['ready','unsupported'].includes(value.status) && typeof value.compatible === 'boolean',
     'openspec.health': (value) => object(value) && typeof value.healthy === 'boolean' && Array.isArray(value.status),
     'openspec.schema': (value) => object(value) && ['identity','source','preflight','status','apply'].every((key) => text(value[key])) && value.identity === value.preflight && value.identity === value.status && value.identity === value.apply,
-    'change.identity': (value) => object(value) && ['requested','identity','root','status','apply'].every((key) => text(value[key])) && value.root.startsWith('/') && value.requested === value.identity && value.identity === value.status && value.identity === value.apply,
+    'change.identity': (value) => object(value) && ['requested','identity','root','status','apply'].every((key) => text(value[key])) && isAbsoluteIdentity(value.root) && value.requested === value.identity && value.identity === value.status && value.identity === value.apply,
     'plan.artifacts': (value) => Array.isArray(value) && value.every((item) => object(item) && text(item.id) && text(item.outputPath) && text(item.status) && Array.isArray(item.requires) && item.requires.every((required) => text(required))),
     'plan.progress': (value) => object(value) && integer(value.total) && integer(value.complete) && integer(value.remaining) && text(value.state) && value.total === value.complete + value.remaining,
   };

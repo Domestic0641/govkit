@@ -1,0 +1,41 @@
+{
+  "kind": "Owner-authorized source-repository line-ending prevention",
+  "authority": "Owner asks to implement the proposed repository LF policy, CRLF batch exceptions and matching EditorConfig now.",
+  "scope": "Source repository; no consumer-project root policy installation or machine-wide settings change",
+  "files": {
+    ".gitattributes": "* text=auto eol=lf; *.cmd and *.bat explicitly text eol=crlf",
+    ".editorconfig": "root=true; default end_of_line=lf; cmd/bat end_of_line=crlf"
+  },
+  "boundaryComparison": {
+    "baseline": "Keep the runtime tolerant of LF and CRLF and add the two static source policy files requested by the owner.",
+    "challenge": "Bulk renormalization or changing global Git settings would disturb existing work and is unnecessary. Policy alone would not protect installed users in other repositories.",
+    "reconcile": "Static local policy, one focused real-Git fixture and existing paired LF/CRLF checks; no new runtime mechanism, general harness or bulk file conversion."
+  },
+  "checks": {
+    "focusedPlatformDistributionDocumentation": "PASS: 12/12",
+    "fixture": "Fresh temporary Git checkout with core.autocrlf=true verifies LF Markdown, CRLF cmd/bat, index LF normalization and unchanged binary specimen bytes. Inherited GIT_* environment overrides are removed; only fixture files are staged or removed.",
+    "editorConfiguration": "Expected root and end_of_line settings checked; actual editor saves not tested",
+    "actualRepositoryAttributes": "git check-attr reports text=auto/eol=lf for AGENTS.md, governed-routing.md and osgk; text/eol=crlf for osgk.cmd and a bat path",
+    "existingCRLFExamples": "AGENTS.md and governed-routing.md remain i/lf w/crlf; no conversion performed",
+    "runtimeCRLFRegressionChecksRetained": true,
+    "strictOpenSpecValidation": "PASS",
+    "diffCheck": "PASS; Git emits expected future CRLF-to-LF conversion warnings for existing working files, without rewriting them",
+    "sourceIndexStagedChanges": "None"
+  },
+  "apparatusCorrection": "Initial checkout-index --force fixture retained stat-clean working files and failed the LF assertion. The fixture was corrected to remove only its temporary samples before a fresh checkout, and to assert indexed LF bytes first. No source-file cleanup or live conversation retry occurred.",
+  "documentation": {
+    "canonicalOwner": "README.md#repository-line-endings",
+    "consumer": "docs/testing.md: focused group purpose, cost, limits and qualification pointer",
+    "evidenceOwner": "openspec/changes/confirm-governed-frame/evidence.md"
+  },
+  "preservation": {
+    "massRenormalizationPerformed": false,
+    "globalGitOrIDEConfigChanged": false,
+    "priorDirtAndRuntimeSourcePreserved": true,
+    "unchangedRuntimeSourceIdentity": "083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6",
+    "newLiveTestPerformed": false,
+    "publicationOrAcceptanceClaimed": false,
+    "newCheckpointCreated": false
+  },
+  "writingReconciliation": "README policy rewritten with shorter action-first wording; testing metadata retains exact scope and cost; evidence and handoff distinguish policy activation from existing-file conversion. Configuration tokens, binary-detection and editor-support limits preserved. No unresolved writing target."
+}

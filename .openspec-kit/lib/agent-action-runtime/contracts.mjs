@@ -1,3 +1,4 @@
+import { isAbsoluteIdentity } from './paths.mjs';
 const FRAME = 'osgk-governed-frame/v5';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
@@ -127,7 +128,7 @@ export function validateActionInvocation(value) {
   admitSchema(schemaMap['action-invocation']);
   if (!schemaValid(value, schemaMap['action-invocation'])) fail('action-invocation-invalid');
   for (const k of ['invocationId','family','operation','startedAt','completedAt','worktree']) text(value[k], 'action-invocation-invalid');
-  if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !value.worktree.startsWith('/') || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
+  if (!/^[a-f0-9]{64}$/u.test(value.sourceIdentity) || !isAbsoluteIdentity(value.worktree) || !Number.isFinite(Date.parse(value.startedAt)) || !Number.isFinite(Date.parse(value.completedAt)) || Date.parse(value.completedAt) < Date.parse(value.startedAt)) fail('action-invocation-invalid');
   if (value.native.origin === 'pre-model') {
     keys(value.native, ['sessionId','origin','deliveryId'], 'action-invocation-invalid');
     for (const k of ['sessionId','deliveryId']) text(value.native[k], 'action-invocation-invalid');

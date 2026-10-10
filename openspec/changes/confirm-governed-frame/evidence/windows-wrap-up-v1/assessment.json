@@ -1,0 +1,33 @@
+{
+  "kind": "CGF execution-owned Windows wrap-up; not independent review or acceptance",
+  "authority": "Owner asks to wrap up and finish remaining work; existing no-automatic-live-retry, benchmark, privacy and publication restrictions retained",
+  "reviewedBase": "d78bc153407c695c4e81f013673bebf47059b4c5",
+  "runtimeSourceIdentity": "083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6",
+  "sourceIdentityUnchangedByThisWrapUp": true,
+  "fullSDKRun": {"tests": 57, "pass": 48, "fail": 9, "durationMs": 472498.014079, "capture": "runtime-final.log.gz"},
+  "selectedSuccessorRun": {"tests": 10, "pass": 5, "fail": 1, "skipped": 4, "capture": "targeted-final.log.gz"},
+  "finalLocalCatalogRecheck": {"tests": 1, "pass": 1, "fail": 0, "capture": "local-final.log.gz"},
+  "focusedConsumers": {"tests": 15, "pass": 15, "fail": 0, "capture": "consumers.log.gz"},
+  "cleanFinalFullSDKRunClaimed": false,
+  "skipDisposition": "Two oversized native-shell cases cannot launch on Windows; POSIX PID absence is not native Windows child-termination proof; file-symlink privilege unavailable. None is passed or globally enabled. Directory junction refusal passes.",
+  "generation": "Current check passes; only CRLF versus LF ignored, full content drift remains rejected. Only genuinely stale HTML regenerated through existing renderer. Actual source hashing remains byte-sensitive.",
+  "parentProofReset": "Do not enlarge the fixture or run blanket suites to resolve a writing/owner-review decision. Reuse unchanged observations; preserve all failures and host limits. No paid dispatch or benchmark.",
+  "closedParents": ["65.1", "65.2", "65.3", "65.4", "65.5", "65.6", "65.7", "66.1", "66.2", "66.3", "66.4", "67.1", "67.2", "67.3"],
+  "pending": ["65.8", "67.4", "65.8.L10", "65.8.L12", "65.8.C05"],
+  "decisionsNotInferred": ["successful writing retest", "actual owner evidence review", "Human Acceptance", "activation", "archive", "publication"],
+  "checkpointEffect": "No new commit; completed-delivery checkpoint/handoff remains dependent on pending work",
+  "sourceByteManifest": "source-files.json",
+  "writingReconciliation": {
+    "audience": "Maintainers running fixtures; owner deciding remaining tests/review; later review agent interpreting evidence",
+    "targets": {
+      "docs/testing.md#running-the-native-sdk-fixture-on-windows": "Materially simplified into setup, parity rules, supported paths and explicit skips; exact limits and no privilege changes retained",
+      "tasks.md#progress-interpretation": "Replaced stale all-macros-open wording with current source-bound parent closure and five pending dependencies; historical task descriptions retained",
+      "assessment.md": "Rewritten outcome-first, separates original full-run failures, targeted successors and host skips; rejects fabricated clean aggregate",
+      "owner-brief.md": "Rewritten around evidence links and three concrete remaining decisions; removes internal process metadata and blanket acceptance implications",
+      "evidence.md#cgf-wrap-up--source-and-task-reconciliation": "Concise chronological observation and task disposition, not another procedure owner",
+      "owner-facing-handoff": "Short completion count and exact unresolved decisions; no rewrite-operation metadata in the handoff"
+    },
+    "retained": "Exact source identity, result counts, task IDs, skipped conditions, provenance and permission boundaries",
+    "unresolvedWritingTargets": []
+  }
+}

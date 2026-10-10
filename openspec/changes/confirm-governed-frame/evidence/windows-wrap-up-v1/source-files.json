@@ -1,0 +1,120 @@
+{
+  "kind": "Current bytes, not a Git checkpoint or authority",
+  "files": [
+    {
+      "path": ".openspec-kit/bin/generate-agent-action-catalog.mjs",
+      "bytes": 44128,
+      "sha256": "401a1ef04aa49bd94acf8ca55b444af62f68e778bbe9f12b53dbc5a8d5e194f9"
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/action-invocation.schema.json",
+      "bytes": 9409,
+      "sha256": "4c73def6e55af136cf970e65ca5ac16e528653a8e5e7fff9cc6d920e9e3e3e77"
+    },
+    {
+      "path": ".openspec-kit/docs/agent-action-runtime.md",
+      "bytes": 30339,
+      "sha256": "d4ee974f367bc48c1b1f718198fd428bf299eb71f7b3dba3d8d92d0d21afdd06"
+    },
+    {
+      "path": ".openspec-kit/docs/generated/governance-actions.html",
+      "bytes": 44751,
+      "sha256": "dd2f9cef8a94d9dd4631897ab7ca417202fed3a3c48b06a6238952885bbd31d5"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/action.mjs",
+      "bytes": 11559,
+      "sha256": "d2d73f10db1f501d675f4f95f8d75ce0fb2c2bb92b31531663e334a4bce586fe"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/contracts.mjs",
+      "bytes": 16151,
+      "sha256": "28fbf4d3e9ead5362cb863e45c41e6a8c0f96b1f1d138410ae88c0e27d933d96"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/facts.mjs",
+      "bytes": 23129,
+      "sha256": "3bd0c091fe117b7f43b27030d06affd5543befb8da170f45b96f279fc85c607b"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/interfaces.mjs",
+      "bytes": 10255,
+      "sha256": "8ae2ac6eadce39e48e0cb26b63b84956ce03062764ef8657857c5f927cfa27de"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/routes.mjs",
+      "bytes": 1954,
+      "sha256": "3a13bc8ec5a4d0aace83bac81fe09ca392fd38e664da32c3097cf8593703abff"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/session.mjs",
+      "bytes": 2347,
+      "sha256": "4a5458fc84e58cd854c0707426362c8768406f402b2a9afafa6204bfd328b9f5"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/template.mjs",
+      "bytes": 12377,
+      "sha256": "e38717f8d7c522caf5c23121f55c6ec20b04553d9463331528268df708a11cb8"
+    },
+    {
+      "path": ".openspec-kit/pi/package/extensions/index.ts",
+      "bytes": 44926,
+      "sha256": "90594efac22eee4b8982db5b610d46a0ab2109fcf26bda8406b839dfc1a08bc6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4829,
+      "sha256": "d3d9875135808b8e3f9c014c752f9904190856b469d8957ab6d6cb32c3f7a915"
+    },
+    {
+      "path": "docs/testing.md",
+      "bytes": 30151,
+      "sha256": "056feed36343867df524b83cf16b3ab01e469c775038c1cec74d2b2f66f1b09b"
+    },
+    {
+      "path": "openspec/changes/confirm-governed-frame/evidence.md",
+      "bytes": 1895699,
+      "sha256": "c68081df8fb99406b6edfe8cae4d3cb50bfe87e936d1773cf91a554238f8cf2c"
+    },
+    {
+      "path": "openspec/changes/confirm-governed-frame/tasks.md",
+      "bytes": 51508,
+      "sha256": "2db3eaf2bd14d42623d2de7ee6267e2ac7c6eb96b2ed56fe023b3ba3f4c085a0"
+    },
+    {
+      "path": "scripts/test-inventory.mjs",
+      "bytes": 1445,
+      "sha256": "0c7fa2e34828655ac5df9e9cfd13371ab0bdbb5a3c68d4a01e95a43bddf0f8d5"
+    },
+    {
+      "path": "tests/agent-action-runtime.test.mjs",
+      "bytes": 98952,
+      "sha256": "5b7bef2e4e82692e8da517e48d9d528c8c2c11539e66c50c7cb4051ecfc0bc08"
+    },
+    {
+      "path": "tests/governance-fact-catalog.test.mjs",
+      "bytes": 2745,
+      "sha256": "25048f19461a49f07645c14b510421ccc6c3d3af63fac01151dc67be1ef3fb09"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 59,
+      "sha256": "f389c60cab509224a92f0b92b6d198e9e909fe500b9ca2a576f439b5639c80a5"
+    },
+    {
+      "path": ".editorconfig",
+      "bytes": 68,
+      "sha256": "d5a39c28d3bd80fa72cd3a56ee2f9655ba65ba7cd53e56443ac9b13d0bc2cd79"
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/paths.mjs",
+      "bytes": 424,
+      "sha256": "6635281502f10d225d3245e3e4463c6e4f4df3b9d65b9811b4c565fc80ce1ebb"
+    },
+    {
+      "path": "tests/agent-action-runtime-platform.test.mjs",
+      "bytes": 7786,
+      "sha256": "f88ccfab34010d512ac3ef10eaba6e42382d8b8de663dfd6859d87dfe886f5d9"
+    }
+  ]
+}

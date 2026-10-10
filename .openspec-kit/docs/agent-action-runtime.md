@@ -359,6 +359,8 @@ not a globally current remote inventory or atomic cross-worktree transaction.
 
 Finite input errors identify the rejected option, accepted modes and a valid example without echoing provenance. The public typed adapter parses before semantic serving. A positively established pre-serving rejection means that CLI attempt created no determination, served action, invocation record or native-append request. It does not erase earlier automatic-delivery receipts in the same turn.
 
+The qualified Pi adapter accepts a pre-serving parser refusal only when its explicit marker, session, tool call, worktree and current source match through the existing action transport. It then leaves earlier qualified history unchanged, returns a tool error and creates no action or determination entry for the rejected input. Missing, foreign, stale or unavailable refusal evidence, and other native failures, make history uncertain. This distinction grants no retry or effect permission.
+
 Only that proven boundary, with still-sufficient owner permission and current context, permits a corrected-input submission. An error code or empty effects list alone is not proof. A valid example supplies syntax, never approval to change modes. Lost results, serving/qualification failures and partial or uncertain recording require inspecting actual known state before any further effect; do not blindly replay or infer approval from a historical question. Narrow source, status and native-result inspection may continue while dependent work remains stopped. Recording failure does not erase an otherwise valid determination. No retry engine or exactly-once claim is introduced.
 
 

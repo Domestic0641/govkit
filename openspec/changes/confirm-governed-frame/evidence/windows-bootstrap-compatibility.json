@@ -1,0 +1,93 @@
+{
+  "kind": "native-Windows bootstrap correction and compatibility readiness; not live Pi qualification",
+  "repository": "Domestic0641/openspec-governance-kit",
+  "branch": "change/confirm-governed-frame",
+  "baseCheckpoint": "d78bc153407c695c4e81f013673bebf47059b4c5",
+  "actionSourceIdentity": "f588c5e103ada50d9df572fd95ee372e1cd8ec49551b035e1b9227373919e662",
+  "sourceState": "modified worktree; no delivery commit",
+  "placement": {
+    "registeredGitWorktree": true,
+    "startupCwdMatches": true,
+    "paseoAgentCwdMatches": true,
+    "workspace": "wks_7293486c1bc3ac0f",
+    "workspaceIdentityBasis": "owner-supplied; no independent daemon verification"
+  },
+  "authority": "Owner authorized bounded native-Windows testing, then bootstrap parser/path corrections with unavailable Governance admission checks waived, then required investigations and fixes. No publication, global configuration change or acceptance authorization.",
+  "waived": ["Unavailable Governance admission checks at bootstrap mutation"],
+  "versions": {
+    "node": "24.13.0",
+    "platform": "win32",
+    "git": "2.52.0.windows.1",
+    "openspec": "1.8.0",
+    "installedPi": "0.99.1",
+    "requiredPi": "0.84.4",
+    "paseo": null
+  },
+  "observations": [
+    {"command": "./osgk governance.confirm-frame", "result": "FAIL before correction: action-instruction-invalid:section:working-mode-guidance"},
+    {"command": "git ls-files --eol .openspec-kit/standards/governed-routing.md; git config --get core.autocrlf", "result": "index LF, worktree CRLF; autocrlf true; configuration unchanged"},
+    {"command": "read-only instructionSection reproduction", "result": "Original CRLF text failed; memory-only LF normalization succeeded"},
+    {"command": "filtered tests/agent-action-runtime.test.mjs run", "result": "Regression assertion passed; file run FAILED in unrelated SDK fixture symlink setup with EPERM"},
+    {"command": "./osgk governance.confirm-frame after parser correction", "result": "FAIL: action-invocation-invalid; schema/runtime worktree validation was POSIX-only"},
+    {"command": "Governed establishment after path correction", "result": "First attempt timed out without delivered result. Process snapshot later contained no matching establishment/OpenSpec node process; native envelope absent. Outcome was initially unknown; no success inferred."},
+    {"command": "Fresh authorized governed establishment after effect-path inspection", "result": "FAIL: route-unsupported; native append attempted false/unavailable; route delimiter and skill front matter were LF-only"},
+    {"command": "node --test tests/agent-action-runtime-platform.test.mjs", "result": "PASS: four tests covering CRLF sections, portable path/schema parity, route resolution/refusal, native-envelope absolute session paths and worktree checks"},
+    {"command": "Governed establishment after route correction", "result": "PASS: semantically validated confirm-governed-frame / osgk-change-execute; placement matched; history not recorded because native correlation unavailable"},
+    {"command": "node .openspec-kit/bin/openspec-preflight.mjs --change confirm-governed-frame", "result": "PASS: exact 1.8.0, healthy root, Status/Apply/Archive instruction contracts and registered Git placement"},
+    {"command": "node .openspec-kit/bin/pi-compatibility-preflight.mjs --json", "result": "FAIL readiness: pi-version-mismatch; installed 0.99.1, required 0.84.4"},
+    {"command": "Read pinned SDK package in destination and primary checkout", "result": "ENOENT in both; no install performed"},
+    {"command": "cmd.exe /d /s /c osgk.cmd governance.confirm-frame", "result": "FAIL before launch: bare osgk.cmd not recognized"},
+    {"command": "cmd.exe /d /s /c .\\osgk.cmd governance.confirm-frame", "result": "PASS retrieval; governance.establish-frame selected; no reusable native state/history"},
+    {"command": "git diff --check", "result": "PASS"}
+  ],
+  "corrections": [
+    "Normalize CRLF at instruction-section and route/skill parsing boundaries",
+    "Accept POSIX, drive-rooted Windows and UNC filesystem identities; reject relative and drive-relative paths",
+    "Keep action-invocation schema and runtime path checks consistent",
+    "Include new path helper in action source digest",
+    "Use standalone focused regressions without SDK fixture symlink setup"
+  ],
+  "remainingChecks": {
+    "nativePiFreshConversation": "NOT TESTED",
+    "piThroughPaseo": "NOT TESTED",
+    "targetFactsThroughSupportedPiTools": "NOT TESTED",
+    "isolatedTypedReadOnlyEstablishment": "NOT TESTED",
+    "validatedResultAndNativeHistoryReadback": "NOT TESTED",
+    "invalidSubmissionWithoutNewDetermination": "NOT TESTED",
+    "initialProjectionAndNoRepeatedBodyAfterTools": "NOT TESTED",
+    "ordinaryFollowUpProjectionWithoutSubmission": "NOT TESTED",
+    "realPaseoSteeringDeliveryAndCompliance": "NOT TESTED",
+    "absenceOfSyntheticGovernanceHistoryInLiveRun": "NOT TESTED"
+  },
+  "limitations": [
+    "No provider/model conversation dispatched",
+    "No Linux runner reuse, benchmark, footer grading, efficiency comparison or acceptance claim",
+    "Synthetic native-envelope unit assertions are not native Pi history evidence",
+    "No full SDK fixture pass; Windows symlink permissions remain an apparatus limitation",
+    "Paseo launcher supplied in environment; version and steering capability not independently qualified",
+    "No strict OpenSpec validation, delivery checkpoint or independent correction review completed"
+  ],
+  "cleanup": {
+    "sdkFixture": "Existing fixture after-hook removes its owned temporary directory; deletion not independently verified",
+    "standaloneRegressions": "No persistent fixture state created",
+    "globalChanges": "None",
+    "productionChanges": "Authorized bootstrap corrections remain uncommitted",
+    "publication": "None"
+  },
+  "blockingReason": "At the bootstrap observation, required Pi 0.84.4 runtime/SDK was unavailable. This historical prerequisite failure is superseded by the separately approved downgrade below; live-route readiness remains unproved.",
+  "resumeAssessment": "windows-native-pi-assessment.json; downgrade and selected executable verified, native live attempt failed, bounded CRLF kernel comparison correction passed focused checks, Paseo live remains NOT TESTED; historical remainingChecks above are not updated proof",
+  "resumeAssessmentSuccessor": "windows-native-pi-assessment-v2.json; owner-authorized corrected native attempt fixed initial projection but exposed follow-up history refusal after invalid input; Paseo live remains NOT TESTED",
+  "approvedDowngrade": {
+    "authority": "Owner requested a continuation prompt and directed continuation after the proposed machine-wide downgrade to 0.84.4; no credential, settings or session-file edits authorized.",
+    "command": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent@0.84.4",
+    "installationPrefix": "C:\\Users\\pbimillard1\\.local\\node.js",
+    "result": "PASS; npm added 29 packages, removed 40 and changed 107",
+    "warning": "Deprecated node-domexception@1.0.0; no npm upgrade performed",
+    "verifiedPiVersion": "0.84.4",
+    "compatibilityPreflight": "ready; plugin-upgrade-available is optional, not an incompatibility",
+    "pluginUpgradePerformed": false,
+    "credentialSettingsSessionEdits": "None requested or performed by the assistant",
+    "repositoryPlacementPreflight": "PASS after downgrade: OpenSpec 1.8.0, healthy root, expected branch/checkpoint",
+    "remaining": "Restart Pi and verify Paseo's selected executable and fresh-process version before live compatibility testing; no live conversation was dispatched by the downgrade operation"
+  }
+}

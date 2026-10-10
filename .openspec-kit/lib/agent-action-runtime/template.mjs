@@ -138,7 +138,12 @@ function headings(text) {
   });
 }
 const slug = title => title.toLowerCase().replace(/<[^>]*>/gu, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/gu, '-');
+// Compare loaded instructions across native line endings only; preserve all other bytes.
+export function instructionPresent(context, body) {
+  return typeof context === 'string' && context.replace(/\r\n/gu, '\n').includes(body.replace(/\r\n/gu, '\n'));
+}
 export function instructionSection(text, title, anchor = false) {
+  text = text.replace(/\r\n/gu, '\n');
   const list = headings(text), found = list.filter(item => (anchor ? slug(item.title) : item.title) === title);
   if (found.length !== 1) instructionFailure(`section:${title}`);
   const start = found[0], end = list.find(item => item.index > start.index && item.level <= start.level);

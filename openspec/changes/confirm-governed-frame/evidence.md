@@ -20626,3 +20626,456 @@ replace “footer remediation pending” with outside residual-test scope. Exact
 quote, stable finding IDs, preservation and independent whole-change acceptance
 boundary retained. No new scope, policy interpretation for unrelated prompts or
 blanket requirement waiver inferred.
+
+## Native Windows compatibility resume — 2026-10-09
+
+Pi and Paseo's selected executable both report 0.84.4. The registered worktree,
+startup cwd, PASEO_AGENT_CWD and HEAD match the owner-supplied checkpoint d78bc153.
+OpenSpec 1.8.0 preflight passes; Apply is ready at 123/142 tasks. Existing bootstrap
+corrections remain uncommitted and preserved. Bootstrap admission checks remain
+waived, not passed.
+
+The one fresh native SDK conversation **failed**: CRLF loaded policy did not match
+LF-extracted rules, so no initial Governance body was projected. The agent repeated
+43 completed retrieval calls and ended with a WebSocket error. It did not reach
+branch/status, target facts, READ-ONLY establishment, the invalid submission or the
+ordinary follow-up. No conversation was retried. Native preparation/retrieval
+records were observed; no synthetic Governance chat was present in retained entries.
+
+A separate no-model SDK observation reproduced both failed raw comparisons and
+successful line-ending-normalized comparisons. The bounded correction normalizes
+only CRLF at initial and retained loaded-kernel comparisons. Five focused regressions,
+strict OpenSpec validation, native osgk.cmd retrieval and diff checks pass. This does
+not live-qualify the correction. Paseo executable diagnostics pass, but live steering,
+compliance and replay visibility are **NOT TESTED**; isolated credential/settings
+protection was not qualified and no replacement agent was launched.
+
+[Assessment](evidence/windows-native-pi-assessment.json) records versions, source
+identities, commands, errors and cleanup. [Failed capture](evidence/windows-native-pi-result.json.gz)
+retains chronological native/tool/request evidence without private reasoning.
+[Runner](evidence/windows-native-pi-runner.mjs) uses existing SDK/adapter facilities;
+[pre-dispatch readiness failure](evidence/windows-native-pi-readiness-failure.json)
+is separate. Owned temporary state was removed; existing credentials, settings and
+session files were not edited. No publication, acceptance, broad benchmark or footer
+assessment occurred. Independent review and acceptance remain pending. A corrected
+native live conversation requires new owner authority; Paseo also needs a safely
+isolated supported route before dispatch.
+
+Writing reconciliation: this new evidence section and the owner handoff were
+simplified around results, missing proof and the next boundary; exact commands,
+identities, historical results, waivers and approval limits were retained.
+
+## Corrected native Windows conversation — owner-authorized successor
+
+The owner's subsequent “Yes” authorized one corrected native conversation and
+isolated Paseo qualification. [Assessment v2](evidence/windows-native-pi-assessment-v2.json)
+and [capture v2](evidence/windows-native-pi-result-v2.json) preserve this successor;
+all v1 files remain unchanged. Source f9749c39 stayed unchanged during both turns.
+
+The CRLF correction passed the live observation. Initial Governance projection,
+separate branch/status calls, retrieval, target facts, typed READ-ONLY establishment,
+validated-result/disk-history readback and one invalid submission passed. The invalid
+attempt created no invocation or new determination. Seven first-turn requests had
+projection counts 1/0/0/0/0/0/0; the ordinary follow-up had one projection, no tools
+and no submission. No synthetic Governance chat appeared in native history.
+
+Native qualification remains **FAIL** overall: after the rejected invalid submission,
+the wrapper marked history uncertain. The follow-up received Establish instead of
+reusing READ-ONLY and reported a blocker. Parser no-effect rejection and uncertain
+operational failure share the final nativeError branch in registerActionBash.
+Generic effects:[] alone does not prove pre-serving refusal, so no speculative
+history-preservation exception was added. This bounded finding needs assessment
+before correction; no further live retry occurred.
+
+Paseo remains **NOT TESTED** for steering/compliance/history. Its daemon resolves
+Pi 0.84.4, but inspected public run/import options do not supply the SDK read-only
+credential store or in-memory settings. Ordinary Pi service startup defaults to
+persistent credential/settings services. No protected files were changed to enable
+that route, and no Paseo test agent was created or messaged.
+
+Owned temporary native state was removed after independent disk readback. Existing
+credentials, settings and sessions were untouched; private reasoning was excluded.
+Five focused regressions, strict OpenSpec validation and diff checks pass. Bootstrap
+admission stays waived, not passed. No task completion, independent-review success,
+acceptance, publication or new checkpoint is inferred. All corrections and evidence
+remain uncommitted at d78bc153.
+
+Writing reconciliation: the successor evidence and owner handoff were simplified
+around observed results and the unresolved continuation/isolation boundaries. Exact
+commands, identities, history, waivers and authority limits remain intact.
+
+### Windows pre-serving rejection correction and successor qualification
+
+The owner's renewed request to continue until fixed authorized bounded correction
+work. Earlier restrictions and bootstrap admission waivers remain unchanged.
+`evidence/windows-native-pi-assessment-v3.json` separates current deterministic
+proof from attempted live qualification; it grants no acceptance or retry authority.
+
+The runtime now carries an explicit parser-refusal marker through the existing
+native transport. Only matching session, tool call, worktree and current source
+allow earlier qualified history to remain unchanged. The rejected input still
+returns a tool error and creates no action or determination entry. Missing, stale,
+foreign or unavailable qualification and other native failures remain conservative.
+An error code or `effects: []` alone is not a continuity exception.
+
+**Deterministic correction: PASS.** Seven focused platform tests pass; the
+platform/distribution/documentation run passes 11/11. The focused group is now in
+`scripts/test-inventory.mjs`. The final six-turn, no-model real SDK/CLI observation
+is in `evidence/windows-native-rejection-fixture-final-result.json`, on unchanged
+source `083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6`.
+It proves quoted READ-ONLY input, retained continuation after correlated rejection,
+no rejected-call action entry or extra determination, fresh establishment after both
+an unbound same-code/empty-effects diagnostic and an ordinary shell failure, single
+initial projections and native/disk agreement. Scripted calls do not prove live
+judgment. Earlier fixture results, including the disk-comparison apparatus failure,
+remain preserved separately; the current runner records the final six-turn case.
+
+**Latest native live attempt: FAIL (apparatus).** The single renewed attempt is
+preserved in `evidence/windows-native-pi-result-v3.json` with its frozen runner.
+Its first five requests have projection counts `[1,0,0,0,0]`; separate branch/status,
+retrieval and target facts completed. The guard then incorrectly refused valid
+`--mode "READ-ONLY"` syntax. Establishment, invalid input and follow-up were not
+reached. This is not a production-fix failure or a successful qualification.
+The guard now normalizes bounded quoted mode values; the no-model observation
+verifies that syntax. `evidence/windows-native-pi-runner-v4.mjs` is prepared but
+not run, with default live dispatch disabled. The final source is **NOT TESTED**
+live. No automatic successor conversation was started after the apparatus refusal.
+
+**Pi-through-Paseo: NOT TESTED.** Read-only inspection of installed Paseo 0.10.3
+confirmed that `PiCliRuntime` uses stock Pi CLI/RPC, `buildPiLaunch` supports
+runtime/session environment and explicit session/extension arguments, and `steer`
+sends a real steering RPC. These establish API availability, not delivered steering
+or compliant behavior. No supported file-safe credential isolation was qualified;
+no test agent was launched, credential copied or credential bridge deployed.
+Temporary inspected source copies were removed. Existing project retry is disabled.
+
+Owned temporary native state was removed and existing credentials, settings and
+session files were not edited. Strict OpenSpec validation and diff checks pass.
+No tasks were closed, no new checkpoint was created, and no independent review,
+acceptance or publication is claimed. The next eligible live step needs explicit
+owner approval for one corrected native run; Paseo still needs safe isolation.
+
+Writing reconciliation: the runtime explanation and testing guidance were
+simplified while retaining refusal qualification, uncertainty and permission
+conditions. This evidence and the handoff use outcome-first language; the structured
+assessment retains exact verdicts, source identities and proof limits. No writing
+target remains unresolved.
+
+### Owner-authorized native Windows live validation v4
+
+**Native Pi SDK live scenario: PASS.** The owner replied “ok” to the explicit
+request for one corrected native validation. That one conversation completed;
+no successor live attempt was started. The assessment is
+`evidence/windows-native-pi-assessment-v4.json`, with the unchanged chronological
+capture in `evidence/windows-native-pi-result-v4.json` and its v4 runner. This
+replaces the previous pending-native verdict, not its preserved failed evidence.
+
+The installed Pi 0.84.4 SDK used real `openai-codex/gpt-6.1-sol` responses at low
+reasoning, existing read-only credentials, in-memory settings and isolated native
+session/catalog state. Source
+`083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6`
+was unchanged during the run and post-run assessment.
+
+Separate branch/status calls, frame retrieval, target facts, typed READ-ONLY
+establishment and exactly one invalid submission completed. The invalid attempt
+remained a tool error and created no action entry or extra determination. Native
+history contains one determination. The informational follow-up received
+`governance.continue-frame` with READ-ONLY state, used no tools and made no new
+submission. Both answers summarized available observations; their wording alone
+is not the state oracle. First-turn projection counts are `[1,0,0,0,0,0,0]`; the
+follow-up has `[1]`. The required kernel is present in all request captures, there
+is no synthetic Governance chat, and disk entries match native memory after
+serialization. Footer quality, efficiency and terminal-TUI behavior were not graded.
+
+**Pi-through-Paseo: NOT TESTED.** The supported file-safe credential-isolation
+prerequisite remains unresolved. This native approval did not expand to a new
+Paseo operation; no live Paseo agent or steering test was launched. The next
+qualification step is to resolve that prerequisite without weakening protected-file
+restrictions or rewriting providers.
+
+Owned temporary state was removed. Existing credentials, settings and session
+files were not edited; private reasoning was excluded from the capture. Earlier
+failed generations and bootstrap waivers remain unchanged. Fresh exact-version
+preflight/Doctor and Apply admission were ready (123/142 tasks complete); no task
+closure, new checkpoint, independent review, acceptance or publication follows
+from this focused PASS. Strict OpenSpec validation and diff checks pass.
+
+Writing reconciliation is recorded separately in the v4 assessment: explanatory
+text and the owner handoff were simplified while exact verdicts, identities,
+projection counts, protection conditions and proof limits were retained.
+
+### Existing live Windows Paseo integration test v1
+
+The owner explicitly authorized their existing live Paseo daemon/client and
+rejected isolation as a prerequisite. The earlier isolation recommendation was
+unsupported and is withdrawn. This run used the normal daemon/client, normal
+session persistence and existing provider setup; no separate daemon, credential
+bridge or manual credential/settings edit was introduced.
+
+The test agent is `323ffbb9-208b-4f07-9c39-792b0cb46f6e`, titled
+`cgf-live-paseo-windows-validation`, in this worktree, using
+`openai-codex/gpt-6.1-sol` with low reasoning. Its native session is
+`01a12230-aed7-7e5b-bc01-1e88d10b8d2a`. It remains idle for owner inspection.
+Only one live agent was launched. Earlier command-quoting and local JavaScript
+syntax failures occurred before launch; they were not live-conversation retries.
+
+**Paseo transport and visible stop/follow-up behavior: PASS.** The normal client
+created the agent, observed it running and sent “Stop further inspection; summarize
+only observations already available.” The agent stopped inspection, completed its
+summary and answered an ordinary informational follow-up without further tools.
+Native history shows an aborted assistant entry immediately before the stop user
+message. This proves interrupted delivery and compliant visible behavior, not the
+exact underlying `type:steer` RPC. That RPC and final request-context projection
+counts remain **NOT TESTED** from these artifacts. Branch/status/catalog calls
+not reached before the deliberate stop are not failures.
+
+**Pi-through-Paseo Governance native binding: FAIL.** Both actual CLI tool results
+report `History recorded: false` and native correlation unavailable. Saved native
+history contains zero `osgk.action` records. READ-ONLY was semantically validated,
+but this route did not supply the required native-history reuse proof. This finding
+is specific to the Kit integration, not a general Paseo defect. A subsequent
+no-model check with the installed Pi `loadExtensions` API reproduced a concrete
+problem in the source extension configured by `.pi/settings.json`: zero extensions
+loaded, with `Cannot find module 'pi-web-access/openai-search.ts'`. The diagnostic
+is preserved in `evidence/windows-paseo-extension-loader-diagnostic-v1.json`.
+This supports a source-extension dependency-loading correction and is consistent
+with the absent native wrapper. It is not a captured daemon startup error or proof
+of a daemon defect. No live retry, isolation or credential change was needed to
+establish this narrower problem; no dependency installation or source fix was
+performed under this test-only scope. Root `package.json` declares `pi-web-access`
+0.27.0, but this source checkout has no `node_modules/pi-web-access`. The earlier
+native SDK fixture supplied an explicit alias to the installed Kit dependency;
+that test alias was not part of the normal live route. This establishes a source-
+checkout dependency setup gap, not a need for credential isolation or a new framework.
+
+`evidence/windows-paseo-live-assessment-v1.json` records verdicts and limitations;
+`evidence/windows-paseo-live-result-v1.json` preserves visible tools/text, and
+`evidence/windows-paseo-native-history-v1.json` preserves sanitized native disk
+history. The CLI's JSON flag returned rendered logs, so no structured request
+capture is claimed. A local readback-summary failure is retained separately;
+correcting omitted-entry placeholders did not rerun the conversation. Private
+reasoning and thinking-labelled entries were excluded. No unrelated agent was
+stopped or modified, no source/configuration fix was attempted, and no publication,
+acceptance or whole-change completion is inferred. The native SDK v4 PASS remains
+separate from this live-route integration failure. Strict validation and diff
+checks pass; writing reconciliation is recorded in the assessment.
+
+### Source-worktree dependency setup corrected
+
+The owner asked to preserve the finding for future use and fix it. **The setup
+gap is fixed:** the source extension now loads with the normal installed Pi loader,
+without the explicit dependency aliases used by the native SDK fixture.
+`evidence/windows-source-dependency-correction-v1.json` records the correction;
+`evidence/windows-paseo-extension-loader-diagnostic-v2.json` records one loaded
+extension, zero errors and registration of `bash`, `web_search`, `web_read` and
+`osgk_isolated_review`. The earlier failed loader diagnostic remains unchanged.
+
+The correction was ordinary worktree setup, not a product refactor or an installed
+Kit change: `npm install --ignore-scripts --package-lock=false --no-audit --no-fund`
+installed dependencies already declared by root `package.json`. Local versions are
+`pi-web-access` 0.27.0 and Pi SDK 0.84.4. The manifest was unchanged, no lockfile was
+created, lifecycle scripts were disabled, and the local dependency tree is ignored
+by Git. No manual credential or Pi settings edits were made. npm's deprecation
+warnings are recorded; a vulnerability audit is not claimed.
+
+The reusable finding and source setup procedure now belong in
+`README.md#source-pi-extension-development`; `docs/testing.md` links to them and
+warns that fixture aliases can hide missing worktree dependencies. An installed
+Kit's dependencies do not establish source-checkout dependency availability.
+Already-running sessions require their normal authorized reload/restart to pick
+up a previously failed extension; no unrelated session should be restarted.
+
+Normal loader verification and 11 focused platform/distribution/documentation
+tests pass, as do strict OpenSpec validation and diff checks. **A post-correction
+live Paseo recheck is NOT TESTED**: no existing session was restarted and no live
+conversation was automatically repeated. The prior live correlation failure
+remains historical evidence, not a verdict on the newly corrected startup.
+Prior dirt and failed generations were preserved. No task closure, independent
+review, new checkpoint, publication or acceptance is inferred. The correction
+assessment separately records the writing-target reconciliation.
+
+### Retained test-agent reload and remaining Pi trust gate
+
+The owner approved reload/recheck of the retained test agent. Paseo returned
+`reloaded` for `323ffbb9-208b-4f07-9c39-792b0cb46f6e`; native session
+`01a12230-aed7-7e5b-bc01-1e88d10b8d2a` was retained. No new test session was
+needed and this development conversation was not restarted. One subsequent
+read-only check completed, but actual CLI results still reported history recording
+false and native correlation unavailable; native disk history still has zero
+`osgk.action` entries. `evidence/windows-paseo-reload-result-v1.json` preserves the
+sanitized result. No second reload or live test was attempted.
+
+Further no-model inspection separates dependency availability from CLI admission.
+SDK resource discovery now finds the source extension and loads all four tools
+without errors (`evidence/windows-paseo-resource-discovery-v1.json`). This check
+does not apply the CLI's project-trust gate and is not ordinary RPC startup proof.
+The selected Pi process is an Earendil Node process; process inspection found no
+long-form `--no-extensions` flag. No credential-bearing command line was recorded.
+
+`evidence/windows-paseo-project-trust-diagnostic-v1.json` records the remaining
+concrete prerequisite: this worktree requires project trust, has no saved decision,
+and uses default `ask`. A read-only reproduction of Pi's non-interactive trust
+resolution returns false. Pi's CLI applies that decision to project-local settings
+and resources. Starting another session in this same worktree does not itself
+record trust. The diagnostic is not a captured daemon startup trace; it reproduces
+the applicable default gate. No trust entry, global trust default, credential or
+Pi settings was changed, and no security guard was bypassed.
+
+The source-development guidance now distinguishes SDK loading from CLI trust
+admission. The remaining owner decision is whether to trust only this exact
+worktree for execution of its project-local extensions, then permit one test-agent
+reload/recheck. Prior loader PASS and native SDK PASS remain scoped evidence; the
+live native-binding recheck is FAIL, not acceptance. Strict validation and diff
+checks pass. Writing reconciliation: startup guidance, this evidence and the
+handoff were simplified while retaining exact identities, proof limits and the
+new trust-approval boundary; no target remains unresolved.
+
+### Scoped Pi trust applied; live native binding recheck passes
+
+The owner replied “yes,” clarifying that this scoped approval is implied by the
+existing fix/test direction. That sufficient authority was applied without another
+confirmation. Pi's normal `ProjectTrustStore.set(cwd, true)` recorded trust for
+only this source worktree; no parent/global-default change or safeguard bypass was
+requested. The retained test agent was reloaded once and reused native session
+`01a12230-aed7-7e5b-bc01-1e88d10b8d2a`; no replacement session or isolated daemon
+was created. This development conversation and unrelated agents were not restarted.
+
+**Pi-through-Paseo native binding and informational continuation: PASS.** Both
+establishment and the requested retrieval reported `History recorded: true`.
+Actual disk history contains one READ-ONLY determination and a correlated retrieval
+selecting `governance.continue-frame`. The informational follow-up's preparation
+also selects Continue with READ-ONLY; its response uses no tools or resubmission.
+Two native delivery receipts are present for the two verification inputs. These
+are adapter projection receipts, not provider acceptance or complete request-level
+context/count proof. Exact Pi `steer` RPC remains unobserved; the earlier visible
+stop behavior is separate passed evidence. No footer or efficiency grading occurred.
+
+`evidence/windows-paseo-post-trust-result-v1.json` contains sanitized disk evidence;
+`evidence/windows-paseo-post-trust-assessment-v1.json` records scope, authority,
+assertions and limitations. Source identity remains
+`083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6`.
+An initial local readback assertion assumed preparation follows the user-message
+disk entry; preparation can precede it. The corrected assertion uses the receipt's
+`preparationId`, without changing native records or repeating a live conversation.
+Private reasoning was excluded. Earlier failed results remain preserved, and their
+pending trust/native-binding status is superseded only for this scoped recheck.
+
+Source-development guidance now says to reuse sufficient owner authorization
+rather than request it again, while still using normal scoped Pi trust controls.
+Dependency setup and that trust decision together made this source extension
+active on the established live route; neither isolation nor credential changes
+were needed. The test agent remains idle. Strict validation, source-identity and
+diff checks pass. No whole-change completion, task closure, independent review,
+checkpoint, publication or acceptance is inferred. The assessment separately
+records reconciliation of the guide, evidence, assessment and handoff writing.
+
+### Repository line-ending prevention implemented
+
+The owner approved the proposed source-repository policy. `.gitattributes` now
+selects LF for automatically detected text, with explicit CRLF `.cmd`/`.bat`
+exceptions; `.editorconfig` requests matching endings in supporting editors.
+This is a bounded prevention correction for the observed Windows checkout issue,
+not a new runtime mechanism, global Git change or installed-project root policy.
+Existing CRLF parsing/kernel tolerance remains necessary and unchanged.
+
+**Policy verification: PASS.** The focused platform/distribution/documentation
+run passes 12/12. One temporary Git fixture sets local `core.autocrlf=true`, stages
+only its own samples and checks a fresh checkout: Markdown LF, batch CRLF,
+indexed text LF and unchanged binary specimen bytes. It strips inherited Git
+selection/config overrides and removes only its owned temporary directory.
+EditorConfig's expected settings are checked, not actual editor-save behavior.
+An initial fixture assumption that `checkout-index --force` rewrites stat-clean
+files failed; removing only the temporary samples before checkout corrected the
+apparatus. No live conversation was repeated.
+
+Actual `git check-attr` confirms LF for AGENTS, routing guidance and the shell
+launcher, and CRLF for the CMD launcher. The inspected existing Markdown files
+remain `i/lf w/crlf`; adding policy did not rewrite them. No bulk renormalization,
+source-index staging, global configuration change or runtime-source byte change
+was performed. Any future existing-file conversion must preserve unrelated dirt.
+Git automatic binary detection and EditorConfig support are explicit limits; the
+Kit must tolerate CRLF in consumer projects with other policies.
+
+The reusable explanation belongs in `README.md#repository-line-endings`, with
+focused-group purpose/cost/limitations and a pointer in `docs/testing.md`.
+`evidence/repository-line-ending-policy-v1.json` records scope, comparison and
+verification. Strict validation and diff checks pass. No task closure, new
+checkpoint, independent review, publication or acceptance is claimed. The
+assessment separately records writing reconciliation for the guide, testing
+metadata, this evidence and the owner handoff.
+
+## CGF wrap-up — source and task reconciliation
+
+Owner requested completion of remaining work. The current confirmed frame remains
+GOVERNED / confirm-governed-frame / Change Execute. OpenSpec 1.8.0 preflight and
+Doctor pass; current branch and actual Paseo cwd match the registered worktree.
+Existing changes and failed captures are preserved. The outer conversation still
+has no native Governance correlation; prior bootstrap waivers remain waivers.
+
+The broader no-model SDK fixture initially exposed Windows setup assumptions.
+Its existing apparatus now resolves this worktree's dependencies, uses canonical
+temporary roots and Windows directory junctions, invokes the Node CLI for direct
+probes, and compares instruction/generated text with CRLF-only normalization.
+Native Bash round trips still use the SDK. Windows commands allow 30 seconds rather
+than 10. Owned temporary hidden Git files are edited as existing files without
+changing attributes or permissions. No new framework or production controller.
+
+Preserve the completed full run: **48 passed, 9 failed, 57 total**, about 472.5
+seconds. Its predecessor timed out at 240 seconds. Targeted follow-up yielded five
+passes, four explicit skips and one remaining local-catalog fixture failure; that
+case then passed with the existing-file write correction. Four skips reflect
+Windows command-line size, POSIX PID semantics and absent file-symlink privileges;
+none is a pass. Directory-junction rejection passes. No clean final full-run result
+is fabricated from these separate captures. Passing observations retain the same
+runtime code basis; changed fixture assumptions and unsupported claims are explicit.
+
+Focused platform/catalog/documentation/distribution tests pass **15/15**. Generated
+check mode now ignores only LF versus CRLF while rejecting real content changes.
+The current HTML source projection alone required regeneration. Current source
+hashing remains byte-sensitive; the runtime identity is unchanged:
+`083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6`.
+No mass conversion, global Git/trust change, paid model dispatch, benchmark,
+credential bridge, new daemon or unrelated agent restart occurred.
+
+Parents **65.1–65.7, 66.1–66.4 and 67.1–67.3** close on completed subordinate
+work, actual source inspection and applicable proof. This reconciles source and
+implementation delivery, not whole-delivery acceptance. Parents **65.8 and 67.4**,
+**L10, L12 and C05** stay open: the source-scoped G3.1 writing failure/deferment,
+actual owner evidence disposition and final freeze/checkpoint/Review handoff have
+not been satisfied or waived. Generic wrap-up direction is not successful behavioral
+proof or Human Acceptance. No new live attempt or automatic retry is inferred.
+
+The parent-relative proof reset stops further blanket SDK runs or privilege work:
+these cannot resolve the writing/owner-review decision. Current pass observations
+are reused only within their unchanged runtime basis; oversized/symlink/PID host
+limits remain explicit, and historical Linux proof is not a new Windows result.
+No causal efficiency improvement or current-host exact steering-RPC proof follows.
+
+`evidence/windows-wrap-up-v1/assessment.md` records source paths, task disposition,
+method comparison and evidence limitations. Compressed chronological logs and fresh
+preflight/status are preserved beside it; `assessment.json` keeps separate writing
+reconciliation and `source-files.json` binds the current source/support bytes.
+`owner-brief.md` links native, visible, tool, context and receipt evidence and names
+only the remaining decisions. No independent review, checkpoint, publication,
+activation, acceptance or archive is claimed by this reconciliation.
+
+
+## Owner waiver and external Change Review delivery freeze
+
+Owner direction: “That is out of scope . Same context rewriter is outside of govennace . Waive and route to external change reviewer”. G3.1/L10 is **waived, not passed**. Original failures remain chronological; no writing retest or rewriting feature is delivered. L12 is dispositioned to owner-selected external review, **not actual owner transcript review** and not new efficiency-comparison authority. This resolves outbound routing; Stage 2/HA remain local.
+
+Remaining proof/freeze parents and C05 close on the recorded source-bound evidence and declared limits. `delivery-review.md` is the factual mutation scope packet, not the transient external handoff. The 29-row predecessor index remains in its existing evidence home; Windows full-run failures, targeted successors and four explicit skips remain in `evidence/windows-wrap-up-v1/`. There is no fabricated clean full SDK run or current-host exact steering/provider acceptance claim. Runtime source remains 083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6.
+
+Fresh exact OpenSpec 1.8.0 preflight/Doctor and actual Paseo cwd placement pass; predecessor d78bc153 is preserved. Execute creates one linked delivery checkpoint for the exact related source/docs/tests/evidence/ledger paths, then automatically enters Change Review Preflight. Owner-selected External Advisory permits one safe ordinary non-force publication attempt of that exact checkpoint if remote inspection requires it, no automatic retry or other remote effect. The origin change branch was independently observed at d78bc153 before this batch. No acceptance, activation, archive, merge, release or reviewer execution is inferred.
+
+Git staging applies the new LF text policy. The committed-source identity is
+`55ab68b85ee69553cb20232e33ed1d6fbb6a11ed99605eb9b6027c3230cbee0b`, while historical
+Windows working-copy tests remain tied to CRLF identity `083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6`.
+An owned index-tree export supplies the generated HTML and committed-source
+check; no whole working-file conversion or new native-session qualification is
+claimed. The initial archive extractor rejected a native `-C` path before
+extraction; using the owned process cwd corrected that local apparatus only.
+`committed-source-identity.json` records the distinction. Future native reuse must
+qualify its actual source; byte-sensitive hashing and stale-source refusal remain.
+
+Writing reconciliation for this new scope packet and handoff is local and separate from G3.1 testing: drafts were shortened around source, waiver, evidence limits and receiver decisions while preserving exact identifiers and authority. This invokes no live writing test and changes no shared rewriting skill.

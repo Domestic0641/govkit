@@ -27,8 +27,15 @@ test('generated catalog is stable and check mode detects drift', async () => {
   assert.equal(spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' }).status, 0);
   for (const path of ['.openspec-kit/docs/generated/agent-action-facts.md', '.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md']) {
     const original = await readFile(path, 'utf8');
-    await writeFile(path, `${original}drift\n`);
-    try { const result = spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' }); assert.notEqual(result.status, 0); assert.ok(result.stderr.includes(path+' drift')); }
-    finally { await writeFile(path, original); }
+    try {
+      for (const ending of ['\n', '\r\n']) {
+        await writeFile(path, original.replaceAll('\r\n', '\n').replaceAll('\n', ending));
+        const result = spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' });
+        assert.equal(result.status, 0, result.stderr);
+      }
+      await writeFile(path, `${original}drift\n`);
+      const result = spawnSync(process.execPath, [generator, '--check'], { encoding: 'utf8' });
+      assert.notEqual(result.status, 0); assert.ok(result.stderr.includes(path+' drift'));
+    } finally { await writeFile(path, original); }
   }
 });

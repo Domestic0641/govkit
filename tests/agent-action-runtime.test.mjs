@@ -1,14 +1,14 @@
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import test, {after} from 'node:test';
-import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access} from 'node:fs/promises';
+import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {pathToFileURL,fileURLToPath} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {loadAction,serveAction,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
-import {instructionSection,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
+import {instructionSection,instructionPresent,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 import {targetCatalog,qualifyTarget,selectedTargetEvidence} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
 import {familyCatalog,renderAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
@@ -18,7 +18,7 @@ import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-ki
 
 const capturedCalls=[];
 const root=resolve('.');
-const fixture=await mkdtemp(join(tmpdir(),'cgf-native-'));
+const fixture=await realpath(await mkdtemp(join(tmpdir(),'cgf-native-')));
 after(async()=>{
  if(process.env.CGF_FIXTURE_BUNDLE_PATH) execFileSync('git',['bundle','create',process.env.CGF_FIXTURE_BUNDLE_PATH,'HEAD'],{cwd:fixture});
  if(process.env.CGF_CAPTURE_PATH) await writeFile(process.env.CGF_CAPTURE_PATH,JSON.stringify({schema:'cgf-native-fixture-capture/v1',kind:'non-model SDK fixtures with synthetic native tool results and authored direction',fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),calls:capturedCalls},null,2)+'\n');
@@ -40,12 +40,15 @@ execFileSync('git',['config','user.name','Fixture'],{cwd:fixture});
 execFileSync('git',['config','user.email','fixture@example.invalid'],{cwd:fixture});
 execFileSync('git',['add','.'],{cwd:fixture});
 execFileSync('git',['commit','-m','Disposable non-model CGF fixture'],{cwd:fixture,stdio:'ignore'});
-const common=execFileSync('git',['rev-parse','--path-format=absolute','--git-common-dir'],{encoding:'utf8'}).trim();
-const dependencies=join(dirname(common),'node_modules'),piRoot=join(dependencies,'@earendil-works/pi-coding-agent');
+// Resolve this checkout's installed dependencies, not the primary checkout's.
+const piRoot=resolve(dirname(fileURLToPath(import.meta.resolve('@earendil-works/pi-coding-agent'))),'..');
+const typeboxRoot=resolve(dirname(fileURLToPath(import.meta.resolve('typebox'))),'..');
+const webRoot=dirname(fileURLToPath(import.meta.resolve('pi-web-access/openai-search.ts')));
+const dependencyLinkType=process.platform==='win32'?'junction':'dir';
 await mkdir(join(fixture,'node_modules','@earendil-works'),{recursive:true});
-await symlink(piRoot,join(fixture,'node_modules/@earendil-works/pi-coding-agent'),'dir');
-await symlink(join(piRoot,'node_modules/typebox'),join(fixture,'node_modules/typebox'),'dir');
-await symlink(join(dependencies,'pi-web-access'),join(fixture,'node_modules/pi-web-access'),'dir');
+await symlink(piRoot,join(fixture,'node_modules/@earendil-works/pi-coding-agent'),dependencyLinkType);
+await symlink(typeboxRoot,join(fixture,'node_modules/typebox'),dependencyLinkType);
+await symlink(webRoot,join(fixture,'node_modules/pi-web-access'),dependencyLinkType);
 const {createJiti}=await import(pathToFileURL(join(piRoot,'node_modules/jiti/lib/jiti.mjs')).href);
 const {registerActionBash}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
 const {SessionManager}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
@@ -68,7 +71,7 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) 
    }
    const command=`./osgk governance.confirm-frame ${operation} ${flags.map(quote).join(' ')}`;
    let result,error;
-   try {result=await this.tool.execute(id,{command,timeout:10},undefined,undefined,ctx);}catch(e){error=e;}
+   try {result=await this.tool.execute(id,{command,timeout:process.platform==='win32'?30:10},undefined,undefined,ctx);}catch(e){error=e;}
    let terminalPersistenceFailure=null;
    if(!options.lostResult) {
      try {manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});}
@@ -106,7 +109,7 @@ test('minimal definitions and safe sources share one pure renderer',async()=>{
  assert.equal(Object.keys((await familyCatalog(fixture,action)).actions).length,3);
  const child=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml'),original=await readFile(child,'utf8');
  try {await writeFile(child,original.replace('governance.continue-frame','governance.resolve-frame'));await assert.rejects(loadAction(fixture),/action-child-family-mismatch/);}finally{await writeFile(child,original);}
- const pure=spawnSync(join(fixture,'osgk'),['actions','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
+ const pure=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'actions','catalog','--json'],{cwd:fixture,encoding:'utf8',env:{...process.env,OSGK_PI_ACTION_CONTEXT:'malformed'}});
  assert.equal(pure.status,0,pure.stderr);
  assert.equal(execFileSync('git',['status','--porcelain'],{cwd:fixture,encoding:'utf8'}).trim(),'?? node_modules/');
 });
@@ -173,7 +176,7 @@ test('lost native result, duplicate identity, source drift, malformed records an
 });
 test('retired operations fail clearly and pure inspection has no session effects',()=>{
  for(const op of ['reset','snapshot','verify-snapshot']) {
-  const x=spawnSync(join(fixture,'osgk'),['governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});
+  const x=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});
   assert.notEqual(x.status,0);assert.match(x.stderr,/obsolete-confirm-frame-operation/);
  }
  assert.throws(()=>renderControlReturnFooter({frame:null,disposition:{kind:'Complete',workingMode:'governed',reason:'x',recommendedNextAction:'x',authorityEvidence:'fixture'}}));
@@ -200,7 +203,7 @@ test('current determination survives post-append ambiguity, and stale preparatio
   const stale=await h.call('establish',semantic('direct'),{sourceDrift:true});assert.ok(stale.error);assert.match(stale.error.message,/working-source-context-changed/);
  } finally {await writeFile(path,original);}
 });
-test('compact limits and optional telemetry exclude private payload without network dependency',async()=>{
+test('compact limits and optional telemetry exclude private payload without network dependency',async(t)=>{
  const h=harness();const call=await h.call('establish',semantic('governed'));
  const projection=await telemetryProjection(call.record);
  assert.equal(projection.schema,'osgk-action-telemetry/v1');
@@ -211,6 +214,7 @@ test('compact limits and optional telemetry exclude private payload without netw
  const envelope={schema:'osgk-pi-action-context/v1',piVersion:'0.84.4',sessionId:h.manager.getSessionId(),sessionFile:h.manager.getSessionFile(),headerId:h.manager.getHeader().id,toolCallId:'fixture-valid-call',cwd:fixture,leafId:null,ancestors:[],eventReason:'fixture',forceFreshContext:false,history:null,paseoAgent:null};
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify(envelope)})).verified,true);
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:'/another'})})).verified,false);
+ if(process.platform==='win32'){t.skip('60 KB CLI argument exceeds Windows process command-line limit; object bounds above remain checked, oversized native-shell cases require a supporting host');return;}
  const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}});
  assert.ifError(large.error);
  assert.equal(large.result.details.osgk.determination.workingMode,'governed');
@@ -242,7 +246,7 @@ test('native disk failure and deferred persistence disclose ambiguity without in
  await assert.rejects(access(deferredManager.getSessionFile()),/ENOENT/);
  assert.ok(deferredManager.getBranch().some(e=>e.customType==='osgk.fixture'));
 });
-test('public native bash cancellation terminates a disposable child without a model',async()=>{
+test('public native bash cancellation terminates a disposable child without a model',{skip:process.platform==='win32'?'POSIX $$ and kill(pid,0) cannot prove native child absence on Windows':false},async()=>{
  const h=harness(),controller=new AbortController();
  const pidPath=join(fixture,'native-stop.pid');
  const started=Date.now();
@@ -329,7 +333,7 @@ test('typed failures select no recovery action and adapter reports actual write 
  assert.equal(valid.result.details.osgk.determination.workingMode,'operate');
  assert.equal(valid.result.details.osgk.effects[0].outcome,'uncertain');
  for(const op of ['catalog','render-header','render-footer']) {
-  const result=spawnSync(join(fixture,'osgk'),['governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});assert.notEqual(result.status,0);
+  const result=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});assert.notEqual(result.status,0);
  }
 });
 
@@ -374,7 +378,7 @@ test('owner visible-fact edit preserves continuation route without command edits
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replace('facts:\n  - "git.branch"','facts: []'));
+  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"','facts: []'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);
@@ -481,7 +485,7 @@ test('confirmation entry and literal procedure have one owner with no retired-an
 
 
 test('concise catalog discovers fetched targets, pins titles, deduplicates and preserves archive/coverage safety',async()=>{
- const repo=await mkdtemp(join(tmpdir(),'cgf-target-list-'));
+ const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-target-list-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  const file=async(path,text)=>{await mkdir(dirname(join(repo,path)),{recursive:true});await writeFile(join(repo,path),text);};
  try {
@@ -506,7 +510,7 @@ test('concise catalog discovers fetched targets, pins titles, deduplicates and p
   assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
   assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
   await file('improvements/features/local/improvement.md','# Local title\n');
-  await symlink('missing',join(repo,'improvements/features/unsafe'),'dir');
+  await symlink(process.platform==='win32'?join(repo,'improvements/features/local'):'missing',join(repo,'improvements/features/unsafe'),dependencyLinkType);
   const incomplete=await targetCatalog(repo);assert.equal(incomplete.coverage.complete,false);
   assert.throws(()=>qualifyTarget({kind:'change',identity:'unknown'},incomplete,'osgk-change-initiate'),{code:'target-source-coverage-incomplete'});
  } finally {await rm(repo,{recursive:true,force:true});}
@@ -628,7 +632,7 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   assert.deepEqual(toolRequests.map(dynamicCount),[1,0,0],'one body at first request, zero after each tool');
   const policy=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   for(const request of toolRequests) {
-   for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.ok(request.systemPrompt.includes(instructionSection(policy,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#')),'actual SDK stream context retains loaded canonical kernel');
+   for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.ok(instructionPresent(request.systemPrompt,instructionSection(policy,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#')),'actual SDK stream context retains loaded canonical kernel');
    assert.ok(JSON.stringify(request.messages).includes('Restriction: no project mutation.'));
   }
   assert.ok(toolRequests[2].messages.some(m=>m.role==='toolResult'&&m.toolCallId==='synthetic-state-boundary'&&!m.isError&&JSON.stringify(m.content).includes('READ-ONLY')),'current validated mode result remains in actual third request');
@@ -789,7 +793,7 @@ test('in-turn validation retires stale private preparation before the next reque
 });
 
 
-test('valid oversize determination retires preparation without claiming reusable history',async()=>{
+test('valid oversize determination retires preparation without claiming reusable history',{skip:process.platform==='win32'?'Oversized CLI input exceeds Windows process command-line limit before serving':false},async()=>{
  const h=harness();h.events.get('session_start')({reason:'startup'}, h.ctx);
  const prepared=await beforeTurn(h,'Synthetic oversize test');assert.ok(prepared.message);
  const value=semantic('governed');value.frame.authority.provenance=['Synthetic non-approval large input. '.repeat(1700)];
@@ -822,7 +826,7 @@ test('fresh manual recovery retires failure guidance without validating a determ
 });
 
 test('local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots',async()=>{
- const repo=await mkdtemp(join(tmpdir(),'cgf-local-trees-'));
+ const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-local-trees-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  const file=async(base,path,text)=>{await mkdir(dirname(join(base,path)),{recursive:true});await writeFile(join(base,path),text);};
  const other=join(repo,'other checkout'),detached=join(repo,'detached checkout'),missing=join(repo,'missing checkout');
@@ -847,14 +851,17 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived);
   const archivedCatalog=await targetCatalog(repo);assert.throws(()=>qualifyTarget({kind:'improvement',identity:'new-idea'},archivedCatalog,'osgk-improvement-capture'),{code:'archived-target-requires-owning-route'});
   const gitFile=await readFile(join(other,'.git'),'utf8');
+  // Open the existing owned fixture file: Git marks it hidden on Windows,
+  // where an O_CREAT overwrite is refused. Preserve attributes and permissions.
+  const replaceGitFile=async text=>{const handle=await open(join(other,'.git'),'r+');try{await handle.truncate(0);await handle.writeFile(text);}finally{await handle.close();}};
   const foreign=join(repo,'foreign repository');await mkdir(foreign);
   execFileSync('git',['init','-b','main',foreign],{stdio:'ignore'});
   try {
-   await writeFile(join(other,'.git'),`gitdir: ${join(foreign,'.git')}\n`);
+   await replaceGitFile(`gitdir: ${join(foreign,'.git')}\n`);
    const refused=await targetCatalog(repo);assert.equal(refused.coverage.complete,false);
    assert.ok(refused.coverage.sources.some(source=>source.diagnostic==='foreign-target-worktree'));
-  }finally{await writeFile(join(other,'.git'),gitFile);}
-  await symlink('missing',join(other,'improvements/features/unsafe'),'dir');
+  }finally{await replaceGitFile(gitFile);}
+  await symlink(process.platform==='win32'?join(other,'improvements/features/new-idea'):'missing',join(other,'improvements/features/unsafe'),dependencyLinkType);
   const unsafe=await targetCatalog(repo);assert.equal(unsafe.coverage.complete,false);
   await assert.rejects(selectedTargetEvidence(repo,{kind:'improvement',identity:'unsafe'}),{code:'selected-target-source-unavailable'});
   await rm(join(other,'improvements/features/unsafe'));
@@ -884,7 +891,7 @@ test('compact target labels prefer default and evidenced own location without lo
 });
 
 test('default presence includes fetched origin main even when local main lacks the target',async()=>{
- const repo=await mkdtemp(join(tmpdir(),'cgf-default-alias-'));
+ const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-default-alias-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  try{
   git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
@@ -982,12 +989,13 @@ test('manual recovery requires exact outgoing result and retained source binding
 });
 
 
-test('generated stable policy has one owner and refuses ambiguous or drifting managed entry',async()=>{
+test('generated stable policy has one owner and refuses ambiguous or drifting managed entry',async(t)=>{
  const {managedEntryOutputs}=await import('../.openspec-kit/bin/generate-agent-action-catalog.mjs');
  const agentsPath=join(fixture,'AGENTS.md'),original=await readFile(agentsPath,'utf8');
  const outputs=await managedEntryOutputs(fixture);
- assert.equal(outputs['AGENTS.md'],original);
- assert.equal(outputs['.openspec-kit/templates/agents-block.md'],await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8'));
+ const lf=text=>text.replaceAll('\r\n','\n');
+ assert.equal(lf(outputs['AGENTS.md']),lf(original));
+ assert.equal(lf(outputs['.openspec-kit/templates/agents-block.md']),lf(await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8')));
  const canonical=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
  for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.equal(
   instructionSection(original.split('<!-- END OPENSPEC GOVERNANCE KIT -->')[0],anchor,true),
@@ -1003,8 +1011,12 @@ test('generated stable policy has one owner and refuses ambiguous or drifting ma
   await assert.rejects(managedEntryOutputs(fixture),/managed-block-ambiguous/);
   await writeFile(agentsPath,original.replace('## OpenSpec Governance Kit','## Changed managed entry'));
   await assert.rejects(managedEntryOutputs(fixture),/managed-entry-drift/);
-  await rm(agentsPath);await symlink(join(fixture,'.openspec-kit/templates/agents-block.md'),agentsPath);
-  await assert.rejects(managedEntryOutputs(fixture),/managed-entry-source-invalid/);
+  await rm(agentsPath);
+  await t.test('symbolic managed-entry source is refused',async(linkTest)=>{
+   try{await symlink(join(fixture,'.openspec-kit/templates/agents-block.md'),agentsPath);}
+   catch(error){if(process.platform==='win32'&&error.code==='EPERM'){linkTest.skip('File symlink privilege unavailable; no machine policy change');return;}throw error;}
+   await assert.rejects(managedEntryOutputs(fixture),/managed-entry-source-invalid/);
+  });
  } finally {await rm(agentsPath,{force:true});await writeFile(agentsPath,original);}
 });
 

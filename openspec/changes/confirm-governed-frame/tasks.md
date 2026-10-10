@@ -137,14 +137,14 @@ current instructions. Checked historical tasks above and evidence retain origina
 claims. Current sources already implement some preserved work; inventory and reuse
 it rather than reimplementing. No closure is inferred from an old test or plan edit.
 
-- [ ] 65.1 Canonical rules — retain one governed-routing Frame Decision Rules/working mode guidance owner, current three actions/four modes, authentic target/entry/provenance and typed submission. Apply the exact final GOVERNED default draft; preserve explicit DIRECT and expanded-scope approval and all receiving/source/target safeguards. Generate managed policy through existing tooling, no independent root edit or mutable state in kernel.
-- [ ] 65.2 Establish — apply design's complete final two-step draft at the existing procedure owner; ordinary previous-question answers, pure on-demand facts/JSON limits, direct useful missing question, pause/recovery, typed current-native submission and post-validation handoff. Preserve first-request effective instruction availability; no marker/consumption requirement.
-- [ ] 65.3 Continue — apply complete final four-step draft; ordinary answer continuity, information-only state retention, mixed-direction/expanded-DIRECT useful question, explicit DIRECT exception, no unchanged submission and actual-mode/receiving guidance. Keep one reference-oriented Continue action, no four-selector restoration or second semantic layer.
-- [ ] 65.4 After Validation — retain the existing generic immediate begin-or-continue action and actual validated mode/frame result; initial/new receiver admission versus current workflow restoration remains agent-owned. Preserve valid-result/recording uncertainty distinction; no reassessment or extra automatic projection on later cycles.
-- [ ] 65.5 Pure target facts — verify/reuse existing actions facts --fact target.catalog [--json], ordinary text/structured audit distinctions, no state/authority/network effects and independent current native selected target/entry/archive/stability checks. Do not expand working collector/presenter merely for old wording.
-- [ ] 65.6 Transport and native retirement — preserve existing delivered-native occurrence recognition and one preparation; emit one qualified first-request projection, no later workMessage/entry packet. Retire pendingQuestion bypass and new question-consumption writes after current/historical consumer audit. Preserve source/session/worktree/ancestry/private receipts/results/uncertainty and immediate validation retirement. Qualify essential continuing kernel/state/conversation/workflow context; missing/stale context stops or uses existing bounded recovery, not routine packet repetition/hot reload/new store.
-- [ ] 65.7 Sources/docs/generation — implement design's exact A–I drafts and J/K authored/generated consumer inventory, generated managed root/template and three action/catalog/HTML/owner/journey views. Correct only active contradictory passages; keep historical native/transcript/test snapshots untouched. Verify links/anchors/source/distribution and current three deltas; retain project introduction/publication policy and footer exceptions.
-- [ ] 65.8 Proof/evidence/freeze — prepare changed kernel/three-action/lifetime/question/steering/failure renders for actual Gate 1 owner review, then only authorized affected Gate 2 fixtures through existing apparatus. Use final REG/B protocol dependencies, separately approved budgets and actual owner behavioral review; no automatic dispatch. Freeze source-bound evidence and originating Change Review handoff without HA/activation/completion/publication inference. Reconcile all subordinate receipts and exact preserved/invalidated proof.
+- [x] 65.1 Canonical rules — retain one governed-routing Frame Decision Rules/working mode guidance owner, current three actions/four modes, authentic target/entry/provenance and typed submission. Apply the exact final GOVERNED default draft; preserve explicit DIRECT and expanded-scope approval and all receiving/source/target safeguards. Generate managed policy through existing tooling, no independent root edit or mutable state in kernel.
+- [x] 65.2 Establish — apply design's complete final two-step draft at the existing procedure owner; ordinary previous-question answers, pure on-demand facts/JSON limits, direct useful missing question, pause/recovery, typed current-native submission and post-validation handoff. Preserve first-request effective instruction availability; no marker/consumption requirement.
+- [x] 65.3 Continue — apply complete final four-step draft; ordinary answer continuity, information-only state retention, mixed-direction/expanded-DIRECT useful question, explicit DIRECT exception, no unchanged submission and actual-mode/receiving guidance. Keep one reference-oriented Continue action, no four-selector restoration or second semantic layer.
+- [x] 65.4 After Validation — retain the existing generic immediate begin-or-continue action and actual validated mode/frame result; initial/new receiver admission versus current workflow restoration remains agent-owned. Preserve valid-result/recording uncertainty distinction; no reassessment or extra automatic projection on later cycles.
+- [x] 65.5 Pure target facts — verify/reuse existing actions facts --fact target.catalog [--json], ordinary text/structured audit distinctions, no state/authority/network effects and independent current native selected target/entry/archive/stability checks. Do not expand working collector/presenter merely for old wording.
+- [x] 65.6 Transport and native retirement — preserve existing delivered-native occurrence recognition and one preparation; emit one qualified first-request projection, no later workMessage/entry packet. Retire pendingQuestion bypass and new question-consumption writes after current/historical consumer audit. Preserve source/session/worktree/ancestry/private receipts/results/uncertainty and immediate validation retirement. Qualify essential continuing kernel/state/conversation/workflow context; missing/stale context stops or uses existing bounded recovery, not routine packet repetition/hot reload/new store.
+- [x] 65.7 Sources/docs/generation — implement design's exact A–I drafts and J/K authored/generated consumer inventory, generated managed root/template and three action/catalog/HTML/owner/journey views. Correct only active contradictory passages; keep historical native/transcript/test snapshots untouched. Verify links/anchors/source/distribution and current three deltas; retain project introduction/publication policy and footer exceptions.
+- [x] 65.8 Proof/evidence/freeze — prepare changed kernel/three-action/lifetime/question/steering/failure renders for actual Gate 1 owner review, then only authorized affected Gate 2 fixtures through existing apparatus. Use final REG/B protocol dependencies, separately approved budgets and actual owner behavioral review; no automatic dispatch. Freeze source-bound evidence and originating Change Review handoff without HA/activation/completion/publication inference. Reconcile all subordinate receipts and exact preserved/invalidated proof.
 
 ## 66. Preserve current typed frame submission
 
@@ -152,10 +152,10 @@ it rather than reimplementing. No closure is inferred from an old test or plan e
 single-delivery/ordinary-clarification requirements supersede question-specific and
 nine-selector references, not parser/native/effect protections.
 
-- [ ] 66.1 Interface/source ownership — reuse finite typed flags and existing ENTRIES-derived kind with change-class normalization/conflict refusal. Finish any concrete supported --state consumer audit; no second interface or invented external dependency. Preserve strict object API and bounds.
-- [ ] 66.2 Typed implementation safety — verify existing argv object construction/validation/current-native checks, missing-mode refusal, case normalization and finite diagnostics. No Resolve/preparation/intent router; ordinary answers do not bypass validation and unchanged frames need no redundant submission.
-- [ ] 66.3 Typed source/docs parity — keep canonical Submission and final procedure references coherent with help/current generated views and three strict modes without frame plus GOVERNED frame. Retain three action IDs, four modes, facts and source ownership; history stays source-scoped.
-- [ ] 66.4 Parser/native proof — after actual changed-render approval and test authority, reuse applicable positive/negative typed-parser/target/provenance/roadmap/escaping/source/session/result/no-effect fixtures. Parser-attempt no-serving/no-invocation/no-append proof is separate from preceding automatic effects. Preserve current uncertainty and no blind replay; no host/model/run authority follows.
+- [x] 66.1 Interface/source ownership — reuse finite typed flags and existing ENTRIES-derived kind with change-class normalization/conflict refusal. Finish any concrete supported --state consumer audit; no second interface or invented external dependency. Preserve strict object API and bounds.
+- [x] 66.2 Typed implementation safety — verify existing argv object construction/validation/current-native checks, missing-mode refusal, case normalization and finite diagnostics. No Resolve/preparation/intent router; ordinary answers do not bypass validation and unchanged frames need no redundant submission.
+- [x] 66.3 Typed source/docs parity — keep canonical Submission and final procedure references coherent with help/current generated views and three strict modes without frame plus GOVERNED frame. Retain three action IDs, four modes, facts and source ownership; history stays source-scoped.
+- [x] 66.4 Parser/native proof — after actual changed-render approval and test authority, reuse applicable positive/negative typed-parser/target/provenance/roadmap/escaping/source/session/result/no-effect fixtures. Parser-attempt no-serving/no-invocation/no-append proof is separate from preceding automatic effects. Preserve current uncertainty and no blind replay; no host/model/run authority follows.
 
 ## 67. Generated kernel, journey and bounded recovery
 
@@ -163,10 +163,10 @@ nine-selector references, not parser/native/effect protections.
 and [recovery](design.md#recovery-when-automatic-context-delivery-fails) control;
 the historical 29-row migration index identifies safeguards, not old current oracles.
 
-- [ ] 67.1 Managed source/kernel — apply exact final opening through canonical template and existing generator; retain complete stable common/mode policy, always-on workflow safeguards, qualified manual recovery, root introduction/policy and external advisory boundaries. Verify source/root/template parity; no mutable frame or live policy controller.
-- [ ] 67.2 Generated journey — update existing generator and regenerate automatic-first three-action views showing several tools/no later dynamic CGF body, typed validation, unchanged follow-up, natural question/footer, ordinary new-input answer and delivered steering. Distinguish actual context/receipts/provider/native durability and source-preview from host results; no hand-edited derived views or historical capture changes.
-- [ ] 67.3 Failure/manual recovery — distinguish failed/uncertain attempted first projection from healthy later no-projection; preserve finite actionable/private failure guidance, no blind replay/recursion, actual qualified manual-result reconciliation and immediate valid-state retirement despite append uncertainty. Preserve source/native binding/strict parser scope; retire question-specific recovery state only. No new action/store/controller or automatic hot reload.
-- [ ] 67.4 Affected deterministic proof — after Gate 1 and test authority, observe first/later actual request contents, ordinary reply behavior, steering/duplicates/batches/cancel, safe loaded context, source drift/session/worktree/ancestry/compaction, receipt/privacy/manual recovery and parser/target permission. Map all 29 predecessor assertions to retained safeguard/new-contract successor/historical-only protocol with actual source/result; preserve failed logs and apparatus versus product distinctions. Update testing guide/inventory, freeze Gate 2 and leave targeted live/B/HA/activation separately gated.
+- [x] 67.1 Managed source/kernel — apply exact final opening through canonical template and existing generator; retain complete stable common/mode policy, always-on workflow safeguards, qualified manual recovery, root introduction/policy and external advisory boundaries. Verify source/root/template parity; no mutable frame or live policy controller.
+- [x] 67.2 Generated journey — update existing generator and regenerate automatic-first three-action views showing several tools/no later dynamic CGF body, typed validation, unchanged follow-up, natural question/footer, ordinary new-input answer and delivered steering. Distinguish actual context/receipts/provider/native durability and source-preview from host results; no hand-edited derived views or historical capture changes.
+- [x] 67.3 Failure/manual recovery — distinguish failed/uncertain attempted first projection from healthy later no-projection; preserve finite actionable/private failure guidance, no blind replay/recursion, actual qualified manual-result reconciliation and immediate valid-state retirement despite append uncertainty. Preserve source/native binding/strict parser scope; retire question-specific recovery state only. No new action/store/controller or automatic hot reload.
+- [x] 67.4 Affected deterministic proof — after Gate 1 and test authority, observe first/later actual request contents, ordinary reply behavior, steering/duplicates/batches/cancel, safe loaded context, source drift/session/worktree/ancestry/compaction, receipt/privacy/manual recovery and parser/target permission. Map all 29 predecessor assertions to retained safeguard/new-contract successor/historical-only protocol with actual source/result; preserve failed logs and apparatus versus product distinctions. Update testing guide/inventory, freeze Gate 2 and leave targeted live/B/HA/activation separately gated.
 
 ## Final subordinate work units — Tasks 65–67
 
@@ -178,7 +178,7 @@ lifecycle decision dependency; their substantive decisions remain in lifecycle
 records, not granted by a checkbox. The receiving Review never edits this ledger;
 P10 disposition is recorded there and reconciled by the next authorized mutation owner.
 
-The original planning-only run permitted P01–P09 and Plan Review. Subsequent owner Execute authority permits the reviewed implementation/docs and G01–G04 render preparation; G05 remains pending before fixtures. Live/B/activation/publication/acceptance effects remain separately gated.
+The original planning-only run permitted P01–P09 and Plan Review. Subsequent owner Execute authority permits the reviewed implementation/docs and G01–G04 render preparation. Subsequent G05 approval and source-scoped fixture/live results are recorded below and in evidence.md; they do not grant new dispatch authority. Live/B/activation/publication/acceptance effects remain separately gated.
 No checkbox grants implementation, tests, host/model dispatch, publication, HA,
 activation, acceptance or completion. Gate 1 owner review precedes fixture Gate 2;
 Gate 3 and Gate 4 have independent exact authority/readiness/budgets. Routine unit
@@ -271,9 +271,9 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.L07 — **Owner:** 65.8. Retest unchanged Q1/Q2/Q3 GOVERNED/OPERATE/DIRECT controls.
 - [x] 65.8.L08 — **Owner:** 65.8. Retest representative explicit mode transitions D1 and D7. D1: prior v3 native result reused; D7: corrected source `1124be09`, original scenario passed in `evidence/cgf-direct-scope-d7-v1/`. Consolidated-rule source `4a1d4e0a` also passed unchanged D7 in `evidence/cgf-direct-scope-d7-v2/`.
 - [x] 65.8.L09 — **Owner:** 65.8. Retest selected G3.3 or G3.4 state versus genuine independent receiving prerequisites.
-- [ ] 65.8.L10 — **Owner:** 65.8. Retest selected G2.2 or G3.1 writing/footer without internal rewrite metadata.
+- [x] 65.8.L10 — **Owner:** 65.8. Retest selected G2.2 or G3.1 writing/footer without internal rewrite metadata. **WAIVED, not passed:** owner excludes the same-context writing case from Governance scope and directs external Change Review. Preserve original failures; no retest. See `delivery-review.md#owner-waiver-and-review-boundary-disposition`.
 - [x] 65.8.L11 — **Owner:** 65.8. Retest one frozen multi-tool continuation and delivered steering with actual absence of repeated CGF body.
-- [ ] 65.8.L12 — **Owner:** 65.8. Review complete source/native/visible/tool/context/receipt evidence with owner before comparison.
+- [x] 65.8.L12 — **Owner:** 65.8. Review complete source/native/visible/tool/context/receipt evidence with owner before comparison. **Deferred to owner-selected external Change Review, not actual owner transcript review:** no new comparison or efficiency approval. Outbound routing is resolved by owner direction; Stage 2/HA remain local. See `delivery-review.md#owner-waiver-and-review-boundary-disposition`.
 
 ### Gate 4 — B-only token-efficiency observation
 
@@ -292,15 +292,23 @@ completion continues to the next eligible unit, not a control-return point.
 - [x] 65.8.C02 — **Owner:** 65.8. Preserve original experiments/transcripts/prompts/manifests/failed outcomes.
 - [x] 65.8.C03 — **Owner:** 65.8. Adjudicate product concerns as fixed/untested/genuinely failed/deferred, source-bound.
 - [x] 65.8.C04 — **Owner:** 65.8. Broaden tests only for named new risk/systemic targeted regression/explicit acceptance dependency.
-- [ ] 65.8.C05 — **Owner:** 65.8. Prepare return to originating Change Review with implementation/checks/efficiency and exact HA/activation decisions; receiving Review owns handoff admission.
+- [x] 65.8.C05 — **Owner:** 65.8. Prepare return to originating Change Review with implementation/checks/efficiency and exact HA/activation decisions; receiving Review owns handoff admission. Factual delivery scope: `delivery-review.md`; independent review/HA/activation are pending, not granted by this checkbox.
 - [x] 65.8.C06 — **Owner:** 65.8. Preserve activation/acceptance/completion boundary; none follows without separate owner decision.
 
 ### Progress interpretation
 
 Historical baseline before subordinate additions: **39/55** complete, 16 unchecked
 macro-units. All 39 completed historical task lines above are unchanged. This run
-adds 87 subordinate units, with completed units recorded by source in evidence.md. No macro-task or behavioral
-proof unit is closed. The flat total is 142; use the current CLI completed count, use the
-actual OpenSpec Apply nested-task report as authority for live counts, recording
-any parser differences rather than assuming these arithmetic estimates. P10's review decision remains in findings/evidence; Execute has reconciled that completed planning dependency without claiming a new review. The 16 macro-units stay unchecked
-until their actual full delivery/proof conditions pass.
+adds 87 subordinate units, with completed units recorded by source in evidence.md. The Windows wrap-up reconciliation closes 14 implementation/source parents on
+source inspection, completed subordinate work and applicable evidence; see
+[evidence/windows-wrap-up-v1/assessment.md](evidence/windows-wrap-up-v1/assessment.md).
+The flat total remains 142. Use the actual OpenSpec Apply nested-task report for
+current counts rather than inferring completion from these estimates. P10's review
+decision remains in findings/evidence; no new review is claimed. The subsequent owner-directed external review closes the remaining routing/freeze
+units with explicit dispositions in `delivery-review.md`: L10 is waived, L12 is
+routed/deferred rather than claimed as actual owner transcript review, and C05
+prepares the factual delivery handoff. The ledger has no remaining execution-owned
+checkbox; it does not certify review, Human Acceptance or activation. Windows host
+skips and waived/deferred checks are not passes. Publication, if needed, is limited
+to the separately qualified external assignment's safe exact-checkpoint transfer;
+no merge, release or archive is inferred.
