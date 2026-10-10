@@ -81,4 +81,4 @@ No runtime installation, source-spec rewrite, change scaffold, implementation, l
 
 ## Review and next action
 
-[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is not yet review-stable. After stable review, the sole next candidate is Item 1, Ready for separately owner-requested `osgk-change-initiate`. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
+[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. After stable review, the sole next candidate is Item 1, Ready for separately owner-requested `osgk-change-initiate`. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
