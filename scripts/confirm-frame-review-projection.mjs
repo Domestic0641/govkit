@@ -1,13 +1,18 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,realpath} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
-import {resolve} from 'node:path';
+import {resolve,relative,isAbsolute,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {loadAction,actionSourceIdentity,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {renderAction} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {renderReview,rebaseInstructionLinks,deliveredFactAudit} from '../.openspec-kit/bin/generate-agent-action-catalog.mjs';
 import {targetCatalog} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
 import {runConfirmFrame} from '../.openspec-kit/config/agent-actions/governance/command.mjs';
-const root=resolve('.'),home='openspec/changes/confirm-governed-frame/evidence/';
+const root=resolve('.');
+// Explicit writable capture directory; never regenerate immutable archive evidence.
+if (!process.env.CGF_REVIEW_EVIDENCE_DIR) throw Error('Set CGF_REVIEW_EVIDENCE_DIR to an explicit writable capture directory.');
+const home=(await realpath(resolve(process.env.CGF_REVIEW_EVIDENCE_DIR)))+sep;
+const archiveRelative=relative(await realpath(resolve(root,'openspec/changes/archive')),home);
+if (!archiveRelative || (!isAbsolute(archiveRelative) && archiveRelative!=='..' && !archiveRelative.startsWith('..'+sep))) throw Error('Archived evidence is read-only; select a non-archive capture directory.');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 if (process.argv.includes('--repository-facts')) {
   const loaded = await loadAction(root), checkpoint = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
