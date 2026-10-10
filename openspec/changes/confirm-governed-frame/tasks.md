@@ -312,3 +312,13 @@ checkbox; it does not certify review, Human Acceptance or activation. Windows ho
 skips and waived/deferred checks are not passes. Publication, if needed, is limited
 to the separately qualified external assignment's safe exact-checkpoint transfer;
 no merge, release or archive is inferred.
+
+
+## 68. Approved external-review implementation corrections
+
+Source: [local Stage 2 correction scope](findings.md#external-return-cgf-ext-38e682eb-01--local-stage-2).
+Owner approved its Execute -> Change Review sequence after `13a85069`.
+
+- [x] 68.1 Repair `containedFile` and `readInstructionSource` native realpath containment: reject absolute relative results, exact parent and native parent prefix; preserve lexical checks and existing error classifications. Add both path-library guard cases and actual directory-link refusal/contained-read cases in the existing platform owner. Linux passes; native Windows qualification remains in 68.3.
+- [x] 68.2 Add only `yaml` and `safe-files` to the existing `actionSourceIdentity` runtime list, preserving raw bytes/hash format. Isolated byte-change checks show stability and sensitivity for each; add parser/safety-only stale-source regression in the existing SDK owner. The targeted SDK regression now passes; remaining native proof is tracked in 68.3.
+- [ ] 68.3 Complete dependent proof: the added parser/safety stale-source SDK regression now passes with owner-approved checkout-local dependencies (see the local setup successor in evidence.md); establish ordinary Windows junction refusal through both actual loaders and valid contained reads on an available authorized Windows host. Preserve pure-path versus native filesystem limits and cross-drive host availability. Generated HTML refresh/check and strict validation already pass. Record successor source identity/newline/checkpoint, retain historical LF/CRLF captures and waivers, then return bounded delivery to Change Review. No model dispatch, package activation, rewriting retest or whole-SDK campaign.

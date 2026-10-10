@@ -21172,3 +21172,193 @@ route. Rewritten around the practical defect, exact edits, retained limits and
 approval boundary; commands, hashes, errors and historical results retained for
 precision. Each target received an actual simplification attempt; no unresolved
 meaning or rewriting-feature test was introduced.
+
+
+## Approved F1/F2 correction — implementation prepared, SDK setup blocked
+
+The owner answered “Approve” to the bounded Change Execute correction and review
+sequence at `13a8506993618f375a0e7afe5c3297ce1ebb9bf3`. Exact OpenSpec 1.8.0
+preflight/healthy Doctor and generic/Paseo startup-cwd placement passed. Unrelated
+`.pi/` dirt remains excluded. The stable plan and local Stage 2 realization are
+unchanged; cli-agent-actions Item 1 remains Active with its existing
+`change-review confirm-governed-frame` pointer, so no roadmap edit is necessary.
+
+Implementation changes are confined to native containment predicates/imports in
+`action.mjs` and `template.mjs`, plus `yaml`/`safe-files` fingerprint entries.
+Existing error behavior, lexical validation, realpath resolution, hash format,
+raw-byte sensitivity and authority semantics remain. The two existing test owners
+receive focused regressions; no helper framework or scanner was introduced.
+
+Observed results on Linux / Node 22.23.3:
+
+- `node --test tests/agent-action-runtime-platform.test.mjs`: 10/10 pass. The new
+  pure-path test evaluates each actual source-loader guard with path.posix and
+  path.win32 (in-root, exact parent, sibling and Windows cross-drive). The new
+  filesystem test confirms each actual loader refuses an outside directory link
+  and still admits contained files. This is POSIX link proof, not Windows junction
+  proof, even though the test selects an ordinary junction on Windows.
+- Direct isolated temporary-source-copy fingerprint check: unchanged repeat is
+  stable; independently appending bytes to `yaml.mjs` or `safe-files.mjs` changes
+  the identity. Copy removed and repository module contents not altered by probes.
+- Corrected working-source identity:
+  `2e246d883e78f35a728ede554329edcf994c5cb7a83eb896ead7b8bfdab4e1fe`.
+  `git ls-files --eol` reports index/working LF for action/template. This identity
+  belongs to uncommitted corrected runtime bytes, not a successor commit or native
+  session qualification. Historical LF `55ab68b85ee69553cb20232e33ed1d6fbb6a11ed99605eb9b6027c3230cbee0b`
+  and CRLF captures remain untouched.
+- `node --test --test-name-pattern='parser and target-source safety bytes'
+  tests/agent-action-runtime.test.mjs`: failed at module setup before any selected
+  regression ran, `ERR_MODULE_NOT_FOUND` for `@earendil-works/pi-coding-agent`
+  at the existing checkout-local dependency resolution. No stale-source refusal
+  success is claimed. Do not treat this as a demonstrated runtime defect.
+- Existing catalog generator and `--check`: passed; only the existing generated
+  governance HTML changed. No manual generated edit.
+- `openspec validate confirm-governed-frame --strict` and `git diff --check`:
+  passed before record update; repeat before return.
+
+Remaining task 68.3 is incomplete. The SDK fixture cannot run until separately
+authorized source-worktree dependency setup; approval of the correction did not
+include package installation. Native Windows proof also requires an available
+qualified host; this Linux session cannot supply it. No blanket SDK run, model
+benchmark, privileges, extension reload or activation is requested.
+
+Retain exact uncommitted implementation/test/generated/record changes for safe
+resumption; do not checkpoint failed validation or claim complete delivery.
+Change Review receives completed corrections only after dependent proof is
+resolved. G3.1 remains waived, not passed; no Human Acceptance or publication.
+
+Writing reconciliation: new task details and this evidence section were rewritten
+for the next maintainer around exact changes, observed results, missing setup and
+remaining proof. Source hashes, commands, errors and waiver boundaries retained
+for precision. No protected planning meaning changed or ambiguity introduced.
+
+
+## F1/F2 local setup successor — SDK proof passed, Windows host outstanding
+
+Owner separately approved the previously displayed checkout-local command:
+`npm install --ignore-scripts --package-lock=false --no-audit --no-fund`.
+It succeeded, adding 128 packages, with npm warning that `node-domexception@1.0.0`
+is deprecated in favor of native DOMException. No lifecycle scripts, lockfile,
+global tooling change, extension reload or activation. `package.json` is unchanged;
+installed dependency state is ignored and not part of the distributable source.
+
+The first targeted run after installation still stopped before tests because
+`typebox` was installed inside Pi's package rather than at checkout root.
+`npm ls` established Pi 0.84.4 and TypeBox 1.3.7. The existing fixture directly
+resolved `typebox` from its test module, assuming hoisting. Its one-line resolution
+now uses `createRequire` from the resolved Pi package's `package.json`, preserving
+the actual checkout-local dependency and existing temporary fixture link. This is
+a bounded fixture correction inside the approved test owner, not a package
+manifest change, new dependency, production architecture or global workaround.
+The earlier setup failures remain historical and are superseded only as setup
+blockers, not rewritten into passes.
+
+`node --test --test-name-pattern='parser and target-source safety bytes|current
+determination survives post-append ambiguity' tests/agent-action-runtime.test.mjs`
+passed 2/2 on Linux / Node 22.23.3. Both `yaml.mjs` and `safe-files.mjs` byte-only
+edits change the fingerprint; unchanged/restored bytes remain stable. Following
+manual delivery, each edit refuses establishment with
+`working-source-context-changed` and no successful stale invocation. The existing
+control also preserves post-append ambiguity and declaration-source drift refusal.
+These are non-model SDK observations, not provider acceptance or Windows proof.
+
+`node --test tests/agent-action-runtime-platform.test.mjs` again passed 10/10.
+Existing generator `--check` passed. Fresh exact OpenSpec 1.8.0 preflight and
+healthy Doctor passed before records. Strict validation and diff checks repeat
+at return. Runtime identity remains
+`2e246d883e78f35a728ede554329edcf994c5cb7a83eb896ead7b8bfdab4e1fe`; only test
+resolution and records changed in this resumption, not source-bound runtime bytes.
+
+Task 68.3 remains incomplete only for native Windows source-loader junction
+observations and subsequent delivery checkpoint/review. The added platform test
+already uses ordinary junctions on Windows and independently checks both actual
+loaders plus contained reads. Required next observation on a qualified Windows
+checkout is `node --test tests/agent-action-runtime-platform.test.mjs`; record
+actual corrected source identity, newline state, result and host conditions. Do
+not equate path.win32 on Linux with a Windows filesystem. Actual other-drive
+filesystem proof is conditional on drive availability and must remain labelled
+unavailable when absent; pure-path cross-drive coverage already passes.
+
+No accessible Windows host is established in this session, so native proof cannot
+be completed within available execution tools. Preserve the exact uncommitted
+source/test/generated/record changes and unrelated `.pi/` dirt. No new package
+installation approval is needed for the already completed Linux setup. Do not
+claim complete delivery, final review, acceptance, activation or publication.
+G3.1 remains waived, not passed; no model or rewriting retest occurred.
+
+Writing reconciliation: task 68.3 and this successor evidence were rewritten to
+separate completed local setup/SDK proof from the single outstanding Windows
+observation. Exact commands, versions, digest and authority limits were retained
+for reproducibility. The owner handoff was shortened to the practical result and
+host blocker; no protected meaning or new permission was inferred.
+
+
+## Owner-authorized Windows transfer checkpoint
+
+Owner directs: “Prepare handoff to windows host . Commit and posh”. In context,
+this authorizes committing the exact pending correction and one ordinary non-force
+push to the canonical same-named origin branch for Windows continuation. This
+transfer is not completed delivery: task 68.3 remains open, with native Windows
+source-loader junction proof outstanding. The recipient continues Change Execute
+under the approved bounded F1/F2 scope, then enters Change Review after proof and
+checkpoint completion. No Human Acceptance, activation or broader effects.
+
+Predecessor is `13a8506993618f375a0e7afe5c3297ce1ebb9bf3`; preserve it and the
+advisor-inspected `38e682eb2ab7d7429892549567797202c8af4f57`. The transfer commit
+contains only action/template fixes, the two existing test owners, generated HTML,
+and tasks/findings/evidence. It excludes all local `.pi/` changes and ignored
+installed dependencies. Prior setup failures are preserved; current targeted SDK
+2/2, platform 10/10, generated check, strict validation and diff checks pass on
+Linux. Fresh exact OpenSpec/Doctor and registered worktree/Paseo placement pass.
+This owner-authorized partial transfer permits the successor checkpoint for
+host-dependent continuation without pretending task 68.3 passed.
+
+Canonical remote fetch/push endpoints both resolve to
+`https://github.com/Domestic0641/openspec-governance-kit.git`; complete fetch mapping
+is `+refs/heads/*:refs/remotes/origin/*`. Independent pre-push remote observation
+shows `refs/heads/change/confirm-governed-frame` at `38e682eb`. Newly reachable
+`13a85069` contains review records only; the new correction successor preserves
+that ancestry. Exact push/read-back outcome is reported in the transient owner
+handoff, not a recursively created post-publication evidence commit.
+
+### Windows receiving instructions
+
+1. Enter at root AGENTS.md and normal Windows `osgk.cmd governance.confirm-frame`.
+   Continue existing change `confirm-governed-frame`, authorized entry
+   `osgk-change-execute`, approved F1/F2 corrections and Windows proof; no new
+   implementation scope is inferred. Read the complete repository-local Stage 2
+   section in findings.md and all subsequent F1/F2 evidence/task entries.
+2. Fetch canonical origin `change/confirm-governed-frame`, verify the supplied
+   exact transfer commit is present and contained by that remote branch, and use
+   the sole registered non-primary canonical worktree. Protect any local dirt;
+   do not reset, force, recreate from main, overwrite files or launch a new agent.
+   Requalify actual session placement if Paseo-bound and exact OpenSpec 1.8.0.
+3. Run `node --test tests/agent-action-runtime-platform.test.mjs` on Windows.
+   The added directory-link test uses an ordinary junction and independently
+   exercises `containedFile` and `readInstructionSource`, preserving contained
+   reads and the two refusal classifications. Pure-path tests cover native
+   parent/sibling/cross-drive predicates separately. Actual other-drive filesystem
+   coverage is conditional on availability; no file-symlink privilege change.
+4. Record actual Git commit, host/runtime versions, source newline state and
+   source identity with results in evidence.md. Source identity can be read with
+   `node --input-type=module -e "import {loadAction,actionSourceIdentity} from
+   './.openspec-kit/lib/agent-action-runtime/action.mjs'; console.log(await
+   actionSourceIdentity(process.cwd(),await loadAction(process.cwd())))"`.
+   Linux LF runtime identity is
+   `2e246d883e78f35a728ede554329edcf994c5cb7a83eb896ead7b8bfdab4e1fe`;
+   a different byte identity is not silently interchangeable. Preserve historical
+   LF/CRLF captures; reopen only the dependent source proof if bytes differ.
+5. Do not repeat Linux SDK proof merely due to host transfer when source/claims
+   remain unchanged. If local dependencies are needed, distinguish setup from
+   candidate extension loading and obtain any missing destination setup authority.
+   No automatic reload, model dispatch or package activation. No whole-SDK rerun.
+6. After Windows proof passes, finish task 68.3, strict validation/generation/diff
+   checks and the Execute checkpoint, then automatically enter bounded Change
+   Review in the same turn. Review dispositions F1/F2 and preserves G3.1 as
+   waived, not passed. Failed or unavailable native proof leaves the task open
+   and reopens only the affected loader/case. No acceptance or completion claim.
+
+Writing reconciliation: the transfer explanation and receiving sequence were
+rewritten for the Windows maintainer around safe checkpoint receipt, one native
+proof and the exact return route. Commands, identities, limitations and owner
+permissions retained; no protected meaning change or new architecture.

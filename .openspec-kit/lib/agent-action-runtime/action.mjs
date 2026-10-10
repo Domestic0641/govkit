@@ -1,5 +1,5 @@
 import {readFile, realpath} from 'node:fs/promises';
-import {resolve, relative, isAbsolute, dirname} from 'node:path';
+import {resolve, relative, isAbsolute, dirname, sep} from 'node:path';
 import {createHash, randomUUID} from 'node:crypto';
 import {parseReadableYaml} from './yaml.mjs';
 import {validateFactDefinition, supplierImplementations} from './facts.mjs';
@@ -13,7 +13,7 @@ function exact(value, required, optional=[]) {
 export async function containedFile(root,path) {
   if(typeof path!=='string'||isAbsolute(path)||path.includes('\\')||path.includes('\0')||path.split('/').includes('..')||!path.startsWith('.openspec-kit/'))throw Error('unsafe-action-path');
   const base=await realpath(root),actual=await realpath(resolve(root,path)),rel=relative(base,actual);
-  if(rel==='..'||rel.startsWith('../'))throw Error('unsafe-action-path');
+  if(isAbsolute(rel)||rel==='..'||rel.startsWith('..'+sep))throw Error('unsafe-action-path');
   return actual;
 }
 async function schemaSources(root) {
@@ -77,7 +77,7 @@ export async function loadAction(root,id='governance.confirm-frame') {
   return {action,catalog,effects,sourcePaths:action.sourcePaths};
 }
 export async function actionSourceIdentity(root,loaded) {
-  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets','confirmation','paths'];
+  const runtime=['action','contracts','facts','interfaces','template','render','governance-family','working-session','session','routes','targets','confirmation','paths','yaml','safe-files'];
   const paths=[...new Set([...loaded.sourcePaths,...runtime.map(n=>`.openspec-kit/lib/agent-action-runtime/${n}.mjs`),'.openspec-kit/pi/package/extensions/index.ts'])].sort();
   const hash=createHash('sha256');for(const path of paths)hash.update(path).update(await readFile(await containedFile(root,path))).update('\0');return hash.digest('hex');
 }

@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {loadAction,serveAction,telemetryProjection} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
+import {loadAction,serveAction,telemetryProjection,actionSourceIdentity} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import {instructionSection,instructionPresent,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 import {targetCatalog,qualifyTarget,selectedTargetEvidence} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
@@ -42,7 +42,7 @@ execFileSync('git',['add','.'],{cwd:fixture});
 execFileSync('git',['commit','-m','Disposable non-model CGF fixture'],{cwd:fixture,stdio:'ignore'});
 // Resolve this checkout's installed dependencies, not the primary checkout's.
 const piRoot=resolve(dirname(fileURLToPath(import.meta.resolve('@earendil-works/pi-coding-agent'))),'..');
-const typeboxRoot=resolve(dirname(fileURLToPath(import.meta.resolve('typebox'))),'..');
+const typeboxRoot=resolve(dirname(createRequire(join(piRoot,'package.json')).resolve('typebox')),'..');
 const webRoot=dirname(fileURLToPath(import.meta.resolve('pi-web-access/openai-search.ts')));
 const dependencyLinkType=process.platform==='win32'?'junction':'dir';
 await mkdir(join(fixture,'node_modules','@earendil-works'),{recursive:true});
@@ -1093,4 +1093,22 @@ test('qualified manual recovery clears missing-state failure without reviving an
  for(let i=0;i<2;i++)assert.equal((await h.events.get('context')({messages:withoutState()},h.ctx)).messages.filter(m=>m.customType==='osgk.cgf').length,0,'fresh qualified manual instructions supersede missing-state notice');
  await beforeTurn(h,'Ordinary next input');
  assert.equal((await h.events.get('context')({messages:withoutState()},h.ctx)).messages.filter(m=>m.customType==='osgk.cgf').length,0,'fresh qualification remains usable on later ordinary input');
+});
+
+
+test('parser and target-source safety bytes bind identity and refuse stale instructions',async()=>{
+ for(const name of ['yaml','safe-files']) {
+  const loaded=await loadAction(fixture),before=await actionSourceIdentity(fixture,loaded);
+  assert.equal(await actionSourceIdentity(fixture,loaded),before);
+  const h=harness();const delivered=await h.call();assert.ifError(delivered.error);
+  const path=join(fixture,'.openspec-kit/lib/agent-action-runtime',name+'.mjs'),original=await readFile(path);
+  try {
+   await writeFile(path,Buffer.concat([original,Buffer.from('\n// Synthetic source-only drift\n')]));
+   assert.notEqual(await actionSourceIdentity(fixture,loaded),before,name);
+   const stale=await h.call('establish',semantic('direct'),{sourceDrift:true});
+   assert.ok(stale.error,name);assert.match(stale.error.message,/working-source-context-changed/u);
+   assert.ok(!stale.record||stale.record.result.kind==='error','no successful stale invocation');
+  } finally {await writeFile(path,original);}
+  assert.equal(await actionSourceIdentity(fixture,loaded),before);
+ }
 });

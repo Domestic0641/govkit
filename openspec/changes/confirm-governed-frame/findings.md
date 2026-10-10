@@ -10475,3 +10475,36 @@ this repair-only local session does not certify the candidate extension loaded.
 
 Correction execution remains pending owner approval. Human Acceptance, activation,
 completion, archive, integration and publication are not authorized or claimed.
+
+
+### Approved correction progress — F1/F2, blocked dependent proof
+
+The owner approved the recommended bounded Execute correction and return to
+Review. Both containment guards and the two fingerprint entries are repaired in
+the working tree; existing platform tests pass 10/10 on Linux. Isolated byte
+checks support fingerprint sensitivity. Generated HTML is refreshed through its
+owner. Implementation details and remaining task 68.3 are in the corresponding
+evidence entry and task ledger.
+
+The SDK regression did not run: checkout-local Pi dependency resolution failed
+before tests. Native Windows loader-junction proof is unavailable on this Linux
+host. Findings are not resolved and delivery is not acceptance-ready. Dependency
+installation needs separate owner approval; preserve all changes uncommitted and
+retain previous evidence/waivers. No runtime, protected-plan or scope redesign
+follows from this setup failure.
+
+
+### F1/F2 local SDK proof successor — only native Windows proof outstanding
+
+Owner-approved local dependency setup succeeded. The bounded SDK test-owner
+TypeBox resolution correction and its rationale are recorded in evidence.md.
+Both targeted SDK regressions pass (2/2), including parser/safety byte drift,
+stability and stale-source refusal; platform checks again pass 10/10 on Linux.
+The local dependency blocker is resolved, not a new approval request.
+
+F1's Windows-native junction proof remains outstanding because this session has
+no established Windows host. Task 68.3 remains incomplete. F2's named local proof
+is supported within tested conditions, but neither finding nor completed delivery
+is marked resolved by independent Change Review yet. No full-SDK or paid model
+rerun is justified. Preserve historical captures and waivers; resume from the
+exact pending correction files when the native host observation is available.

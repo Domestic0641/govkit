@@ -1,5 +1,5 @@
 import { readFile as instructionReadFile, realpath as instructionRealpath } from 'node:fs/promises';
-import { resolve as instructionResolve, relative as instructionRelative, isAbsolute as instructionIsAbsolute } from 'node:path';
+import { resolve as instructionResolve, relative as instructionRelative, isAbsolute as instructionIsAbsolute, sep as instructionSep } from 'node:path';
 const TOKEN = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
 export function resolveInstructionTemplate(template, values) {
@@ -126,7 +126,7 @@ function instructionFailure(detail) { throw new Error('action-instruction-invali
 export async function readInstructionSource(root, path) {
   if (typeof path !== 'string' || instructionIsAbsolute(path) || path.includes('\\') || path.includes('\0') || path.split('/').includes('..') || !path.startsWith('.openspec-kit/')) instructionFailure('source-path');
   const actualRoot = await instructionRealpath(root), actual = await instructionRealpath(instructionResolve(root, path)), rel = instructionRelative(actualRoot, actual);
-  if (rel === '..' || rel.startsWith('../')) instructionFailure('source-path');
+  if (instructionIsAbsolute(rel) || rel === '..' || rel.startsWith('..' + instructionSep)) instructionFailure('source-path');
   return instructionReadFile(actual, 'utf8');
 }
 function headings(text) {

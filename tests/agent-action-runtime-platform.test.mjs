@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {readFile,writeFile,mkdtemp,rm,mkdir,symlink,realpath} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {instructionSection,instructionPresent} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
+import {join,win32,posix} from 'node:path';
+import {containedFile} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
+import {instructionSection,instructionPresent,readInstructionSource} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 import {ABSOLUTE_PATH_PATTERN,isAbsoluteIdentity} from '../.openspec-kit/lib/agent-action-runtime/paths.mjs';
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {verifiedInputRejection,establishmentInputError,writeActionCliFailure} from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
@@ -111,4 +112,38 @@ test('native context accepts absolute session paths but still verifies worktree'
  assert.equal((await nativeContext(process.cwd(),env())).verified,false);
  context.sessionFile='/tmp/session.jsonl';context.cwd='missing-worktree';
  assert.equal((await nativeContext(process.cwd(),env())).verified,false);
+});
+
+
+test('both source-loader predicates reject native parent and cross-drive escapes',async()=>{
+ // Evaluate the actual loader guards with both native path libraries. No host
+ // filesystem behavior is inferred from this pure-path coverage.
+ const action=await readFile(new URL('../.openspec-kit/lib/agent-action-runtime/action.mjs',import.meta.url),'utf8');
+ const template=await readFile(new URL('../.openspec-kit/lib/agent-action-runtime/template.mjs',import.meta.url),'utf8');
+ const actionGuard=action.match(/if\(([^\n]+)\)throw Error\('unsafe-action-path'\);/gu).at(-1);
+ const templateGuard=template.match(/if \(([^\n]+)\) instructionFailure\('source-path'\);/gu).at(-1);
+ assert.ok(actionGuard);assert.ok(templateGuard);
+ const actionReject=Function('rel','isAbsolute','sep',actionGuard.replace("throw Error('unsafe-action-path');",'return true;')+'return false;');
+ const templateReject=Function('rel','instructionIsAbsolute','instructionSep',templateGuard.replace("instructionFailure('source-path');",'return true;')+'return false;');
+ for(const [paths,root] of [[posix,'/repo'],[win32,'C:\\repo']]) {
+  const cases=[[paths.join(root,'.openspec-kit','facts.yaml'),false],[paths.dirname(root),true],[paths.join(paths.dirname(root),'outside','facts.yaml'),true]];
+  if(paths===win32)cases.push(['D:\\outside\\facts.yaml',true]);
+  for(const [candidate,reject] of cases){const rel=paths.relative(root,candidate);for(const guard of [actionReject,templateReject])assert.equal(guard(rel,paths.isAbsolute,paths.sep),reject,rel);}
+ }
+});
+
+test('both source loaders refuse directory-link escapes and preserve contained reads',async()=>{
+ const dir=await realpath(await mkdtemp(join(tmpdir(),'cgf-source-boundary-')));
+ const root=join(dir,'repo'),outside=join(dir,'outside');
+ try {
+  await mkdir(join(root,'.openspec-kit'),{recursive:true});await mkdir(outside);
+  const valid=join(root,'.openspec-kit','valid.md');await writeFile(valid,'# Contained\n');
+  await writeFile(join(outside,'escaped.md'),'# Outside\n');
+  // Ordinary directory junctions need no file-symlink privilege on Windows.
+  await symlink(outside,join(root,'.openspec-kit','escape'),process.platform==='win32'?'junction':'dir');
+  assert.equal(await containedFile(root,'.openspec-kit/valid.md'),await realpath(valid));
+  assert.equal(await readInstructionSource(root,'.openspec-kit/valid.md'),'# Contained\n');
+  await assert.rejects(containedFile(root,'.openspec-kit/escape/escaped.md'),/^Error: unsafe-action-path$/u);
+  await assert.rejects(readInstructionSource(root,'.openspec-kit/escape/escaped.md'),/^Error: action-instruction-invalid:source-path$/u);
+ } finally {await rm(dir,{recursive:true,force:true});}
 });
