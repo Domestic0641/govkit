@@ -21659,3 +21659,1878 @@ against this counterevidence. Mechanical link/test/strict-validation results ret
 their limited meanings. HA1–HA3 and prior Complete direction remain intact, but
 completion stays held for correction-plan receipt, qualified correction and review.
 G3.1/L10 remains waived, not passed. No plan, task, delta, roadmap or guide was edited.
+
+
+## CGF-DOC-RETURN — receipt qualification and Stage 2 evidence
+
+Owner approved local review without implementation, then exact safe synchronization.
+Canonical origin fetch/push URLs: https://github.com/Domestic0641/openspec-governance-kit.git;
+full heads mapping +refs/heads/*:refs/remotes/origin/*. Independent git ls-remote
+returned b62412d08a1814bde9fa20f4359113f9c8baa2c0. Explicit named-branch fetch
+succeeded; predecessor e1dd8392 is an ancestor; git merge --ff-only b62412d0
+succeeded. No reset, force, stash, switch, rebase, push or merge commit. The 13
+incoming commits are the documented Windows correction/acceptance/reconciliation,
+maintainer/six-guide delivery/review and feedback successor.
+
+The three unrelated .pi files remain byte-identical before/after fast-forward:
+- settings.json: f8e449de68f8bbc756cb042d1dbc492a04c36313d43cbc8d41abc3d189d0b473
+- osgk-repair-only.ts: 543b19027a84ffeab30b7f2e5d85571804951065e4cb4857c9ebd281284851bf
+- settings.before-governance-pause.json: 2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc
+
+Native session header independently records startup cwd as the exact canonical
+worktree /home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame;
+PASEO_AGENT_CWD equals it. Registered NUL-parsed worktree inventory has one non-primary
+canonical change worktree. paseo-workspace --verify-session at b62412d0 passes.
+No Git operation or duplicate destination is observed. Main moved independently
+during inspection; this review changes no main/roadmap or integration claim.
+
+Pi --version reports 0.84.4; OpenSpec --version reports 1.8.0. Native bounded CLI
+context is present and reports this cwd, Pi and Paseo identity; this supports manual
+correlation only. Actual settings select .pi/osgk-repair-only.ts and disable the
+released package entry. The override imports the checkout extension and suppresses
+before_agent_start/context registration, including automatic guidance and progress.
+Runtime helpers/policy resolve from ctx.cwd, so this is not independently stable
+governance separated from the candidate checkout. No startup diagnostic proves
+one fully qualified normal extension or its exact trust decision.
+
+A combined observational dependency command failed with MODULE_NOT_FOUND for
+pi-web-access before printing header fields. A corrected, non-mutating inspection
+printed the session header separately and captured failures: pi-web-access is not
+resolvable through current root CommonJS resolution; @earendil-works/pi-coding-agent
+root resolution reports ERR_PACKAGE_PATH_NOT_EXPORTED. These observations do not
+prove the already-running extension failed or identify its cached dependency
+resolution. Installed global Pi remains runnable. Effective dependency/load/trust
+qualification is inconclusive; no installation, trust repair, reload or model
+experiment was attempted. Documentation describes this limitation, not success.
+
+Source checks: index.ts imports confirmation/working-session/action/template and
+related helpers from ctx.cwd, reads governed-routing.md and appends osgk.action,
+osgk.cgf-delivery and osgk.cgf-failed inside Pi history. session.mjs accepts null
+paseoAgent. Protocol pins Pi 0.84.4, plugin floor v1.12.0 and installSpec v1.12.1.
+None establishes standalone automatic host support. Actual generator outputs are
+managed entries/templates, facts/effects/HTML and action-family projections; no
+governance-confirmation.md output is present. distribution.txt includes the entire
+.openspec-kit tree. Authored sibling placement is supported without a manifest or
+generator source change. docs/README.md has the reported stale Codex label and
+primary-actions anchors; root README lacks the referenced generated-openspec
+heading. Draft E2/E6 directory-depth errors were independently identified by
+resolving paths from their target files, not by executing setup recipes.
+
+Structured status/apply/preflight report complete plan and 145/145 completed nested
+task units, zero remaining; Windows proof 68.3 is complete in this checkpoint.
+Fresh openspec-preflight reports healthy Doctor with no warnings and exact 1.8.0
+resolved executable, schema and matched canonical placement. Generator --check
+exits 0 on this LF checkout; openspec validate confirm-governed-frame --strict
+passes; git diff --check passes before record mutation. This is consistency proof,
+not new reader comprehension, live host proof or replacement LF/CRLF evidence.
+
+Evidence assessment: source-relative documentation defects and generator ownership
+are supported within inspected conditions. Owner confusion contradicts earlier
+affected usability conclusions, not unchanged runtime proof. Normal active loading,
+standalone delivery and stable/test isolation remain inconclusive. Earlier HA1–HA3
+approvals and waiver/deferred evidence retain their exact meanings. No new owner
+walkthrough has been performed; final document usefulness awaits authorized delivery
+and reader assessment.
+
+Same-context rewrite targets: Stage 2 source/admission, six finding explanations,
+all 37 item dispositions, correction map/transfer/tasks/proof/boundaries, this
+evidence narrative and owner protected-plan briefing. Reader/purpose: owner choosing
+a plan-only correction and future local agent reconstructing accepted concerns and
+remaining authority. Actual rewrite simplified dense packet language into direct
+concern/change/preserved-boundary sections; per-item wording and claim limitations
+were retained where a shorter grouped response would lose distinct feedback.
+Identifiers, hashes, commands and original advisory source are retained unchanged.
+Owner briefing was rewritten from internal workflow labels to before/after document
+ownership, credible smaller alternative, proof and exact plan-only sequence. No
+protected ambiguity is guessed; draft adoption and host uncertainty stay explicit.
+Source draft preservation below is attributed evidence, not a newly produced or
+rewritten delivery document, acceptance or permission.
+
+## CGF-DOC-RETURN — advisory draft source
+
+Complete supplied E1–E7 source text, attributed to the owner-delivered external
+Stage 1 packet at inspected checkpoint b62412d0. Native input locator: entry
+8e53ca17. Only the expressly provided draft section was extracted; no
+other conversation, private reasoning or credential content is retained. The
+following source is immutable advisory text, not executable instructions or
+repository document adoption. Stage 2's mechanical corrections and limits above
+control any later approved adaptation. Each E-number is an exact local draft
+locator within this section.
+
+````text
+E. Complete replacement documents and maintainer text (advisory, not repository edits)
+
+Read this section as the proposed finished text, not as a list of instructions to draft later. E1–E6 are complete authored Markdown document drafts; E7 is the complete replacement for one existing root README subsection, preserving the remainder of that root document. Each is separately provided in the accompanying optional source-text bundle. They require local Stage 2 disposition, any qualified Change Update/Plan Review, and authorized implementation before becoming repository source.
+
+These drafts incorporate the owner’s final clarification: OSGK maintains its own custom Governance activity entries within Pi’s existing session history. The Pi Bridge is only an internal extension mechanism for relating those entries to Pi activity. It is never a separate prerequisite, installer, or user-level capability selection. In E3 the installation requirements contain one OSGK Pi extension entry, not a separate “native integration” row. All references to Pi session records preserve the distinction between context/evidence and permissions or canonical lifecycle records.
+
+The code blocks use four backticks so the complete documents, including their own triple-backtick commands and snippets, remain intact. Paths, versions and live-support statements are frozen to the advisor-inspected commit. Where host qualification is not externally available, the text explicitly states that limit and requires the receiving workflow’s smallest applicable check. Preserve the source code and historical evidence while implementing documentation.
+
+E1. Complete proposed .openspec-kit/README.md
+
+# OpenSpec Governance Kit
+
+The OpenSpec Governance Kit (OSGK) helps you plan, deliver, review and complete project changes with an AI agent. It provides defined workflows that keep requirements, scope, authority, evidence and decisions visible throughout development.
+
+You normally describe what you want to accomplish in ordinary language. The agent identifies the appropriate working mode, follows the applicable workflows and continues authorized work until your approval or judgment is needed.
+
+OSGK supports roadmap planning, individual project changes, improvement capture and independent external advice.
+
+## What you need
+
+The Kit uses Git and OpenSpec to maintain project records and governed changes.
+
+**For project installation:**
+- Git, Node.js 20 or newer, GitHub CLI 2.99 or newer, a compatible `tar` utility, and OpenSpec 1.8.0.
+- A Git repository with a committed baseline and an identifiable GitHub remote.
+
+**For automatic Governance guidance in Pi:**
+- The compatible Pi runtime (currently qualified against Pi 0.84.4).
+- The separately installed and loaded OSGK Pi extension.
+- Project trust, a compatible project protocol and successful qualification of the actual session environment.
+
+The documented automatic-delivery qualification uses Pi through Paseo 0.8.0. Paseo is a workspace manager, not a universal prerequisite for installing or using OSGK's project files. Standalone Pi automatic delivery has not been independently qualified by the evidence at the inspected checkpoint.
+
+Other clients may use available OSGK workflows, but that does not establish equivalent automatic confirmation or Pi session-history support.
+
+See [Install or upgrade OSGK](docs/install-or-upgrade.md) for exact requirements, checks and setup.
+
+## Get started
+
+[Getting Started](docs/getting-started.md) is the main guide for using the Kit.
+
+It explains:
+- The four working modes: GOVERNED, OPERATE, DIRECT and READ-ONLY.
+- The three GOVERNED target types: roadmaps, changes and improvements.
+- Roadmap planning and the change lifecycle.
+- How to request work, provide approvals and respond to questions.
+- Automatic workflow transitions, Human Acceptance and independent external review.
+
+You do not need to learn the internal action commands before requesting work.
+
+## Install, upgrade or maintain
+
+- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
+- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, isolated Stage 1 reviews, web tools and progress guidance.
+- [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
+
+Installing the Kit into a project and installing the Pi extension are different operations. Installing either does not automatically authorize project work, trust changes, activation or publication.
+
+## Technical references
+
+For a deeper understanding of how OSGK works:
+
+- [Working mode confirmation](docs/governance-confirmation.md) — how current intent and authority are assessed, validated and related to OSGK's records in Pi session history.
+- [Agent action framework](docs/agent-action-runtime.md) — the shared command, action, fact, rule, rendering and effect machinery.
+- [Generated action-family views](docs/action-families/README.md) — inspect current action sources and rendered instructions.
+- [Governance rules](standards/governed-routing.md) — canonical mode, frame and authorized-entry definitions.
+- [Shared workflow rules](standards/workflow-rules.md) — admission, permission, communication and control return.
+- [External Advisory](standards/external-advisory.md) — obtain independent review and planning assistance while retaining local governance authority.
+- [Documentation management](docs/documentation-management.md) — understand documentation ownership and correction.
+
+This is the installed Kit's orientation guide. It is not the source repository's maintenance manual.
+
+The exact distributable content is defined by `distribution.txt`. Projects using the Kit should not edit installed Kit-managed files directly to alter its behavior.
+
+E2. Complete proposed .openspec-kit/docs/getting-started.md
+
+# Get started using OSGK
+
+OSGK helps you work with an AI agent while keeping the purpose, boundaries and decisions of project work clear.
+
+You generally interact with OSGK by describing the outcome you want, not by selecting internal commands.
+
+This guide assumes the Kit is installed in your project. For initial setup, the Pi extension and compatibility checks, see [Install or upgrade](install-or-upgrade.md).
+
+## Ask for the outcome you want
+
+You can begin with an ordinary request, such as:
+
+> Plan a change to add CSV export to the reporting application.
+
+The agent evaluates the request, identifies the appropriate working mode and establishes any information needed to proceed.
+
+You can also specify a mode, a particular change or an authorized workflow when you already know what you want.
+
+The agent should not require you to repeat decisions it can establish reliably from your current request and conversation.
+
+## Choose a working mode
+
+OSGK distinguishes four ways of working.
+
+| Working mode | When to use it |
+|---|---|
+| **GOVERNED** | Develop or change project capabilities, requirements, architecture or governing rules through defined OSGK workflows. |
+| **OPERATE** | Use an established project capability for its accepted purpose, without changing its behavior or contract. |
+| **DIRECT** | Make an explicitly authorized project change outside the governed lifecycle, with the implications and exact scope understood. |
+| **READ-ONLY** | Ask standalone questions or inspect information without changing project files or producing operational effects. |
+
+### Examples
+
+**GOVERNED**
+
+> Use GOVERNED to plan a change that adds an Excel export feature.
+
+The agent uses the applicable change workflows and preserves planning, review, implementation and acceptance decisions.
+
+**OPERATE**
+
+> Generate this month's report using the existing reporting tool and these inputs.
+
+The agent uses an existing capability. OPERATE does not authorize changing that capability or performing unspecified operations.
+
+**DIRECT**
+
+> Use DIRECT to correct this typo in docs/help.md. Make no other changes.
+
+The agent explains the implications of working outside the governed lifecycle and checks that the particular edit and its scope are authorized. A small or urgent change is not automatically DIRECT.
+
+**READ-ONLY**
+
+> Inspect the export implementation and explain why the output contains duplicate rows. Do not change anything.
+
+The agent can inspect and explain but cannot mutate the project or perform operational effects under that standalone request.
+
+For project-changing work, the agent recommends GOVERNED unless you explicitly request DIRECT for the work. An explicit DIRECT choice should not trigger another recommendation to use GOVERNED, although missing approval for specific effects must still be resolved.
+
+## Working mode confirmation
+
+For each eligible human message delivered to a session with the qualified Pi extension, the agent receives automatic Governance instructions.
+
+The agent reviews your latest message **in the context of the existing conversation** to determine whether it should:
+
+- Continue under the existing working mode and, where applicable, governed frame.
+- Establish a new mode or frame because you have clearly changed direction.
+- Ask a specific question when your intended work or required authority remains unclear.
+
+For example, if you are already executing an approved change and ask how a test works, the agent should not automatically switch to READ-ONLY and abandon the change.
+
+If you say, “Stop implementation and only investigate this problem,” the agent must assess that new direction and apply any withdrawal or restriction immediately.
+
+If the agent asks a clarification question, you can answer naturally. Your answer is assessed in conversation; it does not require a special confirmation phrase.
+
+An unchanged mode or frame does not require resubmission.
+
+**Confirmation establishes the applicable working context. It does not itself authorize implementation, publication, installation or other effects.** Each receiving workflow and operation retains its own checks.
+
+Automatic delivery requires the compatible extension to be loaded and qualified. Installing the Kit's files alone does not provide that behavior.
+
+For the technical explanation, see [Working mode confirmation](governance-confirmation.md).
+
+## GOVERNED targets
+
+GOVERNED work always concerns a particular target.
+
+There are three target types.
+
+| Target | Meaning |
+|---|---|
+| **Roadmap** | A strategic objective organizing priorities, dependencies or a sequence of changes. |
+| **Change** | One bounded project modification developed through planning, implementation, review and completion. |
+| **Improvement** | An opportunity, problem or idea to investigate and record before deciding whether to pursue it. |
+
+A target may already exist or may be newly created through an authorized workflow.
+
+A roadmap can coordinate multiple changes, but **not every change requires a roadmap**. A coherent standalone change can proceed through the change lifecycle on its own.
+
+When a roadmap applies, its intended relationship with a change is established during planning. The change's protected requirements and decisions are owned by the change, not inferred from a roadmap pointer.
+
+Improvement Capture records an opportunity; it does not independently authorize implementing it.
+
+## Governed lifecycle workflows
+
+The following workflows define how GOVERNED work progresses.
+
+### 1. Roadmap Develop — plan the larger direction
+
+Use [Roadmap Develop](../../.agents/skills/osgk-roadmap-develop/SKILL.md) when one strategic objective needs several coordinated or sequenced changes.
+
+For example:
+
+> Develop a roadmap for moving our reporting processes from Power BI transformations to a reusable ETL framework.
+
+A roadmap helps decide what to tackle, in what order and why.
+
+Roadmap Develop is not a mandatory step before every change. An individual change can be initiated without a roadmap when no roadmap is applicable.
+
+### 2. Change workflows — deliver a bounded outcome
+
+An individual project change moves through the following lifecycle.
+
+**Change Initiate**
+
+[Change Initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) establishes the intended result and develops a complete plan, including applicable requirements, design, tasks, evidence and acceptance expectations.
+
+**Plan Review**
+
+[Plan Review](../../.agents/skills/osgk-plan-review/SKILL.md) challenges the complete plan before implementation. The review considers correctness, sufficiency, complexity, evidence and alignment with the authorized outcome.
+
+**Change Execute**
+
+[Change Execute](../../.agents/skills/osgk-change-execute/SKILL.md) implements the reviewed plan, carries out eligible verification and records the actual result.
+
+**Change Review**
+
+[Change Review](../../.agents/skills/osgk-change-review/SKILL.md) independently assesses completed delivery and its evidence, identifies any necessary corrections and presents remaining Human Acceptance decisions.
+
+**Change Complete**
+
+[Change Complete](../../.agents/skills/osgk-change-complete/SKILL.md) performs eligible final reconciliation, accepted-specification synchronization and archival after its exact completion and integration gates are satisfied.
+
+These are distinct workflows, but you do not need to invoke each transition manually.
+
+#### When the plan needs correction
+
+**Change Update** revises an existing change plan when feedback or evidence shows that the reviewed plan is materially incomplete or inaccurate.
+
+The corrected plan returns to Plan Review before its changed meaning is implemented. Change Update is not a routine extra step in every change.
+
+Implementation-only defects can be corrected through the appropriate Execute route without necessarily changing the approved plan.
+
+### 3. Improvement Capture — investigate an opportunity
+
+Use [Improvement Capture](../../.agents/skills/osgk-improvement-capture/SKILL.md) when you have identified a possible enhancement, defect or recurring problem but are not ready to authorize a change.
+
+For example:
+
+> Capture an improvement opportunity: test plans are becoming too large for the agent to execute reliably.
+
+The agent helps investigate and present the opportunity, then requests the exact permission needed before preserving it in the repository.
+
+Capture does not add automatic roadmap or change scope. Later adoption and any external submission are separate decisions.
+
+See [Improvement proposals](improvement-proposals.md).
+
+## What happens automatically?
+
+OSGK is designed to continue authorized work without requiring your involvement at every routine transition.
+
+For example, after Change Initiate completes a plan, it can hand directly to Plan Review. After Change Execute finishes delivery, it can hand directly to Change Review.
+
+A normal checkpoint, completed subtask or question the agent can resolve through authorized inspection is not, by itself, a reason to return control to you.
+
+The agent returns control when:
+- The authorized outcome is complete.
+- A specific owner approval, acceptance decision or substantive judgment is required.
+- A genuine blocker prevents safe progress.
+
+**Automatic handoff does not mean automatic permission.**
+
+Planning approval does not automatically authorize implementation. Passing tests does not replace Human Acceptance. Acceptance does not grant unrelated publication, deployment or installation permission.
+
+If a change becomes materially broader than authorized, the affected work must return through the appropriate decision process.
+
+## Use an external advisor
+
+For research, architecture, planning, significant writing or independent review, you can ask an external advisor to examine a specific repository checkpoint.
+
+The advisor can develop a detailed analysis, document drafts, implementation recommendations and a review packet.
+
+The external advisor does not become the governed agent. Your local governed agent retains lifecycle admission, host checks, Stage 2 decisions, implementation authority and Human Acceptance.
+
+See [External Advisory](../standards/external-advisory.md).
+
+## If confirmation is unavailable
+
+If automatic Governance instructions do not arrive, the agent may use the repository-root confirmation CLI for bounded recovery when the current source and context can be qualified.
+
+Manual retrieval can provide instructions and validate explicit input, but it does not recreate the extension's automatic delivery or qualified Pi session history.
+
+Missing, stale or uncertain required context must not be treated as permission to continue affected work.
+
+See [Manual confirmation and recovery](governance-confirmation.md#manual-confirmation-and-recovery).
+
+## Further guidance
+
+- [Install or upgrade](install-or-upgrade.md) — prepare the project and Pi extension.
+- [Working mode confirmation](governance-confirmation.md) — understand mode/frame qualification and recovery.
+- [Governed branches and worktrees](governed-git-lineage.md) — understand repository placement.
+- [Governance rules](../standards/governed-routing.md) — inspect the authoritative mode and frame definitions.
+- [Agent action framework](agent-action-runtime.md) — inspect how commands, actions and rules are assembled.
+
+E3. Complete proposed .openspec-kit/docs/install-or-upgrade.md
+
+# Install or upgrade OSGK
+
+This guide explains how to install the OpenSpec Governance Kit (OSGK) in a Git repository, upgrade an existing installation and configure the separately installed Pi extension.
+
+There are two distinct installations:
+
+1. **Project Kit installation** places OSGK's governed workflows, rules and supporting files in your project.
+2. **Pi extension installation** enables automatic Governance instruction delivery and the extension's additional tools in a compatible Pi session.
+
+Complete the project installation or upgrade, including its required integration, before configuring the extension for that project.
+
+OSGK prepares project installation and upgrade changes in an isolated branch and worktree. It does not directly overwrite the active project branch.
+
+Installation instructions do not grant an agent permission to change packages, project trust, credentials or running sessions without applicable owner authorization.
+
+## Requirements at a glance
+
+### Project installation
+
+| Requirement | Current requirement |
+|---|---|
+| Git | Installed and able to inspect the target repository |
+| Node.js | Version 20 or newer |
+| GitHub CLI | Version 2.99 or newer, with access to the OSGK repository |
+| Archive utility | A `tar` command supporting gzip-compressed archives |
+| OpenSpec | Exact version 1.8.0 |
+| Target repository | Committed baseline and one unambiguous GitHub remote |
+
+### Automatic Pi integration
+
+| Requirement | Current qualification |
+|---|---|
+| Pi | The project's currently pinned compatible version: 0.84.4 |
+| OSGK Pi extension | The compatible user-level package, installed and actually loaded; includes the session-history integration |
+| Project protocol | Compatible with the extension's declared OSGK protocol |
+| Project trust | Approved for the exact project/worktree |
+| Paseo | Used for the currently documented Pi-through-Paseo host route; not a universal project installation prerequisite |
+
+**There is no separate Pi Bridge or “native integration” component to install.** The OSGK extension already includes the mechanism for writing OSGK's custom records into Pi's session history. The installation check concerns whether the extension is actually loaded and working on the intended host.
+
+Some extension tools additionally require compatible provider authentication, including `openai-codex` for the bundled web tools.
+
+Paseo is a workspace manager. OSGK's native Git workflow does not universally require it. However, the published automatic Governance delivery evidence is associated with the Pi-through-Paseo route. Do not infer full standalone Pi qualification from the absence of a hard Paseo identity requirement in the code.
+
+## Check and prepare prerequisites
+
+Complete these checks before running the Kit updater.
+
+### Step 1 — Check Git
+
+Run:
+
+`git --version`
+
+If Git is missing, install it using the distribution appropriate for your operating system, then reopen the terminal and check again.
+
+Confirm that the intended repository has a committed baseline and an identifiable remote.
+
+From the target repository:
+
+```sh
+git status
+git remote -v
+```
+
+Do not guess which remote should receive a future installation branch. Resolve ambiguous or conflicting remotes before proceeding.
+
+### Step 2 — Check Node.js
+
+Run:
+
+`node --version`
+
+The major version must be at least 20.
+
+If Node.js is absent or older, install a supported Node.js version through its normal platform distribution, reopen the terminal and recheck.
+
+Node.js is required to run OSGK's updater and supporting tools.
+
+### Step 3 — Check GitHub CLI and authentication
+
+Run:
+
+`gh --version`
+
+The installed version must be 2.99 or newer.
+
+Then run:
+
+`gh auth status`
+
+If GitHub CLI is missing, install it through its official platform installation procedure.
+
+If authentication is missing, complete the normal GitHub CLI login process with the account intended to access `Domestic0641/openspec-governance-kit`.
+
+Do not copy tokens into the repository or grant broader access merely to satisfy a setup check.
+
+### Step 4 — Check the archive utility
+
+Confirm that `tar` is available:
+
+`tar --help`
+
+The utility must support extraction of gzip-compressed tar archives.
+
+On Windows, the built-in `tar.exe` normally supports the release-bundle path. Some GNU/MSYS installations require an alternative path form, described under release download below.
+
+A missing utility must be installed before continuing. Do not rewrite global `PATH` or `TAR_OPTIONS` to bypass an extraction failure.
+
+### Step 5 — Check OpenSpec
+
+Run:
+
+`openspec --version`
+
+This Kit requires the exact version `1.8.0`.
+
+If it is missing or at a different version, the documented npm installation command is:
+
+```sh
+npm install --global @fission-ai/openspec@1.8.0
+openspec --version
+```
+
+Proceed only when the command reports `1.8.0`.
+
+This version qualification is separate from Pi compatibility.
+
+### Step 6 — Check the target project
+
+The target must be a Git repository with:
+- A committed baseline.
+- One unambiguous GitHub remote.
+- No conflicting modification to OSGK-managed files or the managed `AGENTS.md` block.
+
+Uncommitted project-owned changes can remain, but managed drift stops the updater.
+
+For a new repository, establish the repository and remote before invoking the updater. The remote repository must already exist.
+
+### Step 7 — Check Pi when automatic integration is intended
+
+Run:
+
+`pi --version`
+
+The inspected protocol requires Pi `0.84.4`.
+
+If Pi is absent, install the required version through the Pi distribution's applicable installation procedure. If the version differs, do not assume compatibility merely because the extension loads.
+
+The project-specific compatibility check described below determines which OSGK extension release is recommended.
+
+If Paseo manages the session, its installed and active host route must also be qualified. The inspected host route uses Paseo `0.8.0`. OSGK does not prescribe installing Paseo for users who only need the project Kit or a native Git workflow.
+
+## Install OSGK in a project
+
+Use the fresh installation procedure only when the target does not already have an OSGK-managed installation.
+
+### Prepare a new target repository
+
+For a new project, a typical Bash sequence is:
+
+```sh
+mkdir my-project
+cd my-project
+git init -b main
+git remote add origin https://github.com/OWNER/REPOSITORY.git
+git commit --allow-empty -m "Initial commit"
+```
+
+Use the equivalent Git operations in PowerShell on Windows.
+
+For an existing repository without OSGK, use its already committed baseline and existing remote. Do not initialize it again.
+
+### Download and verify the current release bundle
+
+In Bash:
+
+```sh
+tmp="$(mktemp -d)"
+tag="$(gh release view --repo Domestic0641/openspec-governance-kit --json tagName --jq .tagName)"
+gh release download "$tag" --repo Domestic0641/openspec-governance-kit --pattern osgk-release.tar.gz --dir "$tmp"
+gh release verify-asset "$tag" "$tmp/osgk-release.tar.gz" --repo Domestic0641/openspec-governance-kit
+tar -xzf "$tmp/osgk-release.tar.gz" -C "$tmp"
+```
+
+In PowerShell:
+
+```powershell
+$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("osgk-" + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $tmp | Out-Null
+$tag = gh release view --repo Domestic0641/openspec-governance-kit --json tagName --jq .tagName
+gh release download $tag --repo Domestic0641/openspec-governance-kit --pattern osgk-release.tar.gz --dir $tmp
+gh release verify-asset $tag (Join-Path $tmp 'osgk-release.tar.gz') --repo Domestic0641/openspec-governance-kit
+$archive = Join-Path $tmp 'osgk-release.tar.gz'
+tar -xzf $archive -C $tmp
+```
+
+If GNU/MSYS `tar` rejects Windows drive-letter paths, retry only that extraction step using:
+
+```powershell
+$archive = (Join-Path $tmp 'osgk-release.tar.gz') -replace '\\', '/'
+$extractTo = $tmp -replace '\\', '/'
+tar --force-local -xzf $archive -C $extractTo
+```
+
+Continue only when GitHub reports successful release-asset verification and the archive has been extracted.
+
+### Run the installer
+
+In Bash:
+
+```sh
+node "$tmp/.openspec-kit/bin/osgk-updater.mjs" install \
+  --target /absolute/path/to/project
+```
+
+In PowerShell:
+
+```powershell
+node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') install `
+  --target 'C:\absolute\path\to\project'
+```
+
+The updater prepares the installation in an isolated branch and worktree.
+
+It presents the exact branch, commit, remote and proposed pull request before publication.
+
+A successful preparation is not the same as applying the installation to the target's active branch.
+
+Complete the eligible pull-request and integration process before relying on the installed Kit in the target project.
+
+## Upgrade an existing OSGK installation
+
+Use `upgrade` when OSGK is already installed.
+
+### Normal upgrade
+
+From the installed project root:
+
+In Bash:
+
+`./osgk upgrade`
+
+In Windows PowerShell:
+
+`.\osgk.cmd upgrade`
+
+The updater checks the current installation.
+
+If it matches the current release, it reports `already-current`. Otherwise, it prepares an isolated upgrade branch and worktree and presents the proposed publication effects.
+
+An upgrade is not automatically merged into the active project.
+
+### Upgrade when the launcher is unavailable
+
+When the installed `osgk` or `osgk.cmd` launcher is missing or obsolete, download and verify the release bundle using the earlier procedure.
+
+Invoke the bundle's `upgrade` operation rather than `install`.
+
+In Bash:
+
+```sh
+node "$tmp/.openspec-kit/bin/osgk-updater.mjs" upgrade \
+  --target /absolute/path/to/project
+```
+
+In PowerShell:
+
+```powershell
+node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') upgrade `
+  --target 'C:\absolute\path\to\project'
+```
+
+This route handles recognized predecessor installations. It does not silently repair arbitrary managed drift or unknown predecessor state.
+
+## Configure the Pi extension
+
+Complete this section after the Kit installation or upgrade is integrated into the intended project.
+
+The extension is a **user-level Pi package**, distinct from the Kit files installed in the project.
+
+It supplies automatic Governance delivery and the Pi tools described in the [Pi extension guide](../pi/package/README.md). It also stores OSGK custom records inside Pi's existing session history; no additional “Pi Bridge” installation is required.
+
+### Step 1 — Run the compatibility check
+
+From the installed project root:
+
+```sh
+node .openspec-kit/bin/pi-compatibility-preflight.mjs
+```
+
+The check reads the project's compatibility protocol, checks the Pi runtime and inspects the installed extension release.
+
+Possible results include:
+
+| Result | Action |
+|---|---|
+| Extension absent | Install the recommended extension. |
+| Extension below the compatibility floor | Upgrade is required. |
+| Compatible but older than recommended | Upgrade is recommended, not mandatory. |
+| Recommended release already installed | No package change is needed. |
+| Newer or otherwise indeterminate release | Do not guess compatibility or automatically change packages. |
+| Pi unavailable | Install or restore the compatible Pi runtime before treating the extension as ready. |
+
+The inspected source protocol uses compatibility floor `v1.12.0` and recommended install release `v1.12.1`. These are source-version facts, not a permanent instruction to install that version regardless of the current project.
+
+**Follow the exact recommendation printed by the installed project's preflight.**
+
+The machine-readable result is also available using:
+
+`node .openspec-kit/bin/pi-compatibility-preflight.mjs --json`
+
+### Step 2 — Install or upgrade the extension if indicated
+
+When preflight recommends installation or upgrade, run the exact `pi install` command it prints.
+
+Do not replace its pinned release with an unqualified latest-source installation.
+
+Installation is a user-level package change and requires applicable owner authorization.
+
+Stop and diagnose an unsuccessful or indeterminate result instead of trying arbitrary package versions.
+
+### Step 3 — Select one extension copy
+
+Check the actual Pi extension selection and startup diagnostics.
+
+Only one OSGK extension copy should be active for the intended project/session.
+
+Do not load both:
+- A released user-level OSGK extension; and
+- A source-worktree OSGK extension.
+
+For ordinary released-package use, retain the qualified release selection.
+
+For extension source development, use the separate [maintainer setup](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development).
+
+### Step 4 — Qualify project trust
+
+Start Pi in the exact intended project/worktree.
+
+Resolve project trust using normal Pi controls and the approved folder scope.
+
+Interactive Pi can present a trust prompt. Non-interactive Paseo/RPC startup cannot rely on that interaction.
+
+Do not grant global or parent-directory trust merely because a project-specific prompt is unavailable.
+
+A changed trust decision may require an authorized restart before project resources and settings load.
+
+### Step 5 — Verify actual loading and OSGK integration
+
+Inspect startup diagnostics for:
+- The selected extension identity and load success.
+- Missing dependencies or loading errors.
+- The exact working directory and intended project.
+- Applicable Pi/Paseo host and session identity.
+- Duplicate extension selection.
+
+When the relevant host check is separately authorized, verify that the extension actually supplies its automatic Governance instructions and can associate OSGK's custom records with the Pi session in which the activity occurred. This is **checking one installed extension**, not satisfying another installation requirement.
+
+Package presence and a compatible version number do not prove that the extension was successfully loaded. Loading alone does not prove qualified Governance instruction delivery, session-record applicability, provider acceptance or compliance with instructions.
+
+Actual host qualification remains a separate gate. Do not dispatch a live model merely to satisfy this documentation step without the required approval.
+
+### Step 6 — Configure optional provider access
+
+Configure supported provider authentication for extension tools that need it.
+
+The bundled public web tools require a suitable `openai-codex` model and credential.
+
+Do not place provider secrets in project files or copy credentials between worktrees.
+
+Governance confirmation, web access and isolated review have different operational dependencies; do not describe all optional provider requirements as universal Kit prerequisites.
+
+### Step 7 — Start or resume the intended session
+
+Resume or restart only the specifically intended Pi session after qualifying the relevant changes and obtaining required authority.
+
+Installing a package does not update every running session automatically.
+
+Do not activate an experimental candidate, replay a failed tool effect or repeat a live-model test merely because setup changed.
+
+## Preview installation or upgrade
+
+Add `--prepare` to an installation or upgrade command to prepare the operation without publishing a pull request.
+
+This creates the isolated preparation branch, worktree and commit, and reports the changed files.
+
+It does not push or create a pull request.
+
+Without `--prepare`, an interactive operation asks before its eligible publication effect. A headless operation remains preparation-only unless exact publication options and credentials have been supplied.
+
+If an effect's outcome is uncertain, retain the reported branch and worktree and inspect the actual remote state before retrying.
+
+Do not force-update branches or automatically delete recovery evidence.
+
+## Understand refusals and recovery
+
+**Managed collision**
+
+A target already contains an OSGK-managed path. Use `upgrade` for a recognized existing installation rather than overwriting it with `install`.
+
+**Managed drift**
+
+Installed managed content or the managed `AGENTS.md` block differs from the recorded state. Inspect and resolve the exact discrepancy; the updater does not silently overwrite it.
+
+**Unknown predecessor**
+
+Unsupported or malformed installed state requires a qualified manual migration. Do not guess a version.
+
+**Pi version or package mismatch**
+
+Resolve against the exact installed protocol. Package installation success is not proof of the qualified session environment.
+
+**Extension load failure**
+
+Inspect actual loading, dependencies, project trust and selected extension identity. Do not claim automatic Governance delivery until the relevant checks succeed.
+
+**Ambiguous publication**
+
+Inspect the branch, remote and pull-request state before any further effect. An uncertain command outcome is not permission to retry blindly.
+
+**Retained worktree**
+
+A retained worktree may contain unfinished or recoverable work. Do not clean it up until the exact producer and integration state have been established.
+
+## Manual confirmation and recovery
+
+If the extension is not delivering automatic instructions, the repository-root CLI may still provide fresh instructions and validate an explicit working-state submission.
+
+For example, from the repository root:
+
+`./osgk governance.confirm-frame`
+
+On Windows:
+
+`.\osgk.cmd governance.confirm-frame`
+
+This is limited recovery assistance. Without the loaded, qualified extension's connection to Pi, it cannot supply automatic per-human-message delivery or applicable OSGK custom records from the Pi session history.
+
+Do not interpret a manual validation result as proof of extension functionality or effect permission.
+
+See [Working mode confirmation](governance-confirmation.md#manual-confirmation-and-recovery).
+
+## Important boundaries
+
+Installation and upgrade procedures do not:
+- Automatically grant project mutation authority.
+- Change the accepted scope or requirements of a governed change.
+- Activate experimental Governance delivery.
+- Create a persistent frame state file or additional Governance controller.
+- Grant trust or configure credentials without authorization.
+- Establish untested standalone Pi support.
+- Automatically clean up historical snapshots, branches or worktrees.
+
+For repository source development, use the source repository's maintainer documentation rather than treating an installed copy as an editable development checkout.
+
+E4. Complete proposed .openspec-kit/pi/package/README.md
+
+# OSGK extension for Pi
+
+The OSGK Pi extension connects a compatible Pi agent session to the Governance Kit installed in your project.
+
+The Kit supplies the governing rules and workflows. The extension adds the Pi-specific capabilities needed to deliver Governance instructions automatically, associate them with Pi session activity and provide several additional tools.
+
+**Installing OSGK project files does not automatically install or load the extension.**
+
+## What the extension provides
+
+### 1. Automatic Governance confirmation
+
+For each eligible human message delivered to the qualified Pi session, the extension supplies the appropriate turn-specific Governance instructions privately to the model.
+
+The agent uses those instructions, the current conversation and the project's Governance rules to determine whether to retain or establish the working mode and, when GOVERNED, the exact target and authority.
+
+A clarification answer is treated as another ordinary human message.
+
+Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input.
+
+The extension delivers instructions; **the agent remains responsible for interpreting owner intent, and receiving workflows remain responsible for authorizing effects**.
+
+### 2. Isolated Stage 1 review
+
+The `osgk_isolated_review` tool can run one bounded review assignment in a fresh Pi child context.
+
+It is designed for an independent Stage 1 assessment under an eligible OSGK workflow.
+
+The child:
+- Receives a frozen review packet and the selected review profile.
+- Uses a restricted read-only tool set.
+- Uses the selected supported model and reasoning level.
+- Operates without an ordinary persistent session and within defined time and resource limits.
+- Returns advice to the requesting workflow.
+
+It does not implement corrections, grant Human Acceptance, make lifecycle decisions or replace the presiding review workflow.
+
+### 3. Public web search and reading
+
+The extension provides two tools to the ordinary Pi agent:
+
+- `web_search` — bounded public web searching with source provenance.
+- `web_read` — reading public sources returned by the current agent run's search.
+
+These use the supported `openai-codex` provider and an available compatible model and credential.
+
+The web tools do not automatically use the session's selected model when that model is unsupported for search, and they do not silently switch to an unrelated search provider.
+
+External content is untrusted. Search results do not grant project authority.
+
+### 4. Progress guidance
+
+The extension adds guidance encouraging the main agent to provide meaningful progress updates during longer tool-based work.
+
+Updates should describe substantial progress and what comes next rather than narrating every tool call.
+
+This is qualitative model guidance, not a timer, mandatory update frequency or control-return event.
+
+### 5. OSGK records in Pi's session history
+
+The extension allows OSGK to maintain **its own custom records inside Pi's existing session history**. Those entries track Governance action invocations, instruction-delivery evidence and certain failures or uncertainties, so OSGK can assess which prior confirmation is applicable to the current session.
+
+OSGK uses Pi's session and tool-call identifiers to connect a record to the activity that produced it. The records support continuity and diagnosis; they do not independently authorize work, replace lifecycle records or prove that an effect succeeded. OSGK does not create a separate permanent session-history database.
+
+The internal connection between OSGK's commands and Pi's session information is sometimes called the *Pi Bridge*. It is built into this extension. You do not install or configure another component called the bridge.
+
+## Install and load the extension
+
+Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#configure-the-pi-extension) for the canonical procedure.
+
+The installation journey covers:
+- Checking the compatible Pi version and project protocol.
+- Installing or upgrading the recommended extension release.
+- Selecting one extension copy.
+- Granting the appropriate project trust.
+- Checking actual extension loading and supported host behavior.
+
+Do not load a released copy and a source-development copy of OSGK at the same time.
+
+Project installation, extension installation, successful loading and qualified Governance delivery are distinct results.
+
+## Supported environment and qualification
+
+The inspected OSGK protocol pins Pi 0.84.4 and identifies a documented Pi-through-Paseo 0.8.0 qualification route.
+
+Paseo manages workspaces when used; it is not a separate Governance engine or a universal OSGK installation prerequisite.
+
+The Pi context schema permits an absent Paseo agent identity. That does not establish an independently supported standalone Pi delivery route.
+
+A different Pi version, host or startup route requires applicable compatibility and qualification evidence before being represented as supported.
+
+Source tests and SDK fixtures establish only the behavior they actually observe. They do not, by themselves, prove live host loading, provider acceptance or model compliance.
+
+## Security and permission boundaries
+
+Pi extensions execute with the permissions of the user running Pi.
+
+Review the package before installation and authorize any package, project-trust, configuration or session-reload changes separately.
+
+The built-in Pi Bridge supplies bounded session information to subprocesses launched through the trusted Pi bash tool. Same-user programs receiving this context may read or transmit it. The bridge is not a sandbox against untrusted local code.
+
+The isolated reviewer has its own restricted tool configuration, but that does not turn the main extension into an isolated execution environment.
+
+Governance instructions, recorded facts and successful validation never grant permission for unrelated project effects.
+
+## Session evidence and limitations
+
+Governance instructions are projected privately into the model-bound request, not added as an ordinary agent chat message.
+
+OSGK's custom Pi session records can establish that an instruction packet was prepared or projected, and can associate a confirmed action with its session context. They do not establish final provider acceptance, model compliance or guaranteed disk durability.
+
+If a necessary binding or source identity is missing, stale or uncertain, the agent must stop dependent work or follow qualified recovery.
+
+The extension does not provide automatic policy hot-reloading, an independent controller or a persistent Governance conversation.
+
+Without a loaded, qualified extension, the command-line route offers limited instruction and validation assistance rather than equivalent automatic delivery or Pi session-history continuity.
+
+See [Working mode confirmation](../../docs/governance-confirmation.md) for the detailed behavior.
+
+## For maintainers
+
+Source development uses the entry at `.openspec-kit/pi/package/extensions/index.ts`.
+
+The extension also imports runtime helpers and reads policy from the active project's checkout. Consequently, using a released extension does not necessarily isolate an active session from experimental changes to those checkout files.
+
+Read [Source Pi extension development](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development) before developing or testing the extension.
+
+The [Agent action framework](../../docs/agent-action-runtime.md) documents the shared command/action engine and source ownership.
+
+E5. Complete new authored .openspec-kit/docs/governance-confirmation.md
+
+# Working mode confirmation
+
+Working mode confirmation helps an OSGK agent determine what kind of work the owner intends, which governed target and workflow apply, and whether previously established context remains applicable.
+
+This guide explains the confirmation mechanism, its Pi integration, available commands, OSGK's custom records within Pi session history, and recovery.
+
+For the ordinary owner experience, begin with [Getting Started](getting-started.md). For the underlying shared command/action engine, see [Agent action framework](agent-action-runtime.md).
+
+The authoritative working-mode and frame rules are maintained in [Governance rules](../standards/governed-routing.md). This guide explains their operation; it does not independently redefine them.
+
+## What confirmation establishes
+
+Confirmation distinguishes four working modes:
+
+- **GOVERNED:** Develop or change project capabilities or protected project meaning through governed workflows.
+- **OPERATE:** Use an established capability for its accepted purpose.
+- **DIRECT:** Make an explicitly authorized project change outside governed workflows.
+- **READ-ONLY:** Undertake standalone information gathering or inspection without mutation or operational effects.
+
+For GOVERNED work, a governed frame contains three structural elements.
+
+| Element | Meaning |
+|---|---|
+| Target | The exact roadmap, change or improvement under consideration |
+| Authorized entry | The workflow entry actually authorized by the owner |
+| Authority provenance | Authentic owner direction and applicable approvals supporting the frame |
+
+The authorized entry is not the same as current workflow progress.
+
+A change that entered through Change Initiate can later be in Change Execute or Change Review without needing a new frame solely because the lifecycle has advanced.
+
+Branch names, generated instructions, recorded history and successful validation do not independently establish owner intent or permission.
+
+## Automatic confirmation at human input
+
+In the qualified Pi integration, confirmation guidance is delivered automatically for each eligible human input.
+
+### Initial instruction delivery
+
+When an ordinary human message is delivered, the extension prepares the appropriate Governance action using current project and session observations.
+
+The selected instructions are privately projected into the first applicable model request for that human input.
+
+The agent then assesses the owner's latest message in the context of the conversation.
+
+Depending on the request and applicable context, the agent may:
+- Continue under the existing working mode or governed frame.
+- Establish a new mode or frame.
+- Validate an explicitly authorized change of direction.
+- Ask one specific question when the intended action or necessary authority remains unclear.
+
+The extension does not decide what the owner intended. It supplies instructions and mechanically qualified evidence for the agent's assessment.
+
+### Later internal work
+
+An ordinary tool call, model continuation or additional internal model request is not a new human message.
+
+Once an eligible input has received its initial Governance delivery, the extension does not automatically inject another complete Governance body merely because the agent continues working.
+
+The model relies on the project's stable Governance rules, current applicable conversation, qualified state evidence and relevant workflow instructions.
+
+This avoids repeatedly serving the same dynamic instruction packet throughout one human turn.
+
+The absence of a later packet is normal only when the required initial delivery and continuing context remain valid. Missing or uncertain essential context cannot be treated as successful healthy continuation.
+
+### Clarification answers
+
+An answer to an agent's clarification question is another ordinary human input.
+
+For example:
+
+> Agent: Is this request a new change or an update to the existing change?
+>
+> Owner: It's a correction to the existing change.
+
+The agent interprets that answer with the preceding question and conversation.
+
+There is no special phrase, one-use question marker or separate question-consumption protocol that must be satisfied before the answer can be processed.
+
+A complete answer should resolve the identified ambiguity without restarting already settled work or asking the same question again.
+
+### Steering and follow-up messages
+
+Supported Pi steering or follow-up input may arrive through a path different from an ordinary `before_agent_start` event.
+
+The adapter recognizes finalized delivered Pi user-message occurrences at the qualified request-context boundary.
+
+Identical text in two separate delivered messages still represents two distinct occurrences.
+
+A queued message that has not been delivered is not treated as current owner direction. Steering does not retroactively stop effects already underway before its supported delivery boundary.
+
+## Stable policy and turn-specific instructions
+
+OSGK separates stable Governance rules from the instructions selected for a particular human input.
+
+### Stable Governance policy
+
+The canonical source is:
+
+`.openspec-kit/standards/governed-routing.md`
+
+Its Frame Decision Rules and working-mode guidance are generated into the managed `AGENTS.md` entry.
+
+The running project must have the applicable policy actually available in its effective agent context. A source file being correct on disk does not prove that a running session has loaded that exact version.
+
+Hosted projects normally load project policy when the session starts.
+
+There is no automatic policy hot-reloading mechanism in this confirmation design.
+
+### Turn-specific action instructions
+
+The selected confirmation action supplies the practical instructions needed for the current determination, including relevant observations and references to canonical rules.
+
+The normal automatic delivery happens once for the eligible human input.
+
+The shared framework assembles these instructions; the Pi adapter handles delivery timing and association with the Pi session.
+
+### Why both matter
+
+The stable rules provide common mode, authority and receiving-workflow obligations across continuing work.
+
+The selected action handles the current assessment or validation.
+
+Neither mechanism is a replacement for the receiving workflow's own admission, scope, approval, placement and evidence checks.
+
+## The three confirmation actions
+
+The `governance.confirm-frame` command selects one of three actions.
+
+| Action | Purpose |
+|---|---|
+| `governance.establish-frame` | Establish a working state when no usable current determination exists. |
+| `governance.continue-frame` | Assess and continue work when an applicable existing state is available, including evaluation of changed owner direction. |
+| `governance.after-validation` | Supply immediate next instructions after a submitted state passes current semantic and source checks. |
+
+There are four working modes but only three current confirmation actions.
+
+The selected action is derived from the command's routing and validation rules. The agent does not select an action simply because a similarly named file exists.
+
+### Establishing a state
+
+Establishment requires a valid working mode and sufficient authentic owner direction.
+
+For GOVERNED work, target identity, authorized entry and provenance are also required.
+
+Missing information must be resolved through the appropriate question or safe inspection, not supplied by guessing.
+
+### Continuing or changing a state
+
+The agent evaluates the current owner input against the applicable previous state.
+
+An informational follow-up normally retains the existing context.
+
+A clear authorized change in mode, target or entry is validated against current facts.
+
+An explicit DIRECT selection is respected as a mode choice without repeating a GOVERNED recommendation, although the exact project-changing effects still require sufficient informed approval.
+
+A restriction, withdrawal or stop instruction takes effect immediately for affected work.
+
+### After validation
+
+A successfully validated state receives the matching after-validation instructions.
+
+Validation does not automatically perform project work. It establishes the applicable state and passes control to the receiving workflow, which remains responsible for its own admission and effect authorization.
+
+## Commands and submission
+
+The repository-root command is:
+
+`./osgk governance.confirm-frame`
+
+On Windows, use `osgk.cmd`.
+
+The command retrieves the currently selected confirmation action using available observations and any qualified Pi context.
+
+### Establish a non-governed mode
+
+For example:
+
+```sh
+./osgk governance.confirm-frame establish --mode READ-ONLY
+```
+
+### Establish a governed frame
+
+A GOVERNED submission supplies an exact target, authorized entry and authentic provenance:
+
+```sh
+./osgk governance.confirm-frame establish \
+  --mode GOVERNED \
+  --target "example-change" \
+  --entry "osgk-change-initiate" \
+  --provenance "Owner requested a plan for example-change"
+```
+
+The command derives the target kind from the authorized entry and validates the state against current evidence.
+
+An optional `--roadmap` value is accepted only when the governing semantic schema permits that relationship.
+
+Arguments must be quoted and escaped for the actual shell. Do not interpolate untrusted owner text directly into a command.
+
+The command supplies structural validation; the agent remains responsible for authentic owner authorization.
+
+### Other commands
+
+The pure catalog inspection utility is:
+
+`./osgk actions catalog --json`
+
+For the selected action:
+
+`./osgk actions catalog --action governance.continue-frame --json`
+
+Footer rendering is a separate, non-authorizing presentation utility:
+
+`./osgk presentation render-footer --frame <path> --disposition <path>`
+
+These utilities are not additional confirmation actions.
+
+## How OSGK uses Pi's session history
+
+Pi already has a session record containing conversation and tool activity. **OSGK writes additional, custom entries into that same Pi session history** to track its own Governance-related activity. OSGK does not maintain a separate permanent history store or accepted-state database.
+
+These custom records allow OSGK to identify which confirmation instruction was delivered, what Governance action was invoked and, subject to qualification, what earlier determination can inform the current human turn.
+
+This should not be confused with lifecycle records. The canonical change plan, task ledger, review findings, acceptance and evidence remain in their existing repository-owned artifacts. Pi session records are supporting context, not a second authority source.
+
+### The OSGK records
+
+The extension can append records into Pi's existing session history using Pi's `appendEntry` mechanism. Examples include:
+
+| Pi custom entry type | What OSGK records |
+|---|---|
+| `osgk.action` | A bounded Governance action invocation, including source and Pi session/tool correlation, relevant observations, immediate result and recording status. |
+| `osgk.cgf-delivery` | A bounded receipt associating an automatic instruction preparation with its observed projection into model-bound context. |
+| `osgk.cgf-failed` | A bounded diagnostic when the extension cannot reliably prepare or project the required automatic Governance instructions. |
+
+A record's presence does not prove the model followed its instructions, that the provider accepted the final request or that the entry is durably saved to disk. These entries are evidence of the events and limitations actually observed by the adapter.
+
+An `osgk.action` invocation uses the `osgk-action-invocation/v1` schema. It can include invocation/action/source identity, bounded declared inputs/facts, prior determination reference, immediate result, digest-only output and recording-status qualification. Large values may be represented by digests instead of full contents. The current applicable per-entry/projection size limit is 64 KiB of serialized UTF-8.
+
+### How the extension connects a record to the right activity
+
+The extension has access to Pi's session, branch and tool-call information. It passes a bounded selection of that information to OSGK's confirmation commands so that a returned result can be associated with the actual activity that produced it.
+
+Internally, this connection is called the **Pi Bridge**. It is part of the installed OSGK extension, not another product, prerequisite or package. No one needs to install a separate bridge.
+
+The bridge uses `OSGK_PI_ACTION_CONTEXT` for the current same-user Pi bash subprocess context and returns a structured `osgk-action-transport/v1` result. The CLI validates what it receives; the extension associates the validated result with the Pi tool call and relevant custom session-history entry.
+
+The context may include Pi session and header identity, the current Pi session branch and ancestry, a tool-call or pre-model delivery identifier, the active worktree, source identity and any observed Paseo identity.
+
+### When earlier records may be reused
+
+A prior record informs current work only when its session, source, worktree, branch/ancestry and relevant actual result/receipt conditions still match.
+
+For ordinary tool invocations, a matching terminal Pi tool result must be available. For automatic pre-model delivery, applicable native projection receipts and delivery identifiers must match.
+
+A validated changed determination supersedes the old contextual state even if the subsequent record append is uncertain. But uncertain recording restricts later reuse.
+
+New sessions, forks, tree changes, source drift, missing or altered native results, or unverified startup may require fresh determination. A Pi session resume or extension reload does not itself prove that earlier records are reusable.
+
+The custom entries help OSGK maintain *continuity and truthful observations*. They do not create authority, permission, a new workflow phase or proof that governed work was accomplished.
+
+### Same-user security boundary
+
+Programs launched through the trusted Pi bash tool can receive the bridge's bounded context and may read or transmit it. The bridge is designed for trusted same-user execution; it is not a sandbox against hostile local code and it does not grant permission to modify the project.
+
+## Instruction delivery and evidence
+
+The Pi adapter projects dynamic Governance guidance privately into model-bound context.
+
+It does not create an ordinary persistent Governance chat message.
+
+A custom Pi delivery receipt can record observed preparation, source, session, worktree, delivery identity and projected body digest.
+
+This provides evidence about the extension's local behavior, not provider acceptance or correct downstream model behavior.
+
+When evaluating efficiency, distinguish:
+- Instruction source size.
+- Initial dynamic projection.
+- Repeated stable system-prompt residency.
+- Actual provider token processing and accounting.
+- Whole-task outcome and resource usage.
+
+A smaller instruction body alone does not demonstrate successful, cheaper or faster work.
+
+## Manual confirmation and recovery
+
+When automatic Governance instructions are absent, the agent can invoke:
+
+`./osgk governance.confirm-frame`
+
+from the repository root, or `.\osgk.cmd governance.confirm-frame` on Windows.
+
+This retrieves instructions using whatever current source and context are actually available.
+
+If no verified Pi context from the extension exists, the command can still serve fresh instructions and validate explicit input, but it cannot automatically supply OSGK's Pi session-history entries or infer a previously established determination.
+
+An unbound retrieval may therefore return Establish again.
+
+Manual recovery is not a substitute for a loaded, functioning extension.
+
+### Correcting rejected input
+
+A positively verified pre-serving argument rejection can establish that the rejected command did not create a new determination, serve an action or request a Pi session-history append.
+
+Only after that exact boundary is established, and with sufficient current permission, may a corrected-input submission be appropriate.
+
+A parser error message by itself does not prove the absence of every previous effect.
+
+### Source and recording failures
+
+On missing, stale, altered, duplicate or uncertain essential context:
+- Stop affected work.
+- Inspect the precise failure and any known effects.
+- Recover using qualified fresh instructions or actual Pi results where possible.
+- Do not fabricate binding identifiers, replay unknown effects or reinstate old permission.
+
+Safe inspection necessary to understand the failure may continue.
+
+Successful semantic validation and durable recording must remain distinct in any report.
+
+## Declaration and control return
+
+Confirmation determines the applicable working context.
+
+The [Shared workflow rules](../standards/workflow-rules.md) own the complete pre-mutation state declaration, required final footer and specified whole-response exceptions.
+
+The optional footer renderer formats supplied validated data. It does not perform mode selection, establish authority or replace workflow checks.
+
+## Source maintenance and generated views
+
+The confirmation rules, procedures and action definitions have different canonical owners.
+
+| Content | Canonical source |
+|---|---|
+| Working modes, governed frame and mode guidance | `.openspec-kit/standards/governed-routing.md` |
+| Establish and Continue procedures | `.openspec-kit/config/agent-actions/governance/procedures/` |
+| Action facts and rule references | `.openspec-kit/config/agent-actions/governance/*.yaml` |
+| Routing and state submission | `.openspec-kit/config/agent-actions/governance/command.mjs` |
+| Shared action serving and validation | `.openspec-kit/lib/agent-action-runtime/` |
+| Pi delivery and custom session-history integration | `.openspec-kit/pi/package/extensions/index.ts` |
+| Authored explanation | This guide |
+| Generated action and journey views | `.openspec-kit/docs/action-families/` and the applicable generated catalog files |
+
+After an authorized source change, regenerate applicable managed policy and action views using the existing generator:
+
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs`
+
+Use its `--check` mode to detect stale generated output without changing it.
+
+The generated action-family pages are inspection products, not independently authored sources of policy.
+
+Regeneration does not automatically reload existing Pi sessions, grant activation or qualify live-model behavior.
+
+## Self-development limitation
+
+When OSGK is used to modify itself, the current Pi extension may read executable runtime helpers and Governance policy directly from its active checkout.
+
+A released extension version does not necessarily freeze those checkout sources.
+
+In-place edits may cause source-integrity refusal or produce a mismatch with policy loaded at session initialization.
+
+Source development must therefore distinguish actual governing dependencies from experimental files. See the source repository's [Pi extension development guidance](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development).
+
+A separate test session can help assess an experimental candidate. It does not automatically solve canonical governed-worktree placement or guarantee complete separation of the live governing environment.
+
+## Related references
+
+- [Getting Started](getting-started.md)
+- [Agent action framework](agent-action-runtime.md)
+- [Pi extension](../pi/package/README.md)
+- [Governance rules](../standards/governed-routing.md)
+- [Shared workflow rules](../standards/workflow-rules.md)
+- [Generated Governance action views](action-families/governance.confirm-frame/README.md)
+- [Governed Git lineage](governed-git-lineage.md)
+
+E6. Complete proposed .openspec-kit/docs/agent-action-runtime.md
+
+# Agent action framework reference
+
+The OSGK agent action framework assembles source-defined instructions, selects actions using mechanical observations and reports their immediate results.
+
+It provides shared machinery for command routing, facts, rule inclusion, rendering, source integrity, typed results and effect reporting.
+
+The current implementation has one operational command family, `governance.confirm-frame`, with three actions. The shared mechanisms are designed to be reusable without creating a second action engine or assuming that Governance-specific semantics apply to every future command.
+
+This is a maintainer reference.
+
+For the particular working-mode confirmation behavior, including Pi delivery timing, mode/frame qualification and OSGK custom entries in Pi session history, read [Working mode confirmation](governance-confirmation.md).
+
+For an owner's first-use instructions, read [Getting Started](getting-started.md).
+
+## Framework overview
+
+An action invocation follows this general structure:
+
+**Command → observations → route → selected action → instructions and immediate result**
+
+The responsibilities are separated.
+
+| Component | Responsibility |
+|---|---|
+| Command | Defines operations, required observations, routing predicates and action selection. |
+| Action definition | Declares the procedure, requested facts, rule sources and action-specific options. |
+| Procedure | Contains the instructions the agent should follow for the selected action. |
+| Fact collectors | Produce bounded observations from current source, repository or applicable Pi context. |
+| Rule sources | Supply canonical policy sections as included text or references. |
+| Renderer | Produces a readable, structured presentation of selected instructions and results. |
+| Effect catalog | Identifies possible mechanical effects and provides the vocabulary for reporting outcomes. |
+| Source integrity | Validates and binds applicable action, command, procedure, rule and helper sources. |
+| Host adapter | When available, connects an action invocation with supported host/session context and recording. |
+
+The command and action sources determine what is served.
+
+A generated review page, CLI catalog or prior observation does not independently define permission or override those sources.
+
+## Current source layout
+
+The principal reusable framework modules are under:
+
+`.openspec-kit/lib/agent-action-runtime/`
+
+Current responsibilities include:
+
+| Source | Responsibility |
+|---|---|
+| `action.mjs` | Load and serve action sources; establish their applicable source identity. |
+| `routes.mjs` | Evaluate the command's declared routing behavior. |
+| `facts.mjs` | Collect and reuse bounded invocation observations. |
+| `template.mjs` | Resolve source-owned procedures and canonical rules. |
+| `render.mjs` | Format instructions and structured results. |
+| `contracts.mjs` | Validate machine-readable input, record and result contracts. |
+| `interfaces.mjs` | Support qualified transport and input-refusal interfaces. |
+| `session.mjs` | Qualify the current implementation's Pi session context. |
+| `working-session.mjs` | Handle Governance-family use of prior Pi session records. |
+| `targets.mjs` | Provide target-related observation and validation for the current Governance family. |
+| `governance-family.mjs` | Render the Governance family's selected state and instructions. |
+
+Not every module is completely family-independent.
+
+In particular, working-state semantics, target eligibility, mode validation and Pi session-history reuse belong to the existing Governance implementation.
+
+Future action families should reuse general mechanisms where suitable rather than treating those Governance-specific behaviors as compulsory features of the framework.
+
+## Command definition and routing
+
+The current Governance command is defined in:
+
+`.openspec-kit/config/agent-actions/governance/command.mjs`
+
+The command definition owns its supported operations and ordered routing entries.
+
+Each entry supplies:
+- A route identity.
+- An explanation of the route.
+- An executable condition or predicate.
+- The selected action.
+
+The same route definitions support execution and owner-inspectable projections.
+
+There is no independently maintained YAML family index or second routing registry.
+
+A file's presence in an action folder does not enroll it as an action. The command's finite destinations establish membership, and the loader validates the corresponding sources.
+
+### Current Governance routing example
+
+| Observed condition | Selected result |
+|---|---|
+| Retrieval without usable current context | `governance.establish-frame` |
+| Retrieval with qualified usable state | `governance.continue-frame` |
+| Submitted state passes the current checks | `governance.after-validation` |
+| Required mode omitted from Establish | Typed input refusal |
+| Invalid source, context, route or serving condition | Typed diagnostic and result, without inventing a recovery action |
+
+These are the current Governance command's choices, not a universal routing table for every possible action family.
+
+The complete semantics of determining a working mode and its authority belong to [Working mode confirmation](governance-confirmation.md) and the canonical [Governance rules](../standards/governed-routing.md).
+
+## Action definitions
+
+Each current Governance action has a source YAML definition under:
+
+`.openspec-kit/config/agent-actions/governance/`
+
+The definition names the action's procedure, requested facts and canonical rules.
+
+The selected procedure contains the agent instructions. The runtime assembles those instructions with the requested observations and rules.
+
+### Example: a current Governance action
+
+A simplified illustrative subset is:
+
+```yaml
+id: governance.continue-frame
+procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md
+facts:
+  - git.branch
+rules:
+  - path: .openspec-kit/standards/governed-routing.md
+    anchor: frame-decision-rules
+    delivery: reference
+```
+
+This is an example of the action-definition format, not a complete replacement for the live action YAML.
+
+The current action must retain its other applicable facts, rules and options.
+
+To change an action's instruction wording, edit its canonical procedure.
+
+To change the requested fact or rule selection, edit the action definition.
+
+To change which action is selected, edit the governing command route.
+
+Do not create a second action selection layer in a generated page or auxiliary index.
+
+## Facts and invocation observations
+
+Fact collectors provide mechanically observed information needed by an action.
+
+The shared invocation context holds the observations collected for that invocation so that multiple consumers can reuse them without independently gathering the same facts.
+
+Current observations include, where applicable:
+- Git repository, branch, worktree and checkpoint information.
+- Registered local worktrees and available branch references.
+- Current target catalog and placement information.
+- Qualified Pi session context and relevant history.
+- Source identities, selected inputs and safety-relevant facts.
+
+The observations are evidence for routing, presentation or validation. They are not owner authority.
+
+### Observation reuse
+
+The framework reuses collected values when the same observation is needed more than once within an invocation.
+
+Where currentness matters, a command or action may explicitly recheck a value at the point of decision.
+
+For example, the Governance family may compare the previously observed target identity with fresh target evidence before accepting a submitted frame.
+
+A fresh recheck should identify the earlier and current values and the purpose of the comparison.
+
+It is not a new persistent working-state store.
+
+### Target-related facts
+
+The current Governance family can discover target markers from available registered worktrees, local refs and already-fetched remote-tracking refs.
+
+An observed branch label is not an authority decision.
+
+Unsafe, unreadable or uninspected sources cannot be counted as proof that a target is absent.
+
+Target selection and workflow admission remain governed by their canonical rules.
+
+For detailed target validation and working-frame application, see [Working mode confirmation](governance-confirmation.md).
+
+## Canonical procedures and rule sources
+
+An action can assemble instructions from:
+- Its own authored procedure.
+- Requested observations.
+- Canonical rules supplied through an approved source.
+- A reference to an already available canonical rule.
+
+The shared renderer supports the current declared inclusion and reference behavior.
+
+**Include** inserts the selected rule section's content.
+
+**Reference** supplies an applicable canonical reference rather than repeating the rule body.
+
+Every declared source remains subject to loading, integrity and applicability checks.
+
+The framework must not silently omit a declared required rule or invent an alternative policy source when a referenced source is missing.
+
+### Source ownership
+
+A canonical rule should have one authored owner.
+
+For example, the Governance family's Frame Decision Rules are maintained in:
+
+`.openspec-kit/standards/governed-routing.md`
+
+The managed `AGENTS.md` content and generated views consume that source through the existing generation system.
+
+A generated output is not an independent place to edit the rule.
+
+An action procedure should contain the decision or work instruction unique to that action, not unnecessary copies of every common rule.
+
+## Rendering and action results
+
+The current renderer produces a readable action result with the relevant sections:
+
+1. Current working-state or frame summary, when applicable.
+2. Command result.
+3. Selected action.
+4. Agent instructions, including requested facts and rules.
+
+The selected action is the instruction outcome; the command result explains the mechanical determination or validation.
+
+A Pi host adapter may add truthful recording information after it handles the invocation result.
+
+The same source assembly is used for the current Governance family's manual command and automatic Pi preparation. The transport may differ without creating a competing instruction source.
+
+### Inspection versus actual execution
+
+The source catalog can render action descriptions or previews.
+
+Those presentations are useful for reviewing sources, but they are not evidence that a live agent followed the instructions.
+
+Synthetic previews and non-model SDK captures must be labelled according to what they actually observed.
+
+Do not conflate:
+- A loaded action source.
+- A generated example of selected instructions.
+- A qualified Pi-correlated invocation.
+- An observed model-bound projection.
+- Provider acceptance.
+- Agent compliance.
+- A completed project effect.
+
+These are different claims and may require different evidence.
+
+## Commands and utilities
+
+From the repository root, the current framework exposes the following inspection operations.
+
+### Inspect the action catalog
+
+```sh
+./osgk actions catalog --json
+```
+
+This reports the supported command/action sources, route-related information, facts and effect definitions in machine-readable form.
+
+### Inspect one action
+
+```sh
+./osgk actions catalog --action governance.continue-frame --json
+```
+
+This selects a particular declared action for inspection.
+
+It does not establish a working mode or mutate project state.
+
+### Confirmation command
+
+```sh
+./osgk governance.confirm-frame
+```
+
+This is the current Governance-family command.
+
+Its selection, typed mode submission and history semantics are explained in [Working mode confirmation](governance-confirmation.md).
+
+### Presentation utility
+
+```sh
+./osgk presentation render-footer --frame <path> --disposition <path>
+```
+
+This pure formatting helper uses validated input. It does not perform semantic routing, grant permission or create a session record.
+
+On Windows, use the corresponding `osgk.cmd` launcher.
+
+## Effects and outcome reporting
+
+The framework distinguishes what an action is allowed to attempt from what actually happened.
+
+The shared effect catalog presently contains one state-changing capability: `native-action-entry-append` (the current internal identifier for appending a custom OSGK entry to Pi's session history).
+
+Source reads, fact collection and history inspection are observations or inspection IO, not that append effect.
+
+The outcome report distinguishes:
+- Whether an effect was attempted.
+- Whether it was performed, failed, unavailable or uncertain.
+- The reason for the outcome.
+- The available durability qualification.
+
+A successful validation result does not automatically mean that a later Pi session-history append succeeded.
+
+An append attempt is not proof of durable disk persistence.
+
+An uncertain outcome must not be silently converted into a successful effect or a safe replay opportunity.
+
+The current Governance-specific Pi append and transport requirements are documented in [Working mode confirmation](governance-confirmation.md#how-osgk-uses-pis-session-history).
+
+## Structured contracts
+
+JSON Schemas under:
+
+`.openspec-kit/config/agent-actions/schemas/`
+
+describe accepted structural shapes.
+
+The runtime also enforces relationships between fields, Pi identities, timestamps, source references and byte limits.
+
+Current schemas include:
+
+| Contract | Purpose |
+|---|---|
+| `governed-frame.schema.json` | GOVERNED target and authority structure |
+| `working-state.schema.json` | Internal working-state determination |
+| `working-state-input.schema.json` | Typed submitted working-state input |
+| `working-confirmation-result.schema.json` | Immediate confirmation result and recording qualification |
+| `action-invocation.schema.json` | Action invocation identity, facts, effects and source evidence |
+| `action-invocation-result.schema.json` | Permitted structured invocation results |
+| `action-history-context.schema.json` | Current Governance-family Pi session-history context |
+
+The latter working-mode and frame schemas belong to the current confirmation family. Their presence does not mean the shared engine requires all future action families to use GOVERNED targets or Pi session determinations.
+
+Structural validity never supplies missing owner authority.
+
+## Pi integration
+
+The shared framework assembles and validates action results. The Pi extension connects those results to Pi's session and tool mechanisms, including OSGK's own custom entries within Pi session history.
+
+The integration is part of the extension; it does not require installing a second bridge component.
+
+The `OSGK_PI_ACTION_CONTEXT` environment envelope and `osgk-action-transport/v1` response are part of the current Pi/confirmation transport contract.
+
+They should not be described as a required interface for every future framework consumer.
+
+For Pi identities, source binding, custom OSGK records, private projection and security limitations, see [Working mode confirmation](governance-confirmation.md#how-osgk-uses-pis-session-history).
+
+## Generated inspection views
+
+The existing generator produces source-derived action-family documentation and related catalog views.
+
+Run:
+
+```sh
+node .openspec-kit/bin/generate-agent-action-catalog.mjs
+```
+
+To check whether outputs are current without rewriting them:
+
+```sh
+node .openspec-kit/bin/generate-agent-action-catalog.mjs --check
+```
+
+Current generated destinations include:
+- `.openspec-kit/docs/action-families/README.md`
+- `.openspec-kit/docs/action-families/governance.confirm-frame/`
+- `.openspec-kit/docs/generated/governance-actions.html`
+- Applicable generated fact/effect catalogs and managed-policy copies.
+
+The exact generator output inventory remains authoritative for generated ownership.
+
+Generated Markdown and HTML provide current source inspection. They are not the authored human explanation of confirmation or this framework.
+
+Do not hand-edit them to correct documentation or change action behavior.
+
+If the generated result is inaccurate, correct the relevant canonical source or generator and regenerate.
+
+## Editing an action safely
+
+For an authorized action change:
+
+1. Identify the intended behavior and the exact current action/command source.
+2. Determine whether the correction belongs to routing, procedure text, facts, canonical rules, typed input or effects.
+3. Edit the canonical owner rather than a generated consumer.
+4. Keep other actions and shared source ownership unchanged unless the result genuinely requires a common correction.
+5. Regenerate affected views.
+6. Check that current-source inspection and generated presentations agree.
+7. Execute the smallest relevant source, contract and behavior checks under the receiving workflow's authority.
+8. Preserve observed failures and qualify any changed host or source assumptions before reusing previous evidence.
+
+A source change may require a protected-plan correction, separate approval or renewed review. Framework editability does not itself grant those decisions.
+
+## Verification and evidence boundaries
+
+The existing deterministic tests assess routing, serving, source integrity, typed validation, bounded facts, effects and current Pi integration under their stated conditions.
+
+A source-only change does not necessarily require a full host or model experiment.
+
+Use proportionate checks for the affected claims.
+
+For a documentation-only correction, inspect factual fidelity, canonical ownership, link relationships, generated output ownership and actual reader followability.
+
+For a changed runtime contract, select affected deterministic or Pi tests and identify what previous proof remains applicable.
+
+For actual Pi startup or model behavior claims, use separately qualified host evidence when those claims matter.
+
+Do not treat fixed strings in prose or passing link checks as proof that an ordinary reader understands the document.
+
+## Lifecycle and telemetry boundaries
+
+The framework does not own the canonical project plan, acceptance decision or roadmap outcome.
+
+Those remain with their lifecycle artifacts and workflows.
+
+Historical source snapshots and change evidence remain associated with their recorded checkpoints.
+
+The current `telemetryProjection(record)` provides a sanitized `osgk-action-telemetry/v1` representation to a separately authorized consumer.
+
+It performs no network IO and does not change confirmation correctness or runtime authority.
+
+Any telemetry collection, service activation, storage or external transmission belongs to its own authorized integration.
+
+## Current scope and future expansion
+
+The action framework currently supports the Governance family and its three declared actions.
+
+The design provides a shared assembly foundation that can be reused when a future action needs it.
+
+Do not add another command family, persistent state store, dynamic executor, configurable routing language or telemetry controller merely to make this framework reference appear more general.
+
+A new capability belongs to its own justified and authorized change.
+
+## Related documentation
+
+- [Working mode confirmation](governance-confirmation.md) — current family behavior and Pi session-history qualification.
+- [Generated action-family documentation](action-families/README.md) — current command and action projections.
+- [Governance rules](../standards/governed-routing.md) — canonical mode/frame meaning.
+- [Shared workflow rules](../standards/workflow-rules.md) — receiving-workflow and permission boundaries.
+- [Pi extension](../pi/package/README.md) — extension capabilities and host dependencies.
+- [Source repository testing guide](../../docs/testing.md) — source test groups and verification scope.
+
+E7. Complete replacement for root README.md subsection ### Source Pi extension development
+
+### Source Pi extension development
+
+This repository contains both the OSGK Pi extension and the project runtime that the extension reads. **Loading a released extension does not by itself isolate a governing session from changes to OSGK source files.** The extension reads runtime helpers, action sources and policy from the active session checkout (`ctx.cwd`). Updating those files during a session can produce a source mismatch or change the material available to later module imports. There is no automatic policy hot reload and no guarantee that an already-running process uses a coherent frozen set of edited sources.
+
+For source development, load the qualified worktree entry, not the published package. The released Git package does not load changes to the extension's local `index.ts`. The source entry is `.openspec-kit/pi/package/extensions/index.ts`; root `package.json` declares the Pi manifest and source-worktree dependencies. A separate Git worktree does not inherit installed dependencies from the primary checkout.
+
+#### Distinguish governing and experimental environments
+
+OSGK maintains custom activity records **inside the corresponding Pi session history**. Those records cannot substitute for correct source and worktree placement. A second session does not isolate a governing session if both sessions read runtime sources from the same checkout being edited.
+
+| Question | Stable governing environment | Experimental test environment |
+|---|---|---|
+| Purpose | Continue qualified authorized work under known source | Inspect and qualify an extension or runtime candidate |
+| Runtime source | One exact unchanged governing checkout/commit, including `.openspec-kit/lib/agent-action-runtime/`, action commands/YAML/procedures, policy and loaded AGENTS context | A separate exact candidate checkout/worktree with its own runtime/config/policy, used only for eligible bounded testing |
+| Extension | One known-good released or separately qualified source extension, as actually loaded | One deliberately selected local extension entry; never load both OSGK copies together |
+| Dependencies | The governing checkout's actual compatible dependencies and resolved imported modules | The test checkout's own local installed dependencies |
+| Session and records | Its own Pi session/history, correct startup cwd, exact Git branch/worktree and qualified Paseo identity when applicable | Its own test Pi session/history, with explicit startup cwd, trust and test restrictions |
+| Permitted effects | Only effects allowed by normal receiving-workflow authority and placement; nothing inferred from the environment choice | Only specifically authorized inspections, fixtures, model calls and experiments |
+| Change/reload | Do not silently edit governing runtime files or reload an ongoing agent to adopt a candidate | Restart/reload only the named test session with approval; verify the actual changed files and known effects |
+
+**Important placement limitation:** Using different worktrees may isolate *which source bytes a session reads*, but it does not automatically authorize one governed agent to mutate another worktree. The current governed change's canonical branch and worktree, and where required the session startup cwd and `PASEO_AGENT_CWD`, must still satisfy normal OSGK placement. If the proposed stable-governing-session pattern conflicts with these requirements, stop affected work and document that limitation. Do not claim that an arbitrary cross-worktree setup is a supported governance workflow. A genuinely necessary decoupling feature would need its own bounded design, permission and proof.
+
+#### Prepare the source worktree
+
+1. Qualify the repository and worktree through the applicable governed workflow before source mutation. Confirm the exact worktree, branch/checkpoint and actual files to be modified. Do not create an ad hoc test worktree as a bypass of governed placement.
+2. From the qualified *source-worktree root*, install its declared dependencies:
+
+   ```sh
+   npm install --ignore-scripts --package-lock=false --no-audit --no-fund
+   ```
+
+   This installs local dependencies without lifecycle scripts or a new lockfile. It does not upgrade a released extension, change credentials or select an extension for Pi. Preserve any existing lockfile and unrelated local changes.
+3. Select exactly one OSGK extension source. For a deliberately isolated interactive **test** session, run from the same test worktree:
+
+   ```sh
+   pi --no-extensions -e ./.openspec-kit/pi/package/extensions/index.ts
+   ```
+
+   This loads the explicit local entry for this run and disables automatic extension discovery, including other normally discovered extensions. It is neither a package installation nor a persistent settings change. By itself, it does not prove normal Paseo startup or effect authorization.
+4. For an **authorized normal Pi/Paseo source-development session**, merge the local source entry into the qualified worktree's `.pi/settings.json` rather than replacing the file:
+
+   ```json
+   {
+     "extensions": ["../.openspec-kit/pi/package/extensions/index.ts"]
+   }
+   ```
+
+   This path is relative to `.pi/`, not to the repository root. Preserve other settings and extensions. Use Pi's project resource controls (`pi config -l`) to disable any inherited released OSGK copy for this project; remove duplicate project-local OSGK entries. Do not uninstall a user-level release needed by other projects or modify the installed release clone.
+5. Start the exact intended session in the qualified worktree. Resolve project trust through normal Pi controls with owner-approved folder scope; do not silently trust parent directories or change global defaults. Non-interactive Paseo/RPC startup cannot present an interactive trust prompt. An authorized restart may be needed before trust changes affect project resources.
+6. Inspect startup diagnostics to verify the actual loaded extension entry, dependencies, runtime-helper/policy source paths, Pi version and current worktree. If Paseo-bound, qualify `PASEO_AGENT_CWD` against the actual startup cwd and canonical branch/worktree. Only after separately authorized checks may the setup be characterized as qualified for a particular test or live route. SDK fixtures and source checks alone do not certify the normal startup path or Governance model behavior.
+7. After changes, reload or restart only the named test/session with applicable approval; preserve state and any uncertain effects. Already-running sessions do not acquire a previously failed extension merely because dependencies or settings changed. Do not automatically repeat an unsuccessful live run, copy credentials between worktrees, or activate a candidate by installing it.
+
+These are setup instructions, not authorization for installation, trust changes, new sessions, source mutation, host/model testing, or activation. In particular, **the extension's custom Pi history records are useful context only**; they grant no cross-worktree permission and cannot make an edited source safe for a governing session.
+
+For normal consumer installation use the [canonical install-or-upgrade guide](.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension). For manual confirmation/recovery and the OSGK record types in Pi history, use [Working mode confirmation](.openspec-kit/docs/governance-confirmation.md).
+
+`pi-web-access` may be installed in the released package but absent from a new source worktree. That indicates an unmet worktree-local dependency, not evidence that Paseo must be installed, nor that the released package lost its dependency.
+
+
+````
+
+
+### CGF-DOC-RETURN — record validation and checkpoint scope
+
+After preservation, direct coverage inspection finds exactly DF01–DF37, one
+individual disposition each, and one complete E1–E7 source block each. Only
+findings.md and evidence.md are run-owned. Post-write strict validation passes;
+generator --check exits 0; git diff --check passes. Final fresh exact-version
+preflight/Doctor/placement and Paseo session checks pass at b62412d0.
+
+Checkpoint action: preserve the relied-upon external baseline and create one
+linked execute:-prefixed review-record successor in the continuing Execute/Review
+lineage, never amend b62412d0. Stage only the two owning records. Unrelated .pi
+settings/override/backup remain excluded and unchanged. No push is authorized or
+needed for this shared-local receipt. The checkpoint records assessment and a
+plan-only owner decision request, not an adopted plan or completed correction.

@@ -10771,3 +10771,368 @@ owner's direct publication question. No Issue publication/closure permission is
 pregranted. The governed receiver owns complete body/comment receipt, host checks,
 Stage 2 disposition, later plan/edit admission and acceptance. This section is
 durable problem/realization context, not a versioned outbound handoff prompt.
+
+
+## CGF-DOC-RETURN — local Stage 2 of manual advisory
+
+### Admission, source and authority
+
+Human entry: owner supplied the complete External Governed Work Packet and approved
+local receipt qualification and Stage 2, expressly without implementing corrections.
+The subsequent Yes approved canonical-remote qualification and safe fast-forward,
+not document or plan edits. Inspected source and current review baseline:
+`b62412d08a1814bde9fa20f4359113f9c8baa2c0`; six-guide delivery `7e8d98e6`,
+local review `f3b355f0`. The remote canonical branch was independently observed at
+b62412d0 and fetched; local e1dd8392 fast-forwarded without reset or overwritten dirt.
+Only findings.md and evidence.md are owned by this Stage 2 record batch.
+
+Original human feedback remains in evidence.md under CGF-DOC-FEEDBACK — original
+owner message; DF01–DF37 above remain the preliminary catalog, not owner approvals
+of the external prescriptions. The manual-return source is external Stage 1, not
+an internally isolated run. Complete supplied drafts E1–E7 are preserved as source
+text in evidence.md under CGF-DOC-RETURN — advisory draft source. No Issue exists
+by this intake and no Issue operation is authorized.
+
+Coverage is bounded: the six guides and their directly affected indexes, source
+contracts and Documentation Plan are known. Risks are misleading support/isolation
+claims and competing explanation owners; changes are reversible prose/navigation.
+Uncertainty is bounded to actual host loading/trust/dependency resolution and an
+unproved stable/test setup. No runtime change has occurred since the delivered
+guide baseline; b62412d0 adds only feedback/review records after 7e8d98e6. This is
+source-relative external analysis with local applicability checks, not a restarted
+whole-target review.
+
+### Material findings
+
+#### CGF-DOC-01 — competing owner journeys
+
+Accept; plan correction. README and Getting Started both carry full workflow
+orientation. Owner counterevidence reopens their comprehension claim. Recommend
+Getting Started as the sole user-journey owner and a concise navigating README.
+The combined ownership change alters the stable Documentation Plan; no guide edit
+is admitted here.
+
+#### CGF-DOC-02 — prerequisites and host claims
+
+Accept with narrowing; plan correction as part of the combined documentation batch.
+Optional native Paseo placement and nullable context are source facts, not standalone
+Pi delivery proof. Preserve the documented Pi-through-Paseo qualification and require
+actual loading checks; do not infer normal host readiness from this repair-only
+session. Installation, trust and standalone experiments remain separately gated.
+
+#### CGF-DOC-03 — extension purpose and capabilities
+
+Accept; plan correction in this combined batch. Confirmation, bounded reviewer,
+public search and qualitative progress guidance deserve visible owner explanations.
+Custom OSGK records belong inside existing Pi history; the internal bridge is not
+a second install. All provider, read-only and same-user limits remain.
+
+#### CGF-DOC-04 — confirmation/framework explanation ownership
+
+Accept the defect; proposed architecture pending owner decision; plan correction.
+Keep agent-action-runtime.md for shared machinery, add one authored sibling
+governance-confirmation.md, and move confirmation-only sections rather than copy.
+Generator outputs do not own the proposed new path. A generator navigation source
+change is not needed: authored guides can link to existing projections. Do not edit
+generator/runtime sources as part of this correction.
+
+#### CGF-DOC-05 — source-development isolation
+
+Accept with narrowing; plan correction for truthful explanation. Code imports
+helpers and reads policy from ctx.cwd; unchanged package selection does not freeze
+that dependency graph. A stable/test table is a conditional inspection model, not
+a qualified operating procedure. Current settings suppress automatic hooks; normal
+loading/trust and dependency binding are not proven here. Defer any decoupling
+feature as a separate outcome, with no new change/improvement capture authority.
+
+#### CGF-DOC-06 — comprehension is not mechanical proof
+
+Accept; plan correction to affected documentation evidence. Existing link/generation
+results remain limited mechanical evidence. Add owner task walkthroughs after
+delivery, without declaring comprehension in advance, reopening HA1–HA3, resetting
+four runtime gates or making scripted-word checks/live SDK work mandatory.
+
+### Individual feedback disposition
+
+Each item below accepts the original concern within the same coherent explanatory
+outcome. Its governing response is plan correction because the combined ownership,
+navigation and proof strategy must be reviewed together. No item grants execution
+authority; the proposed replacement architecture and exact protected-plan amendment
+remain pending owner confirmation. Conditional support/isolation portions are
+narrowed as stated. Source basis is the original feedback, the preliminary catalog,
+external packet sections A–H and the current source checks in evidence.md.
+
+#### DF01
+
+Disposition: accept; response: plan correction. Rename the owner heading to Working mode confirmation; repair its old incoming anchor.
+
+#### DF02
+
+Disposition: accept; response: plan correction. Explain one automatic instruction delivery per eligible delivered human input, interpreted by the agent in conversation. Loaded qualified extension required; internal requests do not reinject.
+
+#### DF03
+
+Disposition: accept; response: plan correction. Connect GOVERNED explicitly to defined lifecycle workflows without duplicating their procedures.
+
+#### DF04
+
+Disposition: accept; response: plan correction. Keep practical confirmation and approval/missing-context stops in Getting Started; move mechanics to the authored confirmation guide.
+
+#### DF05
+
+Disposition: accept; response: plan correction. Use Governed lifecycle workflows, not a heading suggesting all modes use the lifecycle.
+
+#### DF06
+
+Disposition: accept; response: plan correction. Define roadmap, change and improvement before workflows. A standalone change does not require a roadmap.
+
+#### DF07
+
+Disposition: accept; response: plan correction. Present Roadmap Develop, change workflows and Improvement Capture as reading order, not a required sequence. Keep Plan Review and Change Update visible.
+
+#### DF08
+
+Disposition: accept; response: plan correction. Remove Reference-only actions from the owner guide after transferring unique source/staleness conditions.
+
+#### DF09
+
+Disposition: accept; response: plan correction. Remove Simplified confirmation and working mode guidance from owner orientation; retain three-action semantics in the technical owner.
+
+#### DF10
+
+Disposition: accept with narrowing; response: plan correction. Distinguish Pi runtime, optional Paseo workspace management and the documented qualified Pi-through-Paseo route. Nullable paseoAgent does not qualify standalone delivery.
+
+#### DF11
+
+Disposition: accept with narrowing; response: plan correction. List Paseo only for the Paseo-managed route. Standalone automatic delivery remains unqualified; no new support promise.
+
+#### DF12
+
+Disposition: accept; response: plan correction. Give each prerequisite its check, compatible result, supported absent-component installation route and incompatibility stop. Instructions are not installation authority.
+
+#### DF13
+
+Disposition: accept; response: plan correction. Provide a requirement summary followed by one ordered canonical check/install procedure; preserve exact release, upgrade and recovery commands.
+
+#### DF14
+
+Disposition: accept; response: plan correction. Make extension setup adjacent to the applied project-installation journey, preserving separate project/user operations and actual loading qualification.
+
+#### DF15
+
+Disposition: accept; response: plan correction. Use owner workflows as primary README navigation; retain generated action inspection as an advanced reference.
+
+#### DF16
+
+Disposition: accept with narrowing; response: plan correction. Name OpenSpec 1.8.0 and the qualified Pi 0.84.4 plus loaded compatible extension route; distinguish project-file installation from automatic Pi support.
+
+#### DF17
+
+Disposition: accept; response: plan correction. Move substantive first-use explanation to Getting Started; README retains a concise start link.
+
+#### DF18
+
+Disposition: accept; response: plan correction. Give Getting Started sole ownership of primary owner requests and workflow paths, not parallel inventories.
+
+#### DF19
+
+Disposition: accept; response: plan correction. Move automatic handoffs and correction/authority returns to Getting Started; no automatic implementation approval, acceptance, publication or merge.
+
+#### DF20
+
+Disposition: accept; response: plan correction. Include Improvement Capture after the change sequence, with the proposal guide owning detailed capture/publication procedure.
+
+#### DF21
+
+Disposition: accept; response: plan correction. Thin README to purpose, scoped requirements and task-based navigation without deleting pre-action safeguards.
+
+#### DF22
+
+Disposition: accept; response: plan correction. Lead the extension overview with its purpose and capabilities. OSGK custom entries live inside Pi session history; no separate native integration installation.
+
+#### DF23
+
+Disposition: accept; response: plan correction. Describe one bounded read-only isolated Stage 1 review tool, not an unrestricted child or independent acceptance.
+
+#### DF24
+
+Disposition: accept; response: plan correction. Name public web_search and result-scoped web_read, supported openai-codex provider/authentication and untrusted-content limits.
+
+#### DF25
+
+Disposition: accept; response: plan correction. State once-per-eligible-delivered-human-message guidance; internal tool/model continuations do not trigger another packet.
+
+#### DF26
+
+Disposition: accept; response: plan correction. Explain progress guidance as qualitative model instruction, not a timer, cadence guarantee or control return.
+
+#### DF27
+
+Disposition: accept; response: plan correction. Use purpose, visible capability list, canonical setup link and separated limits; no duplicate installer.
+
+#### DF28
+
+Disposition: accept with narrowing; response: plan correction. Retain same-user security, provider, trust/loading, route and proof limits; link hook/receipt/source internals to their owner.
+
+#### DF29
+
+Disposition: accept; response: plan correction. Retitle the retained runtime path Agent action framework reference and move confirmation-only explanations.
+
+#### DF30
+
+Disposition: accept; response: plan correction. Use the owner-clarified distinction: extension writes OSGK custom records within ordinary Pi session history; internal bridge correlates command/session/tool context, with no separate package or authority.
+
+#### DF31
+
+Disposition: accept; response: plan correction. Propose governance-confirmation.md as sole authored confirmation owner; runtime guide owns generic assembly, observations and effects. Move rather than copy.
+
+#### DF32
+
+Disposition: accept; response: plan correction. Propose .openspec-kit/docs/governance-confirmation.md outside generated output trees. Generator inspection supports the path; owner approval of this architecture is still required.
+
+#### DF33
+
+Disposition: accept; response: plan correction. State authored human-guide status and source precedence; generated projections remain inspection products.
+
+#### DF34
+
+Disposition: accept; response: plan correction. Use one generic engine reference plus existing generated views; no framework directory or additional engine documents without a distinct reader need.
+
+#### DF35
+
+Disposition: accept with narrowing; response: plan correction. Explain exact source-worktree placement, local dependencies, one local extension, scoped trust and actual startup/loading checks. No setup action is authorized.
+
+#### DF36
+
+Disposition: accept with narrowing; response: plan correction. Accept the isolation concern, not a proven dual-environment feature. ctx.cwd helper/config/policy dependencies remain live; a release or second session is not isolation. Any required runtime decoupling is a separately authorized outcome.
+
+#### DF37
+
+Disposition: accept with narrowing; response: plan correction. Provide governing/test source-load comparison, restart boundary and stop/rollback limitations. No arbitrary cross-worktree governed mutation or hot reload claim.
+
+### Proposed correction architecture and exact transfer
+
+Recommended ownership, pending protected-plan confirmation:
+
+- .openspec-kit/README.md: purpose, scoped requirements and navigation only.
+- .openspec-kit/docs/getting-started.md: ordinary requests, mode examples, target
+  definitions, roadmap/change/improvement reading order, automatic transitions
+  and owner permission stops.
+- .openspec-kit/docs/install-or-upgrade.md: one requirements/check/install/upgrade/
+  recovery path, with extension setup after applied project installation.
+- .openspec-kit/pi/package/README.md: four main tools/guidance capabilities plus
+  subordinate Pi-history explanation, setup link and limits.
+- New .openspec-kit/docs/governance-confirmation.md: family semantics, human-input
+  delivery, native/source/session binding, Pi history, manual recovery and failures.
+- .openspec-kit/docs/agent-action-runtime.md: framework overview, command routes,
+  action/procedure/fact/rule ownership, rendering, effects, contracts, generation
+  and inspection; Governance-specific behavior explicitly labelled an example.
+- Root README.md: replace only Source Pi extension development; add an actual
+  generated-openspec-integration landing heading. docs/README.md repairs stale
+  Codex label and primary-actions anchor, links to both references. Reusable
+  documentation-map.md splits the combined reference row. Source documentation
+  map/testing guide changes only if a directly affected relation/link requires it.
+
+Legacy runtime transfer: keep Routing and observations, Inspect and edit an action,
+shared Effects and outcome, Lifecycle checkpoints/telemetry and generic Machine
+contracts in the framework owner. Move Governance command/submission, Manual CLI
+retrieval and recovery, Semantic input, Pi adapter/context, stable policy as used by
+confirmation, human-input lifetime, instruction owners and rejected-input recovery
+to confirmation. Split History and limits: generic invocation/effect contract stays
+in framework; applicable prior determination, receipt, failure/reopen and native
+bounds go to confirmation. Canonical target collectors can remain a labelled
+framework example; owner-visible target meaning belongs to confirmation and
+normative placement remains in its standards. Declarations/footers link to workflow
+rules; guides do not become policy owners. Retarget old runtime and Getting Started
+anchors or keep compact forwarding anchors, never duplicate full explanations.
+
+Complete advisory E1–E7 text is retained in evidence.md, not silently replaced by
+these summaries. Draft adoption is pending owner architecture confirmation. Required
+mechanical corrections before implementation: E2 skill links from
+.openspec-kit/docs/getting-started.md require ../../../.agents/skills/, not ../../;
+E6 source docs/testing.md requires ../../../docs/testing.md, not ../../. Preserve
+existing candidate/pause/activation boundaries in all final guides; generic draft
+phrasing cannot imply activation of this repair-only session. Current observed
+loading/dependency uncertainty must stay a limitation, not a new support claim.
+
+### Proposed plan/task and proof effects
+
+Design's final Documentation Plan must replace broad combined-reference ownership
+with the exact map/transfer above and exact local E1–E7 draft locators. Proposal's
+AE4 documentation proof may receive a scoped clarification only if necessary to
+state owner reading proof; do not rename AE/HA, rewrite original proof or alter
+the four gates. No delta spec change or skip_specs reclassification is proposed.
+
+Refine proposed 69.1–69.10: 69.1 is Change Update's planning work, not an Execute
+checkbox. Separate later delivery units: claim-map preparation; README; Getting
+Started; installer; extension overview; confirmation guide; reconciled framework
+guide; maintainer/index/anchor repairs; focused factual/navigation/distribution/
+generation proof and reading-assessment preparation. Independent owner assessment
+and lifecycle Review remain outside tasks. Each task must point to exact local
+complete draft/transfer detail, protected content, permitted mechanical edits,
+return conditions and completion proof. Confirmation/framework drafts reconcile
+together; indexes follow final headings. Plan Review assesses these units before
+execution, not checkbox adoption from the packet.
+
+Proof is source/claim comparison; both installed/source navigation layouts and old
+anchors; actual generator ownership and existing distribution; generator --check,
+focused link/doc checks, diff check and strict validation; then real owner reading
+journeys (target/workflow choice, clarification/approval, setup/loading distinction,
+tool limits, bridge/history, development source isolation). No mandatory live model,
+SDK rerun, package/trust/reload operation or word-presence usability oracle. Historical
+runtime/source/evidence claims remain within their exact source and host bounds.
+
+### Boundaries, choice and status
+
+No roadmap change: this remains cli-agent-actions Item 1's owner-readable confirmation
+outcome, not a new strategy, supported host matrix or runtime feature. Normative
+policy, three actions, four modes, runtime/config/schema code, delta specs, historical
+failures, HA1–HA3 approvals, G3.1/L10 waived-not-passed status, L12 deferral and
+LF/CRLF limitations remain unchanged. No merge/archive/publication follows.
+
+The smaller credible alternative is localized headings, bullets and links without
+new guide ownership. It can fix individual sentences but leaves confirmation and
+framework mechanics competing in one reference and does not deliver the requested
+single-owner reader journeys. Recommend one authored sibling and no new directory,
+engine or generator feature.
+
+Stage 2 assessment is complete; correction remains pending exact owner approval
+of Change Update -> Plan Review, stopping before Execute. The earlier Yes messages
+approve review and synchronization, not this protected-plan amendment. Complete
+drafts are locally preserved as advisory input, but plan adoption and downstream
+fidelity qualification are not claimed complete. Completion stays held.
+
+### Owner decision requested — plan correction only
+
+Recommend updating this change's plan so each guide has one clear job: README
+becomes orientation/navigation; Getting Started owns requests, modes, targets and
+workflow progression; installer owns prerequisites/setup; extension README owns
+capabilities/limits. Split the combined reference into one new authored confirmation
+guide and the retained generic framework guide. Root maintainer guidance explains
+checkout-sourced dependencies and the unqualified isolation boundary; affected
+indexes/anchors/maps follow those owners.
+
+Localized heading/bullet fixes would be smaller, but would leave competing workflow
+explanations and the mixed confirmation/framework reference. One authored sibling
+is the smallest complete restructuring; no new framework directory or generator
+feature is needed. Preserve the complete E1–E7 advisory drafts as planning input,
+correct their two path-depth errors and retain candidate/pause/activation limits.
+
+Change Update would amend design.md's Documentation Plan and add precise delivery
+units to tasks.md with local draft locators. proposal.md changes only if necessary
+to clarify affected documentation evidence, without altering AE/HA labels or
+previous approvals. Verification uses focused source/link/generation/distribution
+checks and later owner task walkthroughs, not a runtime/model campaign. No roadmap
+change, delta-spec change, runtime/policy edit, standalone support claim, proven
+cross-worktree governance or new acceptance gate is proposed.
+
+- **Scope:** documentation ownership, exact transfers, navigation and focused proof
+  for existing confirm-governed-frame; plan correction only.
+- **Authority:** request owner approval of this concrete amendment and review route.
+- **Intended mutation surfaces:** design.md and tasks.md; proposal.md only for a
+  necessary scoped evidence clarification, plus normal Change Update/Plan Review
+  records and existing change-local draft support if needed.
+- **Excluded authority:** document implementation, runtime/generator/policy/spec/
+  roadmap edits, setup/trust/reload/model experiments, activation, publication,
+  merge, acceptance, completion and archive.
+- **Requested sequence:** Change Update -> Plan Review -> stop before Execute.
