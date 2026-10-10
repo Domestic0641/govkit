@@ -10540,3 +10540,31 @@ Automatic bounded context-integrated review of b7665ee7 against b25e4cbc and mai
 Human request adds read-only assessment of kit use, mode invocation, Pi extension installation and manual CLI fallback before completion. Recommended documentation-only scope: .openspec-kit/README.md; docs/getting-started.md, docs/install-or-upgrade.md and docs/agent-action-runtime.md under .openspec-kit; .openspec-kit/pi/package/README.md. Getting-started explains modes but lacks a practical human request example for each. The package README leads with web/reviewer tools rather than Governance preparation and single initial delivery. Candidate/repair-suspension language must be reconciled with actual release/activation status, not replaced by a broad production claim. Install guidance must distinguish project payload installation, compatibility-preflight recommendation, explicit user-level pi install, project trust, credentials for tools that require them, and separately qualified source loading.
 
 Manual fallback must not claim extension-equivalent behavior. command.mjs can serve fresh instructions and validate typed input with unverified native context, but it only selects prior history when native.verified and native.history are available. action.mjs reports recording unavailable without verified native binding. Therefore explicit CLI recovery can provide instruction/validation assistance; it does not replace automatic human-input delivery, qualified native correlation or session-history continuity. No extension-free equivalent Pi route was newly qualified. Recommend this distinction and natural-language mode examples; no new mode, operation, support matrix or installation action is authorized. Documentation edits await exact owner approval; completion remains held for this review.
+
+## CGF-DOCS-OWNER — bounded completed-delivery review
+
+Automatic context-integrated Preflight: baseline ced295d24f8d5edbe30f7818ed9ce6e45d43ac98,
+delivered checkpoint 7e8d98e6. Scope is six explanatory guides and dependent links,
+not runtime, protected plan, specifications or roadmap changes. Exact owner scope
+and placement match; no isolated/model dispatch is required or authorized.
+
+Stage 1 compared the committed six-guide diff with canonical Frame Decision Rules,
+Submission, current runtime/native limits, design Documentation Plan and predecessor
+maintainer setup. Owner requests now have mode examples; consumer setup separates
+project installation, user package, scoped trust and actual loading; source setup
+selects one exact worktree entry; manual retrieval does not claim extension-equivalent
+continuity. Important authority, failure, recording and activation limits remain.
+Procedures are readable from the stated starting conditions and link to one owner.
+No material new implementation/plan/roadmap defect was identified in this bounded
+review. Unchanged precise commands and historical evidence remain intact.
+
+Stage 2: implementation-only explanation correction; no roadmap change. Existing
+HA1–HA3 approvals and Complete authority are preserved, not requested again.
+G3.1/L10 stays waived, not passed. Prior runtime/SDK/platform proof remains valid
+on its unchanged code basis; this batch adds no live host, model or new client
+support proof. LF generation check is supported in its isolated source conditions;
+raw Windows byte identity is not promoted to committed-LF qualification.
+
+Return the six-document reading list for the requested owner review. Completion
+remains held until that review is resolved; do not merge/archive automatically
+in this documentation turn. No publication/install/trust/activation effect follows.
