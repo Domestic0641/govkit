@@ -47,34 +47,77 @@ maintaining them.
 
 ### Source Pi extension development
 
-Install this worktree's declared dependencies before using its source Pi
-extension through Pi or Paseo. This applies when `.pi/settings.json` selects the
-local source rather than the installed Kit extension. A separate source checkout
-does not inherit the installed Kit's `node_modules`.
+**Choose the extension source deliberately.** For maintenance using a released
+extension, follow the [consumer installation guide](.openspec-kit/docs/install-or-upgrade.md#install-the-pi-extension).
+For developing or testing the extension in this repository, load the extension
+from the exact qualified source worktree instead. Installing the published Git
+package does not select your worktree's edits.
 
-1. From the qualified source-worktree root, install the dependencies already
-   declared in `package.json`:
+The source entry is `.openspec-kit/pi/package/extensions/index.ts`; root
+`package.json` declares its Pi manifest and dependencies. A separate worktree
+does not inherit dependencies from the primary checkout or installed release.
+Extensions execute with your user permissions: source loading and project trust
+are explicit owner-controlled setup, not implied by reading these instructions.
+
+1. From the qualified source-worktree root, install its declared dependencies:
 
    ```sh
    npm install --ignore-scripts --package-lock=false --no-audit --no-fund
    ```
 
    This installs local dependencies without lifecycle scripts or a new lockfile;
-   it does not upgrade the installed Kit or edit Pi credentials/settings.
-2. Check ordinary Pi/Paseo startup, including Pi's project-trust decision, without
-   test-specific dependency aliases. SDK loader checks alone do not exercise the
-   CLI trust gate. Apply the owner's scoped trust decision through normal Pi
-   controls, reusing sufficient existing authorization rather than asking again.
-   Do not silently trust parents or change the global default. A version check or an aliased SDK fixture alone does not
-   qualify ordinary startup.
-3. Already-running sessions do not gain a previously failed extension just because
-   dependencies were installed. Use their normal reload/restart only with
-   applicable authority; do not restart unrelated agents or automatically repeat
-   a failed live test.
+   it does not upgrade the released package, change credentials, or select an
+   extension. Preserve any existing lockfile and unrelated local changes.
+2. Select **one** OSGK extension source. For a deliberately isolated interactive
+   source-development session, run from that same worktree:
 
-For example, `pi-web-access` can be present in the installed Kit while missing
-from this worktree. That is a source-dependency setup gap, not evidence that Paseo
-needs isolation or that the installed extension has lost its dependency.
+   ```sh
+   pi --no-extensions -e ./.openspec-kit/pi/package/extensions/index.ts
+   ```
+
+   This loads the explicit local entry for this run and disables automatic
+   extension discovery, including other normally discovered extensions. It is
+   not an installation or a settings change, and does not qualify normal Paseo
+   startup by itself.
+
+   For normal Pi/Paseo sessions, merge this entry into this worktree's
+   `.pi/settings.json` rather than replacing the file:
+
+   ```json
+   {
+     "extensions": ["../.openspec-kit/pi/package/extensions/index.ts"]
+   }
+   ```
+
+   The path is relative to `.pi/`, not the repository root. Preserve other
+   settings and extensions. Use Pi's project resource controls (`pi config -l`)
+   to disable any inherited released OSGK copy for this project; also remove
+   duplicate local entries from this project's configuration. Do not uninstall
+   the user-level release needed by other projects. Never load released and
+   worktree copies together or edit the installed release clone.
+3. Start the session in the exact worktree. Resolve its project-trust decision
+   through normal Pi controls with the owner's scoped approval; do not silently
+   trust parent folders or change the global default. Non-interactive Paseo/RPC
+   startup cannot present the interactive trust prompt. A trust change may
+   require an authorized restart before project settings are loaded.
+4. Check startup diagnostics for the selected local entry and dependency/load
+   errors. Then qualify the normal Pi/Paseo route and native binding under its
+   separately authorized checks. Dependency presence, a version check, or an
+   aliased SDK fixture is not proof of ordinary startup or Governance delivery.
+   Configure provider credentials separately for tools that require them; do
+   not copy credentials into the worktree.
+5. Already-running sessions do not acquire a previously failed extension merely
+   because dependencies or settings changed. Reload/restart only the named
+   session with applicable authority; preserve its state, do not restart
+   unrelated agents, and do not automatically repeat a failed live test.
+
+These commands describe setup; they grant no installation, trust, reload, model
+run or candidate activation permission to an agent maintaining the repository.
+Manual CLI recovery is not proof that the source extension loaded.
+
+For example, `pi-web-access` can exist in the installed release while missing
+from this worktree. That is a source-dependency setup gap, not evidence that
+Paseo needs isolation or that the released extension lost its dependency.
 
 ### Repository line endings
 
