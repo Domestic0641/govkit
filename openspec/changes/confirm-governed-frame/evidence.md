@@ -24921,3 +24921,24 @@ HA1–HA3, waived reading assessment/G3.1-L10, deferred L12, failures and LF/CRL
 host qualification limits persist. Automatic Change Review receives this packet
 without another owner prompt and decides stability. No merge into final default,
 publication, archive, activation or successor work yet. .pi files remain excluded.
+
+
+## CGF-RECONCILE — independent Review result and return
+
+Reviewed exact Execute merge 9a9de2ae, current qualified local main 45929b2a.
+Direct immutable-source checks confirm original plan/tasks/three deltas and all
+seven delivered guide targets plus runtime/config/extension/package unchanged.
+Nested Apply 155/155; no remaining delivery work. Source comparison validates
+initial-comparison telemetry wording with the separately reviewed main episode;
+ordinary-message source remains the accepted CGF correction. Adopted archives
+and canonical prerequisites are retained, not silently reactivated.
+
+Reuse 78 passed checks from initial 79-test run and successful eight-test targeted
+rerun after the one empty-directory failure was corrected; state each honestly.
+Original draft and predecessor bodies remain exact, attributed source. Fresh
+strict validation/generator/diff checks apply to record-only successor. Same-
+context rewrite simplifies stability and resume-guard explanation, retaining
+source/version/test-failure details, waiver risks and exact permission stops.
+Review now relies on 9a9de2ae; preserve it and append only findings/evidence in a
+linked execute: reconcile CGF with reviewed default history successor.
+No push, archive, SDK/live experiment, installation or final integration yet.
