@@ -1,6 +1,8 @@
-# Plan Review — corrections awaiting owner approval
+# Plan Review — stable corrected plan
 
 ## Current result
+
+**Corrected plan is review-stable at a07114e37bcd2d8001fb1a4405c6062cbdd9eca0.** Owner-approved PR-01–04 corrections passed bounded receiving review below. Execution, setup, activation and Human Acceptance remain unauthorized; prior pending states are historical.
 
 External Stage 1 received directly from the owner; local Stage 2 recommends the bounded corrections below. Stability remains pending. Protected plan edits require owner confirmation before Change Update. No execution or external effect is authorized. Earlier pending states below are historical.
 
@@ -123,3 +125,20 @@ Same-context rewrite invoked for this receipt/disposition/proposed-route record 
 The owner replied **“Approve”** to the immediately preceding four-part correction-and-review briefing. This confirms the exact Stage 2 recommendation and Change Update → Plan Review sequence, stopping before execution; it is not model, dispatch, publication, setup or acceptance authority. Review-owned content in this successor is this approval/route record, included with authorized planning corrections in one update checkpoint. Immutable run base is f6cd7008c2cfbf42b2a1d8904ddd27fcff29b9ea. Findings PR-01–04 are applied with the recorded PR-02/03 rebuttals. Unchanged distribution delta, roadmap, accepted sources, generated skills, task count and effect boundaries remain preserved.
 
 Same-context rewrite covered all revised proposal/design/requirement/task/draft/support passages: route guarantees and operator entries were made explicit at point of use, root ownership consolidated in one table, exact task checks retained beside their deliverables. Review identifiers/source rebuttals remain in the record, not operator prose. No new protected choice is introduced.
+
+
+## Automatic correction return and bounded Plan Review
+
+Update successor `a07114e37bcd2d8001fb1a4405c6062cbdd9eca0` returns automatically from immutable run base `f6cd7008c2cfbf42b2a1d8904ddd27fcff29b9ea`. Exactly ten change-local existing files changed: proposal/design/tasks/planning-context/runtime-guide-draft/plan-review and runtime-selection/runtime-integration/installation/upgrade deltas. Distribution delta, roadmap and accepted/code/generated/host surfaces are unchanged. No skip_specs marker before or after; behavioral deltas remain required. Previously reviewed checkpoints remain immutable.
+
+Receiving readiness: exact-version preflight passed at the committed correction; schema artifacts remain complete and Apply Instructions were refreshed. The full ledger retains 36 unchecked delivery tasks in eight groups. The Documentation Plan still points to the corrected substantial guide draft and implementation tasks; proposal retains Automated Evidence 1–6 and Human Acceptance 1–2. No authority is inferred from CLI readiness.
+
+Coverage is **bounded**, not effectively new: same outcome, resolver architecture, artifact owners, effect separation and proof apparatus; correction addresses only the returned four findings. Automatic receiving entry selects **Focused, context-integrated Stage 1** for this bounded correction. No additional isolated model selection/dispatch is needed. Independent presiding inspection checks the changed guarantees against source rebuttals and the approved Stage 2 result rather than repeats the external complete-plan review.
+
+Changed-path review confirms: Codex's legacy/global limitation is present in proposal/design/spec/guide and its actual package observation in task 4.3; verified-bundle preparation is available before blank/old target commands and separately approved before fresh admission, reflected in setup/installer tasks and requirements; effective root table and targeted same-project checks preserve separate caller placement; conditional overlap source/release-binding inputs remain within existing tasks without importing unaccepted design. The unchanged portable-runner signature is not mistakenly corrected. Stage 2 accepts this implementation of all four dispositions, with no new defect batch or protected choice.
+
+Archive applicability independently checked exact MODIFIED owners and all preserved scenario titles/counts 19/9/3; ADDED requirement titles have no accepted-owner collision. Two new scenarios encode pre-target preparation and retained Codex limitation without new requirements/artifacts. Strict OpenSpec 1.8.0 validation passes with zero issues; staged whitespace check passes. This is source/delta applicability, not an executed archive. Repository-only fresh-executor inspection can locate the settled route/root/preparation contracts, task-specific checks, substantial draft, rejected defect claims, host unknowns and authority limits without external retrieval.
+
+Acceptance-plan preview: Automated Evidence 1–6 remain future delivery obligations, not observed passes; their updated caller/root/preparation and legacy identity checks are bounded within existing groups. Human Acceptance 1–2 remain later owner decisions after Change Review, not due or passed now. Actual fresh Linux/Windows agent loading, installer/recovery/concurrency behavior and retained old-kit operation are still unproved shipping claims. Their separate effect envelope remains unapproved. No real 1.14.1 adoption, host activation, global modification, Dagster operation, publication or execution follows stability.
+
+Result: stable corrected plan; stop before Change Execute because the owner approved only correction → review. One update-prefixed record-only successor preserves this completed review; no amendment or push. Same-context rewrite of the completion record/final handoff separates observed plan validation from future delivery proof and makes the next eligible action explicit; exact identities, evidence labels and authority limits retained for precision.
