@@ -11161,3 +11161,100 @@ retained framework reference satisfies the requested paths without new engine,
 directory, generator feature or host experiments. Full drafts are necessary retained
 realization, not new runtime authority. Ultimate delivery returns to originating
 Change Review after independently admitted Execute.
+
+
+## CGF-DOC-PLAN-REVIEW — stable full-draft correction plan
+
+Automatic entry from the qualified Update packet; unchanged originating Change
+Review frame. Review target 3902c21bb67237b319664d0fe696bc37d81b14bb, immutable
+base 5d7af473. The approved correction map, owner choice and exact E1–E7 baseline
+are the bounded target; earlier runtime/whole-change reviews remain preserved.
+Fresh structured diagnostics and actual planning/record/task inspection establish
+complete-plan readiness. Review writes only findings/evidence because execution
+previously began; no source or planning remediation is performed here.
+
+### Preflight and review scope
+
+Coverage: bounded. Rigor: Focused challenge. Stage 1: context-integrated; no child,
+Explore, external redispatch or model run. All changed paths and direct effects are
+known: documentation owner/consumer structure, local full-draft references, ten
+prospective delivery units and affected AE4 proof. Existing protected runtime and
+roadmap remain unchanged. Main risks are lost transferred conditions, incorrect
+anchors and unqualified setup/isolation assertions; explicit source/receipt/host
+limits and draft-fidelity proof address them. Complexity is one authored sibling,
+not a new engine/directory/generated pipeline. Corrections are reversible prose,
+while historical source is immutable. Host uncertainty is deliberately a limit,
+not a dependency requiring operational experiments to make the plan ready. Current
+source inspection makes plan fidelity directly provable; future comprehension is
+not proved here. This is not replacement-level runtime/strategy coverage.
+
+### Stage 1 — independent plan challenge
+
+Ownership/reader path: the actual Documentation Plan selects README orientation,
+Getting Started practical workflow/target/mode journey, canonical installer, visible
+extension capabilities, authored confirmation and generic framework owners. E7
+remains a root subsection replacement. Index/map treatments, old anchors and both
+source/installed layouts are explicit. Generator-owned files, normative policy and
+distribution manifest remain preserved. All legacy runtime sections have a retained,
+moved, split or reference owner; compatibility is compact forwarding, not another
+long explanation. No unaddressed material ownership/navigation gap found.
+
+Realization fidelity: full E1–E7 source in repository evidence is unchanged at its
+recorded SHA256, not seven outlines. Unique E-labels plus exact local section locate
+each complete draft. Design and Tasks 69.2–69.8 bind actual target to full draft;
+69.1/69.9/69.10 bind factual support, consumers and proof. Important safeguards,
+mechanical E2/E6 link fixes, candidate/pause/activation boundaries, allowed adaptation,
+material-divergence reporting and Review-return criteria are executable obligations.
+All 37 feedback dispositions remain individually preserved. A fresh executor can
+locate complete wording, transfer conditions, what to change/retain and proof without
+external/chat retrieval or redesigning accepted architecture.
+
+Minimum sufficiency: the lower-complexity heading/bullet-only approach would retain
+competing journeys and a mixed technical owner. The chosen single sibling separates
+independently useful subjects without creating another directory/framework/catalog.
+Detailed setup/refusal/source/native conditions are necessary to avoid misleading
+permissions/support; removing them to shorten the guides would be incomplete.
+Test-host isolation/runtime decoupling remains a separate possible outcome, not
+silent supporting feature scope. No new strategy or telemetry consumer is absorbed.
+
+Proof/outcome: source/link/generation/distribution/strict checks cover mechanical
+truth and owner reading covers comprehension. Proposal AE4 clarification and design
+journeys agree; no prescribed-word oracle, new fixture/scorer, whole SDK campaign
+or new runtime four-gate obligation is introduced. Task 69.10 prepares reading
+prompts and evidence; independent review/owner answers are not checkbox success.
+Setup/host testing stays separately authorized. Normal loading/trust/dependency,
+standalone support and stable/test isolation are not asserted. The plan can deliver
+truthful guides while preserving those limits rather than shifting unapproved
+environment repair to the owner as a completion prerequisite.
+
+Plan artifacts themselves were inspected for owner clarity and sequencing: reader
+path, complete draft baseline, owner map, exact transfer, support limits, focused
+proof and stop-before-Execute are readable in that order. Exact technical terms and
+commands carry necessary constraints. No material planning-document readability
+defect or new required scope was found. The ten unchecked units are independent
+delivery responsibilities; E5/E6 reconcile together as required integration, not
+ten lifecycle decisions. Historical task bytes/waived meanings remain unchanged.
+
+### Stage 2 result and preserved authority
+
+Stable corrected plan; no blocking finding or second Update cycle. Owner's explicit
+full-draft instruction is satisfied locally, and the correction architecture is
+confirmed rather than still pending. No roadmap change: this remains Item 1's
+owner-readable confirmation outcome, with existing strategy/sequence/promotion
+conditions unchanged. Delta bytes/accepted scenarios remain unchanged and coherent;
+skip_specs absent/false remains correct for the complete behavioral change.
+
+AE1/AE2/AE3 and AE5 retain prior source/host-qualified results, not new runtime
+passes. AE4's revised documentation proof remains pending actual delivery; current
+checks prove plan/source preservation only. HA1–HA3 remain owner-approved and are
+not requested again; the planned documentation reading assessment is the retained
+completion hold, not new acceptance labels. G3.1/L10 remains waived, not passed;
+L12 deferral, historical failures and LF/CRLF limits remain exact.
+
+Ten new documentation units remain unfinished. The approved sequence ends here
+before Execute: no guide edit, new authored product guide, install/trust/reload,
+activation, model/SDK dispatch, publication, merge/archive or completion effect.
+Next eligible action is separately owner-authorized docs-only Change Execute of
+Tasks 69.1–69.10, with complete drafts and current host/source limits preserved,
+then automatic originating Change Review. Plan stability supplies no execution
+permission.
