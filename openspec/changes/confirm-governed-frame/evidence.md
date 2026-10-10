@@ -23640,3 +23640,30 @@ Once Review substantively relies on 3902c21b, preserve it. Record this result in
 linked update:-prefixed successor, owned paths findings.md/evidence.md only; no amend
 or push. Excluded .pi changes are unrelated and retained. Stable plan is not delivered
 correction; owner Execute authority is absent and completion remains held.
+
+
+### CGF-DOC-PLAN-REVIEW — validation chronology correction
+
+The first independent structural check stopped at an assertion that incorrectly
+compared CLI ordinal task IDs with human ledger labels. Apply IDs are 146–155;
+their descriptions begin 69.1–69.10. The shell sequence did not stop on that failed
+check and wrote/checkpointed the Review record at 984552de before this combined
+check had completed. That sequencing error is preserved, not a product defect or
+a retrospectively successful first invocation.
+
+Corrected observational check reads labels from descriptions and completed
+successfully after that checkpoint: complete schema planning, CLI 155/145/10, ten
+exact prospective delivery labels, unique canonical Documentation/Evidence plans,
+sequential AE/HA, all seven full E-source blocks and unchanged draft SHA256, and
+five added plan/task/proposal local links with resolving anchors. Its printed
+prefix mistakenly said six links; the actual computed count is five. Source/draft
+content and plan decisions did not change. Strict validation/generator/diff results
+were independently successful before the earlier record; no failed invocation is
+reported as passed. This supplement corrects evidence chronology and completes
+those observations without altering the stable plan or supplying Execute authority.
+
+One evidence-only successor preserves both 3902c21b and 984552de and the original
+checks/errors. No plan, task, draft, guide, runtime, settings or remote mutation is
+part of this bounded record correction. Fresh exact-version/placement checks admit
+this write. Same-context rewrite simplified the explanation to the task-ID mistake,
+actual completed checks and preserved limitation; required identifiers remain.
