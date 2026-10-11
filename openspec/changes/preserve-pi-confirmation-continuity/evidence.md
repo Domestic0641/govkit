@@ -508,3 +508,11 @@ Final assessment: **supported within tested conditions** for native multi-turn u
 ## Reviewer-accessible smoke exports
 
 Owner explicitly requested committing the evidence. The three [sanitized smoke observations](evidence/smoke-tests/README.md) now preserve prompts, visible answers, tool-call/result chronology, native Governance action/projection records, original-record hashes, execution outcomes and limitations. Private thinking/encrypted signatures and unrelated metadata are excluded; raw private sessions remain local. The initial output-bound interruption, native task-count error, resumed-process boundary and coached long-test conditions remain visible. These are evidence exports, not replacement native trust records or a new accepted-state store. This record-only successor changes neither delivery nor review/acceptance authority. No push or publication is included.
+
+
+## Consolidated advisory receipt
+
+- Uploaded `PCCR_Change_Review_Stage1_Consolidated_Packet.md`, SHA-256 `53ef45a05613ce9a8795bcf9b52eff83a5a18446abddf795a8180fe620198c68`; complete manual packet read, advisor checkpoint `cbb50641`.
+- Uploaded `PCCR_Change_Update_Source_Owned_Reminder_Support.md`, SHA-256 `7acebb3482919eff2fc07496b6673abdee87bfa5d03b3d3b28ff53fd9582458d`; complete manual packet read, advisor checkpoint `cbb50641`.
+
+Local receiving checks confirmed unchanged clean source and OpenSpec 1.8.0 admission. Read-only inspection verified the S1-01 absent-directory early return and S1-03 adapter-authored prose. No negative fixture, model call or implementation test was run during receipt. Stage 2 dispositions and the complete bounded correction realization are preserved in findings.md; attachments remain advisory, not effect authority. Prior reported 93/93, smoke successes, failed observations, source/host limits and waived accuracy remain unchanged. Review is not acceptance-ready pending approved correction and renewed review.
