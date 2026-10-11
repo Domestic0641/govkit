@@ -395,3 +395,75 @@ linked successor with the same message,
 "execute: correct ignored entry preparation and Pi diagnostics". No amendment,
 push, settings mutation, new host observation or completion is authorized by
 this record. The stopped work remains with Execute under its original entry.
+
+## Completed correction review: e33a40a3
+
+Automatic Preflight received Execute's exact frozen result
+`e33a40a3bf6859e9a2866e5a2263d4376ad38b7b` and execution-evidence.md scope packet.
+OpenSpec 1.8.0, canonical lineage/placement, actual-session check and clean state
+passed. The presiding context composed Verify for completeness, correctness and
+coherence. Coverage is bounded against `21b9c6af`; no new isolated reviewer or
+host/model operation occurred. Apply reports 26/26 tasks, all complete.
+
+Completeness/correctness: parsed settings comparison against `b4e449fa` proves
+only the extensions value changed. The source guard identifies source-development
+without consumer state or a loaded claim; read-only inventory leaves the retained
+project declaration global-base-dependent. Coherence: the complete README source
+route now agrees with settings and retains startup qualification and conditional
+filter retirement. Live source-host loading/inheritance remains unobserved.
+
+Automated Evidence 1–4 retains its original implementation/test basis. The two
+diagnosed modules and their affected tests are supported by the complete 49/49
+green run and original failures in review-correction-observation.json. No tested
+code/test bytes changed afterward. The settings/guide correction does not alter
+the isolated fixtures' empty selectors or extension/protocol/guard bytes, so
+no broad rerun is needed. Existing Windows results and skips retain their limits.
+
+Automated Evidence 5–6 is supported within observed conditions by
+windows-paired-host-observation.json and windows-cutover-paired-observation.json,
+joined with the original windows-cutover-observation.json migration/native
+sequence. Actual consumer host sourceInfo matches own entries and complete SDK
+arrays. Four final cutover pairs reproduce original settings, source bytes and
+unrelated resources with declared relocation. Each participant has one SDK OSGK
+instance, unrelated has zero, errors are empty, and both unrelated commands
+remain registered in each actual host. Before/after relevant inputs match.
+All created host processes closed with exit 0 and no model invocation. Full
+arrays, hidden resources, errors and apparatus are recoverable. Original
+path/response-field assertion failures remain preserved; valid capture was reused.
+
+Applicability is observed Windows Pi 0.84.4/Paseo-runtime 0.11.1, with separate
+earlier Linux 0.8.0 evidence. SDK cardinality and actual host provenance are
+separate observations under the accepted paired method. Exact Paseo same-process
+census, desktop/provider/model acceptance, production migration, unknown real
+dependents and old-session resumption remain unobserved rather than passed or
+waived. Cleanup policy blocks remain recorded and roots owner-managed. None
+authorizes new effects or invalidates the bounded observed results.
+
+Independent archive-applicability check used OpenSpec 1.8.0 Show: 21 operations,
+11 ADDED, 2 MODIFIED and 8 REMOVED. Every MODIFIED/REMOVED name has its current
+accepted counterpart. Both full MODIFIED blocks were directly compared: all
+three distribution scenarios and both Stage-1-only scenarios remain with the
+explicit bundled/web-independent changes. Unchanged REMOVED/ADDED mappings,
+retirement, source, authority and recovery conditions retain stable Plan Review's
+qualification. No delta or accepted-spec bytes changed through corrections;
+skip_specs remains absent. Strict validation and whitespace checks passed.
+No spec synchronization or archive occurred.
+
+Stage 2 resolves PSP-CR-S1-01 through -04 as detailed in findings.md; no new
+blocker or roadmap effect. Human Acceptance 1–2 is pending for owner inspection
+of the demonstrated bounded journey and migration/recovery. The owner may
+identify a concern or separately scope further observation; no host/model or
+production effect is inferred from accepting the records.
+
+Same-context writing reconciliation covered findings, this evidence receipt
+and the owner handoff. The rewritten text leads with completed obligations,
+then states evidence limits and exact remaining acceptance decisions. Labels,
+source identities, original errors and process/authority boundaries were retained;
+raw packets were not rewritten.
+
+Checkpoint selection: Review now substantively relies on `e33a40a3`; preserve it.
+The active Execute/Review mutation owner/prefix remains Execute. Record only
+findings.md and evidence.md in one terminal linked successor with the same
+message, `execute: reconcile source extension selection`. No amendment, push,
+Human Acceptance, completion or new settings/host effect. Verify final commit
+and clean state at return.

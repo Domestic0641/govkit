@@ -331,3 +331,51 @@ cutover and early paired proof is preserved with its original limitations. Human
 Acceptance remains pending. The next decision concerns only the additional host
 observation scope in execution-evidence.md; source settings remain excluded
 unless the owner separately changes that restriction.
+
+## Final bounded correction return: e33a40a3
+
+Execute automatically returned completed result
+`e33a40a3bf6859e9a2866e5a2263d4376ad38b7b`, following explicit approval of the
+source-selector correction and the final Windows pairs. Preflight qualified
+the same canonical repository/branch/worktree and actual Paseo placement; the
+checkout was clean and Apply reports 26/26 complete tasks.
+
+Coverage is **bounded / context-integrated** against originating Review
+`21b9c6af`. The exact affected modules, regression tests, source settings/guide,
+testing rationale and task/evidence packets remain within the four accepted
+findings. Plan and delta meaning are unchanged. The presiding Stage 1 inspected
+final settings/README, complete correction/host packets and retained tests;
+no second isolated reviewer was selected or dispatched. The shared commit helper,
+finite diagnostic path correction and native-entry source selection remain the
+smallest complete implementation, without a new persistent proof subsystem.
+
+Stage 2 supersedes the earlier unresolved statuses:
+
+- **PSP-CR-S1-01 — resolved within tested conditions.** Exact owned-file staging,
+  committed inventory and active ignored-path collision refusal are covered by
+  the preserved red regressions and 49/49 affected test run.
+- **PSP-CR-S1-02 — resolved.** Project selectors resolve from `.pi`, with original
+  selector text and absolute/global meanings preserved; focused coverage passed.
+- **PSP-CR-S1-03 — resolved.** Explicit later approval removed the duplicate
+  source selector. Parsed comparison proves all other settings were preserved;
+  README and task 1.6 agree. The global-base-dependent filter and its retirement
+  condition remain. Real source-host startup/inheritance is still unobserved.
+- **PSP-CR-S1-04 — resolved under the approved paired-proof method and recorded
+  fixture conditions.** Final consumer and relocated post-cutover pairs preserve
+  actual Windows Paseo-runtime provenance, matched complete SDK inventories and
+  errors, original settings/source hashes and unrelated resources. Cross-process
+  inference is explicit; direct same-process census, real provider acceptance
+  and production migration are not claimed.
+
+No new blocker, plan defect or roadmap effect was found. Review is stable for
+this bounded delivered result. Original failures, Windows skips, cleanup blocks
+and SDK/Paseo/provider/old-session limits remain in evidence. Human Acceptance
+1–2 remains pending; task completion and settings approval do not establish it.
+
+Human Acceptance 1 asks the owner to inspect the demonstrated candidate
+install/upgrade and paired startup journey: one integrated Kit selection and
+understandable trust/loading limits. Human Acceptance 2 asks the owner to inspect
+the pre/post migration and recovery route: preserved unrelated resources/settings,
+explicit dependent/session limits and a practical grouped procedure. Accept the
+demonstrated bounded records or identify a concrete concern. Any additional live,
+model or production observation needs its own exact scope.
