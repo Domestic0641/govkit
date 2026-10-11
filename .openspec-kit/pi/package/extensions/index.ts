@@ -1,6 +1,7 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { readFileSync, realpathSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, realpathSync, mkdtempSync, readdirSync, lstatSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { inspectBundledSource } from "../../../lib/pi-bundled-source.mjs";
 import {
