@@ -813,3 +813,24 @@ Stage 2 independently reapplied current archive applicability before readiness: 
 **Stage 2 result: stable reviewed combined delivery, acceptance pending.** Automated Evidence 1–6 is supported within recorded conditions: focused source/adapter and packaging/collision proof; bounded read-only diagnostics; reviewer containment; three actual host startup/journey results; and tested isolation/representative transition. Source reuse does not relabel prior executions. The resolved process fact requires no checkbox reversal. Human Acceptance 1–2 remain pending for the renewed combined result despite historical acceptance at older checkpoints. Present the integrated normal setup/startup decision and practical one-time agent transition/recovery decision separately, including fresh-only qualification, legacy cutover limits and cleanup residue. Acceptance does not authorize publication, completion/archive, release, main merge or rollout.
 
 Writing reconciliation: this receipt/disposition, evidence observation and owner acceptance request were rewritten to lead with the absent PID, resolved narrow gap and the two remaining decisions. Advisor provenance, exact checkpoints, preserved realization, direct-versus-inferred proof, residue, archive applicability and separate authority limits remain explicit. Preserve both relied-upon predecessors with a local execute-prefix record successor; no amendment or push.
+
+## Renewed Human Acceptance and completion direction
+
+The owner approved the preceding combined review and requested completion. This accepts both pending decisions for reviewed checkpoint `f43dad0ef29ac9b754bdfb3c04875380e8a3421f`:
+
+- **Human Acceptance 1: accepted.** Integrated Kit installation and ordinary Pi startup, within the reviewed trust/loading and fresh-session limits.
+- **Human Acceptance 2: accepted.** Agent-owned one-time migration/recovery, retaining dependent-project ordering, conditional filters, partial-state handling and cleanup limits. This is not evidence of an actual production migration.
+
+All historical proof limits remain. Completion was then blocked by overlap with newer accepted work on `main`; no archive, merge or release occurred.
+
+## PSP-INTEGRATION-RECONCILIATION — source boundary
+
+Owner direction: “Ok proceed w reconciliation . This will also be rollout of the new openspec pinned version approach”. The approved correction preserves both accepted changes, uses focused affected-contract checks and returns to originating review before completion. The rollout plan covers both project-scoped Pi and project-pinned OpenSpec for OSGK and Dagster ETL, across Linux VPS, Windows laptop and remote desktop and their active branches. This clarification is not blanket release, acquisition, global cutover or host-effect authority.
+
+A read-only three-argument `git merge-tree` comparison pins change `f43dad0ef29ac9b754bdfb3c04875380e8a3421f`, incoming `main` `63baaf95de27bf09d3eed8300d721e74b7736a65` and common base `339ddb72c323893610df33245b6554489cfd5511`. Nine textual conflict sections affect seven paths: `.openspec-kit/README.md`, `.openspec-kit/bin/osgk-updater.mjs` (three), `.openspec-kit/pi/package/extensions/index.ts`, `README.md`, `docs/testing.md`, `scripts/osgk-release-bundle.mjs` and `tests/osgk-release-bundle.test.mjs`. This is not an exhaustive semantic compatibility assessment or a performed merge.
+
+**Disposition: authorized reconciliation, implementation blocked in this Pi session.** The [source-development boundary](../../../README.md#distinguish-governing-and-experimental-environments) forbids silently replacing this session's governing extension/runtime/policy sources. Canonical Git and actual Paseo placement pass, so an arbitrary second editing worktree is not a substitute. Preserve the existing workspace and have the owner start a native/Codex editing session there, without another governing Pi instance or concurrent writer. Codex is present on PATH; it was not launched. The receiver must qualify its own admission and source boundary before mutation.
+
+Only these two Review records change. Preserve f43dad0e and all prior evidence; prior acceptance does not certify an unbuilt combined candidate. The receiver should assess archive applicability against the new target, reconcile both behaviors without wholesale side selection, retain predecessor ancestry, run affected deterministic checks and return through bounded Change Review. Route any consequential redesign through Update/Plan Review. No renewed paid/host campaign or cleanup is inferred.
+
+Writing reconciliation: the new acceptance, boundary and continuation passages were simplified around what is accepted, what blocks mutation and where authorized work resumes. Exact identities, source boundaries, historical proof and separate effect permissions remain explicit.
