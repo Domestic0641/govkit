@@ -1553,3 +1553,30 @@ source/guard interaction, generated parity and evidence applicability. Historica
 Windows acceptance remains authentic, but the owner requested explicit packaging
 acceptance after the new stable combined review. Completion/archive, main merge,
 release, publication and designated-host upgrades remain separate decisions.
+
+
+## Approved three-host handoff preparation
+
+Stable plan return bdaa8b882b0f7c40cc80b3db638f8c103a1c9f99 admits the owner-approved
+support task: three copyable host handoffs under host-handoffs/, plus publication
+of their exact successor to the existing branch. No live host observation or
+model call occurred. Product baseline remains 35bc1574, with accepted continuity
+339ddb72 and Windows return eebd8368 preserved. Tasks are 27/30, three pending.
+
+Handoffs are sequential Linux VPS -> Windows laptop -> Windows remote desktop.
+Each names canonical lineage, reviewed plan, frozen product, exact predecessor
+receipt, task/report ownership, local grouped effect/model approval and honest
+results. The final receiver returns automatically to originating Change Review
+only after complete combined proof; partial host success is not completion.
+Cross-host access requires exact non-force publication. Publication authorization
+is the owner's “Approve” to the proposed handoff checkpoint; it grants no host
+operations or rollout. Future receivers qualify evidence-successor publication
+in their local approval batch when not already authorized.
+
+Writing reconciliation: all three host handoffs and this execution passage were
+rewritten for host agents and owner. The candidate initially repeated broad
+“run tests” directions; final wording points to the canonical design's procedure,
+then places receive/approval/observe/record/return in execution order. All four
+writing targets preserve specific host identity, task, checkpoint and paths,
+flexible diagnosis, exact local authority/model selection, source/process limits,
+sequential commits and automatic final review. No new framework or product rule.
