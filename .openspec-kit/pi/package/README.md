@@ -58,8 +58,6 @@ OSGK uses Pi's session and tool-call identifiers to connect a record to the acti
 
 For supported canonical Bash confirmation, bounded call-lifetime attempt/completion evidence also preserves correlation when stdout is redirected or mixed. Standalone and unchanged-output `tee` remain supported; multiple or incomplete attempts remain uncertain. Ordinary unrelated errors do not alone discard qualified state. See the [confirmation invocation boundary](../../docs/governance-confirmation.md#confirmation-in-a-bash-call) for forms, limitations and recovery.
 
-The internal connection between OSGK's commands and Pi's session information is sometimes called the *Pi Bridge*. It is built into this extension. You do not install or configure another component called the bridge.
-
 ## Install and load the extension
 
 Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#start-pi-in-the-project) for normal setup. Governing agents use the [integration runbook](../../docs/pi-integration-agent.md) for qualification and legacy transitions.

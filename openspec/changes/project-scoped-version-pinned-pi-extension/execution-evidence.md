@@ -1467,3 +1467,89 @@ Evidence selection: test the changed child settings boundary and optional failur
 Writing reconciliation: agent-runbook containment text was rewritten for governing agents at the existing startup/interface qualification point: child package selection is separate, parent selections remain, and model auth remains required. Testing rationale now names simulated acquisition ordering, real in-memory settings and standard dependency lookup rather than introducing another inventory. Execution result explains red-to-green evidence and process limits. Exact technical identifiers and all trust/effect/manual boundaries remain.
 
 Checkpoint packet: unchanged stable plan and exact published base 43044504; changed extension/updater code, existing Pi/updater tests, agent runbook/testing explanation and exact qualified findings/evidence/execution records. Both findings corrected, required affected checks pass. Tasks retain 27/27 implementation progress; stability and Human Acceptance remain Review-owned. One execute successor returns immediately to Change Review Preflight, not another external dispatch or publication.
+
+
+## Continuity and returned Windows reconciliation — October 11, 2026
+
+The owner requested resumption at a26f7af8 against accepted main baseline
+339ddb72c323893610df33245b6554489cfd5511, preserving history and settings.
+Inspection found an existing merge of exactly that baseline, with one import
+conflict. The settings edit was owner-owned and excluded under the original
+execution record. Merge 23e7bf5f preserves both inputs. Initial import resolution
+omitted continuity's temporary-file imports; native regression exposed this
+with 25 passes and 58 failures. Successor c09f0d76 restored those imports;
+the corrected regression passed 83/83. No failed result is represented as passed.
+
+The owner's follow-up said Windows work was complete. Existing remote-tracking
+checkpoint eebd836899739b0641f11a12693754117c5bd514 supplied the actual return:
+reviewed minimum-version/documentation correction, Windows host/cutover evidence,
+27 completed tasks, contained child settings correction, and explicit historical
+Human Acceptance. No fetch, push or publication occurred here. Merge f698ec39
+preserves that entire lineage and the continuity lineage. Import and bounded
+Bash conflicts were reconciled by retaining continuity transport plus the reviewed
+isSupportedPiVersion guard. No plan was redesigned; Windows' prior Change Update
+and Plan Review remain the authority trace for the revised stable plan.
+
+The complete registerActionBash body equals accepted 339ddb72 after only the
+reviewed exact-version-to-minimum-guard substitution. interfaces.mjs,
+governance-family.mjs and the passive within-turn-reminder.md equal that baseline.
+Invocation correlation, private admission, surviving uncertainty, qualified
+replacement/suppression and ephemeral reminder timing are retained. No action,
+controller, store or configurable framework was introduced.
+
+Settings SHA-256 remains ca4bac1f3f4d90bc4c31a73025466f2c5d11841335afcd118295c68ecb270123.
+Git initially refused merging over the dirt. An exact-path stash preserved it;
+applying it after merge succeeded without a diff because the independently
+approved Windows settings commit already contains the same empty array.
+The original edit is therefore preserved byte-for-byte and absorbed by returned
+history, not discarded. The named owner-settings stash remains as recovery.
+The legacy suppression remains conditional; no source-host startup is qualified.
+
+Final checks at combined f698ec39 plus generated identity refresh:
+- Existing packaging/platform/distribution/release/updater/documentation fixtures:
+  78/78 passed, no skips.
+- Existing native continuity suite: 83/83 passed, no skips, including actual
+  SDK context cardinality, transport, uncertainty/reopen and passive-source cases.
+- OpenSpec 1.8.0 healthy preflight, actual Paseo session/worktree verification,
+  strict validation and Apply: 27/27 complete.
+- Generated catalog check and current diff whitespace passed. The initial merge's
+  staged whitespace check flagged unchanged archived original patches imported
+  from main; those historical bytes were preserved rather than silently edited.
+- Continuity dependencies were initially missing here. A temporary node_modules
+  link read already installed Pi 0.84.4 dependencies without downloads; it was
+  removed after verification. No credentials, provider calls or real host load.
+
+The complete Windows JSON inventories were inspected, including normal local
+entry paths, loader errors and matched actual Paseo provenance. Isolation has
+historical counts 1/1/1/0; paired cutover records the post-transition inputs and
+full SDK arrays. Task 5.3 is complete under its approved representative fixture
+conditions. Windows baseline/latest observations cover 0.84.4 and 1.1.0 at their
+recorded source, not newly reconciled bytes. Four Windows native tests remain
+skipped; actual provider/model behavior, latest persisted resume, direct
+same-process Paseo census and unknown production-host migration remain unproved.
+SDK census is direct only in its own process; matched host cardinality remains
+inference. Prior automatic approval review rejected scratch deletion before
+execution; retained Windows roots remain owner-managed, with no retry here.
+Continuity's persistent live test is source-scoped evidence, not packaging
+cutover or Windows proof. These limitations are unchanged, not waived or passed.
+
+Writing reconciliation: this execution section and the owner handoff were
+rewritten for the owner and receiving reviewer. The first draft framed Windows
+as missing; the replacement leads with recovered delivery and confines remaining
+gaps to actual unproved claims. The README conflict retains continuity's useful
+correlation/reminder explanation while preserving the reviewed simple setup and
+agent-runbook links; obsolete bridge terminology was removed. Exact checkpoints,
+settings ownership, failures, Windows skips, cleanup, process limits and separate
+acceptance/completion/rollout boundaries were retained. Generated HTML changes
+only four source identities. These are editorial/mechanical effects, not plan
+corrections or evidence of model compliance.
+
+Frozen delivery packet: baseline eebd8368 plus accepted continuity 339ddb72;
+combined result f698ec39 and this execution successor. New owned paths are this
+record, extension README and generated catalog; merged changes retain their
+original owners. Standalone target, no roadmap effect. All execution obligations
+are complete; automatically enter bounded Change Review for reconciliation,
+source/guard interaction, generated parity and evidence applicability. Historical
+Windows acceptance remains authentic, but the owner requested explicit packaging
+acceptance after the new stable combined review. Completion/archive, main merge,
+release, publication and designated-host upgrades remain separate decisions.
