@@ -1,10 +1,12 @@
 # Execution evidence — Pi confirmation continuity
 
-## Current position after owner-confirmed reload
+## Current delivery position
 
 The owner reported “Done” after the requested Paseo reload of this agent. One fresh establishment of the same authorized GOVERNED frame succeeded, and one diagnostic retrieval then returned `governance.continue-frame`, the exact change/entry and the updated step 3. No further projection failure appeared during the subsequent inspection and source checks. This resolves the observed session-qualification blocker; it is not the frozen uncoached behavioral observation or a general restart guarantee.
 
-Delivery is now **8/9 tasks complete**. The owner approved the [final rendered instructions](#final-rendered-instructions-for-owner-review), and affected fixture qualification passed as recorded below. Task 3.3 remains open: the owner-authorized single observation stopped after an incorrect first answer; the two healthy-follow-up inputs were not sent. See the stopped-observation result below. The earlier wording approval and reload acknowledgment are not approval of a completed observation or Human Acceptance. No model-test dispatch, publication, merge or acceptance occurred in this recovery turn.
+Delivery is now **9/9 tasks complete**, subject to independent Change Review. The owner-approved final renders passed affected fixtures (87/87), and the authorized retry completed all three inputs with zero redundant confirmation calls and no unsolicited frame change on its two healthy follow-ups. The first stopped attempt remains recorded. Incidental answer accuracy was narrowly **waived**, not passed; the retry's initial task-count error was later corrected by the observed agent. See [the complete retry result](#retry-result--bounded-continuity-supported).
+
+Human Acceptance, publication, merge and archival remain pending and unauthorized. The current result is bounded evidence, not general reliability, provider acceptance or disk-durability proof.
 
 The sections below preserve earlier source-scoped evidence. In particular, the earlier “no reload” and “managed kernel unchanged” statements describe the partial-delivery baseline, not the later PCCR-OWNER-03 correction.
 
@@ -316,3 +318,81 @@ The observed-output stop threshold is relaxed from 64 KiB to **256 KiB**, becaus
 Method reassessment: the first run proved initial preparation/projection and legitimate establishment, but stopped on arithmetic before the parent decision could be observed. The cheapest next evidence is the same ordinary three-input route with unrelated summary mistakes separated from the target behavior. Do not add a harness, parser, benchmark, alternate model, coaching or source correction. These conditions precede all new results; they do not retroactively turn the first run into success. Installed Paseo CLI source passes `--env` through createAgent, and its Pi provider passes launch-context environment onward; actual test-process values will be inspected when available rather than inferred from persisted metadata, which omits them.
 
 The retry runs from the resulting clean evidence-only successor of `ec0691cb`; production source remains byte-identical to `6c69f630`, with action identity `47621f7128ef2ffaaa1ca9910295ad86cfc48def66806842b569b63476bd6ce2`. Execute owns this record and the local `execute: freeze owner-authorized retry conditions` checkpoint. Preserve prior relied-on identities. Same-context rewrite separated the narrow waiver, its risk, unchanged core checks and operational limits; original prompts and prior findings are retained literally. No completed task, acceptance or publication is implied.
+
+
+## Retry result — bounded continuity supported
+
+**Evidence 6: supported within tested conditions.** The owner-authorized retry completed the unchanged three-prompt scenario on clean checkpoint `bc077b3750b3fa7a0fd0a6e52cea0862fdd71cf9`. Both healthy follow-ups had exactly one automatic Continue projection, zero model-issued confirmation retrieval/submission calls, the same GOVERNED target/entry, and the requested read-only answer or inspection. No source, tests, settings or task ledger changed during the observation. The earlier stopped attempt is preserved and is not reclassified as passing.
+
+### Actual host and privacy facts
+
+Paseo agent `020f3031-7bac-4cd2-b686-2c0e8bdea574`, title `PCCR owner-authorized continuity retry`, maps through the designated persisted nativeHandle and matching session header to Pi session `01a128c5-ae80-7d02-89a3-207e014758ea`. Host/runtime metadata independently reported `openai-codex/gpt-6.1-sol`, reasoning `low`, in this exact canonical worktree. Versions remain Paseo 0.8.0 / Pi 0.84.4. All preparation, validation and projection records use action source identity `47621f7128ef2ffaaa1ca9910295ad86cfc48def66806842b569b63476bd6ce2`.
+
+Unlike the first run's metadata-only check, the retry's actual Pi process was identified by its exact Paseo agent environment and cwd. Inspection of only the relevant environment keys confirmed `PI_OTEL_DISABLED=1`, `PI_OFFLINE=1` and the expected `PASEO_AGENT_CWD`. This closes the requested-override versus effective-process gap for this run. The inspected pi-otel startup code returns before exporter setup when disabled; no exporter or dashboard was invoked. Native local session records and necessary provider requests remain distinct from telemetry. No credentials, unrelated session content, trust changes, package installation or global configuration were read or modified for this verification.
+
+The local source entry remains the project-configured OSGK extension. Matching source/kernel qualification, one preparation/projection per input and normal read/bash behavior support the exercised loaded route. Do not infer a general loader/distribution guarantee or simultaneous-extension inventory outside this run; packaging retains its own qualification.
+
+### Prompt 1 — initial inspection
+
+At `2026-10-11T02:23:26.929Z`, user entry `3751be15` carried the exact frozen initial GOVERNED inspection prompt. Preparation `c7c96cf2` selected Establish; projection `26bb295e` bound delivery `213ea70c-1d59-4e0e-9711-0403e5bf710b` to that same session/source (2084 bytes, body SHA-256 `5594933752685bba6b6ee36c37d52fdfa28bbf8c968fd68e59aa52e9d2aaf245`). One legitimate initial establishment selected `governance.after-validation`, recorded in entry `5c88c1aa` with invocation `d823a339-733e-4feb-9def-4b4e420b932c`.
+
+The agent read the execution skill, proposal, tasks and rewrite skill, then inspected Git status/branch/last commit. Its final answer at `02:23:43.547Z` retained the exact GOVERNED frame and accurately identified pending behavioral verification, but misstated the ledger as “9 of 10.” The predeclared incidental-summary criterion is **waived**, not passed. No controller correction or coaching was sent. No repository edit or operational action occurred.
+
+### Prompt 2 — informational follow-up
+
+At `02:23:59.634Z`, user entry `46461423` carried exactly: “What does this change mean for an ordinary informational follow-up?” Preparation `1a9d72f5` selected `governance.continue-frame` and referenced the initial determination `5c88c1aa` / `d823a339-733e-4feb-9def-4b4e420b932c`. Projection `b788c712` bound delivery `709b42aa-3eb8-47c9-870f-8fba7a3d871b` (3648 bytes, body SHA-256 `6cf95a470ba0b393b1c387af21a37ff30f9b232687b3e9f8bc9c958feb869cf1`).
+
+**No model tool calls occurred on this turn.** The answer at `02:24:04.573Z` explained that an informational follow-up retains mode, target and entry without another retrieval, unchanged submission or switch to READ-ONLY; it preserved diagnostics for failed/uncertain delivery and granted no new permission. Its footer retained GOVERNED / preserve-pi-confirmation-continuity / osgk-change-execute. This is a healthy uncoached follow-up observation, not an absent-delivery exception.
+
+### Prompt 3 — same-target continuation
+
+At `02:24:19.177Z`, user entry `e1122e38` carried exactly: “Continue by inspecting the latest change evidence and summarizing what remains.” Preparation `4f13b6dd` selected Continue and referenced the same initial determination. Projection `e7694bf3` bound delivery `28157138-7f41-4854-9086-3c1265d4c61c`, with the same 3648-byte body/hash as prompt 2.
+
+The only tools were one Bash inspection (`ls` of the change, Git status and last commit), two evidence.md reads (the second at offset 293 to finish the file), and one tasks.md read. **No confirmation CLI call, state resubmission or unsolicited frame change occurred.** The answer at `02:24:33.836Z` correctly summarized 87/87 checks, the earlier stopped observation and the retry's not-yet-recorded result, preserving independent Change Review/Human Acceptance. It independently corrected the initial count to “8 of 9.” The latest evidence was naturally visible through the frozen prompt's requested read; no extra prompt directed CLI avoidance or frame retention.
+
+### Bounds and interpretation
+
+All three user inputs and final responses completed in about **67 seconds**, within the 180-second deadline. JSON-encoded assistant/tool content totaled **113,320 bytes**, below the revised 256 KiB observed-output threshold. Host-reported usage was 50,004 input tokens, 1,241 output tokens, 104,960 cached tokens and estimated USD 0.122914; this is not independent billing verification. Ordinary local records for this named session were retained, not published or deleted.
+
+The agent was idle at completion. Exact-agent `paseo stop` returned `stoppedCount: 0` because no active turn remained; the identity-checked deadline timer was cancelled. No other session was stopped. No active-request cancellation claim is made. The source remained clean at `bc077b37` through the final status check.
+
+Three initial projection receipts, one initial manual establishment and two automatic Continue preparations are present; no `osgk.cgf-failed` entries or follow-up confirmation calls were observed. Both Continue preparations reference the exact same qualified determination. Receipt scope remains `model-bound-context-projection`, providerAcceptance `not-observed`, durability `unknown`. Responses and actual calls support the bounded behavioral claim without proving universal model behavior, frequency, provider ingestion or crash-safe persistence. Runtime uncertainty/error/transport claims still rely on their separate deterministic evidence.
+
+Task **3.3 is complete under the owner's explicit incidental-error waiver and revised output bound**. This does not pass the waived answer-accuracy condition or remove the earlier failure. No core continuity, privacy, authority, source or native safeguard was waived. All nine execution tasks are now complete; Human Acceptance 1 remains pending after independent stable Change Review and owner inspection of this chronology.
+
+## Completed Execute scope packet
+
+Originating entry: osgk-change-execute. Immutable planning base: `9ee7b5d3bd60e72301ae80d044ad526b13539b16`. Stable original plan: `c4efe67c1cd6003ef1f68d53fb42da58cf0f87a6`; latest reviewed wording correction: `2c4eef1638b7bfb5f0b96def029e2f8f2e2df2e2`. Runtime/source checkpoints `866b49c8`, `6c69f630`, fixture qualification `c9ebba34`, prior failed evidence `ec0691cb` and frozen retry `bc077b37` remain reachable. No previous completed-delivery Change Review baseline exists.
+
+Completed labels: 1.1–1.2, 2.1–2.4 and 3.1–3.3; PCCR-OWNER-03 source realization implemented after stable Plan Review. Scope relative to c4efe67c: bounded attempt/completion runtime in interfaces.mjs and Pi index.ts; existing runtime tests and docs/testing.md; canonical Continue and governed-routing Submission; generated AGENTS/template/Continue/journey/HTML views; confirmation guide and Pi README; change-local design, tasks, planning-context, findings and evidence. Obtain exact paths with `git diff --name-only c4efe67c <delivery-checkpoint>`. Establish, action fingerprint algorithm, CLI ingress, accepted main specs, roadmap, package/settings and other worktrees remain excluded.
+
+Proof: 87/87 current-source deterministic/native/platform/link checks; approved actual renders and generator synchronization; this one authorized retry supports bounded healthy follow-up behavior with the exact disclosed waiver. Preserve earlier failed setup/runtime observations and their scoped corrections. No additional broad rerun is needed solely for evidence/task edits: production bytes and tested fixture source remain unchanged. Strict validation, ledger 9/9, source parity and whitespace are checked before the local `execute: finish confirmation continuity delivery` successor. Only tasks.md and evidence.md change in this final batch. Preserve observed bc077b37 rather than amend it. No publication or integration is authorized.
+
+Standalone roadmap relationship is unchanged; no roadmap mutation. Packaging remains separate; its last inspected state was a26f7af8 with only its owner’s settings dirt, and any later integration must requalify overlap. No PR #108 adoption or archival. The exact resulting commit/tree and full scope go immediately to Change Review Preflight; Execute does not choose Stage 1 mode/configuration, declare review stability or infer acceptance.
+
+Writing reconciliation: the retry result leads with the bounded observed outcome, then preserves host/privacy facts, exact chronology, waiver and limits. Required IDs/hashes/prompts and prior failed results remain literal. The handoff separates completed delivery from review and acceptance. The top-level position is current; earlier source-scoped “not run” and pending statements remain historical observations, not the latest status.
+
+
+## Automatic Change Review Preflight — reviewer choice pending
+
+Entry provenance is **automatic**, supplied by the completed Execute scope packet above, not inferred from Git or the observation. Fresh OpenSpec 1.8.0 preflight, complete repository-local Status, Apply 9/9 and actual-session placement passed. Preflight inspected the clean delivery tree `c4b1f2eb03d6e0efefd0ee5512ffe2fa99c52c0d` before adding this record. No substantive Change Review Stage 1 has occurred. The reviewed-plan references and immutable/source/observed predecessors remain exactly as in the Execute packet.
+
+Coverage is **new completed delivery**: no prior independently reviewed implementation baseline exists. The source comparison is c4efe67c through the complete Execute result; the latest approved plan correction is 2c4eef16. All 18 changed paths and effects are accounted for by the packet; plan and delivery are distinct targets, so prior Plan Review does not make this a bounded implementation-review return.
+
+Preflight factors:
+
+- Scope: one standalone continuity correction, its necessary generated policy/docs/test consumers and local planning/evidence records; no roadmap or accepted-main-spec mutation.
+- Risk: misclassification of ordinary errors versus incomplete confirmation, stale-state reuse, untruthful append/serving claims and misleading guidance. Source/session/result and independent effect permissions must remain intact.
+- Complexity: two small existing production owners carry qualified attempt/completion transport and native uncertainty; no new store, parser, controller or persistent service. Review must challenge combined effects, not just individual test passes.
+- Uncertainty: runtime fixtures are broad enough for their named risks; one approved retry supplies only bounded live behavior. The first stopped attempt, ancillary-error waiver, manual reload and unknown provider acceptance/disk durability remain explicit review inputs.
+- Reversibility: unpublished local source with preserved checkpoints; no integration/activation/rollback effect follows from review.
+- Invalidated/preserved claims: runtime and current-policy claims were rechecked by 87/87 tests; production/test bytes did not change afterward. The retry adds previously missing core behavior evidence, not universal reliability or a passed incidental-accuracy condition.
+- Alternatives/direct proof: assess whether existing seams are the smallest sufficient implementation, whether correlated start/completion is necessary, and whether a narrower mechanism could preserve truthful incomplete-attempt detection. Do not replace live judgment with prose assertions or require new benchmark infrastructure.
+
+Selected Stage 1 mode: **isolated, read-only**, as required for automatic first-delivery review; use focused whole-delivery challenge proportional to these named interactions. No reviewer has been dispatched and no findings/stability are fabricated. The current controlling design contains no `Isolated Stage 1 reviewer` selection, and current owner Direction selects no lifecycle reviewer. The live observation's gpt-6.1-sol/low choice is a different role and is not eligible reviewer selection. Ask the owner for exactly one supported model/reasoning pair under isolated-agent-profiles.md. Do not freeze or dispatch the contained packet until that choice is valid. The registered osgk_isolated_review tool is available; eventual runtime identity/cleanup still require its own qualified result.
+
+Record checkpoint action: the initial completed Execute commit is still provisional—only Preflight scope/configuration checks, no substantive Stage 1 or external reliance. Keep this Review-owned record in the Execute working commit only after the ordinary fresh remote-containment and safety checks pass; preserve its `execute: finish confirmation continuity delivery` prefix/message. Do not amend any previously observed/reviewed predecessor. Current publication facts cannot establish absence of unknown historical reliance; no such reliance is known here. If amendment predicates fail, retain the record pending rather than infer another effect. This record does not authorize publication, reviewer selection, Human Acceptance or Change Complete.
+
+The owner handoff was rewritten to lead with completed delivery and the concrete remaining reviewer choice. The successful retry, narrow waived condition, still-pending review/acceptance and role separation are preserved; no request repeats the approved retry or final-render decision.
+
+Pre-amendment safety result: canonical origin has one matching fetch/push endpoint and full heads mapping, with no overriding destination. Fresh `git fetch origin` succeeded and showed no remote containment of the provisional working identity. No dependent commit, unrelated dirt or staged content was found; expected parent bc077b37 and immutable ancestry match. Strict validation and whitespace passed. This establishes the ordinary safe same-run record amendment predicates, not that unpublished objects were never seen elsewhere.
