@@ -1,0 +1,45 @@
+--- .openspec-kit/standards/planning-and-exploration.md (V4 proposal)
++++ .openspec-kit/standards/planning-and-exploration.md (V5 proposal)
+@@ -311,23 +311,25 @@
+ 
+ ### Structure delivery tasks
+ 
+-Reconcile every CLI-reported tracked checkbox, including nested tasks, as
+-one independently completable and verifiable delivery unit. Split independent
+-work into tasks or selective subtasks; reserve parent checkboxes for genuine
+-integration or closure. Each task names its output, simplest faithful check,
+-and expected result, or links to exact shared evidence. Reuse existing proof or
+-direct inspection when sufficient; do not require a new test or fixed command.
+-
+-Group tasks under headings when they jointly deliver a useful, verifiable
+-working increment. Name that result and add an integration task only where
+-needed to prove it. Groups may support bounded delegation but do not require
+-one agent context or create another task or lifecycle gate. Keep flat tasks
+-when sufficient; set no fixed hierarchy, size, or count.
+-
+-Keep independent review, finding disposition, Human Acceptance, completion,
+-archive, and roadmap transitions out of the delivery ledger. Execute may
+-prepare prompts and evidence for Change Review, but must not request, infer, or record
+-the owner's Human Acceptance.
++Use numbered `## N.` task groups for multi-step work. Each group names a
++coherent working result or necessary prerequisite that can be verified without
++establishing change acceptance. Include the tests and documentation its work
++requires within that group, not in a catch-all at the end. Add an integration
++task only when combined behavior needs separate proof.
++
++Each tracked checkbox, including indented subtasks, is one independently
++completable and verifiable delivery unit. Split materially distinct work into
++separately tracked tasks or selective subtasks. State the output, simplest
++faithful check, and expected result in each checkbox, or cite exact local
++shared evidence. Reserve parent checkboxes for genuine integration or closure,
++not summaries of their children. Existing evidence or direct inspection may
++suffice; do not require a new test or fixed command for every task.
++
++Groups may support bounded delegation but do not require one agent context,
++a fixed nesting depth, or a new lifecycle gate. Keep review, finding
++disposition, Human Acceptance, completion, archive, and roadmap transitions
++out of the delivery ledger. Execute may prepare evidence for Change Review,
++but must not request, infer, or record the owner's Human Acceptance.
+ 
+ ### Plan for fast feedback and anticipated effects
+ 

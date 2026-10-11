@@ -278,6 +278,16 @@ requests, never native history or other instructions. Paseo's inspected display
 mappings can expose persistent custom messages even with `display:false`; the
 private request-only projection avoids that path, without claiming provider receipt.
 
+### Confirmation in a Bash call
+
+The qualified wrapper supports one canonical confirmation attempt per native Bash call. Standalone submission and unchanged output through `tee` remain supported. Extra output, redirection and indirect canonical execution that retain the wrapper’s qualified context use bounded private attempt/completion evidence, not a search through arbitrary stdout.
+
+The existing canonical dispatcher establishes call/session/worktree/source-correlated attempt evidence **before semantic serving**. The writer supplies its matching completion. The wrapper associates it with the actual tool result and appends the existing native action record. Temporary transport exists only for that call and is cleaned up afterward; it is not accepted state, effect permission, native recording, provider receipt or disk-durability proof. No operator setup or extra confirmation call is needed.
+
+Multiple attempts in one call, missing/conflicting completion or an unqualified association are reported as uncertain, not one successful transition or zero effects. Surviving native failure evidence prevents later recovery of an obsolete determination. Positively qualified parser refusal remains pre-serving; a shell pipeline cannot turn that CLI failure into success merely by hiding its exit status. Ordinary unrelated Bash errors remain visible without invalidating otherwise qualified history.
+
+The boundary is the qualified canonical ingress. Arbitrary activity outside it, detached/background execution and execution that discards the supplied context are not universally discovered or certified. Keep confirmation within the supported call lifetime. If context/source/native qualification is unavailable, stop affected work and use the existing recovery route; do not replay uncertain effects or treat a restart as repair.
+
 ### When earlier records may be reused
 
 A prior record informs current work only when its session, source, worktree, branch/ancestry and relevant actual result/receipt conditions still match.
@@ -338,6 +348,12 @@ When evaluating efficiency, distinguish:
 - Whole-task outcome and resource usage.
 
 A smaller instruction body alone does not demonstrate successful, cheaper or faster work.
+
+## Within-turn continuation
+
+The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The [passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) owns its wording; the Pi adapter owns qualification and delivery timing. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame; stale or uncertain source/session/worktree/state evidence suppresses it.
+
+The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when neither applicable instructions nor a qualified reminder is available. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
 
 ## Manual confirmation and recovery
 
@@ -414,6 +430,7 @@ The confirmation rules, procedures and action definitions have different canonic
 | Action facts and rule references | `.openspec-kit/config/agent-actions/governance/*.yaml` |
 | Routing and state submission | `.openspec-kit/config/agent-actions/governance/command.mjs` |
 | Shared action serving and validation | `.openspec-kit/lib/agent-action-runtime/` |
+| Within-turn reminder wording | [Passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) |
 | Pi delivery and custom session-history integration | `.openspec-kit/pi/package/extensions/index.ts` |
 | Authored explanation | This guide |
 | Generated action and journey views | `.openspec-kit/docs/action-families/` and the applicable generated catalog files |

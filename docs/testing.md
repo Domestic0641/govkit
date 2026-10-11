@@ -54,6 +54,16 @@ Catalog inspection is tested as pure source inspection. Read observations and wr
 
 Inspect complete outputs for semantic sufficiency and harmful duplication. Use only the residual real-agent observations needed to show recognition of changed boundaries. Do not run a broad adherence benchmark or a live-rule hot-reload matrix for this correction.
 
+### Confirmation continuity correction
+
+The runtime group reuses real native Bash/SessionManager fixtures for the pre-serving attempt boundary, obscured completion, standalone/unchanged `tee`, literal arguments, multiple/incomplete attempts, parser refusal with hidden exit status, ordinary-error continuity and surviving uncertainty across reopen. Run these cases for dispatcher/writer/adapter/error/reopen changes. Native-bound ingress without private attempt admission is refused before serving, while truly unbound manual CLI remains supported. Transport-shaped ordinary stdout cannot certify an invocation; retained/reopened history and admitted positive cases cover this boundary. Temporary per-call evidence is cleaned by the wrapper; no model or new harness is used. The repository-shaped fixture remains necessary for actual source/session/CLI correlation; narrow it if an equivalent smaller native boundary becomes available.
+
+Overflow regressions use the same native fixture with filesystem faults installed before extension import (including synchronized Node builtin exports). A completed private confirmation must survive unreadable Pi stdout; incomplete attempts and failed private-directory discovery must leave uncertainty across reopen. Ordinary large output/errors stay native, and private temporary directories must be removed. The discovery fault is injected once so cleanup can be checked independently. These cases add no production test hook or live model call; rerun them for output/transport/discovery-order changes.
+
+Within-turn continuation regressions use the existing real Pi SDK synthetic-stream fixture: one complete procedure accompanies the human input, tool-follow-up requests receive only one compact qualified mode/frame reminder, and no second preparation/action/receipt occurs. The passive Markdown source is fingerprint-bound; existing fixtures check its fields and root links, missing/ambiguous sections or anchors, and stale binding after a disposable source edit. The direct context fixture checks reminder shape and non-persistence; changed-state and stale/error fixtures check replacement or invalidation. Compare reminder and full-body bytes descriptively only. These checks do not prove provider acceptance, model compliance or cost savings, and they authorize no live retry.
+
+Changed Continue instruction fixtures require the existing actual-render owner review first. Runtime passes and generated-source inspection do not prove no redundant model-issued confirmation, no informational switch, provider acceptance or disk durability. One later frozen separately qualified uncoached observation owns the bounded behavioral claim; no automatic retry or broad comparison is added.
+
 ## Oversight boundaries
 
 Task 25's four-turn real-agent observation is reviewed in the

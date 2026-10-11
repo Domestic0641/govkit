@@ -1,0 +1,57 @@
+--- .openspec-kit/standards/planning-and-exploration.md (GitHub original)
++++ .openspec-kit/standards/planning-and-exploration.md (V5 proposal)
+@@ -309,17 +309,43 @@
+ owner, scenarios, or strict validator disagree; do not infer applicability
+ from titles, filenames, or validator success.
+ 
+-Reconcile every CLI-reported tracked checkbox, including nested tasks, as one
+-coherent delivery-only unit. A unit must be completable and provable without
+-leaving materially independent work unfinished. Split independent work into
+-separate tasks or selective subtasks; retain a parent checkbox only for real
+-integration or closure work. Keep a flat task when it is already coherent,
+-and keep independent review, finding disposition, Human Acceptance,
+-completion, archive, and roadmap transitions out of the delivery ledger. This
+-excludes requesting, inferring, or recording the owner's Human Acceptance;
+-execution may still prepare the concrete prompts and evidence that Change
+-Review will present. This rule imposes no fixed hierarchy, task size, or task
+-count.
++### Structure delivery tasks
++
++Use numbered `## N.` task groups for multi-step work. Each group names a
++coherent working result or necessary prerequisite that can be verified without
++establishing change acceptance. Include the tests and documentation its work
++requires within that group, not in a catch-all at the end. Add an integration
++task only when combined behavior needs separate proof.
++
++Each tracked checkbox, including indented subtasks, is one independently
++completable and verifiable delivery unit. Split materially distinct work into
++separately tracked tasks or selective subtasks. State the output, simplest
++faithful check, and expected result in each checkbox, or cite exact local
++shared evidence. Reserve parent checkboxes for genuine integration or closure,
++not summaries of their children. Existing evidence or direct inspection may
++suffice; do not require a new test or fixed command for every task.
++
++Groups may support bounded delegation but do not require one agent context,
++a fixed nesting depth, or a new lifecycle gate. Keep review, finding
++disposition, Human Acceptance, completion, archive, and roadmap transitions
++out of the delivery ledger. Execute may prepare evidence for Change Review,
++but must not request, infer, or record the owner's Human Acceptance.
++
++### Plan for fast feedback and anticipated effects
++
++Order tasks and useful groups so a small faithful working path can be checked
++early. Prefer short build-check-fix cycles during development; run expensive
++suites and operational checks when the affected implementation is ready and
++their evidence is needed. Do not delay an early check needed for a material
++integration risk, safety or permission. Keep incidental test, fixture and
++debugging choices flexible under the existing testing standard. Intermediate
++verified results show progress, not acceptance or completion.
++
++Where execution may need private access, paid calls, external changes, or
++production operations, identify likely effects, targets, limits, safeguards,
++and stop or recovery conditions in the existing plan. Distinguish effects that
++could receive one bounded approval at Execute entry from those requiring a
++later decision. Planning proposes these boundaries; it grants no permission.
+ 
+ ### Preserve settled realization in delivery tasks
+ 

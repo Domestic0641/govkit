@@ -1,6 +1,39 @@
 import {readFile} from 'node:fs/promises';
+import {mkdirSync,writeFileSync,lstatSync} from 'node:fs';
+import {join,isAbsolute} from 'node:path';
+import {randomUUID} from 'node:crypto';
 import {targetKindForEntry} from './targets.mjs';
 import {commandFailure} from '../../config/agent-actions/governance/command.mjs';
+// Private, call-lifetime transport. It records attempts, never accepted state.
+let confirmationAttempt = null;
+export async function beginConfirmationAttempt(root) {
+  const directory = process.env.OSGK_PI_CONFIRMATION_TRANSPORT;
+  if (!directory) {
+    if (process.env.OSGK_PI_ACTION_CONTEXT) throw Object.assign(new Error('osgk-confirmation-transport-required'), {code:'osgk-confirmation-transport-required'});
+    return; // Truly unbound manual CLI remains supported.
+  }
+  const {nativeContext} = await import('./session.mjs');
+  const native = await nativeContext(root);
+  if (!isAbsolute(directory) || !native.verified || native.origin === 'pre-model'
+    || !lstatSync(directory).isDirectory() || lstatSync(directory).isSymbolicLink()) {
+    throw Error('osgk-confirmation-transport-unqualified');
+  }
+  const {loadAction,actionSourceIdentity} = await import('./action.mjs');
+  const sourceIdentity = await actionSourceIdentity(root,await loadAction(root));
+  const id = randomUUID();
+  const path = join(directory,id);
+  mkdirSync(path,{mode:0o700});
+  writeFileSync(join(path,'attempt.json'),JSON.stringify({schema:'osgk-confirmation-attempt/v1',
+    id,sessionId:native.sessionId,toolCallId:native.toolCallId,worktree:root,sourceIdentity}),{flag:'wx',mode:0o600});
+  // Admission is complete before canonical action dispatch. Failure above serves nothing.
+  confirmationAttempt = path;
+}
+function completeConfirmationAttempt(transport) {
+  if (!confirmationAttempt) return;
+  const raw = JSON.stringify(transport);
+  if (Buffer.byteLength(raw) > 256 * 1024) throw Error('osgk-confirmation-transport-too-large');
+  writeFileSync(join(confirmationAttempt,'result.json'),raw,{flag:'wx',mode:0o600});
+}
 export function finiteRegistry(entries,label) {
   const registry=new Map(entries.map(entry=>[entry.id,entry]));if(registry.size!==entries.length||[...registry.keys()].some(id=>typeof id!=='string'||!id))throw Error(label+'-identity-invalid');return registry;
 }
@@ -19,6 +52,7 @@ export function establishmentInputError(code, option = null, value = null) {
 export async function dispatchAction(argv,registry,handlers,root=process.cwd()) {
   const [id,...supplied]=argv;
   if(!registry.has(id))throw Object.assign(new Error('unknown-agent-action'),{code:'unknown-agent-action'});
+  if(id === 'governance.confirm-frame') await beginConfirmationAttempt(root);
   const args=!supplied.length||supplied[0]==='--json'?['retrieve',...supplied]:supplied;
   const {loadAction}=await import('./action.mjs');const {action}=await loadAction(root,id);
   const operations=action.command.operations,op=args[0];
@@ -45,17 +79,25 @@ export async function readStructuredInput({args,name,stdin=process.stdin,readFil
 }
 export function renderAgentCliResult(value) {return value.renderedAgent??(value.rendered?value.rendered+'\n':JSON.stringify(value,null,2)+'\n');}
 export function writeAgentCliSuccess(value,stream=process.stdout) {
-  if(value.kind&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:value.invocation??null,...(value.invocation?{}:{result:Object.fromEntries(Object.entries(value).filter(([k])=>!['renderedAgent','presentation','invocation'].includes(k)))}),presentation:value.presentation,renderedAgent:renderAgentCliResult(value)})+'\n');
-  else stream.write(renderAgentCliResult(value));
+  if(value.kind&&process.env.OSGK_PI_ACTION_CONTEXT) {
+    const transport={schema:'osgk-action-transport/v1',invocation:value.invocation??null,...(value.invocation?{}:{result:Object.fromEntries(Object.entries(value).filter(([k])=>!['renderedAgent','presentation','invocation'].includes(k)))}),presentation:value.presentation,renderedAgent:renderAgentCliResult(value)};
+    completeConfirmationAttempt(transport);
+    stream.write(JSON.stringify(transport)+'\n');
+  }
+  else {completeConfirmationAttempt({schema:'osgk-action-transport/v1',inspectionOnly:true,semanticServing:false});stream.write(renderAgentCliResult(value));}
 }
 export function writeCliSuccess(value,stream=process.stdout) {
   if(value.kind&&process.env.OSGK_PI_ACTION_CONTEXT)return writeAgentCliSuccess(value,stream);
+  completeConfirmationAttempt({schema:'osgk-action-transport/v1',inspectionOnly:true,semanticServing:false});
   stream.write(JSON.stringify(value,null,2)+'\n');
 }
 export function writeCliFailure(error,stream=process.stderr){stream.write(JSON.stringify(commandFailure(error))+'\n');}
 export async function writeActionCliFailure(error,root,id,stream=process.stderr) {
   const failure=error.failure??commandFailure(error);
-  if(error.invocation&&process.env.OSGK_PI_ACTION_CONTEXT)stream.write(JSON.stringify({schema:'osgk-action-transport/v1',invocation:error.invocation,failure,renderedAgent:JSON.stringify(failure,null,2)+'\n'})+'\n');
+  if(error.invocation&&process.env.OSGK_PI_ACTION_CONTEXT) {
+    const transport={schema:'osgk-action-transport/v1',invocation:error.invocation,failure,renderedAgent:JSON.stringify(failure,null,2)+'\n'};
+    completeConfirmationAttempt(transport);stream.write(JSON.stringify(transport)+'\n');
+  }
   else {
     // A parser refusal has no invocation to carry its native correlation.
     // Preserve that distinction without recording a semantic result or effect.
@@ -65,8 +107,9 @@ export async function writeActionCliFailure(error,root,id,stream=process.stderr)
       if (native.verified && native.toolCallId) {
         const {loadAction, actionSourceIdentity} = await import('./action.mjs');
         const sourceIdentity = await actionSourceIdentity(root, await loadAction(root, id));
-        stream.write(JSON.stringify({schema:'osgk-action-transport/v1',inputRejectedBeforeServing:true,invocation:null,
-          native:{sessionId:native.sessionId,toolCallId:native.toolCallId},worktree:native.cwd,sourceIdentity,failure})+'\n');
+        const transport={schema:'osgk-action-transport/v1',inputRejectedBeforeServing:true,invocation:null,
+          native:{sessionId:native.sessionId,toolCallId:native.toolCallId},worktree:native.cwd,sourceIdentity,failure};
+        completeConfirmationAttempt(transport);stream.write(JSON.stringify(transport)+'\n');
         return;
       }
     }
