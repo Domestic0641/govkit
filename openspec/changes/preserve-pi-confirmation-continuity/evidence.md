@@ -430,3 +430,32 @@ Published/substantively reviewed baseline `30cccb550a6b39574fe039660da4b14b4f071
 The nine-task ledger remains complete subject to resolving this review finding. Strict OpenSpec validation, exact path/source exclusions, generator synchronization, links and whitespace are checked before checkpoint. Return the actual resulting commit/tree and this exact scope to Change Review automatically; Execute does not decide stability or select a reviewer. No publication is authorized by this correction batch.
 
 Writing reconciliation: docs/testing.md now explains the actual filesystem fault boundary, named regressions and maintenance trigger without introducing a new proof platform. This result separates external reproduction, local red/green evidence, fixture setup limitations and preserved behavioral observations. Literal finding/authority/waiver provenance stays intact. No new user-facing instruction or protected meaning was introduced.
+
+
+## Focused Change Review return — PCCR-CR-01
+
+The substantive correction reviewed is commit `0ceebda953e07e5f3e9551e89f7d4b55fab3ab66`, tree `fa66ad3f60255517321c54a5a6bb535837066942`, directly following externally reviewed/published `30cccb550a6b39574fe039660da4b14b4f0717b9`. Preflight preserved that exact checkpoint and selected bounded context-integrated Focused review, not a new whole-delivery dispatch. The resulting Stage 2 disposition is in findings.md. A subsequent record-only successor retains the Execute message and contains only these Review records; no reliance checkpoint is amended.
+
+### Independent checks and Verify summary
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | OpenSpec 1.8.0 diagnostics, status and supported Apply context rechecked: planning complete, nine of nine delivery tasks complete, no remaining implementation task. |
+| Correctness | One additive requirement and six scenarios still apply. Five new native fault cases plus their containing test pass; all 93 affected runtime/platform/instruction tests pass. Qualified changed state, surviving uncertainty and ordinary native output/errors remain distinct across reopen. |
+| Coherence | Private transport now owns discovery before optional bounded inline output; existing source/session/worktree/call/result checks are retained. No plan/meaning, storage, parser, lifecycle, operator ritual or packaging redesign. |
+
+Independent additive-delta protocol check: `openspec show preserve-pi-confirmation-continuity --json --deltas-only` still returns exactly one ADDED requirement, **Confirmation invocation outcomes are independent of shell output visibility**, with six scenarios. Its title does not collide with accepted agent-action-runtime requirements. No delta, canonical spec, design or task changed from the review baseline; no retirement, removal or archive operation is claimed. Strict change validation passes.
+
+The Review receiver re-ran exact-version diagnostics, `openspec status --change preserve-pi-confirmation-continuity --json`, `openspec instructions apply --change preserve-pi-confirmation-continuity --json`, the generator check and whitespace checks. `paseo-workspace.mjs --change preserve-pi-confirmation-continuity --checkpoint 0ceebda953e07e5f3e9551e89f7d4b55fab3ab66 --repository /home/ubuntu/Dev/openspec-governance-kit --verify-session` confirmed the intended branch, clean checkpoint and hosted cwd. The reviewed diff contains exactly the six frozen paths. Read-only source comparison confirms unchanged interfaces/writers, source-identity algorithm, CLI ingress, Establish/Continue procedures, shared Submission/kernel, plan/delta and unrelated packaging surfaces. Four generated source-identity replacements account for the entire HTML diff.
+
+### Local native evidence requalification
+
+The receiver inspected only the recorded retry session `01a128c5-ae80-7d02-89a3-207e014758ea` in the current host's native session store. Its three human turns and three projection receipts remain available. Preparations/projections `1a9d72f5`/`b788c712` and `4f13b6dd`/`e7694bf3` both retain the initial `5c88c1aa` / `d823a339-733e-4feb-9def-4b4e420b932c` determination with equal complete state. The informational turn has no tool calls; the last turn uses one read-only Bash inspection and three reads, with no confirmation invocation. The only model-issued confirmation is legitimate initial establishment. No cgf-failed entry appears.
+
+Both follow-up receipts retain the 3648-byte Continue body, SHA-256 `6cf95a470ba0b393b1c387af21a37ff30f9b232687b3e9f8bc9c958feb869cf1`, providerAcceptance `not-observed` and durability `unknown`. Their original source identity remains `47621f7128ef2ffaaa1ca9910295ad86cfc48def66806842b569b63476bd6ce2`, not the candidate's new identity. The source comparison shows automatic preparation/projection, instruction wording and these healthy follow-up paths are unaffected. This supports reuse of the bounded behavioral conclusion; it is not a new observation or a claim of universal reliability on the candidate. Current corrected error/order/reopen claims instead use the fresh native fixture evidence above. No private transcript copy, model request, agent retry, host restart or telemetry effect was introduced.
+
+### Outcome, limits and remaining decision
+
+Evidence 1–4 now supports the intended bounded distinction: unrelated errors preserve qualified context; completed confirmations survive hidden/unreadable stdout; known or undiscoverable attempt completion remains uncertain rather than reviving an old mode, including after reopen. Evidence 5 preserves the owner-reviewed instruction and documentation result. Evidence 6's healthy informational and continuation inputs show no redundant calls or unsolicited switch under the original tested conditions. That behavioral claim is **supported within tested conditions**, not a frequency, provider-acceptance or durability claim. The prior failed run remains failed, and the retry's incidental answer-accuracy condition remains waived, not passed.
+
+No remaining blocking proof gap was found for this scoped outcome. Review stability therefore opens Human Acceptance 1, but does not satisfy it. The owner must decide whether the bounded continuation result, truthful limits and retained waiver are acceptable, or request a specific additional check or defer. Archive, publication, installation and the proposed migration sequence remain outside this result's permission.
