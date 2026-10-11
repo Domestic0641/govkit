@@ -1,0 +1,117 @@
+{
+  "preModelPreparations": 3,
+  "deliveryReceipts": 3,
+  "legitimateFirstEstablishments": 1,
+  "canonicalBashActions": 2,
+  "providerRequests": 9,
+  "initialProcedureRequestNumbers": [
+    1,
+    4,
+    5
+  ],
+  "qualifiedReminderRequestNumbers": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+  ],
+  "contextHashes": [
+    {
+      "request": 1,
+      "lastContextSha256": "e500df372d050cef0db1e3436630a6adfd3b1a3320c41db6b35e8c6b2ced8c16",
+      "matchesReceiptBody": true
+    },
+    {
+      "request": 2,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    },
+    {
+      "request": 3,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    },
+    {
+      "request": 4,
+      "lastContextSha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66",
+      "matchesReceiptBody": true
+    },
+    {
+      "request": 5,
+      "lastContextSha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66",
+      "matchesReceiptBody": true
+    },
+    {
+      "request": 6,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    },
+    {
+      "request": 7,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    },
+    {
+      "request": 8,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    },
+    {
+      "request": 9,
+      "lastContextSha256": "afb814af747d580fd69407bb1f6435f8b3237fb831dbb37d67f69a20a3fb1f20",
+      "matchesReceiptBody": false
+    }
+  ],
+  "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+  "observedParentModel": "gpt-6.1-sol",
+  "observedParentReasoning": "low",
+  "observedParentOutputTokens": 504,
+  "review": {
+    "schema": "osgk-isolated-review-result/v1",
+    "result": "complete",
+    "profile": "stage-1-reviewer",
+    "requested": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low"
+    },
+    "selected": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": "low"
+    },
+    "observed": {
+      "provider": "openai-codex",
+      "model": "gpt-6.1-sol",
+      "reasoning": null
+    },
+    "tools": [
+      "read",
+      "grep",
+      "find",
+      "ls"
+    ],
+    "session": "in-memory-fresh",
+    "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+    "startedAt": "2026-10-11T15:36:25.665Z",
+    "completedAt": "2026-10-11T15:36:33.752Z",
+    "terminated": true
+  },
+  "childOutputTokenUsage": "not exposed; no fabricated child usage measurement",
+  "freshSessionId": "01a12ba3-04c4-778f-be53-4a885c8db8a4",
+  "previousSessionId": "01a12b9a-9c8e-7306-87f3-d6c907cb6bf3",
+  "freshSessionHasNoPriorGovernanceRecords": true,
+  "resumeSafe": false,
+  "ownerFreshSessionChoice": "Choose fresh-session qualification for Linux VPS",
+  "reopenedEnvironmentLoss": [
+    "PI_CODING_AGENT_DIR",
+    "PI_OFFLINE",
+    "PI_SKIP_VERSION_CHECK",
+    "TMPDIR"
+  ],
+  "returnedAdvisoryWords": 22,
+  "freshNativeSessionFilePresent": false,
+  "freshQualification": "native startup ID/tree/source/tool observation with empty Governance history; no model request or persisted resume claim"
+}

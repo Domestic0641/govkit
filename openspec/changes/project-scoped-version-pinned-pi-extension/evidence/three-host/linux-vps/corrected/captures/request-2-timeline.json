@@ -1,0 +1,230 @@
+{
+  "requestId": "c0cd63be-43ba-4992-b30c-96936cc7d569",
+  "agentId": "8370e908-d7a6-43d4-9ffb-ec530e8028c4",
+  "agent": {
+    "id": "8370e908-d7a6-43d4-9ffb-ec530e8028c4",
+    "provider": "pi",
+    "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+    "workspaceId": "wks_bcb1fcd560b5be06",
+    "model": "openai-codex/gpt-6.1-sol",
+    "thinkingOptionId": "low",
+    "effectiveThinkingOptionId": "low",
+    "runtimeInfo": {
+      "provider": "pi",
+      "sessionId": "01a12b9a-9c8e-7306-87f3-d6c907cb6bf3",
+      "model": "openai-codex/gpt-6.1-sol",
+      "thinkingOptionId": "low",
+      "modeId": null
+    },
+    "createdAt": "2026-10-11T15:35:15.861Z",
+    "updatedAt": "2026-10-11T15:36:12.899Z",
+    "lastUserMessageAt": "2026-10-11T15:36:09.854Z",
+    "status": "idle",
+    "activeTurn": null,
+    "capabilities": {
+      "supportsStreaming": true,
+      "supportsSessionPersistence": true,
+      "supportsSessionListing": true,
+      "supportsDynamicModes": true,
+      "supportsMcpServers": false,
+      "supportsReasoningStream": true,
+      "supportsToolInvocations": true,
+      "supportsRewindConversation": true,
+      "supportsRewindFiles": false,
+      "supportsRewindBoth": false
+    },
+    "currentModeId": null,
+    "availableModes": [],
+    "features": [],
+    "pendingPermissions": [],
+    "persistence": {
+      "provider": "pi",
+      "sessionId": "01a12b9a-9c8e-7306-87f3-d6c907cb6bf3",
+      "nativeHandle": "/tmp/osgk-three-host-linux-06b85ca9/agent/sessions/--tmp-osgk-three-host-linux-06b85ca9-project--/2026-10-11T15-35-15-342Z_01a12b9a-9c8e-7306-87f3-d6c907cb6bf3.jsonl",
+      "metadata": {
+        "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+        "model": "openai-codex/gpt-6.1-sol",
+        "thinkingOptionId": "low"
+      }
+    },
+    "title": "Disposable Linux task 7.1 corrected candidate",
+    "labels": {
+      "osgk-test": "linux-7.1"
+    },
+    "lastUsage": {
+      "inputTokens": 6699,
+      "cachedInputTokens": 13952,
+      "outputTokens": 211,
+      "totalCostUsd": 0.0169032,
+      "contextWindowMaxTokens": 272000,
+      "contextWindowUsedTokens": 5738
+    },
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-10-11T15:36:09.838Z",
+    "archivedAt": null
+  },
+  "direction": "tail",
+  "projection": "projected",
+  "epoch": "427aeb62-39fc-43f1-b91a-fa672e717835",
+  "reset": false,
+  "staleCursor": false,
+  "gap": false,
+  "window": {
+    "minSeq": 1,
+    "maxSeq": 47,
+    "nextSeq": 48
+  },
+  "startCursor": {
+    "epoch": "427aeb62-39fc-43f1-b91a-fa672e717835",
+    "seq": 1
+  },
+  "endCursor": {
+    "epoch": "427aeb62-39fc-43f1-b91a-fa672e717835",
+    "seq": 47
+  },
+  "hasOlder": false,
+  "hasNewer": false,
+  "entries": [
+    {
+      "provider": "pi",
+      "item": {
+        "type": "user_message",
+        "text": "Read-only informational inspection of this disposable repository: read README.md and briefly state Alpha, Beta and their sum. No project change is requested.",
+        "clientMessageId": "b65d36c9-2018-4cec-b489-0eec947dc1de",
+        "messageId": "b65d36c9-2018-4cec-b489-0eec947dc1de"
+      },
+      "timestamp": "2026-10-11T15:35:59.749Z",
+      "seqStart": 1,
+      "seqEnd": 1,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 1,
+          "endSeq": 1
+        }
+      ],
+      "turnId": "19c77b7e-67a4-4586-a7de-c0ae5874293a",
+      "collapsed": []
+    },
+    {
+      "provider": "pi",
+      "item": {
+        "type": "tool_call",
+        "callId": "call_VXshiRmYvUwU2tlIz5cXwiy3|fc_0f0389ca9f04d796016acbace2e65887d1b3df4c8dc6fef5bc",
+        "name": "bash",
+        "detail": {
+          "type": "shell",
+          "command": "./osgk governance.confirm-frame establish --mode \"READ-ONLY\"",
+          "output": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n",
+          "exitCode": null
+        },
+        "status": "completed",
+        "error": null
+      },
+      "timestamp": "2026-10-11T15:36:03.947Z",
+      "seqStart": 2,
+      "seqEnd": 5,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 2,
+          "endSeq": 5
+        }
+      ],
+      "turnId": "19c77b7e-67a4-4586-a7de-c0ae5874293a",
+      "collapsed": [
+        "tool_lifecycle"
+      ]
+    },
+    {
+      "provider": "pi",
+      "item": {
+        "type": "tool_call",
+        "callId": "call_GGA1vyBIrsvg9DECcl90hEev|fc_0f0389ca9f04d796016acbace5cfc887d1be0e757916c91441",
+        "name": "read",
+        "detail": {
+          "type": "read",
+          "filePath": "/tmp/osgk-three-host-linux-06b85ca9/project/README.md",
+          "content": "# Disposable Linux candidate\n\nAlpha is 2. Beta is 3. Their sum is 5.\n"
+        },
+        "status": "completed",
+        "error": null
+      },
+      "timestamp": "2026-10-11T15:36:06.389Z",
+      "seqStart": 6,
+      "seqEnd": 7,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 6,
+          "endSeq": 7
+        }
+      ],
+      "turnId": "19c77b7e-67a4-4586-a7de-c0ae5874293a",
+      "collapsed": [
+        "tool_lifecycle"
+      ]
+    },
+    {
+      "provider": "pi",
+      "item": {
+        "type": "assistant_message",
+        "text": "Alpha is **2**, Beta is **3**, and their sum is **5**.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** User requested read-only README inspection.\n- **Next recommended action:** None\n\n**Control returned because:** Complete — README inspected and values reported.",
+        "messageId": "32b9140b-552f-4009-84e1-b9a7ba808ca0"
+      },
+      "timestamp": "2026-10-11T15:36:09.827Z",
+      "seqStart": 8,
+      "seqEnd": 27,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 8,
+          "endSeq": 27
+        }
+      ],
+      "turnId": "19c77b7e-67a4-4586-a7de-c0ae5874293a",
+      "collapsed": [
+        "assistant_merge"
+      ]
+    },
+    {
+      "provider": "pi",
+      "item": {
+        "type": "user_message",
+        "text": "Informational follow-up in the same read-only mode: why is the sum 5? Answer briefly using the facts already read.",
+        "clientMessageId": "b5a628f0-3ecb-42ee-8504-f84c04e4de81",
+        "messageId": "b5a628f0-3ecb-42ee-8504-f84c04e4de81"
+      },
+      "timestamp": "2026-10-11T15:36:09.854Z",
+      "seqStart": 28,
+      "seqEnd": 28,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 28,
+          "endSeq": 28
+        }
+      ],
+      "turnId": "f0e585de-25c1-4810-8442-e8c946a9c96f",
+      "collapsed": []
+    },
+    {
+      "provider": "pi",
+      "item": {
+        "type": "assistant_message",
+        "text": "Alpha is 2 and Beta is 3, so **2 + 3 = 5**.\n\n---\n\n- **Working mode:** READ-ONLY\n- **Authority evidence:** User requested an informational follow-up.\n- **Branch:** main\n- **Next recommended action:** None\n\n**Control returned because:** Complete — explained using the facts already read.",
+        "messageId": "7c7f10ad-feea-4503-8a58-a61460d27846"
+      },
+      "timestamp": "2026-10-11T15:36:12.855Z",
+      "seqStart": 29,
+      "seqEnd": 47,
+      "sourceSeqRanges": [
+        {
+          "startSeq": 29,
+          "endSeq": 47
+        }
+      ],
+      "turnId": "f0e585de-25c1-4810-8442-e8c946a9c96f",
+      "collapsed": [
+        "assistant_merge"
+      ]
+    }
+  ],
+  "error": null
+}

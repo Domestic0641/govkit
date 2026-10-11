@@ -1,0 +1,21 @@
+{
+  "rootAbsent": true,
+  "root": "/tmp/osgk-three-host-linux-06b85ca9",
+  "testAgentClosedAndArchived": true,
+  "testWorkspaceArchived": true,
+  "preparedWorktreeRemoved": true,
+  "knownProviderIntegrationRemoved": [
+    "/tmp/paseo-pi-extension-MxJJuj/paseo-integration.mjs"
+  ],
+  "postHashes": {
+    "/home/ubuntu/.pi/agent/settings.json": "e633c7766ae18dc4615527a977377717432bf3771b6f04835a96ebcec20e29c1",
+    "/home/ubuntu/.pi/agent/auth.json": "72c4369f999e1bfd649405743a2f202d8a5b3884726393f9331a3058c4cd0a0d",
+    "/home/ubuntu/.pi/agent/trust.json": "d03af828f6cd4ab49594e60db3f12493ab53e38364a918e3fc2f118043269718",
+    "/home/ubuntu/.paseo/worktrees/2zzjpg1o/project-scoped-version-pinned-pi-extension/.pi/settings.json": "ca4bac1f3f4d90bc4c31a73025466f2c5d11841335afcd118295c68ecb270123",
+    "/home/ubuntu/.paseo/config.json": "d32a7b9170bba91fe617c575f0890bae39dafcce91641f4becb1be3535df4690"
+  },
+  "ownerStatePreserved": true,
+  "modelRequests": 0,
+  "elapsedSeconds": 250.64120650291443,
+  "priorOwnerResidueTouched": false
+}
