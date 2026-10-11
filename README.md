@@ -20,7 +20,7 @@ separate from the availability of maintenance workflows.
 - [Install or upgrade OSGK](.openspec-kit/docs/install-or-upgrade.md) — check
   prerequisites and choose the exact fresh-install, ordinary-upgrade, or
   recovery procedure for your project and released Pi extension.
-- [OpenSpec runtime journey](.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — shared preparation, bounded Pi Bash selection, explicit maintenance and recovery; current source/older projects retain legacy 1.8.0. Packages stay outside the payload, and disposable newer-version tests do not authorize adoption or extension activation.
+- [OpenSpec runtime journey](.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — shared preparation, bounded Pi Bash selection, explicit maintenance and recovery; the source selects shared 1.8.0 while older projects retain legacy/global 1.8.0. Packages stay outside the payload, and disposable newer-version tests do not authorize adoption or extension activation.
 - [Get started using OSGK](.openspec-kit/docs/getting-started.md) — begin work
   after installation.
 - [Installed Kit overview](.openspec-kit/README.md) — find the purpose, scoped requirements and

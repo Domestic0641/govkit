@@ -276,7 +276,10 @@ test('newer runtime also fails exact-version admission', async () => {
 test('missing executable fails with path facts', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
-  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
+  // These synthetic executables exercise retained legacy admission, not shared packages.
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  delete legacyConfig.runtimeDescriptor;
+  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const result = spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'missing')], { encoding: 'utf8' });
   assert.notEqual(result.status, 0);
   assertFailure(result, 'command_missing', { executable: false, detectedVersion: false });
@@ -400,7 +403,10 @@ async function createFixture(version, options = {}) {
   if (!options.primaryOnly) spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
-  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
+  // These synthetic executables exercise retained legacy admission, not shared packages.
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  delete legacyConfig.runtimeDescriptor;
+  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');

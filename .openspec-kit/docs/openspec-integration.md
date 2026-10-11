@@ -12,9 +12,10 @@ contract-incompatible runtime, stop and install or repair that prerequisite as
 a separate action; the lifecycle workflow will not change global tooling for
 you. The structured mechanics below are maintainer reference detail.
 
-Installations currently require the globally resolved
-`@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
-`openspec` command. Before a governed workflow mutates OpenSpec artifacts or
+The source now selects a qualified shared `@fission-ai/openspec@1.8.0` generation.
+Older installations retain the globally resolved 1.8.0 prerequisite. Read the
+project contract before choosing either route. Generated workflows intentionally
+call the bare `openspec` command. Before a governed workflow mutates OpenSpec artifacts or
 lifecycle records, run a fresh preflight:
 
 ```sh
@@ -27,7 +28,8 @@ For a proposed name that does not yet exist, use the explicit bootstrap mode:
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name> --bootstrap --schema <schema-name>
 ```
 
-The preflight resolves the command, requires exact version `1.8.0`, checks the
+The preflight resolves the shared package or retained legacy command from the
+project contract, requires exact version `1.8.0`, and checks the
 command and structured-output contract recorded in
 `.openspec-kit/config/openspec-compatibility.json`, and consumes Doctor health.
 On Windows, it follows native executable-suffix lookup and invokes a standard
@@ -78,10 +80,11 @@ handoff response includes the workspace action and complete receiving-agent
 continuation. Optional workspace creation and owner handoff belong to
 [Harness workspace provisioning](../standards/harness-workspaces.md#paseo-workspace-provisioning).
 
-The global prerequisite is shared by every repository on the same `PATH`.
-This kit does not yet provide per-project OpenSpec runtimes. If repositories
-need incompatible versions, stop and resolve that machine-level constraint
-outside the governed change.
+The retained legacy prerequisite is shared by repositories on the same `PATH`.
+Shared-contract callers instead use the project-selected generation described
+in [Shared runtime preparation and invocation](#shared-runtime-preparation-and-invocation).
+Retained Codex bare commands still have legacy/global admission, not automatic
+shared-generation binding. Do not change global tooling to bypass either route.
 
 ## Distinguish generated and governed workflows
 
@@ -225,7 +228,7 @@ accepted behavior requires a new governed change.
 
 ## Shared runtime preparation and invocation
 
-This section describes the shared-contract candidate. Current source and older consumers retain their accepted global 1.8.0 contract until separately authorized transition. The active runtime change records native Linux and Windows package/SDK checks, Windows installer/recovery observations, and fresh Linux and Windows Pi/Paseo journeys through candidate source-worktree integration. Source activation and final cross-host cleanup/retention reconciliation remain pending; shipping readiness is not established. Do not activate the candidate merely to follow this guide.
+The owner-authorized source transition now selects shared OpenSpec 1.8.0; older consumers retain their accepted global 1.8.0 contract. Native Linux and Windows package/SDK checks, Windows installer/recovery observations, and fresh Linux and Windows Pi/Paseo journeys are recorded in the active runtime change. Final cross-host cleanup/retention reconciliation and independent delivery review remain pending; shipping readiness is not established. This guide does not authorize activation in another project or a host extension change.
 
 For a project declaring `openspec-shared-v1`, `requiredOpenSpecVersion` remains the version authority and `runtimeDescriptor` identifies qualified manifest/lock metadata under the kit config directory. One external generation is reused across matching projects/worktrees; package trees and host receipts are not distributed. Digests cover delivered LF bytes, not platform-rewritten files.
 
