@@ -54,6 +54,7 @@ Actual current CLI Continue output was inspected after source requalification: G
 
 ### Actual rendered Continue instruction body awaiting owner review
 
+```markdown
 ### Continue or Modify Working State
 
 Use when a working state is already established. Apply the current instructions supplied by the qualified integration directly. On healthy automatic Continue, another human message does not require a CLI retrieval or an unchanged-state submission as acknowledgment. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.
@@ -76,6 +77,7 @@ Complete this procedure before responding or starting dependent work. While the 
 
 4. **Start or continue work under the new or existing mode/frame.**
    Apply the [working mode guidance](AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.
+```
 
 ### Actual render facts and status
 
@@ -109,3 +111,10 @@ Execution-owned same-context rewrite covered canonical Continue’s action point
 Known-safe help completion uses an explicit private inspectionOnly / semanticServing=false distinction, not the parser-rejection marker. Actual normal and --json help preserve prior context with no action; the final 23/23 runtime result includes these checks. Source review confirmed admission/writer identity comes from the already-fingerprinted interface; action.mjs/bin/osgk.mjs and Establish/managed kernel source are unchanged. The final source changes were followed by fresh same-frame establishment; no candidate reload/activation was inferred.
 
 Run owner osgk-change-execute; prefix/message execute: preserve confirmation continuity and bounded outcomes. Trusted reviewed-plan base c4efe67c1cd6003ef1f68d53fb42da58cf0f87a6 is relied upon and preserved. Select the first local execute: working successor for this partial run, not an amendment of reviewed planning history. Exact scope: interfaces.mjs, extension index.ts, canonical Continue, three necessary generated Continue/journey/HTML consumers, confirmation guide, Pi README consumer, docs/testing.md, existing runtime test module, tasks.md and this evidence.md. No unrelated dirt/source-main-spec/roadmap/packaging/settings/intake effect. Expected tree is trusted plan plus these twelve owned paths. Strict validation, generator synchronization, focused platform/link tests, exact scope/unchanged exclusions, whitespace and actual-session placement pass before checkpoint. Stop at the existing actual-render owner review and bounded host observation prerequisites; do not enter Change Review or call the entire delivery complete. No push/publication is authorized. Resume from the actual resulting Git checkpoint; this evidence carries source results/limits without dependency on transient /tmp outputs.
+
+
+## Owner wording/placement correction receipt
+
+Owner asked whether the unchanged-state point should also appear at the submission decision and shared Submission, and whether one sentence suffices. Presiding recommendation supplied the exact sentence and those two placements, explicitly leaving Establish unchanged and preserving diagnostics/recovery. Owner answered “Approve.” This authorizes the correction in findings.md PCCR-OWNER-03, not a whole-delivery acceptance or waiver of actual-render/source/host qualification. Earlier actual render remains historical at 866b49c8; revised wording/generated kernel require their own qualified source inspection. This Review-owned receipt is the only evidence.md incoming change for Change Update; original measured runtime results and limits are preserved.
+
+Local record-format repair: the historical CLI body above is literal root-relative output, now fenced rather than presented as record-relative navigation. Its exact text is unchanged; ordinary navigable references remain outside the literal capture. An initial focused link scan failed on the unfenced historical root-relative link; the following record repair and fence-aware scan resolve that failure, not a fabricated initial pass. This changes presentation only, not approval or protected meaning.
