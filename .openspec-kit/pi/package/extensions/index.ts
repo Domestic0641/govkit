@@ -1,7 +1,8 @@
 import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { searchWithCurrentModelOpenAI } from "pi-web-access/openai-search.ts";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, mkdtempSync, readdirSync, lstatSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
   createAgentSession,
@@ -399,7 +400,7 @@ export function registerActionBash(pi: ExtensionAPI) {
   }
   function markProjectionFailure(ctx: any, diagnostic: string) {
     // Never project or retain host exception text, paths or private arguments.
-    diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
+    diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified", "osgk-confirmation-attempt-unresolved"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
     historyUncertain = true;
     try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024)}); }
     catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
@@ -593,10 +594,17 @@ export function registerActionBash(pi: ExtensionAPI) {
         let envelope: any;
         try { envelope = await envelopeFor(ctx, {toolCallId}); } catch { envelope = null; }
         const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && version === "0.84.4";
+        if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+        const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
+        try {
         const native = createBashTool(ctx.cwd, {spawnHook: spawn => {
           const env = {...spawn.env};
           delete env.OSGK_PI_ACTION_CONTEXT;
-          if (bounded) env.OSGK_PI_ACTION_CONTEXT = JSON.stringify(envelope);
+          delete env.OSGK_PI_CONFIRMATION_TRANSPORT;
+          if (bounded) {
+            env.OSGK_PI_ACTION_CONTEXT = JSON.stringify(envelope);
+            env.OSGK_PI_CONFIRMATION_TRANSPORT = directory;
+          }
           return {...spawn, env};
         }});
         let toolResult: any, nativeError: any;
@@ -609,6 +617,50 @@ export function registerActionBash(pi: ExtensionAPI) {
         if (nativeError) output = output.replace(/\n\nCommand exited with code [0-9]+\s*$/u, "");
         let transport: any;
         try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK bash output. */ }
+        let knownAttempts = false;
+        let qualifiedSourceIdentity: string | null = null;
+        let verifiedNonServing = false;
+        if (directory) {
+          // Only the canonical ingress writes this private evidence. No command
+          // parsing or stdout fragment discovery; absence is not arbitrary-shell proof.
+          const attempts = readdirSync(directory);
+          if (attempts.length) {
+            knownAttempts = true;
+            try {
+              if (attempts.length !== 1 || !/^[a-f0-9-]{36}$/.test(attempts[0])) throw Error("multiple-attempts");
+              const path = join(directory, attempts[0]);
+              const readBounded = (name: string, limit: number) => {
+                const file = join(path, name), stat = lstatSync(file);
+                if (!stat.isFile() || stat.isSymbolicLink() || stat.size > limit) throw Error("invalid-transport-file");
+                return JSON.parse(readFileSync(file, "utf8"));
+              };
+              if (!lstatSync(path).isDirectory() || lstatSync(path).isSymbolicLink()) throw Error("invalid-attempt");
+              const attempt = readBounded("attempt.json", 4096);
+              const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+              if (Object.keys(attempt).sort().join(",") !== "id,schema,sessionId,sourceIdentity,toolCallId,worktree"
+                || attempt.schema !== "osgk-confirmation-attempt/v1" || attempt.id !== attempts[0]
+                || attempt.sessionId !== envelope.sessionId || attempt.toolCallId !== toolCallId || attempt.worktree !== ctx.cwd
+                || attempt.sourceIdentity !== await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd))) throw Error("attempt-mismatch");
+              qualifiedSourceIdentity = attempt.sourceIdentity;
+              transport = readBounded("result.json", 256 * 1024);
+              if (transport?.schema !== "osgk-action-transport/v1") throw Error("completion-mismatch");
+              if (transport.inspectionOnly === true) {
+                if (Object.keys(transport).sort().join(",") !== "inspectionOnly,schema,semanticServing"
+                  || transport.semanticServing !== false) throw Error("inspection-mismatch");
+                verifiedNonServing = true;
+                if (nativeError) throw nativeError;
+                return toolResult; // Canonical help, positively before semantic serving.
+              }
+              if (transport.failure && !nativeError) nativeError = new Error(JSON.stringify(transport.failure));
+            } catch (error) {
+              if (verifiedNonServing) throw error;
+              currentDelivery = null;
+              markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+              throw new Error("osgk-confirmation-attempt-unresolved: known attempt(s), completion or association uncertain; no replay or prior-state reuse.");
+            }
+          }
+        }
+        try {
         if (bounded && transport?.schema === "osgk-action-transport/v1") {
           if (transport.inputRejectedBeforeServing === true) {
             let rejectionVerified = false;
@@ -623,6 +675,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             }
             // Rejected argv does not invalidate an earlier qualified result.
             // Preserve the tool error, and create no native action/result entry.
+            verifiedNonServing = true;
             throw Object.assign(new Error(JSON.stringify(transport.failure)), {osgk: transport.failure});
           }
           if (transport.invocation === null) {
@@ -632,12 +685,13 @@ export function registerActionBash(pi: ExtensionAPI) {
               currentDelivery = null; // Valid state, even without reusable recording.
               if (retainedBinding) retainedBinding.stateToolCallId = toolCallId;
             }
-            historyUncertain = true;
+            markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
             return {...toolResult,content:[{type:"text",text:transport.presentation?(await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded:false,reason:result.historyReason}):transport.renderedAgent}],details:{...toolResult?.details,osgk:result}};
           }
           const {validateActionInvocation} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
           const record = validateActionInvocation(transport.invocation);
-          if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd) throw new Error("osgk-native-result-context-mismatch");
+          if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd
+            || qualifiedSourceIdentity !== null && record.sourceIdentity !== qualifiedSourceIdentity) throw new Error("osgk-native-result-context-mismatch");
           // Validated state supersedes current confirmation context.
           // Retire it before append: recording uncertainty does not undo validity.
           if (record.result.determination) {
@@ -655,8 +709,8 @@ export function registerActionBash(pi: ExtensionAPI) {
             historyRecorded = "unknown";
             reason = "Append failed or listener threw; memory/disk outcome is ambiguous. No automatic retry.";
           }
-          if (historyRecorded !== true) historyUncertain = true;
-      else forceFresh = false;
+          if (historyRecorded !== true) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+          else forceFresh = false;
           if (record.result.determination && historyRecorded === true) {forceFresh = false; historyUncertain = false;}
           const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
           const rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
@@ -673,8 +727,16 @@ export function registerActionBash(pi: ExtensionAPI) {
           }
           return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
         }
-        if (nativeError) { historyUncertain = true; throw nativeError; }
+        if (nativeError) throw nativeError; // Unrelated Bash failure is not history corruption.
         return toolResult;
+        } catch (error) {
+          if (knownAttempts && !verifiedNonServing) {
+            currentDelivery = null;
+            markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+          }
+          throw error;
+        }
+        } finally { if (directory) rmSync(directory, {recursive:true, force:true}); }
       } finally { active = false; }
     },
   });

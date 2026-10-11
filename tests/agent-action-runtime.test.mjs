@@ -1112,3 +1112,77 @@ test('parser and target-source safety bytes bind identity and refuse stale instr
   assert.equal(await actionSourceIdentity(fixture,loaded),before);
  }
 });
+
+
+// Confirmation continuity: actual native Bash and existing SessionManager,
+// no model calls, no diagnostic latch perturbation or alternate confirmation engine.
+async function continuityCommand(h, command, signal) {
+ const id='continuity-fixture-'+(++serial);
+ let result,error;
+ try {result=await h.tool.execute(id,{command,timeout:10},signal,undefined,h.ctx);}catch(e){error=e;}
+ h.manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});
+ const actions=h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===id);
+ return {id,result,error,actions};
+}
+test('confirmation continuity: admitted standalone and obscured canonical outcomes remain correlated',async(t)=>{
+ const establish='./osgk governance.confirm-frame establish --mode read-only';
+ for(const [name,command] of [
+  ['standalone',establish],['extra output',establish+'; printf extra'],
+  ['redirection',establish+' > /dev/null'],['unchanged tee',establish+' | tee /dev/null'],
+  ['indirect',"sh -c '"+establish+"' > /dev/null"],
+ ]) await t.test(name,async()=>{
+  const h=harness();assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const observed=await continuityCommand(h,command);assert.ifError(observed.error);
+  assert.equal(observed.actions.length,1);assert.equal(observed.actions[0].data.result.determination.workingMode,'read-only');
+  assert.equal(observed.result.details.osgk.historyRecorded,true);assert.equal(observed.result.details.osgk.historyDurability,'unknown');
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.result.state.workingMode,'read-only');assert.equal(next.record.action,'governance.continue-frame');
+ });
+});
+test('confirmation continuity: literal provenance survives hidden output and textual mention has no attempt',async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ const mention=await continuityCommand(h,"printf '%s' './osgk governance.confirm-frame establish --mode read-only'");
+ assert.ifError(mention.error);assert.equal(mention.actions.length,0);
+ for(const flags of ['--help','--help --json']) {const help=await continuityCommand(h,'./osgk governance.confirm-frame '+flags);assert.ifError(help.error);assert.equal(help.actions.length,0);}
+ assert.equal((await h.call()).record.action,'governance.continue-frame');
+ const literal="Fixture only: $(not-a-command) `literal` 'quoted' ; & |";
+ const quote=v=>"'"+v.replaceAll("'", "'\"'\"'")+"'";
+ const command='./osgk governance.confirm-frame establish --mode governed --target confirm-governed-frame --entry osgk-change-execute --provenance '+quote(literal)+' > /dev/null';
+ const result=await continuityCommand(h,command);assert.ifError(result.error);assert.deepEqual(result.actions[0].data.result.state.frame.authority.provenance,[literal]);
+});
+test('confirmation continuity: multiple and incomplete attempts prevent obsolete state across reopen',async(t)=>{
+ for(const [name,command] of [
+  ['multiple','./osgk governance.confirm-frame establish --mode read-only; ./osgk governance.confirm-frame establish --mode operate'],
+  ['interrupted',`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd()); process.exit(7)"`],
+ ]) await t.test(name,async()=>{
+  const h=harness();await h.call('establish',semantic('direct'));
+  const result=await continuityCommand(h,command);assert.ok(result.error);assert.match(result.error.message,/attempt-unresolved/);assert.equal(result.actions.length,0);
+  assert.ok(h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'));
+  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
+  for(const retained of [h,reopened]) {const next=await retained.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.establish-frame');assert.equal(next.record.result.state,null);}
+ });
+});
+test('confirmation continuity: unrelated errors preserve exact state in retained and reopened adapters',async(t)=>{
+ for(const [mode,command] of [['direct','exit 1'],['direct','exit 7'],['governed',"printf 'no-match\n' | grep '^absent$'"]]) await t.test(mode+' '+command,async()=>{
+  const h=harness();const first=await h.call('establish',semantic(mode));assert.ifError(first.error);
+  const failed=await continuityCommand(h,command);assert.ok(failed.error);assert.match(failed.error.message,/Command exited with code/);assert.equal(failed.actions.length,0);
+  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
+  for(const adapter of [h,reopened]) {const next=await adapter.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.deepEqual(next.record.result.state,first.record.result.state);}
+ });
+});
+test('confirmation continuity: tee cannot turn qualified parser refusal into success',async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ const rejected=await continuityCommand(h,'./osgk governance.confirm-frame establish --mode nonsense 2>&1 | tee /dev/null');
+ assert.ok(rejected.error);assert.match(rejected.error.message,/establishment-mode-invalid/);assert.equal(rejected.actions.length,0);
+ const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.equal(next.record.result.state.workingMode,'direct');
+});
+
+
+test('confirmation continuity: unrecorded changed determination leaves surviving native uncertainty',async()=>{
+ let refuse=false;
+ const h=harness({appendFailure:type=>refuse&&type==='osgk.action'});
+ await h.call('establish',semantic('direct'));refuse=true;
+ const changed=await h.call('establish',semantic('read-only'));assert.ifError(changed.error);assert.equal(changed.result.details.osgk.historyRecorded,'unknown');
+ assert.ok(h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'&&e.data.diagnostic==='osgk-confirmation-attempt-unresolved'));
+ const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
+ const next=await reopened.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.establish-frame');assert.equal(next.record.result.state,null);
+});

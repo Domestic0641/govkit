@@ -54,6 +54,12 @@ Catalog inspection is tested as pure source inspection. Read observations and wr
 
 Inspect complete outputs for semantic sufficiency and harmful duplication. Use only the residual real-agent observations needed to show recognition of changed boundaries. Do not run a broad adherence benchmark or a live-rule hot-reload matrix for this correction.
 
+### Confirmation continuity correction
+
+The runtime group reuses real native Bash/SessionManager fixtures for the pre-serving attempt boundary, obscured completion, standalone/unchanged `tee`, literal arguments, multiple/incomplete attempts, parser refusal with hidden exit status, ordinary-error continuity and surviving uncertainty across reopen. Run these cases for dispatcher/writer/adapter/error/reopen changes. Temporary per-call evidence is cleaned by the wrapper; no model or new harness is used. The repository-shaped fixture remains necessary for actual source/session/CLI correlation; narrow it if an equivalent smaller native boundary becomes available.
+
+Changed Continue instruction fixtures require the existing actual-render owner review first. Runtime passes and generated-source inspection do not prove no redundant model-issued confirmation, no informational switch, provider acceptance or disk durability. One later frozen separately qualified uncoached observation owns the bounded behavioral claim; no automatic retry or broad comparison is added.
+
 ## Oversight boundaries
 
 Task 25's four-turn real-agent observation is reviewed in the

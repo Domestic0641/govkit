@@ -42,13 +42,13 @@ governance.continue-frame
 
 ### Continue or Modify Working State
 
-Use when a working state is already established.
+Use when a working state is already established. Apply the current instructions supplied by the qualified integration directly. On healthy automatic Continue, another human message does not require a CLI retrieval or an unchanged-state submission as acknowledgment. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.
 
 Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
 
 1. **Assess the latest owner response.**
    - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.
-   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, skip to step 4 and respond directly under the current mode/frame.
+   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, retain the current mode/frame, skip to step 4 and answer. An informational follow-up alone is not a reason to switch mode, target or authorized entry.
    - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.
 
 2. **Determine whether the owner intends to continue or change the mode/frame.**
