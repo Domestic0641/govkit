@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const dir='C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/captures',summary=JSON.parse(readFileSync(dir+'/native-summary.json'));
+const requests=readFileSync(dir+'/requests.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(r=>r.sessionId===summary.successfulSessionId);
+const preparations=summary.customEntries.filter(e=>e.customType==='osgk.action'&&e.data.native?.origin==='pre-model');
+const receipts=summary.customEntries.filter(e=>e.customType==='osgk.cgf-delivery');
+const projection=preparations.map(e=>{const receipt=receipts.find(r=>r.data.preparationId===e.id);return {preparationId:e.id,invocationId:e.data.invocationId,outputKeys:Object.keys(e.data.output||{}),receipt:receipt?.data,output:e.data.output};});
+const strings=(x,path='payload')=>typeof x==='string'?[{path,text:x}]:Array.isArray(x)?x.flatMap((v,i)=>strings(v,path+'['+i+']')):x&&typeof x==='object'?Object.entries(x).flatMap(([k,v])=>strings(v,path+'.'+k)):[];
+const observed=requests.map((r,i)=>({request:i+1,payloadKeys:Object.keys(r.payload??{}),payloadSha256:createHash('sha256').update(JSON.stringify(r.payload)).digest('hex'),reasoning:r.payload?.reasoning,bodyMatches:strings(r.payload).flatMap(s=>{const sha=createHash('sha256').update(s.text).digest('hex');return receipts.filter(e=>e.data.bodySha256===sha).map(e=>({path:s.path,receiptId:e.id,sha256:sha}));}),reminderStrings:strings(r.payload).filter(s=>s.text.includes('Governance context for this response (not a new confirmation request)')).map(s=>({path:s.path,text:s.text}))}));
+writeFileSync(dir+'/projection-correlation.json',JSON.stringify({sessionId:summary.successfulSessionId,preparationCount:preparations.length,receiptCount:receipts.length,projections:projection,requests:observed},null,2)+'\n');
+console.log(JSON.stringify({requests:observed.map(r=>({request:r.request,reasoning:r.reasoning,bodyMatches:r.bodyMatches,reminderCount:r.reminderStrings.length}))}));
+console.log(JSON.stringify(requests.map((r,i)=>({request:i+1,governance:strings(r.payload).filter(s=>s.text.includes('Governance')&&s.text.length<8000).map(s=>({path:s.path,start:s.text.slice(0,650)}))}))));
+console.log(JSON.stringify({preparations:preparations.length,receipts:receipts.length,projectionKeys:projection.map(p=>p.outputKeys),firstOutput:projection[0]?.output}));

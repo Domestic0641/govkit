@@ -1,0 +1,30 @@
+{
+  "Id": "19a90245-db06-4ef6-88d1-0aed4363276b",
+  "Name": "Disposable remote-desktop task7.3 renewed qualification",
+  "Provider": "pi",
+  "Model": "openai-codex/gpt-6.1-sol",
+  "Thinking": "low",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "default",
+  "Cwd": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+  "CreatedAt": "2026-10-11T19:01:30.849Z",
+  "UpdatedAt": "2026-10-11T19:03:55.381Z",
+  "LastUsage": {
+    "InputTokens": 36453,
+    "OutputTokens": 696,
+    "CachedTokens": 36736,
+    "CostUsd": 0.0835396
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": false
+  },
+  "AvailableModes": [],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "df542763-2868-40cb-bcbb-10c1c1ceebc6"
+}
