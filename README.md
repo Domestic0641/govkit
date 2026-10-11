@@ -90,13 +90,12 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
 3. For an authorized normal Pi/Paseo source-development session, use ordinary
    trusted discovery of `.pi/extensions/osgk.ts`. Do not also select the direct
    implementation path in `.pi/settings.json` or an explicit OSGK `-e` path.
-   The tracked `.pi/settings.json` still selects the direct implementation;
-   source settings were excluded from the bundled-entry delivery. Do not
-   start Pi with that selector alongside the discovered entry. First qualify
-   the exact project's selections and obtain any missing authority to remove
-   only the duplicate selector, preserving unrelated settings and resources.
-   If that is its only explicit extension, the resulting `extensions: []`
-   retains trusted local discovery; it is not a general extension-disable switch.
+   The tracked `.pi/settings.json` keeps `extensions: []`, retaining trusted
+   local discovery without a second explicit source selection. Before startup,
+   qualify the exact project's package declarations and any host launch inputs.
+   Remove only approved conflicting selections and preserve unrelated settings
+   and resources. An empty extensions array is not a general extension-disable
+   switch.
 4. Disposition legacy project package declarations before startup. This source
    checkout temporarily retains an `autoload:false` suppression for the legacy
    global OSGK package. It is valid only while that matching global base remains;

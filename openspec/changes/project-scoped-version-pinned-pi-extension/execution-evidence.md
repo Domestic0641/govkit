@@ -1298,3 +1298,49 @@ record and windows-cutover-paired-observation.json, using
 `execute: preserve matched Windows cutover host evidence`. Return automatically
 to originating Review Preflight; the remaining excluded task prevents full
 delivery review or acceptance. No amendment, publication or completion.
+
+## Explicitly approved source settings reconciliation
+
+The owner approved removing the duplicate direct extension selector from
+`.pi/settings.json`, yielding `extensions: []` while preserving every other
+setting. This exact approval supersedes the earlier exclusion for that edit only.
+The legacy package suppression, provider/model/tools, compaction/retry and other
+settings remain byte-unchanged. No global configuration, trust, package or live
+session was modified, and Pi was not launched in the source checkout.
+
+Task 1.6 is complete. An independent parsed comparison against the predecessor
+verified that the only changed value is the extensions array. The read-only
+source guard identifies this exact checkout as source-development, without
+consumer state or fabricated release identity. Compatibility inventory reports
+the remaining project declaration as a global-base-dependent filter, no direct
+project selector and no malformed inventory. Actual launch inheritance and live
+loading remain unobserved for the real source host. The guide's existing filter
+retirement condition remains mandatory before startup after removal of its
+matching global base.
+
+README now describes the tracked empty selector array and normal discovery,
+with package/host-input qualification before startup. The existing source
+exception and paired cutover observations already exercised the same empty
+selector shape, and extension/protocol/guard bytes are unchanged. Those bounded
+results are reused; this settings edit does not qualify an existing live host.
+No additional extension test, resource load or model call was needed.
+
+Writing reconciliation: README's source setup passage was rewritten for source
+operators to describe the resulting configuration at the point of startup.
+The progress note and this result were rewritten for maintainers and the owner
+to distinguish completed implementation from Review and Human Acceptance.
+Identifiers, legacy-filter conditions, live-host limits and exact authority
+were retained. Historical exclusion/failure/partial-progress records remain
+unchanged and are superseded only by the explicit later result.
+
+Checkpoint selection: Execute owns the exact approved settings correction and
+its directly affected documentation/progress record. Preserve relied-upon
+predecessor `b4e449fa523b03a17ab81ea4d59e00af428a9dc3`; create one local successor
+with `.pi/settings.json`, README.md, tasks.md and this execution record, using
+`execute: reconcile source extension selection`. Verify strict OpenSpec, parsed
+settings preservation, source classification, full Apply progress and whitespace.
+The frozen result then returns automatically to originating Change Review
+Preflight as the bounded correction to PSP-CR-S1-03 and final task 1.6. Paired
+host evidence also supplies the outstanding PSP-CR-S1-04 receipt. All initial
+plan/delivery/review checkpoints and original errors/skips remain preserved.
+No new isolated reviewer, publication, Human Acceptance or completion is implied.
