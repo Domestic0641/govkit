@@ -523,3 +523,27 @@ dirt or incoming record is present. Preserve `3c66aeb1` as substantively reviewe
 One Execute successor covers the approved editorial batch, followed by originating
 Review. Protected H-02 through -04 remain proposals awaiting exact confirmation;
 no planning/code/host effects or acceptance are supplied by that checkpoint.
+
+### Editorial correction receipt
+
+Review received `d23991510e7a525b84cd3c0ffb5966287bcfcaec` automatically and
+inspected the complete changed prerequisite/install/start passages. The guide's
+local file links resolve; no remaining consumer of the moved optional-web heading
+was found in Kit/project/agent documentation. The recommended command matches
+primary Pi/package-extension instructions and is not an executed installation.
+Current exact Pi checks and all runtime/specification bytes remain unchanged.
+Node metadata, host-version records, reviewer login and web scope are accurately
+described. Strict validation and whitespace checks passed; previous executable
+and host evidence is reused without expansion.
+
+H-01 is corrected; protected H-02 through -04 remain held for exact planning
+confirmation as detailed in findings.md. The proposed owner explanation and
+authorization summary were rewritten to give concrete before/after behavior,
+minimum-version conditions, human startup actions, agent responsibilities and
+the exact planning sequence. This correction does not infer Human Acceptance.
+
+Checkpoint selection: substantive Review now relies on `d2399151`; preserve it.
+Record only this receipt and findings' bounded disposition in one terminal
+Execute-prefixed successor with the same message,
+`execute: clarify installation prerequisites`. No amendment or additional
+product/plan/host effect. Return the exact protected planning decision to the owner.

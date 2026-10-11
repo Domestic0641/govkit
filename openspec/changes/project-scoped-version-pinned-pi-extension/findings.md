@@ -470,3 +470,32 @@ exact version pin and current canonical procedure retained. It improves wording
 but does not meet the requested harness-upgrade and actor-separation outcome.
 Recommend Change Update -> Plan Review -> Execute -> originating Change Review,
 after exact protected-planning confirmation. No accepted plan is edited now.
+
+### Bounded editorial return: d2399151
+
+Automatic Preflight received `d23991510e7a525b84cd3c0ffb5966287bcfcaec`, with
+only the exact guide and qualified record paths. Fresh OpenSpec 1.8.0 and actual
+Paseo placement passed; the tree was clean. Coverage is bounded and remains
+context-integrated. Review inspected the full changed setup path and local links.
+
+PSP-CR-H-01 is corrected within its editorial scope: positive bundled-install
+wording, plain reviewer sign-in, optional project-local web command, concise
+repository setup, correct Pi Node floor and observed Paseo-version distinction.
+No runtime, protocol, accepted plan/delta, trust, migration or model effect changed.
+No implementation test is repeated for a prose-only correction; primary/local
+metadata and direct document inspection are the faithful checks. Validation and
+whitespace checks passed.
+
+PSP-CR-H-02 through -04 remain protected-plan proposals. Current Pi behavior is
+still exact 0.84.4. The guide still retains the original complete integration and
+legacy procedure until their canonical ownership is corrected. Acceptance is
+held for the owner's decision on minimum-version policy, normal Pi setup and
+agent-runbook ownership. No new blocker or roadmap effect beyond those proposals.
+
+The owner-facing confirmation covers planning only: revise proposal/design/tasks,
+relevant deltas and existing installation/transition drafts to the stated result,
+then Change Update -> Plan Review -> originating Change Review for execution-scope
+qualification. Minimum-version implementation and relocated installed guides
+follow stable planning under qualified Execute authority. Any new host/package/
+credential/model/production effect needs its own concrete scope; no such effect
+is authorized by this protected-planning decision.
