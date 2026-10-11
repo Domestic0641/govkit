@@ -597,3 +597,14 @@ Reviewed exact 6da2476aa4640efd75d38a34ac283e85f3793433 against external/Stage 2
 CR-S1-01/02 resolved, no other blocking bounded finding. Independent archive comparison found 22 applicable operations with accepted MODIFIED scenarios retained and REMOVED counterparts verified; strict validation and whitespace checks passed. Earlier release/native/Windows proof is retained for its exact sources, with four Windows skips, unavailable provider/model/resume proof, paired-process inference and retained cleanup residue unchanged. No new-byte host observation or universal future-version guarantee is claimed.
 
 Stage 2 stability is recorded; Human Acceptance 1 and 2 remain pending for the corrected integrated setup and agent-owned practical legacy/recovery journey. Owner may accept, request correction or hold. No acceptance, completion/archive, roadmap effect or publication. Preserve reviewed 6da2476a with a linked record successor under the originating execute prefix.
+
+## Human Acceptance terminal results
+
+Owner explicitly replied "Accept ha" to the stable reviewed delivery at bf0f1a75 and the question presenting both remaining labels.
+
+- **Human Acceptance 1: accepted** - integrated setup/startup and compatible harness-update journey, supported by the delivered human guide, affected regression results and recorded installed/source observations.
+- **Human Acceptance 2: accepted** - practical agent-owned legacy transition/recovery journey, supported by the dedicated runbook and representative isolated pre/post cutover evidence with its remaining-session and unrelated-resource safeguards.
+
+All Automated Evidence labels retain the terminal results and limitations from the stable bounded review; Human Acceptance is now explicit for both labels. No historical source observation is reassigned to corrected bytes. Four Windows skips, untested real provider/model behavior and persisted latest resume, process-specific SDK census, inferred paired host cardinality and policy-blocked retained fixture roots remain unchanged. Acceptance grants no new host, deletion, publication or completion effect.
+
+Fresh entry qualified Governance, healthy exact OpenSpec 1.8.0 and actual-session Paseo placement at the clean bf0f1a75 checkpoint. This is a record-only batch; no implementation tests are repeated because no code or evidence assumptions change. Strict validation and exact-scope whitespace inspection precede one local review-prefix successor preserving the reviewed checkpoints. Next eligible action is expressly authorized osgk-change-complete for this same target.
