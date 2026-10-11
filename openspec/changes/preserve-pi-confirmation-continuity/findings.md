@@ -155,3 +155,10 @@ Automatic bounded context-integrated Change Review independently inspected the d
 - PCCR-CR-S1-02 — pending owner decision, no code defect: historical smoke, coached/fresh-process boundaries, failed turn, accuracy waiver and unproved persistent-process Paseo loading remain explicit. Owner may accept the remaining host-evidence limit or request a separately scoped supported observation; neither is inferred from task completion. Human Acceptance and completion are not yet eligible.
 
 Implementation review is stable in its deterministic scope. No new correction batch or roadmap effect is selected. Detailed Preflight, Verify dimensions, evidence reuse/applicability and local checkpoint decision are in evidence.md. No live run or publication occurred.
+
+
+## S1-02 follow-up — persistent observation
+
+The owner's “Approve one more live test” authorizes the single designated three-input observation recorded in evidence.md and persistent-final.json. At immutable source 310dc52a, the supported Pi/Paseo agent retained one process/session, three preparations/receipts, exact GOVERNED state, one legitimate initial establishment and zero follow-up confirmation calls across an informational and a six-tool continuation. No failure marker or prohibited repository/host effect; no retry. Native/process/source evidence supports the named persistent-host behavior within tested conditions.
+
+PCCR-CR-S1-02 is resolved for the scoped continuation gap, not fleet reliability or complete packaging loader/cardinality. Earlier failed/coached/fresh-process observations and waived accuracy remain intact. Provider acceptance/durability are not promoted to passed. Human Acceptance 1 remains owner-owned. The proposed clearer reminder wording is not applied or silently included in this tested result; any wording correction must reconcile the plan's existing byte-equivalence commitment and return through scoped review.
