@@ -1344,3 +1344,48 @@ Preflight as the bounded correction to PSP-CR-S1-03 and final task 1.6. Paired
 host evidence also supplies the outstanding PSP-CR-S1-04 receipt. All initial
 plan/delivery/review checkpoints and original errors/skips remain preserved.
 No new isolated reviewer, publication, Human Acceptance or completion is implied.
+
+## Authorized editorial correction after owner guide feedback
+
+Human Review Stage 2 qualified PSP-CR-H-01 as an implementation-only editorial
+correction under the owner's direct requests. Execute receives exactly that
+Review's findings/evidence assessment for the same-context batch; it does not
+edit the protected H-02 through -04 proposals. The guide now describes the bundled
+extension positively, uses a plain OpenAI sign-in prerequisite, offers optional
+project-local Pi Web Access and gives a concise Git repository/remote/initial
+commit instruction. The authentication contract remains because reviewer model
+access and optional web research are separate capabilities.
+
+The Node prerequisite now distinguishes updater Node 20 from Pi 0.84.4's Node
+22.19.0 floor, supported by installed package metadata and upstream changelog.
+Paseo's paragraph/Step 7 now distinguishes observed Linux 0.8.0 and Windows
+runtime 0.11.1 from host-route qualification. The exact Pi 0.84.4 runtime contract,
+current conditional integration route, trust and full canonical legacy procedure
+are preserved pending the protected-plan correction. No package was installed,
+credential used, extension loaded or host started.
+
+Writing reconciliation: the guide's introduction, prerequisites, optional research,
+new-project instructions and bundled-extension introduction were rewritten for
+project owners. The rewrite states actions and requirements directly, consolidates
+the research recommendation at prerequisite selection, and retains trust/effects,
+initial-commit/remote, restricted-review and actual-loading conditions. The
+remaining structural defects are explicitly H-03/H-04 planning proposals rather
+than silently removed procedures. Updated prose agrees with the implementation;
+the proposed minimum version is not represented as current support.
+
+Validation is direct inspection of the complete changed setup routes and links,
+primary-source command/version checks, strict OpenSpec validation and whitespace
+checking. No implementation or executable test changed, so prior focused and
+host evidence is reused within its exact conditions. Documentation presence is
+not tested as a proxy for usability or procedure. Human Acceptance is held for
+the requested policy/Documentation Plan decision.
+
+Checkpoint selection: preserve substantively reviewed predecessor `3c66aeb1`.
+Execute owns this bounded guide correction and execution record; the incoming
+Review-owned findings/evidence content was qualified before mutation and included
+without changing its dispositions. The exact combined paths are
+install-or-upgrade.md, execution-evidence.md, findings.md and evidence.md. After
+validation, use one successor `execute: clarify installation prerequisites`,
+then return automatically to originating Review Preflight. No plan/runtime or
+host effect is included. Protected proposals require the qualified planning
+confirmation recorded in findings.md before Change Update.

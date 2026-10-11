@@ -467,3 +467,59 @@ findings.md and evidence.md in one terminal linked successor with the same
 message, `execute: reconcile source extension selection`. No amendment, push,
 Human Acceptance, completion or new settings/host effect. Verify final commit
 and clean state at return.
+
+## Owner guide/policy feedback assessment
+
+Human Stage 2 input after `3c66aeb1` is preserved under PSP-CR-H-01 through -04
+in findings.md. Fresh Governance, OpenSpec 1.8.0 preflight and actual-session
+placement passed; the checkout was initially clean. This does not accept the
+prior delivery or authorize completion. No new isolated reviewer was dispatched.
+
+Local inspection found exact Pi equality in protocol, extension compatibility,
+native context acceptance and correlation-envelope admission, preflight and
+release binding. A documentation-only minimum claim would contradict behavior.
+Paseo's documented 0.8.0 value describes earlier qualification; the preserved
+Windows packets independently qualify installed runtime 0.11.1. The minimum
+Pi proposal needs coordinated compatibility semantics and new bounded proof.
+
+Primary upstream sources inspected on 2026-10-11:
+
+- [Pi changelog](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/CHANGELOG.md):
+  documents breaking extension/SDK changes, and 0.85.1's repair of 0.85.0 SDK
+  import failures while retaining the supported local SDK/RPC API. This supports
+  checking actual compatibility rather than assuming every greater version safe;
+  it is upstream support, not an OSGK run on that runtime.
+- [Pi packages](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md):
+  `-l`/`--local` writes package selection to the project settings after trust.
+- [Pi quickstart](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/quickstart.md):
+  `/login` is the normal provider sign-in flow. Reviewer authentication accesses
+  its model and cannot be replaced by an optional web extension.
+- [Pi Web Access](https://github.com/nicobailon/pi-web-access): the canonical
+  project documents `pi install npm:pi-web-access`; combine with Pi's documented
+  local flag for the proposed optional project-local instruction. No package was
+  acquired or executed, and its current compatibility is not locally certified.
+- [Paseo](https://github.com/getpaseo/paseo): describes hosting configured agent
+  CLIs. It supplies no universal future compatibility guarantee for OSGK.
+
+The installed Pi 0.84.4 metadata requires Node >=22.19.0, also documented by
+upstream's 0.75.0 Node floor. The guide's Node 20 updater prerequisite is valid
+for the updater but insufficient for its Pi path. Correct that distinction in
+the bounded editorial/prerequisite clarification; do not change the updater's
+own runtime contract.
+
+Same-context rewrite covers the owner explanation, exact correction realization
+and proposed human passage in findings.md. The rewrite leads with install/start
+actions and delegates technical diagnostics/legacy handling to the proposed agent
+owner. Retain trust, sign-in, exact current behavior, evidence limits and named
+confirmation/return sequence. No protected plan, runtime, package, trust or
+session has changed during this assessment.
+
+Incoming record qualification for same-context Execute: only this assessment
+and findings' exact PSP-CR-H-01 through -04 content, authored by presiding Review,
+may accompany the bounded editorial correction checkpoint. Execute owns the
+existing install-or-upgrade.md edits and its execution evidence. Combined paths
+are that guide, execution-evidence.md, findings.md and evidence.md; no other
+dirt or incoming record is present. Preserve `3c66aeb1` as substantively reviewed.
+One Execute successor covers the approved editorial batch, followed by originating
+Review. Protected H-02 through -04 remain proposals awaiting exact confirmation;
+no planning/code/host effects or acceptance are supplied by that checkpoint.

@@ -379,3 +379,94 @@ the pre/post migration and recovery route: preserved unrelated resources/setting
 explicit dependent/session limits and a practical grouped procedure. Accept the
 demonstrated bounded records or identify a concrete concern. Any additional live,
 model or production observation needs its own exact scope.
+
+## Owner installation-guide feedback after final review
+
+Source: owner questions/direction about minimum Pi and Paseo versions, negative
+installation wording, plain prerequisites, recommended local web research,
+automatic integration as the normal path, new-repository setup and agent-owned
+diagnostics/legacy transition guidance. This is human Stage 2 input, not acceptance
+or a new isolated Stage 1 result. Preserve reviewed delivery `3c66aeb1`.
+
+**PSP-CR-H-01 — Human guide clarity.** Accepted bounded editorial correction:
+describe what the Kit supplies; remove repeated statements about a second OSGK
+Git package or separate bridge; explain reviewer sign-in in plain language;
+provide an optional project-local Pi Web Access command; shorten new-project
+wording while retaining the necessary initial commit/GitHub remote. Keep the
+existing protocol/version, trust, source-loading and migration contracts intact.
+Owner's direct requests authorize this correction through Execute. Exact scope:
+install-or-upgrade.md and the execution/review records. No test harness, package
+installation, sign-in or host startup is implied.
+
+**PSP-CR-H-02 — Harness update policy.** Accepted as a protected-plan correction
+proposal. Current protocol, extension, diagnostics, release binding and native
+session correlation enforce exact Pi 0.84.4; wording alone cannot make it a
+minimum. Recommend minimum 0.84.4 with retained protocol/API/source/session
+compatibility checks, reporting newer unqualified/incompatible hosts honestly.
+Baseline evidence remains 0.84.4. Qualify an available later runtime before
+claiming that runtime supported; do not promise arbitrary future compatibility.
+Paseo has no equivalent numeric runtime pin in this implementation: 0.8.0 and
+0.11.1 are separate observed versions. Distinguish observed host versions from
+user upgrade policy and retain placement/loading checks after updates.
+
+**PSP-CR-H-03 — Normal human setup and agent responsibilities.** Accepted as a
+protected Documentation Plan correction proposal. Make the ordinary human guide
+assume the complete Pi-integrated journey; simplify Step 7 accordingly. The Kit
+supplies the discovery entry automatically. The person starts Pi in the project
+and resolves its normal trust prompt. Preserve actual trust as a prerequisite;
+put integration diagnostics, source/cardinality qualification and session
+details in agent instructions rather than recurring human SDK steps.
+
+**PSP-CR-H-04 — Legacy transition ownership.** Recommend one distributed agent
+runbook for existing installs, preserving the complete approved transition and
+recovery sequence. New users do not need that sequence in their normal guide.
+The inventory identifies legacy selectors and dependent projects/sessions before
+global changes; it prevents unrelated exposure or broken dependents. Keeping it
+only in this change's historical artifacts would leave future agents handling
+older installs without current guidance. Keep historical host observations here,
+and link the agent runbook only at the old-install/conflict branch. This remains
+the same change/outcome, with no roadmap effect or new change initiated.
+
+### Concrete proposed human setup passage
+
+The Kit installs its Pi extension with the project workflows. Once the Kit
+installation is integrated, start Pi in the project folder and approve the
+project's trust prompt. Pi discovers the project's bundled extension.
+
+For a new project, create a Git repository, connect it to its GitHub remote and
+make an initial commit. Use Pi 0.84.4 or newer with the required OSGK integration
+compatibility checks. Sign in to OpenAI Codex through Pi to use automated reviews.
+For web research, optionally install Pi Web Access in the project:
+
+```sh
+pi install -l npm:pi-web-access
+```
+
+This passage is a proposed final shape, not a current minimum-version claim.
+The command is documentation only. The current exact-version contract remains
+until the coordinated correction is approved, delivered and qualified.
+
+### Protected correction proposal and return boundary
+
+Recommended scope stays within this change: minimum-runtime semantics plus a
+human install/start path and canonical agent setup/legacy runbook. Update
+proposal/design/tasks, relevant runtime/governed-review/install/release deltas,
+and the existing installation/transition drafts so Execute has exact local
+realization. Proposed product owner: install-or-upgrade.md for human steps and
+`.openspec-kit/docs/pi-integration-agent.md` for agent diagnostics/transition.
+Reconcile extension/Kit orientation, source guidance and affected links.
+Retain optional web, separate OpenAI sign-in, managed-integrity/collision guards,
+fixed reviewer/provider/source/session checks and explicit host effects.
+
+Evidence consequence: existing results remain exact historical 0.84.4 proof.
+A changed runtime protocol invalidates only corresponding compatibility/native
+binding/loading assumptions; repeat focused boundary tests and qualify one
+available newer Pi runtime under separately bounded isolated authority. No
+blanket version matrix, global upgrade, credential/model call or migration is
+part of planning. Human Acceptance is held for the corrected guide/policy.
+
+The smaller credible alternative is the editorial correction alone with the
+exact version pin and current canonical procedure retained. It improves wording
+but does not meet the requested harness-upgrade and actor-separation outcome.
+Recommend Change Update -> Plan Review -> Execute -> originating Change Review,
+after exact protected-planning confirmation. No accepted plan is edited now.

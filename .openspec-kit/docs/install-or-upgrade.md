@@ -3,9 +3,9 @@
 This guide explains how to install or upgrade the OpenSpec Governance Kit
 (OSGK) in a Git repository and qualify its bundled Pi integration.
 
-The Kit release supplies project workflows, rules and one local Pi extension
-entry. There is no second OSGK Git-package installation or extension version
-choice. Complete the Kit's required Git integration before trusted startup;
+The Kit release supplies project workflows, rules and its matching Pi extension.
+Installation and upgrade manage these together in the target project.
+Complete the Kit's required Git integration before trusted startup;
 prepared files alone do not prove loading. Older global/local OSGK selections
 need the [one-time transition](#migrate-an-older-osgk-selection-once) before
 project isolation can be claimed.
@@ -22,7 +22,7 @@ it needs applicable owner authorization. These setup instructions do not grant i
 | Requirement | Current requirement |
 |---|---|
 | Git | Installed and able to inspect the target repository |
-| Node.js | Version 20 or newer |
+| Node.js | Version 20 or newer for the updater; 22.19.0 or newer for Pi 0.84.4 |
 | GitHub CLI | Version 2.99 or newer, with access to the OSGK repository |
 | Archive utility | A `tar` command supporting gzip-compressed archives |
 | OpenSpec | Exact version 1.8.0 |
@@ -36,16 +36,34 @@ it needs applicable owner authorization. These setup instructions do not grant i
 | OSGK Pi extension | One compatible project-bundled source, with managed integrity and actual loading verified; includes session-history integration |
 | Project protocol | Compatible with the extension's declared OSGK protocol |
 | Project trust | Approved for the exact project/worktree |
-| Paseo | Used for the currently documented Pi-through-Paseo host route; not a universal project installation prerequisite |
+| Paseo | Workspace manager for the documented automatic Pi host route |
+| OpenAI sign-in | Sign in to OpenAI Codex through Pi to use automated reviews |
 
-**There is no separate Pi Bridge or “native integration” component to install.** The OSGK extension already includes the mechanism for writing OSGK's custom records into Pi's session history. The installation check concerns whether the extension is actually loaded and working on the intended host.
+The bundled extension writes OSGK activity records into Pi's session history.
+Use Pi's normal `/login` flow to sign in for automated reviews. Keep credentials
+in Pi's account configuration.
 
-Isolated Stage 1 model execution still requires compatible `openai-codex`
-authentication. OSGK supplies no web tools; optional research tooling remains
-independently selected. Never put credentials in project files or copy them
-between worktrees.
+Paseo manages workspaces and hosts Pi for the documented automatic route.
+OSGK's Git installation can also be prepared outside Paseo. Qualify the actual
+project and session placement before relying on automatic Governance.
 
-Paseo is a workspace manager. OSGK's native Git workflow does not universally require it. However, the published automatic Governance delivery evidence is associated with the Pi-through-Paseo route. Do not infer full standalone Pi qualification from the absence of a hard Paseo identity requirement in the code.
+### Recommended: web research
+
+For project research, consider [Pi Web Access](https://github.com/nicobailon/pi-web-access)
+or another trusted extension of your choice. To install Pi Web Access locally,
+run this from the intended project folder:
+
+```sh
+pi install -l npm:pi-web-access
+```
+
+The `-l` flag selects a project-local installation. See
+[Pi's package instructions](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md)
+for package scope and trust. Choose a version compatible with your installed Pi.
+This is an optional user-selected package installation, separate from the Kit
+updater. Automated reviewers retain their restricted repository-read tools.
+When required external research is unavailable, the agent reports the gap and
+uses the eligible research or advisory route.
 
 ## Check and prepare prerequisites
 
@@ -76,7 +94,8 @@ Run:
 
 `node --version`
 
-The major version must be at least 20.
+The Kit updater requires Node.js 20 or newer. For the Pi 0.84.4 integration in
+this guide, use Node.js 22.19.0 or newer, as required by that Pi package.
 
 If Node.js is absent or older, use the [official Node.js installation guidance](https://nodejs.org/en/download) to install a supported version, reopen the terminal and recheck.
 
@@ -140,7 +159,9 @@ The target must be a Git repository with:
 
 Uncommitted project-owned changes can remain, but managed drift stops the updater.
 
-For a new repository, establish the repository and remote before invoking the updater. The remote repository must already exist.
+For a new project, create a Git repository, link it to its GitHub remote and
+make an initial commit before running the updater. The remote repository must
+already exist.
 
 ### Step 7 — Check Pi when automatic integration is intended
 
@@ -163,7 +184,10 @@ The project-specific compatibility check below distinguishes bundled source
 preparation from actual loading and identifies limitations; it does not select
 another OSGK extension release.
 
-If Paseo manages the session, its installed and active host route must also be qualified. The inspected host route uses Paseo `0.8.0`. OSGK does not prescribe installing Paseo for users who only need the project Kit or a native Git workflow.
+When Paseo manages the session, qualify its installed and active host route.
+Recorded startup evidence covers Paseo `0.8.0` on Linux and runtime `0.11.1` on
+Windows. These are observed host combinations; use the version qualified for
+your actual project and startup route.
 
 ## Install OSGK in a project
 
@@ -171,7 +195,8 @@ Use the fresh installation procedure only when the target does not already have 
 
 ### Prepare a new target repository
 
-For a new project, a typical Bash sequence is:
+Create a Git repository for the new project, link it to its existing GitHub
+remote and make an initial commit:
 
 ```sh
 mkdir my-project
@@ -291,10 +316,8 @@ This route handles recognized predecessor installations. It does not silently re
 
 Complete this section after the Kit installation or upgrade is integrated into
 the intended project. The extension provides [automatic Governance, isolated
-Stage 1 and progress guidance](../pi/package/README.md); no separate Pi Bridge
-installation is needed.
-
-OSGK includes its Pi extension in the Kit release. For ordinary project use, you do not install a separate OSGK Pi Git package or choose another extension version.
+Stage 1 and progress guidance](../pi/package/README.md) through the extension
+included in the Kit release.
 
 Normal Kit installation or upgrade supplies `.pi/extensions/osgk.ts`, which
 loads `.openspec-kit/pi/package/extensions/index.ts` from that same checkout. Different projects can use their own Kit releases. A repository without OSGK does not receive these tools or automatic instructions through another project's local entry. Existing global OSGK selections need the one-time transition below before that isolation can be claimed.
@@ -308,7 +331,8 @@ loads `.openspec-kit/pi/package/extensions/index.ts` from that same checkout. Di
    ```
 
 2. Check the supported Pi version, protocol, managed local entry and extension-source integrity. Prepared files are not proof that a session loaded them.
-3. Follow the reported absent/unsupported Pi, drift, legacy-selection conflict or indeterminate condition. Do not install another OSGK Git package as an automatic workaround.
+3. Follow the reported absent/unsupported Pi, drift, legacy-selection conflict
+   or indeterminate condition before qualifying integration.
 
 The check changes no packages, trust, settings or sessions. Successful Kit
 installation can still leave automatic integration unqualified. Use `--json`
@@ -331,12 +355,6 @@ for the same diagnostic result in machine-readable form.
 4. Qualify applicable native session/history and Governance source binding. The checkout supplies runtime helpers and policies; selecting an extension path does not prove instruction delivery or revive earlier determinations.
 
 A running session does not automatically replace its loaded extension when project files change. Source or session changes require the existing requalification route, not hot reload assumptions.
-
-### Optional web research
-
-OSGK installs and registers no web-search or web-reading tools. For exploration and current external research, we recommend a trusted Pi web-access extension suited to your project. `pi-web-access` is one possible choice, not a requirement; another supported extension/provider may be appropriate.
-
-Web access is optional for ordinary Governance. If material current evidence is required but unavailable, the agent must disclose the gap and use the eligible research/advisory route. Isolated Stage 1 does not automatically inherit project web extensions. Its model/provider authentication remains a separate requirement.
 
 ### Migrate an older OSGK selection once
 
