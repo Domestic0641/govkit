@@ -84,3 +84,7 @@ Source/session/worktree/ancestry qualification and native result/receipt checks 
 #### Scenario: Unchanged frame requires no completion acknowledgment
 - **WHEN** existing state remains applicable during normal internal continuation
 - **THEN** neither semantic resubmission nor a completion acknowledgment is required; unresolved assessment still blocks dependent effects and transport observations grant no permission
+
+#### Scenario: Source-owned within-turn reminder guidance
+- **WHEN** the qualified Pi integration renders a within-turn reminder for an established state or the pending Establish procedure
+- **THEN** its agent-facing wording comes from one declared and source-identity-bound Governance action-family instruction source, with only validated current fields substituted; the Pi adapter retains qualification and delivery timing, and rendering creates no new semantic confirmation, preparation, native action, receipt, persistent context or effect permission

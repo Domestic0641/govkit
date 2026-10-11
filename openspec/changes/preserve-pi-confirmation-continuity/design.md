@@ -111,3 +111,46 @@ Repeating the complete procedure on every request was rejected as unnecessary co
 ### Correction documentation and proof
 
 Canonical ownership remains the managed agents-block source plus generated root consumer, the selected Continue procedure, and runtime projection code. Update the confirmation/Pi explanation and docs/testing only where needed to explain initial procedure versus within-turn reminder and fallback. Deterministic extension fixtures shall reproduce an initial Continue, one tool call and a later context request; assert one full procedure initially, one compact reminder later, no second preparation/action/receipt, no model-issued confirmation, exact mode/frame, replacement after validated change, invalidation on stale binding, and one-shot fallback wording/source synchronization. Compare body/token bytes descriptively; do not claim provider cost or behavioral reliability from fixture size. No additional live-model run is authorized by this correction. The failed real turn remains evidence; a later live retry requires separate authority and review readiness.
+
+
+## Source-own the within-turn reminder wording
+
+Accepted external finding PCCR-CR-S1-03 changes authorship, not reminder behavior. One passive Governance-family source, `.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md`, owns the common, established-state and pending-Establish text. It is not an action declaration, rule include, fourth action or executable procedure. Pi retains human-turn timing, native/kernel/current-result qualification, validated-state replacement, uncertainty suppression and ephemeral user-context insertion.
+
+Use the existing Governance-family presentation helper and template machinery: `readInstructionSource`, `instructionSection`, and declared scalar substitution through `resolveInstructionTemplate`. Format only validated current mode/GOVERNED target/authorized-entry fields with the existing header formatter or equivalently validated existing presentation. Preserve current field scope, including no accidental additional roadmap/authority display. Rendering must not execute confirmation, append history, produce a receipt, cache state or grant permission. Missing/unsafe/ambiguous template sections or anchors fail through existing context recovery; do not retain hardcoded prose as fallback.
+
+The proposed passive source is:
+
+```markdown
+# Within-turn Governance context
+
+## Common
+
+Qualified within-turn Governance context (not a new confirmation request).
+
+## Established state
+
+{{state-header}}
+
+Continue this human turn under the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance). Do not restart confirmation or treat this reminder as additional permission. Reassess current scope, permission and receiving-workflow gates normally.
+
+## Establish pending
+
+- **Working mode:** not established
+
+Continue applying the initially supplied [Establish Working State procedure](establish-frame.md). Do not retrieve confirmation merely because the complete procedure is not repeated after a tool. This reminder grants no permission.
+```
+
+Select Common plus Established state for qualified state, or Common plus Establish pending only for the qualified `governance.establish-frame` action. Rebase source-relative links using existing family normalization or a narrow tested extension so both source-reader and repository-root delivered links resolve. Preserve substantive rendered wording; no new semantic instruction is authorized by a file move.
+
+Register the passive file explicitly in `loadAction`'s existing source inventory and require safe readable presence. Existing `actionSourceIdentity` binds it without a new algorithm/hash/cache. Editing the template changes identity and invalidates old bindings through existing checks. Source presence is not loaded-host/provider proof. `.openspec-kit/distribution.txt` already covers the directory: verify ordinary bundle/updater admission and recorded bytes without expanding distribution ownership, package dependencies or Pi settings.
+
+### Documentation Plan extension
+
+Link the passive source from the confirmation guide's source-maintenance and within-turn explanation. Update agent-action-runtime source layout only if discoverability requires it; Pi README and docs/testing only for changed ownership/maintenance triggers. Regenerate current source inventory/identity inspection views, identifying a passive source rather than another action. Preserve managed AGENTS entry semantics, Continue/Establish procedures, install/migration documentation and packaging ownership.
+
+### Proof and retained evidence
+
+Extend existing rendering/context fixtures for exact established/non-GOVERNED and pending-Establish output, bounded anchors/sections and both link contexts; one initial full packet, at most one later reminder, no extra preparation/action/receipt/persistence; changed-state replacement and uncertainty suppression; template inventory/fingerprint mutation/stale refusal; missing/unsafe/malformed source fail-closed; generated and managed distribution inventory parity. Reuse unaffected transport/error/native-history proof. Byte-equivalent output supports only unchanged rendered instructions, not new live behavior. Preserve old smoke evidence with its original fingerprint, standalone fresh-process/coaching limitations and failures. S1-02 remains an explicit later acceptance choice. No live-model run solely for moving wording.
+
+S1-01 remains a separately dispositioned blocking implementation correction within the current transport design; its exact negative/positive proof and permission boundary are in findings.md. This Update does not authorize or silently bundle its execution. No roadmap change.
