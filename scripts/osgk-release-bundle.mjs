@@ -192,6 +192,12 @@ async function archivePaths(root, directory = '') {
   return paths;
 }
 
+export function tarOwnershipArguments(version) {
+  if (/^tar \(GNU tar\) /mu.test(version)) return ['--owner=0', '--group=0', '--numeric-owner'];
+  if (/^bsdtar \d/mu.test(version)) return ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root'];
+  throw coded('tar-implementation-unsupported');
+}
+
 export async function buildReleaseBundle(root, output, { tag, sourceCommit, predecessorTag, predecessorCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
@@ -211,12 +217,18 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit, pred
     }
     await writeFile(resolve(staging, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await mkdir(dirname(resolve(output)), { recursive: true });
-    const ownership = process.platform === 'win32'
-      ? ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root']
-      : ['--owner=0', '--group=0', '--numeric-owner'];
+    const version = spawnSync('tar', ['--version'], { encoding: 'utf8' });
+    if (version.status !== 0) throw coded('bundle-build-failed', { stderr: version.stderr?.trim(), cause: version.error?.code });
+    const ownership = tarOwnershipArguments(version.stdout);
     const uncompressed = resolve(staging, '.bundle.tar');
-    const tar = spawnSync('tar', ['--format=ustar', '--mtime=1970-01-01', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)], { encoding: 'utf8' });
-    if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr.trim() });
+    const args = ['--format=ustar', '--mtime=1970-01-01 UTC', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)];
+    // GNU tar treats a Windows drive colon as a remote archive unless told otherwise.
+    if (process.platform === 'win32' && ownership.includes('--numeric-owner')) {
+      args.unshift('--force-local');
+      for (let index = 0; index < args.length; index++) args[index] = args[index].replaceAll('\\', '/');
+    }
+    const tar = spawnSync('tar', args, { encoding: 'utf8' });
+    if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr?.trim(), cause: tar.error?.code });
     await writeFile(resolve(output), gzipSync(await readFile(uncompressed), { level: 9, mtime: 0 }));
     return { output: resolve(output), bundleSha256: sha256(await readFile(resolve(output))), manifestSha256: sha256(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8')), manifest, compatibilityCount: catalog.manifests.length };
   } finally { await rm(staging, { recursive: true, force: true }); }

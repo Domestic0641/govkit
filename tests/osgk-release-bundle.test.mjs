@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import test, {after} from 'node:test';
-import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
+import { tarOwnershipArguments, buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
@@ -185,22 +186,48 @@ test('bundled source rejects missing entry and mismatched protocol before releas
  } finally {rmSync(root,{recursive:true,force:true});}
 });
 
+test('release ownership flags follow the tar implementation, not the host platform', () => {
+  assert.deepEqual(tarOwnershipArguments('tar (GNU tar) 1.35\n'), ['--owner=0', '--group=0', '--numeric-owner']);
+  assert.deepEqual(tarOwnershipArguments('bsdtar 3.8.9 - libarchive 3.8.9\n'), ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root']);
+  for (const version of ['', 'BusyBox tar', 'unknown tar 1.0']) {
+    assert.throws(() => tarOwnershipArguments(version), { code: 'tar-implementation-unsupported' });
+  }
+});
+
 const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
 test('release bundle preserves same-source Pi bytes without independent package pins', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
   const output = join(tmpdir(), `osgk-recommendation-build-${process.pid}.tar.gz`);
+  const secondOutput = `${output}.second.tar.gz`;
   const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
+  const readFlags = process.platform === 'win32' && execFileSync('tar', ['--version'], { encoding: 'utf8' }).includes('GNU tar') ? ['--force-local'] : [];
   const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
   try {
     await buildReleaseBundle(candidateRoot, output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
-    const protocolBytes = execFileSync('tar', ['-xzOf', output, protocolPath]);
+    await buildReleaseBundle(candidateRoot, secondOutput, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
+    assert.deepEqual(readFileSync(output), readFileSync(secondOutput), 'repeat builds produce identical gzip bytes');
+    const archive = gunzipSync(readFileSync(output));
+    let entries = 0;
+    for (let offset = 0; offset < archive.length && archive[offset] !== 0;) {
+      const header = archive.subarray(offset, offset + 512);
+      const octal = (start, end) => parseInt(header.subarray(start, end).toString('ascii').replace(/\0/g, '').trim(), 8);
+      assert.equal(octal(108, 116), 0, 'uid');
+      assert.equal(octal(116, 124), 0, 'gid');
+      assert.equal(octal(136, 148), 0, 'epoch mtime');
+      assert.equal(header.subarray(257, 262).toString('ascii'), 'ustar');
+      offset += 512 + Math.ceil(octal(124, 136) / 512) * 512;
+      entries++;
+    }
+    assert.ok(entries > 0);
+    const protocolBytes = execFileSync('tar', [...readFlags, '-xzOf', output, protocolPath]);
     const protocol = JSON.parse(protocolBytes.toString('utf8'));
     assert.equal(protocol.plugin,undefined);assert.equal(protocol.extension.entry,'.pi/extensions/osgk.ts');
-    const written = JSON.parse(execFileSync('tar', ['-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
+    const written = JSON.parse(execFileSync('tar', [...readFlags, '-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
     const entry = written.managedFiles.find(({ source }) => source === protocolPath);
     assert.equal(entry.sha256, createHash('sha256').update(protocolBytes).digest('hex'));
   } finally {
     rmSync(output, { force: true });
+    rmSync(secondOutput, { force: true });
   }
 });
 
