@@ -225,7 +225,7 @@ accepted behavior requires a new governed change.
 
 ## Shared runtime preparation and invocation
 
-This section describes the shared-contract candidate. Current source and older consumers retain their accepted global 1.8.0 contract until separately authorized transition. Native Linux and Windows package/SDK observations are not shipping or fresh-session qualification; complete installer, recovery and ordinary fresh loading remain pending in the active runtime change. Do not activate the candidate merely to follow this guide.
+This section describes the shared-contract candidate. Current source and older consumers retain their accepted global 1.8.0 contract until separately authorized transition. The active runtime change records native Linux and Windows package/SDK checks and Windows installer/recovery observations. Fresh Pi/Paseo journeys on both hosts remain pending; those narrower checks do not establish shipping readiness. Do not activate the candidate merely to follow this guide.
 
 For a project declaring `openspec-shared-v1`, `requiredOpenSpecVersion` remains the version authority and `runtimeDescriptor` identifies qualified manifest/lock metadata under the kit config directory. One external generation is reused across matching projects/worktrees; package trees and host receipts are not distributed. Digests cover delivered LF bytes, not platform-rewritten files.
 
