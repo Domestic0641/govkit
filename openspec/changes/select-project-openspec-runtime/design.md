@@ -53,6 +53,14 @@ Keep Codex selectedTools and generated discovery intact; this change does not in
 
 Identify the new contract by a declared revision/marker, not presence of an arbitrary file. Old recognized contracts follow their accepted global route; malformed new metadata refuses and never falls back to old mode. The updater's verified incoming bundle contains runtime descriptors and profile inputs available before target mutation. Select/qualify incoming package from those inputs, while recognition compares installed managed inventory. Never edit a target pin to make preflight pass. If preparation is missing, disclose the separate setup command and stop; do not install as an updater side effect.
 
+For a genuinely blank OpenSpec target, use this first-root sequence:
+
+1. Verify incoming source and qualify the exact prepared package before creating the owned inactive installer worktree.
+2. Under separate setup authority, run public `init --tools none` only to establish initial root structure/configuration. It must create no tool workflows or change. Refuse ambiguous, partial, pointer-backed or existing unhealthy roots instead of calling them blank.
+3. Require fresh complete incoming-package bootstrap preflight against that actual isolated root before selected-tool initialization, and successful final admission before installed-state success or a preparation commit. Retain exact failure residue; leave the active checkout/global state unchanged.
+
+Existing initialized targets require complete incoming-package admission before public update/generation. This installer prerequisite adds no ordinary preflight mode and never turns failed Doctor health into a pass.
+
 Reconcile runOpenSpecIntegration with incoming selectedTools and the tracked custom skills-only profile, isolated XDG_CONFIG_HOME/CODEX_HOME and public init/update calls. Do not silently use the global core profile. Preserve unchanged-integration fast paths, isolated target preparation and recoverable failures. Prove a complete actual local candidate transaction, not an updater-equivalent command.
 
 For the user-level Pi extension, contract detection must preserve otherwise compatible old-kit operation without importing new helpers into an old checkout. New-kit missing helpers refuse. Retain global 1.8.0 throughout. Before hook edits, record the accepted extension source/integration identity and the faithful old-kit fixture version/contract. Before candidate bundle proof, qualify the existing release-binding rule. The overlap branch was inspected at 235435a6 but is not integrated into this baseline. If accepted source is unchanged, proceed; material replacement pauses only overlapping code/proof for normal plan response. Do not adopt unaccepted activation designs or create a coordination gate.

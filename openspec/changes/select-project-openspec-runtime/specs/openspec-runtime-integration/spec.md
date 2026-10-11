@@ -34,7 +34,7 @@ Numeric admission SHALL NOT establish compatibility by itself. The kit SHALL
 check required commands and critical structured contracts, preserve the
 resolved executable identity throughout each preflight, require actual package, Node and manifest/lock generation identity reporting plus a complete structured success result, rejecting exit-zero empty reports, require a
 fresh successful preflight at every governed OpenSpec mutation admission
-point, and stop when the exact runtime lacks a required surface. Failure output
+point, and stop when the exact runtime lacks a required surface. Only the installation requirement's separately authorized, isolated first-root prerequisite may precede complete admission; it does not waive Doctor health or any check in either ordinary admission mode. Failure output
 SHALL include every executable-path, detected/required-version,
 failed-contract, and remediation or rerun fact known at the failure point. The
 retained upstream bare-command contract SHALL be documented as an admission
