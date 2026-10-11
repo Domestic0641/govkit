@@ -337,7 +337,7 @@ A smaller instruction body alone does not demonstrate successful, cheaper or fas
 
 ## Within-turn continuation
 
-The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame; stale or uncertain source/session/worktree/state evidence suppresses it.
+The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The [passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) owns its wording; the Pi adapter owns qualification and delivery timing. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame; stale or uncertain source/session/worktree/state evidence suppresses it.
 
 The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when neither applicable instructions nor a qualified reminder is available. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
 
@@ -416,6 +416,7 @@ The confirmation rules, procedures and action definitions have different canonic
 | Action facts and rule references | `.openspec-kit/config/agent-actions/governance/*.yaml` |
 | Routing and state submission | `.openspec-kit/config/agent-actions/governance/command.mjs` |
 | Shared action serving and validation | `.openspec-kit/lib/agent-action-runtime/` |
+| Within-turn reminder wording | [Passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) |
 | Pi delivery and custom session-history integration | `.openspec-kit/pi/package/extensions/index.ts` |
 | Authored explanation | This guide |
 | Generated action and journey views | `.openspec-kit/docs/action-families/` and the applicable generated catalog files |

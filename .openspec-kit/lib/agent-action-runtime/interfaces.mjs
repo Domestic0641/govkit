@@ -8,7 +8,10 @@ import {commandFailure} from '../../config/agent-actions/governance/command.mjs'
 let confirmationAttempt = null;
 export async function beginConfirmationAttempt(root) {
   const directory = process.env.OSGK_PI_CONFIRMATION_TRANSPORT;
-  if (!directory) return;
+  if (!directory) {
+    if (process.env.OSGK_PI_ACTION_CONTEXT) throw Object.assign(new Error('osgk-confirmation-transport-required'), {code:'osgk-confirmation-transport-required'});
+    return; // Truly unbound manual CLI remains supported.
+  }
   const {nativeContext} = await import('./session.mjs');
   const native = await nativeContext(root);
   if (!isAbsolute(directory) || !native.verified || native.origin === 'pre-model'

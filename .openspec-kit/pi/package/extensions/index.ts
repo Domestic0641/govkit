@@ -445,22 +445,10 @@ export function registerActionBash(pi: ExtensionAPI) {
     // Ephemeral initial projection only; no chat event or persistent message.
     return delivery.message;
   }
-  function withinTurnReminder(binding: any) {
-    const state = binding?.state;
-    const mode = state?.workingMode ? String(state.workingMode).toUpperCase() : null;
-    const frame = state?.frame;
-    const lines = ["Qualified within-turn Governance context (not a new confirmation request).", "", `- **Working mode:** ${mode ?? "not established"}`];
-    if (!mode) {
-      if (binding?.action !== "governance.establish-frame") return null;
-      lines.push("", "Continue applying the initially supplied [Establish Working State procedure](.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md). Do not retrieve confirmation merely because the complete procedure is not repeated after a tool. This reminder grants no permission.");
-      return {role:"user", content:[{type:"text", text:lines.join("\n")}], timestamp:Date.now()};
-    }
-    if (mode === "GOVERNED") {
-      if (!frame?.target?.kind || !frame?.target?.identity || !frame?.authority?.authorizedEntry) return null;
-      lines.push(`- **Target:** ${frame.target.kind} / ${frame.target.identity}`, `- **Authorized entry:** ${frame.authority.authorizedEntry}`);
-    }
-    lines.push("", "Continue this human turn under the applicable [working mode guidance](AGENTS.md#working-mode-guidance). Do not restart confirmation or treat this reminder as additional permission. Reassess current scope, permission and receiving-workflow gates normally.");
-    return {role:"user", content:[{type:"text", text:lines.join("\n")}], timestamp:Date.now()};
+  async function withinTurnReminder(ctx: any, binding: any) {
+    const {renderWithinTurnReminder} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/governance-family.mjs')).href);
+    const text = await renderWithinTurnReminder(ctx.cwd, {state:binding?.state, selectedAction:binding?.action});
+    return text === null ? null : {role:"user", content:[{type:"text", text}], timestamp:Date.now()};
   }
   pi.on("context", async (event: any, ctx: any) => {
     const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
@@ -523,7 +511,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         }
       }
       if (!currentDelivery) {
-        const reminder = !initialProjections.length && !historyUncertain ? withinTurnReminder(retainedBinding) : null;
+        const reminder = !initialProjections.length && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
         return {messages: [...messages, ...initialProjections, ...(reminder ? [reminder] : [])]};
       }
       const delivery = currentDelivery;
@@ -548,7 +536,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         delete delivery.manual; // Lost, modified or stale results cannot certify recovery.
       }
       const projected = await projectDelivery(ctx, delivery);
-      const reminder = !initialProjections.length && !projected && !delivery.failed && !historyUncertain ? withinTurnReminder(retainedBinding) : null;
+      const reminder = !initialProjections.length && !projected && !delivery.failed && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
       return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : []), ...(reminder ? [reminder] : [])]};
     } catch (error) {
       markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
@@ -675,17 +663,10 @@ export function registerActionBash(pi: ExtensionAPI) {
             throw new Error("osgk-confirmation-attempt-unresolved: attempt discovery, completion or association uncertain; no replay or prior-state reuse.");
           }
         }
-        if (!knownAttempts) {
-          // Retain the intact inline typed-result fallback only. Pi owns its
-          // truncated/full stdout; never read that file to discover confirmation.
-          let output = toolResult?.content?.map((item: any) => item.type === "text" ? item.text : "").join("") ?? nativeError?.message ?? "";
-          if (nativeError) output = output.replace(/\n\nCommand exited with code [0-9]+\s*$/u, "");
-          if (Buffer.byteLength(output) <= 256 * 1024) {
-            try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK output. */ }
-          }
-        }
+        // Native recording requires private attempt evidence. Ordinary stdout,
+        // even transport-shaped JSON, cannot certify an action invocation.
         try {
-        if (bounded && transport?.schema === "osgk-action-transport/v1") {
+        if (bounded && knownAttempts && transport?.schema === "osgk-action-transport/v1") {
           if (transport.inputRejectedBeforeServing === true) {
             let rejectionVerified = false;
             try {
