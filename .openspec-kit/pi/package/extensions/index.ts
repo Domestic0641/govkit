@@ -610,23 +610,17 @@ export function registerActionBash(pi: ExtensionAPI) {
         let toolResult: any, nativeError: any;
         try { toolResult = await native.execute(toolCallId, params, signal, onUpdate); }
         catch (error) { nativeError = error; }
-        let output = toolResult?.content?.map((item: any) => item.type === "text" ? item.text : "").join("") ?? nativeError?.message ?? "";
-        // Pi owns overflow output. Decode the explicit typed JSON, never infer a
-        // result by scraping rendered Governance instructions.
-        if (toolResult?.details?.fullOutputPath) output = readFileSync(toolResult.details.fullOutputPath, "utf8");
-        if (nativeError) output = output.replace(/\n\nCommand exited with code [0-9]+\s*$/u, "");
         let transport: any;
-        try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK bash output. */ }
         let knownAttempts = false;
         let qualifiedSourceIdentity: string | null = null;
         let verifiedNonServing = false;
         if (directory) {
-          // Only the canonical ingress writes this private evidence. No command
-          // parsing or stdout fragment discovery; absence is not arbitrary-shell proof.
-          const attempts = readdirSync(directory);
-          if (attempts.length) {
-            knownAttempts = true;
-            try {
+          // Private evidence owns confirmation recognition. Enumeration failure
+          // is uncertainty, not evidence that no attempt occurred.
+          try {
+            const attempts = readdirSync(directory);
+            if (attempts.length) {
+              knownAttempts = true;
               if (attempts.length !== 1 || !/^[a-f0-9-]{36}$/.test(attempts[0])) throw Error("multiple-attempts");
               const path = join(directory, attempts[0]);
               const readBounded = (name: string, limit: number) => {
@@ -652,12 +646,21 @@ export function registerActionBash(pi: ExtensionAPI) {
                 return toolResult; // Canonical help, positively before semantic serving.
               }
               if (transport.failure && !nativeError) nativeError = new Error(JSON.stringify(transport.failure));
-            } catch (error) {
-              if (verifiedNonServing) throw error;
-              currentDelivery = null;
-              markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
-              throw new Error("osgk-confirmation-attempt-unresolved: known attempt(s), completion or association uncertain; no replay or prior-state reuse.");
             }
+          } catch (error) {
+            if (verifiedNonServing) throw error;
+            currentDelivery = null;
+            markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+            throw new Error("osgk-confirmation-attempt-unresolved: attempt discovery, completion or association uncertain; no replay or prior-state reuse.");
+          }
+        }
+        if (!knownAttempts) {
+          // Retain the intact inline typed-result fallback only. Pi owns its
+          // truncated/full stdout; never read that file to discover confirmation.
+          let output = toolResult?.content?.map((item: any) => item.type === "text" ? item.text : "").join("") ?? nativeError?.message ?? "";
+          if (nativeError) output = output.replace(/\n\nCommand exited with code [0-9]+\s*$/u, "");
+          if (Buffer.byteLength(output) <= 256 * 1024) {
+            try { transport = JSON.parse(output); } catch { /* Ordinary non-OSGK output. */ }
           }
         }
         try {

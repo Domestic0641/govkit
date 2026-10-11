@@ -58,6 +58,8 @@ Inspect complete outputs for semantic sufficiency and harmful duplication. Use o
 
 The runtime group reuses real native Bash/SessionManager fixtures for the pre-serving attempt boundary, obscured completion, standalone/unchanged `tee`, literal arguments, multiple/incomplete attempts, parser refusal with hidden exit status, ordinary-error continuity and surviving uncertainty across reopen. Run these cases for dispatcher/writer/adapter/error/reopen changes. Temporary per-call evidence is cleaned by the wrapper; no model or new harness is used. The repository-shaped fixture remains necessary for actual source/session/CLI correlation; narrow it if an equivalent smaller native boundary becomes available.
 
+Overflow regressions use the same native fixture with filesystem faults installed before extension import (including synchronized Node builtin exports). A completed private confirmation must survive unreadable Pi stdout; incomplete attempts and failed private-directory discovery must leave uncertainty across reopen. Ordinary large output/errors stay native, and private temporary directories must be removed. The discovery fault is injected once so cleanup can be checked independently. These cases add no production test hook or live model call; rerun them for output/transport/discovery-order changes.
+
 Changed Continue instruction fixtures require the existing actual-render owner review first. Runtime passes and generated-source inspection do not prove no redundant model-issued confirmation, no informational switch, provider acceptance or disk durability. One later frozen separately qualified uncoached observation owns the bounded behavioral claim; no automatic retry or broad comparison is added.
 
 ## Oversight boundaries

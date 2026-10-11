@@ -1,6 +1,7 @@
-import {createRequire} from 'node:module';
+import {createRequire,syncBuiltinESMExports} from 'node:module';
 import assert from 'node:assert/strict';
-import test, {after} from 'node:test';
+import test, {after, mock} from 'node:test';
+import fs from 'node:fs';
 import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
@@ -50,6 +51,26 @@ await symlink(piRoot,join(fixture,'node_modules/@earendil-works/pi-coding-agent'
 await symlink(typeboxRoot,join(fixture,'node_modules/typebox'),dependencyLinkType);
 await symlink(webRoot,join(fixture,'node_modules/pi-web-access'),dependencyLinkType);
 const {createJiti}=await import(pathToFileURL(join(piRoot,'node_modules/jiti/lib/jiti.mjs')).href);
+// Install before Jiti imports the extension so its named fs imports see the
+// interceptor. Faults are enabled only around one native command below.
+let continuityFsFault=null;
+const nativeReadFileSync=fs.readFileSync, nativeReaddirSync=fs.readdirSync;
+mock.method(fs,'readFileSync',function(path,...args) {
+ if(continuityFsFault && /[\\/]pi-bash-[^\\/]+\.log$/.test(String(path))) {
+  continuityFsFault.overflowReads++;continuityFsFault.outputPaths.add(String(path));
+  throw Object.assign(new Error('Synthetic overflow EACCES'),{code:'EACCES'});
+ }
+ return nativeReadFileSync.call(this,path,...args);
+});
+mock.method(fs,'readdirSync',function(path,...args) {
+ if(continuityFsFault && /[\\/]osgk-confirmation-[^\\/]+$/.test(String(path))) {
+  continuityFsFault.directories.add(String(path));
+  if(continuityFsFault.discovery && continuityFsFault.discoveryFailures++===0) throw Object.assign(new Error('Synthetic discovery EACCES'),{code:'EACCES'});
+ }
+ return nativeReaddirSync.call(this,path,...args);
+});
+syncBuiltinESMExports();
+after(()=>{mock.restoreAll();syncBuiltinESMExports();});
 const {registerActionBash}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
 const {SessionManager}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
 const loadedSystemPrompt=await readFile(join(fixture,'AGENTS.md'),'utf8');
@@ -1121,10 +1142,10 @@ test('parser and target-source safety bytes bind identity and refuse stale instr
 
 // Confirmation continuity: actual native Bash and existing SessionManager,
 // no model calls, no diagnostic latch perturbation or alternate confirmation engine.
-async function continuityCommand(h, command, signal) {
+async function continuityCommand(h, command, signal, onUpdate) {
  const id='continuity-fixture-'+(++serial);
  let result,error;
- try {result=await h.tool.execute(id,{command,timeout:10},signal,undefined,h.ctx);}catch(e){error=e;}
+ try {result=await h.tool.execute(id,{command,timeout:10},signal,onUpdate,h.ctx);}catch(e){error=e;}
  h.manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});
  const actions=h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===id);
  return {id,result,error,actions};
@@ -1190,4 +1211,53 @@ test('confirmation continuity: unrecorded changed determination leaves surviving
  assert.ok(h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'&&e.data.diagnostic==='osgk-confirmation-attempt-unresolved'));
  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
  const next=await reopened.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.establish-frame');assert.equal(next.record.result.state,null);
+});
+
+
+test('confirmation continuity: overflow and discovery failures cannot revive an old frame',async(t)=>{
+ const flood=`node -e "process.stdout.write('x'.repeat(100000))"`;
+ const change='./osgk governance.confirm-frame establish --mode read-only';
+ const incomplete=`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd()); process.stdout.write('x'.repeat(100000))"`;
+ for(const [name,command,expected,discovery] of [
+  ['completed with unreadable overflow',change+'; '+flood,'read-only',false],
+  ['incomplete with unreadable overflow',incomplete,null,false],
+  ['completed with unreadable attempt directory',change,null,true],
+  ['ordinary overflow output',flood,'direct',false],
+  ['ordinary overflow error',flood+'; exit 7','direct',false],
+ ]) await t.test(name,async()=>{
+  const h=harness();assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const faults={discovery,discoveryFailures:0,overflowReads:0,directories:new Set(),outputPaths:new Set()};
+  let observed;
+  continuityFsFault=faults;
+  try {
+   observed=await continuityCommand(h,command,undefined,update=>{
+    if(update?.details?.fullOutputPath)faults.outputPaths.add(update.details.fullOutputPath);
+   });
+  } finally {continuityFsFault=null;}
+  if(observed.result?.details?.fullOutputPath)faults.outputPaths.add(observed.result.details.fullOutputPath);
+  try {
+   if(expected===null) {
+    assert.ok(observed.error);assert.match(observed.error.message,/attempt-unresolved/);
+    assert.ok(h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'));
+   } else if(name==='ordinary overflow error') {
+    assert.ok(observed.error);assert.match(observed.error.message,/Command exited with code 7/);
+   } else assert.ifError(observed.error);
+   assert.equal(observed.actions.length,expected==='read-only'?1:0);
+   assert.equal(faults.overflowReads,0,'confirmation recognition must not read Pi full stdout');
+   assert.equal(faults.directories.size,1,'private discovery was attempted');
+   for(const dir of faults.directories)await assert.rejects(access(dir),{code:'ENOENT'});
+   if(expected==='direct') {
+    assert.ok(!h.manager.getBranch().some(e=>e.customType==='osgk.cgf-failed'));
+    const text=observed.result?.content?.[0]?.text??observed.error.message;
+    assert.match(text,/x{100}/);assert.match(text,/Full output:/);
+   }
+   const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});
+   reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
+   for(const adapter of [h,reopened]) {
+    const next=await adapter.call();assert.ifError(next.error);
+    assert.equal(next.record.action,expected===null?'governance.establish-frame':'governance.continue-frame');
+    assert.equal(next.record.result.state?.workingMode??null,expected);
+   }
+  } finally {for(const path of faults.outputPaths)await rm(path,{force:true});}
+ });
 });
