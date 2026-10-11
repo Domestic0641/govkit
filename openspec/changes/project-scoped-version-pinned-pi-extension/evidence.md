@@ -547,3 +547,21 @@ Record only this receipt and findings' bounded disposition in one terminal
 Execute-prefixed successor with the same message,
 `execute: clarify installation prerequisites`. No amendment or additional
 product/plan/host effect. Return the exact protected planning decision to the owner.
+
+## Protected correction approval and Update transfer
+
+Approval source is the owner's “Ok I approve” after the concrete minimum-policy
+and bounded-complexity explanation. It confirms the recorded H-02 through -04
+result; it is not Human Acceptance. Exact incoming Review content is findings'
+approval receipt and this transfer note. Qualified Update scope and its complete
+changed/preserved meaning, affected paths, evidence consequences and originating
+return are in that receipt and the prior correction packet.
+
+Fresh Governance and OpenSpec 1.8.0 preflight passed at `7b4b5867`. The same
+owner-started Paseo source workspace is placed on the exact change branch, with
+no incoming unrelated dirt. Update reopens only materially affected tasks;
+the prior 26/26 ledger remains historical delivery, not the corrected scope.
+No runtime code or installed document is mutated during planning. The shared
+floor comparison, v4 coordinated protocol and dedicated agent runbook remain
+the minimum complete correction; there is no registry, automatic updater,
+provider wrapper, compatibility matrix or migration framework.

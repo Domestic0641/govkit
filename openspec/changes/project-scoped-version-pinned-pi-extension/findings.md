@@ -499,3 +499,33 @@ qualification. Minimum-version implementation and relocated installed guides
 follow stable planning under qualified Execute authority. Any new host/package/
 credential/model/production effect needs its own concrete scope; no such effect
 is authorized by this protected-planning decision.
+
+## Approved protected correction receipt
+
+The owner considered the minimum-policy complexity assessment and said
+“Ok I approve.” This confirms the pending minimum Pi 0.84.4 policy with existing
+guards and the previously requested human/agent guide separation. PSP-CR-H-02
+through -04 route to Change Update on the same target; no new change or roadmap
+effect. Preserve `7b4b5867` and all earlier reviewed/published checkpoints.
+
+Qualified meaning: later stable Pi versions are numerically eligible; protocol,
+API/source/native-context/session/provider/containment failures remain explicit.
+No version-specific adapters or support matrix. Paseo keeps existing metadata/
+startup/Git checks. The full Pi setup is the human guide's normal path; updater
+file-success remains independent. Diagnostics and the complete legacy sequence
+move to one distributed agent runbook, retaining every effect/trust/dependent/
+recovery condition. Original tests remain exact historical evidence; affected
+compatibility/native/loading assumptions require focused requalification.
+
+Exact planning scope: proposal.md, design.md, tasks.md, runtime/governed-review/
+release-readiness/toolkit-installation delta children, pi-installation-draft.md,
+transition-plan.md and planning-context.md. Incoming Review content is only this
+receipt and evidence.md's matching approval/validation scope. Update may include
+those exact records in its checkpoint without editing their dispositions.
+Combined paths are qualified and initially clean; no product or global dirt.
+Change Update -> Plan Review preserves the originating Change Review return.
+Qualified execution of the owner-requested result follows stable planning under
+the continuing execution frame. No global upgrade, download, credential/model,
+host startup, publication, acceptance or completion is authorized by this receipt.
+
+Reverse accepted-owner qualification adds only specs/agent-action-runtime/spec.md to the exact planning scope: the existing pinned-native-context requirement must receive the same approved minimum-runtime meaning. Its absent child is qualified under the completed specs glob; all three accepted scenarios remain and no new capability or outcome is introduced.

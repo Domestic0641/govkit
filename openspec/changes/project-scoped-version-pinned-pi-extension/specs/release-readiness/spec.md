@@ -7,7 +7,7 @@
 ## ADDED Requirements
 
 ### Requirement: Release binds bundled Pi source and protocol coherently
-Candidate construction SHALL bind the project's bundled extension source, local entry and protocol to the same immutable Kit asset and exact managed inventory. It SHALL verify agreement of extension/runtime protocol revision, supported Pi/profile contract and distributed source identity before publication. It SHALL NOT prepare or require a second recommended OSGK Git-package release. A breaking runtime contract SHALL advance coordinated protocol/extension compatibility together. Unchanged Pi behavior SHALL require no independent package-tag advancement. Candidate construction and validation SHALL grant no publication authority.
+Candidate construction SHALL bind the project's bundled extension source, local entry and protocol to the same immutable Kit asset and exact managed inventory. It SHALL verify agreement of extension/runtime protocol revision, minimum stable Pi/profile contract, shared version-check support and distributed source identity before publication. A change from exact-version to minimum-version semantics SHALL advance protocol and extension revision together and preserve actual runtime-version reporting. It SHALL NOT prepare or require a second recommended OSGK Git-package release. A breaking runtime contract SHALL advance coordinated protocol/extension compatibility together. Unchanged Pi behavior SHALL require no independent package-tag advancement. Candidate construction and validation SHALL grant no publication authority.
 
 #### Scenario: Pi extension changes in a candidate
 - **WHEN** a candidate changes extension source or its local entry

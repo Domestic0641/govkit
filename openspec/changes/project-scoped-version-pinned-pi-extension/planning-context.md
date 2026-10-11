@@ -238,3 +238,70 @@ No permanent diagnostic command, provider fork, debugger, census, trace store
 or resolver is accepted. The temporary supported command and public loader
 are the minimum supported combination; tool-only proof is incomplete and a
 new introspection product would expand the approved outcome unnecessarily.
+
+## Approved minimum-runtime and audience correction
+
+Owner source: after the concrete guide/policy proposal and complexity assessment,
+the owner said “Ok I approve.” Findings PSP-CR-H-02 through -04 preserve the exact
+changed/preserved result. The target remains this standalone change; no new
+change or roadmap effect. Planning corrects the minimum version and canonical
+human/agent documentation owners. Runtime/host effects retain their receiving
+workflow and separate concrete authority requirements.
+
+The practical result is ordinary Pi-integrated installation and compatible
+harness updates. One small shared stable-version comparison replaces exact Pi
+baseline equality; existing protocol/API, provider/profile/model, source,
+native identity/history and containment checks remain. A coordinated v4 revision
+uses minimumPiVersion while native evidence reports actual piVersion. Paseo
+retains metadata/cwd/Git/startup qualification, without an exact numeric pin.
+The human guide gives prerequisites, integrated install/upgrade, project startup
+and the ordinary trust prompt. The agent runbook owns diagnostics and the full
+one-time legacy/recovery procedure. Optional web research and OpenAI reviewer
+sign-in remain separate choices/requirements. No version adapter, support matrix,
+registry, automatic upgrade, silent trust or weakened fallback is introduced.
+
+Reverse accepted-owner reconciliation found agent-action-runtime's existing
+“Pi through Paseo is the sole initial qualification target” requirement explicitly
+requires pinned Pi. The same approved minimum-native-context effect therefore
+needs its MODIFIED delta as well as the runtime/review/install/release owners.
+Status reports the already-complete specs glob, satisfied dependencies and the
+repository-local allowed root. The exact new child
+specs/agent-action-runtime/spec.md was absent and is inside that completed glob
+and change root; no top-level artifact or new capability is introduced. The
+qualified correction carries the complete accepted requirement and all three
+original scenarios, adding only minimum eligibility and unchanged native-identity
+failure behavior. It retains sole qualified Pi/Paseo scope, fresh confirmation,
+fork/branch safeguards and no Codex/standalone/platform parity claim. This is
+the scoped completed-glob exception, not a general artifact-creation route.
+
+Execution obligations are reopened only where the revised protocol or canonical
+documentation changes prior delivery. Task 6.1 supplies a separately authorized
+baseline/one-newer matched native observation; previous isolation/cutover/error/
+skip evidence is reused only for unchanged behavior and its recorded inputs.
+No actual SDK/resource/session factory ran during planning. Minimum admissibility
+is not universal future API compatibility, real provider success or production
+fitness. Human Acceptance remains pending for the corrected result.
+
+Writing reconciliation: proposal scope/evidence/acceptance, design's minimum-policy
+decision and Documentation Plan, the runtime/review/release/install/native deltas,
+task responsibilities, human/agent installation draft and transition ownership
+were rewritten for the owner and fresh executor. The text leads with the practical
+install/update path and exact actor responsibilities. Stable identifiers,
+unchanged accepted scenarios, collision/integrity guards, trust/dependent/session
+ordering, approvals/recovery and evidence limits are retained. The historical
+context is explicitly baseline, and no old observation is relabeled as current
+minimum-runtime proof. Review-owned approval receipts remain separate from these
+Update-owned realization details.
+
+Checkpoint selection: preserve relied-upon base `7b4b5867`. Update owns existing
+proposal/design/tasks/drafts/context and exact affected delta children, including
+the qualified native-context child. Include only the qualified incoming approval/
+transfer content in findings.md and evidence.md. Run strict validation, exact
+archive-applicability/scenario checks, local plan-link and whitespace checks.
+Create one `update: permit compatible harness updates and separate agent guidance`
+successor and immediately return to Plan Review with exact paths, corrected
+ledger, retained boundaries and invalidated runtime/loading assumptions. Stable
+Plan Review gates qualified execution; no product, host or completion effect is
+part of this Update checkpoint.
+
+Update validation: OpenSpec 1.8.0 Show reports 22 operations across seven nested capability children. Direct comparison found all MODIFIED accepted scenarios preserved and every REMOVED counterpart; explicit replacement operations carry retired requirements. Strict validation and whitespace checks passed. Status reports all four schema artifacts done, isPlanningComplete=true, repository-local roots and no skip_specs conflict. The ledger has 27 tasks, 15 completed historical obligations and 12 reopened/new obligations. Documentation and Evidence Plans name canonical owners, local drafts and proof limitations; implementation remains pending.

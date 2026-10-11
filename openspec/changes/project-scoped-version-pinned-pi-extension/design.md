@@ -1,5 +1,10 @@
 ## Context
 
+The following baseline describes the original planning inputs. Current delivery
+and the later approved correction are recorded in execution-evidence.md and
+findings.md; the minimum-runtime and audience decisions below supersede the
+original exact Pi pin and single-guide migration placement.
+
 See proposal.md for the problem and confirmed result. The authoritative extension already ships under `.openspec-kit/pi/package/extensions/index.ts`. Its main third-party runtime import is `pi-web-access/openai-search.ts`; native Pi/typebox modules are host-loader imports. The distribution declaration currently excludes `.pi/extensions/`; the updater's allowlist must narrowly admit the new entry. Release construction currently prepares a separate plugin recommendation, while preflight reads user-level packages. All three must change coherently rather than leave obsolete fields behind.
 
 Source `.pi/settings.json` currently selects the implementation directly and suppresses an inherited released package. A second discovered entry would duplicate loading. The migration and source-development route must converge on one effective source while preserving unrelated settings. This project's development checkout is not a safe frozen governing runtime when its helpers/policy are being edited.
@@ -32,7 +37,7 @@ Fresh install rejects existing unowned entry/unsafe parents. Old-to-new upgrade 
 
 Retire root `package.json` Pi package advertisement that lets new global Git installs register OSGK in unrelated projects. Keep source/test metadata actually needed, remove `pi-web-access` dependency and corresponding imports. Older tags remain installable and are not uninstalled by this source change.
 
-Replace plugin source/tag/installSpec floor/recommendation semantics together in protocol, extension guards, preflight, builder and affected fixtures. The exact finite schema/revision identifiers are mechanical, but old/new incompatible combinations must fail closed. Retain Pi 0.84.4, provider/profile/model compatibility and current action/source/session checks. The release asset owns expected entry/extension bytes and protocol; installed state verifies managed integrity. No second release manager or per-project plugin tag is needed.
+Replace plugin source/tag/installSpec floor/recommendation semantics together in protocol, extension guards, preflight, builder and affected fixtures. The exact finite schema/revision identifiers are mechanical, but old/new incompatible combinations must fail closed. Use Pi 0.84.4 as the minimum, retaining provider/profile/model compatibility and current action/source/session checks. The release asset owns expected entry/extension bytes and protocol; installed state verifies managed integrity. No second release manager or per-project plugin tag is needed.
 
 Consumer qualification uses recognized installed state and managed entry/source integrity. Qualified OSGK source development may lack consumer installation-state provenance: qualify its exact checkout/worktree, source protocol, intended local entry, documented dependencies and applicable host/source evidence instead. Missing installation state alone never enables a consumer integrity bypass, and source loading never establishes immutable installed-release readiness. Do not require fabricated consumer state for legitimate source-development invocation. Preserve stable-governing versus edited-test-source boundaries without a mode database or generalized selector.
 
@@ -69,6 +74,37 @@ Inspect supported Pi configuration/package diagnostics only within designated ho
 Delete main web registration, child web tools, upstream import, search-only budgets/allowlists/provider code and web-specific fixture expectations. The child keeps only `read`, `grep`, `find`, `ls`; no write/edit/bash/network expansion. Keep fresh in-memory session, fixed cwd/task/provider, exact owner-selected supported model/reasoning, auth, disabled extensions/skills/templates/themes/context discovery, input/output/runtime validation, ten-minute ceiling, parent cancellation and late-created-child disposal. Preserve existing coarse event diagnostics; add no polling.
 
 A host's chosen web extension is never inherited by the child. Missing external evidence is a limitation for presiding review/manual or external advisory handling, not a reason to fabricate facts or build a research worker. Provider authentication remains needed for model execution. Preserve the already selected narrow AgentSession child route; do not reopen pi-subagents research absent changed evidence.
+
+### Allow harness updates with existing compatibility guards
+
+Use one small shared stable-version comparison in
+`.openspec-kit/lib/pi-version.mjs`, with minimum `0.84.4`. Compare numeric
+major/minor/patch values; reject older, malformed and prerelease versions rather
+than guessing. A later stable version is eligible, not proof that every API or
+host behavior is compatible. Reuse existing protocol/profile/provider, managed
+source, native identity/envelope/ancestry and session checks. Required SDK/API
+failures remain explicit and fail closed with the existing manual route; do not
+add version-specific adapters, a support registry or automatic harness updates.
+
+Coordinate protocol/extension revision `osgk-bundled-review-v4` and schema
+`osgk-pi-isolated-review-protocol/v4` with a `minimumPiVersion` field replacing
+`piVersion`. Update extension admission and native-envelope admission,
+compatibility diagnostics, the action-context reader and release binding together.
+Keep actual observed `piVersion` in native context/evidence; do not substitute
+the minimum for the actual version. Preserve the strict context shape and all
+source/provider/session safeguards. Mixed old/new protocols are incompatible.
+
+Paseo remains governed by existing workspace metadata, cwd, Git placement and
+supported startup checks. Its recorded 0.8.0 and 0.11.1 evidence describes those
+runs, not an exact-version requirement or a future-version guarantee. Qualify the
+actual route after changes without inventing a numeric support matrix.
+
+The simpler alternative is retaining the exact Pi pin and only clarifying the
+guide. It does not deliver the owner's requested easy harness upgrades. The
+shared comparison and existing checks are the smallest complete implementation.
+Focused tests cover the floor, a newer version, malformed/prerelease values,
+old/new protocol refusal and native context identity. Baseline plus one available
+newer runtime loading observation needs its own bounded host authority.
 
 ### Preserve source development and governing-session isolation
 
@@ -114,9 +150,38 @@ Release creation, package download, push/PR/merge/publication, actual applicatio
 
 ## Documentation Plan
 
-### Canonical install and one-time transition
+### Human installation and startup
 
-Audience: project owners installing/upgrading/migrating. Owner: `.openspec-kit/docs/install-or-upgrade.md`. Replace `## Configure the Pi extension` using [installation section draft](pi-installation-draft.md#pi-extension-included-with-osgk), a section replacement, and [complete transition](transition-plan.md). Reconcile introduction, prerequisite table, Step 7, troubleshooting and the existing “Remove the released extension” section with the one-time migration route; retain Git/OpenSpec/release/trust/authority procedures. Keep the existing heading anchor where useful or fix directly affected links. Ordinary install, upgrade, legacy migration and recovery must each have an ordered followable path. The guide owns the complete procedure; consumers link rather than duplicate it. Tasks 2.5 and 4.2 deliver this. Proof: inspect complete paths from the operator's starting condition and compare approved draft/transition; no conflicting global-install recommendation or hot-reload claim.
+Audience: project owners using the complete Pi-integrated setup. Canonical owner:
+`.openspec-kit/docs/install-or-upgrade.md`. Deliver the corrected
+[human installation draft](pi-installation-draft.md#human-installation-and-startup)
+as the replacement Pi/prerequisite/setup portion. Require the normal Pi path
+in this guide, while the updater's file operation retains its existing independent
+success semantics. Explain the minimum version and ordinary OpenAI sign-in;
+recommend optional project-local Pi Web Access or the user's choice. For a new
+project retain Git repository, GitHub remote and initial commit. Explain that
+Kit integration supplies its extension and the person starts Pi and resolves
+the ordinary trust prompt. Avoid bridge/package-negation history and recurring
+human SDK/inventory tasks. The human guide links the agent runbook only when an
+older selection/conflict needs handling. Proof: follow normal install, upgrade,
+startup and recommended-web choices from the reader's starting point.
+
+### Agent qualification and legacy transition
+
+Audience: governing agents handling setup diagnostics or one expressly approved
+legacy transition. Canonical owner: `.openspec-kit/docs/pi-integration-agent.md`.
+Deliver [agent integration realization](pi-installation-draft.md#agent-integration-qualification)
+and the complete [transition source](transition-plan.md) A?F. Move read-only
+compatibility inventory, exact trust/startup/source/session qualification and
+legacy preparation/approval/quiescence/removal/verification/recovery here,
+retaining every dependency, unrelated-resource, source exception, partial-result
+and effect boundary. No new automated migration capability or host crawler.
+Preserve the minimal SDK paired method and its limits for required qualification,
+not a recurring human installation step. Link manual Governance and canonical
+human install/upgrade instructions instead of copying them. Reconcile root,
+Kit/extension/runtime guidance and directly affected anchors. Proof: an agent can
+follow all routes with exact results/stops and present one understandable grouped
+owner approval. Historical host observations remain only in this change.
 
 ### Extension and profile consumers
 
