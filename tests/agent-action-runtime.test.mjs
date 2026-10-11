@@ -573,12 +573,12 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
- const reminders=filtered.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Qualified within-turn Governance context'));assert.equal(reminders.length,1,'one compact reminder within the turn');
- const reminderText=JSON.stringify(reminders[0].content);assert.match(reminderText,/Qualified within-turn Governance context/);assert.match(reminderText,/Working mode:\*\* GOVERNED/);
+ const reminders=filtered.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Governance context for this response'));assert.equal(reminders.length,1,'one compact reminder within the turn');
+ const reminderText=JSON.stringify(reminders[0].content);assert.match(reminderText,/Governance context for this response/);assert.match(reminderText,/Working mode:\*\* GOVERNED/);
  assert.doesNotMatch(reminderText,/Selected action|Continue or Modify Working State/);
  assert.equal(all.filter(m=>m.customType==='osgk.cgf').length,0);
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,2);
- assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'&&!JSON.stringify(m.content).includes('Qualified within-turn Governance context')),all.filter(m=>m.customType!=='osgk.cgf'));
+ assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'&&!JSON.stringify(m.content).includes('Governance context for this response')),all.filter(m=>m.customType!=='osgk.cgf'));
  const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
  assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-frame/);
  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
@@ -658,7 +658,7 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   const toolRequests=requests.slice(offset);assert.equal(toolRequests.length,3);
   const dynamicCount=request=>request.messages.filter(m=>m.role==='user'&&Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes('Automatic pre-model Governance context'))).length;
   assert.deepEqual(toolRequests.map(dynamicCount),[1,0,0],'one complete body at first request, zero complete bodies after tools');
-  const reminderCount=request=>request.messages.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Qualified within-turn Governance context')).length;
+  const reminderCount=request=>request.messages.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Governance context for this response')).length;
   assert.deepEqual(toolRequests.map(reminderCount),[0,1,1],'later requests retain fresh or established qualified context');
   assert.match(JSON.stringify(toolRequests[1].messages),/Working mode:\*\* not established/);
   assert.match(JSON.stringify(toolRequests[1].messages),/Establish Working State procedure/);
@@ -1102,7 +1102,7 @@ test('new validated mode, including uncertain recording, must remain visible rat
   const messages=h.manager.buildSessionContext().messages;
   const continued=(await h.events.get('context')({messages},h.ctx)).messages;
   assert.equal(continued.filter(m=>m.customType==='osgk.cgf').length,0);
-  const reminders=continued.filter(m=>JSON.stringify(m.content).includes('Qualified within-turn Governance context'));
+  const reminders=continued.filter(m=>JSON.stringify(m.content).includes('Governance context for this response'));
   assert.equal(reminders.length,outcome===false?1:0);
   if(reminders.length)assert.match(JSON.stringify(reminders[0].content),/Working mode:\*\* OPERATE/);
   const lost=messages.filter(m=>!(m.role==='toolResult'&&m.toolCallId===current.id));
@@ -1280,7 +1280,8 @@ test('source-owned reminder renders unchanged fields and binds passive source in
  assert.ok((await loadAction(fixture)).sourcePaths.includes(withinTurnReminderSource));
  for(const mode of ['direct','operate','read-only','governed']) {
   const text=await renderWithinTurnReminder(fixture,{state:validateWorkingStateInput(semantic(mode))});
-  assert.ok(text.startsWith('Qualified within-turn Governance context (not a new confirmation request).\n\n- **Working mode:**'));
+  assert.match(text,/^Governance context for this response/);
+  assert.match(text,/Working mode:\*\*/);
   assert.doesNotMatch(text,/^##|Roadmap:|Authority evidence:/m);
   assert.ok(text.includes('](AGENTS.md#working-mode-guidance)'));
   assert.equal(text.includes('**Target:**'),mode==='governed');
@@ -1294,7 +1295,7 @@ test('source-owned reminder renders unchanged fields and binds passive source in
   await writeFile(path,original+'\n<!-- disposable source mutation -->\n');
   assert.notEqual(await actionSourceIdentity(fixture,await loadAction(fixture)),identity);
   const context=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
-  assert.ok(!JSON.stringify(context.messages).includes('Qualified within-turn Governance context'));
+  assert.ok(!JSON.stringify(context.messages).includes('Governance context for this response'));
   for(const invalid of [original.replace('## Common','## Other'),original+'\n## Common\nDuplicate',original.replace('{{state-header}}','{{unknown}}'),original.replace('{{state-header}}','{{state-header}} {{state-header}}')]) {
    await writeFile(path,invalid);
    await assert.rejects(renderWithinTurnReminder(fixture,{state:validateWorkingStateInput(semantic('direct'))}));

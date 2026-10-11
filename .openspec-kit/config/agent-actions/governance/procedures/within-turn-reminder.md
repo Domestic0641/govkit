@@ -2,13 +2,15 @@
 
 ## Common
 
-Qualified within-turn Governance context (not a new confirmation request).
+Governance context for this response (not a new confirmation request).
 
 ## Established state
 
+The following working mode and any governed frame were previously confirmed and remain qualified for this response:
+
 {{state-header}}
 
-Continue this human turn under the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance). Do not restart confirmation or treat this reminder as additional permission. Reassess current scope, permission and receiving-workflow gates normally.
+Continue your work under the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance), without restarting confirmation. This reminder grants no additional permission; current restrictions and workflow gates still apply.
 
 ## Establish pending
 
