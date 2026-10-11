@@ -1098,3 +1098,109 @@ The source settings hash remains
 `2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc`.
 Return this bounded correction automatically to Review Preflight; incomplete
 delivery cannot enter acceptance. No amendment, publication or completion.
+
+## Approved Windows paired host observation
+
+The owner approved the concrete additional scope above. The resulting
+[complete packet](windows-paired-host-observation.json) preserves every result,
+the frozen claims and inputs, apparatus, preparation commands, errors, actual
+launch environment, host events and unfiltered SDK inventories. The observation
+used exactly three Pi startups and three SDK resource captures under
+`C:\Dev\osgk-win-host-proof-21b9c6af`. No source or real host configuration changed.
+
+The installed Windows Paseo package is **0.11.1**, not the earlier Linux 0.8.0.
+Its installed `PiCliRuntime` and `buildPiLaunch` were imported through the shipped
+Electron Node runner environment, without modifying or copying the provider.
+The supported spawn callback recorded and forwarded the builder's exact launch
+to a real Pi **0.84.4** child. This is direct runtime-level host evidence, not
+a desktop-created Paseo session, provider model run or governing replacement.
+The earlier 0.8.0 evidence remains separate; this run establishes only its
+observed Windows version combination. No broader version guarantee is inferred.
+
+Consumer A was installed from local candidate v99.0.1 (`a26f7af8`) and upgraded
+through the ordinary candidate updater to v99.0.2 (`8d74cf5a`). Consumer B was
+installed at v99.0.1. These are fixture identities, not published releases.
+Both have independent installed manifests and bundled copies; their extension
+implementation bytes are unchanged. The unrelated repository has no Kit.
+No separate OSGK package was installed or selected. Candidate build/install/
+upgrade commands and digests are retained in the packet.
+
+| Fixture | SDK OSGK instances | Other SDK instances | Loader errors | Host sourceInfo |
+| --- | ---: | ---: | ---: | --- |
+| Consumer A | 1 | 2 | 0 | Own bundled entry |
+| Consumer B | 1 | 2 | 0 | Own bundled entry |
+| Unrelated | 0 | 2 | 0 | No OSGK tool |
+
+The two other instances are the explicit diagnostic observer and the hidden
+CLI `llama.cpp` built-in. The matched SDK loader includes that same built-in
+factory; neither was filtered from the recorded array. All instance paths,
+sourceInfo, tools and handlers are retained before assertions. Instance
+cardinality is directly observed only in the SDK process. Actual host tool
+sourceInfo and known matching inputs support the paired inference; no direct
+Paseo instance census is claimed.
+
+Each pair used identical cwd, Pi package, agent directory, settings, trust,
+source bytes and explicit observer path. Before/after snapshots matched.
+Both settings layers had empty package and extension selectors. Only the three
+fixture projects were trusted. Normal discovery remained enabled. Pi received
+an isolated home/profile, temporary/configuration directories, offline mode and
+no credential/provider injection. The installed host removed Electron launch
+variables and supplied Windows account/system metadata; the effective environment
+is preserved and was passed unchanged to the corresponding SDK process.
+Pi 0.84.4's inspected ModelRuntime disables model network when PI_OFFLINE exists.
+No model/provider call, package acquisition, existing session or global cutover
+was exercised. Offline model refresh omissions are explicit, not loading proof.
+
+Two apparatus issues were preserved rather than erased. A pre-launch path check
+compared backslashes with forward slashes and stopped before spawning Pi; it was
+corrected using resolved path equality. Consumer A then captured the registered
+observer output successfully, but an assertion expected `agentInvoked`, a field
+Pi 0.84.4's RPC response does not return. Its original stopped record remains.
+Inspection of the installed RPC and AgentSession code confirmed the registered
+command returns before model handling. The captured run had no agent-start
+event, zero messages, no streaming and exit code 0. That capture was reused,
+not restarted. The subsequent two captures checked those actual observables.
+All three host children closed and exited with code 0; all SDK processes exited.
+
+Parent-relative proof reset: after the response-field mismatch, the parent
+question was whether each final consumer loaded its own source. That source
+observation already existed, so repeating startup or expanding the apparatus
+would add no useful evidence. Reuse plus the supported RPC source and matched
+SDK capture resolved the question within the original three-start limit.
+No new reusable observation framework or production code was introduced.
+
+Tasks 5.1 and 5.2 are complete within the documented installed-candidate,
+runtime-level and no-model conditions. Earlier native confirmation/session
+binding evidence is reused because its extension/protocol/guard bytes did not
+change; this run does not promote synthetic provider evidence to real inference.
+Task 5.3 remains incomplete at its exact host-equivalence boundary: the earlier
+cutover selected additional unrelated resources and different settings. This
+fresh empty-selector pairing cannot retroactively establish the same tuple for
+that earlier run. Its successful SDK cutover remains valid partial evidence.
+Task 1.6 remains excluded. Progress is 24/26, not acceptance readiness. Existing
+Windows skips and unobserved old-session resumption remain unchanged.
+
+Writing reconciliation: this result section and the task progress note were
+rewritten for the owner and maintainer around observed results and remaining
+decisions. The host-version distinction, original errors, resource identities,
+cross-process inference and exact incomplete tasks were retained. The raw packet
+was preserved without rewriting. No accepted plan or proof obligation changed.
+
+Cleanup was attempted only after the complete packet was preserved outside the
+disposable root. Automatic approval review rejected the native PowerShell command
+as “blocked by policy” before execution. The new root and its two internal
+dependency junctions remain; no alternate-shell or deletion retry was attempted.
+The previously owner-managed roots were not touched. This is a cleanup limitation,
+not a failed extension observation. A subsequent combined record-writing/check
+command was also rejected before execution; the record was instead edited with
+the normal file-edit tool, and validation was run separately. No deletion occurred.
+
+Checkpoint selection: owner-approved observation continuing Execute. Preserve
+relied-upon predecessor `8d74cf5a9649388a82d6b2658a21206990566eb9`; it is also the
+current fixture candidate's immutable source. One local successor will contain
+only tasks.md, execution-evidence.md and windows-paired-host-observation.json,
+with message `execute: preserve Windows paired host observations`. Validate
+strict OpenSpec structure, progress, complete packet and whitespace before commit.
+All frozen source hashes still match, including excluded settings; no product
+code changed. Return this bounded packet automatically to originating Review
+Preflight. Remaining settings authority and exact cutover proof prevent acceptance.
