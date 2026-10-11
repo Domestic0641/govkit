@@ -14,8 +14,8 @@ authority before action; do not repeat approvals that already cover the effect.
 
 Repository: https://github.com/Domestic0641/openspec-governance-kit.git
 Canonical branch: `change/project-scoped-version-pinned-pi-extension`.
-Stable plan/review: `bdaa8b882b0f7c40cc80b3db638f8c103a1c9f99`.
-Frozen product baseline: `35bc1574af790b0c15a16c9148d6a0681b865fb2`.
+Stable plan/review: `b704f18df2af901a5b9c58505efd4257c38754fa`.
+Frozen corrected product baseline: `0d02cd9b75546661f6d35d6427de1c69ac6c7b4e`.
 This includes accepted continuity/main `339ddb72c323893610df33245b6554489cfd5511`
 and returned Windows packaging `eebd836899739b0641f11a12693754117c5bd514`.
 
@@ -38,8 +38,7 @@ this host's prior evidence when applicable. Design.md “Three-host qualificatio
 before immediate rollout” is the full settled procedure for task 7.3; it owns
 all claims, inputs, expected observations, authority, flexibility and stops.
 Run fresh exact OpenSpec 1.8.0 preflight and supported Status/Apply. This handoff
-does not bypass receiving admission. Plan is stable; three new observations were
-pending at handoff, with all 27 prior tasks preserved. No product change is planned.
+does not bypass receiving admission. Plan is stable; all three host observations remain pending. All 27 historical tasks and delivered correction tasks 8.1–8.2 are preserved; revised-handoff publication is task 8.3. No product change is planned.
 
 ## Prepare, approve and observe
 
@@ -116,3 +115,10 @@ not whole-change completion. If this is the final host and all three tasks have
 required evidence, automatically enter originating Change Review with the full
 combined evidence packet; reviewer still owns stability and acceptance readiness.
 Host observations and commits never authorize production rollout by themselves.
+
+
+## Approved reviewer availability correction
+
+The owner approved removal of the OSGK model-name list through Update, stable Plan Review, Execute and bounded originating correction Review. Corrected product is exactly `0d02cd9b75546661f6d35d6427de1c69ac6c7b4e`; review record successor is `67c2b53380ad67ca13e1d092fa3fb93754318b2d`. It replaces original product `35bc1574af790b0c15a16c9148d6a0681b865fb2` for future host observations. Native runtime availability validates the exact owner-selected model; fixed provider/auth, qualified reasoning, containment and failure safeguards remain. Do not restore a static OSGK list, substitute an unavailable runtime or alter product bytes during host observation.
+
+Linux operational reviewer selection is owner-approved `gpt-6.1-sol`, reasoning `low`; parent uses the same approved pair. This selects the small contained operational smoke test, not a lifecycle or eventual external reviewer. Other hosts qualify applicable owner choices and their own exact effect scope. Initial Linux incomplete receipt `83cd8fcda1c3de5500470175cb63f5b1e68d0f4a` proves only original-source install/SDK observations, preserves its setup failure and cleanup, and cannot certify corrected-product or final host readiness. Await the completed published Linux successor before Windows laptop proceeds; await the laptop successor before Windows remote desktop. The owner intends eventual external review of the complete three-host evidence. No local bounded correction review replaces that review or grants acceptance/rollout.
