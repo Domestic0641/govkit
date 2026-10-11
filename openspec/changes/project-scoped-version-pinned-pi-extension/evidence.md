@@ -735,3 +735,44 @@ Published delivery `223d4401c2411fdc6848e559d7ed358bc74da8a7` completes all 33 C
 The reviewed maintenance builder uses existing GNU tar with native deterministic packaging checks; managed payload bytes are unchanged from 7ee42364, so historical live-runtime reuse stays scoped to its original assumptions. Laptop final SDK reconstruction remains distinct from direct live loading, Linux earlier live source remains distinct from final package provenance, and remote fresh native-file absence is not persisted resume. No operational reviewer smoke result is formal lifecycle review.
 
 Automatic Change Review Preflight at the published tip passed healthy exact OpenSpec 1.8.0, actual-session placement, all_done progress and exact source comparison. Factor assessment is recorded in findings.md. The owner's recorded external combined-evidence review remains pending; outbound assignment uses remote 223d4401 and is transient, not written into a repository packet artifact. No internal Stage 1 dispatch, external result, Stage 2 stability, new Human Acceptance, rollout or archive is claimed. Preserve the reviewed Execute checkpoint with a local execute-prefix Preflight record successor; its publication is not inferred from host-evidence push authority.
+
+## External Stage 1 received — process gap closed, acceptance pending
+
+The owner returned the complete manual External Governed Work Packet for published `223d4401c2411fdc6848e559d7ed358bc74da8a7`. No Issue transport or advisor model identity was supplied. The advisor did not inspect local Preflight `529c79caa31b14e15c1b3b1299bb60c1c7ec29a9`, directly inspect host machines or reconstruct every compressed request. Current local comparison against 223d4401 changes only Review-owned findings.md/evidence.md; remote still equals 223d4401 and exact actual-session placement passes. The external assessment and correction-ready prescription are preserved in findings.md, not relabeled as an internal isolated reviewer run.
+
+### PSP-CR-3H-01 direct host observation
+
+The sole additional check was read-only Windows CIM inspection of recorded test PID 11272. The command selected only that PID and would report its creation time, executable and command line if present; no process was present, so PID-reuse attribution or shutdown was unnecessary.
+
+```json
+{
+  "checkedAt": "2026-10-11T19:46:12.764Z",
+  "method": "Get-CimInstance Win32_Process -Filter ProcessId=11272",
+  "observed": { "Present": false, "ProcessId": 11272 },
+  "noMutation": true
+}
+```
+
+This closes the missing current process-disposition fact, not the unknown exact exit time. It does not establish why outer scratch deletion returned EPERM. No Pi startup, model/reviewer call, credential/package effect, process termination or further deletion occurred. Original archive receipts, startup source/native identity and cleanup captures remain unchanged. Only Review-owned records are amended by a new successor; task 7.3 stays complete. Private-copy absence and settings preservation retain their existing observed times, not an unperformed recheck.
+
+### Scoped checks and preserved proof
+
+Exact OpenSpec 1.8.0 healthy preflight includes supported Status/Apply contracts. All task bytes remain unchanged at 33/33. `openspec show project-scoped-version-pinned-pi-extension --json --deltas-only` and direct current accepted-spec comparison identify the same 22 operations:
+
+| Capability | MODIFIED | REMOVED | ADDED |
+| --- | ---: | ---: | ---: |
+| agent-action-runtime | 1 | 0 | 0 |
+| distribution-boundary | 1 | 1 | 1 |
+| governed-review | 0 | 2 | 2 |
+| openspec-runtime-integration | 1 | 2 | 4 |
+| release-readiness | 0 | 1 | 1 |
+| toolkit-installation | 0 | 1 | 1 |
+| toolkit-upgrade | 0 | 1 | 2 |
+
+The exact requirement/scenario inventory remains in the immutable seven delta files at 223d4401 and current unchanged source. All modified/removed counterparts exist and no added requirement collides. Direct inspection of complete modified counterparts preserves all original scenarios: agent-action-runtime retains orchestrator replacement, unsupported identity and native tree changes; distribution retains assembled bundle, excluded maintenance/project content and current launchers; runtime integration retains contained Stage 1 and mixed-contract refusal. Reviewed additions/changes add minimum-version/native safeguards, bundled entry and web-free containment without silently deleting accepted scenarios. Explicit replacement operations retain retirement/migration meaning. Strict validation and exact-scope whitespace checks follow the direct comparison.
+
+Automated Evidence 1–6 remains supported within tested conditions, per the admitted external review and existing local primary evidence: web-independent source/adapter proof; managed-entry/collision/release integrity; read-only compatibility/source/legacy classification; retained child containment and real selected-model smoke; actual three-host normal startup/journeys; and bounded multi-source isolation/representative transition. No unchanged fixture suite or three-host campaign was rerun merely to reconfirm external reasoning. The previously reviewed GNU release correction retains 14/14 focused results. Prior host source reuse, laptop SDK reconstruction, all observed reasoning/persistence limits and four historical Windows skips remain unchanged.
+
+Stage 2 accepts and resolves PSP-CR-3H-01 with this exact observation and admits the external no-product-defect/minimum-sufficient result. No roadmap or protected-plan correction is required. Combined delivery is stable for Human Acceptance readiness with disclosed non-secret outer scratch residue and fresh-session-only qualification; it is not a clean-deletion, fleet-migration or persisted-resume certification. Human Acceptance 1 asks the owner to assess the integrated normal setup/startup experience; Human Acceptance 2 asks whether agent-owned one-time migration, dependency approval, partial-state handling and recovery are practical. Both remain pending for the renewed combined result. Safe alternatives are accept, request a specific correction, or hold; none grants rollout, archive, release, merge or publication authority.
+
+Writing reconciliation covers the admitted findings/realization, this direct observation and final acceptance request. They were simplified around the practical resolved gap and remaining owner decisions while retaining exact sources, requested-versus-observed boundaries, evidence reuse and authority. Preserve 223d4401 and 529c79ca with one local execute-prefix record successor; no push or Issue action.
