@@ -15,7 +15,7 @@ authority before action; do not repeat approvals that already cover the effect.
 Repository: https://github.com/Domestic0641/openspec-governance-kit.git
 Canonical branch: `change/project-scoped-version-pinned-pi-extension`.
 Stable plan/review: `b704f18df2af901a5b9c58505efd4257c38754fa`.
-Frozen corrected product baseline: `0d02cd9b75546661f6d35d6427de1c69ac6c7b4e`.
+Frozen final product baseline: `7ee42364becfd57f290ea3d96a7f59808ff8c18a`.
 This includes accepted continuity/main `339ddb72c323893610df33245b6554489cfd5511`
 and returned Windows packaging `eebd836899739b0641f11a12693754117c5bd514`.
 
@@ -122,3 +122,10 @@ Host observations and commits never authorize production rollout by themselves.
 The owner approved removal of the OSGK model-name list through Update, stable Plan Review, Execute and bounded originating correction Review. Corrected product is exactly `0d02cd9b75546661f6d35d6427de1c69ac6c7b4e`; review record successor is `67c2b53380ad67ca13e1d092fa3fb93754318b2d`. It replaces original product `35bc1574af790b0c15a16c9148d6a0681b865fb2` for future host observations. Native runtime availability validates the exact owner-selected model; fixed provider/auth, qualified reasoning, containment and failure safeguards remain. Do not restore a static OSGK list, substitute an unavailable runtime or alter product bytes during host observation.
 
 Linux operational reviewer selection is owner-approved `gpt-6.1-sol`, reasoning `low`; parent uses the same approved pair. This selects the small contained operational smoke test, not a lifecycle or eventual external reviewer. Other hosts qualify applicable owner choices and their own exact effect scope. Initial Linux incomplete receipt `83cd8fcda1c3de5500470175cb63f5b1e68d0f4a` proves only original-source install/SDK observations, preserves its setup failure and cleanup, and cannot certify corrected-product or final host readiness. Await the completed published Linux successor before Windows laptop proceeds; await the laptop successor before Windows remote desktop. The owner intends eventual external review of the complete three-host evidence. No local bounded correction review replaces that review or grants acceptance/rollout.
+
+
+## Final metadata-reconciled candidate and Linux session choice
+
+Final product is `7ee42364becfd57f290ea3d96a7f59808ff8c18a`. It differs from runtime correction `0d02cd9b75546661f6d35d6427de1c69ac6c7b4e` only in four generated catalogue sourceIdentity values; runtime/helper/protocol/profile/entry bytes and native source identity remain identical. The final package install/managed recognition and normal fresh loading were repeated. Retained live Governance/reviewer evidence is explicitly at the runtime correction source, with justified unchanged-runtime reuse rather than relabeling its source.
+
+The owner chose “Choose fresh-session qualification for Linux VPS” after its supported Paseo reload lost scratch environment. Linux qualifies fresh candidate sessions only; no safe persisted resume, production-host upgrade or legacy cutover is claimed. Other hosts must observe their own reopen behavior or obtain their own applicable fresh-session choice. Read the final Linux report, exact captures and full published receipt before task7.2. Use its exact full successor SHA as the receive checkpoint; source is final7ee42364, stable corrected plan b704f18df2af901a5b9c58505efd4257c38754fa. No concurrent writes/pushes or automatic rollout.
