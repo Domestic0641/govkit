@@ -126,13 +126,15 @@ The proposed passive source is:
 
 ## Common
 
-Qualified within-turn Governance context (not a new confirmation request).
+Governance context for this response (not a new confirmation request).
 
 ## Established state
 
+The following working mode and any governed frame were previously confirmed and remain qualified for this response:
+
 {{state-header}}
 
-Continue this human turn under the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance). Do not restart confirmation or treat this reminder as additional permission. Reassess current scope, permission and receiving-workflow gates normally.
+Continue your work under the applicable [working mode guidance](../../../../../AGENTS.md#working-mode-guidance), without restarting confirmation. This reminder grants no additional permission; current restrictions and workflow gates still apply.
 
 ## Establish pending
 
@@ -141,7 +143,7 @@ Continue this human turn under the applicable [working mode guidance](../../../.
 Continue applying the initially supplied [Establish Working State procedure](establish-frame.md). Do not retrieve confirmation merely because the complete procedure is not repeated after a tool. This reminder grants no permission.
 ```
 
-Select Common plus Established state for qualified state, or Common plus Establish pending only for the qualified `governance.establish-frame` action. Rebase source-relative links using existing family normalization or a narrow tested extension so both source-reader and repository-root delivered links resolve. Preserve substantive rendered wording; no new semantic instruction is authorized by a file move.
+Select Common plus Established state for qualified state, or Common plus Establish pending only for the qualified `governance.establish-frame` action. Rebase source-relative links using existing family normalization or a narrow tested extension so both source-reader and repository-root delivered links resolve. The initial source-ownership delivery preserved rendered bytes. Owner-approved wording correction PCCR-OWNER-04 now uses the current draft above: explain that the mode and any governed frame were previously confirmed and remain qualified for this response, then tell the agent to continue its work. This changes presentation, not request timing or permission. The pending-Establish variant must not claim a confirmed mode. Section headings remain template controls, not delivered text.
 
 Register the passive file explicitly in `loadAction`'s existing source inventory and require safe readable presence. Existing `actionSourceIdentity` binds it without a new algorithm/hash/cache. Editing the template changes identity and invalidates old bindings through existing checks. Source presence is not loaded-host/provider proof. `.openspec-kit/distribution.txt` already covers the directory: verify ordinary bundle/updater admission and recorded bytes without expanding distribution ownership, package dependencies or Pi settings.
 
@@ -151,6 +153,13 @@ Link the passive source from the confirmation guide's source-maintenance and wit
 
 ### Proof and retained evidence
 
-Extend existing rendering/context fixtures for exact established/non-GOVERNED and pending-Establish output, bounded anchors/sections and both link contexts; one initial full packet, at most one later reminder, no extra preparation/action/receipt/persistence; changed-state replacement and uncertainty suppression; template inventory/fingerprint mutation/stale refusal; missing/unsafe/malformed source fail-closed; generated and managed distribution inventory parity. Reuse unaffected transport/error/native-history proof. Byte-equivalent output supports only unchanged rendered instructions, not new live behavior. Preserve old smoke evidence with its original fingerprint, standalone fresh-process/coaching limitations and failures. S1-02 remains an explicit later acceptance choice. No live-model run solely for moving wording.
+Extend existing rendering/context fixtures for exact established/non-GOVERNED and pending-Establish output, bounded anchors/sections and both link contexts; one initial full packet, at most one later reminder, no extra preparation/action/receipt/persistence; changed-state replacement and uncertainty suppression; template inventory/fingerprint mutation/stale refusal; missing/unsafe/malformed source fail-closed; generated and managed distribution inventory parity. Reuse unaffected transport/error/native-history proof. The original byte-equivalence result is historical. Task 3.6 checks the approved current render, field/link scope and existing initial/later request behavior; no new behavior or provider-acceptance claim follows from wording checks. Preserve old smoke evidence with its original fingerprint, standalone fresh-process/coaching limitations and failures. The later persistent observation resolves S1-02 within its tested source/workload/host scope; see evidence.md. It does not test this newer wording or imply fleet reliability. No live-model run solely for moving wording.
 
 S1-01 remains a separately dispositioned blocking implementation correction within the current transport design; its exact negative/positive proof and permission boundary are in findings.md. This Update does not authorize or silently bundle its execution. No roadmap change.
+
+
+## Final wording correction — PCCR-OWNER-04
+
+The owner found “human turn” and visible template headings confusing and approved the clearer reminder wording. Keep the dedicated passive template and existing renderer/context hook. Task 3.6 applies the current draft in “Source-own the within-turn reminder wording,” migrates only affected fixture identification/expectations, and regenerates source metadata. No fourth action, routing/configuration layer, state store, timing change or extra live test. Preserve current qualification, native source/result checks, failed-state suppression, field scope, recovery, restrictions and workflow gates.
+
+Documentation treatment: the template is the canonical wording owner; existing confirmation/Pi guides already explain its ownership/timing and need no policy copy. Generated catalog source identity is synchronized. Evidence 1–4 remains applicable; Evidence 5 repeats only affected rendering/context/source checks. Evidence 6 at 310dc52a remains historical behavioral support for the unchanged mechanism, not a claim that the new text was model-tested. Human Acceptance remains explicit after final Change Review.
