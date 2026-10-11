@@ -113,7 +113,7 @@ no-model observations cannot establish it. Keep actual versions in evidence.
 ### Handle a legacy selection
 
 Before trusted bundled startup, apply the complete [transition realization](transition-plan.md)
-A?F. Deliver it in this agent runbook with inventory, participating-project
+A through F. Deliver it in this agent runbook with inventory, participating-project
 preparation, one exact grouped owner approval, quiescence, dependent filter and
 direct-resource retirement, supported package removal, fresh source/session
 qualification and recovery in their original order. Preserve every unrelated

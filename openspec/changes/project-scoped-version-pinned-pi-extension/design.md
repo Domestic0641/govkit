@@ -129,7 +129,7 @@ The Pi group has material dependency/session setup cost but protects cancellatio
 
 ## Migration Plan
 
-The complete one-time procedure is [transition plan](transition-plan.md), not a new admin subsystem. Implement it in the canonical installation guide using the supporting section draft below.
+The complete one-time procedure is [transition plan](transition-plan.md), not a new admin subsystem. Implement it in the canonical agent integration runbook using the supporting transition draft.
 
 1. Read-only inventory per owner-designated host/Pi identity and participating projects: versions, actual package/source selections, local paths/filters, Kit versions, trust and known sessions/dependents.
 2. Separately install/upgrade participating projects through normal release gates and isolated Git integration. Refuse new-path collisions; do not claim safe activation while legacy conflicts remain.
@@ -171,7 +171,7 @@ startup and recommended-web choices from the reader's starting point.
 Audience: governing agents handling setup diagnostics or one expressly approved
 legacy transition. Canonical owner: `.openspec-kit/docs/pi-integration-agent.md`.
 Deliver [agent integration realization](pi-installation-draft.md#agent-integration-qualification)
-and the complete [transition source](transition-plan.md) A?F. Move read-only
+and the complete [transition source](transition-plan.md) A through F. Move read-only
 compatibility inventory, exact trust/startup/source/session qualification and
 legacy preparation/approval/quiescence/removal/verification/recovery here,
 retaining every dependency, unrelated-resource, source exception, partial-result
@@ -205,4 +205,4 @@ General Research and Decisions, workflow instructions, OpenSpec selection/config
 
 Tasks use numbered working-result groups, one independently verifiable checkbox per output, inline simplest checks/expected results, and exact local sources. The early loader observation precedes substantial release/updater work; docs/checks are distributed beside owning increments. Incidental syntax, fixture arrangement and commands remain execution choices. Live effects are separately authorized, not extra task-group gates. No delivery checkbox represents review, acceptance, completion, archive, roadmap or release publication.
 
-[Planning context](planning-context.md#accepted-owner-reconciliation) maps all changed accepted requirements and scenario replacements. Explicit REMOVED/ADDED operations retire package/web-specific scenario sets instead of silently omitting scenarios under MODIFIED. Retained non-web obligations are carried into the replacements; unchanged action/source/native owners stay compatible. Strict validation and direct archive-applicability comparison must agree before the first-plan checkpoint. The complete readiness result and exact mutation packet will be recorded there; Plan Review repeats them independently.
+[Planning context](planning-context.md#accepted-owner-reconciliation) maps all changed accepted requirements and scenario replacements. Explicit REMOVED/ADDED operations retire package/web-specific scenario sets instead of silently omitting scenarios under MODIFIED. Retained non-web obligations are carried into the replacements; the native action owner receives the coordinated minimum-version delta; remaining source/history safeguards stay compatible. Strict validation and direct archive-applicability comparison must agree before the first-plan checkpoint. The complete readiness result and exact mutation packet will be recorded there; Plan Review repeats them independently.
