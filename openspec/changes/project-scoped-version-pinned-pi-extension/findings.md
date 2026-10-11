@@ -834,3 +834,140 @@ A read-only three-argument `git merge-tree` comparison pins change `f43dad0ef29a
 Only these two Review records change. Preserve f43dad0e and all prior evidence; prior acceptance does not certify an unbuilt combined candidate. The receiver should assess archive applicability against the new target, reconcile both behaviors without wholesale side selection, retain predecessor ancestry, run affected deterministic checks and return through bounded Change Review. Route any consequential redesign through Update/Plan Review. No renewed paid/host campaign or cleanup is inferred.
 
 Writing reconciliation: the new acceptance, boundary and continuation passages were simplified around what is accepted, what blocks mutation and where authorized work resumes. Exact identities, source boundaries, historical proof and separate effect permissions remain explicit.
+
+## PSP-INTEGRATION-RECONCILIATION — bounded originating Change Review
+
+Automatic Execute handoff is frozen at
+`739b76349257e0712906f7d99f361ebefef4b64d`, with product merge
+`c1c920a12f7862f0f7a7cf09c87a158e2bebb1d4`. Its parents preserve published
+`a0c3edc7a06b738681f9a51dbe7eb423dd170fa9` and accepted incoming main
+`63baaf95de27bf09d3eed8300d721e74b7736a65`; previously accepted f43dad0e and
+all host evidence remain ancestors. Owner authority covers this reconciliation,
+affected deterministic checks and originating review, not release or rollout.
+
+Preflight: exact shared OpenSpec 1.8.0, healthy Doctor, canonical non-primary
+Git and actual-session Paseo placement pass at the clean delivery. Supported
+Status shows complete planning; Apply is all_done, 33/33. No current session is
+a Windows Pi governor adopting its own edited sources. Remote heads were
+rechecked and remain a0c3edc7/topic and 63baaf95/main. No publication claim is
+made for these local successors.
+
+### Review scope and factors
+
+Coverage is **bounded**, rigor **Focused**, Stage 1 **context-integrated**.
+All direct changes and dependencies can be compared to two independently
+reviewed accepted baselines. Imported archive/spec/roadmap bytes equal incoming
+main; they are accepted history, not new roadmap revision or a new product
+proposal. The conflict resolutions and semantic interactions are fully named
+in evidence.md. Risk is lost collision protection, dropped incoming runtime
+admission, broken native Bash/correlation or stale guide/release binding.
+Complexity is two existing mechanisms sharing established updater and native
+Bash boundaries, not replacement infrastructure. Uncertainty remains live
+combined-host behavior and exact current Windows/Dagster inventories; the owner
+selected affected deterministic recheck and separately authorized later effects.
+Reversibility is a successor change, preserving both relied-on histories;
+Git restoration would not undo host effects. Direct proof is existing behavioral
+fixtures, actual local shared-package preflight and source/spec comparison.
+The credible smaller alternative is composition at existing seams. Either side
+alone loses an accepted outcome; a new loader, matrix, store or controller is
+unnecessary. File count alone did not determine coverage. No isolated lifecycle
+reviewer or paid model was selected/dispatched.
+
+### Stage 1 — inspect and challenge
+
+Source comparison against both parents verifies that the project-local entry,
+v4/minimum-version checks, consumer/source integrity, web-free reviewer,
+SettingsManager isolation and native model availability remain unchanged from
+the reviewed Pi delivery. The only extension delta from that parent is dirname
+and the accepted native runtime guard/environment initialization. The latter
+preserves the existing confirmation context/transport, tool-call envelope,
+timeout/cancellation and native Bash execution. Runtime helpers, descriptor,
+lock, source suppliers and selected contract equal accepted main. No global
+fallback, invocation-time preparation or Codex interceptor was introduced.
+
+Updater inspection confirms incoming validation is forwarded in both preparation
+routes, after incoming payload/integration and before success-state/commit,
+while exact manifest-owned ignored entry staging, complete inventory assertion,
+new-path committed/active/ignored collision checks, unsafe-parent refusal and
+settings preservation remain. The enhanced existing fixture observes both
+forwarding paths before commit; existing failure/collision tests retain their
+separate protection. Native regression and affected runtime/adapter tests pass;
+callback fixtures are not claimed as a new real installer transaction.
+
+Release comparison retains same-source bundled entry/protocol/helper binding,
+GNU/BSD ownership selector, UTC epoch metadata, Windows GNU drive handling,
+deterministic gzip and staging cleanup. Main's missing-tar diagnosis is retained.
+The native release group passed in the combined contract run; BSD remains
+fixture-only and cross-platform archive equality is not newly certified.
+
+Documentation review covers both README entries, the human installer, runtime
+journey, maintainer setup/testing guidance, unchanged Pi qualification/legacy
+runbook consumers, generated catalog identifiers and rollout-plan.md. Both
+canonical procedures remain reachable without separate extension installation.
+The human setup preserves trust and incoming runtime prerequisites; maintenance
+explains retained Codex bare-command limits. The rollout plan includes both
+approaches for both projects on all three hosts and occupied branches, makes
+Dagster divergence and unknown Windows inventories explicit, and preserves
+fresh-only qualification, historical source limits, residue and separate
+release/package/model/cutover/cleanup permissions. It neither executes rollout
+nor revises roadmap meaning. The generated diff is four real source identifiers,
+not authored policy. No material omitted consumer or new design defect found.
+
+Independent archive applicability uses current-main accepted counterparts and
+Show's 22 operations across seven capabilities. MODIFIED/REMOVED counterparts
+exist, ADDED titles do not collide, and complete accepted scenario sets survive.
+Native identity/tree and distribution exclusion/launcher scenarios remain;
+contained Stage 1/mixed-contract safeguards remain with the explicitly approved
+web retirement. Main's shared-runtime selection, source/metadata-only payload,
+installer incoming admission and upgrade runtime qualification stay as separate
+untouched requirements. No delta/plan/skip_specs correction is required.
+Strict validation and generated/whitespace checks agree.
+
+Verify completeness: 33/33 historical delivery tasks plus authorized bounded
+reconciliation and rollout support are delivered; earlier host tasks remain
+supported only at their recorded sources. Correctness: affected source/fixture
+and actual shared-preflight contracts pass within tested conditions. Coherence:
+the two accepted mechanisms compose at their existing seams without changing
+protected plan meaning. No critical implementation or plan issue is identified.
+Historical/unobserved host and cleanup limits are disclosed warnings, not passes.
+
+### Stage 2 result and acceptance boundary
+
+PSP-INTEGRATION-RECONCILIATION is resolved for implementation, deterministic
+proof and archive applicability. Source-boundary admission is satisfied by the
+qualified Linux Codex editing context. No consequential redesign, Update/Plan
+Review route or roadmap effect is needed. Bounded combined delivery is stable
+for an owner acceptance decision within the recorded proof limits.
+
+Automated Evidence 1–4 is supported within affected tested conditions. Evidence
+5–6 is reused only as historical source-specific host/isolation/migration proof;
+no combined-candidate Windows/Linux loading or paid campaign was performed.
+Preserve null observed child reasoning, laptop reconstruction, paired-process
+inventory inference, receipt/persistence uncertainty, four historical Windows
+skips, fresh-only qualification and retained outer scratch residue. This run's
+Windows ACL skip is separate from those four historical skips. Runtime-change
+cross-host cleanup remains waived, not passed.
+
+Human Acceptance 1–2 stays accepted for f43dad0e. For this changed combined
+candidate, explicit acceptance remains pending: **Human Acceptance 1** asks
+whether the combined project-local Pi setup and project-selected OpenSpec
+preparation/invocation journey meets the intended installation/startup outcome;
+**Human Acceptance 2** asks whether the linked agent migration/recovery procedure
+and dual rollout plan are practical with active branches, fresh sessions and
+retained residue. The owner may accept both based on this bounded proof, request
+one concrete correction or hold. No additional host/model campaign is presumed.
+Acceptance grants no publication, release, runtime acquisition, global cutover
+or cleanup effect. Completion requires the acceptance gate and applicable fresh
+completion admission; no archive or main integration occurs in this run.
+
+Checkpoint decision: automatic Execute-owned review; preserve substantively
+reviewed 739b7634 and product c1c920a1. Shared Stage 2 owns only findings.md and
+evidence.md, recorded in one linked terminal execute-prefix successor. No
+amendment, push, acceptance edit or delivery mutation.
+
+Writing reconciliation: this assessment and owner handoff were rewritten around
+preserved dual behavior, affected proof, practical rollout constraints and the
+two exact acceptance decisions. Every material review passage was reconciled;
+source IDs, scope factors, phase ownership, preflight failures, historical/current
+proof distinction and permission boundaries remain. Commands, identifiers and
+immutable historical records were retained for precision.
