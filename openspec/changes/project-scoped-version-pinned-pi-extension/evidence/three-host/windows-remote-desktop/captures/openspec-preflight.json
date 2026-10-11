@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "status": "ready",
+  "executable": "C:\\Users\\pbimillard1\\.local\\node.js\\openspec.cmd",
+  "version": "1.8.0",
+  "requiredVersion": "1.8.0",
+  "packageIdentity": "unknown",
+  "repositoryIdentity": "C:/Users/pbimillard1/.paseo/worktrees/2155m18e/project-scoped-version-pinned-pi-extension",
+  "admissionMode": "existing-change",
+  "change": "project-scoped-version-pinned-pi-extension",
+  "doctor": {
+    "healthy": true,
+    "status": []
+  },
+  "context": {
+    "invoked": false
+  },
+  "schema": {
+    "name": "spec-driven",
+    "source": "package",
+    "artifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ]
+  },
+  "templates": {
+    "proposal": {
+      "path": "C:\\Users\\pbimillard1\\.local\\node.js\\node_modules\\@fission-ai\\openspec\\schemas\\spec-driven\\templates\\proposal.md",
+      "source": "package"
+    },
+    "specs": {
+      "path": "C:\\Users\\pbimillard1\\.local\\node.js\\node_modules\\@fission-ai\\openspec\\schemas\\spec-driven\\templates\\spec.md",
+      "source": "package"
+    },
+    "design": {
+      "path": "C:\\Users\\pbimillard1\\.local\\node.js\\node_modules\\@fission-ai\\openspec\\schemas\\spec-driven\\templates\\design.md",
+      "source": "package"
+    },
+    "tasks": {
+      "path": "C:\\Users\\pbimillard1\\.local\\node.js\\node_modules\\@fission-ai\\openspec\\schemas\\spec-driven\\templates\\tasks.md",
+      "source": "package"
+    }
+  },
+  "changeDependentChecks": {
+    "status": "passed",
+    "instructionsApply": "passed",
+    "instructionsArchive": "passed"
+  },
+  "placement": {
+    "expectedBranch": "change/project-scoped-version-pinned-pi-extension",
+    "checkpoint": "ee006c3944cc495b2706595adc0f4aef0fe54461",
+    "branch": "change/project-scoped-version-pinned-pi-extension",
+    "head": "ee006c3944cc495b2706595adc0f4aef0fe54461",
+    "root": "C:\\Users\\pbimillard1\\.paseo\\worktrees\\2155m18e\\project-scoped-version-pinned-pi-extension",
+    "repositoryRoot": "C:\\Users\\pbimillard1\\Dev\\openspec-governance-kit",
+    "bootstrap": false,
+    "placement": {
+      "outcome": "placed-here",
+      "target": {
+        "cwd": "C:\\Users\\pbimillard1\\.paseo\\worktrees\\2155m18e\\project-scoped-version-pinned-pi-extension",
+        "checkpoint": "ee006c3944cc495b2706595adc0f4aef0fe54461",
+        "branch": "change/project-scoped-version-pinned-pi-extension",
+        "detached": false
+      },
+      "dirty": true
+    }
+  }
+}
