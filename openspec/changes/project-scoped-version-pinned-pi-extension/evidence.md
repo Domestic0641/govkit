@@ -661,3 +661,21 @@ accounts for all six targets: task detail uses the canonical design locator;
 exact source IDs, flexible apparatus diagnosis, historical evidence, real-model
 versus deterministic claims, sequential commits and no-rollout boundaries remain.
 This rewrite is editorial evidence, not Plan Review or live-test success.
+
+
+### Stable three-host plan and handoff admission
+
+Plan Review at 729308dba486a2da10c5c787a9dc0912ed0fbd33 is stable for tasks 7.1–7.3.
+Full checks and challenge are in findings.md. Product/delta/source hashes are
+unchanged from 35bc1574. OpenSpec reports 27/30 execution tasks, three pending;
+no host observation has run in this update. Abbreviated checkpoint arguments
+were rejected by the exact session verifier; the full SHA passed. No waiver or
+false placement pass. Required source/host effects remain pending local approval.
+
+Review writing reconciliation: findings and this receipt were rewritten for
+owner/receivers to separate stable planning from unperformed evidence, retain
+historical acceptance and name remaining operational/model choices. Both actual
+targets retain exact provenance, risk/authority boundaries, process limitations,
+sequential handoffs and unchanged delta applicability. No review configuration
+was invented or isolated reviewer dispatched. One update-prefix record successor
+preserves the substantively reviewed planning checkpoint before handoff preparation.

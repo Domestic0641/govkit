@@ -670,3 +670,49 @@ Qualified incoming Review content is this disposition and evidence.md's approval
 receipt only. Update may include those records without changing prior dispositions.
 After stable Plan Review, prepare and publish handoffs; hosts independently admit
 Execute and qualify their actual effect/model scopes. No rollout permission.
+
+
+### PSP-OWNER-THREE-HOST — Plan Review return
+
+Automatic Update return 729308dba486a2da10c5c787a9dc0912ed0fbd33, bounded / Focused /
+context-integrated Stage 1 and presiding Stage 2. Scope is six known planning/record
+paths, with no product/spec/roadmap change. Exact owner approval and baseline are
+trustworthy. Fresh OpenSpec 1.8.0 healthy diagnostics, Status/Apply, strict validation,
+canonical clean Git placement and full-checkpoint actual-session verification pass.
+Complete-plan readiness: all schema artifacts exist, detailed design source is
+reachable from each task, 30 tasks with 27 historically complete and three newly
+pending. Pending execution does not make planning incomplete.
+
+Stage 1 independently challenged the added obligation against immediate rollout:
+three actual hosts are the owner's target, not an invented platform matrix.
+Fixture-only reuse would miss final-package/current-host/auth/reopen interactions;
+three short normal journeys with existing apparatus are the smallest faithful
+result. A new harness, controller or paid stress benchmark is unnecessary. Product
+baseline freezes combined source; later record-only successors do not select a
+new implementation. Ordinary candidate preparation precedes normal discovery;
+explicit OSGK injection and tool-only census cannot supply passing evidence.
+SDK/host process separation, built-ins/observer inventory, unknown selectors and
+relevant skipped resources remain explicit. Real-model output is not substituted
+for actual native projection/receipt evidence. Parent/child selection isolation
+and authentication are separately observed; fault-injection safeguards reuse
+valid deterministic proof. Reopen must prove safe source/session behavior or
+obtain an explicit fresh-session decision, never infer process continuity.
+
+Authority is proportionate: local host inventory before one concrete approval
+batch, supported exact model/reasoning selection, practical disclosed budget,
+no automatic global cutover or production interruption. Flexibility permits
+known apparatus correction and diagnosis, not repeating uncertain effects or
+bypassing approval policy. Sequential same-branch evidence commits prevent
+concurrent writers; host-specific files prevent overwrite and shared summaries
+remain with originating review. No new roadmap, product architecture, acceptance
+contract or migration capability. Evidence obligations change, which is why
+Update/Review precedes operation. All delta bytes remain unchanged from prior
+review; accepted-main applicability remains valid with no new delta correction.
+
+Stage 2: PSP-OWNER-THREE-HOST realized, stable complete Apply-ready plan. Evidence
+1–4 retain their exact historical results; Evidence 5–6 add required combined
+host observations. Human Acceptance 1–2 waits for the three receipts and renewed
+Change Review; no prior approval is erased or promoted into rollout authority.
+No blocking plan defect or further correction batch. Owner approved handoff
+preparation/publication after stable review, not unspecified live tests. Proceed
+with that exact support task; receivers qualify Execute and local effects.
