@@ -608,3 +608,36 @@ Owner explicitly replied "Accept ha" to the stable reviewed delivery at bf0f1a75
 All Automated Evidence labels retain the terminal results and limitations from the stable bounded review; Human Acceptance is now explicit for both labels. No historical source observation is reassigned to corrected bytes. Four Windows skips, untested real provider/model behavior and persisted latest resume, process-specific SDK census, inferred paired host cardinality and policy-blocked retained fixture roots remain unchanged. Acceptance grants no new host, deletion, publication or completion effect.
 
 Fresh entry qualified Governance, healthy exact OpenSpec 1.8.0 and actual-session Paseo placement at the clean bf0f1a75 checkpoint. This is a record-only batch; no implementation tests are repeated because no code or evidence assumptions change. Strict validation and exact-scope whitespace inspection precede one local review-prefix successor preserving the reviewed checkpoints. Next eligible action is expressly authorized osgk-change-complete for this same target.
+
+
+## Combined delivery return — October 11, 2026
+
+Frozen delivery: 9313ca1d9081def6ade3b766822d310d51f467cc; accepted main baseline
+339ddb72 and returned Windows eebd8368 are preserved ancestors. Detailed new
+execution results and settings recovery are in execution-evidence.md; bounded
+Stage 1/Stage 2 and direct archive applicability are in findings.md.
+
+Automated Evidence 1–4: final combined affected fixtures pass 78/78; final
+native continuity regression passes 83/83. Automatic context/cardinality,
+correlation, uncertainty, passive source and unchanged safeguards are exercised,
+without model calls. Missing dependency setup and initial import failure remain
+recorded. Generated catalog, strict validation and clean current whitespace pass.
+
+Automated Evidence 5–6: reuse returned Windows complete inventories/provenance
+and representative cutover within their exact historical source/version/inputs.
+No new same-process host inventory or production migration claim is made.
+Four Windows skips and retained cleanup residue remain disclosed; Linux results
+do not substitute for Windows native execution. All 27 tasks are complete.
+
+Human Acceptance 1–2: prior Windows acceptance is preserved. The new combined
+review is stable and the owner's requested explicit packaging acceptance is
+pending for the reconciled setup and migration/recovery journeys. No archive,
+main merge, release, publication or designated-host upgrade is authorized here.
+
+Writing reconciliation: the review assessment and final owner request were
+rewritten for the owner and receiving workflow to lead with stable reconciliation,
+preserved settings and the acceptance decision. The initial missing-Windows
+framing was replaced by inspected returned evidence. Exact baselines, failures,
+counts, direct/inferred inventory, skips, cleanup, prior acceptance and separate
+lifecycle authority were preserved. Both durable review targets and the final
+handoff were reconciled; no new protected meaning or permission was added.

@@ -598,3 +598,60 @@ The acceptance retains the disclosed qualification boundaries: historical Window
 Scope is one manual record-only acceptance batch in these existing findings/evidence records. Preserve relied-on bf0f1a75 and 6da2476a with a local review-prefix successor under Operations' human record-only exception. No code, tasks, plan, accepted specifications, roadmap, host settings/packages/trust/sessions, root cleanup, push, archive or completion effect. Change Complete is the next eligible workflow when separately authorized.
 
 Writing reconciliation: the receipt was rewritten for the owner and future workflow to put the two accepted results first, preserve exact approval/checkpoint provenance, and distinguish accepted user outcomes from unobserved host/provider facts. The message and technical identifiers remain exact; no new condition or permission is invented.
+
+
+## Combined continuity reconciliation review — 9313ca1d
+
+Automatic completed Execute return; bounded context-integrated Stage 1 and
+presiding Stage 2. Baselines are accepted continuity 339ddb72 and returned
+Windows delivery/review/acceptance eebd8368. Scope is their two merges, the
+transport import correction, generated source identities and execution record.
+No new or effectively new architecture, plan, host effect or reviewer dispatch.
+Fresh healthy OpenSpec 1.8.0 Status/Apply/preflight, exact full-checkpoint
+Paseo placement and clean canonical worktree pass; Apply is 27/27.
+
+Stage 1 independently compared the combined adapter against both sources:
+continuity's complete registerActionBash equals main with only the separately
+reviewed minimum-version predicate substituted. Passive template, native
+interfaces and family rendering equal accepted main. Packaging retains one thin
+managed entry, bundled integrity/protocol v4, empty child SettingsManager shared
+between loader/session, restricted tools and no web dependency. Necessary
+transport imports restore existing behavior; no new coordination or state.
+README retains the actual reminder/correlation explanation and reviewed
+human/agent setup links; removed bridge terminology does not alter a contract.
+Generated HTML changes four identities only and is reproducible. The recorded
+initial import failure is resolved by 83/83 corrected and final native cases;
+78/78 affected packaging/platform/documentation cases pass. No unresolved
+implementation or documentation defect was found in this bounded scope.
+
+Verify: completeness is 27/27; correctness retains both approved contracts;
+coherence follows the reviewed minimal entry, shared guard and existing native
+transport. Direct delta applicability examined all 22 operations in seven
+capabilities against current accepted specs: each REMOVED counterpart exists,
+ADDED names do not collide, and all three MODIFIED blocks preserve accepted
+scenario sets. Minimum-native eligibility retains three original identity/tree
+scenarios and adds two bounded eligibility scenarios. Continuity's separate
+accepted projection/transport requirements remain untouched. Strict validation
+agrees; no skip_specs contradiction or roadmap relationship.
+
+Evidence assessment retains Windows' exact approved fixture claims. Complete
+post-cutover SDK arrays show one intended local entry in dependent A, B and
+source, none in unrelated, plus named observer/unrelated resources and llama;
+all loader error arrays are empty. Baseline/latest arrays show one intended
+entry with named built-ins and observer, not tool-only inferred uniqueness.
+Actual paired host provenance is retained as direct tool-source evidence;
+SDK-to-host instance equivalence remains inference. Task 5.3 needs no new
+cutover because the returned representative evidence supplies its conditional
+obligation. Historical source hashes are not relabeled as this combined live
+startup. Four Windows skips, blocked owner-managed scratch cleanup, no actual
+provider/model, unproved latest persisted resume and unknown production-host
+migration remain limitations, not newly blocking requirements or silent waivers.
+No new Windows host effect is needed solely for this local composition.
+
+Stage 2: stable reviewed reconciliation; no blocking new finding or plan change.
+Historical Human Acceptance at eebd8368 remains authentic for that delivery.
+The current owner's explicit instruction requests packaging acceptance after
+this stable combined review, so request confirmation of Human Acceptance 1 and
+2 for the reconciled result and retained limits. Do not infer that acceptance
+from Windows' Complete footer. Completion/archive, main merge, release,
+publication and designated-host upgrades remain separate qualified decisions.
