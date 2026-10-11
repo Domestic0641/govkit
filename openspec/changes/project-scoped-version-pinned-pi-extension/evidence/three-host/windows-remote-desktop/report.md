@@ -1,3 +1,9 @@
+# Windows remote desktop task 7.3 — current result
+
+Task 7.3 now has [complete fresh-session proof](fresh/report.md), following the [reviewed builder correction](builder-correction.md) and [renewed live run](renewed/report.md). The owner explicitly chose the remote-desktop fresh-session route. Persisted resume remains unproved, outer scratch cleanup remains partial, and combined review/acceptance/rollout are not established by host execution. The original failed preparation receipt follows unchanged as historical evidence.
+
+---
+
 # Windows remote desktop task 7.3 — candidate preparation blocked
 
 Task 7.3 remains incomplete. The frozen candidate's ordinary release builder

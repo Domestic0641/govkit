@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const root='C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/fresh';
+const dir=root+'/captures';
+const rows=n=>fs.readFileSync(dir+'/'+n,'utf8').trim().split('\n').map(JSON.parse);
+const s=rows('host-start.jsonl').at(-1),l=rows('launch.jsonl').at(-1),sdk=JSON.parse(fs.readFileSync(dir+'/sdk-inventory.json'));
+const prior=JSON.parse(fs.readFileSync(process.cwd()+'/openspec/changes/project-scoped-version-pinned-pi-extension/evidence/three-host/windows-remote-desktop/renewed/captures/product-hashes.json'));
+const hashes=JSON.parse(fs.readFileSync(dir+'/product-hashes.json'));
+if(Object.keys(prior).some(k=>hashes[k]!==prior[k]))throw Error('source-drift');
+if(fs.existsSync(dir+'/requests.jsonl')||fs.existsSync(dir+'/tools.jsonl'))throw Error('unexpected-model-or-tool-work');
+if(s.sessionId==='01a12c57-5e1d-7fae-aa1f-d1f7179f9a62'||s.cwd.replaceAll(String.fromCharCode(92),'/')!==root+'/project'||l.environment.PI_CODING_AGENT_DIR!==root+'/agent'||sdk.errors.length||sdk.extensions.filter(e=>e.sourceInfo?.source==='auto'&&e.path.endsWith('osgk.ts')).length!==1)throw Error('startup-inputs');
+const obs={pid:l.pid,nativeSessionId:s.sessionId,sessionFile:s.sessionFile,sessionFileExists:fs.existsSync(s.sessionFile),model:s.model,nativeEntries:s.nativeEntries,actualTools:s.allTools,actualCwd:s.cwd,environment:l.environment,matchedSDKResources:sdk.extensions.length,loaderErrors:0,payloadHashesIdenticalToRenewed:true,additionalParentRequests:0,additionalReviewerCalls:0,sourceBindingLimit:'Native startup/tool source and identical payload observed; no new pre-model action, Bash invocation or persisted resume is claimed.',freshChoice:'Owner Ok go ahead explicitly chose fresh-session qualification for remote desktop'};
+fs.writeFileSync(dir+'/fresh-observation.json',JSON.stringify(obs,null,2)+'\n');console.log(JSON.stringify({pid:l.pid,nativeSessionId:s.sessionId,sessionFileExists:obs.sessionFileExists,resources:sdk.extensions.length,additionalParentRequests:0,sourceHashesMatch:true}));
