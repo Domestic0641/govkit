@@ -793,3 +793,97 @@ Read-only checks before this record-only successor:
 Only findings.md/evidence.md are authorized for this checkpoint. No product/test/plan/task/settings bytes, remote refs, release, runtime acquisition, paid calls, process disposition or retained scratch cleanup change. Earlier archive applicability was checked against the old accepted specs, not newly advanced main; the receiver must reassess that overlap. Historical host proof remains scoped to its frozen sources and fresh-session conditions, not relabeled as combined Pi/OpenSpec runtime qualification.
 
 Record-only validation passed: strict non-interactive OpenSpec validation, whitespace, exact two-path scope, local relative-link targets, empty prior staging and no Git merge/rebase/cherry-pick/revert operation. Writing reconciliation for both new record passages and the owner-started continuation is recorded in findings.md. No unchanged fixture or host/model campaign was rerun.
+
+## Bounded Pi/OpenSpec reconciliation — Linux Codex execution
+
+Owner authority is the resumed reconciliation instruction: preserve both accepted
+changes, focused affected-contract checks and originating review, with no roadmap
+revision. Fetch first verified published `a0c3edc7a06b738681f9a51dbe7eb423dd170fa9`
+at the same-named canonical branch. The initially clean local `1a6f4eed` was an
+ancestor and fast-forwarded to that exact checkpoint without reset, force,
+amendment or recreation. Incoming main fetched and rechecked immediately before
+commit remained `63baaf95de27bf09d3eed8300d721e74b7736a65`.
+
+Linux Codex 0.159.0 actual startup cwd and PASEO_AGENT_CWD identify the unique
+canonical non-primary worktree. Exact session verification and initial healthy
+OpenSpec 1.8.0 preflight passed. This is a Codex editing context, not the blocked
+Windows Pi governor. No live Pi instance was started or reloaded to adopt edited
+sources. Governance established GOVERNED/this change/Execute; native history
+recording was unavailable and is not represented as passed.
+
+Merge checkpoint `c1c920a12f7862f0f7a7cf09c87a158e2bebb1d4` has parents a0c3edc7
+and 63baaf95. Nine conflicts across the recorded seven files were resolved by
+combining behavior: native local Pi/source/version guards plus shared runtime
+Bash initialization; incoming runtime validation plus exact ignored managed-entry
+commits and collision checks; GNU/BSD selector, UTC metadata and Windows drive
+handling plus unavailable-tar diagnosis. Navigation retains both canonical
+journeys. Incoming accepted specs, archived runtime records and roadmap bytes
+are carried unchanged from main; no new roadmap decision or revision occurred.
+
+The minimum implementation is composition of the two reviewed mechanisms. A
+side-only resolution would lose an accepted outcome; a new loader, selector,
+version matrix or migration controller is unnecessary. The existing updater
+fixture now verifies runtime admission in both preparation routes before their
+commit while retaining ignored entry and owner-settings assertions.
+
+### Actual focused results
+
+- `node --test tests/osgk-updater.test.mjs tests/osgk-release-bundle.test.mjs tests/openspec-runtime.test.mjs tests/pi-isolated-review.test.mjs`: 77 tests, 76 pass, zero failures, one Windows-only ACL skip on Linux.
+- After the forwarding assertion, `node --test tests/agent-action-runtime.test.mjs tests/osgk-updater.test.mjs`: 110 pass, zero failures/skips. Existing native SDK/Governance/continuity/Bash and ignored-entry fixtures exercise combined sources without model calls.
+- `node --test tests/documentation-target-review.test.mjs`: 2/2 pass after generation and wording reconciliation. Final preflight/distribution/documentation group is recorded below when complete.
+- `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` initially found governance-actions.html drift. Regeneration changes only four sourceIdentity values, from 52a2ab20 to 35650e29; subsequent check passes. No action procedure or policy change.
+- `node .openspec-kit/bin/openspec-runtime.mjs exec -- validate project-scoped-version-pinned-pi-extension --strict --no-interactive`: passed. Syntax and whitespace checks pass.
+- Fresh post-merge preflight selects the already prepared exact shared package 1.8.0, healthy Doctor and generic placement. Generation is `1.8.0-41596b5d1cd17f78a79ef49a6ed0f94636bc54e6fb6e8e5888cc837c8d5d22f1`; package/CLI digests remain `3c8dbdcde52bc84e1dc7048919f76e8893be1ee71780e49a9c2db93462befed1` / `ca136f0e9fd4951dcf93d8ed729ebc97b2d97d3980cd9dc9d42fc80e32e797c6`. No preparation, npm, downloads or store mutation occurred.
+
+Preserved failures: `python` was unavailable; the first Python3 conflict edit
+had an overbroad marker match and syntax checks caught truncated files. Git's
+saved three-stage inputs rebuilt the correct resolutions before any commit.
+That invalid-source test attempt ended 11 pass/26 fail/one skip and establishes
+no delivery claim. Initial native-suite import failed because this worktree
+lacked local dependencies. An exact temporary node_modules symlink reused the
+existing primary-checkout Pi 0.84.4 tree without installation; it is removed
+before terminal checkpoint. During the authorized open merge, preflight refused
+`active-git-operation`; resolving/committing the merge restored admission without
+waiver. No lifecycle record was written under that failed admission.
+
+Automated Evidence 1–4 is rechecked for affected deterministic boundaries only;
+Evidence 5–6 remains historical host/isolation/migration proof at its original
+sources. No combined host loading, paid model, production cutover or persisted
+resume is claimed. Prior Human Acceptance 1–2 remains accepted for f43dad0e,
+not automatically for c1c920a1. The [rollout plan](rollout-plan.md) covers both
+approaches, both projects, three hosts and active branches; unavailable current
+Windows/Dagster inventories are explicit prerequisites, not guessed facts.
+
+Writing reconciliation: actual targets are both README navigation entries,
+incoming runtime portions of install-or-upgrade.md, openspec-integration.md and
+docs/toolkit-setup.md, the testing rationale, generated source identifiers,
+this execution record, rollout-plan.md and the final review handoff. Navigation
+was shortened to the action and separate authority. Runtime/setup consumers
+retain exact canonical commands, ordering, refusal, legacy and Codex limits;
+stale active-change/pending-review/source-legacy statements were replaced with
+archived historical evidence and the combined-review boundary. Testing wording
+combines both risks and separates callback proof from actual installation.
+Rollout prose was rewritten from broad fleet wording into per-host/project/branch
+inventory and sequential approval-bound actions. Generated tokens are retained
+as machine-owned values. Every target preserves scope, historical proof,
+fresh-only qualification, residue and separate effect authority; no protected
+meaning or additional permission was introduced.
+
+Checkpoint choice: Execute owns this run. Preserve published a0c3edc7 and both
+accepted histories; the merge checkpoint is retained. One linked execute-prefix
+support/evidence successor freezes the complete packet for immediate originating
+Change Review Preflight. No push, archive or acceptance mutation.
+
+Final boundary group: `node --test tests/openspec-preflight.test.mjs tests/distribution-boundary.test.mjs tests/documentation-target-review.test.mjs` passed 36/36, zero failures/skips. Earlier 36-pass/one-failure aggregate retained the missing native-suite dependency failure; it was not called a pass. The corrected native suite and final group resolve those affected checks without rerunning host/model campaigns.
+
+Archive applicability was reassessed against accepted specs carried from exact
+63baaf95, using supported Show's 22 operations across seven capabilities.
+All MODIFIED/REMOVED counterparts exist, all ADDED titles are absent, and direct
+complete-scenario comparison preserves three distribution scenarios, two contained
+review/mixed-contract scenarios and three native identity/tree scenarios (with
+two approved minimum-version additions). The new shared-runtime requirements,
+source-only payload rule, installation admission and upgrade validation are
+separate unchanged accepted requirements, not overwritten by these deltas.
+REMOVED/ADDED replacements retain explicit web/package retirement and migration
+meaning. No delta, accepted spec or skip_specs edit is needed; strict validation
+agrees. This is applicability evidence, not an archive transaction.
