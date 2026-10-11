@@ -475,3 +475,12 @@ The prior runtime/error/overflow evidence remains applicable. Evidence 5 is repl
 
 
 Focused Change Review found one newly exposed implementation gap at `edc30fabb892e5fc821a405794ac4f6a67005467`: a fresh Establish action has no mode/frame yet, so returning no reminder could recreate fallback confusion after a tool. The reviewed requirement applies to later requests generally. The correction retains the selected action in the qualified binding and emits a compact “working mode: not established” reminder referencing the original Establish procedure. It still creates no semantic preparation or receipt. Focused **5/5** and full affected **93/93** passed again after this correction. This is the one newly exposed-defect batch permitted by Change Review; further defects return to the workflow stop/route.
+
+
+## PCCR-CR-02 focused Change Review return
+
+Preflight verified clean canonical placement at `59f6738b1da74c35f81d91133bdcc590132852f4`, tree `6e73b1640916881304336ca108a36cfffe3fba5a`, with stable plan parent `e5e63981e285cb671b985f76763827bde64a1a6a`. OpenSpec reports planning complete, **10/10 tasks**, and exactly two coherent deltas: the original six-scenario ADDED shell-output requirement and an eleven-scenario complete MODIFIED one-projection requirement. Strict validation passes.
+
+The final affected run remains **93/93**, no failures, cancellations or skips. The focused five-test selection covers direct reminder shape/non-persistence, actual Pi SDK initial/tool/later request behavior, established-state replacement, stale kernel and current-result binding. Generated source check and `git diff --check` pass. Current source identity is `14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14`.
+
+Review status is stable. The result supports Human Acceptance only within the recorded deterministic and earlier mixed live evidence: runtime mechanics are corrected, but the post-acceptance redundant turn remains failed historical behavior and no model-bound retry tested the new reminder. Provider acceptance and disk durability remain unobserved/unknown. A new live check remains optional and requires separate authority; it is not required by the corrected plan's deterministic task 3.4 proof.
