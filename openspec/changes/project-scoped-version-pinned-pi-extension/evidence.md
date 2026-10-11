@@ -70,3 +70,295 @@ Writing reconciliation: this renewed record and owner handoff lead with
 planning stability versus unfinished operational proof, retain exact scope and
 checkpoint tokens, and separate reopened document fidelity from preserved
 implementation. No unknown host fact was simplified into a success claim.
+
+## First delivery Change Review — Astra high
+
+### Preflight and frozen assignment
+
+Human source: “route to astra high isolated reviewer.” The existing governed
+target and `osgk-change-execute` authorized entry continue; current workflow is
+Change Review. This owner instruction lifts the prior review stop and expressly
+overrides the human-entry context-integrated restriction for this review. That
+mode prerequisite is **waived**, not passed; provenance remains human, never
+relabeled automatic. One isolated read-only pass reduces inherited authoring
+context, but its advice still needs presiding Stage 2 assessment.
+
+Frozen delivery is `6579b136c9788fdb6efafce2774f473ab40ef675`, tree
+`cef3a49237f14b4a5ccf5bccb40e2bfc67c0dbec`; immutable published predecessor is
+`a26f7af8f6b23a535b4633857dab42bb621496be`. The stable plan is
+`235435a6cfb04ee4d27f89f7cd6421927a587d1d`. There is no earlier independently
+reviewed completed-delivery baseline, so coverage is **new**, encompassing all
+33 changed paths and necessary unchanged dependencies, not just the six-file
+Windows successor. This remains a standalone change with no roadmap effect.
+
+Factor assessment: scope spans distribution, updater collision/integrity,
+discovery and source guards, diagnostics, non-web review containment and operator
+guidance. Risks include omitted managed files, duplicate/global loading, unsafe
+migration interpretation and overstated proof. Implementation complexity is
+bounded by existing mechanisms; the credible simpler baseline remains one native
+entry with the existing release/updater, not another registry. Code is reversible,
+but global migration effects would not be a harmless code edit and are excluded
+from this review. Uncertainty concerns final host equivalence, direct versus SDK
+evidence and Windows skips. Protected plan meaning is unchanged; implementation
+and observation claims need independent assessment. These factors require full
+first-delivery scrutiny, not merely verification of task counts.
+
+Current OpenSpec 1.8.0 preflight passed with healthy Doctor; Status and supported
+Apply reported the repo-local schema, six delta paths and 26/26 completed tasks.
+Actual-session Paseo placement passed at the exact registered change worktree;
+the primary remains `C:\Dev\openspec-governance-kit` on `main`. The review started
+clean, with no overlap. The authoritative plan contains no reviewer pair.
+
+Selection source is the current explicit owner instruction. Selected and requested
+configuration: `gpt-6-astra`, reasoning `high`. One native Codex
+`collaboration.spawn_agent` request created `/root/astra_stage1_review` with
+`fork_turns: none`. Actual runtime model/reasoning was not independently exposed
+and remains unavailable. The child received the frozen identities, complete
+normative artifact/evidence index, whole-delivery diff boundary, risk/claim map,
+source-settings exclusion, host limitations, read-only restrictions and labeled
+advisory return contract. It received no authoring transcript or private reasoning.
+No nested reviewer, follow-up, replacement process or Pi launch was used. Its
+final return terminated the one-shot assignment; Git remained clean at the frozen
+HEAD/tree before presiding record edits.
+
+### Returned Stage 1 advisory packet
+
+The following preserves the reviewer's substantive return, including its
+configuration, findings, methods and limitations. Its lifecycle footer is
+recorded afterward as return metadata; Stage 2 dispositions are separate.
+
+- **Target:** `change/project-scoped-version-pinned-pi-extension`
+- **Delivery checkpoint:** `6579b136c9788fdb6efafce2774f473ab40ef675`
+- **Delivery tree:** `cef3a49237f14b4a5ccf5bccb40e2bfc67c0dbec`
+- **Reviewed-plan baseline:** `235435a6cfb04ee4d27f89f7cd6421927a587d1d`
+
+**Scope:** Whole first delivery; all 33 changed paths and necessary unchanged
+dependencies. No prior completed-delivery baseline.
+
+**Review configuration:** Codex isolated Stage 1; requested/selected
+`gpt-6-astra`, high, from the supplied exact owner instruction. Actual runtime
+model/reasoning unavailable.
+
+**Prerequisite waiver:** Human-entry context-integrated restriction waived by
+the explicit isolation instruction; not recorded as passed or automatic-entry
+provenance.
+
+The delivery follows the intended small architecture, but I found three
+implementation/documentation defects and one unresolved completion-proof issue.
+
+**PSP-CR-S1-01 — High — Ignored incoming files can be omitted from a successful
+preparation commit**
+
+Evidence: `.openspec-kit/bin/osgk-updater.mjs:299`, `:323`, `:354`, `:371`, and
+`:402`.
+
+Both preparation paths derive staged files from
+`git status --porcelain --untracked-files=all`, which excludes ignored files.
+In a target with a committed `.gitignore` rule for `.pi/`, the updater writes
+`.pi/extensions/osgk.ts` and records it in install state, but omits the entry
+from `proposedPaths`/`changedPaths` and therefore from the commit. Recognition
+checks the preparation worktree before commit, so the file's physical presence
+can pass that check. Integrating the commit then leaves an installation whose
+state names an absent entry.
+
+The upgrade overlap check has a related gap: an ignored, user-owned incoming
+entry is absent from both the committed-base check and ordinary status output.
+The isolated worktree does not contain that active-checkout file, so its later
+filesystem check cannot detect the collision.
+
+This is a source-traced failure; I did not create a reproducer because this
+assignment forbids writes.
+
+- **Affected obligations:** Tasks 2.2–2.3; Automated Evidence 2; installation
+  delivery and upgrade's “Incoming new managed paths cannot acquire unowned content.”
+- **Minimal remediation:** Check incoming unowned destinations and unsafe parents
+  in the active target independently of ignore rules. Stage the exact authorized
+  managed files regardless of ignore rules, or refuse with an explicit diagnostic.
+  Verify the prepared commit contains the complete intended inventory.
+- **Needed recheck:** Existing install/upgrade fixtures with an ignored but absent
+  entry, and an ignored occupied entry. Check the resulting commit or integrated
+  checkout, not only the preparation worktree.
+- **Preserve:** Existing managed replacement, unrelated ignored resources/settings,
+  isolated preparation and collision refusal. Do not broadly force-add ignored
+  content or alter project ignore policy.
+
+**PSP-CR-S1-02 — Medium — Legacy diagnostics resolve project paths from the wrong
+directory**
+
+Evidence: `.openspec-kit/bin/pi-compatibility-preflight.mjs:53`;
+`.pi/settings.json:3`.
+
+Project extension selectors are resolved against `cwd`, whereas Pi 0.84.4 resolves
+them against the project's `.pi` directory. I confirmed the upstream behavior by
+inspecting the designated retained Pi dependency's
+`dist/core/package-manager.js:1925` and its project resource-base handling.
+
+A read-only invocation of `inspectLegacyPiSelections` against this checkout
+reproduced the error. The committed selector
+`../.openspec-kit/pi/package/extensions/index.ts` was reported beneath the
+checkout's **parent** directory; its actual Pi target is beneath this checkout.
+This can direct migration inventory and ownership/disposition work at the wrong
+file. It also misclassifies ordinary relative selectors for the bundled entry.
+
+- **Affected obligations:** Tasks 3.2 and 4.1; Automated Evidence 3; truthful
+  direct-path conflict inventory.
+- **Minimal remediation:** Resolve project selectors from `join(cwd, '.pi')`,
+  preserving Pi's relevant selector semantics. Retain the original selector
+  alongside its resolved target where needed for precise disposition.
+- **Needed recheck:** Relative direct implementation path, relative bundled-entry
+  path, absolute path and unchanged global-path behavior.
+- **Preserve:** Read-only diagnostics, bounded designated inventory,
+  unknown-inheritance limitations and separate authorization for any configuration
+  action.
+
+**PSP-CR-S1-03 — Medium — Source setup documentation describes an undelivered
+configuration**
+
+Evidence: `README.md:90`–`:107`, `.pi/settings.json:3`, `tasks.md:10`;
+qualification in `execution-evidence.md:581`.
+
+The source setup guide says this worktree keeps `extensions: []` and that its
+duplicate direct selection has been removed. The frozen delivery instead retains
+the direct implementation selector alongside the new discovered forwarding entry.
+
+The execution record correctly explains that the owner's local settings edit was
+excluded and warns that the committed snapshot is unsafe to activate unchanged.
+That warning does not appear at the canonical source setup step, which describes
+the exclusion as if it had been delivered. A fresh checkout therefore does not
+match the guide's stated starting condition.
+
+- **Affected obligations:** Task 1.6 and the Documentation Plan's source-development
+  route; accurate startup prerequisites.
+- **Minimal remediation:** Make the canonical guide describe the committed
+  configuration truthfully and require qualified reconciliation before startup.
+  Reconcile the task completion claim with the explicit settings exclusion.
+- **Needed recheck:** Follow the source setup instructions from a clean checkout of
+  the corrected delivery and compare every configuration assertion with tracked files.
+- **Preserve:** The owner's exclusion of `.pi/settings.json`, unrelated settings,
+  conditional filter retirement and stable-governing/test-source boundaries. This
+  finding does not authorize changing excluded settings.
+
+**PSP-CR-S1-04 — Medium — Final supported-host proof is narrower than the completed
+task claim**
+
+Evidence: `proposal.md:65`–`:82`; `planning-context.md` “Early versus final proof”;
+`tasks.md:49`–`:58`; `isolation-observation.json:8`;
+`execution-evidence.md:872`–`:918`.
+
+The early packet establishes matched Paseo tool provenance and SDK inventory for
+a source-development scratch checkout. Later installed-consumer, multi-project
+and cutover packets establish complete inventories in SDK processes, with useful
+synthetic native-session evidence. They explicitly exclude actual Paseo-process
+cardinality and, in the Windows cutover, omit Paseo inputs and provider extension
+injection.
+
+I found no final equivalence record pairing actual Paseo provenance with the
+installed-consumer/isolation configuration. The earlier source feasibility
+observation does not itself establish that match. The approved plan explicitly
+preserves final isolation obligations and requires documented equivalent inputs
+for the cross-process substitute. Consequently, `26/26` is supported as completion
+of the recorded fixture observations, but not yet as proof of the complete
+supported-host outcome.
+
+- **Affected obligations:** Automated Evidence 5–6 and the full completion
+  interpretation of tasks 5.1–5.3.
+- **Minimal remediation:** Preserve the narrower supported results and resolve the
+  remaining host-boundary claim explicitly. If that claim remains required, obtain
+  only the missing authorized provenance/equivalence observation using the accepted
+  paired method.
+- **Needed recheck:** Exact consumer/source identity, Pi version, cwd, agent
+  directory, trust/settings, package availability and host-specific extension inputs.
+- **Preserve:** Valid early loader proof, SDK cardinality, synthetic native binding,
+  Windows cutover results and their recorded failures. No direct Paseo census,
+  real production migration, paid inference or new apparatus is implied.
+
+**Methods and preserved results**
+
+I inspected the implementation, changed tests and documentation against the plan,
+six delta specifications, current review conclusions and raw observation packets.
+I parsed the material JSON fields rather than relying solely on the narrative
+summaries.
+
+Read-only checks performed:
+
+- OpenSpec **1.8.0**; supported Apply reports **26/26**, `all_done`.
+- Strict change validation passed.
+- `git diff --check 235435a..HEAD` passed.
+- Independent archive-applicability comparison found **21 operations: 11 ADDED,
+  2 MODIFIED, 8 REMOVED**. Both MODIFIED requirements retain their complete accepted
+  scenario sets; removed contracts have explicit replacement/retirement meaning.
+  No additional applicability defect found.
+- The four delivered entry/runtime/protocol/guard hashes match the preserved
+  candidate observations.
+- The native confirmation/Bash implementation after its source marker is
+  byte-identical to the plan baseline.
+- Final HEAD/tree remain the frozen identities; working tree remains clean.
+
+The existing release/updater mechanism, exact entry ownership exception, removal
+of web machinery, consumer/source distinction and retained non-web reviewer
+safeguards are proportionate to the approved design. I found no reason to add a
+manager, registry, persistent census or replacement framework.
+
+**Material limitations**
+
+I did not run mutating fixture suites, load extensions, launch Pi, create sessions,
+use providers, alter configuration, or perform cleanup. Recorded test results
+remain evidence from their original runs: Windows 48 unaffected focused passes,
+23 corrected adapter passes, and 55 native passes with four skips—not one newly
+rerun combined suite.
+
+Provider acceptance, existing-session continuity, production migration and Human
+Acceptance remain unproved. Both disposable Windows roots remain owner-managed.
+These limits are preserved, not treated as failed implementation or waived checks.
+
+This packet supplies advisory findings only; it makes no Stage 2 disposition,
+acceptance or lifecycle decision.
+
+Return footer metadata: GOVERNED; target change /
+project-scoped-version-pinned-pi-extension; entry `osgk-change-execute`; authority
+qualified parent assignment and exact owner-directed isolated review; workflow
+`osgk-change-review / isolated Stage 1`; branch
+`change/project-scoped-version-pinned-pi-extension`; checkpoint `6579b136`, clean;
+next action none within the one-shot assignment. Control returned Complete:
+read-only Stage 1 packet returned, with no file or lifecycle state change.
+
+### Presiding Stage 2 and verification
+
+The returned target/checkpoint/tree and read-only contract match the frozen
+assignment. No second Stage 1 or follow-up was dispatched. The presiding agent
+independently traced both updater staging paths and active-overlap checks,
+compared project resolution with Pi 0.84.4's retained package-manager source,
+compared README with tracked settings, and compared early/final proof conditions
+with the actual observation packets. These checks support all four material
+claims. Finding 01 remains source-traced, not a newly executed reproducer;
+finding 02 includes the reviewer's reported read-only reproduction plus independent
+source confirmation. No live host observation was added.
+
+Independent parent archive-applicability checks using OpenSpec 1.8.0 Show
+`--json --deltas-only` found 11 ADDED, 2 MODIFIED and 8 REMOVED operations.
+Every removed/modified name has its accepted counterpart. Distribution's three
+modified scenarios and Stage-1-only's two remain; the web and separate-package
+contracts have explicit replacement/retirement operations. Protected proposal,
+design and deltas are byte-unchanged since the reviewed-plan baseline. Strict
+validation and whitespace checks passed. No sync or archive was run.
+
+Stage 2 accepts PSP-CR-S1-01–04 as blocking local-correction findings, with no
+roadmap change. Exact remediation, preserved proof, authority and completion
+conditions are in `findings.md`. Completion of the recorded fixture observations
+does not establish acceptance readiness. Human Acceptance 1–2 remain pending;
+the current outcome is not stable for acceptance or Change Complete.
+
+Record checkpoint: human review-only run
+`windows-astra-change-review-2026-10-11`; preserve the substantively reviewed
+`6579b136` and create one local `review: record isolated bundled Pi delivery findings`
+successor containing only `findings.md` and `evidence.md`. This uses the human
+record-only exception after the stopped execution run, not an automatic Review
+amendment. No delivery correction, task edit, host effect, publication, cleanup,
+merge or completion is authorized or performed. Final record commit/tree is
+reported from Git. Scope and whitespace/strict validation must pass before commit.
+
+Writing reconciliation: the frozen-assignment explanation, presiding assessment,
+correction record and owner handoff were rewritten to lead with practical defects
+and the blocked acceptance outcome. Exact source packet claims, immutable IDs,
+severity, proof distinctions, owner override and effect exclusions were retained.
+The advisory return remains attributed; presiding conclusions are separate.

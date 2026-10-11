@@ -140,3 +140,158 @@ The present planning-only approval does not authorize those effects or further
 implementation edits. Stop before the test and renewed delivery. Record only
 this review result in a local `update:` successor; do not amend the reviewed
 correction, publish it or incorporate implementation dirt.
+
+## First delivery Change Review — Windows successor
+
+The owner requested “route to astra high isolated reviewer” for delivery
+`6579b136c9788fdb6efafce2774f473ab40ef675`, tree
+`cef3a49237f14b4a5ccf5bccb40e2bfc67c0dbec`. This explicitly lifts the prior
+review stop, but grants no completion, publication or new host effect.
+Entry provenance is human. The ordinary human-entry context-integrated rule
+was **waived**, not passed, by that exact isolation instruction. One fresh
+Codex subagent was requested with `gpt-6-astra`, reasoning `high`; actual runtime
+identity was unavailable. No substitute or second reviewer was dispatched.
+The full advisory return and independent checks are preserved in
+[evidence](evidence.md#first-delivery-change-review--astra-high).
+
+Stage 2 concludes that delivery is **not acceptance-ready**. The four findings
+below are accepted, blocking now, with response class **local correction** and
+**no roadmap change**. They preserve the approved architecture and requirements;
+no plan correction is selected. The 26 checked tasks report producer progress,
+not a stable reviewed outcome. Review leaves that ledger unchanged for the
+authorized correction owner to reconcile.
+
+### PSP-CR-S1-01 — Ignored incoming files and collisions
+
+**Source/severity:** Isolated Stage 1, High. Updater lines 299, 323, 354, 371 and
+402 at the reviewed checkpoint.
+
+**Assessment:** Accepted by independent source tracing. `statusPaths` omits
+ignored files. Both prepare paths derive their staging lists from it, while
+managed-state recognition checks filesystem bytes before commit. A project
+ignoring `.pi/` can therefore receive a successful preparation commit without
+the promised managed entry. The upgrade's committed-base/status checks also
+miss an ignored, untracked occupied incoming destination in the active target.
+The later check runs in a different worktree and cannot recover that fact.
+No new mutating reproducer was run during review.
+
+**Exact correction:** In `.openspec-kit/bin/osgk-updater.mjs`, inspect incoming
+unowned destinations and parents in the actual target independently of ignore
+rules. Stage only authorized managed destinations even when ignored, or refuse
+explicitly; verify the resulting commit contains the intended inventory. Extend
+the existing updater fixtures for ignored absent entries and ignored occupied
+entries, checking the committed/integrated result. Do not force-add unrelated
+ignored files, change project ignore rules or broaden ownership.
+
+**Affected/preserved:** Tasks 2.2–2.3 and Automated Evidence 2 need recheck.
+Preserve managed replacement, unrelated resources, isolated preparation and
+normal collision refusal. Existing passing cases remain evidence for their
+unchanged conditions, not the missing ignored-path cases.
+
+**Status/authority:** Unresolved. Recommend one bounded Execute correction and
+return to this Review. The current review request authorizes this record, not
+the updater mutation or new fixture execution.
+
+### PSP-CR-S1-02 — Project diagnostic paths use the wrong base
+
+**Source/severity:** Isolated Stage 1, Medium. Compatibility preflight line 53;
+committed `.pi/settings.json` line 3.
+
+**Assessment:** Accepted. Stage 1 reproduced the wrong path read-only. Stage 2
+independently compared the diagnostic expression with retained Pi 0.84.4 source:
+`package-manager.js` lines 714–724 and 1925 onward use `cwd/.pi` for project
+selectors. The diagnostic uses `cwd`, so the existing `../.openspec-kit/...`
+selector is reported beneath the parent checkout. This can misdirect a bounded
+ownership/disposition decision, not merely change display formatting.
+
+**Exact correction:** Resolve project selectors from `.pi` using the relevant
+Pi path semantics; retain original selector text when useful for precise
+disposition. Add focused cases for relative implementation and bundled-entry
+paths, absolute paths and unchanged global resolution. Keep diagnostics read-only
+and leave unknown inheritance and actual loading unqualified.
+
+**Affected/preserved:** `.openspec-kit/bin/pi-compatibility-preflight.mjs`, its
+existing focused tests, tasks 3.2/4.1 and Automated Evidence 3. No global settings,
+package, trust, session or accepted requirement changes are needed.
+
+**Status/authority:** Unresolved; bounded Execute correction recommended under
+separate exact correction authority, followed by this Review.
+
+### PSP-CR-S1-03 — Canonical source guide contradicts tracked settings
+
+**Source/severity:** Isolated Stage 1, Medium. README lines 90–107,
+`.pi/settings.json` line 3 and task 1.6.
+
+**Assessment:** Accepted. README says the worktree keeps `extensions: []`, while
+the tracked file retains the direct implementation selector beside the new
+discoverable entry. Execution evidence and the Windows handoff truthfully
+explain the settings exclusion, but a reader following the canonical source
+setup route does not receive that actual starting condition.
+
+**Exact correction:** Correct README's source setup prerequisite to describe
+the tracked configuration and require qualified reconciliation before startup.
+Reconcile task 1.6 and its completion evidence with the explicit exclusion.
+Check every setup assertion against a clean corrected snapshot. Preserve
+`.pi/settings.json` itself, unrelated settings, the global-base-dependent filter
+retirement condition and the stable-governing/test-source boundary. Changing
+the excluded settings is not authorized by this finding.
+
+**Affected/preserved:** README, execution-owned task/evidence records and the
+source-development documentation obligation. Consumer installed-source results
+and the fixture source result with deliberately replaced settings remain valid
+within their actual conditions.
+
+**Status/authority:** Unresolved; documentation/evidence correction through
+Execute recommended. No live startup or settings mutation is implied.
+
+### PSP-CR-S1-04 — Final host-equivalence proof remains incomplete
+
+**Source/severity:** Isolated Stage 1, Medium. Proposal Automated Evidence 5–6,
+planning-context “Early versus final proof,” task 5 completion interpretation,
+and the final SDK observation packets.
+
+**Assessment:** Accepted as a terminal proof gap. Stage 2 inspected the early
+paired packet: its actual launcher/sourceInfo and SDK inventory concern a
+source-development fixture. The final consumer/isolation/cutover inventories
+are SDK observations with explicitly narrower host inputs. No final matching
+consumer/isolation host-provenance/equivalence record was found. The approved
+paired substitute requires those matching inputs; the early result cannot
+silently supply them for a different final configuration.
+
+**Exact correction:** Preserve the successful narrower observations and make
+completion reporting reflect the unresolved supported-host boundary. Prepare
+only the missing paired provenance/equivalence observation, binding exact source,
+Pi version, cwd, agent directory, trust, settings, package availability and
+host-specific extension inputs. Perform it only after its concrete host/session/
+resource scope is authorized. Do not invent a direct Paseo census, require paid
+inference, migrate production or build permanent observation machinery. If the
+owner instead wants to reduce the required outcome, that is a protected-plan
+decision and must return through Change Update and Plan Review.
+
+**Affected/preserved:** Automated Evidence 5–6, tasks 5.1–5.3 completion meaning
+and acceptance readiness. Preserve early native-entry feasibility, direct SDK
+inventories, synthetic native source/session binding, the Windows cutover,
+all original failures and platform skips. None becomes invalid merely because
+it does not establish the broader claim.
+
+**Status/authority:** Unresolved. Exact additional host effects are not supplied
+by the present review request. No new observation was started.
+
+### Consolidated next action and checkpoint
+
+Recommend one Execute correction batch for the first three findings and truthful
+proof/progress reporting for the fourth, followed by this originating Review.
+The missing host observation needs a concrete bounded scope before execution.
+Preserve reviewed delivery `6579b136`; no amendment. The original Windows-only
+iteration permission is not expanded into these newly identified product or
+host effects. Human Acceptance 1–2 remain pending and are not requested while
+these blockers remain.
+
+This is a human record-only review after the stopped execution checkpoint.
+Checkpoint only `findings.md` and `evidence.md` in one local
+`review: record isolated bundled Pi delivery findings` successor. No product,
+plan, task, settings, roadmap, cleanup, publication or completion effect occurs.
+Writing reconciliation: the owner-facing assessment and this correction packet
+were rewritten around observable consequences, exact affected/preserved scope
+and the next decision. Labels, evidence limits, authority boundaries and the
+settings exclusion were retained; no advisory finding was rewritten as a fix.
