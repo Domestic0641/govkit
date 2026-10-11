@@ -573,10 +573,12 @@ test('pre-model first-request context has truthful origin and fresh/direct/healt
  assert.match(healthy.message.content,/governance.confirm-frame establish/);
  const all=h.manager.buildSessionContext().messages;
  const filtered=(await h.events.get('context')({messages:all},h.ctx)).messages;
- assert.equal(filtered.filter(m=>m.customType==='osgk.cgf').length,0,'no second body within the turn');
+ const reminders=filtered.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Qualified within-turn Governance context'));assert.equal(reminders.length,1,'one compact reminder within the turn');
+ const reminderText=JSON.stringify(reminders[0].content);assert.match(reminderText,/Qualified within-turn Governance context/);assert.match(reminderText,/Working mode:\*\* GOVERNED/);
+ assert.doesNotMatch(reminderText,/Selected action|Continue or Modify Working State/);
  assert.equal(all.filter(m=>m.customType==='osgk.cgf').length,0);
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,2);
- assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'),all.filter(m=>m.customType!=='osgk.cgf'));
+ assert.deepEqual(filtered.filter(m=>m.customType!=='osgk.cgf'&&!JSON.stringify(m.content).includes('Qualified within-turn Governance context')),all.filter(m=>m.customType!=='osgk.cgf'));
  const changed=await h.call('establish',semantic('operate'));assert.ifError(changed.error);
  assert.match((await beforeTurn(h,'Continue operating')).message.content,/governance.continue-frame/);
  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
@@ -655,7 +657,11 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   await session.prompt('Synthetic bounded inspection. Restriction: no project mutation.');toolStep=null;
   const toolRequests=requests.slice(offset);assert.equal(toolRequests.length,3);
   const dynamicCount=request=>request.messages.filter(m=>m.role==='user'&&Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes('Automatic pre-model Governance context'))).length;
-  assert.deepEqual(toolRequests.map(dynamicCount),[1,0,0],'one body at first request, zero after each tool');
+  assert.deepEqual(toolRequests.map(dynamicCount),[1,0,0],'one complete body at first request, zero complete bodies after tools');
+  const reminderCount=request=>request.messages.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Qualified within-turn Governance context')).length;
+  assert.deepEqual(toolRequests.map(reminderCount),[0,0,1],'no frame reminder before establishment; changed qualified frame appears later');
+  assert.doesNotMatch(JSON.stringify(toolRequests[1].messages),/Qualified within-turn Governance context/);
+  assert.match(JSON.stringify(toolRequests[2].messages),/Working mode:\*\* READ-ONLY/);
   const policy=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   for(const request of toolRequests) {
    for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.ok(instructionPresent(request.systemPrompt,instructionSection(policy,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#')),'actual SDK stream context retains loaded canonical kernel');
@@ -1093,7 +1099,11 @@ test('new validated mode, including uncertain recording, must remain visible rat
   assert.ifError((await h.call('establish',semantic('governed'))).error);await beforeTurn(h,'Synthetic approved mode change');
   fail=true;const current=await h.call('establish',semantic('operate'));assert.ifError(current.error);
   const messages=h.manager.buildSessionContext().messages;
-  assert.equal((await h.events.get('context')({messages},h.ctx)).messages.filter(m=>m.customType==='osgk.cgf').length,0);
+  const continued=(await h.events.get('context')({messages},h.ctx)).messages;
+  assert.equal(continued.filter(m=>m.customType==='osgk.cgf').length,0);
+  const reminders=continued.filter(m=>JSON.stringify(m.content).includes('Qualified within-turn Governance context'));
+  assert.equal(reminders.length,outcome===false?1:0);
+  if(reminders.length)assert.match(JSON.stringify(reminders[0].content),/Working mode:\*\* OPERATE/);
   const lost=messages.filter(m=>!(m.role==='toolResult'&&m.toolCallId===current.id));
   const next=await h.events.get('context')({messages:lost},h.ctx);
   assert.match(next.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);

@@ -17,7 +17,7 @@ The agent uses those instructions, the current conversation and the project's Go
 
 A clarification answer is treated as another ordinary human message.
 
-Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input.
+Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input. Later model requests in that turn receive only one compact qualified mode/frame reminder; it does not restart confirmation or grant permission, and changed or unqualified state replaces or suppresses it.
 
 The extension delivers instructions; **the agent remains responsible for interpreting owner intent, and receiving workflows remain responsible for authorizing effects**.
 

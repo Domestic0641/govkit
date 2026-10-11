@@ -60,6 +60,8 @@ The runtime group reuses real native Bash/SessionManager fixtures for the pre-se
 
 Overflow regressions use the same native fixture with filesystem faults installed before extension import (including synchronized Node builtin exports). A completed private confirmation must survive unreadable Pi stdout; incomplete attempts and failed private-directory discovery must leave uncertainty across reopen. Ordinary large output/errors stay native, and private temporary directories must be removed. The discovery fault is injected once so cleanup can be checked independently. These cases add no production test hook or live model call; rerun them for output/transport/discovery-order changes.
 
+Within-turn continuation regressions use the existing real Pi SDK synthetic-stream fixture: one complete procedure accompanies the human input, tool-follow-up requests receive only one compact qualified mode/frame reminder, and no second preparation/action/receipt occurs. The direct context fixture checks reminder shape and non-persistence; changed-state and stale/error fixtures check replacement or invalidation. Compare reminder and full-body bytes descriptively only. These checks do not prove provider acceptance, model compliance or cost savings, and they authorize no live retry.
+
 Changed Continue instruction fixtures require the existing actual-render owner review first. Runtime passes and generated-source inspection do not prove no redundant model-issued confirmation, no informational switch, provider acceptance or disk durability. One later frozen separately qualified uncoached observation owns the bounded behavioral claim; no automatic retry or broad comparison is added.
 
 ## Oversight boundaries

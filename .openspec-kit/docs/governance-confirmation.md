@@ -335,6 +335,12 @@ When evaluating efficiency, distinguish:
 
 A smaller instruction body alone does not demonstrate successful, cheaper or faster work.
 
+## Within-turn continuation
+
+The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame; stale or uncertain source/session/worktree/state evidence suppresses it.
+
+The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when neither applicable instructions nor a qualified reminder is available. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
+
 ## Manual confirmation and recovery
 
 When automatic Governance instructions are absent, the agent can invoke:
