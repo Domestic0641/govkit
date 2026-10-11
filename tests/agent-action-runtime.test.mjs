@@ -175,8 +175,13 @@ test('lost native result, duplicate identity, source drift, malformed records an
  assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
 test('retired operations fail clearly and pure inspection has no session effects',()=>{
+ // This direct, unbridged CLI fixture must not borrow the invoking agent's
+ // call/worktree-bound context or private completion transport.
+ const env={...process.env};
+ delete env.OSGK_PI_ACTION_CONTEXT;
+ delete env.OSGK_PI_CONFIRMATION_TRANSPORT;
  for(const op of ['reset','snapshot','verify-snapshot']) {
-  const x=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame',op],{cwd:fixture,encoding:'utf8'});
+  const x=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame',op],{cwd:fixture,encoding:'utf8',env});
   assert.notEqual(x.status,0);assert.match(x.stderr,/obsolete-confirm-frame-operation/);
  }
  assert.throws(()=>renderControlReturnFooter({frame:null,disposition:{kind:'Complete',workingMode:'governed',reason:'x',recommendedNextAction:'x',authorityEvidence:'fixture'}}));
