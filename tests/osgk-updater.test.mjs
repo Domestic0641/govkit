@@ -9,7 +9,7 @@ import test from 'node:test';
 import {
   BEGIN_MARKER, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, STATE_SCHEMA,
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
-  piCompatibilityRoot, planTransformation, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runTarAttempt,
+  piCompatibilityRoot, planTransformation, prepareInstall, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runTarAttempt,
   runUpdaterCommand, runUpgradeCli, requireGitHubCliVersion, sha256, splitManagedBlock, updaterFailureResult,
   validateArchiveListing, validateInstalledState, validateReleaseManifest,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
@@ -49,7 +49,7 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   assert.equal(value.piCompatibility.loading, 'unobserved');
   assert.match(value.piCompatibilityMessage, /bounded disposition/u);
   const failed=await attachPiCompatibility({status:'prepared',commit:'preserved'},{targetRoot:'/project',inspect:async()=>{throw Error('diagnostic failure');}});
-  assert.equal(failed.status,'prepared');assert.equal(failed.commit,'preserved');assert.equal(failed.piCompatibility.reason,'optional-pi-diagnostic-failed');
+  assert.equal(failed.piCompatibility.schema,'osgk-pi-compatibility-preflight/v3');assert.equal(failed.piCompatibility.status,'indeterminate');assert.equal(failed.piCompatibility.loading,'unobserved');assert.equal(failed.status,'prepared');assert.equal(failed.commit,'preserved');assert.equal(failed.piCompatibility.reason,'optional-pi-diagnostic-failed');
 });
 
 test('prepared outcomes inspect incoming state while already-current inspects the target', () => {
@@ -320,6 +320,58 @@ test('entry unsafe parent is refused without touching its destination', async (t
   await assert.rejects(()=>readFile(join(outside,'extensions/osgk.ts')),{code:'ENOENT'});
 });
 
+
+test('preparation commits ignored managed entries without adopting unrelated ignored files', async (t) => {
+  for (const action of ['install', 'upgrade']) await t.test(action, async (t) => {
+    const root = await mkdtemp(join(tmpdir(), 'osgk-ignored-entry-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const target = join(root, 'target'), bundle = join(root, 'bundle'), entry = '.pi/extensions/osgk.ts';
+    execFileSync('git', ['init', '-q', target]);
+    const git = args => execFileSync('git', ['-C', target, ...args], { encoding: 'utf8' });
+    await put(target, '.gitignore', '.pi/\n');
+    if (action === 'upgrade') {
+      await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', block);
+      await put(target, '.openspec-kit/install-state.json', JSON.stringify(state()));
+    }
+    git(['add', '.']); git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-qm', 'baseline']);
+    await put(target, '.pi/settings.json', 'owner settings');
+    await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, entry, 'entry');
+    await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+    const incoming = manifest([...manifest().managedFiles, { path: entry, source: entry, type: 'regular-file', sha256: digest('entry') }]);
+    const prepare = action === 'install' ? prepareInstall : prepareUpgrade;
+    const prepared = await prepare({ targetRoot: target, bundleRoot: bundle, manifest: incoming, bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
+    t.after(() => rm(prepared.worktree, { recursive: true, force: true }));
+    assert.equal(git(['show', `${prepared.commit}:${entry}`]), 'entry');
+    assert.equal(spawnSync('git', ['-C', target, 'cat-file', '-e', `${prepared.commit}:.pi/settings.json`]).status, 128);
+    git(['merge', '--ff-only', prepared.commit]);
+    assert.equal((await recognizeCurrentState(target)).status, 'recognized');
+    assert.equal(await readFile(join(target, '.pi/settings.json'), 'utf8'), 'owner settings');
+  });
+});
+
+test('upgrade refuses ignored incoming occupancy and unsafe parents in the active target', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-ignored-collision-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const target = join(root, 'target'), bundle = join(root, 'bundle'), outside = join(root, 'outside'), entry = '.pi/extensions/osgk.ts';
+  execFileSync('git', ['init', '-q', target]);
+  const git = args => execFileSync('git', ['-C', target, ...args], { encoding: 'utf8' });
+  await put(target, '.gitignore', '.pi/\n'); await put(target, '.openspec-kit/a.txt', 'old');
+  await put(target, 'AGENTS.md', block); await put(target, '.openspec-kit/install-state.json', JSON.stringify(state()));
+  git(['add', '.']); git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-qm', 'baseline']);
+  await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, entry, 'entry');
+  await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  const incoming = manifest([...manifest().managedFiles, { path: entry, source: entry, type: 'regular-file', sha256: digest('entry') }]);
+  const args = { targetRoot: target, bundleRoot: bundle, manifest: incoming, bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} };
+  await put(target, entry, 'ignored owner');
+  assert.equal(git(['status', '--porcelain']), '');
+  await assert.rejects(() => prepareUpgrade(args), /upgrade-managed-collision/);
+  assert.equal(await readFile(join(target, entry), 'utf8'), 'ignored owner');
+  await rm(join(target, '.pi'), { recursive: true }); await mkdir(outside);
+  await symlink(outside, join(target, '.pi'), process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(() => prepareUpgrade(args), /managed-file-type-drift|active-managed-overlap/);
+  assert.equal(await readFile(join(target, '.openspec-kit/a.txt'), 'utf8'), 'old');
+  assert.equal(git(['worktree', 'list', '--porcelain']).match(/^worktree /gm).length, 1);
+});
 
 test('upgrade checks new entry against committed base and active overlap', async (t) => {
  const root=await mkdtemp(join(tmpdir(),'osgk-entry-base-'));t.after(()=>rm(root,{recursive:true,force:true}));

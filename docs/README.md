@@ -65,6 +65,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Maintain shared command/action assembly, facts, rules, rendering and effects | [Agent action framework reference](../.openspec-kit/docs/agent-action-runtime.md) |
 | Develop the bundled Pi source without mistaking its entry for runtime isolation | [Source Pi extension development](../README.md#source-pi-extension-development) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
+| Qualify Pi integration or handle an older OSGK selection as an agent | [Agent integration runbook](../.openspec-kit/docs/pi-integration-agent.md) |
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
 | Understand governed branches, worktrees, publication, and recovery | [Governed Git lineage guide](../.openspec-kit/docs/governed-git-lineage.md) |
 | Maintain installation, upgrade, and recovery architecture | [Toolkit setup reference](toolkit-setup.md) |

@@ -1,14 +1,14 @@
 # Install or upgrade OSGK
 
 This guide explains how to install or upgrade the OpenSpec Governance Kit
-(OSGK) in a Git repository and qualify its bundled Pi integration.
+(OSGK) in a Git repository with its bundled Pi integration.
 
-The Kit release supplies project workflows, rules and one local Pi extension
-entry. There is no second OSGK Git-package installation or extension version
-choice. Complete the Kit's required Git integration before trusted startup;
-prepared files alone do not prove loading. Older global/local OSGK selections
-need the [one-time transition](#migrate-an-older-osgk-selection-once) before
-project isolation can be claimed.
+The Kit release supplies project workflows, rules and its matching Pi extension.
+Installation and upgrade manage these together in the target project.
+Complete the Kit's required Git integration before trusted startup;
+prepared files alone do not prove loading. If you have an older OSGK selection,
+ask the governing agent to follow the
+[legacy transition](pi-integration-agent.md#one-time-legacy-transition) before startup.
 
 OSGK prepares project installation and upgrade changes in an isolated branch and worktree. It does not directly overwrite the active project branch.
 
@@ -22,7 +22,7 @@ it needs applicable owner authorization. These setup instructions do not grant i
 | Requirement | Current requirement |
 |---|---|
 | Git | Installed and able to inspect the target repository |
-| Node.js | Version 20 or newer |
+| Node.js | Version 20 or newer for the updater; 22.19.0 or newer for Pi 0.84.4 |
 | GitHub CLI | Version 2.99 or newer, with access to the OSGK repository |
 | Archive utility | A `tar` command supporting gzip-compressed archives |
 | OpenSpec | Exact version 1.8.0 |
@@ -32,20 +32,38 @@ it needs applicable owner authorization. These setup instructions do not grant i
 
 | Requirement | Current qualification |
 |---|---|
-| Pi | The project's currently pinned compatible version: 0.84.4 |
-| OSGK Pi extension | One compatible project-bundled source, with managed integrity and actual loading verified; includes session-history integration |
+| Pi | Stable version 0.84.4 or newer with compatible integration interfaces |
+| OSGK Pi extension | Installed automatically with the project's Kit; loads after project trust |
 | Project protocol | Compatible with the extension's declared OSGK protocol |
-| Project trust | Approved for the exact project/worktree |
-| Paseo | Used for the currently documented Pi-through-Paseo host route; not a universal project installation prerequisite |
+| Project trust | Accept Pi's trust prompt for the intended project/worktree |
+| Paseo | Workspace manager for the documented automatic Pi host route |
+| OpenAI sign-in | Sign in to OpenAI Codex through Pi to use automated reviews |
 
-**There is no separate Pi Bridge or “native integration” component to install.** The OSGK extension already includes the mechanism for writing OSGK's custom records into Pi's session history. The installation check concerns whether the extension is actually loaded and working on the intended host.
+The bundled extension writes OSGK activity records into Pi's session history.
+Use Pi's normal `/login` flow to sign in for automated reviews. Keep credentials
+in Pi's account configuration.
 
-Isolated Stage 1 model execution still requires compatible `openai-codex`
-authentication. OSGK supplies no web tools; optional research tooling remains
-independently selected. Never put credentials in project files or copy them
-between worktrees.
+Paseo manages workspaces and hosts Pi for the documented automatic route.
+OSGK's Git installation can also be prepared outside Paseo. Qualify the actual
+project and session placement before relying on automatic Governance.
 
-Paseo is a workspace manager. OSGK's native Git workflow does not universally require it. However, the published automatic Governance delivery evidence is associated with the Pi-through-Paseo route. Do not infer full standalone Pi qualification from the absence of a hard Paseo identity requirement in the code.
+### Recommended: web research
+
+For project research, consider [Pi Web Access](https://github.com/nicobailon/pi-web-access)
+or another trusted extension of your choice. To install Pi Web Access locally,
+run this from the intended project folder:
+
+```sh
+pi install -l npm:pi-web-access
+```
+
+The `-l` flag selects a project-local installation. See
+[Pi's package instructions](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md)
+for package scope and trust. Choose a version compatible with your installed Pi.
+This is an optional user-selected package installation, separate from the Kit
+updater. Automated reviewers retain their restricted repository-read tools.
+When required external research is unavailable, the agent reports the gap and
+uses the eligible research or advisory route.
 
 ## Check and prepare prerequisites
 
@@ -76,7 +94,9 @@ Run:
 
 `node --version`
 
-The major version must be at least 20.
+The Kit updater requires Node.js 20 or newer. For the Pi 0.84.4 integration in
+this guide, use Node.js 22.19.0 or newer, as required by that baseline Pi package. Later Pi releases must also satisfy
+their own Node.js requirements.
 
 If Node.js is absent or older, use the [official Node.js installation guidance](https://nodejs.org/en/download) to install a supported version, reopen the terminal and recheck.
 
@@ -140,30 +160,30 @@ The target must be a Git repository with:
 
 Uncommitted project-owned changes can remain, but managed drift stops the updater.
 
-For a new repository, establish the repository and remote before invoking the updater. The remote repository must already exist.
+For a new project, create a Git repository, link it to its GitHub remote and
+make an initial commit before running the updater. The remote repository must
+already exist.
 
-### Step 7 — Check Pi when automatic integration is intended
+### Step 7 - Check Pi
 
 Run:
 
 `pi --version`
 
-The inspected protocol requires Pi `0.84.4`.
+Pi must be a stable release at or above `0.84.4`. Required integration interfaces
+must remain compatible.
 
-If Pi is absent, the npm route for the pinned runtime is:
+If Pi is absent, the npm route for the minimum baseline is:
 
 ```sh
 npm install --global --ignore-scripts @earendil-works/pi-coding-agent@0.84.4
 pi --version
 ```
 
-This is a separately authorized global package operation, not an updater effect. If the version differs, do not assume compatibility merely because the extension loads.
+This is a separately authorized global package operation, not an updater effect. Later stable versions are eligible; the agent retains the required compatibility checks.
 
-The project-specific compatibility check below distinguishes bundled source
-preparation from actual loading and identifies limitations; it does not select
-another OSGK extension release.
-
-If Paseo manages the session, its installed and active host route must also be qualified. The inspected host route uses Paseo `0.8.0`. OSGK does not prescribe installing Paseo for users who only need the project Kit or a native Git workflow.
+Paseo uses its normal update mechanism. OSGK checks the actual workspace and
+startup route rather than requiring one exact Paseo version.
 
 ## Install OSGK in a project
 
@@ -171,7 +191,8 @@ Use the fresh installation procedure only when the target does not already have 
 
 ### Prepare a new target repository
 
-For a new project, a typical Bash sequence is:
+Create a Git repository for the new project, link it to its existing GitHub
+remote and make an initial commit:
 
 ```sh
 mkdir my-project
@@ -287,171 +308,18 @@ node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') upgrade `
 
 This route handles recognized predecessor installations. It does not silently repair arbitrary managed drift or unknown predecessor state.
 
-## Configure the Pi extension
+## Start Pi in the project
 
-Complete this section after the Kit installation or upgrade is integrated into
-the intended project. The extension provides [automatic Governance, isolated
-Stage 1 and progress guidance](../pi/package/README.md); no separate Pi Bridge
-installation is needed.
+1. After integrating the Kit, open the intended project/worktree in Paseo and
+   start Pi there through the normal supported host route.
+2. If Pi asks whether to trust that project folder, review and accept its normal
+   trust prompt for the intended folder. Project code loads after trust.
+3. The project's bundled extension supplies OSGK's automatic guidance. If Pi
+   reports an integration problem or an older OSGK selection, ask the governing
+   agent to follow the [integration runbook](pi-integration-agent.md).
 
-OSGK includes its Pi extension in the Kit release. For ordinary project use, you do not install a separate OSGK Pi Git package or choose another extension version.
-
-Normal Kit installation or upgrade supplies `.pi/extensions/osgk.ts`, which
-loads `.openspec-kit/pi/package/extensions/index.ts` from that same checkout. Different projects can use their own Kit releases. A repository without OSGK does not receive these tools or automatic instructions through another project's local entry. Existing global OSGK selections need the one-time transition below before that isolation can be claimed.
-
-### Check the installed integration
-
-1. From the intended integrated project/worktree, run the installed read-only compatibility preflight:
-
-   ```sh
-   node .openspec-kit/bin/pi-compatibility-preflight.mjs
-   ```
-
-2. Check the supported Pi version, protocol, managed local entry and extension-source integrity. Prepared files are not proof that a session loaded them.
-3. Follow the reported absent/unsupported Pi, drift, legacy-selection conflict or indeterminate condition. Do not install another OSGK Git package as an automatic workaround.
-
-The check changes no packages, trust, settings or sessions. Successful Kit
-installation can still leave automatic integration unqualified. Use `--json`
-for the same diagnostic result in machine-readable form.
-
-### Trust and verify the intended project
-
-1. Before approved startup, resolve the applicable project trust decision using normal Pi controls and the approved exact folder scope. Project extension code executes with Pi's privileges; do not silently trust a parent directory or change global defaults.
-2. Interactive Pi may ask for trust. Noninteractive Pi/Paseo startup needs appropriate previously approved trust or a separately approved supported override. A fresh worktree may need its own qualification even though the entry is tracked.
-3. After Kit integration and with required authority, start or reload only the
-   intended session. Qualify actual startup, effective OSGK source provenance,
-   complete loaded-resource inventory and conflict diagnostics. Where hosting
-   RPC cannot expose the complete inventory, qualification may pair it with a
-   public native SDK load under demonstrably equivalent configuration. State
-   the two process boundaries and any unresolved instance/legacy-selector
-   evidence; one effective tool name cannot prove uniqueness. This is a bounded
-   qualification method, not a recurring SDK step for every installation.
-   Consequential hook behavior stays unresolved until a separately approved
-   faithful check if no-model evidence cannot establish it.
-4. Qualify applicable native session/history and Governance source binding. The checkout supplies runtime helpers and policies; selecting an extension path does not prove instruction delivery or revive earlier determinations.
-
-A running session does not automatically replace its loaded extension when project files change. Source or session changes require the existing requalification route, not hot reload assumptions.
-
-### Optional web research
-
-OSGK installs and registers no web-search or web-reading tools. For exploration and current external research, we recommend a trusted Pi web-access extension suited to your project. `pi-web-access` is one possible choice, not a requirement; another supported extension/provider may be appropriate.
-
-Web access is optional for ordinary Governance. If material current evidence is required but unavailable, the agent must disclose the gap and use the eligible research/advisory route. Isolated Stage 1 does not automatically inherit project web extensions. Its model/provider authentication remains a separate requirement.
-
-### Migrate an older OSGK selection once
-
-Migrate one expressly named host/Pi configuration identity and participating project set at a time. Inventory only designated projects and applicable Pi configuration locations; do not indiscriminately search private repositories. Preserve unrelated packages, settings, credentials and trust. Use supported Pi diagnostics and package management, not a migration database, automatic host crawler or new version-selection service. An incomplete transition is incomplete even if some project upgrades succeeded.
-
-Do not start a bundled extension beside an active legacy OSGK copy. Do not assume running sessions change loaded code after file updates or that earlier native/source evidence remains applicable. Older Kit versions retain the documented manual Governance route when automatic integration is unavailable; disclose its missing automatic delivery/session continuity.
-
-### Inventory the designated host and projects
-
-Actor: operator or agent with authorized diagnostic access; no model/session/package/trust effects.
-
-For one designated project and Pi agent directory, collect bounded structured
-output without loading resources:
-
-```sh
-node .openspec-kit/bin/pi-compatibility-preflight.mjs --cwd "<project-root>" --agent-dir "<Pi-agent-directory>" --json
-```
-
-The result identifies intended source/protocol, observed Pi version, applicable
-settings paths, identifiable legacy package refs/direct resources, conditional
-filter dependencies, conventional clone presence and configured-only trust.
-It reports unknown aliases, launch inheritance, running sessions and dependents
-as limitations, not absent. If an identified clone directory is present, use
-read-only Git inspection in that exact designated directory to establish its
-actual commit/ref; the declared package ref and directory presence are not
-proof of installed bytes. Gather only the participating projects and sessions
-named by the owner; do not turn the remaining inventory into a private scan.
-
-1. Identify host, Pi user/configuration identity, Pi and applicable Paseo versions and designated project/worktree roots.
-2. Inspect supported package/configuration diagnostics for global OSGK package entries, exact source/ref/clone, direct global extensions and known launch-time `-e` selections. Inspect project `.pi/settings.json` pins, direct paths, filters and autoload state. A package entry suppressed by an effective filter is not automatically an active duplicate, but remains a migration dependency. Classify every project declaration, including `autoload:false` deltas, against its matching global package identity. Without that base Pi 0.84.4 may resolve the declaration as a project package and acquire a missing clone. Record exact removal/replacement before trusted startup following global removal. Distinguish global package selections from independently configured paths and auto-discovered global OSGK extension files: package removal does not remove those selectors. Unknown inheritance or launch state remains unknown.
-3. Inspect designated projects' installed Kit versions/protocols and source-development exceptions. Identify every known project still relying on the global old extension.
-4. Record applicable exact-worktree trust conditions and known active/resumed sessions that may retain old loaded sources, without reading unrelated transcripts or credentials.
-5. Classify: unrelated projects that should lose OSGK exposure; bundled-ready projects; projects needing a Kit upgrade; source worktrees needing deduplication; unknown/unsupported configurations needing disposition.
-
-Expected result: exact known selections, dependents and limitations, not a claim of complete machine discovery. If configuration identity, dependent projects or actual source cannot be established, stop cutover and present the missing decision.
-
-### Prepare participating projects
-
-1. Wait for the new Kit release's normal independent review, acceptance and release gates, or use an expressly approved exact reviewed local-candidate route.
-2. Install/upgrade each participating project through the [ordinary installation or upgrade procedure](#install-osgk-in-a-project) and reviewed Git integration, producing managed local entry/source.
-3. Refuse user-owned local-entry collisions, including incoming paths absent from old manifests; preserve unrelated `.pi/settings.json` and extension content.
-4. Report prepared files separately from safe activation. A competing inherited legacy selection keeps loading qualification outstanding.
-
-Expected result: independently verified project checkpoints, not host cutover. Failure preserves the ordinary install/upgrade residual/recovery facts; do not switch to arbitrary branch/worktree creation.
-
-### Obtain one bounded cutover approval
-
-Before effects, disclose in one approval request:
-
-- Exact global OSGK package entry/source/ref and removal effect; exact local entries/paths/filter deltas to retire with it before restart, preserving other content.
-- Exact independently configured global OSGK paths or auto-discovered files requiring approved disablement/removal, their ownership and other-project dependencies, supported configuration/file action, residual dependencies and consequences if the sequence is incomplete. Unresolved ownership or dependency scope blocks completed migration; no automatic filesystem cleanup.
-- Designated projects and their resulting Kit versions/source paths; source-development exceptions; every known old dependent and its agreed disposition.
-- Sessions to quiesce/stop/reload/restart and potential interruption; unresolved exact-worktree trust and exact trust scope.
-- Projects temporarily losing automatic integration; expected resulting single selections.
-- Verification observations, resource/model/network/package/credential effects, limits, cleanup and recovery.
-
-One exact approval may cover the disclosed routine sequence for that host. Silence, planning approval, a successful Kit upgrade or package access grants none of these effects. If removing a global entry would break an unconverted project, preserve exact incomplete state and request informed disposition rather than silently keep duplicates or remove it.
-
-### Carry out the approved cutover
-
-1. Finish agreed project installations/upgrades before global removal.
-2. Quiesce approved sessions before changing their extension environment.
-3. Remove or deliberately replace approved legacy project pins/direct paths and filter-only package deltas that would become project package selections without their global base. Reconcile source development to one qualified local entry; preserve unrelated settings.
-4. After accounting for dependents and obtaining exact removal authority, use
-   supported Pi management for the identified global OSGK package. For the
-   canonical legacy Git identity, the command is:
-
-   ```sh
-   pi remove git:github.com/Domestic0641/openspec-governance-kit
-   ```
-
-   Do not guess this command for an unidentified source/ref. Removal may affect
-   other projects and does not remove independently configured extension paths.
-   Do not restart affected sessions between dependent configuration changes.
-5. Separately disposition identified global OSGK files/configured paths and known launch selections through only their exact approved supported configuration/file actions. Establish ownership/dependencies first and preserve unrelated extensions/files. Package removal does not remove these selectors; unresolved ownership or dependencies keep migration incomplete.
-6. Confirm each participating project has one intended bundled entry and no known active competing OSGK selection. Unknown effective selection stays indeterminate.
-7. Resolve only approved exact-worktree trust through normal controls, never broaden parent trust/global defaults silently.
-8. Restart/reload only approved sessions and requalify actual loaded source plus native session/source binding; do not silently reuse old evidence.
-9. Inspect the designated unrelated repository for absence of OSGK registration/automatic injection/missing-Kit failure.
-10. Record actual configuration/package/Git/session outcomes, residual dependencies, partial effects and unsupported cases.
-
-The sequence is not globally atomic. Any uncertain operation requires inspection before further action; do not blindly retry or automatically compensate.
-
-### Verify the observed transition
-
-Observe and preserve actual startup and effective OSGK source provenance,
-complete loaded-resource inventory, identity/cardinality, conflict diagnostics,
-version, trust and effective selection for the cases below. Where hosting RPC
-cannot enumerate resources, pair actual host provenance with a public native
-SDK load only under qualified equivalent configuration. Identify direct versus
-cross-process evidence and retain unresolved instance, selector, skipped-package
-or unequal-input limits; the matched SDK array is not direct host introspection.
-Do not require this SDK method on every ordinary installation. A single visible tool name is corroboration only: Pi can retain conflicting loaded instances behind one effective tool entry. Existing sessions remain unqualified until their approved restart/reload and source/session checks. If no-model diagnostics cannot establish consequential hook behavior, retain the limitation until a separately approved smallest faithful model-bound check; add no permanent census or instrumentation.
-
-Verify:
-
-1. Fresh bundled project: own source, no separate OSGK Git package, no OSGK web tools.
-2. Two Kit versions on one host: respective source paths without substitution.
-3. Designated unrelated repository: no OSGK tools/automatic instructions from this integration.
-4. Existing migration: qualified dependents, identified old selection removed, one new effective source.
-5. Source worktree: one deliberately selected local source qualified by exact checkout/protocol/dependencies and host evidence without fabricated consumer installed state; stable-governing/test-source boundary and consumer integrity retained.
-6. New worktree: tracked local entry present, explicit trust, no second package clone.
-7. Approved resume/reload: no silent incompatible old source/session reuse.
-
-Combine observations when one approved fixture/host journey faithfully covers several claims. No broad model-evaluation matrix is justified. Deterministic fixtures cannot prove live host loading or migration elsewhere. Missing required observation leaves its claim unresolved.
-
-### Recover from an incomplete transition
-
-1. Inspect actual project files/settings, Git state, installed package state, trust and session status before further effects; retain completed verified project upgrades and unrelated work.
-2. Do not repeat uncertain package/session operations or automatically reinstall global OSGK. Global restoration can re-expose unrelated repositories.
-3. Request new exact authority before restoring a specified former selection, explaining effects on dependent/unrelated projects and verification.
-4. Where automatic integration is unavailable, report limitation and the [manual Governance route](#manual-confirmation-and-recovery) without equivalence or continuity claims.
-5. Reenter normal install/upgrade only once its own prerequisites hold. Record unresolved host/project states explicitly rather than call rollback/migration successful.
-
-After successful one-time cutover, future Kit upgrades update ordinary local managed files. They do not repeatedly administer global packages, trust, sessions or host inventory.
+After an upgrade, use a fresh or properly reloaded session so the updated
+extension can take effect. The governing agent handles integration problems.
 
 ## Preview installation or upgrade
 
@@ -485,7 +353,7 @@ Unsupported or malformed installed state requires a qualified manual migration. 
 
 Resolve against the exact installed protocol and managed inventory. Do not
 install another OSGK package as a workaround. Files alone do not prove loading;
-legacy conflicts follow the controlled transition above.
+ask the governing agent to follow the [integration runbook](pi-integration-agent.md).
 
 **Extension load failure**
 

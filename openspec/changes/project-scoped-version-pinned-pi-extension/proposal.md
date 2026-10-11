@@ -1,6 +1,6 @@
 ## Why
 
-Installing OSGK currently requires a second, user-global Pi extension selection. That selection couples unrelated repositories and can mismatch projects using different Kit releases; bundling the existing extension makes each project's Kit the single version choice.
+At the original planning baseline, installing OSGK required a second, user-global Pi extension selection. That selection couples unrelated repositories and can mismatch projects using different Kit releases; bundling the existing extension makes each project's Kit the single version choice.
 
 ## What Changes
 
@@ -10,6 +10,8 @@ Installing OSGK currently requires a second, user-global Pi extension selection.
 - Replace separate package-tag recommendations with bundled-source integrity, host compatibility and truthful loading diagnostics.
 - Provide one-time, explicitly authorized legacy selection migration and recovery. Kit file installation never silently administers global packages, trust or running sessions.
 - Preserve automatic per-input Governance, native action/Bash/session integration, progress guidance and bounded Stage 1 review without web.
+- Use Pi 0.84.4 as the minimum, admit compatible later releases through the existing protocol/source/session checks, and report actual incompatible interfaces rather than exact-version mismatches.
+- Make the normal human guide cover the Pi-integrated setup; keep diagnostics and legacy transition/recovery in one distributed agent runbook.
 
 ## Capabilities
 
@@ -24,6 +26,7 @@ None. This changes existing distribution and integration contracts rather than a
 - `toolkit-upgrade`: safely add/update the entry, protect incoming new paths, and report bundled compatibility.
 - `openspec-runtime-integration`: project-local source identity, optional independent web, truthful diagnostics and web-free Stage 1.
 - `governed-review`: remove mandatory sanctioned web from OSGK profiles while retaining selection, containment and manual fallback safeguards.
+- `agent-action-runtime`: minimum Pi eligibility with retained native-context, history and workspace safeguards.
 - `release-readiness`: bind bundled extension/protocol to the Kit asset rather than prepare a separate Git-package recommendation.
 
 ## Impact
@@ -40,6 +43,17 @@ The complete owner-visible explanation approved on October 10, 2026 is preserved
 
 Authorized sequence: qualify OpenSpec and existing Paseo placement; scaffold and author only this change's first plan/support; validate; create `initiate:` checkpoint; automatically enter Plan Review. Excluded: implementation, package acquisition/removal, settings/trust changes, model dispatch except separately qualified review authority, session operation, release and publication. Plan Review still owns its reviewer-selection decision. No reviewer pair is selected by this plan.
 
+### Approved correction on October 11, 2026
+
+After the completed delivery review and guide feedback, the owner approved the
+minimum-version policy with retained compatibility guards. The same correction
+addresses the requested normal human setup and agent-owned integration/migration
+guidance, as qualified in findings.md under PSP-CR-H-02 through -04. Keep the
+standalone outcome and all prior safety boundaries. Change Update returns to
+Plan Review before qualified Execute and the originating Change Review. This
+approval grants no global upgrade, download, credential, real-model, host-session,
+publication or completion effect. Original approvals and evidence remain history.
+
 ## Evidence and Acceptance Plan
 
 Primary real-use scenario: an owner installs or upgrades one project through the normal verified Kit route, then a separately approved trusted Pi-through-Paseo startup loads that project's bundled source exactly once. The owner does not perform a second OSGK package installation. Later observations extend this to a second Kit version, an unrelated repository and one bounded legacy-host transition.
@@ -54,7 +68,7 @@ Extend existing distribution/updater/release fixtures only for the incoming entr
 
 ### Automated Evidence 3: Compatibility diagnostics remain read-only and truthful
 
-Focused preflight cases cover absent/unsupported Pi, correct source, missing/drifted entry or extension, identifiable legacy global/local/direct-path conflicts, malformed/unknown configuration and no live evidence. Expected: source/configuration readiness is distinct from loading; no install/downgrade workaround, package/trust write or false positive. Unsupported unknown selection stays indeterminate. Include an `autoload:false` delta both with and without its matching global base: the orphan is a residual project-package selection, not harmless disabled configuration. Distinguish recognized installed-consumer integrity from exact source-development qualification without consumer state; neither fabricate release identity nor universally bypass consumer integrity.
+Focused preflight cases cover absent Pi, below-minimum/malformed versions, eligible newer versions and incompatible protocol/API state, correct source, missing/drifted entry or extension, identifiable legacy global/local/direct-path conflicts, malformed/unknown configuration and no live evidence. Expected: source/configuration readiness is distinct from loading; no install/downgrade workaround, package/trust write or false positive. Unsupported unknown selection stays indeterminate. Include an `autoload:false` delta both with and without its matching global base: the orphan is a residual project-package selection, not harmless disabled configuration. Distinguish recognized installed-consumer integrity from exact source-development qualification without consumer state; neither fabricate release identity nor universally bypass consumer integrity.
 
 ### Automated Evidence 4: Non-web isolated-review safeguards survive
 
@@ -63,7 +77,12 @@ Reuse the existing adapter fixture for exact owner-selected supported pair, prov
 ### Automated Evidence 5: Supported startup loads the bundled source
 
 This claim needs separately authorized host observation, not a deterministic
-fixture. For Pi 0.84.4/Paseo 0.8.0, pair actual startup and effective OSGK tool
+fixture. Pi 0.84.4 is the minimum baseline; requalify the revised runtime contract
+at that baseline and one available newer stable Pi version. Reuse unchanged
+isolation/migration evidence for its exact conditions. No version matrix or
+universal future compatibility is claimed. Paseo's observed versions are not
+an exact host pin; qualify its actual workspace/startup contract. Pair actual
+startup and effective OSGK tool
 `sourceInfo` with the public native SDK's complete extension inventory and
 loader diagnostics under qualified equivalent inputs, following design.md and
 planning-context.md “Paired loading proof realization.” Record trust, settings,
@@ -83,11 +102,11 @@ Separately authorized observations compare two participating projects/worktrees 
 
 ### Human Acceptance 1: One integrated installation journey
 
-After stable Change Review, the owner uses or inspects the demonstrated normal install/upgrade and startup journey. Expected: no second OSGK extension download/version choice, understandable trust/loading limitations, and a practical operator experience. Earlier planning approval is not acceptance.
+After stable Change Review, the owner uses or inspects the demonstrated normal install/upgrade and startup journey. Expected: the Kit supplies its matching extension, the normal guide covers the Pi-integrated path and ordinary trust prompt, users can update compatible harnesses, optional web research is understandable, and detailed diagnostics belong to the agent. Earlier planning approval is not acceptance.
 
 ### Human Acceptance 2: Bounded migration and recovery are practical
 
-After stable Change Review, present pre/post inventory and one approved observed or safely representative transition, including preserved unrelated settings and any unconverted projects. Expected: understandable cutover/recovery, grouped routine approval rather than per-command ceremony, no hidden global change or interruption. An unresolved migration cannot be presented as completed.
+After stable Change Review, present pre/post inventory and one approved observed or safely representative transition, including preserved unrelated settings and any unconverted projects. Expected: an agent can follow the dedicated canonical runbook and present understandable grouped approval/results, preserved unrelated resources and explicit recovery/remaining-session limits; the normal new-user guide does not require the legacy procedure. An unresolved migration cannot be presented as completed.
 
 ### Proof Method Gate
 

@@ -89,7 +89,7 @@ Pi 0.84.4 is qualified only in a trusted repository with ready
 extension. Consumer managed-state integrity or the documented exact
 [source-development route](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
 qualifies intended source; files alone do not qualify loading. Follow the
-[canonical installation guide](../docs/install-or-upgrade.md#configure-the-pi-extension)
+[canonical installation guide](../docs/pi-integration-agent.md)
 for setup and legacy transition. `stage-1-reviewer` accepts the
 same sixteen combinations as Codex: `gpt-5.6-luna`, `gpt-5.6-terra`,
 `gpt-5.6-sol`, or `gpt-6-astra`, each with low, medium, high, or xhigh

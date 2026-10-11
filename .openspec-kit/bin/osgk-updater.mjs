@@ -337,6 +337,23 @@ async function activeManagedOverlap(targetRoot, state, manifest) {
   return [...new Set(overlap)].sort();
 }
 
+function commitPreparedWorktree(worktree, manifest, message) {
+  const owned = [...new Set([STATE_PATH, 'AGENTS.md', ...manifest.managedFiles.map(({ path }) => path)])].sort();
+  const proposed = statusPaths(worktree);
+  if (proposed.length) git(worktree, ['add', '--', ...proposed]);
+  // Ignore rules do not remove exact manifest destinations from the approved
+  // payload. Only these owned paths may bypass them, never unrelated resources.
+  git(worktree, ['add', '--force', '--', ...owned]);
+  const staged = git(worktree, ['diff', '--cached', '--name-only', '-z']).stdout.split('\0').filter(Boolean).sort();
+  const allowed = new Set([...proposed, ...owned]);
+  if (staged.some((path) => !allowed.has(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
+  git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', message]);
+  const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+  const committed = git(worktree, ['ls-tree', '-r', '--name-only', '-z', commit, '--', ...owned]).stdout.split('\0').filter(Boolean).sort();
+  if (canonicalize(committed) !== canonicalize(owned)) throw coded('prepared-inventory-mismatch');
+  return { commit, changedPaths: staged };
+}
+
 export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, branchName }) {
   targetRoot = await realpath(targetRoot);
   const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
@@ -357,6 +374,13 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   }
   const overlap = await activeManagedOverlap(targetRoot, recognition.state, manifest);
   if (overlap.length) throw coded('active-managed-overlap', { paths: overlap });
+  // Ignored untracked paths are invisible to Git status and to a new worktree.
+  // Inspect the active checkout, including each parent, before preparing writes.
+  for (const entry of manifest.managedFiles) {
+    if (!oldPaths.has(entry.path) && await noFollowFile(targetRoot, entry.path)) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+  }
   let topology = null;
   try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/upgrade-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
@@ -368,13 +392,7 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
   try {
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration });
-    const proposedPaths = statusPaths(worktree);
-    git(worktree, ['add', '--', ...proposedPaths]);
-    const staged = git(worktree, ['diff', '--cached', '--name-only']).stdout.trim().split(/\r?\n/u).filter(Boolean).sort();
-    if (staged.some((path) => !proposedPaths.includes(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
-    const changedPaths = staged;
-    git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`]);
-    const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`);
     return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, operation: applied.operation };
   } catch (error) {
     error.worktree = pathToFileURL(worktree).href;
@@ -399,10 +417,7 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
   git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
   try {
     await applyInstallation({ targetRoot: worktree, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration });
-    const changedPaths = statusPaths(worktree);
-    git(worktree, ['add', '--', ...changedPaths]);
-    git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', `chore: install OpenSpec Governance Kit ${manifest.release.tag}`]);
-    const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: install OpenSpec Governance Kit ${manifest.release.tag}`);
     return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology };
   } catch (error) { error.worktree = pathToFileURL(worktree).href; error.branch = branch; throw error; }
 }
@@ -510,7 +525,7 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
 export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
   let piCompatibility;
   try { piCompatibility = await inspect({ cwd: targetRoot }); }
-  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v2', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
+  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v3', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
   return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
 }
 

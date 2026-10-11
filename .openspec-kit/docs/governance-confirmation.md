@@ -36,7 +36,7 @@ Branch names, generated instructions, recorded history and successful validation
 
 The Kit supplies `.pi/extensions/osgk.ts` and its compatible implementation in
 that checkout; no separate OSGK package or bridge is required. Follow the
-[canonical setup and legacy transition](install-or-upgrade.md#configure-the-pi-extension).
+[agent integration qualification and legacy transition](pi-integration-agent.md).
 Recognized consumer integrity or the exact source-development route qualifies
 intended source. Actual loaded-extension inventory, trust and applicable native
 source/session checks remain separate: correct files or one effective tool name

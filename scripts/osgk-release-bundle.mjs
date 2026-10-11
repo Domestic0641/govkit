@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { BEGIN_MARKER, COMPATIBILITY_SCHEMA, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, sha256, validateReleaseManifest } from '../.openspec-kit/bin/osgk-updater.mjs';
 
+import { MINIMUM_PI_VERSION } from '../.openspec-kit/lib/pi-version.mjs';
+
 export const SUPPORTED_COMPATIBILITY_TAGS = [
   'v0.3.0', 'v0.4.0', 'v0.5.0', 'v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.2.0', 'v1.3.0', 'v1.4.0',
   'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.7.0',
@@ -29,7 +31,7 @@ function run(root, args, allowFailure = false) {
 function text(root, args) { return run(root, args).stdout.toString('utf8').trim(); }
 function blob(root, commit, path) { return run(root, ['show', `${commit}:${path}`]).stdout; }
 
-const PI_SURFACES = ['package.json', '.pi/extensions/osgk.ts', '.openspec-kit/pi/package/extensions', '.openspec-kit/config/pi-isolated-review-protocol.json', '.openspec-kit/lib/pi-bundled-source.mjs'];
+const PI_SURFACES = ['package.json', '.pi/extensions/osgk.ts', '.openspec-kit/pi/package/extensions', '.openspec-kit/config/pi-isolated-review-protocol.json', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
 const PROTOCOL_PATH = '.openspec-kit/config/pi-isolated-review-protocol.json';
 
 function validatePredecessorIdentity(root, predecessorTag, predecessorCommit) {
@@ -46,18 +48,19 @@ export function validatePiReleaseBinding(root, { predecessorTag, predecessorComm
   if (!/^v\d+\.\d+\.\d+$/u.test(candidateTag ?? '')) throw coded('release-tag-required');
   validatePredecessorIdentity(root, predecessorTag, predecessorCommit);
   const changed = text(root, ['diff', '--name-only', predecessorCommit, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
-  const required = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs'];
+  const required = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   for (const path of required) {
     if (run(root, ['cat-file', '-e', `${sourceCommit}:${path}`], true).status !== 0) throw coded('pi-release-binding-mismatch', { path });
   }
-  validateBundledContract(JSON.parse(blob(root, sourceCommit, PROTOCOL_PATH)), blob(root, sourceCommit, required[0]).toString('utf8'), blob(root, sourceCommit, required[2]).toString('utf8'));
+  validateBundledContract(JSON.parse(blob(root, sourceCommit, PROTOCOL_PATH)), blob(root, sourceCommit, required[0]).toString('utf8'), blob(root, sourceCommit, required[2]).toString('utf8'), blob(root, sourceCommit, required[4]).toString('utf8'));
   return { changed: Boolean(changed.length), candidateTag, predecessorTag, predecessorCommit, entry: required[0], source: required[2] };
 }
 
-function validateBundledContract(protocol, entry, extension) {
-  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v3' || protocol.contractRevision !== 'osgk-bundled-review-v3'
-    || protocol.piVersion !== '0.84.4' || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])
+function validateBundledContract(protocol, entry, extension, versionGuard) {
+  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v4' || protocol.contractRevision !== 'osgk-bundled-review-v4'
+    || protocol.minimumPiVersion !== MINIMUM_PI_VERSION || protocol.piVersion !== undefined || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])
     || protocol.extension?.entry !== '.pi/extensions/osgk.ts' || protocol.extension?.source !== '.openspec-kit/pi/package/extensions/index.ts'
+    || !versionGuard.includes(`export const MINIMUM_PI_VERSION = '${protocol.minimumPiVersion}';`)
     || protocol.plugin !== undefined || entry.replaceAll('\r\n', '\n') !== 'export { default } from "../../.openspec-kit/pi/package/extensions/index.ts";\n'
     || !extension.includes(`const PROTOCOL_SCHEMA = "${protocol.schema}";`) || !extension.includes(`const PROTOCOL_REVISION = "${protocol.contractRevision}";`)) {
     throw coded('pi-release-binding-mismatch');
@@ -65,7 +68,7 @@ function validateBundledContract(protocol, entry, extension) {
 }
 
 export async function validateBundledPiAsset(manifest, staging) {
-  const paths = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs'];
+  const paths = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   const bytes = [];
   for (const path of paths) {
     const entry = manifest.managedFiles.find(({ source, path: target }) => source === path && target === path);
@@ -74,7 +77,7 @@ export async function validateBundledPiAsset(manifest, staging) {
     if (sha256(value) !== entry.sha256) throw coded('release-source-entry-invalid', { path });
     bytes.push(value.toString('utf8'));
   }
-  validateBundledContract(JSON.parse(bytes[1]), bytes[0], bytes[2]);
+  validateBundledContract(JSON.parse(bytes[1]), bytes[0], bytes[2], bytes[4]);
   return manifest;
 }
 

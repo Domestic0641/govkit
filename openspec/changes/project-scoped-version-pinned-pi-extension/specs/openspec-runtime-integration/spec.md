@@ -11,7 +11,7 @@
 ## ADDED Requirements
 
 ### Requirement: Project-local Pi discovery remains independent from OpenSpec selection
-Current Pi compatibility SHALL require the supported host runtime, authoritative Kit/extension source qualified either through recognized consumer managed-state integrity or the documented exact OSGK source-development route, and a real trusted fresh-session discovery observation. OSGK SHALL use Pi's ordinary project-local resource mechanism and the existing shared `.agents/skills` discovery rather than duplicate `.pi/skills`, change `selectedTools` for symmetry or introduce a provider wrapper. Unsupported project resource loading SHALL remain a reported limitation. OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never infer or substitute a provider, and SHALL NOT disable unrelated user-global providers. Historical evidence SHALL remain limited to its recorded source/version/configuration.
+Current Pi compatibility SHALL admit stable Pi versions at or above 0.84.4 and require compatible integration interfaces and the supported host runtime, authoritative Kit/extension source qualified either through recognized consumer managed-state integrity or the documented exact OSGK source-development route, and a real trusted fresh-session discovery observation. OSGK SHALL use Pi's ordinary project-local resource mechanism and the existing shared `.agents/skills` discovery rather than duplicate `.pi/skills`, change `selectedTools` for symmetry or introduce a provider wrapper. Unsupported project resource loading SHALL remain a reported limitation. OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never infer or substitute a provider, and SHALL NOT disable unrelated user-global providers. Historical evidence SHALL remain limited to its recorded source/version/configuration. Numeric version eligibility SHALL NOT establish API compatibility or observed loading. Required interface/protocol/source/session failures SHALL remain explicit without version-specific adapters or automatic host upgrades.
 
 #### Scenario: A qualified source checkout lacks consumer installation state
 - **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
@@ -38,7 +38,7 @@ Current Pi compatibility SHALL require the supported host runtime, authoritative
 - **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
 
 ### Requirement: Bundled Pi diagnostics separate source preparation from loading
-The read-only compatibility preflight SHALL use the installed consumer Kit's recognized managed local entry and extension source as intended identity, distinguish the documented exact OSGK source-development qualification when consumer installation state is absent without a universal integrity bypass, retain supported Pi/protocol/profile checks, and distinguish configuration/source integrity from observed loading and session/runtime qualification. It SHALL report missing or drifted managed resources, absent or unsupported Pi, identifiable conflicting legacy global/local/direct-path selections, and unknown or malformed effective configuration without claiming readiness it cannot establish. Correct files alone SHALL NOT establish actual startup, trust or loaded source. Ordinary consumers SHALL require no separate OSGK Git-package release. Diagnostics SHALL NOT install, upgrade, downgrade, remove, authenticate, credential, trust, modify settings or launch a session.
+The read-only compatibility preflight SHALL use the installed consumer Kit's recognized managed local entry and extension source as intended identity, distinguish the documented exact OSGK source-development qualification when consumer installation state is absent without a universal integrity bypass, retain the minimum stable Pi version and protocol/profile checks, and distinguish configuration/source integrity from observed loading and session/runtime qualification. It SHALL report missing or drifted managed resources, absent or unsupported Pi, identifiable conflicting legacy global/local/direct-path selections, and unknown or malformed effective configuration without claiming readiness it cannot establish. Correct files alone SHALL NOT establish actual startup, trust or loaded source. Ordinary consumers SHALL require no separate OSGK Git-package release. Diagnostics SHALL NOT install, upgrade, downgrade, remove, authenticate, credential, trust, modify settings or launch a session.
 
 #### Scenario: Files are prepared but startup is unobserved
 - **WHEN** managed source and supported version checks pass without live loading evidence
@@ -47,6 +47,14 @@ The read-only compatibility preflight SHALL use the installed consumer Kit's rec
 #### Scenario: A no-model host observation has limited inventory
 - **WHEN** authorized supported Pi/Paseo startup establishes a registered OSGK tool but its public RPC does not expose every loaded extension instance
 - **THEN** qualification records observed tool-source provenance separately from complete resource proof, may use a configuration-matched public native Pi loader observation with explicit equivalence conditions and process boundaries, and SHALL NOT infer exact same-process cardinality from tool names or report unavailable inventory as passed; this scenario authorizes no diagnostic effects
+
+#### Scenario: A newer stable Pi version is installed
+- **WHEN** the observed Pi version is at or above the declared minimum
+- **THEN** numeric admission proceeds through the retained protocol/source/profile/session checks and diagnostics do not reject it solely for differing from the baseline
+
+#### Scenario: Pi is older, malformed or prerelease
+- **WHEN** Pi is below the minimum or its observed version cannot be qualified as a stable numeric version
+- **THEN** compatibility fails closed with the actual observed version and declared minimum
 
 #### Scenario: Managed source is missing or drifted
 - **WHEN** the intended entry or extension differs from qualified managed identity

@@ -140,3 +140,461 @@ The present planning-only approval does not authorize those effects or further
 implementation edits. Stop before the test and renewed delivery. Record only
 this review result in a local `update:` successor; do not amend the reviewed
 correction, publish it or incorporate implementation dirt.
+
+## First delivery Change Review — Windows successor
+
+The owner requested “route to astra high isolated reviewer” for delivery
+`6579b136c9788fdb6efafce2774f473ab40ef675`, tree
+`cef3a49237f14b4a5ccf5bccb40e2bfc67c0dbec`. This explicitly lifts the prior
+review stop, but grants no completion, publication or new host effect.
+Entry provenance is human. The ordinary human-entry context-integrated rule
+was **waived**, not passed, by that exact isolation instruction. One fresh
+Codex subagent was requested with `gpt-6-astra`, reasoning `high`; actual runtime
+identity was unavailable. No substitute or second reviewer was dispatched.
+The full advisory return and independent checks are preserved in
+[evidence](evidence.md#first-delivery-change-review--astra-high).
+
+Stage 2 concludes that delivery is **not acceptance-ready**. The four findings
+below are accepted, blocking now, with response class **local correction** and
+**no roadmap change**. They preserve the approved architecture and requirements;
+no plan correction is selected. The 26 checked tasks report producer progress,
+not a stable reviewed outcome. Review leaves that ledger unchanged for the
+authorized correction owner to reconcile.
+
+### PSP-CR-S1-01 — Ignored incoming files and collisions
+
+**Source/severity:** Isolated Stage 1, High. Updater lines 299, 323, 354, 371 and
+402 at the reviewed checkpoint.
+
+**Assessment:** Accepted by independent source tracing. `statusPaths` omits
+ignored files. Both prepare paths derive their staging lists from it, while
+managed-state recognition checks filesystem bytes before commit. A project
+ignoring `.pi/` can therefore receive a successful preparation commit without
+the promised managed entry. The upgrade's committed-base/status checks also
+miss an ignored, untracked occupied incoming destination in the active target.
+The later check runs in a different worktree and cannot recover that fact.
+No new mutating reproducer was run during review.
+
+**Exact correction:** In `.openspec-kit/bin/osgk-updater.mjs`, inspect incoming
+unowned destinations and parents in the actual target independently of ignore
+rules. Stage only authorized managed destinations even when ignored, or refuse
+explicitly; verify the resulting commit contains the intended inventory. Extend
+the existing updater fixtures for ignored absent entries and ignored occupied
+entries, checking the committed/integrated result. Do not force-add unrelated
+ignored files, change project ignore rules or broaden ownership.
+
+**Affected/preserved:** Tasks 2.2–2.3 and Automated Evidence 2 need recheck.
+Preserve managed replacement, unrelated resources, isolated preparation and
+normal collision refusal. Existing passing cases remain evidence for their
+unchanged conditions, not the missing ignored-path cases.
+
+**Status/authority:** Unresolved. Recommend one bounded Execute correction and
+return to this Review. The current review request authorizes this record, not
+the updater mutation or new fixture execution.
+
+### PSP-CR-S1-02 — Project diagnostic paths use the wrong base
+
+**Source/severity:** Isolated Stage 1, Medium. Compatibility preflight line 53;
+committed `.pi/settings.json` line 3.
+
+**Assessment:** Accepted. Stage 1 reproduced the wrong path read-only. Stage 2
+independently compared the diagnostic expression with retained Pi 0.84.4 source:
+`package-manager.js` lines 714–724 and 1925 onward use `cwd/.pi` for project
+selectors. The diagnostic uses `cwd`, so the existing `../.openspec-kit/...`
+selector is reported beneath the parent checkout. This can misdirect a bounded
+ownership/disposition decision, not merely change display formatting.
+
+**Exact correction:** Resolve project selectors from `.pi` using the relevant
+Pi path semantics; retain original selector text when useful for precise
+disposition. Add focused cases for relative implementation and bundled-entry
+paths, absolute paths and unchanged global resolution. Keep diagnostics read-only
+and leave unknown inheritance and actual loading unqualified.
+
+**Affected/preserved:** `.openspec-kit/bin/pi-compatibility-preflight.mjs`, its
+existing focused tests, tasks 3.2/4.1 and Automated Evidence 3. No global settings,
+package, trust, session or accepted requirement changes are needed.
+
+**Status/authority:** Unresolved; bounded Execute correction recommended under
+separate exact correction authority, followed by this Review.
+
+### PSP-CR-S1-03 — Canonical source guide contradicts tracked settings
+
+**Source/severity:** Isolated Stage 1, Medium. README lines 90–107,
+`.pi/settings.json` line 3 and task 1.6.
+
+**Assessment:** Accepted. README says the worktree keeps `extensions: []`, while
+the tracked file retains the direct implementation selector beside the new
+discoverable entry. Execution evidence and the Windows handoff truthfully
+explain the settings exclusion, but a reader following the canonical source
+setup route does not receive that actual starting condition.
+
+**Exact correction:** Correct README's source setup prerequisite to describe
+the tracked configuration and require qualified reconciliation before startup.
+Reconcile task 1.6 and its completion evidence with the explicit exclusion.
+Check every setup assertion against a clean corrected snapshot. Preserve
+`.pi/settings.json` itself, unrelated settings, the global-base-dependent filter
+retirement condition and the stable-governing/test-source boundary. Changing
+the excluded settings is not authorized by this finding.
+
+**Affected/preserved:** README, execution-owned task/evidence records and the
+source-development documentation obligation. Consumer installed-source results
+and the fixture source result with deliberately replaced settings remain valid
+within their actual conditions.
+
+**Status/authority:** Unresolved; documentation/evidence correction through
+Execute recommended. No live startup or settings mutation is implied.
+
+### PSP-CR-S1-04 — Final host-equivalence proof remains incomplete
+
+**Source/severity:** Isolated Stage 1, Medium. Proposal Automated Evidence 5–6,
+planning-context “Early versus final proof,” task 5 completion interpretation,
+and the final SDK observation packets.
+
+**Assessment:** Accepted as a terminal proof gap. Stage 2 inspected the early
+paired packet: its actual launcher/sourceInfo and SDK inventory concern a
+source-development fixture. The final consumer/isolation/cutover inventories
+are SDK observations with explicitly narrower host inputs. No final matching
+consumer/isolation host-provenance/equivalence record was found. The approved
+paired substitute requires those matching inputs; the early result cannot
+silently supply them for a different final configuration.
+
+**Exact correction:** Preserve the successful narrower observations and make
+completion reporting reflect the unresolved supported-host boundary. Prepare
+only the missing paired provenance/equivalence observation, binding exact source,
+Pi version, cwd, agent directory, trust, settings, package availability and
+host-specific extension inputs. Perform it only after its concrete host/session/
+resource scope is authorized. Do not invent a direct Paseo census, require paid
+inference, migrate production or build permanent observation machinery. If the
+owner instead wants to reduce the required outcome, that is a protected-plan
+decision and must return through Change Update and Plan Review.
+
+**Affected/preserved:** Automated Evidence 5–6, tasks 5.1–5.3 completion meaning
+and acceptance readiness. Preserve early native-entry feasibility, direct SDK
+inventories, synthetic native source/session binding, the Windows cutover,
+all original failures and platform skips. None becomes invalid merely because
+it does not establish the broader claim.
+
+**Status/authority:** Unresolved. Exact additional host effects are not supplied
+by the present review request. No new observation was started.
+
+### Consolidated next action and checkpoint
+
+Recommend one Execute correction batch for the first three findings and truthful
+proof/progress reporting for the fourth, followed by this originating Review.
+The missing host observation needs a concrete bounded scope before execution.
+Preserve reviewed delivery `6579b136`; no amendment. The original Windows-only
+iteration permission is not expanded into these newly identified product or
+host effects. Human Acceptance 1–2 remain pending and are not requested while
+these blockers remain.
+
+This is a human record-only review after the stopped execution checkpoint.
+Checkpoint only `findings.md` and `evidence.md` in one local
+`review: record isolated bundled Pi delivery findings` successor. No product,
+plan, task, settings, roadmap, cleanup, publication or completion effect occurs.
+Writing reconciliation: the owner-facing assessment and this correction packet
+were rewritten around observable consequences, exact affected/preserved scope
+and the next decision. Labels, evidence limits, authority boundaries and the
+settings exclusion were retained; no advisory finding was rewritten as a fix.
+
+## Bounded correction receipt after owner approval
+
+Automatic return from Execute supplies
+`64f97d24f00765a5bc56ea2d09c29c611edf26e1`, a successor of review record `21b9c6af`.
+The scope is bounded to the four existing findings: two production modules,
+their existing tests, source/testing guidance and execution evidence/progress.
+No plan, roadmap, source settings or host effect changed. Placement and exact
+OpenSpec preflight passed; the incoming checkout was clean. No second isolated
+Stage 1 is dispatched. Apply reports 22/26, so the whole delivery remains
+ineligible for acceptance or completion and returns to Execute for remaining work.
+
+- **PSP-CR-S1-01:** Bounded correction supported. Inspection confirms exact
+  owned-path staging, committed inventory checking and active incoming-path
+  no-follow collision protection. Regression tests reproduce the original
+  failures and verify ignored install/upgrade integration, settings preservation,
+  occupied destinations and unsafe parents. Existing 49-test combined coverage
+  passed without skips. This disposition covers the identified defect, not
+  general release or host readiness.
+- **PSP-CR-S1-02:** Bounded correction supported. Project selectors now use
+  `.pi`, with original selectors retained; relative implementation/entry,
+  absolute and global paths are covered. Read-only diagnostic limitations remain.
+- **PSP-CR-S1-03:** Documentation/reporting correction supported. README now
+  describes the tracked configuration and the startup prerequisite. Task 1.6
+  remains open because the excluded settings are unchanged. Do not interpret
+  the documentation fix as permission to activate the conflicting combination.
+- **PSP-CR-S1-04:** Still unresolved. The task ledger now reflects the gap, and
+  Execute prepared a concrete bounded observation under an absent disposable
+  root. Module availability is qualified; supported Windows execution and final
+  host/SDK input equivalence are not. No new observation was run.
+
+There is no roadmap change or protected-plan correction. Existing narrower SDK,
+cutover and early paired proof is preserved with its original limitations. Human
+Acceptance remains pending. The next decision concerns only the additional host
+observation scope in execution-evidence.md; source settings remain excluded
+unless the owner separately changes that restriction.
+
+## Final bounded correction return: e33a40a3
+
+Execute automatically returned completed result
+`e33a40a3bf6859e9a2866e5a2263d4376ad38b7b`, following explicit approval of the
+source-selector correction and the final Windows pairs. Preflight qualified
+the same canonical repository/branch/worktree and actual Paseo placement; the
+checkout was clean and Apply reports 26/26 complete tasks.
+
+Coverage is **bounded / context-integrated** against originating Review
+`21b9c6af`. The exact affected modules, regression tests, source settings/guide,
+testing rationale and task/evidence packets remain within the four accepted
+findings. Plan and delta meaning are unchanged. The presiding Stage 1 inspected
+final settings/README, complete correction/host packets and retained tests;
+no second isolated reviewer was selected or dispatched. The shared commit helper,
+finite diagnostic path correction and native-entry source selection remain the
+smallest complete implementation, without a new persistent proof subsystem.
+
+Stage 2 supersedes the earlier unresolved statuses:
+
+- **PSP-CR-S1-01 — resolved within tested conditions.** Exact owned-file staging,
+  committed inventory and active ignored-path collision refusal are covered by
+  the preserved red regressions and 49/49 affected test run.
+- **PSP-CR-S1-02 — resolved.** Project selectors resolve from `.pi`, with original
+  selector text and absolute/global meanings preserved; focused coverage passed.
+- **PSP-CR-S1-03 — resolved.** Explicit later approval removed the duplicate
+  source selector. Parsed comparison proves all other settings were preserved;
+  README and task 1.6 agree. The global-base-dependent filter and its retirement
+  condition remain. Real source-host startup/inheritance is still unobserved.
+- **PSP-CR-S1-04 — resolved under the approved paired-proof method and recorded
+  fixture conditions.** Final consumer and relocated post-cutover pairs preserve
+  actual Windows Paseo-runtime provenance, matched complete SDK inventories and
+  errors, original settings/source hashes and unrelated resources. Cross-process
+  inference is explicit; direct same-process census, real provider acceptance
+  and production migration are not claimed.
+
+No new blocker, plan defect or roadmap effect was found. Review is stable for
+this bounded delivered result. Original failures, Windows skips, cleanup blocks
+and SDK/Paseo/provider/old-session limits remain in evidence. Human Acceptance
+1–2 remains pending; task completion and settings approval do not establish it.
+
+Human Acceptance 1 asks the owner to inspect the demonstrated candidate
+install/upgrade and paired startup journey: one integrated Kit selection and
+understandable trust/loading limits. Human Acceptance 2 asks the owner to inspect
+the pre/post migration and recovery route: preserved unrelated resources/settings,
+explicit dependent/session limits and a practical grouped procedure. Accept the
+demonstrated bounded records or identify a concrete concern. Any additional live,
+model or production observation needs its own exact scope.
+
+## Owner installation-guide feedback after final review
+
+Source: owner questions/direction about minimum Pi and Paseo versions, negative
+installation wording, plain prerequisites, recommended local web research,
+automatic integration as the normal path, new-repository setup and agent-owned
+diagnostics/legacy transition guidance. This is human Stage 2 input, not acceptance
+or a new isolated Stage 1 result. Preserve reviewed delivery `3c66aeb1`.
+
+**PSP-CR-H-01 — Human guide clarity.** Accepted bounded editorial correction:
+describe what the Kit supplies; remove repeated statements about a second OSGK
+Git package or separate bridge; explain reviewer sign-in in plain language;
+provide an optional project-local Pi Web Access command; shorten new-project
+wording while retaining the necessary initial commit/GitHub remote. Keep the
+existing protocol/version, trust, source-loading and migration contracts intact.
+Owner's direct requests authorize this correction through Execute. Exact scope:
+install-or-upgrade.md and the execution/review records. No test harness, package
+installation, sign-in or host startup is implied.
+
+**PSP-CR-H-02 — Harness update policy.** Accepted as a protected-plan correction
+proposal. Current protocol, extension, diagnostics, release binding and native
+session correlation enforce exact Pi 0.84.4; wording alone cannot make it a
+minimum. Recommend minimum 0.84.4 with retained protocol/API/source/session
+compatibility checks, reporting newer unqualified/incompatible hosts honestly.
+Baseline evidence remains 0.84.4. Qualify an available later runtime before
+claiming that runtime supported; do not promise arbitrary future compatibility.
+Paseo has no equivalent numeric runtime pin in this implementation: 0.8.0 and
+0.11.1 are separate observed versions. Distinguish observed host versions from
+user upgrade policy and retain placement/loading checks after updates.
+
+**PSP-CR-H-03 — Normal human setup and agent responsibilities.** Accepted as a
+protected Documentation Plan correction proposal. Make the ordinary human guide
+assume the complete Pi-integrated journey; simplify Step 7 accordingly. The Kit
+supplies the discovery entry automatically. The person starts Pi in the project
+and resolves its normal trust prompt. Preserve actual trust as a prerequisite;
+put integration diagnostics, source/cardinality qualification and session
+details in agent instructions rather than recurring human SDK steps.
+
+**PSP-CR-H-04 — Legacy transition ownership.** Recommend one distributed agent
+runbook for existing installs, preserving the complete approved transition and
+recovery sequence. New users do not need that sequence in their normal guide.
+The inventory identifies legacy selectors and dependent projects/sessions before
+global changes; it prevents unrelated exposure or broken dependents. Keeping it
+only in this change's historical artifacts would leave future agents handling
+older installs without current guidance. Keep historical host observations here,
+and link the agent runbook only at the old-install/conflict branch. This remains
+the same change/outcome, with no roadmap effect or new change initiated.
+
+### Concrete proposed human setup passage
+
+The Kit installs its Pi extension with the project workflows. Once the Kit
+installation is integrated, start Pi in the project folder and approve the
+project's trust prompt. Pi discovers the project's bundled extension.
+
+For a new project, create a Git repository, connect it to its GitHub remote and
+make an initial commit. Use Pi 0.84.4 or newer with the required OSGK integration
+compatibility checks. Sign in to OpenAI Codex through Pi to use automated reviews.
+For web research, optionally install Pi Web Access in the project:
+
+```sh
+pi install -l npm:pi-web-access
+```
+
+This passage is a proposed final shape, not a current minimum-version claim.
+The command is documentation only. The current exact-version contract remains
+until the coordinated correction is approved, delivered and qualified.
+
+### Protected correction proposal and return boundary
+
+Recommended scope stays within this change: minimum-runtime semantics plus a
+human install/start path and canonical agent setup/legacy runbook. Update
+proposal/design/tasks, relevant runtime/governed-review/install/release deltas,
+and the existing installation/transition drafts so Execute has exact local
+realization. Proposed product owner: install-or-upgrade.md for human steps and
+`.openspec-kit/docs/pi-integration-agent.md` for agent diagnostics/transition.
+Reconcile extension/Kit orientation, source guidance and affected links.
+Retain optional web, separate OpenAI sign-in, managed-integrity/collision guards,
+fixed reviewer/provider/source/session checks and explicit host effects.
+
+Evidence consequence: existing results remain exact historical 0.84.4 proof.
+A changed runtime protocol invalidates only corresponding compatibility/native
+binding/loading assumptions; repeat focused boundary tests and qualify one
+available newer Pi runtime under separately bounded isolated authority. No
+blanket version matrix, global upgrade, credential/model call or migration is
+part of planning. Human Acceptance is held for the corrected guide/policy.
+
+The smaller credible alternative is the editorial correction alone with the
+exact version pin and current canonical procedure retained. It improves wording
+but does not meet the requested harness-upgrade and actor-separation outcome.
+Recommend Change Update -> Plan Review -> Execute -> originating Change Review,
+after exact protected-planning confirmation. No accepted plan is edited now.
+
+### Bounded editorial return: d2399151
+
+Automatic Preflight received `d23991510e7a525b84cd3c0ffb5966287bcfcaec`, with
+only the exact guide and qualified record paths. Fresh OpenSpec 1.8.0 and actual
+Paseo placement passed; the tree was clean. Coverage is bounded and remains
+context-integrated. Review inspected the full changed setup path and local links.
+
+PSP-CR-H-01 is corrected within its editorial scope: positive bundled-install
+wording, plain reviewer sign-in, optional project-local web command, concise
+repository setup, correct Pi Node floor and observed Paseo-version distinction.
+No runtime, protocol, accepted plan/delta, trust, migration or model effect changed.
+No implementation test is repeated for a prose-only correction; primary/local
+metadata and direct document inspection are the faithful checks. Validation and
+whitespace checks passed.
+
+PSP-CR-H-02 through -04 remain protected-plan proposals. Current Pi behavior is
+still exact 0.84.4. The guide still retains the original complete integration and
+legacy procedure until their canonical ownership is corrected. Acceptance is
+held for the owner's decision on minimum-version policy, normal Pi setup and
+agent-runbook ownership. No new blocker or roadmap effect beyond those proposals.
+
+The owner-facing confirmation covers planning only: revise proposal/design/tasks,
+relevant deltas and existing installation/transition drafts to the stated result,
+then Change Update -> Plan Review -> originating Change Review for execution-scope
+qualification. Minimum-version implementation and relocated installed guides
+follow stable planning under qualified Execute authority. Any new host/package/
+credential/model/production effect needs its own concrete scope; no such effect
+is authorized by this protected-planning decision.
+
+## Approved protected correction receipt
+
+The owner considered the minimum-policy complexity assessment and said
+“Ok I approve.” This confirms the pending minimum Pi 0.84.4 policy with existing
+guards and the previously requested human/agent guide separation. PSP-CR-H-02
+through -04 route to Change Update on the same target; no new change or roadmap
+effect. Preserve `7b4b5867` and all earlier reviewed/published checkpoints.
+
+Qualified meaning: later stable Pi versions are numerically eligible; protocol,
+API/source/native-context/session/provider/containment failures remain explicit.
+No version-specific adapters or support matrix. Paseo keeps existing metadata/
+startup/Git checks. The full Pi setup is the human guide's normal path; updater
+file-success remains independent. Diagnostics and the complete legacy sequence
+move to one distributed agent runbook, retaining every effect/trust/dependent/
+recovery condition. Original tests remain exact historical evidence; affected
+compatibility/native/loading assumptions require focused requalification.
+
+Exact planning scope: proposal.md, design.md, tasks.md, runtime/governed-review/
+release-readiness/toolkit-installation delta children, pi-installation-draft.md,
+transition-plan.md and planning-context.md. Incoming Review content is only this
+receipt and evidence.md's matching approval/validation scope. Update may include
+those exact records in its checkpoint without editing their dispositions.
+Combined paths are qualified and initially clean; no product or global dirt.
+Change Update -> Plan Review preserves the originating Change Review return.
+Qualified execution of the owner-requested result follows stable planning under
+the continuing execution frame. No global upgrade, download, credential/model,
+host startup, publication, acceptance or completion is authorized by this receipt.
+
+Reverse accepted-owner qualification adds only specs/agent-action-runtime/spec.md to the exact planning scope: the existing pinned-native-context requirement must receive the same approved minimum-runtime meaning. Its absent child is qualified under the completed specs glob; all three accepted scenarios remain and no new capability or outcome is introduced.
+
+## Bounded Plan Review: minimum runtime and guide ownership
+
+Preflight received Update base 7b4b5867, mutation bba4f89d and the single bounded coherence successor 811f57d23d1b838405322b9ef58a1aca4d6451c2. Scope is bounded: PSP-CR-H-02 through -04, exact planning/draft/delta paths and directly affected accepted owners. Context-integrated Stage 1 is sufficient; the earlier isolated Astra review remains historical and is not rerun or represented as reviewing this correction. No new reviewer dispatch, architecture, strategic outcome or roadmap effect.
+
+Stage 1 inspected the complete revised design and human/agent draft, changed delta bodies, all six transition phases, task dependencies and reverse accepted owners. The exact-pin/editorial-only alternative cannot meet the approved harness-upgrade and audience outcome. One shared version comparison plus retained checks supplies that outcome without a version matrix, adapter registry or automatic updates. Agent runbook complexity is retained because legacy selectors, global-base-dependent filters, dependents, trust, sessions and recovery must remain usable after relocation. Recurring human diagnostics are removed. The full-document read exposed stale migration-owner/native-owner references; the one bounded Update follow-up corrected them before this result. No remaining material planning defect found.
+
+Archive applicability was independently compared against accepted requirements: 22 operations, including three MODIFIED blocks with their complete accepted scenario sets and eight REMOVED counterparts. Explicit ADDED replacements retain the retired obligations relevant to the new bundled contract. The new native child preserves all three accepted scenarios and adds minimum eligibility and unverified-native-identity cases. OpenSpec 1.8.0 strict validation agrees. No skip_specs marker is applicable because accepted behavior changes. Schema Status reports complete repository-local planning artifacts and Apply reports ready, 27 tasks / 15 complete / 12 pending.
+
+Stage 2 dispositions PSP-CR-H-02, -03 and -04 as addressed in the stable corrected plan. Runtime floor and actual-version reporting, human integrated setup, optional local web and required reviewer sign-in, agent qualification/legacy ownership, source-development and consumer integrity, provider/model/profile/containment, native history and failed-interface behavior are coherent. The correction remains within the original standalone bundled-extension outcome. Original published and relied-on checkpoints are preserved.
+
+Acceptance preview: Automated Evidence 1 retains web-free registration/import proof; 2 retains managed entry/collision/release proof and requires shared-helper/protocol binding recheck; 3 requires older/minimum/newer/malformed/prerelease and mixed-protocol diagnostics; 4 retains fixed provider/model/read-only/cancellation/disposal and needs affected runtime boundary rechecks; 5 needs separately bounded baseline plus one available newer actual loading/native qualification; 6 reuses prior isolation/cutover only for unchanged exact inputs and retains all host/SDK process limitations. Human Acceptance 1 waits for the corrected integrated guide/runtime; Human Acceptance 2 waits for the relocated agent procedure and preserved transition conditions. No test, host qualification or acceptance is inferred from plan stability.
+
+Return: stable plan at 811f57d2; originating Change Review receives it for exact execution-scope qualification. The pending owner confirmation was expressly planning-only. It does not approve runtime implementation or the relocated installed guide by itself. Under Plan Review's protected-correction return rule, stop before Change Execute unless exact final-meaning and Execute-after-stable-review authority is established. Do not repeat artifact-level confirmations. A single concrete source/test/documentation scope can supply that authority; new host observations remain separately bounded.
+
+Writing reconciliation: the review result was rewritten for the owner and fresh executor to lead with practical scope and findings, then retained checks, evidence limits and exact next authority. Structured identifiers, checkpoints, task counts, dispositions and stops remain precise.
+
+## External Change Review receipt and Stage 2: 43044504
+
+Source: owner-supplied complete manual External Governed Work Packet with Executive Summary; advisor identity/model unreported. Exact inspected source 430445047a85f98ed2cde8ccdc71b346e4d27af8, prior reviewed baseline 7b4b5867. This is external Stage 1 reasoning, not an internally isolated reviewer run. No Issue locator or publication effect is claimed. Owner's external routing request and return qualify local receipt under the continuing Execute frame; the packet itself supplies no correction, host, acceptance, completion or publication authority.
+
+Preflight: human receipt, bounded review of known latest corrections and dependent proof. Source, checkpoint, clean tree, actual-session Paseo placement and healthy OpenSpec 1.8.0 diagnostics match. Schema Apply has 27/27 execution tasks; checked tasks are not proof of stability. Earlier Astra findings and terminal corrections remain history. External work assesses minimum version, updater fixes, documentation ownership, source integrity and latest Windows evidence; local work checks current facts rather than rerunning its unchanged cognitive assessment.
+
+**CR-S1-01 ? inherited package resolution during isolated reviewer setup.** External severity material; local disposition accept, blocking now, response local correction, no roadmap change. Installed Pi 0.84.4 and 1.1.0 resource-loader sources call packageManager.resolve before applying noExtensions; their package managers read both global/project settings and may acquire missing selected npm/Git packages. Current OSGK supplies no isolated settingsManager. Disabling resource loading therefore does not contain acquisition. This contradicts accepted repository-read-only/no arbitrary inherited resources, particularly when the host independently selects optional research packages. Windows empty-package fixtures never exercised the condition and prove no download. The observation is potential source-proven behavior, not a claim of an actual unauthorized install.
+
+Exact settled remedy: import SettingsManager into the existing extension/default dependency boundary; create one fresh SettingsManager.inMemory with packages, extensions, skills, prompts and themes all empty for the child. Supply the SAME manager to DefaultResourceLoader and createAgentSession. Preserve ModelRuntime/auth, fixed openai-codex/provider/model/reasoning/profile/packet/cwd, in-memory SessionManager, four repository-read tools, every no-resource flag, output/runtime validation, cancellation/timeout/disposal and manual failure. Do not edit user/project settings, trust or global packages. No new package manager, fixture framework, credential policy or version adapter. Both installed versions expose the required factory. This restores existing protected meaning, so no plan/delta revision is required.
+
+Affected delivery: .openspec-kit/pi/package/extensions/index.ts and tests/pi-isolated-review.test.mjs, with a short agent-runbook clarification and affected testing rationale only. Extend the existing dependency-injection fixture with a missing parent npm/Git package selection: resolve the settings actually supplied to the child, record attempted acquisition before any loading flags, require zero selections/attempts and shared loader/session manager, and preserve the parent snapshot/read-only tools. Native SettingsManager.inMemory supplies real merged settings; no network or model dispatch. A pre-fix red result and post-fix affected tests provide proportional proof.
+
+**CR-S1-02 ? updater optional-diagnostic fallback schema.** External severity low; local disposition accept, blocking structured-reporting correction, response local correction, no roadmap change. Current preflight uses /v3 but updater attachPiCompatibility catch returns /v2. Change only that fallback identifier and assert /v3 in its existing thrown-inspector test. Preserve successful operation/checkpoint, indeterminate optional status and unobserved loading; no acquisition, integration, global or source-version behavior change. Exact affected paths: .openspec-kit/bin/osgk-updater.mjs and tests/osgk-updater.test.mjs. No architecture or plan correction.
+
+Preserved external results: stable numeric minimum comparison and v4 protocol/source/release binding, managed entry collision refusal and explicit ignored-entry staging, correct preparation diagnostic cwd, human/agent ownership and complete legacy safeguards. Retain all baseline/latest native loading observations for their exact ef9769a2 source/configuration. They do not cover inherited-package containment, model/provider inference or persisted resume; SDK census remains process-specific and four Windows skips and blocked scratch cleanup remain disclosed. No renewed host startup, model trial or cutover is necessary for these local defects.
+
+Authority and route: the owner's earlier explicit instruction to keep iterating solutions without repeat approval, original execution authorization and approved extension/updater source/documentation/deterministic tests cover this same-plan local correction. This is prior owner authority, not approval inferred from the advisory. Execute may implement only the five code/test paths and directly affected agent-runbook/testing explanations, then return automatically to bounded Change Review. No new host effect, package download, deletion retry, publication, acceptance or completion. Operations qualifies this exact incoming findings/evidence content and initially clean matching worktree for the combined correction checkpoint; do not edit Review dispositions during Execute.
+
+Minimum-sufficiency assessment: loader flags alone fail the acquisition obligation; isolated memory settings supplied consistently to two existing constructors is the smallest complete remedy. A new resolver or globally suppressing user packages would introduce unnecessary behavior. One existing fixture proves the named boundary; repeat only affected Pi/updater cases and source checks, retaining release/host proof whose inputs are unchanged.
+
+Writing reconciliation: the owner explanation and receipt were rewritten to lead with concrete defects and remedies, then attribution, preserved decisions, exact realization/proof and authority route. Stable labels, checkpoint, observed/potential distinction, same-manager requirement, resource/auth boundaries and remaining proof limits are retained. Fresh execution can use this local record without retrieving the conversation.
+
+## Bounded Change Review return: 6da2476a
+
+Automatic Preflight receives immutable correction 6da2476aa4640efd75d38a34ac283e85f3793433 from the exact external Stage 1/Stage 2 baseline 43044504. Fresh OpenSpec 1.8.0 healthy diagnostics and full actual-session Paseo placement pass; Apply remains 27/27. Nine changed paths comprise two code owners, two existing tests, agent/testing explanations and qualified lifecycle records. No changed protected meaning, architecture, permission, migration, version policy, source-selection or roadmap outcome; no unknown overlap. Scope is reliable bounded correction, so Stage 1 is context-integrated with focused challenge of every changed surface and dependent proof. No second external/internal isolation or paid reviewer is dispatched.
+
+Stage 1 independently checked the corrected diff and its combined effects. A single fresh in-memory SettingsManager replaces host settings selection only for the isolated child, and both resource-loader and session constructor receive the same instance. The native API exists and factory output is tested on both selected SDKs. Existing ModelRuntime/auth, provider/model/reasoning selection and all tool/resource/cancellation/disposal/runtime/source guards remain. A separate filesystem configuration or resolver would add burden without protecting another required boundary; none was introduced. Standard Node Jiti resolution supports the two observed dependency layouts without production compatibility machinery. Updater optional failure remains nonfatal/prepared with preserved checkpoint and unobserved loading, now consistently v3.
+
+The missing-parent-package fixture reproduces native resolver ordering before flags and failed red against previous code. It uses real in-memory native settings but simulated acquisition/model/session behavior; zero attempted selection and SAME settings identity protect the current OSGK boundary without actually downloading a missing package. Full affected baseline Pi/updater groups passed 51/51, latest Pi group 26/26, no skips; baseline dependency-lookup follow-up 1/1 passed. Tests are not real provider acceptance or a fresh host startup. The agent-runbook clarification accurately separates child package settings from required model authentication and preserves host/user selectors; testing guidance names the simulated boundary and its limitation. No human-guide or migration restructuring.
+
+Stage 2: CR-S1-01 resolved by code and affected proof; CR-S1-02 resolved by fallback/assertion. Both accepted local-correction dispositions remain unchanged, with no roadmap change. No remaining blocking review finding or protected-plan defect was found in the bounded return. The external review's unchanged architecture, version-policy, updater, documentation and historical host conclusions remain applicable within their recorded limits; do not manufacture a second external review of them.
+
+Verify completeness/correctness/coherence: all schema-reported tasks complete, accepted behavior mapping remains valid, and the two previously blocking implementation defects now restore the reviewed contract. Independent archive applicability covers 22 operations across seven nested capability children; MODIFIED accepted scenarios remain complete and REMOVED counterparts exist. Strict validation agrees, and no skip_specs marker conflicts with behavior changes. Source/consumer integrity and release binding are unchanged; no plan or accepted-spec edit.
+
+Automated Evidence 1: web-free interface and restricted child settings/tools supported by both affected Pi groups. Evidence 2: full affected updater preserves managed entry/collision/prepared-diagnostic behavior; immutable release proof is reused only for unchanged mechanisms. Evidence 3: current fallback and diagnostic states agree; no loaded-state claim or global effect. Evidence 4: existing exact-choice/auth/read-only/timeout/cancellation/disposal tests remain passing and the inherited-package boundary is now protected. Evidence 5 and 6: retain complete Windows loading/native/isolation/legacy evidence for its exact historical sources/configuration; corrected bytes were not replayed through Paseo. The correction changes child setup, not project discovery, legacy cutover or native-history mechanisms, and real SDK module/factory imports passed both versions. Four earlier Windows native-suite skips, blocked cleanup, direct SDK versus inferred host census, untested real-model compliance/provider execution and persisted latest-session resume remain explicit limitations, not passes.
+
+Result: stable reviewed delivery within the approved evidence/qualification boundaries, ready for the remaining Human Acceptance decisions. No Human Acceptance is inferred from prior planning/execution/test approvals. Human Acceptance 1 asks whether the integrated minimum-version setup, ordinary trust/startup and optional independent web path meet the intended human journey; guide inspection and recorded installed/source observations support it. Human Acceptance 2 asks whether the dedicated agent legacy/recovery runbook and representative isolated pre/post cutover are practical while preserving unrelated resources, conditional filters, dependents and remaining-session/cleanup limits. Historical windows-cutover-observation.json and windows-cutover-paired-observation.json supply the representative transition; no real host cutover is claimed. The owner may accept both, request a specific correction or keep acceptance pending without new host effects. Completion/archive requires explicit later authority.
+
+Review writing reconciliation: result and acceptance request were rewritten for the owner to lead with corrected behavior, proportionate evidence and the two practical acceptance decisions; this record preserves provenance, exact IDs, scope, disposition, historical/current distinction and no-authority limits. Preserve substantively reviewed 6da2476a with one linked execute-prefix record successor; no amendment or push.
+
+## Explicit post-review Human Acceptance
+
+Owner source: "Accept ha", in direct response to the stable Change Review request at bf0f1a75fa0e1c2c917610abf82318379820dfc1 asking acceptance of both delivered journeys. This is explicit post-review acceptance, not inferred from earlier planning, implementation or test approvals. The reviewed implementation remains 6da2476aa4640efd75d38a34ac283e85f3793433 with its stable result recorded in bf0f1a75. No delivery or protected meaning changed after that review.
+
+- **Human Acceptance 1: accepted.** The owner accepts the simplified integrated human install/upgrade/startup journey, stable minimum Pi policy with retained interface checks, ordinary project trust, independent optional research tooling and agent-owned detailed diagnostics.
+- **Human Acceptance 2: accepted.** The owner accepts the dedicated agent migration/recovery runbook and safely representative isolated transition evidence, including preserved unrelated resources, dependent/filter ordering, grouped authority, recovery and remaining-session limits. This does not claim that the actual host was migrated.
+
+The acceptance retains the disclosed qualification boundaries: historical Windows observations apply to their exact sources and inputs, SDK inventory is direct only within its own process, paired host cardinality remains inference, real provider/model compliance and latest persisted resume remain unqualified, four Windows tests remain skipped and scratch cleanup residue remains retained after policy rejection. None of these is relabeled passed or waived. CR-S1-01/02 remain resolved; delivery is stable and now explicitly accepted.
+
+Scope is one manual record-only acceptance batch in these existing findings/evidence records. Preserve relied-on bf0f1a75 and 6da2476a with a local review-prefix successor under Operations' human record-only exception. No code, tasks, plan, accepted specifications, roadmap, host settings/packages/trust/sessions, root cleanup, push, archive or completion effect. Change Complete is the next eligible workflow when separately authorized.
+
+Writing reconciliation: the receipt was rewritten for the owner and future workflow to put the two accepted results first, preserve exact approval/checkpoint provenance, and distinguish accepted user outcomes from unobserved host/provider facts. The message and technical identifiers remain exact; no new condition or permission is invented.

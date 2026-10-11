@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import test, { after } from 'node:test';
+import { createRequire } from 'node:module';
 
 const tempRoots = new Set();
 const mkdtemp = async (...args) => {
@@ -31,7 +32,9 @@ const dependencyRoots = [
 let dependencyRoot;
 for (const candidate of dependencyRoots) {
   try {
-    await access(join(candidate, '@earendil-works', 'pi-coding-agent', 'node_modules', 'jiti', 'lib', 'jiti.mjs'));
+    const installed = join(candidate, '@earendil-works', 'pi-coding-agent', 'package.json');
+    await access(installed);
+    createRequire(installed).resolve('jiti');
     dependencyRoot = candidate;
     break;
   } catch {}
@@ -39,9 +42,15 @@ for (const candidate of dependencyRoots) {
 assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
 const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
 const typeboxRoot = existsSync(join(dependencyRoot, 'typebox')) ? join(dependencyRoot, 'typebox') : join(localPi, 'node_modules', 'typebox');
-const { createJiti } = await import(pathToFileURL(join(localPi, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
+const { SettingsManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
+const jitiEntry = createRequire(join(localPi, 'package.json')).resolve('jiti');
+const { createJiti } = await import(pathToFileURL(join(dirname(jitiEntry), 'jiti.mjs')).href);
 const jiti = createJiti(import.meta.url, { alias: { '@earendil-works/pi-coding-agent': localPi, typebox: join(typeboxRoot, 'build/index.mjs') } });
 const { createOsgkIsolatedReview } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+
+// Setup includes real source-identity Git probes. Allow Windows process startup
+// time while still exercising the same timeout, cancellation and disposal paths.
+const fixtureTimeoutMs = process.platform === 'win32' ? 1_000 : 100;
 
 function deferred() {
   let resolve; let reject;
@@ -49,7 +58,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, models, observedProvider = 'openai-codex', observedModel } = {}) {
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, models, observedProvider = 'openai-codex', observedModel, resourceLoader } = {}) {
   const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let resourceOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
@@ -61,19 +70,20 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
   };
   const dependencies = {
     ModelRuntime: { async create() { return { getModel(provider, id) { if (provider !== 'openai-codex') return undefined; return (models ?? ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']).includes(id) ? { id } : undefined; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
-    DefaultResourceLoader: class { constructor(options) { resourceOptions = options; } async reload() {} },
+    SettingsManager,
+    DefaultResourceLoader: class { constructor(options) { resourceOptions = options; this.inner = resourceLoader ? new resourceLoader(options) : null; } async reload() { await this.inner?.reload(); } },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
     createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
   };
-  const ready = createOsgkIsolatedReview(dependencies, 100)({
+  const ready = createOsgkIsolatedReview(dependencies, fixtureTimeoutMs)({
     registerTool(value) { if (tools.has(value.name)) throw new Error(`duplicate-tool:${value.name}`); tools.set(value.name, value); },
     on(event, handler) { handlers.set(event, handler); },
   });
   const invoke = async (params, signal = new AbortController().signal) => { await ready; return tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal); };
   const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
   const beforeStart = async (systemPrompt, cwd = process.cwd()) => { await ready; return handlers.get('before_agent_start')?.({ systemPrompt }, { cwd }); };
-  return { execute, invoke, beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; }, session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, counts: () => ({ aborts, disposals }) };
+  return { execute, invoke, beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; }, session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, sessionOptions: () => sessionOptions, counts: () => ({ aborts, disposals }) };
 }
 
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
@@ -103,7 +113,7 @@ test('Pi exposes only the canonical Stage 1 selector matrix', () => {
   assert.doesNotMatch(source, /const FRESH_READER/u);
   assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
   assert.doesNotMatch(source, /customTools:|registerMainWebTools|web_search|web_read/u);
-  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v3"/u);
+  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v4"/u);
 });
 
 test('Pi registers native Bash and isolated review without web', async () => {
@@ -159,9 +169,9 @@ test('bundled project protocol exposes one exact native boundary', () => {
   assert.equal(packageManifest.pi, undefined);
   assert.equal(protocol.plugin, undefined);
   assert.deepEqual(protocol.extension, { entry: '.pi/extensions/osgk.ts', source: '.openspec-kit/pi/package/extensions/index.ts' });
-  assert.equal(protocol.piVersion, '0.84.4');
-  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v3');
-  assert.equal(protocol.contractRevision, 'osgk-bundled-review-v3');
+  assert.equal(protocol.minimumPiVersion, '0.84.4');
+  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v4');
+  assert.equal(protocol.contractRevision, 'osgk-bundled-review-v4');
   assert.deepEqual(protocol.profiles, ['stage-1-reviewer']);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
 });
@@ -189,6 +199,28 @@ test('Stage 1 has only repository-read tools and no inherited resources', async 
   assert.deepEqual(stage.customTools(), []);
   for (const flag of ['noExtensions', 'noSkills', 'noPromptTemplates', 'noThemes', 'noContextFiles']) {
     assert.equal(stage.resourceOptions()[flag], true);
+  }
+});
+
+test('isolated reviewer resolves no missing parent package and shares memory settings with its session', async () => {
+  for (const source of ['npm:osgk-missing-reviewer-fixture-package', 'git:github.com/example/osgk-missing-reviewer-fixture']) {
+    const parent = { packages: [source], extensions: ['parent.ts'], skills: ['parent-skills'], prompts: ['parent-prompts'], themes: ['parent-theme'] };
+    const before = structuredClone(parent), attempts = [];
+    const stage = harness({ resourceLoader: class {
+      constructor(options) { this.settings = options.settingsManager ?? SettingsManager.inMemory(parent); }
+      async reload() {
+        // Match the native resolver ordering: acquisition precedes loading flags.
+        const selected = [...(this.settings.getProjectSettings().packages ?? []), ...(this.settings.getGlobalSettings().packages ?? [])];
+        attempts.push(...selected);
+        if (selected.length) throw Error('unexpected-missing-package-acquisition');
+      }
+    } });
+    const result = await stage.execute();
+    const settings = stage.resourceOptions().settingsManager;
+    assert.ok(settings);assert.equal(stage.sessionOptions().settingsManager, settings);
+    for (const key of ['packages','extensions','skills','prompts','themes']) assert.deepEqual(settings.getGlobalSettings()[key], []);
+    assert.deepEqual(settings.getProjectSettings(), {});assert.deepEqual(attempts, []);assert.deepEqual(parent, before);
+    assert.deepEqual(result.details.tools, ['read','grep','find','ls']);
   }
 });
 
@@ -266,7 +298,7 @@ test('bundled source separates source development from consumer integrity', asyn
   assert.equal(development.loading, 'unobserved');
 
   const root = await mkdtemp(join(tmpdir(), 'osgk-pi-consumer-'));
-  const paths = [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, '.openspec-kit/lib/pi-bundled-source.mjs'];
+  const paths = [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   const managedFiles = [];
   for (const path of paths) {
     await mkdir(dirname(join(root, path)), { recursive: true });
@@ -303,7 +335,7 @@ test('bundled source separates source development from consumer integrity', asyn
 
 async function preparedConsumer() {
   const cwd=await mkdtemp(join(tmpdir(),'osgk-pi-preflight-')),agentDir=join(cwd,'agent');
-  const paths=['.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/lib/pi-bundled-source.mjs'];
+  const paths=['.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   const {sha256,BEGIN_MARKER,END_MARKER}=await import('../.openspec-kit/bin/osgk-updater.mjs');
   const files=[];
   for(const path of paths){const bytes=await readFile(path);await mkdir(dirname(join(cwd,path)),{recursive:true});await writeFile(join(cwd,path),bytes);files.push({path,type:'regular-file',sha256:sha256(bytes),executable:false});}
@@ -322,7 +354,7 @@ test('bundled preflight distinguishes preparation, missing/drifted source, host 
  assert.deepEqual(calls,[['--version']]);assert.deepEqual(JSON.parse(formatPiCompatibility(ready,{structured:true})),ready);
  assert.doesNotMatch(formatPiCompatibility(ready),/pi install|No action required/u);
  const dev=await inspectPiCompatibility({cwd:process.cwd(),agentDir:fixture.agentDir,run});assert.equal(dev.sourceIdentity.kind,'source-development');assert.equal(dev.loading,'unobserved');
- assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.83.0'})})).reason,'pi-version-mismatch');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.83.0'})})).reason,'pi-version-ineligible');
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:null,error:{code:'ENOENT'}}),resolvePi:async()=>null})).status,'skipped');
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:2})})).reason,'pi-version-unavailable');
  await writeFile(join(fixture.cwd,'.openspec-kit/pi/package/extensions/index.ts'),'drift');
@@ -348,6 +380,22 @@ test('legacy inventory reports conditional filters, orphan acquisition, direct g
  assert.deepEqual(JSON.parse(await readFile(join(fixture.cwd,'.pi/settings.json'),'utf8')),local);
  await writeFile(join(fixture.agentDir,'settings.json'),'{');
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.84.4'})})).status,'indeterminate');
+});
+
+test('legacy inventory resolves project selectors from .pi and preserves global and absolute paths', async () => {
+ const {inspectLegacyPiSelections}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+ const fixture=await preparedConsumer();
+ const implementation='../.openspec-kit/pi/package/extensions/index.ts',entry='extensions/osgk.ts';
+ const absolute=join(fixture.cwd,'.openspec-kit/pi/package/extensions/index.ts');
+ await writeFile(join(fixture.cwd,'.pi/settings.json'),JSON.stringify({extensions:[implementation,entry,absolute]}));
+ await writeFile(join(fixture.agentDir,'settings.json'),JSON.stringify({extensions:['extensions/osgk.ts']}));
+ const inventory=await inspectLegacyPiSelections(fixture);
+ const project=inventory.entries.filter(e=>e.scope==='project');
+ assert.equal(project[0].path,absolute);
+ assert.equal(project[1].path,join(fixture.cwd,'.pi/extensions/osgk.ts'));
+ assert.equal(project[1].kind,'duplicate-explicit-bundled-entry');
+ assert.equal(project[2].path,absolute);
+ assert.equal(inventory.entries.find(e=>e.scope==='global').path,join(fixture.agentDir,'extensions/osgk.ts'));
 });
 
 test('Pi bundled preflight keeps portable resolved-launcher version probing and no package-list operation', async () => {
@@ -382,3 +430,14 @@ test('bounded inventory reports configured-only trust and unverified clone prese
   await writeFile(join(agentDir,'trust.json'),JSON.stringify({[cwd]:true,other:'invalid'}));
   assert.equal((await inspectLegacyPiSelections({cwd,agentDir})).configuredTrust.status,'indeterminate');
 });
+
+ test('minimum Pi version admits stable later versions but never guesses invalid versions', async () => {
+ const {isSupportedPiVersion}=await import('../.openspec-kit/lib/pi-version.mjs');
+ for(const version of ['0.84.4','0.84.10','0.85.1','1.0.0','10.0.0']) assert.equal(isSupportedPiVersion(version),true,version);
+ for(const version of ['0.84.3','0.83.99','0.84.4-rc.1','0.84.4+build','v0.84.4','0.84','00.84.4','0.84.4 trailing',null]) assert.equal(isSupportedPiVersion(version),false,String(version));
+ const {inspectPiCompatibility}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');const fixture=await preparedConsumer();
+ for(const version of ['0.84.4','0.85.1','1.0.0']) {const result=await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})});assert.equal(result.status,'prepared');assert.equal(result.piVersion,version);assert.equal(result.minimumPiVersion,'0.84.4');assert.equal(result.loading,'unobserved');}
+ for(const version of ['0.84.3','0.84.4-rc.1','malformed']) assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})})).reason,'pi-version-ineligible');
+ const protocolPath=join(fixture.cwd,'.openspec-kit/config/pi-isolated-review-protocol.json');const old={...protocol,schema:'osgk-pi-isolated-review-protocol/v3',contractRevision:'osgk-bundled-review-v3',piVersion:'0.84.4'};delete old.minimumPiVersion;await writeFile(protocolPath,JSON.stringify(old));
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.85.1'})})).reason,'compatible-osgk-protocol-invalid');
+ });

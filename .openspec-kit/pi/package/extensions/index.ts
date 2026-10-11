@@ -3,6 +3,7 @@ import { readFileSync, realpathSync, mkdtempSync, readdirSync, lstatSync, rmSync
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { MINIMUM_PI_VERSION, isSupportedPiVersion } from "../../../lib/pi-version.mjs";
 import { inspectBundledSource } from "../../../lib/pi-bundled-source.mjs";
 import {
   createAgentSession,
@@ -12,12 +13,13 @@ import {
   getAgentDir,
   ModelRuntime,
   SessionManager,
+  SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
-const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v3";
-const PROTOCOL_REVISION = "osgk-bundled-review-v3";
+const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v4";
+const PROTOCOL_REVISION = "osgk-bundled-review-v4";
 const TIMEOUT_MS = 600_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
@@ -31,6 +33,7 @@ type Dependencies = {
   getAgentDir: typeof getAgentDir;
   ModelRuntime: typeof ModelRuntime;
   SessionManager: typeof SessionManager;
+  SettingsManager: typeof SettingsManager;
 };
 
 const DEFAULT_DEPENDENCIES: Dependencies = {
@@ -39,6 +42,7 @@ const DEFAULT_DEPENDENCIES: Dependencies = {
   getAgentDir,
   ModelRuntime,
   SessionManager,
+  SettingsManager,
 };
 
 const PROFILES = {
@@ -58,13 +62,13 @@ async function assertCompatibleProject(cwd: string) {
   } catch {
     throw new Error("compatible-osgk-protocol-unavailable");
   }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER) {
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER || protocol?.minimumPiVersion !== MINIMUM_PI_VERSION || protocol?.piVersion !== undefined) {
     throw new Error("incompatible-osgk-protocol");
   }
   if (!Array.isArray(protocol.profiles) || protocol.profiles.length !== Object.keys(PROFILES).length || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
     throw new Error("incompatible-osgk-profiles");
   }
-  if (VERSION !== protocol.piVersion) throw new Error("unsupported-pi-version");
+  if (!isSupportedPiVersion(VERSION)) throw new Error("unsupported-pi-version");
   if (realpathSync(fileURLToPath(import.meta.url)) !== realpathSync(resolve(cwd, protocol.extension.source))) {
     throw new Error("bundled-extension-source-mismatch");
   }
@@ -159,9 +163,13 @@ export function createOsgkIsolatedReview(
         const auth = await abortable(modelRuntime.checkAuth(PROVIDER, { signal: controller.signal }), controller.signal);
         if (!auth) throw new Error("required-provider-unavailable");
 
+        const reviewerSettings = dependencies.SettingsManager.inMemory({
+          packages: [], extensions: [], skills: [], prompts: [], themes: [],
+        });
         const resourceLoader = new dependencies.DefaultResourceLoader({
           cwd,
           agentDir: dependencies.getAgentDir(),
+          settingsManager: reviewerSettings,
           noExtensions: true,
           noSkills: true,
           noPromptTemplates: true,
@@ -178,6 +186,7 @@ export function createOsgkIsolatedReview(
           tools: [...READ_ONLY_TOOLS],
           sessionManager: dependencies.SessionManager.inMemory(cwd),
           resourceLoader,
+          settingsManager: reviewerSettings,
           modelRuntime,
         }).then((created) => {
           if (controller.signal.aborted) {
@@ -521,7 +530,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         const manager = ctx.sessionManager;
         let envelope: any;
         try { envelope = await envelopeFor(ctx, {toolCallId}); } catch { envelope = null; }
-        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && version === "0.84.4";
+        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && isSupportedPiVersion(version);
         if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
         const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
         try {

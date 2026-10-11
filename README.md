@@ -90,9 +90,12 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
 3. For an authorized normal Pi/Paseo source-development session, use ordinary
    trusted discovery of `.pi/extensions/osgk.ts`. Do not also select the direct
    implementation path in `.pi/settings.json` or an explicit OSGK `-e` path.
-   Preserve unrelated settings and resources. This source worktree keeps
-   `extensions: []`: that removes its duplicate direct selection, not Pi's
-   trusted local discovery. It is not a general extension-disable switch.
+   The tracked `.pi/settings.json` keeps `extensions: []`, retaining trusted
+   local discovery without a second explicit source selection. Before startup,
+   qualify the exact project's package declarations and any host launch inputs.
+   Remove only approved conflicting selections and preserve unrelated settings
+   and resources. An empty extensions array is not a general extension-disable
+   switch.
 4. Disposition legacy project package declarations before startup. This source
    checkout temporarily retains an `autoload:false` suppression for the legacy
    global OSGK package. It is valid only while that matching global base remains;
@@ -100,7 +103,7 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
    approved removal of that global base**. Without its base, Pi 0.84.4 can acquire
    a project-local package despite `autoload:false`. Do not uninstall a global
    release needed by other projects. Use the
-   [controlled legacy transition](.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension)
+   [controlled legacy transition](.openspec-kit/docs/pi-integration-agent.md)
    for exact inventory, dependent-project disposition and grouped approval.
    For a deliberately isolated approved test, `pi --no-extensions -e ./.pi/extensions/osgk.ts`
    selects the same entry for that run; it does not prove ordinary discovery.
@@ -116,7 +119,7 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
 
 These are setup instructions, not authorization for installation, trust changes, new sessions, source mutation, host/model testing, or activation. In particular, **the extension's custom Pi history records are useful context only**; they grant no cross-worktree permission and cannot make an edited source safe for a governing session.
 
-For normal consumer installation use the [canonical install-or-upgrade guide](.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension). For manual confirmation/recovery and the OSGK record types in Pi history, use [Working mode confirmation](.openspec-kit/docs/governance-confirmation.md).
+For normal consumer installation use the [canonical install-or-upgrade guide](.openspec-kit/docs/install-or-upgrade.md#start-pi-in-the-project). For manual confirmation/recovery and the OSGK record types in Pi history, use [Working mode confirmation](.openspec-kit/docs/governance-confirmation.md).
 
 OSGK supplies no web tools or web runtime dependency. Independently selected
 research extensions remain project-owned and are never automatically passed

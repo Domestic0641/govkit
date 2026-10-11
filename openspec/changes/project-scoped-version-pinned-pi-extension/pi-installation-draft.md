@@ -1,65 +1,123 @@
-# Supporting installation-section draft
+# Human installation and agent qualification drafts
 
-Target: `.openspec-kit/docs/install-or-upgrade.md`, replacement for `## Configure the Pi extension`. Reconcile directly dependent introductory, prerequisite, compatibility and troubleshooting references. Preserve the existing anchor or update its direct consumers. This is accepted section-level advisory realization, not delivered user guidance. It assumes the leading native discovery entry passes host verification. Mechanical paths/commands and clearer wording may be adapted; a changed ownership, global effect, trust/session contract or loader architecture returns through planning correction.
+This is the approved correction realization for PSP-CR-H-02 through -04, not
+operational authority. It supersedes the old single-guide section layout while
+retaining its source/trust/session/legacy safeguards. The human portions target
+`.openspec-kit/docs/install-or-upgrade.md`; the agent portion targets
+`.openspec-kit/docs/pi-integration-agent.md`. Canonical installed documents own
+the procedures after delivery. Keep existing Git download/verification/isolated
+preparation/publication/integration procedures; update directly affected links.
 
-## Pi extension included with OSGK
+## Human installation and startup
 
-OSGK includes its Pi extension in the Kit release. For ordinary project use, you do not install a separate OSGK Pi Git package or choose another extension version.
+The OpenSpec Governance Kit installs project workflows and their matching Pi
+extension together. This guide covers the ordinary Pi-integrated setup.
 
-Normal Kit installation or upgrade supplies the project-local entry that Pi uses to load the extension from the same checkout. Different projects can use their own Kit releases. A repository without OSGK does not receive these tools or automatic instructions through another project's local entry. Existing global OSGK selections need the one-time transition below before that isolation can be claimed.
+### Prepare the project and tools
 
-### Check the installed integration
+For a new project, create a Git repository, connect it to its existing GitHub
+remote and make an initial commit. Existing projects use their current repository
+and remote. Install the required Git, Node, GitHub CLI, archive utility, OpenSpec
+and Pi tools. Pi's minimum is 0.84.4; a later stable version may be used when the
+required OSGK integration interfaces are compatible. Use Node 22.19.0 or newer
+for the minimum Pi runtime and satisfy the installed Pi package's requirements.
+Keep OpenSpec's separate exact 1.8.0 preflight requirement.
 
-1. From the intended integrated project/worktree, run the installed read-only compatibility preflight:
+Paseo manages workspaces for the documented automatic Pi host route. Keep it
+updated through its normal installation/update mechanism; OSGK validates the
+actual workspace and startup route rather than an exact Paseo version number.
+Recorded host versions belong in agent evidence, not the human prerequisite row.
 
-   ```sh
-   node .openspec-kit/bin/pi-compatibility-preflight.mjs
-   ```
+Sign in to OpenAI Codex through Pi's normal `/login` flow to use automated
+reviews. Keep account information in Pi's configuration. This prerequisite
+provides the review model's access; web research is an independent optional add-on.
 
-2. Check the supported Pi version, protocol, managed local entry and extension-source integrity. Prepared files are not proof that a session loaded them.
-3. Follow the reported absent/unsupported Pi, drift, legacy-selection conflict or indeterminate condition. Do not install another OSGK Git package as an automatic workaround.
+### Recommended web research
 
-The check does not install packages, change trust/settings or start/reload sessions. A successful Kit file operation can still leave automatic integration unqualified.
+For project research, consider [Pi Web Access](https://github.com/nicobailon/pi-web-access)
+or another trusted extension of your choice. From the intended project folder:
 
-### Trust and verify the intended project
+```sh
+pi install -l npm:pi-web-access
+```
 
-1. Before approved startup, resolve the applicable project trust decision using normal Pi controls and the approved exact folder scope. Project extension code executes with Pi's privileges; do not silently trust a parent directory or change global defaults.
-2. Interactive Pi may ask for trust. Noninteractive Pi/Paseo startup needs appropriate previously approved trust or a separately approved supported override. A fresh worktree may need its own qualification even though the entry is tracked.
-3. After Kit integration and with required authority, start or reload only the
-   intended session. Qualify actual startup, effective OSGK source provenance,
-   complete loaded-resource inventory and conflict diagnostics. Where hosting
-   RPC cannot expose the complete inventory, qualification may pair it with a
-   public native SDK load under demonstrably equivalent configuration. State
-   the two process boundaries and any unresolved instance/legacy-selector
-   evidence; one effective tool name cannot prove uniqueness. This is a bounded
-   qualification method, not a recurring SDK step for every installation.
-   Consequential hook behavior stays unresolved until a separately approved
-   faithful check if no-model evidence cannot establish it.
-4. Qualify applicable native session/history and Governance source binding. The checkout supplies runtime helpers and policies; selecting an extension path does not prove instruction delivery or revive earlier determinations.
+The local flag chooses this project. Select a version compatible with your Pi
+and use its documented provider setup. Automated reviews keep their restricted
+repository-read tools. The command is an optional user-selected installation,
+not an effect performed by the Kit updater.
 
-A running session does not automatically replace its loaded extension when project files change. Source or session changes require the existing requalification route, not hot reload assumptions.
+### Install or upgrade the Kit
 
-### Optional web research
+Follow the canonical verified release-bundle install or upgrade route and
+complete its Git integration in the target project. The integrated Kit supplies
+`.pi/extensions/osgk.ts`, which loads that project's bundled implementation.
+Preserve existing preparation/PR/integration distinctions and managed-collision
+refusals. A successful file operation alone is not completed automatic setup.
 
-OSGK installs and registers no web-search or web-reading tools. For exploration and current external research, we recommend a trusted Pi web-access extension suited to your project. `pi-web-access` is one possible choice, not a requirement; another supported extension/provider may be appropriate.
+### Start Pi in the project
 
-Web access is optional for ordinary Governance. If material current evidence is required but unavailable, the agent must disclose the gap and use the eligible research/advisory route. Isolated Stage 1 does not automatically inherit project web extensions. Its model/provider authentication remains a separate requirement.
+1. After integrating the Kit, open the intended project/worktree in Paseo and
+   start Pi there through the normal supported host route.
+2. If Pi asks whether to trust that project folder, review and accept its normal
+   trust prompt for the intended folder. Project code loads after trust.
+3. The project's bundled extension supplies OSGK's automatic guidance. If Pi
+   reports an integration problem or an older OSGK selection, ask the governing
+   agent to follow the dedicated integration runbook.
 
-### Migrate an older OSGK selection once
+The person does not run resource inventories or SDK probes as a normal setup
+step. A governing agent owns necessary diagnostics/qualification under its
+applicable authority. Updated extension files take effect in the correctly
+requalified fresh/reloaded session; existing sessions retain their recorded limits.
 
-Earlier versions used a user-level Git package; projects may also have local package pins or direct source paths. Before effects, use the canonical one-time transition procedure added here from [the planning transition source](transition-plan.md):
+## Agent integration qualification
 
-1. Inventory the designated host/Pi configuration identity, exact global/local/direct OSGK selections, participating Kit versions, known dependents, source worktrees, trust and active sessions. Match each local package declaration, including `autoload:false` filters, to its global base. Such a filter can become a project package acquisition after that base disappears; record its removal/replacement before next trusted startup. Independently configured global extension paths and auto-discovered OSGK files require separate ownership/dependency disposition. Do not search unrelated private directories.
-2. Prepare and integrate the approved Kit upgrades for participating projects. Refuse unowned local-entry collisions and preserve unrelated Pi settings/resources. Do not claim safe activation while legacy conflicts remain.
-3. Preview and obtain one bounded host-cutover approval naming exact removals/local corrections, dependents, sessions, trust scope, effects, verification and recovery. Do not remove a global package still needed by an unconverted project without informed disposition.
-4. Quiesce approved sessions; remove or replace disclosed legacy local declarations, including filter-only deltas dependent on the global base; remove the approved global package through supported Pi management; separately disable/remove identified global OSGK files/paths/launch selections using only their supported approved actions. Do not restart affected sessions between these dependent changes. Establish resource ownership and dependencies first; unresolved scope leaves migration incomplete. Preserve unrelated files/packages/settings/credentials/trust; no automatic global cleanup.
-5. Verify effective configuration and one intended bundled selection per participating project before approved trust resolution and session restart/reload. Requalify actual loaded source identity/cardinality, absence of legacy instances, conflict diagnostics and native bindings afterward. Pre-cutover sessions are not qualified merely because files changed.
-6. Verify respective sources in two Kit versions and no OSGK resources in the designated unrelated repository. Record observed completion, residual dependencies and unsupported/partial cases separately.
+Audience: governing agents diagnosing or qualifying one designated Pi-integrated
+project. Follow Governance and the receiving workflow first. This is procedure,
+not permission to alter host packages/settings/trust/sessions or use credentials.
 
-This transition is not atomic across projects or sessions. Once migrated, normal Kit upgrades update local managed extension files without recurring global administration.
+### Inspect the designated project
 
-### Recover from an incomplete transition
+Run the installed read-only compatibility preflight with exact project and agent
+configuration roots. Record the actual Pi version and declared minimum, protocol
+revision, consumer managed integrity or qualified source-development identity,
+local entry, legacy selectors and unknown launch inheritance. A greater version
+number is numeric eligibility, not proof of loaded/API-compatible integration.
+Report absent, below-minimum, malformed/prerelease, conflicting, missing or
+incompatible state accurately; retain the existing manual route when needed.
 
-Inspect actual Git/files/settings/package/session state first. Preserve completed verified upgrades and unrelated configuration; do not blindly retry uncertain effects, restart sessions or reinstall the old global package. Restoring a former global selection can re-expose unrelated repositories and requires new exact approval plus dependency verification.
+Paseo qualification uses existing workspace metadata/cwd/Git placement and
+supported launcher/startup checks. An update does not waive those checks. Do not
+invent a universal exact-version pin, version-specific adapter or host crawler.
 
-Report remaining conflicts and blocked projects. Where automatic integration is unavailable, use the existing manual Governance route with its stated limitations; do not claim equivalent Pi session continuity. Reenter normal installation/upgrade only after its prerequisites are satisfied.
+### Qualify startup within approved scope
+
+Resolve exact-folder trust through normal Pi controls. An interactive owner may
+accept Pi's prompt; noninteractive startup needs the exact applicable saved trust
+or a separately approved supported route. Never silently expand parent trust.
+Start/reload only named authorized sessions. Capture actual OSGK sourceInfo,
+complete loaded-resource inventory and errors where the supported host exposes
+it. When required inventory is unavailable in RPC, use the existing public native
+SDK paired method only under demonstrably matched inputs and separately bounded
+resource/session authority. Distinguish direct SDK cardinality from actual host
+provenance and cross-process inference. Preserve unknown/missing selections and
+all errors before assertions. This is not a recurring human installation action.
+
+Qualify native action/session/history and source binding independently, retaining
+fixed provider/model/profile/tool containment. A missing SDK interface or broken
+protocol/source/session contract stops the relevant operation explicitly. Report
+which interface/operation is incompatible and use the existing manual route;
+do not add silent provider substitution, weaker containment or automatic downgrade.
+Faithful model-bound behavior still needs separately authorized evidence when
+no-model observations cannot establish it. Keep actual versions in evidence.
+
+### Handle a legacy selection
+
+Before trusted bundled startup, apply the complete [transition realization](transition-plan.md)
+A through F. Deliver it in this agent runbook with inventory, participating-project
+preparation, one exact grouped owner approval, quiescence, dependent filter and
+direct-resource retirement, supported package removal, fresh source/session
+qualification and recovery in their original order. Preserve every unrelated
+resource, source exception, unknown dependent and partial-result boundary.
+Link canonical human installation and manual Governance rather than copying them.
+Historical inventories and observations remain in the active change's evidence;
+the distributed runbook retains the procedure for future agents handling old installs.

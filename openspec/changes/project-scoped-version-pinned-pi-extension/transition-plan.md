@@ -1,6 +1,6 @@
 # One-time legacy OSGK Pi transition
 
-This is accepted planning realization from the owner's external advisory packet inspected at `917d9bff1b6d41b64475a080bb8d38a6d34ed7db`. It is the implementation source for the canonical install guide's migration/recovery section, not authority to administer a host. The delivered guide owns the procedure after implementation.
+This is accepted planning realization from the owner's external advisory packet inspected at `917d9bff1b6d41b64475a080bb8d38a6d34ed7db`. It is the implementation source for the dedicated agent runbook `.openspec-kit/docs/pi-integration-agent.md`, not authority to administer a host. The delivered agent runbook owns the procedure after implementation.
 
 ## Boundaries
 
@@ -10,7 +10,7 @@ Do not start a bundled extension beside an active legacy OSGK copy. Do not assum
 
 ## A. Read-only inventory
 
-Actor: operator or agent with authorized diagnostic access; no model/session/package/trust effects.
+Actor: governing agent with authorized diagnostic access; the owner approves disclosed operational effects. Inventory grants no model/session/package/trust effects.
 
 1. Identify host, Pi user/configuration identity, Pi and applicable Paseo versions and designated project/worktree roots.
 2. Inspect supported package/configuration diagnostics for global OSGK package entries, exact source/ref/clone, direct global extensions and known launch-time `-e` selections. Inspect project `.pi/settings.json` pins, direct paths, filters and autoload state. A package entry suppressed by an effective filter is not automatically an active duplicate, but remains a migration dependency. Classify every project declaration, including `autoload:false` deltas, against its matching global package identity. Without that base Pi 0.84.4 may resolve the declaration as a project package and acquire a missing clone. Record exact removal/replacement before trusted startup following global removal. Distinguish global package selections from independently configured paths and auto-discovered global OSGK extension files: package removal does not remove those selectors. Unknown inheritance or launch state remains unknown.
