@@ -70,12 +70,12 @@ choice governs and the record names its source.
 
 ### Supported Codex choices
 
-Codex accepts every pairing of the supported models and reasoning levels listed
-here. The current supported models are `gpt-5.6-luna`, `gpt-5.6-terra`,
-`gpt-5.6-sol`, and `gpt-6-astra`; the supported reasoning
-levels are `low`, `medium`, `high`, and `xhigh`. Selection does not request
-`max`. An absent or incomplete harness definition, an unsupported plan choice,
-or an ambiguous or unsupported interactive answer stops before dispatch
+Use the exact models exposed by the active sanctioned Codex harness. OSGK
+maintains no separate model-name allowlist. Validate the owner-selected model
+against that harness before dispatch and record its current support evidence.
+Qualified reasoning levels remain `low`, `medium`, `high`, and `xhigh`;
+selection does not request `max`. An absent or incomplete harness definition,
+an unavailable or unhonorable pair, or an ambiguous answer stops before dispatch
 without guessing or substitution.
 
 Review owns lifecycle triggers, the contained packet, one-shot internal-agent
@@ -90,18 +90,20 @@ extension. Consumer managed-state integrity or the documented exact
 [source-development route](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
 qualifies intended source; files alone do not qualify loading. Follow the
 [canonical installation guide](../docs/pi-integration-agent.md)
-for setup and legacy transition. `stage-1-reviewer` accepts the
-same sixteen combinations as Codex: `gpt-5.6-luna`, `gpt-5.6-terra`,
-`gpt-5.6-sol`, or `gpt-6-astra`, each with low, medium, high, or xhigh
-reasoning. Resolve the controlling plan first, a current exact
-owner choice only when the plan is silent, and ask when neither supplies one.
-Never infer or substitute a pair.
+for setup and legacy transition. `stage-1-reviewer` accepts an exact model ID
+available from the installed Pi ModelRuntime for `openai-codex`, with a qualified
+low, medium, high, or xhigh reasoning level. OSGK imposes no separate model-name
+allowlist. The existing native runtime lookup refuses an unavailable exact ID;
+authentication and the complete isolated-child contract remain required.
+Resolve the controlling plan first, use current exact owner choice only when
+the plan is silent, and ask when neither supplies one. Never infer or substitute
+a pair.
 The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
 session, timeout, cancellation, output validation, and cleanup; callers may
 provide only the frozen packet, profile, exact model, and exact reasoning.
-Another Pi version, provider, model, reasoning level, extension with an incompatible
-source/protocol contract, trust state, or tool boundary is unsupported until
-requalified. Missing or
+A Pi runtime with incompatible interfaces, another provider, an unavailable or
+unhonorable model/reasoning pair, incompatible extension source/protocol,
+unqualified trust, or a different tool boundary requires requalification. Missing or
 mismatched configuration uses the frozen manual packet without substitution.
 
 ### Pi Stage 1 evidence boundary

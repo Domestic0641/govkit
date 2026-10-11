@@ -107,8 +107,8 @@ test('Pi isolated-review adapter fixes provider, tools, session, timeout, and ro
   assert.match(source, /invalid-child-output/u);
 });
 
-test('Pi exposes only the canonical Stage 1 selector matrix', () => {
-  assert.match(source, /STAGE_1_MODELS = \["gpt-5\.6-luna", "gpt-5\.6-terra", "gpt-5\.6-sol", "gpt-6-astra"\]/u);
+test('Pi validates reasoning and delegates exact model availability to its runtime', () => {
+  assert.doesNotMatch(source, /STAGE_1_MODELS/u);
   assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
   assert.doesNotMatch(source, /const FRESH_READER/u);
   assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
@@ -184,13 +184,19 @@ test('adapter executes AuthCheck presence and absence known answers', async () =
   await assert.rejects(() => harness({ auth: null }).execute(), /required-provider-unavailable/u);
 });
 
-test('adapter deterministically accepts all sixteen canonical Stage 1 pairs', async () => {
-  for (const model of ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']) for (const reasoning of ['low', 'medium', 'high', 'xhigh']) {
-    const runtime = harness();
-    const result = await runtime.invoke({ profile: 'stage-1-reviewer', model, reasoning });
+test('adapter accepts exact runtime-available models outside historical lists', async () => {
+  for (const model of ['gpt-6.1-sol', 'fixture-future-model']) {
+    const runtime = harness({ models: [model] });
+    const result = await runtime.invoke({ profile: 'stage-1-reviewer', model, reasoning: 'low' });
     assert.equal(result.details.requested.model, model);
-    assert.equal(result.details.requested.reasoning, reasoning);
+    assert.equal(result.details.requested.reasoning, 'low');
+    assert.equal(runtime.sessionOptions().model.id, model);
+    assert.equal(runtime.sessionOptions().thinkingLevel, 'low');
+    assert.deepEqual(runtime.counts(), { aborts: 0, disposals: 1 });
   }
+  const unavailable = harness({ models: [] });
+  await assert.rejects(() => unavailable.invoke({ profile: 'stage-1-reviewer', model: 'gpt-6.1-sol', reasoning: 'low' }), /required-model-unavailable/u);
+  assert.equal(unavailable.sessionOptions(), undefined);
 });
 
 test('Stage 1 has only repository-read tools and no inherited resources', async () => {
@@ -227,7 +233,8 @@ test('isolated reviewer resolves no missing parent package and shares memory set
 test('adapter refuses unsupported inputs, runtime substitution and concurrent children', async () => {
   for (const params of [
     { profile: 'fresh-reader', model: 'gpt-5.6-sol', reasoning: 'medium' },
-    { profile: 'stage-1-reviewer', model: 'unqualified', reasoning: 'medium' },
+    { profile: 'stage-1-reviewer', model: '', reasoning: 'medium' },
+    { profile: 'stage-1-reviewer', model: ' gpt-6.1-sol ', reasoning: 'low' },
     { profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'max' },
     { profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium', packet: ' ' },
   ]) await assert.rejects(() => harness().invoke(params), /unsupported|invalid-packet/u);

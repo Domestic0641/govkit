@@ -120,7 +120,7 @@ missing-state bypass. File preparation is not loading or session proof.
 Follow the [agent Pi qualification and legacy transition](pi-integration-agent.md).
 Toolkit installation manages the local entry/source but changes no Pi packages,
 credentials, trust, global settings or running sessions. Stage 1 retains the
-supported owner-selected model/reasoning matrix and only repository-read tools;
+exact owner-selected model/reasoning validation against the active harness and only repository-read tools;
 it does not inherit extensions or require web access. Ordinary research may use
 an independently selected, explicitly approved web route. Missing material
 external evidence remains a disclosed limitation handled through eligible

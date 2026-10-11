@@ -1580,3 +1580,14 @@ then places receive/approval/observe/record/return in execution order. All four
 writing targets preserve specific host identity, task, checkpoint and paths,
 flexible diagnosis, exact local authority/model selection, source/process limits,
 sequential commits and automatic final review. No new framework or product rule.
+
+
+## Runtime-based reviewer selection correction
+
+Stable plan/review `b704f18df2af901a5b9c58505efd4257c38754fa` qualifies the owner's approved removal of arbitrary reviewer model limits. Execute removes only STAGE_1_MODELS and replaces its membership test with exact nonempty/trimmed string validation; the existing fixed-provider ModelRuntime.getModel lookup still refuses unavailable IDs. Existing reasoning, auth, child settings, resource/tool/cwd/packet containment, protocol/source admission, observed provider/model, output, deadlines/cancellation and disposal remain unchanged. No host provider/catalogue or model substitution is added.
+
+The existing native Pi fixture suite passed 26/26, zero skips; [complete output](evidence/three-host/linux-vps/correction/pi-tests.tap) includes an available gpt-6.1-sol and future runtime ID, unavailable/blank/padded IDs, invalid reasoning, runtime substitution and existing safeguards. The suite uses synthetic sessions/auth/runtime availability; it does not prove a real model call. An exact temporary node_modules link reused installed Pi dependencies without downloads and was removed afterward. Test-created roots cleaned through their existing after hook; the test output temporary file was removed after preservation.
+
+Canonical profile guidance now defers model availability to the active sanctioned harness and retains exact owner choice and qualified reasoning options. Its Pi text retains trust/auth/source and one contained child; directly stale runtime integration wording and existing test rationale are reconciled. Same-context rewrite targets were those two guidance sections, the one runtime consumer, test rationale and this record: runtime availability replaces the old matrix explanation, preserving selection precedence, no substitution and unavailable-runtime stops. Tasks 8.1–8.2 have required bounded proof; 8.3 and the three host observations remain open.
+
+Baseline comparison: the native lookup was already sufficient model admission, so removing the redundant list is smaller than extending the list or adding a catalogue. No other source behavior or architecture changes. Fresh exact OpenSpec preflight, strict validation, explicit scope and whitespace qualify this delivery successor. Automatically enter originating bounded correction Review before candidate freeze and resuming Linux proof; this is not whole-change completion or Human Acceptance.

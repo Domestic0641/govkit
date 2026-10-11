@@ -23,7 +23,6 @@ const PROTOCOL_REVISION = "osgk-bundled-review-v4";
 const TIMEOUT_MS = 600_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
-const STAGE_1_MODELS = ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-6-astra"] as const;
 const STAGE_1_REASONING = ["low", "medium", "high", "xhigh"] as const;
 const MAIN_PROGRESS_GUIDANCE = "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.";
 
@@ -80,7 +79,8 @@ function assertInput(packet: string, profile: Profile, model: string, reasoning:
   const fixed = PROFILES[profile];
   if (!fixed) throw new Error("unsupported-profile");
   if (!packet.trim() || Buffer.byteLength(packet, "utf8") > MAX_PACKET_BYTES) throw new Error("invalid-packet");
-  const supported = STAGE_1_MODELS.includes(model as any) && STAGE_1_REASONING.includes(reasoning as any);
+  const supported = typeof model === "string" && model.length > 0 && model === model.trim()
+    && STAGE_1_REASONING.includes(reasoning as any);
   if (!supported) throw new Error("unsupported-profile-configuration");
   return fixed;
 }
