@@ -5,16 +5,10 @@ TBD - created by archiving change adopt-openspec-1-8. Update Purpose after archi
 ## Requirements
 ### Requirement: Exact global OpenSpec runtime prerequisite
 
-The Governance Kit SHALL resolve `openspec` from the invoking environment's
-`PATH` using the host platform's executable semantics and require the resolved
-CLI to report the exact machine-readable version selected by that kit
-installation, 1.8.0 for this release, before any governed OpenSpec mutation.
+For the shared-runtime contract, the Governance Kit SHALL resolve the actual user-scoped package/dependency generation selected by the invoking project's requiredOpenSpecVersion and qualified runtime descriptor, 1.8.0 for real projects in this release. It SHALL use the same resolver for preflight and supported callers, launch the known JavaScript CLI through explicit Node argv, and refuse unavailable or inconsistent state without PATH fallback or invocation-time downloads. Legacy globally resolved installations remain available to older kits; retained global scenario names below describe that legacy path. Explicit executable requests under the new contract MUST agree with the selected package identity.
 On Windows, resolution SHALL recognize explicit absolute and
 separator-containing Windows paths and SHALL apply Windows executable-suffix
-lookup, including applicable `PATHEXT` candidates, so a standard npm `.cmd`
-launcher can be selected instead of an extensionless POSIX shim. On other
-platforms, preflight SHALL preserve the existing direct executable resolution
-and invocation behavior.
+lookup, including applicable `PATHEXT` candidates, for retained legacy command callers. The selected shared JavaScript package SHALL use explicit Node argv on both hosts; the existing restricted adapter remains unchanged for callers that actually require a command script.
 
 When the selected Windows command is a supported `.cmd` launcher, preflight
 SHALL invoke it by spawning `ComSpec`/`cmd.exe` directly with autorun and
@@ -24,8 +18,8 @@ launcher path, and accepting only fixed flags plus dynamic identifiers matching
 launch when a command-script path contains a double quote, percent sign, CR, or
 LF, or when a dynamic argument falls outside that supported contract; it SHALL NOT attempt
 general-purpose shell escaping or pass an argument array with `shell: true`.
-It SHALL NOT use PowerShell, change or bypass execution policy, or interpolate
-unrestricted input into a shell command. Remote
+It SHALL NOT launch OpenSpec through PowerShell, change or bypass execution policy, or interpolate
+unrestricted input into a shell command. Windows shared-store privacy MAY use fixed Windows PowerShell/.NET ACL operations with no profiles or execution-policy bypass: admission may inspect ownership/access, and separately approved preparation may initialize only a newly created owned store. Paths SHALL be supplied as data rather than interpolated script text. Missing/unusable PowerShell or unsafe ACLs SHALL refuse; existing store permissions SHALL NOT be repaired implicitly. This exception does not change OpenSpec's Node argv or restricted CMD launch contract. Remote
 Desktop and local sessions SHALL use the same Windows behavior; connection
 method and PowerShell policy SHALL NOT select alternate preflight contracts.
 
@@ -41,10 +35,9 @@ output without assuming that `stdout` or `stderr` is a string.
 
 Numeric admission SHALL NOT establish compatibility by itself. The kit SHALL
 check required commands and critical structured contracts, preserve the
-resolved executable identity throughout each preflight, retain existing
-best-effort package identity reporting, require a
+resolved executable identity throughout each preflight, require actual package, Node and manifest/lock generation identity reporting plus a complete structured success result, rejecting exit-zero empty reports, require a
 fresh successful preflight at every governed OpenSpec mutation admission
-point, and stop when the exact runtime lacks a required surface. Failure output
+point, and stop when the exact runtime lacks a required surface. Only the installation requirement's separately authorized, isolated first-root prerequisite may precede complete admission; it does not waive Doctor health or any check in either ordinary admission mode. Failure output
 SHALL include every executable-path, detected/required-version,
 failed-contract, and remediation or rerun fact known at the failure point. The
 retained upstream bare-command contract SHALL be documented as an admission
@@ -53,10 +46,7 @@ multi-command agent run. Behavioral canaries SHALL prove the initial source
 adoption and installation without adding durable future-version qualification
 state or rerunning state-changing canaries before every ordinary mutation.
 
-The source adoption SHALL preserve upstream's bare `openspec` command contract
-and SHALL NOT add a private launcher, bundled runtime, product package
-dependency, command remapping, self-update, or machine-wide default-store
-configuration. A future isolated runtime requires a separate governed outcome.
+The integration SHALL preserve generated upstream bare `openspec` commands unchanged. A narrow shared-runtime guard at the supported native Bash boundary is permitted; installed runtime trees remain user-scoped outside the payload. It SHALL NOT add a product dependency, generated-command rewrite, OpenSpec self-update, general execution engine or machine-wide default-store configuration. Outside that boundary, documented explicit selected-package invocation SHALL provide the same package identity without claiming universal shell interception.
 
 The installed preflight utility SHALL support two explicit admission modes:
 
@@ -95,14 +85,14 @@ retry under a rewritten name without owner authority.
 
 #### Scenario: Windows npm launcher resolves through PATH
 
-- **WHEN** Windows `PATH` contains the standard npm launcher set including
+- **WHEN** a retained legacy caller uses Windows `PATH` containing the standard npm launcher set including
   `openspec.cmd` and an extensionless POSIX shim
 - **THEN** preflight resolves and safely invokes the applicable Windows
   launcher and preserves its identity through admission
 
 #### Scenario: Explicit Windows executable path is used
 
-- **WHEN** the requested executable is an absolute or separator-containing
+- **WHEN** a supported explicit executable request is an absolute or separator-containing
   Windows path, including a path containing spaces
 - **THEN** preflight treats it as an explicit path, invokes that exact
   supported target safely, and does not join it to each `PATH` directory
@@ -124,7 +114,7 @@ retry under a rewritten name without owner authority.
 
 #### Scenario: Non-Windows resolution remains isolated
 
-- **WHEN** preflight runs on a non-Windows host such as the project VPS
+- **WHEN** a retained legacy caller runs preflight on a non-Windows host such as the project VPS
 - **THEN** it uses the existing direct resolution and invocation path without
   applying Windows suffix or command-script behavior
 
@@ -158,7 +148,7 @@ retry under a rewritten name without owner authority.
 
 #### Scenario: Wrong OpenSpec version is installed
 
-- **WHEN** the globally resolved executable does not report the pinned exact
+- **WHEN** the selected runtime does not report the pinned exact
   version
 - **THEN** both admission modes fail before governed OpenSpec mutation
 
@@ -184,16 +174,15 @@ retry under a rewritten name without owner authority.
 
 #### Scenario: Exact global prerequisite is available
 
-- **WHEN** the globally resolved executable reports the pinned exact version
+- **WHEN** the legacy globally resolved executable reports the pinned exact version for an older-kit contract
   and every applicable structured contract passes
 - **THEN** the selected admission mode may succeed without installing or
   replacing OpenSpec
 
 #### Scenario: Global prerequisite is missing or version-mismatched
 
-- **WHEN** no global executable resolves or its version differs from the pin
-- **THEN** preflight stops with the detected path/version facts and rerunnable
-  remediation guidance
+- **WHEN** the applicable legacy global prerequisite is missing or version-mismatched, or the new contract's selected shared generation is unavailable or inconsistent
+- **THEN** preflight stops with detected path/version/generation facts and separately approved setup guidance, without trying the other runtime route
 
 #### Scenario: Exact runtime contract is incompatible
 
@@ -249,14 +238,12 @@ configuration and may clean legacy agent files, generation SHALL point
 `XDG_CONFIG_HOME` and every applicable agent home/configuration variable,
 including `CODEX_HOME`, to isolated owned roots while running supported `init`
 or `update`. The tracked OpenSpec configuration SHALL select the exact custom
-workflow set and skills-only delivery. Ordinary status, instructions,
-validation, apply, verify, and archive execution SHALL use the globally
-resolved CLI without those generation overrides. Generation SHALL NOT read,
+workflow set and skills-only delivery. Ordinary status, instructions, validation, apply, verify and archive execution through selected-package callers and the supported native Pi Bash boundary SHALL use the project-selected package without generation overrides under the new shared-runtime contract. Retained Codex generated bare commands SHALL retain their legacy/global 1.8.0 admission, without a shared-generation or automatic cross-version guarantee; explicit runtime exec provides package-bound maintenance outside Pi Bash. Older kits retain their accepted global path. Generation SHALL NOT read,
 modify, or depend on the user's normal OpenSpec profile or agent files.
 
 Because the generated skills declare and invoke bare `openspec`, the source
 repository SHALL preserve that supported command and permission contract and
-rely on the compatibility preflight before governed mutation. It SHALL verify
+compose the supported command guard and rely on compatibility preflight before governed mutation, without claiming interception of unsupported tools. It SHALL verify
 the generated workflows still use the qualified supported shape rather than
 rewriting or forking them.
 
