@@ -14,6 +14,8 @@ Accepted external realization: extend existing tests with exact shared identity 
 
 External whole-delivery conclusions are retained as source-level advisory support: resolver/preparer/direct callers/native Pi boundary/updater/payload/docs are coherent; staging/writer controls are necessary for shared-store safety; Codex bare calls deliberately retain legacy 1.8.0 rather than automatic shared binding. Automated Evidence 1–6 is supported within recorded conditions except this now-corrected AE2 admission gap. AE3 does not establish an independently reproduced Linux full installer transaction. Host evidence remains producer-observed, with no private scratch replay or general tamper/crash-safety claim. Retain Findings 1–2, disposable-only 1.14.1, task 8.5 and restart waivers, separate extension-activation authority, Item 1 Active and untouched Items 2–5. Two Human Acceptance decisions remain pending. The correction return and final readiness disposition belong in evidence.md.
 
+Bounded Change Review independently assessed committed correction `96918f183d95afd20565f37d32468ce54b9b6cbc`. Exact shared identity passes; unknown, wrong-name and wrong-version reports refuse; legacy behavior remains supported. Existing focused suites report 41 passes, one explicit platform skip and zero failures; actual selected-package preflight and strict validation pass. **CR-01 resolved** with no plan or roadmap effect. Whole-delivery review is stable for the two pending Human Acceptance decisions, subject to the retained external/host evidence limitations recorded in evidence.md. No acceptance, activation, completion or archive is inferred.
+
 
 ## Review Finding 1: Clarify whether PowerShell may qualify store ACLs
 
