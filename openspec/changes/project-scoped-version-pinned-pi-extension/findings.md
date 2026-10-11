@@ -295,3 +295,39 @@ Writing reconciliation: the owner-facing assessment and this correction packet
 were rewritten around observable consequences, exact affected/preserved scope
 and the next decision. Labels, evidence limits, authority boundaries and the
 settings exclusion were retained; no advisory finding was rewritten as a fix.
+
+## Bounded correction receipt after owner approval
+
+Automatic return from Execute supplies
+`64f97d24f00765a5bc56ea2d09c29c611edf26e1`, a successor of review record `21b9c6af`.
+The scope is bounded to the four existing findings: two production modules,
+their existing tests, source/testing guidance and execution evidence/progress.
+No plan, roadmap, source settings or host effect changed. Placement and exact
+OpenSpec preflight passed; the incoming checkout was clean. No second isolated
+Stage 1 is dispatched. Apply reports 22/26, so the whole delivery remains
+ineligible for acceptance or completion and returns to Execute for remaining work.
+
+- **PSP-CR-S1-01:** Bounded correction supported. Inspection confirms exact
+  owned-path staging, committed inventory checking and active incoming-path
+  no-follow collision protection. Regression tests reproduce the original
+  failures and verify ignored install/upgrade integration, settings preservation,
+  occupied destinations and unsafe parents. Existing 49-test combined coverage
+  passed without skips. This disposition covers the identified defect, not
+  general release or host readiness.
+- **PSP-CR-S1-02:** Bounded correction supported. Project selectors now use
+  `.pi`, with original selectors retained; relative implementation/entry,
+  absolute and global paths are covered. Read-only diagnostic limitations remain.
+- **PSP-CR-S1-03:** Documentation/reporting correction supported. README now
+  describes the tracked configuration and the startup prerequisite. Task 1.6
+  remains open because the excluded settings are unchanged. Do not interpret
+  the documentation fix as permission to activate the conflicting combination.
+- **PSP-CR-S1-04:** Still unresolved. The task ledger now reflects the gap, and
+  Execute prepared a concrete bounded observation under an absent disposable
+  root. Module availability is qualified; supported Windows execution and final
+  host/SDK input equivalence are not. No new observation was run.
+
+There is no roadmap change or protected-plan correction. Existing narrower SDK,
+cutover and early paired proof is preserved with its original limitations. Human
+Acceptance remains pending. The next decision concerns only the additional host
+observation scope in execution-evidence.md; source settings remain excluded
+unless the owner separately changes that restriction.

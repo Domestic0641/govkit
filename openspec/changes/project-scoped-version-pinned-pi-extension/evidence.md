@@ -362,3 +362,36 @@ correction record and owner handoff were rewritten to lead with practical defect
 and the blocked acceptance outcome. Exact source packet claims, immutable IDs,
 severity, proof distinctions, owner override and effect exclusions were retained.
 The advisory return remains attributed; presiding conclusions are separate.
+
+
+## Bounded correction receipt: 64f97d24
+
+The automatic Execute packet is bounded to PSP-CR-S1-01 through -04. The
+presiding context inspected the production diff, regression cases, complete
+source startup passage, testing rationale and progress reconciliation. The
+correction uses existing path/manifest machinery and a shared commit helper;
+no additional persistent subsystem or dependency is needed. The combined
+corrections preserve the reviewed plan. No new isolated reviewer was dispatched.
+
+The complete red/green output is in review-correction-observation.json. All four
+changed code/test hashes match the green observation; 49/49 tests passed with
+no skips. Strict OpenSpec validation passed with no issues, and whitespace
+checks passed. The source settings hash is unchanged. OpenSpec Status describes
+complete planning artifacts; Apply separately reports 22 complete and four
+remaining implementation tasks. That distinction prevents an acceptance-ready
+claim. The existing Windows platform skips and SDK/Paseo/provider limitations
+remain unchanged. Source settings and final paired host proof remain pending.
+
+Same-context writing reconciliation covered findings' bounded dispositions,
+this evidence receipt and the owner handoff. The rewritten text separates the
+corrected defects from incomplete delivery, retains every label and effect
+boundary, and gives the next eligible decision without implying acceptance.
+
+Checkpoint selection: automatic return in the active Execute/Review run;
+mutation owner/prefix remains Execute. The correction at
+64f97d24f00765a5bc56ea2d09c29c611edf26e1 has now been substantively inspected and
+must be preserved. Record only findings.md and evidence.md in one terminal
+linked successor with the same message,
+"execute: correct ignored entry preparation and Pi diagnostics". No amendment,
+push, settings mutation, new host observation or completion is authorized by
+this record. The stopped work remains with Execute under its original entry.
