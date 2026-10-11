@@ -971,3 +971,51 @@ two exact acceptance decisions. Every material review passage was reconciled;
 source IDs, scope factors, phase ownership, preflight failures, historical/current
 proof distinction and permission boundaries remain. Commands, identifiers and
 immutable historical records were retained for precision.
+
+## Combined candidate — explicit Human Acceptance
+
+Owner reply after the bounded review: “Approve ha . You’ll have to guide me step
+by step for rollout with handoff prompts for the other hosts…” This accepts both
+pending labels for reviewed checkpoint
+`f1c35d32866af2ba11265b69bfdfa4955e450891`, product c1c920a1:
+
+- **Human Acceptance 1: accepted.** Combined project-local Pi setup and project-selected OpenSpec preparation/invocation journey.
+- **Human Acceptance 2: accepted.** Agent-owned migration/recovery and the dual rollout plan, including active branches, fresh sessions and retained residue.
+
+The request also authorizes step-by-step guidance and host handoff preparation.
+It does not grant release, publication, package acquisition, global cutover,
+paid-host campaign, session replacement or residue deletion. Existing historical
+host proof, deterministic combined checks and disclosed skips/waivers retain
+exact source and scope. Acceptance is an owner decision, not new host proof.
+
+Fresh entry at clean f1c35d32 passed shared OpenSpec 1.8.0 healthy preflight and
+actual-session placement. Only findings.md/evidence.md change in this record-only
+batch; no implementation or evidence assumption changes, so no fixture suite is
+repeated. Preserve the reviewed tip with one local review-prefix acceptance
+successor under Operations' human record-only exception. Completion is now
+acceptance-eligible but still requires exact completion/integration authority
+and its independent guards; no archival is performed by this receipt.
+
+Rollout guidance begins with read-only Windows laptop and remote-desktop
+inventories for both OSGK and Dagster ETL, including occupied active branches,
+Pi selections/dependents, trust/session source, runtime contract/store readiness
+and retained residue. Receiving agents must qualify their own READ-ONLY frame;
+no source mutation or hot replacement of their governing Pi runtime is allowed.
+Linux read-only primary-checkout inspection reports OSGK main using
+openspec-shared-v1/1.8.0 with no consumer install-state (source repository), and
+Dagster master declaring legacy openspec-1.8-v1/1.8.0 with installed Kit v1.16.0.
+Dagster master still reports ahead 5/behind 576. These local observations are not
+fresh remote ancestry or Windows facts, and no branch was moved. The exact
+combined checkpoint is not yet published; remote topic remains a0c3edc7 and main
+63baaf95. Remote agents must not substitute those older sources for the accepted
+combined product. Publication and completion will be presented as concrete
+separate steps before installation handoffs.
+
+Writing reconciliation: acceptance receipt, evidence receipt, owner sequence
+and two transient Windows inventory prompts were rewritten from broad rollout
+wording into accepted result → current inventory → exact next approval/effect.
+Every target retains both approaches/projects, all three hosts, active branches,
+source-boundary stops, unpublished-checkpoint limits, fresh-only qualification
+and historical cleanup residue. Prompt wording asks for a sanitized report, not
+credentials or private configuration; authority is limited to read-only
+inspection. Identifiers and the owner quote are retained for precision.

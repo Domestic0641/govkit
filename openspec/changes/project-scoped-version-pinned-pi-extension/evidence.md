@@ -914,3 +914,32 @@ combined result and exact remaining owner decision; required checkpoint/command
 identifiers, historical proof limits, skipped/waived distinction, residue and
 separate effect permissions were retained. Review relied on 739b7634, so preserve
 it with one linked terminal execute-prefix record successor, not amendment.
+
+## Combined Human Acceptance 1–2 — owner receipt
+
+Owner “Approve ha” explicitly accepts both pending labels for reviewed
+`f1c35d32866af2ba11265b69bfdfa4955e450891` and combined product c1c920a1.
+Human Acceptance 1: accepted, integrated project-local Pi/project-pinned
+OpenSpec setup. Human Acceptance 2: accepted, practical agent migration/recovery
+and dual rollout plan with active branches, fresh-only sessions and residue.
+Prior acceptance at f43dad0e is preserved separately. Automated Evidence 1–6
+retains the bounded Review's results and source-specific limitations; no new
+combined-host run is implied.
+
+The owner requests step-by-step rollout guidance and handoffs for the other
+hosts. Initial handoffs are READ-ONLY inventories for OSGK and Dagster ETL on
+Windows laptop and remote desktop; Linux remains the qualified Codex editing
+context. Release/publication, package acquisition, global cutover, paid calls,
+session changes and cleanup still require their own exact authority. No effect
+is inferred from this acceptance record.
+
+Fresh exact shared 1.8.0 preflight/Doctor and actual-session placement pass at
+clean f1c35d32. Read-only primary-checkout metadata inspection observes source
+OSGK main shared 1.8.0 and Dagster installed v1.16.0 with legacy global 1.8.0;
+Dagster master reports ahead 5/behind 576. No packages, branches, settings,
+trust or sessions change. Remote topic/main remain a0c3edc7/63baaf95; accepted
+combined bytes are local only. Exact-path whitespace and strict validation
+precede one local review-prefix acceptance successor; no unchanged tests,
+archive, push or rollout operation. Writing reconciliation covers both receipts,
+owner sequence and transient handoffs; precise acceptance/source/effect limits
+remain intact.
