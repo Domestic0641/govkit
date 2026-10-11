@@ -439,7 +439,7 @@ export function registerActionBash(pi: ExtensionAPI) {
       const prior = delivery.record.priorDeterminationRef;
       const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
       if (prior && !stateEntry?.data?.native?.toolCallId) throw new Error("osgk-context-binding-changed");
-      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, state: delivery.record.result.state, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
+      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
     // Ephemeral initial projection only; no chat event or persistent message.
@@ -447,10 +447,14 @@ export function registerActionBash(pi: ExtensionAPI) {
   }
   function withinTurnReminder(binding: any) {
     const state = binding?.state;
-    if (!state?.workingMode) return null;
-    const mode = String(state.workingMode).toUpperCase();
-    const frame = state.frame;
-    const lines = ["Qualified within-turn Governance context (not a new confirmation request).", "", `- **Working mode:** ${mode}`];
+    const mode = state?.workingMode ? String(state.workingMode).toUpperCase() : null;
+    const frame = state?.frame;
+    const lines = ["Qualified within-turn Governance context (not a new confirmation request).", "", `- **Working mode:** ${mode ?? "not established"}`];
+    if (!mode) {
+      if (binding?.action !== "governance.establish-frame") return null;
+      lines.push("", "Continue applying the initially supplied [Establish Working State procedure](.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md). Do not retrieve confirmation merely because the complete procedure is not repeated after a tool. This reminder grants no permission.");
+      return {role:"user", content:[{type:"text", text:lines.join("\n")}], timestamp:Date.now()};
+    }
     if (mode === "GOVERNED") {
       if (!frame?.target?.kind || !frame?.target?.identity || !frame?.authority?.authorizedEntry) return null;
       lines.push(`- **Target:** ${frame.target.kind} / ${frame.target.identity}`, `- **Authorized entry:** ${frame.authority.authorizedEntry}`);
@@ -537,7 +541,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           && ctx.sessionManager.getSessionId() === manual.sessionId && ctx.cwd === manual.worktree
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
           const kernel = await qualifiedKernel(ctx);
-          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, state: manual.state, stateToolCallId: manual.stateToolCallId};
+          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }
@@ -742,7 +746,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
             if (record.sourceIdentity === await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd))) {
               // Reconcile only against the finalized native and outgoing result.
-              currentDelivery.manual = {toolCallId, rendered, sessionId: envelope.sessionId, worktree: ctx.cwd, sourceIdentity: record.sourceIdentity, leafId: manager.getLeafId(), state: record.result.state, stateToolCallId: record.result.state ? toolCallId : null};
+              currentDelivery.manual = {toolCallId, rendered, sessionId: envelope.sessionId, worktree: ctx.cwd, sourceIdentity: record.sourceIdentity, leafId: manager.getLeafId(), state: record.result.state, action: record.action, stateToolCallId: record.result.state ? toolCallId : null};
             }
           }
           return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};

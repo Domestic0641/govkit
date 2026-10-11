@@ -659,8 +659,9 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   const dynamicCount=request=>request.messages.filter(m=>m.role==='user'&&Array.isArray(m.content)&&m.content.some(c=>c.type==='text'&&c.text.includes('Automatic pre-model Governance context'))).length;
   assert.deepEqual(toolRequests.map(dynamicCount),[1,0,0],'one complete body at first request, zero complete bodies after tools');
   const reminderCount=request=>request.messages.filter(m=>m.role==='user'&&JSON.stringify(m.content).includes('Qualified within-turn Governance context')).length;
-  assert.deepEqual(toolRequests.map(reminderCount),[0,0,1],'no frame reminder before establishment; changed qualified frame appears later');
-  assert.doesNotMatch(JSON.stringify(toolRequests[1].messages),/Qualified within-turn Governance context/);
+  assert.deepEqual(toolRequests.map(reminderCount),[0,1,1],'later requests retain fresh or established qualified context');
+  assert.match(JSON.stringify(toolRequests[1].messages),/Working mode:\*\* not established/);
+  assert.match(JSON.stringify(toolRequests[1].messages),/Establish Working State procedure/);
   assert.match(JSON.stringify(toolRequests[2].messages),/Working mode:\*\* READ-ONLY/);
   const policy=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
   for(const request of toolRequests) {
