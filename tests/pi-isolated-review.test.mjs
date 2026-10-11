@@ -354,6 +354,22 @@ test('legacy inventory reports conditional filters, orphan acquisition, direct g
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.84.4'})})).status,'indeterminate');
 });
 
+test('legacy inventory resolves project selectors from .pi and preserves global and absolute paths', async () => {
+ const {inspectLegacyPiSelections}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+ const fixture=await preparedConsumer();
+ const implementation='../.openspec-kit/pi/package/extensions/index.ts',entry='extensions/osgk.ts';
+ const absolute=join(fixture.cwd,'.openspec-kit/pi/package/extensions/index.ts');
+ await writeFile(join(fixture.cwd,'.pi/settings.json'),JSON.stringify({extensions:[implementation,entry,absolute]}));
+ await writeFile(join(fixture.agentDir,'settings.json'),JSON.stringify({extensions:['extensions/osgk.ts']}));
+ const inventory=await inspectLegacyPiSelections(fixture);
+ const project=inventory.entries.filter(e=>e.scope==='project');
+ assert.equal(project[0].path,absolute);
+ assert.equal(project[1].path,join(fixture.cwd,'.pi/extensions/osgk.ts'));
+ assert.equal(project[1].kind,'duplicate-explicit-bundled-entry');
+ assert.equal(project[2].path,absolute);
+ assert.equal(inventory.entries.find(e=>e.scope==='global').path,join(fixture.agentDir,'extensions/osgk.ts'));
+});
+
 test('Pi bundled preflight keeps portable resolved-launcher version probing and no package-list operation', async () => {
  const {inspectPiCompatibility}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
  const {spawnPortableCommand}=await import('../.openspec-kit/bin/openspec-preflight.mjs');

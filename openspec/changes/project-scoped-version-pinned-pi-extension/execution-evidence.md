@@ -972,3 +972,129 @@ Writing reconciliation: this scope note was rewritten to lead with the approved
 Git effect and preserved stop. Exact paths, immutable identities, evidence
 dependencies and validation limits were retained. This note grants no review or
 acceptance status to the successor.
+
+## Approved correction of isolated review findings
+
+The owner's subsequent “approve.” authorizes the bounded correction batch
+recommended by Review at `21b9c6afd48f25ca92ca69fa9346060c409d17ad`.
+The settings exclusion, real-host boundaries and immutable earlier checkpoints
+remain in force. No new change, production cutover or acceptance is implied.
+
+For PSP-CR-S1-01, install and upgrade now stage exact manifest-owned destinations
+even when ignored, and check that the prepared commit contains every owned file.
+They do not adopt unrelated ignored settings. Upgrade also checks incoming paths
+and their parents in the active checkout before creating its preparation worktree,
+so ignored occupancy and unsafe parents cannot escape collision checks.
+For PSP-CR-S1-02, project diagnostic selectors resolve from `cwd/.pi`; global
+and absolute paths retain their meanings, and reported entries retain the selector.
+
+The smallest sufficient correction reuses existing manifest validation,
+no-follow path checks and Git preparation. One shared commit helper replaces
+duplicated staging code; no new state, resolver, dependency or host mechanism
+was added. Existing updater and adapter tests carry the new regressions.
+
+The [complete correction packet](review-correction-observation.json) preserves
+the runner, frozen claims, environment, hashes, commands, stdout and stderr.
+New regressions failed against the reviewed implementation: install and upgrade
+omitted the ignored entry, ignored occupancy was accepted, and diagnostic paths
+were wrong. The red run reports five failures including nested cases. After the
+correction, both complete affected test files passed: **49 tests, 49 passed,
+zero failures, zero skips**. This proves the tested preparation/integration and
+diagnostic behavior; it does not add live host or provider proof.
+
+Correction tests used the already approved
+`C:\Dev\osgk-win-cutover-a26f7af8` disposable root, with a copied candidate in
+`projects\correction`, empty agent settings in `agent\correction`, and temporary
+files in `temp\correction`. Child environment was allowlisted, with isolated
+home/configuration, offline Pi, empty package/extension selectors and no inherited
+credentials or Paseo launch inputs. The failing run may retain its preparation
+worktree under that root. Root cleanup remains owner-managed; no deletion retry
+or real configuration/session change was performed.
+
+For PSP-CR-S1-03, README now describes the tracked direct selector and requires
+qualified reconciliation before trusted discovery. The source settings file was
+preserved. Task 1.6 is reopened because documenting the exclusion does not complete
+its settings requirement. For PSP-CR-S1-04, tasks 5.1–5.3 are reopened at their
+final supported-host proof boundary. Earlier SDK inventories, cutover results,
+failures and Windows skips remain valid within their recorded conditions. The
+earlier 26/26 claim is superseded; no requirement is reduced or waived.
+
+### Missing Windows host observation: proposed effect boundary
+
+The proposed root is `C:\Dev\osgk-win-host-proof-21b9c6af`, observed absent during
+preparation. It has not been created. A future observation must freeze the exact
+corrected candidate before execution; the root name identifies the review base,
+not a claim that the candidate is unchanged.
+
+Read-only inspection found the installed Paseo CLI wrapper at
+`C:\Users\millard1\AppData\Local\Programs\Paseo\resources\bin\paseo.cmd`.
+Its `app.asar` contains `@getpaseo/server`'s Pi `cli-runtime.js` and `runtime.js`,
+exporting `PiCliRuntime` and `buildPiLaunch`. This qualifies file availability,
+not successful Windows execution or package-export support. No daemon, Pi or
+replacement governing agent was launched. Before observation, qualify use of
+these installed modules without copying or replacing the provider implementation;
+stop if the supported route cannot run under the bounded environment.
+
+The proposed scope is one matched host/SDK observation for each of two installed
+consumer fixtures with distinct bundled source copies and one unrelated fixture.
+Use `projects\consumer-a`, `projects\consumer-b`, `projects\unrelated`,
+`agent`, `home`, `temp`, `sessions`, `dependencies`, `observer` and `results`
+only beneath the new root. Copy available Pi 0.84.4 dependencies locally; no
+download or package acquisition. Keep all fixture repositories, preparation
+worktrees, trust, configuration, temporary files and session captures there.
+Trust only the three fixture projects through supported controls. No existing
+Paseo workspace/session or governing agent is replaced or launched.
+
+Child processes receive a new empty `PI_CODING_AGENT_DIR`, isolated home/profile
+and temporary/configuration paths, allowlisted environment without credentials
+or unintended provider/Paseo injection, `PI_OFFLINE=1` and disabled model refresh.
+Scratch agent and project settings begin with `packages: []` and `extensions: []`.
+Allow normal native discovery; no `--no-extensions` or explicit OSGK extension
+path. If the established paired method needs a temporary diagnostic observer,
+disclose `observer\source-info.ts` as an explicit non-OSGK input in both processes
+and qualify its exact command before execution. Its creation and loading are
+part of the proposed scope, not an inherited provider injection.
+
+Capture full launch provenance, cwd, versions, source hashes, settings, trust,
+agent directory, package availability and all host-specific inputs. Preserve
+complete SDK instance inventories and errors before assertions; capture host
+tool sourceInfo through the temporary native command. Compare matching tuples,
+including non-OSGK resources and offline omissions. Expected SDK counts are one
+own OSGK entry per consumer and zero in the unrelated fixture. Tool names alone
+do not establish host cardinality. Unknown equivalence, loader errors, an
+unsupported route or a required model/credential/network effect stops the run.
+Use at most three host startups and three matched SDK resource/session captures,
+five minutes per process, then dispose only those created resources. No real
+model call, global cutover, existing-session resumption or production claim.
+
+Preserve results in this change before cleanup. The proposed cleanup is confined
+to the exact new root after verifying resolved paths and removing its internal
+junctions safely; any platform refusal is recorded and left for the owner.
+Creation, trust, observer loading, resource factories, native commands/session
+capture and cleanup require this concrete additional scope to be authorized.
+The current correction approval supplies preparation only, so none was run.
+
+Writing reconciliation: README's startup prerequisite was rewritten for source
+operators, retaining selector and legacy-filter conditions. The testing guide's
+updater rationale now explains committed/integrated-state protection. The task
+progress note was rewritten for maintainers to separate valid partial evidence
+from remaining requirements; task wording is unchanged. This correction record
+and proposed observation were rewritten for the owner around results, exact
+effects and stopping conditions. Raw test output and historical records remain
+unchanged. No protected-plan meaning was altered.
+
+Checkpoint selection: owner-approved correction after the human review; source
+mutation owner is Execute. Preserve review-record predecessor `21b9c6af`
+(`review: record isolated bundled Pi delivery findings`) and its reviewed
+delivery `6579b136`; both are relied upon. Create one local successor with
+`execute: correct ignored entry preparation and Pi diagnostics`. Its exact paths
+are the two production modules, two test files, README, testing guide, tasks,
+this execution record and the correction JSON packet. No incoming Review-owned
+record or unrelated dirt is included. Strict OpenSpec validation and whitespace
+checks pass; current files match the 49-pass run hashes. Apply reports 22/26,
+with tasks 1.6 and 5.1–5.3 pending. The bare PowerShell OpenSpec shim was blocked
+by execution policy; the qualified `openspec.cmd` passed without policy changes.
+The source settings hash remains
+`2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc`.
+Return this bounded correction automatically to Review Preflight; incomplete
+delivery cannot enter acceptance. No amendment, publication or completion.

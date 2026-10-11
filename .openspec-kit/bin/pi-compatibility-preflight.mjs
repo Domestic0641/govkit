@@ -50,10 +50,10 @@ export async function inspectLegacyPiSelections({ cwd, agentDir = process.env.PI
     }
     for (const path of settings.value.extensions ?? []) {
       if (typeof path !== 'string') { uncertain.push({ path: paths[scope], reason: 'extension-selection-malformed' }); continue; }
-      const resolved = resolve(scope === 'global' ? agentDir : cwd, path);
+      const resolved = resolve(scope === 'global' ? agentDir : join(cwd, '.pi'), path);
       if (scope === 'project' && resolved === resolve(cwd, BUNDLED_ENTRY)) {
-        entries.push({ scope, path: resolved, kind: 'duplicate-explicit-bundled-entry', disposition: 'qualify-explicit-selection-and-remove-only-approved-duplicate-selector' });
-      } else if (legacyPath(path)) entries.push({ scope, path: resolved, kind: 'legacy-direct-extension', disposition: 'establish-ownership-and-dependents-before-approved-path-disposition' });
+        entries.push({ scope, selector: path, path: resolved, kind: 'duplicate-explicit-bundled-entry', disposition: 'qualify-explicit-selection-and-remove-only-approved-duplicate-selector' });
+      } else if (legacyPath(path)) entries.push({ scope, selector: path, path: resolved, kind: 'legacy-direct-extension', disposition: 'establish-ownership-and-dependents-before-approved-path-disposition' });
     }
   }
   try {
