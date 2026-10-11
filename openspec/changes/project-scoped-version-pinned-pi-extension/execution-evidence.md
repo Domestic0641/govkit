@@ -1204,3 +1204,97 @@ strict OpenSpec structure, progress, complete packet and whitespace before commi
 All frozen source hashes still match, including excluded settings; no product
 code changed. Return this bounded packet automatically to originating Review
 Preflight. Remaining settings authority and exact cutover proof prevent acceptance.
+
+## Approved post-cutover host pairing
+
+The owner approved the remaining cutover pairing after `19ac6f78` and then
+directed continuation. The [complete packet](windows-cutover-paired-observation.json)
+preserves the frozen claim, predictions, limits, original settings/resource
+identities, setup commands, all four actual host launches and complete unfiltered
+SDK inventories and errors. This finishes task 5.3's missing paired proof within
+its bounded fixture claim. Progress is now **25/26**; task 1.6 remains excluded.
+
+The observation reproduced the preserved post-cutover state in four new
+`projects/cutover-*` fixtures under the existing approved
+`C:\Dev\osgk-win-host-proof-21b9c6af` root. It used a new `agent-cutover` directory
+and copied the retained unrelated global direct extension and local package.
+Original project settings were copied exactly; the agent package path was
+relocated to the copied package under the same root. Entry, implementation,
+protocol, guard and consumer install-state hashes matched the original cutover
+fixtures. The source exception retained canonical origin and lacked fabricated
+consumer state. Only the four new projects received scratch trust.
+
+| Reproduced post-cutover fixture | SDK OSGK instances | Other instances | Loader errors |
+| --- | ---: | ---: | ---: |
+| Dependent A | 1, own bundled entry | 4 | 0 |
+| Dependent B | 1, own bundled entry | 4 | 0 |
+| Source exception | 1, own source entry | 4 | 0 |
+| Unrelated repository | 0 | 4 | 0 |
+
+The other four instances are the two retained unrelated resources, diagnostic
+observer and hidden CLI built-in. All paths and metadata were preserved before
+classification; the expected complete set was compared with the full array,
+including hidden and command-only instances. No legacy entry appeared. Actual
+host OSGK sourceInfo matched each intended entry; both unrelated commands remained
+registered in all four host processes. Input/source snapshots matched before and
+after each pair, and the SDK used the actual host's effective environment.
+
+Four host startups and four SDK resource captures completed with no failures.
+All host sessions closed and their children exited with code 0. There were no
+agent-start events or prompt messages, real model calls, credentials, package
+downloads or global host changes. The installed Paseo runtime remains 0.11.1 and
+Pi remains 0.84.4. The existing qualified runner was adapted only for fixture
+paths and the new agent directory. No production code or permanent diagnostic
+surface was added.
+
+This is a fresh, relocated reproduction of the final cutover configuration.
+It does not claim that the original SDK process was a Paseo process. The original
+supported package removal, filter/direct-resource retirement, quiescence,
+unrelated-settings preservation and synthetic native session/source checks remain
+in windows-cutover-observation.json and are reused without repeating migration.
+The new pairs provide actual runtime-level host provenance under matched final
+inputs. Cardinality is directly observed in SDK processes and inferred for the
+matched host selection; exact same-process enumeration, desktop provider/model
+behavior and resumption of pre-cutover sessions remain unobserved. Existing
+Windows skips are unchanged. No broader version or production claim is made.
+
+The source settings hash remains
+`2e2b8cef7b7e5ddcb492c1e343a1e137c6d438ac6a1559fd9099508365d3dadc`.
+The existing disposable root remains owner-managed after its prior automatic
+cleanup rejection. Three additional dependency junctions are wholly internal to
+that root. No cleanup workaround or retry was attempted.
+
+The only remaining implementation decision is the explicit source-settings
+exclusion. The bounded proposed edit is to remove
+`../.openspec-kit/pi/package/extensions/index.ts` from the source
+`.pi/settings.json` extensions array, yielding `extensions: []` for ordinary
+discovery. Preserve the legacy `autoload:false` package declaration and all other
+settings; its existing documented retirement condition still applies if its
+matching global base is removed. This edit does not authorize Pi startup, trust,
+global package administration or changes to existing sessions. The excluded file
+has not been edited; a general continuation does not revoke its explicit exclusion.
+
+A bounded read of the designated global settings found an OSGK package selector
+at v1.12.0; the source declaration is v1.12.1. Inspected Pi 0.84.4 package-manager
+identity ignores Git ref and matches host/repository, so the declaration still
+has a matching global identity. Read-only compatibility inventory classified it
+as a global-base-dependent filter and reported the direct source selector.
+Clone ref/effective resource filters, launch inheritance and live source startup
+remain unqualified. The proposed source edit therefore preserves the filter and
+its retirement condition; it neither removes the global package nor certifies
+the real source host. No private credential file or other project was scanned.
+
+Writing reconciliation: this observation result, the progress note and the owner
+handoff were rewritten around the completed proof and one remaining decision.
+Fixture relocation, exact retained resources/settings, process counts, original
+evidence reuse, SDK/host distinction, Windows skips and source-settings authority
+were retained. Raw captures were not rewritten. No plan meaning was changed.
+
+Checkpoint selection: Execute owns this approved evidence/progress batch. Preserve
+relied-upon predecessor `19ac6f7854e86b9761590d66051494c7a1bb1292` and the immutable
+original migration/source checkpoints. After strict OpenSpec validation and
+whitespace/packet checks, create one local successor with only tasks.md, this
+record and windows-cutover-paired-observation.json, using
+`execute: preserve matched Windows cutover host evidence`. Return automatically
+to originating Review Preflight; the remaining excluded task prevents full
+delivery review or acceptance. No amendment, publication or completion.
