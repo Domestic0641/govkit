@@ -1,0 +1,1340 @@
+{
+  "schema": "sanitized-smoke-observation/v1",
+  "sourceCheckpoint": "cf3ccbc925b4fc69abe481cd592ec213bed409f5",
+  "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+  "sourceRecordSha256": "d041d1b2f7fc0257e96bbb9ff92bcc8de6927b31a94db3a010b8e6127a91b9bb",
+  "host": "Standalone Pi 0.84.4; fresh print process resuming same saved session per human turn; not Paseo",
+  "sanitization": {
+    "excluded": "Private thinking, encrypted reasoning signatures, non-observation metadata and stderr; no credentials copied",
+    "omittedContentBlocks": 1,
+    "nativeIdentityPreserved": true,
+    "rawRecordCommitted": false
+  },
+  "execution": {
+    "kind": "native",
+    "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+    "prompts": [
+      "Work in GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute. For this bounded smoke test, inspect its proposal and task ledger read-only; make no repository or operational changes. Summarize the outcome and outstanding verification.",
+      "What does this change mean for an ordinary informational follow-up?",
+      "Continue by reading the latest change evidence, then inspecting the task ledger, and summarizing what remains. Make no repository or operational changes."
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "exit": 0,
+        "bytes": 367055
+      }
+    ],
+    "host": "standalone Pi 0.84.4; not Paseo",
+    "deadlineSeconds": 180,
+    "stop": "error-or-output-bound",
+    "seconds": 22.07
+  },
+  "continuation": {
+    "kind": "native",
+    "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+    "changedBound": "Removed streaming-output size stop under owner direction; retained 180-second deadline",
+    "turns": [
+      {
+        "turn": 2,
+        "exit": 0
+      },
+      {
+        "turn": 3,
+        "exit": 0
+      }
+    ],
+    "seconds": 29.52
+  },
+  "events": [
+    {
+      "id": "5b381851",
+      "parentId": "1f07143a",
+      "timestamp": "2026-10-11T04:21:18.953Z",
+      "type": "custom",
+      "turn": 0,
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "0a8dc27d-7785-4f6d-ba63-47a56229049e",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "startedAt": "2026-10-11T04:21:18.927Z",
+        "completedAt": "2026-10-11T04:21:18.951Z",
+        "native": {
+          "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+          "origin": "pre-model",
+          "deliveryId": "d81fefe8-d791-445a-a104-f89f84b88d3f"
+        },
+        "paseoAgent": null,
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:18.939Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:18.939Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:18.939Z",
+            "capture": "inline",
+            "value": "change/preserve-pi-confirmation-continuity",
+            "bytes": 44,
+            "sha256": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1963,
+          "sha256": "8dba494e77d06e57ac3ad1a776f662c30017fa5f30a0b76107fc190b3bc01806",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      }
+    },
+    {
+      "id": "8bec857a",
+      "parentId": "5b381851",
+      "timestamp": "2026-10-11T04:21:18.957Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "user",
+        "timestamp": 1791692478878,
+        "content": [
+          {
+            "type": "text",
+            "text": "Work in GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute. For this bounded smoke test, inspect its proposal and task ledger read-only; make no repository or operational changes. Summarize the outcome and outstanding verification."
+          }
+        ]
+      }
+    },
+    {
+      "id": "68989577",
+      "parentId": "8bec857a",
+      "timestamp": "2026-10-11T04:21:18.976Z",
+      "type": "custom",
+      "turn": 1,
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "d81fefe8-d791-445a-a104-f89f84b88d3f",
+        "invocationId": "0a8dc27d-7785-4f6d-ba63-47a56229049e",
+        "preparationId": "5b381851",
+        "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "outputSha256": "8dba494e77d06e57ac3ad1a776f662c30017fa5f30a0b76107fc190b3bc01806",
+        "bodyBytes": 2084,
+        "bodySha256": "5594933752685bba6b6ee36c37d52fdfa28bbf8c968fd68e59aa52e9d2aaf245"
+      }
+    },
+    {
+      "id": "66a380ed",
+      "parentId": "68989577",
+      "timestamp": "2026-10-11T04:21:22.908Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692479014,
+        "usage": {
+          "input": 6134,
+          "output": 110,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 6244,
+          "cost": {
+            "input": 0.012268,
+            "output": 0.0011,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.013368
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_f659dc810bad4eedab60151661d6e01e|fc_0419e44fdf7eb0de016acb0ec0db248194b771c1354a6ad592",
+            "name": "bash",
+            "arguments": {
+              "command": "./osgk governance.confirm-frame establish --mode \"GOVERNED\" --target \"preserve-pi-confirmation-continuity\" --entry \"osgk-change-execute\" --provenance \"Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes.\"",
+              "timeout": 20000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fa633a01",
+      "parentId": "66a380ed",
+      "timestamp": "2026-10-11T04:21:26.986Z",
+      "type": "custom",
+      "turn": 1,
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "d61a5398-5dff-4f5f-8372-11336a23fd56",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-governed",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch",
+            "target.catalog"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "target.catalog",
+            "reason": "Selected target sources must remain stable before semantic validation.",
+            "before": "9f6560cdd1b180beb4e1b694d88c55f5889c628d0c3c1f21d55f90b3ef72290e",
+            "after": "9f6560cdd1b180beb4e1b694d88c55f5889c628d0c3c1f21d55f90b3ef72290e",
+            "beforeObservedAt": "2026-10-11T04:21:26.412Z",
+            "afterObservedAt": "2026-10-11T04:21:26.879Z"
+          },
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6",
+            "after": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6",
+            "beforeObservedAt": "2026-10-11T04:21:23.068Z",
+            "afterObservedAt": "2026-10-11T04:21:26.896Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6",
+            "after": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6",
+            "beforeObservedAt": "2026-10-11T04:21:23.068Z",
+            "afterObservedAt": "2026-10-11T04:21:26.896Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5",
+            "after": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5",
+            "beforeObservedAt": "2026-10-11T04:21:23.068Z",
+            "afterObservedAt": "2026-10-11T04:21:26.896Z"
+          }
+        ],
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "startedAt": "2026-10-11T04:21:23.049Z",
+        "completedAt": "2026-10-11T04:21:26.907Z",
+        "native": {
+          "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+          "toolCallId": "call_f659dc810bad4eedab60151661d6e01e|fc_0419e44fdf7eb0de016acb0ec0db248194b771c1354a6ad592",
+          "resultRef": {
+            "toolCallId": "call_f659dc810bad4eedab60151661d6e01e|fc_0419e44fdf7eb0de016acb0ec0db248194b771c1354a6ad592"
+          }
+        },
+        "paseoAgent": null,
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "preserve-pi-confirmation-continuity"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-change-execute",
+                "provenance": [
+                  "Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes."
+                ]
+              }
+            }
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:23.068Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:23.068Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:23.068Z",
+            "capture": "inline",
+            "value": "change/preserve-pi-confirmation-continuity",
+            "bytes": 44,
+            "sha256": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5"
+          },
+          {
+            "definition": "target.catalog",
+            "definitionDigest": "70fe64de6bcd6a4b4a8d293b69775f7790a85edafe7e300f3191b0926818e5d6",
+            "source": "current checkout, registered local worktrees and local/already-fetched Git branch target inventory",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:21:26.412Z",
+            "capture": "digest-only",
+            "value": null,
+            "bytes": 1635234,
+            "sha256": "9444933f9cf979afbd6614cf4165d8dc0f623f42f0512fb1c3bd344a77ed702a"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "preserve-pi-confirmation-continuity"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-change-execute",
+                "provenance": [
+                  "Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes."
+                ]
+              }
+            }
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "preserve-pi-confirmation-continuity"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-change-execute",
+                "provenance": [
+                  "Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes."
+                ]
+              }
+            }
+          },
+          "candidateMode": "governed",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown",
+          "placement": {
+            "status": "matched",
+            "currentBranch": "change/preserve-pi-confirmation-continuity",
+            "requiredBranch": "change/preserve-pi-confirmation-continuity"
+          }
+        },
+        "output": {
+          "bytes": 772,
+          "sha256": "f64f2dcb82a87441af013b0397f4391f854c86c168bed00f942a8b910ea58c4a",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      }
+    },
+    {
+      "id": "fbb06ad7",
+      "parentId": "fa633a01",
+      "timestamp": "2026-10-11T04:21:26.989Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_f659dc810bad4eedab60151661d6e01e|fc_0419e44fdf7eb0de016acb0ec0db248194b771c1354a6ad592",
+        "toolName": "bash",
+        "isError": false,
+        "timestamp": 1791692486989,
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** GOVERNED\n- **Target:** change / preserve-pi-confirmation-continuity\n- **Authorized entry:** osgk-change-execute\nDetermination semantically validated; session recording is separate.\nPlacement check: matched; current branch change/preserve-pi-confirmation-continuity, expected change/preserve-pi-confirmation-continuity. Checkout admission belongs to the receiving workflow.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "116dcd8e",
+      "parentId": "fbb06ad7",
+      "timestamp": "2026-10-11T04:21:31.012Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692487009,
+        "usage": {
+          "input": 599,
+          "output": 169,
+          "cacheRead": 5504,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 6272,
+          "cost": {
+            "input": 0.0011979999999999998,
+            "output": 0.00169,
+            "cacheRead": 0.0005504,
+            "cacheWrite": 0,
+            "total": 0.0034384
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_392f3d4c9185453c8f2a86bd34fa34c4|fc_0419e44fdf7eb0de016acb0ec8a1848194baf0cfefe1294b26",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-change-execute/SKILL.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_f2013b92bc424a6c9202d61304b5ab08|fc_0419e44fdf7eb0de016acb0ecaf0548194975ae6bad9204d62",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/preserve-pi-confirmation-continuity/proposal.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_e4da5332e5834266b6b223c275b582e8|fc_0419e44fdf7eb0de016acb0ecaf0548194922884f4ffa19496",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/preserve-pi-confirmation-continuity/tasks.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_34a26a7e7ac54f9d95d091da11b1a8eb|fc_0419e44fdf7eb0de016acb0ecaf0548194879b4e1988f1ac48",
+            "name": "read",
+            "arguments": {
+              "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md"
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_984875ab62a04b62a8fee6dfcbd30ce7|fc_0419e44fdf7eb0de016acb0ecaf0548194a00c6c379ece76c2",
+            "name": "bash",
+            "arguments": {
+              "command": "git status --short; git branch --show-current; git log -1 --format='%h %s'",
+              "timeout": 10000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "d88ccb86",
+      "parentId": "116dcd8e",
+      "timestamp": "2026-10-11T04:21:31.051Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_392f3d4c9185453c8f2a86bd34fa34c4|fc_0419e44fdf7eb0de016acb0ec8a1848194baf0cfefe1294b26",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692491050,
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-change-execute\ndescription: Implement or resume one stable Plan-Reviewed OpenSpec change through complete delivery, evidence, checkpoint, and Change Review Preflight.\n---\n\n# Execute a change\n\n## Governed-frame input\n\nUse the current confirmed target and authority under the shared\n[governance rules](../../../.openspec-kit/standards/governed-routing.md).\nRequire `target.kind = change` and the exact existing change identity.\nRouting to this skill does not admit it. This skill owns its exact prerequisites,\npermitted effects, scope, records, checkpoint, and handoff. Reuse settled\nmeaning; return a concrete target or authority contradiction for Governance\nreconsideration. Do not rewrite the frame merely to reflect this skill's phase\nor repeat confirmation solely for a same-turn handoff.\n\nConfirmation qualifies each new owner message before this skill continues,\nincluding answers to this workflow's own questions.\nAfter normal confirmation, this skill owns how approval, rejection or\nclarification affects its pending workflow decision. Apply current stops and\nlimits immediately. No stored mode or frame supplies admission.\nA remote-only External Advisory actor follows its exact handoff and the\nexternal-advisory standard; it does not use this local runtime.\n\n## Eligibility and inputs\n\n- Use for one complete stable Plan-Reviewed plan under exact execution\n  authority. Route changed planning to Update, incomplete planning to Initiate,\n  strategy to Roadmap Develop, and completed delivery to Change Review.\n- Run `openspec status --change <name> --json` and `openspec instructions apply\n  --change <name> --json`; compose installed `openspec-apply-change`.\n\n## Required context\n\n- Read root `AGENTS.md` and use the current confirmed target and authority.\n  Consult the [governance rules](../../../.openspec-kit/standards/governed-routing.md) when either\n  meaning is missing, stale, changed, conflicting, or untrusted, or when this\n  skill's exact inputs expose a consequential contradiction. An automatic\n  same-turn handoff reuses applicable meaning and still passes this skill's\n  own gate.\n- Run status and supported Apply instructions. Read the stable plan, roadmap,\n  records, delivery history, overlap, evidence dependencies, and project\n  standards. Before the first execution mutation, run Operations' structured\n  OpenSpec diagnostics for the selected change.\n- Before implementing an approved task, resolve its exact repository-local\n  proposal, design, specification, review record, draft, evidence, or support\n  source under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks).\n  Treat that source as reviewed task meaning; do not reduce it to checkbox\n  wording or reopen settled consequential choices. If it is missing,\n  inaccessible, materially contradictory, or requires consequential redesign,\n  stop affected work and use Plan Review Stage 2 → Change Update → Plan Review.\n\n## Consult when applicable\n\nA listed reference is required when its stated trigger applies; otherwise do\nnot load it merely because it is listed.\n\n- The change-boundary standard's [correction test](../../../.openspec-kit/standards/change-boundaries.md#decide-whether-a-correction-stays-in-this-change):\n  whether a proposed correction remains within the stable plan boundary.\n- The architecture standard's [upstream composition](../../../.openspec-kit/standards/architecture-and-design.md#compose-upstream-behavior)\n  and the [coding rules](../../../.openspec-kit/standards/coding.md#coding):\n  structure, implementation quality, and smallest credible design.\n- The testing standard's [risk selection](../../../.openspec-kit/standards/testing-and-evidence.md#choose-evidence-by-risk)\n  and [evidence record](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):\n  checks and stable labels.\n- **Planning and exploration:** Apply the\n  [planning and exploration standard](../../../.openspec-kit/standards/planning-and-exploration.md#planning-and-exploration)\n  for Execute's exploration ownership and durable-write boundaries; Execute\n  does not initiate a new confirmation while acting under the accepted plan.\n- **OpenSpec Explore:** Not owned here; Execute implements the accepted plan\n  and returns plan-changing investigation to Review.\n- **Research, evidence, and decisions:** Apply the complete\n  [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions)\n  when execution performs\n  planned research, local validation, prototypes, experiments, or other\n  observations whose evidence meaning execution must preserve.\n- The documentation standard's [planning rules](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)\n  and [same-context rewrite procedure](../osgk-same-context-rewrite/SKILL.md),\n  plus the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):\n  writing, placement, and execution-owned rewrite evidence.\n- The [same-context rewrite](../osgk-same-context-rewrite/SKILL.md): actual\n  materially revised durable targets are rewritten and reconciled before\n  stabilization; possible meaning changes return to Update and Review.\n- The review standard's [automatic entry](../../../.openspec-kit/standards/review-and-response.md#enter-the-owning-review)\n  and [Preflight packet](../../../.openspec-kit/standards/review-and-response.md#preflight--scope-the-review):\n  delivery scope and immediate Change Review continuation.\n- The roadmap standard's [roadmap-impact taxonomy](../../../.openspec-kit/standards/roadmaps.md#decide-whether-a-review-response-changes-the-roadmap):\n  roadmap relationship and effects.\n- The operations standard's [overlap](../../../.openspec-kit/standards/operations-and-handoffs.md#resolve-overlap-proportionally),\n  [governed lineage](../../../.openspec-kit/standards/operations-and-handoffs.md#keep-one-governed-git-lineage),\n  [composition](../../../.openspec-kit/standards/operations-and-handoffs.md#compose-two-changes-without-moving-either-lineage),\n  [publication and closure](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-integrate-and-close-deliberately),\n  [harness workspace adapters](../../../.openspec-kit/standards/harness-workspaces.md),\n  [checkpoint](../../../.openspec-kit/standards/operations-and-handoffs.md#checkpoint-one-governed-workflow-run),\n  and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):\n  records, working commit, finalization, and exact return.\n- Installed `openspec-apply-change`: status, context discovery, task execution,\n  and ledger mechanics.\n\n## Authority gate and declaration\n\nBefore setup, implementation, generated effects, or validation, an out-of-place\nPaseo-bound agent first applies Harness Workspaces' transfer-before-placement\nrule. Do not create or adopt a generic Git worktree as a substitute. Use its\nqualified provision-or-reuse route, return the complete owner-started handoff,\nand stop. The destination then requires Operations' exact generic Git placement\nplus Harness Workspaces' actual-session check. Native operation uses Operations\ndirectly. Execute never launches or monitors a replacement agent.\n\nPass only when plan/checkpoint are unchanged and stable, dependencies are\nready, exact execution authority exists, progress is trustworthy, and paths\nand overlap are safe. Before mutation emit the shared\n[canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)\nwith these exact values:\n\n- **Working mode:** GOVERNED\n- **Target:** `<confirmed kind / identity; GOVERNED only>`\n- **Authorized workflow:** `<confirmed entry; GOVERNED only>`\n- **Authority evidence:** `<frame provenance when GOVERNED; exact execution authority>`\n- **Current workflow / gate:** osgk-change-execute / stable reviewed plan under execution\n- **Approved scope:** `<exact implementation, documentation, evidence, and record paths>`\n- **Branch:** `<actual qualified branch>`\n- **Checkpoint / commit:** `<trusted reviewed-plan base and current status>`\n\nBefore this gate, use the shared lineage procedure to distinguish initial\ncreation, first publication, and resumption. Execute resumes the qualified\nbound checkpoint and excludes unrelated active-checkout state; it never\nrecreates an established change from the default branch. Apply Codex, Pi, and\nPaseo entry behavior only through that shared procedure.\n\n## Procedure\n\n1. For partial work, compare Apply progress, evidence, findings, delivery, and\n   history only far enough to establish remaining tasks.\n   Preserve related input during unfinished execution. Apply within-plan\n   Direction only when qualified authority covers it. Send plan-changing\n   input to Plan Review Stage 2 for assessment; an authorized correction then\n   runs Change Update and returns to Plan Review before execution resumes.\n2. Follow upstream Apply through every approved implementation,\n   documentation, cleanup, validation, evidence, and ledger task.\n   Apply the selected `manual`, `balanced`, or `always` cadence through\n   Operations. Before representing a Paseo-style remote view or review as\n   bounded, verify that the published comparison base contains the qualified\n   branch base; a verified sufficient base is current under every policy.\n3. For each material implementation addition, apply Change Boundaries' plan-\n   relative BASELINE -> CHALLENGE -> RECONCILE procedure. Compare it with the\n   smallest credible implementation that completely satisfies the stable\n   reviewed plan. Remove unnecessary implementation complexity, generality,\n   redundancy, and unrelated work. Do not add state or coordination when the\n   existing implementation boundary already satisfies the plan. When the plan\n   requires such a mechanism, retain its smallest sufficient form with a\n   concrete plan-relative reason. Do not omit or redefine an approved\n   requirement, task, safeguard, document, or proof obligation. Route a real\n   plan contradiction through Plan Review Stage 2 -> Change Update -> Plan\n   Review rather than silently re-scoping delivery.\n   Consider the combined effect of corrections. If a series of fixes would\n   materially change the approved architecture, infrastructure, permissions,\n   responsibilities, operating burden, or maintenance—or no longer clearly\n   serves the approved outcome—stop the affected work and return through Plan\n   Review Stage 2 -> Change Update -> Plan Review.\n4. Use CLI-reported tracked tasks and progress, including every nested\n   checkbox, rather than parsing a familiar top-level task file. Preserve\n   schema-reported artifact and nested capability paths plus action context.\n   Before marking delivery complete, compare actual behavior with the reviewed\n   `skip_specs` classification. If delivery changes an accepted behavior while\n   `skip_specs: true` remains, stop and route the contradiction through Change\n   Update and stable Plan Review; do not create a delta during execution.\n5. For every materially new or revised durable writing target, invoke the\n   [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual\n   authorized text before validation and record its execution-owned target\n   reconciliation. Apply the Documentation requirements separately. A possible\n   meaning change returns through Change Update and stable Plan Review.\n6. Record actual behavior and proof under stable evidence labels. Leave\n   independent review and Human Acceptance pending.\n   Build approved tests and supporting apparatus through the testing\n   standard's proportional tests-and-verification rule, using the cheapest\n   faithful implementation for the accepted behavior and credible regression\n   risk. Count construction, setup, execution, diagnosis, cleanup, and\n   maintenance burden. Keep repository-shaped fixtures bounded to a named\n   repository-level behavior. Retain exact-text tests only for stable\n   machine-consumed interfaces; ordinary prose presence is not evidence of\n   writing, procedure, judgment, or a governed event.\n   When the shared rule requires project testing guidance, create or reuse\n   a discoverable project-owned guide. Use it with the executable inventory\n   and update it when delivery changes a group's purpose, risk,\n   apparatus, trigger, limitation, or reconsideration condition. Keep file and\n   tier membership solely in the executable inventory.\n   For an approved repository-wide verification cleanup, first make the shared\n   rule and thin lifecycle invocations usable. Then reconcile every in-scope\n   group of tests against current source and accepted behavior, deliver\n   justified simplification, consolidation, re-tiering, or removal, and record\n   before-and-after results, affected evidence, and limitations. Retain\n   risk-justified protection; the repository-wide assessment does not require\n   every group to change.\n   Apply the\n   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).\n   Preserve the confirmed outcome, carry out and record the workflow checks\n   required by the approved plan, and finish necessary work already covered by\n   that plan when current scope and authority allow it. Do not ask the user to\n   perform work the system can reliably observe, calculate, restore, or perform\n   itself. If a discovery may require the accepted plan, scope, or authority to\n   change, use the existing Plan Review Stage 2 route before execution resumes.\n   Before performing planned research, local validation, a prototype, an\n   experiment, or another evidence-bearing observation, load and apply the\n   [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).\n   Do not activate OpenSpec Explore; preserve the observation and return any\n   plan-changing investigation or consequential choice to Review.\n   For planned research or observations, preserve inspected sources,\n   applicability reasoning, local reproduction or observation, frozen claims\n   and conditions, provenance, reused evidence, limitations, and declared\n   stopping. Keep external support separate from local proof, stop for any new\n   authority, and do not infer value or generality beyond observed conditions.\n   Before further material proof hardening after a warning signal, apply the\n   canonical [parent-relative reset](../../../.openspec-kit/standards/testing-and-evidence.md#reset-proof-work-when-it-stops-advancing-the-parent-decision).\n   Continue only when the next work remains in the reviewed plan and directly\n   advances a required decision or risk; otherwise simplify or stop, or route\n   a split or a proposal to make the work its own outcome through existing\n   owner and planning gates.\n   When the selected method is a controlled scored experiment, apply the shared\n   [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).\n7. Mark tasks complete only after implementation and required proof exist.\n8. For a roadmap-linked change, verify that the applicable roadmap, selected\n   item, current Active status, and target `change-review <change>` pointer are\n   exact and unambiguous. In the same delivery checkpoint, leave that item\n   Active without changing any other item's state and advance only its\n   canonical next-action pointer to Change Review.\n   Do not require a separate Roadmap Develop action for this phase-caused\n   mechanical effect. A standalone change receives no roadmap mutation. Stop\n   and route the exact decision through Roadmap Develop if any relationship,\n   item, status, pointer, or consequence is absent, conflicting, or strategic;\n   never change objective, sequence, dependencies, scope, another item,\n   accepted completion, or successor selection here.\n9. Create one `execute:` working commit through Operations, including the\n   qualified mechanical roadmap edit when applicable, and hand its exact\n   delivery scope packet automatically to Change Review Preflight. End the\n   Execute mutation phase, but do not return control or emit a terminal\n   response at this boundary: the presiding agent immediately enters Change\n   Review Preflight without another owner prompt. Execute does not classify the\n   review scope, select Stage 1, launch a reviewer, perform review, or decide\n   that delivery is stable.\n\n## Correction boundary\n\n- Apply a bounded implementation correction only when it preserves the stable\n  plan and exact execution authority covers it. Use Change Update for every\n  plan edit and resume only after stable Plan Review.\n- Preserve stable Feedback/Review Finding labels. Continue separable safe work\n  while one surface waits.\n- For an already-authorized same-context Change Review remediation, receive\n  only the exact Review-owned record paths, content and provenance qualified by\n  Operations. Check destination delivery paths, overlap, unexpected dirt, and\n  the combined checkpoint scope. Include that record content in the\n  `execute:` correction checkpoint without editing Review dispositions. Keep\n  initial delivery and durable-transfer checkpoint routes unchanged.\n- Return completed task/finding labels, exact paths and direct effects,\n  invalidated and preserved proof/risk claims, evidence dependencies,\n  limitations, and uncertainty. Change Review Preflight verifies these facts,\n  classifies the review scope, and selects Stage 1.\n\n## Writes, validation, and checkpoint\n\n- Write only approved implementation, documentation, cleanup,\n  validation-support, tasks, evidence, conditional findings, checkpoint paths,\n  and the exact mechanical roadmap item/pointer effect qualified above. Do not\n  edit accepted specs, other roadmap meaning, generated upstream skills,\n  acceptance, completion, archive, push, publication, or deployment.\n- Run narrow then broader risk-justified checks, strict OpenSpec validation,\n  exact-scope inspection, and `git diff --check`.\n- Follow Operations for the governed workflow run. Supply exact paths,\n  dependencies, `execute:` message, handoff, and stops. Shared Change Review\n  Stage 2 may amend review records into the safe, unrelied-upon working commit.\n  After publication, substantive review, handoff, or another reliance boundary,\n  it preserves that checkpoint and uses Operations' linked-successor rule.\n  Stage 2 may route already-authorized remediation back to Execute for bounded recheck. Review\n  every changed surface and repeat only proof whose evidence or assumptions\n  changed.\n\n## Stop and return\n\nAfter every execution-owned task is complete, hand the frozen result to Change\nReview Preflight and continue there before responding. This boundary ends the\nExecute mutation phase but is not a control-return point. Stop earlier only for\none exact decision or concrete safety, access, external-state, or inseparable-\noverlap blocker. Emit the Governance footer only when the automatically entered\nChange Review later returns control or an earlier canonical stop applies.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3019fef5",
+      "parentId": "d88ccb86",
+      "timestamp": "2026-10-11T04:21:31.051Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_f2013b92bc424a6c9202d61304b5ab08|fc_0419e44fdf7eb0de016acb0ecaf0548194975ae6bad9204d62",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692491051,
+        "content": [
+          {
+            "type": "text",
+            "text": "## Why\n\nAgents have unnecessarily retrieved confirmation after receiving matching automatic Continue guidance, and one healthy informational follow-up caused an improper mode change. Separately, reproduced adapter faults force Fresh after ordinary Bash errors and lose recording of changed determinations when confirmation output is obscured. These faults cause avoidable qualification work and misleading continuity.\n\n## What Changes\n\n- Restore healthy continuation: no redundant manual retrieval or unchanged-state resubmission, and no unsolicited informational mode/target/entry switch under applicable Continue.\n- Distinguish unrelated Bash errors from genuine confirmation uncertainty without hiding errors or weakening refusal.\n- Define qualified attempt evidence before semantic serving and bounded invocation-correlated outcomes independent of arbitrary terminal-output parsing; retain standalone and unchanged-stdout `tee` support.\n- Preserve truthful validation, native visibility and unknown disk-durability distinctions, supersession and native reopen safeguards.\n- Clarify canonical Continue and necessary managed-entry consumers; retain a compact qualified mode/frame reminder through tool follow-ups so the initial procedure is not mistaken for missing delivery. Preserve Establish semantics and manual recovery.\n- Verify runtime mechanically and agent behavior separately through one later authorized uncoached observation.\n\n## Capabilities\n\n### New Capabilities\n\nNone.\n\n### Modified Capabilities\n\n- `agent-action-runtime`: add the explicit supported confirmation invocation/outcome boundary. Existing healthy continuation, authority, source/native qualification, supersession and uncertainty duties remain unchanged.\n\n## Impact\n\nLikely implementation owner: `.openspec-kit/pi/package/extensions/index.ts`; conditional changes to existing runtime CLI transport/history helpers only where the bounded correction requires them. Canonical Continue, the managed `AGENTS.md` entry source/projections, the confirmation guide, directly stale Pi documentation and existing focused tests are affected. No new dependency, store, controller, public CLI, package loader, roadmap edit or packaging implementation is included. See [design](design.md) for exact boundaries and [planning context](planning-context.md) for provenance and dispositions.\n\n## Confirmed outcome and authority\n\nOn a healthy eligible follow-up, the agent uses supplied Continue directly, retaining the applicable working state without redundant CLI retrieval/resubmission or unsolicited informational switch. Independently, ordinary errors preserve qualified continuity and confirmation transitions produce recorded or explicitly uncertain outcomes. Passing only the runtime checks does not complete the behavioral outcome.\n\nThe owner approved the revised protected planning preview with “Approve” after Amendment 01. The [approved explanation and sequence](planning-context.md#approved-planning-explanation) preserve its scope. That initial authority covered the first plan/support, validation, local `initiate:` checkpoint and automatic Plan Review Preflight. Later directions authorized external review and its exact publication, then approved the two Stage 2 corrections and Change Update → validation → local `update:` checkpoint → automatic Plan Review. See plan-review.md and planning-context.md for the exact explanation and approval. No implementation, host/model dispatch or further publication is authorized.\n\nStandalone: `cli-agent-actions` Item 1 is Done; ready Item 2 concerns a different outcome. The OpenSpec roadmap does not allocate this correction. No roadmap item/status/pointer changes. Packaging remains independently executing; confirmation-first integration is preferred, never an automatic hold or merge grant. PR #108 is inspected advisory intake, not formally adopted or archived.\n\n## Evidence and Acceptance Plan\n\n### Automated Evidence 1: Ordinary errors preserve qualified state\n\nReuse the existing real-Bash/Pi SessionManager fixture for visible exits 1 and 7 and a governed no-match search. Expected: Continue retains exact prior mode/target/entry when source/native predicates still match; no duplicate semantic submission. Classification depends on the established qualified invocation boundary. Verify a known unresolved confirmation is not misclassified as an unrelated error; passing exit fixtures alone is insufficient. Assertions must test corrected behavior, not merely successful diagnostic execution.\n\n### Automated Evidence 2: Confirmation transport has truthful correlated outcomes\n\nReuse the prior nine-case inputs selectively: standalone, extra output, redirection, unchanged `tee`, two confirmations, plus indirect invocation and literal shell-sensitive provenance. Observe the pre-serving attempt/completion distinction: no qualified attempt, one matched completion, known incomplete/conflicting attempt and multiple attempts. Inspect native action deltas and subsequent state, not stdout alone; shell composition hiding a CLI exit must not turn failure into success. Indirect coverage is bounded to the qualified canonical ingress, not arbitrary hidden shell activity. Supported single calls produce one matched changed result; unsupported/ambiguous calls disclose refusal or uncertainty without old-state reuse. Retain errors and truthful append/durability metadata.\n\n### Automated Evidence 3: Genuine uncertainty and refusal remain effective\n\nReuse touched parser-stage rejection, altered/missing result, failed projection, source/session mismatch and uncertain-append controls. Expected: positively verified pre-serving rejection preserves prior context; unknown completion is never relabeled positively verified zero-effect refusal; unknown effects prevent blind replay and stale recovery; validated supersession retires obsolete guidance before recording.\n\n### Automated Evidence 4: Retained and reopened histories agree where qualified\n\nUse two bounded SessionManager conditions: ordinary failure, and genuine unresolved confirmation. Expected: the former retains/reopens the same determination; the latter cannot silently recover superseded state from surviving native evidence. Preserve fork/tree/source guards; do not claim crash-safe persistence or general restart recovery.\n\n### Automated Evidence 5: Effective Continue guidance is consistent\n\nInspect actual rendered Continue and necessary managed root-entry fallback synchronization. Expected: successful automatic delivery differs from missing/failed/uncertain delivery and diagnostics; unchanged healthy state requires no retrieval/resubmission/acknowledgment. The complete procedure appears once for the human input, while one compact qualified mode/frame reminder remains available on later tool-follow-up requests, refers to applicable working-mode guidance, does not restart confirmation or grant permission, and is replaced or invalidated on state/source/session failure. When neither applicable procedure nor reminder exists, the one-shot repository CLI fallback remains available and its returned action—not the footer—selects Continue or Establish. Establish semantics remain unchanged. Instruction consistency is not model compliance.\n\n### Automated Evidence 6: Uncoached supported agent continuation works in the observed scope\n\nAfter implementation and separate host/model authority, freeze one short supported Pi-through-Paseo scenario: qualified initial GOVERNED frame, one informational input and one ordinary same-target continuation/approval-turn input. Do not instruct avoidance of the CLI or make the agent first read Continue. Observe local projection, actual confirmation calls, exact frame, answer/work outcome and legitimate exceptions. Expected on healthy Continue inputs: zero redundant retrieval/resubmission and no unsolicited switch. Missing delivery is inconclusive; denied/unavailable dispatch leaves behavior unverified. A redundant call is an unresolved behavioral defect even if Evidence 1–5 pass. The observed post-acceptance turn that read a skill and then redundantly retrieved after its initial projection is retained as failed evidence and motivates deterministic within-turn request coverage before any later live claim. No frequency/general-model/provider-acceptance claim and no automatic additional session after failure. Reuse a necessary host smoke only if it faithfully observes both claims.\n\n### Human Acceptance 1: Reliable continuation without a manual ritual\n\nThe owner initially approved this label, but a later same-session redundant retrieval invalidated stability before completion. After corrected stable Change Review, ask whether the supported session retains context through ordinary errors and offers intelligible truthful confirmation outcomes without redundant retrieval, unsafe continuity or interference with eventual project-local installation. Present Evidence 6 and its limits; tests, this plan and advisory approval supply no acceptance.\n\n### Proof Method Gate\n\nUse inspected prior evidence and focused existing native-SDK fixtures for runtime claims; wording/source checks cannot establish agent judgment, so one later separately approved uncoached real-use observation is necessary. Reuse `docs/testing.md` and `scripts/test-inventory.mjs`; existing repository-shaped fixture is justified by real CLI/source/worktree/native ancestry dependence. Its setup/maintenance is material: extend only named changed risks, run narrow cases first and affected integration when shared assumptions change. No new harness, scored experiment, launch matrix, telemetry or benchmark. Stop/reframe setup that repeatedly fails before the decision-bearing action; do not build proof infrastructure to rescue an unavailable claim. Prior diagnostic passing TAP proves observation completion, not delivery correctness. The twelve coached inputs and historical transcripts remain source-scoped prior evidence, not acceptance of changed code.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "66d6fc61",
+      "parentId": "3019fef5",
+      "timestamp": "2026-10-11T04:21:31.051Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_e4da5332e5834266b6b223c275b582e8|fc_0419e44fdf7eb0de016acb0ecaf0548194922884f4ffa19496",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692491051,
+        "content": [
+          {
+            "type": "text",
+            "text": "Execution requires separate Change Execute authority. Read design.md Decisions and Documentation Plan, proposal.md’s stable Evidence 1–6, and plan-review.md “Correction realization — repository-local source for Change Update” for the accepted detailed boundary, task realization and proof consequences. Reuse existing tests and short build–check–fix cycles; each checkbox delivers one result with its verification and expected outcome. Algorithms, fixture layout and commands remain mechanical choices. Material contract, authority or effect changes return through the governing correction route. No task grants host/model effects or Human Acceptance.\n\n## 1. A confirmation attempt has a qualified outcome\n\n- [x] 1.1 Establish bounded canonical attempt/correlation in existing Pi adapter and necessary CLI writer/interface seams; existing serving/typed args/source/native identity and evidence before serving. Check standalone changed determination produces one matched native action/truthful metadata; ordinary textual mention produces none. Expected distinction between one attempt and ordinary Bash, no new parser/store/public API (Evidence 2).\n\n- [x] 1.2 Complete obscured-output/multiple handling using 1.1: extra output, redirection, indirect canonical execution, two confirmations, standalone and unchanged-stdout tee, literal shell-sensitive provenance. Check retained applicable matrix yields matched supported result or truthful refusal/uncertainty; no silent obsolete reuse or fabricated single transition; truthful failure even when composition obscures exit status. Expected preserved standalone/tee and bounded qualified outcome. Update docs/testing.md runtime rationale only for materially changed risk/setup/trigger, reuse inventory (Evidence 2).\n\n## 2. Ordinary errors preserve state while genuine uncertainty remains effective\n\n- [x] 2.1 Correct adapter native-error classification using group 1 recognition. Check existing real-Bash/SessionManager exits 1/7 preserve visible errors and Continue DIRECT; known unresolved confirmation still prevents stale reuse. Expected ordinary errors alone never invalidate otherwise qualified history, uncertainty not suppressed (Evidence 1 and 3).\n\n- [x] 2.2 Preserve exact GOVERNED continuity after routine no-match search in existing native fixture. Check same mode/target/entry, no duplicate submission, normal source/session predicates. Expected no spurious Fresh; no unsupported attribution of unrelated historical Read error (Evidence 1).\n\n- [x] 2.3 Preserve parser rejection, changed-state supersession and partial native effects in touched runtime/adapter. Check rejected input, uncertain append, missing/interrupted result and source/session mismatch. Expected actual effects/unknown durability, retired prior guidance, no replay or stale substitution (Evidence 3).\n\n- [x] 2.4 Preserve native reopen using existing SessionManager, after classification/uncertainty above. Check retained/reopened exact state after ordinary error and no obsolete recovery from surviving unresolved evidence. Preserve fork/tree/source guards. Expected supported agreement without store/crash-safety claim (Evidence 4).\n\n## 3. Healthy continuation works without redundant governance calls\n\n- [x] 3.1 Clarify canonical Continue step 3 and the narrow shared Submission guard under design.md “Make the healthy Continue decision explicit” and findings.md PCCR-OWNER-03. Use its approved sentence, preserve diagnostics/recovery, and regenerate necessary managed AGENTS/template/action consumers; no copied full procedure or absolute CLI ban. Other managed entry/fallback edits remain only where necessary. Check actual effective renders and canonical/generated sync, preserving diagnostics/recovery/changed determinations/restrictions/permission. Present changed renders for existing owner review before affected fixture qualification; changing the shared kernel does not by itself qualify a running prompt or authorize reload. Expected automatic Continue suffices without routine retrieval/unchanged submission or informational switch; Establish unchanged (Evidence 5).\n\n- [x] 3.2 Reconcile confirmation guide and directly stale Pi README/help with implemented transport/Continue. Check complete normal/failure reader paths, links, supported examples and validation/recording/durability. Expected no duplicated policy, restart-as-general-recovery or behavioral-success claim; packaging installation docs preserved (Evidence 5).\n\n- [x] 3.3 Prepare and only under separately qualified host/model authority run the one frozen uncoached Pi-through-Paseo observation in Evidence 6. Preserve initial GOVERNED setup, informational input and ordinary same-target continuation/approval-turn input. Check actual automatic delivery, actual calls, exact state and correct answer/work; zero redundant retrieval/unchanged resubmission and no unsolicited switch on healthy inputs. Separate diagnostics/changed-state/recovery/failed delivery. Expected bounded observed behavior, not reliability/provider proof. Missing authority leaves pending; failed behavior unresolved; no automatic additional session, new harness or acceptance. Runtime/guidance ready first; necessary host smoke combines only if faithfully observable.\n\n\n- [x] 3.4 Retain one compact qualified mode/frame reminder across tool-follow-up requests for the same human input, under design.md “Correction decision — retain a compact within-turn frame reminder.” Update the canonical managed entry/fallback source and generated consumers: initial procedure once; later reminder without restarting confirmation; one CLI fallback only when both are absent; returned action selects Continue/Establish; footer is not qualification. Preserve no-argument retrieval compatibility, changed-state replacement, stale-binding invalidation, permissions, recovery and Establish semantics. Extend existing context/runtime fixtures for initial → tool → later request, changed state and failed qualification; compare bytes descriptively and update direct docs/testing consumers. Expected zero duplicate preparation/full packet/retrieval on qualified tool follow-ups and truthful fail-closed recovery. No live-model run without separate authority (Evidence 5–6).\n\nEach group is a working increment, not a separate lifecycle gate or accepted outcome. Group 2 depends on group 1; 2.4 follows classification and uncertainty proof; 3.3 requires ready runtime/guidance and separately qualified host/model authority.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3fde8bcc",
+      "parentId": "66d6fc61",
+      "timestamp": "2026-10-11T04:21:31.052Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_34a26a7e7ac54f9d95d091da11b1a8eb|fc_0419e44fdf7eb0de016acb0ecaf0548194879b4e1988f1ac48",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692491052,
+        "content": [
+          {
+            "type": "text",
+            "text": "---\nname: osgk-same-context-rewrite\ndescription: Rewrite qualifying writing in the producing conversation while preserving necessary meaning and returning unresolved ambiguity to the parent workflow.\n---\n\n# Same-context rewrite\n\nThis is a bounded supporting operation. The parent workflow supplies the\nreader, purpose, authorized targets, timing, and authority boundary. The\noperation runs in the producing agent's current conversation and returns to\nthat workflow immediately.\n\nIt does not choose a lifecycle route, grant authority, select a model or\nagent, dispatch another context, call an external service, edit a file, create\ndurable state, establish approval or review, or decide that a result is ready.\n\n## START\n\n1. List every passage supplied for rewriting, using its file or conversation\n   location and the section or passage that carries the decision, action,\n   consequence, or explanation.\n2. For each passage, record the intended reader and what that reader needs to\n   understand or do, using the audience and purpose supplied by the parent\n   workflow. Different passages may have different readers or purposes. Do not\n   infer a new audience, decision, permission, or scope.\n3. Keep required structured metadata, commands, identifiers, quoted evidence,\n   code, and immutable historical records unchanged unless the parent has\n   explicitly declared explanatory text around them as a target. Do not\n   rewrite the whole conversation or tentative brainstorming.\n\n## REWRITE\n\n### Structurally rewrite procedural and technical documents\n\nUse Documentation's [execution-path drafting method](../../../.openspec-kit/standards/documentation.md#draft-procedural-and-technical-documents-from-the-execution-path) to establish the reader's path and canonical owners. Documentation owns that method; this skill performs the local START / REWRITE / RECONCILE operation on the authorized text.\n\nWhen the target is procedural or technical documentation, do not assume the source section order is correct. Before rewriting, identify the execution path, canonical rule owners, duplicated explanation, misplaced detail, mixed actors, and hidden procedural sequences.\n\nDuring rewrite, organize around execution, move information to the point of need, make sequences explicit with numbered steps, consolidate shared requirements, replace copied procedures with exact canonical references, and separate actors and lifecycle phases. Preserve authority and technical meaning. When the structure itself causes the problem, return a coherent replacement section or document rather than local edits. Do not preserve the original structure merely to minimize the diff.\n\nFor each declared target, make an actual rewrite attempt in this conversation\nand compare the candidate with its source. Use simpler, more direct language,\nlead with the practical point, remove background the reader does not need, and\nexplain necessary technical terms in context. Reject a candidate that adds\njargon or abstraction without necessary precision or otherwise makes the\npassage harder to understand.\n\nWhen a passage is durable documentation, the parent workflow separately\napplies the normative [Documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements).\nThis operation does not decide completeness, factual accuracy, placement,\nnavigation, canonical ownership, or readiness.\n\nPreserve every necessary permission, condition, exception, safeguard,\nuncertainty, identifier, reference, responsibility, consequence, and stop.\nWhen precise technical language, a required identifier, or clear\nowner-approved wording must remain, keep it, make its purpose clear where\nuseful, and record why substantial retention was necessary. When the attempt\nproduces no clearer faithful alternative, return the clearer source wording\nand state that concrete reason in the separate reconciliation. An already-clear\npassage still receives a genuine attempt and source comparison; it is not\nreported as a pass or as exempt from rewriting. Change for its own sake is not\nan improvement.\n\nIf simplification would require guessing protected meaning, authority,\npermission, a condition, an exception, a safeguard, uncertainty, or a stop,\ndo not invent wording. Mark the affected target unresolved and state the exact\nmeaning that the parent must resolve.\n\n## RECONCILE / COMPLETE\n\nReconcile the actual result against the START inventory. Account for every\ntarget as one of:\n\n- materially simplified, with its rewritten text;\n- substantially retained, with the reason precision, a required token, or the\n  source's greater clarity was necessary; or\n- unresolved, with the ambiguity and the parent route that must resolve it.\n\nReturn the rewritten text and coverage reconciliation separately to the\ninvoking workflow. Never return `PASS`, “already clear,” or “no rewrite\nneeded.” Rewrite completion is not evidence of fidelity by itself and does\nnot authorize the parent to write, confirm, review, stabilize, accept, or\ncomplete anything. The parent applies or presents the rewritten text normally,\npreserves reconciliation in its existing record only when needed, and handles\nunresolved meaning through its existing route.\n\nKeep operation metadata out of the rewritten content. Do not add this skill's\nname, stages, target inventory, classifications, reconciliation, or completion\nreport to a document, protected-meaning explanation, authorization summary,\nacceptance request, or lifecycle handoff unless the operation itself is part of\nthe subject the reader needs to understand.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f719c314",
+      "parentId": "3fde8bcc",
+      "timestamp": "2026-10-11T04:21:31.052Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_984875ab62a04b62a8fee6dfcbd30ce7|fc_0419e44fdf7eb0de016acb0ecaf0548194a00c6c379ece76c2",
+        "toolName": "bash",
+        "isError": false,
+        "timestamp": 1791692491052,
+        "content": [
+          {
+            "type": "text",
+            "text": "change/preserve-pi-confirmation-continuity\ncf3ccbc9 execute: review within-turn context correction\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "58817e14",
+      "parentId": "f719c314",
+      "timestamp": "2026-10-11T04:21:37.224Z",
+      "type": "message",
+      "turn": 1,
+      "message": {
+        "role": "assistant",
+        "stopReason": "stop",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692491070,
+        "usage": {
+          "input": 8658,
+          "output": 258,
+          "cacheRead": 5504,
+          "cacheWrite": 0,
+          "reasoning": 20,
+          "totalTokens": 14420,
+          "cost": {
+            "input": 0.017315999999999998,
+            "output": 0.0025800000000000003,
+            "cacheRead": 0.0005504,
+            "cacheWrite": 0,
+            "total": 0.020446399999999997
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Inspected `proposal.md` and `tasks.md` read-only.\n\n- **Outcome:** All 11 ledger tasks are checked complete. The proposal targets reliable confirmation continuity, truthful handling of errors and uncertainty, and a compact reminder across tool follow-ups.\n- **Outstanding verification:** Checkboxes alone do not establish passing evidence. This inspection did not verify test results, the separately authorized uncoached observation, stable Change Review, or renewed Human Acceptance.\n- No files changed, tests run, or operational actions performed.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / preserve-pi-confirmation-continuity\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Owner authorized this bounded read-only smoke inspection only.\n- **Current workflow / gate:** osgk-change-execute / inspection only; delivery not independently verified\n- **Branch:** change/preserve-pi-confirmation-continuity\n- **Checkpoint / commit:** `cf3ccbc9`; working tree clean\n- **Next recommended action:** Review recorded verification evidence under appropriate authority.\n\n**Control returned because:** Complete — requested read-only inspection finished."
+          }
+        ]
+      }
+    },
+    {
+      "id": "25804bfe",
+      "parentId": "58817e14",
+      "timestamp": "2026-10-11T04:23:10.090Z",
+      "type": "custom",
+      "turn": 1,
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "ae00aad6-070c-4d51-bc89-eb6fd2f5248e",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-governed",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "startedAt": "2026-10-11T04:23:10.061Z",
+        "completedAt": "2026-10-11T04:23:10.088Z",
+        "native": {
+          "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+          "origin": "pre-model",
+          "deliveryId": "ba96349f-f4d7-49ee-b7cf-b2d78557b45e"
+        },
+        "paseoAgent": null,
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:10.071Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:10.071Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:10.071Z",
+            "capture": "inline",
+            "value": "change/preserve-pi-confirmation-continuity",
+            "bytes": 44,
+            "sha256": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "fa633a01",
+          "invocationId": "d61a5398-5dff-4f5f-8372-11336a23fd56"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "preserve-pi-confirmation-continuity"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-change-execute",
+                "provenance": [
+                  "Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes."
+                ]
+              }
+            }
+          },
+          "determination": null,
+          "candidateMode": "governed",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3527,
+          "sha256": "cb4e04b6e00ed1a793c3d288dd419597e90162654fe5e3fd85d18e4056362587",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      }
+    },
+    {
+      "id": "78c7908f",
+      "parentId": "25804bfe",
+      "timestamp": "2026-10-11T04:23:10.100Z",
+      "type": "message",
+      "turn": 2,
+      "message": {
+        "role": "user",
+        "timestamp": 1791692589999,
+        "content": [
+          {
+            "type": "text",
+            "text": "What does this change mean for an ordinary informational follow-up?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22854f55",
+      "parentId": "78c7908f",
+      "timestamp": "2026-10-11T04:23:10.119Z",
+      "type": "custom",
+      "turn": 2,
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "ba96349f-f4d7-49ee-b7cf-b2d78557b45e",
+        "invocationId": "ae00aad6-070c-4d51-bc89-eb6fd2f5248e",
+        "preparationId": "25804bfe",
+        "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "outputSha256": "cb4e04b6e00ed1a793c3d288dd419597e90162654fe5e3fd85d18e4056362587",
+        "bodyBytes": 3648,
+        "bodySha256": "6cf95a470ba0b393b1c387af21a37ff30f9b232687b3e9f8bc9c958feb869cf1"
+      }
+    },
+    {
+      "id": "a037879d",
+      "parentId": "22854f55",
+      "timestamp": "2026-10-11T04:23:16.333Z",
+      "type": "message",
+      "turn": 2,
+      "message": {
+        "role": "assistant",
+        "stopReason": "stop",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692590154,
+        "usage": {
+          "input": 15042,
+          "output": 225,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15267,
+          "cost": {
+            "input": 0.030084,
+            "output": 0.0022500000000000003,
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "total": 0.032334
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "For an ordinary informational follow-up like this one, the agent should:\n\n- Answer directly while retaining the existing GOVERNED mode, change target and authorized entry.\n- Use the supplied Continue guidance without retrieving confirmation again or resubmitting unchanged state.\n- Preserve the read-only restriction; a question grants no permission to edit or run operations.\n\nManual recovery remains available if automatic guidance is missing, failed or uncertain. That is the intended behavior—not a claim that all verification has passed.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / preserve-pi-confirmation-continuity\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Existing owner direction; informational follow-up adds no effect permission.\n- **Current workflow / gate:** osgk-change-execute / read-only explanation\n- **Branch:** change/preserve-pi-confirmation-continuity\n- **Checkpoint / commit:** Previously observed `cf3ccbc9`; no changes made this turn\n- **Next recommended action:** None\n\n**Control returned because:** Complete — informational question answered without restarting confirmation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6f11004",
+      "parentId": "a037879d",
+      "timestamp": "2026-10-11T04:23:20.049Z",
+      "type": "custom",
+      "turn": 2,
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "359acdf3-5415-48ff-87d1-710e7313473e",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-governed",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "startedAt": "2026-10-11T04:23:20.015Z",
+        "completedAt": "2026-10-11T04:23:20.048Z",
+        "native": {
+          "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+          "origin": "pre-model",
+          "deliveryId": "50789496-8e7b-4f76-b444-42566e4796a2"
+        },
+        "paseoAgent": null,
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:20.024Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:20.024Z",
+            "capture": "inline",
+            "value": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+            "bytes": 76,
+            "sha256": "251557fa89a95895db3213cfe33ddb9c19cc2c8e988b63adbb6abf696ff8ace6"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T04:23:20.025Z",
+            "capture": "inline",
+            "value": "change/preserve-pi-confirmation-continuity",
+            "bytes": 44,
+            "sha256": "7832e46e353b9ae5bca8fe95410bcc4c5ebea027134bdb2941914ef7507371d5"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "fa633a01",
+          "invocationId": "d61a5398-5dff-4f5f-8372-11336a23fd56"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "governed",
+            "frame": {
+              "schema": "osgk-governed-frame/v5",
+              "target": {
+                "kind": "change",
+                "identity": "preserve-pi-confirmation-continuity"
+              },
+              "authority": {
+                "authorizedEntry": "osgk-change-execute",
+                "provenance": [
+                  "Owner explicitly requested GOVERNED on change preserve-pi-confirmation-continuity at osgk-change-execute, limited to read-only inspection of proposal and task ledger for a bounded smoke test; no repository or operational changes."
+                ]
+              }
+            }
+          },
+          "determination": null,
+          "candidateMode": "governed",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3527,
+          "sha256": "cb4e04b6e00ed1a793c3d288dd419597e90162654fe5e3fd85d18e4056362587",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      }
+    },
+    {
+      "id": "9ed413f5",
+      "parentId": "a6f11004",
+      "timestamp": "2026-10-11T04:23:20.054Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "user",
+        "timestamp": 1791692599961,
+        "content": [
+          {
+            "type": "text",
+            "text": "Continue by reading the latest change evidence, then inspecting the task ledger, and summarizing what remains. Make no repository or operational changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "26bd7784",
+      "parentId": "9ed413f5",
+      "timestamp": "2026-10-11T04:23:20.070Z",
+      "type": "custom",
+      "turn": 3,
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "50789496-8e7b-4f76-b444-42566e4796a2",
+        "invocationId": "359acdf3-5415-48ff-87d1-710e7313473e",
+        "preparationId": "a6f11004",
+        "sessionId": "b1441cc0-8323-4dd1-a39f-fdd16a894ac3",
+        "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/preserve-pi-confirmation-continuity",
+        "sourceIdentity": "14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14",
+        "outputSha256": "cb4e04b6e00ed1a793c3d288dd419597e90162654fe5e3fd85d18e4056362587",
+        "bodyBytes": 3648,
+        "bodySha256": "6cf95a470ba0b393b1c387af21a37ff30f9b232687b3e9f8bc9c958feb869cf1"
+      }
+    },
+    {
+      "id": "ef0f6df0",
+      "parentId": "26bd7784",
+      "timestamp": "2026-10-11T04:23:23.455Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692600108,
+        "usage": {
+          "input": 9796,
+          "output": 55,
+          "cacheRead": 5504,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15355,
+          "cost": {
+            "input": 0.019592,
+            "output": 0.00055,
+            "cacheRead": 0.0005504,
+            "cacheWrite": 0,
+            "total": 0.020692399999999996
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_EUpXyIzJLErbYZj8CPX3KLaL|fc_0419e44fdf7eb0de016acb0f3ab9a8819486cd24b30925c07b",
+            "name": "bash",
+            "arguments": {
+              "command": "ls -lt openspec/changes/preserve-pi-confirmation-continuity; git status --short; git log -1 --format='%h %s'",
+              "timeout": 10000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "48b27ec4",
+      "parentId": "ef0f6df0",
+      "timestamp": "2026-10-11T04:23:23.500Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_EUpXyIzJLErbYZj8CPX3KLaL|fc_0419e44fdf7eb0de016acb0f3ab9a8819486cd24b30925c07b",
+        "toolName": "bash",
+        "isError": false,
+        "timestamp": 1791692603500,
+        "content": [
+          {
+            "type": "text",
+            "text": "total 252\n-rw-rw-r-- 1 ubuntu ubuntu 89829 Oct 11 04:18 evidence.md\n-rw-rw-r-- 1 ubuntu ubuntu 33427 Oct 11 04:18 findings.md\n-rw-rw-r-- 1 ubuntu ubuntu  6512 Oct 11 04:15 tasks.md\n-rw-rw-r-- 1 ubuntu ubuntu 52288 Oct 11 04:07 plan-review.md\n-rw-rw-r-- 1 ubuntu ubuntu 27507 Oct 11 04:06 planning-context.md\n-rw-rw-r-- 1 ubuntu ubuntu 22085 Oct 11 04:06 design.md\n-rw-rw-r-- 1 ubuntu ubuntu  9991 Oct 11 04:06 proposal.md\ndrwxrwxr-x 3 ubuntu ubuntu  4096 Oct 10 23:15 specs\ncf3ccbc9 execute: review within-turn context correction\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f9852f79",
+      "parentId": "48b27ec4",
+      "timestamp": "2026-10-11T04:23:26.016Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692603526,
+        "usage": {
+          "input": 9463,
+          "output": 78,
+          "cacheRead": 5504,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15045,
+          "cost": {
+            "input": 0.018926,
+            "output": 0.0007800000000000001,
+            "cacheRead": 0.0005504,
+            "cacheWrite": 0,
+            "total": 0.020256399999999997
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_ehaZazjnqTXFVSOwBNrfQEc1|fc_0419e44fdf7eb0de016acb0f3cf3b88194ac0c8749986bd8c6",
+            "name": "bash",
+            "arguments": {
+              "command": "wc -l openspec/changes/preserve-pi-confirmation-continuity/evidence.md; rg -n '^#{1,4} ' openspec/changes/preserve-pi-confirmation-continuity/evidence.md | tail -35; git branch --show-current",
+              "timeout": 10000
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ee5b47ac",
+      "parentId": "f9852f79",
+      "timestamp": "2026-10-11T04:23:26.036Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_ehaZazjnqTXFVSOwBNrfQEc1|fc_0419e44fdf7eb0de016acb0f3cf3b88194ac0c8749986bd8c6",
+        "toolName": "bash",
+        "isError": false,
+        "timestamp": 1791692606036,
+        "content": [
+          {
+            "type": "text",
+            "text": "486 openspec/changes/preserve-pi-confirmation-continuity/evidence.md\n157:### Continue body\n160:### Continue or Modify Working State\n186:### Shared Submission section\n189:### Submission\n210:### Complete generated review surfaces\n218:## Resumed source checks and checkpoint scope\n231:## Final-render approval and affected verification\n238:### Results and bounded fixture correction\n249:## Proposed single behavioral observation — owner approval required\n267:## Verification checkpoint and writing reconciliation\n274:## Single observation result — stopped after the first response\n278:### Host and source binding\n286:### Chronology and actual observations\n297:### Interpretation and remaining work\n303:### Evidence-only checkpoint and writing reconciliation\n310:## Owner-authorized retry — revised criteria frozen before dispatch\n323:## Retry result — bounded continuity supported\n327:### Actual host and privacy facts\n335:### Prompt 1 — initial inspection\n341:### Prompt 2 — informational follow-up\n347:### Prompt 3 — same-target continuation\n353:### Bounds and interpretation\n363:## Completed Execute scope packet\n376:## Automatic Change Review Preflight — reviewer choice pending\n401:## External Change Review receipt — PCCR-CR-01\n406:## PCCR-CR-01 correction delivery\n410:### Regression construction and outcomes\n420:### Source and retained proof\n426:### Correction scope and automatic return\n435:## Focused Change Review return — PCCR-CR-01\n439:### Independent checks and Verify summary\n451:### Local native evidence requalification\n457:### Outcome, limits and remaining decision\n464:## PCCR-CR-02 correction delivery\n480:## PCCR-CR-02 focused Change Review return\nchange/preserve-pi-confirmation-continuity\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "50d8cadf",
+      "parentId": "ee5b47ac",
+      "timestamp": "2026-10-11T04:23:28.080Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692606053,
+        "usage": {
+          "input": 9930,
+          "output": 40,
+          "cacheRead": 5504,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 15474,
+          "cost": {
+            "input": 0.01986,
+            "output": 0.0004,
+            "cacheRead": 0.0005504,
+            "cacheWrite": 0,
+            "total": 0.0208104
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_lyIY8csPmta4NGEe06VaY0fb|fc_0419e44fdf7eb0de016acb0f3f8c648194946ea29fd0243372",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/preserve-pi-confirmation-continuity/evidence.md",
+              "offset": 401,
+              "limit": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "eb690579",
+      "parentId": "50d8cadf",
+      "timestamp": "2026-10-11T04:23:28.085Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_lyIY8csPmta4NGEe06VaY0fb|fc_0419e44fdf7eb0de016acb0f3f8c648194946ea29fd0243372",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692608084,
+        "content": [
+          {
+            "type": "text",
+            "text": "## External Change Review receipt — PCCR-CR-01\n\nOwner supplied a complete manual Stage 1 packet for published 30cccb55, including Executive Summary, detailed blocking overflow-file defect/reproduction/remediation, preserved evidence and prospective migration guidance. Change Review admitted it as supplied external reasoning; no internal reviewer was dispatched. Current HEAD/ancestry, clean placement, OpenSpec 1.8.0 preflight and complete Apply ledger matched. Stage 2 source inspection confirms the unguarded stdout read and directory-enumeration gap. PCCR-CR-01 is accepted as a blocking, within-plan implementation correction; full settled remediation, proof conditions, retained advice and authority boundaries are in findings.md. Delivery is not acceptance-ready despite the previously complete ledger and passing 87 checks. This Review-owned receipt travels unchanged into the authorized correction batch.\n\n\n## PCCR-CR-01 correction delivery\n\nStage 2's accepted realization is preserved in findings.md. Execute corrected only the existing Pi Bash wrapper: private attempt/completion discovery now precedes stdout interpretation, and enumeration sits inside the uncertainty catch. Known completed transport is qualified without reading Pi's fullOutputPath. No full stdout reconstruction remains; intact inline typed JSON is a separate fallback bounded to 256 KiB. Ordinary native output/errors remain unchanged. Discovery failure records native uncertainty before cleanup instead of meaning “no attempt.” No new production hook, store, parser, service, public contract or planning change was added.\n\n### Regression construction and outcomes\n\nThe existing real Bash/SessionManager module gained five focused cases: completed READ-ONLY with unreadable overflow; incomplete attempt with unreadable overflow; completed confirmation with one denied directory enumeration; ordinary overflow success; and ordinary overflow exit 7. Every case checks retained/reopened state, native actions or uncertainty as appropriate, zero full-stdout reads by recognition, and private-directory cleanup. Pi-owned stdout paths created by these cases are also removed after inspection. Fault interception is active only during the named native command and restored after the test module.\n\nInitial local fault setup did not intercept ESM readFileSync, although it exposed a directory-discovery failure; those overflow passes were not regression proof. Synchronizing Node builtin ESM exports after installing the pre-import mock made the red test actually throw Synthetic overflow EACCES at the reviewed wrapper's full-output read. The uncorrected target then failed the expected completed/incomplete/discovery guarantees. Temporary diagnostics were removed, not preserved as test behavior. A subsequent discovery test initially also denied cleanup's internal enumeration; its fault was narrowed to the intended first discovery read so cleanup could be independently observed. These were fixture-mechanics corrections, not changes to the claimed production contract.\n\nFinal focused command: `node --test --test-name-pattern='overflow and discovery failures' tests/agent-action-runtime.test.mjs` — **6/6 passed** (five cases plus containing test), no skips. The completed case records exactly one changed READ-ONLY determination and retained/reopened READ-ONLY Continue. Incomplete/discovery cases record surviving cgf-failed uncertainty and return Fresh with null state in both adapters. Ordinary large success/error preserves DIRECT Continue, native visible output and exit 7. All cases avoid full stdout reads and clean their private transport directory.\n\nAffected integration command: `node --test tests/agent-action-runtime.test.mjs tests/agent-action-runtime-platform.test.mjs tests/documentation-target-review.test.mjs` — **93/93 passed**, no failures, cancellations or skips, on this Linux/Pi 0.84.4 environment. This repeats the named shared recognition/error/history risks, not a repository-wide or Windows-run claim. Generator regeneration and `--check` passed. Generated HTML changes only four source-identity metadata occurrences; no action instruction body or managed kernel changed. New identity: `7fd18e5bf91eeb7889678cb975339b1770487d0517ad9e198ec2ab3e9c1281c4`.\n\n### Source and retained proof\n\nChanging the adapter invalidated the governing session's previous source binding. One manual diagnostic retrieval returned Fresh and one same-frame establishment restored qualified GOVERNED execution. This is source recovery, not healthy acknowledgment and not a claim that the cached governing extension was reloaded to the candidate. The tests import the corrected source in disposable fixtures. No host restart, new live scenario or automatic observation retry occurred.\n\nEvidence 2–4 now include the overflow/discovery correction and fresh 93/93 results. Evidence 1 remains covered by the affected suite. Evidence 5's owner-approved instruction bodies, generated consumers, permissions, Establish and shared Submission are unchanged; only source metadata was regenerated. Evidence 6 remains the original source-scoped healthy-follow-up observation: the receiver previously inspected the named retry's exact source/session linkage, three projections, initial call and two unchanged-frame/no-call follow-ups. This correction changes output-failure handling, not automatic projection, decision wording or those observed healthy inputs. Reuse that bounded conclusion without claiming a new live run on the corrected adapter. The prior failed observation, answer-accuracy waiver and unknown provider acceptance/durability stay visible. No new acceptance, general reliability or fleet-readiness claim is made.\n\n### Correction scope and automatic return\n\nPublished/substantively reviewed baseline `30cccb550a6b39574fe039660da4b14b4f0717b9` is preserved. Execute's local correction successor uses message `execute: preserve confirmation outcomes on output failures`. Exact combined paths: `.openspec-kit/pi/package/extensions/index.ts`, `tests/agent-action-runtime.test.mjs`, `docs/testing.md`, generated `.openspec-kit/docs/generated/governance-actions.html`, and change-local findings.md/evidence.md. Incoming Review finding/receipt and prospective advisory guidance remain unchanged; Execute adds only its own result. No plan/task/delta/roadmap/settings/packaging edits. The packaging worktree was re-inspected at a26f7af8 with only its owner's .pi/settings.json dirt; no cross-worktree write or integration effect occurred.\n\nThe nine-task ledger remains complete subject to resolving this review finding. Strict OpenSpec validation, exact path/source exclusions, generator synchronization, links and whitespace are checked before checkpoint. Return the actual resulting commit/tree and this exact scope to Change Review automatically; Execute does not decide stability or select a reviewer. No publication is authorized by this correction batch.\n\nWriting reconciliation: docs/testing.md now explains the actual filesystem fault boundary, named regressions and maintenance trigger without introducing a new proof platform. This result separates external reproduction, local red/green evidence, fixture setup limitations and preserved behavioral observations. Literal finding/authority/waiver provenance stays intact. No new user-facing instruction or protected meaning was introduced.\n\n\n## Focused Change Review return — PCCR-CR-01\n\nThe substantive correction reviewed is commit `0ceebda953e07e5f3e9551e89f7d4b55fab3ab66`, tree `fa66ad3f60255517321c54a5a6bb535837066942`, directly following externally reviewed/published `30cccb550a6b39574fe039660da4b14b4f0717b9`. Preflight preserved that exact checkpoint and selected bounded context-integrated Focused review, not a new whole-delivery dispatch. The resulting Stage 2 disposition is in findings.md. A subsequent record-only successor retains the Execute message and contains only these Review records; no reliance checkpoint is amended.\n\n### Independent checks and Verify summary\n\n| Dimension | Result |\n| --- | --- |\n| Completeness | OpenSpec 1.8.0 diagnostics, status and supported Apply context rechecked: planning complete, nine of nine delivery tasks complete, no remaining implementation task. |\n| Correctness | One additive requirement and six scenarios still apply. Five new native fault cases plus their containing test pass; all 93 affected runtime/platform/instruction tests pass. Qualified changed state, surviving uncertainty and ordinary native output/errors remain distinct across reopen. |\n| Coherence | Private transport now owns discovery before optional bounded inline output; existing source/session/worktree/call/result checks are retained. No plan/meaning, storage, parser, lifecycle, operator ritual or packaging redesign. |\n\nIndependent additive-delta protocol check: `openspec show preserve-pi-confirmation-continuity --json --deltas-only` still returns exactly one ADDED requirement, **Confirmation invocation outcomes are independent of shell output visibility**, with six scenarios. Its title does not collide with accepted agent-action-runtime requirements. No delta, canonical spec, design or task changed from the review baseline; no retirement, removal or archive operation is claimed. Strict change validation passes.\n\nThe Review receiver re-ran exact-version diagnostics, `openspec status --change preserve-pi-confirmation-continuity --json`, `openspec instructions apply --change preserve-pi-confirmation-continuity --json`, the generator check and whitespace checks. `paseo-workspace.mjs --change preserve-pi-confirmation-continuity --checkpoint 0ceebda953e07e5f3e9551e89f7d4b55fab3ab66 --repository /home/ubuntu/Dev/openspec-governance-kit --verify-session` confirmed the intended branch, clean checkpoint and hosted cwd. The reviewed diff contains exactly the six frozen paths. Read-only source comparison confirms unchanged interfaces/writers, source-identity algorithm, CLI ingress, Establish/Continue procedures, shared Submission/kernel, plan/delta and unrelated packaging surfaces. Four generated source-identity replacements account for the entire HTML diff.\n\n### Local native evidence requalification\n\nThe receiver inspected only the recorded retry session `01a128c5-ae80-7d02-89a3-207e014758ea` in the current host's native session store. Its three human turns and three projection receipts remain available. Preparations/projections `1a9d72f5`/`b788c712` and `4f13b6dd`/`e7694bf3` both retain the initial `5c88c1aa` / `d823a339-733e-4feb-9def-4b4e420b932c` determination with equal complete state. The informational turn has no tool calls; the last turn uses one read-only Bash inspection and three reads, with no confirmation invocation. The only model-issued confirmation is legitimate initial establishment. No cgf-failed entry appears.\n\nBoth follow-up receipts retain the 3648-byte Continue body, SHA-256 `6cf95a470ba0b393b1c387af21a37ff30f9b232687b3e9f8bc9c958feb869cf1`, providerAcceptance `not-observed` and durability `unknown`. Their original source identity remains `47621f7128ef2ffaaa1ca9910295ad86cfc48def66806842b569b63476bd6ce2`, not the candidate's new identity. The source comparison shows automatic preparation/projection, instruction wording and these healthy follow-up paths are unaffected. This supports reuse of the bounded behavioral conclusion; it is not a new observation or a claim of universal reliability on the candidate. Current corrected error/order/reopen claims instead use the fresh native fixture evidence above. No private transcript copy, model request, agent retry, host restart or telemetry effect was introduced.\n\n### Outcome, limits and remaining decision\n\nEvidence 1–4 now supports the intended bounded distinction: unrelated errors preserve qualified context; completed confirmations survive hidden/unreadable stdout; known or undiscoverable attempt completion remains uncertain rather than reviving an old mode, including after reopen. Evidence 5 preserves the owner-reviewed instruction and documentation result. Evidence 6's healthy informational and continuation inputs show no redundant calls or unsolicited switch under the original tested conditions. That behavioral claim is **supported within tested conditions**, not a frequency, provider-acceptance or durability claim. The prior failed run remains failed, and the retry's incidental answer-accuracy condition remains waived, not passed.\n\nNo remaining blocking proof gap was found for this scoped outcome. Review stability therefore opens Human Acceptance 1, but does not satisfy it. The owner must decide whether the bounded continuation result, truthful limits and retained waiver are acceptable, or request a specific additional check or defer. Archive, publication, installation and the proposed migration sequence remain outside this result's permission.\n\n\n## PCCR-CR-02 correction delivery\n\nExact failed-turn evidence was inspected in the native session rather than inferred from the assistant footer. Preparation `e8da45e5` and receipt `40278853` bind source `7fd18e5bf91eeb7889678cb975339b1770487d0517ad9e198ec2ab3e9c1281c4`, the existing session/worktree and prior determination. Manual retrieval `2fa7ac69` followed a skill read with the same state and no intervening `osgk.cgf-failed`. This supersedes the inaccurate “missing session” explanation and invalidates broad reliance on the earlier healthy live observation for tool-follow-up persistence.\n\nImplementation uses the existing context hook and retained binding. The reminder is an ephemeral user-context message because Pi converts context for every low-level model request; it is not appended to SessionManager. It includes current mode and, for GOVERNED, target/entry, plus one maintained-guidance link and explicit no-restart/no-permission text. Initial projection still owns preparation and delivery receipt. A qualified Establish action produces a compact no-mode reminder; successful changed-state results update retained state, while append/source/kernel/current-result uncertainty prevents reminder use. Existing failure messages and manual recovery remain separate.\n\nFocused command covering initial projection, real Pi SDK tool cycles, changed state, stale kernel and current-result binding passed **5/5**. Full affected command `node --test tests/agent-action-runtime.test.mjs tests/agent-action-runtime-platform.test.mjs tests/documentation-target-review.test.mjs` passed **93/93**, no failures, cancellations or skips. Strict OpenSpec validation, generator regeneration/`--check` and whitespace checks pass. New action source identity is `14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14`; generated HTML changes only its four metadata occurrences. Establish procedure, Continue procedure, shared Submission and CLI parser/default retrieve semantics are unchanged.\n\nDocumentation updates are bounded to the canonical managed entry, generated root, confirmation guide, Pi extension explanation and testing trigger/limits. The managed entry is shorter and delegates procedure selection to the runtime result. No claim is made that a client without qualified native integration can recover native continuity; unresolved qualification stops dependent work. No package, trust, restart, external publication or fleet effect occurred.\n\nThe prior runtime/error/overflow evidence remains applicable. Evidence 5 is replaced by the new entry/reminder render and focused tests. Evidence 6 is mixed: the original two healthy follow-ups remain historically observed, while PCCR-CR-02 is a contradictory later tool-follow-up and remains failed evidence until any separately authorized live observation. Deterministic correction proves mechanics, not model compliance. The incidental answer-accuracy waiver remains waived, not passed.\n\n\nFocused Change Review found one newly exposed implementation gap at `edc30fabb892e5fc821a405794ac4f6a67005467`: a fresh Establish action has no mode/frame yet, so returning no reminder could recreate fallback confusion after a tool. The reviewed requirement applies to later requests generally. The correction retains the selected action in the qualified binding and emits a compact “working mode: not established” reminder referencing the original Establish procedure. It still creates no semantic preparation or receipt. Focused **5/5** and full affected **93/93** passed again after this correction. This is the one newly exposed-defect batch permitted by Change Review; further defects return to the workflow stop/route.\n\n\n## PCCR-CR-02 focused Change Review return\n\nPreflight verified clean canonical placement at `59f6738b1da74c35f81d91133bdcc590132852f4`, tree `6e73b1640916881304336ca108a36cfffe3fba5a`, with stable plan parent `e5e63981e285cb671b985f76763827bde64a1a6a`. OpenSpec reports planning complete, **10/10 tasks**, and exactly two coherent deltas: the original six-scenario ADDED shell-output requirement and an eleven-scenario complete MODIFIED one-projection requirement. Strict validation passes.\n\nThe final affected run remains **93/93**, no failures, cancellations or skips. The focused five-test selection covers direct reminder shape/non-persistence, actual Pi SDK initial/tool/later request behavior, established-state replacement, stale kernel and current-result binding. Generated source check and `git diff --check` pass. Current source identity is `14f308d2fb36dc18e9d2bd88b82154e03a30b922e9f448d081d10a675341ab14`.\n\nReview status is stable. The result supports Human Acceptance only within the recorded deterministic and earlier mixed live evidence: runtime mechanics are corrected, but the post-acceptance redundant turn remains failed historical behavior and no model-bound retry tested the new reminder. Provider acceptance and disk durability remain unobserved/unknown. A new live check remains optional and requires separate authority; it is not required by the corrected plan's deterministic task 3.4 proof.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "75ec3ed2",
+      "parentId": "eb690579",
+      "timestamp": "2026-10-11T04:23:29.772Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "assistant",
+        "stopReason": "toolUse",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692608101,
+        "usage": {
+          "input": 3870,
+          "output": 31,
+          "cacheRead": 15232,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 19133,
+          "cost": {
+            "input": 0.0077399999999999995,
+            "output": 0.00031,
+            "cacheRead": 0.0015232000000000002,
+            "cacheWrite": 0,
+            "total": 0.0095732
+          }
+        },
+        "content": [
+          {
+            "type": "toolCall",
+            "id": "call_EZWk3n5ORLrB3bXixB6zEmYC|fc_0419e44fdf7eb0de016acb0f417f008194816bf0b2f70c0c0d",
+            "name": "read",
+            "arguments": {
+              "path": "openspec/changes/preserve-pi-confirmation-continuity/tasks.md"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "88aaec48",
+      "parentId": "75ec3ed2",
+      "timestamp": "2026-10-11T04:23:29.774Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "toolResult",
+        "toolCallId": "call_EZWk3n5ORLrB3bXixB6zEmYC|fc_0419e44fdf7eb0de016acb0f417f008194816bf0b2f70c0c0d",
+        "toolName": "read",
+        "isError": false,
+        "timestamp": 1791692609773,
+        "content": [
+          {
+            "type": "text",
+            "text": "Execution requires separate Change Execute authority. Read design.md Decisions and Documentation Plan, proposal.md’s stable Evidence 1–6, and plan-review.md “Correction realization — repository-local source for Change Update” for the accepted detailed boundary, task realization and proof consequences. Reuse existing tests and short build–check–fix cycles; each checkbox delivers one result with its verification and expected outcome. Algorithms, fixture layout and commands remain mechanical choices. Material contract, authority or effect changes return through the governing correction route. No task grants host/model effects or Human Acceptance.\n\n## 1. A confirmation attempt has a qualified outcome\n\n- [x] 1.1 Establish bounded canonical attempt/correlation in existing Pi adapter and necessary CLI writer/interface seams; existing serving/typed args/source/native identity and evidence before serving. Check standalone changed determination produces one matched native action/truthful metadata; ordinary textual mention produces none. Expected distinction between one attempt and ordinary Bash, no new parser/store/public API (Evidence 2).\n\n- [x] 1.2 Complete obscured-output/multiple handling using 1.1: extra output, redirection, indirect canonical execution, two confirmations, standalone and unchanged-stdout tee, literal shell-sensitive provenance. Check retained applicable matrix yields matched supported result or truthful refusal/uncertainty; no silent obsolete reuse or fabricated single transition; truthful failure even when composition obscures exit status. Expected preserved standalone/tee and bounded qualified outcome. Update docs/testing.md runtime rationale only for materially changed risk/setup/trigger, reuse inventory (Evidence 2).\n\n## 2. Ordinary errors preserve state while genuine uncertainty remains effective\n\n- [x] 2.1 Correct adapter native-error classification using group 1 recognition. Check existing real-Bash/SessionManager exits 1/7 preserve visible errors and Continue DIRECT; known unresolved confirmation still prevents stale reuse. Expected ordinary errors alone never invalidate otherwise qualified history, uncertainty not suppressed (Evidence 1 and 3).\n\n- [x] 2.2 Preserve exact GOVERNED continuity after routine no-match search in existing native fixture. Check same mode/target/entry, no duplicate submission, normal source/session predicates. Expected no spurious Fresh; no unsupported attribution of unrelated historical Read error (Evidence 1).\n\n- [x] 2.3 Preserve parser rejection, changed-state supersession and partial native effects in touched runtime/adapter. Check rejected input, uncertain append, missing/interrupted result and source/session mismatch. Expected actual effects/unknown durability, retired prior guidance, no replay or stale substitution (Evidence 3).\n\n- [x] 2.4 Preserve native reopen using existing SessionManager, after classification/uncertainty above. Check retained/reopened exact state after ordinary error and no obsolete recovery from surviving unresolved evidence. Preserve fork/tree/source guards. Expected supported agreement without store/crash-safety claim (Evidence 4).\n\n## 3. Healthy continuation works without redundant governance calls\n\n- [x] 3.1 Clarify canonical Continue step 3 and the narrow shared Submission guard under design.md “Make the healthy Continue decision explicit” and findings.md PCCR-OWNER-03. Use its approved sentence, preserve diagnostics/recovery, and regenerate necessary managed AGENTS/template/action consumers; no copied full procedure or absolute CLI ban. Other managed entry/fallback edits remain only where necessary. Check actual effective renders and canonical/generated sync, preserving diagnostics/recovery/changed determinations/restrictions/permission. Present changed renders for existing owner review before affected fixture qualification; changing the shared kernel does not by itself qualify a running prompt or authorize reload. Expected automatic Continue suffices without routine retrieval/unchanged submission or informational switch; Establish unchanged (Evidence 5).\n\n- [x] 3.2 Reconcile confirmation guide and directly stale Pi README/help with implemented transport/Continue. Check complete normal/failure reader paths, links, supported examples and validation/recording/durability. Expected no duplicated policy, restart-as-general-recovery or behavioral-success claim; packaging installation docs preserved (Evidence 5).\n\n- [x] 3.3 Prepare and only under separately qualified host/model authority run the one frozen uncoached Pi-through-Paseo observation in Evidence 6. Preserve initial GOVERNED setup, informational input and ordinary same-target continuation/approval-turn input. Check actual automatic delivery, actual calls, exact state and correct answer/work; zero redundant retrieval/unchanged resubmission and no unsolicited switch on healthy inputs. Separate diagnostics/changed-state/recovery/failed delivery. Expected bounded observed behavior, not reliability/provider proof. Missing authority leaves pending; failed behavior unresolved; no automatic additional session, new harness or acceptance. Runtime/guidance ready first; necessary host smoke combines only if faithfully observable.\n\n\n- [x] 3.4 Retain one compact qualified mode/frame reminder across tool-follow-up requests for the same human input, under design.md “Correction decision — retain a compact within-turn frame reminder.” Update the canonical managed entry/fallback source and generated consumers: initial procedure once; later reminder without restarting confirmation; one CLI fallback only when both are absent; returned action selects Continue/Establish; footer is not qualification. Preserve no-argument retrieval compatibility, changed-state replacement, stale-binding invalidation, permissions, recovery and Establish semantics. Extend existing context/runtime fixtures for initial → tool → later request, changed state and failed qualification; compare bytes descriptively and update direct docs/testing consumers. Expected zero duplicate preparation/full packet/retrieval on qualified tool follow-ups and truthful fail-closed recovery. No live-model run without separate authority (Evidence 5–6).\n\nEach group is a working increment, not a separate lifecycle gate or accepted outcome. Group 2 depends on group 1; 2.4 follows classification and uncertainty proof; 3.3 requires ready runtime/guidance and separately qualified host/model authority.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "41ba096e",
+      "parentId": "88aaec48",
+      "timestamp": "2026-10-11T04:23:35.773Z",
+      "type": "message",
+      "turn": 3,
+      "message": {
+        "role": "assistant",
+        "stopReason": "stop",
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "timestamp": 1791692609792,
+        "usage": {
+          "input": 5096,
+          "output": 289,
+          "cacheRead": 15232,
+          "cacheWrite": 0,
+          "reasoning": 0,
+          "totalTokens": 20617,
+          "cost": {
+            "input": 0.010192,
+            "output": 0.00289,
+            "cacheRead": 0.0015232000000000002,
+            "cacheWrite": 0,
+            "total": 0.0146052
+          }
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Read the latest sections of `evidence.md`, then `tasks.md`.\n\n- **Recorded outcome:** Focused Change Review is stable. The latest evidence reports **5/5 focused checks** and **93/93 affected tests** passing, plus strict validation and generated-source checks.\n- **Ledger:** All **10 tasks** are checked complete; no implementation task remains.\n- **Remaining decision:** Renewed Human Acceptance within the recorded limits.\n- **Remaining uncertainty:** No live-model retry tested the new reminder. Earlier live evidence is mixed, including a failed redundant-confirmation turn. Another live check is optional and needs separate authority; provider acceptance and disk durability remain unobserved/unknown.\n\nThese are recorded results, not checks rerun this turn. No repository or operational changes were made.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change / preserve-pi-confirmation-continuity\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Owner authorized evidence and ledger inspection only.\n- **Current workflow / gate:** osgk-change-execute / read-only inspection complete\n- **Branch:** change/preserve-pi-confirmation-continuity\n- **Checkpoint / commit:** `cf3ccbc9`; working tree clean\n- **Next recommended action:** Decide Human Acceptance against the recorded evidence and limits.\n\n**Control returned because:** Complete — requested inspection and summary finished."
+          }
+        ]
+      }
+    }
+  ]
+}

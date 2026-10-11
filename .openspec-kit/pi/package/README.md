@@ -17,7 +17,7 @@ The agent uses those instructions, the current conversation and the project's Go
 
 A clarification answer is treated as another ordinary human message.
 
-Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input.
+Internal tool calls and model continuations do not cause another automatic Governance instruction packet for the same human input. Later model requests in that turn receive only one compact qualified mode/frame reminder; it does not restart confirmation or grant permission, and changed or unqualified state replaces or suppresses it.
 
 The extension delivers instructions; **the agent remains responsible for interpreting owner intent, and receiving workflows remain responsible for authorizing effects**.
 
@@ -62,6 +62,8 @@ This is qualitative model guidance, not a timer, mandatory update frequency or c
 The extension allows OSGK to maintain **its own custom records inside Pi's existing session history**. Those entries track Governance action invocations, instruction-delivery evidence and certain failures or uncertainties, so OSGK can assess which prior confirmation is applicable to the current session.
 
 OSGK uses Pi's session and tool-call identifiers to connect a record to the activity that produced it. The records support continuity and diagnosis; they do not independently authorize work, replace lifecycle records or prove that an effect succeeded. OSGK does not create a separate permanent session-history database.
+
+For supported canonical Bash confirmation, bounded call-lifetime attempt/completion evidence also preserves correlation when stdout is redirected or mixed. Standalone and unchanged-output `tee` remain supported; multiple or incomplete attempts remain uncertain. Ordinary unrelated errors do not alone discard qualified state. See the [confirmation invocation boundary](../../docs/governance-confirmation.md#confirmation-in-a-bash-call) for forms, limitations and recovery.
 
 The internal connection between OSGK's commands and Pi's session information is sometimes called the *Pi Bridge*. It is built into this extension. You do not install or configure another component called the bridge.
 
