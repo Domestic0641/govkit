@@ -2,7 +2,7 @@ import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yam
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
-import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -41,13 +41,15 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   const calls = [];
   const inspect = async ({ cwd }) => {
     calls.push(cwd);
-    return { status: 'action-required', recommendation: 'upgrade', plugin: { tag: 'v2.0.0' }, instruction: 'pi install source@v2.0.0' };
+    return { status: 'action-required', reason: 'legacy-selection-requires-disposition', loading: 'unobserved', instruction: null };
   };
   const value = await attachPiCompatibility({ status: 'already-current', checkpoint: 'unchanged' }, { targetRoot: '/project', inspect });
   assert.deepEqual(calls, ['/project']);
   assert.equal(value.checkpoint, 'unchanged');
-  assert.equal(value.piCompatibility.recommendation, 'upgrade');
-  assert.match(value.piCompatibilityMessage, /upgrade required/u);
+  assert.equal(value.piCompatibility.loading, 'unobserved');
+  assert.match(value.piCompatibilityMessage, /bounded disposition/u);
+  const failed=await attachPiCompatibility({status:'prepared',commit:'preserved'},{targetRoot:'/project',inspect:async()=>{throw Error('diagnostic failure');}});
+  assert.equal(failed.status,'prepared');assert.equal(failed.commit,'preserved');assert.equal(failed.piCompatibility.reason,'optional-pi-diagnostic-failed');
 });
 
 test('prepared outcomes inspect incoming state while already-current inspects the target', () => {
@@ -251,6 +253,7 @@ test('platform journey prepares an isolated committed upgrade without touching d
   await assert.rejects(prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/reject-dirty-state' }), /active-managed-overlap/);
   execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
   const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
+  t.after(() => rm(prepared.worktree, {recursive:true,force:true}));
   assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
 });
 
@@ -278,4 +281,67 @@ test('instruction migration installs the authored sources and removes only retir
   for (const path of retired) await assert.rejects(readFile(join(target, path)), /ENOENT/);
   assert.equal(await readFile(join(target, 'keep.txt'), 'utf8'), 'untouched');
   assert.equal(await readFile(join(target, '.osgk/governed-frame.yaml'), 'utf8'), 'owner historical snapshot');
+});
+
+
+test('local entry install and upgrade preserve settings and refuse unowned paths before writes', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-entry-')); t.after(() => rm(root, {recursive:true,force:true}));
+  const target=join(root,'target'), bundle=join(root,'bundle'), entry='.pi/extensions/osgk.ts';
+  const incoming=manifest([
+    {path:'.openspec-kit/a.txt',source:'.openspec-kit/a.txt',type:'regular-file',sha256:digest('new'),executable:false},
+    {path:entry,source:entry,type:'regular-file',sha256:digest('entry'),executable:false},
+  ]);
+  await put(bundle,'.openspec-kit/a.txt','new');await put(bundle,entry,'entry');await put(bundle,'.openspec-kit/templates/agents-block.md',block);
+  await put(target,'.pi/settings.json','owner settings');await put(target,entry,'unowned');
+  const args={targetRoot:target,bundleRoot:bundle,manifest:incoming,bundleSha256:'b'.repeat(64),manifestSha256:'c'.repeat(64),runIntegration:async()=>{}};
+  await assert.rejects(()=>applyInstallation(args),/install-managed-collision/u);
+  await assert.rejects(()=>readFile(join(target,'.openspec-kit/a.txt')), {code:'ENOENT'});
+  await rm(join(target,entry));await applyInstallation(args);
+  assert.equal(await readFile(join(target,entry),'utf8'),'entry');assert.equal(await readFile(join(target,'.pi/settings.json'),'utf8'),'owner settings');
+  assert.equal((await recognizeCurrentState(target)).status,'recognized');
+  await put(target,'.openspec-kit/a.txt','old');await put(target,entry,'unowned');await put(target,'AGENTS.md',block);
+  await assert.rejects(()=>applyTransformation({...args,oldState:state()}),/upgrade-managed-collision/u);
+  assert.equal(await readFile(join(target,'.openspec-kit/a.txt'),'utf8'),'old');
+  await rm(join(target,entry));await applyTransformation({...args,oldState:state()});
+  assert.equal(await readFile(join(target,entry),'utf8'),'entry');
+  const managed=await recognizeCurrentState(target);
+  await put(bundle,entry,'next');
+  const next=structuredClone(incoming);next.managedFiles.find(e=>e.path===entry).sha256=digest('next');
+  await applyTransformation({...args,oldState:managed.state,manifest:next});
+  assert.equal(await readFile(join(target,entry),'utf8'),'next');
+});
+
+test('entry unsafe parent is refused without touching its destination', async (t) => {
+  const root=await mkdtemp(join(tmpdir(),'osgk-entry-parent-'));t.after(()=>rm(root,{recursive:true,force:true}));
+  const target=join(root,'target'),outside=join(root,'outside'),bundle=join(root,'bundle'),entry='.pi/extensions/osgk.ts';
+  await mkdir(target);await mkdir(outside);await symlink(outside,join(target,'.pi'),process.platform==='win32'?'junction':'dir');
+  await put(bundle,entry,'entry');
+  await assert.rejects(()=>applyInstallation({targetRoot:target,bundleRoot:bundle,manifest:manifest([{path:entry,source:entry,type:'regular-file',sha256:digest('entry')}])}),/managed-file-type-drift/u);
+  await assert.rejects(()=>readFile(join(outside,'extensions/osgk.ts')),{code:'ENOENT'});
+});
+
+
+test('upgrade checks new entry against committed base and active overlap', async (t) => {
+ const root=await mkdtemp(join(tmpdir(),'osgk-entry-base-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const target=join(root,'target'),bundle=join(root,'bundle'),entry='.pi/extensions/osgk.ts';
+ execFileSync('git',['init','-q',target]);
+ const git=args=>execFileSync('git',['-C',target,...args],{encoding:'utf8'});
+ const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);};
+ await put(target,'.openspec-kit/a.txt','old');await put(target,'AGENTS.md',block);await put(target,'.openspec-kit/install-state.json',JSON.stringify(state()));
+ await put(target,entry,'owner');commit();
+ await put(bundle,'.openspec-kit/a.txt','new');await put(bundle,entry,'entry');await put(bundle,'.openspec-kit/templates/agents-block.md',block);
+ const incoming=manifest([...manifest().managedFiles,{path:entry,source:entry,type:'regular-file',sha256:digest('entry')}]);
+ const args={targetRoot:target,bundleRoot:bundle,manifest:incoming,bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{}};
+ await assert.rejects(()=>prepareUpgrade(args),/upgrade-managed-collision/u);
+ git(['rm',entry]);commit();await put(target,entry,'untracked owner');
+ await assert.rejects(()=>prepareUpgrade(args),/active-managed-overlap/u);
+ assert.equal(await readFile(join(target,entry),'utf8'),'untracked owner');
+ await rm(join(target,entry));
+ await put(target,entry+'/owner.txt','directory-owned-content');
+ await assert.rejects(()=>prepareUpgrade(args),/active-managed-overlap/u);
+ await rm(join(target,entry),{recursive:true});
+ const prepared=await prepareUpgrade({...args,branchName:'osgk/entry-add'});
+ t.after(()=>rm(prepared.worktree,{recursive:true,force:true}));
+ assert.equal(await readFile(join(prepared.worktree,entry),'utf8'),'entry');
+ assert.equal((await recognizeCurrentState(prepared.worktree)).status,'recognized');
 });

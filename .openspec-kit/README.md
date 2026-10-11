@@ -18,7 +18,7 @@ The Kit uses Git and OpenSpec to maintain project records and governed changes.
 
 **For automatic Governance guidance in Pi:**
 - The compatible Pi runtime (currently qualified against Pi 0.84.4).
-- The separately installed and loaded OSGK Pi extension.
+- The project-bundled OSGK Pi extension, actually loaded from the intended Kit.
 - Project trust, a compatible project protocol and successful qualification of the actual session environment.
 
 The documented automatic-delivery qualification uses Pi through Paseo 0.8.0. Paseo is a workspace manager, not a universal prerequisite for installing or using OSGK's project files. Standalone Pi automatic delivery has not been independently qualified by the evidence at the inspected checkpoint.
@@ -46,10 +46,14 @@ You do not need to learn the internal action commands before requesting work.
 ## Install, upgrade or maintain
 
 - [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
-- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, isolated Stage 1 reviews, web tools and progress guidance.
+- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, web-free isolated Stage 1 reviews and progress guidance.
 - [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 
-Installing the Kit into a project and installing the Pi extension are different operations. Installing either does not automatically authorize project work, trust changes, activation or publication.
+Kit installation supplies the local Pi entry and compatible implementation.
+It does not prove loading or automatically authorize project work, trust
+changes, session replacement or publication. Legacy separately installed OSGK
+selections need the controlled transition in the installation guide. Optional
+web tooling remains independently selected and project-owned.
 
 ## Technical references
 

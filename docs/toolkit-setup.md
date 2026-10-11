@@ -10,6 +10,24 @@ stable immutable release and verifies the downloaded asset. The bundle's
 manifest binds its release tag, source commit, managed inventory, compatibility
 catalog, and `AGENTS.md` block.
 
+## Project-local Pi ownership
+
+The payload owns exactly `.pi/extensions/osgk.ts`, forwarding to the
+implementation inside `.openspec-kit/`. It does not own `.pi/settings.json` or
+other local/global Pi resources. Release manifests bind entry/source/protocol
+bytes together; no second OSGK package/version selection is required.
+Incoming paths absent from an older inventory must be unoccupied in the
+committed base and free of relevant active-checkout overlap. Fresh install and
+upgrade refuse unowned entry collisions or unsafe parent paths before writing;
+known managed predecessors remain eligible for normal replacement.
+
+Post-operation Pi diagnostics inspect the prepared incoming project (or the
+integrated target when already current). Optional diagnostic failure does not
+undo a successful Kit checkpoint. Reports distinguish prepared source and
+conditional legacy selections from actual loading, trust and native binding.
+They change no Pi packages, settings or running sessions; follow the
+[canonical setup/transition](../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
+
 ## Current-state authority
 
 `.openspec-kit/install-state.json` records only the installed release,

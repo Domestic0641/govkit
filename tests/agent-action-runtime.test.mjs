@@ -43,12 +43,10 @@ execFileSync('git',['commit','-m','Disposable non-model CGF fixture'],{cwd:fixtu
 // Resolve this checkout's installed dependencies, not the primary checkout's.
 const piRoot=resolve(dirname(fileURLToPath(import.meta.resolve('@earendil-works/pi-coding-agent'))),'..');
 const typeboxRoot=resolve(dirname(createRequire(join(piRoot,'package.json')).resolve('typebox')),'..');
-const webRoot=dirname(fileURLToPath(import.meta.resolve('pi-web-access/openai-search.ts')));
 const dependencyLinkType=process.platform==='win32'?'junction':'dir';
 await mkdir(join(fixture,'node_modules','@earendil-works'),{recursive:true});
 await symlink(piRoot,join(fixture,'node_modules/@earendil-works/pi-coding-agent'),dependencyLinkType);
 await symlink(typeboxRoot,join(fixture,'node_modules/typebox'),dependencyLinkType);
-await symlink(webRoot,join(fixture,'node_modules/pi-web-access'),dependencyLinkType);
 const {createJiti}=await import(pathToFileURL(join(piRoot,'node_modules/jiti/lib/jiti.mjs')).href);
 const {registerActionBash}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
 const {SessionManager}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);

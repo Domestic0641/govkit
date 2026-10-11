@@ -1,0 +1,226 @@
+{
+  "status": "supported-within-disposable-isolated-SDK-conditions",
+  "authority": "Owner approved four SDK isolation loads and cleanup; no existing host/session/configuration, credentials, downloads, network/model requests or publication/cutover.",
+  "claim": "Two separately bound bundled-model candidate sources and a tracked fresh worktree load their own single OSGK entry; unrelated repository loads none.",
+  "prediction": "OSGK instance counts 1,1,1,0; empty loader errors; respective own source/manifest hashes; no web registration or unrelated OSGK context.",
+  "stop": "Unexpected source, inventory, offline dependency/generation failure or additional effect stops; no resource-load retry.",
+  "limits": "Direct SDK observations on Linux, not exact Paseo-process cardinality or provider/workspace qualification. Fixture releases are not historical/public releases; no resume/model/provider claim.",
+  "observations": [
+    {
+      "cwd": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a",
+      "version": "0.84.4",
+      "settings": {
+        "packages": [],
+        "extensions": [],
+        "fixtureOwnerValue": "preserve"
+      },
+      "extensions": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a/.pi/extensions/osgk.ts",
+          "resolvedPath": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a/.pi/extensions/osgk.ts",
+          "sourceInfo": {
+            "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a/.pi/extensions/osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a/.pi"
+          },
+          "hidden": false,
+          "tools": [
+            "bash",
+            "osgk_isolated_review"
+          ],
+          "handlers": [
+            "session_start",
+            "session_tree",
+            "session_before_fork",
+            "session_before_switch",
+            "context",
+            "before_agent_start"
+          ]
+        }
+      ],
+      "errors": [],
+      "contextFiles": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-a/AGENTS.md",
+          "containsOsgkManagedBlock": true
+        }
+      ],
+      "recognition": {
+        "status": "recognized",
+        "release": {
+          "repository": "Domestic0641/openspec-governance-kit",
+          "tag": "v99.1.0",
+          "bundleSha256": "0a31019a5fb7f754483946841a760453160787cf106d11de8a432430c7ab5d55",
+          "manifestSha256": "6cfeb80aa3d3c2a00c0f9624bef30e54987090f9fdfa0c329e8ffed567375d97"
+        }
+      },
+      "implementationSha256": "71e189746b896d4536da03f9831d6abe4366942ef03394cb7c60da88324b599f",
+      "entryTracked": true
+    },
+    {
+      "cwd": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b",
+      "version": "0.84.4",
+      "settings": {
+        "packages": [],
+        "extensions": [],
+        "fixtureOwnerValue": "preserve"
+      },
+      "extensions": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b/.pi/extensions/osgk.ts",
+          "resolvedPath": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b/.pi/extensions/osgk.ts",
+          "sourceInfo": {
+            "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b/.pi/extensions/osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b/.pi"
+          },
+          "hidden": false,
+          "tools": [
+            "bash",
+            "osgk_isolated_review"
+          ],
+          "handlers": [
+            "session_start",
+            "session_tree",
+            "session_before_fork",
+            "session_before_switch",
+            "context",
+            "before_agent_start"
+          ]
+        }
+      ],
+      "errors": [],
+      "contextFiles": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/project-b/AGENTS.md",
+          "containsOsgkManagedBlock": true
+        }
+      ],
+      "recognition": {
+        "status": "recognized",
+        "release": {
+          "repository": "Domestic0641/openspec-governance-kit",
+          "tag": "v99.1.1",
+          "bundleSha256": "8a8e5f03c40f79923e4fac1f9ebe215297e4b8a389b6c23f934b7ccf1d44ea01",
+          "manifestSha256": "ddd357ac48fa02f466b661173373d43aa9df77a6853ae2f1c48c7a6aa92a0422"
+        }
+      },
+      "implementationSha256": "c73636a42415d545c952c213b0a231eb9b0538e6e834985ec40eb1ede137e767",
+      "entryTracked": true
+    },
+    {
+      "cwd": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree",
+      "version": "0.84.4",
+      "settings": {
+        "packages": [],
+        "extensions": [],
+        "fixtureOwnerValue": "preserve"
+      },
+      "extensions": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree/.pi/extensions/osgk.ts",
+          "resolvedPath": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree/.pi/extensions/osgk.ts",
+          "sourceInfo": {
+            "path": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree/.pi/extensions/osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree/.pi"
+          },
+          "hidden": false,
+          "tools": [
+            "bash",
+            "osgk_isolated_review"
+          ],
+          "handlers": [
+            "session_start",
+            "session_tree",
+            "session_before_fork",
+            "session_before_switch",
+            "context",
+            "before_agent_start"
+          ]
+        }
+      ],
+      "errors": [],
+      "contextFiles": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree/AGENTS.md",
+          "containsOsgkManagedBlock": true
+        }
+      ],
+      "recognition": {
+        "status": "recognized",
+        "release": {
+          "repository": "Domestic0641/openspec-governance-kit",
+          "tag": "v99.1.0",
+          "bundleSha256": "0a31019a5fb7f754483946841a760453160787cf106d11de8a432430c7ab5d55",
+          "manifestSha256": "6cfeb80aa3d3c2a00c0f9624bef30e54987090f9fdfa0c329e8ffed567375d97"
+        }
+      },
+      "implementationSha256": "71e189746b896d4536da03f9831d6abe4366942ef03394cb7c60da88324b599f",
+      "entryTracked": true
+    },
+    {
+      "cwd": "/tmp/osgk-project-bundled-isolation-01a127b5/unrelated",
+      "version": "0.84.4",
+      "settings": {
+        "packages": [],
+        "extensions": []
+      },
+      "extensions": [],
+      "errors": [],
+      "contextFiles": [
+        {
+          "path": "/tmp/osgk-project-bundled-isolation-01a127b5/unrelated/AGENTS.md",
+          "containsOsgkManagedBlock": false
+        }
+      ]
+    }
+  ],
+  "tuples": [
+    {
+      "archive": "/tmp/osgk-project-bundled-isolation-01a127b5/v99.1.0.tar.gz",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "tag": "v99.1.0",
+      "sourceCommit": "e8b20d4909e092e9158e1516d6411b60a45b2115",
+      "bundleSha256": "0a31019a5fb7f754483946841a760453160787cf106d11de8a432430c7ab5d55",
+      "manifestSha256": "6cfeb80aa3d3c2a00c0f9624bef30e54987090f9fdfa0c329e8ffed567375d97"
+    },
+    {
+      "archive": "/tmp/osgk-project-bundled-isolation-01a127b5/v99.1.1.tar.gz",
+      "repository": "Domestic0641/openspec-governance-kit",
+      "tag": "v99.1.1",
+      "sourceCommit": "5309aa399ea06eaab02a2a65e2f09b18acef6825",
+      "bundleSha256": "8a8e5f03c40f79923e4fac1f9ebe215297e4b8a389b6c23f934b7ccf1d44ea01",
+      "manifestSha256": "ddd357ac48fa02f466b661173373d43aa9df77a6853ae2f1c48c7a6aa92a0422"
+    }
+  ],
+  "checkpoint": "235435a6cfb04ee4d27f89f7cd6421927a587d1d",
+  "frozenCandidate": {
+    ".pi/extensions/osgk.ts": "d363b34678353487832af2b56e7cc3e3c1cf740235ac386ae5eccaa988918e45",
+    ".openspec-kit/pi/package/extensions/index.ts": "71e189746b896d4536da03f9831d6abe4366942ef03394cb7c60da88324b599f",
+    ".openspec-kit/config/pi-isolated-review-protocol.json": "1964cc5c3ea9716816d8a46fec0fec5fefe1970994a3a170eb7bd43a0810e860",
+    ".openspec-kit/lib/pi-bundled-source.mjs": "92fb79e8447456c915735bc2c791658136b81bbe5b9437f9dec1b772cce87ca9"
+  },
+  "configuration": {
+    "agentDir": "/tmp/osgk-project-bundled-isolation-01a127b5/agent",
+    "agentSettings": {
+      "packages": [],
+      "extensions": []
+    },
+    "trustRoots": [
+      "/tmp/osgk-project-bundled-isolation-01a127b5/project-a",
+      "/tmp/osgk-project-bundled-isolation-01a127b5/project-b",
+      "/tmp/osgk-project-bundled-isolation-01a127b5/fresh-worktree",
+      "/tmp/osgk-project-bundled-isolation-01a127b5/unrelated"
+    ],
+    "offline": true,
+    "explicitExtensionPaths": []
+  },
+  "cleanup": "SDK child exited; all disposable assets, clones, consumers, worktrees and agent settings removed; root absence verified. Original candidate hashes and owner settings unchanged."
+}

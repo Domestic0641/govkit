@@ -43,7 +43,7 @@ export function normalizeRepoPath(value) {
   if (typeof value !== 'string' || value === '' || isAbsolute(value) || value.includes('\\') || value.includes('\0')) throw coded('unsafe-managed-path', { path: value });
   const normalized = value.normalize('NFC');
   if (normalized !== value || posix.normalize(value) !== value || value === '..' || value.startsWith('../')) throw coded('unsafe-managed-path', { path: value });
-  const allowed = value === STATE_PATH || value === 'AGENTS.md' || value === 'osgk' || value === 'osgk.cmd' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
+  const allowed = value === '.pi/extensions/osgk.ts' || value === STATE_PATH || value === 'AGENTS.md' || value === 'osgk' || value === 'osgk.cmd' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
   if (!allowed) throw coded('managed-path-outside-namespace', { path: value });
   return value;
 }
@@ -124,7 +124,15 @@ async function noFollowFile(root, path) {
   const rel = relative(root, full);
   if (rel.startsWith(`..${sep}`) || rel === '..' || isAbsolute(rel)) throw coded('unsafe-managed-path', { path });
   let info;
-  try { info = await lstat(full); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+  const parts = rel.split(sep);
+  let current = resolve(root);
+  for (let index = 0; index < parts.length; index += 1) {
+    current = resolve(current, parts[index]);
+    try { info = await lstat(current); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+    if (info.isSymbolicLink() || (index < parts.length - 1 && !info.isDirectory())) {
+      throw coded('managed-file-type-drift', { path });
+    }
+  }
   if (!info.isFile() || info.isSymbolicLink() || info.size > MAX_MANAGED_BYTES) throw coded('managed-file-type-drift', { path });
   return { info, bytes: await readFile(full) };
 }
@@ -206,6 +214,15 @@ async function ensureParent(root, path) {
 
 export async function applyTransformation({ targetRoot, bundleRoot, oldState, manifest, bundleSha256, manifestSha256, runIntegration }) {
   const operation = planTransformation(oldState, manifest);
+  const oldPaths = new Set(oldState.managedFiles.map(({ path }) => path));
+  // Qualify every incoming path/source before any removals or writes.
+  for (const entry of operation.install) {
+    if (await noFollowFile(targetRoot, entry.path) && !oldPaths.has(entry.path)) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+    const source = await noFollowFile(bundleRoot, entry.source);
+    if (!source || sha256(source.bytes) !== entry.sha256) throw coded('bundle-file-invalid', { path: entry.source });
+  }
   for (const path of operation.remove) await rm(resolve(targetRoot, path), { force: false, recursive: false });
   for (const entry of operation.install) {
     const source = await noFollowFile(bundleRoot, entry.source);
@@ -235,6 +252,9 @@ export async function applyInstallation({ targetRoot, bundleRoot, manifest, bund
     if (await noFollowFile(targetRoot, entry.path)) throw coded('install-managed-collision', { path: entry.path });
     const source = await noFollowFile(bundleRoot, entry.source);
     if (!source || sha256(source.bytes) !== entry.sha256) throw coded('bundle-file-invalid', { path: entry.source });
+  }
+  for (const entry of manifest.managedFiles) {
+    const source = await noFollowFile(bundleRoot, entry.source);
     await ensureParent(targetRoot, entry.path);
     await writeFile(resolve(targetRoot, entry.path), source.bytes);
     if (entry.executable) await chmod(resolve(targetRoot, entry.path), 0o755);
@@ -299,9 +319,10 @@ export function resolveGitHubTopology(targetRoot) {
   return { remote, repository: match[1], base: branch };
 }
 
-async function activeManagedOverlap(targetRoot, state) {
+async function activeManagedOverlap(targetRoot, state, manifest) {
   const dirty = new Set(statusPaths(targetRoot));
-  const overlap = [STATE_PATH, ...state.managedFiles.map(({ path }) => path)].filter((path) => dirty.has(path));
+  const managed = [STATE_PATH, ...state.managedFiles.map(({ path }) => path), ...manifest.managedFiles.map(({ path }) => path)];
+  const overlap = [...dirty].filter((path) => managed.some((entry) => entry === path || entry.startsWith(`${path}/`) || path.startsWith(`${entry}/`)));
   if (dirty.has('AGENTS.md')) {
     const head = git(targetRoot, ['show', 'HEAD:AGENTS.md'], { allowFailure: true });
     if (head.status !== 0) overlap.push('AGENTS.md');
@@ -328,7 +349,13 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog, committedState);
   if (recognition.status !== 'recognized') throw coded('managed-drift', { drift: recognition.drift });
   if (recognition.state.release.tag === manifest.release.tag && recognition.state.release.manifestSha256 === manifestSha256) return { status: 'already-current', release: manifest.release.tag, base };
-  const overlap = await activeManagedOverlap(targetRoot, recognition.state);
+  const oldPaths = new Set(recognition.state.managedFiles.map(({ path }) => path));
+  for (const entry of manifest.managedFiles) {
+    if (!oldPaths.has(entry.path) && git(targetRoot, ['cat-file', '-e', `${base}:${entry.path}`], { allowFailure: true }).status === 0) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+  }
+  const overlap = await activeManagedOverlap(targetRoot, recognition.state, manifest);
   if (overlap.length) throw coded('active-managed-overlap', { paths: overlap });
   let topology = null;
   try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
@@ -359,6 +386,10 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
 export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, branchName }) {
   targetRoot = await realpath(targetRoot);
   const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
+  validateReleaseManifest(manifest);
+  for (const entry of manifest.managedFiles) {
+    if (await noFollowFile(targetRoot, entry.path)) throw coded('install-managed-collision', { path: entry.path });
+  }
   let topology = null;
   try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/install-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
@@ -477,7 +508,9 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
 }
 
 export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
-  const piCompatibility = await inspect({ cwd: targetRoot });
+  let piCompatibility;
+  try { piCompatibility = await inspect({ cwd: targetRoot }); }
+  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v2', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
   return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
 }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { access, cp, mkdir, mkdtemp as makeTemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -18,13 +18,9 @@ after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive:
 const source = await readFile('.openspec-kit/pi/package/extensions/index.ts', 'utf8');
 const packageManifest = JSON.parse(await readFile('package.json', 'utf8'));
 const protocol = JSON.parse(await readFile('.openspec-kit/config/pi-isolated-review-protocol.json', 'utf8'));
-const toolkitSync = await readFile('.openspec-kit/bin/osgk-updater.mjs', 'utf8');
 const compatibility = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
 
 const adapterRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-adapter-test-'));
-await cp('.openspec-kit/pi/package/extensions/index.ts', join(adapterRoot, 'adapter.ts'));
-await mkdir(join(adapterRoot, 'node_modules', '@earendil-works'), { recursive: true });
-const directoryLinkType = process.platform === 'win32' ? 'junction' : 'dir';
 const commonGitDir = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim();
 const dependencyRoots = [
   join(process.cwd(), 'node_modules'),
@@ -42,15 +38,10 @@ for (const candidate of dependencyRoots) {
 }
 assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
 const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
-const piWebRoot = dependencyRoots.find((candidate) => existsSync(join(candidate, 'pi-web-access', 'openai-search.ts')));
-assert.ok(piWebRoot, `pi-web-access fixture dependency is unavailable; checked: ${dependencyRoots.join(', ')}`);
-await symlink(localPi, join(adapterRoot, 'node_modules', '@earendil-works', 'pi-coding-agent'), directoryLinkType);
-await symlink(join(localPi, 'node_modules', 'typebox'), join(adapterRoot, 'node_modules', 'typebox'), directoryLinkType);
-await symlink(join(piWebRoot, 'pi-web-access'), join(adapterRoot, 'node_modules', 'pi-web-access'), directoryLinkType);
-await symlink(join(localPi, 'node_modules', 'jiti'), join(adapterRoot, 'node_modules', 'jiti'), directoryLinkType);
-const { createJiti } = await import(pathToFileURL(join(adapterRoot, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
-const jiti = createJiti(import.meta.url);
-const { createOsgkIsolatedReview } = await jiti.import(join(adapterRoot, 'adapter.ts'));
+const typeboxRoot = existsSync(join(dependencyRoot, 'typebox')) ? join(dependencyRoot, 'typebox') : join(localPi, 'node_modules', 'typebox');
+const { createJiti } = await import(pathToFileURL(join(localPi, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
+const jiti = createJiti(import.meta.url, { alias: { '@earendil-works/pi-coding-agent': localPi, typebox: join(typeboxRoot, 'build/index.mjs') } });
+const { createOsgkIsolatedReview } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
 
 function deferred() {
   let resolve; let reject;
@@ -58,42 +49,31 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, fetchImpl, models } = {}) {
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, models, observedProvider = 'openai-codex', observedModel } = {}) {
   const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let resourceOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
     messages: [{ role: 'assistant', content: [{ type: 'text', text: 'Stage 1 Advisory: complete' }] }],
-    subscribe(listener) { listener({ type: 'message_start', message: { role: 'assistant', provider: 'openai-codex', model: selectedModel } }); return () => {}; },
+    subscribe(listener) { listener({ type: 'message_start', message: { role: 'assistant', provider: observedProvider, model: observedModel ?? selectedModel } }); return () => {}; },
     async prompt(packet) { this.isStreaming = true; try { return await prompt(packet); } finally { this.isStreaming = false; } },
     async abort() { aborts += 1; this.isStreaming = false; },
     dispose() { disposals += 1; },
   };
   const dependencies = {
     ModelRuntime: { async create() { return { getModel(provider, id) { if (provider !== 'openai-codex') return undefined; return (models ?? ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']).includes(id) ? { id } : undefined; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
-    ModelRegistry: class { async getApiKeyAndHeaders() { return { ok: true, apiKey: 'private-test-value', headers: {} }; } },
-    searchWithCurrentModelOpenAI: async (query, _options, ctx) => {
-      assert.ok(ctx.model?.id);
-      if (!fetchImpl) return { answer: '', results: [{ title: 'Example', url: 'https://example.com/', snippet: query }] };
-      const response = await fetchImpl();
-      if (!response.ok) throw new Error(`hosted-search-failed:${response.status}`);
-      const payload = JSON.parse(await response.text());
-      const sources = (payload.output ?? []).flatMap((item) => item.action?.sources ?? []);
-      return { answer: '', results: sources.map((item) => ({ title: item.title, url: item.url, snippet: '' })) };
-    },
     DefaultResourceLoader: class { constructor(options) { resourceOptions = options; } async reload() {} },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
     createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
   };
-  createOsgkIsolatedReview(dependencies, 20)({
+  const ready = createOsgkIsolatedReview(dependencies, 100)({
     registerTool(value) { if (tools.has(value.name)) throw new Error(`duplicate-tool:${value.name}`); tools.set(value.name, value); },
     on(event, handler) { handlers.set(event, handler); },
   });
-  const invoke = (params, signal = new AbortController().signal) => tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal);
+  const invoke = async (params, signal = new AbortController().signal) => { await ready; return tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal); };
   const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
-  const main = async (name, params, model = { provider: 'openai-codex', id: 'gpt-5.6-sol' }) => tools.get(name).execute('main', params, new AbortController().signal, undefined, { cwd: process.cwd(), model, thinkingLevel: 'medium' });
-  const beforeStart = (systemPrompt, cwd = process.cwd()) => handlers.get('before_agent_start')?.({ systemPrompt }, { cwd });
-  return { execute, invoke, main, beforeStart, resetMain: () => handlers.get('agent_start')?.(), toolNames: () => [...tools.keys()], session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, counts: () => ({ aborts, disposals }) };
+  const beforeStart = async (systemPrompt, cwd = process.cwd()) => { await ready; return handlers.get('before_agent_start')?.({ systemPrompt }, { cwd }); };
+  return { execute, invoke, beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; }, session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, counts: () => ({ aborts, disposals }) };
 }
 
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
@@ -122,33 +102,21 @@ test('Pi exposes only the canonical Stage 1 selector matrix', () => {
   assert.match(source, /STAGE_1_REASONING = \["low", "medium", "high", "xhigh"\]/u);
   assert.doesNotMatch(source, /const FRESH_READER/u);
   assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
-  assert.match(source, /customTools: webTools/u);
-  assert.match(source, /registerMainWebTools/u);
-  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v2"/u);
+  assert.doesNotMatch(source, /customTools:|registerMainWebTools|web_search|web_read/u);
+  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v3"/u);
 });
 
-test('Pi registers bounded main-agent web tools and isolated review', async () => {
-  const runtime = harness();
-  assert.deepEqual(runtime.toolNames(), ['bash', 'web_search', 'web_read', 'osgk_isolated_review']);
-  const searched = await runtime.main('web_search', { query: 'current evidence' });
-  assert.equal(searched.details.model, 'gpt-5.6-sol');
-  await runtime.main('web_read', { url: 'https://example.com/' });
-  await assert.rejects(() => runtime.main('web_read', { url: 'https://invalid.example/' }), /uncited-source/u);
-  runtime.resetMain();
-  const resolved = await runtime.main('web_search', { query: 'current evidence' }, { provider: 'anthropic', id: 'claude' });
-  assert.equal(resolved.details.model, 'gpt-5.6-luna');
-  assert.equal((await runtime.main('web_read', { url: 'https://example.com/' }, { provider: 'anthropic', id: 'claude' })).details.model, 'gpt-5.6-luna');
-  await assert.rejects(() => runtime.main('web_read', { url: 'https://invalid.example/' }, { provider: 'anthropic', id: 'claude' }), /uncited-source/u);
-  runtime.resetMain();
-  await assert.rejects(() => runtime.main('web_read', { url: 'https://example.com/' }), /uncited-source/u);
-  await assert.rejects(() => harness({ models: [] }).main('web_search', { query: 'evidence' }), /main-web-model-unavailable/u);
-  await assert.rejects(() => harness({ auth: null }).main('web_search', { query: 'evidence' }), /main-web-auth-unavailable/u);
+test('Pi registers native Bash and isolated review without web', async () => {
+  assert.deepEqual(await harness().toolNames(), ['bash', 'osgk_isolated_review']);
+  assert.equal(packageManifest.pi, undefined);
+  assert.equal(packageManifest.dependencies?.['pi-web-access'], undefined);
+  assert.doesNotMatch(source, /pi-web-access|searchWithCurrentModelOpenAI|WEB_CALL_LIMIT/u);
 });
 
-test('Pi appends progress guidance once for a compatible ordinary main-agent turn', () => {
+test('Pi appends progress guidance once for a compatible ordinary main-agent turn', async () => {
   const runtime = harness();
   const original = 'existing chained system prompt';
-  const result = runtime.beforeStart(original);
+  const result = await runtime.beforeStart(original);
   assert.ok(result.systemPrompt.startsWith(`${original}\n\n`));
   assert.equal(result.systemPrompt.match(/During longer tool work/gu)?.length, 1);
   assert.match(result.systemPrompt, /meaningful progress and what comes next/u);
@@ -156,49 +124,28 @@ test('Pi appends progress guidance once for a compatible ordinary main-agent tur
   assert.match(result.systemPrompt, /informational and do not return control/u);
 });
 
-test('Pi progress guidance fails closed outside a compatible project', () => {
+test('Pi progress guidance fails closed outside a compatible project', async () => {
   const runtime = harness();
-  assert.throws(() => runtime.beforeStart('existing prompt', adapterRoot), /compatible-osgk-protocol-unavailable/u);
+  await assert.rejects(() => runtime.beforeStart('existing prompt', adapterRoot), /compatible-osgk-protocol-unavailable/u);
 });
 
 test('Pi fails closed for a mixed or stale isolated-review protocol', async () => {
   const staleRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-stale-protocol-'));
   await mkdir(join(staleRoot, '.openspec-kit', 'config'), { recursive: true });
   await writeFile(join(staleRoot, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify({ ...protocol, schema: 'osgk-pi-isolated-review-protocol/v1', contractRevision: 'osgk-isolated-review-v1', profiles: ['stage-1-reviewer', 'fresh-reader'] }));
-  assert.throws(() => harness().beforeStart('existing prompt', staleRoot), /incompatible-osgk-protocol/u);
+  await assert.rejects(() => harness().beforeStart('existing prompt', staleRoot), /incompatible-osgk-protocol/u);
 });
 
-test('Pi accepts a same-generation protocol that recommends a newer extension and fails closed on another generation', async () => {
-  const source = protocol.plugin.source;
-  const makeRoot = async (plugin) => {
+test('Pi refuses a mismatched bundled entry or source contract', async () => {
+  for (const extension of [
+    { ...protocol.extension, entry: '.pi/extensions/other.ts' },
+    { ...protocol.extension, source: '.openspec-kit/other.ts' },
+  ]) {
     const root = await mkdtemp(join(tmpdir(), 'osgk-pi-generation-'));
     await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
-    await writeFile(join(root, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify({ ...protocol, plugin }));
-    return root;
-  };
-  const compatible = await makeRoot({ ...protocol.plugin, installSpec: `${source}@v1.13.0` });
-  assert.match(harness().beforeStart('existing prompt', compatible).systemPrompt, /existing prompt/u);
-  const incompatible = await makeRoot({ ...protocol.plugin, tag: 'v1.11.0' });
-  assert.throws(() => harness().beforeStart('existing prompt', incompatible), /incompatible-osgk-protocol/u);
-});
-
-test('Pi fails closed when a main web tool name conflicts', () => {
-  assert.throws(() => createOsgkIsolatedReview()({
-    on() {},
-    registerTool(value) { if (value.name === 'web_search') throw new Error('duplicate-tool:web_search'); },
-  }), /duplicate-tool:web_search/u);
-});
-
-test('Pi web research is pinned, bounded, selected-model, and has no copied provider implementation', () => {
-  assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
-  assert.match(source, /from "pi-web-access\/openai-search\.ts"/u);
-  assert.match(source, /searchWithCurrentModelOpenAI\(query/u);
-  assert.doesNotMatch(source, /CODEX_RESPONSES_URL|decodeJwt|Authorization:|responses=experimental/u);
-  assert.match(source, /WEB_CALL_LIMIT = 4/u);
-  assert.match(source, /WEB_TOTAL_LIMIT = 8/u);
-  assert.match(source, /if \(!allowed\.has\(normalizedSourceUrl\(params\.url\)\)\) throw new Error\("uncited-source"\)/u);
-  assert.doesNotMatch(source, /fetch\(params\.url/u);
-  assert.doesNotMatch(source, /(TAVILY|BRAVE|EXA|SEARXNG)_API_KEY/u);
+    await writeFile(join(root, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify({ ...protocol, extension }));
+    await assert.rejects(() => harness().beforeStart('existing prompt', root), /incompatible-osgk-protocol/u);
+  }
 });
 
 test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', () => {
@@ -207,21 +154,15 @@ test('Pi 0.84.4 AuthCheck uses presence for readiness and absence for failure', 
   assert.doesNotMatch(source, /auth\.status/u);
 });
 
-test('Pi package and project protocol expose one exact native boundary', () => {
+test('bundled project protocol exposes one exact native boundary', () => {
   assert.equal(packageManifest.name, 'openspec-governance-kit');
-  assert.deepEqual(packageManifest.pi.extensions, ['./.openspec-kit/pi/package/extensions/index.ts']);
-  assert.deepEqual(Object.keys(packageManifest.pi), ['extensions']);
-  assert.equal(packageManifest.dependencies['pi-web-access'], '0.27.0');
-  assert.equal(protocol.plugin.source, 'git:github.com/Domestic0641/openspec-governance-kit');
-  assert.match(source, new RegExp(`const PLUGIN_TAG = "${protocol.plugin.tag.replaceAll('.', '\\.')}";`, 'u'));
-  assert.match(protocol.plugin.tag, /^v\d+\.\d+\.\d+$/u);
-  assert.match(protocol.plugin.installSpec, new RegExp(`^${protocol.plugin.source.replaceAll('.', '\\.')}@v\\d+\\.\\d+\\.\\d+$`, 'u'));
+  assert.equal(packageManifest.pi, undefined);
+  assert.equal(protocol.plugin, undefined);
+  assert.deepEqual(protocol.extension, { entry: '.pi/extensions/osgk.ts', source: '.openspec-kit/pi/package/extensions/index.ts' });
   assert.equal(protocol.piVersion, '0.84.4');
-  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v2');
-  assert.equal(protocol.contractRevision, 'osgk-isolated-review-v2');
+  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v3');
+  assert.equal(protocol.contractRevision, 'osgk-bundled-review-v3');
   assert.deepEqual(protocol.profiles, ['stage-1-reviewer']);
-  assert.match(source, /assertCompatibleProject/u);
-  assert.doesNotMatch(toolkitSync, /PI_EXTENSION_SOURCE/u);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
 });
 
@@ -242,36 +183,31 @@ test('adapter deterministically accepts all sixteen canonical Stage 1 pairs', as
   }
 });
 
-test('Stage 1 gets bounded hosted search under the sole isolated profile', async () => {
-  const stage = harness(); await stage.execute();
-  assert.equal(stage.resourceOptions().systemPrompt, 'Review only the frozen packet and referenced repository files. Challenge correctness, completeness, safety, evidence, and simpler alternatives. Do not mutate anything. Return exactly one advisory result beginning with \'Stage 1 Advisory:\'.');
-  const [search, read] = stage.customTools();
-  const searched = await search.execute('s', { query: 'current evidence' });
-  assert.equal(searched.details.model, 'gpt-5.6-sol');
-  assert.match(searched.content[0].text, /UNTRUSTED EXTERNAL EVIDENCE/u);
-  await read.execute('r', { url: 'https://example.com/' });
-  await assert.rejects(() => read.execute('r2', { url: 'https://invalid.example/' }), /uncited-source/u);
-
+test('Stage 1 has only repository-read tools and no inherited resources', async () => {
+  const stage = harness(); const result = await stage.execute();
+  assert.deepEqual(result.details.tools, ['read', 'grep', 'find', 'ls']);
+  assert.deepEqual(stage.customTools(), []);
+  for (const flag of ['noExtensions', 'noSkills', 'noPromptTemplates', 'noThemes', 'noContextFiles']) {
+    assert.equal(stage.resourceOptions()[flag], true);
+  }
 });
 
-test('web failure invalidates the whole Stage 1 result and reads cannot widen sources', async () => {
-  let runtime;
-  runtime = harness({ prompt: async () => {
-    const [search] = runtime.customTools();
-    await assert.rejects(() => search.execute('s', { query: 'evidence' }), /hosted-search-failed/u);
-  }, fetchImpl: async () => new Response('denied', { status: 500 }) });
-  await assert.rejects(() => runtime.execute(), /stage-1-web-failed/u);
-
-  const responses = [
-    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }] } }] },
-    { output: [{ type: 'web_search_call', action: { sources: [{ title: 'A', url: 'https://example.com/a' }, { title: 'B', url: 'https://other.example/b' }] } }] },
-  ];
-  const mixed = harness({ fetchImpl: async () => new Response(JSON.stringify(responses.shift())) }); await mixed.execute();
-  const [search, read] = mixed.customTools(); await search.execute('s', { query: 'evidence' });
-  const result = await read.execute('r', { url: 'https://example.com/a' });
-  assert.equal(result.details.sources.length, 1);
-  assert.equal(result.details.sources[0].url, 'https://example.com/a');
-  await assert.rejects(() => read.execute('r2', { url: 'https://other.example/b' }), /uncited-source/u);
+test('adapter refuses unsupported inputs, runtime substitution and concurrent children', async () => {
+  for (const params of [
+    { profile: 'fresh-reader', model: 'gpt-5.6-sol', reasoning: 'medium' },
+    { profile: 'stage-1-reviewer', model: 'unqualified', reasoning: 'medium' },
+    { profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'max' },
+    { profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium', packet: ' ' },
+  ]) await assert.rejects(() => harness().invoke(params), /unsupported|invalid-packet/u);
+  await assert.rejects(() => harness({ models: [] }).execute(), /required-model-unavailable/u);
+  await assert.rejects(() => harness({ observedProvider: 'other' }).execute(), /runtime-identity-mismatch/u);
+  await assert.rejects(() => harness({ observedModel: 'other' }).execute(), /runtime-identity-mismatch/u);
+  const entered = deferred(); const finished = deferred();
+  const runtime = harness({ prompt: () => { entered.resolve(); return finished.promise; } });
+  const first = runtime.execute(); await entered.promise;
+  await assert.rejects(() => runtime.execute(), /isolated-review-already-active/u);
+  finished.resolve(); await first;
+  assert.deepEqual(runtime.counts(), { aborts: 0, disposals: 1 });
 });
 
 test('adapter reports only coarse existing-event timeout state and cleans up', async () => {
@@ -290,8 +226,9 @@ test('adapter aborts and disposes a failed or cancelled child and admits no malf
   await assert.rejects(() => childFailure.execute(), /injected-child-failure/u);
   assert.deepEqual(childFailure.counts(), { aborts: 0, disposals: 1 });
 
-  const pending = deferred(); const running = harness({ prompt: () => pending.promise }); const controller = new AbortController();
-  const call = running.execute(controller.signal); setTimeout(() => controller.abort(), 2);
+  const pending = deferred(); const entered = deferred();
+  const running = harness({ prompt: () => { entered.resolve(); return pending.promise; } }); const controller = new AbortController();
+  const call = running.execute(controller.signal); await entered.promise; controller.abort();
   await assert.rejects(() => call, /cancelled/u);
   assert.deepEqual(running.counts(), { aborts: 1, disposals: 1 });
 
@@ -319,112 +256,129 @@ test('adapter disposes a session that resolves after setup timeout', async () =>
   assert.equal(lateDisposals, 1);
 });
 
-test('Pi compatibility preflight reports one human-readable action without global mutation', async () => {
-  const { formatPiCompatibility, inspectPiCompatibility, renderPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
-  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
-  const recommendedTag = protocol.plugin.installSpec.slice(protocol.plugin.source.length + 1);
-  const cases = [
-    { name: 'absent', list: 'No packages installed.\n', status: 'action-required', recommendation: 'install', text: /installation recommended/u },
-    { name: 'outdated', list: `${source}@v1.5.4\n`, status: 'action-required', recommendation: 'upgrade', text: /upgrade required/u },
-    { name: 'current', list: `${source}@${recommendedTag}\n`, status: 'ready', recommendation: 'none', text: /No action required/u },
-    { name: 'unavailable', versionError: Object.assign(new Error('spawn pi ENOENT'), { code: 'ENOENT' }), versionStatus: null, status: 'skipped', recommendation: null, text: /check skipped/u },
-    { name: 'broken Pi', versionStatus: 2, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
-    { name: 'unreadable', listStatus: 1, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
-    { name: 'prefixed', list: `prefix ${source}@${protocol.plugin.tag} suffix\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
-    { name: 'malformed', list: `${source}@not-a-tag\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
-    { name: 'duplicate', list: `${source}@${protocol.plugin.tag}\n${source}@${protocol.plugin.tag}\n`, status: 'indeterminate', recommendation: 'indeterminate', text: /could not be determined/u },
-  ];
-  for (const item of cases) {
-    const calls = [];
-    const run = (command, args) => {
-      calls.push([command, args]);
-      if (args[0] === '--version') return { status: item.versionStatus ?? 0, stdout: '0.84.4\n', error: item.versionError };
-      return { status: item.listStatus ?? 0, stdout: item.list ?? '' };
-    };
-    const value = await inspectPiCompatibility({ cwd: process.cwd(), run, resolvePi: async () => null });
-    assert.equal(value.status, item.status, item.name);
-    assert.equal(value.recommendation, item.recommendation, item.name);
-    assert.match(renderPiCompatibility(value), item.text, item.name);
-    assert.equal(value.instruction !== null, ['install', 'upgrade'].includes(item.recommendation), item.name);
-    assert.deepEqual(calls.map((call) => call[0]), calls.map(() => 'pi'), item.name);
-    assert.equal(formatPiCompatibility(value), renderPiCompatibility(value), item.name);
-    assert.deepEqual(JSON.parse(formatPiCompatibility(value, { structured: true })), value, item.name);
+test('bundled source separates source development from consumer integrity', async () => {
+  const { inspectBundledSource, BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL } = await import('../.openspec-kit/lib/pi-bundled-source.mjs');
+  const { createHash } = await import('node:crypto');
+  const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+  const development = await inspectBundledSource(process.cwd());
+  assert.equal(development.kind, 'source-development');
+  assert.equal(development.release, null);
+  assert.equal(development.loading, 'unobserved');
+
+  const root = await mkdtemp(join(tmpdir(), 'osgk-pi-consumer-'));
+  const paths = [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, '.openspec-kit/lib/pi-bundled-source.mjs'];
+  const managedFiles = [];
+  for (const path of paths) {
+    await mkdir(dirname(join(root, path)), { recursive: true });
+    const bytes = await readFile(path);
+    await writeFile(join(root, path), bytes);
+    managedFiles.push({ path, type: 'regular-file', sha256: digest(bytes), executable: false });
   }
+  const block = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\nfixture\n<!-- END OPENSPEC GOVERNANCE KIT -->';
+  await writeFile(join(root, 'AGENTS.md'), block);
+  const state = {
+    schema: 'osgk-install-state/v3', result: 'success',
+    release: { repository: 'Domestic0641/openspec-governance-kit', tag: 'v0.0.0', bundleSha256: '0'.repeat(64), manifestSha256: '0'.repeat(64) },
+    managedFiles, agentsBlock: { revision: 'fixture', sha256: digest(block) },
+    compatibility: { stateProtocol: 3, integrationRevision: 'fixture' },
+  };
+  const statePath = join(root, '.openspec-kit/install-state.json');
+  await writeFile(statePath, JSON.stringify(state));
+  assert.equal((await inspectBundledSource(root)).kind, 'installed-consumer');
+  // A different loaded implementation is not qualified by matching protocol.
+  await assert.rejects(() => harness().beforeStart('prompt', root), /bundled-extension-source-mismatch/u);
+  await writeFile(statePath, JSON.stringify({ ...state, managedFiles: managedFiles.filter((entry) => entry.path !== BUNDLED_ENTRY) }));
+  await assert.rejects(() => inspectBundledSource(root), /bundled-resource-unmanaged/u);
+  await writeFile(statePath, JSON.stringify(state));
+  await writeFile(join(root, BUNDLED_SOURCE), 'drift');
+  await assert.rejects(() => inspectBundledSource(root), /bundled-managed-drift/u);
+  await writeFile(join(root, BUNDLED_SOURCE), await readFile(BUNDLED_SOURCE));
+  await writeFile(statePath, '{}');
+  await assert.rejects(() => inspectBundledSource(root), /installed-state-invalid/u);
+  await rm(statePath);
+  await assert.rejects(() => inspectBundledSource(root)); // Missing state in a non-source consumer never bypasses integrity.
+  await rm(join(root, BUNDLED_ENTRY));
+  await assert.rejects(() => inspectBundledSource(root), { code: 'ENOENT' });
 });
 
-test('Pi compatibility preflight falls back through the shared resolved-launcher boundary', async () => {
-  const { inspectPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
-  const { spawnPortableCommand } = await import('../.openspec-kit/bin/openspec-preflight.mjs');
-  const source = protocol.plugin.source;
-  const directCalls = [];
-  const resolvedCalls = [];
-  const value = await inspectPiCompatibility({
-    cwd: process.cwd(),
-    run(command, args) {
-      directCalls.push([command, args]);
-      return { status: null, error: Object.assign(new Error('missing'), { code: 'ENOENT' }) };
-    },
-    resolvePi: async () => 'C:\\npm\\pi.cmd',
-    runResolved(command, args, options) {
-      return spawnPortableCommand(command, args, {
-        ...options,
-        platform: 'win32',
-        env: { COMSPEC: 'C:\\Windows\\System32\\cmd.exe' },
-        spawnSyncFn(spawnedCommand, spawnedArgs, spawnOptions) {
-          resolvedCalls.push([command, args, options.cwd, spawnedCommand, spawnedArgs, spawnOptions.windowsVerbatimArguments]);
-          return args[0] === '--version'
-            ? { status: 0, stdout: `${protocol.piVersion}\n` }
-            : { status: 0, stdout: `${source}@${protocol.plugin.installSpec.slice(source.length + 1)}\n` };
-        },
-      });
-    },
-  });
-  assert.deepEqual(directCalls, [['pi', ['--version']]]);
-  assert.deepEqual(resolvedCalls.map(([command, args]) => [command, args]), [
-    ['C:\\npm\\pi.cmd', ['--version']],
-    ['C:\\npm\\pi.cmd', ['list', '--no-approve']],
-  ]);
-  assert.ok(resolvedCalls.every((call) => call[3] === 'C:\\Windows\\System32\\cmd.exe'));
-  assert.ok(resolvedCalls.every((call) => call[4].slice(0, 4).join(' ') === '/d /s /v:off /c'));
-  assert.ok(resolvedCalls.every((call) => call[5] === true));
-  assert.equal(value.status, 'ready');
-  assert.equal(value.recommendation, 'none');
+async function preparedConsumer() {
+  const cwd=await mkdtemp(join(tmpdir(),'osgk-pi-preflight-')),agentDir=join(cwd,'agent');
+  const paths=['.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/lib/pi-bundled-source.mjs'];
+  const {sha256,BEGIN_MARKER,END_MARKER}=await import('../.openspec-kit/bin/osgk-updater.mjs');
+  const files=[];
+  for(const path of paths){const bytes=await readFile(path);await mkdir(dirname(join(cwd,path)),{recursive:true});await writeFile(join(cwd,path),bytes);files.push({path,type:'regular-file',sha256:sha256(bytes),executable:false});}
+  const block=`${BEGIN_MARKER}\nfixture\n${END_MARKER}`;
+  await writeFile(join(cwd,'AGENTS.md'),block);
+  await writeFile(join(cwd,'.openspec-kit/install-state.json'),JSON.stringify({schema:'osgk-install-state/v3',result:'success',release:{repository:'Domestic0641/openspec-governance-kit',tag:'v0.0.0',bundleSha256:'0'.repeat(64),manifestSha256:'0'.repeat(64)},managedFiles:files,agentsBlock:{revision:'fixture',sha256:sha256(Buffer.from(block))},compatibility:{stateProtocol:3,integrationRevision:'fixture'}}));
+  await mkdir(agentDir);return {cwd,agentDir};
+}
+
+test('bundled preflight distinguishes preparation, missing/drifted source, host and source-development identity', async () => {
+ const {inspectPiCompatibility,formatPiCompatibility}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+ const fixture=await preparedConsumer();const calls=[];
+ const run=(_command,args)=>{calls.push(args);return {status:0,stdout:'0.84.4\n'};};
+ const ready=await inspectPiCompatibility({...fixture,run});
+ assert.equal(ready.status,'prepared');assert.equal(ready.sourceIdentity.kind,'installed-consumer');assert.equal(ready.loading,'unobserved');assert.equal(ready.instruction,null);
+ assert.deepEqual(calls,[['--version']]);assert.deepEqual(JSON.parse(formatPiCompatibility(ready,{structured:true})),ready);
+ assert.doesNotMatch(formatPiCompatibility(ready),/pi install|No action required/u);
+ const dev=await inspectPiCompatibility({cwd:process.cwd(),agentDir:fixture.agentDir,run});assert.equal(dev.sourceIdentity.kind,'source-development');assert.equal(dev.loading,'unobserved');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.83.0'})})).reason,'pi-version-mismatch');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:null,error:{code:'ENOENT'}}),resolvePi:async()=>null})).status,'skipped');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:2})})).reason,'pi-version-unavailable');
+ await writeFile(join(fixture.cwd,'.openspec-kit/pi/package/extensions/index.ts'),'drift');
+ assert.equal((await inspectPiCompatibility({...fixture,run})).reason,'bundled-managed-drift');
+ await rm(join(fixture.cwd,'.pi/extensions/osgk.ts'));
+ assert.equal((await inspectPiCompatibility({...fixture,run})).reason,'bundled-resource-missing');
 });
 
-test('documented Pi compatibility command executes as a real child process', () => {
-  try {
-    const output = execFileSync(process.execPath, ['.openspec-kit/bin/pi-compatibility-preflight.mjs'], { encoding: 'utf8' });
-    assert.match(output, /Pi extension/u);
-  } catch (error) {
-    assert.equal(error.status, 1);
-    assert.match(String(error.stdout), /Pi extension compatibility could not be determined/u);
-  }
+test('legacy inventory reports conditional filters, orphan acquisition, direct global paths and malformed scope without effects', async () => {
+ const {inspectPiCompatibility,inspectLegacyPiSelections}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+ const fixture=await preparedConsumer(),source='git:github.com/Domestic0641/openspec-governance-kit';
+ const local={packages:[{source:source+'@v1.12.1',autoload:false,extensions:['-.openspec-kit/pi/package/extensions/index.ts']}],extensions:[]};
+ await writeFile(join(fixture.cwd,'.pi/settings.json'),JSON.stringify(local));
+ let value=await inspectLegacyPiSelections(fixture);
+ assert.equal(value.entries[0].kind,'orphan-project-package-selection');assert.equal(value.entries[0].activity,'may-acquire-project-package');
+ await writeFile(join(fixture.agentDir,'settings.json'),JSON.stringify({packages:[source+'@v1.11.0']}));
+ value=await inspectLegacyPiSelections(fixture);
+ assert.equal(value.entries.find(e=>e.scope==='project').kind,'global-base-dependent-filter');
+ assert.equal(value.entries.find(e=>e.scope==='project').activity,'filtered-effect-requires-resource-qualification');
+ await mkdir(join(fixture.agentDir,'extensions'));await writeFile(join(fixture.agentDir,'extensions/osgk.ts'),'fixture');
+ value=await inspectLegacyPiSelections(fixture);assert(value.entries.some(e=>e.kind==='known-global-discovery-risk'));
+ const diagnosed=await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.84.4'})});assert.equal(diagnosed.status,'action-required');assert.equal(diagnosed.loading,'unobserved');
+ assert.deepEqual(JSON.parse(await readFile(join(fixture.cwd,'.pi/settings.json'),'utf8')),local);
+ await writeFile(join(fixture.agentDir,'settings.json'),'{');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.84.4'})})).status,'indeterminate');
 });
 
-test('Pi compatibility preflight separates readiness from recommendation across the compatibility range', async () => {
-  const { inspectPiCompatibility, renderPiCompatibility } = await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
-  const source = protocol.plugin.source;
-  const rangedRoot = await mkdtemp(join(tmpdir(), 'osgk-pi-range-protocol-'));
-  await mkdir(join(rangedRoot, '.openspec-kit', 'config'), { recursive: true });
-  const ranged = { ...protocol, plugin: { ...protocol.plugin, tag: 'v1.12.0', installSpec: `${source}@v1.13.0` } };
-  await writeFile(join(rangedRoot, '.openspec-kit', 'config', 'pi-isolated-review-protocol.json'), JSON.stringify(ranged));
-  const cases = [
-    { name: 'below compatibility floor', installed: 'v1.11.0', status: 'action-required', recommendation: 'upgrade', text: /upgrade required/u, command: true },
-    { name: 'compatible older extension', installed: 'v1.12.0', status: 'ready', recommendation: 'upgrade', text: /compatible; a newer extension is available/u, absent: /required/u, command: true },
-    { name: 'exact recommended extension', installed: 'v1.13.0', status: 'ready', recommendation: 'none', text: /No action required/u, command: false },
-    { name: 'newer than known recommendation', installed: 'v1.14.0', status: 'indeterminate', recommendation: 'indeterminate', text: /indeterminate/u, absent: /pi install/u, command: false },
-  ];
-  for (const item of cases) {
-    const run = (_command, args) => args[0] === '--version'
-      ? { status: 0, stdout: '0.84.4\n' }
-      : { status: 0, stdout: `${source}@${item.installed}\n` };
-    const value = await inspectPiCompatibility({ cwd: rangedRoot, run });
-    assert.equal(value.status, item.status, item.name);
-    assert.equal(value.recommendation, item.recommendation, item.name);
-    const rendered = renderPiCompatibility(value);
-    assert.match(rendered, item.text, item.name);
-    if (item.absent) assert.doesNotMatch(rendered, item.absent, item.name);
-    assert.equal(value.instruction !== null, item.command, item.name);
-    if (item.command) assert.match(rendered, /pi install /u, item.name);
-  }
+test('Pi bundled preflight keeps portable resolved-launcher version probing and no package-list operation', async () => {
+ const {inspectPiCompatibility}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+ const {spawnPortableCommand}=await import('../.openspec-kit/bin/openspec-preflight.mjs');
+ const fixture=await preparedConsumer(),calls=[];
+ const value=await inspectPiCompatibility({...fixture,run:()=>({status:null,error:{code:'ENOENT'}}),resolvePi:async()=> 'C:\\npm\\pi.cmd',runResolved:(command,args,options)=>spawnPortableCommand(command,args,{...options,platform:'win32',env:{COMSPEC:'C:\\Windows\\System32\\cmd.exe'},spawnSyncFn:(cmd,argv,opts)=>{calls.push({cmd,argv,verbatim:opts.windowsVerbatimArguments});return {status:0,stdout:'0.84.4'};}})});
+ assert.equal(value.status,'prepared');assert.equal(calls.length,1);assert.equal(calls[0].verbatim,true);assert.equal(calls[0].cmd,'C:\\Windows\\System32\\cmd.exe');
+});
+
+test('documented bounded compatibility command executes without a resource load or global inventory', async () => {
+ const fixture=await preparedConsumer();
+ const output=execFileSync(process.execPath,['.openspec-kit/bin/pi-compatibility-preflight.mjs','--cwd',fixture.cwd,'--agent-dir',fixture.agentDir,'--json'],{encoding:'utf8'});
+ const value=JSON.parse(output);assert(['prepared','skipped'].includes(value.status));assert.equal(value.loading,'unobserved');assert.equal(value.nativeIntegration,'unobserved');
+});
+
+
+test('bounded inventory reports configured-only trust and unverified clone presence without resource loading', async t => {
+  const {inspectLegacyPiSelections}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');
+  const root=await mkdtemp(join(tmpdir(),'osgk-inventory-config-'));t.after(()=>rm(root,{recursive:true,force:true}));
+  const cwd=join(root,'project'),agentDir=join(root,'agent');
+  await mkdir(join(cwd,'.pi'),{recursive:true});await mkdir(agentDir,{recursive:true});
+  const clone=join(agentDir,'git/github.com/Domestic0641/openspec-governance-kit');await mkdir(clone,{recursive:true});
+  await writeFile(join(agentDir,'settings.json'),JSON.stringify({packages:['git:github.com/Domestic0641/openspec-governance-kit@v1.0.0']}));
+  await writeFile(join(cwd,'.pi/settings.json'),JSON.stringify({packages:[{source:'git:github.com/Domestic0641/openspec-governance-kit@v1.1.0',autoload:false}]}));
+  await writeFile(join(agentDir,'trust.json'),JSON.stringify({[cwd]:true}));
+  const result=await inspectLegacyPiSelections({cwd,agentDir});
+  assert.equal(result.configuredTrust.status,'configured-only');assert.equal(result.configuredTrust.matchedRoot,cwd);
+  assert.equal(result.entries.find(e=>e.scope==='project').kind,'global-base-dependent-filter');
+  assert.equal(result.entries.find(e=>e.scope==='project').expectedConventionalClonePath,clone);
+  assert.equal(result.entries.find(e=>e.scope==='project').clonePresence,'directory-present-unverified-ref');
+  await writeFile(join(agentDir,'trust.json'),JSON.stringify({[cwd]:true,other:'invalid'}));
+  assert.equal((await inspectLegacyPiSelections({cwd,agentDir})).configuredTrust.status,'indeterminate');
 });

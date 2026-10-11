@@ -47,16 +47,19 @@ no release effect. Compare the published tag and digests to the reviewed tuple.
 Never replace or move a published release; correct a failed or ambiguous
 publication with a separately governed superseding version.
 
-Candidate construction also compares the Pi-owned package/runtime surface with
-the canonical predecessor. If that surface changed, construction requires the project compatibility protocol and the extension's
-self-identity to name the same compatibility generation, and prepares the
-candidate as the recommended install specification inside the built bundle. The
-source checkout does not need to name the candidate in advance.
+Candidate construction retains the exact canonical predecessor check and
+compares the Pi-owned entry, implementation, guard, protocol and package
+metadata. The candidate's single Kit manifest binds their committed bytes,
+digests and modes. The staged asset must contain the exact forwarding entry,
+compatible bundled protocol and same-checkout source; missing, drifted or
+incompatible resources are refused. No independently tagged OSGK plugin or
+staged install recommendation is prepared. Unchanged Pi surfaces still require
+a coherent bundled asset; source preparation is not actual loading proof.
 
-The compatibility generation does not have to equal the candidate release. It
-changes only when a Pi runtime contract change should stop extensions from the
-previous generation; an ordinary compatible extension release keeps the
-generation and advances only the bundled recommendation. A release with no
-Pi-owned change keeps the prior reviewed Pi package identity and recommendation.
+Ordinary consumers follow the [canonical bundled setup and transition](../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
+Only `.pi/extensions/osgk.ts` is Kit-owned outside the normal payload roots and
+launcher exceptions; `.pi/settings.json` and unrelated resources remain
+project-owned. Startup, native integration, trust and any legacy cutover need
+their own qualified evidence and authority, not a successful bundle build.
 
 Change Execute does not publish a stable release or modify repository settings.

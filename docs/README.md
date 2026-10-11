@@ -63,7 +63,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Inspect frame-confirmation facts without granting authority | [Generated agent-action fact catalog](../.openspec-kit/docs/generated/agent-action-facts.md) |
 | Understand automatic Pi working-mode confirmation, custom session-history records and bounded recovery | [Working mode confirmation](../.openspec-kit/docs/governance-confirmation.md) |
 | Maintain shared command/action assembly, facts, rules, rendering and effects | [Agent action framework reference](../.openspec-kit/docs/agent-action-runtime.md) |
-| Develop the Pi extension without mistaking a released entry for source isolation | [Source Pi extension development](../README.md#source-pi-extension-development) |
+| Develop the bundled Pi source without mistaking its entry for runtime isolation | [Source Pi extension development](../README.md#source-pi-extension-development) |
 | Install, upgrade, or recover OSGK as a user | [Canonical installed guide](../.openspec-kit/docs/install-or-upgrade.md) |
 | Start using OSGK after installation | [Installed Getting Started](../.openspec-kit/docs/getting-started.md) |
 | Understand governed branches, worktrees, publication, and recovery | [Governed Git lineage guide](../.openspec-kit/docs/governed-git-lineage.md) |

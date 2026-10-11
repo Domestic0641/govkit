@@ -98,8 +98,8 @@ with `openspec init . --tools codex --profile custom --no-animation` after
 validating the tracked generation configuration; use the corresponding public
 update flow when refreshing an initialized project. Do not hand-edit or rewrite
 generated commands. The kit's custom workflows are the separately owned
-`.agents/skills/osgk-*` namespace. Only `.openspec-kit/` and
-`.agents/skills/osgk-*/` are distributed.
+`.agents/skills/osgk-*` namespace. The exact payload, including managed entry exceptions, is declared in
+`distribution.txt`; generated `openspec-*` integration remains outside it.
 
 The current `osgk` install and recognized-current upgrade paths project the
 canonical `osgk-*` skills into qualified selected-tool roots. They deduplicate
@@ -110,19 +110,21 @@ repository's complete target qualification, approval, checkpoint, and recovery
 instructions.
 
 Pi compatibility is separate from OpenSpec source-tool selection. Keep
-`selectedTools: ["codex"]`; do not duplicate generated or Governance Kit
-skills into `.pi/skills`. Qualified automatic Pi Stage 1 needs Pi 0.84.4,
-explicit project trust, ready `openai-codex` OAuth, and the
-explicitly user-installed canonical OSGK Git package in the project's
-compatibility generation. An extension in that generation keeps working while
-the Kit recommends a newer one. The read-only Pi compatibility preflight prints
-the exact install or upgrade instruction when it recommends one. Toolkit Sync
-installs the project protocol but never installs Pi packages, changes
-credentials, grants trust, or edits global Pi configuration. Pi Stage 1 accepts the canonical Luna/Terra/Sol ×
-low/medium/high/xhigh reviewer choices and uses the same authenticated Codex
-hosted-search route for bounded public research; it never fetches arbitrary
-URLs or falls back to another provider. Ordinary governed Pi Explore may use
-an explicitly granted web route independently of that isolated profile.
+`selectedTools: ["codex"]`; do not duplicate generated or Governance Kit skills
+into `.pi/skills`. Automatic Pi Stage 1 requires Pi 0.84.4, approved project
+trust, ready `openai-codex` authentication and one actually loaded compatible
+project-bundled extension. Intended source is qualified by consumer managed
+integrity or the exact documented source-development route, not a universal
+missing-state bypass. File preparation is not loading or session proof.
+
+Follow the [canonical Pi setup and legacy transition](install-or-upgrade.md#configure-the-pi-extension).
+Toolkit installation manages the local entry/source but changes no Pi packages,
+credentials, trust, global settings or running sessions. Stage 1 retains the
+supported owner-selected model/reasoning matrix and only repository-read tools;
+it does not inherit extensions or require web access. Ordinary research may use
+an independently selected, explicitly approved web route. Missing material
+external evidence remains a disclosed limitation handled through eligible
+research or advisory work, never invented findings.
 
 ## Preserve the generated workflow profile
 

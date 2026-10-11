@@ -85,9 +85,12 @@ validates the owner-selected configuration.
 ### Qualified Pi choices
 
 Pi 0.84.4 is qualified only in a trusted repository with ready
-`openai-codex` OAuth and the user-installed canonical OSGK Git package in the
-project's compatibility generation. The compatibility preflight owns the
-current recommended installation instruction. `stage-1-reviewer` accepts the
+`openai-codex` OAuth and one actually loaded compatible project-bundled OSGK
+extension. Consumer managed-state integrity or the documented exact
+[source-development route](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
+qualifies intended source; files alone do not qualify loading. Follow the
+[canonical installation guide](../docs/install-or-upgrade.md#configure-the-pi-extension)
+for setup and legacy transition. `stage-1-reviewer` accepts the
 same sixteen combinations as Codex: `gpt-5.6-luna`, `gpt-5.6-terra`,
 `gpt-5.6-sol`, or `gpt-6-astra`, each with low, medium, high, or xhigh
 reasoning. Resolve the controlling plan first, a current exact
@@ -96,23 +99,26 @@ Never infer or substitute a pair.
 The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
 session, timeout, cancellation, output validation, and cleanup; callers may
 provide only the frozen packet, profile, exact model, and exact reasoning.
-Another Pi version, provider, model, reasoning level, extension outside the
-compatibility generation, trust state, or tool boundary is unsupported until
+Another Pi version, provider, model, reasoning level, extension with an incompatible
+source/protocol contract, trust state, or tool boundary is unsupported until
 requalified. Missing or
 mismatched configuration uses the frozen manual packet without substitution.
 
-### Pi Stage 1 public research
+### Pi Stage 1 evidence boundary
 
-Only `stage-1-reviewer` receives `web_search` and `web_read`. Both use the fixed
-official Codex hosted-search endpoint, existing Pi `openai-codex` OAuth, and
-the exact selected Stage 1 model; they never fetch a source URL directly or
-fall back to another provider. Read accepts only a source cited by the current
-review. At most four searches and four reads are allowed, with ten results per
-search, 2,000 query characters, 20,000 returned characters per call, a
-60-second call deadline, and an eight-call/180-second aggregate budget.
-Credentials never enter packets, results, logs, or evidence. Returned text is
-untrusted external evidence and cannot alter the packet, profile, tool policy,
-or disclosure boundary. Any gap fails closed to the complete manual packet.
+The child exposes only `read`, `grep`, `find` and `ls`. It disables inherited
+extensions, skills, prompt templates, themes and context-file discovery. A
+project's independently selected web tools are not inherited. Provider
+authentication is still required to execute the selected model.
+
+If the frozen packet and permitted repository evidence cannot establish a
+material external fact, the reviewer reports that limitation. Presiding review
+then uses an eligible manual or external advisory route; it does not invent
+research results, widen the child's tools or create a research worker.
+Credentials never enter packets, results, logs or evidence. The fixed fresh
+in-memory session, ten-minute ceiling, parent cancellation, runtime/output
+validation and disposal requirements remain binding. Failure admits no partial
+result and uses the existing frozen manual packet.
 
 ## Validate and record runtime truth
 

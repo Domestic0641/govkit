@@ -5,7 +5,7 @@ The OSGK Pi extension connects a compatible Pi agent session to the Governance K
 The Kit supplies rules and workflows. The extension delivers Governance instructions
 automatically, relates them to Pi session activity and adds the tools below.
 
-**Installing OSGK project files does not automatically install or load the extension.**
+**The extension ships with the project's Kit. Installing its files does not prove trusted loading or qualified Governance delivery.**
 
 ## What the extension provides
 
@@ -29,33 +29,26 @@ It is designed for an independent Stage 1 assessment under an eligible OSGK work
 
 The child:
 - Receives a frozen review packet and the selected review profile.
-- Uses a restricted read-only tool set.
+- Uses only `read`, `grep`, `find` and `ls`, with inherited resources disabled.
 - Uses the selected supported model and reasoning level.
 - Operates without an ordinary persistent session and within defined time and resource limits.
 - Returns advice to the requesting workflow.
 
 It does not implement corrections, grant Human Acceptance, make lifecycle decisions or replace the presiding review workflow.
 
-### 3. Public web search and reading
+### 3. Progress guidance
 
-The extension provides two tools to the ordinary Pi agent:
+The extension encourages meaningful progress updates during longer tool work,
+not routine tool-call narration. This is model guidance, not a timer, mandatory
+update frequency or control-return event.
 
-- `web_search` — bounded public web searching with source provenance.
-- `web_read` — reading public sources returned by the current agent run's search.
+### Optional research tools
 
-These use the supported `openai-codex` provider and an available compatible model and credential.
-
-The web tools do not automatically use the session's selected model when that model is unsupported for search, and they do not silently switch to an unrelated search provider.
-
-External content is untrusted. Search results do not grant project authority.
-
-### 4. Progress guidance
-
-The extension adds guidance encouraging the main agent to provide meaningful progress updates during longer tool-based work.
-
-Updates should describe substantial progress and what comes next rather than narrating every tool call.
-
-This is qualitative model guidance, not a timer, mandatory update frequency or control-return event.
+OSGK registers no `web_search` or `web_read` and has no web-access dependency.
+Projects may independently choose trusted research tooling when external
+evidence would improve their work. That tooling remains project-owned and is
+not inherited by the isolated reviewer. Missing material evidence must be
+reported and handled through an eligible manual or external advisory route.
 
 ## How OSGK records support session continuity
 
@@ -71,14 +64,19 @@ Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#configure-the-
 
 The installation journey covers:
 - Checking the compatible Pi version and project protocol.
-- Installing or upgrading the recommended extension release.
+- Receiving the local entry and compatible implementation with the Kit release.
 - Selecting one extension copy.
 - Granting the appropriate project trust.
 - Checking actual extension loading and supported host behavior.
 
 Do not load a released copy and a source-development copy of OSGK at the same time.
 
-Project installation, extension installation, successful loading and qualified Governance delivery are distinct results.
+The thin `.pi/extensions/osgk.ts` entry forwards to the implementation at
+`.openspec-kit/pi/package/extensions/index.ts` in the same checkout. There is
+no separate OSGK package installation or extension tag selection. Kit file
+installation, trusted loading and qualified Governance delivery are distinct
+results. Legacy global/local selections need the separately authorized
+transition in the canonical guide.
 
 ## Supported environment and qualification
 
@@ -96,7 +94,7 @@ Source tests and SDK fixtures establish only the behavior they actually observe.
 
 Pi extensions execute with the permissions of the user running Pi.
 
-Review the package before installation and authorize any package, project-trust, configuration or session-reload changes separately.
+Review the bundled source before loading and authorize any package, project-trust, configuration or session-reload changes separately.
 
 The built-in Pi Bridge supplies bounded session information to subprocesses launched through the trusted Pi bash tool. Same-user programs receiving this context may read or transmit it. The bridge is not a sandbox against untrusted local code.
 
@@ -120,7 +118,13 @@ See [Working mode confirmation](../../docs/governance-confirmation.md) for the d
 
 ## For maintainers
 
-Source development uses the entry at `.openspec-kit/pi/package/extensions/index.ts`.
+Source development uses the same local discovery entry, `.pi/extensions/osgk.ts`.
+The authoritative implementation remains at `.openspec-kit/pi/package/extensions/index.ts`.
+Recognized consumer installations verify managed integrity. Exact canonical
+source checkouts may qualify development source without consumer installation
+state; that is not immutable installed-release readiness. Host-loader imports
+come from compatible Pi; source fixtures use the declared development dependency
+and cannot prove normal loading.
 
 The extension also imports runtime helpers and reads policy from the active project's checkout. Consequently, using a released extension does not necessarily isolate an active session from experimental changes to those checkout files.
 

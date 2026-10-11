@@ -1,0 +1,115 @@
+{
+  "status": "early-matched-loading-gate-supported",
+  "checkpoint": "235435a6cfb04ee4d27f89f7cd6421927a587d1d",
+  "configuration": {
+    "cwd": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project",
+    "agentDir": "/tmp/osgk-project-scoped-pi-entry-01a127b5/agent",
+    "origin": "https://github.com/Domestic0641/openspec-governance-kit.git",
+    "projectSettings": {
+      "packages": [],
+      "extensions": []
+    },
+    "agentSettings": {
+      "packages": [],
+      "extensions": []
+    },
+    "trust": {
+      "/tmp/osgk-project-scoped-pi-entry-01a127b5/project": true
+    },
+    "offline": true,
+    "explicitPaths": [
+      "/tmp/osgk-project-scoped-pi-entry-01a127b5/observer.ts"
+    ],
+    "rpcArgs": [
+      "--mode",
+      "rpc",
+      "--no-session",
+      "--extension",
+      "/tmp/osgk-project-scoped-pi-entry-01a127b5/observer.ts"
+    ]
+  },
+  "rpc": {
+    "kind": "paired-source-observation",
+    "cwd": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project",
+    "tools": [
+      {
+        "name": "osgk_isolated_review",
+        "sourceInfo": {
+          "path": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi/extensions/osgk.ts",
+          "source": "auto",
+          "scope": "project",
+          "origin": "top-level",
+          "baseDir": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi"
+        }
+      }
+    ],
+    "agentStarts": 0,
+    "processExit": {
+      "code": 0,
+      "signal": null
+    }
+  },
+  "sdk": {
+    "versionCheckPassed": "0.84.4",
+    "emptyErrorsCheckPassed": true,
+    "classifierCount": 2,
+    "fullInventoryPreserved": false,
+    "classifierError": "e.path.includes('osgk') matches the shared scratch root, including observer.ts; 2 !== 1 is not duplicate OSGK proof."
+  },
+  "cleanup": "Disposable session closed; SDK subprocess exited; scratch root removed and absence verified.",
+  "candidateSha256": {
+    ".pi/extensions/osgk.ts": "d363b34678353487832af2b56e7cc3e3c1cf740235ac386ae5eccaa988918e45",
+    ".openspec-kit/pi/package/extensions/index.ts": "71e189746b896d4536da03f9831d6abe4366942ef03394cb7c60da88324b599f",
+    ".openspec-kit/config/pi-isolated-review-protocol.json": "1964cc5c3ea9716816d8a46fec0fec5fefe1970994a3a170eb7bd43a0810e860",
+    ".openspec-kit/lib/pi-bundled-source.mjs": "92fb79e8447456c915735bc2c791658136b81bbe5b9437f9dec1b772cce87ca9"
+  },
+  "sdkRepeat": {
+    "status": "supported-within-matched-disposable-conditions",
+    "inventory": {
+      "version": "0.84.4",
+      "cwd": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project",
+      "agentDir": "/tmp/osgk-project-scoped-pi-entry-01a127b5/agent",
+      "extensions": [
+        {
+          "path": "/tmp/osgk-project-scoped-pi-entry-01a127b5/observer.ts",
+          "resolvedPath": "/tmp/osgk-project-scoped-pi-entry-01a127b5/observer.ts",
+          "sourceInfo": {
+            "path": "/tmp/osgk-project-scoped-pi-entry-01a127b5/observer.ts",
+            "source": "cli",
+            "scope": "temporary",
+            "origin": "top-level"
+          },
+          "hidden": false,
+          "tools": [],
+          "handlers": []
+        },
+        {
+          "path": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi/extensions/osgk.ts",
+          "resolvedPath": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi/extensions/osgk.ts",
+          "sourceInfo": {
+            "path": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi/extensions/osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "/tmp/osgk-project-scoped-pi-entry-01a127b5/project/.pi"
+          },
+          "hidden": false,
+          "tools": [
+            "bash",
+            "osgk_isolated_review"
+          ],
+          "handlers": [
+            "session_start",
+            "session_tree",
+            "session_before_fork",
+            "session_before_switch",
+            "context",
+            "before_agent_start"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "limit": "SDK inventory is direct only in SDK process; RPC sourceInfo is reused direct actual launcher evidence. Known CLI inline llama is non-OSGK and absent from SDK; full managed provider/workspace and consumer/migration claims remain unobserved."
+  }
+}

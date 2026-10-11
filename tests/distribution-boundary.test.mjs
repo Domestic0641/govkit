@@ -7,7 +7,7 @@ test('distribution declares the kit root custom skills and managed launchers', a
     .split(/\r?\n/)
     .filter(Boolean);
 
-  assert.deepEqual(entries, ['.openspec-kit/', '.agents/skills/osgk-*/', 'osgk', 'osgk.cmd']);
+  assert.deepEqual(entries, ['.openspec-kit/', '.agents/skills/osgk-*/', 'osgk', 'osgk.cmd', '.pi/extensions/osgk.ts']);
   assert.match(await readFile('.openspec-kit/bin/osgk-updater.mjs', 'utf8'), /osgk/u);
 });
 

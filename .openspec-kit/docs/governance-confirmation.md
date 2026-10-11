@@ -32,6 +32,20 @@ A change that entered through Change Initiate can later be in Change Execute or 
 
 Branch names, generated instructions, recorded history and successful validation do not independently establish owner intent or permission.
 
+## Qualify the project-bundled extension
+
+The Kit supplies `.pi/extensions/osgk.ts` and its compatible implementation in
+that checkout; no separate OSGK package or bridge is required. Follow the
+[canonical setup and legacy transition](install-or-upgrade.md#configure-the-pi-extension).
+Recognized consumer integrity or the exact source-development route qualifies
+intended source. Actual loaded-extension inventory, trust and applicable native
+source/session checks remain separate: correct files or one effective tool name
+cannot establish a uniquely loaded instance or automatic delivery.
+
+OSGK supplies no web tools. Independently selected research extensions remain
+project-owned and are not inherited by isolated Stage 1. These selection changes
+do not alter the authority, native history or instruction-delivery rules below.
+
 ## Automatic confirmation at human input
 
 In the qualified Pi integration, confirmation guidance is delivered automatically for each eligible human input.
