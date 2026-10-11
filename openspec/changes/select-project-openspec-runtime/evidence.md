@@ -1,4 +1,4 @@
-# Runtime delivery evidence — partial Linux implementation
+# Runtime delivery evidence — partial Linux and Windows implementation
 
 ## State, authority and source
 
@@ -95,3 +95,43 @@ Same-context rewrite covered this Windows evidence addition, Review Finding 1 an
 Checkpoint selection: Execute-origin stopped observation and required Stage 2 plan-input assessment; published predecessor f4fb2c73 is immutable. Create one `execute: record Windows runtime qualification and plan blocker` evidence-only recovery successor with only findings.md and this evidence addition. Provisional owned dirt remains in runtime index/prepare/windows-store, runtime/osgk CLI dispatch, the 1.8.0 descriptor and scoped runtime tests. Do not include it in the evidence-only checkpoint or claim validated delivery. Native source preflight, strict change validation and whitespace checks passed before record writing and are repeated before checkpoint. This preserves a recoverable record without committing a potentially conflicting host prerequisite.
 
 Owned complete generations, fixture worktree, scripts and cache remain at the reported scratch root for recovery; the held receipt was restored. No process was intentionally left running. Full cleanup remains pending while the plan decision and recovery ownership are unresolved. Retain rather than silently delete or rerun this state. No publication is authorized.
+
+## Windows resumption after the ACL correction — installer ordering remains blocked
+
+The owner’s “Yes” approved Review Finding 1’s fixed ACL exception and Change Update → Plan Review → resumed Execute sequence, not further prerequisite waivers. The six planning/support surfaces and approval record were committed as `f01dfd3440abbc61b3372d77c8ec661db5323c77`; bounded correction review was recorded at `251a1f5fcc636fc7ee5d3414f375aa50141af11b`. Finding 1 is resolved and that corrected plan was stable. Real/source compatibility and the global installation remain legacy 1.8.0; no shared-contract activation occurred. The same Windows 2-hour/1-GiB ceiling continues from scratch creation `2026-10-10T23:31:45.331Z`, without reset or new session authority.
+
+### Automated Evidence 1–3 — current caller and complete-report controls
+
+Retained `callers.mjs`, invoked with native Node in the existing owned root, refreshed current runtime/supplier/preflight/dispatcher source in the disposable linked fixture. Actual production suppliers returned successful 1.8.0 package-aware preflight, Status and Apply. Status/Apply root equals that linked worktree; Apply still reports 4/36. The same external shipping-data generation remains qualified; no per-worktree package extraction occurred.
+
+Actual `.openspec-kit/bin/osgk.mjs runtime exec -- --version`, root `osgk.cmd`, and root Bash `./osgk` returned 1.8.0. Node dispatch and Bash preserved one `space é` argument: real OpenSpec returned its expected unknown-command text and status 1. Project `runtime prepare --approve` reused the already qualified generation, and complete bootstrap preflight passed for unused `osgk-runtime-unused-check`, preserving all three explicit skipped change-dependent checks. These are Windows caller/package observations, not proof of native Linux wrappers or fresh extension loading.
+
+Holding only the selected receipt made the actual dispatcher exit 1 with empty stdout and explicit `runtime_resource_unavailable` preparation/no-fallback guidance, despite retained global 1.8.0. The receipt was restored immediately. No invocation-time npm or fallback occurred.
+
+A native directory junction to the real source preflight entry reproduced the alias hazard: Node exited 0 with empty stdout/stderr. The modified consuming supplier rejected it with status 1, null value and `preflight_report_incomplete`. Direct utility alias repair is **not** claimed. The shared complete-report check also rejects synthetic empty/partial successful-looking reports and a successful-looking object from exit 7. Safe missing-executable observation returns launch failure rather than throwing on absent output. Complete selected-runtime reports require actual CLI/package/Node/generation and digest fields; legacy reporting retains its existing limitation.
+
+### Automated Evidence 2/4/6 — scoped checks and provisional source
+
+`node --test tests/openspec-runtime.test.mjs tests/osgk-updater.test.mjs tests/documentation-target-review.test.mjs tests/distribution-boundary.test.mjs`: **32 tests, 31 passes, one explicit Windows file-symlink skip, zero failures**. This includes native missing/unusable PowerShell refusal, another allowed principal refusing twice without existing-store repair, generation/descriptor junction escapes, malformed contract, wrong package/version/bin, receipt identity, argv/cwd/status and AbortSignal controls. Synthetic package tests remain synthetic; the skipped file-symlink case is not passed. The missing-host fixture must change SystemRoot inside the already started child: changing it before startup produced a Node crypto initialization assertion; case-duplicate environment spelling also invalidated an earlier attempt. Those setup failures are not privacy passes or policy changes.
+
+The fixed ACL helper now checks reparse/ownership before any new-store initialization and preserves available launch status/error-code facts in its refusal. Preparation still uses pinned scripts-disabled npm only under explicit approval; dispatch awaits it. No interrupted preparation, competing writer/readers, repair, full bundle, installation or upgrade is claimed completed.
+
+Provisional updater changes verify managed incoming source before offering its preparer, retain acquired source on missing-generation refusal, and provide exact Node/preparer argv plus rerun guidance without automatically invoking npm. A complete-report callback was added before successful installed-state writing. Its present post-init ordering does **not** prove the retained before-mutation contract; Review Finding 2 owns that unresolved prerequisite. Candidate bundle proof cannot be inferred from existing updater fixtures or source inspection.
+
+Uncommitted canonical docs/orientation now explain Windows ACL/Node prerequisites, incoming-bundle preparation for blank/old targets, retained-source recovery, legacy limits and unfinished host/loading proof. Their installer sequence must be reconciled with any approved Finding 2 correction. Runtime test tier/rationale also needs final reconciliation: new Windows ACL cases exercise a real host tool, while the existing runtime file is still in the fast inventory. Task 7.3 remains open rather than treating guide text alone as completed maintenance.
+
+### New primary evidence and Stage 2 return
+
+A newly owned `blank-target` Git fixture has no OpenSpec root. Actual qualified 1.8.0 `doctor --json`, launched through Node with that cwd, exited 1: `root: null`, `store: null`, empty references, error `no_openspec_root`, and a request to run init. No OpenSpec initialization was performed. This demonstrates why existing change-bootstrap preflight cannot supply complete healthy admission before first-root initialization. It is not a whole updater transaction, and no operator/canary root is substituted for target health.
+
+Finding 2 proposes only an isolated, genuinely blank first-root prerequisite (`init --tools none`), followed by full incoming-package admission before selected-tool generation and successful state/commit. Published package source advertises `none` and extend mode, but root-only effects and follow-on generation still require actual proof. Do not implement that exception, waive Doctor, or silently exempt the current full init before owner confirmation and Change Update → Plan Review. Existing roots/ordinary mutation checks retain their full admission requirements.
+
+### Recovery and checkpoint scope
+
+Delivery stays **4/36**. No Change Review, Human Acceptance, archive or roadmap-pointer advance occurs. Fresh source legacy preflight, schema Status, strict validation and whitespace checks pass; generic registered worktree and actual PASEO_AGENT_CWD still identify this exact source workspace. Native history correlation remains unavailable, not recorded; the historical restart waiver remains waived.
+
+Preserve all 16 provisional delivery paths outside the record-only successor: `.openspec-kit/README.md`; `.openspec-kit/bin/openspec-preflight.mjs`, `openspec-runtime.mjs`, `osgk-updater.mjs`, `osgk.mjs`; `.openspec-kit/config/openspec-runtimes/1.8.0/descriptor.json`; `.openspec-kit/docs/install-or-upgrade.md`, `openspec-integration.md`; `.openspec-kit/lib/governance-qualification/suppliers.mjs`; `.openspec-kit/lib/openspec-runtime/index.mjs`, `prepare.mjs`, untracked `windows-store.mjs`; root `README.md`; `docs/testing.md`, `docs/toolkit-setup.md`; `tests/openspec-runtime.test.mjs`.
+
+The owned recovery root remains `%TEMP%\osgk-runtime-windows-khPS4F`, with complete generations/cache, primary/linked fixtures and retained scripts. New residue is `callers.mjs`, an alias-bin junction to source (read-only entry probe), and the blank-target Git fixture without OpenSpec initialization. No candidate bundle was built, no intentionally running process remains, and the held receipt is restored. Complete generations are retained, not deleted. Final cleanup remains pending. Do not restart the effect window while waiting for approval.
+
+Same-context rewrite covered the resumed evidence, Finding 2 and owner briefing: separate actual calls from source inspection and synthetic coverage, lead with the blank-root ordering conflict, and preserve exact authority, proof labels, command tokens, remaining tasks and stops. Checkpoint only findings.md/evidence.md as an Execute-origin record-only successor; all earlier relied-upon identities remain immutable. No publication is authorized.

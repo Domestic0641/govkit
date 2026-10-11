@@ -1,4 +1,4 @@
-# Execution plan input — Windows privacy
+# Execution plan inputs — Windows runtime qualification
 
 ## Review Finding 1: Clarify whether PowerShell may qualify store ACLs
 
@@ -45,3 +45,38 @@ Independent receiving inspection confirms the approved ACL exception and refusal
 Stage 2 result: **Review Finding 1 resolved; corrected plan stable**. Automated Evidence 1–6 and Human Acceptance 1–2 remain future/partial delivery and later acceptance obligations with unchanged stable IDs. No fresh-session, acceptance, host activation or publication authority is inferred. The owner expressly approved resumed Execute after stable review, so continue immediately through Execute's receiving gate under the existing Windows effect ceiling. If that ceiling is exhausted, stop rather than resetting it through this clarification.
 
 Same-context rewrite covered this review return and the approval/result explanation: lead with the stable corrected plan, separate normative scope from observed mechanism and future proof, retain exact authority/IDs and refusal conditions. Plan review checks the corrected result; it does not accept the seven provisional implementation paths. Preserve f01dfd34 as the substantively reviewed identity and use one update-prefixed record-only successor for this return before the Execute handoff.
+
+## Review Finding 2: Establish a blank installation root before full admission
+
+### Source and observed conflict
+
+Execute resumed after the owner-approved ACL correction and stable review at `251a1f5fcc636fc7ee5d3414f375aa50141af11b`. This new Execute-origin input enters Plan Review Stage 2 directly; it is not implementation acceptance or a new isolated review. Fresh source legacy 1.8.0 preflight, current Status and strict change validation pass. The plan remains complete, with five deltas and 36 tasks; delivery remains 4/36.
+
+A read-only native probe launched the actual qualified 1.8.0 JavaScript CLI through Node with `doctor --json` in the owned `blank-target` Git fixture. It exited 1 and reported `root: null`, `store: null`, no references, and error `no_openspec_root`: “Run openspec init to create a root here.” No OpenSpec initialization was performed in that fixture. The selected package was resolved from the qualified scratch generation; this is an actual Doctor observation, not a complete updater transaction or target preflight success.
+
+The installation delta requires complete package-aware preflight **before any governed OpenSpec mutation**, and task 6.5 requires fresh admission before the blank-target transaction. Existing bootstrap admission still requires Doctor health and an OpenSpec root; it bootstraps a change, not the root itself. A qualified package alone therefore cannot satisfy the promised ordering for a genuinely blank target. This was not resolved by the ACL correction.
+
+The provisional updater now rejects missing incoming generations before target creation, retains verified acquisition for separately approved bundle-owned preparation, verifies managed preparation source, and has a complete-report check before writing successful installed state. Its current post-init check is insufficient to establish compliance with the retained before-mutation requirement: public init has already created OpenSpec output. Keep those bytes provisional; do not silently classify init as exempt or count task 6.5 complete.
+
+### Stage 2 assessment and exact recommendation
+
+Disposition: **pending owner decision / protected-plan correction**. Stop affected installer admission/transaction proof. Independent Windows caller/refusal observations remain useful; no complete candidate transaction, shipping support, live activation or acceptance follows.
+
+Recommend a narrow first-root exception confined to the installer’s owned, inactive worktree:
+
+1. Verify incoming source/metadata and qualify the exact prepared package before target setup. Missing generation still stops without target/global mutation and never runs npm automatically.
+2. Only for a genuinely blank OpenSpec target, permit separately authorized public `init --tools none` in that isolated worktree to establish root structure/configuration, not generated tool workflows or a change. Refuse ambiguous, partial, pointer-backed or existing unhealthy roots rather than treating them as blank.
+3. Require fresh complete package-aware bootstrap preflight against that actual isolated root, using the incoming package, before public initialization of the selected tracked tool/profile or any change/lifecycle records. Require successful final admission before installed-state success or a preparation commit. Failures retain exact isolated residue; active checkout and global state remain unchanged.
+4. Existing initialized targets receive no first-root exception: require complete incoming-package admission before public update/generation. Ordinary change bootstrap/existing-change modes retain Doctor health and all their current checks.
+
+The qualified upstream 1.8.0 `dist/cli/index.js` advertises `--tools none`; `dist/core/init.js` selects tools before root/config creation and accepts extend mode. That source inspection supports this smaller candidate sequence, but **root-only effects, follow-on selected-tool initialization and the complete transaction have not yet been tested**. They are required proof after correction, not facts inferred from syntax or source inspection.
+
+Minimum-sufficiency comparison: the current plan protects full admission but cannot initialize a truly blank root in its stated order. Skipping Doctor or substituting operator/canary root health would weaken or misbind admission. Running full selected-tool init before admission would waive more output than necessary. Hand-writing root files would fork upstream ownership. The recommended root-only prerequisite retains vendor initialization and full health/schema admission, adds no ordinary preflight mode, service or dependency, and removes none of the existing checks. Only the isolated first-root ordering changes.
+
+### Correction packet, preserved scope and authority
+
+Proposed Change Update surfaces: design.md Decision 5 and installer sequence; specs/toolkit-installation/spec.md’s prerequisite and one explicit blank-root scenario, preserving its existing scenarios; the affected cross-reference in specs/openspec-runtime-integration/spec.md; task 6.5’s sequence and task 6.2 only if needed for coherence; runtime-guide-draft.md installer entry; planning-context.md’s settled realization; proposal.md only if needed for Documentation/Evidence Plan consistency. Keep eight groups/36 tasks, Automated Evidence 1–6, Human Acceptance 1–2, existing change-bootstrap/existing-change semantics, real/global 1.8.0, disposable-only 1.14.1 and roadmap Item 1 boundaries. No roadmap strategy or status mutation is proposed.
+
+Requested route: approve this exact first-root exception and Change Update → bounded Plan Review → resume Execute after stable review, only within any still-valid Windows effect envelope. The previous “Yes” approved the ACL correction, not this newly exposed prerequisite waiver. No fresh/paid session, live activation, global change, publication, acceptance or archive authority is requested or inferred. Any expired effect ceiling needs separate renewal; this correction cannot reset it.
+
+This is the newly exposed correction batch; do not loop through further unapproved redesign or trial initialization. Review writes only findings.md/evidence.md. Preserve f01dfd34 and 251a1f5f, and keep all provisional implementation/documentation paths outside the record-only Execute-origin successor. Same-context rewriting simplified this assessment to the observable root-health conflict, one bounded correction and its unchanged safeguards; exact evidence, uncertainty and owner approval remain separate.
