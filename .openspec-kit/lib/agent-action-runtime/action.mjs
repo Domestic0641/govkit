@@ -47,7 +47,9 @@ export async function loadAction(root,id='governance.confirm-frame') {
     if(effect.id!=='native-action-entry-append'||Object.values(effect).some(v=>typeof v!=='string'||!v))throw Error('effect-catalog-invalid');
     const [path,symbol]=effect.owner.split('#');if(!symbol||!(await readFile(await containedFile(root,path),'utf8')).includes(`function ${symbol}(`))throw Error('effect-owner-invalid');
   }
-  const actions={},sourcePaths=[commandPath,'.openspec-kit/config/agent-actions/facts.yaml','.openspec-kit/config/agent-actions/effects.yaml',...await schemaSources(root)];
+  const reminderSource='.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md';
+  await readInstructionSource(root,reminderSource);
+  const actions={},sourcePaths=[reminderSource,commandPath,'.openspec-kit/config/agent-actions/facts.yaml','.openspec-kit/config/agent-actions/effects.yaml',...await schemaSources(root)];
   for(const member of members) {
     const path=`.openspec-kit/config/agent-actions/governance/${member.slice(11)}.yaml`;
     if(!path.startsWith('.openspec-kit/config/agent-actions/governance/')||!path.endsWith('.yaml'))throw Error('unsafe-action-child');
