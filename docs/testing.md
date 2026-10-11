@@ -259,6 +259,14 @@ Node entry point; native Bash round trips still exercise the SDK tool. The
 Windows per-command timeout is 30 seconds, versus 10 on other hosts; neither
 is a live-model budget.
 
+The isolated-review adapter fixture uses a one-second timeout on Windows and
+100 ms on other hosts because setup includes real source-identity Git probes.
+Its timeout, cancellation and late-session disposal assertions remain active;
+the production review timeout is unchanged. Run this existing fixture after
+adapter or bundled-source qualification changes. SDK consumer observations must
+start with the process cwd matching the loader's project cwd: extension startup
+qualifies the process's actual project, not merely a loader argument.
+
 Kernel and generated-text parity ignore only CRLF versus LF. Complete content
 changes still fail, and source-identity checks still hash actual bytes. The
 fixture restores any generated files it temporarily edits. Windows Git marks

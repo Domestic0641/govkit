@@ -601,3 +601,374 @@ No protected meaning or host permission is supplied by the document itself.
 Transfer validation: the affected combined fixture command passed 61/61 after the
 clean-snapshot setup correction. Previous native SDK regression remains 59/59;
 it was not blindly repeated for this record-only handoff.
+
+## Windows validation attempt: incomplete
+
+The owner approved one bounded Windows validation attempt under
+`C:\Dev\osgk-win-validation-a26f7af8`, including disposable fixtures, copied
+installed dependencies, scratch trust, normal SDK discovery, conditional synthetic
+native capture, evidence preservation and cleanup. The approval excluded downloads,
+real credentials/model calls, existing configuration or session changes, legacy
+cutover, commits and review/completion. This attempt preserves published checkpoint
+`a26f7af8f6b23a535b4633857dab42bb621496be`; no implementation correction or retry
+was performed.
+
+[Windows observation packet](windows-validation-observation.json) preserves the
+pre-result claims and stops, exact environment and commands, candidate tuples,
+complete test output, complete SDK instance inventory and loader errors, runner
+scripts, source hashes and cleanup state. The observation began on October 10,
+2026 in the Windows host's local time (October 11 UTC).
+
+### Host, placement and isolation
+
+The canonical primary checkout is `C:\Dev\openspec-governance-kit`, on `main`.
+The owner-started Codex session occupies the registered change worktree at
+`C:\Users\millard1\.paseo\worktrees\2mjvnuxd\project-scoped-version-pinned-pi-extension`,
+Paseo workspace `wks_4e72c733da7f2efb`. Generic Git placement and the repository
+helper's actual-session check passed without transferring the Linux waiver.
+The fetched same-named branch and local HEAD both equal the published checkpoint.
+All three registered source worktrees were clean before validation. Governance
+was semantically validated manually; native session-history recording was unavailable.
+
+Node 24.20.0, Git 2.55.0.windows.3, Windows bsdtar 3.8.8 and OpenSpec 1.8.0
+were installed. Exact OpenSpec preflight passed with healthy Doctor and matched
+placement. Global Pi is 0.85.1 and was not used for validation. Pi 0.84.4 and
+its installed dependencies were copied from the existing cached repository's
+`node_modules` into the disposable root; no installation or download occurred.
+
+The fixture source was a local, independent clone at the exact checkpoint.
+Only its project settings were replaced with empty package/extension selections;
+the unsafe committed source settings were never activated. Scratch agent settings
+also used `packages: []` and `extensions: []`. Children received an environment
+allowlist with root-contained HOME/USERPROFILE, application-data, cache, temporary,
+Pi agent and session paths, `PI_OFFLINE=1` and disabled version checking.
+Inherited credentials, Pi/Paseo launch injection and `NODE_OPTIONS` were absent.
+Model networking was disabled in the synthetic runtime fixture. Native discovery
+used no explicit extension path, loader override or `noExtensions` switch.
+The adapter's existing child-isolation fixture flags are separate from this
+normal-discovery observation.
+
+### Focused Windows results
+
+The two handoff test commands ran once from the isolated copy with TAP capture:
+
+- The six-file platform/adapter/updater/release/distribution/documentation group
+  reported **64 passed, 7 failed, 0 skipped**, out of 71 tests.
+- `tests/agent-action-runtime.test.mjs` reported **55 passed, 0 failed, 4 skipped**,
+  out of 59 tests including its nested case.
+
+All seven focused failures are in `pi-isolated-review.test.mjs`. Six reported
+setup timeouts instead of the expected success or failure; the late-session
+disposal assertion observed zero disposals instead of one. The fixture's setup
+budget is 100 ms, while the reported timeouts were 133–169 ms. This suggests a
+timing limitation but does not prove the intended checks would pass with a larger
+budget. The packet retains every failed test name, assertion and stack; no budget
+was changed and no test was retried.
+
+The four native skips are two oversized command-line cases, the POSIX
+`$$`/`kill(pid,0)` child-termination check, and the file-symlink refusal case where
+Windows privileges were unavailable. Directory-junction coverage ran. Skips are
+not passes, and no machine policy or privileges were changed. Synthetic SDK
+fixtures do not establish provider acceptance or actual Paseo-process cardinality.
+
+### Consumer installation succeeded; loading observation was inconclusive
+
+The ordinary local-candidate builders produced fixture tags `v99.0.0` from
+`ecb68182be150cbbeb4427ebb22401981a470876` and `v99.0.1` from the published
+checkpoint. Both used locally verified predecessor `v1.17.0` at
+`6a98ab1ed31a58b3d46442acd45bd278ce6d33a3`. These are test assets, not published
+or accepted releases. Their source and archive/manifest digests are in the packet.
+
+Native `osgk.cmd` prepared a fresh current-candidate installation, a prior-candidate
+installation in a second project, and its current-candidate upgrade. Only fixture
+preparation commits were fast-forwarded, and their temporary worktrees were removed.
+Both final consumers passed managed-state recognition and retained their scratch
+project settings. Current-candidate diagnostics reported source preparation with
+loading unobserved. The prior candidate's diagnostic reported
+`compatible-osgk-protocol-invalid`; its installation still completed. This partial
+diagnostic result is preserved, not represented as prior-runtime readiness.
+
+One public SDK discovery load targeted the upgraded consumer with scratch-only
+trust. Its complete inventory was saved before assertions: **zero loaded extension
+instances and one error**, at the intended `.pi/extensions/osgk.ts` entry:
+
+```text
+Failed to load extension: bundled-extension-source-mismatch
+```
+
+The observation runner incorrectly retained process cwd at the disposable source
+copy while passing the upgraded consumer as the loader cwd. Extension startup
+checks `process.cwd()` against its own source; the two roots therefore explain
+the refusal. This is an apparatus error and leaves successful Windows loading
+inconclusive, not a demonstrated Windows product defect. No loader retry occurred.
+The dependent consumer synthetic native session was not created. Tool names were
+not substituted for instance inventory, and the passing native fixture group was
+not treated as consumer-loading proof.
+
+### Preservation, cleanup and remaining work
+
+The original source settings and all four frozen candidate-file hashes remained
+unchanged. The published HEAD and original three registered worktrees are unchanged.
+No existing global extension, trust, settings, credentials or sessions were changed.
+The two test runners exited; the final process check found no remaining Node
+process matching the disposable root or native runtime test command.
+
+Cleanup is **blocked**, not complete. Automatic approval review rejected the
+PowerShell cleanup command before execution with `blocked by policy`, without a
+more specific reason. The command included exact-root and preserved-evidence
+checks and would remove only the two root-contained junction entries and the
+approved disposable tree. No alternate deletion method was attempted.
+`C:\Dev\osgk-win-validation-a26f7af8` remains, including dependency copies,
+fixture repositories, scratch configuration, test session data and captured results.
+The complete result packet is also preserved in this change before cleanup.
+
+Windows release readiness is not supported by this attempt. The seven focused
+failures need disposition, and successful consumer discovery/native capture still
+needs a separately authorized corrected observation with matching process/loader
+cwd. Task 5.3 legacy cutover remains unattempted; progress stays 25/26. No independent
+review, Human Acceptance, completion, archive, publication or commit occurred.
+
+Writing reconciliation: this Windows section and the packet's assessment text
+serve the owner and next executor. The rewrite separates installation results
+from the loading apparatus error, names unproved assertions and skips, and states
+the cleanup block plainly. Exact identities, commands, inventories, errors and
+approval boundaries were retained. No failure or missing proof was rewritten as
+a pass, and no new permission was inferred.
+
+## Windows continuation: corrected checks and native capture supported
+
+The owner then preauthorized continued solution iterations without further
+approval. This superseded the earlier no-retry boundary for the Windows work;
+the exclusions on downloads, real credentials/model calls, existing host changes,
+legacy cutover, publication and review/completion remain. The earlier failed
+results are preserved above and in the observation packet.
+
+Two apparatus corrections were sufficient. The existing adapter fixture now
+allows 1,000 ms on Windows instead of 100 ms for source-identity Git probes and
+mock child execution. Other hosts retain 100 ms. Production code, its 600,000 ms
+timeout and all fixture assertions are unchanged. The corrected SDK runner starts
+with its process cwd equal to the installed consumer's loader cwd, using a new
+empty `agent/attempt-2` under the same approved root. Retained candidate archives
+were rehashed successfully, and the consumer was recognized again before loading;
+installation and upgrade did not need repeating.
+
+This remains within the reviewed validation boundary: adjusting an existing
+fixture budget and correcting the observation process's cwd do not change project
+behavior, proof requirements or architecture. A new timing harness, guard bypass,
+product timeout change or repeated full suite would add work without addressing a
+remaining risk. The testing guide records both Windows setup requirements.
+
+### Corrected adapter result
+
+The full `tests/pi-isolated-review.test.mjs` file ran once with the correction:
+**23 passed, 0 failed, 0 skipped**. This includes all seven previously failing
+cases, all sixteen supported model/reasoning pairs, setup/review timeouts,
+cancellation, runtime substitution refusal and late-session disposal. The test
+file's exact hash, command and complete TAP output are preserved in the packet's
+`iteration` object.
+
+The unchanged 48 non-adapter passes from the first focused command and the native
+runtime result of 55 passes/four skips remain applicable. These are results from
+separate runs, not a claimed rerun of the entire combined command. The four
+Windows skips remain limitations, not waived or passed checks.
+
+### Normal discovery and native session result
+
+The corrected child used the same copied Pi 0.84.4, empty scratch selections,
+offline environment and unchanged installed candidate. It granted trust only to
+the disposable upgraded project. Normal public SDK discovery saved its entire
+extension array and errors before assertions: **one own project-auto entry,
+zero loader errors**, with native `bash`, `osgk_isolated_review`, all six expected
+hooks and no OSGK web tools. No explicit extension path, discovery suppression,
+injected factory or loader override was used.
+
+One new SDK session then executed native Bash
+`./osgk governance.confirm-frame establish --mode READ-ONLY` using an intercepted
+synthetic stream. The native result was established with `historyRecorded: true`.
+The real SDK session ID `01a128b7-68ab-7752-8ff1-b0fc1acafda5` matches the disk
+header, preparation/action records and delivery receipt. All three records share
+one source identity and were read back from disk with the successful tool result.
+The two captured requests contain one automatic Governance body before the tool
+and zero additional bodies afterward. Extension errors were empty.
+
+Complete requests, instance inventory, errors, native branch, disk readback and a
+separate identity/context audit are preserved in the packet. The session was
+disposed and its child exited. The auth placeholder was synthetic and in memory;
+no provider dispatch occurred. Disk readback proves presence, not fsync durability.
+This supports the bounded Windows consumer/native SDK journey, not provider
+acceptance, actual Paseo-process cardinality, legacy cutover or continuity of an
+existing user session. The original candidate/runtime/settings hashes remain
+unchanged; only the fixture, testing guidance and evidence changed in this worktree.
+
+### Cleanup and current disposition
+
+The updated evidence was preserved before cleanup. A fresh inspection found the
+same two dependency junctions, both pointing inside the approved disposable root,
+and no remaining matching test/observation Node process. Both junction entries
+were removed successfully using explicit nonrecursive native PowerShell calls.
+The subsequent literal-path recursive removal of
+`C:\Dev\osgk-win-validation-a26f7af8` was again rejected before execution by
+automatic approval review: `blocked by policy`. No more specific reason was
+supplied. Owner permission is present; this is a platform block, not a pending
+approval. No alternate recursive deletion mechanism was used.
+
+The disposable root still contains copied dependencies, fixture repositories,
+scratch configuration/session data and results, but its two dependency junctions
+are absent. Cleanup therefore remains blocked. The packet retains both rejection
+events and the successful junction-removal outcome.
+
+The bounded Windows validation claims are now supported with the four recorded
+platform skips and SDK/provider/Paseo limits. This does not declare general release
+readiness or complete delivery: task 5.3 remains unattempted and progress remains
+25/26. No commit, amendment, review, acceptance, archive or publication occurred.
+
+Writing reconciliation: the testing-guide paragraph, this continuation and the
+packet's new assessment were rewritten around the two corrections, reused versus
+new proof, and the platform cleanup block. Exact test counts, identities, raw
+capture and exclusions were retained. Earlier failures remain historical evidence;
+no changed plan meaning or additional authority is inferred.
+
+The owner explicitly renewed the exact root-removal instruction after this
+continuation. Fresh inspection confirmed the root, preserved evidence and no
+remaining links. The same native literal-path PowerShell removal was again
+rejected before execution as `blocked by policy`; the root remains. No alternative
+deletion mechanism was attempted. This is not missing owner permission.
+
+The owner subsequently took over cleanup with ?I will delete it later.? Cleanup
+is now owner-deferred: the disposable root remains, its dependency junctions are
+removed, and no further agent deletion is planned. Evidence remains preserved in
+this change. This disposition does not claim removal or change validation results.
+
+### Windows disposable legacy cutover — task 5.3
+
+The owner approved the disclosed task 5.3 observation after Windows scope
+preparation. The bounded migration is **supported within tested conditions**.
+Complete inventories, errors, commands, scripts, settings snapshots and native
+session captures are preserved in [the cutover packet](windows-cutover-observation.json).
+This section records execution evidence for maintainers; it does not change the
+transition procedure or authorize production migration.
+
+The observation used `C:\Dev\osgk-win-cutover-a26f7af8`, verified absent before
+creation. All fixture projects, dependencies, candidate archives, configuration,
+temporary files and sessions remained beneath it. Node 24.20.0, Git
+2.55.0.windows.3, Pi 0.84.4 and OpenSpec 1.8.0 were locally available. Exact-version
+preflight and actual Paseo-session placement passed. The governed checkout stayed
+at `a26f7af8f6b23a535b4633857dab42bb621496be`; its existing four dirty files were
+preserved. The governing agent was Codex, not Pi.
+
+The scratch agent selected exactly
+`git:github.com/Domestic0641/openspec-governance-kit@ecb68182be150cbbeb4427ebb22401981a470876`
+from a preseeded local clone, plus `agent/extensions/osgk-legacy.ts`. Two dependent
+projects used the prior `v99.0.0` fixture candidate; one had a matching
+`autoload:false` filter delta, and the other a direct legacy path. A source clone
+and unrelated repository completed the designated project set. The original
+source settings were never copied into an active test configuration unchanged.
+An unrelated scratch package, direct extension and settings values provided
+preservation checks. Candidate archives reused the exact verified hashes from
+the earlier Windows journey; these synthetic versions are not published releases.
+
+Child environments used an allowlist, scratch HOME/USERPROFILE and temporary
+directories, `PI_CODING_AGENT_DIR`, `PI_OFFLINE=1`, disabled version refresh and
+model networking, and file-only Git acquisition. No inherited credentials,
+Paseo inputs, provider extension injection, explicit `-e` or `--no-extensions`
+were supplied. Normal SDK discovery was used. Installed `pi-web-access` 0.27.0
+loaded successfully with its available Pi AI 0.85.1 peer; the Pi host remained
+0.84.4. Legacy web behavior was not exercised or certified.
+
+The pre-cutover inventories were saved before assertions. Dependent A loaded one
+legacy forwarding entry and created a session that was disposed before migration.
+Dependent B exposed two legacy instances and four duplicate-tool conflicts. The
+runner initially asserted zero errors before distinguishing pre- from
+post-cutover state; it stopped before creating B's session. Inspection established
+the exact expected legacy conflicts, so the continuation reused that inventory
+without a blind reload. The failed assertion remains in the packet.
+
+The first upgrade attempt then stopped with `tool-unavailable`. A read-only
+reproduction identified `ENOBUFS`: the disposable `node_modules` junction produced
+over 1 MB of untracked Git output. No upgrade worktree existed. Adding only
+`/node_modules/` to each fixture's `.git/info/exclude` allowed the ordinary upgrade
+to proceed. The failure and correction are retained; the updater's diagnostic
+and buffer behavior were not changed or claimed fixed.
+
+Both projects then upgraded through normal `osgk.cmd upgrade --prepare` and
+fast-forward integration. With the old session closed, the runner retired all
+designated project legacy selectors and moved the scratch forwarding file out of
+discovery. Pi's supported `remove` command removed the exact scratch package
+selection and cache. No Pi session was started between the file upgrades and
+completion of selector retirement. Both consumers were recognized against their
+managed install state before fresh post-cutover observations.
+
+| Post-cutover fixture | OSGK instances | Other instances | Loader errors |
+| --- | ---: | ---: | ---: |
+| Dependent A | 1, own bundled entry | 2 | 0 |
+| Dependent B | 1, own bundled entry | 2 | 0 |
+| Source clone | 1, own source entry | 2 | 0 |
+| Unrelated repository | 0 | 2 | 0 |
+
+Full source paths and source metadata, not tool names alone, establish these
+counts. Both unrelated resources and every unrelated settings value survived.
+The source clone loaded without fabricated consumer install state. All four
+post-cutover sessions had distinct new IDs and were disposed. Each participating
+session captured two native action records and one delivery receipt with matching
+source/session identities; the records were visible in captured disk history.
+The unrelated session had no OSGK records. Native `READ-ONLY` confirmation used
+an intercepted synthetic stream, with no provider dispatch or real model call.
+Provider acceptance and history durability remain unobserved/unknown; fresh
+session proof does not qualify reuse of an old session or actual Paseo-process
+cardinality. Earlier Windows skips remain unchanged.
+
+Post-observation hashes match all five frozen source settings/entry/runtime/
+protocol/guard files. No real global package, trust, settings or existing session
+was changed. Final cleanup is owner-managed: this new root remains with internal
+dependency junctions, and no recursive root cleanup was attempted. The earlier
+Windows validation root also remains owner-deferred. Evidence is preserved
+outside both disposable roots.
+
+Task 5.3 is complete for the approved bounded observation, bringing the task
+ledger to 26/26. Independent review, acceptance, release suitability, unknown
+host dependents and production rollout are not established by this result.
+The owner's intermediate-execution restriction remains: no commit, amendment,
+review/completion transition, merge or publication was performed.
+
+Writing reconciliation: this result section was rewritten around authority,
+observed sequence, preserved failures and bounded conclusions. The task progress
+note was simplified to distinguish completed fixture evidence from pending
+review. Exact identities, counts, restrictions and raw packet records were
+retained; no planning or acceptance meaning was changed.
+
+### Windows successor checkpoint scope
+
+The owner said “ok continue” after the recommendation to authorize a successor
+execution checkpoint. This authorizes one local `execute:` commit of the completed
+Windows work. The earlier restriction on entering review/completion remains;
+publication, merge and cleanup are not part of this checkpoint action.
+
+Run/session label: `windows-execute-checkpoint-2026-10-11`, in the existing
+owner-started Windows Codex/Paseo workspace. The source mutation owner remains
+`osgk-change-execute` for this change. Reviewed-plan baseline is
+`235435a6cfb04ee4d27f89f7cd6421927a587d1d`; immutable published predecessor is
+`a26f7af8f6b23a535b4633857dab42bb621496be`. That predecessor supplied the transferred
+source and fixture candidates, so it must not be amended. The selected action is
+one linked successor with message `execute: preserve Windows validation and legacy cutover evidence`.
+Its parent will be the published predecessor; its exact resulting commit/tree
+will be reported after Git verifies the checkpoint.
+
+The expected tree differs from the predecessor only in `docs/testing.md`,
+`tests/pi-isolated-review.test.mjs`, and this change's `tasks.md`,
+`execution-evidence.md`, `windows-validation-observation.json` and
+`windows-cutover-observation.json`. These are all execution-owned paths. There is
+no incoming Review-owned record, roadmap effect, unrelated dirt or staged input.
+The earlier sections and packets preserve the distinct Windows validation,
+correction and cutover approvals and results.
+
+Fresh actual-session placement and OpenSpec 1.8.0 preflight passed. Strict change
+validation and whitespace checks passed. The adapter file hash matches the
+recorded 23-pass corrected run; unchanged native and other focused results are
+reused with their stated skips. Both JSON packets parse and retain their complete
+inventories, errors, successful final observations and owner-managed cleanup
+dispositions. No product or test behavior changed during checkpoint preparation.
+
+Writing reconciliation: this scope note was rewritten to lead with the approved
+Git effect and preserved stop. Exact paths, immutable identities, evidence
+dependencies and validation limits were retained. This note grants no review or
+acceptance status to the successor.

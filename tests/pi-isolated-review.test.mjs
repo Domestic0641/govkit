@@ -43,6 +43,10 @@ const { createJiti } = await import(pathToFileURL(join(localPi, 'node_modules', 
 const jiti = createJiti(import.meta.url, { alias: { '@earendil-works/pi-coding-agent': localPi, typebox: join(typeboxRoot, 'build/index.mjs') } });
 const { createOsgkIsolatedReview } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
 
+// Setup includes real source-identity Git probes. Allow Windows process startup
+// time while still exercising the same timeout, cancellation and disposal paths.
+const fixtureTimeoutMs = process.platform === 'win32' ? 1_000 : 100;
+
 function deferred() {
   let resolve; let reject;
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
@@ -66,7 +70,7 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
     SessionManager: { inMemory() { return {}; } },
     createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
   };
-  const ready = createOsgkIsolatedReview(dependencies, 100)({
+  const ready = createOsgkIsolatedReview(dependencies, fixtureTimeoutMs)({
     registerTool(value) { if (tools.has(value.name)) throw new Error(`duplicate-tool:${value.name}`); tools.set(value.name, value); },
     on(event, handler) { handlers.set(event, handler); },
   });
