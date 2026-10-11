@@ -31,3 +31,28 @@ Unsupported invocation forms SHALL be disclosed within the actual qualified dete
 #### Scenario: Literal arguments and noninvocation text
 - **WHEN** typed provenance contains shell-sensitive literal characters or an ordinary command merely mentions the confirmation CLI
 - **THEN** literal input is preserved through qualified argument transport and mention alone is not falsely classified as a served confirmation
+
+
+### Requirement: Qualified continuation context survives tool follow-ups
+
+For one eligible human input, the qualified Pi integration SHALL make the selected complete Governance procedure available for the initial model request and SHALL retain one compact qualified current mode/frame reminder for subsequent model requests in that same turn. The reminder SHALL identify the applicable working mode and, for GOVERNED, target and authorized entry; reference the applicable maintained working-mode guidance; state that it neither restarts confirmation nor grants additional permission; and prevent absence of the initial packet on a tool follow-up from being treated as missing delivery.
+
+The reminder SHALL derive from the same qualified source/session/worktree/determination evidence as the initial delivery, SHALL be replaced after a validated state change, and SHALL be invalidated when that evidence becomes stale, failed, conflicting or uncertain. It SHALL NOT accumulate copies, act as accepted state storage, substitute for current permission or receiving-workflow admission, or suppress genuine changed-state submission and diagnostic recovery.
+
+When neither an applicable supplied procedure nor its qualified reminder is available, the managed entry guidance SHALL direct one repository-root confirmation retrieval and follow its returned procedure. The command result, not a prior assistant footer, SHALL select Continue or Establish. The no-argument CLI form MAY remain the documented retrieval shorthand. Manual fallback SHALL NOT claim native-session continuity when the integration cannot qualify it, and unresolved qualification SHALL stop dependent work rather than cause repeated retrieval.
+
+#### Scenario: Tool result follows an initial Continue projection
+- **WHEN** an eligible human input receives qualified Continue and the model performs one or more tools before finishing that turn
+- **THEN** each later model request receives one compact reminder of the same qualified mode/frame and applicable guidance, without another semantic preparation, confirmation invocation or duplicate full procedure
+
+#### Scenario: State changes during the turn
+- **WHEN** a qualified confirmation validates a changed mode/frame during the turn
+- **THEN** the old reminder is retired and any later reminder reflects only the changed qualified state, subject to current permission and workflow admission
+
+#### Scenario: Reminder qualification fails
+- **WHEN** source, session, worktree, determination or delivery evidence needed by the reminder is missing, stale, conflicting or uncertain
+- **THEN** the reminder is not presented as current and affected work follows existing failure/recovery behavior without stale continuation or automatic repeated retrieval
+
+#### Scenario: Automatic integration context is unavailable
+- **WHEN** neither applicable Governance instructions nor a qualified within-turn reminder is available
+- **THEN** managed entry guidance uses one repository-root retrieval and follows the returned Continue, Establish or failure procedure without treating a previous footer as qualification or claiming unavailable native continuity

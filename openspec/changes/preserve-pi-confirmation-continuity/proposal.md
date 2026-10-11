@@ -8,7 +8,7 @@ Agents have unnecessarily retrieved confirmation after receiving matching automa
 - Distinguish unrelated Bash errors from genuine confirmation uncertainty without hiding errors or weakening refusal.
 - Define qualified attempt evidence before semantic serving and bounded invocation-correlated outcomes independent of arbitrary terminal-output parsing; retain standalone and unchanged-stdout `tee` support.
 - Preserve truthful validation, native visibility and unknown disk-durability distinctions, supersession and native reopen safeguards.
-- Clarify only canonical Continue and necessary managed-entry consumers; leave Establish unchanged.
+- Clarify canonical Continue and necessary managed-entry consumers; retain a compact qualified mode/frame reminder through tool follow-ups so the initial procedure is not mistaken for missing delivery. Preserve Establish semantics and manual recovery.
 - Verify runtime mechanically and agent behavior separately through one later authorized uncoached observation.
 
 ## Capabilities
@@ -23,7 +23,7 @@ None.
 
 ## Impact
 
-Likely implementation owner: `.openspec-kit/pi/package/extensions/index.ts`; conditional changes to existing runtime CLI transport/history helpers only where the bounded correction requires them. Canonical Continue, necessary managed-policy source/projections, the confirmation guide, directly stale Pi documentation and existing focused tests are affected. No new dependency, store, controller, public CLI, package loader, roadmap edit or packaging implementation is included. See [design](design.md) for exact boundaries and [planning context](planning-context.md) for provenance and dispositions.
+Likely implementation owner: `.openspec-kit/pi/package/extensions/index.ts`; conditional changes to existing runtime CLI transport/history helpers only where the bounded correction requires them. Canonical Continue, the managed `AGENTS.md` entry source/projections, the confirmation guide, directly stale Pi documentation and existing focused tests are affected. No new dependency, store, controller, public CLI, package loader, roadmap edit or packaging implementation is included. See [design](design.md) for exact boundaries and [planning context](planning-context.md) for provenance and dispositions.
 
 ## Confirmed outcome and authority
 
@@ -53,15 +53,15 @@ Use two bounded SessionManager conditions: ordinary failure, and genuine unresol
 
 ### Automated Evidence 5: Effective Continue guidance is consistent
 
-Inspect actual rendered Continue and necessary managed root-entry fallback synchronization. Expected: successful automatic delivery differs from missing/failed/uncertain delivery and diagnostics; unchanged healthy state requires no retrieval/resubmission/acknowledgment; no extra dynamic packet or lost permission/stop rule. Establish remains unchanged. Instruction consistency is not model compliance.
+Inspect actual rendered Continue and necessary managed root-entry fallback synchronization. Expected: successful automatic delivery differs from missing/failed/uncertain delivery and diagnostics; unchanged healthy state requires no retrieval/resubmission/acknowledgment. The complete procedure appears once for the human input, while one compact qualified mode/frame reminder remains available on later tool-follow-up requests, refers to applicable working-mode guidance, does not restart confirmation or grant permission, and is replaced or invalidated on state/source/session failure. When neither applicable procedure nor reminder exists, the one-shot repository CLI fallback remains available and its returned action—not the footer—selects Continue or Establish. Establish semantics remain unchanged. Instruction consistency is not model compliance.
 
 ### Automated Evidence 6: Uncoached supported agent continuation works in the observed scope
 
-After implementation and separate host/model authority, freeze one short supported Pi-through-Paseo scenario: qualified initial GOVERNED frame, one informational input and one ordinary same-target continuation/approval-turn input. Do not instruct avoidance of the CLI or make the agent first read Continue. Observe local projection, actual confirmation calls, exact frame, answer/work outcome and legitimate exceptions. Expected on healthy Continue inputs: zero redundant retrieval/resubmission and no unsolicited switch. Missing delivery is inconclusive; denied/unavailable dispatch leaves behavior unverified. A redundant call is an unresolved behavioral defect even if Evidence 1–5 pass. No frequency/general-model/provider-acceptance claim and no automatic additional session after failure. Reuse a necessary host smoke only if it faithfully observes both claims.
+After implementation and separate host/model authority, freeze one short supported Pi-through-Paseo scenario: qualified initial GOVERNED frame, one informational input and one ordinary same-target continuation/approval-turn input. Do not instruct avoidance of the CLI or make the agent first read Continue. Observe local projection, actual confirmation calls, exact frame, answer/work outcome and legitimate exceptions. Expected on healthy Continue inputs: zero redundant retrieval/resubmission and no unsolicited switch. Missing delivery is inconclusive; denied/unavailable dispatch leaves behavior unverified. A redundant call is an unresolved behavioral defect even if Evidence 1–5 pass. The observed post-acceptance turn that read a skill and then redundantly retrieved after its initial projection is retained as failed evidence and motivates deterministic within-turn request coverage before any later live claim. No frequency/general-model/provider-acceptance claim and no automatic additional session after failure. Reuse a necessary host smoke only if it faithfully observes both claims.
 
 ### Human Acceptance 1: Reliable continuation without a manual ritual
 
-After stable Change Review, ask whether the supported session retains context through ordinary errors and offers intelligible truthful confirmation outcomes without redundant retrieval, unsafe continuity or interference with eventual project-local installation. Present Evidence 6 and its limits; tests, this plan and advisory approval supply no acceptance.
+The owner initially approved this label, but a later same-session redundant retrieval invalidated stability before completion. After corrected stable Change Review, ask whether the supported session retains context through ordinary errors and offers intelligible truthful confirmation outcomes without redundant retrieval, unsafe continuity or interference with eventual project-local installation. Present Evidence 6 and its limits; tests, this plan and advisory approval supply no acceptance.
 
 ### Proof Method Gate
 
