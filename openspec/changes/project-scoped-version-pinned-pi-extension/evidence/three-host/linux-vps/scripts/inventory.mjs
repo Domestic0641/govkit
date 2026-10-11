@@ -1,0 +1,12 @@
+import {DefaultResourceLoader,SettingsManager,ProjectTrustStore} from '/home/ubuntu/.local/share/node-runtime/lib/node_modules/@earendil-works/pi-coding-agent/dist/index.js';
+import {writeFile,readFile} from 'node:fs/promises';
+const root='/tmp/osgk-three-host-linux-06b85ca9',cwd=root+'/project',agentDir=root+'/agent';
+await writeFile(agentDir+'/settings.json',JSON.stringify({packages:[],extensions:[],skills:[],prompts:[],themes:[],retry:{enabled:false},compaction:{enabled:false}},null,2)+'\n');
+new ProjectTrustStore(agentDir).set(cwd,true);
+const settingsManager=SettingsManager.create(cwd,agentDir);
+const loader=new DefaultResourceLoader({cwd,agentDir,settingsManager,additionalExtensionPaths:['/home/ubuntu/.pi/agent/npm/node_modules/pi-otel/dist/index.js']});
+await loader.reload();
+const result=loader.getExtensions();
+const extensions=result.extensions.map(e=>({...e,hooks:[...e.handlers.keys()],tools:[...e.tools.keys()],commands:[...e.commands.keys()]}));
+await writeFile(root+'/captures/sdk-inventory.json',JSON.stringify({cwd,agentDir,piVersion:'0.84.4',explicitPaths:['/home/ubuntu/.pi/agent/npm/node_modules/pi-otel/dist/index.js'],extensions,errors:result.errors},(k,v)=>v instanceof Map?[...v]:v,null)+'\n');
+console.log(JSON.stringify({extensionCount:extensions.length,errors:result.errors,instances:extensions.map(e=>({path:e.path,resolvedPath:e.resolvedPath,sourceInfo:e.sourceInfo,tools:e.tools}))}));
