@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
 import process from 'node:process';
-import { resolveExecutable, completePreflight, run as runPortableCommand } from './openspec-preflight.mjs';
+import { resolveExecutable, findExecutable, spawnPortableCommand, completePreflight, run as runPortableCommand } from './openspec-preflight.mjs';
 import { resolveRuntime, runtimeMetadata, preparedRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
 import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
 
@@ -341,8 +341,8 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   if (topology && run('git', ['ls-remote', '--exit-code', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: targetRoot, allowFailure: true }).status === 0) throw coded('remote-branch-collision');
   const worktree = await mkdtemp(join(tmpdir(), 'osgk-upgrade-'));
   await rm(worktree, { recursive: true });
-  git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
   try {
+    git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
     const proposedPaths = statusPaths(worktree);
     git(worktree, ['add', '--', ...proposedPaths]);
@@ -368,8 +368,8 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
   if (!/^[-A-Za-z0-9_./]+$/u.test(branch) || branch.startsWith('-') || branch.includes('..')) throw coded('unsafe-branch-name');
   const worktree = await mkdtemp(join(tmpdir(), 'osgk-install-'));
   await rm(worktree, { recursive: true });
-  git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
   try {
+    git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     await applyInstallation({ targetRoot: worktree, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
     const changedPaths = statusPaths(worktree);
     git(worktree, ['add', '--', ...changedPaths]);
@@ -526,7 +526,10 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
     await validatePreparedRuntime(targetRoot, environment);
     execute(args);
   }
-  catch (error) { throw coded('openspec-update-failed', { required: contract.openSpec, cause: error.code }); }
+  catch (error) {
+    if (error.code?.startsWith('incoming-')) throw error;
+    throw coded('openspec-update-failed', { required: contract.openSpec, cause: error.code });
+  }
   finally { await rm(isolated, { recursive: true, force: true }); }
 }
 
@@ -536,7 +539,11 @@ async function validatePreparedRuntime(targetRoot, environment = containedGitEnv
   const probe = spawnSync(process.execPath, [resolve(targetRoot, '.openspec-kit/bin/openspec-preflight.mjs'), '--root', targetRoot, '--change', `osgk-runtime-admission-${randomBytes(6).toString('hex')}`, '--bootstrap', '--schema', 'spec-driven'], { cwd: targetRoot, env: environment, encoding: 'utf8' });
   let report;
   try { report = JSON.parse(probe.stdout); } catch {}
-  if (probe.error || probe.status !== 0 || !completePreflight(report, configuration.contractRevision === 'openspec-shared-v1')) throw coded('incoming-preflight-failed', { errorCode: probe.error?.code, stderr: probe.stderr || 'Complete structured package-aware preflight required.' });
+  if (probe.error || probe.status !== 0 || !completePreflight(report, configuration.contractRevision === 'openspec-shared-v1')) {
+    let failure;
+    try { const value = JSON.parse(probe.stderr); if (value?.ok === false) failure = value; } catch {}
+    throw coded('incoming-preflight-failed', { errorCode: probe.error?.code, preflight: failure, stderr: probe.stderr || 'Complete structured package-aware preflight required.' });
+  }
   return report;
 }
 
@@ -575,6 +582,24 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
             rerun: 'After approved preparation, rerun the original installer/upgrade for fresh complete admission.',
             retainedBundle: acquired.root
           }
+        });
+      }
+    } else {
+      // Legacy incoming bundles retain global discovery, but must still qualify
+      // their exact prerequisite before even creating a blank target.
+      const configuration = JSON.parse(await readFile(resolve(incomingRoot, '.openspec-kit/config/openspec-compatibility.json'), 'utf8'));
+      let executable, version, probe;
+      try {
+        executable = await findExecutable('openspec');
+        if (!executable) throw coded('command_missing');
+        probe = spawnPortableCommand(executable, ['--version'], { cwd: incomingRoot, env: { ...process.env, OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' } });
+        version = probe.stdout?.trim();
+        if (probe.error || probe.status !== 0 || version !== configuration.requiredOpenSpecVersion) throw coded('legacy-runtime-mismatch');
+      } catch (error) {
+        throw coded('incoming-legacy-runtime-unavailable', {
+          executable, version, requiredVersion: configuration.requiredOpenSpecVersion,
+          errorCode: probe?.error?.code ?? error.code, runtimeStatus: probe?.status, stderr: probe?.stderr,
+          remediation: { action: 'Use the separately administered legacy global prerequisite, then rerun for complete target admission. The shared preparer does not prepare legacy contracts; no target or global state was changed.' }
         });
       }
     }
@@ -631,6 +656,8 @@ export function updaterFailureResult(error) {
     paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree,
     remoteCommit: error.remoteCommit, stderr: error.stderr,
     ...(error.code === 'incoming-runtime-unavailable' ? { runtimeCode: error.cause, remediation: error.remediation } : {}),
+    ...(error.code === 'incoming-preflight-failed' ? { preflight: error.preflight } : {}),
+    ...(error.code === 'incoming-legacy-runtime-unavailable' ? { executable: error.executable, version: error.version, requiredVersion: error.requiredVersion, runtimeStatus: error.runtimeStatus, remediation: error.remediation } : {}),
   };
 }
 
