@@ -49,7 +49,7 @@ test('updater attaches one read-only Pi compatibility result to every safe outco
   assert.equal(value.piCompatibility.loading, 'unobserved');
   assert.match(value.piCompatibilityMessage, /bounded disposition/u);
   const failed=await attachPiCompatibility({status:'prepared',commit:'preserved'},{targetRoot:'/project',inspect:async()=>{throw Error('diagnostic failure');}});
-  assert.equal(failed.status,'prepared');assert.equal(failed.commit,'preserved');assert.equal(failed.piCompatibility.reason,'optional-pi-diagnostic-failed');
+  assert.equal(failed.piCompatibility.schema,'osgk-pi-compatibility-preflight/v3');assert.equal(failed.piCompatibility.status,'indeterminate');assert.equal(failed.piCompatibility.loading,'unobserved');assert.equal(failed.status,'prepared');assert.equal(failed.commit,'preserved');assert.equal(failed.piCompatibility.reason,'optional-pi-diagnostic-failed');
 });
 
 test('prepared outcomes inspect incoming state while already-current inspects the target', () => {

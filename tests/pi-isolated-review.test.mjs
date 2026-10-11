@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import test, { after } from 'node:test';
+import { createRequire } from 'node:module';
 
 const tempRoots = new Set();
 const mkdtemp = async (...args) => {
@@ -31,7 +32,9 @@ const dependencyRoots = [
 let dependencyRoot;
 for (const candidate of dependencyRoots) {
   try {
-    await access(join(candidate, '@earendil-works', 'pi-coding-agent', 'node_modules', 'jiti', 'lib', 'jiti.mjs'));
+    const installed = join(candidate, '@earendil-works', 'pi-coding-agent', 'package.json');
+    await access(installed);
+    createRequire(installed).resolve('jiti');
     dependencyRoot = candidate;
     break;
   } catch {}
@@ -39,7 +42,9 @@ for (const candidate of dependencyRoots) {
 assert.ok(dependencyRoot, `Pi fixture dependencies are unavailable; checked: ${dependencyRoots.join(', ')}`);
 const localPi = join(dependencyRoot, '@earendil-works', 'pi-coding-agent');
 const typeboxRoot = existsSync(join(dependencyRoot, 'typebox')) ? join(dependencyRoot, 'typebox') : join(localPi, 'node_modules', 'typebox');
-const { createJiti } = await import(pathToFileURL(join(localPi, 'node_modules', 'jiti', 'lib', 'jiti.mjs')).href);
+const { SettingsManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
+const jitiEntry = createRequire(join(localPi, 'package.json')).resolve('jiti');
+const { createJiti } = await import(pathToFileURL(join(dirname(jitiEntry), 'jiti.mjs')).href);
 const jiti = createJiti(import.meta.url, { alias: { '@earendil-works/pi-coding-agent': localPi, typebox: join(typeboxRoot, 'build/index.mjs') } });
 const { createOsgkIsolatedReview } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
 
@@ -53,7 +58,7 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, models, observedProvider = 'openai-codex', observedModel } = {}) {
+function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSession, models, observedProvider = 'openai-codex', observedModel, resourceLoader } = {}) {
   const tools = new Map(); const handlers = new Map(); let aborts = 0; let disposals = 0; let sessionOptions; let resourceOptions; let selectedModel = 'gpt-5.6-sol';
   const session = {
     isStreaming: false,
@@ -65,7 +70,8 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
   };
   const dependencies = {
     ModelRuntime: { async create() { return { getModel(provider, id) { if (provider !== 'openai-codex') return undefined; return (models ?? ['gpt-5.6-luna', 'gpt-5.6-terra', 'gpt-5.6-sol', 'gpt-6-astra']).includes(id) ? { id } : undefined; }, async checkAuth(_provider, options) { assert.ok(options.signal); return typeof auth === 'function' ? await auth(options.signal) : auth; } }; } },
-    DefaultResourceLoader: class { constructor(options) { resourceOptions = options; } async reload() {} },
+    SettingsManager,
+    DefaultResourceLoader: class { constructor(options) { resourceOptions = options; this.inner = resourceLoader ? new resourceLoader(options) : null; } async reload() { await this.inner?.reload(); } },
     getAgentDir() { return '/tmp/pi-agent'; },
     SessionManager: { inMemory() { return {}; } },
     createAgentSession: createSession ?? (async (options) => { sessionOptions = options; selectedModel = options.model.id; return { session }; }),
@@ -77,7 +83,7 @@ function harness({ auth = { type: 'oauth' }, prompt = async () => {}, createSess
   const invoke = async (params, signal = new AbortController().signal) => { await ready; return tools.get('osgk_isolated_review').execute('call', { packet: 'frozen packet', ...params }, signal); };
   const execute = (signal = new AbortController().signal) => invoke({ profile: 'stage-1-reviewer', model: 'gpt-5.6-sol', reasoning: 'medium' }, signal);
   const beforeStart = async (systemPrompt, cwd = process.cwd()) => { await ready; return handlers.get('before_agent_start')?.({ systemPrompt }, { cwd }); };
-  return { execute, invoke, beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; }, session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, counts: () => ({ aborts, disposals }) };
+  return { execute, invoke, beforeStart, toolNames: async () => { await ready; return [...tools.keys()]; }, session, customTools: () => sessionOptions?.customTools ?? [], resourceOptions: () => resourceOptions, sessionOptions: () => sessionOptions, counts: () => ({ aborts, disposals }) };
 }
 
 test('Pi isolated-review adapter exposes only the frozen profile inputs', () => {
@@ -193,6 +199,28 @@ test('Stage 1 has only repository-read tools and no inherited resources', async 
   assert.deepEqual(stage.customTools(), []);
   for (const flag of ['noExtensions', 'noSkills', 'noPromptTemplates', 'noThemes', 'noContextFiles']) {
     assert.equal(stage.resourceOptions()[flag], true);
+  }
+});
+
+test('isolated reviewer resolves no missing parent package and shares memory settings with its session', async () => {
+  for (const source of ['npm:osgk-missing-reviewer-fixture-package', 'git:github.com/example/osgk-missing-reviewer-fixture']) {
+    const parent = { packages: [source], extensions: ['parent.ts'], skills: ['parent-skills'], prompts: ['parent-prompts'], themes: ['parent-theme'] };
+    const before = structuredClone(parent), attempts = [];
+    const stage = harness({ resourceLoader: class {
+      constructor(options) { this.settings = options.settingsManager ?? SettingsManager.inMemory(parent); }
+      async reload() {
+        // Match the native resolver ordering: acquisition precedes loading flags.
+        const selected = [...(this.settings.getProjectSettings().packages ?? []), ...(this.settings.getGlobalSettings().packages ?? [])];
+        attempts.push(...selected);
+        if (selected.length) throw Error('unexpected-missing-package-acquisition');
+      }
+    } });
+    const result = await stage.execute();
+    const settings = stage.resourceOptions().settingsManager;
+    assert.ok(settings);assert.equal(stage.sessionOptions().settingsManager, settings);
+    for (const key of ['packages','extensions','skills','prompts','themes']) assert.deepEqual(settings.getGlobalSettings()[key], []);
+    assert.deepEqual(settings.getProjectSettings(), {});assert.deepEqual(attempts, []);assert.deepEqual(parent, before);
+    assert.deepEqual(result.details.tools, ['read','grep','find','ls']);
   }
 });
 

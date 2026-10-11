@@ -54,6 +54,11 @@ fixed provider/model/profile/tool containment. A missing SDK interface or broken
 protocol/source/session contract stops the relevant operation explicitly. Report
 which interface/operation is incompatible and use the existing manual route;
 do not add silent provider substitution, weaker containment or automatic downgrade.
+The isolated reviewer uses its own empty in-memory package/resource settings
+for both resource loading and session creation. Parent package selections remain
+unchanged and do not trigger acquisition during reviewer setup. Model access
+still uses the required provider authentication.
+
 Faithful model-bound behavior still needs separately authorized evidence when
 no-model observations cannot establish it. Keep actual versions in evidence.
 

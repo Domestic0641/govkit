@@ -525,7 +525,7 @@ async function runOpenSpecIntegration(targetRoot, contract, action = 'upgrade') 
 export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
   let piCompatibility;
   try { piCompatibility = await inspect({ cwd: targetRoot }); }
-  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v2', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
+  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v3', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
   return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
 }
 

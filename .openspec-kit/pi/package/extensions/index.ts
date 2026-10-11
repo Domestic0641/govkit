@@ -12,6 +12,7 @@ import {
   getAgentDir,
   ModelRuntime,
   SessionManager,
+  SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
@@ -31,6 +32,7 @@ type Dependencies = {
   getAgentDir: typeof getAgentDir;
   ModelRuntime: typeof ModelRuntime;
   SessionManager: typeof SessionManager;
+  SettingsManager: typeof SettingsManager;
 };
 
 const DEFAULT_DEPENDENCIES: Dependencies = {
@@ -39,6 +41,7 @@ const DEFAULT_DEPENDENCIES: Dependencies = {
   getAgentDir,
   ModelRuntime,
   SessionManager,
+  SettingsManager,
 };
 
 const PROFILES = {
@@ -159,9 +162,13 @@ export function createOsgkIsolatedReview(
         const auth = await abortable(modelRuntime.checkAuth(PROVIDER, { signal: controller.signal }), controller.signal);
         if (!auth) throw new Error("required-provider-unavailable");
 
+        const reviewerSettings = dependencies.SettingsManager.inMemory({
+          packages: [], extensions: [], skills: [], prompts: [], themes: [],
+        });
         const resourceLoader = new dependencies.DefaultResourceLoader({
           cwd,
           agentDir: dependencies.getAgentDir(),
+          settingsManager: reviewerSettings,
           noExtensions: true,
           noSkills: true,
           noPromptTemplates: true,
@@ -178,6 +185,7 @@ export function createOsgkIsolatedReview(
           tools: [...READ_ONLY_TOOLS],
           sessionManager: dependencies.SessionManager.inMemory(cwd),
           resourceLoader,
+          settingsManager: reviewerSettings,
           modelRuntime,
         }).then((created) => {
           if (controller.signal.aborted) {
