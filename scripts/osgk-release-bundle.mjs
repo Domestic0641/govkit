@@ -198,11 +198,14 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit, pred
     }
     await writeFile(resolve(staging, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await mkdir(dirname(resolve(output)), { recursive: true });
-    const ownership = process.platform === 'win32'
-      ? ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root']
-      : ['--owner=0', '--group=0', '--numeric-owner'];
+    const version = spawnSync('tar', ['--version'], { encoding: 'utf8' });
+    if (version.error || version.status !== 0) throw coded('bundle-tar-unavailable', { status: version.status, errorCode: version.error?.code });
+    const gnu = version.stdout.includes('GNU tar');
+    const ownership = gnu || process.platform !== 'win32'
+      ? ['--owner=0', '--group=0', '--numeric-owner']
+      : ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root'];
     const uncompressed = resolve(staging, '.bundle.tar');
-    const tar = spawnSync('tar', ['--format=ustar', '--mtime=1970-01-01', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)], { encoding: 'utf8' });
+    const tar = spawnSync('tar', [...(gnu ? ['--force-local'] : []), '--format=ustar', '--mtime=1970-01-01', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)], { encoding: 'utf8' });
     if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr.trim() });
     await writeFile(resolve(output), gzipSync(await readFile(uncompressed), { level: 9, mtime: 0 }));
     return { output: resolve(output), bundleSha256: sha256(await readFile(resolve(output))), manifestSha256: sha256(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8')), manifest, compatibilityCount: catalog.manifests.length };

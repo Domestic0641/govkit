@@ -1,5 +1,4 @@
 export const FAST_TEST_FILES = Object.freeze([
-  'tests/openspec-runtime.test.mjs',
   'tests/agent-action-runtime-platform.test.mjs',
   'tests/documentation-target-review.test.mjs',
   'tests/distribution-boundary.test.mjs',
@@ -18,6 +17,7 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
   'tests/openspec-archive-transaction.test.mjs',
+  'tests/openspec-runtime.test.mjs',
   'tests/openspec-preflight.test.mjs',
   'tests/pi-isolated-review.test.mjs',
   'tests/osgk-updater.test.mjs',

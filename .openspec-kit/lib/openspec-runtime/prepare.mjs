@@ -3,14 +3,20 @@ import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { runtimeMetadata, storeRoot, privateStore, qualifyGeneration, refuse } from './index.mjs';
+import { windowsStore } from './windows-store.mjs';
+import { spawnPortableCommand, findExecutable } from '../../bin/openspec-preflight.mjs';
 
 // Called only by explicit preparation, never by resolution or the updater.
-export function prepareRuntime({ contractRoot, env = process.env, approved = false }) {
+export async function prepareRuntime({ contractRoot, env = process.env, approved = false }) {
   if (!approved) refuse('runtime_preparation_approval_required', 'authorize disclosed package/store/cache effects before using --approve');
   const metadata = runtimeMetadata(contractRoot);
   if (!metadata) refuse('runtime_preparation_legacy_contract', contractRoot);
   const requestedStore = storeRoot(env);
-  mkdirSync(requestedStore, { recursive: true, mode: 0o700 });
+  mkdirSync(join(requestedStore, '..'), { recursive: true, mode: 0o700 });
+  let created = false;
+  try { mkdirSync(requestedStore, { mode: 0o700 }); created = true; }
+  catch (error) { if (error.code !== 'EEXIST') throw error; }
+  if (created && process.platform === 'win32') windowsStore(requestedStore, { initialize: true });
   const store = privateStore(requestedStore);
   const destination = join(store, metadata.generation);
   if (existsSync(destination)) {
@@ -26,7 +32,9 @@ export function prepareRuntime({ contractRoot, env = process.env, approved = fal
     writeFileSync(join(writer, 'owner.json'), JSON.stringify({ pid: process.pid, staging }) + '\n', { mode: 0o600 });
     copyFileSync(metadata.manifestPath, join(staging, 'package.json'));
     copyFileSync(metadata.lockPath, join(staging, 'package-lock.json'));
-    const installed = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: staging, env: { ...env, npm_config_update_notifier: 'false' }, encoding: 'utf8' });
+    const npm = await findExecutable(process.platform === 'win32' ? 'npm.cmd' : 'npm', { env });
+    if (!npm) refuse('runtime_preparation_npm_missing', staging);
+    const installed = spawnPortableCommand(npm, ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: staging, env: { ...env, npm_config_update_notifier: 'false' } });
     if (installed.error || installed.status !== 0) refuse('runtime_preparation_failed', `${staging}: ${installed.error?.message || installed.stderr}`);
     const identity = qualifyGeneration(staging, metadata, { receipt: false });
     for (const args of [['--version'], ['status', '--help']]) {

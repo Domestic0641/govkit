@@ -9,6 +9,7 @@
   "lockSha256": "1c29704cddc32b0eb805969c74123655ba8f8c98866068350a903cc5ea58f75f",
   "hashInputs": "delivered LF bytes; manifestSha256 + colon + lockSha256",
   "platforms": [
-    "linux"
+    "linux",
+    "win32"
   ]
 }

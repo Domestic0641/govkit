@@ -191,6 +191,17 @@ export function serializeWindowsCommand(command, commandArgs) {
   return `""${command}"${commandArgs.length ? ` ${commandArgs.join(' ')}` : ''}"`;
 }
 
+// Consumers require the complete report, not exit zero or an isolated ok flag.
+export function completePreflight(value, shared = false) {
+  const text = v => typeof v === 'string' && v.length > 0;
+  if (!value || value.ok !== true || value.status !== 'ready' || !text(value.executable) || !text(value.version) || value.version !== value.requiredVersion || !text(value.repositoryIdentity) || value.doctor?.healthy !== true || !text(value.schema?.name) || !text(value.schema?.source) || !Array.isArray(value.schema?.artifacts) || !value.schema.artifacts.length) return false;
+  if (!value.schema.artifacts.every(id => text(value.templates?.[id]?.path) && text(value.templates[id].source))) return false;
+  if (!value.changeDependentChecks || !['existing-change', 'bootstrap'].includes(value.admissionMode)) return false;
+  if (!['status', 'instructionsApply', 'instructionsArchive'].every(key => value.admissionMode === 'existing-change' ? value.changeDependentChecks[key] === 'passed' : text(value.changeDependentChecks[key]) && value.changeDependentChecks[key].startsWith('skipped: '))) return false;
+  if (shared && (!value.runtime || !['cli', 'packagePath', 'node', 'generation', 'directory', 'projectRoot', 'cwd'].every(key => text(value.runtime[key])) || !['descriptorDigest', 'packageDigest', 'cliDigest'].every(key => /^[a-f0-9]{64}$/.test(value.runtime[key] ?? '')) || value.runtime.cli !== value.executable || value.runtime.version !== value.requiredVersion || !text(value.packageIdentity))) return false;
+  return true;
+}
+
 export function spawnPortableCommand(command, commandArgs, options = {}) {
   const platform = options.platform ?? process.platform;
   const env = options.env ?? process.env;

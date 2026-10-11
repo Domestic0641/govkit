@@ -3,7 +3,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveRuntime, projectRoot, runRuntime, refuse } from '../lib/openspec-runtime/index.mjs';
 import { prepareRuntime } from '../lib/openspec-runtime/prepare.mjs';
-export function main(values = process.argv.slice(2)) {
+export async function main(values = process.argv.slice(2)) {
   const [operation, ...args] = values;
   if (operation === 'exec') {
     if (args.shift() !== '--') refuse('runtime_arguments_invalid', 'exec -- <OpenSpec argv> required');
@@ -19,11 +19,11 @@ export function main(values = process.argv.slice(2)) {
     const position = args.indexOf('--incoming-root');
     const contractRoot = position < 0 ? projectRoot() : resolve(args[position + 1] || '');
     if ((position >= 0 && !args[position + 1]) || args.some((arg, index) => arg !== '--approve' && arg !== '--incoming-root' && !(position >= 0 && index === position + 1))) refuse('runtime_arguments_invalid', 'prepare [--incoming-root <verified bundle root>] --approve');
-    console.log(JSON.stringify(prepareRuntime({ contractRoot, approved }), null, 2));
+    console.log(JSON.stringify(await prepareRuntime({ contractRoot, approved }), null, 2));
     return;
   }
   refuse('runtime_arguments_invalid', 'prepare or exec required');
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { main(); } catch (error) { console.error(JSON.stringify({ status: 'blocked', code: error.code || 'runtime_error', message: error.message })); process.exitCode = 1; }
+  try { await main(); } catch (error) { console.error(JSON.stringify({ status: 'blocked', code: error.code || 'runtime_error', message: error.message })); process.exitCode = 1; }
 }
