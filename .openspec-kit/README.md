@@ -48,6 +48,7 @@ You do not need to learn the internal action commands before requesting work.
 - [Pi integration: agent qualification and legacy transition](docs/pi-integration-agent.md)
 - [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and start Pi in the project.
 - [Pi extension](pi/package/README.md) — understand automatic Governance delivery, web-free isolated Stage 1 reviews and progress guidance.
+- [OpenSpec runtime journey](docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — prepare the project-selected OpenSpec version, use the supported invocation route and recover from refusal. Older projects retain global 1.8.0; preparation and activation require separate authority.
 - [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 
 Kit installation supplies the local Pi entry and compatible implementation.

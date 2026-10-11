@@ -13,7 +13,30 @@ const mkdtemp = async (...args) => {
   return root;
 };
 after(async () => Promise.all([...tempRoots].map((root) => rm(root, { recursive: true, force: true }))));
-import { resolveExecutable, run, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
+import { completePreflight, resolveExecutable, run, serializeWindowsCommand } from '../.openspec-kit/bin/openspec-preflight.mjs';
+
+test('shared complete reports require exact package identity while legacy remains compatible', () => {
+  const report = {
+    ok: true, status: 'ready', executable: '/runtime/openspec.js',
+    version: '1.8.0', requiredVersion: '1.8.0', repositoryIdentity: '/project',
+    packageIdentity: '@fission-ai/openspec@1.8.0', doctor: { healthy: true },
+    schema: { name: 'spec-driven', source: 'package', artifacts: ['tasks'] },
+    templates: { tasks: { path: '/runtime/tasks.md', source: 'package' } },
+    admissionMode: 'existing-change',
+    changeDependentChecks: { status: 'passed', instructionsApply: 'passed', instructionsArchive: 'passed' },
+    runtime: {
+      cli: '/runtime/openspec.js', packagePath: '/runtime/package.json', node: '/node',
+      generation: 'generation', directory: '/runtime', projectRoot: '/project', cwd: '/project',
+      version: '1.8.0', descriptorDigest: 'a'.repeat(64), packageDigest: 'b'.repeat(64), cliDigest: 'c'.repeat(64),
+    },
+  };
+  assert.equal(completePreflight(report, true), true);
+  for (const packageIdentity of ['unknown', 'other@1.8.0', '@fission-ai/openspec@1.14.1', '']) {
+    assert.equal(completePreflight({ ...report, packageIdentity }, true), false, packageIdentity);
+  }
+  const { runtime, ...legacy } = report;
+  assert.equal(completePreflight({ ...legacy, packageIdentity: 'unknown' }, false), true);
+});
 
 const script = resolve('.openspec-kit/bin/openspec-preflight.mjs');
 const realConfig = JSON.parse(await readFile('.openspec-kit/config/openspec-compatibility.json', 'utf8'));
@@ -276,7 +299,10 @@ test('newer runtime also fails exact-version admission', async () => {
 test('missing executable fails with path facts', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
-  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
+  // These synthetic executables exercise retained legacy admission, not shared packages.
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  delete legacyConfig.runtimeDescriptor;
+  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const result = spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'missing')], { encoding: 'utf8' });
   assert.notEqual(result.status, 0);
   assertFailure(result, 'command_missing', { executable: false, detectedVersion: false });
@@ -400,7 +426,10 @@ async function createFixture(version, options = {}) {
   if (!options.primaryOnly) spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
-  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(realConfig));
+  // These synthetic executables exercise retained legacy admission, not shared packages.
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  delete legacyConfig.runtimeDescriptor;
+  await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const program = `#!/usr/bin/env node
 const args = process.argv.slice(2); const command = args[0];
 const fs = require('node:fs');

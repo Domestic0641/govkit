@@ -20,6 +20,7 @@ separate from the availability of maintenance workflows.
 - [Install or upgrade OSGK](.openspec-kit/docs/install-or-upgrade.md) — check
   prerequisites and choose the exact fresh-install, ordinary-upgrade, or
   recovery procedure for your project and bundled Pi extension.
+- [OpenSpec runtime journey](.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — prepare the project-selected OpenSpec version, use the supported invocation route and recover from refusal. Older projects retain global 1.8.0; preparation and activation require separate authority.
 - [Get started using OSGK](.openspec-kit/docs/getting-started.md) — begin work
   after installation.
 - [Installed Kit overview](.openspec-kit/README.md) — find the purpose, scoped requirements and

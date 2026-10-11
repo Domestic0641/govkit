@@ -7,6 +7,8 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { evaluateGitPlacement, inspectGitCheckout, inspectRegisteredWorktrees } from '../lib/governed-workspace.mjs';
 
+import { resolveRuntime } from '../lib/openspec-runtime/index.mjs';
+let selectedRuntime;
 let failureContext = {};
 let projectRoot;
 
@@ -25,9 +27,12 @@ async function main() {
   failureContext = {
     ...failureContext,
     requiredVersion: config.requiredOpenSpecVersion,
+    sharedRuntime: config.contractRevision === 'openspec-shared-v1',
     requestedExecutable: args.executable ?? 'openspec'
   };
-  const executable = await resolveExecutable(args.executable ?? 'openspec');
+  selectedRuntime = resolveRuntime({ root: projectRoot });
+  if (selectedRuntime && args.executable) fail('runtime_override_forbidden', { failedContract: 'runtime.identity' });
+  const executable = selectedRuntime?.cli ?? await resolveExecutable(args.executable ?? 'openspec');
   const before = await realpath(executable);
   failureContext.executable = before;
   const version = run(before, ['--version']).stdout.trim();
@@ -85,13 +90,16 @@ async function main() {
 
   const placement = args.bootstrap ? bootstrapSourceInspection(change) : placementAdmission({ change });
 
-  const after = await realpath(await resolveExecutable(args.executable ?? 'openspec'));
+  const selectedAfter = selectedRuntime ? resolveRuntime({ root: projectRoot }) : null;
+  if (selectedRuntime && JSON.stringify(selectedAfter) !== JSON.stringify(selectedRuntime)) fail('runtime_generation_changed', { failedContract: 'runtime.identity' });
+  const after = await realpath(selectedAfter?.cli ?? await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
   const identity = await packageIdentity(before);
   const repositoryIdentity = run('git', ['rev-parse', '--show-toplevel']).stdout.trim();
   succeed({
     status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion,
     packageIdentity: identity, repositoryIdentity,
+    ...(selectedRuntime ? { runtime: selectedRuntime } : {}),
     admissionMode: args.bootstrap ? 'bootstrap' : 'existing-change',
     change,
     doctor: { healthy: doctor.root.healthy, status: doctor.status },
@@ -183,6 +191,17 @@ export function serializeWindowsCommand(command, commandArgs) {
   return `""${command}"${commandArgs.length ? ` ${commandArgs.join(' ')}` : ''}"`;
 }
 
+// Consumers require the complete report, not exit zero or an isolated ok flag.
+export function completePreflight(value, shared = false) {
+  const text = v => typeof v === 'string' && v.length > 0;
+  if (!value || value.ok !== true || value.status !== 'ready' || !text(value.executable) || !text(value.version) || value.version !== value.requiredVersion || !text(value.repositoryIdentity) || value.doctor?.healthy !== true || !text(value.schema?.name) || !text(value.schema?.source) || !Array.isArray(value.schema?.artifacts) || !value.schema.artifacts.length) return false;
+  if (!value.schema.artifacts.every(id => text(value.templates?.[id]?.path) && text(value.templates[id].source))) return false;
+  if (!value.changeDependentChecks || !['existing-change', 'bootstrap'].includes(value.admissionMode)) return false;
+  if (!['status', 'instructionsApply', 'instructionsArchive'].every(key => value.admissionMode === 'existing-change' ? value.changeDependentChecks[key] === 'passed' : text(value.changeDependentChecks[key]) && value.changeDependentChecks[key].startsWith('skipped: '))) return false;
+  if (shared && (!value.runtime || !['cli', 'packagePath', 'node', 'generation', 'directory', 'projectRoot', 'cwd'].every(key => text(value.runtime[key])) || !['descriptorDigest', 'packageDigest', 'cliDigest'].every(key => /^[a-f0-9]{64}$/.test(value.runtime[key] ?? '')) || value.runtime.cli !== value.executable || value.runtime.version !== value.requiredVersion || value.packageIdentity !== `@fission-ai/openspec@${value.requiredVersion}`)) return false;
+  return true;
+}
+
 export function spawnPortableCommand(command, commandArgs, options = {}) {
   const platform = options.platform ?? process.platform;
   const env = options.env ?? process.env;
@@ -199,7 +218,9 @@ export function spawnPortableCommand(command, commandArgs, options = {}) {
 
 export function run(command, commandArgs, checked = true, options = {}) {
   const platform = options.platform ?? process.platform;
-  const result = spawnPortableCommand(command, commandArgs, options);
+  const result = selectedRuntime && command === selectedRuntime.cli
+    ? spawnPortableCommand(selectedRuntime.node, [selectedRuntime.cli, ...commandArgs], { ...options, env: { ...(options.env || process.env), OPENSPEC_TELEMETRY: '0', DO_NOT_TRACK: '1', NO_UPDATE_NOTIFIER: '1' } })
+    : spawnPortableCommand(command, commandArgs, options);
   const commandScript = platform === 'win32' && win32.extname(command).toLowerCase() === '.cmd';
   if (result.error || (checked && result.status !== 0)) {
     const details = {
@@ -372,7 +393,11 @@ function fail(code, details) {
 }
 function reportFailure(code, details) {
   const change = failureContext.change ?? '<change-name>';
-  const prerequisite = failureContext.requiredVersion
+  const prerequisite = failureContext.sharedRuntime
+    ? (/runtime|package|version|executable/.test(code)
+      ? 'Prepare or recover the exact descriptor generation through separately approved runtime prepare; do not change the pin or use global PATH as fallback.'
+      : 'Resolve the reported root, placement or structured-contract failure; package preparation cannot waive that failure.')
+    : failureContext.requiredVersion
     ? `Make exact @fission-ai/openspec@${failureContext.requiredVersion} available through the intended PATH without changing project files.`
     : 'Correct the reported prerequisite or contract without changing project files.';
   const remediation = {

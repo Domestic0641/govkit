@@ -134,11 +134,15 @@ A missing utility must be installed before continuing. Do not rewrite global `PA
 
 ### Step 5 — Check OpenSpec
 
-Run:
+The verified incoming bundle owns runtime selection, independently of the installed target and your current checkout. Current releases/legacy contracts use global OpenSpec 1.8.0. A bundle declaring the shared-runtime contract requires its exact prepared external generation instead; do not use a global alternative or change the target pin to pass admission.
+
+For shared-contract preparation, follow the [canonical runtime journey](openspec-integration.md#shared-runtime-preparation-and-invocation). Blank targets and older kits use the verified bundle's preparer before new target commands exist. Package/store/cache effects need separate approval. Missing runtime stops before target mutation; approved preparation must be followed by fresh complete installer admission. A genuinely blank root uses only the canonical journey’s separately authorized root-only initialization in the inactive worktree before full admission; selected-tool generation still requires complete target preflight, and success requires final admission. Existing, partial, pointer-backed or unhealthy roots receive no such bypass. The updater never runs npm or changes global configuration automatically. Preserve retained bundle/recovery material until its exact outcome is resolved.
+
+For the legacy global route, run:
 
 `openspec --version`
 
-This Kit requires the exact version `1.8.0`.
+This legacy contract requires the exact version `1.8.0`.
 
 If it is missing or at a different version, the documented npm installation command is:
 

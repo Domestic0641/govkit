@@ -218,7 +218,7 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit, pred
     await writeFile(resolve(staging, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
     await mkdir(dirname(resolve(output)), { recursive: true });
     const version = spawnSync('tar', ['--version'], { encoding: 'utf8' });
-    if (version.status !== 0) throw coded('bundle-build-failed', { stderr: version.stderr?.trim(), cause: version.error?.code });
+    if (version.error || version.status !== 0) throw coded('bundle-tar-unavailable', { status: version.status, errorCode: version.error?.code });
     const ownership = tarOwnershipArguments(version.stdout);
     const uncompressed = resolve(staging, '.bundle.tar');
     const args = ['--format=ustar', '--mtime=1970-01-01 UTC', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)];
