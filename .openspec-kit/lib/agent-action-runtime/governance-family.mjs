@@ -1,6 +1,6 @@
 import {posix} from 'node:path';
-import {nestInstructionHeadings} from './render.mjs';
-import {readInstructionSource, instructionSection} from './template.mjs';
+import {nestInstructionHeadings, renderConfirmationHeader} from './render.mjs';
+import {readInstructionSource, instructionSection, resolveInstructionTemplate} from './template.mjs';
 
 // Procedure/rule files use source-relative links. CLI delivery runs at the root;
 // keep AGENTS locators usable there without copying policy or reading new state.
@@ -39,4 +39,16 @@ export async function familyCatalog(root, definition, selected=null, factCatalog
   const result={family:definition.id,command:{path:definition.commandPath,purpose,operations,observations,guards,failures,routes:routes.map(({id,description,action})=>({id,description,action}))},actions,factCatalog,effects,sourcePaths:definition.sourcePaths};
   Object.defineProperty(result,'renderedAgent',{value:JSON.stringify(result,null,2)+'\n',enumerable:false});
   return result;
+}
+
+export const withinTurnReminderSource = '.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md';
+export async function renderWithinTurnReminder(root, {state, selectedAction}) {
+  if (!state && selectedAction !== 'governance.establish-frame') return null;
+  const source = await readInstructionSource(root, withinTurnReminderSource);
+  const common = instructionSection(source, 'Common');
+  const variant = instructionSection(source, state ? 'Established state' : 'Establish pending');
+  // Preserve the reminder's existing field scope, not optional roadmap metadata.
+  const header = state ? renderConfirmationHeader({result:{state}}).split('\n').filter(line => !line.startsWith('- **Roadmap:')).join('\n') : null;
+  const body = resolveInstructionTemplate({text:common+'\n\n'+variant, anchors:state?['state-header']:[]}, state?{'state-header':header}:{}).trim();
+  return repositoryEntryLinks(body, withinTurnReminderSource).replaceAll('](establish-frame.md)', '](.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md)');
 }
