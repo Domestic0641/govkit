@@ -1,6 +1,14 @@
 # Execution evidence — Pi confirmation continuity
 
-## Authority, source and current position
+## Current position after owner-confirmed reload
+
+The owner reported “Done” after the requested Paseo reload of this agent. One fresh establishment of the same authorized GOVERNED frame succeeded, and one diagnostic retrieval then returned `governance.continue-frame`, the exact change/entry and the updated step 3. No further projection failure appeared during the subsequent inspection and source checks. This resolves the observed session-qualification blocker; it is not the frozen uncoached behavioral observation or a general restart guarantee.
+
+Delivery remains **7/9 tasks complete**. Task 3.1 awaits explicit review of the [final rendered instructions](#final-rendered-instructions-for-owner-review), then affected fixture qualification. Task 3.3 awaits its separately qualified host/model observation. The earlier wording approval and reload acknowledgment are not approval of a completed observation or Human Acceptance. No model-test dispatch, publication, merge or acceptance occurred in this recovery turn.
+
+The sections below preserve earlier source-scoped evidence. In particular, the earlier “no reload” and “managed kernel unchanged” statements describe the partial-delivery baseline, not the later PCCR-OWNER-03 correction.
+
+## Partial-delivery baseline at 866b49c8
 
 Owner approved Execute for the stable Plan-Reviewed plan at c4efe67c1cd6003ef1f68d53fb42da58cf0f87a6, then expressly authorized recovery experiments to find a path forward without premature control return. Originating frame now GOVERNED / change preserve-pi-confirmation-continuity / osgk-change-execute. Canonical worktree/branch unchanged. Runtime source and local non-model tests/docs are authorized; no publication, merge, acceptance or other-worktree effects. Broad experimentation Direction does not waive the plan’s changed-render owner-review obligation, host/source/model qualification, frozen one-scenario behavioral method or no-automatic-retry boundary.
 
@@ -118,3 +126,101 @@ Run owner osgk-change-execute; prefix/message execute: preserve confirmation con
 Owner asked whether the unchanged-state point should also appear at the submission decision and shared Submission, and whether one sentence suffices. Presiding recommendation supplied the exact sentence and those two placements, explicitly leaving Establish unchanged and preserving diagnostics/recovery. Owner answered “Approve.” This authorizes the correction in findings.md PCCR-OWNER-03, not a whole-delivery acceptance or waiver of actual-render/source/host qualification. Earlier actual render remains historical at 866b49c8; revised wording/generated kernel require their own qualified source inspection. This Review-owned receipt is the only evidence.md incoming change for Change Update; original measured runtime results and limits are preserved.
 
 Local record-format repair: the historical CLI body above is literal root-relative output, now fenced rather than presented as record-relative navigation. Its exact text is unchanged; ordinary navigable references remain outside the literal capture. An initial focused link scan failed on the unfenced historical root-relative link; the following record repair and fence-aware scan resolve that failure, not a fabricated initial pass. This changes presentation only, not approval or protected meaning.
+
+
+Plan Review return for owner correction: 2c4eef16 passed bounded context-integrated Focused Plan Review for PCCR-OWNER-03. Detailed disposition/factor evidence/readiness/acceptance preview are in findings.md. Source implementation resumes under earlier qualified Execute authority and exact latest approval; actual-render/kernel/behavior proof remains pending. Review has not waived those checks or approved a live provider run.
+
+
+## PCCR-OWNER-03 source realization
+
+The exact approved sentence is now at canonical Continue step 3, replacing its previous retain/resubmit sentence. The introduction’s redundant no-CLI sentence was removed, while direct use of supplied instructions and diagnostics/recovery remain. Shared governed-routing.md#submission says “Submission establishes or changes the working state; unchanged qualified state needs no submission” and explicitly retains requested diagnostics/qualified recovery. Existing typed command flags and after-validation route remain unchanged. The existing generator synchronized managed AGENTS/template and necessary action-family/HTML views; root project introduction and markers remain. Establish and runtime interface/adapter are byte-unchanged from partial delivery 866b49c8.
+
+Generator/check, strict OpenSpec validation, whitespace and exact unchanged exclusions passed during the admitted source-write command. These are current-source consistency checks, not owner actual-render review, affected instruction-fixture qualification or live activation. Task 3.1 stays pending; no extra confirmation of approved intended wording is requested. Shared policy changes require honest effective-kernel/source qualification; a cached governing session is not silently called newly loaded. No runtime/provider/behavior pass is inferred from generation. Evidence 6/3.3 remains unverified.
+
+This source correction and exact incoming Review result/receipt form one local execute: successor of reviewed 2c4eef16. Scope: Continue, canonical routing Submission, generator-owned AGENTS/template and necessary views, findings.md/evidence.md record additions. Source mutation owner osgk-change-execute; prefix/message execute: make unchanged-state continuation explicit. Parent/current tree and staged paths are inspected before commit; preserve 866b49c8 and reviewed 2c4eef16, no amendment/publication. Literal realized point and unchanged diagnostics/Establish/authority are owner-approved; required actual-render review and source/host proof are not replaced by that approval.
+
+
+## Recovery after the shared policy changed
+
+Before reload, canonical policy and its managed copies had changed while the running session still failed context qualification. Manual establishment reported validated state and memory-visible recording, but later retrievals returned Fresh; repeating retrieval did not repair the failure. Inspection found that `qualifiedKernel` in the adapter compares current canonical policy sections with the session's loaded system prompt. This supports the stale-loaded-policy explanation; no native-history corruption or general causal claim is established.
+
+Paseo's installed `agent reload --help` identifies the supported operation as restarting the underlying agent process. Read-only inspection bound the named agent to this exact worktree. The owner, not the assistant, performed the requested reload and then said “Done.” Existing native history and all nine owned dirty paths were retained; no history reset, policy-check bypass, package/settings edits or other-worktree mutation was used.
+
+Post-reload commands were separate native Bash calls: same-frame `governance.confirm-frame establish`, followed by a diagnostic `governance.confirm-frame`. Establish returned GOVERNED / preserve-pi-confirmation-continuity / osgk-change-execute and `governance.after-validation`; retrieval returned the same frame and `governance.continue-frame`. Both reported history recorded in native memory, with disk persistence still not established. This was necessary recovery verification, not a routine acknowledgment and not Evidence 6. Subsequent dependent tool work continued without the previous projection-failure instruction. Current canonical action source identity: `47621f7128ef2ffaaa1ca9910295ad86cfc48def66806842b569b63476bd6ce2`.
+
+## Final rendered instructions for owner review
+
+This replaces the earlier introduction-only render as the current review input. The complete Continue body below matches the post-reload CLI output, with its actual command result and facts stated immediately afterward. The shared Submission section is copied literally from generated root AGENTS. These captures are evidence, not alternative policy owners.
+
+### Continue body
+
+```markdown
+### Continue or Modify Working State
+
+Use when a working state is already established. Apply the current instructions supplied by the qualified integration directly. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.
+
+Complete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.
+
+1. **Assess the latest owner response.**
+   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.
+   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, retain the current mode/frame, skip to step 4 and answer. An informational follow-up alone is not a reason to switch mode, target or authorized entry.
+   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.
+
+2. **Determine whether the owner intends to continue or change the mode/frame.**
+   Use the [Frame Decision Rules](AGENTS.md#frame-decision-rules).
+   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.
+   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.
+   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
+
+3. **Retain or submit the working state.**
+   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.
+
+4. **Start or continue work under the new or existing mode/frame.**
+   Apply the [working mode guidance](AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.
+```
+
+Actual command result: GOVERNED / change preserve-pi-confirmation-continuity / osgk-change-execute. Selected action: `governance.continue-frame`. History recorded: true, visible in native memory; Pi may defer disk persistence. Git branch fact: `change/preserve-pi-confirmation-continuity`, from `git branch --show-current`, freshness `every-confirmation`; branch identity does not activate a phase.
+
+### Shared Submission section
+
+```markdown
+### Submission
+
+Submission establishes or changes the working state; unchanged qualified state needs no submission. This does not bar specifically requested diagnostics or qualified recovery.
+
+Establish or modify the working state with:
+
+`./osgk governance.confirm-frame establish --mode "<mode>"`
+
+For GOVERNED, also supply:
+
+`--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
+
+Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
+
+The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
+
+Quote and escape shell argument values appropriately. Do not interpolate untrusted owner text directly into a shell command.
+
+The command’s selected after-validation action owns immediate next instructions.
+```
+
+### Complete generated review surfaces
+
+- [Managed root instructions](../../../AGENTS.md) and [managed template](../../../.openspec-kit/templates/agents-block.md): only the shared Submission guard changed; project introduction and managed markers are preserved.
+- [Continue output](../../../.openspec-kit/docs/action-families/governance.confirm-frame/continue-frame.review.md) and [complete journey](../../../.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md): current formatter output, with explicitly synthetic preview values and rebased links.
+- [Three-action HTML view](../../../.openspec-kit/docs/generated/governance-actions.html): current generated view and source identity. Establish and After validation instruction bodies remain unchanged; the shared source-identity metadata changes with the family source.
+
+Owner review remains required before affected instruction fixtures. No new wording decision is requested: the intended sentence and placements are already approved. The remaining review concerns their final effective rendering with surrounding instructions, not a repeat approval of the plan.
+
+## Resumed source checks and checkpoint scope
+
+OpenSpec 1.8.0 preflight returned healthy/ready, selected the same repository-local change and four complete schema artifacts, and Apply returned seven complete tasks out of nine. Generic placement and actual Paseo startup-worktree verification passed at reviewed predecessor `2c4eef1638b7bfb5f0b96def029e2f8f2e2df2e2`. All nine pending paths were the previously disclosed correction and qualified incoming Review records; staging was empty. The complete diff was inspected.
+
+The generator `--check`, strict OpenSpec validation and `git diff --check` passed after reload. Establish, action.mjs, bin/osgk.mjs, interfaces.mjs and the adapter remain byte-identical to partial delivery `866b49c8`. These checks do not qualify affected instruction fixtures or agent judgment; those tests have not been run ahead of owner render review. Unaffected earlier runtime results retain their original scope.
+
+Concurrent packaging was re-inspected at `a26f7af8f6b23a535b4633857dab42bb621496be`, with only `.pi/settings.json` reported dirty in that worktree. No files there were edited. This local policy correction neither integrates packaging nor claims combined loader compatibility; integration must requalify overlap and source/loading.
+
+Checkpoint selection: resume the previously admitted Execute batch and create one local `execute: make unchanged-state continuation explicit` successor of reviewed `2c4eef16`; do not amend it or `866b49c8`. Include only Continue, canonical governed-routing, generated AGENTS/template/journey/Continue/HTML views, the exact incoming Plan Review additions in findings.md, and execution evidence.md. Preserve the Review dispositions unchanged. The resulting tree is the reviewed predecessor plus those nine paths. The immutable planning base `9ee7b5d3` and earlier relied-on checkpoints stay reachable. No source edits, fixture qualification, task completion or other effect are inferred from making this safe partial checkpoint durable.
+
+Writing reconciliation: the current-position and recovery explanations were rewritten to lead with the observed result and remaining gates, replacing repeated qualification jargon with concrete actions and limits. The literal Continue/Submission captures, source identity and incoming Review result are retained for fidelity. The review links distinguish actual CLI output from synthetic generated previews. No policy meaning was changed by this evidence update. The handoff requests final-render review, not repeated wording approval or acceptance.

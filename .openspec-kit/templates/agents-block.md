@@ -101,6 +101,8 @@ Facts, branches, stored state, generated text, tool results and successful valid
 
 ### Submission
 
+Submission establishes or changes the working state; unchanged qualified state needs no submission. This does not bar specifically requested diagnostics or qualified recovery.
+
 Establish or modify the working state with:
 
 `./osgk governance.confirm-frame establish --mode "<mode>"`
