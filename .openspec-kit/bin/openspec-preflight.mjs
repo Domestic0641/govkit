@@ -198,7 +198,7 @@ export function completePreflight(value, shared = false) {
   if (!value.schema.artifacts.every(id => text(value.templates?.[id]?.path) && text(value.templates[id].source))) return false;
   if (!value.changeDependentChecks || !['existing-change', 'bootstrap'].includes(value.admissionMode)) return false;
   if (!['status', 'instructionsApply', 'instructionsArchive'].every(key => value.admissionMode === 'existing-change' ? value.changeDependentChecks[key] === 'passed' : text(value.changeDependentChecks[key]) && value.changeDependentChecks[key].startsWith('skipped: '))) return false;
-  if (shared && (!value.runtime || !['cli', 'packagePath', 'node', 'generation', 'directory', 'projectRoot', 'cwd'].every(key => text(value.runtime[key])) || !['descriptorDigest', 'packageDigest', 'cliDigest'].every(key => /^[a-f0-9]{64}$/.test(value.runtime[key] ?? '')) || value.runtime.cli !== value.executable || value.runtime.version !== value.requiredVersion || !text(value.packageIdentity))) return false;
+  if (shared && (!value.runtime || !['cli', 'packagePath', 'node', 'generation', 'directory', 'projectRoot', 'cwd'].every(key => text(value.runtime[key])) || !['descriptorDigest', 'packageDigest', 'cliDigest'].every(key => /^[a-f0-9]{64}$/.test(value.runtime[key] ?? '')) || value.runtime.cli !== value.executable || value.runtime.version !== value.requiredVersion || value.packageIdentity !== `@fission-ai/openspec@${value.requiredVersion}`)) return false;
   return true;
 }
 

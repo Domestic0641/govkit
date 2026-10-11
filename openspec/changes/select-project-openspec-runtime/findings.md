@@ -1,5 +1,20 @@
 # Execution plan inputs — Windows runtime qualification
 
+## CR-01 — exact shared preflight package identity
+
+Source: owner-supplied external Change Review Stage 1 packet inspecting published checkpoint `4875a6d9934d2a7c6eed77503a2e761eb507ba08`, full delivery base `2a128c3a496da6f481c1c4f9f5d2e58f750f744c`, controlling corrected plan 36fce0df and stable return 17ce6ff5. The advisor performed remote source/evidence assessment, not local Verify, strict validation, host experiments or private-artifact inspection. This is human receipt into local Stage 2, not an internally isolated reviewer run; no Issue transport or closure is involved.
+
+Stage 2 independently confirmed the finding using a fresh genuine shared 1.8.0 preflight report: `completePreflight(report, true)` accepted the actual identity, but also accepted copies carrying `unknown`, `other@1.8.0` and `@fission-ai/openspec@1.14.1`. An initial inline Node attempt failed from PowerShell argument quoting; the stdin-module rerun supplied the actual observations. No wrong-package execution was demonstrated. The producer resolver's independent qualification remains intact.
+
+Disposition: **accept / local implementation correction; blocking now**. Shared-report admission must require `value.packageIdentity === \`@fission-ai/openspec@${value.requiredVersion}\``. Keep legacy behavior unchanged, including its best-effort unknown identity. No plan, descriptor, receipt, loader, documentation procedure, dependency or roadmap change is needed. Reject broader re-investigation as unnecessary for this confirmed predicate defect.
+
+The owner answered **“Yes”** to the exact correction request: predicate, existing regression tests, findings/evidence records, local checkpoint and automatic return to Change Review. Incoming Review-owned content is this source/disposition/authority record and its associated evidence entry. Execute owns only `.openspec-kit/bin/openspec-preflight.mjs` and `tests/openspec-preflight.test.mjs`; the combined checkpoint adds these two existing record paths. Known dirt is solely that approved batch; no overlap was observed. Preserve published 4875a6d9 and all relied-upon history in a linked execute-prefixed successor.
+
+Accepted external realization: extend existing tests with exact shared identity acceptance, unknown/name/version refusal and legacy compatibility; repeat focused runtime/preflight tests and one genuine receiving-host report. Preserve package installation, caller/installer, Linux/Windows fresh-session, source activation and all failed/skipped/waived evidence where their source and assumptions are unchanged. Reopen broader selection claims only for an observed wrong-package invocation, fallback or identity contradiction. Completion requires rejection of false shared identities, genuine 1.8.0 success, legacy compatibility and bounded local review return. No acceptance is inferred.
+
+External whole-delivery conclusions are retained as source-level advisory support: resolver/preparer/direct callers/native Pi boundary/updater/payload/docs are coherent; staging/writer controls are necessary for shared-store safety; Codex bare calls deliberately retain legacy 1.8.0 rather than automatic shared binding. Automated Evidence 1–6 is supported within recorded conditions except this now-corrected AE2 admission gap. AE3 does not establish an independently reproduced Linux full installer transaction. Host evidence remains producer-observed, with no private scratch replay or general tamper/crash-safety claim. Retain Findings 1–2, disposable-only 1.14.1, task 8.5 and restart waivers, separate extension-activation authority, Item 1 Active and untouched Items 2–5. Two Human Acceptance decisions remain pending. The correction return and final readiness disposition belong in evidence.md.
+
+
 ## Review Finding 1: Clarify whether PowerShell may qualify store ACLs
 
 ### Source and admission
