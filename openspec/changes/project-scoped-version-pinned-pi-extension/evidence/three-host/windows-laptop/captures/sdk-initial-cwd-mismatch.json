@@ -1,0 +1,143 @@
+{
+  "cwd": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+  "agentDir": "C:/Dev/osgk-task-7-2-1a6f4eed/agent",
+  "piVersion": "0.85.1",
+  "explicitPaths": [
+    "C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-ybNQAS\\paseo-integration.mjs"
+  ],
+  "inlineBuiltins": [
+    {
+      "name": "llama.cpp",
+      "hidden": true
+    }
+  ],
+  "extensions": [
+    {
+      "path": "C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-ybNQAS\\paseo-integration.mjs",
+      "resolvedPath": "C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-ybNQAS\\paseo-integration.mjs",
+      "sourceInfo": {
+        "path": "C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-ybNQAS\\paseo-integration.mjs",
+        "source": "cli",
+        "scope": "temporary",
+        "origin": "top-level"
+      },
+      "handlers": [
+        [
+          "session_start",
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "message_end",
+          [
+            null
+          ]
+        ],
+        [
+          "message_start",
+          [
+            null
+          ]
+        ],
+        [
+          "turn_end",
+          [
+            null
+          ]
+        ]
+      ],
+      "tools": [],
+      "messageRenderers": [],
+      "entryRenderers": [],
+      "commands": [
+        "paseo_capture_entries",
+        "paseo_tree"
+      ],
+      "flags": [],
+      "shortcuts": [],
+      "hooks": [
+        "session_start",
+        "message_end",
+        "message_start",
+        "turn_end"
+      ]
+    },
+    {
+      "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\scripts\\observer.ts",
+      "resolvedPath": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\scripts\\observer.ts",
+      "sourceInfo": {
+        "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\scripts\\observer.ts",
+        "source": "local",
+        "scope": "user",
+        "origin": "top-level"
+      },
+      "handlers": [
+        [
+          "session_start",
+          [
+            null
+          ]
+        ],
+        [
+          "before_provider_request",
+          [
+            null
+          ]
+        ],
+        [
+          "tool_execution_end",
+          [
+            null
+          ]
+        ],
+        [
+          "agent_end",
+          [
+            null
+          ]
+        ]
+      ],
+      "tools": [],
+      "messageRenderers": [],
+      "entryRenderers": [],
+      "commands": [],
+      "flags": [],
+      "shortcuts": [],
+      "hooks": [
+        "session_start",
+        "before_provider_request",
+        "tool_execution_end",
+        "agent_end"
+      ]
+    },
+    {
+      "path": "<inline:llama.cpp>",
+      "resolvedPath": "<inline:llama.cpp>",
+      "sourceInfo": {
+        "path": "<inline:llama.cpp>",
+        "source": "inline",
+        "scope": "temporary",
+        "origin": "top-level"
+      },
+      "handlers": [],
+      "tools": [],
+      "messageRenderers": [],
+      "entryRenderers": [],
+      "commands": [
+        "llama"
+      ],
+      "flags": [],
+      "shortcuts": [],
+      "hidden": true,
+      "hooks": []
+    }
+  ],
+  "errors": [
+    {
+      "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi\\extensions\\osgk.ts",
+      "error": "Failed to load extension: bundled-extension-source-mismatch"
+    }
+  ]
+}
