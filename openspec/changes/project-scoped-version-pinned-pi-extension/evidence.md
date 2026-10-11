@@ -565,3 +565,11 @@ No runtime code or installed document is mutated during planning. The shared
 floor comparison, v4 coordinated protocol and dedicated agent runbook remain
 the minimum complete correction; there is no registry, automatic updater,
 provider wrapper, compatibility matrix or migration framework.
+
+## Minimum-policy Plan Review result
+
+Reviewed immutable plan 811f57d23d1b838405322b9ef58a1aca4d6451c2 after preserving bba4f89d and original 7b4b5867. Fresh OpenSpec preflight returned ready, exact version 1.8.0 and healthy doctor at bba4f89d. Actual-session Paseo verification passed at full 811f57d2 identity with actual cwd/branch matching and a clean tree. An initial short-hash helper invocation returned checkpoint-mismatch; using the full immutable identity resolved the argument mismatch without changing placement or bypassing the helper.
+
+Independent Show inventory: 22 operations across seven capability children, 11 ADDED / 3 MODIFIED / 8 REMOVED; all accepted MODIFIED scenario sets retained and REMOVED counterparts verified. Strict validation and whitespace checks passed. Apply readiness: 27 total / 15 historical completed / 12 pending. Complete design/draft/transition and affected-delta inspection found no remaining blocking plan defect after one bounded coherence correction. No product test, resource factory, Pi session, settings/trust change, package acquisition, global effect or cleanup occurred in this planning/review run.
+
+Stable plan is not implemented compatibility or loaded-host evidence. Existing runtime is still exact Pi 0.84.4. Corrected execution requires one exact source/test/documentation authority qualification, and task 6.1 requires concrete disposable-host effects qualification. No Human Acceptance, completion, archive, publication or roadmap effect.
