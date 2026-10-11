@@ -679,3 +679,10 @@ targets retain exact provenance, risk/authority boundaries, process limitations,
 sequential handoffs and unchanged delta applicability. No review configuration
 was invented or isolated reviewer dispatched. One update-prefix record successor
 preserves the substantively reviewed planning checkpoint before handoff preparation.
+
+
+## Reviewer availability correction — authority and proof boundary
+
+The owner chose `gpt-6.1-sol`, reasoning `low`, for the Linux contained-review operational check and directed removal of arbitrary OSGK reviewer-model limits. After the exact correction briefing, the owner replied “Approve”. This authorizes removal of the artificial model-name list from the adapter and canonical profile guidance, while retaining provider/authentication, reasoning validation, repository-read containment, runtime identity checks and cleanup; Update → Plan Review → Execute → originating Review; and a corrected product checkpoint followed by resumed Linux qualification and published evidence/handoffs before Windows proceeds. Existing host effect and practical budget authority remains; no production rollout, acceptance, archive, main merge, broader provider support or new reviewer framework is authorized.
+
+Inspected local adapter: STAGE_1_MODELS has four hardcoded IDs and assertInput rejects gpt-6.1-sol before ModelRuntime.getModel. Existing native lookup independently refuses unavailable models. Linux receipt 83cd8fcda1c3de5500470175cb63f5b1e68d0f4a records installation/SDK proof only at the original product and zero model calls. Its cleanup succeeded and owner state was preserved. No corrected runtime or model result is claimed by this planning record. Writing reconciliation covers proposal, design, governed-review scenario, tasks, planning context, this receipt and findings: concrete available/unavailable behavior and exact authority replace matrix wording; preserved safeguards and historical-source limits remain explicit.

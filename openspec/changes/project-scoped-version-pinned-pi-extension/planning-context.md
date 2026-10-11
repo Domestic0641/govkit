@@ -333,3 +333,10 @@ approval covers Update -> Plan Review -> handoff preparation/publication;
 mutation surfaces are these existing planning/record files plus later host
 handoffs; excluded effects are unspecified local host/model/trust/package/session
 operations, production upgrades, acceptance, completion, main merge and release.
+
+
+## Reviewer availability correction authority and realization
+
+The owner chose `gpt-6.1-sol`, reasoning `low`, for the Linux contained-review operational check and directed removal of arbitrary OSGK reviewer-model limits. After the exact correction briefing, the owner replied “Approve”. This authorizes removal of the artificial model-name list from the adapter and canonical profile guidance, while retaining provider/authentication, reasoning validation, repository-read containment, runtime identity checks and cleanup; Update → Plan Review → Execute → originating Review; and a corrected product checkpoint followed by resumed Linux qualification and published evidence/handoffs before Windows proceeds. Existing host effect and practical budget authority remains; no production rollout, acceptance, archive, main merge, broader provider support or new reviewer framework is authorized.
+
+Plan-relative baseline: the fixed model list duplicates existing native availability validation and excludes the owner-selected available runtime by name. Remove that duplicate selection restriction, keeping the existing runtime lookup and safety boundary; adding just another hardcoded name would retain the arbitrary restriction. No new adapter, model catalogue, controller or provider route is needed. Exact realization and writing/proof targets are design.md “Reviewer selection follows the active harness”; delivery tasks are group 8. Same-context rewrite materially simplified the approval and realization passages around exact selection → runtime lookup → refusal or contained execution; permission, provenance, source-freeze and evidence consequences are preserved.

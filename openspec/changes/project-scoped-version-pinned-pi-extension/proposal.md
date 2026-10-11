@@ -130,3 +130,10 @@ model choice before operation. Human Acceptance follows the combined return to
 Change Review. The approved sequence is Update -> Plan Review -> prepare/publish
 three host handoffs; actual observations require receiving Execute admission and
 local operational authority. Completion/release/rollout remain separate.
+
+
+## Approved reviewer availability correction
+
+The owner chose `gpt-6.1-sol`, reasoning `low`, for the Linux contained-review operational check and directed removal of arbitrary OSGK reviewer-model limits. After the exact correction briefing, the owner replied “Approve”. This authorizes removal of the artificial model-name list from the adapter and canonical profile guidance, while retaining provider/authentication, reasoning validation, repository-read containment, runtime identity checks and cleanup; Update → Plan Review → Execute → originating Review; and a corrected product checkpoint followed by resumed Linux qualification and published evidence/handoffs before Windows proceeds. Existing host effect and practical budget authority remains; no production rollout, acceptance, archive, main merge, broader provider support or new reviewer framework is authorized.
+
+Evidence 4 additionally checks an available model outside the former list, unavailable exact-ID refusal and malformed input refusal, retaining all existing non-model safeguards. Evidence 5–6 must use the corrected product checkpoint; the original Linux SDK/install receipt remains historical proof at its recorded source. Human Acceptance remains pending for the final combined result.

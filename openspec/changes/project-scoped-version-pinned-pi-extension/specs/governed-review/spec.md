@@ -23,6 +23,11 @@ Automatic isolation SHALL use exactly one sanctioned validated mechanism of the 
 - **WHEN** Preflight selects context-integrated Stage 1
 - **THEN** no producer lookup, reviewer question or isolated dispatch occurs
 
+#### Scenario: A runtime-available reviewer is outside a historical model list
+- **WHEN** the owner selects an exact reviewer model exposed by the active sanctioned harness, including a model absent from an older OSGK model-name list
+- **THEN** OSGK validates native runtime availability and the existing reasoning/provider/isolation contract without imposing a separate model-name allowlist
+- **AND** unavailable or unhonorable exact choices stop without substitution, while selection, requested and actual runtime facts remain distinct
+
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan has a still-supported explicit pair
 - **THEN** dispatch uses that pair without reconfirmation and records its plan/checkpoint provenance

@@ -217,9 +217,8 @@ handoffs and publication to the existing change branch. This changes required
 proof, not product behavior or acceptance of unknown host effects.
 
 Test the reconciled packaging and accepted confirmation-continuity implementation
-together. Candidate product baseline is 35bc1574af790b0c15a16c9148d6a0681b865fb2,
-containing main 339ddb72 and Windows return eebd8368. Later plan/evidence commits
-must not change product bytes. Record the exact received checkpoint and product
+together. Original candidate product baseline was 35bc1574af790b0c15a16c9148d6a0681b865fb2,
+containing main 339ddb72 and Windows return eebd8368. The approved “Reviewer selection follows the active harness” correction below supersedes this baseline for future observations with its exact corrected Execute successor; ordinary plan/evidence commits must not change product bytes. Record the exact received checkpoint and product
 hashes before observations. Do not silently switch to main, a release tag or a
 newer implementation. If correction changes product bytes, return through owning
 Review/Execute or Update as applicable; repeat only affected observations and
@@ -333,3 +332,14 @@ It does not convert historical cutover or continuity smoke into new-product proo
 Human Acceptance 1–2 remain pending for the reconciled result after all three
 required observations and originating Change Review. No release, archive, main
 merge, rollout or designated production-host upgrade is authorized by this plan.
+
+
+## Reviewer selection follows the active harness
+
+The owner chose `gpt-6.1-sol`, reasoning `low`, for the Linux contained-review operational check and directed removal of arbitrary OSGK reviewer-model limits. After the exact correction briefing, the owner replied “Approve”. This authorizes removal of the artificial model-name list from the adapter and canonical profile guidance, while retaining provider/authentication, reasoning validation, repository-read containment, runtime identity checks and cleanup; Update → Plan Review → Execute → originating Review; and a corrected product checkpoint followed by resumed Linux qualification and published evidence/handoffs before Windows proceeds. Existing host effect and practical budget authority remains; no production rollout, acceptance, archive, main merge, broader provider support or new reviewer framework is authorized.
+
+Replace the adapter STAGE_1_MODELS membership test with validation that the supplied model ID is a nonempty exact string without surrounding whitespace. The existing ModelRuntime.getModel(openai-codex, exact ID) remains authoritative for Pi availability; an unavailable model stops with required-model-unavailable, without substitution or acquisition. Keep the existing low/medium/high/xhigh reasoning guard and all authentication, child settings, fixed packet/cwd/tools, source/protocol, deadline/cancellation, output/runtime checks and disposal. Codex profile guidance refers to choices actually exposed by the active sanctioned harness; no OSGK model-name list or producer-derived default is added. Actual unavailable or unhonorable choices still stop. The owner-selected Linux operational reviewer is gpt-6.1-sol/low; this does not select a later lifecycle/external reviewer.
+
+Canonical writing targets: .openspec-kit/standards/isolated-agent-profiles.md Supported Codex choices and Qualified Pi choices; directly stale model-matrix wording in .openspec-kit/docs/openspec-integration.md; docs/testing.md only where needed to explain changed selector proof. Preserve other profile/selection rules and historical records. Implementation target is .openspec-kit/pi/package/extensions/index.ts and focused existing tests/pi-isolated-review.test.mjs. Tests use a native-runtime availability fixture for gpt-6.1-sol and another nonlisted ID; reject unavailable/blank/whitespace IDs, invalid reasoning and runtime substitution. Reuse unchanged containment/auth/deadline/disposal cases.
+
+The old frozen product 35bc1574af790b0c15a16c9148d6a0681b865fb2 is retained as the predecessor, superseded for future three-host observations only by the exact corrected Execute successor qualified by originating Review. Record its full SHA and managed hashes in the host receipt and each published handoff before Windows observation. Repeat affected installation/loading/native/reviewer observations against that corrected candidate; do not relabel original Linux receipt 83cd8fcd or historical Windows observations. All three tasks remain open until their full corrected-source proof exists. No whole deterministic matrix or legacy administration is newly required.

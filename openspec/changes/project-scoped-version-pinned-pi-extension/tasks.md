@@ -71,3 +71,10 @@ All 27 prior tasks remain complete in their recorded conditions. The three new
 host observations are pending, so delivery and combined acceptance readiness are
 reopened only for this owner-approved added proof. Historical acceptance remains
 authentic for its predecessor, not acceptance of these future observations.
+
+
+## 8. Reviewer availability correction before resuming host proof
+
+- [ ] 8.1 Implement design.md “Reviewer selection follows the active harness” in the bundled adapter and focused existing Pi tests: remove the model-name list, validate exact nonempty IDs, reuse native runtime availability refusal, accept gpt-6.1-sol and a nonlisted runtime fixture, and preserve reasoning/auth/containment/runtime/deadline/disposal safeguards (Automated Evidence 4).
+- [ ] 8.2 Reconcile the canonical profile standard and directly stale runtime integration wording with design.md’s writing targets; owner selects actual active-harness choices, no artificial model list or substitution. Update existing test rationale if affected and preserve other selection/authority rules.
+- [ ] 8.3 Freeze the exact corrected Execute successor and hashes after originating correction review; publish revised three-host handoffs naming that candidate and Linux gpt-6.1-sol/low operational selection. Preserve original receipts and repeat affected host proof only against the corrected candidate before advancing Windows (Automated Evidence 5–6).

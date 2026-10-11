@@ -716,3 +716,10 @@ Change Review; no prior approval is erased or promoted into rollout authority.
 No blocking plan defect or further correction batch. Owner approved handoff
 preparation/publication after stable review, not unspecified live tests. Proceed
 with that exact support task; receivers qualify Execute and local effects.
+
+
+## PSP-OWNER-MODEL-AVAILABILITY — qualified correction
+
+The owner chose `gpt-6.1-sol`, reasoning `low`, for the Linux contained-review operational check and directed removal of arbitrary OSGK reviewer-model limits. After the exact correction briefing, the owner replied “Approve”. This authorizes removal of the artificial model-name list from the adapter and canonical profile guidance, while retaining provider/authentication, reasoning validation, repository-read containment, runtime identity checks and cleanup; Update → Plan Review → Execute → originating Review; and a corrected product checkpoint followed by resumed Linux qualification and published evidence/handoffs before Windows proceeds. Existing host effect and practical budget authority remains; no production rollout, acceptance, archive, main merge, broader provider support or new reviewer framework is authorized.
+
+Active unfinished Execute preserves the plan-changing input for originating Plan Review Stage 2. Human feedback/direction, bounded correction, no roadmap effect. Disposition: accept as protected-plan correction, not guard bypass or a product fix under the old plan. Affected/preserved surfaces, tasks, docs and proof are carried at full execution fidelity in design.md “Reviewer selection follows the active harness”. Minimum-sufficiency comparison retains the existing native model registry lookup and removes the redundant OSGK name list. Incoming Review-owned scope is only this disposition and evidence.md’s matching receipt. Route Change Update → Plan Review before exact approved implementation, then originating correction review and resumed Linux task 7.1. No external combined-evidence review is performed here.
