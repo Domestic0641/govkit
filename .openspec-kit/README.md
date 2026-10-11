@@ -17,7 +17,7 @@ The Kit uses Git and OpenSpec to maintain project records and governed changes.
 - A Git repository with a committed baseline and an identifiable GitHub remote.
 
 **For automatic Governance guidance in Pi:**
-- The compatible Pi runtime (currently qualified against Pi 0.84.4).
+- Stable Pi 0.84.4 or newer with compatible required integration interfaces.
 - The project-bundled OSGK Pi extension, actually loaded from the intended Kit.
 - Project trust, a compatible project protocol and successful qualification of the actual session environment.
 
@@ -45,14 +45,15 @@ You do not need to learn the internal action commands before requesting work.
 
 ## Install, upgrade or maintain
 
-- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
+- [Pi integration: agent qualification and legacy transition](docs/pi-integration-agent.md)
+- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and start Pi in the project.
 - [Pi extension](pi/package/README.md) — understand automatic Governance delivery, web-free isolated Stage 1 reviews and progress guidance.
 - [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 
 Kit installation supplies the local Pi entry and compatible implementation.
 It does not prove loading or automatically authorize project work, trust
 changes, session replacement or publication. Legacy separately installed OSGK
-selections need the controlled transition in the installation guide. Optional
+selections need the controlled transition in the agent integration runbook. Optional
 web tooling remains independently selected and project-owned.
 
 ## Technical references

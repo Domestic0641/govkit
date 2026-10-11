@@ -9,7 +9,7 @@ import {instructionSection,instructionPresent,readInstructionSource} from '../.o
 import {ABSOLUTE_PATH_PATTERN,isAbsoluteIdentity} from '../.openspec-kit/lib/agent-action-runtime/paths.mjs';
 import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
 import {verifiedInputRejection,establishmentInputError,writeActionCliFailure} from '../.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
-import {nativeContext,PI_VERSION} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
+import {nativeContext,MINIMUM_PI_VERSION} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 
 test('repository checkout policy overrides autocrlf and preserves binary bytes',async()=>{
  const attributes=await readFile(new URL('../.gitattributes',import.meta.url),'utf8');
@@ -105,9 +105,12 @@ test('unbound parser refusal stays ordinary diagnostic, not proof of native cont
 });
 
 test('native context accepts absolute session paths but still verifies worktree',async()=>{
- const context={schema:'osgk-pi-action-context/v1',piVersion:PI_VERSION,sessionId:'test',headerId:'test',toolCallId:'call',sessionFile:String.raw`C:\sessions\test.jsonl`,cwd:process.cwd(),leafId:null,ancestors:[],eventReason:'test',forceFreshContext:false,history:null,paseoAgent:null};
+ const context={schema:'osgk-pi-action-context/v1',piVersion:MINIMUM_PI_VERSION,sessionId:'test',headerId:'test',toolCallId:'call',sessionFile:String.raw`C:\sessions\test.jsonl`,cwd:process.cwd(),leafId:null,ancestors:[],eventReason:'test',forceFreshContext:false,history:null,paseoAgent:null};
  const env=()=>({OSGK_PI_ACTION_CONTEXT:JSON.stringify(context)});
  assert.equal((await nativeContext(process.cwd(),env())).verified,true);
+ for(const version of ['0.85.1','1.0.0']) {context.piVersion=version;const actual=await nativeContext(process.cwd(),env());assert.equal(actual.verified,true);assert.equal(actual.piVersion,version);}
+ for(const version of ['0.84.3','0.84.4-rc.1','malformed']) {context.piVersion=version;assert.equal((await nativeContext(process.cwd(),env())).verified,false);}
+ context.piVersion='0.85.1';
  context.sessionFile='relative.jsonl';
  assert.equal((await nativeContext(process.cwd(),env())).verified,false);
  context.sessionFile='/tmp/session.jsonl';context.cwd='missing-worktree';

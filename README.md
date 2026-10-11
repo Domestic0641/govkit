@@ -103,7 +103,7 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
    approved removal of that global base**. Without its base, Pi 0.84.4 can acquire
    a project-local package despite `autoload:false`. Do not uninstall a global
    release needed by other projects. Use the
-   [controlled legacy transition](.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension)
+   [controlled legacy transition](.openspec-kit/docs/pi-integration-agent.md)
    for exact inventory, dependent-project disposition and grouped approval.
    For a deliberately isolated approved test, `pi --no-extensions -e ./.pi/extensions/osgk.ts`
    selects the same entry for that run; it does not prove ordinary discovery.
@@ -119,7 +119,7 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
 
 These are setup instructions, not authorization for installation, trust changes, new sessions, source mutation, host/model testing, or activation. In particular, **the extension's custom Pi history records are useful context only**; they grant no cross-worktree permission and cannot make an edited source safe for a governing session.
 
-For normal consumer installation use the [canonical install-or-upgrade guide](.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension). For manual confirmation/recovery and the OSGK record types in Pi history, use [Working mode confirmation](.openspec-kit/docs/governance-confirmation.md).
+For normal consumer installation use the [canonical install-or-upgrade guide](.openspec-kit/docs/install-or-upgrade.md#start-pi-in-the-project). For manual confirmation/recovery and the OSGK record types in Pi history, use [Working mode confirmation](.openspec-kit/docs/governance-confirmation.md).
 
 OSGK supplies no web tools or web runtime dependency. Independently selected
 research extensions remain project-owned and are never automatically passed

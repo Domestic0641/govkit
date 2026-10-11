@@ -2,6 +2,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { MINIMUM_PI_VERSION, isSupportedPiVersion } from "../../../lib/pi-version.mjs";
 import { inspectBundledSource } from "../../../lib/pi-bundled-source.mjs";
 import {
   createAgentSession,
@@ -15,8 +16,8 @@ import {
 import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
-const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v3";
-const PROTOCOL_REVISION = "osgk-bundled-review-v3";
+const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v4";
+const PROTOCOL_REVISION = "osgk-bundled-review-v4";
 const TIMEOUT_MS = 600_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
@@ -57,13 +58,13 @@ async function assertCompatibleProject(cwd: string) {
   } catch {
     throw new Error("compatible-osgk-protocol-unavailable");
   }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER) {
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER || protocol?.minimumPiVersion !== MINIMUM_PI_VERSION || protocol?.piVersion !== undefined) {
     throw new Error("incompatible-osgk-protocol");
   }
   if (!Array.isArray(protocol.profiles) || protocol.profiles.length !== Object.keys(PROFILES).length || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
     throw new Error("incompatible-osgk-profiles");
   }
-  if (VERSION !== protocol.piVersion) throw new Error("unsupported-pi-version");
+  if (!isSupportedPiVersion(VERSION)) throw new Error("unsupported-pi-version");
   if (realpathSync(fileURLToPath(import.meta.url)) !== realpathSync(resolve(cwd, protocol.extension.source))) {
     throw new Error("bundled-extension-source-mismatch");
   }
@@ -511,7 +512,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         const manager = ctx.sessionManager;
         let envelope: any;
         try { envelope = await envelopeFor(ctx, {toolCallId}); } catch { envelope = null; }
-        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && version === "0.84.4";
+        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && isSupportedPiVersion(version);
         const native = createBashTool(ctx.cwd, {spawnHook: spawn => {
           const env = {...spawn.env};
           delete env.OSGK_PI_ACTION_CONTEXT;

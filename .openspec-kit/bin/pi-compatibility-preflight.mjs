@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { findExecutable, spawnPortableCommand } from './openspec-preflight.mjs';
+import { MINIMUM_PI_VERSION, isSupportedPiVersion } from '../lib/pi-version.mjs';
 import { BUNDLED_ENTRY, BUNDLED_SOURCE, inspectBundledSource } from '../lib/pi-bundled-source.mjs';
 
 const LEGACY_SOURCE = /^(?:git:)?(?:github\.com\/|https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)Domestic0641\/openspec-governance-kit(?:\.git)?(?:@[^\s]+)?$/u;
@@ -83,9 +84,9 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), agentDir, ru
   let protocol;
   try { protocol = JSON.parse(await readFile(resolve(cwd, '.openspec-kit/config/pi-isolated-review-protocol.json'), 'utf8')); }
   catch { return result('indeterminate', null, 'compatible-osgk-protocol-unavailable', cwd); }
-  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v3' || protocol.contractRevision !== 'osgk-bundled-review-v3'
+  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v4' || protocol.contractRevision !== 'osgk-bundled-review-v4'
     || protocol.extension?.entry !== BUNDLED_ENTRY || protocol.extension?.source !== BUNDLED_SOURCE || protocol.plugin !== undefined
-    || protocol.piVersion !== '0.84.4' || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])) {
+    || protocol.minimumPiVersion !== MINIMUM_PI_VERSION || protocol.piVersion !== undefined || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])) {
     return result('indeterminate', protocol, 'compatible-osgk-protocol-invalid', cwd);
   }
   let command = 'pi', versionRun = run(command, ['--version'], { cwd, encoding: 'utf8' });
@@ -96,7 +97,7 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), agentDir, ru
   }
   if (versionRun.status !== 0) return result('indeterminate', protocol, 'pi-version-unavailable', cwd);
   const piVersion = String(versionRun.stdout ?? '').trim();
-  if (piVersion !== protocol.piVersion) return result('indeterminate', protocol, 'pi-version-mismatch', cwd, piVersion);
+  if (!isSupportedPiVersion(piVersion)) return result('indeterminate', protocol, 'pi-version-ineligible', cwd, piVersion);
   let sourceIdentity;
   try { sourceIdentity = await inspectBundledSource(cwd); }
   catch (error) { return result('indeterminate', protocol, error.code === 'ENOENT' ? 'bundled-resource-missing' : error.message, cwd, piVersion); }
@@ -108,15 +109,15 @@ export async function inspectPiCompatibility({ cwd = process.cwd(), agentDir, ru
 }
 
 function result(status, protocol, reason, cwd, piVersion = null) {
-  return { schema: 'osgk-pi-compatibility-preflight/v2', status, reason, piVersion, requiredPiVersion: protocol?.piVersion ?? null,
+  return { schema: 'osgk-pi-compatibility-preflight/v3', status, reason, piVersion, minimumPiVersion: protocol?.minimumPiVersion ?? null,
     protocolRevision: protocol?.contractRevision ?? null, cwd, intended: protocol?.extension ?? null,
     loading: 'unobserved', trust: 'unobserved', nativeIntegration: 'unobserved', instruction: null,
-    transitionGuide: '.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension' };
+    transitionGuide: '.openspec-kit/docs/pi-integration-agent.md' };
 }
 
 export function renderPiCompatibility(value) {
   if (value.status === 'skipped') return 'Pi extension check skipped: Pi is unavailable. Automatic integration is unqualified.';
-  if (value.status === 'prepared') return 'Pi extension bundled source is prepared; actual loading, trust and native integration remain unobserved. Follow the canonical setup guide; no separate OSGK package installation is required.';
+  if (value.status === 'prepared') return 'Pi extension bundled source is prepared; actual loading, trust and native integration remain unobserved. Follow the agent integration guide to qualify startup.';
   if (value.status === 'action-required') return 'Pi extension bundled source is prepared, but identified legacy selections need bounded disposition before trusted startup. Follow the canonical legacy transition; this check changes no packages, settings, trust or sessions.';
   return `Pi extension compatibility could not be determined: ${value.reason ?? 'unknown'}. No package action or loaded-state claim is made.`;
 }

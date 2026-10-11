@@ -111,13 +111,13 @@ instructions.
 
 Pi compatibility is separate from OpenSpec source-tool selection. Keep
 `selectedTools: ["codex"]`; do not duplicate generated or Governance Kit skills
-into `.pi/skills`. Automatic Pi Stage 1 requires Pi 0.84.4, approved project
+into `.pi/skills`. Automatic Pi Stage 1 requires stable Pi 0.84.4 or newer with compatible interfaces, approved project
 trust, ready `openai-codex` authentication and one actually loaded compatible
 project-bundled extension. Intended source is qualified by consumer managed
 integrity or the exact documented source-development route, not a universal
 missing-state bypass. File preparation is not loading or session proof.
 
-Follow the [canonical Pi setup and legacy transition](install-or-upgrade.md#configure-the-pi-extension).
+Follow the [agent Pi qualification and legacy transition](pi-integration-agent.md).
 Toolkit installation manages the local entry/source but changes no Pi packages,
 credentials, trust, global settings or running sessions. Stage 1 retains the
 supported owner-selected model/reasoning matrix and only repository-read tools;

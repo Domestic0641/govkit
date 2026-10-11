@@ -26,7 +26,7 @@ integrated target when already current). Optional diagnostic failure does not
 undo a successful Kit checkpoint. Reports distinguish prepared source and
 conditional legacy selections from actual loading, trust and native binding.
 They change no Pi packages, settings or running sessions; follow the
-[canonical setup/transition](../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
+[agent qualification/transition](../.openspec-kit/docs/pi-integration-agent.md).
 
 ## Current-state authority
 

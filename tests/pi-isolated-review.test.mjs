@@ -107,7 +107,7 @@ test('Pi exposes only the canonical Stage 1 selector matrix', () => {
   assert.doesNotMatch(source, /const FRESH_READER/u);
   assert.doesNotMatch(source, /Fresh Reader|fresh-reader/u);
   assert.doesNotMatch(source, /customTools:|registerMainWebTools|web_search|web_read/u);
-  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v3"/u);
+  assert.match(source, /PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol\/v4"/u);
 });
 
 test('Pi registers native Bash and isolated review without web', async () => {
@@ -163,9 +163,9 @@ test('bundled project protocol exposes one exact native boundary', () => {
   assert.equal(packageManifest.pi, undefined);
   assert.equal(protocol.plugin, undefined);
   assert.deepEqual(protocol.extension, { entry: '.pi/extensions/osgk.ts', source: '.openspec-kit/pi/package/extensions/index.ts' });
-  assert.equal(protocol.piVersion, '0.84.4');
-  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v3');
-  assert.equal(protocol.contractRevision, 'osgk-bundled-review-v3');
+  assert.equal(protocol.minimumPiVersion, '0.84.4');
+  assert.equal(protocol.schema, 'osgk-pi-isolated-review-protocol/v4');
+  assert.equal(protocol.contractRevision, 'osgk-bundled-review-v4');
   assert.deepEqual(protocol.profiles, ['stage-1-reviewer']);
   assert.deepEqual(compatibility.selectedTools, ['codex']);
 });
@@ -270,7 +270,7 @@ test('bundled source separates source development from consumer integrity', asyn
   assert.equal(development.loading, 'unobserved');
 
   const root = await mkdtemp(join(tmpdir(), 'osgk-pi-consumer-'));
-  const paths = [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, '.openspec-kit/lib/pi-bundled-source.mjs'];
+  const paths = [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   const managedFiles = [];
   for (const path of paths) {
     await mkdir(dirname(join(root, path)), { recursive: true });
@@ -307,7 +307,7 @@ test('bundled source separates source development from consumer integrity', asyn
 
 async function preparedConsumer() {
   const cwd=await mkdtemp(join(tmpdir(),'osgk-pi-preflight-')),agentDir=join(cwd,'agent');
-  const paths=['.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/lib/pi-bundled-source.mjs'];
+  const paths=['.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
   const {sha256,BEGIN_MARKER,END_MARKER}=await import('../.openspec-kit/bin/osgk-updater.mjs');
   const files=[];
   for(const path of paths){const bytes=await readFile(path);await mkdir(dirname(join(cwd,path)),{recursive:true});await writeFile(join(cwd,path),bytes);files.push({path,type:'regular-file',sha256:sha256(bytes),executable:false});}
@@ -326,7 +326,7 @@ test('bundled preflight distinguishes preparation, missing/drifted source, host 
  assert.deepEqual(calls,[['--version']]);assert.deepEqual(JSON.parse(formatPiCompatibility(ready,{structured:true})),ready);
  assert.doesNotMatch(formatPiCompatibility(ready),/pi install|No action required/u);
  const dev=await inspectPiCompatibility({cwd:process.cwd(),agentDir:fixture.agentDir,run});assert.equal(dev.sourceIdentity.kind,'source-development');assert.equal(dev.loading,'unobserved');
- assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.83.0'})})).reason,'pi-version-mismatch');
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.83.0'})})).reason,'pi-version-ineligible');
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:null,error:{code:'ENOENT'}}),resolvePi:async()=>null})).status,'skipped');
  assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:2})})).reason,'pi-version-unavailable');
  await writeFile(join(fixture.cwd,'.openspec-kit/pi/package/extensions/index.ts'),'drift');
@@ -402,3 +402,14 @@ test('bounded inventory reports configured-only trust and unverified clone prese
   await writeFile(join(agentDir,'trust.json'),JSON.stringify({[cwd]:true,other:'invalid'}));
   assert.equal((await inspectLegacyPiSelections({cwd,agentDir})).configuredTrust.status,'indeterminate');
 });
+
+ test('minimum Pi version admits stable later versions but never guesses invalid versions', async () => {
+ const {isSupportedPiVersion}=await import('../.openspec-kit/lib/pi-version.mjs');
+ for(const version of ['0.84.4','0.84.10','0.85.1','1.0.0','10.0.0']) assert.equal(isSupportedPiVersion(version),true,version);
+ for(const version of ['0.84.3','0.83.99','0.84.4-rc.1','0.84.4+build','v0.84.4','0.84','00.84.4','0.84.4 trailing',null]) assert.equal(isSupportedPiVersion(version),false,String(version));
+ const {inspectPiCompatibility}=await import('../.openspec-kit/bin/pi-compatibility-preflight.mjs');const fixture=await preparedConsumer();
+ for(const version of ['0.84.4','0.85.1','1.0.0']) {const result=await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})});assert.equal(result.status,'prepared');assert.equal(result.piVersion,version);assert.equal(result.minimumPiVersion,'0.84.4');assert.equal(result.loading,'unobserved');}
+ for(const version of ['0.84.3','0.84.4-rc.1','malformed']) assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})})).reason,'pi-version-ineligible');
+ const protocolPath=join(fixture.cwd,'.openspec-kit/config/pi-isolated-review-protocol.json');const old={...protocol,schema:'osgk-pi-isolated-review-protocol/v3',contractRevision:'osgk-bundled-review-v3',piVersion:'0.84.4'};delete old.minimumPiVersion;await writeFile(protocolPath,JSON.stringify(old));
+ assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:'0.85.1'})})).reason,'compatible-osgk-protocol-invalid');
+ });

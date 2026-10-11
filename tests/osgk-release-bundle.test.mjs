@@ -149,6 +149,8 @@ test('bundled staged asset binds exact entry, implementation, protocol and guard
   const before=JSON.stringify(manifest);
   assert.equal(await validateBundledPiAsset(manifest,candidateRoot),manifest);
   assert.equal(JSON.stringify(manifest),before,'there is no staged recommendation rewrite');
+    const helper='.openspec-kit/lib/pi-version.mjs';
+    await assert.rejects(()=>validateBundledPiAsset({...manifest,managedFiles:manifest.managedFiles.filter(e=>e.path!==helper)},candidateRoot),/release-source-entry-invalid/u);
   const entry=manifest.managedFiles.find(e=>e.path==='.pi/extensions/osgk.ts');
   assert(entry);assert.equal(entry.executable,false);
   assert(!manifest.managedFiles.some(e=>e.path==='.pi/settings.json'));
@@ -167,10 +169,14 @@ test('bundled source rejects missing entry and mismatched protocol before releas
  const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);return git(['rev-parse','HEAD']);};
  try {
   git(['init','-q']);
-  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs'])write(path,readFileSync(path));
+  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
   const predecessorCommit=commit();git(['tag','v1.0.0']);
   const opts={predecessorTag:'v1.0.0',predecessorCommit,candidateTag:'v2.0.0'};
   assert.equal(validatePiReleaseBinding(root,{...opts,sourceCommit:predecessorCommit}).changed,false);
+  const helper='.openspec-kit/lib/pi-version.mjs';const helperBytes=readFileSync(helper,'utf8');
+  write(helper,helperBytes.replace("'0.84.4'","'0.85.1'"));
+  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
+  write(helper,helperBytes);
   const protocol=JSON.parse(readFileSync(join(root,'.openspec-kit/config/pi-isolated-review-protocol.json')));
   protocol.extension.entry='other.ts';write('.openspec-kit/config/pi-isolated-review-protocol.json',JSON.stringify(protocol));
   assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);

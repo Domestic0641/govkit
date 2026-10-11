@@ -56,7 +56,7 @@ incompatible resources are refused. No independently tagged OSGK plugin or
 staged install recommendation is prepared. Unchanged Pi surfaces still require
 a coherent bundled asset; source preparation is not actual loading proof.
 
-Ordinary consumers follow the [canonical bundled setup and transition](../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
+Ordinary consumers follow the [canonical bundled setup and transition](../.openspec-kit/docs/pi-integration-agent.md).
 Only `.pi/extensions/osgk.ts` is Kit-owned outside the normal payload roots and
 launcher exceptions; `.pi/settings.json` and unrelated resources remain
 project-owned. Startup, native integration, trust and any legacy cutover need

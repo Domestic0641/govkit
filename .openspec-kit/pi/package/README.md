@@ -56,31 +56,26 @@ The extension allows OSGK to maintain **its own custom records inside Pi's exist
 
 OSGK uses Pi's session and tool-call identifiers to connect a record to the activity that produced it. The records support continuity and diagnosis; they do not independently authorize work, replace lifecycle records or prove that an effect succeeded. OSGK does not create a separate permanent session-history database.
 
-The internal connection between OSGK's commands and Pi's session information is sometimes called the *Pi Bridge*. It is built into this extension. You do not install or configure another component called the bridge.
-
 ## Install and load the extension
 
-Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#configure-the-pi-extension) for the canonical procedure.
+Follow [Install or upgrade OSGK](../../docs/install-or-upgrade.md#start-pi-in-the-project) for normal setup. Governing agents use the [integration runbook](../../docs/pi-integration-agent.md) for qualification and legacy transitions.
 
-The installation journey covers:
-- Checking the compatible Pi version and project protocol.
-- Receiving the local entry and compatible implementation with the Kit release.
-- Selecting one extension copy.
-- Granting the appropriate project trust.
-- Checking actual extension loading and supported host behavior.
+The Kit integration installs the discovery entry and matching implementation.
+Start Pi in the intended project and resolve its normal trust prompt. The
+governing agent handles compatibility, loaded-source and session qualification.
 
 Do not load a released copy and a source-development copy of OSGK at the same time.
 
 The thin `.pi/extensions/osgk.ts` entry forwards to the implementation at
-`.openspec-kit/pi/package/extensions/index.ts` in the same checkout. There is
-no separate OSGK package installation or extension tag selection. Kit file
+`.openspec-kit/pi/package/extensions/index.ts` in the same checkout. The Kit release supplies its matching extension.
+Kit file
 installation, trusted loading and qualified Governance delivery are distinct
 results. Legacy global/local selections need the separately authorized
-transition in the canonical guide.
+transition in the agent runbook.
 
 ## Supported environment and qualification
 
-The inspected OSGK protocol pins Pi 0.84.4 and identifies a documented Pi-through-Paseo 0.8.0 qualification route.
+The protocol requires stable Pi 0.84.4 or newer with compatible required interfaces. Paseo is qualified through its actual workspace and startup route; recorded host versions describe individual observations.
 
 Paseo manages workspaces when used; it is not a separate Governance engine or a universal OSGK installation prerequisite.
 
