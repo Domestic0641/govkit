@@ -228,7 +228,7 @@ accepted behavior requires a new governed change.
 
 ## Shared runtime preparation and invocation
 
-The owner-authorized source transition now selects shared OpenSpec 1.8.0; older consumers retain their accepted global 1.8.0 contract. Native Linux and Windows package/SDK checks, Windows installer/recovery observations, and fresh Linux and Windows Pi/Paseo journeys are recorded in the active runtime change. Final cross-host cleanup/retention reconciliation and independent delivery review remain pending; shipping readiness is not established. This guide does not authorize activation in another project or a host extension change.
+The owner-authorized source transition now selects shared OpenSpec 1.8.0; older consumers retain their accepted global 1.8.0 contract. Native Linux and Windows package/SDK checks, Windows installer/recovery observations, and fresh Linux and Windows Pi/Paseo journeys are recorded in the active runtime change. Final cross-host cleanup/retention reconciliation is owner-waived, not passed; independent delivery review remains pending and shipping readiness is not established. This guide does not authorize activation in another project or a host extension change.
 
 For a project declaring `openspec-shared-v1`, `requiredOpenSpecVersion` remains the version authority and `runtimeDescriptor` identifies qualified manifest/lock metadata under the kit config directory. One external generation is reused across matching projects/worktrees; package trees and host receipts are not distributed. Digests cover delivered LF bytes, not platform-rewritten files.
 

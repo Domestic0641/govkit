@@ -12,7 +12,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 
 - **Identity:** `select-project-openspec-runtime`
 - **Status:** Active; first plan initiated in `openspec/changes/select-project-openspec-runtime/`.
-- **Next action:** `change-execute select-project-openspec-runtime` after stable Plan Review and separate execution authority.
+- **Next action:** `change-review select-project-openspec-runtime` for delivered work; task 8.5 is owner-waived, not passed.
 - **Outcome:** Supported invocations use one qualified user-scoped installation per exact version/dependency generation outside checkouts, selected from the project's existing compatibility contract and reused across worktrees. Missing or inconsistent runtimes refuse without global fallback or invocation-time download.
 - **Why first:** Establish independent version selection while actual OSGK and older consumers retain 1.8.0. This is useful before candidate activation.
 - **Dependencies:** Current accepted host/action integration; resolve overlap and exact supported invocation routes during initiation. No new broad feasibility round.
@@ -82,4 +82,4 @@ No runtime installation, source-spec rewrite, change scaffold, implementation, l
 
 ## Review and next action
 
-[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. Item 1 is now Active with a first plan at `openspec/changes/select-project-openspec-runtime/`; its canonical next action is `change-execute select-project-openspec-runtime` after stable Plan Review and separate execution authority. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
+[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. Item 1 is now Active with a first plan at `openspec/changes/select-project-openspec-runtime/`; its canonical next action is `change-review select-project-openspec-runtime` for delivered work; task 8.5 is owner-waived, not passed. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
