@@ -641,3 +641,23 @@ framing was replaced by inspected returned evidence. Exact baselines, failures,
 counts, direct/inferred inventory, skips, cleanup, prior acceptance and separate
 lifecycle authority were preserved. Both durable review targets and the final
 handoff were reconciled; no new protected meaning or permission was added.
+
+
+## Three-host planning approval receipt
+
+Owner “Approve” authorizes the proposed three-host evidence-plan correction,
+renewed Plan Review, three host handoffs and exact same-branch checkpoint
+publication. Prior host testing limits are not waived; tasks 7.1–7.3 add actual
+final-package observations before intended rollout. Preserve 35bc1574 and all
+accepted/Windows/source history. Scope packet and receiving authority are in
+planning-context.md and design.md; no product/delta/roadmap edits are authorized
+or needed. Local host operational/model configuration remains to qualify.
+
+Same-context rewrite: proposal extension, design procedure, task section, planning
+context and these two record passages were rewritten for the owner/host agents.
+The initial broad “test each host” wording was replaced with execution order,
+source freeze, observable results and local grouped approval. Reconciliation
+accounts for all six targets: task detail uses the canonical design locator;
+exact source IDs, flexible apparatus diagnosis, historical evidence, real-model
+versus deterministic claims, sequential commits and no-rollout boundaries remain.
+This rewrite is editorial evidence, not Plan Review or live-test success.

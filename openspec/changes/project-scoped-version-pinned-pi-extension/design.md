@@ -206,3 +206,130 @@ General Research and Decisions, workflow instructions, OpenSpec selection/config
 Tasks use numbered working-result groups, one independently verifiable checkbox per output, inline simplest checks/expected results, and exact local sources. The early loader observation precedes substantial release/updater work; docs/checks are distributed beside owning increments. Incidental syntax, fixture arrangement and commands remain execution choices. Live effects are separately authorized, not extra task-group gates. No delivery checkbox represents review, acceptance, completion, archive, roadmap or release publication.
 
 [Planning context](planning-context.md#accepted-owner-reconciliation) maps all changed accepted requirements and scenario replacements. Explicit REMOVED/ADDED operations retire package/web-specific scenario sets instead of silently omitting scenarios under MODIFIED. Retained non-web obligations are carried into the replacements; the native action owner receives the coordinated minimum-version delta; remaining source/history safeguards stay compatible. Strict validation and direct archive-applicability comparison must agree before the first-plan checkpoint. The complete readiness result and exact mutation packet will be recorded there; Plan Review repeats them independently.
+
+
+## Three-host qualification before immediate rollout
+
+Owner approval: the owner designated Linux VPS, Windows laptop and Windows
+remote desktop, requested flexible realistic checks before immediate rollout,
+and approved the proposed evidence-plan update, renewed Plan Review, three
+handoffs and publication to the existing change branch. This changes required
+proof, not product behavior or acceptance of unknown host effects.
+
+Test the reconciled packaging and accepted confirmation-continuity implementation
+together. Candidate product baseline is 35bc1574af790b0c15a16c9148d6a0681b865fb2,
+containing main 339ddb72 and Windows return eebd8368. Later plan/evidence commits
+must not change product bytes. Record the exact received checkpoint and product
+hashes before observations. Do not silently switch to main, a release tag or a
+newer implementation. If correction changes product bytes, return through owning
+Review/Execute or Update as applicable; repeat only affected observations and
+reconcile earlier hosts before declaring the combined gate complete.
+
+### Host procedure and expected observations
+
+1. Inspect the named host's actual OS, Node/Git/Pi/Paseo, selected runtime paths,
+   designated Pi configuration identity, project/worktree, source selections,
+   trust and known affected sessions/dependents. Use bounded read-only inventory;
+   never equate unknown inheritance or dependents with absence. Local observations
+   determine setup rather than invented cross-host directory/version assumptions.
+2. Prepare one host-specific disposable project through the ordinary verified
+   local-candidate install/upgrade machinery. Inspect entry/source/protocol/helper
+   and manifest hashes, normal integration and preserved unrelated settings.
+   Reuse previous collision/upgrade cases whose mechanism is unchanged; exercise
+   the actual operator path, not only copied source or an explicitly injected
+   OSGK extension. Fixture tags are not published releases.
+3. After exact local approval, use the host's intended normal Paseo/Pi route,
+   normal project discovery and project-scoped trust. Preserve complete unfiltered
+   SDK extension/error arrays paired with actual Paseo tool sourceInfo only under
+   matched cwd/version/agent-dir/trust/settings/package/explicit-path inputs.
+   Identify built-ins, observer and host integration resources; relevant omissions
+   or unexplained selections leave proof inconclusive. Expected: one own bundled
+   OSGK selection, no active legacy competitor and no loader error. Tool names
+   alone cannot prove cardinality. SDK counts remain direct only in SDK process;
+   the matched host inference must stay explicit.
+4. Run a short real-model informational Governance journey through that normally
+   loaded candidate: initial human request, informational follow-up and a request
+   involving multiple safe repository reads/tool continuations. Preserve initial
+   procedure, ephemeral later request contexts/reminders when available, native
+   preparation/receipt identities, actual model requests, Bash confirmation
+   invocation association and ordinary user-visible results. Expected: one initial
+   projection for each ordinary human input, qualified continuation rather than
+   redundant confirmation retrieval within that response, correct mode/frame and
+   source/session binding, no invented authority. A genuinely unestablished first
+   state may legitimately establish once. Safely exercise one canonical read-only
+   confirmation through native Bash to corroborate correlation. Existing uncertainty,
+   transport-failure and passive-template deterministic proofs are retained; do not
+   manufacture disruptive live failures or claim tool counts prove request injection.
+5. Run one small real isolated reviewer packet about read-only fixture repository
+   content, using one explicitly owner-selected supported model/reasoning/profile.
+   Check actual selected/observed provider/model, repository-only tools, successful
+   authentication/output, child cleanup and unchanged parent selections. Empty
+   child package/resource settings remain required. Credential material never enters
+   evidence. The live call corroborates operation; deterministic acquisition-order,
+   cancellation and disposal tests retain their separate claims.
+6. Close and reopen the designated test session through supported normal controls.
+   Record native session/tree/source identity and fresh versus reusable qualification.
+   Expected: no fabricated continuity, stale-source reuse or restarted process
+   mistaken for semantic session continuity. Actual supported persistence may retain
+   identity; otherwise fresh qualification is safe but does not prove resume. If the
+   intended host route cannot resume, obtain the owner's explicit fresh-session rollout
+   choice or leave that host qualification incomplete. Never use pre-upgrade production
+   sessions as certified candidate sessions.
+7. Preserve pre/post settings/resource state, observations, failures/corrections,
+   result claims and sanitized logs; close only test sessions and clean only approved
+   disposable resources. Retained roots or denied cleanup are honest residue, not a
+   pass. Report readiness for the named host, not fleet or unknown-project migration.
+
+### Flexibility, authority and recovery
+
+Agents choose the simplest faithful setup, combine checks and reuse qualified
+existing dependencies, runtime APIs and apparatus. No new framework, controller,
+store, introspection product or exhaustive matrix is planned. Diagnose routine
+setup failures and correct known reversible apparatus problems within approval;
+retain red results and identify repeated observations. An uncertain effect is
+inspected before retry. Do not keep retrying to obtain a pass or silently widen
+scope; freeze practical time/cost/resource bounds appropriate to the discovered
+host in the local approval batch, rather than imposing arbitrary identical caps.
+
+The owner approval authorizes the plan/handoffs/publication, not unspecified host
+operations. Each receiver presents one concrete grouped approval naming actual
+host/config/project/scratch/package/session/trust effects, model/reasoning and
+call budget, required downloads or authentication, and cleanup. Reuse sufficient
+prior exact approval. Host trust, package acquisition/removal, credentials, model
+calls, interruptions and real project upgrades require that local qualification.
+Keep existing production/global configuration untouched unless expressly included.
+Actual legacy cutover uses the canonical agent runbook after dependent inventory
+and approval; representative evidence already exists and is not automatically
+repeated. No broad private scan, automatic global restoration, downgrade, policy
+bypass or cleanup workaround. Existing session/source/uncertainty safeguards remain.
+
+### Evidence and coordination
+
+Run Linux VPS, then Windows laptop, then Windows remote desktop. One canonical
+change branch per host, qualified local worktree and actual-session placement;
+no concurrent writers/pushes, new governed change or competing lineage. Inspect
+local dirt and refs before non-force fetch/fast-forward/merge. Never reset,
+force, squash, amend relied-on commits or discard settings/history. If a host's
+branch diverged, preserve both sides and qualify a checkpoint-preserving merge
+before effects. Do not silently move an occupied canonical branch.
+
+Each host owns only its host-specific report and sanitized attachments under
+this change's evidence/three-host/<host-id>/, plus its exact task 7 checkbox once
+required proof exists. The final receiving host or originating reviewer reconciles
+shared evidence/findings summaries after all receipts; no agent overwrites prior
+host results. A host-only observation leaves the other tasks open. Local evidence
+commits are requested by the owner; obtain any missing same-branch publication
+authority in the local grouped approval because the next host needs its checkpoint.
+Use execute-prefix successor commits and explicit non-force publication; verify
+remote SHA. Each return includes tested candidate/product hashes, host/runtime,
+effects/approval, commands/results, inventories/process limits, cleanup/residue,
+commit/published SHA, and next host. An access/approval/failure boundary may produce
+an incomplete receipt; incomplete proof is never marked done.
+
+Automated Evidence 1–4 retain unchanged deterministic results and safeguards.
+Evidence 5 adds final-product native/live qualification on each named host;
+Evidence 6 adds source-selection/session and real host legacy-inventory applicability.
+It does not convert historical cutover or continuity smoke into new-product proof.
+Human Acceptance 1–2 remain pending for the reconciled result after all three
+required observations and originating Change Review. No release, archive, main
+merge, rollout or designated production-host upgrade is authorized by this plan.

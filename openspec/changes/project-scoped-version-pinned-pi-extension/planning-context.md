@@ -307,3 +307,29 @@ part of this Update checkpoint.
 Update validation: OpenSpec 1.8.0 Show reports 22 operations across seven nested capability children. Direct comparison found all MODIFIED accepted scenarios preserved and every REMOVED counterpart; explicit replacement operations carry retired requirements. Strict validation and whitespace checks passed. Status reports all four schema artifacts done, isPlanningComplete=true, repository-local roots and no skip_specs conflict. The ledger has 27 tasks, 15 completed historical obligations and 12 reopened/new obligations. Documentation and Evidence Plans name canonical owners, local drafts and proof limitations; implementation remains pending.
 
 Bounded coherence follow-up: the independent full-document read found the old Migration Plan introduction still named the human guide and the reconciliation paragraph still called the native owner unchanged. Correct those stale references to the agent runbook and coordinated native delta, preserving all six transition phases. Normalize three draft range/heading delimiters. Preserve bba4f89d as the inspected checkpoint; use one successor for this newly exposed defect batch.
+
+
+## Three-host correction authority and realization
+
+Source: owner intends immediate Linux/Windows rollout, names Linux VPS, Windows
+laptop and Windows remote desktop, and answers “Approve” to the concrete testing
+plan correction, renewed Plan Review, three handoffs and existing-branch
+publication. Review classifies this as a bounded evidence-plan correction, no
+roadmap effect. Smallest complete result: three actual host journeys using the
+same reconciled package and existing public/native methods. Disposable operator
+paths expose final-package/host interactions without automatically administering
+production configuration. External task design, a new test framework, repeated
+whole fixture matrices or a global migration controller would add no necessary
+proof. Keep local effect/model approval and unsupported/inconclusive stops.
+
+Exact affected owners: proposal evidence extension, design's full host procedure,
+tasks 7.1–7.3 and progress, this context, and qualified findings/evidence receipts.
+No delta specification or reusable product documentation changes. New execution
+handoff/support files are prepared only after stable Plan Review under the
+separately approved handoff scope. Reviewed source 35bc1574, accepted continuity
+339ddb72, Windows return eebd8368 and all original failures/approvals remain.
+Authority summary: scope is three-host combined proof and coordination; owner
+approval covers Update -> Plan Review -> handoff preparation/publication;
+mutation surfaces are these existing planning/record files plus later host
+handoffs; excluded effects are unspecified local host/model/trust/package/session
+operations, production upgrades, acceptance, completion, main merge and release.

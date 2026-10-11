@@ -113,3 +113,20 @@ After stable Change Review, present pre/post inventory and one approved observed
 Decision: whether native project discovery and existing release/updater machinery deliver isolation and safe transition. Select focused existing fixtures plus the smallest separately approved supported-host observations. Inspection cannot prove actual loading; fixtures cannot prove cross-project host selection or live cutover. Introduce no new test framework, scorer, persistent proof venue or migration state. Existing expensive Pi/updater/release groups retain distinct contract value; narrow changed cases first and run affected integration only when ready. Consult `docs/testing.md` and `scripts/test-inventory.mjs`; update group rationale where web/package assumptions change. Stop/reframe if repeated setup does not approach loading/cutover, host boundaries are unknown, or proof requires broader unapproved effects. No controlled scored experiment is warranted.
 
 Evidence limitations: advisory sources and focused tests were inspected, not run as delivery proof. Current executables report Pi 0.84.4/Paseo 0.8.0, but this session does not certify the proposed entry, trust, host package inventory or migration. Freeze each later host observation's exact targets, predicted result, failure/inconclusive criteria, authority, limits and cleanup before effects; no blind retry after uncertain package/session outcomes.
+
+
+### Approved three-host pre-rollout evidence correction
+
+The owner approved final reconciled candidate qualification on Linux VPS,
+Windows laptop and Windows remote desktop before immediate rollout. Evidence
+5–6 now require the three host-specific observations in design.md “Three-host
+qualification before immediate rollout”: ordinary candidate installation and
+normal loading/source census, real Governance continuation and Bash correlation,
+one actual isolated review, and safe session reopen/fresh qualification. Existing
+Evidence 1–4 and historical failures/Windows skips remain. This is bounded added
+proof for the existing outcome; no product/specification, architecture, roadmap
+or migration permission changes. Each agent qualifies exact local effects and
+model choice before operation. Human Acceptance follows the combined return to
+Change Review. The approved sequence is Update -> Plan Review -> prepare/publish
+three host handoffs; actual observations require receiving Execute admission and
+local operational authority. Completion/release/rollout remain separate.

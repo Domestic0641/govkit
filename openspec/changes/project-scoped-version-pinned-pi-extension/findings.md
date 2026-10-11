@@ -655,3 +655,18 @@ this stable combined review, so request confirmation of Human Acceptance 1 and
 2 for the reconciled result and retained limits. Do not infer that acceptance
 from Windows' Complete footer. Completion/archive, main merge, release,
 publication and designated-host upgrades remain separate qualified decisions.
+
+
+## PSP-OWNER-THREE-HOST — approved pre-rollout proof
+
+Owner source: asks for flexible realistic tests on Linux VPS, Windows laptop and
+Windows remote desktop before immediate rollout, then “Approve” to the concrete
+plan-update/review/handoffs/publication recommendation. Accept / plan correction /
+no roadmap effect. Existing reviewed implementation has no newly identified code
+defect. Added required live evidence reopens delivery/acceptance readiness while
+preserving historical acceptance and proof. Exact packet is planning-context.md
+“Three-host correction authority and realization” and design.md's full procedure.
+Qualified incoming Review content is this disposition and evidence.md's approval
+receipt only. Update may include those records without changing prior dispositions.
+After stable Plan Review, prepare and publish handoffs; hosts independently admit
+Execute and qualify their actual effect/model scopes. No rollout permission.

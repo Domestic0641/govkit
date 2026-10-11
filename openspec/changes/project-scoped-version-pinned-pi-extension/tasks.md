@@ -53,8 +53,21 @@ Depends on groups 1–4. Freeze exact claims, targets, predicted observations, a
 
 - [x] 6.1 Under separately approved disposable-host authority, requalify the revised v4/minimum-runtime source at Pi 0.84.4 and one available newer stable Pi version using the existing matched actual Paseo-runtime provenance and complete SDK inventory method. Freeze exact candidate/runtime/cwd/settings/trust/package/explicit-path conditions, limits and stopping before resource factories or sessions. Use local available dependencies, no downloads, credentials or real model calls. Preserve full instance inventories and errors before assertions and separately inspect native source/session binding. Expected: own bundled entry, no duplicate/loader error and truthful actual runtime version; unavailable or incompatible APIs remain a stopped result without adapters, weakening safeguards or global downgrade. Reuse unchanged historical isolation/migration results only for their recorded conditions (Automated Evidence 5 and 6).
 
+## 7. Final reconciled candidate is qualified on the three rollout hosts
+
+Use design.md “Three-host qualification before immediate rollout” as the settled
+realization and authority/stop rule for every task. Test packaging and confirmation
+continuity together on the pinned product baseline; host effects require exact
+local approval. Reports/attachments belong to evidence/three-host/<host-id>/.
+Run sequentially; preserve prior checkpoints and settings. Do not mark a host
+complete from tool-only inventory or historical source observations.
+
+- [ ] 7.1 Qualify Linux VPS: read-only actual host inventory; approved disposable ordinary candidate install/upgrade; normal Paseo/Pi discovery with complete matched SDK inventories/errors and actual host provenance; real Governance/tool-follow-up/Bash correlation; one owner-selected real isolated reviewer; supported session reopen or explicit fresh-session resolution; approved cleanup and preserved settings. Record results and limits in evidence/three-host/linux-vps/report.md with sanitized attachments; commit exact host evidence and this checkbox only after required proof exists (Automated Evidence 5–6).
+- [ ] 7.2 Qualify Windows laptop through the same design procedure using its actual runtime/configuration and preceding published Linux receipt. Record evidence/three-host/windows-laptop/report.md, original failures and applicable Windows skips separately from actual live observations; commit only this host's evidence and qualified checkbox (Automated Evidence 5–6).
+- [ ] 7.3 Qualify Windows remote desktop through the same design procedure using its actual runtime/configuration and preceding published laptop receipt. Record evidence/three-host/windows-remote-desktop/report.md with settings/session preservation, source/cardinality process boundaries and cleanup. Commit only this host's evidence and qualified checkbox; when all tasks are supported, hand the exact combined packet automatically to originating Change Review (Automated Evidence 5–6).
+
 Execution progress and proof limits: [execution evidence](execution-evidence.md).
-The later minimum-version/documentation correction reopens only materially affected
-prior tasks and adds one bounded runtime qualification. Earlier completed tests and
-observations remain historical proof for their exact source/version/configuration.
-The corrected runtime policy is not implemented or host-qualified by planning.
+All 27 prior tasks remain complete in their recorded conditions. The three new
+host observations are pending, so delivery and combined acceptance readiness are
+reopened only for this owner-approved added proof. Historical acceptance remains
+authentic for its predecessor, not acceptance of these future observations.
