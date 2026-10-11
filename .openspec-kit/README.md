@@ -46,6 +46,7 @@ You do not need to learn the internal action commands before requesting work.
 ## Install, upgrade or maintain
 
 - [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
+- [OpenSpec runtime journey](docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — inspect the project's contract, separately prepare shared packages, use the bounded Pi Bash or explicit maintenance route, and recover safely. Current legacy projects retain global 1.8.0; candidate presence is not activation. Only runtime source/metadata ship, never installed package trees or host receipts.
 - [Pi extension](pi/package/README.md) — understand automatic Governance delivery, isolated Stage 1 reviews, web tools and progress guidance.
 - [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 

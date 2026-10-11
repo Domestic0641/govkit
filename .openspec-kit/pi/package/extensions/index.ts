@@ -2,8 +2,8 @@ import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-age
 import { searchWithCurrentModelOpenAI } from "pi-web-access/openai-search.ts";
 import { readFileSync, mkdtempSync, readdirSync, lstatSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { resolve, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { resolve, join, dirname } from "node:path";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import {
   createAgentSession,
   createBashTool,
@@ -614,7 +614,13 @@ export function registerActionBash(pi: ExtensionAPI) {
             env.OSGK_PI_ACTION_CONTEXT = JSON.stringify(envelope);
             env.OSGK_PI_CONFIRMATION_TRANSPORT = directory;
           }
-          return {...spawn, env};
+          const kit = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+          env.OSGK_RUNTIME_NODE = process.execPath;
+          env.OSGK_RUNTIME_ENTRY = resolve(kit, "bin/openspec-native.mjs");
+          env.OSGK_RUNTIME_GUARD = resolve(kit, "lib/openspec-runtime/bash-init.sh");
+          env.BASH_ENV = env.OSGK_RUNTIME_GUARD;
+          delete env["BASH_FUNC_openspec%%"];
+          return {...spawn, command: `. "$OSGK_RUNTIME_GUARD" || exit 1\n${spawn.command}`, env};
         }});
         let toolResult: any, nativeError: any;
         try { toolResult = await native.execute(toolCallId, params, signal, onUpdate); }

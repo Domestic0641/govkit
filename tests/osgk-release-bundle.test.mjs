@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, preparePiReleaseRecommendation, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
-import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
+import { runTarAttempt, splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   assert.deepEqual(SUPPORTED_COMPATIBILITY_TAGS, [
@@ -214,10 +214,10 @@ test('release builder prepares the candidate recommendation in a built bundle', 
   const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
   try {
     await buildReleaseBundle(process.cwd(), output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
-    const protocolBytes = execFileSync('tar', ['-xzOf', output, protocolPath]);
+    const protocolBytes = Buffer.from(runTarAttempt(['-xzOf', output, protocolPath], 'bundle-test-extraction-failed').stdout, 'utf8');
     const protocol = JSON.parse(protocolBytes.toString('utf8'));
     assert.equal(protocol.plugin.installSpec, `${protocol.plugin.source}@v1.13.0`);
-    const written = JSON.parse(execFileSync('tar', ['-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
+    const written = JSON.parse(runTarAttempt(['-xzOf', output, 'release-manifest.json'], 'bundle-test-extraction-failed').stdout);
     const entry = written.managedFiles.find(({ source }) => source === protocolPath);
     assert.equal(entry.sha256, createHash('sha256').update(protocolBytes).digest('hex'));
   } finally {

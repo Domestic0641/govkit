@@ -12,9 +12,10 @@ contract-incompatible runtime, stop and install or repair that prerequisite as
 a separate action; the lifecycle workflow will not change global tooling for
 you. The structured mechanics below are maintainer reference detail.
 
-Installations currently require the globally resolved
-`@fission-ai/openspec@1.8.0`. Generated workflows intentionally call the bare
-`openspec` command. Before a governed workflow mutates OpenSpec artifacts or
+The source now selects a qualified shared `@fission-ai/openspec@1.8.0` generation.
+Older installations retain the globally resolved 1.8.0 prerequisite. Read the
+project contract before choosing either route. Generated workflows intentionally
+call the bare `openspec` command. Before a governed workflow mutates OpenSpec artifacts or
 lifecycle records, run a fresh preflight:
 
 ```sh
@@ -27,7 +28,8 @@ For a proposed name that does not yet exist, use the explicit bootstrap mode:
 node .openspec-kit/bin/openspec-preflight.mjs --change <change-name> --bootstrap --schema <schema-name>
 ```
 
-The preflight resolves the command, requires exact version `1.8.0`, checks the
+The preflight resolves the shared package or retained legacy command from the
+project contract, requires exact version `1.8.0`, and checks the
 command and structured-output contract recorded in
 `.openspec-kit/config/openspec-compatibility.json`, and consumes Doctor health.
 On Windows, it follows native executable-suffix lookup and invokes a standard
@@ -78,10 +80,11 @@ handoff response includes the workspace action and complete receiving-agent
 continuation. Optional workspace creation and owner handoff belong to
 [Harness workspace provisioning](../standards/harness-workspaces.md#paseo-workspace-provisioning).
 
-The global prerequisite is shared by every repository on the same `PATH`.
-This kit does not yet provide per-project OpenSpec runtimes. If repositories
-need incompatible versions, stop and resolve that machine-level constraint
-outside the governed change.
+The retained legacy prerequisite is shared by repositories on the same `PATH`.
+Shared-contract callers instead use the project-selected generation described
+in [Shared runtime preparation and invocation](#shared-runtime-preparation-and-invocation).
+Retained Codex bare commands still have legacy/global admission, not automatic
+shared-generation binding. Do not change global tooling to bypass either route.
 
 ## Distinguish generated and governed workflows
 
@@ -221,3 +224,21 @@ Before acceptance, rollback is ordinary Git restoration to the reviewed-plan
 base. It never means installing, deleting, or rewriting user-global
 configuration. After acceptance and archive, changing the runtime contract or
 accepted behavior requires a new governed change.
+
+
+## Shared runtime preparation and invocation
+
+The owner-authorized source transition now selects shared OpenSpec 1.8.0; older consumers retain their accepted global 1.8.0 contract. Native Linux and Windows package/SDK checks, Windows installer/recovery observations, and fresh Linux and Windows Pi/Paseo journeys are recorded in the active runtime change. Final cross-host cleanup/retention reconciliation is owner-waived, not passed; independent delivery review remains pending and shipping readiness is not established. This guide does not authorize activation in another project or a host extension change.
+
+For a project declaring `openspec-shared-v1`, `requiredOpenSpecVersion` remains the version authority and `runtimeDescriptor` identifies qualified manifest/lock metadata under the kit config directory. One external generation is reused across matching projects/worktrees; package trees and host receipts are not distributed. Digests cover delivered LF bytes, not platform-rewritten files.
+
+1. Inspect the required version and descriptor. Do not change the pin or select a global alternative to bypass refusal.
+2. Check the descriptor's Node engine (currently >=20.19.0) and, on Windows, the fixed Windows PowerShell ACL prerequisite described below. Separately authorize disclosed package/download/cache/store effects. Installed shared-contract projects use `./osgk runtime prepare --approve` (`osgk.cmd` on Windows after that host is qualified). The flag records an explicit operation; it does not obtain owner approval itself.
+3. For a blank target or an older kit lacking runtime commands, use the same preparer from the **verified incoming bundle**, before applying its payload: `node <verified-bundle-root>/.openspec-kit/bin/openspec-runtime.mjs prepare --incoming-root <verified-bundle-root> --approve`. Verify the release/source by the normal installation procedure first; an arbitrary directory is not a trusted release. Missing generation stops installation; after approved preparation, retry the updater’s qualification/admission sequence. Preparation never edits target/global installations. A missing incoming runtime retains the verified extracted bundle and reports the exact preparer argv; keep that recovery material until approved preparation and fresh installer admission have succeeded.
+4. For installation into a genuinely blank OpenSpec target only, separately authorized `init --tools none` may establish initial root structure/configuration in the owned inactive installer worktree after incoming source/package qualification. It creates no tool workflows or change. Complete bootstrap preflight against that actual root must pass before selected-tool generation, and final successful admission before success state/commit. Ambiguous, partial, pointer-backed or existing unhealthy roots stop instead; existing roots require full incoming-package admission before public update/generation. Failed Doctor health is never treated as healthy. This first-root prerequisite adds no ordinary preflight mode.
+5. Require complete package-aware preflight, including actual package/generation identity. Missing state, malformed metadata, path escapes or incomplete receipts refuse without download or fallback. Correct a reported placement/root/structured-contract failure directly; preparing another package cannot waive it.
+6. Use the qualified native Pi Bash boundary for automatic generated bare commands. It selects at invocation PWD, including after cd, and preserves native output/cancellation and Governance context. Elsewhere use `./osgk runtime exec -- <OpenSpec argv>`. Retained Codex bare commands retain legacy/global 1.8.0 admission, not shared-generation or automatic newer-version binding. Custom tools, direct PowerShell/CMD and environment-reset shells are not intercepted.
+
+Linux storage is `$XDG_DATA_HOME/osgk/rt`, default `~/.local/share/osgk/rt`; Windows storage is `%LOCALAPPDATA%\osgk\rt`. The store must be user-private. Windows requires usable Windows PowerShell for fixed, no-profile ACL inspection. Separately approved preparation may initialize only a newly created owned store; existing unsafe permissions refuse without repair. Missing/unusable PowerShell refuses. No execution policy is changed or bypassed, and OpenSpec is never launched through PowerShell. Version plus qualified manifest/lock digest distinguishes generations. Numeric version, npm success and a readiness marker alone are insufficient. A receipt does not resist malicious edits by the same user.
+
+Preparation uses scripts-disabled pinned npm ci, a generation-scoped writer, staging and qualification before rename/publication. A competing writer refuses. Failure retains exact incomplete staging for disclosed recovery. Verify that a stale writer has terminated before separately approved cleanup of its exact owned staging/marker; never steal a live/unknown writer or delete complete generations. Damaged complete generations refuse: a reviewed replacement generation is needed, not in-use overwrite. Keep working shared generations and global 1.8.0. No automatic repair or retirement occurs during invocation.

@@ -69,6 +69,29 @@ function createArchive(archive, source) {
   execFileSync('tar', ['--force-local', '-czf', portable(archive), '-C', portable(source), '.']);
 }
 
+test('legacy incoming version mismatch stops before a blank target is created', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-legacy-admission-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const bundle = join(root, 'bundle'), target = join(root, 'absent'), tools = join(root, 'tools');
+  const path = '.openspec-kit/config/openspec-compatibility.json';
+  const bytes = JSON.stringify({ contractRevision: 'openspec-1.8-v1', requiredOpenSpecVersion: '1.8.0' });
+  await put(bundle, path, bytes);
+  await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  const incoming = manifest([{ path, source: path, type: 'regular-file', sha256: digest(bytes), executable: false }]);
+  const manifestBytes = `${JSON.stringify(incoming)}\n`;
+  await put(bundle, 'release-manifest.json', manifestBytes);
+  const archive = join(root, 'candidate.tar.gz');
+  createArchive(archive, bundle);
+  await put(tools, process.platform === 'win32' ? 'openspec.cmd' : 'openspec', process.platform === 'win32' ? '@echo off\r\necho 1.7.0\r\n' : '#!/bin/sh\nprintf "1.7.0\\n"\n', true);
+  const pathKey = Object.keys(process.env).find(key => key.toUpperCase() === 'PATH') ?? 'PATH';
+  const originalPath = process.env[pathKey];
+  process.env[pathKey] = `${tools}${process.platform === 'win32' ? ';' : ':'}${originalPath ?? ''}`;
+  try {
+    await assert.rejects(runUpgradeCli({ targetRoot: target, action: 'install', prepareOnly: true, candidate: { archive, repository: REPOSITORY, tag: incoming.release.tag, sourceCommit: incoming.release.sourceCommit, bundleSha256: sha256(await readFile(archive)), manifestSha256: digest(manifestBytes) } }), error => error.code === 'incoming-legacy-runtime-unavailable' && error.version === '1.7.0' && error.requiredVersion === '1.8.0');
+    await assert.rejects(readFile(target), /ENOENT/);
+  } finally { if (originalPath === undefined) delete process.env[pathKey]; else process.env[pathKey] = originalPath; }
+});
+
 test('canonical schemas reject unsafe, colliding, and installed source paths', () => {
   assert.equal(canonicalize({ b: 1, a: 2 }), '{"a":2,"b":1}');
   for (const path of ['../x', '/x', '.openspec-kit\\x', 'project.txt']) assert.throws(() => normalizeRepoPath(path));
@@ -122,6 +145,14 @@ test('CLI failure payload identifies unavailable gh and tar without exposing the
     });
     assert.equal('cause' in payload, false);
   }
+});
+
+test('failed incoming preflight preserves diagnostics and isolated recovery identity', () => {
+  const preflight = { ok: false, code: 'doctor_unhealthy', requiredVersion: '1.8.0', remediation: { action: 'Resolve the reported root failure.' } };
+  const result = updaterFailureResult({ code: 'incoming-preflight-failed', preflight, branch: 'osgk/fixture', worktree: 'file:///owned/fixture' });
+  assert.deepEqual(result.preflight, preflight);
+  assert.equal(result.branch, 'osgk/fixture');
+  assert.equal(result.worktree, 'file:///owned/fixture');
 });
 
 test('tar attempts preserve the current invocation and use GNU-compatible operands only after failure', () => {
@@ -235,6 +266,9 @@ test('installation refuses collisions and adds only the managed block to project
   const target = await mkdtemp(join(tmpdir(), 'osgk-install-')); const bundle = await mkdtemp(join(tmpdir(), 'osgk-bundle-'));
   t.after(() => Promise.all([rm(target, { recursive: true, force: true }), rm(bundle, { recursive: true, force: true })]));
   await put(target, 'AGENTS.md', 'project'); await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
+  const failedTarget = join(target, 'failed');
+  await assert.rejects(applyInstallation({ targetRoot: failedTarget, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, validateRuntime: async () => { throw new Error('incoming-preflight-failed'); } }), /incoming-preflight-failed/);
+  await assert.rejects(readFile(join(failedTarget, '.openspec-kit/install-state.json')), /ENOENT/);
   await applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });
   assert.equal(await readFile(join(target, 'AGENTS.md'), 'utf8'), `project\n${block}\n`);
   await assert.rejects(applyInstallation({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} }), /install-managed-collision/);

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "contractRevision": "openspec-1.8-v1",
+  "contractRevision": "openspec-shared-v1",
+  "runtimeDescriptor": "openspec-runtimes/1.8.0/descriptor.json",
   "requiredOpenSpecVersion": "1.8.0",
   "candidateTools": ["codex", "pi"],
   "supportedTools": ["codex", "pi"],
