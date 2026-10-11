@@ -33,26 +33,54 @@ Unsupported invocation forms SHALL be disclosed within the actual qualified dete
 - **THEN** literal input is preserved through qualified argument transport and mention alone is not falsely classified as a served confirmation
 
 
-### Requirement: Qualified continuation context survives tool follow-ups
+## MODIFIED Requirements
 
-For one eligible human input, the qualified Pi integration SHALL make the selected complete Governance procedure available for the initial model request and SHALL retain one compact qualified current mode/frame reminder for subsequent model requests in that same turn. The reminder SHALL identify the applicable working mode and, for GOVERNED, target and authorized entry; reference the applicable maintained working-mode guidance; state that it neither restarts confirmation nor grants additional permission; and prevent absence of the initial packet on a tool follow-up from being treated as missing delivery.
+### Requirement: One automatic model-context projection per eligible delivered human input
 
-The reminder SHALL derive from the same qualified source/session/worktree/determination evidence as the initial delivery, SHALL be replaced after a validated state change, and SHALL be invalidated when that evidence becomes stale, failed, conflicting or uncertain. It SHALL NOT accumulate copies, act as accepted state storage, substitute for current permission or receiving-workflow admission, or suppress genuine changed-state submission and diagnostic recovery.
+The qualified Pi integration SHALL prepare the applicable Governance action once for each eligible delivered human input and SHALL make one complete dynamic Governance procedure available to the first applicable model request. Later internal model/tool cycles SHALL NOT cause another automatic preparation or complete procedure projection unless a new eligible human input was delivered. Later model requests in the same human turn SHALL receive at most one compact, non-semantic qualified current mode/frame reminder derived from that delivery.
 
-When neither an applicable supplied procedure nor its qualified reminder is available, the managed entry guidance SHALL direct one repository-root confirmation retrieval and follow its returned procedure. The command result, not a prior assistant footer, SHALL select Continue or Establish. The no-argument CLI form MAY remain the documented retrieval shorthand. Manual fallback SHALL NOT claim native-session continuity when the integration cannot qualify it, and unresolved qualification SHALL stop dependent work rather than cause repeated retrieval.
+Source/session/worktree/ancestry qualification and native result/receipt checks SHALL continue at later context boundaries before a reminder is used. The reminder SHALL identify the current working mode and, for GOVERNED, target and authorized entry; reference maintained applicable working-mode guidance; and state that it continues the same turn without restarting confirmation or granting permission. It SHALL be replaced after validated state change, invalidated on stale/failed/conflicting/uncertain qualification, remain ephemeral, and neither accumulate nor create preparation/action/delivery receipts. No extra semantic delivery or permission may be inferred from hook execution. Preparation, native receipts, complete procedure projection, compact reminder, semantic determination and provider-token processing SHALL remain distinct. Stable loaded policy, actual conversation/results and applicable workflow instructions SHALL supply essential later context; absence/uncertainty SHALL stop affected work or use one existing qualified recovery, not routine full-packet repetition.
 
-#### Scenario: Tool result follows an initial Continue projection
-- **WHEN** an eligible human input receives qualified Continue and the model performs one or more tools before finishing that turn
-- **THEN** each later model request receives one compact reminder of the same qualified mode/frame and applicable guidance, without another semantic preparation, confirmation invocation or duplicate full procedure
+#### Scenario: First model request receives selected instructions
+- **WHEN** a new eligible ordinary human input is delivered through supported native evidence
+- **THEN** one qualified preparation and one dynamic selected Establish/Continue projection are available to its first applicable model request, with truthful source/native receipt evidence
 
-#### Scenario: State changes during the turn
-- **WHEN** a qualified confirmation validates a changed mode/frame during the turn
-- **THEN** the old reminder is retired and any later reminder reflects only the changed qualified state, subject to current permission and workflow admission
+#### Scenario: Second and later model requests receive no fresh projection
+- **WHEN** a successfully served input has no newer delivered human occurrence and another model request is made
+- **THEN** the context hook emits no additional preparation, action/receipt or complete work body, but supplies at most one compact qualified mode/frame reminder while needed source/native checks continue
 
-#### Scenario: Reminder qualification fails
-- **WHEN** source, session, worktree, determination or delivery evidence needed by the reminder is missing, stale, conflicting or uncertain
-- **THEN** the reminder is not presented as current and affected work follows existing failure/recovery behavior without stale continuation or automatic repeated retrieval
+#### Scenario: Several tool calls do not restart Governance
+- **WHEN** one input causes several internal tool/model cycles
+- **THEN** none causes another automatic preparation or complete procedure projection, each later request receives at most one current reminder, and hook counts are not counted as human turns or semantic injections
 
-#### Scenario: Automatic integration context is unavailable
-- **WHEN** neither applicable Governance instructions nor a qualified within-turn reminder is available
-- **THEN** managed entry guidance uses one repository-root retrieval and follows the returned Continue, Establish or failure procedure without treating a previous footer as qualification or claiming unavailable native continuity
+#### Scenario: Valid determination retires prior contextual guidance
+- **WHEN** a new complete determination semantically validates, even with uncertain later recording
+- **THEN** it supersedes obsolete contextual state and reminder immediately without claiming reusable history, provider acceptance or persistence; a later reminder can reflect only the newly qualified state
+
+#### Scenario: Newly delivered steering input receives its own delivery
+- **WHEN** supported finalized native steering/follow-up becomes part of current ancestry before a request
+- **THEN** that new occurrence receives its own one preparation/projection, including after previous currentDelivery retirement; queue acknowledgement alone creates none
+
+#### Scenario: Distinct identical-text human inputs remain distinct
+- **WHEN** separate finalized native user occurrences have identical text
+- **THEN** exact identities and order distinguish them and each receives one qualified preparation/projection without text deduplication
+
+#### Scenario: Failed or uncertain first projection is not successful
+- **WHEN** the first attempted preparation/projection or its required receipt is failed, missing or uncertain
+- **THEN** no successful local projection/provider acceptance is falsely recorded, unsafe reuse is suppressed and uncertain effects are not automatically replayed
+
+#### Scenario: Required continuing context is unavailable
+- **WHEN** later work lacks qualified essential kernel, current state, restrictions, reminder evidence or applicable workflow instructions
+- **THEN** no current reminder is shown as qualified and affected work stops or follows one existing qualified source/manual recovery without assuming model memory or automatically repeating the full packet
+
+#### Scenario: Source changes after body retirement
+- **WHEN** applicable source A becomes inconsistent with current B after initial projection
+- **THEN** stale reliance refuses or requires qualified reconstruction; source correlation remains independent of dynamic body residency
+
+#### Scenario: Ordered batching and canceled input
+- **WHEN** several native human inputs are delivered in order or queued input is canceled before delivery
+- **THEN** each eligible delivered occurrence and restriction retains its own one-preparation/one-projection evidence, while undelivered input creates no assessment or success receipt and no newest-only collapse is claimed
+
+#### Scenario: Unchanged frame requires no completion acknowledgment
+- **WHEN** existing state remains applicable during normal internal continuation
+- **THEN** neither semantic resubmission nor a completion acknowledgment is required; unresolved assessment still blocks dependent effects and transport observations grant no permission
