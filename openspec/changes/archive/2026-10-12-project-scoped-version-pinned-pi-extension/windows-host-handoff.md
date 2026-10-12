@@ -48,8 +48,8 @@ OSGK instances or an orphan suppression capable of package acquisition.
 
 Use a non-Pi or separately qualified stable governing environment to inspect and
 prepare. A stable extension does not freeze helpers/policies in an edited checkout.
-Follow [source development](../../../README.md#source-pi-extension-development)
-and the [canonical setup/transition](../../../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
+Follow [source development](../../../../README.md#source-pi-extension-development)
+and the [canonical setup/transition](../../../../.openspec-kit/docs/install-or-upgrade.md#configure-the-pi-extension).
 Do not modify source settings, global packages, trust, credentials or running
 sessions simply to make tests pass. Obtain missing exact approval first.
 
@@ -84,8 +84,8 @@ fixture commits or reuse their Linux paths/session identities.
 Changed product surfaces are the web-free adapter/protocol/guard, thin managed
 entry, distribution/updater incoming-path safeguards, bundled release binding,
 read-only diagnostics and canonical setup/migration documentation. Test rationale
-is maintained in [docs/testing.md](../../../docs/testing.md); membership remains
-in [scripts/test-inventory.mjs](../../../scripts/test-inventory.mjs).
+is maintained in [docs/testing.md](../../../../docs/testing.md); membership remains
+in [scripts/test-inventory.mjs](../../../../scripts/test-inventory.mjs).
 
 ## Smallest Windows verification
 
@@ -105,7 +105,7 @@ node --test tests/agent-action-runtime-platform.test.mjs tests/pi-isolated-revie
 node --test tests/agent-action-runtime.test.mjs
 ```
 
-Read [native SDK Windows guidance](../../../docs/testing.md#running-the-native-sdk-fixture-on-windows)
+Read [native SDK Windows guidance](../../../../docs/testing.md#running-the-native-sdk-fixture-on-windows)
 first. Needed dependencies must already be qualified or separately approved for
 installation. Fixture aliases are not normal host loading proof. Record Windows
 junction/symlink permissions, command-length/cancellation limitations and actual

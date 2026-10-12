@@ -943,3 +943,59 @@ precede one local review-prefix acceptance successor; no unchanged tests,
 archive, push or rollout operation. Writing reconciliation covers both receipts,
 owner sequence and transient handoffs; precise acceptance/source/effect limits
 remain intact.
+
+## Completion — archive and authorized integration
+
+Owner “Yes” approved the exact completion proposal: archive and seven-capability
+synchronization, nine archive-relative link repairs, completion checkpoint,
+history-preserving main integration and verified main publication. Retain topic
+branch and Paseo workspace; no roadmap revision, release or host rollout effect.
+Accepted checkpoint A is `3b8f7b773d7e10a05125f8d17b33ef306cd3a4f7`; target T is
+`63baaf95de27bf09d3eed8300d721e74b7736a65`. Both were freshly verified, clean,
+and exact; target policy is direct-eligible with compatible merge commits.
+Completion descendant C is this completion commit; authorized M must have first
+parent T and second parent C. Actual merge/publication identifiers and verification
+are returned by the coordinator and preserved in Git, not predicted here.
+
+Fresh shared-package preflight returned exact OpenSpec 1.8.0 and healthy Doctor.
+Canonical non-primary placement and actual-session verification passed. Supported
+Status/Apply reports complete planning and 33/33 tasks; prior bounded Review and
+explicit Human Acceptance 1–2 remain current. No review or host suite was rerun
+without a changed assumption. Historical fresh-only host proof, skips, inference,
+residue and the runtime-change cleanup waiver remain unchanged.
+
+The admitted runtime executed `archive project-scoped-version-pinned-pi-extension
+--json --yes` exactly once. Structured success reported archive
+`2026-10-12-project-scoped-version-pinned-pi-extension`, specsUpdated true,
+11 added / 3 modified / 8 removed / 0 renamed, with no warnings. The active path
+is absent and this archive is present. Independent named-operation verification
+confirms every added/modified owner and every removed requirement's absence.
+Shared runtime requirements remain intact. No manual spec transaction or rollback
+replaced upstream Archive.
+
+Nine pre-inventoried outbound links in findings.md, rollout-plan.md and
+windows-host-handoff.md now resolve to the same targets from the archived
+location; internal/external links and historical wording remain unchanged.
+Live documentation/executable consumer inspection found no dependency on the
+retiring active path. No roadmap effect applies to this standalone change;
+roadmap bytes are unchanged by completion.
+
+Initial `git diff --check` caught one extra EOF blank line in each of the seven
+upstream-synchronized spec files. Completion removed only those generated extra
+blank lines; no requirement/scenario text changed. The initial failure is
+preserved, not relabeled. Final whitespace passes, all 23 canonical specs pass
+strict noninteractive validation, generated catalog --check passes and existing
+documentation-target checks pass 2/2. All archived relative link targets resolve.
+
+Only archived change/link/evidence paths and the seven synchronized specs are
+completion-owned. Preserve A, the accepted product and every relied-on predecessor
+with one complete-prefix descendant. Integrate only after fresh T/policy/Git
+checks still pass. Publish main once without force and independently verify
+remote equality. Topic/local branch and Paseo workspace are explicitly retained;
+no deletion, teardown, global cutover, download, host preparation, paid call,
+trust/session operation or release is authorized here.
+
+Writing reconciliation: this record and the owner completion/host handoff were
+rewritten around completed archive, preserved history, verified checks and the
+next limited host action. Archive/result identifiers, initial whitespace failure,
+A/C/T/M ordering, separate effects and retained recovery state remain precise.

@@ -30,14 +30,14 @@ replace unknown inventory with historical host receipts.
 
 1. Freeze a reviewed, accepted combined checkpoint and separately authorize
    its publication/release or verified candidate transfer. Verify its tuple
-   through the [installer](../../../.openspec-kit/docs/install-or-upgrade.md).
+   through the [installer](../../../../.openspec-kit/docs/install-or-upgrade.md).
    Preserve predecessor history and any branch-specific work.
 2. Inventory the target's Kit state, OpenSpec contract, Pi global/local/direct
    selections, suppression filters, trust, running sessions and dependent
    projects. Resolve overlaps on active branches before selecting a safe
    integration route. Keep the editing agent separate from live governing
    sources; use qualified Linux native/Codex editing for OSGK source changes.
-3. Follow the [runtime journey](../../../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation).
+3. Follow the [runtime journey](../../../../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation).
    Incoming metadata selects exact shared OpenSpec 1.8.0; reuse a qualified
    generation if present. If absent, obtain separate approval for disclosed
    package/download/cache/store effects before preparation. Keep legacy global
@@ -49,7 +49,7 @@ replace unknown inventory with historical host receipts.
    Recheck the incoming package before success. Preserve unrelated settings,
    generated workflows and active work. No installed package tree or host
    receipt enters project payload/state.
-5. Follow the [Pi agent runbook](../../../.openspec-kit/docs/pi-integration-agent.md#one-time-legacy-transition).
+5. Follow the [Pi agent runbook](../../../../.openspec-kit/docs/pi-integration-agent.md#one-time-legacy-transition).
    Before any separately approved global legacy removal, disposition all
    dependent projects and filter-only declarations across both repositories
    and active branches. An older unconverted branch may still need that global

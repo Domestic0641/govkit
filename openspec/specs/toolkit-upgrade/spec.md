@@ -67,26 +67,6 @@ The installed Bash and Windows commands SHALL support equivalent local preparati
 - **WHEN** the owner invokes the supported prepare-only mode
 - **THEN** upgrade returns a validated local branch and commit without pushing or opening a pull request
 
-### Requirement: Installed upgrade reports Pi extension compatibility
-
-The repository-bound release-bundled updater SHALL run the incoming read-only Pi compatibility check after
-successful upgrade and on `already-current` when Pi is available. Its
-human-readable result SHALL distinguish extension install, upgrade, no action,
-and indeterminate outcomes without executing a Pi package command or changing
-the verified repository checkpoint.
-
-#### Scenario: Kit upgrade needs a Pi extension upgrade
-- **WHEN** the project upgrade succeeds and Pi has an older canonical OSGK package tag
-- **THEN** the final result recommends upgrade and prints the exact user-run command
-
-#### Scenario: Kit and Pi extension are current
-- **WHEN** the project is already current and its exact compatible Pi package is installed
-- **THEN** the final result reports that no Pi package action is required and makes no write
-
-#### Scenario: Post-operation check is indeterminate
-- **WHEN** the Kit operation succeeds but Pi compatibility cannot be safely established
-- **THEN** the Kit result remains successful, reports the compatibility limitation, and makes no global package change
-
 ### Requirement: Terminal upgrade preparation reconciles eligible local residue
 The updater or one bounded shared maintenance operation SHALL derive current state on demand for OSGK-created `osgk/upgrade-*` worktrees and branches. Terminal integration SHALL be proved either by containment of the exact prepared commit in qualified integration or by an exact verified merged-pull-request record whose repository, head ref, recorded head SHA, qualified base, and merged state agree with the expected preparation and whose integration result is present in qualified base history. After every destructive predicate is rechecked, the clean, unoccupied, nondivergent, unchanged-tip local worktree and branch MAY be removed. Prepared but unpublished recovery state, open pull requests, closed-unmerged unique work, dirty or divergent state, occupancy, ambiguity, dependencies, and recovery-bearing objects SHALL be retained. Failure SHALL be reported but SHALL NOT block unrelated work, and remote deletion SHALL remain separately qualified.
 
@@ -120,3 +100,33 @@ The updater SHALL recognize installed state before applying the verified incomin
 #### Scenario: Integration inputs are unchanged
 - **WHEN** incoming and installed tool, profile and runtime inputs agree
 - **THEN** the updater preserves generated content and performs only applicable compatibility validation
+
+### Requirement: Incoming new managed paths cannot acquire unowned content
+Upgrade SHALL check incoming managed paths absent from the recognized old inventory against the exact target base and relevant active-checkout overlap before preparation. It SHALL refuse existing unowned content, unsupported file types or unsafe parent paths rather than adopt or overwrite them. Known eligible managed predecessors SHALL continue through the ordinary transformation; unrelated Pi settings and resources SHALL remain unchanged.
+
+#### Scenario: Old-to-new upgrade adds the Pi entry
+- **WHEN** recognized old state lacks the incoming local entry and that destination is safely absent
+- **THEN** ordinary upgrade adds and records the entry from the incoming release
+
+#### Scenario: A new managed path is already occupied
+- **WHEN** a path absent from old managed state contains unrelated content at the target base or overlapping active work
+- **THEN** upgrade refuses with the exact collision before overwriting project content
+
+#### Scenario: Managed predecessor entry is replaced
+- **WHEN** a recognized predecessor manages the local entry
+- **THEN** ordinary transformation updates its bytes and inventory while preserving unrelated settings
+
+### Requirement: Installed upgrade reports bundled Pi readiness
+The repository-bound updater SHALL run incoming read-only Pi compatibility diagnostics after successful upgrade and on already-current when Pi is available. It SHALL distinguish absent/unsupported Pi, intended managed source readiness, drift/missing resources, identifiable legacy conflicts and indeterminate conditions, separately from actual loaded-session qualification. It SHALL NOT issue ordinary separate OSGK Git-package installation recommendations, execute package commands, change trust/global settings or alter the verified checkpoint.
+
+#### Scenario: Upgrade updates the bundled source
+- **WHEN** a recognized project upgrades to a different bundled-model release
+- **THEN** the entry and extension use incoming managed bytes without a second extension release selection
+
+#### Scenario: Kit and configured source are current
+- **WHEN** current managed state matches and no identifiable selection conflict exists
+- **THEN** diagnostics report source preparation without claiming observed loading or requiring a package action
+
+#### Scenario: Post-operation check is indeterminate
+- **WHEN** the Kit operation succeeds but loading or compatibility cannot be safely established
+- **THEN** the Kit result remains successful, reports the exact limitation and performs no global change
