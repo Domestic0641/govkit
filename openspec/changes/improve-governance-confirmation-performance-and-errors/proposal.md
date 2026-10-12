@@ -20,8 +20,9 @@ None: reuse existing runtime, qualification and lifecycle owners.
 ### Modified Capabilities
 
 - `agent-action-runtime`: checked-out-only scope/presentation, accurate inspection refusal/help and bounded native failure diagnosis.
-- `governance-action-qualification`: selected-target rather than catalog qualification and local-only acquisition.
-- `change-initiation`: shared creation-time GitHub prerequisite before branch/worktree/scaffold effects.
+- `governance-action-qualification`: selected-target rather than catalog qualification local-only acquisition and explicit maintenance applicability of ordered proof gates.
+- `governed-work`: transport-independent shared creation prerequisite covering local workflows and the existing GitHub-only intake actor.
+- `change-initiation`: thin change-specific consumer before branch/worktree/scaffold effects.
 - `improvement-reporting`: same prerequisite before a new packet identity or intake branch is written.
 - `roadmap-development`: same prerequisite before a new collection identity is written.
 - `openspec-runtime-integration`: clarify bootstrap success is not remote duplication clearance or creation authority.
@@ -46,7 +47,7 @@ Primary real-use scenario: a VPS-coordinated Windows agent, using the same quali
 
 ### Automated Evidence 1: Inspection help and refusal are truthful
 
-Run focused direct CLI cases and existing native-history controls: namespace/operation help succeeds without semantic effects; unsupported operation/option identifies a corrected command and positively proven attempt-local pre-dispatch outcome. Qualified prior history survives harmless refusal; uncertain serving/binding cannot reuse it. CLI output alone is not proof of agent continuation.
+Run focused direct CLI cases and existing native-history controls: namespace/operation help succeeds without semantic effects; unsupported operation/option identifies a corrected command and positively proven attempt-local pre-dispatch outcome. Qualified prior history survives harmless refusal; uncertain serving/binding cannot reuse it. CLI output/no-model controls prove mechanisms only; actual agent continuation requires separately authorized actual interaction and qualified chronological native evidence.
 
 ### Automated Evidence 2: Native failure diagnosis preserves uncertainty
 
@@ -54,23 +55,23 @@ Use the existing no-model Pi SDK/Bash fixture for actual cancellation before/aft
 
 ### Automated Evidence 3: Local target scope and selected-source freshness remain safe
 
-Extend the existing disposable worktree fixture: current and another present same-repository checkout, uncommitted markers, detached/space paths, active/archive conflict, missing/unsafe/unreadable roots, branch-only and fetched-only markers. Expect accurate deduplicated local provenance and absence limits, exclusion of unchecked-out refs, selected-only work counts and refusal on selected branch/source/archive changes. No new harness or source-repository fixture mutation.
+Extend the existing disposable worktree fixture: current and another present same-repository checkout, uncommitted markers, detached/space paths, observed local active/archive conflict, a counterpart archive deliberately hidden on an unchecked-out ref, missing/unsafe/unreadable roots, branch-only and fetched-only markers. Expect accurate deduplicated local provenance and absence limits, exclusion of unchecked-out refs, selected-only work counts and refusal on selected branch/source/archive changes. Verify local audit and semantic qualification separately; an unseen archive remains unknown rather than globally cleared. No new harness or source-repository fixture mutation.
 
 ### Automated Evidence 4: GitHub duplication check gates creation only
 
-Bounded adapter fixtures cover paginated branches/PR heads, active/archive exact identities, clean complete scope, stale/unavailable/rate-limited/partial evidence, ambiguous repository and inaccessible PR head. Exercise all three workflow boundaries before first effects and zero adapter calls for existing local work/continuation. A supported minimal authorized live read may prove adapter fidelity; it cannot authorize remote writes. Passing means no demonstrated duplicate within stated coverage, not a reservation or global absence claim.
+Bounded adapter fixtures cover paginated branches/PR heads, active/archive exact identities, clean complete scope, stale/unavailable/rate-limited/partial evidence, ambiguous repository and inaccessible PR head. Exercise all three workflow boundaries, including equivalent GitHub-only intake before preparatory Git objects/refs and roadmap-only destination creation, before first effects and zero adapter calls for existing local work/continuation. Bind clean evidence to repository/identity and branch/PR membership/head revisions at the boundary; changed or unverified dependencies invalidate retained clearance. A supported minimal authorized live read may prove adapter fidelity; it cannot authorize remote writes. Passing means no demonstrated duplicate within stated coverage, not a reservation or global absence claim.
 
 ### Automated Evidence 5: Actual native Windows confirmation is materially faster and correct
 
-Freeze source identities, representative repository/worktree scale, route/settings, budgets and observations before results. The VPS dispatches only the necessary RDP and/or laptop host over a qualified owner-provided relay under later bounded authorization. Compare baseline/candidate on that exact host, not historical RDP against current laptop. Capture wall time and Git launch counts for known-target establishment, READ-ONLY and ordinary continuation; selected evidence/outcomes must remain equivalent under the new local scope. A useful speed reduction with no weakened source/authority handling is required; near-instant is not an invented numerical SLA. Retain cold/warm variation, missing evidence and failures. Direct measurements are exploratory unless the comparison criteria are frozen first. Synthetic fixture success or source hashes alone cannot close this claim.
+Freeze source identities, representative repository/worktree scale, route/settings, budgets and observations before results. The VPS dispatches only the necessary RDP and/or laptop host over a qualified owner-provided relay under later bounded authorization. Compare baseline/candidate on that exact host, not historical RDP against current laptop. Capture wall time and Git launch counts for known-target establishment, READ-ONLY and ordinary continuation; selected evidence/outcomes must remain equivalent under the new local scope. A useful speed reduction with no weakened source/authority handling is required; near-instant is not an invented numerical SLA. Retain cold/warm variation, missing evidence and failures. Direct measurements are exploratory unless the comparison criteria are frozen first. Synthetic fixture success or source hashes alone cannot close this claim. Separate no-model route/timing observations from model-involved actual agent continuation; authorize the latter explicitly or leave its claim unfinished.
 
 ### Automated Evidence 6: Source, deltas and distributable consumers agree
 
-Run affected tests selected from `scripts/test-inventory.mjs`, canonical/generated parity and distribution checks, strict OpenSpec validation, delta/scenario applicability and `git diff --check`. Verify a generated consumer receives the candidate under approved disposable test scope; do not claim any production Windows consumer was upgraded. No release or installation follows.
+Run affected tests selected from `scripts/test-inventory.mjs`, canonical/generated parity and distribution checks, current accepted-owner/consumer compatibility, strict OpenSpec validation, delta/scenario applicability and `git diff --check`. Verify a generated consumer receives the candidate under approved disposable test scope; do not claim any production Windows consumer was upgraded. No release or installation follows.
 
 ### Proof Method Gate
 
-The material proof decision is whether this correction really improves the supported Windows journey without weakened qualification. Select existing deterministic fixtures plus one bounded same-host native journey and direct timings; unit tests alone cannot prove loaded route or agent behavior. Reuse current SDK/SessionManager and Git fixture apparatus; add no telemetry service, scored benchmark, new controller or durable measurement registry. Historical collector and batching runs motivate work but do not prove candidate acceptance. Stop/reframe if relay/source identity cannot be qualified, evidence needs unapproved effects, or setup-only repairs stop approaching the real interaction. Changed-render owner review precedes affected fixture qualification where the accepted contract requires it; live runs and any model costs require separate exact authority. Do not revive historical CGF benchmark gates or relax unchanged gates silently: reconcile their applicability in Plan Review.
+The material proof decision is whether this correction really improves the supported Windows journey without weakened qualification. Select existing deterministic fixtures plus one bounded same-host native journey and direct timings; unit tests alone cannot prove loaded route or agent behavior. Reuse current SDK/SessionManager and Git fixture apparatus; add no telemetry service, scored benchmark, new controller or durable measurement registry. Historical collector and batching runs motivate work but do not prove candidate acceptance. Stop/reframe if relay/source identity cannot be qualified, evidence needs unapproved effects, or setup-only repairs stop approaching the real interaction. Changed-render owner review precedes affected fixture qualification where the accepted contract requires it; live runs and any model costs require separate exact authority. The MODIFIED ordered-proof requirement preserves historical B-only obligations for comparative/default-promotion decisions or genuine acceptance dependencies, not automatically this bounded maintenance repair. Original failed evidence/protocols remain immutable; actual changed-render review and affected proof are not waived.
 
 ### Human Acceptance 1: Recovery language supports safe ordinary work
 
@@ -79,3 +80,7 @@ After independent Change Review/remediation, the owner inspects actual help/refu
 ### Human Acceptance 2: Speed and collision behavior are useful
 
 After independent review, the owner reviews same-host Windows timings/receipts and creation collision/offline examples. Expected: materially useful ordinary confirmation and no standing GitHub requirement for existing work. This satisfaction decision grants no rollout, merge or release.
+
+## Confirmed correction authority
+
+Owner “Yes” approved the Stage 2 five-part correction and Change Update → strict validation/successor checkpoint → automatic Plan Review sequence. The correction adds shared governed-work ownership/two supported transports, qualifies archive assurance to actual local evidence, explicitly changes historical proof-gate applicability, makes first-effect freshness executable and reconciles affected newer-main owners. Original standalone outcome and effect restrictions remain. Published first plan `d94d128b` and review assessment `90bd36a7` are preserved; newer-main `44fd84e1` is separate accepted context, not silently merged. No implementation, dispatch, accepted-spec synchronization, roadmap/packet effects or publication is approved.

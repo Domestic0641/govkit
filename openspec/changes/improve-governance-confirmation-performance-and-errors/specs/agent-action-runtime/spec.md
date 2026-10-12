@@ -13,7 +13,7 @@
 ### Requirement: Local checked-out target coverage
 Routine target discovery and qualification SHALL inspect the current checkout and present, qualified Git-registered same-repository worktrees, including uncommitted canonical markers, without enumerating unchecked-out local branches or fetched remote-tracking trees, fetching or mutating worktrees. A local ref or a missing registered checkout SHALL NOT establish target availability. Unsafe, unreadable or foreign listed checkouts SHALL make coverage explicitly incomplete; roots proven absent SHALL be noted as absent, not captured. Selected-target archive and source/placement stability checks SHALL retain the same local scope and required source freshness. Local absence SHALL NOT be described as absence everywhere.
 
-Provenance SHALL retain source root, marker path, observed branch and applicable source binding. Duplicate identities SHALL merge without losing active/archive conflicts or title ownership. Archive-only and conflicted identities SHALL retain existing owning-route protections.
+Provenance SHALL retain source root, marker path, observed branch and applicable source binding. Duplicate identities SHALL merge without losing active/archive conflicts or title ownership. Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions. Qualification SHALL not claim an unobserved archived identity is absent elsewhere. Local-only acquisition or successful qualification SHALL not substitute for the receiving workflow’s independent current placement, source, archive, permission or lifecycle checks.
 
 #### Scenario: Uncommitted target in another local checkout
 - **WHEN** another present qualified worktree contains an uncommitted canonical marker, including a space-path or detached checkout
@@ -38,6 +38,11 @@ Provenance SHALL retain source root, marker path, observed branch and applicable
 #### Scenario: Local active and archived sources conflict
 - **WHEN** qualified inspected local sources contain both active and archived markers for one identity
 - **THEN** structured evidence retains the conflict and qualification does not resurrect the identity
+
+#### Scenario: Archive exists only outside local checkout scope
+- **WHEN** an externally arranged fixture contains a local active marker and an archived counterpart only on an unchecked-out ref outside local acquisition
+- **THEN** ordinary acquisition makes no global absence or archive-clearance assertion, does not inspect or fetch that ref, and retains independent receiving-workflow admission
+- **AND** creation, if proposed, independently requires remote duplicate admission; local output does not claim to have observed the hidden archive
 
 ### Requirement: Compact checked-out target placement
 Ordinary output SHALL list each eligible target once. Confirmed presence in an inspected present default checkout SHALL be unlabelled; otherwise one evidenced own checked-out branch or deterministic present local fallback SHALL represent it. Detached and unknown placement SHALL be distinguished and missing default coverage SHALL be stated once. Unchecked-out origin/local copies SHALL not appear as fallback locations. Full observed local sources, titles, archive conflicts and coverage SHALL remain in structured audit; representative labels SHALL imply neither uniqueness nor authority. The legend SHALL explain Bugs/Features as improvement proposals and brackets as observed branches without repetitive coverage prose.
