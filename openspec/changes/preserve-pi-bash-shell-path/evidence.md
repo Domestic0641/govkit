@@ -232,3 +232,109 @@ dependencies. Publication, acceptance, archive and roadmap effects remain
 unauthorized. Change Review Preflight is not entered while execution tasks are
 incomplete. Next eligible action is resume Execute under qualified Windows
 authority/access, then finish the open tasks and automatically enter Review.
+
+## Windows relay resumption: preliminary qualification
+
+The owner subsequently directed use of the Windows laptop through Paseo relay
+for this testing. The preceding unavailable-host statement describes the first
+execution run; relay access is now verified. The connection offer was recovered
+from the earlier owner-supplied OSGK handoff and used through the installed
+Paseo client's encrypted relay route. No pairing URL, credentials or conversation
+body is preserved here. Local CLI calls excluded the Linux PASEO_AGENT_ID so
+the remote daemon was not asked to resolve a foreign agent identity.
+
+The preserved Windows workspace `wks_c96f80b0e92d9914` is the canonical
+`change/preserve-pi-bash-shell-path` worktree in the laptop source repository.
+Read-only Git checks found the exact original base
+`4d04d88a2291ddfd5a68d9c8fa5b2339336ce967`, clean including untracked paths,
+and one registered worktree for the branch. It does not yet contain the plan or
+delivered candidate. A dedicated inspection terminal was created there; the
+earlier idle Pi session was not resumed or reloaded. Windows reports build
+10.0.26100.9448 and Node v24.20.0.
+
+Installed laptop Pi 0.85.1 was inspected directly. Its public
+SettingsManager/create/drainErrors/getShellPath and extension isProjectTrusted
+interfaces are present. Settings-manager and native shell-resolution source
+hashes match the inspected Linux 0.84.4 files. Pi main selects getAgentDir(),
+creates the file-backed runtime manager with resolved project trust, and only
+overrides theme in the inspected CLI path. Agent-session exposes that manager's
+trust callback. This closes the previously unverified installed-API observation,
+not actual corrected loading or parent-session equivalence.
+
+Laptop source SHA-256: `dist/main.js`
+`f0b7e5a8419af8d149ffe367af2992c76ce70b73484c15492bd50787d4f4962a`;
+`dist/core/settings-manager.js`
+`ee4f52d1dd4f1c18d5d814be4ba260ddf7fe40b7b70c2f0732a30a8b287111ad`;
+`dist/core/agent-session.js`
+`fb8a3981c20c8c0bbd42231b1c99a10335fb3858b659056b341954de9cfa467f`;
+`dist/utils/shell.js`
+`9874bbe8f6e26dd05029c3487d7789b160e92470696b2168424394f5dd00a34a`.
+
+The actual desktop-bundled Paseo CLI/server is 0.11.1. Its packaged
+PiCliRuntime and buildPiLaunch sources were read directly from app.asar without
+extraction, installation or startup. buildPiLaunch's SHA-256 is the same
+`8a17e41b8b04f457580334b61831a2d83f6c1ae4bac76d35f73f5cec5739dcd2`
+as the inspected 0.8.0 launch builder: normal CLI RPC, session cwd, configured
+provider environment followed by per-session environment. PiCliRuntime SHA-256
+is `32fbac847de1283e9435da9a2402489f79339fe448e7362e33ed60e3e92a8b96`;
+it additionally composes the daemon environment through createExternalProcessEnv.
+It still launches the CLI subprocess, rather than supplying a parent SDK
+settings manager. Actual fresh-session launch proof remains pending.
+
+The directly inspected createExternalProcessEnv helper (SHA-256
+`376ef21a79563a728c048821ae0ab7abbd70e103024bcf6df421887dcff71609`)
+merges base environment and launch overlays, removes fixed desktop runtime-control
+keys, and removes undefined entries. It does not remove PATH or Pi's agent
+directory variable. This supports the proposed per-session no-Bash PATH without
+modifying provider configuration; it is not a report of an actual test launch.
+
+Bash is absent from the inspection terminal's inherited PATH. The Pi provider's
+configured environment contains a PATH override that does find Git Bash; it
+contains no agent-directory override. The actual installed Git Bash was located
+through Git's launcher and its version probe succeeded (GNU Bash 5.3.15).
+Neither applicable global nor project settings has shellPath. Global packages
+is empty, while the project retains the legacy v1.12.1 autoload:false selector
+and has no project Git-package cache. The inspected package manager treats that
+suppression as a delta only when a matching global selection exists. No trust
+entry exists for this worktree. Starting Pi unchanged is therefore not admitted
+for the required configured-shell/no-PATH observation.
+
+Windows preflight located the existing exact OpenSpec 1.8.0 generation, but
+failed Status because this original-base checkout has no change artifacts.
+No package repair/preparation is warranted by that diagnostic. A verified Git
+bundle prepares the four preserved lineage commits through delivered candidate
+`a2a498d31b2e67a285688c9727aefe628ef5a1aa`, requiring the exact original base.
+Bundle size is 44,093 bytes; SHA-256 is
+`036e0dd2be16eca0f4fd28eb915439e46e88a415207c1eb9f174c886c2c4d3ce`.
+Preparing this local transfer is not publication or a remote branch update.
+
+Pending exact setup approval: fast-forward only that clean Windows source
+worktree to the verified candidate, temporarily remove only its legacy selector,
+set its persisted shellPath to the verified executable, and trust only that
+source worktree. The proposed fresh ordinary Paseo/Pi test uses per-session
+PATH without Bash, retaining the project's selected gpt-6.1-sol/low and tools.
+Project settings and trust are to be restored afterward without overwriting
+concurrent changes. No global/provider configuration, model/guardrail
+substitution, consumer patch, package acquisition, acceptance or archive is
+included. The package README requires separate authorization for these exact
+settings/trust effects; owner host-testing direction is not recorded as that
+missing approval. Tasks 1.1 and 4.1 remain incomplete.
+
+Writing reconciliation for this addendum and its owner-facing setup explanation:
+the rewrite separates verified relay/API facts from actual loading, and replaces
+a broad host-blocked claim with the specific source/configuration/trust
+prerequisites. Source identifiers, exact proposed effects, restoration and
+authority limits were retained. No planning meaning or acceptance was changed.
+
+Resumption checkpoint scope is evidence.md only, linked to preserved local
+delivery `a2a498d31b2e67a285688c9727aefe628ef5a1aa`, message
+`execute: record Windows relay qualification`. Local source/tests and their
+prior proof remain unchanged; no broad rerun is warranted by this observation
+record. The Windows worktree remains clean at its original base, with settings
+and trust unmodified. Inspection terminal
+`c484b115-b084-4166-826d-1a6e631416e9` is retained idle for the pending approved
+test setup; no test agent was created. No host dependency was installed, runtime
+upgraded or corrected native test attempted. The exact outstanding authority is
+the temporary source-worktree configuration/trust setup presented to the owner,
+not implementation approval. Review remains ineligible while tasks 1.1 and 4.1
+are open.
