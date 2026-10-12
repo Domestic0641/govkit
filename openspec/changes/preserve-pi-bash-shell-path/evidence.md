@@ -791,3 +791,58 @@ behavior/guidance satisfaction. All targets were materially simplified;
 identifiers, evidence labels, exact scope, historical limits and required
 metadata were retained for precision. No unresolved editorial meaning remains.
 Rewrite completion grants no acceptance or lifecycle authority.
+
+
+## Explicit Human Acceptance 1–2
+
+After stable Change Review and presentation of both remaining acceptance labels,
+the owner replied **“Accept both”**. This is explicit acceptance of the presented
+result, not inferred satisfaction or authority from the external packet.
+Accepted reviewed checkpoint is `4a7e00ea212eeaa19afc7138f9222284b31de794`,
+whose reviewed delivery remains `012aa19a495de2b833acd6771f0936f43bda18dc`.
+
+### Human Acceptance 1: Corrected laptop Pi uses the configured Bash normally
+
+Result: **passed — explicitly accepted by the owner**. The owner accepted the
+retained qualified Windows Pi/Paseo configured-Bash marker, native Governance
+confirmation and selected OpenSpec 1.8.0 as satisfying the intended laptop use
+without a permanent PATH workaround. Presented limits remain unchanged: two
+calls in one fresh session, controlled launch input plus inspected forwarding
+sources rather than direct parent-process PATH measurement, and no arbitrary
+SDK/cache parity. No new test, relay operation or reuse of the restored idle
+session occurred. Acceptance does not expand those evidence claims.
+
+### Human Acceptance 2: Bounded behavior and instructions meet the owner's need
+
+Result: **passed — explicitly accepted by the owner**. The owner accepted the
+delivered Bash configuration guidance and bounded behavior: trusted-project
+precedence over global persisted settings, native discovery for readable
+absence, native invalid-path refusal, bounded applicable settings-error refusal,
+Bash-only support and exclusion of arbitrary SDK/cache parity. No guidance,
+implementation, plan or requirement was changed to obtain acceptance.
+
+### Acceptance checkpoint and remaining boundary
+
+Change Review is stable and both Human Acceptance labels are now explicitly
+passed. CR-01 remains deferred with no change; no fixture repair or broader
+Windows coverage claim follows. Completion, spec synchronization, archive,
+publication, integration and host/session effects remain separately qualified.
+Next eligible owner-authorized workflow is osgk-change-complete; this acceptance
+message alone does not invoke it.
+
+Checkpoint action: one coherent acceptance-record successor on the same branch,
+linked to relied-upon reviewed checkpoint 4a7e00ea. Preserve that predecessor;
+no amendment. Source owner remains Change Execute and prefix/message remains
+`execute: complete configured Pi Bash native evidence`. Exact scope is this
+evidence.md addendum only; exclude unrelated .pi/git/.gitignore. Fresh exact
+OpenSpec 1.8.0 preflight reported healthy Doctor and correct Git placement;
+actual-session verification passed. Strict validation and whitespace checks
+precede the local commit. No push is authorized or performed.
+
+Same-context rewrite targets were this acceptance addendum and the final owner
+handoff, for the acceptance owner and next lifecycle agent. The draft's broad
+“accepted change is complete” wording was replaced with “Change Review is stable
+and both Human Acceptance labels are now explicitly passed,” keeping completion
+separate. Both targets were materially simplified while preserving exact owner
+words, labels, checkpoint, evidence limits, deferred finding and effect bounds.
+No unresolved editorial ambiguity remains; rewrite itself grants no authority.
